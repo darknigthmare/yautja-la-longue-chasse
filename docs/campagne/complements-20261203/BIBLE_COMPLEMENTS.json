@@ -1,0 +1,1845 @@
+{
+  "metadata": {
+    "title": "Yautja — The Long Hunt / La Longue Chasse · Compléments de conception",
+    "date": "2026-12-03",
+    "language": "fr",
+    "formatVersion": 1,
+    "referenceMain": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+    "inspectedOpenBranch": {
+      "pr": 236,
+      "commit": "fcf0fe5f01d14b7f1582e804eb3c823b5a102f16",
+      "merged": false
+    },
+    "scope": "36 domaines détaillés, rattachement des 206 lignes suivies, huit graphes de chasse, 60 contrats rapprochés, dix scripts et quarante briefs audio/visuels.",
+    "fidelity": "Objectif de conformité à la référence nommée ; aucune certification générale 1:1, artistique humaine ou d’achèvement du runtime dans ce lot.",
+    "reasoningMeaning": "Les champs reasoning donnent des motifs et contraintes de conception synthétiques, pas un journal de raisonnement interne.",
+    "sourceFiles": [
+      {
+        "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+        "sha256": "20f22d2743bca9d530a530d3f0ddd4365b227978a54a78e43cc52c8a698892cb",
+        "prSha256": "d33d1522ae83b3c2346712d00e1d0be13e21984a109c0d956a323bf18ca8d0e3",
+        "prChanges": "La branche développe la carrière de The PIT, Le Serment des Trois Cendres, Les Derniers Regards et les usages propres aux clans. Les mentions du canon sont attribuées à leurs œuvres."
+      },
+      {
+        "path": "production/INVENTAIRE_BIBLE_20261127.json",
+        "sha256": "689df0c18f0c222dc8924dab550a6b3fce5d51f702a9546767a2745591224449"
+      },
+      {
+        "path": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+        "sha256": "b56aa2adbc0abc72880a9b55812ad1ea38c97747c18ac2b573d99358942bea11",
+        "prSha256": "fd9aeec3a3ef97e1f713f0301f0272c8e16df8648fc150f53d482d9e1fd4b0ad",
+        "prChanges": "À Kimberley, la reddition de Carver permet son témoignage. Le titre d’Honoré exige un autre acte. À Brooks Range, l’issue de la chasse rapportée au clan détermine la suite avec l’élève de Strand."
+      },
+      {
+        "path": "app/game/data.ts",
+        "sha256": "5c3a0d9da46f5839b59c375e9de0261af4213b430ef351ccc80bce7d7d3a9fb9"
+      },
+      {
+        "path": "app/game/systems/oserisLevelDesign.ts",
+        "sha256": "729c95996eb23391414f8e7e142e218ed059525e8d154ca167837e6d132e6d58"
+      },
+      {
+        "path": "app/game/systems/honorProgressionV166.ts",
+        "sha256": "9bb98855728e305dec02e5a10a38ce4960638c8e1cc3ea0d14a1428d7a551518"
+      },
+      {
+        "path": "app/game/environmentPropCatalogue.ts",
+        "sha256": "4380b954d349244f6f62890598630819a1ee6e4fd442a9184acbe192418e434d"
+      },
+      {
+        "path": "app/game/environmentPropAvailabilityData.ts",
+        "sha256": "6a50908657e45e0cd378b8b60cf0df217c88692c0c23a7198b79f7b9289d173f",
+        "prSha256": "ac7b290d169c0924b452b77eee4d4c86a17d8b7b5aa621a8dd44c7f556290df3",
+        "prChanges": "Le manifeste contient 542 identifiants distincts, dont 78 figurent parmi les 336 briefs dressés sur main. Les 258 autres restent absents de ce manifeste."
+      }
+    ],
+    "annexes": [
+      "REGISTRE.json",
+      "NIVEAUX.json",
+      "CONTRATS_TERRE.json",
+      "SCENES.json",
+      "AUDIO_VFX.json",
+      "SOURCES_LORE.json",
+      "ARBITRAGES.json",
+      "ASSETS_V19_MANQUANTS.json"
+    ],
+    "prIntegration": {
+      "pr": 236,
+      "commit": "c17724d080cfa0c594f3b885ef05b9d2ff1cedda",
+      "scope": "Empreintes des sources relues sur la branche et présence des identifiants V19 dans son manifeste. Les textes, statuts et empreintes de la base historique restent datés de leur propre relevé."
+    }
+  },
+  "vision": {
+    "title": "Vision du jeu et expérience du chasseur",
+    "reasoning": [
+      "Le dépôt définit une vie de chasseur, depuis la nurserie jusqu’à la transmission, dans un jeu latéral avec des scènes de cité et des modes distincts.",
+      "La préparation, l’observation, la prise et le retour donnent un sens commun aux combats, aux relations et aux trophées."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "promise": "Vivre une chasse dont le mérite et les conséquences demeurent après le retour au clan.",
+        "pillars": [
+          {
+            "name": "Comprendre avant de frapper",
+            "rule": "Une cible importante possède un indice lisible, une méthode pour vérifier l’hypothèse et une réponse que le joueur peut exploiter."
+          },
+          {
+            "name": "Choisir la prise",
+            "rule": "Le statut d’une proie peut changer pendant la scène ; abandonner une mise à mort peut résoudre un objectif d’honneur."
+          },
+          {
+            "name": "Revenir avec les siens",
+            "rule": "Corps, survivants, équipement et trophées empruntent des trajets physiques ; un écran de victoire ne les transporte pas implicitement."
+          },
+          {
+            "name": "Laisser une histoire",
+            "rule": "Le journal conserve qui a agi, qui a vu et à qui appartient la pièce ; l’héritier retrouve les faits disponibles."
+          }
+        ],
+        "sessionLoop": [
+          "Choisir une intention au hub",
+          "Préparer équipement, équipiers et retour",
+          "S’insérer",
+          "Observer et relier les traces",
+          "Choisir itinéraire et méthode",
+          "Affronter ou renoncer",
+          "Prélever ou récupérer",
+          "S’extraire et déposer",
+          "Recevoir les réactions du clan"
+        ],
+        "limitsOfScope": "Les extensions Terre, Warp, The Isles et The PIT enrichissent cette vision avec leurs règles propres. Elles ne remplacent pas les huit chasses ni les rites communs."
+      },
+      "implementationAnchors": [
+        "README.md",
+        "app/game/GameClient.tsx",
+        "app/game/data.ts"
+      ],
+      "acceptance": [
+        "Sur une chasse entière, le joueur peut expliquer son choix d’équipement, un indice utilisé et la raison de sa récompense.",
+        "Une extraction laisse un changement consultable au hub : pièce déposée, compagnon de retour, dette ou fait de chronique."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "lore": {
+    "title": "Lore, continuités et fidélité 1:1",
+    "reasoning": [
+      "Les films, les romans, les comics, PHG et les figurines décrivent des individus et parfois des continuités différentes.",
+      "Le Warp temporel, les seuils chiffrés, ARGOS et le Black God du projet sont déjà des choix explicites de La Longue Chasse."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "fidelityContract": "Pour une adaptation identifiée : même version de référence, même silhouette et équipement, mêmes capacités attestées et même contexte. Pour une création du jeu : cohérence documentée avec le clan et les systèmes ; aucune certification canonique inventée.",
+        "provenanceLevels": [
+          "screen-observation",
+          "production-testimony",
+          "licensed-expanded",
+          "licensed-text-reproduced",
+          "project-original",
+          "unresolved"
+        ],
+        "sourceFields": [
+          "œuvre",
+          "version ou édition",
+          "individu ou clan",
+          "scène ou page si disponible",
+          "fait observé",
+          "interprétation retenue",
+          "contre-exemple",
+          "usage dans le jeu"
+        ],
+        "continuityRules": [
+          "Séparer le film Prey (2022) du roman Aliens vs. Predator: Prey (1994).",
+          "Présenter les interdits du clan jouable comme son code. Une technologie employée par un autre groupe ne constitue pas automatiquement une règle universelle.",
+          "Conserver les identifiants techniques des « races » pour les sauvegardes ; distinguer dans les fiches lignée, clan, classe de jeu, statut, mutation et apparence.",
+          "Lost Tribe désigne un groupe ; Cyborg une modification ; Exiled un statut ; les styles Viking ou Samurai de PHG ne démontrent pas des espèces séparées.",
+          "Le masque cérémoniel de Quatza-Rij n’est pas un biomask de chasse : pas de visée laser fonctionnelle. Le corps complet de la bête reste une interprétation originale.",
+          "Ne pas présenter la taille, la force ou les rôles sociaux d’un sexe comme une loi attestée dans toutes les œuvres. Les règles d’équilibrage et coutumes de notre clan restent explicites.",
+          "L’Ancienne déchue, la planète télépathe et le rang Black God restent des créations du projet. Cetanu n’est pas présenté comme un rang canonique acquis par le joueur."
+        ],
+        "sourceRegister": "SOURCES_LORE.json",
+        "conflicts": "ARBITRAGES.json",
+        "reviewOutput": [
+          "conforme à la référence nommée",
+          "adaptation explicitée",
+          "création cohérente du projet",
+          "référence insuffisante"
+        ]
+      },
+      "implementationAnchors": [
+        "docs/campagne/LANGUE_YAUTJA.md",
+        "docs/campagne/planetes-tribus/SOURCES_LORE.md",
+        "app/game/hunterLore.ts"
+      ],
+      "acceptance": [
+        "Chaque affirmation de franchise renvoie à une source dont la portée couvre réellement l’affirmation.",
+        "Une référence inaccessible ou reproduite par un revendeur est signalée avec ce statut, sans devenir une source primaire.",
+        "Une validation technique ne modifie pas le statut de revue artistique humaine prévu par hunterSpriteAtlas.ts."
+      ],
+      "alternativeConsidered": "Fusionner tous les supports en une chronologie unique rendrait plusieurs affirmations contradictoires ; conserver leur provenance permet de maintenir les choix du jeu sans les faire passer pour une règle de franchise."
+    }
+  },
+  "coherence": {
+    "title": "Cohérence, précédence et invariants",
+    "reasoning": [
+      "La bible conserve des fiches anciennes et des révisions prioritaires ; un numéro de mission ne suffit pas à définir un ordre jouable.",
+      "La PR #236 apporte du contenu supplémentaire mais reste une branche séparée de la base auditée."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "precedence": [
+          "Demande et décisions explicites du propriétaire",
+          "Décisions de raccord nommées et datées dans la bible et ses annexes",
+          "Campagne révisée L-01 à L-10 et échelle des rangs",
+          "Fiches historiques R2 et propositions encore non arbitrées"
+        ],
+        "campaignInvariants": [
+          "Unblooded : formation encadrée ; une élimination d’entraînement ne confère pas Blooded.",
+          "Young Blood : Quatza-Rij à trois puis reconnaissance. Blooded : pyramide, mérite de chacun, marque et retour.",
+          "Le vaisseau personnel s’acquiert à Blooded. Le transport du pack ne vaut pas propriété de coque.",
+          "Elite exige le Quatza-Rij solitaire, les rites du clan et une crête de reine réellement rapportée.",
+          "Le seuil d’honneur ouvre une épreuve ; il ne remplace pas son reçu. Une perte ultérieure ne retire pas un rang déjà acquis.",
+          "Un compagnon recruté, affecté et déployé conserve une identité unique ; aucune copie de lui n’apparaît simultanément à bord.",
+          "Un trophée original n’occupe qu’un emplacement. Un objet échangé quitte effectivement la collection.",
+          "Les récompenses et morts d’une branche Warp ne contaminent pas la campagne hors d’un transfert explicitement autorisé.",
+          "L’âge propre du joueur progresse même quand la date de destination du Warp recule.",
+          "La tête morte XP-Z09 ne valide jamais la reine active XP-Z12 ; le Cœur-Mère de Mycora reste un autre être."
+        ],
+        "branchPolicy": "Décrire séparément la présence sur main, la présence dans la PR et les vérifications effectivement rejouées. Ne pas promouvoir une ligne historique parce qu’un fichier existe dans une branche."
+      },
+      "implementationAnchors": [
+        "app/game/systems/rankRiteDossierV168.ts",
+        "app/game/systems/clanChronicle.ts",
+        "app/game/save.ts"
+      ],
+      "acceptance": [
+        "Un parcours commencé avant cette annexe conserve ses identifiants, son propriétaire et ses récompenses.",
+        "La matrice des 206 entrées couvre chaque ID de l’inventaire source une fois dans sa catégorie.",
+        "Les contradictions non tranchées sont visibles dans ARBITRAGES.json avec la décision déjà applicable et la limite à préserver."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "menuDesign": {
+    "title": "Menus, navigation et première ouverture",
+    "reasoning": [
+      "CampaignMainMenu et les contrôles remappables existent déjà ; le manque concerne surtout la continuité des parcours et les états exceptionnels.",
+      "Une identité visuelle yautja peut accompagner des libellés français immédiatement compréhensibles."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "mainMenuOrder": [
+          "Continuer",
+          "Charger une lignée",
+          "Nouvelle chasse",
+          "Modes de jeu",
+          "Réglages",
+          "Crédits"
+        ],
+        "continue": "Afficher le personnage, le rang reconnu, le lieu, la date et le type de reprise. Une chasse suspendue prend la priorité prévue par le moteur ; expliquer le résultat si une donnée est incompatible.",
+        "newGame": [
+          "Choisir lignée et corps",
+          "Nommer le chasseur",
+          "Choisir une des six origines",
+          "Régler difficulté et aides",
+          "Présenter le clan tiré",
+          "Jouer ou passer l’enfance avec un résumé des faits effectivement créés"
+        ],
+        "modeCards": "Chaque mode donne perspective, durée de session indicative, conditions d’accès et portée de sauvegarde. Une fonctionnalité non raccordée ne s’ouvre pas sur une page vide.",
+        "settingsTabs": [
+          "Commandes",
+          "Image et caméra",
+          "Son et sous-titres",
+          "Aides de chasse",
+          "Accessibilité",
+          "Sauvegardes"
+        ],
+        "navigation": [
+          "Focus visible et restauré après fermeture",
+          "Retour cohérent vers l’installation ou le menu d’origine",
+          "Raccourcis issus du remappage actif",
+          "Descriptions accessibles des commandes indisponibles",
+          "Aucune information essentielle uniquement au survol"
+        ],
+        "firstLaunch": "Choisir le volume, la taille des textes et le mode mouvement réduit avant la cinématique. L’activation audio suit une action du joueur. Ces réglages restent accessibles à tout moment.",
+        "visualDirection": "Métal sombre, os et trois points comme motifs de composition ; les glyphes décoratifs ne remplacent pas les mots d’action. Les animations de fond ralentissent quand un panneau de lecture s’ouvre."
+      },
+      "implementationAnchors": [
+        "app/game/CampaignMainMenu.tsx",
+        "app/game/useMenuGamepad.ts",
+        "app/game/systems/menuNavigation.ts",
+        "app/game/ControlBindingsPanel.tsx"
+      ],
+      "acceptance": [
+        "Créer, quitter puis reprendre une partie au clavier, à la manette et au tactile sans impasse de focus.",
+        "Tester une liste vide, une sauvegarde future, une erreur de stockage et une commande remappée.",
+        "À 390 px et à 1280 px, le bouton principal et le retour restent lisibles sans couvrir le contenu ciblé."
+      ],
+      "alternativeConsidered": "Un menu entièrement en glyphes renforcerait la décoration mais compliquerait l’action ; garder les signes dans le décor et les commandes en texte localisé."
+    }
+  },
+  "hud": {
+    "title": "HUD, carte, journal et codex",
+    "reasoning": [
+      "Le biomask et le gantelet ont un rôle dans la fiction, mais le joueur doit comprendre l’action même masque retiré.",
+      "Le dépôt conserve déjà la découverte des secteurs et la priorité de reprise."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "modes": {
+          "classic": "Vie, énergie, endurance, arme et objectif court dans une zone stable.",
+          "biomask": "Même information disponible ; capteurs, cibles et minuteurs suivent le masque, les aides essentielles restent accessibles au gantelet."
+        },
+        "informationOrder": [
+          "Danger immédiat et provenance",
+          "État du chasseur",
+          "État de l’outil actif",
+          "Intention de mission",
+          "Détails consultables"
+        ],
+        "scanPresentation": "Afficher observation, degré d’incertitude et moyen de confirmation. Un filtre n’identifie pas une personne hors de sa ligne de perception.",
+        "map": "Montrer lieux visités, passages connus, sorties sûres et pistes choisies. Une salle découverte par illustration reste inconnue dans le journal du personnage.",
+        "journal": "Une entrée distingue acte, auteur, témoin et interprétation. Les relevés n’annoncent pas un coupable avant que le joueur ait réuni la preuve.",
+        "damageFeedback": "Direction et type par forme, texte bref et son ; aucun code uniquement rouge/vert. Le mouvement réduit remplace la secousse par une bordure et un indicateur stable.",
+        "codex": "Les fiches inconnues gardent leur identité masquée. Les références de fabrication et les états de production restent dans les outils de développement."
+      },
+      "implementationAnchors": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/explorationProgress.ts",
+        "app/game/YautjaGlossaryV147.tsx"
+      ],
+      "acceptance": [
+        "Retirer le masque ne rend ni le soin, ni le retour, ni la compréhension d’une attaque impossible.",
+        "Une carte rouverte après suspension conserve les découvertes et ne révèle aucun secteur supplémentaire.",
+        "Un parcours en niveaux de gris et un parcours muet donnent accès aux mêmes décisions."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "gameplayDesign": {
+    "title": "Grammaire de chasse et décisions",
+    "reasoning": [
+      "Les huit chasses possèdent des terrains et des Apex distincts ; la répétition vient quand seuls les noms changent.",
+      "L’honneur doit être la conséquence d’un geste et d’un contexte lisibles."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "encounterContract": [
+          "Intention de l’acteur",
+          "Indice perceptible",
+          "Hypothèse du joueur",
+          "Vérification possible",
+          "Choix de méthode",
+          "Réaction de l’adversaire",
+          "Conséquence au retour"
+        ],
+        "verbs": [
+          "Observer",
+          "Scanner",
+          "Écouter",
+          "Grimper",
+          "Se dissimuler",
+          "Leurrer",
+          "Désarmer",
+          "Affronter",
+          "Secourir",
+          "Récupérer",
+          "Prélever",
+          "Rapporter"
+        ],
+        "objectiveKinds": {
+          "required": "Preuve ou acte nécessaire à la mission.",
+          "honor": "Méthode facultative qui change le mérite.",
+          "discovery": "Lieu, connaissance ou raccourci qui nourrit le retour."
+        },
+        "failForward": "Un échec de discrétion change une patrouille, un trajet ou une extraction. Il ne ferme pas automatiquement le contrat si l’objectif demeure faisable. Une faute grave est conservée et présentée au jugement.",
+        "counterplay": "Toute contre-mesure spécialisée est introduite par un indice : capteur tenu, fusée préparée, pas dans une matière bruyante, appel de radio. L’IA peut soupçonner sans connaître immédiatement la position exacte.",
+        "replay": "Varier l’entrée, la météo et le trajet de la cible après une première résolution ; garder sa méthode distinctive. Les contrats rejouables ne répètent pas indéfiniment une récompense unique."
+      },
+      "implementationAnchors": [
+        "app/game/data.ts",
+        "app/game/systems/huntSystems.ts",
+        "app/game/honorRules.ts"
+      ],
+      "acceptance": [
+        "Chaque chasse possède au moins une décision de méthode dont les conséquences sont visibles dans la même rencontre.",
+        "Deux routes vers le même objectif imposent des risques ou usages d’outils différents.",
+        "Le joueur peut achever une mission autorisant le renoncement sans être forcé de tuer une cible devenue indigne."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "gameplay": {
+    "title": "Déplacement, interaction et maîtrise",
+    "reasoning": [
+      "La chasse utilise un moteur Canvas 2D propre au projet ; la cité et les scènes de navire ont d’autres contrats spatiaux.",
+      "Une image de passage ou d’échelle ne prouve pas que l’acteur puisse réellement l’utiliser."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "movement": "Conserver les commandes et la physique existantes. Mesurer saut, hauteur de prise, accélération et dégagement réel avec les configurations d’équipement concernées avant de fixer les espaces.",
+        "levelMetrics": {
+          "requiredGap": "Cible de conception : au plus 70 % de la portée de saut mesurée dans le contrôleur.",
+          "optionalGap": "Jusqu’à 90 % seulement pour un défi annoncé avec retour sûr.",
+          "corridor": "Largeur du collider plus marge de retournement et de lecture ; vérifier aussi le personnage équipé et le portage."
+        },
+        "interactionRules": [
+          "Une action de proximité a un point d’usage, une distance et une orientation.",
+          "Afficher la cause d’un refus : outil, rang, état de cible ou place occupée.",
+          "Offrir bascule ou maintien selon préférence pour scan, visée et interactions longues.",
+          "Le retour de focus ne réutilise pas une touche restée tenue comme une nouvelle interaction."
+        ],
+        "stealthMovement": "La vitesse, la matière du sol et l’état du camouflage produisent des indices distincts. Le joueur peut réduire son bruit en changeant de route plutôt qu’en attendant une jauge.",
+        "portage": "Vérifier la largeur des portes, les haltes et les deux sens de trajet pour un corps, un blessé ou une crête. Un compagnon qui porte libère son arme correspondante et retrouve son état au dépôt."
+      },
+      "implementationAnchors": [
+        "app/game/huntHeldControls.ts",
+        "app/game/systems/controlBindings.ts",
+        "app/game/systems/worldBlueprints.ts",
+        "app/game/systems/homeworldUsageEnvelopesV81.ts"
+      ],
+      "acceptance": [
+        "Mesurer le contrôleur réel pour au moins les configurations légère, lourde et chargée ; les mesures restent distinctes des cibles.",
+        "Reprendre après pause, perte de focus, changement de scène et déconnexion d’une manette sans action fantôme.",
+        "Toutes les interactions obligatoires ont une approche et une sortie praticables."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "combat": {
+    "title": "Combat, arsenal et sensations",
+    "reasoning": [
+      "Les lames, le combistick, le plasma et le disque ont déjà des systèmes propres ; les améliorations doivent conserver leur identité.",
+      "Le mérite du coup et l’attribution du trophée sont deux faits distincts."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "weaponRoles": [
+          {
+            "weapon": "Lames de poignet",
+            "role": "Pression rapprochée et riposte",
+            "cost": "Engagement au contact",
+            "mastery": "Lire la préparation, défendre puis exploiter la récupération."
+          },
+          {
+            "weapon": "Combistick",
+            "role": "Allonge, projection et récupération",
+            "cost": "Risque de laisser l’arme au sol",
+            "mastery": "Préparer un rappel ou reprendre physiquement la lance."
+          },
+          {
+            "weapon": "Plasma caster",
+            "role": "Tir puissant après ligne et verrou",
+            "cost": "Énergie, bruit et effet sur le trophée",
+            "mastery": "Choisir une fenêtre où la ligne restera ouverte."
+          },
+          {
+            "weapon": "Smart disc",
+            "role": "Trajectoire guidée et coupe précise",
+            "cost": "Exposition pendant le guidage",
+            "mastery": "Lire obstacles et trajet de retour sans traverser les parois."
+          },
+          {
+            "weapon": "Arc et outils de capture",
+            "role": "Discrétion ou contrôle ciblé",
+            "cost": "Préparation et portée utile",
+            "mastery": "Faire venir la proie dans une ouverture choisie."
+          }
+        ],
+        "attackContract": [
+          "Armement lisible",
+          "Fenêtre active raccordée à la pose",
+          "Résolution d’impact unique",
+          "Récupération exploitable",
+          "Signal de résultat"
+        ],
+        "feedbackTargets": "Cibles d’essai : arrêt d’impact local de 30–70 ms selon arme, sans arrêter le réseau ni les commandes critiques ; intensité et secousse réglables. Garder les valeurs existantes jusqu’à mesure et essai.",
+        "upgradeBranches": [
+          "Puissance : dégâts ou pénétration avec coût en énergie/bruit",
+          "Discrétion : émission ou maniement avec puissance moindre",
+          "Utilitaire : contrôle, rappel ou lecture sans remplacer les deux autres"
+        ],
+        "duels": "Le début, les armes permises et la fin d’un duel sanctionné sont annoncés par les participants et témoins. Une reddition modifie la résolution avant un nouveau coup.",
+        "bosses": "Phases, signaux, vulnérabilités et risques de prélèvement sont définis individuellement dans NIVEAUX.json."
+      },
+      "implementationAnchors": [
+        "app/game/systems/huntMeleeCombat.ts",
+        "app/game/systems/huntSystems.ts",
+        "app/game/systems/pitCombat.ts",
+        "app/game/systems/pitImpactFeedback.ts"
+      ],
+      "acceptance": [
+        "Un même impact ne produit ni deux dégâts ni deux gains quand la sauvegarde ou la connexion est rejouée.",
+        "Le joueur peut reconnaître l’attaque et sa récupération sans lire un texte de débogage.",
+        "Le prélèvement, la qualité et l’extraction restent séparés de la seule mort du boss."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "ai": {
+    "title": "IA, perception, escouades et écologie",
+    "reasoning": [
+      "Le camouflage ne doit pas donner une invisibilité absolue ni autoriser l’IA à connaître tout le monde.",
+      "Une escouade humaine et une meute animale ne partagent pas les mêmes moyens de transmettre une information."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "perceptionModel": {
+          "sight": "Distance, angle, contraste et occultation ; le masque actif détermine ce que le Yautja perçoit.",
+          "hearing": "Événement avec origine, portée, matière et horodatage ; une estimation remplace la position exacte après perte.",
+          "tracks": "Traces persistantes selon météo, surface et âge ; un relevé indique sa fiabilité.",
+          "communication": "Radio, cri ou signal visible transmet seulement les faits dont l’émetteur dispose."
+        },
+        "humanStates": [
+          "Tâche ou patrouille",
+          "Soupçon local",
+          "Vérification en binôme",
+          "Contact confirmé",
+          "Couverture et appel",
+          "Repli ou contre-chasse",
+          "Perte et recherche",
+          "Reddition ou reprise de tâche"
+        ],
+        "specialists": [
+          "Observateur thermique qui doit réellement lever son capteur",
+          "Porteur de fusées avec stock lisible",
+          "Radio qui peut être interrompue",
+          "Piégeur qui prépare un passage",
+          "Chef dont la chute change la coordination"
+        ],
+        "cloakResponse": "Distinguer distorsion proche, eau ou impact révélateur, silhouette momentanée et contact confirmé. Une révélation expire selon sa cause ; la patrouille garde une dernière position connue.",
+        "morale": "Réagir à la perte du chef, à un cadavre découvert et à un soutien arrivé. Une fuite est une décision jouable avec route et fin ; elle ne téléporte pas l’acteur.",
+        "ecology": "Prédateurs, juvéniles et proies civiles ont des territoires, refuges et réactions au danger. Une femelle au nid ne devient pas une cible de contrat par proximité. Les espèces inventées restent attribuées à leur planète.",
+        "companionAI": "Obéir au rappel avant la poursuite, réserver un appui libre, reprendre après blocage et ne pas réaliser automatiquement le geste de rang à la place du joueur.",
+        "fairness": "Conserver cause et destinataire des décisions dans les outils de QA ; les marqueurs de développement n’apparaissent pas dans le HUD joueur."
+      },
+      "implementationAnchors": [
+        "app/game/systems/huntSystems.ts",
+        "app/game/ecologyV8.ts",
+        "app/game/ecologyEncounterV8.ts"
+      ],
+      "acceptance": [
+        "Une IA derrière une paroi ne déclenche pas un tir par connaissance du joueur seul.",
+        "Après perte du contact, examiner l’ancienne position puis reprendre une recherche bornée.",
+        "Au rappel du chien, une cible abandonnée n’est pas frappée plus tard par une commande périmée.",
+        "Après rechargement, un acteur en fuite retrouve une destination et ne duplique pas un appel de renfort."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "levelDesign": {
+    "title": "Niveaux, boucles et topologies",
+    "reasoning": [
+      "Oseris possède douze salles pilotes et une cible déclarée de quarante-huit ; les autres chasses gardent six secteurs qui doivent conserver leurs identifiants.",
+      "Les marées, plateformes détruites et routes fermées demandent une vérification par état du monde, au-delà d’un simple dessin de carte."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "deliverable": "NIVEAUX.json contient huit fiches de chasse, huit graphes de conception et une extension Oseris de 48 salles réparties en huit sous-régions.",
+        "identityRule": "Les IDs existants du pilote Oseris sont conservés. Les autres IDs de conception sont des emplacements documentaires à raccorder au moteur ; ils ne prétendent pas être déjà des WorldScreen.",
+        "structure": "Prévoir une route principale lisible, une alternative qui change le risque, une boucle de retour, un refuge et une sortie accessible après le climax.",
+        "teaching": "Introduire la règle de terrain dans une zone à faible coût d’échec, la combiner à un adversaire, la détourner puis l’utiliser au climax.",
+        "gates": "Chaque passage nomme ses prérequis et chaque objet utile son lieu d’obtention. Les graphes suivent les clefs possédées par état de parcours ; ils ne fusionnent pas des acquis de branches incompatibles.",
+        "destruction": "Garder une route de retour au porteur d’un trophée après effondrement ou marée haute. Une perte de raccourci ne doit pas détruire le dernier chemin d’extraction.",
+        "worldScale": "Conserver les 8 400 px des parcours actuels. L’extension 48 salles peut subdiviser les sous-espaces et développer la hauteur ; la géométrie finale dépendra des mesures du contrôleur.",
+        "metricLimit": "Les graphes vérifient un ordre et une connectivité documentaires. Les collisions, sauts et caméras restent à qualifier dans le jeu réel."
+      },
+      "implementationAnchors": [
+        "app/game/systems/oserisLevelDesign.ts",
+        "app/game/systems/worldBlueprints.ts",
+        "app/game/worldScreens.ts"
+      ],
+      "acceptance": [
+        "Atteindre l’objectif et une extraction dans chaque état de terrain déclaré dans NIVEAUX.json.",
+        "Vérifier le retour des branches facultatives avec les clefs possédées à cet instant.",
+        "Rejouer en géométrie grise avec les capacités et la charge autorisées avant d’ajouter les décors."
+      ],
+      "alternativeConsidered": "Uniformiser les huit planètes en 48 salles diluerait leurs formes propres ; réserver cet objectif à Oseris et dimensionner les autres topologies autour de leur règle de terrain."
+    }
+  },
+  "worldDesign": {
+    "title": "Monde natal, cité et lieux de vie",
+    "reasoning": [
+      "La bible nomme dix régions et trente-six lieux CITY ; les communautés V2–V5 ajoutent des usages locaux qui ne sont pas tous raccordés.",
+      "Une cité crédible se comprend par les trajets de ses habitants et par l’usage de ses objets."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "geography": "Conserver capitale, anneau de frontière et dix régions du V6. Les ouvertures liées au clan de départ ne ferment pas les trois promenades communes de jeunesse.",
+        "siteGrammar": [
+          "Arrivée identifiable",
+          "Voie principale praticable",
+          "Point de service ou rencontre",
+          "Objet partagé qui motive la scène",
+          "Détour facultatif",
+          "Sortie et retour"
+        ],
+        "communities": {
+          "Citernes": "Eau, départs de convois et réserves ; poids, jauges et traces d’usage rendent la ressource tangible.",
+          "Hautes Branches": "Appuis en hauteur et surveillance ; des passerelles laissent passer deux acteurs ou signalent une priorité.",
+          "Forges Basses": "Pièces en cours, récupération et mérite de fabrication ; séparer feu, circulation et présentation.",
+          "Caldeira": "Chaleur, haltes et protections ; les accès sûrs sont visibles avant le danger.",
+          "Veilleurs": "Observation et transmission ; le champ visuel d’un poste explique ce que son occupant sait."
+        },
+        "livingWorld": "Des routines simples alternent travail, repos, service et réaction à un incident local. Le changement d’horaire ne fait pas disparaître un PNJ porteur d’une quête obligatoire sans autre moyen de le joindre.",
+        "residence": "Première résidence à Blooded, une seule active. Déplacement et dépôt des pièces conservent la provenance ; une exposition change réellement de lieu.",
+        "regionalTravel": "Les voyages à pied, en skiff, monture et véhicule conservent leur accès. Le plan propose un trajet ou une balise, pas une téléportation cachée."
+      },
+      "implementationAnchors": [
+        "app/game/HomeworldHub.tsx",
+        "app/game/HomeworldCityScene.tsx",
+        "app/game/systems/homeworldRegionsV68.ts",
+        "app/game/systems/homeworldNavigationV109.ts"
+      ],
+      "acceptance": [
+        "Parcourir arrivée, service, détour et retour dans les deux sens avec les obstacles présents.",
+        "Constater une activité propre à chaque communauté, sans imposer un duel à toute interaction.",
+        "Vérifier portes, bancs, ateliers et passages avec leurs enveloppes d’usage réelles."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "narrative": {
+    "title": "Récit, six origines et personnages",
+    "reasoning": [
+      "Les origines changent les relations et le sens des étapes, tandis que les rites demeurent communs.",
+      "Harek, Yena, Tov et Saar possèdent déjà des rôles précis ; une nouvelle scène doit prolonger ces individus."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "centralQuestion": "Qu’est-ce que ce chasseur choisit de transmettre : une prise, une méthode, une dette ou une place dans le clan ?",
+        "origins": [
+          {
+            "id": "O1",
+            "title": "Rejeté du clan",
+            "arc": "Trouver deux exclus, gagner une reconnaissance observable, décider entre le défi sanctionné et la fondation.",
+            "guardrail": "Varek et Ruun gardent leurs identités ; Dek reste une référence, sans reprendre son intrigue."
+          },
+          {
+            "id": "O2",
+            "title": "Héritier du masque",
+            "arc": "Distinguer mérite reçu et mérite accompli ; rendre au pisteur oublié la part qui lui revient.",
+            "guardrail": "Le masque légué ne donne ni rang ni preuve rétroactive."
+          },
+          {
+            "id": "O3",
+            "title": "Porteur des derniers noms",
+            "arc": "Rassembler les survivants, préserver leur droit de partir et fonder un groupe qui existe autrement que par ses morts.",
+            "guardrail": "Une relique n’est jamais substituée au sauvetage d’un vivant disponible."
+          },
+          {
+            "id": "O4",
+            "title": "Nom entaché",
+            "arc": "Établir les faits de la faute ancienne, répondre à Evar et choisir ce que réparer engage aujourd’hui.",
+            "guardrail": "L’héritier n’est pas personnellement coupable par sa naissance ; le clan peut néanmoins le surveiller."
+          },
+          {
+            "id": "O5",
+            "title": "Dette envers l’Étranger",
+            "arc": "Après Blooded, laisser à Mara l’initiative d’une aide et construire une alliance dont chacun connaît le coût.",
+            "guardrail": "Ni recrutement automatique ni servitude implicite pour une vie épargnée."
+          },
+          {
+            "id": "O6",
+            "title": "La Longue Chasse",
+            "arc": "Grandir avec Yena et Tov, répondre à Harek, apprendre de Saar puis accompagner la relève.",
+            "guardrail": "L’issue de Harek dépend d’actes conservés ; une phrase isolée ne le transforme pas automatiquement en Bad Blood."
+          }
+        ],
+        "characterDirection": {
+          "Harek": "Fierté sous pression de lignée ; peut reconnaître une méthode sans perdre son mordant.",
+          "Yena": "Propose un passage après l’avoir observé ; demande un signal et peut refuser un risque inutile.",
+          "Tov": "Agit sur les outils et les appuis ; protège par un geste, avec un humour concret.",
+          "Saar": "Montre une contrainte puis laisse tenter ; son vieillissement et son absence changent les scènes de transmission."
+        },
+        "chapterPattern": "Chaque acte ouvre une responsabilité nouvelle puis la fait éprouver sur le terrain. Le dernier échange nomme ce qui a été accompli, sans transformer tous les personnages en guichets de récompense.",
+        "additionalBranchWork": "Les prologues O1–O5, O6-M27 et les Derniers Regards de #236 sont des travaux existants à rapprocher, sans réécrire leurs quêtes ni attribuer leur intégration à main."
+      },
+      "implementationAnchors": [
+        "app/game/systems/youthCampaign.ts",
+        "app/game/systems/originSoloReturnO6.ts",
+        "app/game/systems/clanChronicle.ts",
+        "docs/campagne/QUETES_VIVANTES_20261109.md"
+      ],
+      "acceptance": [
+        "Pour chaque origine, retrouver une conséquence au trio, au retour Elite et au choix de clan.",
+        "Un personnage absent, mort ou non recruté ne prononce pas une réplique de présence.",
+        "Masquer les noms de trois répliques doit laisser reconnaître leurs intentions et responsabilités."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "quests": {
+    "title": "Missions, contrats et scènes de preuve",
+    "reasoning": [
+      "L’inventaire contient 68 fiches de campagne et 60 contrats terrestres nommés parmi les transverses.",
+      "La présence d’un journal ou d’un duel de remplacement ne suffit pas à qualifier une chasse native complète."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "coverage": "REGISTRE.json conserve les 68 missions et les 138 transverses, avec leur état historique, leurs restes et leur rattachement au complément.",
+        "earthContracts": "CONTRATS_TERRE.json donne pour chacun des 60 contrats son titre, sa fiche source, la résolution distinctive à préserver et ses critères de recette. Les 20A–20E restent cinq contrats distincts.",
+        "missionStateModel": [
+          "indisponible",
+          "renseignée",
+          "acceptée",
+          "préparée",
+          "en cours",
+          "objectif résolu",
+          "prise ou preuve transportée",
+          "extraction confirmée",
+          "rapport déposé"
+        ],
+        "alternateOutcomes": "La fiche distingue mort légitime, reddition, fuite, renoncement et capture quand ces issues sont prévues ; chacune ouvre une conséquence définie.",
+        "evidence": "Une preuve porte un auteur, une source, un lieu, un instant et la chaîne de possession. Le journal peut conserver une interprétation contestable sans la convertir en fait certain.",
+        "uniqueRewards": "Un identifiant de résolution protège le rang, l’objet unique et l’événement de chronique contre un rejeu ou une reprise réseau.",
+        "sideQuestValue": "Une annexe doit changer une route, un lien, un service, une information ou un usage de trophée. Éviter une collecte qui ne fait qu’allonger un compteur."
+      },
+      "implementationAnchors": [
+        "production/INVENTAIRE_BIBLE_20261127.json",
+        "app/game/systems/earthFieldHunts.ts",
+        "app/game/systems/earthFieldJournal.ts",
+        "app/game/systems/campaignSoloV70.ts"
+      ],
+      "acceptance": [
+        "Jouer dépôt, piste, résolution, prise et retour pour chaque contrat annoncé comme chasse complète.",
+        "Suspendre avant et après chaque transition qui accorde une récompense ; la reprise n’en accorde pas une seconde.",
+        "Un contrat d’époque E3/E4 ne fait pas reparaître le même humain des siècles plus tard sans la filiation ou l’exception écrite."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "progression": {
+    "title": "Rangs, honneur, justice et fins de voie",
+    "reasoning": [
+      "Les dix seuils et la condition du Black God à 40 000 sont déjà décidés ; les modifier pour arranger une durée trahirait le projet.",
+      "L’honneur dépensable et les sources admises pour un rang ont des fonctions différentes dans le code."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "thresholds": [
+          {
+            "level": 1,
+            "honor": 100
+          },
+          {
+            "level": 2,
+            "honor": 500
+          },
+          {
+            "level": 3,
+            "honor": 1500
+          },
+          {
+            "level": 4,
+            "honor": 3000
+          },
+          {
+            "level": 5,
+            "honor": 5000
+          },
+          {
+            "level": 6,
+            "honor": 8000
+          },
+          {
+            "level": 7,
+            "honor": 12000
+          },
+          {
+            "level": 8,
+            "honor": 18000
+          },
+          {
+            "level": 9,
+            "honor": 25000
+          },
+          {
+            "level": 10,
+            "honor": 40000
+          }
+        ],
+        "recognition": "Pour chaque épreuve : vérifier seuil admissible, prérequis narratifs, action qualifiante, témoin ou retour prévu puis reçu durable. Ne pas déduire le rang d’un score de dégâts ou d’un trophée affiché.",
+        "honorLedger": "Conserver auteur, méthode, contexte et identifiant de source. Les gains libres, entraînements et primes rejouables gardent les limites déjà prévues par honorSourcesV169.",
+        "tribunal": [
+          "Présenter l’acte reproché",
+          "Consulter les preuves conservées",
+          "Entendre un témoin réellement disponible",
+          "Choisir une réponse ou reconnaître les faits",
+          "Recevoir peine et voie de réparation",
+          "Constater les effets sans effacer le rang acquis"
+        ],
+        "badBlood": "L’exil résulte d’actes et d’un jugement ; il ferme les accès concernés tout en conservant les faits de carrière. Les autres voies et la rédemption suivent les décisions existantes.",
+        "enforcer": "Un mandat nomme cible, autorité et limites. Une reddition ouvre interpellation et escorte quand la mission le prévoit ; le statut ne justifie pas n’importe quelle victime.",
+        "titles": "Battlemaster, Warlord, Prince et King restent des titres parallèles selon la bible. Adjudicator, Philosopher et Black God sont les constructions de carrière du jeu."
+      },
+      "implementationAnchors": [
+        "app/game/systems/honorProgressionV166.ts",
+        "app/game/systems/honorSourcesV169.ts",
+        "app/game/systems/rankRiteDossierV168.ts",
+        "app/game/systems/honorTribunalV147.ts"
+      ],
+      "acceptance": [
+        "Dépenser de l’honneur à l’atelier ne duplique ni ne supprime les preuves de rang admises par le moteur.",
+        "Une perte sous le seuil referme l’épreuve future sans retirer un rang acquis.",
+        "Présenter des preuves différentes au jugement peut changer une peine seulement selon les branches écrites."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "gameLength": {
+    "title": "Durée de jeu et rythme de la carrière",
+    "reasoning": [
+      "Les 68 fiches incluent des scènes courtes et huit chasses dont les temps de référence totalisent environ deux heures ; ce total ne représente pas toute la carrière.",
+      "La montée jusqu’à 40 000 doit rester progressive. Il faut mesurer le rendement d’honneur et les temps de trajet avant d’annoncer une durée finale."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "measurementStatus": "Cibles de conception, aucune durée de partie mesurée dans cette livraison.",
+        "routeTargets": {
+          "firstEpilogueHours": [
+            25,
+            38
+          ],
+          "fullCareerBlackGodHours": [
+            55,
+            85
+          ],
+          "completionWithEarthWarpAndOriginsHours": [
+            100,
+            150
+          ],
+          "repeatHuntMinutes": [
+            10,
+            25
+          ]
+        },
+        "firstEpilogueBudgetHours": [
+          {
+            "part": "Enfance",
+            "min": 0.5,
+            "max": 0.75
+          },
+          {
+            "part": "Pack, outils, trio et Blooding",
+            "min": 3,
+            "max": 4.5
+          },
+          {
+            "part": "Vaisseau et huit chasses avec préparation et retours",
+            "min": 5,
+            "max": 7.5
+          },
+          {
+            "part": "Adjutant, Xeno Prime et preuves Elite",
+            "min": 4,
+            "max": 6
+          },
+          {
+            "part": "Voie de clan et guerre narrative",
+            "min": 5,
+            "max": 7
+          },
+          {
+            "part": "Transmission, mémoire et premier épilogue",
+            "min": 4,
+            "max": 6
+          },
+          {
+            "part": "Contrats choisis et respirations",
+            "min": 3.5,
+            "max": 6.25
+          }
+        ],
+        "honorModel": {
+          "formula": "temps_restant = (seuil_suivant - honneur_admis_actuel - récompenses_écrites_restantes) / rendement_admis_mesuré_par_heure",
+          "example": "À 25 000, le dernier intervalle est de 15 000. À 600–900 points admis par heure, il représente 16 h 40 à 25 h avant les récompenses écrites restantes. Cet exemple est un calcul, pas une mesure ni un nouveau barème."
+        },
+        "sessionTypes": [
+          "Contrat court : 10–20 min",
+          "Chasse avec retour : 20–40 min",
+          "Chapitre majeur ou ruche : 35–60 min",
+          "Session de cité et préparation : 10–25 min"
+        ],
+        "pacing": "Après deux séquences de forte pression, placer une halte utile : observation, débrief personnel, préparation d’une route ou repos. La halte apporte un choix, pas un trajet vide imposé.",
+        "validation": "Chronométrer au moins trois profils de maîtrise, séparer temps actif, lecture, essais, hub et menus ; publier médiane et dispersion par segment. Ne pas compter les replays, les origines et les modes indépendants deux fois dans la campagne."
+      },
+      "implementationAnchors": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+        "app/game/systems/honorProgressionV166.ts",
+        "app/game/systems/honorSourcesV169.ts"
+      ],
+      "acceptance": [
+        "La somme des segments du premier épilogue est exactement 25–38 h dans le budget documentaire.",
+        "Les promesses de durée finales ne sont remplacées par des mesures qu’après parcours chronométrés.",
+        "Un changement de rendement d’honneur est évalué contre tous les seuils avant application."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "cinematics": {
+    "title": "Cinématiques en jeu et moments forts",
+    "reasoning": [
+      "Les scènes majeures doivent montrer qui agit et qui reconnaît l’acte ; une caméra spectaculaire ne doit pas fabriquer une victoire.",
+      "La mise en scène doit fonctionner avec le corps, le masque et les compagnons réellement présents."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "scripts": "SCENES.json contient dix scènes découpées en plans, gestes jouables, sous-titres, événements SFX/VFX et conséquences de sauvegarde.",
+        "camera": "Établir le lieu, suivre l’objet ou le regard qui motive le changement, puis rendre le contrôle face au prochain appui. Conserver le personnage créé et son équipement effectif.",
+        "skipContract": "Passer une scène amène au même point de contrôle et au même état acquis que la voir. Un saut ne sélectionne pas une décision restée au joueur.",
+        "interaction": "Les gestes importants restent joués : remettre un crâne, poser une marque, soutenir un blessé, ranger une arme ou déposer un masque. Les entrées acceptées sont remappées.",
+        "replay": "Une relecture de souvenir n’accorde ni rang ni objet. Les choix historiques visibles restent ceux du journal.",
+        "scope": "Pas de nouvelle cinématique prétendument rendue : les scripts sont des livrables de conception détaillés à produire avec les assets admis."
+      },
+      "implementationAnchors": [
+        "app/game/PlanetArrivalCinematic.tsx",
+        "app/game/systems/planetArrival.ts",
+        "app/game/systems/clanChronicle.ts"
+      ],
+      "acceptance": [
+        "Voir, passer, interrompre et reprendre une scène mènent aux mêmes faits de progression hors choix explicite.",
+        "La caméra et le premier plan ne cachent jamais l’indice nécessaire au geste demandé.",
+        "La présence ou l’absence d’un compagnon s’accorde avec la sauvegarde et la mise en scène."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "narration": {
+    "title": "Narration, voix et langue",
+    "reasoning": [
+      "Le français doit être disponible immédiatement ; la bible interdit de fabriquer des traductions yautja sans attestation.",
+      "Une intention se joue par l’objet regardé, le rythme et l’action, pas par des grognements ajoutés à une phrase humaine interchangeable."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "language": "Français lisible dès l’ouverture ; annotation latine uniquement quand sa forme est documentée pour la notion. Aucun glyphe généré comme traduction.",
+        "voiceCasting": "Voix originales dirigées par individu et rôle. Prévoir respiration, clics et effort selon l’état du corps ; ne pas présenter un traitement synthétique comme une voix officielle.",
+        "voiceProfiles": {
+          "mentor": "Peu de mots, temps laissé au novice, commentaire du geste qu’il a réellement vu.",
+          "rival": "Phrase courte sur le choix présent, pas une menace générique à chaque rencontre.",
+          "healer": "Cherche où et comment le blessé peut prendre appui avant de parler du résultat de la chasse.",
+          "archivist": "Demande la provenance et distingue témoignage et déduction.",
+          "human": "Intention locale et connaissance limitée ; le traducteur du masque ne donne pas une pensée cachée."
+        },
+        "barks": "Priorité : danger immédiat, ordre, événement de mission, relation, ambiance. Une réplique interrompue ne se relance pas en boucle ; un ordre contradictoire annule le précédent.",
+        "subtitles": "Nom ou fonction du locuteur, texte réglable, fond et contraste ; légendes directionnelles pour les indices sonores utiles. Les noms d’auteur du clan ne reçoivent pas de fausse étymologie canon."
+      },
+      "implementationAnchors": [
+        "app/game/systems/bibleVoiceProfilesV88.ts",
+        "app/game/yautjaLanguageV147.ts",
+        "docs/campagne/NOMS_YAUTJA.md",
+        "docs/campagne/LANGUE_YAUTJA.md"
+      ],
+      "acceptance": [
+        "Toute forme yautja affichée peut être reliée à son attestation ou demeure un nom propre explicitement inventé.",
+        "Une réplique de témoin ne révèle pas un fait hors de sa portée sensorielle ou de ce qui lui a été rapporté.",
+        "Toutes les décisions restent compréhensibles en parcours muet."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "sfx": {
+    "title": "SFX et identité sonore des actions",
+    "reasoning": [
+      "Le moteur sonore et les identifiants existants donnent une base ; les boucles présentes ne couvrent pas tous les gestes et toutes les transitions.",
+      "Une action utile doit conserver son signal dans le mix et dans les légendes, y compris sous vide."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "eventSheet": "AUDIO_VFX.json précise 40 événements de production avec déclencheur, arrêt, variante, spatialisation et équivalent visuel.",
+        "layers": {
+          "weapons": "Manipulation, énergie ou souffle, départ, trajet si audible, impact par matière et retour éventuel.",
+          "body": "Respiration, effort, appui et blessure ; variantes sans répétition immédiate.",
+          "world": "Fond stable, détails proches localisés, événement de danger et modification après résolution.",
+          "ui": "Confirmation, refus explicite, changement d’outil ; conserver une dynamique inférieure aux dangers."
+        },
+        "priorities": [
+          "Alerte létale et ordre",
+          "Attaque lisible",
+          "Réponse de l’outil",
+          "Proximité utile",
+          "Ambiance décorative"
+        ],
+        "vacuum": "Couper la propagation aérienne extérieure. Conserver contacts transmis à la combinaison, interface interne et communications autorisées ; leur timbre les distingue.",
+        "variation": "Produire au moins quatre prises distinctes pour les pas et impacts courants, puis varier légèrement sans dénaturer l’identité. Un fichier repitché seul n’est pas une nouvelle prise.",
+        "delivery": "Masters WAV 48 kHz / 24 bits comme cible de production ; exports selon le pipeline audio actuel. Déclarer boucle, attaque, queue et niveau de référence dans le manifeste."
+      },
+      "implementationAnchors": [
+        "app/game/sound.ts",
+        "app/game/audioFiles.ts",
+        "app/game/systems/sceneAudio.ts",
+        "scripts/build-audio-manifest.mjs"
+      ],
+      "acceptance": [
+        "Écouter ouverture, pause, reprise, changement de scène et destruction de l’émetteur sans boucle orpheline.",
+        "Un avertissement nécessaire reste perceptible avec musique forte ou dynamique réduite.",
+        "Une scène sous vide ne réintroduit pas un cri aérien extérieur par un événement générique."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "music": {
+    "title": "Musique originale et transitions",
+    "reasoning": [
+      "La bible possède déjà des IDs MUS et des prompts ; ils doivent rester la référence de catalogue.",
+      "Le même morceau relancé à chaque panneau brise la continuité et ne traduit pas les états de chasse."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "catalogue": "Conserver MUS-01 à MUS-72 et les extensions nommées dans leurs annexes. Attribuer à chaque morceau un état : brief, composé, exporté, intégré, écouté en contexte.",
+        "stems": [
+          "Exploration : texture et motif parcimonieux",
+          "Soupçon : pulsation discrète",
+          "Combat : rythme et accents",
+          "Apex : motif spécifique avec espace pour le télégraphe",
+          "Retour : résolution ou absence suivant l’issue"
+        ],
+        "transitions": "Changer au point musical approprié lorsque c’est possible ; un danger immédiat conserve sa priorité sans attendre la mesure. Une même source continue après pause et ne redémarre pas à zéro à chaque onglet.",
+        "motifUse": "Le motif du chasseur peut évoluer avec son âge et sa responsabilité. Les variations de clan restent des créations musicales du jeu ; elles ne représentent pas une musique universelle de race.",
+        "silence": "Avant une trace ou un retour de corps, laisser le silence porter l’attention. Prévoir un état de mix qui retire la musique sans supprimer l’alerte ou les paroles.",
+        "missingContexts": "Vérifier menu, galaxie, exploration, combat, boss, monde natal et cérémonies contre le manifeste de la révision réellement livrée ; la liste historique de manquants n’est pas un relevé audio actuel."
+      },
+      "implementationAnchors": [
+        "app/game/sound.ts",
+        "scripts/build-audio-manifest.mjs",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md"
+      ],
+      "acceptance": [
+        "Écouter les transitions après victoire, repli, mort, pause et reprise à froid.",
+        "Aucun empilement de deux thèmes ne demeure après un changement de scène.",
+        "Le catalogue musical distingue prompt, fichier produit et écoute qualifiée."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "vfx": {
+    "title": "VFX, lisibilité et dangers",
+    "reasoning": [
+      "Les effets doivent expliquer l’origine, l’espace et la phase d’un danger ; un effet décoratif ne doit pas fabriquer une collision.",
+      "Le mode mouvement réduit est déjà un contrat à préserver."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "phaseGrammar": {
+          "anticipation": "Délimitation et direction lisibles ; indice sonore correspondant.",
+          "active": "Contact et zone effective cohérents avec les dégâts.",
+          "recovery": "Dissipation qui annonce la reprise du passage sans masque opaque persistant."
+        },
+        "biomeSignatures": {
+          "jungle": "Halos de fusée persistants, pluie et projecteurs",
+          "ice": "Fissures d’éruption, neige, plaques et stalactites",
+          "volcano": "Évents, braises, cendres et purge",
+          "swamp": "Remous, niveaux d’eau et bile",
+          "desert": "Vibration du sable, crête mobile et verre",
+          "ocean": "Arc du bond, sonar, embruns et métal frappé",
+          "fungal": "Relais, propagation de spores et routes mémorisées",
+          "ruins": "Réfraction localisée, prismes et disparition annoncée"
+        },
+        "cloak": "Réfraction attachée au corps et à son état ; vérifier contour, arme et dreadlocks. L’eau ou une fusée peut révéler la silhouette selon sa règle propre.",
+        "reducedMotion": "Remplacer secousse, flash et distorsion forte par contours stables, motifs de sol et légendes ; conserver durée et portée des signaux.",
+        "pools": "Borner particules, lumières et traces par scène. Les effets expirés sont libérés ; un redémarrage de boss efface les zones actives du précédent essai.",
+        "cameraRule": "Un flash de victoire ou un effet plein écran n’empêche pas une dernière esquive, un prélèvement ou une décision."
+      },
+      "implementationAnchors": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/huntFieldFeedbackV112.ts",
+        "app/game/systems/huntAccessibilityV112.ts"
+      ],
+      "acceptance": [
+        "Comparer zone visible et zone de dégâts pour chaque phase d’un danger.",
+        "Après pause ou rechargement, l’effet correspond à l’état simulé et ne rejoue pas un impact acquis.",
+        "Achever un boss et lire son télégraphe en mouvement réduit."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "artDirection": {
+    "title": "Direction artistique et références",
+    "reasoning": [
+      "Le projet conserve des créations originales et des références de franchise ; leurs états de production doivent rester distincts.",
+      "La silhouette entière et les détails propres au modèle comptent davantage qu’une teinte proche."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "hierarchy": [
+          "Silhouette et proportions",
+          "Visage et mandibules",
+          "Implantation des dreadlocks",
+          "Masque et optique",
+          "Armure et armes",
+          "Matières et palette",
+          "Usure et marques gagnées"
+        ],
+        "referencePacket": "Une fiche par variante avec source principale, vues autorisées, éléments invariants, différences de version et images comparées. La fidélité se juge à l’échelle du jeu et en gros plan.",
+        "bodyRules": "Conserver un corps complet, un pivot au sol stable et des attaches d’équipement identifiées. La pièce gauche et la pièce droite ne sont pas supposées symétriques.",
+        "biomePalettes": {
+          "jungle": "Verts profonds et reflets de pluie, alarmes chaudes ponctuelles",
+          "ice": "Valeurs froides avec repères de chaleur locaux",
+          "volcano": "Cendres neutres, lave en accent ; préserver les silhouettes",
+          "swamp": "Plans de vase et eau différenciés par valeur",
+          "desert": "Ocres, verre et ombres froides",
+          "ocean": "Bleus de profondeur, métal et bioluminescence locale",
+          "fungal": "Matières organiques différenciées des signaux interactifs",
+          "ruins": "Obsidienne et réfraction sans effacer les appuis"
+        },
+        "environmentBacklog": "Conserver le total V19 de 800 ressources. Le relevé historique de 464 paires et 336 manquantes n’est pas modifié par la rédaction du complément.",
+        "review": "Importer uniquement après contrôles d’intégrité, alpha, dimensions, silhouette et revue adaptée. Le drapeau validated garde le sens de revue artistique humaine du dépôt.",
+        "missingSpecifications": "ASSETS_V19_MANQUANTS.json : 336 briefs exacts du catalogue, complétés par critères de scène et d’usage ; aucune image produite ou admise implicitement."
+      },
+      "implementationAnchors": [
+        "app/game/hunterSpriteAtlas.ts",
+        "app/game/environmentPropCatalogue.ts",
+        "app/game/environmentPropAvailabilityData.ts",
+        "docs/customization/phg-v179/README.md"
+      ],
+      "acceptance": [
+        "Comparer modèle et référence dans les vues, poses et pièces asymétriques réellement utilisées.",
+        "Ne pas compter une recoloration ou un fichier dérivé comme une nouvelle géométrie ou animation.",
+        "La recette indique les références disponibles et les parties encore interprétées."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "animation": {
+    "title": "Animation, visages et raccords",
+    "reasoning": [
+      "Les planches fixes ne suffisent pas aux déplacements, attaques et gestes relationnels.",
+      "Une pose réussie doit conserver l’identité et les attaches pendant toute la transition."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "baseSet": [
+          "Repos respiré",
+          "Marche",
+          "Course",
+          "Départ et arrêt",
+          "Saut, sommet, chute, réception",
+          "Grimpe et sortie",
+          "Visée et relâchement",
+          "Armement, frappe et récupération",
+          "Impact et blessure",
+          "Soin",
+          "Prélèvement",
+          "Portage et dépôt",
+          "Mort et corps au repos"
+        ],
+        "facial": "Animer respiration, focalisation, clic et effort avec mandibules raccordées au visage ; le masque cache ce qu’il doit cacher. Une ouverture permanente de la bouche n’est pas une émotion universelle.",
+        "equipment": "Contrôler lames, canon, gantelet et disque aux attaches de chaque gabarit. Les anneaux de dreadlocks suivent une chaîne stable et évitent de traverser masque ou épaules.",
+        "events": "Relier prise d’appui, fenêtre active, émission audio et fin d’interaction à des événements nommés ; le changement de vitesse ne crée pas de double impact.",
+        "fallbacks": "Une animation absente est répertoriée comme absente ; un repli technique conserve le contrôle mais ne compte pas comme clip produit.",
+        "reviewOrder": "Comparer contact au sol, centre de masse, anticipation, trajectoire, arrêt et retour au repos, puis examiner l’équipement et les expressions."
+      },
+      "implementationAnchors": [
+        "app/game/hunterSpriteMotion.ts",
+        "app/game/hunterSpriteAtlas.ts",
+        "app/game/pitFighterAnimation.ts"
+      ],
+      "acceptance": [
+        "Pas de déplacement du pivot entre poses qui fasse glisser les pieds ou bondir le corps.",
+        "Les fenêtres de frappe et les signaux suivent le mouvement à plusieurs vitesses de lecture.",
+        "Les compteurs distinguent image, pose, séquence et animation jouée en combat."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "customization": {
+    "title": "Personnalisation et identité du joueur",
+    "reasoning": [
+      "Les systèmes de peau, dreadlocks, biomask, armure et brassard sont déjà répartis dans des modules distincts.",
+      "Les variantes PHG et NECA peuvent avoir une géométrie et des emplacements lumineux propres."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "editorOrder": [
+          "Corps et morphologie",
+          "Peau et motifs",
+          "Dreadlocks et ornements",
+          "Visage et marques",
+          "Masque et optique",
+          "Armure et trophées portés",
+          "Arsenal et gantelet",
+          "Voix et préférences"
+        ],
+        "materials": "Définir pour chaque pièce les zones teintables, matières, limites de palette et émission propres à la référence. Les UV officielles non vérifiées restent distinctes des matières d’auteur.",
+        "asymmetry": "Un laser monté à la tempe, un anneau ou une pièce latérale garde son côté dans les vues ; ne pas certifier une vue opposée par simple miroir.",
+        "earnedMarks": "Les marques Blooded, cicatrices et ornements gagnés ont un événement de provenance ; un aperçu cosmétique n’accorde pas la reconnaissance de rang.",
+        "outfits": "Préserver la priorité des tenues enregistrées et affectées à un mode. Afficher l’aperçu et la configuration équipée de façon cohérente après reprise.",
+        "multiplayerReadability": "Les partenaires sont identifiables par contour et emblème réglables ; le camouflage et les couleurs ne rendent pas une équipe illisible.",
+        "admission": "Le lot 1:1 d’une variante exige corps, pièces, vues, attaches et poses correspondantes. Un portrait réussi ne valide pas le personnage jouable entier."
+      },
+      "implementationAnchors": [
+        "app/game/hunterAppearanceControlsV178.ts",
+        "app/game/hunterMaterialsV113.ts",
+        "app/game/conceptMaskFitV137.ts",
+        "app/game/phgBiomaskTintsV131.ts"
+      ],
+      "acceptance": [
+        "Changer une pièce puis recharger conserve exactement son identifiant et les paramètres admis.",
+        "Vérifier le résultat de face, de dos et en vue latérale avec l’arme utilisée.",
+        "Un preset historique peut être relu même si des pièces nouvelles ne sont pas encore admises."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "companions": {
+    "title": "Compagnons, meutes et liens",
+    "reasoning": [
+      "Les décisions ALL-01 à ALL-10 imposent recrutement et affectation réels avant présence personnelle à bord.",
+      "Un animal, un équipier et un humain allié ont des besoins et des capacités distincts."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "lifeCycle": [
+          "Rencontre",
+          "Accord ou acquisition prévue",
+          "Recrutement",
+          "Affectation à un lieu compatible",
+          "Préparation",
+          "Déploiement",
+          "Blessure, retour ou mort",
+          "Mémoire et réaction"
+        ],
+        "presence": "Une cabine appartient à l’affectation, même quand son occupant est déployé. Son avatar reste au lieu où il se trouve réellement.",
+        "houndOrders": [
+          {
+            "bond": 0,
+            "order": "Revenir"
+          },
+          {
+            "bond": 25,
+            "order": "Pister"
+          },
+          {
+            "bond": 50,
+            "order": "Rabattre"
+          },
+          {
+            "bond": 75,
+            "order": "Attaquer"
+          },
+          {
+            "bond": 100,
+            "order": "Aptitude signature documentée pour l’espèce"
+          }
+        ],
+        "bond": "Conserver le gain maximal de cinq points par séance. Le lien ne transforme pas un ordre encore dangereux en résultat garanti.",
+        "death": "La mort définitive suit les actes et la difficulté déjà décidés. Une scène ultérieure reconnaît l’absence et propose le retour du masque quand il reste récupérable.",
+        "moralAttribution": "Une attaque ordonnée engage le joueur selon les règles de campagne. La poursuite s’arrête à la reddition ou au rappel si l’ordre l’exige.",
+        "species": "Le chenil présente comportement, soins, habitat et méthode d’acquisition propres. Les visites de refuge et de meute non produites gardent leur chantier."
+      },
+      "implementationAnchors": [
+        "docs/campagne/COMPAGNONS_ET_ALLIES_PREMIUM.md",
+        "docs/campagne/CHENIL_SPECIALITES_V147.md",
+        "app/game/CompanionCataloguePanel.tsx",
+        "app/game/CompanionQuartersScene.tsx"
+      ],
+      "acceptance": [
+        "Recruter sans affecter ne fait apparaître ni avatar ni compartiment personnel.",
+        "Rappel, blessure, départ et rechargement conservent un seul individu et un seul ordre valide.",
+        "Le dialogue et le mémorial reflètent une mort enregistrée sans ressusciter le compagnon."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "mobility": {
+    "title": "Véhicules, montures et portage",
+    "reasoning": [
+      "Le catalogue de cinquante fiches et les seize montures possède déjà des identités et conditions qu’il faut préserver.",
+      "La traversée, le combat monté et le transport interplanétaire sont des capacités différentes."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "progression": "Acquisition par quête, service ou rencontre ; aucun véhicule ne donne un rang ni ne contourne les rites du trio et du solitaire.",
+        "mountBond": [
+          {
+            "bond": 25,
+            "capability": "Déplacement en main"
+          },
+          {
+            "bond": 50,
+            "capability": "Monte"
+          },
+          {
+            "bond": 75,
+            "capability": "Charge"
+          },
+          {
+            "bond": 100,
+            "capability": "Manœuvre du terrain"
+          }
+        ],
+        "handling": "Chaque famille définit accélération, freinage, rayon de virage, pente, terrain permis, place du cavalier, charge et descente sûre.",
+        "habitats": "Une monture locale ne quitte pas sa planète sans habitat adapté au navire concerné. Les besoins viennent de sa fiche et de l’individu acquis.",
+        "combat": "Une charge a anticipation, trajectoire engagée, collision et récupération. Le cavalier ne traverse pas un appui trop bas et peut renoncer avant engagement.",
+        "transport": "Le cargo porté modifie la route disponible ; il conserve masse, volume, propriétaire et destination. Un chargement ne disparaît pas au changement de scène.",
+        "animation": "Produire allures, virages, montée/descente, fatigue, charge et réaction propres à l’espèce ; une animation de cheval générique ne valide pas le Burrow Wyrm ou le Razorwing."
+      },
+      "implementationAnchors": [
+        "app/game/systems/mobility/catalogue.ts",
+        "app/game/systems/mobility/controller.ts",
+        "app/game/systems/mobility/ledger.ts",
+        "app/game/systems/mobility/mountTerrainXVIII.ts"
+      ],
+      "acceptance": [
+        "Reprendre un trajet monté ou chargé avec la même position, le même individu et la même cargaison.",
+        "Tester demi-tour, passage trop étroit, quai, arrêt forcé et descente sans coincer le joueur.",
+        "Les seize capacités et leurs limites de terrain sont attribuées aux fiches exactes."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "shipsSpace": {
+    "title": "Vaisseaux, espace, Ancrage et réserve",
+    "reasoning": [
+      "Le vaisseau personnel possède huit salles fonctionnelles ; le navire de clan et l’Ancrage ont d’autres conditions d’acquisition.",
+      "L’exploration spatiale combine routes entre systèmes et déplacements locaux, pas une seule téléportation de menu."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "ownership": "Vaisseau personnel après Blooded ; navire de clan par la voie de clan choisie ; Ancrage à Elite selon la bible ; réserve acquise ensuite selon sa mission.",
+        "eightRooms": "Conserver les huit fonctions de M022 et leurs installations. Les compartiments de compagnons s’ajoutent seulement quand recrutement, affectation et compatibilité sont établis.",
+        "spaceLoop": [
+          "Choisir une route",
+          "Engager temps et préparation",
+          "Recevoir un incident contextualisé",
+          "Éviter, combattre ou aborder selon les options disponibles",
+          "Résoudre personnes et matériel",
+          "Revenir à la route ou à une escale"
+        ],
+        "eventRenewal": "Rattacher signal et renouvellement à la graine, au système et à l’ellipse enregistrée. Un rechargement ne retire pas une conséquence ni ne retire deux fois le coût du trajet.",
+        "boarding": "Entrée, airlock, zone de lecture, incident central et retour. Prévoir état pressurisé ou sous vide, personnes vivantes, cargaison et preuve d’origine.",
+        "clanShip": "Les capacités 7/13/19 sont des places, pas des recrues. Équipage actif et absences se lisent dans les postes et les choix disponibles.",
+        "reserve": "Prise de possession, capture vivante, quarantaine/habitat compatible, relâche, surveillance, arènes et défense sont des étapes séparées. Une capture n’est pas un trophée obtenu par mise à mort.",
+        "anchorage": "Salle de trophées, atelier, chenil et quai réutilisent provenance, habitats et propriétaire ; les pièces du navire ne se dupliquent pas à la base."
+      },
+      "implementationAnchors": [
+        "app/game/ShipHub.tsx",
+        "app/game/ClanShipHub.tsx",
+        "app/game/systems/shipAcquisitionV89.ts",
+        "app/game/systems/spaceRoutesV159.ts",
+        "app/game/systems/clanShipSpaceEncounter.ts"
+      ],
+      "acceptance": [
+        "Faire préparation, départ, incident, amarrage et dépôt sans transfert implicite de propriété.",
+        "Un incident résolu ne se régénère pas après fermeture et reprise de la même route.",
+        "La réserve refuse un transfert sans habitat ou place au lieu de supprimer silencieusement l’animal."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "economyCrafting": {
+    "title": "Économie, atelier et trophées",
+    "reasoning": [
+      "Le rang, l’honneur, les matériaux et les trophées ont déjà des rôles distincts.",
+      "Une amélioration doit changer une décision d’usage sans rendre immédiatement obsolète l’arme voisine."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "currencies": {
+          "rank": "Accès à une famille et reconnaissance narrative.",
+          "honor": "Dépense d’atelier et faveurs selon les règles existantes ; source admissible de rang conservée séparément.",
+          "materials": "Métal, chitine/acide, os/cuir et composants.",
+          "trophies": "Original à provenance : exposer, porter, échanger ou étudier selon état."
+        },
+        "craftingFlow": [
+          "Consulter effet et coût",
+          "Vérifier matériaux déposés et rang",
+          "Choisir une branche",
+          "Confirmer une dépense unique",
+          "Voir et essayer l’effet",
+          "Conserver ancienne configuration quand le système le permet"
+        ],
+        "trophyFlow": [
+          "Prise légitime",
+          "Prélèvement et qualité",
+          "Transport",
+          "Dépôt",
+          "Préparation à l’atelier",
+          "Choix d’usage"
+        ],
+        "ownership": "Un objet porté ne reste pas exposé à la maison. Un échange retire l’original et conserve son historique. Une étude impossible après cession reste impossible.",
+        "balance": "Comparer trois configurations viables par palier. Les prix et recettes finaux viennent d’essais ; ce complément n’invente pas une nouvelle monnaie ni un nouveau seuil.",
+        "scarsAndQuality": "Un trophée endommagé conserve une histoire et un intérêt de collection ; il ne devient pas systématiquement sans valeur par une différence de score."
+      },
+      "implementationAnchors": [
+        "app/game/systems/trophyUsagesV147.ts",
+        "app/game/systems/trophyWorkshop.ts",
+        "app/game/systems/honorSourcesV169.ts"
+      ],
+      "acceptance": [
+        "Refus de stockage ou fermeture pendant confirmation ne double ni coût ni récompense.",
+        "Le même trophée peut être retrouvé à un seul emplacement après export/import.",
+        "Les améliorations changent le comportement annoncé et leur coût reste visible avant achat."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "gameModes": {
+    "title": "The PIT, guerres, Queen Hunt, Warp et The Isles",
+    "reasoning": [
+      "Les modes partagent le personnage mais possèdent des règles d’accès, de sauvegarde et de récompense distinctes.",
+      "Les DLC et branches cinéma comportent déjà des travaux propres qui ne doivent pas être fusionnés par simple catalogue."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "pit": "Conserver petite Fosse de jeunesse, duels sanctionnés et mode complet Blooded. Les vingt rencontres des Masques Brisés exigent combats, animations et couches d’arène propres avant qualification.",
+        "clanWars": "L’arc G-1 à G-8 traite terrain disputé, déclencheur de voie, médiation, dépôt, défense, siège, duel et arbitrage. Le libre sur trente planètes s’ouvre selon les conditions de carrière ; la guerre multijoueur garde sa session indépendante.",
+        "queenHunt": "Ruches écrites de rang distinctes des ruches rejouables. Petite/moyenne/grande gardent les cibles 10/18/25 min comme hypothèses. La Descente offre une remontée réellement praticable avec prise transportée.",
+        "warp": "Conserver accès facultatif Adjutant, module et retour réservé. Pour chaque époque : arrivée, chasse six secteurs, contrats. Les Chroniques respectent les issues des œuvres ; une Réécriture annonce sa continuité séparée avant entrée.",
+        "isles": "Le plan complet demeure quatorze îles avec Shallows, îlots et plateformes. Verdant jouable et les extensions prévues sont montrés selon leur état réel. Le mode reste indépendant de la campagne.",
+        "mausoleum": "Les films joués et les avatars débloqués ne recrutent pas les individus dans la campagne. La mémoire d’un chasseur de lignée conserve ses faits.",
+        "branchTracking": "Les PR #243, #244 et #245 restent les chantiers identifiés Badlands, Prey et Killer of Killers au relevé de la session ; elles ne sont pas déclarées fusionnées."
+      },
+      "implementationAnchors": [
+        "docs/the-pit/BIBLE_THE_PIT.md",
+        "docs/campagne/WARP_UNIVERSE.md",
+        "docs/campagne/MODE_THE_ISLES_20261121.md",
+        "app/game/systems/queenHuntV163.ts",
+        "app/game/systems/clanWarPlanetsV96.ts"
+      ],
+      "acceptance": [
+        "Lancer puis quitter chaque mode retrouve sa session et sa portée de récompense.",
+        "Les cartes, arènes et campagnes prévues restent distinguées de celles effectivement jouables.",
+        "Un résultat de mode indépendant ne modifie pas implicitement une quête de campagne."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "multiplayer": {
+    "title": "Coopération, autorité et reconnexion",
+    "reasoning": [
+      "La campagne prévoit 1 à 3 joueurs avec l’hôte maître ; la PR #236 contient un transport WebRTC qui ne prouve pas, à lui seul, une qualification entre appareils.",
+      "Les rites solitaires et la présence coopérative demandent une règle de reconnaissance explicite."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "campaignAuthority": "L’hôte décide histoire, positions faisant autorité, objectifs, décès et attribution. Les invités envoient des intentions avec numéro de séquence ; les reprises rejettent les actions périmées.",
+        "guestPersistence": "Les invités conservent les récompenses autorisées par le règlement de campagne. Un reçu signé par la session, identifiant d’événement et propriétaire évite les doubles écritures ; ne pas supposer un service serveur absent.",
+        "joinLeave": "Rejoindre sur état stable, recevoir instantané puis événements. À la déconnexion, maintenir ou remplacer l’avatar selon règle affichée ; un retour ne crée pas une seconde copie.",
+        "hostLoss": "Sauvegarder le dernier état confirmé et revenir au salon avec possibilité de reprise ; la migration d’hôte n’est pas annoncée tant qu’elle n’est pas mise en œuvre.",
+        "rites": "La bible autorise des variantes coopératives avec demi-honneur et reconnaissance de l’hôte. Pour le Quatza-Rij dit solitaire, conserver une mention d’écart et un reçu de variante assistée ; ne pas appeler ce reçu une preuve solitaire 1:1.",
+        "otherModes": {
+          "pit": "État de combat et règles d’équilibre propres au roster ; tester latence et résultats identiques.",
+          "clanWars": "Session dédiée multi-clans, sauvegarde distincte et ordres faisant autorité.",
+          "isles": "Salon, rôles, victoire humaine ou Yautja et simulation distantes à qualifier pour le nombre annoncé."
+        },
+        "validationMatrix": [
+          "Deux puis trois appareils réels",
+          "Latence variable et perte de paquets simulées",
+          "Pause et perte de focus",
+          "Départ d’un invité porteur",
+          "Perte de l’hôte",
+          "Reconnexion avant et après attribution",
+          "Deux profils locaux différents"
+        ]
+      },
+      "implementationAnchors": [
+        "app/game/systems/campaignCoopLobby.ts",
+        "app/game/systems/campaignCoopLobbyBrowser.ts",
+        "app/game/systems/campaignCoopRewards.ts",
+        "app/game/systems/campaignCoopExercise.ts"
+      ],
+      "acceptance": [
+        "Observer le même objectif, la même santé et le même porteur sur deux appareils.",
+        "Une reconnexion après attribution ne répète aucune récompense et ne remplace pas le propriétaire de campagne.",
+        "Un rite assisté et un rite solitaire conservent des faits distincts."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "accessibility": {
+    "title": "Accessibilité et difficulté",
+    "reasoning": [
+      "Les aides doivent conserver l’intention de chasse et permettre d’accéder à l’information utile.",
+      "L’échec d’une manipulation motrice ne doit pas être confondu avec le choix moral du joueur."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "controls": [
+          "Remappage complet affiché en contexte",
+          "Maintien/bascule pour visée et scan",
+          "Fenêtres de saisie ajustables pour gestes longs",
+          "Réduction des répétitions rapides",
+          "Navigation clavier et manette sans souris"
+        ],
+        "visual": [
+          "Taille du texte et fond des sous-titres",
+          "Modes de contraste et formes distinctes",
+          "Mouvement réduit",
+          "Flash et secousse réglables",
+          "Repères de cible ne dépendant pas d’une couleur"
+        ],
+        "audio": [
+          "Volumes musique/effets/paroles quand le pipeline le permet",
+          "Dynamique réduite",
+          "Légendes des alertes et indices",
+          "Direction visuelle d’une source utile"
+        ],
+        "cognitive": [
+          "Récapitulatif de l’intention sans résoudre la piste",
+          "Journal consultable",
+          "Signal clair des actes irréversibles",
+          "Aide graduée après tentatives, désactivable"
+        ],
+        "difficulty": "Conserver Normal, Réalisme et Hardcore tels que décidés. Les aides de lecture et de commande ne retirent pas une reconnaissance de rang par défaut.",
+        "assists": "Une aide de visée modifie l’exécution, pas la dignité de la proie. La décision d’attaquer, d’épargner ou de réclamer une prise reste explicite."
+      },
+      "implementationAnchors": [
+        "app/game/HuntAccessibilityPanelV112.tsx",
+        "app/game/systems/huntAccessibilityV112.ts",
+        "app/game/ControlBindingsPanel.tsx"
+      ],
+      "acceptance": [
+        "Parcourir une chasse muette et une scène de lecture à texte agrandi sans perte d’objectif.",
+        "Le mode mouvement réduit conserve tous les signaux de phase et les interactions.",
+        "Les aides restent actives après export/import et changement de mode si leur portée le prévoit."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "localization": {
+    "title": "Localisation, terminologie et écriture",
+    "reasoning": [
+      "Le français constitue la langue de lecture du projet ; les noms et identifiants de source doivent rester traçables.",
+      "Un texte d’interface et une réplique n’ont pas les mêmes contraintes de longueur ni de registre."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "glossary": "Maintenir un terme français par fonction, avec nom de source et variantes admises. Conserver les IDs des rangs, objets et missions indépendants du libellé.",
+        "textTypes": [
+          "Action courte",
+          "Cause d’indisponibilité",
+          "Objectif",
+          "Sous-titre",
+          "Légende sonore",
+          "Journal de fait",
+          "Hypothèse",
+          "Codex et provenance"
+        ],
+        "rules": [
+          "Éviter les chaînes construites par morceaux qui empêchent accords et pluriels.",
+          "Séparer nom propre, titre et traduction attestée.",
+          "Indiquer les ellipses par âge du joueur et date locale quand nécessaire.",
+          "Relire débordements et retours à la ligne à 130 % de la longueur française."
+        ],
+        "humanLanguages": "Attribuer langue et locuteur à chaque réplique humaine ; le sous-titre peut être en français sans prétendre qu’un humain parle yautja.",
+        "quality": "Une relecture de langue n’établit pas le lore. Une vérification de lexique ne remplace pas la direction d’interprétation."
+      },
+      "implementationAnchors": [
+        "docs/campagne/NOMS_YAUTJA.md",
+        "docs/campagne/LANGUE_YAUTJA.md",
+        "app/game/controlBindingLabels.ts",
+        "app/game/yautjaLanguageV147.ts"
+      ],
+      "acceptance": [
+        "Aucun terme inventé n’est présenté comme traduction yautja attestée.",
+        "Les noms longs, accents et touches remappées restent lisibles dans les panneaux étroits.",
+        "Le journal conserve les identifiants quand un libellé change."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "saveSystems": {
+    "title": "Sauvegardes, héritage et intégrité",
+    "reasoning": [
+      "Le dépôt possède déjà campagne, chasse active, checkpoints, sessions de modes et formats d’export distincts.",
+      "Les contenus futurs doivent s’ajouter sans écraser une sauvegarde incompatible ni doubler une récompense."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "owner": "Conserver createdAt et les contrats existants de propriétaire. Chaque sous-état se relie au même chasseur et porte sa version.",
+        "commitPoints": [
+          "Choix irréversible confirmé",
+          "Objectif acquis",
+          "Objet ou corps pris/déposé",
+          "Extraction",
+          "Reconnaissance de rang",
+          "Fin de route ou ellipse"
+        ],
+        "writeFailure": "Présenter l’erreur, garder l’état récupérable et éviter une confirmation de sauvegarde mensongère. Une seconde tentative ne double pas la dépense.",
+        "migration": "Vérifier absence de champ, ancienne version, futur format, donnée invalide et propriétaire différent. Documenter valeurs de repli et conservation des acquis.",
+        "archive": "L’export léger et l’archive intégrale gardent leur portée. L’aperçu d’import décrit ce qui sera remplacé ; la campagne est écrite selon l’ordre déjà établi.",
+        "hardcoreLegacy": "Une mort définitive crée un seul legs : masque, arme choisie si prévue, légende et faits disponibles. Aucun rang hérité ; la fin Bad Blood conserve ses exceptions.",
+        "temporalIdentity": "Date de destination et âge propre restent distincts. Les personnes de plusieurs branches ne sont pas fusionnées par leur seul nom."
+      },
+      "implementationAnchors": [
+        "app/game/save.ts",
+        "app/game/systems/activeHuntSave.ts",
+        "app/game/systems/campaignSlots.ts",
+        "app/game/systems/hardcoreV155.ts"
+      ],
+      "acceptance": [
+        "Recharger à chaque point de validation retrouve une preuve unique et un état praticable.",
+        "Une ancienne sauvegarde peut être relue ou refusée explicitement sans perte silencieuse.",
+        "Une lignée importée n’acquiert pas les objets d’un autre propriétaire."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "technology": {
+    "title": "Architecture et intégration",
+    "reasoning": [
+      "Le jeu utilise TypeScript, React/Next, Canvas 2D, DOM/CSS et WebGL selon les scènes.",
+      "Les packages verrouillés et les contrats de sauvegarde sont plus fiables que des exemples issus d’un autre moteur."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "engine": "Conserver le moteur maison et les dépendances du package-lock. Aucun portage Unreal, Unity ou Godot n’est introduit par ce complément.",
+        "boundaries": {
+          "definitions": "Données de mission et catalogues stables.",
+          "simulation": "Règles pures et événements, indépendants de l’affichage.",
+          "presentation": "Canvas, DOM et WebGL suivant la scène existante.",
+          "persistence": "Propriétaire, versions et écritures dans les modules de sauvegarde existants.",
+          "assets": "Registres et admission avant usage runtime."
+        },
+        "integrationMethod": "Étendre une boucle voisine et vérifier données, logique, interaction, présentation et persistance ensemble. Ne pas ajouter une seconde chronologie pour résoudre un problème d’affichage.",
+        "builds": {
+          "typecheck": "npm run typecheck",
+          "standard": "npm run build",
+          "production": "npm run build:production",
+          "desktop": "npm run build:desktop"
+        },
+        "nextGuidance": "Avant tout changement applicatif Next, lire les guides installés de la version verrouillée conformément à AGENTS.md. Ce lot documentaire n’utilise aucune nouvelle API Next.",
+        "thisDelivery": "Les nouveaux outils lisent les données de conception et leurs preuves ; ils ne sont pas importés dans GameClient et ne changent aucune partie sauvegardée."
+      },
+      "implementationAnchors": [
+        "AGENTS.md",
+        "docs/GAMEDEV_AGENT_GUIDE.md",
+        "package.json",
+        "app/game/GameClient.tsx"
+      ],
+      "acceptance": [
+        "Tous les chemins d’intégration cités existent au commit de base.",
+        "Le contrôle du complément s’exécute sans npm ci, réseau ni modification des assets.",
+        "Les commandes annoncées comme exécutées sont séparées des commandes recommandées pour les prochaines intégrations."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "performance": {
+    "title": "Performance, chargement et budgets",
+    "reasoning": [
+      "Un jeu de chasse lisible exige une cadence stable pendant les pics de pluie, de meute et de boss.",
+      "Un objectif de FPS sans matériel et scénario mesurés reste une cible."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "targets": {
+          "desktop": "60 images/s, budget de trame 16,7 ms comme cible.",
+          "mobile": "30 images/s, budget 33,3 ms comme cible sur appareil de référence à nommer.",
+          "measurement": "Relever médiane, p95, p99, mémoire et chargement sur un scénario reproductible de cinq minutes."
+        },
+        "hotScenes": [
+          "Canopée pluvieuse avec fusées et escouade",
+          "Pyramide en déplacement avec triade",
+          "Marée haute et trois têtes d’Hydre",
+          "Cité avec service et obstacle mobile",
+          "Retour de ruche avec alliés et effets",
+          "Mode réseau avec trois avatars"
+        ],
+        "loading": "Précharger le groupe d’assets du prochain espace ; libérer celui quitté après la transition utile. Les priorités visuelles ne masquent pas une erreur de ressource.",
+        "budgets": "Borner nombre d’acteurs actifs, particules, sources audio et résultats de cheminement conservés. Choisir les nombres finaux après profilage des scènes existantes.",
+        "fallback": "Réduire d’abord particules décoratives, résolution de reflet et couches de fond. Garder les télégraphes, les collisions et le rythme de simulation.",
+        "memory": "Suivre images décodées et ressources audio après dix changements de scène et reprises ; chercher une croissance persistante plutôt qu’un seul pic."
+      },
+      "implementationAnchors": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/sceneAudio.ts",
+        "app/game/planetMaterialRendererV101.ts",
+        "app/game/homeworldRouteWorkerV111.ts"
+      ],
+      "acceptance": [
+        "Nommer appareil, navigateur, résolution, scène, population et durée pour chaque mesure.",
+        "Comparer avant/après sur la même révision d’assets et le même trajet.",
+        "Aucun gain de performance annoncé sur la seule réussite d’une compilation."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "qualityAssurance": {
+    "title": "QA, essais de jeu et validation de fidélité",
+    "reasoning": [
+      "Le dépôt conserve des tests et des recettes historiques de niveaux différents ; la nouvelle livraison doit préciser ce qu’elle vérifie elle-même.",
+      "Une réussite documentaire, un test de règle et une partie observée ne répondent pas à la même question."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "layers": [
+          {
+            "kind": "Conception",
+            "proof": "IDs uniques, couverture de l’inventaire, liens, calculs, graphes et règles de provenance."
+          },
+          {
+            "kind": "Logique",
+            "proof": "Règles, sérialisation, échec d’écriture, récompenses et transitions."
+          },
+          {
+            "kind": "Intégration",
+            "proof": "Module appelé depuis la scène avec état et assets effectifs."
+          },
+          {
+            "kind": "Parcours",
+            "proof": "Actions réelles de préparation à retour, avec contexte initial déclaré."
+          },
+          {
+            "kind": "Art et son",
+            "proof": "Référence nommée, images comparées, animations jouées et écoute en contexte."
+          },
+          {
+            "kind": "Matériel et réseau",
+            "proof": "Appareil physique, commande concernée et connexion observée."
+          }
+        ],
+        "fidelityMatrix": [
+          "Silhouette",
+          "Visage",
+          "Dreadlocks",
+          "Masque et laser",
+          "Armure",
+          "Arsenal",
+          "Comportement",
+          "Voix",
+          "Continuïté et contexte"
+        ],
+        "criticalRoutes": [
+          "Nouvelle partie vers Blooded",
+          "Préparation et extraction des huit chasses",
+          "Preuves séparées d’Elite",
+          "Acquisition du clan puis guerre",
+          "Mort et legs Hardcore",
+          "Deux puis trois appareils en coop",
+          "Reprise d’ancienne sauvegarde",
+          "Lecture et commandes à 390 px"
+        ],
+        "evidenceRecord": [
+          "révision",
+          "scénario",
+          "état de départ naturel ou préparé",
+          "actions",
+          "résultat observé",
+          "captures ou logs",
+          "limites"
+        ],
+        "thisDelivery": "L’auditeur vérifie exclusivement le complément de conception ; il ne convertit pas un reste ouvert en fonctionnalité achevée."
+      },
+      "implementationAnchors": [
+        "docs/GAMEDEV_AGENT_GUIDE.md",
+        "tests/save-storage-status.test.mjs",
+        "tests/hunt-systems.test.mjs",
+        "tests/hunterSpriteAtlas.test.ts"
+      ],
+      "acceptance": [
+        "Un contrôle échoue si un ID manque, si un graphe est bloqué ou si une revendication de complétude n’a pas de preuve adaptée.",
+        "Les attestations historiques restent inchangées et identifiées comme historiques.",
+        "Le rapport final distingue précisément les nouveaux contrôles des essais non exécutés."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  },
+  "production": {
+    "title": "Production, dépendances et ordre de réalisation",
+    "reasoning": [
+      "Une quantité importante de travail existe déjà dans les branches ; réécrire ces contenus multiplierait les divergences.",
+      "La priorité utile est de fermer des parcours entiers, puis d’élargir leur couverture."
+    ],
+    "conclusion": {
+      "scope": "Complément de conception ; les états du jeu restent ceux des preuves du dépôt.",
+      "decisions": {
+        "packages": [
+          {
+            "id": "P0",
+            "goal": "Réconcilier source et branches",
+            "deliver": "Comparer #234/#236 et main, résoudre conflits de types, sauvegardes et assets ; garder leurs reçus et limites.",
+            "exit": "Une base de travail compilable avec matrice de présence exacte."
+          },
+          {
+            "id": "P1",
+            "goal": "Fermer les rites et la reprise",
+            "deliver": "Trio, cérémonie, pyramide native, gestes qualifiants, corps et retour ; anciennes sauvegardes.",
+            "exit": "Parcours de nouvelle partie à Blooded et dossier Elite cohérents."
+          },
+          {
+            "id": "P2",
+            "goal": "Terminer les huit chasses",
+            "deliver": "Topologies, états de terrain, Apex adultes, prélèvements, V19, musique et mix.",
+            "exit": "Huit parcours préparation–extraction avec recettes visuelles et sonores."
+          },
+          {
+            "id": "P3",
+            "goal": "Jouer la carrière et ses conséquences",
+            "deliver": "Trois voies de clan, guerre G-1–G-8, Ancrage, réserve, alliés et transmission.",
+            "exit": "Premier épilogue et branche de fin de carrière sans rupture de propriétaire."
+          },
+          {
+            "id": "P4",
+            "goal": "Étendre les terrains et époques",
+            "deliver": "Soixante contrats Terre, six branches historiques Warp, incidents spatiaux et abordages.",
+            "exit": "Chaque contrat annoncé complet possède sa route native et son retour."
+          },
+          {
+            "id": "P5",
+            "goal": "Qualifier les modes et le réseau",
+            "deliver": "The PIT, Isles, guerre dédiée, coop et reconnexion sur matériel.",
+            "exit": "Portée et nombre de joueurs annoncés éprouvés entre appareils."
+          },
+          {
+            "id": "P6",
+            "goal": "Fidélité et finition",
+            "deliver": "Matrice d’assets par modèle, animation, voix, accessibilité, performance et chronométrage.",
+            "exit": "Revue de référence et essais de jeu adaptés aux affirmations de sortie."
+          }
+        ],
+        "estimation": "Aucune date de sortie ni charge AAA fictive n’est déduite de cette rédaction. Estimer les tâches après choix des assets admis, de l’équipe et des plateformes réellement ciblées.",
+        "tracking": "REGISTRE.json complète l’inventaire historique sans réécrire ses états. Chaque future preuve peut être ajoutée avec sa révision et son scénario.",
+        "completionRule": "Un concept détaillé peut être déclaré documenté. Une fonctionnalité n’est terminée que lorsque données, comportement, présentation, sauvegarde et recettes applicables sont livrés."
+      },
+      "implementationAnchors": [
+        "production/INVENTAIRE_BIBLE_20261127.json",
+        "docs/campagne/README.md",
+        "docs/GAMEDEV_AGENT_GUIDE.md"
+      ],
+      "acceptance": [
+        "Chaque reste a un domaine, une dépendance et une condition de fin observable.",
+        "La portée d’une PR future indique les parcours qu’elle ferme, pas seulement un nombre de fichiers ou de prompts.",
+        "Le catalogue n’affiche pas 100 % de jeu achevé sur la seule complétion de la documentation."
+      ],
+      "alternativeConsidered": "Étendre les contrats existants plutôt que créer un second système parallèle."
+    }
+  }
+}

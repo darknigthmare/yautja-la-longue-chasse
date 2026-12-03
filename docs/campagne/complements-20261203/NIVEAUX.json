@@ -1,0 +1,4648 @@
+{
+  "formatVersion": 1,
+  "status": "conception uniquement",
+  "referenceMain": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "scope": "Les graphes vérifient la progression abstraite et ses états déclarés ; aucune collision ou performance native n’est qualifiée.",
+  "hunts": [
+    {
+      "missionId": "R2-M024.1",
+      "runtimeMissionId": "jungle-vey",
+      "planet": "Oseris-IV",
+      "bossName": "Commandante Vey",
+      "bossHP": 600,
+      "referenceMinutes": 10,
+      "identity": "Canopée, eau et contre-chasse humaine : une fusée change une route au lieu d’effacer instantanément le camouflage.",
+      "objectives": [
+        "Étudier l’avant-garde",
+        "Reprendre le transpondeur",
+        "Résoudre le combat contre Vey",
+        "Prélever l’insigne et revenir"
+      ],
+      "phaseThresholdsPercent": [
+        65,
+        30
+      ],
+      "bossMechanics": [
+        "Chaque fusée pose un halo de 8 s et 260 px de rayon dans le monde.",
+        "La suppression basse est annoncée 0,6 s ; les hauteurs et souches donnent des réponses différentes.",
+        "Le dernier duel suit les règles de la fiche, avec coût d’honneur pour la puissance interdite."
+      ],
+      "honorObjectives": [
+        "Vey sans plasma",
+        "Laisser fuir les non-combattants",
+        "Reprendre le transpondeur sans alerte"
+      ],
+      "trophy": "Insigne de Vey",
+      "fullRouteAcceptance": "Préparation, choix canopée ou bas, reprise du transpondeur, trois phases, prélèvement et navette ; rejouer pendant l’orage.",
+      "assetGapHistorical": 0,
+      "sourceLine": 2215
+    },
+    {
+      "missionId": "R2-M024.2",
+      "runtimeMissionId": "ice-cryostalker",
+      "planet": "Nivalis-K",
+      "bossName": "Cryostalker Alpha",
+      "bossHP": 720,
+      "referenceMinutes": 12,
+      "identity": "Une proie presque confondue avec la glace oblige à comparer pistes, capteur et sorties de tunnels.",
+      "objectives": [
+        "Lire les traces bioélectriques",
+        "Écarter la meute",
+        "Attirer l’Alpha et briser ses plaques",
+        "Rapporter le crâne"
+      ],
+      "phaseThresholdsPercent": [
+        55,
+        22
+      ],
+      "bossMechanics": [
+        "Quatre tunnels à sorties fixes ; fissure 0,8 s avant l’éruption.",
+        "Trois plaques cassables, fragments récupérables et qualité du crâne reliée au prélèvement.",
+        "L’appel de meute et les stalactites conservent des signaux distincts même en whiteout."
+      ],
+      "honorObjectives": [
+        "Briser les trois plaques",
+        "Sauver les mineurs survivants",
+        "Aucune mort par le froid"
+      ],
+      "trophy": "Crâne de Cryostalker",
+      "fullRouteAcceptance": "Comparer voie de mine et banquise, valider le calibrage, suivre les quatre sorties, prendre les fragments et regagner le sas après rupture.",
+      "assetGapHistorical": 0,
+      "sourceLine": 2245
+    },
+    {
+      "missionId": "R2-M024.3",
+      "runtimeMissionId": "volcano-bad-blood",
+      "planet": "Cinder-12",
+      "bossName": "Le Paria / Bad Blood de Cinder-12",
+      "bossHP": 850,
+      "referenceMinutes": 14,
+      "identity": "Un sanctuaire à trois niveaux relie mémoire des morts, duel et neutralisation d’une purge.",
+      "objectives": [
+        "Honorer les trois morts",
+        "Détruire les balises volées",
+        "Affronter le Paria",
+        "Couper la purge et rapporter son masque"
+      ],
+      "phaseThresholdsPercent": [
+        58,
+        18
+      ],
+      "bossMechanics": [
+        "Ouverture de contre-chasse avec camouflage, disque et plasma.",
+        "Au duel, impulsion et armes permises sont annoncées avant de changer les règles.",
+        "Purge de 45 s, trois consoles ; objectif d’honneur à moins de 30 s distinct du délai létal."
+      ],
+      "honorObjectives": [
+        "Honorer les morts avant combat",
+        "Duel sans arme à distance",
+        "Couper la purge en moins de 30 s"
+      ],
+      "trophy": "Masque du Paria",
+      "fullRouteAcceptance": "Visiter les trois niveaux, vérifier l’ordre des hommages, reprendre avec purge engagée puis sortir avec le masque sans doublon de jugement.",
+      "assetGapHistorical": 46,
+      "sourceLine": 2274
+    },
+    {
+      "missionId": "R2-M024.4",
+      "runtimeMissionId": "swamp-hydra",
+      "planet": "Naraka-Delta",
+      "bossName": "Hydre de vase adulte",
+      "bossHP": 940,
+      "referenceMinutes": 15,
+      "identity": "Les chemins changent avec la marée ; trois têtes imposent des angles de défense différents.",
+      "objectives": [
+        "Lire trois remous",
+        "Briser la meute amphibie",
+        "Prélever deux capsules prévues",
+        "Affronter l’adulte et extraire"
+      ],
+      "phaseThresholdsPercent": [
+        60,
+        25
+      ],
+      "bossMechanics": [
+        "Trois têtes avec états propres : morsure, feinte et bile ; une tête coupée perd réellement sa fonction.",
+        "Trois paliers d’eau : les plateformes basses deviennent inaccessibles, les racines hautes restent une voie de retour.",
+        "Une immobilité de 3 s dans l’eau peut déclencher l’embuscade annoncée par les remous."
+      ],
+      "honorObjectives": [
+        "Ne pas tuer de juvénile",
+        "Trois têtes avant le corps",
+        "Aucune capsule brisée"
+      ],
+      "trophy": "Crâne trifide",
+      "fullRouteAcceptance": "Suivre une piste à marée basse puis achever à marée haute, couper les trois têtes, transporter le crâne par les couronnes et reprendre au milieu du cycle.",
+      "assetGapHistorical": 49,
+      "sourceLine": 2305
+    },
+    {
+      "missionId": "R2-M024.5",
+      "runtimeMissionId": "desert-sandmaw",
+      "planet": "Serekh-9",
+      "bossName": "Matriarche Sandmaw",
+      "bossHP": 1000,
+      "referenceMinutes": 15.5,
+      "identity": "La matière sous le pied et le bruit commandent la poursuite sous le sable.",
+      "objectives": [
+        "Calibrer trois lectures sismiques",
+        "Écarter les rôdeurs",
+        "Reprendre deux balises",
+        "Prélever les mandibules et revenir"
+      ],
+      "phaseThresholdsPercent": [
+        60,
+        25
+      ],
+      "bossMechanics": [
+        "La course sur sable produit la vibration suivie ; la pierre offre une autre approche.",
+        "Le trajet sous le sable est une crête mobile lisible, cible de 172 px/s dans la bible.",
+        "Deux impacts lourds cassent une plaque de verre ; garder une sortie basse et le retour chargé."
+      ],
+      "honorObjectives": [
+        "Silice traversée sans être entendu",
+        "Caravane sauvée",
+        "Mandibules intactes"
+      ],
+      "trophy": "Mandibules de Sandmaw",
+      "fullRouteAcceptance": "Démontrer une poursuite différente sur sable et pierre, ouvrir le verre, sauver la caravane selon sa fiche et rapporter les mandibules.",
+      "assetGapHistorical": 58,
+      "sourceLine": 2329
+    },
+    {
+      "missionId": "R2-M024.6",
+      "runtimeMissionId": "ocean-leviathan",
+      "planet": "Pelagos-M",
+      "bossName": "Léviathan abyssal",
+      "bossHP": 1080,
+      "referenceMinutes": 16,
+      "identity": "La descente verticale relie station pressurisée, arches et fosses ; l’arène perd des appuis sans perdre sa dernière sortie.",
+      "objectives": [
+        "Échantillonner trois chants",
+        "Disperser les gardiens",
+        "Reprendre deux harpons de clan",
+        "Prélever la crête et amerrir"
+      ],
+      "phaseThresholdsPercent": [
+        60,
+        25
+      ],
+      "bossMechanics": [
+        "Bond en arc entre fosses et ombre 1 s avant l’impact.",
+        "Quatre plateformes basses destructibles ; leur disparition conserve un anneau d’appuis supérieur.",
+        "Un sonar peut annoncer un éclair 1,2 s après sur le métal ; le rétrécissement proposé est borné avant de supprimer la dernière route."
+      ],
+      "honorObjectives": [
+        "Station réactivée sans dégât",
+        "Aucune chute dans la fosse",
+        "Tous les harpons repris"
+      ],
+      "trophy": "Crête du Léviathan",
+      "fullRouteAcceptance": "Entrer et ressortir de la station, suivre le bond vertical, survivre à la perte des quatre plateformes et transporter la crête jusqu’à l’aire d’amerrissage.",
+      "assetGapHistorical": 61,
+      "sourceLine": 2353
+    },
+    {
+      "missionId": "R2-M024.7",
+      "runtimeMissionId": "fungal-hivemind",
+      "planet": "Mycora-V",
+      "bossName": "Cœur-Mère mycélien",
+      "bossHP": 1120,
+      "referenceMinutes": 16.5,
+      "identity": "Le réseau apprend les routes répétées et perd des perceptions quand ses relais sont détruits.",
+      "objectives": [
+        "Cartographier trois nœuds",
+        "Rompre la mémoire de meute",
+        "Isoler deux graines",
+        "Prendre le noyau et atteindre la stérilisation"
+      ],
+      "phaseThresholdsPercent": [
+        60,
+        25
+      ],
+      "bossMechanics": [
+        "Six relais répartis entre secteurs 2 et 5, chaque destruction retire une capacité identifiée.",
+        "Historique des trois dernières routes ; deux identiques consécutives font éclore une défense annoncée.",
+        "La fermeture conserve un détour et la route de sortie après mort du Cœur."
+      ],
+      "honorObjectives": [
+        "Ne pas répéter une route",
+        "Détruire les six relais",
+        "Aucune arme à feu"
+      ],
+      "trophy": "Noyau du Cœur-Mère",
+      "fullRouteAcceptance": "Faire répéter une route, constater la défense et son détour, détruire les six relais puis sortir avec graines et noyau après suspension.",
+      "assetGapHistorical": 62,
+      "sourceLine": 2377
+    },
+    {
+      "missionId": "R2-M024.8",
+      "runtimeMissionId": "ruins-ancient-guardian",
+      "planet": "Acheron-Sigma",
+      "bossName": "Gardien d’obsidienne",
+      "bossHP": 1250,
+      "referenceMinutes": 17,
+      "identity": "La cité sans atmosphère copie les habitudes du joueur et efface ses appuis en annonçant chaque perte.",
+      "objectives": [
+        "Lire trois stèles",
+        "Désassembler les sentinelles",
+        "Extraire deux prismes",
+        "Résoudre le Gardien et rejoindre le vaisseau"
+      ],
+      "phaseThresholdsPercent": [
+        60,
+        25
+      ],
+      "bossMechanics": [
+        "Trois tirs énergétiques observés : avertissement 1,6 s puis champ 4,5 s.",
+        "L’adaptation proposée couvre arme, altitude et dernière feinte sans donner au boss une connaissance de l’entrée future.",
+        "Effacement toutes les 6 s avec avertissement ; socle et retour d’extraction conservés."
+      ],
+      "honorObjectives": [
+        "Aucune arme répétée trois fois",
+        "Toutes les stèles lues",
+        "Gardien vaincu en mêlée"
+      ],
+      "trophy": "Masque du Gardien",
+      "fullRouteAcceptance": "Jouer la chasse entière sous vide, lire stèles et prismes, constater effacement et mimétisme puis revenir chargé sans son ni odeur aériens.",
+      "assetGapHistorical": 60,
+      "sourceLine": 2400
+    }
+  ],
+  "graphs": [
+    {
+      "id": "OSERIS-48",
+      "missionId": "R2-M024.1",
+      "planet": "Oseris-IV",
+      "kind": "extension de conception, pas géométrie runtime",
+      "entry": "jungle-pilot-approach",
+      "goal": "concept-oseris-36",
+      "boss": "jungle-pilot-duel-extraction",
+      "initialKeys": [],
+      "requiredKeysAtGoal": [
+        "transponder",
+        "vey-resolved"
+      ],
+      "states": [
+        {
+          "id": "calm",
+          "label": "Avant l’orage"
+        },
+        {
+          "id": "storm",
+          "label": "Orage et halos actifs"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "jungle-pilot-approach",
+          "label": "Lisière d’insertion",
+          "purpose": "teach",
+          "playerExperience": "Voir le camp éloigné et essayer approche silencieuse ou rive ouverte.",
+          "grants": [],
+          "runtimeId": "jungle-pilot-approach",
+          "subregion": "Lisière des eaux noires",
+          "intensity": 0.15
+        },
+        {
+          "id": "jungle-pilot-underpass",
+          "label": "Passage inférieur",
+          "purpose": "traversal",
+          "playerExperience": "Comparer le bruit dans la boue et sur les racines ; observer une patrouille avant contact.",
+          "grants": [],
+          "runtimeId": "jungle-pilot-underpass",
+          "subregion": "Lisière des eaux noires",
+          "intensity": 0.35
+        },
+        {
+          "id": "jungle-pilot-module",
+          "label": "Relais d’impulsion",
+          "purpose": "ability",
+          "playerExperience": "Récupérer le module existant et essayer son usage dans un espace de chute sûr.",
+          "grants": [
+            "aerial-boost"
+          ],
+          "runtimeId": "jungle-pilot-module",
+          "subregion": "Lisière des eaux noires",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-01",
+          "label": "Rive du guetteur",
+          "purpose": "observation",
+          "playerExperience": "Lire la radio depuis deux abris ; la rive basse approche mais coupe la vue.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Lisière des eaux noires",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-02",
+          "label": "Îlot des roseaux couchés",
+          "purpose": "secret",
+          "playerExperience": "Relier trace de bottes et branche brisée pour trouver une réserve de matériel.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Lisière des eaux noires",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-03",
+          "label": "Tronc de retour",
+          "purpose": "shortcut",
+          "playerExperience": "Abaisser un tronc depuis l’autre rive et retrouver l’insertion sans retoucher l’eau.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Lisière des eaux noires",
+          "intensity": 0.35
+        },
+        {
+          "id": "jungle-pilot-gallery",
+          "label": "Galerie suspendue",
+          "purpose": "traversal",
+          "playerExperience": "Lire un cône de projecteur avant de traverser l’appui haut.",
+          "grants": [],
+          "runtimeId": "jungle-pilot-gallery",
+          "subregion": "Canopée des guetteurs",
+          "intensity": 0.35
+        },
+        {
+          "id": "jungle-pilot-canopy-west",
+          "label": "Couronne des grands arbres",
+          "purpose": "observation",
+          "playerExperience": "Identifier le porteur de fusées et compter les usages observables.",
+          "grants": [],
+          "runtimeId": "jungle-pilot-canopy-west",
+          "subregion": "Canopée des guetteurs",
+          "intensity": 0.35
+        },
+        {
+          "id": "jungle-pilot-canopy-heart",
+          "label": "Canopée des ruines",
+          "purpose": "secret",
+          "playerExperience": "Suivre la patrouille vers les ruines et distinguer sceau observé et passage ouvert.",
+          "grants": [],
+          "runtimeId": "jungle-pilot-canopy-heart",
+          "subregion": "Canopée des guetteurs",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-04",
+          "label": "Nid d’observation",
+          "purpose": "observation",
+          "playerExperience": "Comparer le signal du relais à la marque du passage d’archives.",
+          "grants": [
+            "archive-seal"
+          ],
+          "runtimeId": null,
+          "subregion": "Canopée des guetteurs",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-05",
+          "label": "Passerelle des lianes doubles",
+          "purpose": "traversal",
+          "playerExperience": "Choisir un appui stable plus long ou une traversée exposée plus courte.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Canopée des guetteurs",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-06",
+          "label": "Fourche au vent",
+          "purpose": "rest",
+          "playerExperience": "Observer le ravin et préparer un retour avant de descendre.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Canopée des guetteurs",
+          "intensity": 0.15
+        },
+        {
+          "id": "jungle-pilot-archive",
+          "label": "Archives du clan",
+          "purpose": "objective",
+          "playerExperience": "Reprendre le transpondeur et constater la réaction des radios ennemies.",
+          "grants": [
+            "transponder"
+          ],
+          "runtimeId": "jungle-pilot-archive",
+          "subregion": "Ruines du transpondeur",
+          "intensity": 0.35
+        },
+        {
+          "id": "jungle-pilot-descent",
+          "label": "Puits de retour",
+          "purpose": "shortcut",
+          "playerExperience": "Ouvrir la trappe depuis les archives et rejoindre le passage inférieur.",
+          "grants": [
+            "hatch-open"
+          ],
+          "runtimeId": "jungle-pilot-descent",
+          "subregion": "Ruines du transpondeur",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-07",
+          "label": "Socle aux trois appuis",
+          "purpose": "observation",
+          "playerExperience": "Vérifier la marque avant d’utiliser le passage haut, sans transformer le décor en traduction.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Ruines du transpondeur",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-08",
+          "label": "Galerie noyée",
+          "purpose": "traversal",
+          "playerExperience": "Lire le cycle d’eau et choisir une traversée complète ou un détour supérieur.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Ruines du transpondeur",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-09",
+          "label": "Cour des pierres basses",
+          "purpose": "combat",
+          "playerExperience": "Interrompre le renfort ou le laisser passer pour observer sa destination.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Ruines du transpondeur",
+          "intensity": 0.7
+        },
+        {
+          "id": "concept-oseris-10",
+          "label": "Balcon du signal éteint",
+          "purpose": "rest",
+          "playerExperience": "Constater que l’appel du transpondeur a cessé ; reconfigurer l’arme avant le ravin.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Ruines du transpondeur",
+          "intensity": 0.15
+        },
+        {
+          "id": "jungle-pilot-ravine",
+          "label": "Ravin des racines",
+          "purpose": "combat",
+          "playerExperience": "Choisir sol couvert, franchissement haut ou entrée de grotte.",
+          "grants": [],
+          "runtimeId": "jungle-pilot-ravine",
+          "subregion": "Ravin des racines",
+          "intensity": 0.7
+        },
+        {
+          "id": "concept-oseris-11",
+          "label": "Paroi des prises humides",
+          "purpose": "traversal",
+          "playerExperience": "Tester des appuis visibles avec une retombée sûre avant le saut long facultatif.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Ravin des racines",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-12",
+          "label": "Corniche du fusilier",
+          "purpose": "combat",
+          "playerExperience": "Contourner une couverture en changeant de hauteur.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Ravin des racines",
+          "intensity": 0.7
+        },
+        {
+          "id": "concept-oseris-13",
+          "label": "Bassin de crue",
+          "purpose": "hazard",
+          "playerExperience": "Lire la montée de l’eau puis regagner le refuge annoncé.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Ravin des racines",
+          "intensity": 0.55
+        },
+        {
+          "id": "concept-oseris-14",
+          "label": "Abri sous la dalle",
+          "purpose": "rest",
+          "playerExperience": "Soigner à couvert en vérifiant que la crue n’atteint pas l’appui.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Ravin des racines",
+          "intensity": 0.15
+        },
+        {
+          "id": "concept-oseris-15",
+          "label": "Contrepoids de racines",
+          "purpose": "shortcut",
+          "playerExperience": "Ouvrir un retour haut utilisable même chargé.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Ravin des racines",
+          "intensity": 0.35
+        },
+        {
+          "id": "jungle-pilot-river-caves",
+          "label": "Grottes de la rivière",
+          "purpose": "traversal",
+          "playerExperience": "Suivre des traces interrompues par l’eau et retrouver leur sortie.",
+          "grants": [],
+          "runtimeId": "jungle-pilot-river-caves",
+          "subregion": "Lac des traques croisées",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-16",
+          "label": "Embarcadère abandonné",
+          "purpose": "observation",
+          "playerExperience": "Identifier le dernier passage humain par l’usure d’une attache.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Lac des traques croisées",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-17",
+          "label": "Siphon de bordure",
+          "purpose": "hazard",
+          "playerExperience": "Traverser après lecture du cycle, avec sortie connue et alternative sèche.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Lac des traques croisées",
+          "intensity": 0.55
+        },
+        {
+          "id": "concept-oseris-18",
+          "label": "Arche des deux rives",
+          "purpose": "shortcut",
+          "playerExperience": "Relier grotte et ravin par un appui qui reste accessible au retour.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Lac des traques croisées",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-19",
+          "label": "Berge des traces mêlées",
+          "purpose": "observation",
+          "playerExperience": "Séparer piste humaine et faune pour éviter une embuscade inutile.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Lac des traques croisées",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-20",
+          "label": "Halte du lac noir",
+          "purpose": "rest",
+          "playerExperience": "Voir les toits du camp et choisir l’entrée avant d’y entrer.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Lac des traques croisées",
+          "intensity": 0.15
+        },
+        {
+          "id": "concept-oseris-21",
+          "label": "Seuil du temple bas",
+          "purpose": "observation",
+          "playerExperience": "Comprendre que le lieu n’est pas la pyramide du rite Blooded.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Temple englouti",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-22",
+          "label": "Nef des racines",
+          "purpose": "traversal",
+          "playerExperience": "Utiliser la hauteur pour éviter la flore prédatrice.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Temple englouti",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-23",
+          "label": "Autel de la balise muette",
+          "purpose": "secret",
+          "playerExperience": "Relever la provenance d’un équipement perdu ; aucune promotion automatique.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Temple englouti",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-24",
+          "label": "Puits des pluies",
+          "purpose": "hazard",
+          "playerExperience": "Lire l’écho de la crue par son niveau et ses débris, avec repère visuel.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Temple englouti",
+          "intensity": 0.55
+        },
+        {
+          "id": "concept-oseris-25",
+          "label": "Escalier du retour sec",
+          "purpose": "shortcut",
+          "playerExperience": "Rouvrir l’accès supérieur pour sortir avec une pièce transportée.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Temple englouti",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-26",
+          "label": "Belvédère des ruines",
+          "purpose": "rest",
+          "playerExperience": "Comparer la voie temple et la voie camp avant de reprendre la chasse.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Temple englouti",
+          "intensity": 0.15
+        },
+        {
+          "id": "jungle-pilot-vey-camp",
+          "label": "Camp de Vey",
+          "purpose": "combat",
+          "playerExperience": "Lire couverture, projecteurs et non-combattants avant l’assaut.",
+          "grants": [],
+          "runtimeId": "jungle-pilot-vey-camp",
+          "subregion": "Camp avancé de Vey",
+          "intensity": 0.7
+        },
+        {
+          "id": "concept-oseris-27",
+          "label": "Râtelier des fusées",
+          "purpose": "objective",
+          "playerExperience": "Repérer les contre-mesures ; une neutralisation modifie l’approche, pas le mérite du transpondeur.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Camp avancé de Vey",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-28",
+          "label": "Couloir des bâches",
+          "purpose": "traversal",
+          "playerExperience": "Se glisser près des porteurs ou prendre le toit métallique bruyant.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Camp avancé de Vey",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-29",
+          "label": "Générateur sous la pluie",
+          "purpose": "objective",
+          "playerExperience": "Couper le projecteur au prix d’un changement de patrouille audible.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Camp avancé de Vey",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-30",
+          "label": "Sortie des porteurs",
+          "purpose": "honor",
+          "playerExperience": "Laisser une route de fuite aux non-combattants pendant le contact.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Camp avancé de Vey",
+          "intensity": 0.45
+        },
+        {
+          "id": "concept-oseris-31",
+          "label": "Poste déserté",
+          "purpose": "rest",
+          "playerExperience": "Lire la préparation de Vey et annoncer l’entrée dans le duel.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Camp avancé de Vey",
+          "intensity": 0.15
+        },
+        {
+          "id": "concept-oseris-32",
+          "label": "Lisière du dernier carré",
+          "purpose": "combat",
+          "playerExperience": "Écarter ou contourner les deux gardes sans fermer le retour.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Clairière de l’orage",
+          "intensity": 0.7
+        },
+        {
+          "id": "concept-oseris-33",
+          "label": "Souches de couverture",
+          "purpose": "traversal",
+          "playerExperience": "Choisir une couverture qui résiste à une fusée, avec sortie latérale visible.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Clairière de l’orage",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-34",
+          "label": "Refuge avant le défi",
+          "purpose": "rest",
+          "playerExperience": "Dernière halte et rappel des règles de duel avant engagement.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Clairière de l’orage",
+          "intensity": 0.15
+        },
+        {
+          "id": "jungle-pilot-duel-extraction",
+          "label": "Clairière du duel",
+          "purpose": "climax",
+          "playerExperience": "Affronter Vey avec halos persistants puis respecter sa phase de duel.",
+          "grants": [
+            "vey-resolved"
+          ],
+          "runtimeId": "jungle-pilot-duel-extraction",
+          "subregion": "Clairière de l’orage",
+          "intensity": 1.0
+        },
+        {
+          "id": "concept-oseris-35",
+          "label": "Pierre du prélèvement",
+          "purpose": "objective",
+          "playerExperience": "Prélever l’insigne avec sa provenance après résolution effective.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Clairière de l’orage",
+          "intensity": 0.35
+        },
+        {
+          "id": "concept-oseris-36",
+          "label": "Balise d’extraction de l’orage",
+          "purpose": "extraction",
+          "playerExperience": "Rejoindre la navette avec transpondeur et prise ; confirmer le retour.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Clairière de l’orage",
+          "intensity": 0.35
+        }
+      ],
+      "edges": [
+        {
+          "from": "jungle-pilot-approach",
+          "to": "jungle-pilot-underpass",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-underpass",
+          "to": "jungle-pilot-approach",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-underpass",
+          "to": "jungle-pilot-module",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-module",
+          "to": "jungle-pilot-underpass",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-module",
+          "to": "concept-oseris-01",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-01",
+          "to": "jungle-pilot-module",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-01",
+          "to": "concept-oseris-02",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-02",
+          "to": "concept-oseris-01",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-02",
+          "to": "concept-oseris-03",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-03",
+          "to": "concept-oseris-02",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-03",
+          "to": "jungle-pilot-approach",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-approach",
+          "to": "concept-oseris-03",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-gallery",
+          "to": "jungle-pilot-canopy-west",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-canopy-west",
+          "to": "jungle-pilot-gallery",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-canopy-west",
+          "to": "jungle-pilot-canopy-heart",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-canopy-heart",
+          "to": "jungle-pilot-canopy-west",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-canopy-heart",
+          "to": "concept-oseris-04",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-04",
+          "to": "jungle-pilot-canopy-heart",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-04",
+          "to": "concept-oseris-05",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-05",
+          "to": "concept-oseris-04",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-05",
+          "to": "concept-oseris-06",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-06",
+          "to": "concept-oseris-05",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-06",
+          "to": "jungle-pilot-gallery",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-gallery",
+          "to": "concept-oseris-06",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-archive",
+          "to": "jungle-pilot-descent",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-descent",
+          "to": "jungle-pilot-archive",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-descent",
+          "to": "concept-oseris-07",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-07",
+          "to": "jungle-pilot-descent",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-07",
+          "to": "concept-oseris-08",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-08",
+          "to": "concept-oseris-07",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-08",
+          "to": "concept-oseris-09",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-09",
+          "to": "concept-oseris-08",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-09",
+          "to": "concept-oseris-10",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-10",
+          "to": "concept-oseris-09",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-10",
+          "to": "jungle-pilot-archive",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-archive",
+          "to": "concept-oseris-10",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-ravine",
+          "to": "concept-oseris-11",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-11",
+          "to": "jungle-pilot-ravine",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-11",
+          "to": "concept-oseris-12",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-12",
+          "to": "concept-oseris-11",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-12",
+          "to": "concept-oseris-13",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-13",
+          "to": "concept-oseris-12",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-13",
+          "to": "concept-oseris-14",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-14",
+          "to": "concept-oseris-13",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-14",
+          "to": "concept-oseris-15",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-15",
+          "to": "concept-oseris-14",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-15",
+          "to": "jungle-pilot-ravine",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-ravine",
+          "to": "concept-oseris-15",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-river-caves",
+          "to": "concept-oseris-16",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-16",
+          "to": "jungle-pilot-river-caves",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-16",
+          "to": "concept-oseris-17",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-17",
+          "to": "concept-oseris-16",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-17",
+          "to": "concept-oseris-18",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-18",
+          "to": "concept-oseris-17",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-18",
+          "to": "concept-oseris-19",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-19",
+          "to": "concept-oseris-18",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-19",
+          "to": "concept-oseris-20",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-20",
+          "to": "concept-oseris-19",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-20",
+          "to": "jungle-pilot-river-caves",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-river-caves",
+          "to": "concept-oseris-20",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "concept-oseris-21",
+          "to": "concept-oseris-22",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-22",
+          "to": "concept-oseris-21",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-22",
+          "to": "concept-oseris-23",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-23",
+          "to": "concept-oseris-22",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-23",
+          "to": "concept-oseris-24",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-24",
+          "to": "concept-oseris-23",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-24",
+          "to": "concept-oseris-25",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-25",
+          "to": "concept-oseris-24",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-25",
+          "to": "concept-oseris-26",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-26",
+          "to": "concept-oseris-25",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-26",
+          "to": "concept-oseris-21",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "concept-oseris-21",
+          "to": "concept-oseris-26",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-vey-camp",
+          "to": "concept-oseris-27",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-27",
+          "to": "jungle-pilot-vey-camp",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-27",
+          "to": "concept-oseris-28",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-28",
+          "to": "concept-oseris-27",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-28",
+          "to": "concept-oseris-29",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-29",
+          "to": "concept-oseris-28",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-29",
+          "to": "concept-oseris-30",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-30",
+          "to": "concept-oseris-29",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-30",
+          "to": "concept-oseris-31",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-31",
+          "to": "concept-oseris-30",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-31",
+          "to": "jungle-pilot-vey-camp",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-vey-camp",
+          "to": "concept-oseris-31",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "concept-oseris-32",
+          "to": "concept-oseris-33",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-33",
+          "to": "concept-oseris-32",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-33",
+          "to": "concept-oseris-34",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-34",
+          "to": "concept-oseris-33",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-34",
+          "to": "jungle-pilot-duel-extraction",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-duel-extraction",
+          "to": "concept-oseris-34",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "jungle-pilot-duel-extraction",
+          "to": "concept-oseris-35",
+          "requires": [
+            "vey-resolved"
+          ],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-35",
+          "to": "jungle-pilot-duel-extraction",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-35",
+          "to": "concept-oseris-36",
+          "requires": [
+            "transponder",
+            "vey-resolved"
+          ],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-36",
+          "to": "concept-oseris-35",
+          "requires": [],
+          "purpose": "boucle de sous-région"
+        },
+        {
+          "from": "concept-oseris-36",
+          "to": "concept-oseris-32",
+          "requires": [],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "concept-oseris-32",
+          "to": "concept-oseris-36",
+          "requires": [
+            "transponder",
+            "vey-resolved"
+          ],
+          "purpose": "retour de sous-région"
+        },
+        {
+          "from": "jungle-pilot-approach",
+          "to": "jungle-pilot-gallery",
+          "requires": [
+            "aerial-boost"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-gallery",
+          "to": "jungle-pilot-approach",
+          "requires": [
+            "aerial-boost"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-canopy-heart",
+          "to": "jungle-pilot-module",
+          "requires": [
+            "aerial-boost"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-module",
+          "to": "jungle-pilot-canopy-heart",
+          "requires": [
+            "aerial-boost"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-04",
+          "to": "concept-oseris-07",
+          "requires": [
+            "archive-seal"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-07",
+          "to": "concept-oseris-04",
+          "requires": [
+            "archive-seal"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-descent",
+          "to": "jungle-pilot-underpass",
+          "requires": [
+            "hatch-open"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-underpass",
+          "to": "jungle-pilot-descent",
+          "requires": [
+            "hatch-open"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-module",
+          "to": "jungle-pilot-ravine",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-ravine",
+          "to": "jungle-pilot-module",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-10",
+          "to": "jungle-pilot-ravine",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-ravine",
+          "to": "concept-oseris-10",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-ravine",
+          "to": "jungle-pilot-river-caves",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-river-caves",
+          "to": "jungle-pilot-ravine",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-ravine",
+          "to": "jungle-pilot-vey-camp",
+          "requires": [
+            "aerial-boost"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-vey-camp",
+          "to": "jungle-pilot-ravine",
+          "requires": [
+            "aerial-boost"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-river-caves",
+          "to": "jungle-pilot-vey-camp",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "jungle-pilot-vey-camp",
+          "to": "jungle-pilot-river-caves",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-18",
+          "to": "concept-oseris-21",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-21",
+          "to": "concept-oseris-18",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-26",
+          "to": "concept-oseris-10",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-10",
+          "to": "concept-oseris-26",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-20",
+          "to": "concept-oseris-28",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-28",
+          "to": "concept-oseris-20",
+          "requires": [],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-31",
+          "to": "concept-oseris-32",
+          "requires": [
+            "transponder"
+          ],
+          "purpose": "trajet"
+        },
+        {
+          "from": "concept-oseris-32",
+          "to": "concept-oseris-31",
+          "requires": [
+            "transponder"
+          ],
+          "purpose": "trajet"
+        }
+      ],
+      "expectedRooms": 48,
+      "expectedSubregions": 8,
+      "measurement": "Dimensions à établir par mesures du contrôleur ; les 12 identifiants existants ne changent pas de géométrie dans ce lot.",
+      "pacingBeats": [
+        {
+          "room": "jungle-pilot-approach",
+          "type": "teach",
+          "intensity": 0.15
+        },
+        {
+          "room": "jungle-pilot-ravine",
+          "type": "combat",
+          "intensity": 0.65
+        },
+        {
+          "room": "concept-oseris-20",
+          "type": "rest",
+          "intensity": 0.15
+        },
+        {
+          "room": "jungle-pilot-vey-camp",
+          "type": "combat",
+          "intensity": 0.75
+        },
+        {
+          "room": "concept-oseris-34",
+          "type": "rest",
+          "intensity": 0.2
+        },
+        {
+          "room": "jungle-pilot-duel-extraction",
+          "type": "climax",
+          "intensity": 1.0
+        },
+        {
+          "room": "concept-oseris-36",
+          "type": "rest",
+          "intensity": 0.1
+        }
+      ]
+    },
+    {
+      "id": "NIVALIS-ROUTES",
+      "missionId": "R2-M024.2",
+      "planet": "Nivalis-K",
+      "kind": "graphe de conception par secteurs et routes, non importé dans le runtime",
+      "entry": "S1",
+      "goal": "RETURN",
+      "boss": "BOSS",
+      "initialKeys": [],
+      "requiredKeysAtGoal": [
+        "boss-resolved"
+      ],
+      "states": [
+        {
+          "id": "clear",
+          "label": "clear"
+        },
+        {
+          "id": "whiteout",
+          "label": "whiteout"
+        },
+        {
+          "id": "rupture",
+          "label": "rupture"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "S1",
+          "label": "Plateau du blizzard",
+          "purpose": "teach",
+          "playerExperience": "Conserver la fonction du secteur 1 de Nivalis-K et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Plateau du blizzard",
+          "intensity": 0.15
+        },
+        {
+          "id": "S2",
+          "label": "Faille aux échos",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 2 de Nivalis-K et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Faille aux échos",
+          "intensity": 0.45
+        },
+        {
+          "id": "S3",
+          "label": "Mine abandonnée",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 3 de Nivalis-K et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Mine abandonnée",
+          "intensity": 0.45
+        },
+        {
+          "id": "S4",
+          "label": "Couloir blanc",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 4 de Nivalis-K et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Couloir blanc",
+          "intensity": 0.45
+        },
+        {
+          "id": "S5",
+          "label": "Nid sous-glaciaire",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 5 de Nivalis-K et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Nid sous-glaciaire",
+          "intensity": 0.45
+        },
+        {
+          "id": "S6",
+          "label": "Caverne en rupture",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 6 de Nivalis-K et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Caverne en rupture",
+          "intensity": 0.45
+        },
+        {
+          "id": "MINE-SAS",
+          "label": "Sas de la mine",
+          "purpose": "rest",
+          "playerExperience": "Régler le capteur avant le réseau enterré.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Nivalis-K",
+          "intensity": 0.15
+        },
+        {
+          "id": "MINE-LIFT",
+          "label": "Ascenseur d’extraction",
+          "purpose": "shortcut",
+          "playerExperience": "Remettre le trajet vertical en service.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Nivalis-K",
+          "intensity": 0.55
+        },
+        {
+          "id": "TUNNEL-A",
+          "label": "Tunnel de la faille",
+          "purpose": "observation",
+          "playerExperience": "Lire fissure et sortie du premier tunnel.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Nivalis-K",
+          "intensity": 0.55
+        },
+        {
+          "id": "TUNNEL-B",
+          "label": "Tunnel de la foreuse",
+          "purpose": "traversal",
+          "playerExperience": "Rejoindre le nid par l’ancienne galerie.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Nivalis-K",
+          "intensity": 0.55
+        },
+        {
+          "id": "TUNNEL-C",
+          "label": "Tunnel du givre noir",
+          "purpose": "hazard",
+          "playerExperience": "Lire une éruption sans visibilité longue.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Nivalis-K",
+          "intensity": 0.55
+        },
+        {
+          "id": "TUNNEL-D",
+          "label": "Tunnel du pilier rompu",
+          "purpose": "shortcut",
+          "playerExperience": "Conserver un retour après la rupture.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Nivalis-K",
+          "intensity": 0.55
+        },
+        {
+          "id": "BOSS",
+          "label": "Cryostalker Alpha",
+          "purpose": "climax",
+          "playerExperience": "Résoudre les phases et rendre le prélèvement possible.",
+          "grants": [
+            "boss-resolved"
+          ],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 1.0
+        },
+        {
+          "id": "RETURN",
+          "label": "Extraction confirmée",
+          "purpose": "extraction",
+          "playerExperience": "Transporter la prise puis confirmer le retour au navire.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 0.1
+        }
+      ],
+      "edges": [
+        {
+          "from": "S1",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S1",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S6",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "TUNNEL-A",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TUNNEL-A",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TUNNEL-A",
+          "to": "TUNNEL-B",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TUNNEL-B",
+          "to": "TUNNEL-A",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TUNNEL-B",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "TUNNEL-B",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S3",
+          "to": "MINE-SAS",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "MINE-SAS",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "MINE-SAS",
+          "to": "MINE-LIFT",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "MINE-LIFT",
+          "to": "MINE-SAS",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "MINE-LIFT",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "MINE-LIFT",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S4",
+          "to": "TUNNEL-C",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TUNNEL-C",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TUNNEL-C",
+          "to": "TUNNEL-D",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TUNNEL-D",
+          "to": "TUNNEL-C",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TUNNEL-D",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "TUNNEL-D",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "MINE-SAS",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "BOSS",
+          "to": "MINE-SAS",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "S6",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "S6",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "BOSS",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "S1",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        },
+        {
+          "from": "S1",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        }
+      ],
+      "pacingBeats": [
+        {
+          "room": "S1",
+          "type": "teach",
+          "intensity": 0.15
+        },
+        {
+          "room": "S2",
+          "type": "combat",
+          "intensity": 0.6
+        },
+        {
+          "room": "MINE-SAS",
+          "type": "rest",
+          "intensity": 0.15
+        },
+        {
+          "room": "S5",
+          "type": "combat",
+          "intensity": 0.75
+        },
+        {
+          "room": "MINE-SAS",
+          "type": "rest",
+          "intensity": 0.2
+        },
+        {
+          "room": "BOSS",
+          "type": "climax",
+          "intensity": 1.0
+        },
+        {
+          "room": "RETURN",
+          "type": "rest",
+          "intensity": 0.1
+        }
+      ],
+      "dynamicLimit": "Les états échantillonnent les routes disponibles ; le contrôle documentaire ne simule ni collision, ni temps de marée, ni poursuite du boss."
+    },
+    {
+      "id": "CINDER-ROUTES",
+      "missionId": "R2-M024.3",
+      "planet": "Cinder-12",
+      "kind": "graphe de conception par secteurs et routes, non importé dans le runtime",
+      "entry": "S1",
+      "goal": "RETURN",
+      "boss": "BOSS",
+      "initialKeys": [],
+      "requiredKeysAtGoal": [
+        "boss-resolved",
+        "console-a-cut",
+        "console-b-cut",
+        "console-c-cut"
+      ],
+      "states": [
+        {
+          "id": "normal",
+          "label": "normal"
+        },
+        {
+          "id": "duel",
+          "label": "duel"
+        },
+        {
+          "id": "purge",
+          "label": "purge"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "S1",
+          "label": "Plaine des cendres",
+          "purpose": "teach",
+          "playerExperience": "Conserver la fonction du secteur 1 de Cinder-12 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Plaine des cendres",
+          "intensity": 0.15
+        },
+        {
+          "id": "S2",
+          "label": "Entaille de lave",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 2 de Cinder-12 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Entaille de lave",
+          "intensity": 0.45
+        },
+        {
+          "id": "S3",
+          "label": "Sanctuaire profané",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 3 de Cinder-12 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Sanctuaire profané",
+          "intensity": 0.45
+        },
+        {
+          "id": "S4",
+          "label": "Galerie des évents",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 4 de Cinder-12 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Galerie des évents",
+          "intensity": 0.45
+        },
+        {
+          "id": "S5",
+          "label": "Porte du jugement",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 5 de Cinder-12 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Porte du jugement",
+          "intensity": 0.45
+        },
+        {
+          "id": "S6",
+          "label": "Arène du jugement",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 6 de Cinder-12 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Arène du jugement",
+          "intensity": 0.45
+        },
+        {
+          "id": "SANCTUM-LOW",
+          "label": "Galerie basse des noms",
+          "purpose": "observation",
+          "playerExperience": "Honorer les morts sans engager le duel.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Cinder-12",
+          "intensity": 0.55
+        },
+        {
+          "id": "SANCTUM-MID",
+          "label": "Salle du présentoir",
+          "purpose": "objective",
+          "playerExperience": "Relier pièce volée et balise de piège.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Cinder-12",
+          "intensity": 0.55
+        },
+        {
+          "id": "SANCTUM-HIGH",
+          "label": "Aqueduc des anciens",
+          "purpose": "shortcut",
+          "playerExperience": "Préparer une sortie haute du sanctuaire.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Cinder-12",
+          "intensity": 0.55
+        },
+        {
+          "id": "CONSOLE-A",
+          "label": "Console de la porte basse",
+          "purpose": "objective",
+          "playerExperience": "Neutraliser un circuit pendant la purge.",
+          "grants": [
+            "console-a-cut"
+          ],
+          "runtimeId": null,
+          "subregion": "Cinder-12",
+          "intensity": 0.55
+        },
+        {
+          "id": "CONSOLE-B",
+          "label": "Console de l’évent",
+          "purpose": "objective",
+          "playerExperience": "Traverser au bon cycle et couper le circuit.",
+          "grants": [
+            "console-b-cut"
+          ],
+          "runtimeId": null,
+          "subregion": "Cinder-12",
+          "intensity": 0.55
+        },
+        {
+          "id": "CONSOLE-C",
+          "label": "Console de l’aqueduc",
+          "purpose": "objective",
+          "playerExperience": "Finir la neutralisation avec un retour ouvert.",
+          "grants": [
+            "console-c-cut"
+          ],
+          "runtimeId": null,
+          "subregion": "Cinder-12",
+          "intensity": 0.55
+        },
+        {
+          "id": "DUEL-REST",
+          "label": "Palier du jugement",
+          "purpose": "rest",
+          "playerExperience": "Entendre la règle des armes avant la porte.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Cinder-12",
+          "intensity": 0.15
+        },
+        {
+          "id": "BOSS",
+          "label": "Le Paria / Bad Blood de Cinder-12",
+          "purpose": "climax",
+          "playerExperience": "Résoudre les phases et rendre le prélèvement possible.",
+          "grants": [
+            "boss-resolved"
+          ],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 1.0
+        },
+        {
+          "id": "RETURN",
+          "label": "Extraction confirmée",
+          "purpose": "extraction",
+          "playerExperience": "Transporter la prise puis confirmer le retour au navire.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 0.1
+        }
+      ],
+      "edges": [
+        {
+          "from": "S1",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S1",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S6",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "SANCTUM-LOW",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "SANCTUM-LOW",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "SANCTUM-LOW",
+          "to": "SANCTUM-MID",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "SANCTUM-MID",
+          "to": "SANCTUM-LOW",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "SANCTUM-MID",
+          "to": "SANCTUM-HIGH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "SANCTUM-HIGH",
+          "to": "SANCTUM-MID",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "SANCTUM-HIGH",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "SANCTUM-HIGH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "DUEL-REST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "DUEL-REST",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "DUEL-REST",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "DUEL-REST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "CONSOLE-A",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "CONSOLE-A",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "CONSOLE-B",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "CONSOLE-B",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "CONSOLE-C",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "CONSOLE-C",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "DUEL-REST",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "BOSS",
+          "to": "DUEL-REST",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "S6",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "S6",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved",
+            "console-a-cut",
+            "console-b-cut",
+            "console-c-cut"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "BOSS",
+          "requires": [
+            "boss-resolved",
+            "console-a-cut",
+            "console-b-cut",
+            "console-c-cut"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "S1",
+          "requires": [
+            "boss-resolved",
+            "console-a-cut",
+            "console-b-cut",
+            "console-c-cut"
+          ],
+          "purpose": "route de secours vers insertion"
+        },
+        {
+          "from": "S1",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved",
+            "console-a-cut",
+            "console-b-cut",
+            "console-c-cut"
+          ],
+          "purpose": "route de secours vers insertion"
+        }
+      ],
+      "pacingBeats": [
+        {
+          "room": "S1",
+          "type": "teach",
+          "intensity": 0.15
+        },
+        {
+          "room": "S2",
+          "type": "combat",
+          "intensity": 0.6
+        },
+        {
+          "room": "DUEL-REST",
+          "type": "rest",
+          "intensity": 0.15
+        },
+        {
+          "room": "S5",
+          "type": "combat",
+          "intensity": 0.75
+        },
+        {
+          "room": "DUEL-REST",
+          "type": "rest",
+          "intensity": 0.2
+        },
+        {
+          "room": "BOSS",
+          "type": "climax",
+          "intensity": 1.0
+        },
+        {
+          "room": "RETURN",
+          "type": "rest",
+          "intensity": 0.1
+        }
+      ],
+      "dynamicLimit": "Les états échantillonnent les routes disponibles ; le contrôle documentaire ne simule ni collision, ni temps de marée, ni poursuite du boss."
+    },
+    {
+      "id": "NARAKA-ROUTES",
+      "missionId": "R2-M024.4",
+      "planet": "Naraka-Delta",
+      "kind": "graphe de conception par secteurs et routes, non importé dans le runtime",
+      "entry": "S1",
+      "goal": "RETURN",
+      "boss": "BOSS",
+      "initialKeys": [],
+      "requiredKeysAtGoal": [
+        "boss-resolved"
+      ],
+      "states": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "mid",
+          "label": "mid"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "S1",
+          "label": "Vasière des œufs",
+          "purpose": "teach",
+          "playerExperience": "Conserver la fonction du secteur 1 de Naraka-Delta et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Vasière des œufs",
+          "intensity": 0.15
+        },
+        {
+          "id": "S2",
+          "label": "Mangrove suspendue",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 2 de Naraka-Delta et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Mangrove suspendue",
+          "intensity": 0.45
+        },
+        {
+          "id": "S3",
+          "label": "Chenaux des chasseurs",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 3 de Naraka-Delta et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Chenaux des chasseurs",
+          "intensity": 0.45
+        },
+        {
+          "id": "S4",
+          "label": "Nourricerie noyée",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 4 de Naraka-Delta et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Nourricerie noyée",
+          "intensity": 0.45
+        },
+        {
+          "id": "S5",
+          "label": "Fosse aux trois remous",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 5 de Naraka-Delta et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Fosse aux trois remous",
+          "intensity": 0.45
+        },
+        {
+          "id": "S6",
+          "label": "Balise de la marée noire",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 6 de Naraka-Delta et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Balise de la marée noire",
+          "intensity": 0.45
+        },
+        {
+          "id": "ROOT-WEST",
+          "label": "Couronne ouest",
+          "purpose": "traversal",
+          "playerExperience": "Voir les remous sans entrer dans l’eau.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Naraka-Delta",
+          "intensity": 0.55
+        },
+        {
+          "id": "ROOT-EAST",
+          "label": "Couronne est",
+          "purpose": "shortcut",
+          "playerExperience": "Relier les deux rives au-dessus de la marée.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Naraka-Delta",
+          "intensity": 0.55
+        },
+        {
+          "id": "LOW-BANK",
+          "label": "Berge des capsules",
+          "purpose": "objective",
+          "playerExperience": "Prélever sans casser et identifier les juvéniles.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Naraka-Delta",
+          "intensity": 0.55
+        },
+        {
+          "id": "TIDE-SHELTER",
+          "label": "Refuge des racines",
+          "purpose": "rest",
+          "playerExperience": "Attendre ou préparer une arme à couvert du courant.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Naraka-Delta",
+          "intensity": 0.15
+        },
+        {
+          "id": "HYDRA-PIT",
+          "label": "Fosse de l’adulte",
+          "purpose": "climax",
+          "playerExperience": "Affronter trois directions d’attaque.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Naraka-Delta",
+          "intensity": 0.55
+        },
+        {
+          "id": "BOSS",
+          "label": "Hydre de vase adulte",
+          "purpose": "climax",
+          "playerExperience": "Résoudre les phases et rendre le prélèvement possible.",
+          "grants": [
+            "boss-resolved"
+          ],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 1.0
+        },
+        {
+          "id": "RETURN",
+          "label": "Extraction confirmée",
+          "purpose": "extraction",
+          "playerExperience": "Transporter la prise puis confirmer le retour au navire.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 0.1
+        }
+      ],
+      "edges": [
+        {
+          "from": "S1",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S1",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "low",
+            "mid"
+          ]
+        },
+        {
+          "from": "S4",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "low",
+            "mid"
+          ]
+        },
+        {
+          "from": "S4",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "low",
+            "mid"
+          ]
+        },
+        {
+          "from": "S5",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "low",
+            "mid"
+          ]
+        },
+        {
+          "from": "S5",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S6",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "ROOT-WEST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "ROOT-WEST",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "ROOT-WEST",
+          "to": "ROOT-EAST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "ROOT-EAST",
+          "to": "ROOT-WEST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "ROOT-EAST",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "ROOT-EAST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S3",
+          "to": "LOW-BANK",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "LOW-BANK",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "LOW-BANK",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S4",
+          "to": "LOW-BANK",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "ROOT-EAST",
+          "to": "TIDE-SHELTER",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TIDE-SHELTER",
+          "to": "ROOT-EAST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TIDE-SHELTER",
+          "to": "HYDRA-PIT",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "HYDRA-PIT",
+          "to": "TIDE-SHELTER",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "HYDRA-PIT",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "HYDRA-PIT",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TIDE-SHELTER",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "BOSS",
+          "to": "TIDE-SHELTER",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "S6",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "S6",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "BOSS",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "S1",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        },
+        {
+          "from": "S1",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        }
+      ],
+      "pacingBeats": [
+        {
+          "room": "S1",
+          "type": "teach",
+          "intensity": 0.15
+        },
+        {
+          "room": "S2",
+          "type": "combat",
+          "intensity": 0.6
+        },
+        {
+          "room": "TIDE-SHELTER",
+          "type": "rest",
+          "intensity": 0.15
+        },
+        {
+          "room": "S5",
+          "type": "combat",
+          "intensity": 0.75
+        },
+        {
+          "room": "TIDE-SHELTER",
+          "type": "rest",
+          "intensity": 0.2
+        },
+        {
+          "room": "BOSS",
+          "type": "climax",
+          "intensity": 1.0
+        },
+        {
+          "room": "RETURN",
+          "type": "rest",
+          "intensity": 0.1
+        }
+      ],
+      "dynamicLimit": "Les états échantillonnent les routes disponibles ; le contrôle documentaire ne simule ni collision, ni temps de marée, ni poursuite du boss."
+    },
+    {
+      "id": "SEREKH-ROUTES",
+      "missionId": "R2-M024.5",
+      "planet": "Serekh-9",
+      "kind": "graphe de conception par secteurs et routes, non importé dans le runtime",
+      "entry": "S1",
+      "goal": "RETURN",
+      "boss": "BOSS",
+      "initialKeys": [],
+      "requiredKeysAtGoal": [
+        "boss-resolved"
+      ],
+      "states": [
+        {
+          "id": "calm",
+          "label": "calm"
+        },
+        {
+          "id": "glass-broken",
+          "label": "glass-broken"
+        },
+        {
+          "id": "storm",
+          "label": "storm"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "S1",
+          "label": "Balises sous le sable",
+          "purpose": "teach",
+          "playerExperience": "Conserver la fonction du secteur 1 de Serekh-9 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Balises sous le sable",
+          "intensity": 0.15
+        },
+        {
+          "id": "S2",
+          "label": "Arches du vent rouge",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 2 de Serekh-9 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Arches du vent rouge",
+          "intensity": 0.45
+        },
+        {
+          "id": "S3",
+          "label": "Mer de silice chantante",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 3 de Serekh-9 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Mer de silice chantante",
+          "intensity": 0.45
+        },
+        {
+          "id": "S4",
+          "label": "Mine vitrifiée",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 4 de Serekh-9 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Mine vitrifiée",
+          "intensity": 0.45
+        },
+        {
+          "id": "S5",
+          "label": "Canyon des mandibules",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 5 de Serekh-9 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Canyon des mandibules",
+          "intensity": 0.45
+        },
+        {
+          "id": "S6",
+          "label": "Plateau de l’extraction",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 6 de Serekh-9 et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Plateau de l’extraction",
+          "intensity": 0.45
+        },
+        {
+          "id": "RIDGE-NORTH",
+          "label": "Crête de pierre nord",
+          "purpose": "traversal",
+          "playerExperience": "Comparer silence de la pierre et vibration du sable.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Serekh-9",
+          "intensity": 0.55
+        },
+        {
+          "id": "RIDGE-SOUTH",
+          "label": "Crête du canyon",
+          "purpose": "shortcut",
+          "playerExperience": "Contourner la mer de silice par un détour long.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Serekh-9",
+          "intensity": 0.55
+        },
+        {
+          "id": "GLASS-LOW",
+          "label": "Passage du verre rompu",
+          "purpose": "shortcut",
+          "playerExperience": "Ouvrir le bas en deux impacts lourds.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Serekh-9",
+          "intensity": 0.55
+        },
+        {
+          "id": "CARAVAN",
+          "label": "Halte de la caravane",
+          "purpose": "honor",
+          "playerExperience": "Aider avant que la route de repli ne se ferme.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Serekh-9",
+          "intensity": 0.55
+        },
+        {
+          "id": "CANYON-REST",
+          "label": "Abri de la mine",
+          "purpose": "rest",
+          "playerExperience": "Lire la dernière direction de crête mobile.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Serekh-9",
+          "intensity": 0.15
+        },
+        {
+          "id": "BOSS",
+          "label": "Matriarche Sandmaw",
+          "purpose": "climax",
+          "playerExperience": "Résoudre les phases et rendre le prélèvement possible.",
+          "grants": [
+            "boss-resolved"
+          ],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 1.0
+        },
+        {
+          "id": "RETURN",
+          "label": "Extraction confirmée",
+          "purpose": "extraction",
+          "playerExperience": "Transporter la prise puis confirmer le retour au navire.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 0.1
+        }
+      ],
+      "edges": [
+        {
+          "from": "S1",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S1",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S6",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "RIDGE-NORTH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "RIDGE-NORTH",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "RIDGE-NORTH",
+          "to": "RIDGE-SOUTH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "RIDGE-SOUTH",
+          "to": "RIDGE-NORTH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "RIDGE-SOUTH",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "RIDGE-SOUTH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S4",
+          "to": "GLASS-LOW",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "GLASS-LOW",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "GLASS-LOW",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "GLASS-LOW",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S3",
+          "to": "CARAVAN",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "CARAVAN",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "CARAVAN",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S4",
+          "to": "CARAVAN",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "CANYON-REST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "CANYON-REST",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "CANYON-REST",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "CANYON-REST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "CANYON-REST",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "BOSS",
+          "to": "CANYON-REST",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "S6",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "S6",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "BOSS",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "S1",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        },
+        {
+          "from": "S1",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        }
+      ],
+      "pacingBeats": [
+        {
+          "room": "S1",
+          "type": "teach",
+          "intensity": 0.15
+        },
+        {
+          "room": "S2",
+          "type": "combat",
+          "intensity": 0.6
+        },
+        {
+          "room": "CANYON-REST",
+          "type": "rest",
+          "intensity": 0.15
+        },
+        {
+          "room": "S5",
+          "type": "combat",
+          "intensity": 0.75
+        },
+        {
+          "room": "CANYON-REST",
+          "type": "rest",
+          "intensity": 0.2
+        },
+        {
+          "room": "BOSS",
+          "type": "climax",
+          "intensity": 1.0
+        },
+        {
+          "room": "RETURN",
+          "type": "rest",
+          "intensity": 0.1
+        }
+      ],
+      "dynamicLimit": "Les états échantillonnent les routes disponibles ; le contrôle documentaire ne simule ni collision, ni temps de marée, ni poursuite du boss."
+    },
+    {
+      "id": "PELAGOS-ROUTES",
+      "missionId": "R2-M024.6",
+      "planet": "Pelagos-M",
+      "kind": "graphe de conception par secteurs et routes, non importé dans le runtime",
+      "entry": "S1",
+      "goal": "RETURN",
+      "boss": "BOSS",
+      "initialKeys": [],
+      "requiredKeysAtGoal": [
+        "boss-resolved"
+      ],
+      "states": [
+        {
+          "id": "intact",
+          "label": "intact"
+        },
+        {
+          "id": "platforms-broken",
+          "label": "platforms-broken"
+        },
+        {
+          "id": "sonar-storm",
+          "label": "sonar-storm"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "S1",
+          "label": "Récif des harpons",
+          "purpose": "teach",
+          "playerExperience": "Conserver la fonction du secteur 1 de Pelagos-M et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Récif des harpons",
+          "intensity": 0.15
+        },
+        {
+          "id": "S2",
+          "label": "Arches au-dessus du vide",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 2 de Pelagos-M et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Arches au-dessus du vide",
+          "intensity": 0.45
+        },
+        {
+          "id": "S3",
+          "label": "Station battue par les vagues",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 3 de Pelagos-M et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Station battue par les vagues",
+          "intensity": 0.45
+        },
+        {
+          "id": "S4",
+          "label": "Cheminées abyssales",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 4 de Pelagos-M et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Cheminées abyssales",
+          "intensity": 0.45
+        },
+        {
+          "id": "S5",
+          "label": "Fosse bioluminescente",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 5 de Pelagos-M et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Fosse bioluminescente",
+          "intensity": 0.45
+        },
+        {
+          "id": "S6",
+          "label": "Aire d’amerrissage",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 6 de Pelagos-M et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Aire d’amerrissage",
+          "intensity": 0.45
+        },
+        {
+          "id": "STATION-SAS",
+          "label": "Sas pressurisé",
+          "purpose": "rest",
+          "playerExperience": "Couper le vent et lire le circuit de la station.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Pelagos-M",
+          "intensity": 0.15
+        },
+        {
+          "id": "STATION-UP",
+          "label": "Passerelle de secours",
+          "purpose": "shortcut",
+          "playerExperience": "Restaurer le trajet haut avant de descendre.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Pelagos-M",
+          "intensity": 0.55
+        },
+        {
+          "id": "PIT-WEST",
+          "label": "Fosse ouest",
+          "purpose": "observation",
+          "playerExperience": "Lire le départ d’un bond en arc.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Pelagos-M",
+          "intensity": 0.55
+        },
+        {
+          "id": "PIT-EAST",
+          "label": "Fosse est",
+          "purpose": "climax",
+          "playerExperience": "Choisir un appui hors métal après le sonar.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Pelagos-M",
+          "intensity": 0.55
+        },
+        {
+          "id": "REEF-HIGH",
+          "label": "Anneau supérieur du récif",
+          "purpose": "shortcut",
+          "playerExperience": "Revenir chargé après destruction des appuis bas.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Pelagos-M",
+          "intensity": 0.55
+        },
+        {
+          "id": "BOSS",
+          "label": "Léviathan abyssal",
+          "purpose": "climax",
+          "playerExperience": "Résoudre les phases et rendre le prélèvement possible.",
+          "grants": [
+            "boss-resolved"
+          ],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 1.0
+        },
+        {
+          "id": "RETURN",
+          "label": "Extraction confirmée",
+          "purpose": "extraction",
+          "playerExperience": "Transporter la prise puis confirmer le retour au navire.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 0.1
+        }
+      ],
+      "edges": [
+        {
+          "from": "S1",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S1",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "intact"
+          ]
+        },
+        {
+          "from": "S6",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "intact"
+          ]
+        },
+        {
+          "from": "S3",
+          "to": "STATION-SAS",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STATION-SAS",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STATION-SAS",
+          "to": "STATION-UP",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STATION-UP",
+          "to": "STATION-SAS",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STATION-UP",
+          "to": "REEF-HIGH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "REEF-HIGH",
+          "to": "STATION-UP",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "REEF-HIGH",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "REEF-HIGH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S4",
+          "to": "PIT-WEST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "PIT-WEST",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "PIT-WEST",
+          "to": "PIT-EAST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "PIT-EAST",
+          "to": "PIT-WEST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "PIT-EAST",
+          "to": "REEF-HIGH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "REEF-HIGH",
+          "to": "PIT-EAST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S2",
+          "to": "REEF-HIGH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "REEF-HIGH",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STATION-SAS",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "BOSS",
+          "to": "STATION-SAS",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "S6",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "S6",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "BOSS",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "S1",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        },
+        {
+          "from": "S1",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        }
+      ],
+      "pacingBeats": [
+        {
+          "room": "S1",
+          "type": "teach",
+          "intensity": 0.15
+        },
+        {
+          "room": "S2",
+          "type": "combat",
+          "intensity": 0.6
+        },
+        {
+          "room": "STATION-SAS",
+          "type": "rest",
+          "intensity": 0.15
+        },
+        {
+          "room": "S5",
+          "type": "combat",
+          "intensity": 0.75
+        },
+        {
+          "room": "STATION-SAS",
+          "type": "rest",
+          "intensity": 0.2
+        },
+        {
+          "room": "BOSS",
+          "type": "climax",
+          "intensity": 1.0
+        },
+        {
+          "room": "RETURN",
+          "type": "rest",
+          "intensity": 0.1
+        }
+      ],
+      "dynamicLimit": "Les états échantillonnent les routes disponibles ; le contrôle documentaire ne simule ni collision, ni temps de marée, ni poursuite du boss."
+    },
+    {
+      "id": "MYCORA-ROUTES",
+      "missionId": "R2-M024.7",
+      "planet": "Mycora-V",
+      "kind": "graphe de conception par secteurs et routes, non importé dans le runtime",
+      "entry": "S1",
+      "goal": "RETURN",
+      "boss": "BOSS",
+      "initialKeys": [],
+      "requiredKeysAtGoal": [
+        "boss-resolved"
+      ],
+      "states": [
+        {
+          "id": "initial",
+          "label": "initial"
+        },
+        {
+          "id": "high-route-bloom",
+          "label": "high-route-bloom"
+        },
+        {
+          "id": "low-route-bloom",
+          "label": "low-route-bloom"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "S1",
+          "label": "Lisière des spores-mémoires",
+          "purpose": "teach",
+          "playerExperience": "Conserver la fonction du secteur 1 de Mycora-V et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Lisière des spores-mémoires",
+          "intensity": 0.15
+        },
+        {
+          "id": "S2",
+          "label": "Tours mycéliennes",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 2 de Mycora-V et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Tours mycéliennes",
+          "intensity": 0.45
+        },
+        {
+          "id": "S3",
+          "label": "Territoire des relais",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 3 de Mycora-V et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Territoire des relais",
+          "intensity": 0.45
+        },
+        {
+          "id": "S4",
+          "label": "Archives sous les racines",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 4 de Mycora-V et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Archives sous les racines",
+          "intensity": 0.45
+        },
+        {
+          "id": "S5",
+          "label": "Cavité du Cœur-Mère",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 5 de Mycora-V et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Cavité du Cœur-Mère",
+          "intensity": 0.45
+        },
+        {
+          "id": "S6",
+          "label": "Clairière de stérilisation",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 6 de Mycora-V et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Clairière de stérilisation",
+          "intensity": 0.45
+        },
+        {
+          "id": "TOWER-HIGH",
+          "label": "Cime de fructification",
+          "purpose": "traversal",
+          "playerExperience": "Observer la circulation d’une alerte lumineuse.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Mycora-V",
+          "intensity": 0.55
+        },
+        {
+          "id": "ROOT-LOW",
+          "label": "Racines de mémoire",
+          "purpose": "traversal",
+          "playerExperience": "Suivre une route basse plus exposée aux spores.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Mycora-V",
+          "intensity": 0.55
+        },
+        {
+          "id": "RELAY-WEST",
+          "label": "Relais du passage ouest",
+          "purpose": "objective",
+          "playerExperience": "Éteindre une perception de groupe identifiée.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Mycora-V",
+          "intensity": 0.55
+        },
+        {
+          "id": "RELAY-EAST",
+          "label": "Relais des archives",
+          "purpose": "objective",
+          "playerExperience": "Couper une seconde branche du réseau.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Mycora-V",
+          "intensity": 0.55
+        },
+        {
+          "id": "STERILE-REST",
+          "label": "Poche de stérilisation",
+          "purpose": "rest",
+          "playerExperience": "Préparer la sortie avec les deux graines.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Mycora-V",
+          "intensity": 0.15
+        },
+        {
+          "id": "BOSS",
+          "label": "Cœur-Mère mycélien",
+          "purpose": "climax",
+          "playerExperience": "Résoudre les phases et rendre le prélèvement possible.",
+          "grants": [
+            "boss-resolved"
+          ],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 1.0
+        },
+        {
+          "id": "RETURN",
+          "label": "Extraction confirmée",
+          "purpose": "extraction",
+          "playerExperience": "Transporter la prise puis confirmer le retour au navire.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 0.1
+        }
+      ],
+      "edges": [
+        {
+          "from": "S1",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S1",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S3",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "initial",
+            "low-route-bloom"
+          ]
+        },
+        {
+          "from": "S4",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "initial",
+            "low-route-bloom"
+          ]
+        },
+        {
+          "from": "S4",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S6",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "TOWER-HIGH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TOWER-HIGH",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "TOWER-HIGH",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S4",
+          "to": "TOWER-HIGH",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S2",
+          "to": "ROOT-LOW",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "ROOT-LOW",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "ROOT-LOW",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S4",
+          "to": "ROOT-LOW",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S3",
+          "to": "RELAY-WEST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "RELAY-WEST",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "RELAY-WEST",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "RELAY-WEST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S4",
+          "to": "RELAY-EAST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "RELAY-EAST",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "RELAY-EAST",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "RELAY-EAST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "STERILE-REST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STERILE-REST",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STERILE-REST",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "STERILE-REST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STERILE-REST",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "BOSS",
+          "to": "STERILE-REST",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "S6",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "S6",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "BOSS",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "S1",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        },
+        {
+          "from": "S1",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        }
+      ],
+      "pacingBeats": [
+        {
+          "room": "S1",
+          "type": "teach",
+          "intensity": 0.15
+        },
+        {
+          "room": "S2",
+          "type": "combat",
+          "intensity": 0.6
+        },
+        {
+          "room": "STERILE-REST",
+          "type": "rest",
+          "intensity": 0.15
+        },
+        {
+          "room": "S5",
+          "type": "combat",
+          "intensity": 0.75
+        },
+        {
+          "room": "STERILE-REST",
+          "type": "rest",
+          "intensity": 0.2
+        },
+        {
+          "room": "BOSS",
+          "type": "climax",
+          "intensity": 1.0
+        },
+        {
+          "room": "RETURN",
+          "type": "rest",
+          "intensity": 0.1
+        }
+      ],
+      "dynamicLimit": "Les états échantillonnent les routes disponibles ; le contrôle documentaire ne simule ni collision, ni temps de marée, ni poursuite du boss."
+    },
+    {
+      "id": "ACHERON-ROUTES",
+      "missionId": "R2-M024.8",
+      "planet": "Acheron-Sigma",
+      "kind": "graphe de conception par secteurs et routes, non importé dans le runtime",
+      "entry": "S1",
+      "goal": "RETURN",
+      "boss": "BOSS",
+      "initialKeys": [],
+      "requiredKeysAtGoal": [
+        "boss-resolved"
+      ],
+      "states": [
+        {
+          "id": "study",
+          "label": "study"
+        },
+        {
+          "id": "mimicry",
+          "label": "mimicry"
+        },
+        {
+          "id": "erasure",
+          "label": "erasure"
+        }
+      ],
+      "rooms": [
+        {
+          "id": "S1",
+          "label": "Seuil de la cité noire",
+          "purpose": "teach",
+          "playerExperience": "Conserver la fonction du secteur 1 de Acheron-Sigma et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Seuil de la cité noire",
+          "intensity": 0.15
+        },
+        {
+          "id": "S2",
+          "label": "Pont des sentinelles",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 2 de Acheron-Sigma et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Pont des sentinelles",
+          "intensity": 0.45
+        },
+        {
+          "id": "S3",
+          "label": "Galerie mimétique",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 3 de Acheron-Sigma et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Galerie mimétique",
+          "intensity": 0.45
+        },
+        {
+          "id": "S4",
+          "label": "Chambre des prismes",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 4 de Acheron-Sigma et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Chambre des prismes",
+          "intensity": 0.45
+        },
+        {
+          "id": "S5",
+          "label": "Noyau gravitationnel",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 5 de Acheron-Sigma et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Noyau gravitationnel",
+          "intensity": 0.45
+        },
+        {
+          "id": "S6",
+          "label": "Terrasse du vaisseau",
+          "purpose": "sector",
+          "playerExperience": "Conserver la fonction du secteur 6 de Acheron-Sigma et relier ses deux approches.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Terrasse du vaisseau",
+          "intensity": 0.45
+        },
+        {
+          "id": "STELA-LOW",
+          "label": "Socle des stèles",
+          "purpose": "observation",
+          "playerExperience": "Lire la gravure par contact et capteur, sans voix extérieure aérienne.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Acheron-Sigma",
+          "intensity": 0.55
+        },
+        {
+          "id": "GRAVITY-LOOP",
+          "label": "Faille gravitationnelle",
+          "purpose": "traversal",
+          "playerExperience": "Préparer un retour par le socle stable.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Acheron-Sigma",
+          "intensity": 0.55
+        },
+        {
+          "id": "PRISM-ALCOVE",
+          "label": "Alcôve du prisme",
+          "purpose": "objective",
+          "playerExperience": "Extraire un prisme sans le confondre avec sa projection.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Acheron-Sigma",
+          "intensity": 0.55
+        },
+        {
+          "id": "GUARDIAN-REST",
+          "label": "Socle de préparation",
+          "purpose": "rest",
+          "playerExperience": "Relire arme et rythme observés avant le noyau.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Acheron-Sigma",
+          "intensity": 0.15
+        },
+        {
+          "id": "SAFE-SPINE",
+          "label": "Épine d’obsidienne stable",
+          "purpose": "shortcut",
+          "playerExperience": "Conserver un chemin après effacement du pont et du gradin.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": "Acheron-Sigma",
+          "intensity": 0.55
+        },
+        {
+          "id": "BOSS",
+          "label": "Gardien d’obsidienne",
+          "purpose": "climax",
+          "playerExperience": "Résoudre les phases et rendre le prélèvement possible.",
+          "grants": [
+            "boss-resolved"
+          ],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 1.0
+        },
+        {
+          "id": "RETURN",
+          "label": "Extraction confirmée",
+          "purpose": "extraction",
+          "playerExperience": "Transporter la prise puis confirmer le retour au navire.",
+          "grants": [],
+          "runtimeId": null,
+          "subregion": null,
+          "intensity": 0.1
+        }
+      ],
+      "edges": [
+        {
+          "from": "S1",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S1",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S2",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "study",
+            "mimicry"
+          ]
+        },
+        {
+          "from": "S3",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route principale du secteur",
+          "states": [
+            "study",
+            "mimicry"
+          ]
+        },
+        {
+          "from": "S3",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S4",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S5",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S6",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route principale du secteur"
+        },
+        {
+          "from": "S1",
+          "to": "STELA-LOW",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STELA-LOW",
+          "to": "S1",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "STELA-LOW",
+          "to": "S3",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S3",
+          "to": "STELA-LOW",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S2",
+          "to": "GRAVITY-LOOP",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "GRAVITY-LOOP",
+          "to": "S2",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "GRAVITY-LOOP",
+          "to": "SAFE-SPINE",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "SAFE-SPINE",
+          "to": "GRAVITY-LOOP",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S4",
+          "to": "PRISM-ALCOVE",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "PRISM-ALCOVE",
+          "to": "S4",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "PRISM-ALCOVE",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "PRISM-ALCOVE",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S5",
+          "to": "GUARDIAN-REST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "GUARDIAN-REST",
+          "to": "S5",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "GUARDIAN-REST",
+          "to": "SAFE-SPINE",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "SAFE-SPINE",
+          "to": "GUARDIAN-REST",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "SAFE-SPINE",
+          "to": "S6",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "S6",
+          "to": "SAFE-SPINE",
+          "requires": [],
+          "purpose": "route distinctive"
+        },
+        {
+          "from": "GUARDIAN-REST",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "BOSS",
+          "to": "GUARDIAN-REST",
+          "requires": [],
+          "purpose": "entrée préparée du climax"
+        },
+        {
+          "from": "S6",
+          "to": "BOSS",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "S6",
+          "requires": [],
+          "purpose": "arène"
+        },
+        {
+          "from": "BOSS",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "BOSS",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "retour avec la prise"
+        },
+        {
+          "from": "RETURN",
+          "to": "S1",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        },
+        {
+          "from": "S1",
+          "to": "RETURN",
+          "requires": [
+            "boss-resolved"
+          ],
+          "purpose": "route de secours vers insertion"
+        }
+      ],
+      "pacingBeats": [
+        {
+          "room": "S1",
+          "type": "teach",
+          "intensity": 0.15
+        },
+        {
+          "room": "S2",
+          "type": "combat",
+          "intensity": 0.6
+        },
+        {
+          "room": "GUARDIAN-REST",
+          "type": "rest",
+          "intensity": 0.15
+        },
+        {
+          "room": "S5",
+          "type": "combat",
+          "intensity": 0.75
+        },
+        {
+          "room": "GUARDIAN-REST",
+          "type": "rest",
+          "intensity": 0.2
+        },
+        {
+          "room": "BOSS",
+          "type": "climax",
+          "intensity": 1.0
+        },
+        {
+          "room": "RETURN",
+          "type": "rest",
+          "intensity": 0.1
+        }
+      ],
+      "dynamicLimit": "Les états échantillonnent les routes disponibles ; le contrôle documentaire ne simule ni collision, ni temps de marée, ni poursuite du boss."
+    }
+  ]
+}
