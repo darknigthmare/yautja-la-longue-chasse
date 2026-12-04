@@ -39,6 +39,11 @@ export default function ProducedBodyStudy({ appearance }: {
       : "Aucune étude plein corps disponible pour cette combinaison."}
   </p>;
   const asset = producedBodyStudyView(study, view);
+  const profileHint = asset.view === "profile-left"
+    ? "Côté gauche du personnage visible ; regard vers la gauche de l’image."
+    : asset.view === "profile-right"
+      ? "Côté droit du personnage visible ; regard vers la droite de l’image."
+      : null;
 
   return <section className={styles.study} aria-labelledby={headingId} data-produced-body-study={study.id}>
     <header className={styles.header}>
@@ -59,8 +64,9 @@ export default function ProducedBodyStudy({ appearance }: {
     </div>
     <figure className={styles.figure}>
       <BodyStudyImage key={asset.id} asset={asset} />
-      <figcaption>{asset.label}</figcaption>
+      <figcaption data-produced-body-view={asset.view}>{asset.label} — {PRODUCED_BODY_VIEW_LABELS[asset.view]}</figcaption>
     </figure>
+    {profileHint && <p className={styles.caption}>{profileHint}</p>}
     <p className={styles.caption}>Étude visuelle fixe. Votre équipement reste visible dans l’aperçu du chasseur.</p>
     <details className={styles.details}>
       <summary>Référence et état de l’étude</summary>

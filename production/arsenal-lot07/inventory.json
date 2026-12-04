@@ -382,6 +382,20 @@
       "preferred_png": {
         "revision_of": null
       }
+    },
+    {
+      "id": "ahab-wrist-blades-neca",
+      "family_label_fr": "Ahab",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "exiled-hook-war-club-phg",
+      "family_label_fr": "Exiled",
+      "preferred_png": {
+        "revision_of": null
+      }
     }
   ],
   "catalogue_groups": [
@@ -1094,8 +1108,42 @@
       "preferred_asset_ids": [
         "assassin-wristblade-neca"
       ]
+    },
+    {
+      "id": "ahab-wrist-blades-neca",
+      "classification": "weapon",
+      "relation": "paired-blades-single-native-view",
+      "label_fr": "Ahab — lames de poignet NECA, configuration à deux lames",
+      "basis_fr": "Configuration NECA Ahab à deux lames, montée dans le boîtier de poignet existant. Les deux lames d’un seul PNG forment un unique modèle fonctionnel ; une autre configuration ne crée pas une arme supplémentaire. Racines et placement à valider en jeu.",
+      "main_component_or_view_ids": [
+        "ahab-wrist-blades-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames"
+      ],
+      "preferred_asset_ids": [
+        "ahab-wrist-blades-neca"
+      ]
+    },
+    {
+      "id": "exiled-hook-war-club-phg",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Exiled — Hook, skin du War Club PHG",
+      "basis_fr": "Hook, variante visuelle du War Club dans Predator: Hunting Grounds. Modèle tenu distinct du crochet osseux Alpha, utilisant le profil de mêlée lourde de La Longue Chasse ; aucune reproduction des statistiques PHG n’est revendiquée. Prise partiellement masquée et revers à valider.",
+      "main_component_or_view_ids": [
+        "exiled-hook-war-club-phg"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v182-illfonic-arme-exiled-hook"
+      ],
+      "preferred_asset_ids": [
+        "exiled-hook-war-club-phg"
+      ]
     }
   ],
   "productionDate": "2026-12-04",
-  "continuation": "LOT08–LOT09 : groupes et rôles explicites pour chaque PNG, sans changement des identités du LOT07. Les images des revues retenues sont rapprochées du catalogue."
+  "continuation": "LOT08–LOT10 : groupes et rôles explicites pour chaque PNG, sans changement des identités du LOT07. Les images des revues retenues sont rapprochées du catalogue."
 }

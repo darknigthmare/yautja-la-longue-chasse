@@ -1651,6 +1651,77 @@
       "registrationNotesFr": [
         "Racine visible candidate à (132, 165), axe racine–pointe photographié vers (1674, 812) redressé vers +X au rendu. Le boîtier existant est conservé ; pose et enfichage restent à contrôler en jeu."
       ]
+    },
+    {
+      "assetId": "ahab-wrist-blades-neca",
+      "root_id": "ahab-wrist-blades-neca",
+      "variant_id": "v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames",
+      "label_fr": "Ahab — lames de poignet NECA, configuration à deux lames",
+      "family": "ahab",
+      "functional_family": "wrist-blades",
+      "category": "weapon",
+      "catalogue_group_id": "ahab-wrist-blades-neca",
+      "src": "/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 199,
+        "y": 289,
+        "width": 1303,
+        "height": 399
+      },
+      "sha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f",
+      "bytes": 758295,
+      "reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "declared_reference_source": "https://necaonline.com/2017/05/predator-7-scale-action-figure-ultimate-ahab-predator/",
+      "sourcePivot": {
+        "x": 223,
+        "y": 402
+      },
+      "pivotStatus": "model-assisted-candidate-blade-root",
+      "suggestedRigLongSidePx": 95,
+      "suggestedRotationDegrees": 0,
+      "production_batch": "lot10",
+      "visualRole": "main",
+      "state": "extended",
+      "registrationNotesFr": [
+        "Pivot entre les deux racines visibles. L’axe des racines pointe vers +X ; la courbure naturelle des pointes reste conservée. Le boîtier générique reste présent et le déploiement du poignet pilote l’ensemble des deux lames. Calibration de travail non validée en navigateur."
+      ]
+    },
+    {
+      "assetId": "exiled-hook-war-club-phg",
+      "root_id": "exiled-hook-war-club-phg",
+      "variant_id": "v182-illfonic-arme-exiled-hook",
+      "label_fr": "Exiled — Hook, skin du War Club PHG",
+      "family": "exiled",
+      "functional_family": "maul",
+      "category": "weapon",
+      "catalogue_group_id": "exiled-hook-war-club-phg",
+      "src": "/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 180,
+        "y": 27,
+        "width": 1413,
+        "height": 832
+      },
+      "sha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4",
+      "bytes": 1120800,
+      "reference_source": "https://forum.predator.illfonic.com/t/patch-notes-2-28/24642",
+      "declared_reference_source": "https://blog.playstation.com/?p=355980",
+      "sourcePivot": {
+        "x": 1280,
+        "y": 479
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "suggestedRigLongSidePx": 155,
+      "suggestedRotationDegrees": 180,
+      "production_batch": "lot10",
+      "visualRole": "main",
+      "registrationNotesFr": [
+        "Prise candidate au centre du manche. La tête est à gauche dans la source : rotation du calque de 180° pour diriger son axe vers +X au rendu. Les pixels natifs sont conservés ; calibration de travail à valider en jeu."
+      ]
     }
   ]
 }

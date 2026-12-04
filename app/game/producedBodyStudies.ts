@@ -3,7 +3,9 @@ import { HUNTER_ALLOWED_BUILDS_V180 } from "./hunterCustomizationV180";
 import { HUNTER_MORPHOLOGY_PROFILES_V185 } from "./hunterMorphologyProfilesV185";
 import type { HunterAppearance, HunterBodyBuildIdV180, HunterBodyMorphId } from "./types";
 
-/** An independent full-body image is an inspection study, never an animated equipment rig. */
+/** An independent full-body image is an inspection study, never an animated equipment rig.
+ * Profile names denote the visible anatomical side: left faces image-left, right faces image-right.
+ */
 export type ProducedBodyView = "front" | "three-quarter" | "profile-left" | "profile-right" | "rear";
 export type ProducedBodyRole = "neutral-working-template" | "equipped-study";
 export interface ProducedBodyStudyAsset {

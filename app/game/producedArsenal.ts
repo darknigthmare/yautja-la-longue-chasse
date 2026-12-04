@@ -138,7 +138,20 @@ const compiled = compileProducedArsenalCatalogue(manifest);
 export const PRODUCED_ARSENAL = compiled.entries;
 export const PRODUCED_ARSENAL_ASSETS = compiled.assets;
 const byId = new Map(PRODUCED_ARSENAL.map(entry => [entry.id, entry]));
-const producedFamilies = new Set<WeaponId>(PRODUCED_WEAPON_FAMILY_IDS);
+// Published LOT09 defaults are stable identities, independent of catalogue order.
+// Adding an earlier-sorting model must not change an existing unspecialized loadout.
+const DEFAULT_MODEL_BY_FAMILY = Object.freeze({
+  polearm: "ahab-spear",
+  sword: "golden-angel-sword",
+  "heavy-melee": "scarface-maul",
+  rifle: "broken-tusk-rifle-neca",
+  "energy-rifle": "ahab-engineer-gun",
+  "spear-gun": "feral-spear-gun-neca",
+  shuriken: "alpha-bone-shuriken",
+  hook: "alpha-hook",
+  "grappling-hook": "lasershot-grappling-hook-neca",
+  whip: "dek-whip-neca",
+} satisfies Record<(typeof PRODUCED_WEAPON_FAMILY_IDS)[number], string>);
 
 export function producedArsenalById(id: unknown): ProducedArsenalEntry | null {
   return typeof id === "string" ? byId.get(id) ?? null : null;
@@ -162,12 +175,18 @@ export function normalizeProducedArsenalSelections(raw: unknown): ProducedArsena
 export function selectedProducedArsenal(
   appearance: Pick<HunterAppearance, "producedArsenalSelections">,
   equipmentId: WeaponId | GearId,
+  catalogue: readonly ProducedArsenalEntry[] = PRODUCED_ARSENAL,
 ): ProducedArsenalEntry | null {
-  const selected = producedArsenalById(appearance.producedArsenalSelections?.[equipmentId]);
+  const selectedId = appearance.producedArsenalSelections?.[equipmentId];
+  const selected = catalogue === PRODUCED_ARSENAL ? producedArsenalById(selectedId)
+    : catalogue.find(entry => entry.id === selectedId);
   if (selected?.binding.id === equipmentId) return selected;
-  return producedFamilies.has(equipmentId as WeaponId)
-    ? PRODUCED_ARSENAL.find(entry => entry.binding.id === equipmentId) ?? null
-    : null;
+  const defaultId = DEFAULT_MODEL_BY_FAMILY[equipmentId as keyof typeof DEFAULT_MODEL_BY_FAMILY];
+  if (!defaultId) return null;
+  const preferred = catalogue === PRODUCED_ARSENAL ? producedArsenalById(defaultId)
+    : catalogue.find(entry => entry.id === defaultId);
+  return preferred?.binding.id === equipmentId ? preferred
+    : catalogue.find(entry => entry.binding.id === equipmentId) ?? null;
 }
 
 export function producedArsenalEntryVisual(entry: ProducedArsenalEntry,

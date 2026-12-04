@@ -80,6 +80,21 @@ test("views retain their true angle and missing views do not become reflected pr
   assert.equal(m.producedBodyStudyView(study, "three-quarter").id, "study-three-quarter");
   assert.equal(m.producedBodyStudyView(study, "rear").id, "study-front");
   assert.equal(m.producedBodyStudyView(study, "profile-left").view, "front");
+
+  const turnedCatalogue = compile([
+    fixture("turned-rear", { studyId: "turned", view: "rear" }),
+    fixture("turned-right", { studyId: "turned", view: "profile-right" }),
+    fixture("turned-front", { studyId: "turned", view: "front" }),
+    fixture("turned-left", { studyId: "turned", view: "profile-left" }),
+  ]);
+  const [turned] = m.producedBodyStudiesFor({ bodyMorphId: "classic" }, turnedCatalogue);
+  assert.deepEqual(turned.views.map(asset => asset.view), ["front", "profile-left", "profile-right", "rear"]);
+  for (const [view, id] of [["front", "turned-front"], ["profile-left", "turned-left"], ["profile-right", "turned-right"], ["rear", "turned-rear"]]) {
+    const asset = m.producedBodyStudyView(turned, view);
+    assert.equal(asset.id, id);
+    assert.equal(asset.src, `/assets/produced-bodies/${id}.png`);
+    assert.equal(asset.view, view);
+  }
 });
 
 test("invalid assets and ambiguous study or view identities are rejected", () => {
@@ -122,12 +137,15 @@ test("the actual rendered study uses native art dimensions and keeps its fixed-r
     assert.equal(asset.bodyMorphId, appearance.bodyMorphId);
     assert.equal(asset.buildId, appearance.bodyBuildIdV180);
     assert.ok(markup.includes(`data-produced-body-study="${study.id}"`));
+    assert.ok(markup.includes(`data-produced-body-view="${asset.view}"`));
     assert.ok(markup.includes(`src="${asset.src}"`));
     assert.ok(markup.includes(`width="${asset.width}" height="${asset.height}"`));
     assert.match(markup, /Étude visuelle fixe/);
     assert.match(markup, /fidélité 1:1 à vérifier/);
     assert.doesNotMatch(markup, />Équiper|scaleX\(-1\)|data-hunter-rig/);
     assert.equal([...markup.matchAll(/data-produced-body-asset=/g)].length, 1);
+    assert.equal([...markup.matchAll(/aria-pressed="true"/g)].length, 1);
+    for (const candidate of study.views) assert.ok(markup.includes(`>${m.PRODUCED_BODY_VIEW_LABELS[candidate.view]}</button>`));
   }
 });
 

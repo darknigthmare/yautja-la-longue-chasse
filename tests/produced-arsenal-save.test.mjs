@@ -23,6 +23,39 @@ test("legacy appearances stay additive and malformed produced references disappe
   assert.deepEqual(appearance.producedArsenalSelections, { sword: "samurai-katana-neca" });
 });
 
+test("an earlier-sorting new model does not change the default art of an existing saved heavy weapon", () => {
+  const legacy = m.defaultSave("2026-12-04T10:00:00.000Z");
+  legacy.inventory.unlockedWeaponIds = m.WEAPONS.map(weapon => weapon.id);
+  legacy.loadout.weaponIds = ["wristblades", "heavy-melee"];
+  const restored = m.normalizeSave(JSON.parse(JSON.stringify(legacy)));
+  assert.equal(restored.appearance.producedArsenalSelections, undefined);
+  const models = m.producedArsenalForEquipment("heavy-melee").map(entry => entry.id);
+  assert.ok(models.indexOf("exiled-hook-war-club-phg") >= 0);
+  assert.ok(models.indexOf("exiled-hook-war-club-phg") < models.indexOf("scarface-maul"));
+  assert.equal(m.selectedProducedArsenal(restored.appearance, "heavy-melee").id, "scarface-maul");
+
+  const chosen = m.equipProducedArsenal(restored, "exiled-hook-war-club-phg");
+  assert.equal(chosen.ok, true);
+  assert.equal(m.selectedProducedArsenal(chosen.save.appearance, "heavy-melee").id, "exiled-hook-war-club-phg");
+  assert.equal(m.selectedProducedArsenal(restored.appearance, "heavy-melee").id, "scarface-maul");
+});
+
+test("a reduced catalogue retains explicit choices and falls back within the correct family", () => {
+  const reduced = m.PRODUCED_ARSENAL.filter(entry => entry.id !== "scarface-maul");
+  const fallback = m.selectedProducedArsenal({}, "heavy-melee", reduced);
+  assert.ok(reduced.includes(fallback));
+  assert.equal(fallback.binding.id, "heavy-melee");
+  assert.notEqual(fallback.id, "scarface-maul");
+  assert.equal(m.selectedProducedArsenal({ producedArsenalSelections: {
+    "heavy-melee": "warrior-battle-axe-neca",
+  } }, "heavy-melee", reduced).id, "warrior-battle-axe-neca");
+  assert.equal(m.selectedProducedArsenal({ producedArsenalSelections: {
+    "heavy-melee": "scarface-maul",
+  } }, "heavy-melee", reduced), fallback);
+  assert.equal(m.selectedProducedArsenal({}, "heavy-melee", reduced.filter(entry => entry.binding.id !== "heavy-melee")), null);
+  assert.equal(m.selectedProducedArsenal({}, "wristblades", reduced), null, "original families keep their legacy art");
+});
+
 test("every model selection survives the real campaign serializer and reload", () => {
   for (const entry of m.PRODUCED_ARSENAL) {
     let save = m.defaultSave("2026-12-04T10:00:00.000Z");

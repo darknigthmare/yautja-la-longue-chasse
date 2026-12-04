@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOT10 independent body view integration and honest angle presentation; no equipment rig or save format change",
+  "catalogue": {
+    "manifest": "app/game/data/producedBodyStudies.json",
+    "manifestSha256": "1525bed0b0d147de9dd8d49d0d0794824d6a3c10f005d2996c3f78c874ad040c",
+    "assets": 17,
+    "studies": 9,
+    "declaredArchetypes": 17,
+    "archetypesWithAnyStudy": 7,
+    "archetypesWithWorkingTemplate": 6,
+    "completeWorkingTemplateStudies": 2,
+    "missingArchetypes": [
+      "classic-lean",
+      "classic-powerful",
+      "elder-lean",
+      "super-powerful",
+      "super-colossal",
+      "feral-lean",
+      "feral-balanced",
+      "feral-powerful",
+      "huntress-powerful",
+      "young-balanced"
+    ],
+    "completeWorkingTemplateStudyIds": [
+      "elder-balanced-training",
+      "young-lean-training"
+    ]
+  },
+  "newNativeAssets": {
+    "count": 8,
+    "ids": [
+      "elder-balanced-training-profile-left-lot10",
+      "elder-balanced-training-profile-right-lot10",
+      "elder-balanced-training-rear-lot10",
+      "huntress-balanced-training-profile-left-lot10",
+      "huntress-balanced-training-profile-right-lot10",
+      "young-lean-training-profile-left-lot10",
+      "young-lean-training-profile-right-lot10",
+      "young-lean-training-rear-lot10"
+    ],
+    "bytes": 8514753,
+    "historicalRowsPreserved": 9,
+    "nativePixelsModified": false
+  },
+  "angleConvention": {
+    "profile-left": "Visible anatomical left side, facing image-left",
+    "profile-right": "Visible anatomical right side, facing image-right",
+    "rear": "Rear view"
+  },
+  "behavioralTests": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/produced-body-studies.test.mjs tests/hunter-look-basics.test.mjs",
+    "report": "body-runtime-tests.tap",
+    "exitCode": 0,
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "notAdditiveToCommonSuite": true,
+    "scope": [
+      "Four distinct real view IDs, native sources and canonical display order",
+      "Missing views resolve to an available view without mirroring",
+      "Static React render for all 17 archetypes with actual-view caption, available view buttons and one active view",
+      "Exact morph/build and named anatomy matching",
+      "All 34 named PHG references across their allowed builds",
+      "PHG reference save round-trip and explicit return to generic anatomy",
+      "Native PNG identity, dimensions and hashes",
+      "Existing equipped appearance and arsenal save fields preserved"
+    ]
+  },
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0,
+    "files": [
+      "app/game/producedBodyStudies.ts",
+      "app/game/ProducedBodyStudy.tsx",
+      "tests/produced-body-studies.test.mjs"
+    ]
+  },
+  "typecheck": {
+    "report": "body-runtime-typecheck.json",
+    "selectedRoots": 4,
+    "diagnostics": 0,
+    "globalProjectTypecheck": false
+  },
+  "browser": {
+    "status": "not-run",
+    "environmentReport": "body-runtime-environment.json",
+    "reason": "No checked existing supported browser executable is present. No download or launch attempted.",
+    "interactions": 0,
+    "screenshots": 0
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "humanArtValidated": false,
+  "gameplayRigModified": false
+}
