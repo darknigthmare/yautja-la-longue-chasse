@@ -47,6 +47,14 @@ Derek Thompson explique avoir exploité le pouce griffu du pied présent sur son
 | Se soigner ou protéger un autre | Reporter l’effort sur les appuis disponibles. Pour l’aide à un tiers, choisir le premier contact en fonction de son état et du lien qui les unit. | Une blessure modifie-t-elle la sortie de l’animation ? L’action d’aide rend-elle visible ce que le chasseur accepte de lâcher, de porter ou de laisser passer ? |
 | Achever ou interrompre un défi | Réserver des fins différentes à la victoire, au retrait, à la reconnaissance d’un rival et au refus d’emporter un trophée. | Si le joueur quitte l’arène avec deux issues différentes, voit-il vraiment deux décisions, même en coupant les sous-titres ? |
 
+### Poses et rythme dans Killer of Killers
+
+Joshua Wassung décrit des poses ajustables à la caméra et un travail de durée et d’exagération destiné à clarifier l’action, avec une animation « on twos ». Il prend notamment pour exemple le duel entre les deux frères humains. [Wassung, entretien de Tara Bennett, Cartoon Brew, 5 juin 2025, réponse sur les séquences d’action](https://www.cartoonbrew.com/feature-film/no-longer-just-a-previs-studio-the-third-floor-produces-its-first-animated-film-predator-killer-of-killers-247631.html).
+
+Trachtenberg précise que la capture de mouvements de *The Sword* servait à la prévisualisation, puis comme référence ; l’animation finale était réalisée en images-clés. [Entretien /Film, réponse à la question sur la rotoscopie](https://www.slashfilm.com/1881588/predator-killer-of-killers-director-dan-trachtenberg-interview/). Ces entretiens documentent des méthodes de fabrication. Leur exemple humain ne fixe aucune cadence biologique ni amplitude articulaire yautja.
+
+**Proposition originale pour les sprites et les réactions du jeu.** Après l’échec d’un piège, le chasseur interrompt la main qui allait récupérer sa prise. Son masque se tourne vers un nouvel indice, puis il prépare un autre appui. Construire trois poses qui permettent de lire ces étapes à la taille du sprite. Donner à la constatation le temps nécessaire avant la reprise. La durée des poses sert cette décision ; elle n’impose aucune fréquence de fonctionnement au moteur. Conserver la silhouette, l’anatomie et les attaches de l’équipement entre les vues. Cette réaction reste une proposition de mise en scène, à implémenter et à vérifier avec l’indice réellement accessible au personnage.
+
 ## Visage découvert et masque porté
 
 Chez Dek, l’équipe de Wētā FX a traduit l’amusement par le relèvement d’une mandibule et de la joue, accompagné d’un léger plissement des yeux. La dentition limite la fermeture de la mâchoire. L’équipe a aussi réduit l’amplitude de plusieurs mouvements pour garder un visage crédible. Sa jeunesse donne ici une référence directe pour le jeune Yautja du jeu, avec des mandibules déjà visibles et actives. [Karl Rapley et Sheldon Stopsack, Wētā FX](https://www.awn.com/vfxworld/w-t-fx-turns-menacing-creature-leading-man-predator-badlands)
@@ -101,5 +109,6 @@ Britton Watkins explique que les inscriptions destinées aux accessoires et à l
 **Le Serment — proposition pour le crossover.** Le mentor en bure demande au joueur ce qu’il a vu lors de la confrontation avec les deux Sith yautja. Si le joueur lui rend la preuve qu’un des adversaires s’est retiré pour protéger l’autre, laisser le mentor examiner la trace avant de répondre. Sa réaction peut tenir à la manière dont son clan juge ce choix et à ce que son enseignement Jedi lui demande. Jouer la tension entre ces deux fidélités dans le temps qu’il met à rendre la preuve. La bure suit l’orientation du torse, les dreads et le paquetage gardent une silhouette yautja lisible en vue de dos. Le croisement avec les Jedi et les Sith appartient à *La Longue Chasse*.
 
 Une dernière vérification pour les deux scènes consiste à les regarder sans dialogue, puis à les écouter sans l’image. L’image doit révéler l’objet de l’attention et une décision. La voix ou les sons doivent ajouter une information, un rapport entre les personnages ou une incertitude. Si le texte explique tout ce que l’image ne montre pas, reprendre d’abord la pose de décision ou le choix de l’objet.
+
 
 

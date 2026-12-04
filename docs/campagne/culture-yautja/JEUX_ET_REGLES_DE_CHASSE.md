@@ -4,7 +4,7 @@
 
 **Distinguer l'événement raconté, le fonctionnement de l'équipement et la règle de progression.** Un manuel peut expliquer une limitation par l'honneur tout en décrivant un fonctionnement différent de celui d'un autre jeu. Pour une création de *La Longue Chasse*, préciser le personnage et le modèle d'équipement avant d'écrire le jugement du clan.
 
-Les documents effectivement consultés sont identifiés ci-dessous. Cette recherche compare des manuels, un guide officiel et des entretiens ; elle ne prétend pas avoir rejoué intégralement ces campagnes. Les pages indiquées sont celles imprimées dans les documents, qui peuvent différer du compteur du PDF.
+Les documents effectivement consultés sont identifiés ci-dessous. Cette recherche compare des manuels, un guide officiel, des entretiens et des captures de jeu identifiées ; elle ne prétend pas avoir rejoué intégralement ces campagnes. Les pages indiquées sont celles imprimées dans les documents, qui peuvent différer du compteur du PDF.
 
 ## 1. Aliens versus Predator / Classic 2000 : une convention de chasse située
 
@@ -90,7 +90,35 @@ Le règlement d’honneur, déjà relevé dans [Rites et mémoire](RITES_ET_MEMO
 
 Accès : Atari / Rebellion, manuel original numérisé, [page imprimée 19](https://www.digitpress.com/library/manuals/jaguar/alien%20vs%20predator.pdf#page=23) et contrôle du système d’honneur [page imprimée 25](https://www.digitpress.com/library/manuals/jaguar/alien%20vs%20predator.pdf#page=29). Les pages ont été examinées visuellement ; la [transcription AtariAge](https://atariage.com/manual_html_page.php?SoftwareID=2538) aide au repérage.
 
+## 11. AvP Unleashed : des moyens adaptés à la mission
+
+| Rubrique du livre de règles 1.1 | Fait décrit dans cette continuité |
+| --- | --- |
+| Battlemasters | Un spécialiste de l'Elite traite les crises et récupère la technologie ; il ne concourt pas à la fonction d'Ancien. |
+| Blooded | L'élimination des compagnons menaçants peut servir à isoler et démoraliser la proie choisie. |
+| Soldiers | Le Blazer est réservé à la guerre ou à l'arrêt d'une reine échappée impossible à capturer ; il est jugé excessif pour une chasse ordinaire. |
+| Yautja Gunship | L'autodestruction peut employer l'implosion si des forces amies restent proches, ou une détonation thermonucléaire quand tout est perdu. |
+
+**Pour les créations de la campagne.** Déterminer l'objectif en cours, les moyens autorisés et l'événement qui permet de changer de priorité. Une arme adéquate pour arrêter une propagation peut compromettre la prise que le chasseur voulait rapporter. Le désaccord entre deux personnages doit alors porter sur l'état du terrain, l'issue encore possible ou la valeur de cette prise. Une fonction spécialisée peut aussi constituer une carrière choisie, sans obliger le personnage à désirer le commandement du clan.
+
+Ces exemples appartiennent à ce livre de règles. Les interdits établis pour le clan jouable restent ceux de la [bible de campagne](../BIBLE_DE_CAMPAGNE.md). Un conflit entre objectifs doit être écrit avec cette règle locale ; il ne suspend pas automatiquement tous les usages. Le dispositif du Gunship n'établit pas les modes disponibles sur chaque gantelet.
+
+**Accès primaire.** Prodos Games, [*Alien vs. Predator: Unleashed*, version 1.1](https://prodosgames.com/sites/prodosgames.com/files/files/avp_unleashed_1_1.pdf) : « Battlemasters », p. imprimée 117 / PDF 115 ; « Blooded », p. 123 / PDF 121 ; « Soldiers », PDF 124 ; « Yautja Gunship », p. 128 / PDF 126. Pages effectivement examinées. La page « Soldiers » porte un numéro 125 répété dans le document : utiliser le compteur PDF pour la retrouver. Pour les Elders, voir le [contrôle distinct de l'autorité](JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée).
+
+## 12. Capcom 1994 : terminer une alliance sans expliquer l'avenir
+
+Les captures de la fin montrent une lame présentée aux humains avec une appréciation de leur combat. Des visées laser, une réponse énigmatique et le départ des chasseurs suivent. L'explication en termes de braconnage vient ensuite des humains. La lame est déjà détachée : le geste qui l'aurait brisée n'est pas montré dans ces images.
+
+**Pour une rencontre originale.** Écrire séparément le service accompli, la reconnaissance accordée et la relation future. Remettre une pièce peut clore une coopération tout en laissant ouverte la prochaine rencontre. Faire préciser un engagement par les personnages si la quête en a besoin ; le don seul n'établit ni adoption, ni protection permanente. Le joueur doit pouvoir reconnaître une incertitude conservée volontairement par la scène.
+
+**Une appellation à corriger.** À 19:45 dans la captation contrôlée, la jauge de la reine affiche **Alien Queen**. La classification « San Drad Queen Mother » provient d'une [notice secondaire](https://www.avpcentral.com/alien-vs-predator-arcade). Elle n'est pas attestée par les documents primaires examinés. La catégorie Reine Mère et les conditions de progression de *La Longue Chasse* restent des décisions de notre campagne.
+
+**Repères et accès.** Capcom, *Alien vs. Predator* (arcade, 1994) : [galerie de fin, Video Game Museum](https://www.vgmuseum.com/end/arcade/b/avp.htm), 26 captures fixes examinées ; en particulier [lame, image 14](https://www.vgmuseum.com/end/arcade/b/avsp-14.gif), [reconnaissance, 15](https://www.vgmuseum.com/end/arcade/b/avsp-15.gif), [visées, 18](https://www.vgmuseum.com/end/arcade/b/avsp-18.gif), [réponse, 19](https://www.vgmuseum.com/end/arcade/b/avsp-19.gif), [interprétation humaine, 22](https://www.vgmuseum.com/end/arcade/b/avsp-22.gif). Textes anglais ; révision de cette galerie non documentée.
+
+Pour le nom de la reine : [captation publique, fichier MP4 effectivement examiné](https://archive.org/download/alien-vs.-predator-capcom-arcade-pal-gameplay-full-game-longplay-recorded-by-zeusdaz/Alien%20Vs.%20Predator%20Capcom%20Arcade%20PAL%20Gameplay%20%28Full%20Game%20Longplay%20Recorded%20By%20Archive%29.ia.mp4#t=1185), écran de démarrage **940520 / EURO**, interface anglaise. Contrôle par images échantillonnées de l'ouverture et entre 10:00 et 20:00, puis capture ciblée à 19:45 ; aucun visionnage intégral. Le mot « PAL » du titre fourni par l'hébergeur n'identifie pas la révision du jeu.
+
 ## Ce qui reste à confronter à l'œuvre
 
 Les bandes OWLF et les variantes des campagnes demandent leur enregistrement, leur version et leur locuteur avant une nouvelle affirmation. L'appellation **Prince** donnée au protagoniste d'AvP2 demande aussi une provenance précise ; elle n'est pas utilisée ici comme rang certain. Les classes, Predkour, Cleopatra, les soins par sanglier et les profils Bionic et Exiled ont déjà leurs repères dans [Jeux, récits et clans](JEUX_RECITS_ET_CLANS.md).
+
 

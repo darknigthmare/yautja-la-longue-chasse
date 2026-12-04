@@ -4,17 +4,23 @@
 
 **Attribuer une pensée à celui qui la pense.** Un personnage peut exposer ses préjugés comme des évidences ; un humain peut interpréter un geste sans en connaître le motif. Pour écrire une réaction yautja, conserver cette différence entre l'action, la conviction du personnage et ce que le récit permet effectivement d'établir.
 
-Cette passe comprend la lecture de deux extraits de fiction, puis des entretiens et des notices. Elle ne constitue pas une lecture intégrale des romans. Les aperçus commerciaux d'Everand ont été rendus par l'index de recherche ; l'ouverture directe des pages signalait une indisponibilité territoriale au moment du contrôle.
+Cette recherche comprend des passages de fiction de *Rift War* et du début de « The Titans », puis des entretiens et des notices. Elle ne constitue pas une lecture intégrale des romans. Les aperçus commerciaux d'Everand ont été rendus par l'index de recherche ; l'ouverture directe des pages signalait une indisponibilité territoriale au moment du contrôle.
 
 ## 1. Rift War : le travail de préparation et le conflit de loyauté
 
-Dans le prologue, **Ar'Wen** prépare LV-363 à l'insu des novices et de leurs instructeurs. Des spécialistes discutent les effets possibles d'un hôte volant. La préparation mobilise un savoir débattu.
+Dans le prologue, **Ar'Wen** prépare LV-363. Des spécialistes discutent les effets possibles d'un hôte volant. Une rancune ancienne l'amène à rester ; ses jugements sur les humains et les castes lui appartiennent.
 
-Le manifeste des participants réveille une rancune vieille de quinze ans : Ar'Wen décide de rester. Ses jugements sur les humains et les castes expriment ses préjugés.
+### Trois instructeurs et une méthode discutée
 
-**Pour une scène originale.** Donner au responsable un devoir et un intérêt personnel susceptibles d'entrer en conflit. Déterminer ce que le joueur peut découvrir de son intervention.
+À l'arrivée, **Ca'toll**, la plus petite des trois adultes, compense par la ruse ; **T'U'Sa** valorise sa vitesse. Les capitaines taisent la présence de créatures ailées pour observer la peur des jeunes. Ca'toll expose sa doctrine sur cette peur. **Ny'ytap** ordonne d'éviter les humains afin de consacrer la mission à l'initiation. Ca'toll reconnaît que les traditions varient ; Ny'ytap défend le prestige des anciennes pratiques.
 
-Source : Ochse et Navarro, *Aliens vs. Predators: Rift War* (2022), [aperçu, prologue d'Ar'Wen](https://www.everand.com/book/770566093/Aliens-vs-Predators-Rift-War). Ce cas ne définit pas une organisation scolaire universelle.
+**Portée.** Leur enseignement ne démontre ni absence biologique de peur, ni méthode commune à tous. L'armure est supposée protéger les novices en théorie. L'ordre d'éviter les humains ne prouve pas une interdiction universelle liée au rang.
+
+**Pour une création originale.** Avant d'écrire l'exercice, préciser ce que le responsable veut constater : lecture d'une trace, choix d'un appui, maîtrise d'un outil ou abandon d'une mauvaise piste. Noter ce qu'il révèle et ce qu'il retient, ainsi que l'information qui le ferait intervenir. Le personnage peut défendre sa méthode et rencontrer une objection précise d'un autre instructeur. Laisser au novice une décision réellement sienne ; faire de toute hésitation une disgrâce automatique supprimerait cet apprentissage.
+
+Une chasseuse peut avoir sa propre morphologie et sa propre spécialité. Dans notre scène, choisir sa masse, sa portée et son usage du terrain avant d'en déduire une posture. Les différences individuelles ne remplacent pas une règle biologique par son inverse.
+
+Source : Ochse et Navarro, *Aliens vs. Predators: Rift War* (2022), [aperçu Everand, du prologue au début du chapitre 2](https://www.everand.com/book/770566093/Aliens-vs-Predators-Rift-War). Extrait indexé ; ouverture directe indisponible territorialement. Roman intégral non lu.
 
 ## 2. « The Titans » : retrouver un adversaire que le temps a changé
 
@@ -73,10 +79,13 @@ Greenberger emprunte sélectivement à *Forever Midnight*, dont le nom Hish. La 
 | Texte ou question | Ce qui manque encore | Usage actuel dans la campagne |
 | --- | --- | --- |
 | *Aliens vs. Predator: Prey*, *War*, *Hunter's Planet* | Passages d'édition identifiables pour parenté, vie privée, deuil et descriptions de foyers. La [notice Titan de l'omnibus](https://titanbooks.com/8792-the-complete-aliens-vs-predator-omnibus/) confirme le corpus, sans apporter ces passages. | Garder les faits déjà sourcés sur Machiko dans les chapitres concernés ; ne pas compléter sa culture par une compilation sans provenance. |
+| Fonctions d'Adjutant dans *Hunter's Planet* ; interdiction des humains aux Unblooded attribuée au roman *Prey* | Passages primaires et locuteur. Les [résumés de hiérarchie](https://www.avpcentral.com/predator-ranks-titles-and-hierarchy) et de [Prey](https://www.avpcentral.com/aliens-vs-predator-prey) donnent des pistes secondaires. | Conserver les règles décidées pour notre clan avec leur statut de campagne ; ne pas présenter une citation romanesque non retrouvée. |
+| Antécédents de Ny'ytap comme Battlemaster | La [biographie secondaire](https://www.avpcentral.com/nyytap-predator) associe son titre à un conflit lié au trafic de technologie. Le passage primaire racontant cet événement n'a pas été obtenu ici. | La condition de notre titre reste originale ; le précédent fonctionnel directement consulté se trouve dans [Unleashed](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission). |
 | Cetanu, Guerrier noir, traduction « Destructeur » | Attestation primaire et contexte exact. Cette passe n'en fournit pas de nouvelle. | Maintenir les distinctions du dossier [Rites et mémoire](RITES_ET_MEMOIRE.md). |
 | « Bitter Hunt », « Field Trip » et « Proving Ground » | Le [registre des lectures ciblées](CORPUS_ET_PISTES.md#lectures-ciblées-pour-la-parenté-et-les-croyances) donne les auteurs et débuts de nouvelles vérifiés dans la table des matières. Leur prose reste à lire. | Pistes de lecture ; aucun modèle domestique général ajouté. |
 | *Rage War* | Passage nouveau qui précise une pratique sociale au-delà des événements déjà documentés. | Conserver les précédents de migration et de coopération du [chapitre existant](JEUX_RECITS_ET_CLANS.md). |
 | *If It Bleeds* et *Ultimate Prey* | Lecture de chaque nouvelle avant d'en expliquer les gestes, rites ou motifs particuliers. | Les notices et entretiens orientent la recherche ; ils ne valent pas lecture du recueil. |
 
 Une nouvelle entrée doit donner **l'auteur, l'œuvre, le passage, le point de vue et la portée**. Si seul un synopsis est disponible, consigner la prémisse et la question à vérifier. Les propositions de quêtes tirées de ces lectures demeurent des créations de notre campagne.
+
 

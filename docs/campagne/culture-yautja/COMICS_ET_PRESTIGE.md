@@ -2,7 +2,7 @@
 
 [Référentiel culturel](README.md) · [Clans en conflit](CLANS_EN_CONFLIT.md) · Recherche du 4 décembre 2026
 
-**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales, quatre planches lettrées du préquel de *Badlands* et les aperçus des nº 1 de *Predator vs. Black Panther* et *Predator vs. Wolverine*. Les limites de lecture de chaque entrée restent indiquées.
+**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales, quatre planches lettrées du préquel de *Badlands*, les aperçus des nº 1 de *Predator vs. Black Panther* et *Predator vs. Wolverine*, ainsi que des extraits des nº 2 et 3 de *Black, White & Blood*. Les limites de lecture de chaque entrée restent indiquées.
 
 ## 1. Aliens vs. Predator: Fire and Stone nº 1 — contester la revendication d'un compagnon
 
@@ -96,10 +96,34 @@ Logan fuit déjà blessé. L’aperçu montre une visée thermique et un tir de 
 
 Accès : Benjamin Percy, Greg Land, Ken Lashley et Andrea Di Vito, Marvel, 2023 ; [aperçu officiel du nº 1](https://aiptcomics.com/2023/09/15/marvel-preview-predator-vs-wolverine-1/), cinq planches `Preview-2` à `Preview-6` examinées. Numéro complet non lu ; continuité de crossover.
 
+## 12. Bloodwood, partie 2 — entendre l’idéal d’un clan
+
+Dans *Predator: Black, White & Blood* nº 2, des participants sont agenouillés devant des figures en robes. Les récitatifs présentent le chant d’un clan sur Yautja Prime. Il invoque les ancêtres, valorise la puissance du chasseur et rejette notamment la clémence. L’extrait documente cet idéal collectif ; il ne définit aucune religion universelle ni le rang acquis par chacun.
+
+**Pour une création originale.** Donner au rite des pratiquants et une occasion précise. Une exigence proclamée peut peser sur le personnage sans déterminer toute sa conduite. Écrire ensuite ce qu’il fait devant une situation concrète, qui le voit et qui juge son choix. Pour une scène de retour, voir [le rite et la décision du chasseur](RITES_ET_MEMOIRE.md#le-rite-et-la-décision-du-chasseur).
+
+Accès : Joe Kelly et Álvaro López, [aperçu du nº 2 diffusé par Graphic Policy](https://graphicpolicy.com/2025/08/24/preview-predator-black-white-blood-2/) ; [sommaire imprimé, fichier 002](https://media.graphicpolicy.com/2025/08/PREDATORBLKWHBL2025002_Preview-page-002.jpg) et [scène du chant, fichier 003](https://media.graphicpolicy.com/2025/08/PREDATORBLKWHBL2025002_Preview-page-003.jpg). Les cinq fichiers `Preview-page-002` à `006` ont été examinés : un sommaire et des extraits de trois récits distincts. Ces repères ne sont pas des folios imprimés. Numéro complet non lu ; les paroles du chant ne sont pas reproduites ici.
+
+## 13. Kejime — combattre sous le regard d’un public
+
+Dans le même nº 2, **Shoko**, narratrice humaine, affronte des chasseurs. Une vue située sur Yautja Prime montre une enceinte végétalisée, des gradins occupés, plusieurs portraits affichés et un grand sablier. L’organisation d’un spectacle est suggérée par cet ensemble. Son règlement et la fonction exacte de l’affichage restent inconnus. Le titre *Oyabun* évoqué par Shoko appartient à son organisation humaine.
+
+**Pour une épreuve originale.** Définir les informations accessibles aux participants, aux spectateurs et à celui qui reçoit le résultat. Un public peut voir une sortie du terrain sans voir ce qui l’a provoquée. Si notre scène utilise un compte à rebours, établir ce qu’il mesure et ce qui arrive à son terme. L’enjeu, les règles et les sanctions de cette épreuve appartiennent à notre campagne.
+
+Accès : Curtis Baxter et Acky Bright, [aperçu du nº 2](https://graphicpolicy.com/2025/08/24/preview-predator-black-white-blood-2/) ; [combat, fichier 005](https://media.graphicpolicy.com/2025/08/PREDATORBLKWHBL2025002_Preview-page-005.jpg) et [vue d’ensemble, fichier 006](https://media.graphicpolicy.com/2025/08/PREDATORBLKWHBL2025002_Preview-page-006.jpg). Deux pages examinées, récit complet non lu. Le [sommaire imprimé](https://media.graphicpolicy.com/2025/08/PREDATORBLKWHBL2025002_Preview-page-002.jpg) fournit les crédits.
+
+## 14. Bloodwood, partie 3 — apprendre avant de tout comprendre
+
+Dans *Black, White & Blood* nº 3, une jeune humaine chasse un crocodile. Deux cases la montrent ensuite avec un chasseur amputé d’un bras, maniant leurs armes face à face. Le montage suggère un apprentissage. La narratrice humaine rapporte qu’il l’appelle parfois *Young Blood* et qu’elle ne comprend pas complètement cette désignation. L’extrait ne montre pas une admission formelle dans un clan.
+
+**Pour une relation originale.** Distinguer ce que le partenaire sait faire avec le chasseur, les mots qu’il comprend et les droits qu’il croit avoir reçus. Une correction de geste peut faire avancer leur relation ; l’accès à une arme ou à une chasse demande sa propre décision. La blessure du transmetteur doit rester visible dans ses appuis et dans sa manière de montrer le mouvement.
+
+Accès : Joe Kelly et Álvaro López, [aperçu du nº 3 diffusé par AIPT](https://aiptcomics.com/2025/09/19/marvel-preview-predator-black-white-blood-3/) ; [sommaire, fichier 2](https://aiptcomics.com/wp-content/uploads/2025/09/PREDATORBLKWHBL2025003_Preview-2.jpeg), [chasse, fichier 3](https://aiptcomics.com/wp-content/uploads/2025/09/PREDATORBLKWHBL2025003_Preview-3.jpeg) et [échange de gestes, fichier 4](https://aiptcomics.com/wp-content/uploads/2025/09/PREDATORBLKWHBL2025003_Preview-4.jpeg). Les fichiers `Preview-2` à `8` ont été examinés ; seuls 3–4 concernent cette partie de *Bloodwood*. Numéro complet non lu.
+
+**Contrôle des sommaires.** Les crédits suivent les sommaires imprimés ; les annonces des deux pages d'aperçu présentent des attributions discordantes.
+
 ## Choisir une scène de référence sans perdre sa portée
 
 Pour une nouvelle création, joindre la case, le numéro et sa place dans l'échange dès qu'ils sont disponibles. Une reproduction recadrée peut montrer une prise d'appui, sans révéler qui a donné l'ordre. Un entretien peut expliquer une intention sans attester une suite encore hypothétique. Une couverture annonce une image ; elle ne suffit pas à prouver que l'action se produit dans le récit.
 
 Les entrées sans pagination restent utilisables pour les éléments effectivement visibles, avec cette limite conservée. Les usages de clan inventés à partir de ces exemples sont identifiés comme des choix de *La Longue Chasse*.
-
-

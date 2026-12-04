@@ -56,8 +56,14 @@ Pour une création, identifier celui qui chante, ceux qui l’entendent et l’o
 
 Les attestations de Cetanu et du Guerrier noir restent à contrôler dans les textes de fiction. Les [lectures ciblées](CORPUS_ET_PISTES.md#lectures-ciblées-pour-la-parenté-et-les-croyances) permettent de poursuivre cette vérification sans convertir une table des matières en preuve narrative.
 
+### Le rite et la décision du chasseur
+
+Le [chant de clan dans *Bloodwood*, partie 2](COMICS_ET_PRESTIGE.md#12-bloodwood-partie-2--entendre-lidéal-dun-clan) fournit un précédent situé pour préparer cette question. Sa scène, ses auteurs et les limites de l’aperçu restent dans le dossier des comics.
+
+**Proposition originale pour notre campagne.** Au retour d’une épreuve, un novice rapporte son arme sans la prise attendue. La responsable du rite commence à juger cet échec. Un témoin pose alors devant elle la sangle avec laquelle le novice a tiré un rival blessé hors du passage de la proie. Le joueur peut montrer la trace du secours avant que le jugement soit prononcé. La responsable doit décider ce que ce geste change dans son appréciation.
+
+Le rite, l’attente de cette responsable et les conséquences de son verdict sont à écrire pour le clan choisi. Consigner ce qu’elle savait au début, ce que le témoin lui apprend et la décision qu’elle prend ensuite. L’exigence collective garde ainsi un poids dans la scène, tandis que chaque réaction conserve un auteur et un motif.
+
 ## Une scène proposée au mausolée
 
 **Proposition pour le hub.** Trois places ont été prévues pour les participants d’une ancienne chasse au Quatza-Rij. Un seul masque de terrain est revenu. À côté de lui, un ancien pose son masque cérémoniel aux trois cercles. Une novice croit y voir la preuve de trois morts. L’ancien lui remet le masque de terrain, reprend le sien et indique la piste des deux absents. Le joueur peut désormais distinguer les participants attendus, les restes effectivement retrouvés et le sort des disparus. Si l’un d’eux revient vivant, il peut reconnaître lui-même la part prise par celui qui manque encore. L’importance de l’absent se lit dans la place que les autres lui gardent.
-
-

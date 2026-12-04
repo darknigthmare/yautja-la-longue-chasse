@@ -8,6 +8,7 @@
 | --- | --- |
 | Qui est ce Yautja, ici et maintenant ? | Nom, clan ou absence de clan, expérience, fonction du moment, lien avec l’autre personnage. Deux individus de même rang peuvent désirer des choses incompatibles. |
 | Pourquoi agit-il aujourd’hui ? | Une prise revendiquée, une promesse, un manque, une intrusion, un ordre ou un lien personnel. Qu’aurait-il fait si le joueur n’était jamais venu ? |
+| Quel résultat mettrait fin à son intervention ? | Nommer le résultat attendu, ce qu'il voudrait gagner personnellement et le signe qui l'obligerait à changer de priorité. [Chasse et intervention dans Unleashed](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission) |
 | Que sait-il quand il agit ? | Un angle de vue, un bruit reconnu, une blessure, un témoin nommé ou une archive située. Préciser une chose qu’il ignore, même si le joueur la sait. |
 | Quel usage pèse sur sa décision ? | Une œuvre et sa scène, ou une coutume originale attribuée au clan. Qui peut contester l’interprétation qu’il en donne ? Qu’est-ce que cela lui coûterait ? |
 | Quelle preuve soutient cette conduite ? | Préciser s'il s'agit d'une scène, d'une pensée attribuée, d'une case isolée, d'une règle de manuel ou d'une intention de production. Conserver la version et la limite d'accès. [Corpus consulté](CORPUS_ET_PISTES.md) |
@@ -36,6 +37,9 @@ La fidélité du personnage se vérifie dans son motif, son information, son rap
 | Une pensée hostile d'un personnage devient une vérité du codex. | Garder le locuteur, son intérêt et les faits qu'il ignore. Une contradiction peut nourrir la scène. | [Romans et points de vue](ROMANS_ET_POINTS_DE_VUE.md). |
 | Un geste de secours ou une émotion disparaît pour rendre le Yautja plus dur. | Vérifier le lien, le coût et la décision du personnage. Décrire ce qu'il protège ou accepte de porter. | [Parenté](PARENTE_ET_TRANSMISSION.md), [gestes de groupe dans les comics](COMICS_ET_PRESTIGE.md). |
 | Une tâche ordinaire devient automatiquement une épreuve de mise à mort. | Définir le résultat demandé, le mérite que le novice voudrait obtenir et ce que son responsable constatera au retour. | [Préquel de Badlands](COMICS_ET_PRESTIGE.md#10-predator-badlands-nº-1--recevoir-une-tâche-avant-de-pouvoir-choisir-sa-chasse). |
+| Une scène applique les règles d'un duel à une récupération ou à une crise. | Donner l'objectif, l'autorité qui l'a confié et l'indice qui permet de changer de moyens. Le désir d'une prise peut persister et entrer en conflit avec le devoir annoncé. | [Unleashed](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission). |
+| Un rite sévère détermine automatiquement chaque réaction individuelle. | Écrire ce que le groupe proclame, ce que le personnage a fait et qui l'apprend. Montrer la décision et son coût avant le jugement. | [Bloodwood, partie 2](COMICS_ET_PRESTIGE.md#12-bloodwood-partie-2--entendre-lidéal-dun-clan). |
+| Un partenaire étranger reçoit aussitôt la langue, le rang et les droits du clan. | Séparer ce qu'il sait faire avec son partenaire, ce qu'il comprend des mots et le statut effectivement reconnu. | [Bloodwood, partie 3](COMICS_ET_PRESTIGE.md#14-bloodwood-partie-3--apprendre-avant-de-tout-comprendre), [fin Capcom](JEUX_ET_REGLES_DE_CHASSE.md#12-capcom-1994--terminer-une-alliance-sans-expliquer-lavenir). |
 | Un chasseur récite des formules d'honneur sans enjeu précis. | Écrire ce qu'il réclame, reconnaît ou refuse dans cette rencontre ; décider qui peut le contredire. | [Comics](COMICS_ET_PRESTIGE.md), [films](FILMS_ET_SCENES.md). |
 | Une animation enchaîne course, soin et reprise sans conséquence physique. | Relever l'appui, la main occupée, la respiration, la durée de récupération et le matériel réellement porté. Adapter la cadence à la situation du personnage. | [Gestes et voix](GESTES_ET_VOIX.md), [manuels des jeux](JEUX_ET_REGLES_DE_CHASSE.md). |
 | Un changement d'apparence est décrit comme un changement d'espèce ou de caste. | Identifier ce qui change dans l'équipement, l'anatomie ou le statut ; documenter chacun séparément. | [Équipement d'apprentissage](EQUIPEMENT_D_APPRENTISSAGE.md), [Evolution et Extinction](JEUX_ET_REGLES_DE_CHASSE.md). |
@@ -138,8 +142,25 @@ Au retour, la responsable vérifie d’abord le débit. Si l’objet fonctionne,
 
 **Relecture.** Sans dialogue, peut-on retrouver l’objet confié, l’instant de l’hésitation et le résultat constaté ? Avec le texte, comprend-on ce que chaque interlocuteur valorise ? La réussite de cette mission peut être reconnue par un geste de métier. Une nouvelle chasse pourra avoir d’autres témoins et d’autres enjeux.
 
+### La prise encore vivante · Quand l'intervention change de but
+
+**Proposition originale, encore à implémenter.** Une chasseuse et son compagnon doivent reprendre une reine échappée d'un enclos de chasse. Avant le départ, elle vérifie le harpon de contention, puis effleure une attache vide : « Je demanderai sa chasse. Sa mâchoire ira ici. » La prise vivante est l'objectif du clan ; le trophée d'une chasse future est son espoir personnel. Le joueur peut lire les deux dans des objets différents, avec cette phrase pour comprendre l'attache.
+
+À la bifurcation d'une galerie, elle reste immobile, masque orienté vers les marques acides sur la paroi. Son compagnon prend l'angle opposé pour garder le repli. Il ne voit pas encore ce qu'elle observe. La chasseuse s'abaisse pour dégager sa ligne de visée sous une canalisation ; elle cesse d'avancer quand le frottement s'interrompt. Le journal conserve la dernière direction connue. Aucun suivi certain n'apparaît derrière la roche.
+
+Le harpon manque sa prise. Un second accès peut encore être fermé : le joueur choisit de rejoindre le mécanisme pendant que la chasseuse retient la reine. Si ce passage devient inutilisable et que le dernier obstacle cède visiblement, le compagnon lui signale l'ouverture vers la zone habitée. C'est l'événement prévu au départ pour passer de la capture à l'élimination. La scène doit laisser constater cet événement ; une menace hors champ ne suffit pas à justifier le changement.
+
+La chasseuse peut accepter la perte de sa prise ou demander une dernière tentative, en nommant l'appui encore disponible. Son compagnon peut refuser de la couvrir si elle ne montre plus d'issue crédible. Dans la version où l'élimination devient nécessaire, elle rabat elle-même l'attache du trophée avant de préparer le tir destructeur. Ce petit geste marque ce qu'elle abandonne. Il n'est ni un signe universel de deuil, ni une salutation militaire.
+
+Au retour, l'examen porte sur la fermeture de la brèche, le matériel rapporté et les circonstances du dernier tir. La réussite collective peut coexister avec sa frustration personnelle. Aucun crâne intact n'est ajouté par le journal si l'action l'a détruit. La reconnaissance éventuelle porte sur la décision effectivement accomplie ; elle ne valide pas automatiquement une autre épreuve de progression.
+
+**Référence et invention.** La distinction des moyens vient du [précédent Unleashed](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission). L'enclos, le duo, les objets, les conditions d'intervention et les choix sont conçus pour cette proposition. Le matériel définitif devra être celui de la campagne.
+
+**Relecture de la scène.** Repérer cinq moments : l'objectif annoncé ; le désir de trophée ; le dernier indice réellement perçu ; l'information transmise au partenaire ; le coût visible de la décision. Si les deux chasseurs bougent ensemble sans réception du signal, si la reine reste suivie à travers les murs ou si la récompense ignore ce qui a été détruit, reprendre la scène.
+
 ## Décision de relecture
 
 **Garder** quand on peut retrouver le précédent ou l’invention locale, lire la perception du personnage et constater le coût ou la conséquence du choix. **Préciser** quand le résultat convient mais que le personnage sait quelque chose que la scène n’a jamais montré, ou que le clan qui impose l’usage reste indéterminé. **Réécrire** quand une espèce entière se résume à un stéréotype, qu’un rang remplace une motivation, ou que seule une réplique décorative distingue le Yautja d’un donneur de quête interchangeable.
+
 
 

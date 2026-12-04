@@ -6,6 +6,8 @@
 
 ## Références réunies lors de la passe transversale
 
+Ce premier état est complété par les relevés détaillés ci-dessous, dont l'[approfondissement sur l'enseignement, les rites et les missions](#approfondissement--enseignement-rites-missions-et-alliances).
+
 | Média | Matière effectivement consultée | Où l'utiliser |
 | --- | --- | --- |
 | Films | Compléments d'entretiens de production sur *Badlands*, notamment le camouflage, les liens fraternels et la langue. Les repères des neuf films déjà établis sont conservés. | [Films et scènes](FILMS_ET_SCENES.md), [gestes et voix](GESTES_ET_VOIX.md). |
@@ -73,6 +75,21 @@ Les dossiers [comics](COMICS_ET_PRESTIGE.md), [gestes](GESTES_ET_VOIX.md), [grou
 
 **Nouvelle lecture ciblée.** La table originale d’*Aliens vs. Predators: Ultimate Prey* situe **« First Hunt », de Bryan Thomas Schmidt, p. 217**, édition papier ISBN **9781789097948**. [Table publiée par le responsable de l’anthologie](https://bryanthomasschmidt.net/aliens-vs-predators-ultimate-prey/). Son texte n’a pas été obtenu ici. Les recherches sur les autres romans de cette passe n’ont pas apporté de nouveau passage culturel à intégrer ; les résumés secondaires restent des pistes.
 
+## Approfondissement : enseignement, rites, missions et alliances
+
+| Document | Accès réellement obtenu | Usage nouveau |
+| --- | --- | --- |
+| *Rift War*, Ochse / Navarro | Prologue et suite de l'aperçu indexé, jusqu'au début du chapitre 2 ; ouverture directe indisponible territorialement. | [Trois instructeurs et leurs choix d'enseignement](ROMANS_ET_POINTS_DE_VUE.md#trois-instructeurs-et-une-méthode-discutée). |
+| *Predator: Black, White & Blood* nº 2 | Sommaire et quatre planches de récits examinés dans l'aperçu, répartis entre trois histoires. | [Bloodwood, partie 2](COMICS_ET_PRESTIGE.md#12-bloodwood-partie-2--entendre-lidéal-dun-clan) et [Kejime](COMICS_ET_PRESTIGE.md#13-kejime--combattre-sous-le-regard-dun-public). Les crédits sont ceux du sommaire imprimé. |
+| Même série, nº 3 | Sommaire et planches d'aperçu ; deux de « Bloodwood », partie 3, exploitées ici. Numéro intégral non lu. | [Gestes partagés et compréhension partielle](COMICS_ET_PRESTIGE.md#14-bloodwood-partie-3--apprendre-avant-de-tout-comprendre). |
+| *AvP Unleashed* 1.1 | Quatre pages supplémentaires contrôlées visuellement : PDF 115, 121, 124, 126. | [Spécialisation, conduite de chasse et moyens de mission](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission). |
+| *Alien vs. Predator*, Capcom | 26 images fixes de la fin ; captures échantillonnées d'une partie EURO 940520 en anglais, plus contrôle ciblé à 19:45. | [Fin de coopération et identification de la reine](JEUX_ET_REGLES_DE_CHASSE.md#12-capcom-1994--terminer-une-alliance-sans-expliquer-lavenir). Aucun visionnage complet ni téléchargement de ROM. |
+| *Killer of Killers*, Wassung / Trachtenberg | Entretiens écrits : Cartoon Brew du 5 juin 2025, /Film du 9 juin, The Direct du 3 juin. | [Construction des poses](GESTES_ET_VOIX.md#poses-et-rythme-dans-killer-of-killers) et [provenance ouverte de la parure](PROVENANCE_DES_TROPHEES.md#le-manteau-osseux-de-killer-of-killers). |
+
+Les aperçus du nº 4 de *Black, White & Blood* ont également été examinés : le contexte disponible ne suffit pas à ajouter une règle de trahison entre partenaires ou d'abandon des animaux blessés. Les interprétations de narrateurs restent attribuées. Les images consultées ne sont pas redistribuées dans le dépôt.
+
+**Attributions corrigées sans changer la progression du projet.** « San Drad Queen Mother », les antécédents précis de Ny'ytap, les fonctions de l'Adjutant dans *Hunter's Planet* et l'interdiction attribuée au roman *Prey* sont suivis avec leur niveau de preuve. Les [lectures romanesques à compléter](ROMANS_ET_POINTS_DE_VUE.md#lectures-à-compléter-avant-daffirmer-davantage) et le dossier Capcom permettent de retrouver ce qui reste à vérifier. Une règle de notre clan peut être conservée comme telle sans attendre la confirmation de cette attribution.
+
 ## Questions encore ouvertes
 
 | Question utile au jeu | Document attendu pour la traiter | Ce que l'on peut déjà créer |
@@ -89,5 +106,6 @@ Les dossiers [comics](COMICS_ET_PRESTIGE.md), [gestes](GESTES_ET_VOIX.md), [grou
 ## Règle de mise à jour
 
 Ajouter une source peut confirmer un précédent, le limiter à un individu ou le contredire. Dans les trois cas, conserver le document qui a conduit à modifier l'interprétation, puis vérifier les créations qui l'employaient. La [fiche de relecture](RELECTURE_DES_CREATIONS.md) relie cette provenance à ce que le joueur verra, entendra et pourra décider.
+
 
 

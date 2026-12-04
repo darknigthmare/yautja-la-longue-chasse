@@ -20,6 +20,10 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Monter un rite à trois, faire revenir un corps, décider du sort d’un disparu | [Quatza-Rij, soins possibles, mémoire et croyances du clan](RITES_ET_MEMOIRE.md) |
 | Écrire un ordre, un mandat ou une succession | [Autorité exercée et règles propres à la campagne](JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée) |
 | Faire réagir deux partenaires à un indice partagé | [Réception du signal et départ coordonné](GROUPE_ET_RIVALITES.md#recevoir-un-signal-avant-de-partir-ensemble) |
+| Concevoir une épreuve où deux instructeurs ne valorisent pas la même aptitude | [Ca'toll, T'U'Sa et Ny'ytap dans Rift War](ROMANS_ET_POINTS_DE_VUE.md#trois-instructeurs-et-une-méthode-discutée) |
+| Distinguer une formule rituelle, une décision individuelle et le jugement du groupe | [Le chant de clan de Bloodwood](COMICS_ET_PRESTIGE.md#12-bloodwood-partie-2--entendre-lidéal-dun-clan), [proposition de rite](RITES_ET_MEMOIRE.md#le-rite-et-la-décision-du-chasseur) |
+| Faire progresser une coopération avant la maîtrise de la langue ou l'admission au clan | [Bloodwood, partie 3](COMICS_ET_PRESTIGE.md#14-bloodwood-partie-3--apprendre-avant-de-tout-comprendre) |
+| Mettre en conflit le but d'une intervention et le trophée désiré | [Moyens et objectifs d'Unleashed](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission), [proposition de rencontre](RELECTURE_DES_CREATIONS.md#la-prise-encore-vivante--quand-lintervention-change-de-but) |
 | Écrire une formation, une filiation ou l’admission d’un étranger | [Parenté, transmission et signes de famille](PARENTE_ET_TRANSMISSION.md) |
 | Rendre crédibles un dispensaire, une halte, un chenil ou une réserve de vivres | [Corps, soins, repos et compagnons](CORPS_SOINS_ET_COMPAGNONS.md) |
 | Évoquer le Premier Chasseur dans les forges, la réserve ou The PIT | [Kaail, les Amengi et la mémoire de la révolte](ALPHA_ET_AMENGI.md) |
@@ -86,5 +90,6 @@ Le monde natal jouable possède des métiers et des lieux conçus pour lui. Aux 
 ### Mettre à jour ce chapitre
 
 Quand une nouvelle œuvre ou une scène contredit un exemple, consigner **l’œuvre, sa version, la scène, les individus concernés et ce qu’elle permet d’affirmer** dans le dossier correspondant. Puis relire les quêtes qui employaient l’ancienne formulation. Une traduction de fan ou une biographie de figurine peut mener à une piste précise. Sa portée et son origine restent visibles jusqu’au texte utilisé en jeu. [Langue des dialogues](../LANGUE_YAUTJA.md) · [Noms yautja déjà retenus](../NOMS_YAUTJA.md) · [Lexique de la campagne](../LEXIQUE_LORE_YAUTJA.md)
+
 
 
