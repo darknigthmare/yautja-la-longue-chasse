@@ -1,0 +1,56 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { DEFAULT_WAR_RULES_V6 } from "./systems/clanWarBibleV6";
+import { CLAN_WAR_COMBAT_ART_V235, resolveCombatArtV235, combatFrameV235, type CombatMotionV235 } from "./systems/clanWarCombatArtV235";
+import styles from "./ClanWarArtGalleryV235.module.css";
+
+const art = CLAN_WAR_COMBAT_ART_V235;
+const unitIds = [...new Set(art.entries.map(entry => entry.unitId))].sort();
+const animated = new Set(art.entries.filter(entry => entry.frames.length > 1).map(entry => entry.unitId));
+const unitFrameCount = new Set(art.entries.flatMap(entry => entry.frames.map(frame => frame.src))).size;
+const effectFrameCount = art.effects.reduce((sum, effect) => sum + effect.frames.length, 0);
+const labels = { idle: "Garde", walk: "Marche", attack: "Attaque" };
+
+export default function ClanWarArtGalleryV235() {
+  const [tab, setTab] = useState<"units" | "effects" | "terrain">("units");
+  const [motion, setMotion] = useState<CombatMotionV235>("walk");
+  const [paused, setPaused] = useState(false), [time, setTime] = useState(0);
+  const [query, setQuery] = useState(""), [background, setBackground] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0, last = 0;
+    const tick = (stamp: number) => {
+      if (stamp - last > 80) { setTime(stamp / 1000); last = stamp; }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick); return () => cancelAnimationFrame(frame);
+  }, [paused]);
+  const name = (id: string) => DEFAULT_WAR_RULES_V6.units.find(unit => unit.id === id)?.name ?? id;
+  const match = (text: string) => text.toLocaleLowerCase("fr").includes(query.toLocaleLowerCase("fr"));
+  return <main className={styles.page} data-background={background}>
+    <header className={styles.header}><div><span>YAUTJA · LA LONGUE CHASSE</span><h1>Atelier du clan</h1><p>Unités, effets et décors indépendants des deux champs de bataille.</p></div><a href="/clan-war/rts">Entrer sur le terrain ↗</a></header>
+    <div className={styles.counts}><div><b>{unitIds.length}</b><span>rôles · {animated.size} animés</span></div><div><b>{unitFrameCount}</b><span>poses indépendantes</span></div><div><b>{art.effects.length}</b><span>effets · {effectFrameCount} images</span></div><div><b>{art.terrain.length}</b><span>décors et structures</span></div></div>
+    <div className={styles.toolbar}><nav aria-label="Familles de sprites">{([['units','Unités'],['effects','Effets'],['terrain','Terrain & décors']] as const).map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</nav>
+      <label className={styles.search}><span>Rechercher</span><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nom ou identifiant"/></label>
+      <button type="button" onClick={()=>setPaused(!paused)} aria-pressed={paused}>{paused?'Animer':'Figer les poses'}</button><button type="button" onClick={()=>setBackground(background==='dark'?'light':'dark')}>Fond {background==='dark'?'clair':'sombre'}</button>
+    </div>
+    {tab==='units'&&<><div className={styles.motions}><span>Mouvement demandé</span>{(['idle','walk','attack'] as const).map(value=><button key={value} type="button" aria-pressed={motion===value} onClick={()=>{setMotion(value);setTime(0);}}>{labels[value]}</button>)}</div>
+      <p className={styles.note}>Chaque orientation conserve son équipement. Lorsqu’une action manque, le personnage garde une pose disponible ; l’étiquette indique ce qui est réellement affiché. La fidélité visuelle reste à valider.</p>
+      <section className={styles.grid} aria-label="Rôles du clan">{unitIds.filter(id=>match(`${id} ${name(id)}`)).map(id=><article key={id} className={styles.card}><header><span>{id}</span><h2>{name(id)}</h2><small>{animated.has(id)?'Séquences disponibles':'Deux poses fixes'}</small></header>
+        <div className={styles.directions}>{(['left','right'] as const).map(facing=>{
+          const entry=resolveCombatArtV235(id,facing,motion)!;
+          const cycle=entry.frames.length/Math.max(1,entry.fps), elapsed=entry.motion==='attack'?time%Math.max(1,cycle+.6):time;
+          const frame=combatFrameV235(entry,elapsed);
+          return <div key={facing}><div className={styles.spriteStage}><svg viewBox={`0 0 ${frame.width} ${frame.height}`} role="img" aria-label={`${name(id)}, vers la ${facing==='left'?'gauche':'droite'}`}><image href={frame.src} width={frame.width} height={frame.height}/></svg></div><span>{facing==='left'?'Gauche':'Droite'} · {entry.frames.length===1?'Pose fixe':labels[entry.motion]}{entry.motion!==motion?' (repli)':''}</span><a href={frame.src} download>PNG affiché ↓</a></div>;
+        })}</div>
+        <details><summary>Toutes les poses de ce rôle</summary><div className={styles.downloads}>{art.entries.filter(entry=>entry.unitId===id).flatMap(entry=>entry.frames.map((frame,index)=><a key={frame.src} href={frame.src} download>{entry.facing==='left'?'G':'D'} · {labels[entry.motion]} {index+1}<small>{entry.provenance==='authored-static-native'?'Source existante':entry.provenance?.includes('234')?'Génération V234':'Génération V235'}</small></a>))}</div></details>
+      </article>)}</section></>}
+    {tab==='effects'&&<><p className={styles.note}>Aperçu en boucle pour examiner les images. Dans les batailles, les impacts, tirs et soins suivent les événements réels.</p><section className={styles.grid}>{art.effects.filter(effect=>match(effect.id)).map(effect=>{
+      const frame=effect.frames[Math.floor(time*effect.fps)%effect.frames.length];
+      return <article className={styles.card} key={effect.id}><header><span>VFX · {effect.frames.length} IMAGES</span><h2>{effect.id}</h2></header><div className={styles.effectStage}><img src={frame.src} width={frame.width} height={frame.height} alt={effect.id}/></div><div className={styles.downloads}>{effect.frames.map((image,index)=><a key={image.src} href={image.src} download>Image {index+1} ↓</a>)}</div></article>;
+    })}</section></>}
+    {tab==='terrain'&&<section className={styles.grid}>{art.terrain.filter(item=>match(item.id)).map(item=><article className={styles.card} key={item.id}><header><span>DÉCOR INDÉPENDANT</span><h2>{item.id}</h2></header><div className={styles.terrainStage}><img src={item.src} width={item.width} height={item.height} alt={item.id} loading="lazy"/></div><a className={styles.download} href={item.src} download>Télécharger le PNG ↓</a></article>)}</section>}
+    <footer>Les fichiers originaux, rectangles de découpe et contrôles de pixels sont conservés avec le projet. Aucun miroir automatique n’est utilisé pour créer l’autre orientation.</footer>
+  </main>;
+}

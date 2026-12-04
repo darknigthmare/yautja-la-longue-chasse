@@ -46,6 +46,8 @@ function pair(){
   for(const id of teams){
    const deployed=api.deployAssaultUnitV115(state,id,rules);
    assert.equal(deployed.accepted,true,deployed.message);state=deployed.state;
+   // V235: leave a real exchange between two physical arrivals at the bastion.
+   state=api.stepAssaultV115(state,rules).state;
   }
   const [guardian,targetId]=teams;
   state={...state,active:{...state.active,assault:{...state.active.assault,

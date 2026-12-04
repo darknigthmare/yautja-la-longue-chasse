@@ -8,6 +8,9 @@ import { warRtsScriptedEligibilityV119, createWarRtsScriptedObjectiveV119, resol
 } from "./clanWarRtsScenariosV119";
 import {planWarAssaultWavesV140,planWarOuterIncidentsV140,type WarAssaultWaveV140} from "./clanWarOpenBacklogV140";
 import {nextWarAssaultWaveV115} from "./clanWarAssaultWaveQueueV115";
+import { WAR_ASSAULT_LIMIT_V235, warAssaultApCapacityV235, warAssaultApIncomeV235,
+  warAssaultArrivalClearV235, warAssaultDeploymentCostV235, warAssaultWaveLimitV235,
+} from "./clanWarAssaultTacticsV235";
 import { warMissionTerrainV116, warTerrainCellBlockedV116, warTerrainLineOfSightV116,
   warTerrainPathLengthV116, type WarMissionTerrainV116 } from "./clanWarMissionTerrainV116";
 import { warRtsNextPathStepV118 } from "./clanWarTacticalNavigationV118";
@@ -46,6 +49,8 @@ export interface WarRtsActorV115 extends WarMissionActorV115 { y: number }
 export interface WarAssaultV115 {
   ap: number; ownBase: number; rivalBase: number;
   actors: WarMissionActorV115[]; launched: string[]; fallen: string[];
+  /** Existing reserved teams; AP are spent only when the entrance admits one. */
+  deploymentQueue?: string[];
   apLevel?: 1 | 2 | 3; usedSpecials?: string[]; fortifiedIds?: string[];
   holdIssuedIds?: string[]; heldUntil?: Record<string,number>;
   /** V137 live retreat: a withdrawn participant cannot redeploy in this match. */
@@ -158,6 +163,8 @@ export interface WarAssaultStepV115 {
   field: WarPlayableMissionV115;
   shots: ReturnType<typeof warAssaultContactV141>["shots"];
   defeated: WarMissionActorV115[];
+  baseDamage?: { own: number; rival: number };
+  deployedTeamIds?: string[];
 }
 const MAX_REPORTS = 120;
 
@@ -452,18 +459,43 @@ export {recordOutcome as recordWarOperationOutcomeV116};
 export function leaveWarOperationV115(state:WarOperationsStateV115, rules:WarRulesV6):WarOperationsUpdateV115 {
   const mission=state.active;
   if(!mission) return reject(state,"Aucune mission jouable à interrompre.");
-  const next=recordOutcome(state,mission.id,mission.mode,null,mission.targetId,mission.teamIds,"retreat",[],rules,"Repli ordonné : aucun territoire annexé.",mission.rts?.history??[]);
+  const next=recordOutcome(state,mission.id,mission.mode,null,mission.targetId,mission.teamIds,"retreat",
+    mission.mode==="assault"?mission.assault?.fallen??[]:[],rules,"Repli ordonné : aucun territoire annexé.",mission.rts?.history??[]);
   return accept(next,"Repli enregistré une seule fois.");
 }
 export function deployAssaultUnitV115(state:WarOperationsStateV115,teamId:string,rules:WarRulesV6):WarOperationsUpdateV115 {
   const mission=state.active, arena=mission?.assault;
-  if(mission?.mode!=="assault" || !arena || !mission.teamIds.includes(teamId) || arena.launched.includes(teamId)) return reject(state,"Détachement indisponible pour cette sortie.");
-  const team=ownTeam(state,teamId)!;
-  const cost=clamp((unitFor(rules,team.unitId)?.commandPoints??1)*8,8,72);
+  if(mission?.mode!=="assault" || !arena || state.sourceSha!==rules.metadata.sha256 || !mission.teamIds.includes(teamId) || arena.launched.includes(teamId)) return reject(state,"Détachement indisponible pour cette sortie.");
+  const team=ownTeam(state,teamId),unit=team?unitFor(rules,team.unitId):undefined;
+  if(!team||!unit)return reject(state,"La formation réservée manque dans la source V6.");
+  const queue=arena.deploymentQueue??[];
+  if(queue.length&&queue[0]!==teamId)return reject(state,"Une formation attend déjà en tête de la file de renforts.");
+  const cost=warAssaultDeploymentCostV235(unit.commandPoints);
   if(arena.ap<cost) return reject(state,"Points de déploiement insuffisants.");
+  if(!warAssaultArrivalClearV235(arena))return reject(state,"L’entrée du bastion est occupée. Préparez le renfort dans la file.");
   const actor:WarMissionActorV115={id:teamId,teamId,unitId:team.unitId,side:"ally",x:5,hp:lifeFor(team.unitId,rules)};
-  const active={...mission,assault:{...arena,ap:arena.ap-cost,launched:[...arena.launched,teamId],actors:[...arena.actors,actor]}};
-  return accept({...state,active},"Renfort déployé : coût "+cost+" AP (valeur d'exercice, pas PC/RAV).");
+  const active={...mission,assault:{...arena,ap:arena.ap-cost,launched:[...arena.launched,teamId],actors:[...arena.actors,actor],
+    ...(arena.deploymentQueue?{deploymentQueue:queue.filter(id=>id!==teamId)}:{})}};
+  return {...accept({...state,active},"Renfort déployé : coût "+cost+" AP (valeur d'exercice, pas PC/RAV)."),
+    assaultStep:{field:active,shots:[],defeated:[],deployedTeamIds:[teamId]}};
+}
+/** Planning reserves no new campaign team and spends nothing until actual deployment. */
+export function queueWarAssaultDeploymentV235(state:WarOperationsStateV115,teamId:string,rules:WarRulesV6):WarOperationsUpdateV115 {
+  const mission=state.active,arena=mission?.assault;
+  if(mission?.mode!=="assault"||!arena||state.sourceSha!==rules.metadata.sha256||
+    !mission.teamIds.includes(teamId)||arena.launched.includes(teamId)||!ownTeam(state,teamId))
+    return reject(state,"Seule une formation réservée et non déployée peut rejoindre la file.");
+  const queue=arena.deploymentQueue??[];
+  if(queue.includes(teamId))return reject(state,"Cette formation attend déjà son déploiement.");
+  return accept({...state,active:{...mission,assault:{...arena,deploymentQueue:[...queue,teamId]}}},
+    "Renfort préparé. Ses AP seront débités à son arrivée, dès que l’entrée sera libre.");
+}
+export function cancelWarAssaultDeploymentV235(state:WarOperationsStateV115,teamId:string,rules:WarRulesV6):WarOperationsUpdateV115 {
+  const mission=state.active,arena=mission?.assault;
+  if(mission?.mode!=="assault"||!arena||state.sourceSha!==rules.metadata.sha256||!(arena.deploymentQueue??[]).includes(teamId))
+    return reject(state,"Cette formation n’attend pas dans la file de déploiement.");
+  return accept({...state,active:{...mission,assault:{...arena,deploymentQueue:arena.deploymentQueue!.filter(id=>id!==teamId)}}},
+    "Déploiement annulé. La formation reste en réserve ; aucun AP n’avait été débité.");
 }
 export function toggleWarAssaultCloakV115(
   state: WarOperationsStateV115, teamId: string, rules: WarRulesV6,
@@ -521,9 +553,12 @@ export function issueWarAssaultSpecialV117(
   if(!hostile) return reject(state,"Aucune cible visible dans la portée réellement définie pour cette équipe.");
   const actors=arena.actors.map(item=>item.id===hostile.id?
     {...item,hp:Math.max(0,item.hp-damageFor(actor.unitId,rules)*2)}:{...item});
-  return accept({...state,active:{...mission,assault:{...arena,ap:arena.ap-20,
-    usedSpecials:[...(arena.usedSpecials??[]),teamId],actors}}},
-    "Concentration de tir V6 : "+actor.unitId+" engage une cible en portée. Manœuvre déjà consommée pour ce mandat.");
+  const active={...mission,assault:{...arena,ap:arena.ap-20,
+    usedSpecials:[...(arena.usedSpecials??[]),teamId],actors}};
+  return {...accept({...state,active},
+    "Concentration de tir V6 : "+actor.unitId+" engage une cible en portée. Manœuvre déjà consommée pour ce mandat."),
+    assaultStep:{field:active,shots:[{attackerId:actor.id,targetId:hostile.id,damage:Math.min(hostile.hp,damageFor(actor.unitId,rules)*2)}],
+      defeated:actors.filter(item=>item.hp<=0)}};
 }
 
 /**
@@ -558,12 +593,21 @@ export function warAssaultWaveProfileV140(targetId:string,rules:WarRulesV6):WarA
  }
  for(const u of rotated){if(picked.length>=4)break;if(!taken.has(u.id)){picked.push(u.id);taken.add(u.id);}}
  return {territoryId:territory.id,regionId:territory.region,regionalSeed:hash,unitIds:picked,
-  maximumWaves:Math.min(9,6+Math.floor(Math.max(0,territory.terrainDefense)/12))};
+  maximumWaves:warAssaultWaveLimitV235(territory.terrainDefense)};
 }
 
 export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):WarOperationsUpdateV115 {
-  const mission=state.active, arena=mission?.assault;
+  let mission=state.active, arena=mission?.assault;
   if(mission?.mode!=="assault" || !arena) return reject(state,"Aucune bataille latérale en cours.");
+  const deployedTeamIds:string[]=[];
+  const firstQueued=arena.deploymentQueue?.[0];
+  if(firstQueued){
+    const deployment=deployAssaultUnitV115(state,firstQueued,rules);
+    if(deployment.accepted){
+      state=deployment.state;mission=state.active!;arena=mission.assault!;
+      deployedTeamIds.push(firstQueued);
+    }
+  }
   const tick=mission.tick+1;
   const actors=arena.actors.map(actor=>({...actor}));
   const profile=warAssaultWaveProfileV140(mission.targetId,rules);
@@ -606,8 +650,7 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
     const energy = clamp(cloak.energy + (cloak.active ? (struck ? -2 : -1) : recharge), 0, WAR_ASSAULT_CLOAK_CAPACITY_V115);
     return { ...actor, assaultCloak: { energy, active: cloak.active && !struck && energy > 0 } };
   });
-  const level=arena.apLevel??1;
-  const nextArena={...arena,ap:clamp(arena.ap+9+(level-1)*4,0,100+(level-1)*35),ownBase:Math.max(0,ownBase),rivalBase:Math.max(0,rivalBase),
+  const nextArena={...arena,ap:clamp(arena.ap+warAssaultApIncomeV235(arena),0,warAssaultApCapacityV235(arena)),ownBase:Math.max(0,ownBase),rivalBase:Math.max(0,rivalBase),
     actors:survivors,fallen:wounds,
     rivalRosterIds:[...roster],wavesIssued,spawnedWaves,reinforcementsSinceTick,
     ...(arena.baseScreen?{baseScreen:screen&&absorbed===0&&screen.expiresAtTick>tick?screen:undefined}:{}),
@@ -621,8 +664,9 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
         order.expiresAtTick>tick)),
     heldUntil:Object.fromEntries(Object.entries(arena.heldUntil??{}).filter(([,until])=>until>tick))};
   const advanced={...state,clock:state.clock+1,active:{...mission,tick,assault:nextArena}};
-  const assaultStep = {field:advanced.active,shots:exchange.shots,defeated:exchange.actors.filter(actor=>actor.hp<=0)};
-  if(rivalBase<=0 || ownBase<=0 || tick>=95) {
+  const assaultStep = {field:advanced.active,shots:exchange.shots,defeated:exchange.actors.filter(actor=>actor.hp<=0),
+    baseDamage:{own:Math.max(0,arena.ownBase-nextArena.ownBase),rival:Math.max(0,arena.rivalBase-nextArena.rivalBase)},deployedTeamIds};
+  if(rivalBase<=0 || ownBase<=0 || tick>=WAR_ASSAULT_LIMIT_V235) {
     const outcome = rivalBase<=0 && ownBase>0 ? "victory" : "defeat";
     const result = accept(recordOutcome(advanced,mission.id,"assault",null,mission.targetId,mission.teamIds,outcome,nextArena.fallen,rules,
       outcome==="victory"?"Bastion adverse neutralisé dans la simulation latérale.":"Sortie repoussée dans l'exercice."),"Bataille terminée : rapport consigné.");
@@ -1353,6 +1397,9 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
       const a=active.assault!;
       const apLevel=a.apLevel??1;
       if(!Number.isInteger(apLevel)||apLevel<1||apLevel>3||
+        (a.deploymentQueue!==undefined&&(!Array.isArray(a.deploymentQueue)||
+          a.deploymentQueue.length>4||new Set(a.deploymentQueue).size!==a.deploymentQueue.length||
+          a.deploymentQueue.some(id=>!active.teamIds.includes(id)||a.launched.includes(id))))||
         !Array.isArray(a.usedSpecials??[])||
         !Array.isArray(a.fortifiedIds??[])||
         !Array.isArray(a.regroupUsedIds??[])||

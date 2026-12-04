@@ -1,0 +1,1175 @@
+{
+  "schema": "yautja.clan-war-visual-extraction-audit.v235",
+  "files": [
+    {
+      "src": "/game/clan-war/v235/effects/plasma-shot-01.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        0,
+        0,
+        328,
+        299
+      ],
+      "sha256": "d978e6ec7a32bda86ad0e0875ca15769345d90a550509826ce64088a0497779c",
+      "sourcePixelsSha256": "01e1b6c5d6d9d57e88cd1501fd11a2245cfb40223ccbfd2e7c034eb466cc1c82",
+      "runtimePixelsSha256": "01e1b6c5d6d9d57e88cd1501fd11a2245cfb40223ccbfd2e7c034eb466cc1c82",
+      "visiblePixels": 3742,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-shot-02.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        328,
+        0,
+        328,
+        299
+      ],
+      "sha256": "23dffeceafd278e22c84c56c425c5680fc3e7d292606523b6555242d1651c744",
+      "sourcePixelsSha256": "2c34b344fb856d94045ddba3d619a68ee6b7a422bc50d86ca9e57c2ba2d13b45",
+      "runtimePixelsSha256": "2c34b344fb856d94045ddba3d619a68ee6b7a422bc50d86ca9e57c2ba2d13b45",
+      "visiblePixels": 7817,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-shot-03.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        656,
+        0,
+        328,
+        299
+      ],
+      "sha256": "35db6134fdac3d019a1e5029e5601a89520facf2be84b7337c33c9e8ba3a986f",
+      "sourcePixelsSha256": "fbec33d2e7936ca0fb127cf8ea9aa5fddf4e5119b0b0cf9b97b96233820144b9",
+      "runtimePixelsSha256": "fbec33d2e7936ca0fb127cf8ea9aa5fddf4e5119b0b0cf9b97b96233820144b9",
+      "visiblePixels": 9941,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-shot-04.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        984,
+        0,
+        328,
+        299
+      ],
+      "sha256": "0f056f8b14ccf2923c355ac91d689e1a1e4510823f62b156dd0accbfccf8a074",
+      "sourcePixelsSha256": "1cc51ba64321170494c68969e9e8c2924a4a5892fcbef9f0ae1c4440a41898e6",
+      "runtimePixelsSha256": "1cc51ba64321170494c68969e9e8c2924a4a5892fcbef9f0ae1c4440a41898e6",
+      "visiblePixels": 9925,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-muzzle-01.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        0,
+        299,
+        328,
+        300
+      ],
+      "sha256": "8319dd429b4d6223bae3e2d4a7cda01b19581d5d2eb19e85e37b6f85b193e318",
+      "sourcePixelsSha256": "a971bdea582e3f7a918b050c0fd1f05598a390c53588dc440c52f6cc563c3f3f",
+      "runtimePixelsSha256": "a971bdea582e3f7a918b050c0fd1f05598a390c53588dc440c52f6cc563c3f3f",
+      "visiblePixels": 5505,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-muzzle-02.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        328,
+        299,
+        328,
+        300
+      ],
+      "sha256": "a77b3c80c8749fb5119cf9ac43c44ea15e8a5a00de8a6666ac1bb4ad4ba5f064",
+      "sourcePixelsSha256": "15cef7fa83e8966e83bb3c23124e3a0c676a16cd6f3340044a5fcde02d452965",
+      "runtimePixelsSha256": "15cef7fa83e8966e83bb3c23124e3a0c676a16cd6f3340044a5fcde02d452965",
+      "visiblePixels": 11088,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-muzzle-03.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        656,
+        299,
+        328,
+        300
+      ],
+      "sha256": "baacd4bbe1cdeb32411e1cfa11badf07e325f13aca6efb2f38207fd1631bcef0",
+      "sourcePixelsSha256": "654ebd1f6a714be7df671ce93c0ca145609ac5c91b922df04e8ef274962e1562",
+      "runtimePixelsSha256": "654ebd1f6a714be7df671ce93c0ca145609ac5c91b922df04e8ef274962e1562",
+      "visiblePixels": 14684,
+      "maximumCellEdgeAlpha": 2,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-muzzle-04.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        984,
+        299,
+        328,
+        300
+      ],
+      "sha256": "1b1d92ff9cf38c38f4585c2cd19d765a62f7837d112e59af25aa611810cad1ce",
+      "sourcePixelsSha256": "3287d79dc3bfe82afbd0e4ce555fdff49228dcb3ceb54295fb501344a706b66a",
+      "runtimePixelsSha256": "3287d79dc3bfe82afbd0e4ce555fdff49228dcb3ceb54295fb501344a706b66a",
+      "visiblePixels": 9197,
+      "maximumCellEdgeAlpha": 2,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-impact-01.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        0,
+        599,
+        328,
+        300
+      ],
+      "sha256": "c94568ebac1b77b7a16eb5016ca36c5b6d1fa7337b31969f987e8847369a0199",
+      "sourcePixelsSha256": "c57e0f812564fd6036c0c7655954cce93f88098a6fabaa4f7c40618e5d384539",
+      "runtimePixelsSha256": "c57e0f812564fd6036c0c7655954cce93f88098a6fabaa4f7c40618e5d384539",
+      "visiblePixels": 9346,
+      "maximumCellEdgeAlpha": 2,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-impact-02.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        328,
+        599,
+        328,
+        300
+      ],
+      "sha256": "e4d1f9d93bdbc005628b3f1e5a06c54927ded9e0e3e817b1827ac5767555ab7f",
+      "sourcePixelsSha256": "0255a1941090e4133e4910646a1404a6afed23fdecb93d9047c2e06a79caefa0",
+      "runtimePixelsSha256": "0255a1941090e4133e4910646a1404a6afed23fdecb93d9047c2e06a79caefa0",
+      "visiblePixels": 14965,
+      "maximumCellEdgeAlpha": 2,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-impact-03.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        656,
+        599,
+        328,
+        300
+      ],
+      "sha256": "021ee1330fe2e2d2eb7865c5e402c75fde2a53f639e7c00316662dd5da344994",
+      "sourcePixelsSha256": "64fc92600e7e2e3728c5cf26ad0787c4500b8b6f6c2bdc30a30761d4abc022ef",
+      "runtimePixelsSha256": "64fc92600e7e2e3728c5cf26ad0787c4500b8b6f6c2bdc30a30761d4abc022ef",
+      "visiblePixels": 17030,
+      "maximumCellEdgeAlpha": 2,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/plasma-impact-04.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        984,
+        599,
+        328,
+        300
+      ],
+      "sha256": "b9e94109d91a2b5288b56b3a89e9acddd86dfe3b82ee30d50247043baa68e14c",
+      "sourcePixelsSha256": "31c2229958cd5ed7ae30175150f65059d9732b44f5188d1a572773a650ee67ef",
+      "runtimePixelsSha256": "31c2229958cd5ed7ae30175150f65059d9732b44f5188d1a572773a650ee67ef",
+      "visiblePixels": 15593,
+      "maximumCellEdgeAlpha": 2,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/dust-step-01.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        0,
+        899,
+        328,
+        300
+      ],
+      "sha256": "66af9a7737a8edcd40358b78263a9d9856ecec56ee20bed6ab46e182fa619106",
+      "sourcePixelsSha256": "1fb2cfa73eebd1bf08b2f6be9392c2bb2dad09059f59413ed277a22bdae61741",
+      "runtimePixelsSha256": "1fb2cfa73eebd1bf08b2f6be9392c2bb2dad09059f59413ed277a22bdae61741",
+      "visiblePixels": 2142,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/dust-step-02.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        328,
+        899,
+        328,
+        300
+      ],
+      "sha256": "2721ead6db3caf0669f11e58520fa515692784629ceda09903e40934368c078d",
+      "sourcePixelsSha256": "5f322e6f52e83c2960d3ac06fe6894fc9e272e214a39fabc0134c8728ed83df7",
+      "runtimePixelsSha256": "5f322e6f52e83c2960d3ac06fe6894fc9e272e214a39fabc0134c8728ed83df7",
+      "visiblePixels": 5469,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/dust-step-03.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        656,
+        899,
+        328,
+        300
+      ],
+      "sha256": "63bf86179f3f88c35591d33ec1fc415c6cdcffc88978aa7e41f9ae450a900731",
+      "sourcePixelsSha256": "575ae37ec64aa8d00b30922eb8e20add1dfeb58f1107f41e5007117e18c3eb74",
+      "runtimePixelsSha256": "575ae37ec64aa8d00b30922eb8e20add1dfeb58f1107f41e5007117e18c3eb74",
+      "visiblePixels": 8928,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/dust-step-04.png",
+      "source": "vfx-plasma-original.png",
+      "sourceSha256": "a352ee5df8723520f911593871d119875dcb55ca18d61b5a172bc4d8aaa65486",
+      "sourceRect": [
+        984,
+        899,
+        328,
+        300
+      ],
+      "sha256": "004a8a444c6ff97c1594e426b072d89f7de599b0d085a458410d54552b2e8df5",
+      "sourcePixelsSha256": "06298318c0084967a7a6a561db1bac5d34f0f5e4335bc20ebf194d7b18551051",
+      "runtimePixelsSha256": "06298318c0084967a7a6a561db1bac5d34f0f5e4335bc20ebf194d7b18551051",
+      "visiblePixels": 8250,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/sparks-impact-01.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        0,
+        0,
+        362,
+        271
+      ],
+      "sha256": "5c02e67b6287a3573cfe4d81a10c49983d557097871fa8c94698d6064bbc9591",
+      "sourcePixelsSha256": "5ab1d077bf96569e689f11754ce54917129184fe5a4b160c019da6127fcf1d55",
+      "runtimePixelsSha256": "5ab1d077bf96569e689f11754ce54917129184fe5a4b160c019da6127fcf1d55",
+      "visiblePixels": 4165,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/sparks-impact-02.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        362,
+        0,
+        362,
+        271
+      ],
+      "sha256": "998a11a7317e52a53d53321424a43362696cc30d40490d6690a2816deb26c257",
+      "sourcePixelsSha256": "18d6d27bfdc5f15c9370ae23079e1ae4d9656bf47658c77605055c6e7f9361c6",
+      "runtimePixelsSha256": "18d6d27bfdc5f15c9370ae23079e1ae4d9656bf47658c77605055c6e7f9361c6",
+      "visiblePixels": 15881,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/sparks-impact-03.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        724,
+        0,
+        362,
+        271
+      ],
+      "sha256": "2b91f39619545d42998e4637840e16bdb81af086cb51cbca532be3eacd4a746c",
+      "sourcePixelsSha256": "0bca3e578670300bd2b8fa91ffed05fb9f7ced9e7da0bf065485c82cc941a2da",
+      "runtimePixelsSha256": "0bca3e578670300bd2b8fa91ffed05fb9f7ced9e7da0bf065485c82cc941a2da",
+      "visiblePixels": 9823,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/sparks-impact-04.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        1086,
+        0,
+        362,
+        271
+      ],
+      "sha256": "a53f7dd68a10aeaff164718b33bd244d52e28534c7f1f995dd8a22fcec9339d1",
+      "sourcePixelsSha256": "cc8e83f25d8c9814c16407ac3bf35bfa889211bf58496e21a3ec4c4dc9ed17c3",
+      "runtimePixelsSha256": "cc8e83f25d8c9814c16407ac3bf35bfa889211bf58496e21a3ec4c4dc9ed17c3",
+      "visiblePixels": 4829,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/heal-pulse-01.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        0,
+        271,
+        362,
+        272
+      ],
+      "sha256": "6d1c542bd166ff10cf63c70f2f6f00b0da38816d9c7ecc8127fbd98c80c23c6f",
+      "sourcePixelsSha256": "46d2f2c128f4e8ecb6f4200c177c69dc73c4cb1126333b2c4a7ea03c4996bb8a",
+      "runtimePixelsSha256": "46d2f2c128f4e8ecb6f4200c177c69dc73c4cb1126333b2c4a7ea03c4996bb8a",
+      "visiblePixels": 5149,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/heal-pulse-02.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        362,
+        271,
+        362,
+        272
+      ],
+      "sha256": "2a9d95453278c027bf826468de9c7d061db05b97474c4a6adf9942a7a72c65df",
+      "sourcePixelsSha256": "a0ece0a2962c3650a66e5cafaf4dd242b9599eb0592e72671eca088929553a83",
+      "runtimePixelsSha256": "a0ece0a2962c3650a66e5cafaf4dd242b9599eb0592e72671eca088929553a83",
+      "visiblePixels": 14811,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/heal-pulse-03.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        724,
+        271,
+        362,
+        272
+      ],
+      "sha256": "5ec75a62724b5732ca19685e03b339146c4d1e3256aeb8987f830103281f0c85",
+      "sourcePixelsSha256": "efd28f94d178a5af350d6f720a942f0504d59ef3de6243c268a09414505a9634",
+      "runtimePixelsSha256": "efd28f94d178a5af350d6f720a942f0504d59ef3de6243c268a09414505a9634",
+      "visiblePixels": 14805,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/heal-pulse-04.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        1086,
+        271,
+        362,
+        272
+      ],
+      "sha256": "99283dfffb8af9dab7ff491f2b961709f5ff7d6d74f32e276591e5d9b89b399c",
+      "sourcePixelsSha256": "a41b11aae513cabbe75f4d17d1f3881c07376c94b25c8c63072f540cac9a9968",
+      "runtimePixelsSha256": "a41b11aae513cabbe75f4d17d1f3881c07376c94b25c8c63072f540cac9a9968",
+      "visiblePixels": 10036,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/shield-hit-01.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        0,
+        543,
+        362,
+        271
+      ],
+      "sha256": "8c7926f15b00bf2f8d20c6c69e72a8a2ce80ac6e309f1d2c87aae865509e7e78",
+      "sourcePixelsSha256": "732f53b4da8d48b9617399e07ffe408796ea941f6161189cc9497be14ebafdac",
+      "runtimePixelsSha256": "732f53b4da8d48b9617399e07ffe408796ea941f6161189cc9497be14ebafdac",
+      "visiblePixels": 7026,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/shield-hit-02.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        362,
+        543,
+        362,
+        271
+      ],
+      "sha256": "6f32d995c0fcd9b77ce410e70e12028ad6a798120f81efa1c9e2c5719253c3bf",
+      "sourcePixelsSha256": "f76fa48458d3b855ff6e64d029654bd1122aad3e9f9732a96c5af44d1240a375",
+      "runtimePixelsSha256": "f76fa48458d3b855ff6e64d029654bd1122aad3e9f9732a96c5af44d1240a375",
+      "visiblePixels": 19403,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/shield-hit-03.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        724,
+        543,
+        362,
+        271
+      ],
+      "sha256": "c45a45ec9096c7e2213a167690b61950fead28a7430b7cf2ade6610589052eb9",
+      "sourcePixelsSha256": "67647595dad03bfc17948f878dddc43a8d02b9b6b804ae271cc9c64f5c1ba017",
+      "runtimePixelsSha256": "67647595dad03bfc17948f878dddc43a8d02b9b6b804ae271cc9c64f5c1ba017",
+      "visiblePixels": 21183,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/shield-hit-04.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        1086,
+        543,
+        362,
+        271
+      ],
+      "sha256": "f2677bec5e9637a01bacb35c39dcb19a21b2788e28925f49abf8c9dd84e3d2ef",
+      "sourcePixelsSha256": "9da2293097ce6267ca05e8f6ffc8b1ce2ea0e36cbea8283acd35c41a9365cb9f",
+      "runtimePixelsSha256": "9da2293097ce6267ca05e8f6ffc8b1ce2ea0e36cbea8283acd35c41a9365cb9f",
+      "visiblePixels": 13642,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/extraction-ring-01.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        0,
+        814,
+        362,
+        272
+      ],
+      "sha256": "95c7287caf055de90780f8ed6f314184c1ae147cf340db7aa7d2f2b69629b508",
+      "sourcePixelsSha256": "3cc8a8b2df9c8c77b1adec83da5861be5413f01c709d925d20197e325a03d2ec",
+      "runtimePixelsSha256": "3cc8a8b2df9c8c77b1adec83da5861be5413f01c709d925d20197e325a03d2ec",
+      "visiblePixels": 9257,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/extraction-ring-02.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        362,
+        814,
+        362,
+        272
+      ],
+      "sha256": "28290b7c54b6fad5379d74d750b7a65d3f960ae356f0778461207347ae81b88a",
+      "sourcePixelsSha256": "bc5dea34f42e6bd1c0b78344ccc9a0a8431135b741d3fd081e9e2c5be090d057",
+      "runtimePixelsSha256": "bc5dea34f42e6bd1c0b78344ccc9a0a8431135b741d3fd081e9e2c5be090d057",
+      "visiblePixels": 19179,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/extraction-ring-03.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        724,
+        814,
+        362,
+        272
+      ],
+      "sha256": "c425927e407c02277ea5afc2ab56b00d8a8b8044f6dd90ca99ad34e8b3b05973",
+      "sourcePixelsSha256": "384b6b3b56d0008ed6d56d87a4c78c9b97edaf04dba3ee2363f6266ded4b2719",
+      "runtimePixelsSha256": "384b6b3b56d0008ed6d56d87a4c78c9b97edaf04dba3ee2363f6266ded4b2719",
+      "visiblePixels": 17137,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/effects/extraction-ring-04.png",
+      "source": "vfx-support-original.png",
+      "sourceSha256": "ce5c125294c5fa9efdcebca979d44f987b6e95c128b8887437ac2a2fe85b18d7",
+      "sourceRect": [
+        1086,
+        814,
+        362,
+        272
+      ],
+      "sha256": "e86d25e0a895ab4412dba052af707f9fecc5faeeb830c79c433652517745e633",
+      "sourcePixelsSha256": "4e065ea3049ccf57d7c32c971fb7dd06eeef984af557a0f19228730d319877f8",
+      "runtimePixelsSha256": "4e065ea3049ccf57d7c32c971fb7dd06eeef984af557a0f19228730d319877f8",
+      "visiblePixels": 11665,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/volcanic-rock.png",
+      "source": "terrain-biomes-original.png",
+      "sourceSha256": "8af2451bd85679f6cab64bd02dec565fc2792347e0ca2e3054202c1fd14b3b87",
+      "sourceRect": [
+        0,
+        0,
+        443,
+        443
+      ],
+      "sha256": "6d68ceff0ebd218f17a447c515fe95a89f50e9572c6a2e6a1db2333731d44777",
+      "sourcePixelsSha256": "5f8db80cc52048c855ca45ec8fdf5349f8c5dab4bc928922d2f31442ed1abaac",
+      "runtimePixelsSha256": "5f8db80cc52048c855ca45ec8fdf5349f8c5dab4bc928922d2f31442ed1abaac",
+      "visiblePixels": 66697,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/ice-rock.png",
+      "source": "terrain-biomes-original.png",
+      "sourceSha256": "8af2451bd85679f6cab64bd02dec565fc2792347e0ca2e3054202c1fd14b3b87",
+      "sourceRect": [
+        443,
+        0,
+        444,
+        443
+      ],
+      "sha256": "0c2cd3dbf954497b073c656eb5ee41bde89c8921f91f23cd1e87360535ee1390",
+      "sourcePixelsSha256": "e01911eab44821854ef79a00c1b2f90498d725e23ee8650c46c14de9cea85ac8",
+      "runtimePixelsSha256": "e01911eab44821854ef79a00c1b2f90498d725e23ee8650c46c14de9cea85ac8",
+      "visiblePixels": 62712,
+      "maximumCellEdgeAlpha": 0,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/jungle-tree.png",
+      "source": "terrain-biomes-original.png",
+      "sourceSha256": "8af2451bd85679f6cab64bd02dec565fc2792347e0ca2e3054202c1fd14b3b87",
+      "sourceRect": [
+        887,
+        0,
+        443,
+        443
+      ],
+      "sha256": "af35de019a81ede73e4400938fa96efd9dc2cd2403adb439fa4e54725a33889a",
+      "sourcePixelsSha256": "1680840b2ce8fda2bf71f710feec3df8feeb29258eef589a6df8170404dbdadb",
+      "runtimePixelsSha256": "1680840b2ce8fda2bf71f710feec3df8feeb29258eef589a6df8170404dbdadb",
+      "visiblePixels": 76267,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/ruined-arch.png",
+      "source": "terrain-biomes-original.png",
+      "sourceSha256": "8af2451bd85679f6cab64bd02dec565fc2792347e0ca2e3054202c1fd14b3b87",
+      "sourceRect": [
+        1330,
+        0,
+        444,
+        443
+      ],
+      "sha256": "28a948bcf1151ffc5a96dfcd3dda3f5b84334696c3241d699341a866e089b8fb",
+      "sourcePixelsSha256": "f96b46610778d1b709f3d987632040e006edbe30cc27d290421e037071d8f203",
+      "runtimePixelsSha256": "f96b46610778d1b709f3d987632040e006edbe30cc27d290421e037071d8f203",
+      "visiblePixels": 64888,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/water-pool.png",
+      "source": "terrain-biomes-original.png",
+      "sourceSha256": "8af2451bd85679f6cab64bd02dec565fc2792347e0ca2e3054202c1fd14b3b87",
+      "sourceRect": [
+        0,
+        443,
+        443,
+        444
+      ],
+      "sha256": "9cf468ce2df70496c08632b0b150b033025d70de6f868197f8a68f539c2b1452",
+      "sourcePixelsSha256": "c16343725d3d0a5a2eacf8e7446c7cdb51a69d4da7ba170e16daee04d37c98a3",
+      "runtimePixelsSha256": "c16343725d3d0a5a2eacf8e7446c7cdb51a69d4da7ba170e16daee04d37c98a3",
+      "visiblePixels": 65144,
+      "maximumCellEdgeAlpha": 0,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/lava-fissure.png",
+      "source": "terrain-biomes-original.png",
+      "sourceSha256": "8af2451bd85679f6cab64bd02dec565fc2792347e0ca2e3054202c1fd14b3b87",
+      "sourceRect": [
+        443,
+        443,
+        444,
+        444
+      ],
+      "sha256": "e2bcea219b184efadc4819774b6358281d863f6a2ecf3f99ecc009af3cda8c4d",
+      "sourcePixelsSha256": "0d1717f7dbf619daf625f578e605b77147d880e4387d02ad86795e3a890d8c88",
+      "runtimePixelsSha256": "0d1717f7dbf619daf625f578e605b77147d880e4387d02ad86795e3a890d8c88",
+      "visiblePixels": 61132,
+      "maximumCellEdgeAlpha": 1,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/glow-mushrooms.png",
+      "source": "terrain-biomes-original.png",
+      "sourceSha256": "8af2451bd85679f6cab64bd02dec565fc2792347e0ca2e3054202c1fd14b3b87",
+      "sourceRect": [
+        887,
+        443,
+        443,
+        444
+      ],
+      "sha256": "33d5fe4c0df724935fe19677ab24ebbb778edf07957921c1249a7423f9e6c9af",
+      "sourcePixelsSha256": "5937fd1d4ef840c03f7297e154bc293249821fde3f1223a6a5fc8514ae73b051",
+      "runtimePixelsSha256": "5937fd1d4ef840c03f7297e154bc293249821fde3f1223a6a5fc8514ae73b051",
+      "visiblePixels": 58399,
+      "maximumCellEdgeAlpha": 0,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/fern-dense.png",
+      "source": "terrain-biomes-original.png",
+      "sourceSha256": "8af2451bd85679f6cab64bd02dec565fc2792347e0ca2e3054202c1fd14b3b87",
+      "sourceRect": [
+        1330,
+        443,
+        444,
+        444
+      ],
+      "sha256": "8ab525ceb5e6c5ab6ef19833ad48150dd3138b0527457b7bd792c2df1c96ed7e",
+      "sourcePixelsSha256": "db54d38e55449ca034782f1ec326bdca46c0e21588877f84bbc0267ca49860fd",
+      "runtimePixelsSha256": "db54d38e55449ca034782f1ec326bdca46c0e21588877f84bbc0267ca49860fd",
+      "visiblePixels": 60054,
+      "maximumCellEdgeAlpha": 0,
+      "visibleEdgePixels": 0,
+      "pixelsUnchanged": true
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/barrier-damaged.png",
+      "source": "/game/p0-sprites-20261113/props/barrier-damaged.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "b318692bebc81240a3796f4d91d6c000e61f530a0c67ea0dc3b5213d48514a1a",
+      "sourcePixelsSha256": "104092bef697dbe610c52da04e8bf615031faee0d6b45ea3cc69f483b79d8567",
+      "runtimePixelsSha256": "104092bef697dbe610c52da04e8bf615031faee0d6b45ea3cc69f483b79d8567",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/barrier-intact.png",
+      "source": "/game/p0-sprites-20261113/props/barrier-intact.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "f849f17a5f643a584b32802f10b4fe6474c390b4a9355dff17a35fa29dba4552",
+      "sourcePixelsSha256": "544d15f031eecad8afe203439c8da6cc0a835198a1af111d76ee24af97be93b3",
+      "runtimePixelsSha256": "544d15f031eecad8afe203439c8da6cc0a835198a1af111d76ee24af97be93b3",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/beacon-active.png",
+      "source": "/game/p0-sprites-20261113/props/beacon-active.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "68b81ec0d2e83a704c74d43fbafb51afe275fc5be223ea9341aea7e57957bc3e",
+      "sourcePixelsSha256": "52bb7b9a0ead33bada90fc10c0d56aea9dce3fc73abd3ec26c50b6bb540c3d2c",
+      "runtimePixelsSha256": "52bb7b9a0ead33bada90fc10c0d56aea9dce3fc73abd3ec26c50b6bb540c3d2c",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/beacon-disabled.png",
+      "source": "/game/p0-sprites-20261113/props/beacon-disabled.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "cec53d29dd5059a2de587e1596751e7e00feaa791f6394765ba0e0b23b64f1af",
+      "sourcePixelsSha256": "0e5188a5f88eb18648adcad34226562f398d0193e4aa397882680a6a27684973",
+      "runtimePixelsSha256": "0e5188a5f88eb18648adcad34226562f398d0193e4aa397882680a6a27684973",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/core-active.png",
+      "source": "/game/p0-sprites-20261113/props/core-active.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "54b81aa56f9f9f779e68acf57c04b2261bb827f2fc4a59ae81a5fd527ff67f9e",
+      "sourcePixelsSha256": "229e779a8b1a693c154bdc1b130d6ab8b0fd4289911d5a3f459bd1bd1e4ed5f6",
+      "runtimePixelsSha256": "229e779a8b1a693c154bdc1b130d6ab8b0fd4289911d5a3f459bd1bd1e4ed5f6",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/core-disabled.png",
+      "source": "/game/p0-sprites-20261113/props/core-disabled.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "539c70d14132fbb06c07fd2a2ad203c373e0d2c53c3df9c0f055f962c649f2ef",
+      "sourcePixelsSha256": "53b8136cab26c4097677e6ef562b7e1bf77d2f53c3bb64cd85d2ace591c0d499",
+      "runtimePixelsSha256": "53b8136cab26c4097677e6ef562b7e1bf77d2f53c3bb64cd85d2ace591c0d499",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/medical-empty.png",
+      "source": "/game/p0-sprites-20261113/props/medical-empty.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "b2215e72a0a9cdf5c3de3f4ff5df0c679453f3f3660745319748086a591ccc99",
+      "sourcePixelsSha256": "b6ac09f4c4c5c8f31d28104ffaa5192e9617798d5803ed379fdd87de260dc2de",
+      "runtimePixelsSha256": "b6ac09f4c4c5c8f31d28104ffaa5192e9617798d5803ed379fdd87de260dc2de",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/medical-stocked.png",
+      "source": "/game/p0-sprites-20261113/props/medical-stocked.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "255bd1a8080a79ddba06f7216080a58b491cebc1a3e7998e58be59dded82a111",
+      "sourcePixelsSha256": "d491521d3b00a2fc48fc0f44f98b27d2c233cab750f14ba6f018ab54a25274d5",
+      "runtimePixelsSha256": "d491521d3b00a2fc48fc0f44f98b27d2c233cab750f14ba6f018ab54a25274d5",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/relay-active.png",
+      "source": "/game/p0-sprites-20261113/props/relay-active.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "14e21a25299af1357c8b505a2f11b29c7bd1cdf2fe3073ba4baeb16d8fc5000d",
+      "sourcePixelsSha256": "a1801faf2d4e07e13e3cee59029e1d8269c066ba0f9724ca5c145898ed2a2168",
+      "runtimePixelsSha256": "a1801faf2d4e07e13e3cee59029e1d8269c066ba0f9724ca5c145898ed2a2168",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/relay-disabled.png",
+      "source": "/game/p0-sprites-20261113/props/relay-disabled.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "ae089528f195bac9cd7555ff88d660f1aa8d938bd26759f934649473986ecb5e",
+      "sourcePixelsSha256": "1aacc03334ae88f6f6c74eb5caa9579481a5479a4c2ad75329f086e57c234b6a",
+      "runtimePixelsSha256": "1aacc03334ae88f6f6c74eb5caa9579481a5479a4c2ad75329f086e57c234b6a",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/supply-open.png",
+      "source": "/game/p0-sprites-20261113/props/supply-open.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "0404b9ef730142c7926717919f2f7cc26205af6ab55f33f42758c3c278e86900",
+      "sourcePixelsSha256": "42baf8a8d6726537e1643858989d056069cf1927993750f8311c97ad56ec12d9",
+      "runtimePixelsSha256": "42baf8a8d6726537e1643858989d056069cf1927993750f8311c97ad56ec12d9",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/supply-sealed.png",
+      "source": "/game/p0-sprites-20261113/props/supply-sealed.png",
+      "sourceRect": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "e18fd39d66a9c6bbf2838f3d4994e06ad59a7f9dfe33dc29f1d4ad9a958023b8",
+      "sourcePixelsSha256": "db55f7ccfaa384f2f360baaa2ae8e8a3382bbe02e1459ac5e19e23e46024d5a0",
+      "runtimePixelsSha256": "db55f7ccfaa384f2f360baaa2ae8e8a3382bbe02e1459ac5e19e23e46024d5a0",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s01.png",
+      "source": "/game/p0-sprites-20261113/structures/s01-s06.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "269ec0bd0c7f0b59352aad29da85556cac5ab308b8c5e8f065929ef386798bf2",
+      "sourcePixelsSha256": "722185377c4e2a5dc966cca4005f0ce5a764f9772b68ec9242476119f46bfd16",
+      "runtimePixelsSha256": "722185377c4e2a5dc966cca4005f0ce5a764f9772b68ec9242476119f46bfd16",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s02.png",
+      "source": "/game/p0-sprites-20261113/structures/s01-s06.png",
+      "sourceRect": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "sha256": "aa782667c149c95594b9b8ed14110d2e46e9edb05327035ed2d580cbbd6523ae",
+      "sourcePixelsSha256": "ef9c20209b13699c5ec43d9fce376f6e53a3f59b567f12c2eabc50621e57e9b3",
+      "runtimePixelsSha256": "ef9c20209b13699c5ec43d9fce376f6e53a3f59b567f12c2eabc50621e57e9b3",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s03.png",
+      "source": "/game/p0-sprites-20261113/structures/s01-s06.png",
+      "sourceRect": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "sha256": "f8e5024e9299c75058f1eb7a28ffeae5ab1d8de23513ce5ac80381bf48131c30",
+      "sourcePixelsSha256": "d05badb00129d044e7ae7102a325e6ac2023e45f7a3efd50ba6af1c07eff261b",
+      "runtimePixelsSha256": "d05badb00129d044e7ae7102a325e6ac2023e45f7a3efd50ba6af1c07eff261b",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s04.png",
+      "source": "/game/p0-sprites-20261113/structures/s01-s06.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "sha256": "346111d46667e356456ffdba30e4313e5868dbd17eb535c50bc7fdd3d103ae44",
+      "sourcePixelsSha256": "b96aec6857f010475e4e4819c345f1eeb2d281e64a64129bb96d76747dfe5025",
+      "runtimePixelsSha256": "b96aec6857f010475e4e4819c345f1eeb2d281e64a64129bb96d76747dfe5025",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s05.png",
+      "source": "/game/p0-sprites-20261113/structures/s01-s06.png",
+      "sourceRect": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "sha256": "30f92893ca9bf379d808d5fb2204c48d7e01cc407640823ed731b4a5aab0e5d1",
+      "sourcePixelsSha256": "e0c44974447e12ba2bd1bb8292084eb8f2a3228269794bfaaeb692e57183f6d4",
+      "runtimePixelsSha256": "e0c44974447e12ba2bd1bb8292084eb8f2a3228269794bfaaeb692e57183f6d4",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s06.png",
+      "source": "/game/p0-sprites-20261113/structures/s01-s06.png",
+      "sourceRect": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "sha256": "1889f71bfc7a08f7be6f0421740913bdf22f0d8134406ac9c0f0350e466db77c",
+      "sourcePixelsSha256": "a212538bdd83337c207ea492c06d2ab6bb06b664d6bd0e0bfd6d9fca32deb26b",
+      "runtimePixelsSha256": "a212538bdd83337c207ea492c06d2ab6bb06b664d6bd0e0bfd6d9fca32deb26b",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s07.png",
+      "source": "/game/p0-sprites-20261113/structures/s07-s12.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "4bffee817b1ba2689b5b3c2db2a4f6b1ac6d68c9e91cfc93e1c18a40e131505d",
+      "sourcePixelsSha256": "0ed3a086f18b66a9a3895d8ce715170b9bc8c5f32cc6cd80426ababf0223533a",
+      "runtimePixelsSha256": "0ed3a086f18b66a9a3895d8ce715170b9bc8c5f32cc6cd80426ababf0223533a",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s08.png",
+      "source": "/game/p0-sprites-20261113/structures/s07-s12.png",
+      "sourceRect": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "sha256": "b60e79ec81b96b9db60070d86ab9931ea8e46582e5a097aec7526e3cc9824b4c",
+      "sourcePixelsSha256": "daa8a36ed9dc4b0e2c6be9b0467857d78bbd85f40b420c2c7e69754f0775fe5f",
+      "runtimePixelsSha256": "daa8a36ed9dc4b0e2c6be9b0467857d78bbd85f40b420c2c7e69754f0775fe5f",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s09.png",
+      "source": "/game/p0-sprites-20261113/structures/s07-s12.png",
+      "sourceRect": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "sha256": "8b97532867a6c83c9f112e5b695c634e469f6891b2fc464317cc8a4a7c1a50fb",
+      "sourcePixelsSha256": "7e0e1dc6a2ee22749b28ef372302fba709a8012386c4a135b631c43c08cd7d1e",
+      "runtimePixelsSha256": "7e0e1dc6a2ee22749b28ef372302fba709a8012386c4a135b631c43c08cd7d1e",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s10.png",
+      "source": "/game/p0-sprites-20261113/structures/s07-s12.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "sha256": "b67a27ac38e24cfbb6e9c63edc1635ea26b2c407ed4ac727b18a241d88541dc7",
+      "sourcePixelsSha256": "93b0e6a44fb09df4ffa696b59ee0de76dcc57f85963a0ed94539c3de2ec5a7a3",
+      "runtimePixelsSha256": "93b0e6a44fb09df4ffa696b59ee0de76dcc57f85963a0ed94539c3de2ec5a7a3",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s11.png",
+      "source": "/game/p0-sprites-20261113/structures/s07-s12.png",
+      "sourceRect": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "sha256": "c87eb8b34d4ec1152b369237e997adf299073689e7d19e4a6bfc3241aac3b5d0",
+      "sourcePixelsSha256": "6065d3500916e66feba6a19433f1e860702f1f55079656eb62648afd98368659",
+      "runtimePixelsSha256": "6065d3500916e66feba6a19433f1e860702f1f55079656eb62648afd98368659",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s12.png",
+      "source": "/game/p0-sprites-20261113/structures/s07-s12.png",
+      "sourceRect": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "sha256": "e8c372ac25df23ea75bc804b8ddd9eed6aca96d04d579286b7b90572e598d003",
+      "sourcePixelsSha256": "8fff2a2238299bf47b38d4254d2e6d7e4d66b9214039efa574d8f34a2d7b4a83",
+      "runtimePixelsSha256": "8fff2a2238299bf47b38d4254d2e6d7e4d66b9214039efa574d8f34a2d7b4a83",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s13.png",
+      "source": "/game/p0-sprites-20261113/structures/s13-s18.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "8ff90e0e1822a235e3d15a64242a65283245340d31ec3d40e45a3c416f93d5cb",
+      "sourcePixelsSha256": "e287262614b7e9513f6556e691c052aa43bc5d679d2c28ad2f6703a9a69a7fdd",
+      "runtimePixelsSha256": "e287262614b7e9513f6556e691c052aa43bc5d679d2c28ad2f6703a9a69a7fdd",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s14.png",
+      "source": "/game/p0-sprites-20261113/structures/s13-s18.png",
+      "sourceRect": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "sha256": "d6006905101a821b76896291890a1078b5d2a9da504e96b67156950a683339e6",
+      "sourcePixelsSha256": "457902061f42ed363e6610625d3939045b21ad5b6a5414ca41da3b89a0fb05e8",
+      "runtimePixelsSha256": "457902061f42ed363e6610625d3939045b21ad5b6a5414ca41da3b89a0fb05e8",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s15.png",
+      "source": "/game/p0-sprites-20261113/structures/s13-s18.png",
+      "sourceRect": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "sha256": "a3abf8c61cd427764a7e016aceddaaddb8ddee5de7f973cfef863430f5029ecf",
+      "sourcePixelsSha256": "1ca00a653d9a7f6c8587b9241de7fc06e10b8a7b7812fb3e6c67809c6df03576",
+      "runtimePixelsSha256": "1ca00a653d9a7f6c8587b9241de7fc06e10b8a7b7812fb3e6c67809c6df03576",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s16.png",
+      "source": "/game/p0-sprites-20261113/structures/s13-s18.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "sha256": "4236468e424abf24020c2dd543498be34794ebe0f533228c4414bb4e534c774c",
+      "sourcePixelsSha256": "9add5cb178d65cd2993a22c56a7e5d1892e35792dd7963a404e1ab290da251d8",
+      "runtimePixelsSha256": "9add5cb178d65cd2993a22c56a7e5d1892e35792dd7963a404e1ab290da251d8",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s17.png",
+      "source": "/game/p0-sprites-20261113/structures/s13-s18.png",
+      "sourceRect": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "sha256": "48534378e3cc6232094821aed5c595f9dbbf7d8ae95734904ff95df24ac3904d",
+      "sourcePixelsSha256": "a53745d87ffc9babf46aa725f2699cb87f237f82a62d66a571a80c7fb63b8d10",
+      "runtimePixelsSha256": "a53745d87ffc9babf46aa725f2699cb87f237f82a62d66a571a80c7fb63b8d10",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    },
+    {
+      "src": "/game/clan-war/v235/terrain/w3-s18.png",
+      "source": "/game/p0-sprites-20261113/structures/s13-s18.png",
+      "sourceRect": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "sha256": "32308a68e202c18a98a55a1a18079314f278ab1360eb9f53a2bcdce207ff2a14",
+      "sourcePixelsSha256": "01310f68558d9da2ec0d3fb60a89e00f04f2d22093ff68440d1c78bbb18deec2",
+      "runtimePixelsSha256": "01310f68558d9da2ec0d3fb60a89e00f04f2d22093ff68440d1c78bbb18deec2",
+      "pixelsUnchanged": true,
+      "generatedNewAsset": false
+    }
+  ]
+}

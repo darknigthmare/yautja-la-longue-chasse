@@ -44,6 +44,7 @@ export interface WarRtsEscortV234 extends WarRtsPointV234 {
 }
 export interface WarRtsEffectV234 extends WarRtsPointV234 {
   id: number; kind: "shot" | "impact" | "order"; toX?: number; toY?: number;
+  sourceId?: string; targetId?: string;
   side: "ally" | "enemy"; life: number;
 }
 export interface WarRtsStateV234 {
@@ -130,16 +131,22 @@ function navigation(t: WarRtsTerrainV234, radius: number, power: boolean) {
 /** A* uses a hidden spatial index, followed by swept-circle line smoothing.
  * Diagonal transitions are checked against the actual obstacles, including
  * both incident corners. The requested final coordinate is preserved. */
-export function findPathWarRts25dV234(t: WarRtsTerrainV234, from: WarRtsPointV234, to: WarRtsPointV234, radius = RADIUS, power = true): WarRtsPointV234[] | null {
-  if (!canStandWarRts25dV234(t, from, radius, power) || !canStandWarRts25dV234(t, to, radius, power)) return null;
-  if (clearSegmentWarRts25dV234(t, from, to, radius, power)) return distance(from, to) < .1 ? [] : [copyPoint(to)];
+export function findPathWarRts25dV234(t: WarRtsTerrainV234, from: WarRtsPointV234, to: WarRtsPointV234, radius = RADIUS, power = true, blockers: readonly (WarRtsPointV234 & { radius: number })[] = []): WarRtsPointV234[] | null {
+  // Temporary stationary bodies use the same swept geometry as terrain, but
+  // leave the terrain's cached navigation cells intact. This permits an actor
+  // to route around a compact group instead of oscillating at its near edge.
+  const bodyFree = (p: WarRtsPointV234) => blockers.every(b => distance(p, b) >= radius + b.radius + .5);
+  const clear = (a: WarRtsPointV234, b: WarRtsPointV234) => clearSegmentWarRts25dV234(t, a, b, radius, power) && blockers.every(o => !segmentCircle(a, b, o, radius + o.radius + .5));
+  if (!canStandWarRts25dV234(t, from, radius, power) || !canStandWarRts25dV234(t, to, radius, power) || !bodyFree(from) || !bodyFree(to)) return null;
+  if (clear(from, to)) return distance(from, to) < .1 ? [] : [copyPoint(to)];
   const { cols, rows, cells } = navigation(t, radius, power);
   const point = (index: number) => ({ x: (index % cols + .5) * NAV, y: (Math.floor(index / cols) + .5) * NAV });
+  const open = (index: number) => cells[index] && bodyFree(point(index));
   const nearest = (p: WarRtsPointV234) => {
     const cx = Math.floor(p.x / NAV), cy = Math.floor(p.y / NAV); let best = -1, cost = Infinity;
     for (let y = Math.max(0, cy - 3); y <= Math.min(rows - 1, cy + 3); y++) for (let x = Math.max(0, cx - 3); x <= Math.min(cols - 1, cx + 3); x++) {
       const i = y * cols + x, d = distance(p, point(i));
-      if (cells[i] && d < cost && clearSegmentWarRts25dV234(t, p, point(i), radius, power)) { cost = d; best = i; }
+      if (open(i) && d < cost && clear(p, point(i))) { cost = d; best = i; }
     }
     return best;
   };
@@ -155,9 +162,9 @@ export function findPathWarRts25dV234(t: WarRtsTerrainV234, from: WarRtsPointV23
     const x = at % cols, y = Math.floor(at / cols), a = point(at);
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       if (!dx && !dy || x + dx < 0 || x + dx >= cols || y + dy < 0 || y + dy >= rows) continue;
-      const ni = (y + dy) * cols + x + dx; if (!cells[ni] || closed[ni]) continue;
-      if (dx && dy && (!cells[y * cols + x + dx] || !cells[(y + dy) * cols + x])) continue;
-      const b = point(ni); if (!clearSegmentWarRts25dV234(t, a, b, radius, power)) continue;
+      const ni = (y + dy) * cols + x + dx; if (!open(ni) || closed[ni]) continue;
+      if (dx && dy && (!open(y * cols + x + dx) || !open((y + dy) * cols + x))) continue;
+      const b = point(ni); if (!clear(a, b)) continue;
       const cost = g[at] + distance(a, b); if (cost >= g[ni]) continue;
       g[ni] = cost; parent[ni] = at; push(ni, cost + distance(b, point(goal)));
     }
@@ -167,7 +174,7 @@ export function findPathWarRts25dV234(t: WarRtsTerrainV234, from: WarRtsPointV23
   while (current !== start) { raw.push(point(current)); current = parent[current]; if (current < 0) return null; }
   raw.push(point(start)); raw.reverse();
   const path: WarRtsPointV234[] = []; let anchor = from, i = 0;
-  while (i < raw.length) { let last = i; while (last + 1 < raw.length && clearSegmentWarRts25dV234(t, anchor, raw[last + 1], radius, power)) last++; path.push(raw[last]); anchor = raw[last]; i = last + 1; }
+  while (i < raw.length) { let last = i; while (last + 1 < raw.length && clear(anchor, raw[last + 1])) last++; path.push(raw[last]); anchor = raw[last]; i = last + 1; }
   return path;
 }
 function freePoint(t: WarRtsTerrainV234, desired: WarRtsPointV234, used: WarRtsPointV234[] = [], radius = RADIUS, power = true): WarRtsPointV234 | null {
@@ -198,7 +205,7 @@ function makeTerrain(map: WarSourceMapV128): WarRtsTerrainV234 {
   }
   return t;
 }
-function makeMembers(def: WarUnitDefinitionV6, squadId: string, side: "ally" | "enemy", origin: WarRtsPointV234, t: WarRtsTerrainV234, used: WarRtsPointV234[], power: boolean): WarRtsUnitV234[] {
+export function makeWarRtsMembersV234(def: WarUnitDefinitionV6, squadId: string, side: "ally" | "enemy", origin: WarRtsPointV234, t: WarRtsTerrainV234, used: WarRtsPointV234[], power: boolean): WarRtsUnitV234[] {
   const count = Math.max(1, Math.min(100, Math.floor(def.fullMembers))), result: WarRtsUnitV234[] = [];
   for (let i = 0; i < count; i++) {
     const p = freePoint(t, { x: origin.x + i % 3 * 24, y: origin.y + Math.floor(i / 3) * 25 }, used, RADIUS, power);
@@ -222,14 +229,14 @@ export function createWarRts25dV234(id: string, rules: Rules): WarRtsStateV234 {
     if (number >= 3) break;
     const def = rules.units.find(u => u.id === unitId);
     if (!def || def.commandPoints + pcCommitted > mission.pcMaximum) continue;
-    units.push(...makeMembers(def, `W234-${id}-ALLY-${number + 1}`, "ally", { x: terrain.start.x - 12 + number * 50, y: terrain.start.y + number * 38 }, terrain, used, source.base.power));
+    units.push(...makeWarRtsMembersV234(def, `W234-${id}-ALLY-${number + 1}`, "ally", { x: terrain.start.x - 12 + number * 50, y: terrain.start.y + number * 38 }, terrain, used, source.base.power));
     pcCommitted += def.commandPoints; number++;
   }
   if (number < 2) throw new Error("Le plafond de commandement ne permet pas deux détachements.");
   for (let i = 0; i < source.base.enemies.length; i++) {
     const enemy = source.base.enemies[i], def = rules.units.find(u => u.id === enemy.unitId);
     if (!def) throw new Error("Profil W3 rival absent.");
-    units.push(...makeMembers(def, `W234-${id}-RIVAL-${i + 1}`, "enemy", world(enemy), terrain, used, source.base.power));
+    units.push(...makeWarRtsMembersV234(def, `W234-${id}-RIVAL-${i + 1}`, "enemy", world(enemy), terrain, used, source.base.power));
   }
   const state: WarRtsStateV234 = {
     version: 234, mode: "free-exercise", sourceSha: rules.metadata.sha256, mission, map, terrain, units,
@@ -275,8 +282,8 @@ function planOrder(s: WarRtsStateV234, unit: WarRtsUnitV234, order: WarRtsOrderV
 function finishOrder(s: WarRtsStateV234, u: WarRtsUnitV234) {
   const next = u.queue.shift(); if (next) planOrder(s, u, next); else { u.order = { kind: "hold" }; u.path = []; }
 }
-function emit(s: WarRtsStateV234, kind: WarRtsEffectV234["kind"], p: WarRtsPointV234, side: "ally" | "enemy", to?: WarRtsPointV234) {
-  s.effects.push({ id: s.nextEffect++, kind, ...copyPoint(p), side, life: kind === "order" ? .9 : .22, ...(to ? { toX: to.x, toY: to.y } : {}) });
+function emit(s: WarRtsStateV234, kind: WarRtsEffectV234["kind"], p: WarRtsPointV234, side: "ally" | "enemy", to?: WarRtsPointV234, sourceId?: string, targetId?: string) {
+  s.effects.push({ id: s.nextEffect++, kind, ...copyPoint(p), side, life: kind === "order" ? .9 : .22, ...(to ? { toX: to.x, toY: to.y } : {}), ...(sourceId ? { sourceId } : {}), ...(targetId ? { targetId } : {}) });
   if (s.effects.length > 150) s.effects.splice(0, s.effects.length - 150);
 }
 export function commandWarRts25dV234(current: WarRtsStateV234, command: WarRtsCommandV234): WarRtsUpdateV234 {
@@ -370,7 +377,16 @@ export function commandWarRts25dV234(current: WarRtsStateV234, command: WarRtsCo
 }
 function moveUnit(s: WarRtsStateV234, u: WarRtsUnitV234, dt: number) {
   while (u.path.length && distance(u, u.path[0]) < 1) u.path.shift();
-  const goal = u.path[0]; if (!goal) return;
+  let goal = u.path[0]; if (!goal) return;
+  if (s.time >= u.repathAt) {
+    const stationary = s.units.filter(o => o.id !== u.id && alive(o) && !o.path.length && distance(o, u) < 160);
+    const length = distance(u, goal), fraction = Math.min(1, 8 / length), ahead = { x: u.x + (goal.x - u.x) * fraction, y: u.y + (goal.y - u.y) * fraction };
+    if (stationary.some(o => segmentCircle(u, ahead, o, u.radius + o.radius + .5))) {
+      const detour = findPathWarRts25dV234(s.terrain, u, goal, u.radius, s.power, stationary);
+      u.repathAt = s.time + .7;
+      if (detour?.length) { u.path = [...detour, ...u.path.slice(1)]; goal = u.path[0]; }
+    }
+  }
   const d = distance(u, goal), amount = Math.min(d, u.speed * dt), base = Math.atan2(goal.y - u.y, goal.x - u.x);
   const others = s.units.filter(o => o.id !== u.id && alive(o) && distance(o, u) < 70);
   for (const turn of [0, .45, -.45, .85, -.85, 1.25, -1.25, 1.6, -1.6, 2.1, -2.1]) {
@@ -401,7 +417,7 @@ function attack(s: WarRtsStateV234, u: WarRtsUnitV234, target: WarRtsUnitV234) {
   if (u.side === "ally") s.ravRemaining = Math.max(0, Math.round((s.ravRemaining - cost) * 1000) / 1000);
   u.cooldown = ranged ? 1.45 : .95; u.facing = Math.atan2(target.y - u.y, target.x - u.x);
   target.hp = Math.max(0, target.hp - damage);
-  emit(s, "shot", u, u.side, target); emit(s, "impact", target, target.side);
+  emit(s, "shot", u, u.side, target, u.id, target.id); emit(s, "impact", target, target.side, undefined, u.id, target.id);
   if (target.hp === 0) { target.status = "down"; target.path = []; target.queue = []; target.order = { kind: "hold" }; }
 }
 function windowBlocked(s: WarRtsStateV234, o: WarRtsObjectiveV234) {
@@ -469,7 +485,7 @@ function update(s: WarRtsStateV234, dt: number) {
   const environmentBeat = Math.floor((s.time + 1e-8) / 3);
   if (environmentBeat > previousEnvironmentBeat && [3, 4].includes(environmentBeat % 8)) {
     for (const u of s.units) if (alive(u) && s.terrain.hazards.some(p => distance(p, u) <= p.radius)) {
-      u.hp = Math.max(0, u.hp - 2); emit(s, "impact", u, u.side);
+      u.hp = Math.max(0, u.hp - 2); emit(s, "impact", u, u.side, undefined, undefined, u.id);
       if (u.hp === 0) { u.status = "down"; u.path = []; u.queue = []; u.order = { kind: "hold" }; }
     }
     if (s.escort?.secured && s.terrain.hazards.some(p => distance(p, s.escort!) <= p.radius)) s.escort.hp = Math.max(0, s.escort.hp - 2);
@@ -526,12 +542,21 @@ export function serializeWarRts25dV234(s: WarRtsStateV234): string {
 }
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const bounded = (v: unknown, min: number, max: number): v is number => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
-export function restoreWarRts25dV234(raw: unknown, rules: Rules): WarRtsStateV234 | null {
+export function restoreWarRts25dV234(raw: unknown, rules: Rules, reinforcementRoster: readonly { unitId: string; squadId: string }[] = []): WarRtsStateV234 | null {
   try {
     if (typeof raw === "string" && raw.length > 500000) return null;
     const v: unknown = typeof raw === "string" ? JSON.parse(raw) : raw;
     if (!record(v) || v.version !== 234 || v.mode !== "free-exercise" || v.sourceSha !== rules.metadata.sha256 || typeof v.missionId !== "string") return null;
     const s = createWarRts25dV234(v.missionId, rules);
+    // V235 may restore paid arrivals, using source-derived profiles only. The
+    // caller validates its payment ledger; snapshots never provide unit stats.
+    if (reinforcementRoster.length > 16 || new Set(reinforcementRoster.map(r => r.squadId)).size !== reinforcementRoster.length) return null;
+    const used = s.units.map(copyPoint);
+    for (const entry of reinforcementRoster) {
+      const def = rules.units.find(u => u.id === entry.unitId);
+      if (!def || !new RegExp(`^W235-${s.mission.id}-RENFORT-[1-9][0-9]{0,4}$`).test(entry.squadId)) return null;
+      s.units.push(...makeWarRtsMembersV234(def, entry.squadId, "ally", s.terrain.extraction, s.terrain, used, s.power));
+    }
     if (!["active", "victory", "defeat", "retreat"].includes(String(v.phase)) || typeof v.paused !== "boolean" || !bounded(v.time, 0, 259200) || !bounded(v.ravRemaining, 0, s.initialRav) ||
       typeof v.power !== "boolean" || typeof v.airlockStable !== "boolean" || typeof v.extractionRequested !== "boolean") return null;
     s.phase = v.phase as WarRtsStateV234["phase"]; s.paused = v.paused; s.time = v.time; s.ravRemaining = v.ravRemaining;

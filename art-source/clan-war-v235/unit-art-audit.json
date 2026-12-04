@@ -1,0 +1,1844 @@
+{
+  "generatedOn": "2026-12-04",
+  "generator": "built-in image_gen.imagegen",
+  "pixelProcessing": "geometric-crops-only",
+  "meaningfulAlphaThreshold": 16,
+  "pivotMethod": "median opaque x in lower torso band, max opaque foot y; not collision geometry",
+  "sources": [
+    {
+      "id": "u02-right",
+      "src": "art-source/clan-war-v235/u02-right-original.png",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "431938f02702c73c94fc6dcc490f21ee1606071a14c74086caf867513a14e557",
+      "fullyTransparentFraction": 0.6829557247947254,
+      "maxAlpha": 255
+    },
+    {
+      "id": "u02-left",
+      "src": "art-source/clan-war-v235/u02-left-original.png",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "d08af6708f98e801ca230cb603650161a40e894f4d9067378a1e05be4485d027",
+      "fullyTransparentFraction": 0.6723479645513466,
+      "maxAlpha": 255
+    },
+    {
+      "id": "u05-right",
+      "src": "art-source/clan-war-v235/u05-right-original.png",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "9f73fb60be608cc5cbf1f22bc66468319621df441a3bbf6e7d27a75d6bac54cf",
+      "fullyTransparentFraction": 0.6812451034258213,
+      "maxAlpha": 255
+    },
+    {
+      "id": "u05-left",
+      "src": "art-source/clan-war-v235/u05-left-original.png",
+      "width": 1491,
+      "height": 1055,
+      "sha256": "afb1233ed742a9e492e76d94685b1f4bfffb3834bf628aae1cdfba58076ed390",
+      "fullyTransparentFraction": 0.6471753109494248,
+      "maxAlpha": 255
+    },
+    {
+      "id": "u09-right",
+      "src": "art-source/clan-war-v235/u09-right-guard-original.png",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "d23c4c39bc5a45512b0af37818b9f32e50548135b84d613062757d873c470cf8",
+      "fullyTransparentFraction": 0.678205411922713,
+      "maxAlpha": 255
+    },
+    {
+      "id": "u09-left",
+      "src": "art-source/clan-war-v235/u09-left-original.png",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "b5f1180537790d01ca8cb005d5431ca957ae854babda6070af75b14ce87ea512",
+      "fullyTransparentFraction": 0.5768030839514463,
+      "maxAlpha": 255
+    },
+    {
+      "id": "u09-left-attack",
+      "src": "art-source/clan-war-v235/u09-left-attack-separated-original.png",
+      "width": 2048,
+      "height": 768,
+      "sha256": "cebd753c8985822eac097005d967b0cc00c6136d7cd9b2791be6034b1c08a39e",
+      "fullyTransparentFraction": 0.6776301066080729,
+      "maxAlpha": 254
+    },
+    {
+      "id": "u20-right",
+      "src": "art-source/clan-war-v235/u20-right-original.png",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "f8e9cf44abbc6d428308503793f95e0f224534261f34f452aae374f45900c0ab",
+      "fullyTransparentFraction": 0.6714335134255162,
+      "maxAlpha": 255
+    },
+    {
+      "id": "u20-left",
+      "src": "art-source/clan-war-v235/u20-left-carry-correction-original.png",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "da1de831a060a4e9628edca2d805b1e828cdc888f851fd5309eb47b3b92006d0",
+      "fullyTransparentFraction": 0.6424248089700152,
+      "maxAlpha": 255
+    }
+  ],
+  "frames": [
+    {
+      "unitId": "W3-U02",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u02-right-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        47,
+        24,
+        307,
+        463
+      ],
+      "file": "public/game/clan-war/v235/units/u02/right/walk-00.png",
+      "sha256": "b8a57da07ee746c9f2e4eaed2dda061050ec2defcc0a925b7987cf1f8d0227c7",
+      "rawPixelSha256": "b14c7f78632bfdba65086161876b3f0d2c1e4b4607f3a4c87085bf75558ca6eb",
+      "width": 307,
+      "height": 463,
+      "pivot": [
+        128,
+        453
+      ],
+      "transparentPixels": 75706,
+      "meaningfulPixels": 54761,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u02-right-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        457,
+        24,
+        205,
+        464
+      ],
+      "file": "public/game/clan-war/v235/units/u02/right/walk-01.png",
+      "sha256": "05f50a89efedfebb59f3fb1cab0a33146cd6dca662734b9f814f0707f842dcaa",
+      "rawPixelSha256": "6d9a7c795881fbafe98941e8baad2f858b1eb69e95ad7dfe06a769d004b8d5f4",
+      "width": 205,
+      "height": 464,
+      "pivot": [
+        86,
+        454
+      ],
+      "transparentPixels": 42414,
+      "meaningfulPixels": 44577,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u02-right-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        760,
+        24,
+        320,
+        463
+      ],
+      "file": "public/game/clan-war/v235/units/u02/right/walk-02.png",
+      "sha256": "ae35c18b1489bd705cc1cb85b222bacbb876c68edcfea83e83882e89e6de3067",
+      "rawPixelSha256": "84d6b55f523bcfe4fe3f78772d460025e8bd881bc8b09086420c1ec1e2029689",
+      "width": 320,
+      "height": 463,
+      "pivot": [
+        135,
+        453
+      ],
+      "transparentPixels": 84453,
+      "meaningfulPixels": 52592,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u02-right-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1170,
+        24,
+        204,
+        460
+      ],
+      "file": "public/game/clan-war/v235/units/u02/right/walk-03.png",
+      "sha256": "02ac533380d734586f36d18303a03a9b23e88bb981f08cfe542365c705671b60",
+      "rawPixelSha256": "dd19a31650287c4700ab05199551d495915d00ad329f1538e8cc9e7eb6dff335",
+      "width": 204,
+      "height": 460,
+      "pivot": [
+        99,
+        450
+      ],
+      "transparentPixels": 40717,
+      "meaningfulPixels": 44681,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u02-right-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        96,
+        566,
+        201,
+        493
+      ],
+      "file": "public/game/clan-war/v235/units/u02/right/idle-00.png",
+      "sha256": "7e4d26eabfc6266d0beba4b5298d4f62877af05c1fe67ad238032c8b960b5f18",
+      "rawPixelSha256": "5095a2a0885845405180a4501503fcb9d9e27147714eb984f5c8675a87dcc0f6",
+      "width": 201,
+      "height": 493,
+      "pivot": [
+        98,
+        483
+      ],
+      "transparentPixels": 35612,
+      "meaningfulPixels": 54717,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u02-right-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        461,
+        567,
+        217,
+        492
+      ],
+      "file": "public/game/clan-war/v235/units/u02/right/idle-01.png",
+      "sha256": "f71d7ecd2aadd299a1c37925c33852d5fb96f4e36b6ab01743087ea8a5c1e349",
+      "rawPixelSha256": "82667ec55900c76e4591479d5ba5725b6a2e52db55ad357a7389c090af742474",
+      "width": 217,
+      "height": 492,
+      "pivot": [
+        95,
+        482
+      ],
+      "transparentPixels": 40509,
+      "meaningfulPixels": 53819,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u02-right-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        823,
+        567,
+        202,
+        492
+      ],
+      "file": "public/game/clan-war/v235/units/u02/right/idle-02.png",
+      "sha256": "230821ec21040951a27b471b55d28fa3c6e1c8f36f1e95212e92e0697c1feb20",
+      "rawPixelSha256": "c023576f5d2e62ac0a60b0d5994b3f583b872348694680083ef7b58306b50792",
+      "width": 202,
+      "height": 492,
+      "pivot": [
+        94,
+        482
+      ],
+      "transparentPixels": 38823,
+      "meaningfulPixels": 51834,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u02-right-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1185,
+        568,
+        201,
+        491
+      ],
+      "file": "public/game/clan-war/v235/units/u02/right/idle-03.png",
+      "sha256": "20edf1c88a5b59c47602f889e5c4efba7f040f62b1a9f9749a0ac2a57c9e2339",
+      "rawPixelSha256": "8dba94d3978d35fbb916c250f1c75b35de908fddf0fbd1d5a308f164fdc07dab",
+      "width": 201,
+      "height": 491,
+      "pivot": [
+        93,
+        481
+      ],
+      "transparentPixels": 35018,
+      "meaningfulPixels": 53520,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u02-left-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        43,
+        19,
+        311,
+        468
+      ],
+      "file": "public/game/clan-war/v235/units/u02/left/walk-00.png",
+      "sha256": "deee7638d2a91108cf391f97129e04476b3ba791adbba3da30ba5e49df0eba10",
+      "rawPixelSha256": "2c64327eaeab34c37001676f0c67958749b5d195c9541544e9ff9cc2f6421704",
+      "width": 311,
+      "height": 468,
+      "pivot": [
+        164,
+        458
+      ],
+      "transparentPixels": 79795,
+      "meaningfulPixels": 55075,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u02-left-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        467,
+        20,
+        190,
+        469
+      ],
+      "file": "public/game/clan-war/v235/units/u02/left/walk-01.png",
+      "sha256": "59101048dd49085edb494dee76deb699abc270dd9a24159c4ad903f3a07c754b",
+      "rawPixelSha256": "3e9e7ee5d4995e32f308d7d1780e5d9d5c23a0b0f6baf19300c4fc7e4885a6c6",
+      "width": 190,
+      "height": 469,
+      "pivot": [
+        95,
+        459
+      ],
+      "transparentPixels": 33742,
+      "meaningfulPixels": 47561,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u02-left-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        728,
+        21,
+        334,
+        468
+      ],
+      "file": "public/game/clan-war/v235/units/u02/left/walk-02.png",
+      "sha256": "4f341d588fea409ab09d9c287b96508218d9e1bd29ce8e8b8e318a07b4c15f4c",
+      "rawPixelSha256": "9785a5de79edc6207b7850eee74d56a648f02ceaec4ce28027a017d02fcfb0d0",
+      "width": 334,
+      "height": 468,
+      "pivot": [
+        186,
+        458
+      ],
+      "transparentPixels": 87968,
+      "meaningfulPixels": 57540,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u02-left-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1165,
+        22,
+        199,
+        467
+      ],
+      "file": "public/game/clan-war/v235/units/u02/left/walk-03.png",
+      "sha256": "2800b3863d145ba0366fd6bdbd809010c38e882772ac798b9e91096d430a719d",
+      "rawPixelSha256": "e95b98243a7315cd3fb65dba2ad829a2ac747e6f1f8adf8cda82fffffc08ed40",
+      "width": 199,
+      "height": 467,
+      "pivot": [
+        98,
+        457
+      ],
+      "transparentPixels": 36281,
+      "meaningfulPixels": 47493,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u02-left-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        85,
+        547,
+        210,
+        499
+      ],
+      "file": "public/game/clan-war/v235/units/u02/left/idle-00.png",
+      "sha256": "af4b58774de6d1c83bdcb361cc86ee1a2f01a86e11675a24f2ddc6e4a43b6f69",
+      "rawPixelSha256": "3c1d9288bd2efed949dbd88204b2794919d81f8d968b5dd334a26f51a72acfa3",
+      "width": 210,
+      "height": 499,
+      "pivot": [
+        109,
+        489
+      ],
+      "transparentPixels": 36497,
+      "meaningfulPixels": 59067,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u02-left-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        438,
+        548,
+        213,
+        498
+      ],
+      "file": "public/game/clan-war/v235/units/u02/left/idle-01.png",
+      "sha256": "f1e894dbe17e6f53f999140fff6b07471174f94a398b21ce0c7eb003180db952",
+      "rawPixelSha256": "6d3daa2b09a7525e5b36b20349b32eb67a49dd59aff1af359cccf8694f5067ee",
+      "width": 213,
+      "height": 498,
+      "pivot": [
+        114,
+        488
+      ],
+      "transparentPixels": 42868,
+      "meaningfulPixels": 54108,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u02-left-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        786,
+        549,
+        213,
+        497
+      ],
+      "file": "public/game/clan-war/v235/units/u02/left/idle-02.png",
+      "sha256": "82860a28bfabdb3d6f9d46a114d2a8947bbb8647aaed56548957d0581e1dbc75",
+      "rawPixelSha256": "86ce5bd2f66d5cb1022541df00a024440bf7ea9a3be8bdd876e2779eca364f0d",
+      "width": 213,
+      "height": 497,
+      "pivot": [
+        115,
+        487
+      ],
+      "transparentPixels": 41020,
+      "meaningfulPixels": 56271,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U02",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u02-left-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1143,
+        547,
+        211,
+        499
+      ],
+      "file": "public/game/clan-war/v235/units/u02/left/idle-03.png",
+      "sha256": "d4850026c164dbe063d578171a1c04326d7a03f3dffbdd4693f9c5dad0f9843d",
+      "rawPixelSha256": "21413eef87c02c0bf252f0701340daa5613412b2947224533501612cb84513af",
+      "width": 211,
+      "height": 499,
+      "pivot": [
+        105,
+        489
+      ],
+      "transparentPixels": 38632,
+      "meaningfulPixels": 57481,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u05-right-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        51,
+        18,
+        316,
+        488
+      ],
+      "file": "public/game/clan-war/v235/units/u05/right/walk-00.png",
+      "sha256": "0058759ca163c57f423befebbd60a064f347acbf5689e68da7ccbadc2fa15974",
+      "rawPixelSha256": "f1f2492c11e766a2bbc68a9319f776d8fa402216b2c300194e4b1cee13618bc5",
+      "width": 316,
+      "height": 488,
+      "pivot": [
+        140,
+        478
+      ],
+      "transparentPixels": 85925,
+      "meaningfulPixels": 55013,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u05-right-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        466,
+        20,
+        182,
+        479
+      ],
+      "file": "public/game/clan-war/v235/units/u05/right/walk-01.png",
+      "sha256": "8fee3512e99bc0f1349a36ce70908e7369949c5658c0c9ed707eeafe93b85304",
+      "rawPixelSha256": "8ae8204b3b4e4edebbc636029ef0db3efc09bcabb8763a9d4db78bc90e37eded",
+      "width": 182,
+      "height": 479,
+      "pivot": [
+        85,
+        469
+      ],
+      "transparentPixels": 31639,
+      "meaningfulPixels": 47992,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u05-right-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        756,
+        25,
+        306,
+        474
+      ],
+      "file": "public/game/clan-war/v235/units/u05/right/walk-02.png",
+      "sha256": "2756b476c54576b719768b2c61503d475d2a8c6751fa456acedeb802aed9e475",
+      "rawPixelSha256": "b887e90271c66557788b4eaa5c69fd7398379ebef3999d5a10f8cbcf45461a79",
+      "width": 306,
+      "height": 474,
+      "pivot": [
+        142,
+        464
+      ],
+      "transparentPixels": 81068,
+      "meaningfulPixels": 54639,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u05-right-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1189,
+        24,
+        173,
+        476
+      ],
+      "file": "public/game/clan-war/v235/units/u05/right/walk-03.png",
+      "sha256": "6b8ccc8abfa6e82b86cca7ccfc97379c43f834960f3f79f2037b87c6a738ae5d",
+      "rawPixelSha256": "b52a7bdeb82efc5274333a018b9a2a0ce2d69bfd0fc170df7b8526c517be59bf",
+      "width": 173,
+      "height": 476,
+      "pivot": [
+        85,
+        466
+      ],
+      "transparentPixels": 29464,
+      "meaningfulPixels": 46328,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u05-right-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        93,
+        558,
+        199,
+        493
+      ],
+      "file": "public/game/clan-war/v235/units/u05/right/idle-00.png",
+      "sha256": "86d98e7b3e94bd290ea309814c3dd971cd32c791927e7216059950fb3e1e30ec",
+      "rawPixelSha256": "19f313686f7569b07284a3e4b0285e7857b793c53b3902a1881874fb67f4b0fb",
+      "width": 199,
+      "height": 493,
+      "pivot": [
+        104,
+        483
+      ],
+      "transparentPixels": 35370,
+      "meaningfulPixels": 55466,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u05-right-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        453,
+        572,
+        192,
+        478
+      ],
+      "file": "public/game/clan-war/v235/units/u05/right/idle-01.png",
+      "sha256": "ecc4a17b9f2153f71fb029796115257683e2c34f17c1dee34761d863682e30cf",
+      "rawPixelSha256": "bba92ca7b9b399ef4a145e0d933c422abb894df94d85bde84a3f2e55d5adf9e7",
+      "width": 192,
+      "height": 478,
+      "pivot": [
+        92,
+        468
+      ],
+      "transparentPixels": 29802,
+      "meaningfulPixels": 54447,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u05-right-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        792,
+        608,
+        243,
+        443
+      ],
+      "file": "public/game/clan-war/v235/units/u05/right/idle-02.png",
+      "sha256": "ee0d0b3b6331330f47e764b47e73dbe87317b2cb6232ff910399bb14991a877a",
+      "rawPixelSha256": "3a36bbacaace1bc403840d6aa1b3392303dc997897b31911502e8045992fc8ab",
+      "width": 243,
+      "height": 443,
+      "pivot": [
+        113,
+        433
+      ],
+      "transparentPixels": 40779,
+      "meaningfulPixels": 57591,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u05-right-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1178,
+        558,
+        197,
+        493
+      ],
+      "file": "public/game/clan-war/v235/units/u05/right/idle-03.png",
+      "sha256": "4dbf2aea90ccab4d34a6ed53125622f3e11249495cf9679c0a4438e0e571d5e7",
+      "rawPixelSha256": "08e08da03223da4c3d2e00b2aa35b8b595a8510444dcc6c2192a8fd56c89d899",
+      "width": 197,
+      "height": 493,
+      "pivot": [
+        99,
+        483
+      ],
+      "transparentPixels": 35335,
+      "meaningfulPixels": 54291,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u05-left-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        49,
+        16,
+        318,
+        474
+      ],
+      "file": "public/game/clan-war/v235/units/u05/left/walk-00.png",
+      "sha256": "167ca3aa59ce3f4111b7ece0f1d5e87abb5b4c124de8727fd4405976e74f1c43",
+      "rawPixelSha256": "0443c8fcadda7093692e4b84901e8a60633ef9bc29549971bf8388dce95974a5",
+      "width": 318,
+      "height": 474,
+      "pivot": [
+        172,
+        464
+      ],
+      "transparentPixels": 87083,
+      "meaningfulPixels": 53488,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u05-left-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        456,
+        17,
+        202,
+        470
+      ],
+      "file": "public/game/clan-war/v235/units/u05/left/walk-01.png",
+      "sha256": "738caa57d8c92bba18c9cff45b7b748a99dce73d9f9b97425a1885b4cbe2bd06",
+      "rawPixelSha256": "e4a039bbd04bd1e209088ece967ed9ec325d8f7d19c4926776fec77538660894",
+      "width": 202,
+      "height": 470,
+      "pivot": [
+        110,
+        460
+      ],
+      "transparentPixels": 39001,
+      "meaningfulPixels": 49062,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u05-left-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        752,
+        21,
+        320,
+        466
+      ],
+      "file": "public/game/clan-war/v235/units/u05/left/walk-02.png",
+      "sha256": "086e6f9fbc8a5bcc61953e9df4244a59cb478dc0deb948ad6e45f54e6ab1a850",
+      "rawPixelSha256": "94b08d34c7320912ba9acae72fe23abaa2db454b9d87696352b1e9f1c0e8b528",
+      "width": 320,
+      "height": 466,
+      "pivot": [
+        160,
+        456
+      ],
+      "transparentPixels": 84136,
+      "meaningfulPixels": 55963,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u05-left-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1176,
+        20,
+        171,
+        466
+      ],
+      "file": "public/game/clan-war/v235/units/u05/left/walk-03.png",
+      "sha256": "72ce6ce2a1e0d5ffeec7da460818bbc76da424f841c8b57114fd6fc7caef7742",
+      "rawPixelSha256": "7bb8445b44829d0a818491db01083344248a988d0e992c7b87216f60c6d122ec",
+      "width": 171,
+      "height": 466,
+      "pivot": [
+        80,
+        457
+      ],
+      "transparentPixels": 27252,
+      "meaningfulPixels": 46849,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u05-left-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        55,
+        528,
+        203,
+        489
+      ],
+      "file": "public/game/clan-war/v235/units/u05/left/idle-00.png",
+      "sha256": "1f8b3508705ad4b0b14d0bf54babd51ddb4f1fbe22a8d645c9d5c37ba738a1b5",
+      "rawPixelSha256": "7a488cf195f67db477cb77402da7af4168e4c92314bbf1a51251472170891695",
+      "width": 203,
+      "height": 489,
+      "pivot": [
+        100,
+        479
+      ],
+      "transparentPixels": 37955,
+      "meaningfulPixels": 53759,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u05-left-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        644,
+        544,
+        207,
+        474
+      ],
+      "file": "public/game/clan-war/v235/units/u05/left/idle-01.png",
+      "sha256": "9bbab4368a9d9b632805d186aeb6c04f40cfbdf778d25e7055822b6d1e0b3288",
+      "rawPixelSha256": "dec73a7a32aade10596830827d19532c8d80ae9a78b5e71ed356325def2e83ab",
+      "width": 207,
+      "height": 474,
+      "pivot": [
+        116,
+        464
+      ],
+      "transparentPixels": 35093,
+      "meaningfulPixels": 55239,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u05-left-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        929,
+        591,
+        231,
+        427
+      ],
+      "file": "public/game/clan-war/v235/units/u05/left/idle-02.png",
+      "sha256": "85a575255365ddf5e3403f8d2cb3e21f18fbab3214edc94688c974ab0ad4c4ff",
+      "rawPixelSha256": "a1a52db39aa3f42a9764977970284cadb1d95fe31ab382872453f34d9a46c3b8",
+      "width": 231,
+      "height": 427,
+      "pivot": [
+        121,
+        417
+      ],
+      "transparentPixels": 35300,
+      "meaningfulPixels": 55087,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U05",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u05-left-original.png",
+      "sourceFigureIndex": 4,
+      "sourceRect": [
+        1235,
+        528,
+        196,
+        489
+      ],
+      "file": "public/game/clan-war/v235/units/u05/left/idle-03.png",
+      "sha256": "ae41d79dcdf5a76eb9ce407c5af71a8f5d0884cb6186460f5280400bdc00e722",
+      "rawPixelSha256": "5cedcd87fede6036dc2579a784a94493191f510cc3c48206b22e234beb4c18ee",
+      "width": 196,
+      "height": 489,
+      "pivot": [
+        96,
+        479
+      ],
+      "transparentPixels": 32197,
+      "meaningfulPixels": 55781,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u09-right-guard-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        46,
+        18,
+        328,
+        477
+      ],
+      "file": "public/game/clan-war/v235/units/u09/right/walk-00.png",
+      "sha256": "77ec94fef3f97a75131c8c7256c07801bbea9c4f4595761ae7ef5b46c5972d30",
+      "rawPixelSha256": "8b7182bc431711cb781a5cc1c0d51040b6b8e23f655e45bba2e73f8d9c7ef8b5",
+      "width": 328,
+      "height": 477,
+      "pivot": [
+        154,
+        467
+      ],
+      "transparentPixels": 87483,
+      "meaningfulPixels": 61877,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u09-right-guard-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        423,
+        17,
+        218,
+        477
+      ],
+      "file": "public/game/clan-war/v235/units/u09/right/walk-01.png",
+      "sha256": "74434dd43ec2f029e1d7128c4c09d93e629f8bca138d311994a2b16b9de088a4",
+      "rawPixelSha256": "2de8a80c79dd0225afb4dea7650e64be8ebf5ef5667fe6e1f175f4a34256b590",
+      "width": 218,
+      "height": 477,
+      "pivot": [
+        129,
+        467
+      ],
+      "transparentPixels": 46465,
+      "meaningfulPixels": 51637,
+      "borderMaxAlpha": 0,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u09-right-guard-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        736,
+        22,
+        357,
+        473
+      ],
+      "file": "public/game/clan-war/v235/units/u09/right/walk-02.png",
+      "sha256": "7730d7fc972ac6af2d95262c4bf3b06b1ed4249752b273cbb050497565ea20c8",
+      "rawPixelSha256": "87a4413bd0ef3a3452ee4ac27c044229b19015ae76a058fed8db9d239b666570",
+      "width": 357,
+      "height": 473,
+      "pivot": [
+        177,
+        463
+      ],
+      "transparentPixels": 99599,
+      "meaningfulPixels": 61389,
+      "borderMaxAlpha": 0,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u09-right-guard-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1171,
+        17,
+        195,
+        477
+      ],
+      "file": "public/game/clan-war/v235/units/u09/right/walk-03.png",
+      "sha256": "b3e9d1ba5f7a0168eeaf4dd728489e588ef2c185cb2a459eb3d3a16bce2d21d2",
+      "rawPixelSha256": "3980855e6eb5970e25aabe079207beabb42fcc18f35ecda3a1170cccb9c437cd",
+      "width": 195,
+      "height": 477,
+      "pivot": [
+        95,
+        467
+      ],
+      "transparentPixels": 37218,
+      "meaningfulPixels": 50699,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u09-right-guard-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        118,
+        558,
+        194,
+        505
+      ],
+      "file": "public/game/clan-war/v235/units/u09/right/idle-00.png",
+      "sha256": "521206610bdf52c346fcafd68b43715145123b0dd090dc52a3e44ec63f0d7b3b",
+      "rawPixelSha256": "00b1737c2b3d50daa2d7fdf3d7e18fe496b4754218f7dba160a2f585119c63bc",
+      "width": 194,
+      "height": 505,
+      "pivot": [
+        94,
+        495
+      ],
+      "transparentPixels": 33013,
+      "meaningfulPixels": 57819,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u09-right-guard-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        452,
+        557,
+        194,
+        504
+      ],
+      "file": "public/game/clan-war/v235/units/u09/right/idle-01.png",
+      "sha256": "ff2105d8d4a681a018033be7ee4a9af22f4f55edb57ccdf9ffb65408430b1c1a",
+      "rawPixelSha256": "5b941fb01b0b72370fc8a721f700bfb68c622e55fd1777d89abd023002635e5a",
+      "width": 194,
+      "height": 504,
+      "pivot": [
+        104,
+        494
+      ],
+      "transparentPixels": 38157,
+      "meaningfulPixels": 54141,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u09-right-guard-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        797,
+        559,
+        199,
+        504
+      ],
+      "file": "public/game/clan-war/v235/units/u09/right/idle-02.png",
+      "sha256": "706c399a666c91833a1d4553856a849ff38d84a8777efde300af4c9bdb147798",
+      "rawPixelSha256": "b9715100b5efc1c889c361da27e60a1e4bdc20935afc6b769c4950071f92be3b",
+      "width": 199,
+      "height": 504,
+      "pivot": [
+        106,
+        494
+      ],
+      "transparentPixels": 36273,
+      "meaningfulPixels": 57142,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u09-right-guard-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1160,
+        558,
+        193,
+        505
+      ],
+      "file": "public/game/clan-war/v235/units/u09/right/idle-03.png",
+      "sha256": "4be097dc7355ac1c8fbf3f5743b3ff31eb3769512db6349e9fefbbee3e97be04",
+      "rawPixelSha256": "594a50fbc83ffad47310b85036bafaf3104d4eeecf95ab5451f609903aea13f5",
+      "width": 193,
+      "height": 505,
+      "pivot": [
+        94,
+        495
+      ],
+      "transparentPixels": 32265,
+      "meaningfulPixels": 58123,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u09-left-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        28,
+        19,
+        347,
+        480
+      ],
+      "file": "public/game/clan-war/v235/units/u09/left/walk-00.png",
+      "sha256": "cc33210c60b378446d0a5f2708922d7714b3ad1a3cf5fcd33219dfb38c09745d",
+      "rawPixelSha256": "3c764a9d5f7f71f5301960e30d78c62f77cd30e323f1e5c6829874b691030a32",
+      "width": 347,
+      "height": 480,
+      "pivot": [
+        175,
+        470
+      ],
+      "transparentPixels": 87620,
+      "meaningfulPixels": 60310,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u09-left-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        438,
+        18,
+        202,
+        482
+      ],
+      "file": "public/game/clan-war/v235/units/u09/left/walk-01.png",
+      "sha256": "1fbc170f478f28a558db6fc99378189445c51c816b6021578b57d8995bba2dcc",
+      "rawPixelSha256": "ecce3ae1141d67d98167b39ad89188215e59cb1c44d1b91e892da197ce4a5811",
+      "width": 202,
+      "height": 482,
+      "pivot": [
+        89,
+        472
+      ],
+      "transparentPixels": 34900,
+      "meaningfulPixels": 53095,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u09-left-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        682,
+        18,
+        384,
+        482
+      ],
+      "file": "public/game/clan-war/v235/units/u09/left/walk-02.png",
+      "sha256": "d9de7c3803305042b96309b069b072602f35d0d67d7654f1e6e5e08c2ab55969",
+      "rawPixelSha256": "9945e59773bda6a8aabd1291908b3b4683d2dba21122c2559e692f2f77e07b06",
+      "width": 384,
+      "height": 482,
+      "pivot": [
+        196,
+        472
+      ],
+      "transparentPixels": 103652,
+      "meaningfulPixels": 63448,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u09-left-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1156,
+        17,
+        192,
+        483
+      ],
+      "file": "public/game/clan-war/v235/units/u09/left/walk-03.png",
+      "sha256": "ccc3f4bda6bb5adade841007b2dbf207e4a62e32ae9b7573158224379154af7a",
+      "rawPixelSha256": "f956d0016e50e54b0543218cabdbec77c8ae4f9f52536ee6b8995d7db389555d",
+      "width": 192,
+      "height": 483,
+      "pivot": [
+        77,
+        473
+      ],
+      "transparentPixels": 33265,
+      "meaningfulPixels": 50334,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "left",
+      "motion": "attack",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u09-left-attack-separated-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        51,
+        91,
+        401,
+        624
+      ],
+      "file": "public/game/clan-war/v235/units/u09/left/attack-00.png",
+      "sha256": "231420b66bbe00c51a0928d35cc618188c68de2335e34ec0e881666964b56991",
+      "rawPixelSha256": "fb67a0d356533355c72be94559559a1d98c8e9f71c3d2a44eacbcac6346e892d",
+      "width": 401,
+      "height": 624,
+      "pivot": [
+        187,
+        614
+      ],
+      "transparentPixels": 119012,
+      "meaningfulPixels": 117995,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "left",
+      "motion": "attack",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u09-left-attack-separated-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        500,
+        95,
+        471,
+        619
+      ],
+      "file": "public/game/clan-war/v235/units/u09/left/attack-01.png",
+      "sha256": "3b23a3818a61acd216d8bf837197ff8a4e28a23cfd2854ff57569146a8ff0d43",
+      "rawPixelSha256": "48547edf913086464f082cc59aafa249f2e119a091aae39679ef41a64fc7a61a",
+      "width": 471,
+      "height": 619,
+      "pivot": [
+        266,
+        609
+      ],
+      "transparentPixels": 165111,
+      "meaningfulPixels": 112664,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "left",
+      "motion": "attack",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u09-left-attack-separated-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        1024,
+        97,
+        485,
+        618
+      ],
+      "file": "public/game/clan-war/v235/units/u09/left/attack-02.png",
+      "sha256": "3c6925e31c029d0416819cfc38378dbd842bd6f1653932423b278e8167ed0d3c",
+      "rawPixelSha256": "54bb3dbaadf7fb81313017d2220762f8946bc18eb3c870e3041daf35c80ece00",
+      "width": 485,
+      "height": 618,
+      "pivot": [
+        286,
+        609
+      ],
+      "transparentPixels": 173072,
+      "meaningfulPixels": 112866,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U09",
+      "facing": "left",
+      "motion": "attack",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u09-left-attack-separated-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1606,
+        95,
+        400,
+        622
+      ],
+      "file": "public/game/clan-war/v235/units/u09/left/attack-03.png",
+      "sha256": "45553cb991448b5ad54d32f4481eaa4b49406ac2531adb3d34bee89ad5e90111",
+      "rawPixelSha256": "90b246b5c0317c39c92166bcd5fb2fcc8dec7fde9e2236d434b8ad18df9d301a",
+      "width": 400,
+      "height": 622,
+      "pivot": [
+        180,
+        612
+      ],
+      "transparentPixels": 126145,
+      "meaningfulPixels": 110440,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u20-right-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        36,
+        17,
+        288,
+        484
+      ],
+      "file": "public/game/clan-war/v235/units/u20/right/walk-00.png",
+      "sha256": "3a8b4f621c5da5df930d62baea1b09d24493f41caf18975b3c0a0d1ca0848a3c",
+      "rawPixelSha256": "a210df6be7ce816a400f879b4ccb3d3cd8c38b3da85439bb2d00c167b3977fb0",
+      "width": 288,
+      "height": 484,
+      "pivot": [
+        162,
+        474
+      ],
+      "transparentPixels": 72473,
+      "meaningfulPixels": 59160,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u20-right-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        434,
+        17,
+        217,
+        479
+      ],
+      "file": "public/game/clan-war/v235/units/u20/right/walk-01.png",
+      "sha256": "49e737c03b4ef0f809991f7de9e7d6ffd61498277b61046aa8c7b09ba3eeccd0",
+      "rawPixelSha256": "48921e01c47dd9af47fdb6c5c491ef7fc9a17ba519fee0a838c692cb3ebaa3c3",
+      "width": 217,
+      "height": 479,
+      "pivot": [
+        117,
+        469
+      ],
+      "transparentPixels": 43600,
+      "meaningfulPixels": 53073,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u20-right-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        736,
+        21,
+        292,
+        475
+      ],
+      "file": "public/game/clan-war/v235/units/u20/right/walk-02.png",
+      "sha256": "5cae1501280b38713acdfaf0a70baf49e07aa941f96e1e8b412fb832ccfff98f",
+      "rawPixelSha256": "5426c22f3ed53e8ee96b79882ecf617d66c74d53060894ea82e7f88eeecc6baa",
+      "width": 292,
+      "height": 475,
+      "pivot": [
+        169,
+        465
+      ],
+      "transparentPixels": 72000,
+      "meaningfulPixels": 58853,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "walk",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u20-right-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1169,
+        20,
+        197,
+        480
+      ],
+      "file": "public/game/clan-war/v235/units/u20/right/walk-03.png",
+      "sha256": "1edf4d296ba8d59249b5fa36267e1b049380059500d60e67d5fccf87245721c7",
+      "rawPixelSha256": "22ff15bc63840439a8f4239117ee60da0a621aa893ea40abc360c135b47f1c0e",
+      "width": 197,
+      "height": 480,
+      "pivot": [
+        105,
+        470
+      ],
+      "transparentPixels": 39987,
+      "meaningfulPixels": 48158,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u20-right-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        101,
+        553,
+        212,
+        506
+      ],
+      "file": "public/game/clan-war/v235/units/u20/right/idle-00.png",
+      "sha256": "461c009d59a17a348d4cb8320ca1c91057133c7156b2f5ee4bbdf460c9b22fb0",
+      "rawPixelSha256": "79fa9c7bd2185d138fd0e97cb09fd90f3e910cbdfd49e36326c52b7461cd3319",
+      "width": 212,
+      "height": 506,
+      "pivot": [
+        109,
+        496
+      ],
+      "transparentPixels": 40419,
+      "meaningfulPixels": 59939,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u20-right-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        449,
+        555,
+        206,
+        504
+      ],
+      "file": "public/game/clan-war/v235/units/u20/right/idle-01.png",
+      "sha256": "1d09f3debaadc49817d8fd1304dac8d255deda3ec39e53b04034552c69e6ce67",
+      "rawPixelSha256": "815988763edb5919bd67d4a8c63664314e53357cdb3c5f1dfd8f33d3c97b4190",
+      "width": 206,
+      "height": 504,
+      "pivot": [
+        108,
+        494
+      ],
+      "transparentPixels": 38002,
+      "meaningfulPixels": 58026,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u20-right-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        808,
+        554,
+        211,
+        505
+      ],
+      "file": "public/game/clan-war/v235/units/u20/right/idle-02.png",
+      "sha256": "6d7e8e22b18b0b708f2cb07743f5c082c2f13059d980164232635c34215c3385",
+      "rawPixelSha256": "908e38a7e970548b02b5a27a3b507f695c5e7d72fba5910a1cefebf92393d565",
+      "width": 211,
+      "height": 505,
+      "pivot": [
+        111,
+        495
+      ],
+      "transparentPixels": 41790,
+      "meaningfulPixels": 58389,
+      "borderMaxAlpha": 0,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u20-right-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1166,
+        554,
+        208,
+        505
+      ],
+      "file": "public/game/clan-war/v235/units/u20/right/idle-03.png",
+      "sha256": "fdc24dde8be43d883d32fbd06edf11f1af0236e07d3f867bba6a7d9b80194759",
+      "rawPixelSha256": "1b312c1d3c76270fdf686dacfbf3a159881a75ea943118d86c339664a905588c",
+      "width": 208,
+      "height": 505,
+      "pivot": [
+        106,
+        495
+      ],
+      "transparentPixels": 38589,
+      "meaningfulPixels": 59020,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u20-left-carry-correction-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        78,
+        14,
+        302,
+        488
+      ],
+      "file": "public/game/clan-war/v235/units/u20/left/walk-00.png",
+      "sha256": "3e6b9194408345fab84d46e83b7f4015dc6dbe22265941d0c964e97529647def",
+      "rawPixelSha256": "ddd84a50b4a784eb499840dca0287a50e242bc92c3edd058936e1ace2305898d",
+      "width": 302,
+      "height": 488,
+      "pivot": [
+        149,
+        478
+      ],
+      "transparentPixels": 74318,
+      "meaningfulPixels": 57934,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u20-left-carry-correction-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        465,
+        13,
+        184,
+        488
+      ],
+      "file": "public/game/clan-war/v235/units/u20/left/walk-01.png",
+      "sha256": "0d5dcf62343af385fa5785b310c0cc1ba233e088536364ff1caee829aa0f8b52",
+      "rawPixelSha256": "0440f55c540b41602e690955578f284b082c8fadefea32e205639d5126cae1aa",
+      "width": 184,
+      "height": 488,
+      "pivot": [
+        94,
+        478
+      ],
+      "transparentPixels": 28881,
+      "meaningfulPixels": 52692,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u20-left-carry-correction-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        742,
+        15,
+        315,
+        488
+      ],
+      "file": "public/game/clan-war/v235/units/u20/left/walk-02.png",
+      "sha256": "788dc8802361d732734f98b1e2d8c4ee3f458e1fc80b2896e2aba99f4b9dfc28",
+      "rawPixelSha256": "1ed55fdbc50afcc6e636802d9333b4ce4c60c5e5f62795250d4c3ce881998334",
+      "width": 315,
+      "height": 488,
+      "pivot": [
+        160,
+        478
+      ],
+      "transparentPixels": 80540,
+      "meaningfulPixels": 58995,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "walk",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u20-left-carry-correction-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1156,
+        14,
+        187,
+        486
+      ],
+      "file": "public/game/clan-war/v235/units/u20/left/walk-03.png",
+      "sha256": "7ffc87756be5a44ccbd0f87383f5939c302cd849ce86c4e626def962fb64f02b",
+      "rawPixelSha256": "f4865392d2d43aca89c5d6832885c66c33d99fe1ab1153a2bc9334243fb531de",
+      "width": 187,
+      "height": 486,
+      "pivot": [
+        84,
+        476
+      ],
+      "transparentPixels": 30639,
+      "meaningfulPixels": 51334,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 0,
+      "source": "art-source/clan-war-v235/u20-left-carry-correction-original.png",
+      "sourceFigureIndex": 0,
+      "sourceRect": [
+        136,
+        548,
+        177,
+        514
+      ],
+      "file": "public/game/clan-war/v235/units/u20/left/idle-00.png",
+      "sha256": "c30ea36ba91f02604ce3e3becdf80b32e5c73c32dc1c4485f79b5c2803b600fb",
+      "rawPixelSha256": "100ba0d6c27ab3d9bdebcbcb8178ecdc91ab7fe5854231942201942b3666d524",
+      "width": 177,
+      "height": 514,
+      "pivot": [
+        88,
+        504
+      ],
+      "transparentPixels": 23438,
+      "meaningfulPixels": 57404,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 1,
+      "source": "art-source/clan-war-v235/u20-left-carry-correction-original.png",
+      "sourceFigureIndex": 1,
+      "sourceRect": [
+        472,
+        551,
+        179,
+        514
+      ],
+      "file": "public/game/clan-war/v235/units/u20/left/idle-01.png",
+      "sha256": "cadc962c7082d1a7b6e9e93943b569477857e490723ed04baad676b6de98f53b",
+      "rawPixelSha256": "b93198a4da46b4755da28e7b11e9e3713b297b7780305a58b426f86376ade60d",
+      "width": 179,
+      "height": 514,
+      "pivot": [
+        90,
+        504
+      ],
+      "transparentPixels": 25371,
+      "meaningfulPixels": 56932,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 2,
+      "source": "art-source/clan-war-v235/u20-left-carry-correction-original.png",
+      "sourceFigureIndex": 2,
+      "sourceRect": [
+        811,
+        551,
+        181,
+        510
+      ],
+      "file": "public/game/clan-war/v235/units/u20/left/idle-02.png",
+      "sha256": "3071cad2cfa86268bc972568545a8de71bec24086013ad2b6e7dec87b6aee4c9",
+      "rawPixelSha256": "e3a7b9aad77d5ee245b019fe3537cb2c8076f9c85886b0689650b7ef1072a8e2",
+      "width": 181,
+      "height": 510,
+      "pivot": [
+        89,
+        500
+      ],
+      "transparentPixels": 27945,
+      "meaningfulPixels": 54689,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 3,
+      "source": "art-source/clan-war-v235/u20-left-carry-correction-original.png",
+      "sourceFigureIndex": 3,
+      "sourceRect": [
+        1155,
+        551,
+        177,
+        513
+      ],
+      "file": "public/game/clan-war/v235/units/u20/left/idle-03.png",
+      "sha256": "7a10779f262677614275a88ffd5bbc10c74c8a3314d7d60c1184f28268f1a7d0",
+      "rawPixelSha256": "deb3b133a81df11d1b3a7f1b4e2e4fc10ddda2e607525226bbb6fcaa2e9ef0ee",
+      "width": 177,
+      "height": 513,
+      "pivot": [
+        88,
+        503
+      ],
+      "transparentPixels": 26973,
+      "meaningfulPixels": 55161,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    }
+  ],
+  "rejected": [
+    {
+      "source": "u09-right-original.png",
+      "reason": "Bottom-row hand continuity uncertain: the disc transfers to the visible near arm. Not used in runtime."
+    },
+    {
+      "source": "u09-right-hand-correction-original.png",
+      "reason": "Correction did not resolve extended-arm anatomical ambiguity. Not used in runtime."
+    },
+    {
+      "source": "u09-left-original.png",
+      "region": "bottom row",
+      "reason": "Insufficient horizontal separation for clean geometric extraction of extended arms. Replaced with separately generated spaced poses."
+    },
+    {
+      "source": "u20-left-original.png",
+      "reason": "Duplicate reel and tool-hand inconsistencies in several frames. Replaced with a low-carrying-pose variant."
+    },
+    {
+      "source": "u05-left-original.png",
+      "region": "bottom row, second figure",
+      "reason": "Extra near-duplicate guard pose omitted; four meaningful guard states retained from five supplied."
+    }
+  ]
+}

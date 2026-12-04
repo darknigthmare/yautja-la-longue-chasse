@@ -10,7 +10,7 @@ import { warSourceRtsScenarioV119, warRtsScriptedEligibilityV119,
 } from "./systems/clanWarRtsScenariosV119";
 import {
   WAR_OPERATIONS_STORAGE_V115, beginWarOperationV115, commandRtsV115, commandStealthV115,
-  createWarOperationsV115, deployAssaultUnitV115, issueWarRtsRealtimeOrderV115,
+  createWarOperationsV115, issueWarRtsRealtimeOrderV115,
   holdWarRtsAlternatingV119,
   upgradeWarAssaultApV117, issueWarAssaultSpecialV117, toggleWarAssaultCloakV115,
   queueWarRecruitmentV115,
@@ -58,6 +58,8 @@ import {issueWarRtsGroupOrder} from "./systems/clanWarRtsGroupOrders";
 import ClanWarOuterBriefingV115 from "./ClanWarOuterBriefingV115";
 import ClanWarUnitSprite from "./ClanWarUnitSprite";
 import ClanWarAssaultStageV234 from "./ClanWarAssaultStageV234";
+import ClanWarAssaultCommandDockV235 from "./ClanWarAssaultCommandDockV235";
+import { WAR_ASSAULT_TICK_MS_V235, warAssaultBriefV235 } from "./systems/clanWarAssaultTacticsV235";
 import ClanWarRts25dV234 from "./ClanWarRts25dV234";
 import {clanWarUnitSpriteSource} from "./systems/clanWarUnitSprites";
 import {fieldKeyboardAction,fieldKeyboardTargetBlocked,fieldShortcutAttributes,fieldShortcutKeys,fieldShortcutLabel,type FieldAction} from "./systems/clanWarFieldControls";
@@ -145,6 +147,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   const [commandPanel,setCommandPanel]=useState<"briefing"|"recruitment"|"medical"|"reports"|"archive"|"outer"|null>(null);
   const [modernRtsOpen,setModernRtsOpen]=useState(false);
   const [assaultPaused,setAssaultPaused]=useState(false);
+  const [assaultSelection,setAssaultSelection]=useState("");
   const [assaultStep,setAssaultStep]=useState<WarAssaultStepV115|null>(null);
   const [fieldVisible,setFieldVisible]=useState(true);
   useEffect(()=>{
@@ -216,6 +219,8 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       const resumedMode:WarMissionModeV115=current.active?.mode ??
         (current.outer.length>0?"outer":initialScenarioId?"rts":"assault");
       setMode(resumedMode);
+      setAssaultPaused(current.active?.mode==="assault");
+      setAssaultSelection(current.active?.mode==="assault"?current.active.teamIds[0]??"":"");
       setRtsSelectedId(current.active?.mode==="rts" ? current.active.teamIds[0]??"" : "");
       const activeTeams=current.teams.filter(team=>!current.assignments[team.id]&&team.members.some(member=>member.status==="fit"));
       if(initialScenarioId==="W3-RTS01"){
@@ -379,6 +384,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       archiveBaselineRef.current=result.baseline;knownArchiveBytesRef.current=result.baseline.raw;
       worldRef.current=restored;setWorld(restored);setBlocked(false);setArchiveRepair(false);setStorageIssue("");
       setMode(restored.active?.mode??(restored.outer.length?"outer":"assault"));
+      setAssaultPaused(restored.active?.mode==="assault");
       setMessage("Écriture V115 reprise et confirmée, sans rejouer l’ordre ni débiter une seconde fois.");
     });
   }
@@ -405,6 +411,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       archiveBaselineRef.current=result.baseline;knownArchiveBytesRef.current=result.baseline.raw;
       worldRef.current=restored;setWorld(restored);setBlocked(false);setArchiveRepair(false);setLegacyReview(null);setStorageIssue("");
       setMode(restored.active?.mode??(restored.outer.length?"outer":"assault"));
+      setAssaultPaused(restored.active?.mode==="assault");
       setMessage("Archive adoptée dans le registre isolé, sans rejouer de mandat ni débiter de RAV. L’ancienne version reste conservée séparément.");
     });
   }
@@ -476,6 +483,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     if(writingV115Ref.current){setMessage("Une écriture V115 est en cours ; réessayez.");return;}
     if(blocked||!hydrated||!active||!verifyOwnV115ArchiveV148())return;
     const openingStealth=update.state.active?.mode==="stealth"&&worldRef.current.active?.id!==update.state.active.id;
+    const openingAssault=update.state.active?.mode==="assault"&&worldRef.current.active?.id!==update.state.active.id;
     if(openingStealth||(update.listenCue&&listenAudible.current)){
       listenAudio.current??=createSceneAudio?.()??null;
       listenAudio.current?.unlock();
@@ -485,6 +493,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       if(!await persistWorld(update.state))return;
       if(!mountedV115Ref.current)return;
       worldRef.current=update.state;setWorld(update.state);setMessage(update.message);
+      if(openingAssault){setAssaultPaused(true);setAssaultSelection(update.state.active?.teamIds[0]??"");}
       if(update.assaultStep)setAssaultStep(update.assaultStep);
       else if(update.state.active?.id!==assaultStep?.field.id)setAssaultStep(null);
       if(update.listenCue&&activeV115Ref.current&&listenAudible.current&&
@@ -498,7 +507,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     const timer=window.setInterval(()=>{
       const state=worldRef.current;
       if(state.active?.mode==="assault") commit(stepAssaultV115(state,rules));
-    },700);
+    },WAR_ASSAULT_TICK_MS_V235);
     return ()=>window.clearInterval(timer);
     // The mission ID, not the actor positions, owns this timer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -570,6 +579,10 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   },[onHeroExitReadyChange,heroExitReadyV116]);
   const tacticalPauseNotice=current&&commandPanel!==null?<p className={styles.tacticalPauseNotice}>Terrain suspendu pendant la consultation. Les détachements distants, les renforts et les soins conservent leur délai.</p>:null;
   const assault=current?.mode==="assault"?current.assault:undefined;
+  const assaultBrief=current?warAssaultBriefV235(current,rules):null;
+  const assaultSelectedTeamId=current?.teamIds.includes(assaultSelection)?assaultSelection:current?.teamIds[0]??"";
+  const completedAssault=!current&&assaultStep?.field.mode==="assault"?assaultStep.field:null;
+  const completedAssaultReport=completedAssault?world.reports.find(report=>report.id===completedAssault.id):null;
   const stealth=current?.mode==="stealth"&&!current.hero?current.stealth:undefined;
   const rts=current?.mode==="rts"?current.rts:undefined;
   const rtsActor = selectedRtsActor(rts, rtsSelectedId);
@@ -700,14 +713,22 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     </aside>}
     {storageIssue && <p role="alert" className={styles.warning}>{storageIssue}</p>}
     {archiveRepair && <button type="button" disabled={!active} onClick={repairArchive}>Reprendre l’écriture V115 interrompue</button>}
-    <div className={styles.metrics}>
+    {!assault&&<div className={styles.metrics}>
       <div>RAV de l&apos;exercice<strong>{world.rav}</strong></div>
       <div>Vacations simulées<strong>{world.clock}</strong></div>
       <div>Équipes libres<strong>{available.length}/{world.teams.length}</strong></div>
       <div>Rapports enregistrés<strong>{world.reports.length}</strong></div>
       <div>Dossiers de mission<strong>{councilAudit.total}</strong></div>
-    </div>
+    </div>}
     <p className={styles.message} role="status" aria-live="polite">{message}</p>
+    {completedAssaultReport&&completedAssault?.assault&&<section className={styles.standby} aria-label="Résultat de l’assaut" data-testid="clan-assault-result-v235">
+      <div className={styles.standbyHeading}><div><span className={styles.overline}>ASSAUT TERMINÉ · {completedAssault.targetId}</span>
+        <h4>{completedAssaultReport.outcome==="victory"?"Bastion adverse neutralisé":completedAssault.assault.ownBase<=0?"Votre bastion est tombé":"Mandat arrivé à son terme"}</h4></div>
+        <strong>{completedAssault.tick} échanges</strong></div>
+      <p>{completedAssaultReport.summary}</p>
+      <p>Bastion du clan : <strong>{completedAssault.assault.ownBase}/80</strong> · Front adverse : <strong>{completedAssault.assault.rivalBase}/80</strong> · Formations extraites : <strong>{completedAssault.assault.extractedIds?.length??0}</strong> · Blessures consignées : <strong>{completedAssaultReport.woundedIds.length}</strong>.</p>
+      <button type="button" onClick={()=>setCommandPanel("reports")}>Consulter le compte rendu</button>
+    </section>}
     {!current && <section className={styles.standby} aria-label="Choisir la prochaine opération">
       <div className={styles.standbyHeading}><div><span className={styles.overline}>SALLE DES MANDATS</span><h4>Votre prochain engagement</h4></div><span>{available.length} équipes disponibles</span></div>
       <div className={styles.modeDeck}>{(Object.keys(modeLabels) as WarMissionModeV115[]).map((key,index)=><button type="button" key={key} disabled={blocked||!active} onClick={()=>{if(key==="rts"){setModernRtsOpen(true);return;}setMode(key);setBriefingStep("target");setCommandPanel("briefing");}} data-war-mode-card={key}>
@@ -726,30 +747,28 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       <div className={styles.battleHeader}><div><span className={styles.overline}>{current.id} · {current.targetId} · action {current.tick}</span>
         <h4>{modeLabels[current.mode]}</h4></div>
         <button type="button" disabled={blocked} onClick={retreatCurrentV116}>Ordonner le repli</button></div>
-      <div className={styles.combatReadout} aria-label="État actuel du champ de bataille">
-        {assault&&<><span>Bastion <strong>{assault.ownBase}</strong></span><span>Déploiement <strong>{Math.floor(assault.ap)} AP</strong></span><span>Front adverse <strong>{assault.rivalBase}</strong></span></>}
+      {!assault&&<div className={styles.combatReadout} aria-label="État actuel du champ de bataille">
         {stealth&&<><span>Alerte <strong>{stealth.alarm}</strong></span><span>Énergie <strong>{stealth.energy}</strong></span><span>Relais <strong>{stealth.sabotaged?"Neutralisé":"Actif"}</strong></span></>}
         {rts&&<><span>Escouades <strong>{rts.actors.filter(actor=>actor.side==="ally"&&actor.hp>0).length}</strong></span><span>Tenue <strong>{rts.hold}/{rts.realtime?3:2}</strong></span><span>Commandement <strong>{rts.realtime?"Temps réel":"Alterné"}</strong></span></>}
-      </div>
+      </div>}
 
       {current.hero&&<ClanWarHeroActionV116 run={current.hero}
         targetName={rules.territories.find(site=>site.id===current.targetId)?.name??current.targetId}
         enabled={active&&hydrated&&!blocked&&commandPanel===null} onCommand={heroCommandV116}
         onSound={onHeroSound} onMusicContext={onHeroMusicContext}
         onTerminalPendingChange={heroTerminalPendingChangeV116}/>}
-      {assault && <div data-war-field-mode="assault">
+      {assault && assaultBrief && <div data-war-field-mode="assault">
         <ClanWarAssaultStageV234 key={current.id} arena={assault} tick={current.tick} missionId={current.id}
           title={rules.territories.find(site=>site.id===current.targetId)?.name??current.targetId}
           rules={rules} active={active&&hydrated&&!blocked&&commandPanel===null}
-          paused={assaultPaused} onPause={()=>setAssaultPaused(value=>!value)} lastStep={assaultStep} teamName={teamsById}>
-        <div className={styles.cards}>{current.teamIds.map(id=>{
-          const team=world.teams.find(item=>item.id===id)!;
-          const unit=rules.units.find(item=>item.id===team.unitId)!;
-          const cost=Math.max(8,Math.min(72,unit.commandPoints*8));
-          return <button type="button" key={id} disabled={blocked||assault.launched.includes(id)||assault.ap<cost}
-            onClick={()=>commit(deployAssaultUnitV115(worldRef.current,id,rules))}>
-            {unit.name} · {cost} AP {assault.launched.includes(id)?"· déployée":""}</button>;
-        })}</div></ClanWarAssaultStageV234>
+          paused={assaultPaused} onPause={()=>setAssaultPaused(value=>!value)}
+          onAdvance={()=>{if(assaultPaused)commit(stepAssaultV115(worldRef.current,rules));}}
+          brief={assaultBrief} selectedTeamId={assaultSelectedTeamId} onSelectTeam={setAssaultSelection} teamIds={current.teamIds}
+          lastStep={assaultStep} teamName={teamsById}>
+          <ClanWarAssaultCommandDockV235 world={world} rules={rules} active={active&&hydrated&&!blocked&&commandPanel===null}
+            selectedTeamId={assaultSelectedTeamId} onSelectTeam={setAssaultSelection}
+            onCommand={command=>commit(command(worldRef.current))}/>
+        </ClanWarAssaultStageV234>
         <details className={styles.fieldDoctrine} data-war-assault-orders><summary>Ordres tactiques · camouflage, soutien et repli</summary>
         <ClanWarFieldSprite id={assault.ownBase<40?"barrier-damaged":"barrier-intact"}
           label="Illustration originale du bastion : aucun nouvel obstacle de collision" size={72}/>

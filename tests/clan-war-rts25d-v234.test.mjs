@@ -110,6 +110,8 @@ test('live attacks expend finite carried RAV only for actual ranged shots, with 
   const enemy={...create().units.find(u=>u.side==='enemy'),x:310,y:300,range:40,vision:10,order:{kind:'hold'},path:[],queue:[],cooldown:99};
   s.units=[a,enemy];s.ravRemaining=.2;
   let next=step(s,.1);assert.equal(next.ravRemaining,0);assert.ok(next.units[1].hp<enemy.hp);
+  const shot=next.effects.find(e=>e.kind==='shot');assert.equal(shot.sourceId,a.id);assert.equal(shot.targetId,enemy.id);
+  assert.ok(next.effects.some(e=>e.kind==='impact'&&e.sourceId===a.id&&e.targetId===enemy.id));
   const hp=next.units[1].hp;next=advance(next,3);assert.equal(next.units[1].hp,hp,'no free ranged shot when RAV are empty');
   s={...s,terrain:{...s.terrain,covers:[{x:310,y:300,radius:40}]}};
   const covered=step(s,.1);assert.equal(covered.units[1].hp,enemy.hp-(enemy.hp-hp)+1);
