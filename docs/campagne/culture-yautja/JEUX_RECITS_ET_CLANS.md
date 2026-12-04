@@ -17,7 +17,7 @@ Les nouvelles lectures du 4 décembre 2026 sont réparties entre [jeux et règle
 
 ### Délégation, parenté et succession : identifier l’autorité exercée
 
-Dans *AvP Unleashed* 1.1, l’entrée **« Elders »** confie à l’Ancien les affaires hors du monde natal à la place de la Matriarche. À sa mort, des membres de l’Elite distingués par leur force et leur honneur peuvent briguer sa fonction. Ce passage ne définit ni un mariage royal ni une procédure complète de succession. [Prodos, page imprimée 116, page 114 du PDF](https://prodosgames.com/sites/prodosgames.com/files/files/avp_unleashed_1_1.pdf#page=114).
+Dans *AvP Unleashed* 1.1, l’entrée **« Elders »** confie à l’Ancien les affaires hors du monde natal à la place de la Matriarche. À la mort de l’Ancien, seuls les membres les plus forts et les plus honorés de l’Elite peuvent briguer sa fonction. Ce passage ne définit ni un mariage royal ni une procédure complète de succession. [Prodos, page imprimée 116, page 114 du PDF](https://prodosgames.com/sites/prodosgames.com/files/files/avp_unleashed_1_1.pdf#page=114).
 
 **Application originale à notre politique de clan.** Pour un ordre, consigner celui qui le donne, la responsabilité qui l’autorise, sa durée et les personnes auxquelles il doit rendre compte. Pour une succession, écrire qui peut se présenter, qui reconnaît le résultat et qui prend les décisions pendant la vacance. Le conseil de Matriarches, les conditions de Prince et de King et leurs prérogatives sont définis par la campagne.
 
