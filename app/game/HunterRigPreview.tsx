@@ -3,6 +3,9 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useMemo, type CSSProperties } from "react";
+import { producedArsenalAimRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
+  type ProducedArsenalVisual } from "./producedArsenal";
+import { hunterWeaponUsesHandAim } from "./systems/huntSystems";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 import HunterArmorWearLayerV172 from "./HunterArmorWearLayerV172";
 import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
@@ -383,6 +386,17 @@ export function HunterRigPreview({
     (weaponId) =>
       weaponId !== "plasma-caster" && weaponId !== "wristblades",
   );
+  const carriedState = pose === "climb" || pose === "extract"
+    ? carriedWeaponId === "whip" ? "coiled" : "folded" : "default";
+  const producedHand = carriedWeaponId ? producedArsenalVisualFor(appearance, carriedWeaponId, carriedState) : null;
+  const producedCaster = producedArsenalVisualFor(appearance, "plasma-caster");
+  const producedBlades = producedArsenalVisualsFor(appearance, "wristblades");
+  const producedLayer = (visual: ProducedArsenalVisual, matrix: AffineMatrix,
+    z: number, slot: string, opacity = 1): React.ReactNode => {
+    const fit = producedArsenalRigPlacement(visual);
+    return registeredLayerBase(visual.src, multiplyAffine(matrix, fit.registration), z,
+      slot, undefined, opacity, fit.placement);
+  };
   const frame = solveHunterRig({
     pose,
     phase,
@@ -392,7 +406,7 @@ export function HunterRigPreview({
     extractionProgress,
     aimAngle: aiming ? resolvedAimAngle : undefined,
     handAimAngle:
-      aiming && carriedWeaponId === "yautja-bow"
+      aiming && !!carriedWeaponId && hunterWeaponUsesHandAim(carriedWeaponId)
         ? resolvedAimAngle
         : undefined,
     recoil,
@@ -405,11 +419,14 @@ export function HunterRigPreview({
   const showsWristblades = weaponIds.includes("wristblades");
   const showsTrophy =
     trophyCarried || appearance.trophyAdornmentId === "skull-spine";
+  const handBoneMatrix = boneMatrix("handFront");
   const handWeaponMatrix =
-    carriedWeaponId === "yautja-bow" && aiming
+    !!carriedWeaponId && hunterWeaponUsesHandAim(carriedWeaponId) && aiming
       ? multiplyAffine(
-          boneMatrix("handFront"),
-          rotationAround(
+          handBoneMatrix,
+          producedHand
+            ? producedArsenalAimRegistration(handBoneMatrix, resolvedAimAngle, producedHand.registration.rigPivot)
+            : rotationAround(
             HAND_WEAPON_PIVOT.x,
             HAND_WEAPON_PIVOT.y,
             facing > 0
@@ -417,7 +434,7 @@ export function HunterRigPreview({
               : Math.PI - resolvedAimAngle,
           ),
         )
-      : boneMatrix("handFront");
+      : handBoneMatrix;
   const uprightCarryMatrix: AffineMatrix = {
     a: facing,
     b: 0,
@@ -741,23 +758,15 @@ export function HunterRigPreview({
         </span>
       ))}
 
-      {gearIds.slice(0, 2).map((gearId, gearIndex) => (
-        <span key={gearId}>
-          {registeredLayer(
-            HUNTER_GEAR_V3[gearId],
-            multiplyAffine(
-              boneMatrix("pelvis"),
-              translation(
-                GEAR_SLOT_OFFSETS[gearIndex].x,
-                GEAR_SLOT_OFFSETS[gearIndex].y,
-              ),
-            ),
-            53 + gearIndex,
-            `gear-${gearId}`,
-            "drop-shadow(0 2px 2px rgb(0 0 0 / .85))",
-          )}
-        </span>
-      ))}
+      {gearIds.slice(0, 2).map((gearId, gearIndex) => {
+        const visual = producedArsenalVisualFor(appearance, gearId);
+        const matrix = multiplyAffine(boneMatrix("pelvis"),
+          translation(GEAR_SLOT_OFFSETS[gearIndex].x, GEAR_SLOT_OFFSETS[gearIndex].y));
+        return <span key={gearId}>{visual
+          ? producedLayer(visual, matrix, 53 + gearIndex, `produced-gear-${gearId}`)
+          : registeredLayer(HUNTER_GEAR_V3[gearId], matrix, 53 + gearIndex, `gear-${gearId}`,
+              "drop-shadow(0 2px 2px rgb(0 0 0 / .85))")}</span>;
+      })}
 
       {maskWorn && appearance.biomaskId && <>
         <ChromaticSurfaceV113
@@ -788,7 +797,15 @@ export function HunterRigPreview({
           anchor={maskPlacement} />
       </span>
 
-      {showsCaster && (
+      {showsCaster && (producedCaster ? <>
+        {producedCaster.id !== "boar-removable-shoulder-cannon-neca" && <>
+          {registeredLayer(HUNTER_EQUIPMENT_V3.plasma.mount, boneMatrix("casterShoulderMount"), 56, "caster-mount")}
+          {registeredLayer(HUNTER_EQUIPMENT_V3.plasma.upperArm, boneMatrix("casterUpperArm"), 57, "caster-upper-arm")}
+          {registeredLayer(HUNTER_EQUIPMENT_V3.plasma.lowerArm, boneMatrix("casterLowerArm"), 58, "caster-lower-arm")}
+          {registeredLayer(HUNTER_EQUIPMENT_V3.plasma.yoke, boneMatrix("casterYoke"), 59, "caster-yoke")}
+        </>}
+        {producedLayer(producedCaster, boneMatrix("casterCannon"), 60, "produced-caster")}
+      </> : (
         <>
           {registeredLayer(
             HUNTER_EQUIPMENT_V3.plasma.mount,
@@ -833,7 +850,7 @@ export function HunterRigPreview({
             "caster-muzzle",
           )}
         </>
-      )}
+      ))}
 
       {registeredLayer(
         gauntletSprites.base,
@@ -855,7 +872,7 @@ export function HunterRigPreview({
           31,
           "blade-housing",
         )}
-      {showsWristblades &&
+      {showsWristblades && producedBlades.length === 0 &&
         registeredLayer(
           HUNTER_EQUIPMENT_V3.wristblades.blades,
           bladeMatrix,
@@ -864,8 +881,11 @@ export function HunterRigPreview({
           undefined,
           bladesExtended ? 1 : 0,
         )}
+      {showsWristblades && producedBlades.map(visual =>
+        producedLayer(visual, bladeMatrix, 31, `produced-wristblades-${visual.id}`, bladesExtended ? 1 : 0))}
 
-      {carriedWeaponId === "combistick" &&
+      {producedHand && producedLayer(producedHand, handWeaponMatrix, 49, `produced-weapon-${carriedWeaponId}`)}
+      {!producedHand && carriedWeaponId === "combistick" &&
         registeredLayer(
           HUNTER_WEAPONS_V3.combistick,
           handWeaponMatrix,
@@ -873,7 +893,7 @@ export function HunterRigPreview({
           "weapon-combistick",
           "drop-shadow(0 3px 3px rgb(0 0 0 / .9))",
         )}
-      {carriedWeaponId === "smart-disc" &&
+      {!producedHand && carriedWeaponId === "smart-disc" &&
         registeredLayer(
           HUNTER_WEAPONS_V3.smartDisc,
           handWeaponMatrix,
@@ -881,7 +901,7 @@ export function HunterRigPreview({
           "weapon-smart-disc",
           "drop-shadow(0 3px 3px rgb(0 0 0 / .9))",
         )}
-      {carriedWeaponId === "yautja-bow" && (
+      {!producedHand && carriedWeaponId === "yautja-bow" && (
         <>
           {registeredLayer(
             HUNTER_WEAPONS_V3.yautjaBow,

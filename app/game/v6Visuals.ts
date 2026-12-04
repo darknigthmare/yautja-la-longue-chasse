@@ -370,13 +370,14 @@ export const V6_SHIP_VISUAL_BY_ROLE = {
   extraction: "ship-extraction-dropship",
 } as const satisfies Readonly<Record<string, V6VisualId>>;
 
-export const V6_WEAPON_VISUAL_BY_ID = {
+/** Historical atlas covers only its original weapons; generated models own their PNGs. */
+export const V6_WEAPON_VISUAL_BY_ID: Readonly<Partial<Record<WeaponId, V6VisualId>>> = {
   wristblades: "weapon-wristblades",
   combistick: "weapon-combistick",
   "plasma-caster": "equipment-plasma-caster",
   "smart-disc": "weapon-smart-disc",
   "yautja-bow": "weapon-yautja-bow",
-} as const satisfies Readonly<Record<WeaponId, V6VisualId>>;
+};
 
 export const V6_GEAR_VISUAL_BY_ID = {
   netgun: "gear-netgun",

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "classic-balanced-city-reference-body",
+      "studyId": "city-hunter-equipped-archive",
+      "label": "City Hunter · étude équipée d’archive",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "equipped-study",
+      "view": "three-quarter",
+      "src": "/assets/produced-bodies/classic-balanced-city-reference-body.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "313b2dcb7351ac37c991a37f57f9e8abb10a75280bc4d033838b9bf3f5177c20",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+      ],
+      "note": "Étude du produit NECA Ultimate City Hunter, conservée depuis le lot 02. Détails de ceinture et de mains reconstruits ; proportions exactes non établies. Résidus alpha faibles aux bords.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "super-balanced-berserker-reference-body",
+      "studyId": "berserker-equipped-archive",
+      "label": "Berserker · étude équipée d’archive",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "profileIds": [
+        "super-berserker-screen"
+      ],
+      "matchWithoutProfile": true,
+      "bodyRole": "equipped-study",
+      "view": "front",
+      "src": "/assets/produced-bodies/super-balanced-berserker-reference-body.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a",
+      "sourceUrls": [
+        "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+      ],
+      "note": "Étude du Berserker démasqué de la figurine NECA Series 2, conservée depuis le lot 02. Référence de groupe limitée à 667 × 500 pixels ; tête, épaules et thorax amplifiés dans cette interprétation. Résidus alpha faibles aux bords.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "elder-balanced-greyback-reference-body-lot08",
+      "studyId": "elder-greyback-reference",
+      "label": "Ancien · étude équipée Greyback",
+      "bodyMorphId": "elder",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "equipped-study",
+      "view": "front",
+      "src": "/assets/produced-bodies/elder-balanced-greyback-reference-body-lot08.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+      "sourceUrls": [
+        "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+      ],
+      "note": "Étude de la figurine NECA Ultimate Elder Predator. Costume asymétrique et visage âgé repris de la référence. Proportions de la tête et ornements partiellement réinterprétés ; marge inférieure courte et faibles résidus alpha près du bord.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "super-balanced-neutral-working-template-front-lot08",
+      "studyId": "super-balanced-training",
+      "label": "Super Predator · gabarit athlétique d’entraînement",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "front",
+      "src": "/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+      "sourceUrls": [
+        "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+      ],
+      "note": "Silhouette de travail guidée par la figurine Berserker NECA Series 2. Tenue anthracite originale et pose frontale créée pour l’entraînement. Référence de groupe de faible résolution ; crâne et quatre mandibules conservés, sans mesure canonique des proportions. Ce gabarit habillé ne constitue pas un costume du film.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import {
 } from "./hunterOfficialVariantsV181";
 import styles from "./HunterOfficialVariantArchiveV181.module.css";
 import HunterOfficialPartArtPreviewV215 from "./HunterOfficialPartArtPreviewV215";
+import { hunterOfficialPartArtStudyV215 } from "./hunterOfficialPartArtV215";
 
 export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, string>> = {
   biomask: "Biomasks",
@@ -247,7 +248,8 @@ export default function HunterOfficialVariantArchiveV181({
           </p>
           <p>{item.sourceTitle} · {item.media} · {item.sourceLevel === "catalogue-secondaire" ?
             "catalogue secondaire" : "source éditeur/fabricant"}</p>
-          <p className={styles.integration}>{INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule"}</p>
+          <p className={styles.integration}>{item.integration === "reference-a-illustrer" && hunterOfficialPartArtStudyV215(item.id)
+            ? "Étude visuelle disponible · sprite équipable à terminer" : INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule"}</p>
           <p>{item.note}</p>
           <HunterOfficialPartArtPreviewV215 referenceId={item.id} />
           <div className={styles.actions}>

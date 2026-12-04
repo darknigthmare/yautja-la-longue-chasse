@@ -18,6 +18,7 @@ import { DECAL_FIELDS_V133, DECAL_ZONES_V133, yautjaDecalV133 } from "./yautjaDe
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import BiomaskEditions from "./BiomaskEditions";
 import BiomaskArchive from "./BiomaskArchive";
+import ProducedBodyStudy from "./ProducedBodyStudy";
 import styles from "./HunterLookBasics.module.css";
 
 interface LookOption<Id> {
@@ -191,6 +192,7 @@ export default function HunterLookBasics({
             ? appearance.bodyBuildIdV180 : "balanced"}
             options={selectedBuild}
             onSelect={value => choose("bodyBuildIdV180", value)} />
+          <ProducedBodyStudy appearance={appearance} />
         </>, <Hint><p>Jeune sang, ancien et chasseresse désignent des silhouettes, pas des sous-espèces biologiques.
           Les nouvelles corpulences demandent des volumes de rig et armures adaptés.</p></Hint>)}
 

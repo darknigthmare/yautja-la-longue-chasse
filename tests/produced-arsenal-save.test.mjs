@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import { build } from "esbuild";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const bundle = await build({
+  stdin: { contents: `
+    export * from "./app/game/producedArsenal.ts";
+    export { PRODUCED_WEAPON_FAMILY_IDS, WEAPONS, GEAR } from "./app/game/data.ts";
+    export { defaultSave, normalizeSave, normalizeHunterAppearanceV146, writeSaveWithStatus, loadSave } from "./app/game/save.ts";
+  `, resolveDir: root, loader: "ts" },
+  bundle: true, format: "esm", platform: "node", target: "es2022", write: false, logLevel: "silent",
+});
+const m = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+
+test("legacy appearances stay additive and malformed produced references disappear", () => {
+  const save = m.defaultSave("2026-12-04T10:00:00.000Z");
+  assert.equal("producedArsenalSelections" in m.normalizeSave(save).appearance, false);
+  const appearance = m.normalizeHunterAppearanceV146({ ...save.appearance, producedArsenalSelections: {
+    sword: "samurai-katana-neca", rifle: "samurai-katana-neca", invalid: "city-smart-disc",
+  } });
+  assert.deepEqual(appearance.producedArsenalSelections, { sword: "samurai-katana-neca" });
+});
+
+test("every model selection survives the real campaign serializer and reload", () => {
+  for (const entry of m.PRODUCED_ARSENAL) {
+    let save = m.defaultSave("2026-12-04T10:00:00.000Z");
+    save.inventory.unlockedWeaponIds = m.WEAPONS.map(weapon => weapon.id);
+    save.inventory.unlockedGearIds = m.GEAR.map(gear => gear.id);
+    const equipped = m.equipProducedArsenal(save, entry.id);
+    assert.equal(equipped.ok, true, entry.id);
+    const values = new Map();
+    const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
+    const result = m.writeSaveWithStatus(equipped.save, storage, "arsenal-roundtrip");
+    assert.equal(result.persisted, true, entry.id);
+    save = m.loadSave(storage, "arsenal-roundtrip");
+    assert.equal(save.appearance.producedArsenalSelections[entry.binding.id], entry.id, entry.id);
+    assert.equal(m.producedArsenalVisualFor(save.appearance, entry.binding.id).id, entry.defaultAssetId, entry.id);
+    const ids = entry.binding.kind === "weapon" ? save.loadout.weaponIds : save.loadout.gearIds;
+    assert.ok(ids.includes(entry.binding.id), entry.id);
+  }
+});
+
+test("existing campaign evidence unlocks new families; a cosmetic choice grants nothing", () => {
+  const legacy = m.defaultSave("2026-12-04T10:00:00.000Z");
+  legacy.inventory.unlockedWeaponIds = ["wristblades", "combistick", "plasma-caster"];
+  legacy.inventory.weaponUpgrades = { wristblades: 1, combistick: 2, "plasma-caster": 1, "yautja-bow": 0, "smart-disc": 0 };
+  legacy.appearance.producedArsenalSelections = { rifle: "emissary-neca-rifle" };
+  const fresh = m.normalizeSave(legacy);
+  assert.equal(fresh.inventory.unlockedWeaponIds.includes("rifle"), false);
+  assert.equal(m.equipProducedArsenal(fresh, "emissary-neca-rifle").failure, "locked");
+  legacy.profile.honor = 600;
+  for (const id of ["jungle-vey", "ice-cryostalker"]) {
+    legacy.missionProgress[id] = { ...legacy.missionProgress[id], status: "completed", completions: 1 };
+  }
+  const experienced = m.normalizeSave(legacy);
+  for (const id of ["wristblades", "combistick", "plasma-caster", "yautja-bow", "smart-disc"]) {
+    assert.equal(experienced.inventory.weaponUpgrades[id], legacy.inventory.weaponUpgrades[id], id);
+    assert.equal(experienced.inventory.unlockedWeaponIds.includes(id), legacy.inventory.unlockedWeaponIds.includes(id), id);
+  }
+  for (const id of m.PRODUCED_WEAPON_FAMILY_IDS) {
+    assert.ok(experienced.inventory.unlockedWeaponIds.includes(id), id);
+    assert.equal(experienced.inventory.weaponUpgrades[id], 0, id);
+  }
+});
+
+test("failed durable writes report failure even when a selection reducer succeeded", () => {
+  const save = m.defaultSave("2026-12-04T10:00:00.000Z");
+  const selected = m.equipProducedArsenal(save, "samurai-katana-neca");
+  assert.equal(selected.ok, true);
+  const failed = m.writeSaveWithStatus(selected.save, null, "arsenal-unavailable");
+  assert.equal(failed.persisted, false);
+  assert.equal(failed.failure, "storage-unavailable");
+  assert.equal(save.appearance.producedArsenalSelections, undefined);
+});

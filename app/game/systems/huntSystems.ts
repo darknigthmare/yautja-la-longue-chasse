@@ -201,7 +201,10 @@ export type HunterWeaponFamily =
   | "thrown"
   | "energy"
   | "bow"
-  | "guided";
+  | "guided"
+  | "firearm"
+  | "spear-launcher"
+  | "tether";
 
 export type HunterProjectileRecovery = "none" | "pickup" | "return";
 
@@ -300,7 +303,51 @@ const HUNTER_WEAPON_IDENTITIES: Readonly<
     noiseLoudness: 0.62,
     noiseRadius: 560,
   },
+  // These profiles are La Longue Chasse game balance, not canonical weapon specifications.
+  polearm: { family: "melee", chargeSeconds: 0, meleeReachPx: 160, projectileRadius: 0,
+    maxTargetHits: 2, recovery: "none", noiseLoudness: 0.52, noiseRadius: 430 },
+  sword: { family: "melee", chargeSeconds: 0, meleeReachPx: 124, projectileRadius: 0,
+    maxTargetHits: 2, recovery: "none", noiseLoudness: 0.58, noiseRadius: 390 },
+  "heavy-melee": { family: "melee", chargeSeconds: 0, meleeReachPx: 138, projectileRadius: 0,
+    maxTargetHits: 3, recovery: "none", noiseLoudness: 0.82, noiseRadius: 570 },
+  rifle: { family: "firearm", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 3,
+    maxTargetHits: 1, recovery: "none", noiseLoudness: 0.94, noiseRadius: 950 },
+  "energy-rifle": { family: "energy", chargeSeconds: 1.3, meleeReachPx: 0, projectileRadius: 8,
+    maxTargetHits: 1, recovery: "none", noiseLoudness: 0.9, noiseRadius: 850 },
+  "spear-gun": { family: "spear-launcher", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 5,
+    maxTargetHits: 1, recovery: "pickup", noiseLoudness: 0.58, noiseRadius: 520 },
+  shuriken: { family: "thrown", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 8,
+    maxTargetHits: 2, recovery: "pickup", noiseLoudness: 0.38, noiseRadius: 360 },
+  hook: { family: "melee", chargeSeconds: 0, meleeReachPx: 110, projectileRadius: 0,
+    maxTargetHits: 1, recovery: "none", noiseLoudness: 0.48, noiseRadius: 350 },
+  "grappling-hook": { family: "tether", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 7,
+    maxTargetHits: 1, recovery: "return", noiseLoudness: 0.45, noiseRadius: 420 },
+  whip: { family: "melee", chargeSeconds: 0, meleeReachPx: 190, projectileRadius: 0,
+    maxTargetHits: 2, recovery: "none", noiseLoudness: 0.62, noiseRadius: 470 },
 };
+
+/** Shared selection for light/heavy melee: ranged weapons fall back to wristblades. */
+export function hunterMeleeWeaponFor(activeId: WeaponId, availableAmmo: number): WeaponId {
+  if (activeId === "combistick" && availableAmmo <= 0) return "wristblades";
+  return HUNTER_WEAPON_IDENTITIES[activeId].meleeReachPx > 0 ? activeId : "wristblades";
+}
+
+export function hunterWeaponIsCarried(weaponId: WeaponId): boolean {
+  return weaponId !== "wristblades" && weaponId !== "plasma-caster";
+}
+
+/** Weapons whose firing origin follows the front hand instead of the shoulder mount. */
+export function hunterWeaponUsesHandAim(weaponId: WeaponId): boolean {
+  return weaponId === "yautja-bow" || weaponId === "rifle" || weaponId === "energy-rifle"
+    || weaponId === "spear-gun" || weaponId === "grappling-hook";
+}
+
+/** Game-tuned control effect, consumed by the hit event, never by merely equipping art. */
+export function hunterWeaponImpactControl(weaponId: WeaponId): { restrainSeconds: number; pullSpeedPx: number } {
+  if (weaponId === "grappling-hook") return { restrainSeconds: 1.1, pullSpeedPx: 240 };
+  if (weaponId === "whip") return { restrainSeconds: 0.25, pullSpeedPx: 0 };
+  return { restrainSeconds: 0, pullSpeedPx: 0 };
+}
 
 export interface SmartDiscFlightState extends WorldPoint {
   velocityX: number;
@@ -765,6 +812,12 @@ export function resolveHunterWeaponAttack(
     splashRadius = 42 + chargeRatio * 66;
     noiseLoudness += chargeRatio * 0.12;
     noiseRadius += chargeRatio * 180;
+  } else if (weaponId === "energy-rifle") {
+    damage = baseDamage + (heavyDamage - baseDamage) * chargeRatio;
+    cooldownMultiplier = 1 + chargeRatio * 0.4;
+    energyMultiplier = 1 + chargeRatio * 0.5;
+    radiusMultiplier = 1 + chargeRatio * 0.5;
+    splashRadius = 28 + chargeRatio * 40;
   } else if (weaponId === "yautja-bow") {
     damage = baseDamage * 0.72 + (heavyDamage - baseDamage * 0.72) * chargeRatio;
     cooldownMultiplier = 0.72 + chargeRatio * 0.28;

@@ -6,12 +6,12 @@ import ts from "typescript";
 import { build } from "esbuild";
 import { stepHuntPlasmaLock } from "../app/game/systems/huntPlasmaTargeting.ts";
 import { huntStructuralBarrierV94 } from "../app/game/systems/huntStructuralBarrierV94.ts";
-import { sweptProjectileImpactTime } from "../app/game/systems/huntSystems.ts";
+import { hunterWeaponChargeRatio, hunterWeaponUsesHandAim, sweptProjectileImpactTime } from "../app/game/systems/huntSystems.ts";
 
-const jumpBundle = await build({ stdin: { contents: 'export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
+const jumpBundle = await build({ stdin: { contents: 'export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147"; export { WEAPON_BY_ID } from "./app/game/data";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
 const jumpModule = { exports: {} };
 runInNewContext(jumpBundle.outputFiles[0].text, { module: jumpModule, exports: jumpModule.exports });
-const { freshJumpAssistState, OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID, DEFAULT_HUNT_GAMEPAD_V112, houndStickOrderV147 } = jumpModule.exports;
+const { freshJumpAssistState, OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID, DEFAULT_HUNT_GAMEPAD_V112, houndStickOrderV147, WEAPON_BY_ID } = jumpModule.exports;
 
 const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -185,6 +185,7 @@ test("controller aim ignores a stale mouse position while pointer aim remains pr
     clamp: (n, min, max) => Math.max(min, Math.min(max, n)), VIEW_HEIGHT: 720,
     PILOT_MISSION_ID, OSERIS_VERTICAL_BOUNDS,
     effectiveWeaponStats: () => ({ rangePx: 820 }),
+    WEAPON_BY_ID, hunterWeaponChargeRatio, hunterWeaponUsesHandAim,
     stepHuntPlasmaLock, huntStructuralBarrierV94, sweptProjectileImpactTime,
   });
   const input = { keyboardHeld: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: { x: 100, y: 100 } };

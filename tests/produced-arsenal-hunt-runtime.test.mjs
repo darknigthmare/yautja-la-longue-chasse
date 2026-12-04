@@ -1,0 +1,306 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import { runInNewContext } from "node:vm";
+import ts from "typescript";
+import { build } from "esbuild";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const bundle = await build({
+  stdin: { contents: `
+    export * from "./app/game/producedArsenal.ts";
+    export { WEAPONS, WEAPON_BY_ID } from "./app/game/data.ts";
+    export { effectiveWeaponStats, effectiveArmorStats } from "./app/game/systems/arsenal.ts";
+    export * from "./app/game/systems/huntSystems.ts";
+    export * from "./app/game/systems/huntMeleeCombat.ts";
+    export { multiplyAffine, relativeBoneMatrix, solveHunterRig, HUNTER_RIG_CANVAS } from "./app/game/hunterRig.ts";
+    export { huntStructuralBarrierV94 } from "./app/game/systems/huntStructuralBarrierV94.ts";
+    export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot.ts";
+  `, resolveDir: root, loader: "ts" },
+  bundle: true, write: false, format: "esm", platform: "node", target: "es2022", logLevel: "silent",
+});
+const m = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
+const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+const names = [
+  "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
+  "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer",
+  "drawHunterHandWeapon", "drawHunterBeltLoadout", "drawHunterProjectile",
+  "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
+  "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",
+];
+const declarations = names.map(name => {
+  const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
+    ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
+  assert.ok(node, `native declaration ${name}`);
+  return node.getText(ast);
+});
+const nativeCode = ts.transpileModule(declarations.join("\n"), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+}).outputText;
+const plain = value => JSON.parse(JSON.stringify(value));
+const bindFrame = m.solveHunterRig({ pose: "idle", facing: 1, phase: 0, aimAngle: 0 });
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+const overlaps = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+
+function nativeRuntime() {
+  const messages = [], sounds = [], hits = [], draws = [], rigAimAngles = [];
+  const context = {
+    ...m, clamp, overlaps, HUNTER_BIND_FRAME: bindFrame, VIEW_HEIGHT: 720, ACHERON_VACUUM_MISSION: "special-vacuum",
+    distance: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
+    forceDecloak: state => { state.player.cloaked = false; },
+    announce: (_state, message) => messages.push(message),
+    queueSound: (_state, sound) => sounds.push(sound), emitNoise() {},
+    recordPlasmaRestraintViolation() {},
+    damageEnemy: (_state, _mission, enemy, damage, kind) => {
+      hits.push({ id: enemy.id, damage, kind });
+      enemy.health -= damage;
+      if (enemy.health <= 0) enemy.alive = false;
+    },
+    hurtPlayer: (state, damage) => { state.player.health -= damage; },
+    isHeld: (input, action) => input.held?.has(action) ?? false,
+    stepHuntPlasmaLock() { throw new Error("a hand weapon must not acquire the shoulder-caster lock"); },
+    solvePlayerRigFrame: (_state, _player, handAim) => {
+      rigAimAngles.push(handAim);
+      return { facing: _player.facing, anchors: { handGrip: { x: 100, y: 50 }, muzzle: { x: 70, y: 10 } } };
+    },
+    drawRegisteredLayer: (_context, image, _frame, bone, options) => {
+      if (!image) return false;
+      draws.push({ image, bone, options }); return true;
+    },
+    applyAffine: (ctx, matrix) => ctx.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f),
+  };
+  const runtime = runInNewContext(`${nativeCode}\n({${names.join(",")}});`, context);
+  return { ...runtime, messages, sounds, hits, draws, rigAimAngles };
+}
+
+function fixture(weaponId = "rifle") {
+  const loadout = { armorId: "hunter", weaponIds: ["wristblades", weaponId], gearIds: ["motion-sensor", "audio-decoy"] };
+  const inventory = { weaponUpgrades: Object.fromEntries(m.WEAPONS.map(weapon => [weapon.id, 0])), armorUpgrades: { hunter: 0 } };
+  const state = {
+    elapsed: 10, phase: "target", screenShakeEnabled: false, screenShake: 0,
+    trophyExtracting: false, trophyVictory: null, cameraX: 0, cameraY: 0,
+    energyWeaponsLocked: false, plasmaLock: null, nextProjectileId: 1, projectiles: [],
+    enemies: [], boss: { active: false, alive: false }, brokenPillarIds: new Set(),
+    world: { missionId: "ordinary", width: 2000, floorY: 700, covers: [], platforms: [] },
+    player: {
+      x: 300, y: 350, width: 72, height: 116, grounded: true, facing: 1,
+      health: 100, maxHealth: 100, energy: 100, stamina: 100, cloaked: false, maskOn: true,
+      aiming: true, aimAngle: 0, aimPoint: { x: 700, y: 50 }, activeWeaponSlot: 1,
+      weaponAmmo: [-1, m.WEAPON_BY_ID[weaponId].ammo ?? -1],
+      weaponCooldown: 0, weaponChargeSeconds: 0, meleeCooldown: 0, attackFlash: 0,
+      melee: m.createHuntMeleeState(), invulnerability: 0, climbing: false,
+    },
+  };
+  return { state, loadout, inventory, mission: { id: "ordinary", honorRules: [] } };
+}
+
+const prey = (id, x, y = 40) => ({
+  id, x, y, width: 10, height: 20, active: true, alive: true, health: 1000, maxHealth: 1000,
+  restrainedUntil: 0, hitStunSeconds: 0, knockbackVelocityX: 0, knockbackVelocityY: 0,
+  knockbackRestY: y, velocityX: 0, telegraph: 0.3, pendingAttackId: "attack", boss: false,
+});
+function projectile(weaponId, overrides = {}) {
+  const base = m.effectiveWeaponStats(weaponId, 0);
+  const attack = m.resolveHunterWeaponAttack(weaponId, base);
+  return { id: 1, x: 0, y: 50, velocityX: 600, velocityY: 0, radius: attack.projectileRadius,
+    life: 4, damage: attack.damage, hostile: false, source: "weapon", weaponId,
+    color: m.WEAPON_BY_ID[weaponId].color, coverGraceSeconds: 0, weaponSlotIndex: 1,
+    maximumAmmo: base.ammo, recovery: attack.recovery, hitEnemyIds: [], maxTargetHits: attack.maxTargetHits,
+    splashRadius: attack.splashRadius, outboundSeconds: 0.5, flightSpeed: 600, returning: false,
+    ...overrides };
+}
+
+test("the runtime loads only equipped native models, their states and pairs", () => {
+  const runtime = nativeRuntime();
+  const appearance = { producedArsenalSelections: {
+    sword: "kwei-combi-sword-neca", wristblades: "alpha-wrist-blades", netgun: "city-net-launcher",
+    rifle: "fugitive-lab-rifle-neca", "plasma-caster": "jungle-plasmacaster",
+  } };
+  const loadout = { weaponIds: ["wristblades", "sword"], gearIds: ["netgun", "motion-sensor"] };
+  const bank = { hunterProducedArsenal: {} }, requests = [];
+  runtime.queueProducedArsenalRuntime(appearance, loadout, bank, (path, assign) => requests.push({ path, assign }));
+  assert.deepEqual(requests.map(request => request.path).sort(), [
+    "alpha-wrist-blade-long-r3", "alpha-wrist-blade-short", "kwei-yautja-sword-collapsed-neca",
+    "kwei-yautja-sword-extended-neca", "city-net-launcher-r2",
+  ].map(id => `/assets/produced-arsenal/${id}.png`).sort());
+  assert.equal(requests.length, 5);
+  for (const request of requests) {
+    const visual = m.PRODUCED_ARSENAL_ASSETS.find(asset => asset.src === request.path);
+    const image = { naturalWidth: visual.width, naturalHeight: visual.height, src: visual.src };
+    request.assign(image);
+    assert.strictEqual(bank.hunterProducedArsenal[visual.id], image);
+  }
+  requests[0].assign({ naturalWidth: 1, naturalHeight: 1 });
+  assert.equal(bank.hunterProducedArsenal[requests[0].path.split("/").at(-1).slice(0, -4)], null);
+  assert.equal(runtime.producedArsenalRuntimeVisuals({}, fixture("combistick").loadout).length, 0,
+    "unselected original families keep their existing art");
+  const caster = runtime.producedArsenalRuntimeVisuals(appearance, fixture("plasma-caster").loadout);
+  assert.ok(caster.some(visual => visual.role === "effect"));
+  assert.ok(!caster.some(visual => visual.role === "support"), "an uncalibrated support is not fetched without a rendering use");
+});
+
+test("native hand sprites share placement and aim transforms, select compact states and preserve colors", () => {
+  const runtime = nativeRuntime();
+  const f = fixture("sword");
+  const appearance = { producedArsenalSelections: { sword: "kwei-combi-sword-neca", whip: "dek-whip-neca" } };
+  const bank = { hunterProducedArsenal: Object.fromEntries(m.PRODUCED_ARSENAL_ASSETS.map(asset => [asset.id, { id: asset.id }])), hunterWeapons: {} };
+  runtime.drawHunterHandWeapon({}, f.state, f.loadout, bank, { facing: 1 }, appearance);
+  assert.equal(runtime.draws.at(-1).image.id, "kwei-yautja-sword-extended-neca");
+  f.state.player.climbing = true;
+  runtime.drawHunterHandWeapon({}, f.state, f.loadout, bank, { facing: 1 }, appearance);
+  assert.equal(runtime.draws.at(-1).image.id, "kwei-yautja-sword-collapsed-neca");
+  f.loadout.weaponIds[1] = "whip";
+  runtime.drawHunterHandWeapon({}, f.state, f.loadout, bank, { facing: 1 }, appearance);
+  assert.equal(runtime.draws.at(-1).image.id, "dek-razor-grass-whip-coiled-neca");
+  f.loadout.weaponIds[1] = "rifle"; f.state.player.climbing = false; f.state.player.aimAngle = 0.6;
+  const frame = m.solveHunterRig({ pose: "idle", facing: -1, phase: 0,
+    aimAngle: 0.6, handAimAngle: 0.6 });
+  runtime.drawHunterHandWeapon({}, f.state, f.loadout, bank, frame, appearance);
+  const draw = runtime.draws.at(-1), visual = m.producedArsenalVisualFor(appearance, "rifle");
+  const fit = m.producedArsenalRigPlacement(visual);
+  assert.equal(draw.image.id, visual.id); assert.equal(draw.bone, "handFront");
+  assert.deepEqual(plain(draw.options.placement), fit.placement);
+  assert.deepEqual(plain(draw.options.registration), m.multiplyAffine(m.producedArsenalAimRegistration(
+    m.relativeBoneMatrix(frame, bindFrame, "handFront"), 0.6, fit.pivot), fit.registration));
+  assert.equal(draw.options.pieceTint, undefined); assert.equal(draw.options.chromatics, undefined);
+  assert.ok(!draw.image.id.includes("bow"));
+});
+
+test("new melee families enter the real melee runtime and the whip restrains only after contact", () => {
+  for (const weaponId of ["polearm", "sword", "heavy-melee", "hook", "whip", "rifle"]) {
+    const runtime = nativeRuntime(), f = fixture(weaponId);
+    runtime.playerMelee(f.state, f.mission, f.loadout, f.inventory);
+    assert.equal(f.state.player.melee.profile.weaponId, weaponId === "rifle" ? "wristblades" : weaponId);
+    assert.equal(f.state.player.melee.phase, "startup");
+  }
+  for (const hit of [false, true]) {
+    const runtime = nativeRuntime(), f = fixture("whip");
+    const enemy = prey("target", hit ? 390 : 1400, 380); f.state.enemies = [enemy];
+    runtime.playerMelee(f.state, f.mission, f.loadout, f.inventory);
+    assert.equal(enemy.restrainedUntil, 0);
+    runtime.updatePlayerMeleeCombat(f.state, f.mission, f.state.player.melee.phaseRemainingSeconds + 0.001);
+    assert.equal(runtime.hits.length, hit ? 1 : 0);
+    assert.equal(enemy.restrainedUntil, hit ? 10.25 : 0);
+    if (hit) {
+      runtime.updatePlayerMeleeCombat(f.state, f.mission, 0.001);
+      assert.equal(runtime.hits.length, 1, "one active action applies its impact once");
+    }
+  }
+});
+
+test("the energy rifle charges, fires from the hand, spends its real energy and never uses a caster lock", () => {
+  const runtime = nativeRuntime(), f = fixture("energy-rifle");
+  const input = { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: { x: 700, y: 50 } };
+  runtime.updateAimState(f.state, input, f.loadout, 1.3, f.inventory, { biomaskId: "jungle" });
+  assert.equal(f.state.player.weaponChargeSeconds, 1.3);
+  assert.equal(f.state.plasmaLock, null);
+  f.state.plasmaLock = { progress: 1, point: { x: 100, y: -400 } };
+  const attack = m.resolveHunterWeaponAttack("energy-rifle", m.effectiveWeaponStats("energy-rifle", 0), 1.3);
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory);
+  assert.equal(f.state.projectiles.length, 1);
+  const shot = f.state.projectiles[0];
+  assert.equal(shot.x, 100); assert.equal(shot.y, 50); assert.equal(shot.velocityY, 0);
+  assert.equal(shot.splashRadius, 68); assert.equal(shot.damage, attack.damage);
+  assert.equal(f.state.player.energy, 100 - attack.energyCost);
+  assert.equal(f.state.player.weaponChargeSeconds, 0);
+  assert.equal(runtime.sounds.at(-1), "plasma");
+  assert.ok(runtime.messages.includes("Fusil énergétique : charge maximale."));
+  const blocked = fixture("energy-rifle"); blocked.state.energyWeaponsLocked = true;
+  runtime.updateAimState(blocked.state, input, blocked.loadout, 1.3, blocked.inventory, {});
+  runtime.playerWeapon(blocked.state, blocked.mission, blocked.loadout, blocked.inventory);
+  assert.equal(blocked.state.player.weaponChargeSeconds, 0);
+  assert.equal(blocked.state.projectiles.length, 0); assert.equal(blocked.state.player.energy, 100);
+  const kinetic = fixture("rifle");
+  runtime.updateAimState(kinetic.state, input, kinetic.loadout, 2, kinetic.inventory, {});
+  assert.equal(kinetic.state.player.weaponChargeSeconds, 0);
+  runtime.playerWeapon(kinetic.state, kinetic.mission, kinetic.loadout, kinetic.inventory);
+  assert.equal(kinetic.state.player.weaponAmmo[1], 23); assert.equal(kinetic.state.player.energy, 100);
+  assert.equal(kinetic.state.projectiles[0].recovery, "none");
+});
+
+test("the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge", () => {
+  const runtime = nativeRuntime(), f = fixture("grappling-hook");
+  Object.assign(f.state.player, { x: 300, y: 40, height: 40, aimAngle: Math.PI / 2, weaponAmmo: [-1, 0] });
+  const shot = projectile("grappling-hook"); f.state.projectiles = [shot];
+  runtime.updateProjectiles(f.state, f.mission, 1 / 60);
+  assert.equal(shot.y, 50); assert.equal(shot.velocityY, 0, "aiming cannot steer a grapple");
+  const target = prey("grappled", 30), other = prey("on-return", 190); f.state.enemies = [target, other];
+  runtime.updateProjectiles(f.state, f.mission, 1 / 30);
+  assert.equal(target.restrainedUntil, 11.1);
+  assert.equal(target.knockbackVelocityX, 240);
+  assert.equal(shot.returning, true); assert.equal(runtime.hits.length, 1);
+  assert.equal(other.restrainedUntil, 0);
+  for (let frame = 0; frame < 60 && f.state.projectiles.length; frame++) runtime.updateProjectiles(f.state, f.mission, 1 / 60);
+  assert.equal(f.state.projectiles.length, 0); assert.equal(f.state.player.weaponAmmo[1], 1);
+  assert.equal(runtime.hits.length, 1, "the returning rope does not hit another prey");
+  assert.ok(runtime.messages.includes("Grappin revenu en main."));
+  runtime.updateProjectiles(f.state, f.mission, 1 / 60);
+  assert.equal(f.state.player.weaponAmmo[1], 1);
+});
+
+test("a wall stops the grapple before its control effect and manual recall preserves ammunition", () => {
+  const runtime = nativeRuntime(), f = fixture("grappling-hook");
+  const target = prey("behind-wall", 80); f.state.enemies = [target];
+  f.state.world.covers = [{ id: "wall", x: 35, y: 0, width: 4, height: 100, protection: 1, destructible: false }];
+  const shot = projectile("grappling-hook"); f.state.projectiles = [shot];
+  runtime.updateProjectiles(f.state, f.mission, 1 / 6);
+  assert.equal(runtime.hits.length, 0); assert.equal(target.restrainedUntil, 0); assert.equal(shot.returning, true);
+  assert.ok(shot.x < 35);
+  const recalled = fixture("grappling-hook");
+  recalled.state.player.weaponAmmo[1] = 0; recalled.state.player.weaponCooldown = 2;
+  recalled.state.projectiles = [projectile("grappling-hook")];
+  runtime.playerWeapon(recalled.state, recalled.mission, recalled.loadout, recalled.inventory);
+  assert.equal(recalled.state.projectiles.length, 1); assert.equal(recalled.state.projectiles[0].returning, true);
+  assert.equal(recalled.state.player.weaponAmmo[1], 0); assert.equal(recalled.state.player.weaponCooldown, 2);
+  assert.ok(runtime.messages.includes("Rappel du grappin."));
+});
+
+test("spear and shuriken become physical pickups while rifle rounds are consumed", () => {
+  for (const id of ["spear-gun", "shuriken", "rifle"]) {
+    const runtime = nativeRuntime(), f = fixture(id), shot = projectile(id, { maxTargetHits: 1 });
+    f.state.player.weaponAmmo[1] -= 1;
+    f.state.projectiles = [shot]; f.state.enemies = [prey("hit", 40)];
+    runtime.updateProjectiles(f.state, f.mission, 0.1);
+    if (id === "rifle") { assert.equal(f.state.projectiles.length, 0); continue; }
+    assert.equal(shot.spentPickup, true); assert.equal(shot.damage, 0);
+    Object.assign(f.state.player, { x: shot.x - 10, y: shot.y - 20 });
+    runtime.updateProjectiles(f.state, f.mission, 1 / 60);
+    assert.equal(f.state.projectiles.length, 0);
+    assert.equal(f.state.player.weaponAmmo[1], m.WEAPON_BY_ID[id].ammo);
+    assert.ok(runtime.messages.at(-1).includes(id === "shuriken" ? "Shuriken" : "fusil-lance"));
+  }
+});
+
+test("charged energy-rifle splash uses the real cover-aware collision path", () => {
+  for (const blocked of [false, true]) {
+    const runtime = nativeRuntime(), f = fixture("energy-rifle");
+    const direct = prey("direct", 25), nearby = prey("nearby", 60);
+    f.state.enemies = [direct, nearby];
+    if (blocked) f.state.world.covers = [{ id: "cover", x: 45, y: 0, width: 5, height: 100, protection: 1, destructible: false }];
+    f.state.projectiles = [projectile("energy-rifle", { damage: 100, splashRadius: 68 })];
+    runtime.updateProjectiles(f.state, f.mission, 0.1);
+    assert.ok(runtime.hits.some(hit => hit.id === "direct" && hit.damage === 100));
+    const splash = runtime.hits.find(hit => hit.id === "nearby");
+    if (blocked) assert.ok(!splash || splash.damage <= 2.5);
+    else assert.equal(splash.damage, 45);
+  }
+});
+
+test("native thrown sprites and selected caster effects render without borrowing rifle art", () => {
+  const runtime = nativeRuntime(), f = fixture("shuriken");
+  const commands = [];
+  const context = Object.fromEntries(["save", "restore", "translate", "rotate", "scale", "transform", "beginPath", "moveTo", "lineTo", "stroke", "arc", "fill", "drawImage"]
+    .map(name => [name, (...args) => commands.push([name, ...args])]));
+  const bank = { hunterProducedArsenal: Object.fromEntries(m.PRODUCED_ARSENAL_ASSETS.map(asset => [asset.id, { id: asset.id }])) };
+  runtime.drawHunterProjectile(context, f.state, {}, bank, projectile("shuriken"));
+  assert.equal(commands.find(command => command[0] === "drawImage")[1].id, "alpha-bone-shuriken");
+  commands.length = 0;
+  runtime.drawHunterProjectile(context, f.state, { producedArsenalSelections: { "plasma-caster": "jungle-plasmacaster" } }, bank, projectile("plasma-caster"));
+  assert.equal(commands.find(command => command[0] === "drawImage")[1].id, "jungle-plasmacaster-blast");
+  commands.length = 0;
+  runtime.drawHunterProjectile(context, f.state, {}, bank, projectile("rifle"));
+  assert.equal(commands.filter(command => command[0] === "drawImage").length, 0);
+  assert.ok(commands.some(command => command[0] === "lineTo"));
+});

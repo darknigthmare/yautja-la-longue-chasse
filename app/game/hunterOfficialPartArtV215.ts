@@ -30,7 +30,7 @@ export function compileHunterOfficialPartArtStudiesV215(records: readonly unknow
   const valid: HunterOfficialPartArtStudyV215[] = [];
   for (const value of records) {
     if (!object(value) || !text(value.referenceId) || !text(value.label) || !text(value.slot)
-      || typeof value.src !== 'string' || !/^\/game\/customisation\/parts\/v215\/[a-z0-9-]+\.png$/.test(value.src)
+      || typeof value.src !== 'string' || !/^\/(?:game\/customisation\/parts\/v215|assets\/produced-customisation)\/[a-z0-9-]+\.png$/.test(value.src)
       || !positive(value.sourceWidth) || !positive(value.sourceHeight)
       || typeof value.sourceGitBlob !== 'string' || !/^[a-f0-9]{40}$/.test(value.sourceGitBlob)
       || typeof value.sourceUrl !== 'string' || !/^https:\/\/store\.necaonline\.com\//.test(value.sourceUrl)

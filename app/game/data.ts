@@ -127,7 +127,281 @@ export const WEAPONS: readonly WeaponDefinition[] = [
     unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" },
     upgradeCosts: [200, 450],
   },
+  // Functional families for produced weapons. Values are La Longue Chasse game balance.
+  {
+    "id": "polearm",
+    "name": "Arme d’hast",
+    "shortName": "Hast",
+    "description": "Lances et bâtons maniés à deux mains. Profil de mêlée sans lancer ni déploiement télescopique imposé.",
+    "role": "Allonge et balayage",
+    "attackType": "melee",
+    "weight": 2,
+    "honorPower": 1,
+    "damage": 30,
+    "heavyDamage": 62,
+    "cooldownMs": 480,
+    "rangePx": 160,
+    "projectileSpeedPx": 0,
+    "staminaCost": 12,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#ccb68d",
+    "unlock": {
+      "minimumHonor": 0,
+      "requiredMissionId": null
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "sword",
+    "name": "Épée de chasse",
+    "shortName": "Épée",
+    "description": "Lames portées en main, dont katana et épées de champion. Enchaînements distincts des lames de poignet.",
+    "role": "Mêlée à la lame",
+    "attackType": "melee",
+    "weight": 2,
+    "honorPower": 1,
+    "damage": 29,
+    "heavyDamage": 64,
+    "cooldownMs": 360,
+    "rangePx": 124,
+    "projectileSpeedPx": 0,
+    "staminaCost": 10,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#d1dce3",
+    "unlock": {
+      "minimumHonor": 0,
+      "requiredMissionId": null
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "heavy-melee",
+    "name": "Arme lourde de mêlée",
+    "shortName": "Arme lourde",
+    "description": "Hache ou maul : frappe lente, forte dépense d’endurance et balayage de plusieurs adversaires.",
+    "role": "Impact lourd et contrôle rapproché",
+    "attackType": "melee",
+    "weight": 3,
+    "honorPower": 2,
+    "damage": 42,
+    "heavyDamage": 92,
+    "cooldownMs": 700,
+    "rangePx": 138,
+    "projectileSpeedPx": 0,
+    "staminaCost": 17,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#bfafa0",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "rifle",
+    "name": "Fusil",
+    "shortName": "Fusil",
+    "description": "Arme à feu tenue en main. Tir direct sans charge, munitions limitées et forte signature sonore.",
+    "role": "Tir rapide balistique",
+    "attackType": "ranged",
+    "weight": 3,
+    "honorPower": 3,
+    "damage": 24,
+    "heavyDamage": 24,
+    "cooldownMs": 190,
+    "rangePx": 1050,
+    "projectileSpeedPx": 1400,
+    "staminaCost": 0,
+    "energyCost": 0,
+    "ammo": 24,
+    "color": "#f3cb7c",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "energy-rifle",
+    "name": "Arme énergétique portée",
+    "shortName": "Énergie",
+    "description": "Arme énergétique tenue en main. Charge coûteuse et impact de zone ; la visée reste liée à la prise de main.",
+    "role": "Tir énergétique chargé",
+    "attackType": "ranged",
+    "weight": 3,
+    "honorPower": 3,
+    "damage": 48,
+    "heavyDamage": 105,
+    "cooldownMs": 820,
+    "rangePx": 900,
+    "projectileSpeedPx": 900,
+    "staminaCost": 0,
+    "energyCost": 28,
+    "ammo": null,
+    "color": "#8ad6ff",
+    "unlock": {
+      "minimumHonor": 500,
+      "requiredMissionId": "ice-cryostalker"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "spear-gun",
+    "name": "Lance-harpons",
+    "shortName": "Harpons",
+    "description": "Lance-projectiles cinétiques, distinct d’un arc et d’un canon plasma. Les projectiles peuvent être récupérés.",
+    "role": "Tir tendu à munitions récupérables",
+    "attackType": "ranged",
+    "weight": 2,
+    "honorPower": 2,
+    "damage": 38,
+    "heavyDamage": 38,
+    "cooldownMs": 680,
+    "rangePx": 1000,
+    "projectileSpeedPx": 1250,
+    "staminaCost": 2,
+    "energyCost": 0,
+    "ammo": 8,
+    "color": "#bdd2ce",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "shuriken",
+    "name": "Shuriken",
+    "shortName": "Shuriken",
+    "description": "Lame de lancer à trajectoire directe. Traverse deux cibles au maximum et se récupère au sol sans guidage à distance.",
+    "role": "Lancer précis et récupération",
+    "attackType": "ranged",
+    "weight": 1,
+    "honorPower": 2,
+    "damage": 38,
+    "heavyDamage": 38,
+    "cooldownMs": 500,
+    "rangePx": 650,
+    "projectileSpeedPx": 880,
+    "staminaCost": 7,
+    "energyCost": 0,
+    "ammo": 4,
+    "color": "#cbd8cb",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "hook",
+    "name": "Crochet de chasse",
+    "shortName": "Crochet",
+    "description": "Outil courbe manié en mêlée. Sa prise courte favorise les frappes rapprochées sur une seule cible.",
+    "role": "Mêlée courte au crochet",
+    "attackType": "melee",
+    "weight": 1,
+    "honorPower": 1,
+    "damage": 26,
+    "heavyDamage": 54,
+    "cooldownMs": 380,
+    "rangePx": 110,
+    "projectileSpeedPx": 0,
+    "staminaCost": 9,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#d4c7a1",
+    "unlock": {
+      "minimumHonor": 0,
+      "requiredMissionId": null
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "grappling-hook",
+    "name": "Grappin",
+    "shortName": "Grappin",
+    "description": "Projectile relié par câble. Le profil de jeu entrave brièvement la cible et rappelle le grappin après le tir.",
+    "role": "Accrochage et contrôle à distance",
+    "attackType": "ranged",
+    "weight": 2,
+    "honorPower": 2,
+    "damage": 14,
+    "heavyDamage": 14,
+    "cooldownMs": 900,
+    "rangePx": 430,
+    "projectileSpeedPx": 880,
+    "staminaCost": 7,
+    "energyCost": 0,
+    "ammo": 1,
+    "color": "#b6d6d3",
+    "unlock": {
+      "minimumHonor": 500,
+      "requiredMissionId": "ice-cryostalker"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "whip",
+    "name": "Fouet de chasse",
+    "shortName": "Fouet",
+    "description": "Arme souple à longue allonge. Le claquement freine brièvement la cible touchée, sans tir de projectile.",
+    "role": "Mêlée souple et entrave brève",
+    "attackType": "melee",
+    "weight": 2,
+    "honorPower": 2,
+    "damage": 24,
+    "heavyDamage": 46,
+    "cooldownMs": 480,
+    "rangePx": 190,
+    "projectileSpeedPx": 0,
+    "staminaCost": 11,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#a6bfbc",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
 ];
+
+/** Added functional families use game-design tuning, not canonical technical specifications. */
+export const PRODUCED_WEAPON_FAMILY_IDS = ["polearm","sword","heavy-melee","rifle","energy-rifle","spear-gun","shuriken","hook","grappling-hook","whip"] as const satisfies readonly WeaponId[];
 
 export const GEAR: readonly GearDefinition[] = [
   {
