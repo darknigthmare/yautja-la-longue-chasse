@@ -17,6 +17,8 @@ import { drawTraversalMapV231, drawTraversalWorldV231, traversalDistrictNameV231
 import { explorationSitesV232, explorationProgressV232 } from './systems/homeworldExplorationV232';
 import type { TraversalResumeV236 } from './systems/homeworldTraversalCheckpointV236';
 import { advanceTraversalRouteV236, planTraversalRouteV236, type TraversalRouteV236 } from './systems/homeworldTraversalNavigationV236';
+import { advanceTraversalRouteV237, planTraversalRouteV237, type TraversalRouteV237 } from './systems/homeworldTraversalNavigationV237';
+import { roadNetworkAtV237, roadNetworkRoutesV237, roadNetworkMidpointV237, ROAD_NETWORK_STYLES_V237 } from './systems/homeworldRoadNetworkV237';
 import styles from './HomeworldOpenWorldV231.module.css';
 
 const KEYMAP: Record<string, ('forward' | 'reverse' | 'left' | 'right' | 'brake' | 'boost' | 'interact')[]> = {
@@ -29,6 +31,17 @@ const HOUND_KEYS: Record<string, TraversalHoundOrder> = { Digit1: 'recall', Digi
 const EMPTY_DISCOVERIES: readonly string[] = [];
 const SITE_KINDS = { camp: 'Halte', vista: 'Panorama', cache: 'Cache', archive: 'Mémoire du clan' } as const;
 const HOUND_ORDERS = [['recall', 'Rappeler'], ['track', 'Pister'], ['drive', 'Rabattre'], ['attack', 'Attaquer']] as const;
+type TraversalNavigation = TraversalRouteV236 | TraversalRouteV237;
+const isCurrentNavigation = (route: TraversalNavigation): route is TraversalRouteV237 => 'version' in route && route.version === 237;
+const navigationProgress = (route: TraversalNavigation, state: OpenWorldStateV225) =>
+  isCurrentNavigation(route) ? advanceTraversalRouteV237(route, state) : advanceTraversalRouteV236(route, state);
+const ROAD_LEGEND = [
+  { kind: 'vehicle-road', title: 'Voie large', description: 'À pied, véhicule et monture', modes: ['foot', 'vehicle', 'mount'] },
+  { kind: 'foot-trail', title: 'Sentier étroit', description: 'À pied uniquement', modes: ['foot'] },
+  { kind: 'mount-pass', title: 'Passage de monture', description: 'Monture uniquement', modes: ['mount'] },
+  { kind: 'unmarked', title: 'Traversée sans trace', description: 'Sol naturel · pointillés sur la carte', modes: ['foot', 'vehicle', 'mount'] },
+] as const;
+const TRAVEL_MODE_NAMES = { foot: 'à pied', vehicle: 'en véhicule', mount: 'en monture' } as const;
 
 export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered: OpenConvoyIdV225 | null; condition: number; energy: number; distance: number; houndKills: number;
   /** V227 : relevé à rejouer par le registre (engin ou monture), prises et lieux découverts. */
@@ -60,8 +73,8 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const [mapTab, setMapTab] = useState<'atlas' | 'journal'>('atlas');
   const [mapRegion, setMapRegion] = useState<HomeworldRegionIdV68 | null>(null);
   const [waypoint, setWaypoint] = useState<TraversalWaypointV231 | null>(null);
-  const [navigation, setNavigation] = useState<TraversalRouteV236 | null>(null);
-  const plannedRoute = useRef<TraversalRouteV236 | null>(null);
+  const [navigation, setNavigation] = useState<TraversalNavigation | null>(null);
+  const plannedRoute = useRef<TraversalNavigation | null>(null);
   const routeOrigin = useRef<{ key: string; x: number; y: number; tick: number } | null>(null);
   const [zoom, setZoom] = useState(1);
   const viewRef = useRef<TraversalViewV231>({ zoom: 1 });
@@ -73,7 +86,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const showMap = mapOpen && !recoveryOpen;
   const dialogOpen = menuOpen || mapOpen || recoveryOpen;
   const paused = suspended || !pageActive || dialogOpen;
-  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond, worldVersion: 231, explorationVersion: 232 }));
+  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237 }));
   const stateRef = useRef<OpenWorldStateV225>(initial);
   const controls = useRef(new MobilityHeldControls());
   const pendingHoundOrder = useRef<TraversalHoundOrder | undefined>(undefined);
@@ -93,14 +106,15 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const exitCallback = useRef(onExit); exitCallback.current = onExit;
   const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;
   const [sessionRunId] = useState(restored?.runId ?? runId);
-  const [setup] = useState<OpenTravelSetupV227>(() => restored?.setup ?? ({ worldVersion: initial.worldVersion ?? 225, explorationVersion: initial.explorationVersion, companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]), net, mountBond }));
+  const [setup] = useState<OpenTravelSetupV227>(() => restored?.setup ?? ({ worldVersion: initial.worldVersion ?? 225, explorationVersion: initial.explorationVersion,
+    ...(initial.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}), companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]), net, mountBond }));
   const discoveries = useMemo(() => [...new Set([...knownDiscoveries, ...hud.discovered])], [knownDiscoveries, hud.discovered]);
   const routeProgress = useMemo(() => navigation && (navigation.status === 'ready' || navigation.status === 'arrived')
-    ? advanceTraversalRouteV236(navigation, hud) : null, [navigation, hud]);
+    ? navigationProgress(navigation, hud) : null, [navigation, hud]);
   const summary = (s: OpenWorldStateV225): OpenWorldExitV225 => ({ visited: s.visited, delivered: s.convoy?.delivered ? s.convoy.id : null,
     condition: s.condition, energy: s.energy, distance: s.distance, houndKills: s.hound?.down.length ?? 0,
     segments: segments.current.map(x => [...x] as OpenTravelSegmentV227), setup, kills: s.kills, discovered: s.discovered, ...(sessionRunId ? { runId: sessionRunId } : {}) });
-  const push = (line: string) => setFeed(f => [line, ...f].slice(0, 5));
+  const push = (line: string) => setFeed(f => f[0] === line ? f : [line, ...f].slice(0, 5));
   const preserve = (reportFailure = true) => {
     if (completed.current || !checkpointCallback.current) return true;
     let ok = false;
@@ -139,15 +153,17 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     if (!waypoint || initial.worldVersion !== 231) {
       plannedRoute.current = null; routeOrigin.current = null; setNavigation(null); return;
     }
-    const key = waypoint.siteId ?? `${waypoint.x}:${waypoint.y}`;
+    const key = `${hud.roadNetworkVersion ?? 236}:${hud.mode}:${waypoint.siteId ?? `${waypoint.x}:${waypoint.y}`}`;
     const previous = routeOrigin.current, route = plannedRoute.current;
     const changed = !previous || previous.key !== key;
     const moved = previous && Math.hypot(previous.x - hud.x, previous.y - hud.y) > 80;
-    const progress = route && (route.status === 'ready' || route.status === 'arrived') ? advanceTraversalRouteV236(route, hud) : null;
+    const progress = route && (route.status === 'ready' || route.status === 'arrived') ? navigationProgress(route, hud) : null;
     const shouldReplan = moved && previous && hud.tick - previous.tick >= Math.round(1 / OPEN_WORLD_V225.step)
       && (!progress || progress.status === 'off-network');
     if (!changed && !shouldReplan) return;
-    const next = planTraversalRouteV236(hud, waypoint, { radius: hud.mode === 'foot' ? 10 : 20, targetId: waypoint.siteId });
+    const next = hud.roadNetworkVersion === 237
+      ? planTraversalRouteV237(hud, waypoint, { mode: hud.mode, radius: hud.mode === 'foot' ? 10 : 20, targetId: waypoint.siteId })
+      : planTraversalRouteV236(hud, waypoint, { radius: hud.mode === 'foot' ? 10 : 20, targetId: waypoint.siteId });
     routeOrigin.current = { key, x: hud.x, y: hud.y, tick: hud.tick };
     plannedRoute.current = next; setNavigation(next);
   }, [waypoint, hud, initial.worldVersion]);
@@ -277,7 +293,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         else if (ev.type === 'hazard') push(ev.label);
         else if (ev.type === 'spotted') push(ev.by + ' repère une harde (' + openHerdsForV231(stateRef.current).find(h => h.id === ev.herd)!.name + ').');
         else if (ev.type === 'hound') push(ev.text);
-        else if (ev.type === 'threat' || ev.type === 'poi' || ev.type === 'npc' || ev.type === 'raid' || ev.type === 'rest') push(ev.text);
+        else if (ev.type === 'threat' || ev.type === 'poi' || ev.type === 'npc' || ev.type === 'raid' || ev.type === 'rest' || ev.type === 'road-denied') push(ev.text);
         else if (ev.type === 'enemy-down') push(ev.label + ' abattu' + (ev.by === 'toi' ? '.' : ' (' + ev.by + ').'));
         else if (ev.type === 'down') { push(isMount ? 'Ta monture s’effondre : retour de sécurité.' : modelId === OPEN_FOOT_ID_V227 ? 'Tu t’effondres : les tiens te ramènent.' : 'L’engin est hors d’usage : retour de sécurité.'); requestReturn(); return; }
         else if (ev.type === 'convoy-loaded' || ev.type === 'convoy-delivered') push(ev.type === 'convoy-loaded' ? 'Chargement arrimé.' : 'Convoi livré.');
@@ -333,9 +349,13 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const pointToSite = (site: { id: string; x: number; y: number; label: string }) => setWaypoint({ x: site.x, y: site.y, label: site.label, siteId: site.id });
   const routeStatus = routeProgress?.status ?? navigation?.status;
   const routeDistance = routeProgress?.distance ?? navigation?.distance ?? 0;
+  const roadNetworkEnabled = hud.roadNetworkVersion === 237;
+  const currentRoad = roadNetworkEnabled ? roadNetworkAtV237(hud) : null;
+  const regionalPassages = useMemo(() => roadNetworkEnabled ? roadNetworkRoutesV237().filter(road => road.regions.includes(selectedRegion)
+    && (road.role === 'shortcut' || road.role === 'natural-corridor')) : [], [roadNetworkEnabled, selectedRegion]);
   const routeMessage = routeStatus === 'ready' ? routeProgress?.nextLabel ?? navigation?.nextLabel
     : routeStatus === 'arrived' ? 'Destination atteinte · approche puis utilise E'
-    : routeStatus === 'off-network' ? 'Rejoins une route ou une approche dégagée pour retrouver le guidage.'
+    : routeStatus === 'off-network' ? (roadNetworkEnabled ? 'Rejoins un passage cartographié compatible avec ton déplacement pour retrouver le guidage.' : 'Rejoins une route ou une approche dégagée pour retrouver le guidage.')
     : navigation?.message ?? 'Recherche des passages…';
   const trapDialog = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Tab') return;
@@ -348,6 +368,8 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     role={coversViewport ? 'dialog' : undefined} aria-modal={coversViewport ? true : undefined}
     data-traversal-expanded={expanded}
     data-open-world-version={initial.worldVersion ?? 225} data-open-world-paused={paused} data-open-world-x={hud.x} data-open-world-y={hud.y} data-open-world-tick={hud.tick}
+    data-road-network-version={hud.roadNetworkVersion ?? ''} data-road-network-mode={hud.mode} data-road-network-kind={currentRoad?.kind ?? ''}
+    data-road-access-blocked={!!hud.roadAccessBlock}
     data-open-world-distance={hud.distance} data-open-world-speed={hud.speed} data-exploration-version={hud.explorationVersion ?? ''}
     data-exploration-discovered={progress.discovered} data-hound-order={hud.hound?.order ?? ''}
     data-traversal-resumed={startingTicks > 0} data-traversal-checkpoint={!onCheckpoint ? 'disabled' : checkpointFailed ? 'failed' : lastCheckpointTick === null ? 'pending' : 'saved'}
@@ -381,6 +403,11 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     {hud.raid === 'active' && <p className={styles.danger} role="status">Pillards à proximité</p>}
     <div className={styles.telemetry} aria-label="État du chasseur et de sa traversée">
       <span className={styles.mode}>{modelId === OPEN_FOOT_ID_V227 ? 'Chasseur à pied' : def?.name ?? modelId}</span>
+      {roadNetworkEnabled && <div className={styles.roadReadout} aria-label="Passage actuel" data-road-kind={currentRoad?.kind ?? 'off-network'}>
+        <span>{currentRoad ? ROAD_NETWORK_STYLES_V237[currentRoad.kind].label : 'Hors des passages cartographiés'}</span>
+        {currentRoad?.kind === 'unmarked' && <small>Aucune trace au sol · suis les repères</small>}
+        {hud.roadAccessBlock && <strong className={styles.roadRefusal} role="status">{hud.roadAccessBlock}</strong>}
+      </div>}
       <div className={styles.meters}>
         <label><span>{hud.mode === 'foot' ? 'Santé' : 'État'} <b>{Math.round(hud.mode === 'foot' ? hud.health : hud.condition)}</b></span><meter min={0} max={100} value={hud.mode === 'foot' ? hud.health : hud.condition} /></label>
         <label><span>{hud.mode === 'foot' ? 'Souffle' : isMount ? 'Endurance' : 'Énergie'} <b>{Math.round(hud.energy)}</b></span><meter min={0} max={100} value={hud.energy} /></label>
@@ -418,6 +445,14 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
             <button type="button" aria-pressed={mapTab === 'journal'} onClick={() => setMapTab('journal')}>Relevés · {progress.discovered}/60</button>
             {nearestUnexplored && <button type="button" onClick={() => { pointToSite(nearestUnexplored); setMapRegion(nearestUnexplored.region); }}>Repérer le site le plus proche</button>}
           </nav>}
+          {roadNetworkEnabled && mapTab === 'atlas' && <section className={styles.roadLegend} aria-label="Types de passages et accès">
+            <p>Guidage adapté à la traversée <strong>{TRAVEL_MODE_NAMES[hud.mode]}</strong>. Les passages atténués sont réservés à un autre déplacement.</p>
+            <div>{ROAD_LEGEND.map(road => <div key={road.kind} data-road-kind={road.kind}
+              data-accessible={(road.modes as readonly string[]).includes(hud.mode)}>
+              <span className={styles.roadSwatch} aria-hidden="true" /><strong>{road.title}</strong><small>{road.description}</small>
+              {!(road.modes as readonly string[]).includes(hud.mode) && <em>Autre déplacement requis</em>}
+            </div>)}</div>
+          </section>}
           {mapTab === 'atlas' ? <canvas ref={mapRef} width={960} height={720} className={styles.worldMap}
             onClick={event => { const canvas = event.currentTarget, bounds = canvas.getBoundingClientRect();
               const scale = Math.min(bounds.width / canvas.width, bounds.height / canvas.height), width = canvas.width * scale, height = canvas.height * scale;
@@ -439,11 +474,17 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
             {explorationEnabled && <div className={styles.sectorDestinations}><h3>Sites de la région</h3>{sites.map(site => <button key={site.id} type="button" data-traversal-site={site.id} onClick={() => pointToSite(site)} aria-pressed={waypoint?.label === site.label}>
               <span>{site.label}</span><small>{SITE_KINDS[site.kind]} · {discoveries.includes(site.id) ? 'Consigné' : 'À explorer'}</small>
             </button>)}</div>}
+            {roadNetworkEnabled && mapTab === 'atlas' && regionalPassages.length > 0 && <div className={styles.sectorDestinations} aria-label="Passages de la région">
+              <h3>Passages de la région</h3>{regionalPassages.map(road => <button key={road.id} type="button" data-traversal-passage={road.id}
+                aria-pressed={waypoint?.label === road.label} onClick={() => setWaypoint({ ...roadNetworkMidpointV237(road), label: road.label })}>
+                <span>{road.label}</span><small>{ROAD_NETWORK_STYLES_V237[road.kind].label}{!road.allowedModes.includes(hud.mode) ? ' · autre déplacement requis' : ''}</small>
+              </button>)}
+            </div>}
             {waypoint && <div className={styles.activeWaypoint}><strong>{waypoint.label}</strong><span>{routeMessage}</span>
               {routeStatus === 'ready' && <span>{Math.round(routeDistance).toLocaleString('fr-FR')} u par les passages praticables</span>}
               <button type="button" onClick={() => setWaypoint(null)}>Effacer le repère</button></div>}
           </div>
-          <p>Choisis une porte ou un site pour tracer un itinéraire par les passages praticables. Sur le terrain, le cercle clair indique le prochain passage. Hors du réseau, rejoins une route dégagée pour retrouver le guidage. Les relevés rapportés se retrouvent lors des prochaines sorties.</p>
+          <p>{roadNetworkEnabled ? 'Choisis une porte ou un site : le guidage utilise les passages autorisés pour ton déplacement. Les boucles locales et les liaisons entre régions permettent plusieurs parcours. Dans les traversées sans trace, le sol reste naturel ; le cercle clair indique le prochain passage.' : 'Choisis une porte ou un site pour tracer un itinéraire par les passages praticables. Sur le terrain, le cercle clair indique le prochain passage. Hors du réseau, rejoins une route dégagée pour retrouver le guidage.'} Les relevés rapportés se retrouvent lors des prochaines sorties.</p>
         </> : <>
           <p className={styles.pauseLocation}>{region?.name ?? 'Capitale'}{district ? ` · ${district}` : ''}</p>
           {onCheckpoint && <div className={styles.checkpointStatus} role={checkpointFailed || returnFailed ? 'alert' : 'status'}>
@@ -456,6 +497,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
             <div><dt>Interagir</dt><dd>E : porte, convoi, village, cache, sanctuaire, attaque ou filet selon la proximité</dd></div>
             <div><dt>Durée de sortie</dt><dd>30 minutes de terrain actif au maximum. Un avertissement précède le retour automatique ; la pause et la carte arrêtent ce temps.</dd></div>
             <div><dt>Lire le terrain</dt><dd>Les rampes donnent accès aux terrasses. Les ponts et les gués franchissent les coupures du relief.</dd></div>
+            {roadNetworkEnabled && <div><dt>Choisir son passage</dt><dd>Les voies larges accueillent les trois modes. Les sentiers étroits se parcourent à pied ; les passages de monture demandent une monture. Les pointillés du désert et des autres traversées sans trace indiquent un sol praticable sans chaussée visible.</dd></div>}
             {explorationEnabled && <div><dt>Explorer</dt><dd>J ouvre le carnet des 60 sites. Arrête-toi à portée et utilise E pour examiner, fouiller, relever un panorama ou te reposer à une halte sûre.</dd></div>}
             {hud.hound && <div><dt>Chien de chasse</dt><dd>1 : revenir · 2 : pister · 3 : rabattre · 4 : attaquer</dd></div>}
           </dl>

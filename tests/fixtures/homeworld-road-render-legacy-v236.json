@@ -1,0 +1,33 @@
+{
+  "schema": "yautja.traversal-legacy-draw-commands.v236",
+  "baseline": "db99136d1dc584c380498477df74e324322f8966",
+  "scope": "Recorded Canvas commands with images unavailable; not a pixel or browser screenshot proof.",
+  "cases": [
+    {
+      "name": "historical225-capital",
+      "worldVersion": 225,
+      "x": 6000,
+      "y": 5000,
+      "drawCalls": 113,
+      "sha256": "2dcb922978d7a1f34ea38375cc6846d471712d165ac91e2daae5e8dd2903325f"
+    },
+    {
+      "name": "historical231-ash-sector",
+      "worldVersion": 231,
+      "explorationVersion": 232,
+      "x": 64682,
+      "y": 36777,
+      "drawCalls": 531,
+      "sha256": "04b4ffd65d84876600a978631748d2a356df04129fc83e5d833b37d5b1b3a620"
+    },
+    {
+      "name": "historical231-desert-gate",
+      "worldVersion": 231,
+      "explorationVersion": 232,
+      "x": 77000,
+      "y": 19000,
+      "drawCalls": 73,
+      "sha256": "cbdea02bf2a8aae8b2d945a232ccb028964251220248f0fe0bcd66eb1e5be995"
+    }
+  ]
+}

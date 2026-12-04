@@ -5,6 +5,8 @@ import { sampleTerrainV231, type TerrainFeatureV231, type TerrainPointV231 } fro
 export const MOUNTAIN_RAMP_UV_V231 = [.32, .07, .45, .86] as const;
 export const RAMP_PROJECTION_SUBDIVISIONS_V232 = 4;
 export const RAMP_PROJECTION_TRIANGLE_LIMIT_V232 = 52;
+/** Additional crossings use a denser, still bounded raster composition; historical meshes stay byte-for-byte unchanged. */
+export const RAMP_PROJECTION_TRIANGLE_LIMIT_V237 = 100;
 export interface RampProjectionVertexV232 extends TerrainPointV231 {
   /** Source image coordinates, normalized over the complete image including native margins. */
   u: number; v: number; elevation: number;
@@ -13,10 +15,12 @@ export interface RampProjectionMeshV232 {
   vertices: readonly RampProjectionVertexV232[];
   triangles: readonly (readonly [number, number, number])[];
 }
-const cache = new WeakMap<TerrainFeatureV231, RampProjectionMeshV232 | null>();
+const caches = new WeakMap<typeof sampleTerrainV231, WeakMap<TerrainFeatureV231, RampProjectionMeshV232 | null>>();
 
-export function rampProjectionMeshV232(feature: TerrainFeatureV231): RampProjectionMeshV232 | null {
+export function rampProjectionMeshV232(feature: TerrainFeatureV231, terrainSample: typeof sampleTerrainV231 = sampleTerrainV231): RampProjectionMeshV232 | null {
   if (feature.kind !== 'ramp' || feature.points.length !== 4) return null;
+  let cache = caches.get(terrainSample);
+  if (!cache) { cache = new WeakMap(); caches.set(terrainSample, cache); }
   if (cache.has(feature)) return cache.get(feature)!;
   const [sx, sy, sw, sh] = MOUNTAIN_RAMP_UV_V231;
   const a = feature.points[3], b = feature.points[2], d = feature.points[0];
@@ -24,13 +28,13 @@ export function rampProjectionMeshV232(feature: TerrainFeatureV231): RampProject
     y: a.y + (b.y - a.y) * u + (d.y - a.y) * v });
   const nominal = (v: number) => feature.elevation + (feature.baseElevation - feature.elevation) * v;
   const vertices: RampProjectionVertexV232[] = [];
-  const divisions = RAMP_PROJECTION_SUBDIVISIONS_V232, side = divisions + 1;
+  const divisions = terrainSample === sampleTerrainV231 ? RAMP_PROJECTION_SUBDIVISIONS_V232 : 6, side = divisions + 1;
   let adjusted = false;
   for (let row = 0; row <= divisions; row++) for (let column = 0; column <= divisions; column++) {
     const u = column / divisions, v = row / divisions, point = world(u, v);
     // Sample just inside the deck: exact polygon-edge rounding must not mistake the
     // adjacent lower ground for the ramp surface. This inset is <0.001 world unit.
-    const elevation = sampleTerrainV231(world(Math.max(.000001, Math.min(.999999, u)), Math.max(.000001, Math.min(.999999, v)))).elevation;
+    const elevation = terrainSample(world(Math.max(.000001, Math.min(.999999, u)), Math.max(.000001, Math.min(.999999, v)))).elevation;
     vertices.push({ ...point, u: sx + u * sw, v: sy + v * sh, elevation });
     // The nine corner/midpoint probes identify substantial crossed-road deformations.
     // Ordinary entry grading retains the existing affine presentation.
@@ -48,7 +52,7 @@ export function rampProjectionMeshV232(feature: TerrainFeatureV231): RampProject
   const triangles: [number, number, number][] = [];
   for (let row = 0; row < divisions; row++) for (let column = 0; column < divisions; column++) {
     const tl = row * side + column, tr = tl + 1, bl = tl + side, br = bl + 1;
-    const center = sampleTerrainV231(world((column + .5) / divisions, (row + .5) / divisions)).elevation;
+    const center = terrainSample(world((column + .5) / divisions, (row + .5) / divisions)).elevation;
     // Use the diagonal that best follows the actual road cut at this cell's center.
     if (Math.abs(center - (vertices[tl].elevation + vertices[br].elevation) / 2) <= Math.abs(center - (vertices[tr].elevation + vertices[bl].elevation) / 2))
       triangles.push([tl, tr, br], [tl, br, bl]);

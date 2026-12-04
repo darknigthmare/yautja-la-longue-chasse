@@ -21,6 +21,11 @@ import {
 import { drawTraversalAtmosphereV232 } from './homeworldTraversalAtmosphereV232';
 import { MOUNTAIN_RAMP_UV_V231, rampProjectionMeshV232, type RampProjectionMeshV232 } from './homeworldTraversalRampProjectionV232';
 import traversalSiteArtV236 from './data/homeworldTraversalSiteArtV236.json';
+import {
+  ROAD_NETWORK_STYLES_V237, roadNetworkAtV237, roadNetworkClearsObstacleV237,
+  roadNetworkRoutesV237, sampleRoadTerrainV237,
+  type RoadNetworkRouteV237,
+} from './systems/homeworldRoadNetworkV237';
 
 export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string }
 export interface TraversalViewV231 {
@@ -66,6 +71,167 @@ function sprite(src: string): HTMLImageElement | null {
   return image.complete && image.naturalWidth > 0 ? image : null;
 }
 const inBounds = (p: Vec, b: Bounds, margin = 180) => p.x > b.x - margin && p.x < b.x + b.width + margin && p.y > b.y - margin && p.y < b.y + b.height + margin;
+const usesRoadNetworkV237 = (s: OpenWorldStateV225) => s.worldVersion === 231 && s.roadNetworkVersion === 237;
+const routeInBoundsV237 = (route: RoadNetworkRouteV237, bounds: Bounds) => route.points.slice(1).some((b, index) => {
+  const a = route.points[index], margin = route.width;
+  return Math.max(a.x, b.x) + margin >= bounds.x && Math.min(a.x, b.x) - margin <= bounds.x + bounds.width
+    && Math.max(a.y, b.y) + margin >= bounds.y && Math.min(a.y, b.y) - margin <= bounds.y + bounds.height;
+});
+
+const roadSurfaceTilesV237 = new Map<string, HTMLCanvasElement>();
+const trailRibbonsV237 = new WeakMap<RoadNetworkRouteV237, readonly Vec[]>();
+const roadNoiseV237 = (seed: number) => ((Math.imul(seed ^ (seed >>> 16), 0x45d9f3b) ^ 0x7f4a7c15) >>> 0) / 4294967296;
+const roadSeedV237 = (route: RoadNetworkRouteV237) => [...route.id].reduce((seed, character) => Math.imul(seed, 31) + character.charCodeAt(0) | 0, 237);
+function roadToneV237(a: string, b: string, blend: number) {
+  return '#' + [1, 3, 5].map(offset => Math.round(parseInt(a.slice(offset, offset + 2), 16) * (1 - blend)
+    + parseInt(b.slice(offset, offset + 2), 16) * blend).toString(16).padStart(2, '0')).join('');
+}
+/** Small deterministic material tiles, anchored in world coordinates. No new art files or per-frame noise. */
+function roadSurfacePatternV237(g: CanvasRenderingContext2D, kind: RoadNetworkRouteV237['kind'], palette: Palette,
+  project: (p: Vec, z?: number) => Vec, zoom: number) {
+  const key = `${kind}:${palette.ground}:${palette.path}`;
+  let tile = roadSurfaceTilesV237.get(key);
+  if (!tile) {
+    tile = document.createElement('canvas'); tile.width = 128; tile.height = 128;
+    const material = tile.getContext('2d'); if (!material) return null;
+    const road = kind === 'vehicle-road', foot = kind === 'foot-trail';
+    material.fillStyle = roadToneV237(palette.ground, road ? palette.path : palette.rock, road ? .34 : .42);
+    material.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 180; i++) {
+      const x = roadNoiseV237(i * 83 + 17) * 128, y = roadNoiseV237(i * 173 + 419) * 128;
+      const width = 1 + roadNoiseV237(i * 61 + 53) * (foot ? 6 : road ? 3 : 4);
+      material.globalAlpha = .12 + roadNoiseV237(i * 37 + 239) * .28;
+      material.fillStyle = i % 3 ? palette.light : palette.shade;
+      material.fillRect(x, y, width, Math.max(1, width * .45));
+    }
+    material.globalAlpha = .14; material.strokeStyle = palette.shade; material.lineWidth = 1;
+    for (let i = 0; i < 20; i++) {
+      const x = roadNoiseV237(i * 113 + 701) * 128, y = roadNoiseV237(i * 197 + 11) * 128;
+      material.beginPath(); material.moveTo(x, y);
+      material.lineTo(x + 4 + roadNoiseV237(i * 67 + 29) * 12, y + roadNoiseV237(i * 109 + 41) * 5 - 2.5); material.stroke();
+    }
+    if (roadSurfaceTilesV237.size >= 24) roadSurfaceTilesV237.delete(roadSurfaceTilesV237.keys().next().value!);
+    roadSurfaceTilesV237.set(key, tile);
+  }
+  const pattern = g.createPattern(tile, 'repeat'); if (!pattern) return null;
+  const origin = project({ x: 0, y: 0 });
+  // The caller already compresses the ground context by .8 in Y.
+  pattern.setTransform(new DOMMatrix([zoom, 0, 0, zoom, origin.x, origin.y / .8]));
+  return pattern;
+}
+/** Irregular edges stay inside the collision envelope. Geometry is static and bounded per authored segment. */
+function trailRibbonV237(route: RoadNetworkRouteV237): readonly Vec[] {
+  const cached = trailRibbonsV237.get(route); if (cached) return cached;
+  const center: Vec[] = [], left: Vec[] = [], right: Vec[] = [], seed = roadSeedV237(route);
+  for (let index = 1; index < route.points.length; index++) {
+    const a = route.points[index - 1], b = route.points[index], length = Math.hypot(b.x - a.x, b.y - a.y);
+    const divisions = Math.min(192, Math.max(1, Math.ceil(length / (route.kind === 'foot-trail' ? 34 : 47))));
+    for (let step = index === 1 ? 0 : 1; step <= divisions; step++)
+      center.push({ x: a.x + (b.x - a.x) * step / divisions, y: a.y + (b.y - a.y) * step / divisions });
+  }
+  for (let index = 0; index < center.length; index++) {
+    const p = center[index], a = center[Math.max(0, index - 1)], b = center[Math.min(center.length - 1, index + 1)];
+    const length = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = -(b.y - a.y) / length, ny = (b.x - a.x) / length;
+    const outer = route.kind === 'foot-trail' ? .35 : .39, variation = route.kind === 'foot-trail' ? .13 : .09;
+    const l = route.width * (outer + roadNoiseV237(seed + index * 79) * variation);
+    const r = route.width * (outer + roadNoiseV237(seed + index * 113 + 37) * variation);
+    left.push({ x: p.x + nx * l, y: p.y + ny * l }); right.push({ x: p.x - nx * r, y: p.y - ny * r });
+  }
+  const ribbon = [...left, ...right.reverse()]; trailRibbonsV237.set(route, ribbon); return ribbon;
+}
+function routeVisibleIntervalV237(a: Vec, b: Vec, bounds: Bounds, margin: number): readonly [number, number] | null {
+  let first = 0, last = 1;
+  for (const [start, delta, low, high] of [[a.x, b.x - a.x, bounds.x - margin, bounds.x + bounds.width + margin],
+    [a.y, b.y - a.y, bounds.y - margin, bounds.y + bounds.height + margin]]) {
+    if (Math.abs(delta) < .000001) { if (start < low || start > high) return null; continue; }
+    const t0 = (low - start) / delta, t1 = (high - start) / delta;
+    first = Math.max(first, Math.min(t0, t1)); last = Math.min(last, Math.max(t0, t1));
+    if (first > last) return null;
+  }
+  return [first, last];
+}
+
+/** Physical widths remain unchanged. Natural corridors return before any surface or material is created. */
+function drawRoadSurfaceV237(g: CanvasRenderingContext2D, route: RoadNetworkRouteV237,
+  project: (p: Vec, z?: number) => Vec, zoom: number, palette: Palette, bounds: Bounds) {
+  if (route.kind === 'unmarked') return;
+  const road = route.kind === 'vehicle-road';
+  const point = (p: Vec) => { const q = project(p, route.constructed ? 0 : sampleRoadTerrainV237(p).elevation); return { x: q.x, y: q.y / .8 }; };
+  g.save(); g.scale(1, .8); g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash([]);
+  const material = roadSurfacePatternV237(g, route.kind, palette, project, zoom);
+  trace(g, route.points, point, false);
+  g.lineWidth = route.width * zoom; g.strokeStyle = palette.rock + (road ? 'ff' : '24'); g.stroke();
+  if (!road) {
+    // Soil and exposed stone wear unevenly across the usable width, with no lane marking.
+    trace(g, trailRibbonV237(route), point); g.fillStyle = material ?? palette.path; g.fill();
+    g.strokeStyle = palette.ground + '70'; g.lineWidth = 1.5 * zoom; g.stroke();
+    g.restore(); return;
+  }
+  g.lineWidth = route.width * .9 * zoom; g.strokeStyle = material ?? palette.path; g.stroke();
+  // Segmented stone edging replaces the former dashed centre stripe.
+  for (const side of [-1, 1]) {
+    const edge = route.points.map((p, index) => {
+      const a = route.points[Math.max(0, index - 1)], b = route.points[Math.min(route.points.length - 1, index + 1)];
+      const length = Math.hypot(b.x - a.x, b.y - a.y) || 1, offset = route.width * .455 * side;
+      return { x: p.x - (b.y - a.y) / length * offset, y: p.y + (b.x - a.x) / length * offset };
+    });
+    trace(g, edge, point, false); g.lineWidth = Math.max(2, route.width * .028) * zoom;
+    g.strokeStyle = palette.light + '70'; g.setLineDash([31 * zoom, 7 * zoom, 19 * zoom, 6 * zoom]); g.stroke();
+  }
+  g.setLineDash([]); g.lineWidth = 1.4 * zoom; g.strokeStyle = palette.shade + '55'; g.beginPath();
+  let joints = 0;
+  for (let index = 1; index < route.points.length && joints < 128; index++) {
+    const a = route.points[index - 1], b = route.points[index], interval = routeVisibleIntervalV237(a, b, bounds, route.width);
+    if (!interval) continue;
+    const length = Math.hypot(b.x - a.x, b.y - a.y) || 1, spacing = Math.max(76, route.width * .54);
+    const nx = -(b.y - a.y) / length, ny = (b.x - a.x) / length;
+    for (let distance = Math.ceil(interval[0] * length / spacing) * spacing; distance <= interval[1] * length && joints < 128; distance += spacing) {
+      const x = a.x + (b.x - a.x) * distance / length, y = a.y + (b.y - a.y) * distance / length;
+      const start = point({ x: x - nx * route.width * .42, y: y - ny * route.width * .42 });
+      const end = point({ x: x + nx * route.width * .42, y: y + ny * route.width * .42 });
+      g.moveTo(start.x, start.y); g.lineTo(end.x, end.y); joints++;
+    }
+  }
+  g.stroke(); g.restore();
+}
+
+/** The atlas explains access without turning the world surface into a colour-coded diagram. */
+function drawRoadNetworkMapV237(g: CanvasRenderingContext2D, project: (p: Vec) => Vec,
+  mode: OpenWorldStateV225['mode'], compact: boolean) {
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const route of roadNetworkRoutesV237()) {
+    const allowed = route.allowedModes.includes(mode), unmarked = route.kind === 'unmarked';
+    const width = route.kind === 'vehicle-road' ? 2.8 : route.kind === 'mount-pass' ? 1.8 : 1.25;
+    const dash = unmarked ? [2, 6] : route.kind === 'foot-trail' ? [2, 3] : route.kind === 'mount-pass' ? [6, 3] : [];
+    trace(g, route.points, project, false);
+    g.setLineDash(dash.map(value => value * (compact ? 2.4 : 1)));
+    g.lineWidth = width * (compact ? 2.25 : 1) + (compact ? 2 : 1.2);
+    g.globalAlpha = allowed ? .8 : .3; g.strokeStyle = '#17221e'; g.stroke();
+    g.lineWidth = width * (compact ? 2.25 : 1);
+    g.globalAlpha = allowed ? (unmarked ? .72 : .94) : .42;
+    g.strokeStyle = ROAD_NETWORK_STYLES_V237[route.kind].color; g.stroke();
+    if (!allowed && route.allowedModes.length === 1 && route.points.length > 1) {
+      const index = Math.floor((route.points.length - 1) / 2), a = route.points[index], b = route.points[index + 1];
+      const p = project({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }), radius = compact ? 6 : 3.5;
+      g.setLineDash([]); g.globalAlpha = .9; g.lineWidth = compact ? 2.8 : 1.5; g.strokeStyle = '#df9a85';
+      g.beginPath(); g.moveTo(p.x - radius, p.y - radius); g.lineTo(p.x + radius, p.y + radius);
+      g.moveTo(p.x + radius, p.y - radius); g.lineTo(p.x - radius, p.y + radius); g.stroke();
+    }
+  }
+  g.restore();
+}
+
+/** Off-track guidance is a sensor overlay only. Its dashed treatment survives route selection. */
+function drawRoadGuidanceV237(g: CanvasRenderingContext2D, route: readonly Vec[], project: (p: Vec) => Vec, compact: boolean) {
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let index = 1; index < route.length; index++) {
+    const a = route[index - 1], b = route[index], corridor = roadNetworkAtV237({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    g.setLineDash(!corridor || corridor.kind === 'unmarked' ? (compact ? [3, 4] : [6, 7]) : []);
+    trace(g, [a, b], project, false); g.strokeStyle = '#17281ee6'; g.lineWidth = compact ? 4 : 7; g.stroke();
+    g.strokeStyle = '#f3db9f'; g.lineWidth = compact ? 2 : 3; g.stroke();
+  }
+  g.restore();
+}
 
 /** Atlas interaction returns a destination only; it never moves the actor or writes a save. */
 export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny: number): TraversalWaypointV231 | null {
@@ -81,7 +247,7 @@ export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny
 
 /** Shared simulation decisions drive the DOM hint and the nearby ground ring. */
 export function traversalInteractionHintV232(s: OpenWorldStateV225) {
-  const interaction = explorationInteractionV232(s); if (!interaction) return null;
+  const interaction = explorationInteractionV232(s, usesRoadNetworkV237(s) ? sampleRoadTerrainV237 : sampleTerrainV231); if (!interaction) return null;
   const { site, action, ready, reason } = interaction;
   return { siteId: site.id, label: site.label, action, ready, reason,
     distance: Math.hypot(site.x - s.x, site.y - s.y), visited: s.discovered.includes(site.id) };
@@ -219,12 +385,12 @@ function drawNative(g: CanvasRenderingContext2D, src: string, p: Vec, width: num
   const height = width * image.naturalHeight / image.naturalWidth;
   g.save(); g.globalAlpha = alpha; g.drawImage(image, p.x - width * .5, p.y - height * pivot, width, height); g.restore(); return true;
 }
-type RampRasterV232 = { image: HTMLImageElement; canvas: HTMLCanvasElement; x: number; y: number; width: number; height: number };
+type RampRasterV232 = { image: HTMLImageElement; mesh: RampProjectionMeshV232; canvas: HTMLCanvasElement; x: number; y: number; width: number; height: number };
 /** At most four 1024² rasters (~16 MiB RGBA). A corrected ramp still costs one draw per frame. */
 const rampRastersV232 = new Map<string, RampRasterV232>();
 function rampRasterV232(feature: TerrainFeatureV231, image: HTMLImageElement, mesh: RampProjectionMeshV232): RampRasterV232 | null {
   const cached = rampRastersV232.get(feature.id);
-  if (cached?.image === image) return cached;
+  if (cached?.image === image && cached.mesh === mesh) return cached;
   const plane = mesh.vertices.map(v => ({ x: v.x, y: v.y * .8 - v.elevation * .6 }));
   const x = Math.min(...plane.map(p => p.x)) - 2, y = Math.min(...plane.map(p => p.y)) - 2;
   const width = Math.max(...plane.map(p => p.x)) - x + 2, height = Math.max(...plane.map(p => p.y)) - y + 2;
@@ -256,17 +422,17 @@ function rampRasterV232(feature: TerrainFeatureV231, image: HTMLImageElement, me
     const cropH = Math.min(image.naturalHeight, Math.ceil(Math.max(a.y, b.y, c.y)) + 1) - cropY;
     g.drawImage(image, cropX, cropY, cropW, cropH, cropX, cropY, cropW, cropH); g.restore();
   }
-  const result = { image, canvas, x, y, width: canvas.width / scale, height: canvas.height / scale };
+  const result = { image, mesh, canvas, x, y, width: canvas.width / scale, height: canvas.height / scale };
   if (rampRastersV232.size >= 4) rampRastersV232.delete(rampRastersV232.keys().next().value!);
   rampRastersV232.set(feature.id, result); return result;
 }
 /** A bridge/ramp deck belongs to its collision quad, even when a district faces another heading.
  * Source top is the far edge. The affine transform preserves all native pixels and their alpha;
  * the exact geometric floor remains underneath transparent margins. */
-function drawGroundQuad(g: CanvasRenderingContext2D, src: string, points: readonly Vec[], project: (p: Vec, z?: number) => Vec, baseElevation: number, elevation: number, feature: TerrainFeatureV231, zoom: number) {
+function drawGroundQuad(g: CanvasRenderingContext2D, src: string, points: readonly Vec[], project: (p: Vec, z?: number) => Vec, baseElevation: number, elevation: number, feature: TerrainFeatureV231, zoom: number, terrainSample: typeof sampleTerrainV231 = sampleTerrainV231) {
   if (points.length !== 4) return false;
   const image = sprite(src); if (!image) return false;
-  const mesh = src.endsWith('/mountain-ramp.webp') ? rampProjectionMeshV232(feature) : null;
+  const mesh = src.endsWith('/mountain-ramp.webp') ? rampProjectionMeshV232(feature, terrainSample) : null;
   const corrected = mesh ? rampRasterV232(feature, image, mesh) : null;
   if (corrected) {
     const at = project({ x: corrected.x, y: corrected.y / .8 });
@@ -320,9 +486,10 @@ function drawFauna(g: CanvasRenderingContext2D, p: Vec, region: HomeworldRegionI
 }
 
 /** A fixed 960×720 atlas is enough even when the playable geography grows 64-fold. */
-const mapCache = new Map<number, HTMLCanvasElement>();
-function mapBase(version: 225 | 231) {
-  const cached = mapCache.get(version); if (cached) return cached;
+const mapCache = new Map<string, HTMLCanvasElement>();
+function mapBase(version: 225 | 231, roadMode?: OpenWorldStateV225['mode'], compact = false) {
+  const key = `${version}:${roadMode ? '237:' + roadMode + ':' + compact : 'legacy'}`;
+  const cached = mapCache.get(key); if (cached) return cached;
   const W = openWorldConfigV231(version), canvas = document.createElement('canvas'); canvas.width = 960; canvas.height = 720;
   const g = canvas.getContext('2d')!; const point = (p: Vec) => ({ x: p.x / W.width * 960, y: p.y / W.height * 720 });
   g.fillStyle = '#17221e'; g.fillRect(0, 0, 960, 720);
@@ -331,10 +498,14 @@ function mapBase(version: 225 | 231) {
     trace(g, f.points, point, f.shape === 'polygon'); g.fillStyle = terrainColor(f); g.strokeStyle = terrainColor(f);
     if (f.shape === 'polygon') g.fill(); else { g.lineWidth = Math.max(.8, f.width / W.width * 960); g.stroke(); }
   }
-  g.strokeStyle = '#dbc39499'; g.lineWidth = 2;
-  for (const [a, b] of openRoadsV225(version)) { trace(g, [a, b], point, false); g.stroke(); }
+  if (roadMode) drawRoadNetworkMapV237(g, point, roadMode, compact);
+  else {
+    g.strokeStyle = '#dbc39499'; g.lineWidth = 2;
+    for (const [a, b] of openRoadsV225(version)) { trace(g, [a, b], point, false); g.stroke(); }
+  }
   const capital = point(W.capital); g.fillStyle = '#ead9a6'; g.beginPath(); g.arc(capital.x, capital.y, 7, 0, Math.PI * 2); g.fill();
-  mapCache.set(version, canvas); return canvas;
+  if (mapCache.size >= 8) mapCache.delete(mapCache.keys().next().value!);
+  mapCache.set(key, canvas); return canvas;
 }
 
 export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, waypoint?: TraversalWaypointV231 | null, compact = false, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = []) {
@@ -345,16 +516,22 @@ export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWo
   canvas.dataset.explorationSites = String(sites.length);
   canvas.dataset.exploredSites = String(sites.filter(site => known.has(site.id)).length);
   canvas.dataset.traversalRoutePoints = String(route.length);
+  canvas.dataset.roadNetworkVersion = usesRoadNetworkV237(s) ? '237' : 'legacy';
+  canvas.dataset.roadNetworkMode = s.mode;
 }
 function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225, waypoint: TraversalWaypointV231 | null | undefined, compact: boolean, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = []) {
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s);
+  const roadNetwork = usesRoadNetworkV237(s);
   const point = (p: Vec) => ({ x: b.x + p.x / W.width * b.width, y: b.y + p.y / W.height * b.height });
   g.save(); g.fillStyle = '#0a100fe8'; g.fillRect(b.x - 6, b.y - 6, b.width + 12, b.height + 12);
-  g.drawImage(mapBase(version), b.x, b.y, b.width, b.height); g.strokeStyle = '#a998655c'; g.lineWidth = 1; g.strokeRect(b.x, b.y, b.width, b.height);
-  for (const trail of s.openTrails) { trace(g, openTrailV225(trail, version), point, false); g.setLineDash([3, 3]); g.strokeStyle = '#c9bf8e88'; g.stroke(); } g.setLineDash([]);
+  g.drawImage(mapBase(version, roadNetwork ? s.mode : undefined, compact), b.x, b.y, b.width, b.height); g.strokeStyle = '#a998655c'; g.lineWidth = 1; g.strokeRect(b.x, b.y, b.width, b.height);
+  if (!roadNetwork) for (const trail of s.openTrails) { trace(g, openTrailV225(trail, version), point, false); g.setLineDash([3, 3]); g.strokeStyle = '#c9bf8e88'; g.stroke(); } g.setLineDash([]);
   if (route.length > 1) {
-    trace(g, route, point, false); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#17281ee6'; g.lineWidth = compact ? 4 : 7; g.stroke();
-    g.strokeStyle = '#f3db9f'; g.lineWidth = compact ? 2 : 3; g.stroke();
+    if (roadNetwork) drawRoadGuidanceV237(g, route, point, compact);
+    else {
+      trace(g, route, point, false); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#17281ee6'; g.lineWidth = compact ? 4 : 7; g.stroke();
+      g.strokeStyle = '#f3db9f'; g.lineWidth = compact ? 2 : 3; g.stroke();
+    }
   }
   if (s.explorationVersion === 232) {
     const known = new Set([...s.discovered, ...knownDiscoveries]), currentRegion = regionAtV225(s)?.id;
@@ -392,12 +569,15 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
 export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, options: TraversalViewV231 = {}) {
   const g = canvas?.getContext('2d'); if (!canvas || !g) return;
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s), cw = canvas.width, ch = canvas.height;
+  const roadNetwork = usesRoadNetworkV237(s);
   const viewWidth = Math.max(760, Math.min(1440, cw * 1.15));
   const zoom = (options.zoom ?? 1) * cw / viewWidth, aspect = .8;
   const here = regionAtV225(s), palette = here ? PALETTES[here.id] : CAPITAL_PALETTE;
-  const altitude = version === 231 ? sampleTerrainV231(s).elevation : 0;
+  const terrainSample = roadNetwork ? sampleRoadTerrainV237 : sampleTerrainV231;
+  const altitude = version === 231 ? terrainSample(s).elevation : 0;
   const project = (p: Vec, z = 0) => ({ x: (p.x - s.x) * zoom + cw * .5, y: (p.y - s.y) * zoom * aspect - (z - altitude) * zoom * .6 + ch * .56 });
   const bounds = { x: s.x - cw / zoom * .55, y: s.y - ch / (zoom * aspect) * .8, width: cw / zoom * 1.1, height: ch / (zoom * aspect) * 1.6 };
+  const networkRoutes = roadNetwork ? roadNetworkRoutesV237().filter(route => routeInBoundsV237(route, bounds)) : [];
   g.clearRect(0, 0, cw, ch); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   g.fillStyle = '#141a17'; g.fillRect(0, 0, cw, ch);
   for (const region of biomePolygons(version)) {
@@ -410,11 +590,12 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const simTick = options.reducedMotion ? 0 : s.tick;
   const explorationSites = s.explorationVersion === 232 ? explorationSitesV232() : [];
   const knownDiscoveries = new Set([...s.discovered, ...(options.knownDiscoveries ?? [])]);
-  const interaction = explorationInteractionV232(s);
+  const interaction = explorationInteractionV232(s, terrainSample);
   let visibleSites = 0, loadedSites = 0, missingSites = 0, loadingSites = 0;
+  let visibleRoadMarkers = 0;
   for (const f of [...features].sort((a, b) => a.elevation - b.elevation)) drawLandform(g, f, project, zoom, simTick);
   // Roads and approaches use the same path points and widths as terrain clearance.
-  const routes = version === 231 ? terrainRoutesV231() : openRoadsV225(version).map((points, index) => ({ id: `legacy-${index}`, kind: 'road' as const, points, width: 180 }));
+  const routes = roadNetwork ? [] : version === 231 ? terrainRoutesV231() : openRoadsV225(version).map((points, index) => ({ id: `legacy-${index}`, kind: 'road' as const, points, width: 180 }));
   const drawRoutes = () => { for (const route of routes) {
     const intersectsView = route.points.slice(1).some((b, index) => {
       const a = route.points[index], margin = route.width;
@@ -430,16 +611,17 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const capital = project(W.capital); g.fillStyle = '#36372c'; g.beginPath(); g.ellipse(capital.x, capital.y, W.capital.radius * zoom, W.capital.radius * zoom * aspect, 0, 0, Math.PI * 2); g.fill();
   g.strokeStyle = '#bcaa7255'; g.lineWidth = 12 * zoom; g.stroke();
   const actors: { depth: number; draw: () => void }[] = [];
-  const z = (p: Vec) => version === 231 ? sampleTerrainV231(p).elevation : 0;
+  const z = (p: Vec) => version === 231 ? terrainSample(p).elevation : 0;
   const enqueue = (point: Vec, draw: () => void) => { if (inBounds(point, bounds, 280)) actors.push({ depth: point.y, draw }); };
   if (version === 231) {
     const cell = W.cell;
     for (let x = Math.floor(bounds.x / cell) - 1; x <= (bounds.x + bounds.width) / cell + 1; x++) for (let y = Math.floor(bounds.y / cell) - 1; y <= (bounds.y + bounds.height) / cell + 1; y++) {
       for (const detail of terrainDetailsInCellV231(x, y)) {
         if (!inBounds(detail, bounds, 280)) continue;
+        if (roadNetwork && roadNetworkClearsObstacleV237(detail, detail.radius)) continue;
         const ground = GROUND_DETAIL_IDS.has(detail.spriteId);
         const drawDetail = () => {
-          const p = project(detail, detail.elevation), radius = detail.radius * zoom;
+          const p = project(detail, roadNetwork ? z(detail) : detail.elevation), radius = detail.radius * zoom;
           if (!ground) drawGroundShadow(g, p, radius * .8);
           const obscuresPlayer = !ground && detail.y > s.y && detail.y - s.y < 190 && Math.abs(detail.x - s.x) < detail.radius * 1.3;
           drawNative(g, TERRAIN_SPRITES + detail.spriteId + '.webp', p, Math.max(65, detail.radius * 3.2) * detail.scale * zoom, ground ? .5 : .75, obscuresPlayer ? .42 : 1);
@@ -454,10 +636,11 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
       // Keep the separately authored waterfall; do not overlay an unrelated curved river at a centroid.
       if ((f.kind === 'stream' || f.kind === 'lava') && f.spriteId !== 'basalt-waterfall') continue;
       const ground = ['crevasse', 'ravine', 'stream', 'lava', 'pool', 'marsh', 'bridge', 'ramp'].includes(f.kind);
+      if (roadNetwork && !ground && roadNetworkClearsObstacleV237(center, Math.min(140, Math.min(f.bounds.width, f.bounds.height) * .4))) continue;
       const drawFeatureSprite = () => {
         if ((f.kind === 'bridge' || f.kind === 'ramp') && f.points.length === 4) {
           drawGroundQuad(g, TERRAIN_SPRITES + f.spriteId + '.webp', f.points, project,
-            f.kind === 'ramp' ? f.baseElevation : f.elevation, f.elevation, f, zoom);
+            f.kind === 'ramp' ? f.baseElevation : f.elevation, f.elevation, f, zoom, terrainSample);
           return;
         }
         const width = Math.min(720, Math.max(180, Math.min(f.bounds.width, f.bounds.height) * 1.25));
@@ -472,12 +655,13 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     }
   }
   drawRoutes();
+  for (const route of networkRoutes) drawRoadSurfaceV237(g, route, project, zoom, palette, bounds);
   for (const site of explorationSites) {
     if (!inBounds(site, bounds, 280)) continue;
     visibleSites++;
     // These are the same usable approaches selected by the exploration system. Their
     // endpoints remain physical; the decorative marker is not a fast-travel entrance.
-    if (site.approach.length > 1) {
+    if (!roadNetwork && site.approach.length > 1) {
       trace(g, site.approach, point => project(point, z(point)), false);
       g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 48 * zoom;
       g.strokeStyle = '#101a1638'; g.stroke(); g.lineWidth = 28 * zoom;
@@ -511,6 +695,40 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
         label(g, site.label, { x: p.x, y: p.y - height * pivot - 18 * zoom }, 14 * zoom);
       }
     });
+  }
+  // Paired native waystones mark the entrances to exclusive passages. They sit beside
+  // the corridor; the simulation still owns its access rule and collision envelope.
+  const markedEntrances = new Set<string>();
+  for (const route of networkRoutes) {
+    if (route.allowedModes.length !== 1 || route.kind === 'unmarked' || route.points.length < 2) continue;
+    const last = route.points.length - 1;
+    for (const [a, b] of [[route.points[0], route.points[1]], [route.points[last], route.points[last - 1]]]) {
+      const length = Math.hypot(b.x - a.x, b.y - a.y) || 1, tx = (b.x - a.x) / length, ty = (b.y - a.y) / length;
+      const step = Math.min(110, length * .2), point = { x: a.x + tx * step, y: a.y + ty * step };
+      const key = `${Math.round(point.x)}:${Math.round(point.y)}:${route.kind}`;
+      if (!inBounds(point, bounds, 120) || markedEntrances.has(key)) continue;
+      markedEntrances.add(key); visibleRoadMarkers++;
+      const allowed = route.allowedModes.includes(s.mode), foot = route.kind === 'foot-trail';
+      const halfWidth = route.width / 2 + (foot ? 12 : 22);
+      for (const side of [-1, 1]) {
+        const marker = { x: point.x - ty * halfWidth * side, y: point.y + tx * halfWidth * side };
+        enqueue(marker, () => {
+          const p = project(marker, z(marker));
+          drawNative(g, TERRAIN_SPRITES + 'ceremonial-waystone.webp', p, (foot ? 34 : 50) * zoom);
+          g.strokeStyle = ROAD_NETWORK_STYLES_V237[route.kind].color; g.lineWidth = 2 * zoom;
+          g.beginPath(); g.moveTo(p.x - 6 * zoom, p.y - 20 * zoom); g.lineTo(p.x, p.y - (foot ? 28 : 33) * zoom); g.lineTo(p.x + 6 * zoom, p.y - 20 * zoom); g.stroke();
+        });
+      }
+      if (Math.hypot(point.x - s.x, point.y - s.y) < 380) enqueue(point, () => {
+        const p = project(point, z(point));
+        if (!allowed) {
+          g.strokeStyle = '#e6a08b'; g.lineWidth = 2 * zoom; g.beginPath();
+          g.arc(p.x, p.y - 15 * zoom, 10 * zoom, 0, Math.PI * 2);
+          g.moveTo(p.x - 7 * zoom, p.y - 8 * zoom); g.lineTo(p.x + 7 * zoom, p.y - 22 * zoom); g.stroke();
+        }
+        label(g, foot ? 'À pied uniquement' : 'Monture uniquement', { x: p.x, y: p.y - (allowed ? 29 : 38) * zoom }, 13 * zoom, allowed ? '#e8dfbc' : '#f0ab93');
+      });
+    }
   }
   // Gate and POI identity comes from the same existing definitions used by interaction.
   for (const region of openRegionsForV231(s)) enqueue(region.gate, () => {
@@ -593,6 +811,11 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     label(g, `${options.nextPassage ? 'Prochain passage' : 'Repère'} · ${Math.round(distance).toLocaleString('fr-FR')} u`, { x, y: y - 22 }, 14);
   }
   canvas.dataset.terrainVersion = String(version);
+  canvas.dataset.roadNetworkVersion = roadNetwork ? '237' : 'legacy';
+  canvas.dataset.visibleRoadNetworkRoutes = String(networkRoutes.length);
+  canvas.dataset.paintedRoadNetworkRoutes = String(networkRoutes.filter(route => route.kind !== 'unmarked').length);
+  canvas.dataset.visibleUnmarkedCorridors = String(networkRoutes.filter(route => route.kind === 'unmarked').length);
+  canvas.dataset.visibleRoadAccessMarkers = String(visibleRoadMarkers);
   canvas.dataset.terrainElevation = String(Math.round(altitude));
   canvas.dataset.visibleTerrainFeatures = String(features.length);
   canvas.dataset.visibleWorldObjects = String(actors.length);
@@ -606,12 +829,12 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   canvas.dataset.nextPassageX = options.nextPassage ? String(options.nextPassage.x) : '';
   canvas.dataset.nextPassageY = options.nextPassage ? String(options.nextPassage.y) : '';
 }
-function label(g: CanvasRenderingContext2D, text: string, p: Vec, size: number) {
-  g.save(); g.font = `500 ${Math.max(12, size)}px sans-serif`; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#101a16e0'; g.strokeText(text, p.x, p.y); g.fillStyle = '#e8dfbc'; g.fillText(text, p.x, p.y); g.restore();
+function label(g: CanvasRenderingContext2D, text: string, p: Vec, size: number, color = '#e8dfbc') {
+  g.save(); g.font = `500 ${Math.max(12, size)}px sans-serif`; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#101a16e0'; g.strokeText(text, p.x, p.y); g.fillStyle = color; g.fillText(text, p.x, p.y); g.restore();
 }
 
 export function traversalDistrictNameV231(s: OpenWorldStateV225) {
   if (s.worldVersion !== 231) return '';
-  const id = sampleTerrainV231(s).districtId;
+  const id = (usesRoadNetworkV237(s) ? sampleRoadTerrainV237(s) : sampleTerrainV231(s)).districtId;
   return regionDistrictsV231().find(district => district.id === id)?.name ?? '';
 }

@@ -73,8 +73,10 @@ export function traversalCompanionsV236(save: SaveGame): OpenCompanionV225[] {
   ];
 }
 
-/** Capture only inputs that affect this simulation; unrelated campaign writes do not invalidate it. */
-export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236): TraversalBaselineV236 | null {
+/** Capture only inputs that affect this simulation; unrelated campaign writes do not invalidate it.
+ * Fresh departures use V237. Rebuilding a previous departure supplies its exact optional revision. */
+export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236,
+  content: { roadNetworkVersion?: 237 } = { roadNetworkVersion: 237 }): TraversalBaselineV236 | null {
   const { modelId, isMount } = selection;
   const foot = modelId === OPEN_FOOT_ID_V227;
   const vehicle = save.mobilityV1?.owned.find(item => item.id === modelId);
@@ -93,6 +95,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
     mountsRevision: isMount ? save.mountsV153!.revision : null,
     setup: {
       worldVersion: 231, explorationVersion: 232,
+      ...(content.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),
       companions: clone(traversalCompanionsV236(save)), convoy: selection.convoy ?? null,
       expeditions: HOMEWORLD_REGION_IDS_V68.filter(id => !!expeditions[id]).sort(),
       net: save.inventory.unlockedGearIds.includes('netgun' as never), mountBond: isMount ? mount!.bond : 0,
@@ -199,7 +202,8 @@ export function clearTraversalCheckpointV236(observed: string, storage?: Travers
 
 export function traversalBaselineMatchesV236(checkpoint: TraversalCheckpointV236, save: SaveGame): boolean {
   const { baseline } = checkpoint;
-  const current = createTraversalBaselineV236(save, { modelId: baseline.modelId, isMount: baseline.isMount, convoy: baseline.setup.convoy ?? undefined });
+  const current = createTraversalBaselineV236(save, { modelId: baseline.modelId, isMount: baseline.isMount, convoy: baseline.setup.convoy ?? undefined },
+    { roadNetworkVersion: baseline.setup.roadNetworkVersion });
   return !!current && same(current, baseline);
 }
 

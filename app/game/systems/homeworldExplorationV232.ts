@@ -165,7 +165,7 @@ export function footMeleePriorityV232(state: Pick<OpenWorldStateV225, 'x' | 'y' 
     && Math.max(0, state.hitCooldownLife - cooldownBudget) === 0;
 }
 /** One rule for the simulation and its contextual prompt. The walkable route must reach the same elevation. */
-export function explorationInteractionV232(state: OpenWorldStateV225): ExplorationInteractionV232 | null {
+export function explorationInteractionV232(state: OpenWorldStateV225, terrainSample: typeof sampleTerrainV231 = sampleTerrainV231): ExplorationInteractionV232 | null {
   if (state.explorationVersion !== 232 || state.worldVersion !== 231 || !state.exploration) return null;
   const site = nearestExplorationSiteV232(state, 300); if (!site) return null;
   const known = state.discovered.includes(site.id), spent = state.exploration?.restedSites.includes(site.id);
@@ -173,13 +173,13 @@ export function explorationInteractionV232(state: OpenWorldStateV225): Explorati
     : known ? 'Relire le relevé' : site.kind === 'vista' ? 'Relever le paysage' : site.kind === 'cache' ? 'Fouiller la cache' : 'Honorer la mémoire';
   let reason: string | null = null;
   if (Math.hypot(site.x - state.x, site.y - state.y) > site.radius) reason = 'Approche-toi du poste.';
-  else if (Math.abs(sampleTerrainV231(state).elevation - sampleTerrainV231(site).elevation) > 18) reason = 'Rejoins le poste par la rampe.';
+  else if (Math.abs(terrainSample(state).elevation - terrainSample(site).elevation) > 18) reason = 'Rejoins le poste par la rampe.';
   else if (Math.abs(state.speed) >= 8) reason = 'Immobilise-toi pour interagir.';
   else if (state.mode === 'foot' ? state.health <= 0 : state.condition <= 0) reason = 'La traversée est terminée.';
   else if (Object.values(state.enemies).some(enemy => footMeleePriorityV232(state, enemy, OPEN_WORLD_V231.step)))
     reason = 'Écarte la menace avant d’examiner le poste.';
   else if (site.kind === 'camp' && !spent) {
-    if (sampleTerrainV231(state).damage > 0) reason = 'Gagne un sol sûr avant de te reposer.';
+    if (terrainSample(state).damage > 0) reason = 'Gagne un sol sûr avant de te reposer.';
     else if (Object.values(state.enemies).some(enemy => (enemy.phase === 'attack' || enemy.phase === 'warning') && Math.hypot(enemy.x - state.x, enemy.y - state.y) <= 700))
       reason = 'Une menace est trop proche pour te reposer.';
   }
@@ -187,8 +187,9 @@ export function explorationInteractionV232(state: OpenWorldStateV225): Explorati
 }
 
 /** Called only after combat/door priority. A held key consumes the site interaction without repeating it. */
-export function interactExplorationV232(state: OpenWorldStateV225, pressed: boolean, events: OpenEventV225[]): boolean {
-  const interaction = explorationInteractionV232(state);
+export function interactExplorationV232(state: OpenWorldStateV225, pressed: boolean, events: OpenEventV225[],
+  terrainSample: typeof sampleTerrainV231 = sampleTerrainV231): boolean {
+  const interaction = explorationInteractionV232(state, terrainSample);
   if (!interaction || Math.hypot(state.x - interaction.site.x, state.y - interaction.site.y) > interaction.site.radius) return false;
   if (!pressed) return true;
   const { site } = interaction;

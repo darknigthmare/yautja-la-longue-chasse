@@ -6,6 +6,8 @@ import MobilityGarage from '../../app/game/MobilityGarage';
 import HomeworldOpenWorldV225 from '../../app/game/HomeworldOpenWorldV225';
 import { createOpenWorldV225, OPEN_FOOT_ID_V227 } from '../../app/game/systems/homeworldOpenWorldV225';
 import { explorationSitesV232 } from '../../app/game/systems/homeworldExplorationV232';
+import { roadNetworkRoutesV237, roadNetworkMidpointV237, sampleRoadTerrainV237 } from '../../app/game/systems/homeworldRoadNetworkV237';
+import { MOBILITY_CATALOGUE, mobilityDefinition } from '../../app/game/systems/mobility/catalogue';
 import { defaultSave, exportSave, parseSaveImport } from '../../app/game/save';
 import { actMobility, createMobilityLedger } from '../../app/game/systems/mobility/ledger';
 import { actMountsV153 } from '../../app/game/systems/mobility/mountsV153';
@@ -15,6 +17,7 @@ import type { SaveGame } from '../../app/game/types';
 if (!location.pathname.startsWith('/qa-v236/')) throw new Error('This fixture requires its isolated QA path.');
 const PREFIX = 'qa-homeworld-v236.';
 const SAVE_KEY = PREFIX + 'campaign';
+const QA_MOUNT = MOBILITY_CATALOGUE.find(model => model.kind === 'mount');
 const storageMethods = { get: Storage.prototype.getItem, set: Storage.prototype.setItem, remove: Storage.prototype.removeItem };
 let quotaFailure = false;
 let loadFailure: string | null = null;
@@ -49,14 +52,24 @@ function Fixture() {
   const [save, setSave] = useState(load), current = useRef(save);
   const [failWrite, setFailWrite] = useState(false), [failReturn, setFailReturn] = useState(false);
   const [record, setRecord] = useState<{ ticks: number; sequence: number } | null>(null);
-  const [view, setView] = useState<'garage' | 'sites'>('garage');
+  const [view, setView] = useState<'garage' | 'sites' | 'routes'>('garage');
   const [siteId, setSiteId] = useState('field-cold-crown-district-2');
   const [sceneModel, setSceneModel] = useState(OPEN_FOOT_ID_V227);
+  const [roadId, setRoadId] = useState('');
+  const [roadStart, setRoadStart] = useState<'entry' | 'middle'>('entry');
+  const routeOptions = useMemo(() => roadNetworkRoutesV237().filter(road => ['shortcut', 'natural-corridor', 'regional-loop', 'frontier'].includes(road.role)), []);
+  const sceneRoad = routeOptions.find(road => road.id === roadId) ?? routeOptions.find(road => road.kind === 'foot-trail') ?? routeOptions[0];
+  const sceneIsMount = mobilityDefinition(sceneModel)?.kind === 'mount';
   const sceneSite = explorationSitesV232().find(site => site.id === siteId) ?? explorationSitesV232()[1];
   const siteState = useMemo(() => {
-    const state = createOpenWorldV225(sceneModel, { companions: [], expeditions: {}, worldVersion: 231, explorationVersion: 232 });
-    state.x = sceneSite.x; state.y = sceneSite.y; return state;
-  }, [sceneModel, sceneSite]);
+    const state = createOpenWorldV225(sceneModel, { isMount: sceneIsMount, mountBond: sceneIsMount ? 80 : 0,
+      companions: [], expeditions: {}, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237 });
+    const point = view === 'routes' ? roadStart === 'middle' && sceneRoad.allowedModes.includes(state.mode)
+      ? roadNetworkMidpointV237(sceneRoad) : sceneRoad.points[0] : sceneSite;
+    state.x = point.x; state.y = point.y; state.elevation = sampleRoadTerrainV237(point).elevation;
+    if (view === 'routes' && sceneRoad.points[1]) state.heading = Math.atan2(sceneRoad.points[1].y - sceneRoad.points[0].y, sceneRoad.points[1].x - sceneRoad.points[0].x);
+    return state;
+  }, [sceneModel, sceneIsMount, sceneSite, view, sceneRoad, roadStart]);
   const replace = (next: SaveGame) => { localStorage.setItem(SAVE_KEY, exportSave(next)); current.current = next; setSave(next); };
   useEffect(() => {
     const timer = setInterval(() => {
@@ -70,20 +83,29 @@ function Fixture() {
   return <>
     <aside className="qa-controls" aria-label="Contrôles de recette" data-qa-checkpoint-ticks={record?.ticks ?? ''}
       data-qa-checkpoint-sequence={record?.sequence ?? ''} data-qa-settled-runs={save.homeworldWildsV229?.settledRuns.length ?? 0}>
-      <details><summary>Recette V236 · {view === 'garage' ? 'campagne isolée' : 'scènes sans sauvegarde'}</summary><div className="qa-controls-panel">
+      <details><summary>Recette V237 · {view === 'garage' ? 'campagne isolée' : 'scènes sans sauvegarde'}</summary><div className="qa-controls-panel">
       <button onClick={() => { quotaFailure = !failWrite; setFailWrite(!failWrite); }}>Sauvegarde : {failWrite ? 'en échec' : 'autorisée'}</button>
       <button onClick={() => setFailReturn(!failReturn)}>Retour : {failReturn ? 'refusé' : 'autorisé'}</button>
       <button onClick={() => location.reload()}>Recharger l’essai</button>
-      <button onClick={() => setView(view === 'garage' ? 'sites' : 'garage')}>{view === 'garage' ? 'Voir les sites' : 'Revenir au garage'}</button>
-      {view === 'sites' && <><label>Site de recette<select aria-label="Site de recette" value={sceneSite.id} onChange={event => setSiteId(event.target.value)}>
+      <button onClick={() => setView('sites')}>Voir les sites</button>
+      <button onClick={() => setView('routes')}>Voir les routes</button>
+      {view !== 'garage' && <button onClick={() => setView('garage')}>Revenir au garage</button>}
+      {view === 'sites' && <label>Site de recette<select aria-label="Site de recette" value={sceneSite.id} onChange={event => setSiteId(event.target.value)}>
         {explorationSitesV232().map(site => <option key={site.id} value={site.id}>{site.label}</option>)}
-      </select></label><label>Mode de recette<select aria-label="Mode de recette" value={sceneModel} onChange={event => setSceneModel(event.target.value)}>
-        <option value={OPEN_FOOT_ID_V227}>À pied</option><option value="clan_hoverbike">Glisseur de clan</option>
+      </select></label>}
+      {view === 'routes' && <><label>Route de recette<select aria-label="Route de recette" value={sceneRoad.id} onChange={event => setRoadId(event.target.value)}>
+        {routeOptions.map(road => <option key={road.id} value={road.id}>{road.label} · {road.kind}</option>)}
+      </select></label><label>Position sur le passage<select aria-label="Position sur le passage" value={roadStart} onChange={event => setRoadStart(event.target.value as 'entry' | 'middle')}>
+        <option value="entry">Entrée · vérifier le franchissement</option><option value="middle">Milieu · mode autorisé seulement</option>
       </select></label></>}
+      {view !== 'garage' && <label>Mode de recette<select aria-label="Mode de recette" value={sceneModel} onChange={event => setSceneModel(event.target.value)}>
+        <option value={OPEN_FOOT_ID_V227}>À pied</option><option value="clan_hoverbike">Glisseur de clan</option>
+        {QA_MOUNT && <option value={QA_MOUNT.id}>{QA_MOUNT.name} · monture d’essai</option>}
+      </select></label>}
       <output>{record ? `${record.ticks} pas conservés` : 'Aucune sortie en attente'} · {save.homeworldWildsV229?.settledRuns.length ?? 0} retour(s)</output>
       </div></details>
     </aside>
-    {view === 'sites' ? <HomeworldOpenWorldV225 key={sceneSite.id + sceneModel} modelId={sceneModel} companions={[]} expeditions={{}}
+    {view !== 'garage' ? <HomeworldOpenWorldV225 key={view + sceneSite.id + sceneModel + sceneRoad.id + roadStart} modelId={sceneModel} isMount={sceneIsMount} mountBond={sceneIsMount ? 80 : 0} companions={[]} expeditions={{}}
       initialState={siteState} immersive onEnterRegion={() => false} onExit={() => setView('garage')} /> : <MobilityGarage save={save} onClose={() => undefined}
       onCommand={command => { const result = actMobility(current.current, command); if (result.accepted && result.state) replace({ ...current.current, mobilityV1: result.state, profile: { ...current.current.profile, clanMarks: result.clanMarks } }); return result; }}
       onMountCommand={command => { const result = actMountsV153(current.current, command); if (result.accepted && result.state) replace({ ...current.current, mountsV153: result.state, profile: { ...current.current.profile, clanMarks: result.clanMarks } }); return result; }}

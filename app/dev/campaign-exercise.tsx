@@ -79,7 +79,7 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   const isMount = MOBILITY_CATALOGUE.find(item => item.id === modelId)?.kind === "mount";
   const initialState = useMemo(() => {
     if (startRegion === "capital") return undefined;
-    const state = createOpenWorldV225(modelId, { worldVersion: 231, explorationVersion: 232, isMount, energy: 100, condition: 100,
+    const state = createOpenWorldV225(modelId, { worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, isMount, energy: 100, condition: 100,
       companions, expeditions: EXPEDITIONS, mountBond: isMount ? 80 : 0 });
     const district = regionDistrictsV231(startRegion).find(item => item.id === startDistrict);
     const point = district ? terrainDistrictApproachV231(district) : openRegionsForV231(231).find(item => item.id === startRegion)!.gate;
@@ -89,7 +89,7 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   }, [modelId, isMount, startRegion, startDistrict, companions]);
   const reset = () => { setReceipt(null); setRegionId(null); setRevision(value => value + 1); };
   return <section className={styles.campaignLab} data-dev-homeworld-open>
-    <p>Le véhicule ou la monture est mis à disposition dans ce registre d’essai. Départ réel des Forges, énergie et état à 100 ; lien de monture de test à 80. Aucun transport n’est ajouté à une campagne.</p>
+    <p>Le véhicule ou la monture est mis à disposition dans ce registre d’essai. Le réseau comprend des voies larges, des sentiers à pied, des passages de monture et des traversées sans trace. Départ réel des Forges, énergie et état à 100 ; lien de monture de test à 80. Aucun transport n’est ajouté à une campagne.</p>
     <label>Mode de traversée<select data-dev-open-world-model value={modelId} disabled={suspended} onChange={event => {
       if (MODELS.some(item => item.id === event.target.value)) { setModelId(event.target.value); setReceipt(null); setRegionId(null); setRevision(value => value + 1); }
     }}>{MODELS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>

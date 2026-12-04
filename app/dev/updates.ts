@@ -44,9 +44,10 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-homeworld-open", category: "exercises", kind: "exercise", exercise: "open-world",
     label: "Monde natal · Traversée libre des dix régions",
-    description: "Les dix régions agrandies, soixante sites et un guidage par les passages praticables, à pied, en skimmer ou sur une monture d’essai. Vigies, caches et mémoires disposent de décors propres à chaque région.",
+    description: "Les dix régions, soixante sites et un réseau de boucles locales et de liaisons latérales : voies larges, sentiers à pied, passages de monture et traversées sans trace. Le guidage tient compte du déplacement choisi.",
     walkthrough: ["Pars des Forges ou choisis un départ de contrôle dans une région et l’un de ses secteurs. Examine les ravins, gués, ponts et rampes avec les commandes du jeu.",
-      "Ouvre la carte avec M ou le carnet avec J, choisis un site et suis les prochains passages du guidage. La distance annoncée suit la route ; un départ hors réseau te demande de rejoindre un sentier.",
+      "Ouvre la carte avec M ou le carnet avec J, choisis un site et suis les passages autorisés à ton mode. Compare le même trajet à pied, en véhicule et en monture ; les raccourcis exclusifs et les alternatives communes changent le parcours.",
+      "Dans le désert, observe les traversées sans trace : les pointillés figurent sur l’atlas, le sol naturel reste visible dans la scène. Les sentiers étroits refusent les transports ; les passages de monture refusent la traversée à pied.",
       "Approche un site, arrête-toi et utilise E pour l’examiner, puis rapporte tes découvertes. Les ordres du chien sont inclus dans le relevé ; recommencer remet cet essai à zéro. La reprise après fermeture se teste dans le garage de campagne."],
   },
   {

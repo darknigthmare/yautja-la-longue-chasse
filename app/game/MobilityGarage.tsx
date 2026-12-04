@@ -93,7 +93,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   if(!openWorld?.onTraversalReturnV236){setTravel(selection);return;}
   const existing=readTraversalCheckpointV236();setPendingTraversal(existing);
   if(existing.observed!==null||existing.failure){setMessage('Reprends ou abandonne explicitement le relevé existant avant de partir.');return;}
-  const baseline=createTraversalBaselineV236(save,selection);if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
+  const baseline=createTraversalBaselineV236(save,selection,{roadNetworkVersion:237});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
   const checkpoint=newTraversalCheckpointV236(baseline,crypto.randomUUID(),crypto.randomUUID());
   const result=writeTraversalCheckpointV236(checkpoint,null);if(!result.persisted){setMessage('Le départ n’a pas pu être enregistré. Aucun relevé existant n’a été remplacé.');refreshCheckpoint();return;}
   checkpointRef.current=checkpoint;setTravel({...selection,resume:resumeTraversalCheckpointV236(checkpoint)});setMessage('Traversée enregistrée.');
@@ -148,7 +148,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>
    {openWorld&&(()=>{const choices=[...ledger.owned.filter(v=>v.condition>=25&&v.energy>=10&&mobilityDefinition(v.id)).map(v=>({id:v.id,isMount:false,label:mobilityDefinition(v.id)!.name+' · état '+Math.round(v.condition)})),
      ...(save.mountsV153?.mounts??[]).filter(m=>m.bond>=50&&m.injury<50&&mobilityDefinition(m.id)).map(m=>({id:m.id,isMount:true,label:mobilityDefinition(m.id)!.name+' (monture, lien '+m.bond+', fatigue '+m.fatigue+')'})),
-     {id:OPEN_FOOT_ID_V227,isMount:false,label:'À pied (mêmes routes et sentiers)'}];
+     {id:OPEN_FOOT_ID_V227,isMount:false,label:'À pied · voies communes et sentiers réservés'}];
     const pick=choices.find(c=>c.id===travelPick)??choices[0];
     const w=openWorld.wilds;
     return <section className={styles.notice} aria-label="Traversée du monde natal" data-open-world-entry-v225>
@@ -159,13 +159,14 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
      {openWorld.onTraversalReturnV236&&pendingTraversal.observed!==null&&<div data-traversal-resume-v236>
       <strong>Une traversée est en attente</strong>
       <p>{pendingTraversal.checkpoint?`${pendingTraversal.checkpoint.baseline.modelId===OPEN_FOOT_ID_V227?'À pied':mobilityDefinition(pendingTraversal.checkpoint.baseline.modelId)?.name??'Traversée'} · ${Math.floor(pendingTraversal.checkpoint.segments.reduce((n,segment)=>n+segment[3],0)/60)} secondes de parcours conservées.`:'Le relevé ne peut pas être lu par cette version ; il reste conservé.'}</p>
+      {pendingTraversal.checkpoint&&pendingTraversal.checkpoint.baseline.setup.roadNetworkVersion!==237&&<p>Cette reprise conserve les routes de ton départ et les sentiers de frontière ouverts par tes expéditions.</p>}
       {pendingTraversal.checkpoint&&pendingTraversal.checkpoint.baseline.ownerCreatedAt!==save.createdAt&&<p>Le relevé appartient à une autre campagne.</p>}
       {pendingTraversal.checkpoint?.baseline.ownerCreatedAt===save.createdAt&&!traversalBaselineMatchesV236(pendingTraversal.checkpoint,save)&&<p>Le départ a changé depuis ce relevé ; il ne peut pas être appliqué à l’état actuel.</p>}
       <button disabled={!allowed||!pendingTraversal.checkpoint||!traversalBaselineMatchesV236(pendingTraversal.checkpoint,save)} onClick={resumeTraversal}>Reprendre la traversée</button>
       <button disabled={suspended} onClick={()=>{if(pendingTraversal.observed!==null&&clearTraversalCheckpointV236(pendingTraversal.observed)){setMessage('Relevé de traversée abandonné, sans attribuer de récompense.');refreshCheckpoint();}else{setMessage('Le relevé a changé ou ne peut pas être effacé.');refreshCheckpoint();}}}>Abandonner ce relevé</button>
      </div>}
      <strong>Traversée du monde natal</strong>
-     <p>Sors par la porte des Forges : routes vers les dix régions, sentiers de frontière ouverts par tes expéditions, convois livrés aux vrais lieux.{openWorld.companions.length?' Avec toi : '+openWorld.companions.map(c=>c.name).join(', ')+'.':''}</p>
+     <p>Sors par la porte des Forges : de larges chaussées communes relient les dix régions et leurs secteurs. Les sentiers à pied et les passages pour montures offrent des raccourcis réservés à leur mode de déplacement. Le désert comporte aussi des corridors naturels sans trace, exposés aux dangers du terrain. Les convois se livrent aux vrais lieux.{openWorld.companions.length?' Avec toi : '+openWorld.companions.map(c=>c.name).join(', ')+'.':''}</p>
      {choices.length===0?<p>Aucun engin en état (25 % et 10 d’énergie) ni monture à 50 de lien.</p>:<>
       <select aria-label="Engin ou monture" value={pick?.id} onChange={e=>setTravelPick(e.target.value)} disabled={!allowed}>{choices.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select>
       <select aria-label="Convoi" value={travelConvoy} onChange={e=>setTravelConvoy(e.target.value)} disabled={!allowed}><option value="">Sans convoi</option>{OPEN_CONVOYS_V225.map(c=><option key={c.id} value={c.id}>{c.label} · {c.kg} kg</option>)}</select>
