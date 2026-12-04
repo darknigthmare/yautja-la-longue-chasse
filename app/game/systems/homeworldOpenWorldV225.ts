@@ -24,8 +24,11 @@ import { emptyExplorationV232, footMeleePriorityV232, interactExplorationV232, t
 import { roadNetworkAccessV237, roadNetworkAtV237, roadNetworkClearsObstacleV237, roadNetworkCollisionV237,
   sampleRoadTerrainV237 } from "./homeworldRoadNetworkV237";
 import { parkedTransportCollisionV238 } from "./homeworldTraversalParkingV238";
+import { activeInstanceZoneV241, emptyInstancesV241, instanceEntrancesV241, instancesEnabledV241, interactInstanceExteriorV241,
+  stepActiveInstanceV241, type InstancesStateV241 } from './homeworldInstancesV241';
+import { homeworldLandmarkCollisionV241 } from './homeworldLandmarkAssembliesV241';
 export type { OpenWorldVersionV231 } from "./homeworldTerrainV231";
-export type WorldContextV231 = OpenWorldVersionV231 | { worldVersion?: OpenWorldVersionV231; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; mode?: "foot" | "mount" | "vehicle" } | undefined;
+export type WorldContextV231 = OpenWorldVersionV231 | { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; mode?: "foot" | "mount" | "vehicle" } | undefined;
 /** Absent means the immutable historical V225 simulation, including persisted input replays. */
 export const worldVersionV231 = (context?: WorldContextV231): OpenWorldVersionV231 =>
   context === 231 || (typeof context === "object" && context?.worldVersion === 231) ? 231 : 225;
@@ -35,6 +38,7 @@ export const roadNetworkEnabledV237 = (context?: WorldContextV231): boolean =>
 export const traversalMobilityEnabledV238 = (context?: WorldContextV231): boolean =>
   roadNetworkEnabledV237(context) && typeof context === "object" && context?.traversalMobilityVersion === 238;
 const groundContextV237 = { worldVersion: 231, roadNetworkVersion: 237, mode: "foot" } as const;
+const groundContextV241 = { ...groundContextV237, explorationVersion: 232, traversalMobilityVersion: 238, instancesVersion: 241 } as const;
 const sampleTraversalTerrainV237 = (p: Vec, context?: WorldContextV231) => roadNetworkEnabledV237(context) ? sampleRoadTerrainV237(p) : sampleTerrainV231(p);
 export const openWorldConfigV231 = (context?: WorldContextV231) => worldVersionV231(context) === 231 ? OPEN_WORLD_V231 : OPEN_WORLD_V225;
 /** V229 : menaces écrites (V227) et camps du bestiaire (V229), recalés dans leur propre région (sinon écartés). */
@@ -168,6 +172,7 @@ export function obstaclesInCellV225(cx: number, cy: number, context?: WorldConte
   return out;
 }
 export function openCollisionV225(p: Vec & { worldVersion?: OpenWorldVersionV231; roadNetworkVersion?: 237; mode?: "foot" | "mount" | "vehicle" }, radius = 20, context: WorldContextV231 = p, from?: Vec): boolean {
+  if (typeof context === 'object' && instancesEnabledV241(context) && homeworldLandmarkCollisionV241(p, radius, from ?? p)) return true;
   if (roadNetworkEnabledV237(context)) return roadNetworkCollisionV237(p, radius,
     typeof context === "object" ? context?.mode ?? "foot" : "foot", from);
   const W = openWorldConfigV231(context);
@@ -231,6 +236,9 @@ export interface OpenWorldStateV225 {
   roadNetworkVersion?: 237;
   traversalMobilityVersion?: 238;
   mobilityV238?: TraversalMobilityStateV238;
+  /** Opt-in local spaces. Historical recordings never acquire new entrances. */
+  instancesVersion?: 241;
+  instancesV241?: InstancesStateV241;
   /** Current physical access refusal, reconstructed from recorded inputs rather than persisted separately. */
   roadAccessBlock?: string;
   exploration?: ExplorationStateV232;
@@ -270,7 +278,8 @@ export type OpenEventV225 =
   | { type: "threat"; enemy: string; text: string } | { type: "enemy-down"; enemy: string; label: string; by: string }
   | { type: "hit"; enemy: string; damage: number } | { type: "poi"; poi: string; text: string } | { type: "npc"; text: string }
   | { type: "raid"; text: string } | { type: "rest"; text: string } | { type: "road-denied"; text: string }
-  | { type: "mobility"; text: string; accepted: boolean } | { type: "down" };
+  | { type: "mobility"; text: string; accepted: boolean } | { type: "down" }
+  | { type: "instance"; action: "entered" | "exited" | "level" | "recorded" | "refused"; zoneId: string | null; text: string };
 
 export const OPEN_FOOT_ID_V227 = "foot";
 /** Position d'ancrage d'un élément de vie : de la porte vers la capitale (f), décalé latéralement (side). */
@@ -283,7 +292,7 @@ export function lifeAnchorV227(region: HomeworldRegionIdV68, at: { f: number; si
 export const lifePoiPositionV227 = (id: string, context?: WorldContextV231) => { const p = LIFE_POIS_V227.find(x => x.id === id)!; return lifeAnchorV227(p.region, p.at, context); };
 /** Bounded local steering for ground actors. Flying fauna retain their existing aerial movement. */
 function moveGroundActorV231(actor: Vec, target: Vec, maxStep: number, radius: number, context: WorldContextV231): void {
-  if (roadNetworkEnabledV237(context)) context = groundContextV237;
+  if (roadNetworkEnabledV237(context)) context = typeof context === 'object' && instancesEnabledV241(context) ? groundContextV241 : groundContextV237;
   const d = dist(actor, target); if (d < .001) return;
   const step = Math.min(d, maxStep), angle = Math.atan2(target.y - actor.y, target.x - actor.x);
   let best: Vec | null = null, bestScore = Infinity;
@@ -297,7 +306,7 @@ function moveGroundActorV231(actor: Vec, target: Vec, maxStep: number, radius: n
 }
 function safeSpawnV231(origin: Vec, context: WorldContextV231): Vec {
   if (worldVersionV231(context) !== 231) return origin;
-  if (roadNetworkEnabledV237(context)) context = groundContextV237;
+  if (roadNetworkEnabledV237(context)) context = typeof context === 'object' && instancesEnabledV241(context) ? groundContextV241 : groundContextV237;
   for (let ring = 0; ring < 10; ring++) for (let k = 0; k < (ring ? 12 : 1); k++) {
     const p = { x: origin.x + Math.cos(k * Math.PI / 6) * ring * 60, y: origin.y + Math.sin(k * Math.PI / 6) * ring * 60 };
     if (!openCollisionV225(p, 14, context) && sampleTraversalTerrainV237(p, context).damage === 0) return p;
@@ -326,14 +335,18 @@ export function travellerPositionV227(id: string, tick: number, context?: WorldC
   return { x: c.x + (g.x - c.x) * (.15 + .7 * k) + 40, y: c.y + (g.y - c.y) * (.15 + .7 * k) };
 }
 const FOOT_STATS = { speed: 130, acceleration: 420, turn: 4.2, collisionResistance: 0, capacity: 30, cooling: 12, energyUse: .05 };
-export function createOpenWorldV225(modelId: string, opts: { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number } = {}): OpenWorldStateV225 {
+export function createOpenWorldV225(modelId: string, opts: { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number } = {}): OpenWorldStateV225 {
   const start = capitalPlacesForV231(opts).forges;
-  const companions = (opts.companions ?? []).slice(0, 3).map((c, i) => ({ ...c, x: start.x - 60 - 50 * i, y: start.y + 40 }));
+  const companions = (opts.companions ?? []).slice(0, 3).map((c, i) => {
+    const point = { x: start.x - 60 - 50 * i, y: start.y + 40 };
+    return { ...c, ...(instancesEnabledV241(opts) ? safeSpawnV231(point, opts) : point) };
+  });
   return { worldVersion: worldVersionV231(opts), ...(opts.worldVersion === 231 && opts.explorationVersion === 232 ? { explorationVersion: 232 as const, exploration: emptyExplorationV232() } : {}),
     ...(roadNetworkEnabledV237(opts) ? { roadNetworkVersion: 237 as const } : {}),
     ...(traversalMobilityEnabledV238(opts) ? { traversalMobilityVersion: 238 as const,
       mobilityV238: { parked: null, footEnergy: modelId === OPEN_FOOT_ID_V227 ? opts.energy ?? 100 : 100, footHeat: 0,
         footOverheated: false, transportDistance: 0, toggleHeld: false } } : {}),
+    ...(instancesEnabledV241(opts) ? { instancesVersion: 241 as const, instancesV241: emptyInstancesV241() } : {}),
     elevation: 0, modelId, isMount: !!opts.isMount, x: start.x, y: start.y + 120, heading: Math.PI / 2, speed: 0, tick: 0,
     energy: opts.energy ?? 100, heat: 0, condition: opts.condition ?? 100, distance: 0, impacts: 0, hitCooldown: 0, overheated: false,
     convoy: opts.convoy ? { id: opts.convoy, loaded: false, delivered: false } : null, visited: [], companions,
@@ -355,8 +368,9 @@ export interface TraversalMobilityActionV238 {
   /** Safe dismount position, or the stored approach when returning to the transport. */
   point: Vec | null;
 }
-function safeFootSegmentV238(from: Vec, to: Vec): boolean {
+function safeFootSegmentV238(from: Vec, to: Vec, context?: WorldContextV231): boolean {
   if (!Number.isFinite(dist(from, to)) || dist(from, to) > 180) return false;
+  if (typeof context === 'object' && instancesEnabledV241(context) && homeworldLandmarkCollisionV241(to, 10, from)) return false;
   if (roadNetworkCollisionV237(to, 10, "foot", from)) return false;
   const steps = Math.max(1, Math.ceil(dist(from, to) / 8));
   for (let i = 0; i <= steps; i++) {
@@ -369,6 +383,7 @@ function safeFootSegmentV238(from: Vec, to: Vec): boolean {
 export function traversalMobilityActionV238(s: OpenWorldStateV225): TraversalMobilityActionV238 {
   const unavailable = (reason: string, action: TraversalMobilityActionV238["action"] = null, point: Vec | null = null): TraversalMobilityActionV238 =>
     ({ action, available: false, reason, point });
+  if (activeInstanceZoneV241(s)) return unavailable("Ton transport attend à l’extérieur. Rejoins la sortie pour le reprendre.");
   if (!traversalMobilityEnabledV238(s) || !s.mobilityV238) return unavailable("Cette traversée conserve son mode de déplacement de départ.");
   if (s.modelId === OPEN_FOOT_ID_V227) return unavailable("Tu es parti à pied : aucun transport n’est à reprendre.");
   const action = s.mode === "foot" ? "remount" : "dismount", parked = s.mobilityV238.parked;
@@ -380,18 +395,19 @@ export function traversalMobilityActionV238(s: OpenWorldStateV225): TraversalMob
     if (dist(s, parked.approach) > 90) return unavailable("Rejoins le point où tu as quitté ton transport.", action, point);
     if (parked.condition <= 0 || parked.energy <= 0) return unavailable("Ce transport est immobilisé ; utilise le retour pour le récupérer.", action, point);
     if (parkedTransportCollisionV238(parked, parked.approach, 10, s) ||
-      !safeFootSegmentV238(s, parked.approach) || !safeFootSegmentV238(parked.approach, parked) ||
+      !safeFootSegmentV238(s, parked.approach, s) || !safeFootSegmentV238(parked.approach, parked, s) ||
+      (instancesEnabledV241(s) && homeworldLandmarkCollisionV241(parked, 20)) ||
       roadNetworkCollisionV237(parked, 20, s.isMount ? "mount" : "vehicle"))
       return unavailable("Rejoins le transport par son accès dégagé.", action, point);
     return { action, available: true, reason: null, point: { ...parked.approach } };
   }
   if (s.condition <= 0) return unavailable("Ce transport est immobilisé ; utilise le retour pour le récupérer.", action);
   if (s.convoy?.loaded && !s.convoy.delivered) return unavailable("Livre ton convoi avant de quitter son transport.", action);
-  if (!safeFootSegmentV238(s, s)) return unavailable("Gagne un passage sûr et accessible à pied avant de descendre.", action);
+  if (!safeFootSegmentV238(s, s, s)) return unavailable("Gagne un passage sûr et accessible à pied avant de descendre.", action);
   const offset = s.isMount ? 56 : 64;
   for (const turn of [Math.PI / 2, -Math.PI / 2, Math.PI, 0, Math.PI * .75, -Math.PI * .75, Math.PI * .25, -Math.PI * .25]) {
     const candidate = { x: s.x + Math.cos(s.heading + turn) * offset, y: s.y + Math.sin(s.heading + turn) * offset };
-    if (safeFootSegmentV238(s, candidate)) return { action, available: true, reason: null, point: candidate };
+    if (safeFootSegmentV238(s, candidate, s)) return { action, available: true, reason: null, point: candidate };
   }
   return unavailable("Aucun espace sûr à pied à côté du transport ; change de position.", action);
 }
@@ -440,17 +456,22 @@ export type OpenTravelInputV232 = MobilityInput & { houndOrder?: 'recall' | 'tra
 
 export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInputV232, levels: MobilityLevels = emptyMobilityLevels()):
   { state: OpenWorldStateV225; events: OpenEventV225[] } {
+  if (activeInstanceZoneV241(prev)) return stepActiveInstanceV241(prev, input);
   let s: OpenWorldStateV225 = { ...prev, companions: prev.companions.map(c => ({ ...c })), visited: [...prev.visited], openTrails: prev.openTrails,
     hound: prev.hound ? { ...prev.hound, driven: { ...prev.hound.driven }, down: [...prev.hound.down] } : null,
     enemies: Object.fromEntries(Object.entries(prev.enemies).map(([k, v]) => [k, { ...v }])), discovered: [...prev.discovered],
     takes: [...prev.takes], captured: [...prev.captured], looted: [...prev.looted], prayed: [...prev.prayed], patrols: { ...prev.patrols },
     ...(prev.mobilityV238 ? { mobilityV238: { ...prev.mobilityV238,
       parked: prev.mobilityV238.parked ? { ...prev.mobilityV238.parked, approach: { ...prev.mobilityV238.parked.approach } } : null } } : {}),
+    ...(prev.instancesV241 ? { instancesV241: { ...prev.instancesV241, visitedZones: [...prev.instancesV241.visitedZones],
+      recordedFeatures: [...prev.instancesV241.recordedFeatures], restedZones: [...prev.instancesV241.restedZones],
+      returnPoint: prev.instancesV241.returnPoint ? { ...prev.instancesV241.returnPoint } : null } } : {}),
     ...(prev.exploration ? { exploration: { ...prev.exploration, visitedSites: [...prev.exploration.visitedSites],
       surveyedDistricts: [...prev.exploration.surveyedDistricts], restedSites: [...prev.exploration.restedSites] } } : {}) };
   if (roadNetworkEnabledV237(s)) delete s.roadAccessBlock;
   if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) return { state: { ...s, speed: 0 }, events: [] };
   const events: OpenEventV225[] = [], dt = OPEN_WORLD_V225.step;
+  const instanceInteractHeld = !!input.interact;
   if (traversalMobilityEnabledV238(s) && s.mobilityV238) {
     const pressed = !!input.toggleMobility && !s.mobilityV238.toggleHeld;
     s.mobilityV238.toggleHeld = !!input.toggleMobility;
@@ -466,6 +487,8 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInp
       events.push({ type: "mobility", text: s.log, accepted: action.available });
     }
   }
+  const instancePressed = !!s.instancesV241 && !!input.interact && !s.instancesV241.interactHeld;
+  if (s.instancesV241) s.instancesV241.interactHeld = instanceInteractHeld;
   const explorationPressed = !!s.exploration && !!input.interact && !s.exploration.interactionHeld;
   if (s.exploration) s.exploration.interactionHeld = !!input.interact;
   if (input.houndOrder) { s = orderHoundV225(s, input.houndOrder); events.push({ type: "hound", text: s.log }); }
@@ -592,14 +615,25 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInp
       else { s.convoy.loaded = true; s.convoy = { ...s.convoy }; events.push({ type: "convoy-loaded", convoy: convoy.id }); s.log = "Chargement arrimé : " + convoy.kg + " kg."; }
     } else if (convoy && s.convoy?.loaded && !s.convoy.delivered && dist(s, convoy.to) < 160) {
       s.convoy = { ...s.convoy, delivered: true }; events.push({ type: "convoy-delivered", convoy: convoy.id }); s.log = "Convoi livré.";
-    } else if (gate) events.push({ type: "gate", regionId: gate.id });
+    } else if (interactInstanceExteriorV241(s, instancePressed, events)) { /* The local-space threshold owns E. */ }
+    else if (gate) events.push({ type: "gate", regionId: gate.id });
     else if (interactExplorationV232(s, explorationPressed, events, roadNetworkEnabledV237(s) ? sampleRoadTerrainV237 : sampleTerrainV231)) { /* The site owns this interaction. */ }
     else if (shrineOrCache(s)) {
       const p = shrineOrCache(s)!;
       if (p.kind === "cache") { s.looted.push(p.id); events.push({ type: "poi", poi: p.id, text: p.label + " : fouillée. " + p.line }); }
       else { s.prayed.push(p.id); events.push({ type: "poi", poi: p.id, text: p.label + " : tu honores les morts. " + p.line }); }
     }
-    else if (restPoi(s)) { const p = restPoi(s)!; s.energy = 100; s.health = 100; events.push({ type: "rest", text: p.label + " : repos. " + (s.mode === "vehicle" ? "Le noyau refroidit, la réserve est refaite." : "Tu reprends ton souffle.") }); }
+    else if (restPoi(s)) {
+      const p = restPoi(s)!;
+      if (instancesEnabledV241(s)) {
+        const entry = instanceEntrancesV241().find(value => value.sourceId === p.id);
+        s.log = 'Rejoins le seuil de ' + (entry?.label ?? p.label) + ' pour te reposer dans son abri. Le transport reste à l’extérieur.';
+        events.push({ type: 'instance', action: 'refused', zoneId: entry?.zoneId ?? null, text: s.log });
+      } else {
+        s.energy = 100; s.health = 100;
+        events.push({ type: "rest", text: p.label + " : repos. " + (s.mode === "vehicle" ? "Le noyau refroidit, la réserve est refaite." : "Tu reprends ton souffle.") });
+      }
+    }
     else if (dist(s, openWorldConfigV231(s).capital) < openWorldConfigV231(s).capital.radius) events.push({ type: "capital" });
     else { const t = LIFE_TRAVELLERS_V227.find(t => dist(s, travellerPositionV227(t.id, s.tick, s)) < 140); if (t) events.push({ type: "npc", text: t.label + " : « " + t.line + " »" }); }
   }
@@ -729,7 +763,7 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
 }
 
 // ——— V227 · Sauvegarde de la traversée : ordres compressés, rejoués par le registre ———
-export interface OpenTravelSetupV227 { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number }
+export interface OpenTravelSetupV227 { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number }
 /** [throttle, steer, flags (1 frein, 2 poussée, 4 agir; bits 3–5 ordre chien), nombre de pas].
  * Existing 0–7 flags are unchanged. Codes 1–4 in bits 3–5 mean recall/track/drive/attack.
  * Bit 6 (64) is the edge-triggered V238 mobility action, accepted only by an opted-in setup. */
@@ -772,7 +806,7 @@ export function validTravelSegmentsV227(v: unknown, setup?: OpenTravelSetupV227)
 /** Rejoue une traversée depuis son départ : seule source de l'usure, de l'énergie et de la distance inscrites. */
 export function replayOpenTravelV227(modelId: string, start: { isMount?: boolean; energy: number; condition: number }, setup: OpenTravelSetupV227,
   segments: OpenTravelSegmentV227[], levels?: MobilityLevels): OpenWorldStateV225 {
-  let s = createOpenWorldV225(modelId, { worldVersion: worldVersionV231(setup), explorationVersion: setup.explorationVersion, roadNetworkVersion: setup.roadNetworkVersion, traversalMobilityVersion: setup.traversalMobilityVersion, isMount: start.isMount, energy: start.energy, condition: start.condition, companions: setup.companions,
+  let s = createOpenWorldV225(modelId, { worldVersion: worldVersionV231(setup), explorationVersion: setup.explorationVersion, roadNetworkVersion: setup.roadNetworkVersion, traversalMobilityVersion: setup.traversalMobilityVersion, instancesVersion: setup.instancesVersion, isMount: start.isMount, energy: start.energy, condition: start.condition, companions: setup.companions,
     convoy: setup.convoy ?? undefined, expeditions: Object.fromEntries(setup.expeditions.map(k => [k, true])), net: !!setup.net, mountBond: setup.mountBond ?? 0 });
   for (const [throttle, steer, flags, n] of segments) for (let i = 0; i < n; i++)
     s = stepOpenWorldV225(s, { throttle: throttle as -1 | 0 | 1, steer: steer as -1 | 0 | 1, brake: !!(flags & 1), boost: !!(flags & 2), interact: !!(flags & 4),
@@ -787,6 +821,7 @@ export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
     (o.explorationVersion === undefined || (o.explorationVersion === 232 && o.worldVersion === 231)) &&
     (o.roadNetworkVersion === undefined || (o.roadNetworkVersion === 237 && o.worldVersion === 231)) &&
     (o.traversalMobilityVersion === undefined || (o.traversalMobilityVersion === 238 && o.worldVersion === 231 && o.roadNetworkVersion === 237)) &&
+    (o.instancesVersion === undefined || (o.instancesVersion === 241 && instancesEnabledV241(o))) &&
     Array.isArray(o.companions) && o.companions.length <= 3 && o.companions.every(c => c && (c.kind === "hound" || c.kind === "recruit") &&
     typeof c.id === "string" && typeof c.name === "string" && Number.isInteger(c.bond) && c.bond >= 0 && c.bond <= 100) &&
     (o.convoy === null || OPEN_CONVOYS_V225.some(c => c.id === o.convoy)) && Array.isArray(o.expeditions) && o.expeditions.every(e => typeof e === "string") && o.expeditions.length <= 10 &&

@@ -21,6 +21,7 @@ import { clearTraversalCheckpointV236, createTraversalBaselineV236, newTraversal
  readTraversalCheckpointV236, resumeTraversalCheckpointV236, traversalBaselineMatchesV236, writeTraversalCheckpointV236,
  type TraversalCheckpointReadV236, type TraversalCheckpointV236, type TraversalReceiptV236, type TraversalResumeV236 } from './systems/homeworldTraversalCheckpointV236';
 import { cloneTraversalNavigationIntentV239, validTraversalNavigationIntentV239 } from './systems/homeworldTraversalNavigationIntentV239';
+import { cloneInstanceNavigationIntentV241 } from './systems/homeworldInstanceNavigationV241';
 import styles from './MobilityGarage.module.css';
 /** V225 : traversée libre du monde natal (portes des régions, sentiers, compagnons). */
 export interface MobilityOpenWorldPortV225 { companions: OpenCompanionV225[]; expeditions: Readonly<Record<string, unknown>>; onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean;
@@ -74,9 +75,15 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   }
   // An older caller omits this field; only an explicit null/null intent clears its saved guidance.
   const navigation=exit.navigationV239===undefined?previous.navigationV239:exit.navigationV239;
-  if(JSON.stringify(exit.segments)===JSON.stringify(previous.segments)&&JSON.stringify(navigation)===JSON.stringify(previous.navigationV239))return ownsTraversalCheckpointV236(previous);
+  if(exit.navigationV241!=null&&!cloneInstanceNavigationIntentV241(exit.navigationV241)){
+   setMessage('Le repère du niveau n’est pas valide. Le dernier relevé confirmé est conservé.');return false;
+  }
+  const localNavigation=exit.navigationV241===undefined?previous.navigationV241:exit.navigationV241??undefined;
+  if(JSON.stringify(exit.segments)===JSON.stringify(previous.segments)&&JSON.stringify(navigation)===JSON.stringify(previous.navigationV239)&&JSON.stringify(localNavigation)===JSON.stringify(previous.navigationV241))return ownsTraversalCheckpointV236(previous);
   const next:TraversalCheckpointV236={...previous,sequence:previous.sequence+1,savedAt:new Date().toISOString(),segments:exit.segments.map(segment=>[...segment]),
-   ...(navigation===undefined?{}:{navigationV239:cloneTraversalNavigationIntentV239(navigation)})};
+   ...(navigation===undefined?{}:{navigationV239:cloneTraversalNavigationIntentV239(navigation)}),
+   ...(localNavigation?{navigationV241:cloneInstanceNavigationIntentV241(localNavigation)!}:{})};
+  if(!localNavigation)delete next.navigationV241;
   pendingCheckpointRef.current={previous,next};
   const result=writeTraversalCheckpointV236(next,previous);
   if(result.persisted){checkpointRef.current=next;pendingCheckpointRef.current=null;return true;}
@@ -101,7 +108,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   if(!openWorld?.onTraversalReturnV236){setTravel(selection);return;}
   const existing=readTraversalCheckpointV236();setPendingTraversal(existing);
   if(existing.observed!==null||existing.failure){setMessage('Reprends ou abandonne explicitement le relevé existant avant de partir.');return;}
-  const baseline=createTraversalBaselineV236(save,selection,{roadNetworkVersion:237,traversalMobilityVersion:238});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
+  const baseline=createTraversalBaselineV236(save,selection,{roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
   const checkpoint=newTraversalCheckpointV236(baseline,crypto.randomUUID(),crypto.randomUUID());
   const result=writeTraversalCheckpointV236(checkpoint,null);if(!result.persisted){setMessage('Le départ n’a pas pu être enregistré. Aucun relevé existant n’a été remplacé.');refreshCheckpoint();return;}
   checkpointRef.current=checkpoint;setTravel({...selection,resume:resumeTraversalCheckpointV236(checkpoint)});setMessage('Traversée enregistrée.');
@@ -177,6 +184,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
      <strong>Traversée du monde natal</strong>
      <p>Sors par la porte des Forges : de larges chaussées communes relient les dix régions et leurs secteurs. Les sentiers à pied et les passages pour montures offrent des raccourcis réservés à leur mode de déplacement. Le désert comporte aussi des corridors naturels sans trace, exposés aux dangers du terrain. Les convois se livrent aux vrais lieux.{openWorld.companions.length?' Avec toi : '+openWorld.companions.map(c=>c.name).join(', ')+'.':''}</p>
      <p>À l’arrêt, F permet de continuer à pied puis de retrouver et reprendre ton transport sur place ; un convoi chargé doit être livré avant de descendre.</p>
+     <p>La carte indique aussi les maisons des clans et les grottes. Rejoins leur seuil à pied et utilise E pour entrer ; chaque étage possède sa carte, ses passages et son point de retour vers la surface.</p>
      {choices.length===0?<p>Aucun engin en état (25 % et 10 d’énergie) ni monture à 50 de lien.</p>:<>
       <select aria-label="Engin ou monture" value={pick?.id} onChange={e=>setTravelPick(e.target.value)} disabled={!allowed}>{choices.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select>
       <select aria-label="Convoi" value={travelConvoy} onChange={e=>setTravelConvoy(e.target.value)} disabled={!allowed}><option value="">Sans convoi</option>{OPEN_CONVOYS_V225.map(c=><option key={c.id} value={c.id}>{c.label} · {c.kg} kg</option>)}</select>

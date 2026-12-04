@@ -201,3 +201,17 @@
   .houndOrders { bottom: 76px; }.interaction { bottom: 165px; }.events { bottom: 115px; }.scrim { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .stage button { transition: none; } }
+.instanceSummary { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.7rem 1.4rem; align-items:center; padding:1rem; border-left:2px solid #91b5a6; background:#142620d9; }
+.instanceSummary > strong { color:#e4cc92; font-size:1.05rem; }
+.instanceSummary > span { flex:1 1 24rem; color:#c0cfc5; line-height:1.5; }
+.instanceSummary ol { display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; width:100%; padding:0; margin:.2rem 0 0; list-style:none; color:#aebfb4; font-size:.875rem; }
+.instanceSummary [aria-current="location"] { color:#f0d99c; }
+.instanceDestinations > button { display:grid; gap:4px; }
+.instanceDestinations > button > span, .instanceDestinations > button > small { display:block; }
+.instanceDestinations small { color:#a7b394; font-size:12px; line-height:1.4; }
+.instanceLoading { position:absolute; z-index:12; left:50%; top:50%; transform:translate(-50%,-50%); width:min(32rem,calc(100% - 3rem)); padding:1.7rem; background:#0b1713f5; border:1px solid #b5a26c; box-shadow:0 12px 60px #000b; color:#e5ddc5; }
+.instanceLoading h2 { font-size:1.45rem; margin:.5rem 0; }
+.instanceLoading p { line-height:1.5; }
+.instanceLoading progress { display:block; width:100%; height:.6rem; margin:1.3rem 0; accent-color:#d4be80; }
+.instanceLoading button { padding:.65rem .9rem; margin:.6rem .5rem 0 0; border:1px solid #8a966f; background:#24372c; color:#eee2c2; cursor:pointer; font:inherit; }
+.instanceLoading button:focus-visible { outline:2px solid #f4d791; outline-offset:3px; }

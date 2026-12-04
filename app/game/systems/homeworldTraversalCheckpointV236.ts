@@ -9,6 +9,7 @@ import { HOMEWORLD_REGION_IDS_V68 } from './homeworldRegionsV68';
 import { settleWildsV229 } from './homeworldWildsV229';
 import { cloneTraversalNavigationIntentV239, validTraversalNavigationIntentV239,
   type TraversalNavigationIntentV239 } from './homeworldTraversalNavigationIntentV239';
+import { cloneInstanceNavigationIntentV241, type InstanceNavigationIntentV241 } from './homeworldInstanceNavigationV241';
 import {
   OPEN_FOOT_ID_V227, replayOpenTravelV227, validTravelSegmentsV227, validTravelSetupV227,
   type OpenCompanionV225, type OpenConvoyIdV225, type OpenTravelSegmentV227, type OpenTravelSetupV227, type OpenWorldStateV225,
@@ -45,6 +46,8 @@ export interface TraversalCheckpointV236 {
   segments: OpenTravelSegmentV227[];
   /** Optional guidance preferences; never inputs to simulation or settlement. */
   navigationV239?: TraversalNavigationIntentV239;
+  /** Local guidance is presentation only and is restored solely in its active level. */
+  navigationV241?: InstanceNavigationIntentV241;
 }
 export interface TraversalResumeV236 {
   runId: string;
@@ -52,6 +55,7 @@ export interface TraversalResumeV236 {
   setup: OpenTravelSetupV227;
   segments: OpenTravelSegmentV227[];
   navigationV239?: TraversalNavigationIntentV239;
+  navigationV241?: InstanceNavigationIntentV241;
 }
 export interface TraversalReceiptV236 { accepted: boolean; lines: string[] }
 export type TraversalCheckpointFailureV236 = 'storage-unavailable' | 'read-failed' | 'invalid-record' | 'protected-record' | 'changed-record' | 'write-failed';
@@ -79,14 +83,15 @@ export function traversalCompanionsV236(save: SaveGame): OpenCompanionV225[] {
 }
 
 /** Capture only inputs that affect this simulation; unrelated campaign writes do not invalidate it.
- * Fresh departures use V238. Rebuilding a previous departure supplies its exact optional revisions. */
+ * Fresh departures use V241. Rebuilding a previous departure supplies its exact optional revisions. */
 export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236,
-  content: { roadNetworkVersion?: 237; traversalMobilityVersion?: 238 } = { roadNetworkVersion: 237, traversalMobilityVersion: 238 }): TraversalBaselineV236 | null {
+  content: { roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241 } = { roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241 }): TraversalBaselineV236 | null {
   const { modelId, isMount } = selection;
   const foot = modelId === OPEN_FOOT_ID_V227;
   const vehicle = save.mobilityV1?.owned.find(item => item.id === modelId);
   const mount = save.mountsV153?.mounts.find(item => item.id === modelId);
   const expeditions = save.homeworld.expeditions as Readonly<Record<string, unknown>>;
+  if (content.instancesVersion === 241 && (content.roadNetworkVersion !== 237 || content.traversalMobilityVersion !== 238)) return null;
   if (content.traversalMobilityVersion === 238 && content.roadNetworkVersion !== 237) return null;
   if (save.mobilityV1?.active || save.mountRidesV156?.active || (foot && isMount)) return null;
   if (!foot && (!mobilityDefinition(modelId) || (isMount
@@ -103,6 +108,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
       worldVersion: 231, explorationVersion: 232,
       ...(content.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),
       ...(content.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
+      ...(content.instancesVersion === 241 ? { instancesVersion: 241 as const } : {}),
       companions: clone(traversalCompanionsV236(save)), convoy: selection.convoy ?? null,
       expeditions: HOMEWORLD_REGION_IDS_V68.filter(id => !!expeditions[id]).sort(),
       net: save.inventory.unlockedGearIds.includes('netgun' as never), mountBond: isMount ? mount!.bond : 0,
@@ -130,12 +136,14 @@ export function validTraversalCheckpointV236(value: unknown): value is Traversal
   if (!record(value)) return false;
   const allowed = ['version', 'runId', 'leaseId', 'sequence', 'savedAt', 'baseline', 'segments'];
   if (Object.hasOwn(value, 'navigationV239')) allowed.push('navigationV239');
+  if (Object.hasOwn(value, 'navigationV241')) allowed.push('navigationV241');
   return keys(value, allowed) &&
     value.version === 236 && identifier(value.runId) && identifier(value.leaseId) && revision(value.sequence) &&
     typeof value.savedAt === 'string' && value.savedAt.length <= 64 && Number.isFinite(Date.parse(value.savedAt)) && validBaseline(value.baseline) &&
     Array.isArray(value.segments) && (value.segments.length === 0 || validTravelSegmentsV227(value.segments, value.baseline.setup)) &&
     (!Object.hasOwn(value, 'navigationV239') || (validTraversalNavigationIntentV239(value.navigationV239) &&
-      (!value.navigationV239.target?.transportId || value.navigationV239.target.transportId === value.baseline.modelId)));
+      (!value.navigationV239.target?.transportId || value.navigationV239.target.transportId === value.baseline.modelId))) &&
+    (!Object.hasOwn(value, 'navigationV241') || (value.baseline.setup.instancesVersion === 241 && cloneInstanceNavigationIntentV241(value.navigationV241) !== null));
 }
 
 function storageFor(storage?: TraversalStorageV236 | null): TraversalStorageV236 | null {
@@ -178,7 +186,7 @@ export function writeTraversalCheckpointV236(next: TraversalCheckpointV236, expe
   if (!validTraversalCheckpointV236(next)) return { persisted: false, failure: 'invalid-record' };
   if (expected && (next.runId !== expected.runId || !same(next.baseline, expected.baseline) || next.sequence !== expected.sequence + 1 ||
       !extendsRecordedInput(next.segments, expected.segments) || (next.leaseId !== expected.leaseId &&
-        (!same(next.segments, expected.segments) || !same(next.navigationV239, expected.navigationV239)))))
+        (!same(next.segments, expected.segments) || !same(next.navigationV239, expected.navigationV239) || !same(next.navigationV241, expected.navigationV241)))))
     return { persisted: false, failure: 'changed-record' };
   if (!expected && (next.sequence !== 0 || next.segments.length !== 0)) return { persisted: false, failure: 'changed-record' };
   if (archiveTransferPending(target)) return { persisted: false, failure: 'protected-record' };
@@ -216,16 +224,18 @@ export function clearTraversalCheckpointV236(observed: string, storage?: Travers
 export function traversalBaselineMatchesV236(checkpoint: TraversalCheckpointV236, save: SaveGame): boolean {
   const { baseline } = checkpoint;
   const current = createTraversalBaselineV236(save, { modelId: baseline.modelId, isMount: baseline.isMount, convoy: baseline.setup.convoy ?? undefined },
-    { roadNetworkVersion: baseline.setup.roadNetworkVersion, traversalMobilityVersion: baseline.setup.traversalMobilityVersion });
+    { roadNetworkVersion: baseline.setup.roadNetworkVersion, traversalMobilityVersion: baseline.setup.traversalMobilityVersion, instancesVersion: baseline.setup.instancesVersion });
   return !!current && same(current, baseline);
 }
 
 export function resumeTraversalCheckpointV236(checkpoint: TraversalCheckpointV236): TraversalResumeV236 {
   if (!validTraversalCheckpointV236(checkpoint)) throw new TypeError('Relevé de traversée invalide.');
   const { baseline } = checkpoint;
+  const state = replayOpenTravelV227(baseline.modelId, baseline, baseline.setup, checkpoint.segments, baseline.levels);
+  const localIntent = cloneInstanceNavigationIntentV241(checkpoint.navigationV241);
   return { runId: checkpoint.runId, setup: clone(baseline.setup), segments: clone(checkpoint.segments),
     ...(checkpoint.navigationV239 ? { navigationV239: cloneTraversalNavigationIntentV239(checkpoint.navigationV239) } : {}),
-    state: replayOpenTravelV227(baseline.modelId, baseline, baseline.setup, checkpoint.segments, baseline.levels) };
+    ...(localIntent && state.instancesV241?.activeZoneId === localIntent.zoneId ? { navigationV241: localIntent } : {}), state };
 }
 
 export type TraversalSettlementUpdateV236 = Partial<Pick<SaveGame, 'homeworldWildsV229' | 'profile' | 'houndsV147' | 'endgameV213' | 'mobilityV1' | 'mountsV153'>>;

@@ -31,6 +31,14 @@ import {
   EXPLORATION_FEEDBACK_TICKS_V240, explorationFeedbackLabelV240, explorationInteractionPresentationV240,
   type ExplorationFeedbackV240, type ExplorationKnowledgeV240, type ExplorationSiteStatusV240,
 } from './systems/homeworldExplorationKnowledgeV240';
+import { activeInstanceZoneV241, instanceEntrancesV241, instanceInteractionV241, instancesEnabledV241 } from './systems/homeworldInstancesV241';
+import {
+  homeworldLandmarkAssembliesInBoundsV241, homeworldLandmarkAssembliesV241, landmarkPieceFootprintV241,
+  type LandmarkAssemblyV241, type LandmarkPieceV241,
+} from './systems/homeworldLandmarkAssembliesV241';
+import { INSTANCE_ART_ROOT_V241, instanceAssetImageV241 } from './homeworldInstanceAssetsV241';
+import { drawInstanceWorldV241, paintInstanceMapV241, type TraversalInstanceViewV241 } from './homeworldInstanceRendererV241';
+export { traversalInstanceWaypointAtMapV241, type TraversalInstanceViewV241, type TraversalInstanceWaypointV241 } from './homeworldInstanceRendererV241';
 
 export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string; transportId?: string }
 export interface TraversalTransferV239 extends Vec { label: string; footRoute: readonly Vec[] }
@@ -46,6 +54,7 @@ export interface TraversalViewV231 {
   nextPassage?: (Vec & { label: string; distance: number }) | null;
   transferV239?: TraversalTransferV239 | null;
   explorationV240?: TraversalExplorationViewV240 | null;
+  instancesV241?: TraversalInstanceViewV241 | null;
 }
 type Bounds = { x: number; y: number; width: number; height: number };
 type Palette = { ground: string; light: string; rock: string; shade: string; path: string; glow: string };
@@ -73,6 +82,7 @@ const images = new Map<string, HTMLImageElement>();
 const failed = new Set<string>();
 /** Image loads are initiated by visible objects only, with bounded decoded-image retention. */
 function sprite(src: string): HTMLImageElement | null {
+  if (src.startsWith(INSTANCE_ART_ROOT_V241)) return instanceAssetImageV241(src);
   if (typeof Image === 'undefined' || failed.has(src)) return null;
   let image = images.get(src);
   if (!image) {
@@ -400,9 +410,15 @@ function explorationCanvasDataV240(canvas: HTMLCanvasElement, view: TraversalExp
 /** Atlas interaction returns a destination only; it never moves the actor or writes a save. */
 export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny: number): TraversalWaypointV231 | null {
   if (!Number.isFinite(nx) || !Number.isFinite(ny) || nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
+  if (activeInstanceZoneV241(s)) return null;
   const transport = parkedTransportAtMapV238(s, nx, ny); if (transport) return transport;
   if (s.explorationVersion !== 232) return null;
   const W = openWorldConfigV231(s);
+  if (instancesEnabledV241(s)) {
+    const entrance = instanceEntrancesV241().map(item => ({ item, distance: Math.hypot(item.x / W.width - nx, (item.y / W.height - ny) * .75) }))
+      .filter(item => item.distance < .016).sort((a, b) => a.distance - b.distance)[0]?.item;
+    if (entrance) return { x: entrance.x, y: entrance.y, label: 'Entrée · ' + entrance.label };
+  }
   let closest: ExplorationSiteV232 | null = null, best = .036;
   for (const site of explorationSitesV232()) {
     const distance = Math.hypot(site.x / W.width - nx, (site.y / W.height - ny) * .75);
@@ -413,6 +429,7 @@ export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny
 
 /** Shared simulation decisions drive the DOM hint and the nearby ground ring. */
 export function traversalInteractionHintV232(s: OpenWorldStateV225, knowledge?: ExplorationKnowledgeV240 | null) {
+  if (activeInstanceZoneV241(s)) return null;
   const interaction = explorationInteractionPresentationV240(
     explorationInteractionV232(s, usesRoadNetworkV237(s) ? sampleRoadTerrainV237 : sampleTerrainV231), knowledge ?? null); if (!interaction) return null;
   const { site, action, ready, reason } = interaction;
@@ -698,6 +715,89 @@ function drawFauna(g: CanvasRenderingContext2D, p: Vec, region: HomeworldRegionI
   } else { g.strokeStyle = alert ? '#e18a65' : '#d3c7a6'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y - 9 * zoom, 19 * zoom, 11 * zoom, 0, 0, Math.PI * 2); g.stroke(); }
 }
 
+/** Atlas geometry is composed from the same independent feet, not one city icon. */
+function drawLandmarkMapV241(g: CanvasRenderingContext2D, s: OpenWorldStateV225, point: (p: Vec) => Vec,
+  compact: boolean, focusRegion?: HomeworldRegionIdV68) {
+  if (!instancesEnabledV241(s)) return;
+  g.save();
+  for (const assembly of homeworldLandmarkAssembliesV241()) {
+    for (const piece of assembly.pieces) {
+      const rect = landmarkPieceFootprintV241(piece);
+      if (rect) {
+        const a = point({ x: rect.left, y: rect.top }), b = point({ x: rect.right, y: rect.bottom });
+        g.fillStyle = assembly.kind === 'cave' ? '#6d827a' : '#cbb68b';
+        g.fillRect(a.x, a.y, Math.max(compact ? .7 : 1, b.x - a.x), Math.max(compact ? .7 : 1, b.y - a.y));
+      } else if (piece.layer === 'ground') {
+        const p = point(piece), w = point({ x: piece.x + piece.width, y: piece.y + piece.height });
+        g.strokeStyle = assembly.kind === 'cave' ? '#789d92' : '#a99063'; g.lineWidth = compact ? .65 : .9;
+        g.strokeRect(p.x - (w.x - p.x) / 2, p.y - (w.y - p.y) / 2, Math.max(2, w.x - p.x), Math.max(2, w.y - p.y));
+      }
+    }
+    const p = point(assembly.entrance), radius = compact ? 2.8 : 5;
+    g.strokeStyle = assembly.kind === 'cave' ? '#bad7c8' : '#f0d7a2'; g.lineWidth = compact ? 1 : 1.6;
+    g.beginPath(); g.moveTo(p.x - radius, p.y + radius); g.lineTo(p.x - radius, p.y - radius * .4);
+    g.quadraticCurveTo(p.x, p.y - radius * 1.6, p.x + radius, p.y - radius * .4); g.lineTo(p.x + radius, p.y + radius); g.stroke();
+    if (!compact && assembly.kind !== 'service' && (assembly.region === focusRegion || assembly.kind === 'capital' && !focusRegion))
+      label(g, assembly.label, { x: p.x, y: p.y - 15 }, 12, assembly.kind === 'cave' ? '#c1d9ca' : '#ead3a5');
+  }
+  g.restore();
+}
+function drawLandmarkPieceV241(g: CanvasRenderingContext2D, piece: LandmarkPieceV241, s: OpenWorldStateV225,
+  project: (p: Vec, z?: number) => Vec, elevation: (p: Vec) => number, zoom: number): boolean {
+  const image = sprite(piece.src); if (!image) return false;
+  const p = project(piece, elevation(piece) + piece.elevationOffset), actor = project(s, elevation(s)), width = piece.width * zoom, height = piece.height * zoom;
+  const x = p.x - width * piece.pivot.x, y = p.y - height * piece.pivot.y;
+  const hidesActor = actor.x > x - 18 * zoom && actor.x < x + width + 18 * zoom && actor.y > y && actor.y - 58 * zoom < y + height
+    && (piece.layer === 'canopy' || piece.y > s.y);
+  g.save(); g.globalAlpha = hidesActor && piece.layer !== 'ground' ? .35 : 1;
+  g.drawImage(image, x, y, width, height); g.restore(); return true;
+}
+
+type DecorReservationV241 = {
+  images: readonly Bounds[];
+  solids: readonly { left: number; top: number; right: number; bottom: number }[];
+  approach: readonly Vec[];
+};
+const decorReservationsV241 = new WeakMap<LandmarkAssemblyV241, DecorReservationV241>();
+const decorFootV241 = (p: Vec, elevation: number) => ({ x: p.x, y: p.y * .8 - elevation * .6 });
+function decorReservationV241(assembly: LandmarkAssemblyV241): DecorReservationV241 {
+  const cached = decorReservationsV241.get(assembly); if (cached) return cached;
+  const images = assembly.pieces.map(piece => {
+    const p = decorFootV241(piece, sampleRoadTerrainV237(piece).elevation + piece.elevationOffset);
+    return { x: p.x - piece.width * piece.pivot.x, y: p.y - piece.height * piece.pivot.y, width: piece.width, height: piece.height };
+  });
+  const solids = assembly.pieces.flatMap(piece => { const rect = landmarkPieceFootprintV241(piece); return rect ? [rect] : []; });
+  const steps = Math.max(1, Math.ceil(Math.hypot(assembly.entrance.x - assembly.approach.x, assembly.entrance.y - assembly.approach.y) / 80));
+  const approach = Array.from({ length: steps + 1 }, (_, step) => {
+    const p = { x: assembly.approach.x + (assembly.entrance.x - assembly.approach.x) * step / steps,
+      y: assembly.approach.y + (assembly.entrance.y - assembly.approach.y) * step / steps };
+    return decorFootV241(p, sampleRoadTerrainV237(p).elevation);
+  });
+  const result = { images, solids, approach }; decorReservationsV241.set(assembly, result); return result;
+}
+/** Decorative silhouettes can be larger than their physical feet. Near the new
+ * architecture, retain a visible actor-sized foot rather than hide an obstacle.
+ * Complete suppression is allowed only when one solid already covers the whole
+ * collision circle. Neither position nor collision data is modified here. */
+export function traversalDecorClearanceV241(s: OpenWorldStateV225,
+  decor: Vec & { radius: number; elevation: number; width: number; height: number; pivotY: number }) {
+  if (!instancesEnabledV241(s)) return { hidden: false, limited: false, width: decor.width };
+  const p = decorFootV241(decor, decor.elevation);
+  const visual = { x: p.x - decor.width / 2, y: p.y - decor.height * decor.pivotY, width: decor.width, height: decor.height };
+  let overlapsArchitecture = false;
+  for (const assembly of homeworldLandmarkAssembliesV241()) {
+    const reservation = decorReservationV241(assembly);
+    if (reservation.solids.some(rect => decor.x - decor.radius >= rect.left && decor.x + decor.radius <= rect.right
+      && decor.y - decor.radius >= rect.top && decor.y + decor.radius <= rect.bottom)) return { hidden: true, limited: false, width: decor.width };
+    if (reservation.images.some(rect => visual.x < rect.x + rect.width && visual.x + visual.width > rect.x
+      && visual.y < rect.y + rect.height && visual.y + visual.height > rect.y)
+      || reservation.approach.slice(1).some((b, index) => routeVisibleIntervalV237(reservation.approach[index], b, visual, 35) !== null))
+      overlapsArchitecture = true;
+  }
+  const width = overlapsArchitecture ? Math.min(decor.width, decor.radius * 2) : decor.width;
+  return { hidden: false, limited: width < decor.width, width };
+}
+
 /** A fixed 960×720 atlas is enough even when the playable geography grows 64-fold. */
 const mapCache = new Map<string, HTMLCanvasElement>();
 function mapBase(version: 225 | 231, roadMode?: OpenWorldStateV225['mode'], compact = false) {
@@ -721,8 +821,17 @@ function mapBase(version: 225 | 231, roadMode?: OpenWorldStateV225['mode'], comp
   mapCache.set(key, canvas); return canvas;
 }
 
-export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, waypoint?: TraversalWaypointV231 | null, compact = false, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = [], transferV239?: TraversalTransferV239 | null, explorationV240?: TraversalExplorationViewV240 | null) {
+export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, waypoint?: TraversalWaypointV231 | null, compact = false, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = [], transferV239?: TraversalTransferV239 | null, explorationV240?: TraversalExplorationViewV240 | null, instancesV241?: TraversalInstanceViewV241 | null) {
   const g = canvas?.getContext('2d'); if (!g || !canvas) return;
+  const zone = activeInstanceZoneV241(s);
+  if (zone) {
+    paintInstanceMapV241(g, { x: 0, y: 0, width: canvas.width, height: canvas.height }, s, zone, compact, instancesV241);
+    canvas.dataset.instanceZoneV241 = zone.id; canvas.dataset.instanceLevelV241 = String(zone.level);
+    canvas.dataset.instanceRoutePointsV241 = String(instancesV241?.zoneId === zone.id ? instancesV241.route?.length ?? 0 : 0);
+    canvas.dataset.traversalRoutePoints = '0'; canvas.dataset.explorationSites = '0'; canvas.dataset.exploredSites = '0';
+    canvas.dataset.roadNetworkMode = 'foot'; return;
+  }
+  canvas.dataset.instanceZoneV241 = ''; canvas.dataset.instanceLevelV241 = ''; canvas.dataset.instanceRoutePointsV241 = '0';
   const exploration = explorationViewV240(s, explorationV240);
   paintMap(g, { x: 0, y: 0, width: canvas.width, height: canvas.height }, s, waypoint, compact, knownDiscoveries, route, transferV239, exploration);
   const known = new Set(exploration?.knowledge.knownSiteIds ?? [...s.discovered, ...knownDiscoveries]);
@@ -746,6 +855,7 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
   g.drawImage(mapBase(version, roadNetwork ? s.mode : undefined, compact), b.x, b.y, b.width, b.height); g.strokeStyle = '#a998655c'; g.lineWidth = 1; g.strokeRect(b.x, b.y, b.width, b.height);
   if (!roadNetwork) for (const trail of s.openTrails) { trace(g, openTrailV225(trail, version), point, false); g.setLineDash([3, 3]); g.strokeStyle = '#c9bf8e88'; g.stroke(); } g.setLineDash([]);
   if (exploration) drawSurveyedDistrictsV240(g, b, s, exploration, compact, point);
+  drawLandmarkMapV241(g, s, point, compact, exploration?.focusRegion);
   if (transfer) drawTransferFootRouteV239(g, transfer.footRoute, point, compact, b);
   if (route.length > 1) {
     if (roadNetwork) drawRoadGuidanceV237(g, route, point, compact);
@@ -813,6 +923,14 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
 
 export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, options: TraversalViewV231 = {}) {
   const g = canvas?.getContext('2d'); if (!canvas || !g) return;
+  const zone = activeInstanceZoneV241(s);
+  if (zone) {
+    drawInstanceWorldV241(canvas, s, zone, options.instancesV241, options,
+      (context, p, zoom) => drawHunter(context, p, s.heading, s.distance, s.speed, s.tick, zoom));
+    return;
+  }
+  canvas.dataset.instanceZoneV241 = ''; canvas.dataset.instanceLevelV241 = ''; canvas.dataset.instanceRoutePointsV241 = '0';
+  canvas.dataset.instanceAssetStatusV241 = 'idle'; canvas.dataset.visibleInstancePiecesV241 = '0'; canvas.dataset.loadedInstancePiecesV241 = '0';
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s), cw = canvas.width, ch = canvas.height;
   const roadNetwork = usesRoadNetworkV237(s);
   const parked = parkedTransportForV238(s);
@@ -845,6 +963,10 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   let visibleSites = 0, loadedSites = 0, missingSites = 0, loadingSites = 0;
   let visibleRoadMarkers = 0;
   let parkedArt = 'none';
+  const landmarks: readonly LandmarkAssemblyV241[] = instancesEnabledV241(s) ? homeworldLandmarkAssembliesInBoundsV241(bounds) : [];
+  const landmarkSources = new Set(landmarks.map(item => item.sourceId));
+  let visibleLandmarkPieces = 0, loadedLandmarkPieces = 0;
+  let boundedTerrainProps = 0, coveredTerrainProps = 0;
   for (const f of [...features].sort((a, b) => a.elevation - b.elevation)) drawLandform(g, f, project, zoom, simTick);
   // Roads and approaches use the same path points and widths as terrain clearance.
   const routes = roadNetwork ? [] : version === 231 ? terrainRoutesV231() : openRoadsV225(version).map((points, index) => ({ id: `legacy-${index}`, kind: 'road' as const, points, width: 180 }));
@@ -872,11 +994,19 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
         if (!inBounds(detail, bounds, 280)) continue;
         if (roadNetwork && roadNetworkClearsObstacleV237(detail, detail.radius)) continue;
         const ground = GROUND_DETAIL_IDS.has(detail.spriteId);
+        const source = TERRAIN_SPRITES + detail.spriteId + '.webp';
+        const native = instancesEnabledV241(s) ? sprite(source) : null;
+        const originalWidth = Math.max(65, detail.radius * 3.2) * detail.scale;
+        const clearance = traversalDecorClearanceV241(s, { ...detail, width: originalWidth,
+          height: originalWidth * (native ? native.naturalHeight / native.naturalWidth : 1.5),
+          elevation: roadNetwork ? z(detail) : detail.elevation, pivotY: ground ? .5 : .75 });
+        if (clearance.hidden) { coveredTerrainProps++; continue; }
+        if (clearance.limited) boundedTerrainProps++;
         const drawDetail = () => {
           const p = project(detail, roadNetwork ? z(detail) : detail.elevation), radius = detail.radius * zoom;
           if (!ground) drawGroundShadow(g, p, radius * .8);
           const obscuresPlayer = !ground && detail.y > s.y && detail.y - s.y < 190 && Math.abs(detail.x - s.x) < detail.radius * 1.3;
-          drawNative(g, TERRAIN_SPRITES + detail.spriteId + '.webp', p, Math.max(65, detail.radius * 3.2) * detail.scale * zoom, ground ? .5 : .75, obscuresPlayer ? .42 : 1);
+          drawNative(g, source, p, clearance.width * zoom, ground ? .5 : .75, obscuresPlayer ? .42 : 1);
         };
         if (ground) drawDetail(); else enqueue(detail, drawDetail);
       }
@@ -908,6 +1038,27 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   }
   drawRoutes();
   for (const route of networkRoutes) drawRoadSurfaceV237(g, route, project, zoom, palette, bounds);
+  for (const assembly of landmarks) {
+    for (const piece of assembly.pieces) {
+      if (!inBounds(piece, bounds, Math.max(piece.width, piece.height))) continue;
+      visibleLandmarkPieces++;
+      const draw = () => { if (drawLandmarkPieceV241(g, piece, s, project, z, zoom)) loadedLandmarkPieces++; };
+      if (piece.layer === 'ground') draw(); else actors.push({ depth: piece.y, draw });
+    }
+    const entry = assembly.entrance, near = Math.hypot(entry.x - s.x, entry.y - s.y) < 700;
+    if (near) actors.push({ depth: entry.y + 1, draw: () => {
+      const p = project(entry, z(entry));
+      g.strokeStyle = assembly.kind === 'cave' ? '#b7d5c6' : '#ddc398'; g.lineWidth = 1.8 * zoom;
+      g.beginPath(); g.ellipse(p.x, p.y, 47 * zoom, 19 * zoom, 0, 0, Math.PI * 2); g.stroke();
+      label(g, assembly.label, { x: p.x, y: p.y - 36 * zoom }, 14 * zoom);
+      if (assembly.entranceId) {
+        const prompt = instanceInteractionV241(s);
+        if (prompt?.entrance?.id === assembly.entranceId) label(g,
+          prompt.ready ? 'E · Entrer' : prompt.reason ?? 'Approche le seuil', { x: p.x, y: p.y + 40 * zoom }, 13 * zoom,
+          prompt.ready ? '#ead3a5' : '#c8c8b1');
+      }
+    } });
+  }
   for (const site of explorationSites) {
     if (!inBounds(site, bounds, 280)) continue;
     visibleSites++;
@@ -990,10 +1141,10 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     g.strokeStyle = '#f0d7a2'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 54 * zoom, 28 * zoom, 0, 0, Math.PI * 2); g.stroke();
     label(g, 'E · ' + region.name, { x: p.x, y: p.y - 105 * zoom }, 14 * zoom);
   });
-  for (const place of Object.values(capitalPlacesForV231(s))) enqueue(place, () => {
+  for (const [id, place] of Object.entries(capitalPlacesForV231(s))) if (!landmarkSources.has(id)) enqueue(place, () => {
     const p = project(place); drawNative(g, TERRAIN_SPRITES + 'ceremonial-waystone.webp', p, 110 * zoom); label(g, place.label, { x: p.x, y: p.y - 78 * zoom }, 14 * zoom);
   });
-  for (const poi of LIFE_POIS_V227) { const point = lifeAnchorV227(poi.region, poi.at, version); enqueue(point, () => {
+  for (const poi of LIFE_POIS_V227) { if (landmarkSources.has(poi.id)) continue; const point = lifeAnchorV227(poi.region, poi.at, version); enqueue(point, () => {
     const p = project(point, z(point)); const known = s.discovered.includes(poi.id);
     const id = poi.kind === 'sanctuaire' ? 'ancient-hunt-obelisk' : poi.kind === 'vigie' ? 'reserve-stone-arch' : 'ceremonial-waystone';
     drawNative(g, TERRAIN_SPRITES + id + '.webp', p, (poi.kind === 'village' ? 210 : 120) * zoom);
@@ -1115,12 +1266,18 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   canvas.dataset.parkedTransportVisible = String(!!parked && inBounds(parked, bounds, 280));
   canvas.dataset.parkedTransportArt = parkedArt;
   canvas.dataset.parkedRemountReady = String(!!parked && !!mobilityAction?.available);
+  canvas.dataset.visibleLandmarkAssembliesV241 = String(landmarks.length);
+  canvas.dataset.visibleLandmarkPiecesV241 = String(visibleLandmarkPieces);
+  canvas.dataset.loadedLandmarkPiecesV241 = String(loadedLandmarkPieces);
+  canvas.dataset.boundedTerrainPropsV241 = String(boundedTerrainProps);
+  canvas.dataset.coveredTerrainPropsV241 = String(coveredTerrainProps);
 }
 function label(g: CanvasRenderingContext2D, text: string, p: Vec, size: number, color = '#e8dfbc') {
   g.save(); g.font = `500 ${Math.max(12, size)}px sans-serif`; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#101a16e0'; g.strokeText(text, p.x, p.y); g.fillStyle = color; g.fillText(text, p.x, p.y); g.restore();
 }
 
 export function traversalDistrictNameV231(s: OpenWorldStateV225) {
+  const zone = activeInstanceZoneV241(s); if (zone) return zone.label;
   if (s.worldVersion !== 231) return '';
   const id = (usesRoadNetworkV237(s) ? sampleRoadTerrainV237(s) : sampleTerrainV231(s)).districtId;
   return regionDistrictsV231().find(district => district.id === id)?.name ?? '';

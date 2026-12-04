@@ -79,7 +79,7 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   const isMount = MOBILITY_CATALOGUE.find(item => item.id === modelId)?.kind === "mount";
   const initialState = useMemo(() => {
     if (startRegion === "capital") return undefined;
-    const state = createOpenWorldV225(modelId, { worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, isMount, energy: 100, condition: 100,
+    const state = createOpenWorldV225(modelId, { worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, isMount, energy: 100, condition: 100,
       companions, expeditions: EXPEDITIONS, mountBond: isMount ? 80 : 0 });
     const district = regionDistrictsV231(startRegion).find(item => item.id === startDistrict);
     const point = district ? terrainDistrictApproachV231(district) : openRegionsForV231(231).find(item => item.id === startRegion)!.gate;
@@ -91,6 +91,7 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   return <section className={styles.campaignLab} data-dev-homeworld-open>
     <p>Le véhicule ou la monture est mis à disposition dans ce registre d’essai. Le réseau comprend des voies larges, des sentiers à pied, des passages de monture et des traversées sans trace. Choisis un sentier piéton depuis un transport : le guidage propose une dépose accessible, puis la suite à pied. À l’arrêt, F permet de descendre ; la destination reste active et le transport attend sur place. Départ réel des Forges, énergie et état à 100 ; lien de monture de test à 80. Aucun transport n’est ajouté à une campagne.</p>
     <p>Les vigies complètent l’atlas avec les six secteurs de leur région et leurs approches. Le carnet sépare les lieux à explorer, les relevés de la sortie et les découvertes déjà rapportées. Examine les quatre types de sites pour voir leur confirmation ; chaque halte offre un repos par sortie.</p>
+    <p>Les grottes, les maisons de clan et l’accueil de la capitale ont maintenant leurs seuils sur la carte. Entre à pied avec E : le lieu charge son propre décor, sa carte et ses collisions. Les dix grottes possèdent une galerie haute et une chambre profonde reliées par un escalier. Dans les halls, distingue la sortie vers la traversée de l’accès au village ou au monde natal. Le transport et les compagnons attendent dehors.</p>
     <label>Mode de traversée<select data-dev-open-world-model value={modelId} disabled={suspended} onChange={event => {
       if (MODELS.some(item => item.id === event.target.value)) { setModelId(event.target.value); setReceipt(null); setRegionId(null); setRevision(value => value + 1); }
     }}>{MODELS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>

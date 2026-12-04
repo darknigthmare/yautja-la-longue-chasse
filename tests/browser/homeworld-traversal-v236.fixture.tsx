@@ -7,6 +7,8 @@ import HomeworldOpenWorldV225 from '../../app/game/HomeworldOpenWorldV225';
 import { createOpenWorldV225, OPEN_FOOT_ID_V227 } from '../../app/game/systems/homeworldOpenWorldV225';
 import { explorationSitesV232 } from '../../app/game/systems/homeworldExplorationV232';
 import { roadNetworkRoutesV237, roadNetworkMidpointV237, sampleRoadTerrainV237 } from '../../app/game/systems/homeworldRoadNetworkV237';
+import { instanceEntrancesV241, instanceZoneV241, type InstanceEntranceV241 } from '../../app/game/systems/homeworldInstancesV241';
+import { stepOpenWorldV225 } from '../../app/game/systems/homeworldOpenWorldV225';
 import { MOBILITY_CATALOGUE, mobilityDefinition } from '../../app/game/systems/mobility/catalogue';
 import { defaultSave, exportSave, parseSaveImport } from '../../app/game/save';
 import { actMobility, createMobilityLedger } from '../../app/game/systems/mobility/ledger';
@@ -52,7 +54,10 @@ function Fixture() {
   const [save, setSave] = useState(load), current = useRef(save);
   const [failWrite, setFailWrite] = useState(false), [failReturn, setFailReturn] = useState(false);
   const [record, setRecord] = useState<{ ticks: number; sequence: number; destination: string; interrupted: string } | null>(null);
-  const [view, setView] = useState<'garage' | 'sites' | 'routes'>('garage');
+  const [view, setView] = useState<'garage' | 'sites' | 'routes' | 'instances'>('garage');
+  const [entranceId, setEntranceId] = useState('cave-cold-crown');
+  const [instanceStart, setInstanceStart] = useState<'surface' | 'descent' | 'record' | 'return'>('surface');
+  const sceneEntrance = instanceEntrancesV241().find(entrance => entrance.id === entranceId) ?? instanceEntrancesV241()[0];
   const [siteId, setSiteId] = useState('field-cold-crown-district-2');
   const [sceneModel, setSceneModel] = useState(OPEN_FOOT_ID_V227);
   const [reportedSite, setReportedSite] = useState(false);
@@ -66,14 +71,24 @@ function Fixture() {
   const sceneSite = explorationSitesV232().find(site => site.id === siteId) ?? explorationSitesV232()[1];
   const siteState = useMemo(() => {
     const state = createOpenWorldV225(sceneModel, { isMount: sceneIsMount, mountBond: sceneIsMount ? 80 : 0,
-      companions: [], expeditions: {}, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238 });
+      companions: [], expeditions: {}, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241 });
     const point = view === 'routes' ? roadStart === 'middle' && sceneRoad.allowedModes.includes(state.mode)
-      ? roadNetworkMidpointV237(sceneRoad) : sceneRoad.points[0] : sceneSite;
+      ? roadNetworkMidpointV237(sceneRoad) : sceneRoad.points[0] : view === 'instances' ? sceneEntrance : sceneSite;
     state.x = point.x; state.y = point.y; state.elevation = sampleRoadTerrainV237(point).elevation;
     if (tiredStart) { state.health = 60; state.energy = 40; state.heat = 60; }
     if (view === 'routes' && sceneRoad.points[1]) state.heading = Math.atan2(sceneRoad.points[1].y - sceneRoad.points[0].y, sceneRoad.points[1].x - sceneRoad.points[0].x);
+    if (view === 'instances' && instanceStart !== 'surface' && state.mode === 'foot') {
+      // Explicit isolated scene preset, not a persisted campaign or a simulated full journey.
+      let entered = stepOpenWorldV225(state, { throttle:0, steer:0, brake:false, boost:false, interact:true }).state;
+      entered = stepOpenWorldV225(entered, { throttle:0, steer:0, brake:false, boost:false, interact:false }).state;
+      const zone = instanceZoneV241(sceneEntrance.zoneId);
+      const marker = instanceStart === 'descent' ? zone?.portals.find(portal => portal.kind === 'stairs-down' || portal.kind === 'village' || portal.kind === 'capital')
+        : instanceStart === 'record' ? zone?.features.find(feature => feature.kind === 'record') : zone?.portals[0];
+      if (marker && entered.instancesV241?.activeZoneId) { entered.x=marker.x; entered.y=marker.y; entered.speed=0; }
+      return entered;
+    }
     return state;
-  }, [sceneModel, sceneIsMount, sceneSite, view, sceneRoad, roadStart, tiredStart]);
+  }, [sceneModel, sceneIsMount, sceneSite, view, sceneRoad, roadStart, tiredStart, sceneEntrance, instanceStart]);
   const replace = (next: SaveGame) => { localStorage.setItem(SAVE_KEY, exportSave(next)); current.current = next; setSave(next); };
   useEffect(() => {
     const timer = setInterval(() => {
@@ -88,13 +103,20 @@ function Fixture() {
   return <>
     <aside className="qa-controls" aria-label="Contrôles de recette" data-qa-checkpoint-ticks={record?.ticks ?? ''}
       data-qa-checkpoint-sequence={record?.sequence ?? ''} data-qa-settled-runs={save.homeworldWildsV229?.settledRuns.length ?? 0}>
-      <details><summary>Recette V240 · {view === 'garage' ? 'campagne isolée' : 'scènes sans sauvegarde'}</summary><div className="qa-controls-panel">
+      <details><summary>Recette V241 · {view === 'garage' ? 'campagne isolée' : 'scènes sans sauvegarde'}</summary><div className="qa-controls-panel">
       <button onClick={() => { quotaFailure = !failWrite; setFailWrite(!failWrite); }}>Sauvegarde : {failWrite ? 'en échec' : 'autorisée'}</button>
       <button onClick={() => setFailReturn(!failReturn)}>Retour : {failReturn ? 'refusé' : 'autorisé'}</button>
       <button onClick={() => location.reload()}>Recharger l’essai</button>
       <button onClick={() => setView('sites')}>Voir les sites</button>
       <button onClick={() => setView('routes')}>Voir les routes</button>
+      <button onClick={() => setView('instances')}>Voir les lieux et grottes</button>
       {view !== 'garage' && <button onClick={() => setView('garage')}>Revenir au garage</button>}
+      {view === 'instances' && <><label>Lieu de recette<select aria-label="Lieu de recette" value={sceneEntrance.id} onChange={event => setEntranceId(event.target.value)}>
+        {instanceEntrancesV241().map((entrance: InstanceEntranceV241) => <option key={entrance.id} value={entrance.id}>{entrance.label}</option>)}
+      </select></label><label>Position d’essai<select aria-label="Position d’essai" value={instanceStart} onChange={event => setInstanceStart(event.target.value as typeof instanceStart)}>
+        <option value="surface">Surface · entrée réelle avec E</option><option value="descent">Scène isolée · escalier ou accès au clan</option>
+        <option value="record">Scène isolée · relevé intérieur</option><option value="return">Scène isolée · sortie vers la surface</option>
+      </select></label><button onClick={() => setSceneRun(run => run + 1)}>Recommencer la scène</button></>}
       {view === 'sites' && <label>Site de recette<select aria-label="Site de recette" value={sceneSite.id} onChange={event => setSiteId(event.target.value)}>
         {explorationSitesV232().map(site => <option key={site.id} value={site.id}>{site.label}</option>)}
       </select></label>}
@@ -117,7 +139,7 @@ function Fixture() {
         {record?.destination ? ` · Destination : ${record.destination}` : ''}</output>
       </div></details>
     </aside>
-    {view !== 'garage' ? <HomeworldOpenWorldV225 key={view + sceneSite.id + sceneModel + sceneRoad.id + roadStart + reportedSite + tiredStart + sceneRun} modelId={sceneModel} isMount={sceneIsMount} mountBond={sceneIsMount ? 80 : 0} companions={[]} expeditions={{}}
+    {view !== 'garage' ? <HomeworldOpenWorldV225 key={view + sceneSite.id + sceneModel + sceneRoad.id + roadStart + reportedSite + tiredStart + sceneRun + sceneEntrance.id + instanceStart} modelId={sceneModel} isMount={sceneIsMount} mountBond={sceneIsMount ? 80 : 0} companions={[]} expeditions={{}}
       knownDiscoveries={view === 'sites' && reportedSite ? [sceneSite.id] : []}
       initialState={siteState} immersive onEnterRegion={() => false} onExit={() => setView('garage')} /> : <MobilityGarage save={save} onClose={() => undefined}
       onCommand={command => { const result = actMobility(current.current, command); if (result.accepted && result.state) replace({ ...current.current, mobilityV1: result.state, profile: { ...current.current.profile, clanMarks: result.clanMarks } }); return result; }}
