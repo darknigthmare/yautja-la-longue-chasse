@@ -398,10 +398,31 @@ export const WEAPONS: readonly WeaponDefinition[] = [
       450
     ]
   },
+  {
+    id: "wrist-cannon",
+    name: "Canon de poignet",
+    shortName: "Canon au poignet",
+    description: "Module énergétique fixé à l’avant-bras. Un tir par pression, visée libre depuis le canon et consommation de l’énergie du chasseur.",
+    role: "Tir énergétique depuis le poignet",
+    attackType: "ranged",
+    weight: 2,
+    honorPower: 2,
+    damage: 40,
+    heavyDamage: 40,
+    cooldownMs: 850,
+    rangePx: 800,
+    projectileSpeedPx: 1020,
+    staminaCost: 0,
+    energyCost: 12,
+    ammo: null,
+    color: "#d79366",
+    unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" },
+    upgradeCosts: [200, 450],
+  },
 ];
 
 /** Added functional families use game-design tuning, not canonical technical specifications. */
-export const PRODUCED_WEAPON_FAMILY_IDS = ["polearm","sword","heavy-melee","rifle","energy-rifle","spear-gun","shuriken","hook","grappling-hook","whip"] as const satisfies readonly WeaponId[];
+export const PRODUCED_WEAPON_FAMILY_IDS = ["polearm","sword","heavy-melee","rifle","energy-rifle","spear-gun","shuriken","hook","grappling-hook","whip","wrist-cannon"] as const satisfies readonly WeaponId[];
 
 export const GEAR: readonly GearDefinition[] = [
   {

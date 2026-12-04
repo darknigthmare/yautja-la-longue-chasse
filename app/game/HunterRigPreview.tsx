@@ -4,8 +4,8 @@
 
 import { useMemo, type CSSProperties } from "react";
 import { producedArsenalAimRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
-  type ProducedArsenalVisual } from "./producedArsenal";
-import { hunterWeaponUsesHandAim } from "./systems/huntSystems";
+  producedArsenalWristCannonRegistration, type ProducedArsenalVisual } from "./producedArsenal";
+import { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./systems/huntSystems";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 import HunterArmorWearLayerV172 from "./HunterArmorWearLayerV172";
 import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
@@ -382,15 +382,15 @@ export function HunterRigPreview({
       : aiming
         ? Math.PI + 0.24
         : Math.PI);
-  const carriedWeaponId = weaponIds.find(
-    (weaponId) =>
-      weaponId !== "plasma-caster" && weaponId !== "wristblades",
-  );
+  const carriedWeaponId = weaponIds.find(hunterWeaponIsCarried);
+  const showsWristCannon = weaponIds.includes("wrist-cannon");
+  const wristCannonReady = showsWristCannon && !carriedWeaponId && aiming && pose !== "climb" && pose !== "extract";
   const carriedState = pose === "climb" || pose === "extract"
     ? carriedWeaponId === "whip" ? "coiled" : "folded" : "default";
   const producedHand = carriedWeaponId ? producedArsenalVisualFor(appearance, carriedWeaponId, carriedState) : null;
   const producedCaster = producedArsenalVisualFor(appearance, "plasma-caster");
   const producedBlades = producedArsenalVisualsFor(appearance, "wristblades");
+  const producedWristCannon = producedArsenalVisualFor(appearance, "wrist-cannon");
   const producedLayer = (visual: ProducedArsenalVisual, matrix: AffineMatrix,
     z: number, slot: string, opacity = 1): React.ReactNode => {
     const fit = producedArsenalRigPlacement(visual);
@@ -409,6 +409,7 @@ export function HunterRigPreview({
       aiming && !!carriedWeaponId && hunterWeaponUsesHandAim(carriedWeaponId)
         ? resolvedAimAngle
         : undefined,
+    wristAimAngle: wristCannonReady ? resolvedAimAngle : undefined,
     recoil,
   });
   const boneMatrix = (boneId: HunterRigBoneId) =>
@@ -557,6 +558,11 @@ export function HunterRigPreview({
     bladeHousingMatrix,
     translation(bladesExtended ? 0 : -46, 0),
   );
+  const wristCannonMatrix = producedWristCannon ? multiplyAffine(
+    boneMatrix("armFrontLower"),
+    producedArsenalWristCannonRegistration(producedWristCannon, boneMatrix("armFrontLower"),
+      appearance.bodyMorphId, wristCannonReady ? resolvedAimAngle : undefined),
+  ) : null;
   const muzzle = frame.anchors.muzzle;
   const reticleDistance = aiming ? 126 : 92;
   const reticle = {
@@ -864,6 +870,8 @@ export function HunterRigPreview({
         47,
         "gauntlet-lid",
       )}
+      {showsWristCannon && producedWristCannon && wristCannonMatrix &&
+        producedLayer(producedWristCannon, wristCannonMatrix, 48, "produced-wrist-cannon")}
 
       {showsWristblades &&
         registeredLayer(

@@ -2,6 +2,7 @@
 
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { producedArsenalAimRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
+  producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
@@ -157,6 +158,7 @@ import {
   hunterMeleeWeaponFor,
   hunterWeaponIsCarried,
   hunterWeaponUsesHandAim,
+  hunterWeaponUsesWristAim,
   hunterWeaponImpactControl,
   type AiBrain,
   type AiCoordinationGroup,
@@ -530,6 +532,8 @@ interface PlayerState extends Vec2 {
   meleeCooldown: number;
   weaponCooldown: number;
   weaponChargeSeconds: number;
+  /** Brief arm presentation after a wrist-cannon shot; absent in older checkpoints. */
+  wristCannonFirePoseSeconds?: number;
   scanCooldown: number;
   healCooldown: number;
   medicompTreatment?: MedicompTreatment;
@@ -761,7 +765,7 @@ const ENEMY_V4_SPRITE_IDS = [
   "commandante-vey",
 ] as const;
 type EnemyV4SpriteId = (typeof ENEMY_V4_SPRITE_IDS)[number];
-type HunterHandWeaponId = Exclude<WeaponId, "wristblades" | "plasma-caster">;
+type HunterHandWeaponId = Exclude<WeaponId, "wristblades" | "plasma-caster" | "wrist-cannon">;
 
 function hunterRegisteredAssetPath(
   category: "weapons" | "gear" | "trophies",
@@ -1293,6 +1297,7 @@ function solvePlayerRigFrame(
   state: GameState,
   player: PlayerState = state.player,
   handAimAngle?: number,
+  wristAimAngle?: number,
 ): HunterRigFrame {
   let pose: HunterRigPose;
   let phase: number;
@@ -1333,6 +1338,7 @@ function solvePlayerRigFrame(
     verticalVelocity: player.velocityY,
     aimAngle: player.aiming ? player.aimAngle : undefined,
     handAimAngle,
+    wristAimAngle,
     recoil: clamp(player.weaponCooldown * 8, 0, 1),
     extractionProgress,
     scale,
@@ -1355,6 +1361,20 @@ function solvePlayerRigFrame(
     }
   }
   return solveHunterRig(rigInput);
+}
+
+function wristCannonActionBlocked(state: GameState): boolean {
+  const player = state.player;
+  return player.climbing || state.trophyExtracting || Boolean(state.trophyVictory && !state.trophyVictory.complete) ||
+    state.phase === "dead" || state.phase === "finished" ||
+    state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure" ||
+    (player.melee?.phase ?? "idle") !== "idle" || (player.melee?.defensePhase ?? "neutral") !== "neutral" ||
+    Boolean(player.medicompTreatment && !player.medicompTreatment.interrupted) || Boolean(state.huntRites?.operation);
+}
+
+function wristCannonAimAngle(state: GameState): number | undefined {
+  return !wristCannonActionBlocked(state) && (state.player.aiming || (state.player.wristCannonFirePoseSeconds ?? 0) > 0)
+    ? state.player.aimAngle : undefined;
 }
 
 function distance(a: Vec2, b: Vec2): number {
@@ -2521,6 +2541,9 @@ function deserializeActiveHuntCheckpoint(
     !isValidSerializedHuntActor(checkpoint.player) ||
     (checkpoint.player.medicompTreatment !== undefined &&
       !isValidMedicompTreatment(checkpoint.player.medicompTreatment)) ||
+    (checkpoint.player.wristCannonFirePoseSeconds !== undefined &&
+      (!isFiniteJsonNumber(checkpoint.player.wristCannonFirePoseSeconds) ||
+        checkpoint.player.wristCannonFirePoseSeconds < 0 || checkpoint.player.wristCannonFirePoseSeconds > 0.18)) ||
     (checkpoint.player.health as number) <= 0 ||
     (checkpoint.player.stamina as number) < 0 ||
     (checkpoint.player.stamina as number) > (checkpoint.player.maxStamina as number) ||
@@ -4420,6 +4443,42 @@ function drawHunterHandWeapon(
   }
 }
 
+/** The cannon stays mounted when another slot is active; only its own arm aims. */
+function drawHunterWristCannon(
+  context: CanvasRenderingContext2D,
+  state: GameState,
+  loadout: Loadout,
+  assets: AssetBank,
+  frame: HunterRigFrame,
+  appearance: HunterAppearance,
+): void {
+  if (!loadout.weaponIds.includes("wrist-cannon")) return;
+  const visual = producedArsenalVisualFor(appearance, "wrist-cannon");
+  if (!visual) return;
+  const active = loadout.weaponIds[state.player.activeWeaponSlot] === "wrist-cannon";
+  drawProducedArsenalLayer(context, assets, visual, frame, "armFrontLower", {
+    registration: producedArsenalWristCannonRegistration(visual,
+      relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower"), appearance.bodyMorphId,
+      active ? wristCannonAimAngle(state) : undefined),
+  });
+}
+
+/** Share the mounted native barrel opening between targeting and the actual shot. */
+function hunterWeaponProjectileOrigin(
+  frame: HunterRigFrame,
+  weaponId: WeaponId,
+  aimAngle: number | undefined,
+  appearance?: HunterAppearance,
+): Vec2 | null {
+  if (weaponId === "plasma-caster") return frame.anchors.muzzle;
+  if (weaponId !== "wrist-cannon") return frame.anchors.handGrip;
+  const visual = producedArsenalVisualFor(appearance ?? {}, weaponId);
+  if (!visual) return null;
+  const forearm = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower");
+  const mount = producedArsenalWristCannonRegistration(visual, forearm, appearance?.bodyMorphId ?? "classic", aimAngle);
+  return producedArsenalMuzzlePoint(visual, multiplyAffine(forearm, mount));
+}
+
 function drawHunterTrophyLayers(
   context: CanvasRenderingContext2D,
   assets: AssetBank,
@@ -4616,6 +4675,7 @@ function drawHunterLayered(
     handWeaponId && hunterWeaponUsesHandAim(handWeaponId) && player.aiming
       ? player.aimAngle
       : undefined,
+    hunterWeaponUsesWristAim(loadout.weaponIds[player.activeWeaponSlot]) ? wristCannonAimAngle(state) : undefined,
   );
   const atomicBodyReady = HUNTER_BODY_PART_IDS.every(
     (partId) => assets.hunterBodyParts[partId],
@@ -4867,6 +4927,7 @@ function drawHunterLayered(
       rotation: -1.12 * clamp(player.gauntletOpen, 0, 1),
     },
   );
+  drawHunterWristCannon(context, state, loadout, assets, frame, appearance);
 
   // Toute la tête du caster suit la chaîne yoke > cannon > barrel > muzzle.
   if (hasPlasmaCaster) {
@@ -4990,7 +5051,9 @@ function drawAimAssist(
   const color = hunterLaserHex(appearance);
   context.save();
   if (player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
-    const frame = solvePlayerRigFrame(state, player, hunterWeaponUsesHandAim(activeWeaponId) ? player.aimAngle : undefined);
+    const frame = solvePlayerRigFrame(state, player,
+      hunterWeaponUsesHandAim(activeWeaponId) ? player.aimAngle : undefined,
+      hunterWeaponUsesWristAim(activeWeaponId) ? wristCannonAimAngle(state) : undefined);
     const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId), target);
     context.strokeStyle = color;
     context.fillStyle = color;
@@ -8408,6 +8471,7 @@ function playerWeapon(
   mission: MissionDefinition,
   loadout: Loadout,
   inventory: PlayerInventory,
+  appearance?: HunterAppearance,
 ): void {
   const player = state.player;
   const slotIndex = player.activeWeaponSlot;
@@ -8432,6 +8496,9 @@ function playerWeapon(
     }
   }
   if (player.weaponCooldown > 0) return;
+  // A new wrist module must have its authored mount and muzzle, never a hand placeholder.
+  if (weapon.id === "wrist-cannon" && (wristCannonActionBlocked(state) ||
+    !producedArsenalVisualFor(appearance ?? {}, weapon.id)?.muzzle)) return;
   if (weaponDefinition.attackType === "melee") {
     playerMelee(state, mission, loadout, inventory);
     return;
@@ -8467,6 +8534,7 @@ function playerWeapon(
   forceDecloak(state);
   player.weaponCooldown = attack.cooldownSeconds;
   player.weaponChargeSeconds = 0;
+  if (weapon.id === "wrist-cannon") player.wristCannonFirePoseSeconds = 0.18;
   player.energy = Math.max(0, player.energy - attack.energyCost);
   player.stamina = Math.max(0, player.stamina - attack.staminaCost);
   if (attack.ammoCost > 0) player.weaponAmmo[slotIndex] -= 1;
@@ -8476,11 +8544,9 @@ function playerWeapon(
     player,
     weapon.id === "yautja-bow" || (hunterWeaponUsesHandAim(weapon.id) && player.aiming)
       ? player.aimAngle : undefined,
+    hunterWeaponUsesWristAim(weapon.id) ? wristCannonAimAngle(state) : undefined,
   );
-  const projectileOrigin =
-    weapon.id === "plasma-caster"
-      ? rigFrame.anchors.muzzle
-      : rigFrame.anchors.handGrip;
+  const projectileOrigin = hunterWeaponProjectileOrigin(rigFrame, weapon.id, player.aimAngle, appearance)!;
   const plasmaLock = weapon.id === "plasma-caster" && player.aiming && player.maskOn
     ? state.plasmaLock
     : null;
@@ -8521,7 +8587,7 @@ function playerWeapon(
   });
   queueSound(
     state,
-    weapon.id === "plasma-caster" || weapon.id === "energy-rifle" ? "plasma" : "weapon-switch",
+    attack.energyCost > 0 ? "plasma" : "weapon-switch",
   );
   state.playerUsedRangedWeapon = true;
   state.playerUsedEnergyWeapon = attack.energyCost > 0;
@@ -9214,8 +9280,11 @@ function updateAimState(
     handWeaponId && hunterWeaponUsesHandAim(handWeaponId) && player.aiming
       ? player.aimAngle
       : undefined,
+    hunterWeaponUsesWristAim(activeWeaponId) ? wristCannonAimAngle(state) : undefined,
   );
-  const origin = handWeaponId
+  const origin = hunterWeaponUsesWristAim(activeWeaponId)
+    ? hunterWeaponProjectileOrigin(frame, activeWeaponId, wristCannonAimAngle(state), appearance) ?? frame.anchors.handGrip
+    : handWeaponId
     ? frame.anchors.handGrip
     : frame.anchors.muzzle;
   const targets = [
@@ -9798,7 +9867,7 @@ function updatePlayer(
     player.melee.phase === "idle" &&
     player.melee.defensePhase === "neutral"
   ) {
-    playerWeapon(state, mission, loadout, inventory);
+    playerWeapon(state, mission, loadout, inventory, appearance);
   }
   if (consume(input, "scan") && !actionLocked) playerScan(state, mission);
   if (consume(input, "wristcompTrack") && !actionLocked) playerTrackSurvey(state);
@@ -9954,6 +10023,9 @@ function updatePlayer(
 
   player.invulnerability = Math.max(0, player.invulnerability - delta);
   player.weaponCooldown = Math.max(0, player.weaponCooldown - delta);
+  if (player.wristCannonFirePoseSeconds !== undefined) {
+    player.wristCannonFirePoseSeconds = Math.max(0, player.wristCannonFirePoseSeconds - delta);
+  }
   player.scanCooldown = Math.max(0, player.scanCooldown - delta);
   player.healCooldown = Math.max(0, player.healCooldown - delta);
   player.stamina = Math.min(

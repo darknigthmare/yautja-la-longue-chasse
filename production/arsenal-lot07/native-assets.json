@@ -1722,6 +1722,48 @@
       "registrationNotesFr": [
         "Prise candidate au centre du manche. La tête est à gauche dans la source : rotation du calque de 180° pour diriger son axe vers +X au rendu. Les pixels natifs sont conservés ; calibration de travail à valider en jeu."
       ]
+    },
+    {
+      "assetId": "assassin-wrist-cannon-neca",
+      "root_id": "assassin-wrist-cannon-neca",
+      "variant_id": "v183-assassin-gauntlet-assassin-wrist-cannon-amovible",
+      "label_fr": "Canon de poignet de l’Assassin — NECA",
+      "family": "assassin",
+      "functional_family": "wrist-cannon",
+      "category": "weapon",
+      "catalogue_group_id": "assassin-wrist-cannon-neca",
+      "src": "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "width": 1983,
+      "height": 793,
+      "bounds": {
+        "x": 236,
+        "y": 125,
+        "width": 1497,
+        "height": 583
+      },
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "bytes": 981622,
+      "reference_source": "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure",
+      "declared_reference_source": "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure",
+      "sourcePivot": {
+        "x": 1555,
+        "y": 683
+      },
+      "sourceMuzzle": {
+        "x": 248,
+        "y": 272
+      },
+      "pivotStatus": "model-assisted-candidate-wrist-attachment",
+      "suggestedRigLongSidePx": 95,
+      "suggestedRotationDegrees": 180,
+      "production_batch": "lot11",
+      "visualRole": "main",
+      "state": "deployed",
+      "registrationNotesFr": [
+        "Pied du support sur le centre du gauntlet avant ; le grand brassard reste fourni par le rig existant.",
+        "Profil natif orienté vers la gauche : réflexion horizontale du calque au rendu pour obtenir un axe +X, sans inversion verticale ni réécriture des pixels.",
+        "Bouche native [248,272] projetée par le même montage que le calque visible. Pivot, échelle et point de bouche sont des calibrations de travail non certifiées."
+      ]
     }
   ]
 }

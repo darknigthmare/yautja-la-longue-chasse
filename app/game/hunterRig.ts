@@ -112,6 +112,8 @@ export interface HunterRigInput {
   aimAngle?: number;
   /** Exact desired world-space hand-weapon angle for two-arm aiming poses. */
   handAimAngle?: number;
+  /** Forearm cannon: raise the front arm without moving the other arm into a bow pose. */
+  wristAimAngle?: number;
   /** Normalized barrel recoil, from 0 to 1. */
   recoil?: number;
   /** Normalized extraction animation progress, from 0 to 1. */
@@ -507,11 +509,13 @@ export function solveHunterRig(input: HunterRigInput): HunterRigFrame {
   const rootRotation = finiteOffset(input.rootRotation);
   pose.rootX += finiteOffset(input.rootOffset?.x);
   pose.rootY += finiteOffset(input.rootOffset?.y);
-  if (input.handAimAngle !== undefined) {
+  const armAimAngle = input.handAimAngle ??
+    (input.pose === "climb" || input.pose === "extract" ? undefined : input.wristAimAngle);
+  if (armAimAngle !== undefined) {
     const localHandAim =
       facing > 0
-        ? input.handAimAngle
-        : Math.PI - input.handAimAngle;
+        ? armAimAngle
+        : Math.PI - armAimAngle;
     const clampedHandAim = clamp(localHandAim, -1.05, 0.55);
     const frontArm = solveTwoBoneAim(
       clampedHandAim + 0.38,
@@ -529,8 +533,10 @@ export function solveHunterRig(input: HunterRigInput): HunterRigFrame {
     );
     pose.armFrontUpper = frontArm.upper;
     pose.armFrontLower = frontArm.lower;
-    pose.armBackUpper = stringArm.upper;
-    pose.armBackLower = stringArm.lower;
+    if (input.handAimAngle !== undefined) {
+      pose.armBackUpper = stringArm.upper;
+      pose.armBackLower = stringArm.lower;
+    }
   }
   const scale = Math.max(0.001, input.scale ?? 1);
   const recoil = clamp(input.recoil ?? 0, 0, 1);

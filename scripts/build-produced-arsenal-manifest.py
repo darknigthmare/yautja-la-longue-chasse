@@ -20,11 +20,13 @@ FAMILY_BINDINGS = {
     "hook-tool": "hook", "net-launcher": "netgun", "polearm": "polearm",
     "shoulder-cannon": "plasma-caster", "shuriken": "shuriken", "spear-gun": "spear-gun",
     "sword": "sword", "throwing-disc": "smart-disc", "wrist-blades": "wristblades", "whip": "whip",
+    "wrist-cannon": "wrist-cannon",
 }
 LONG_SIDE = {
     "polearm": 210, "sword": 150, "heavy-melee": 155, "rifle": 130, "energy-rifle": 145,
     "spear-gun": 125, "shuriken": 70, "hook": 90, "grappling-hook": 125, "whip": 205,
     "wristblades": 95, "combistick": 205, "plasma-caster": 100, "smart-disc": 68, "netgun": 85,
+    "wrist-cannon": 95,
 }
 LABELS = {
     "alpha-wrist-blades": "Alpha — paire de lames osseuses",
@@ -39,6 +41,7 @@ LABELS = {
 # so the barrel points right without turning the grip/arm upside down.
 LEFT_FACING_PROFILES = {
     "fugitive-lab-rifle-neca", "jungle-plasmacaster-barrel", "boar-removable-shoulder-cannon-neca",
+    "assassin-wrist-cannon-neca",
 }
 
 
@@ -126,6 +129,14 @@ def validate_sources(inventory, files):
                           for key in ("x", "y"))
                       or not 0 <= pivot["x"] <= asset["width"] or not 0 <= pivot["y"] <= asset["height"]):
             raise ValueError(f"Invalid source pivot for {asset_id}")
+        muzzle = asset.get("sourceMuzzle")
+        if asset["functional_family"] == "wrist-cannon" and not muzzle:
+            raise ValueError(f"Missing source muzzle for {asset_id}")
+        if muzzle is not None and (not isinstance(muzzle, dict)
+                or any(not isinstance(muzzle.get(key), (int, float)) or not math.isfinite(muzzle[key])
+                       for key in ("x", "y"))
+                or not 0 <= muzzle["x"] <= asset["width"] or not 0 <= muzzle["y"] <= asset["height"]):
+            raise ValueError(f"Invalid source muzzle for {asset_id}")
         if state_for(asset) not in ("default", "extended", "folded", "deployed", "coiled", "alternate"):
             raise ValueError(f"Unknown visual state for {asset_id}")
         if asset.get("visualRole") not in (None, "main", "paired", "alternate", "support", "effect", "sheath", "component"):
@@ -187,6 +198,8 @@ def build(inventory, files):
         anchor, rig_pivot = "hand-grip", {"x": 218, "y": 229}
         if equipment_id == "wristblades":
             anchor, rig_pivot = "wrist-blades", {"x": 212, "y": 216}
+        elif equipment_id == "wrist-cannon":
+            anchor, rig_pivot = "wrist-cannon", {"x": 197.2, "y": 185.8}
         elif equipment_id == "plasma-caster":
             anchor, rig_pivot = "shoulder-cannon", {"x": 151, "y": 32}
         elif equipment_id == "netgun":
@@ -208,6 +221,7 @@ def build(inventory, files):
         assets.append({
             "id": asset_id, "src": asset["src"], "width": asset["width"], "height": asset["height"],
             "bounds": bounds, "pivot": pivot, "pivotStatus": asset.get("pivotStatus", "bbox-centre-estimate"),
+            **({"muzzle": asset["sourceMuzzle"]} if asset.get("sourceMuzzle") else {}),
             "registration": registration,
             "sha256": asset["sha256"], "bytes": asset["bytes"], "referenceIds": [asset["variant_id"]],
             "sourceUrls": sorted({url for url in (asset.get("reference_source"), asset.get("declared_reference_source")) if url}),

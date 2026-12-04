@@ -1,7 +1,8 @@
 import manifest from "./data/producedArsenal.json";
 import { ARMOR_BY_ID, GEAR_BY_ID, PRODUCED_WEAPON_FAMILY_IDS, WEAPON_BY_ID } from "./data";
 import type { GearId, HunterAppearance, Loadout, SaveGame, WeaponId } from "./types";
-import type { AffineMatrix } from "./hunterRig";
+import { multiplyAffine, transformPoint, type AffineMatrix } from "./hunterRig";
+import { GAUNTLET_FRONT_ARM_V145 } from "./systems/gauntletRigSpritesV139";
 
 /** A model is durable identity; its source images, views and revisions are not inventory items. */
 export type ProducedArsenalSelections = Partial<Record<WeaponId | GearId, string>>;
@@ -12,7 +13,7 @@ export type ProducedArsenalVisualState = "default" | "extended" | "folded" | "de
 export interface ProducedArsenalPoint { readonly x: number; readonly y: number }
 export interface ProducedArsenalBounds extends ProducedArsenalPoint { readonly width: number; readonly height: number }
 export interface ProducedArsenalRegistration {
-  readonly anchor: "hand-grip" | "wrist-blades" | "shoulder-cannon" | "gear-mount" | "companion";
+  readonly anchor: "hand-grip" | "wrist-blades" | "wrist-cannon" | "shoulder-cannon" | "gear-mount" | "companion";
   readonly rigPivot: ProducedArsenalPoint;
   readonly longSideRigPx: number;
   readonly rotationDegrees: number;
@@ -27,6 +28,8 @@ export interface ProducedArsenalAsset {
   readonly bounds: ProducedArsenalBounds;
   /** Source-pixel grip, never a physical measurement or canonical dimension. */
   readonly pivot: ProducedArsenalPoint;
+  /** Inspected source-pixel barrel opening, projected by the exact rendered model transform. */
+  readonly muzzle?: ProducedArsenalPoint;
   readonly pivotStatus: string;
   readonly registration: ProducedArsenalRegistration;
   readonly sha256: string;
@@ -68,7 +71,7 @@ const point = (value: unknown): value is ProducedArsenalPoint => object(value) &
 const owns = (object: object, key: string): boolean => Object.prototype.hasOwnProperty.call(object, key);
 const visualRoles = new Set(["main", "paired", "alternate", "support", "effect", "sheath", "component"]);
 const visualStates = new Set(["default", "extended", "folded", "deployed", "coiled", "alternate"]);
-const anchors = new Set(["hand-grip", "wrist-blades", "shoulder-cannon", "gear-mount", "companion"]);
+const anchors = new Set(["hand-grip", "wrist-blades", "wrist-cannon", "shoulder-cannon", "gear-mount", "companion"]);
 
 function validAsset(value: unknown): value is ProducedArsenalAsset {
   if (!object(value) || !idString(value.id) || value.src !== `/assets/produced-arsenal/${value.id}.png`
@@ -77,6 +80,8 @@ function validAsset(value: unknown): value is ProducedArsenalAsset {
     || value.bounds.x < 0 || value.bounds.y < 0 || value.bounds.x + value.bounds.width > value.width
     || value.bounds.y + value.bounds.height > value.height || !point(value.pivot)
     || value.pivot.x < 0 || value.pivot.y < 0 || value.pivot.x > value.width || value.pivot.y > value.height
+    || (value.muzzle !== undefined && (!point(value.muzzle) || value.muzzle.x < 0 || value.muzzle.y < 0
+      || value.muzzle.x > value.width || value.muzzle.y > value.height))
     || !object(value.registration) || !anchors.has(String(value.registration.anchor))
     || !point(value.registration.rigPivot) || !positive(value.registration.longSideRigPx)
     || !finite(value.registration.rotationDegrees)
@@ -128,6 +133,8 @@ export function compileProducedArsenalCatalogue(raw: unknown): {
         state: spec.state as ProducedArsenalVisualState }));
     }
     if (visuals.length !== entry.visuals.length || !visuals.some(visual => visual.id === entry.defaultAssetId && visual.role === "main")) continue;
+    if (entry.binding.id === "wrist-cannon" &&
+      visuals.some(visual => visual.role === "main" && !visual.muzzle)) continue;
     entries.push(Object.freeze({ ...entry, binding: Object.freeze({ ...entry.binding }),
       visuals: Object.freeze(visuals) }) as unknown as ProducedArsenalEntry);
   }
@@ -151,6 +158,7 @@ const DEFAULT_MODEL_BY_FAMILY = Object.freeze({
   hook: "alpha-hook",
   "grappling-hook": "lasershot-grappling-hook-neca",
   whip: "dek-whip-neca",
+  "wrist-cannon": "assassin-wrist-cannon-neca",
 } satisfies Record<(typeof PRODUCED_WEAPON_FAMILY_IDS)[number], string>);
 
 export function producedArsenalById(id: unknown): ProducedArsenalEntry | null {
@@ -267,6 +275,38 @@ export function producedArsenalAimRegistration(
   return { a: cos, b: sin, c: -sin, d: cos,
     e: rigPivot.x - cos * rigPivot.x + sin * rigPivot.y,
     f: rigPivot.y - sin * rigPivot.x - cos * rigPivot.y };
+}
+
+/**
+ * Seat the cannon support on the same front-forearm gauntlet centre, including
+ * its per-morph shift. The small authored support can turn about that attachment;
+ * it never inherits the hand or shoulder matrix. No generic gauntlet is removed.
+ */
+export function producedArsenalWristCannonRegistration(
+  visual: ProducedArsenalAsset,
+  forearmMatrix: AffineMatrix,
+  bodyMorphId: string,
+  worldAimAngle?: number,
+): AffineMatrix {
+  const shift = { a: 1, b: 0, c: 0, d: 1,
+    e: GAUNTLET_FRONT_ARM_V145.shiftXByMorph[bodyMorphId] ?? 0, f: 0 };
+  const mount = multiplyAffine(forearmMatrix, shift);
+  const restAngle = Math.atan2(55, 27);
+  const angle = worldAimAngle ?? Math.atan2(
+    mount.b * Math.cos(restAngle) + mount.d * Math.sin(restAngle),
+    mount.a * Math.cos(restAngle) + mount.c * Math.sin(restAngle),
+  );
+  return multiplyAffine(shift, producedArsenalAimRegistration(mount, angle, visual.registration.rigPivot));
+}
+
+/** modelMatrix is the bone plus mount transform, before the native registration. */
+export function producedArsenalMuzzlePoint(
+  visual: ProducedArsenalAsset,
+  modelMatrix: AffineMatrix,
+): ProducedArsenalPoint | null {
+  return visual.muzzle
+    ? transformPoint(multiplyAffine(modelMatrix, producedArsenalRigPlacement(visual).sourceToRig), visual.muzzle)
+    : null;
 }
 
 export type EquipProducedArsenalFailure = "unknown-item" | "locked" | "capacity-exceeded";

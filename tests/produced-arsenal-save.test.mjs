@@ -107,3 +107,23 @@ test("failed durable writes report failure even when a selection reducer succeed
   assert.equal(failed.failure, "storage-unavailable");
   assert.equal(save.appearance.producedArsenalSelections, undefined);
 });
+
+test("the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped", () => {
+  const legacy = m.defaultSave("2026-12-04T10:00:00.000Z");
+  legacy.appearance.producedArsenalSelections = { wristblades: "ahab-wrist-blades-neca", "heavy-melee": "exiled-hook-war-club-phg" };
+  legacy.inventory.unlockedWeaponIds = ["wristblades", "combistick", "plasma-caster", "heavy-melee"];
+  legacy.loadout.weaponIds = ["wristblades", "heavy-melee"];
+  const restored = m.normalizeSave(JSON.parse(JSON.stringify(legacy)));
+  assert.deepEqual(restored.appearance.producedArsenalSelections, legacy.appearance.producedArsenalSelections);
+  assert.deepEqual(restored.loadout.weaponIds, legacy.loadout.weaponIds);
+  assert.equal(restored.inventory.unlockedWeaponIds.includes("wrist-cannon"), false);
+  assert.equal(m.equipProducedArsenal(restored, "assassin-wrist-cannon-neca").failure, "locked");
+  assert.equal(m.equipProducedArsenal(restored, "golden-angel-flintlock-neca").failure, "unknown-item");
+  assert.equal(m.WEAPONS.some(weapon => weapon.id === "flintlock-pistol"), false);
+  restored.inventory.unlockedWeaponIds.push("wrist-cannon");
+  const equipped = m.equipProducedArsenal(restored, "assassin-wrist-cannon-neca");
+  assert.equal(equipped.ok, true);
+  assert.equal(equipped.save.appearance.producedArsenalSelections.wristblades, "ahab-wrist-blades-neca");
+  assert.equal(equipped.save.appearance.producedArsenalSelections["heavy-melee"], "exiled-hook-war-club-phg");
+  assert.deepEqual(equipped.save.loadout.weaponIds, ["wristblades", "wrist-cannon"]);
+});

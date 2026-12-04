@@ -26,7 +26,8 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const names = [
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer",
-  "drawHunterHandWeapon", "drawHunterBeltLoadout", "drawHunterProjectile",
+  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "hunterWeaponProjectileOrigin",
+  "selectWeaponSlot", "wristCannonActionBlocked", "wristCannonAimAngle",
   "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",
 ];
@@ -61,8 +62,10 @@ function nativeRuntime() {
     hurtPlayer: (state, damage) => { state.player.health -= damage; },
     isHeld: (input, action) => input.held?.has(action) ?? false,
     stepHuntPlasmaLock() { throw new Error("a hand weapon must not acquire the shoulder-caster lock"); },
-    solvePlayerRigFrame: (_state, _player, handAim) => {
+    solvePlayerRigFrame: (_state, _player, handAim, wristAim) => {
       rigAimAngles.push(handAim);
+      if (wristAim !== undefined) return m.solveHunterRig({ pose: "idle", phase: 0, facing: _player.facing,
+        wristAimAngle: wristAim, aimAngle: _player.aimAngle });
       return { facing: _player.facing, anchors: { handGrip: { x: 100, y: 50 }, muzzle: { x: 70, y: 10 } } };
     },
     drawRegisteredLayer: (_context, image, _frame, bone, options) => {
@@ -274,6 +277,56 @@ test("the hook flies without disc steering, pulls only the struck prey, and rest
   assert.ok(runtime.messages.includes("Grappin revenu en main."));
   runtime.updateProjectiles(f.state, f.mission, 1 / 60);
   assert.equal(f.state.player.weaponAmmo[1], 1);
+});
+
+test("the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path", () => {
+  const runtime = nativeRuntime(), f = fixture("wrist-cannon");
+  const attack = m.resolveHunterWeaponAttack("wrist-cannon", m.effectiveWeaponStats("wrist-cannon", 0), 2);
+  const appearance = { bodyMorphId: "super", producedArsenalSelections: { "wrist-cannon": "assassin-wrist-cannon-neca" } };
+  f.state.plasmaLock = { progress: 1, point: { x: 0, y: -400 } };
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+  assert.equal(f.state.projectiles.length, 1);
+  const shot = f.state.projectiles[0];
+  assert.equal(shot.weaponId, "wrist-cannon");
+  assert.equal(shot.velocityY, 0, "a shoulder lock never redirects a wrist shot");
+  assert.equal(f.state.player.energy, 100 - attack.energyCost);
+  assert.equal(f.state.player.weaponAmmo[1], -1);
+  assert.equal(f.state.player.weaponCooldown, attack.cooldownSeconds);
+  assert.equal(f.state.player.wristCannonFirePoseSeconds, 0.18);
+  runtime.selectWeaponSlot(f.state, f.loadout, 0);
+  runtime.selectWeaponSlot(f.state, f.loadout, 1);
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+  assert.equal(f.state.projectiles.length, 1, "switching slots does not reload or clear cooldown");
+  assert.equal(f.state.player.energy, 100 - attack.energyCost);
+  f.state.enemies = [prey("hit-by-wrist-cannon", shot.x + 70, shot.y - 10)];
+  runtime.updateProjectiles(f.state, f.mission, 0.1);
+  assert.equal(runtime.hits.length, 1);
+  assert.equal(runtime.hits[0].damage, attack.damage);
+  assert.equal(f.state.projectiles.length, 0, "the consumed energy shot never becomes a weapon pickup");
+});
+
+test("wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock", () => {
+  for (const block of ["jammed", "empty-energy", "climb", "extract", "boarding", "melee", "treatment"]) {
+    const runtime = nativeRuntime(), f = fixture("wrist-cannon");
+    if (block === "jammed") f.state.energyWeaponsLocked = true;
+    if (block === "empty-energy") f.state.player.energy = 0;
+    if (block === "climb") f.state.player.climbing = true;
+    if (block === "extract") f.state.trophyExtracting = true;
+    if (block === "boarding") f.state.dropShip = { phase: "boarding" };
+    if (block === "melee") f.state.player.melee.phase = "active";
+    if (block === "treatment") f.state.player.medicompTreatment = { interrupted: false };
+    const energy = f.state.player.energy;
+    runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory);
+    assert.equal(f.state.projectiles.length, 0, block);
+    assert.equal(f.state.player.energy, energy, block);
+    assert.equal(f.state.player.weaponCooldown, 0, block);
+  }
+  const runtime = nativeRuntime(), f = fixture("wrist-cannon");
+  runtime.updateAimState(f.state, { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: { x: 800, y: 120 } },
+    f.loadout, 2, f.inventory, { bodyMorphId: "classic" });
+  assert.equal(f.state.player.weaponChargeSeconds, 0);
+  assert.equal(f.state.plasmaLock, null);
+  assert.equal(runtime.rigAimAngles.at(-1), undefined, "wrist targeting never uses the two-arm hand solver");
 });
 
 test("a wall stops the grapple before its control effect and manual recall preserves ammunition", () => {

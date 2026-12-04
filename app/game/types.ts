@@ -67,6 +67,7 @@ export type WeaponId =
   | "heavy-melee"
   | "rifle"
   | "energy-rifle"
+  | "wrist-cannon"
   | "spear-gun"
   | "shuriken"
   | "hook"

@@ -6,7 +6,7 @@ import ts from "typescript";
 import { build } from "esbuild";
 import { stepHuntPlasmaLock } from "../app/game/systems/huntPlasmaTargeting.ts";
 import { huntStructuralBarrierV94 } from "../app/game/systems/huntStructuralBarrierV94.ts";
-import { hunterWeaponChargeRatio, hunterWeaponUsesHandAim, sweptProjectileImpactTime } from "../app/game/systems/huntSystems.ts";
+import { hunterWeaponChargeRatio, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, sweptProjectileImpactTime } from "../app/game/systems/huntSystems.ts";
 
 const jumpBundle = await build({ stdin: { contents: 'export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147"; export { WEAPON_BY_ID } from "./app/game/data";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
 const jumpModule = { exports: {} };
@@ -185,7 +185,7 @@ test("controller aim ignores a stale mouse position while pointer aim remains pr
     clamp: (n, min, max) => Math.max(min, Math.min(max, n)), VIEW_HEIGHT: 720,
     PILOT_MISSION_ID, OSERIS_VERTICAL_BOUNDS,
     effectiveWeaponStats: () => ({ rangePx: 820 }),
-    WEAPON_BY_ID, hunterWeaponChargeRatio, hunterWeaponUsesHandAim,
+    WEAPON_BY_ID, hunterWeaponChargeRatio, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim,
     stepHuntPlasmaLock, huntStructuralBarrierV94, sweptProjectileImpactTime,
   });
   const input = { keyboardHeld: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: { x: 100, y: 100 } };

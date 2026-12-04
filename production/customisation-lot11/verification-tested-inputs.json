@@ -1,0 +1,205 @@
+{
+  "baseCommit": "903bd5a2167b42fe30ac7c08e08495d63a7b481b",
+  "files": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "6309328f0e4ca60edb6e1b645d13a98cc5891722a3a3e8ff2ac8b47ba036ac70",
+      "bytes": 573557
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "c2dfd2d659e3c3b401a94624e43f139f5b7a4697103b81b459e064310357fe6b",
+      "bytes": 39589
+    },
+    {
+      "path": "app/game/data.ts",
+      "sha256": "ebc3def34d224322cbed7ef1ccc52c0b1cf9d117d7bdc5fdce075e09c6ae692f",
+      "bytes": 65284
+    },
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "sha256": "46ef2f14f877f9a329d5ff835c8fba75a6c74833dea5c89f959a8deb5923663a",
+      "bytes": 108620
+    },
+    {
+      "path": "app/game/data/producedBodyStudies.json",
+      "sha256": "1e2907ad97d664200e13429d18a7a780b0fee9fe9762f48411035a0b1fd8d937",
+      "bytes": 29387
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "sha256": "9bede1fc6d1773ca5e473a3b70f2197168e8300f5ba2d6e7be6f888a8b8b8e74",
+      "bytes": 19468
+    },
+    {
+      "path": "app/game/producedArsenal.ts",
+      "sha256": "0055a1ae414b8129827d73da988971ba973243939e456c0edb2eb86d57327207",
+      "bytes": 19175
+    },
+    {
+      "path": "app/game/systems/huntSystems.ts",
+      "sha256": "7766ca7eb62921aa6a778b7b0bf1b2c5e01f559a34e16e769a170f9649a428a1",
+      "bytes": 72571
+    },
+    {
+      "path": "app/game/types.ts",
+      "sha256": "b4c78cf8f6cacffd0b8a46a6f1415b24f7d4c97e035c4263c7438fe5db643ecf",
+      "bytes": 32654
+    },
+    {
+      "path": "production/arsenal-lot07/inventory.json",
+      "sha256": "0e6ddde250e449d30f6a2781c1a044c57fae878cdb4ac90d866186c3feba5006",
+      "bytes": 36659
+    },
+    {
+      "path": "production/arsenal-lot07/native-assets.json",
+      "sha256": "54f222fcae263461572472068863806b07c3e655266bdcd621ff1b41da6eeb1b",
+      "bytes": 71779
+    },
+    {
+      "path": "production/produced-arsenal/lot11-generated-review.json",
+      "sha256": "70b0e5a0b5b79b98f6a5a8ed7731fa9b6e6c5307a375bec9734e6bf763a42c0f",
+      "bytes": 15930
+    },
+    {
+      "path": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "bytes": 981622
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-powerful-training-profile-left-lot11.png",
+      "sha256": "1341ade4a501685e6614a716b7d7d76a1129a28063723fa37e9225c2789331a6",
+      "bytes": 618091
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-powerful-training-profile-right-lot11.png",
+      "sha256": "02bf962b4f7f10f518e5da404c164a9bb0618cc55d77e63043897101f92767f4",
+      "bytes": 623301
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-powerful-training-rear-lot11.png",
+      "sha256": "7a4fb157dbdda0669ba21fe840fe6f6eea96fbd4d032c88537f94ae2cb2a6ac9",
+      "bytes": 977666
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-lean-training-profile-left-lot11.png",
+      "sha256": "e0008a2279892fad4d5ad1fb755f37f7c1addb5bfd05228ad9ad90cdf5c1d423",
+      "bytes": 1370011
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-lean-training-profile-right-lot11.png",
+      "sha256": "9bc521fc792de47b9c6a88d3a8d2e23cfdb597bc31004696f081100fea6de53b",
+      "bytes": 1223249
+    },
+    {
+      "path": "public/assets/produced-bodies/super-balanced-training-profile-left-lot11.png",
+      "sha256": "5339cd51cbd25fd164371c40bb0fb32b607ac8fbbfafd76fbfa9e79bb0832739",
+      "bytes": 1401281
+    },
+    {
+      "path": "scripts/build-produced-arsenal-manifest.py",
+      "sha256": "c7ce33cb2105922561a3d6d1cb874ca46f6a6bdf5d7e056995551bb712df8103",
+      "bytes": 22775
+    },
+    {
+      "path": "tests/active-hunt-save.test.mjs",
+      "sha256": "c602e20bc318f2bb7d822699a678a2dfd821367d680a3c05b14f64c6d3849114",
+      "bytes": 13385
+    },
+    {
+      "path": "tests/arsenal-system.test.mjs",
+      "sha256": "20ebb28ed1d4038d1f3af58a610ea71d4a508a5a72c6bc20339423aade3bcc4c",
+      "bytes": 9319
+    },
+    {
+      "path": "tests/clan-war-hero-action-v116.test.mjs",
+      "sha256": "f01c5f7e5c38171f1a44bee184c025a48d3dd69ad2c7e53bb8eb379b2cdc3a2b",
+      "bytes": 33229
+    },
+    {
+      "path": "tests/heritage-v152.test.mjs",
+      "sha256": "1ef5f5bc2595f8b3f5c1425d633d52a152d3383abc80659b56b828b7085c3f4a",
+      "bytes": 18618
+    },
+    {
+      "path": "tests/hunt-input-runtime.test.mjs",
+      "sha256": "fa4b05272ad673fdccc5c154c070f6d0ea17bd0ee14d56955e69fbd2f9cf2319",
+      "bytes": 13213
+    },
+    {
+      "path": "tests/hunt-melee-combat.test.mjs",
+      "sha256": "afc62f2591d243633ac74883916f0371071493f3a50bdd068bb9f0943149bc7a",
+      "bytes": 29048
+    },
+    {
+      "path": "tests/hunt-projectile-runtime.test.mjs",
+      "sha256": "19ce76af1f04d9cc6d4c10d301e9facfe5653bb423edb6ac34107f2f3cbc3c37",
+      "bytes": 11036
+    },
+    {
+      "path": "tests/hunt-systems.test.mjs",
+      "sha256": "1c4837ef167936779c1bd9844860a035b7571b1d7959c62eb21d3d3a5f5ec04c",
+      "bytes": 36086
+    },
+    {
+      "path": "tests/hunter-look-basics.test.mjs",
+      "sha256": "1fd795b5f1a040198d59e5b80cef7fbc927cf5112850ae503aae9700cca40e46",
+      "bytes": 4323
+    },
+    {
+      "path": "tests/hunter-official-part-art-v215.test.mjs",
+      "sha256": "fc9869b906505057336d418be676bd1ed3d5bd5b0d1d0ab424fdf9ec5895afd2",
+      "bytes": 3635
+    },
+    {
+      "path": "tests/hunter-rig-origin.test.mjs",
+      "sha256": "0b67ba91a98587cd7c5cc9a5844b7dc21c3fcb4a26cd34fc3ce345016369a027",
+      "bytes": 11575
+    },
+    {
+      "path": "tests/hunter-rig-v3.test.mjs",
+      "sha256": "710ab2070043d77dc29b20fb5e97bf14266993b60066ee1eaf77e415b715e1d3",
+      "bytes": 6344
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "sha256": "9ca79db8c0ff2d51ca9abad9c18f5cf4c5eadfcf9528bc15eba402a32e51f218",
+      "bytes": 18475
+    },
+    {
+      "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "sha256": "1af04bdddafafb1a69aca4eacf8561040ff40eef639cc519180126b17ec4d2ea",
+      "bytes": 25068
+    },
+    {
+      "path": "tests/produced-arsenal-pipeline.test.mjs",
+      "sha256": "10cea5a039b19c2ece33221fcc4630e512811e763e228442be592a64692ca8f9",
+      "bytes": 8835
+    },
+    {
+      "path": "tests/produced-arsenal-render.test.mjs",
+      "sha256": "81412703e9ce1a814dc575b88c31aa70455bb2207383aef6215c4207a500f90f",
+      "bytes": 9628
+    },
+    {
+      "path": "tests/produced-arsenal-save.test.mjs",
+      "sha256": "86b7230425e5deb714aabef9902f1e8619c91a1f16c00802b997bc4b95b53b60",
+      "bytes": 8151
+    },
+    {
+      "path": "tests/produced-arsenal.test.mjs",
+      "sha256": "9cf30c0ea8c9b748e053f762f68c1144fa2039a0c066fa8c12d3fb007ac09227",
+      "bytes": 12424
+    },
+    {
+      "path": "tests/produced-body-studies.test.mjs",
+      "sha256": "95b508f3a1b04a307f6e9a8d158ba0e6edee002b63b0bababf4f2877ac1fa7f2",
+      "bytes": 11118
+    },
+    {
+      "path": "tests/produced-customisation-lot08.test.mjs",
+      "sha256": "93f2fe447addeb63cab3db16b231709fecd3088a535a50d7a056d6bf07dca540",
+      "bytes": 4331
+    }
+  ]
+}

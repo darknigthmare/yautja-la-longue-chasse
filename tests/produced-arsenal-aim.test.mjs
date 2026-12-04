@@ -19,7 +19,7 @@ const bundle = await build({
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/hunterRig.ts";
-    export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, resolveHunterWeaponAttack } from "./app/game/systems/huntSystems.ts";
+    export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, resolveHunterWeaponAttack } from "./app/game/systems/huntSystems.ts";
   `, resolveDir: root, loader: "ts" },
   bundle: true, packages: "external", format: "cjs", platform: "node", target: "es2022",
   jsx: "automatic", write: false, logLevel: "silent",
@@ -31,7 +31,8 @@ const bind = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 }
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "clamp", "selectedHandWeapon", "equippedWeapon",
-  "applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer", "drawHunterHandWeapon", "solvePlayerRigFrame", "playerWeapon"];
+  "applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer", "drawHunterHandWeapon", "drawHunterWristCannon",
+  "hunterWeaponProjectileOrigin", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -207,4 +208,94 @@ test("the authored legacy bow aim convention remains unchanged in both renderers
     const dom = previewMarkup(f, input).match(/<img\b[^>]*data-rig-slot="weapon-yautja-bow"[^>]*>/);
     assert.ok(dom); matrixClose(cssLayerMatrix(dom[0]), expected, 0.0005);
   }
+});
+
+test("the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot", () => {
+  for (const facing of [-1, 1]) for (const localAim of [-0.5, 0, 0.5]) for (const morph of ["classic", "super", "feral"]) {
+    const aimAngle = facing > 0 ? localAim : Math.PI - localAim;
+    const f = fixture("wrist-cannon", "assassin-wrist-cannon-neca", true, facing, aimAngle);
+    f.appearance.bodyMorphId = morph;
+    assert.equal(f.visual.registration.anchor, "wrist-cannon");
+    assert.equal(runtime.selectedHandWeapon(f.loadout, 1), null);
+    const input = { pose: "idle", phase: 0, facing, aimAngle, wristAimAngle: aimAngle };
+    const frame = m.solveHunterRig(input), canvas = canvasRecorder();
+    runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    assert.equal(canvas.draws.length, 0, "no cannon in a hand layer");
+    runtime.drawHunterWristCannon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    assert.equal(canvas.draws.length, 1);
+    const actual = canvas.draws[0].matrix;
+    const markup = previewMarkup(f, input);
+    assert.match(markup, /data-rig-slot="gauntlet-base"/);
+    assert.match(markup, /data-rig-slot="gauntlet-lid"/);
+    assert.doesNotMatch(markup, /data-rig-slot="(?:produced-caster|caster-cannon|produced-weapon-wrist-cannon)"/);
+    const dom = domSourceMatrix(markup, "produced-wrist-cannon", f.visual);
+    matrixClose(dom, actual, 0.0005, `${morph}:${facing}:${localAim}`);
+    directionClose(vector(actual, { x: -1, y: 0 }), aimAngle);
+    const attachment = point(actual, f.visual.pivot);
+    assert.ok(Math.hypot(attachment.x - frame.anchors.handGrip.x, attachment.y - frame.anchors.handGrip.y) > 10);
+    assert.ok(Math.hypot(attachment.x - frame.anchors.muzzle.x, attachment.y - frame.anchors.muzzle.y) > 30);
+
+    // The live world frame is scaled/translated, while the actual Canvas transform
+    // and source mouth supply an independent expected firing origin.
+    const worldFrame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, aimAngle);
+    const worldCanvas = canvasRecorder();
+    runtime.drawHunterWristCannon(worldCanvas.context, f.state, f.loadout, f.assets, worldFrame, f.appearance);
+    const expectedMuzzle = point(worldCanvas.draws[0].matrix, f.visual.muzzle);
+    runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+    assert.equal(f.state.projectiles.length, 1);
+    pointClose(f.state.projectiles[0], expectedMuzzle);
+    directionClose({ x: f.state.projectiles[0].velocityX, y: f.state.projectiles[0].velocityY }, aimAngle);
+  }
+});
+
+test("wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged", () => {
+  const idle = m.solveHunterRig({ pose: "idle", facing: 1, phase: 0.2 });
+  const wrist = m.solveHunterRig({ pose: "idle", facing: 1, phase: 0.2, wristAimAngle: -0.3 });
+  for (const bone of ["armBackUpper", "armBackLower", "handBack"]) matrixClose(wrist.bones[bone], idle.bones[bone]);
+  assert.notDeepEqual(wrist.bones.armFrontLower, idle.bones.armFrontLower);
+  const hand = m.solveHunterRig({ pose: "idle", facing: 1, phase: 0.2, handAimAngle: 0.4 });
+  const both = m.solveHunterRig({ pose: "idle", facing: 1, phase: 0.2, handAimAngle: 0.4, wristAimAngle: -0.3 });
+  for (const bone of ["armBackUpper", "armBackLower", "handBack", "armFrontLower"]) matrixClose(both.bones[bone], hand.bones[bone]);
+  for (const pose of ["climb", "extract"]) {
+    const normal = m.solveHunterRig({ pose, facing: 1, phase: 0.2 });
+    const blocked = m.solveHunterRig({ pose, facing: 1, phase: 0.2, wristAimAngle: -0.3 });
+    for (const bone of ["armFrontUpper", "armFrontLower", "handFront", "armBackLower"]) {
+      matrixClose(blocked.bones[bone], normal.bones[bone]);
+    }
+  }
+});
+
+test("the mounted cannon follows the resting/climbing/extracting arm instead of residual aim", () => {
+  for (const pose of ["idle", "climb", "extract"]) for (const facing of [-1, 1]) {
+    const f = fixture("wrist-cannon", "assassin-wrist-cannon-neca", pose !== "idle", facing, -0.4);
+    f.state.player.climbing = pose === "climb";
+    f.state.trophyExtracting = pose === "extract";
+    assert.equal(runtime.wristCannonAimAngle(f.state), undefined);
+    const frame = m.solveHunterRig({ pose, facing, phase: 0 });
+    const canvas = canvasRecorder();
+    runtime.drawHunterWristCannon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    assert.equal(canvas.draws.length, 1, "the weapon remains physically mounted");
+    f.state.player.aimAngle = 1.1;
+    runtime.drawHunterWristCannon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    matrixClose(canvas.draws[0].matrix, canvas.draws[1].matrix);
+    const markup = previewMarkup(f, { pose, phase: 0, facing });
+    matrixClose(domSourceMatrix(markup, "produced-wrist-cannon", f.visual), canvas.draws[1].matrix, 0.0005);
+    assert.match(markup, /data-rig-slot="gauntlet-base"/);
+    if (pose !== "idle") {
+      runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+      assert.equal(f.state.projectiles.length, 0);
+      assert.equal(f.state.player.energy, 100);
+    }
+  }
+  const f = fixture("wrist-cannon", "assassin-wrist-cannon-neca", false, 1, -0.4);
+  assert.equal(runtime.wristCannonAimAngle(f.state), undefined);
+  runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+  assert.equal(f.state.projectiles.length, 1, "hip fire briefly presents the cannon");
+  assert.equal(runtime.wristCannonAimAngle(f.state), -0.4);
+  const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, runtime.wristCannonAimAngle(f.state));
+  const canvas = canvasRecorder();
+  runtime.drawHunterWristCannon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+  pointClose(f.state.projectiles[0], point(canvas.draws[0].matrix, f.visual.muzzle));
+  f.state.player.wristCannonFirePoseSeconds = 0;
+  assert.equal(runtime.wristCannonAimAngle(f.state), undefined);
 });

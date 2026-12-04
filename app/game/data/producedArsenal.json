@@ -317,6 +317,49 @@
       "canonicalFidelity": "not-certified-1-to-1"
     },
     {
+      "id": "assassin-wrist-cannon-neca",
+      "src": "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "width": 1983,
+      "height": 793,
+      "bounds": {
+        "x": 236,
+        "y": 125,
+        "width": 1497,
+        "height": 583
+      },
+      "pivot": {
+        "x": 1555,
+        "y": 683
+      },
+      "pivotStatus": "model-assisted-candidate-wrist-attachment",
+      "muzzle": {
+        "x": 248,
+        "y": 272
+      },
+      "registration": {
+        "anchor": "wrist-cannon",
+        "rigPivot": {
+          "x": 197.2,
+          "y": 185.8
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": -360,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "bytes": 981622,
+      "referenceIds": [
+        "v183-assassin-gauntlet-assassin-wrist-cannon-amovible"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
       "id": "assassin-wristblade-neca",
       "src": "/assets/produced-arsenal/assassin-wristblade-neca.png",
       "width": 1774,
@@ -2375,6 +2418,35 @@
       ],
       "grouping": "separate-pair-components",
       "note": "Deux composants de longueur différente rattachés au même variant_id de paire. PNG séparés conservés ; montage et échelle commune non validés.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "label": "Canon de poignet de l’Assassin — NECA",
+      "family": "wrist-cannon",
+      "character": "Assassin",
+      "binding": {
+        "kind": "weapon",
+        "id": "wrist-cannon"
+      },
+      "referenceIds": [
+        "v183-assassin-gauntlet-assassin-wrist-cannon-amovible"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+      ],
+      "defaultAssetId": "assassin-wrist-cannon-neca",
+      "visuals": [
+        {
+          "assetId": "assassin-wrist-cannon-neca",
+          "role": "main",
+          "state": "deployed"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Module canon et petit support articulé de l’Assassin. Équipement de poignet sur le gauntlet existant ; ni arme tenue, ni Plasmacaster d’épaule. Seule la vue déployée est disponible. La petite racine de fixation est reconstruite et le placement de travail reste à valider. Le profil de tir énergétique appartient au jeu, sans spécifications canoniques revendiquées.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

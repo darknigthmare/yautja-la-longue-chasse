@@ -151,8 +151,8 @@ test("a source containing the complete Boar caster arm does not duplicate the le
   }
 });
 
-test("the actual field HUD resolves all fifteen weapon families to existing artwork sources", () => {
-  assert.equal(m.WEAPONS.length, 15);
+test("the actual field HUD resolves all sixteen weapon families to existing artwork sources", () => {
+  assert.equal(m.WEAPONS.length, 16);
   for (const weapon of m.WEAPONS) {
     const markup = renderToStaticMarkup(createElement(m.HuntWeaponIcon, { id: weapon.id, shotLocked: false }));
     const produced = m.producedArsenalVisualFor({}, weapon.id);

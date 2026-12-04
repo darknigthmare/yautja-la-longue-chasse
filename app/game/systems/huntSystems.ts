@@ -314,6 +314,8 @@ const HUNTER_WEAPON_IDENTITIES: Readonly<
     maxTargetHits: 1, recovery: "none", noiseLoudness: 0.94, noiseRadius: 950 },
   "energy-rifle": { family: "energy", chargeSeconds: 1.3, meleeReachPx: 0, projectileRadius: 8,
     maxTargetHits: 1, recovery: "none", noiseLoudness: 0.9, noiseRadius: 850 },
+  "wrist-cannon": { family: "energy", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 6,
+    maxTargetHits: 1, recovery: "none", noiseLoudness: 0.8, noiseRadius: 700 },
   "spear-gun": { family: "spear-launcher", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 5,
     maxTargetHits: 1, recovery: "pickup", noiseLoudness: 0.58, noiseRadius: 520 },
   shuriken: { family: "thrown", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 8,
@@ -333,13 +335,18 @@ export function hunterMeleeWeaponFor(activeId: WeaponId, availableAmmo: number):
 }
 
 export function hunterWeaponIsCarried(weaponId: WeaponId): boolean {
-  return weaponId !== "wristblades" && weaponId !== "plasma-caster";
+  return weaponId !== "wristblades" && weaponId !== "plasma-caster" && weaponId !== "wrist-cannon";
 }
 
 /** Weapons whose firing origin follows the front hand instead of the shoulder mount. */
 export function hunterWeaponUsesHandAim(weaponId: WeaponId): boolean {
   return weaponId === "yautja-bow" || weaponId === "rifle" || weaponId === "energy-rifle"
     || weaponId === "spear-gun" || weaponId === "grappling-hook";
+}
+
+/** A forearm-mounted cannon raises only its own arm; it never uses the hand/shoulder mount. */
+export function hunterWeaponUsesWristAim(weaponId: WeaponId): boolean {
+  return weaponId === "wrist-cannon";
 }
 
 /** Game-tuned control effect, consumed by the hit event, never by merely equipping art. */

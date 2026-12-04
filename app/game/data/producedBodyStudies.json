@@ -359,6 +359,132 @@
       "note": "Vue de dos de l’adaptation originale pour un novice adulte du jeu, générée à partir du front du lot 09 et de la référence Scar NECA Series 14. Dos de la tenue anthracite, détails cachés et proportions reconstruits ; aucun costume Scar exact ni mesure biologique de jeunesse n’est établi. Silhouette entière, marges verticales courtes. Cette vue complète les angles d’inspection et ne valide ni le raccord des membres ni leur animation.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "elder-powerful-training-profile-left-lot11",
+      "studyId": "elder-powerful-training",
+      "label": "Ancien · gabarit puissant d’entraînement",
+      "bodyMorphId": "elder",
+      "buildId": "powerful",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "profile-left",
+      "src": "/assets/produced-bodies/elder-powerful-training-profile-left-lot11.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "1341ade4a501685e6614a716b7d7d76a1129a28063723fa37e9225c2789331a6",
+      "sourceUrls": [
+        "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+      ],
+      "note": "Profil gauche : côté anatomique gauche visible, regard vers la gauche de l’image. Vue du gabarit puissant guidée par son front LOT09 et la photo NECA Elder archivée. Même tenue anthracite originale ; détails latéraux et disposition des dreadlocks réinterprétés. La pose des membres crée une légère obliquité ; elle ne constitue pas une projection anatomique mesurée. Membres éloignés partiellement masqués, aucun raccord animé validé. Marges visibles : 34 px en haut et 37 px en bas, plus courtes que demandé.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "elder-powerful-training-profile-right-lot11",
+      "studyId": "elder-powerful-training",
+      "label": "Ancien · gabarit puissant d’entraînement",
+      "bodyMorphId": "elder",
+      "buildId": "powerful",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "profile-right",
+      "src": "/assets/produced-bodies/elder-powerful-training-profile-right-lot11.png",
+      "width": 1121,
+      "height": 1403,
+      "sha256": "02bf962b4f7f10f518e5da404c164a9bb0618cc55d77e63043897101f92767f4",
+      "sourceUrls": [
+        "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+      ],
+      "note": "Profil droit : côté anatomique droit visible, regard vers la droite de l’image. Vue générée séparément depuis le front du gabarit puissant et la photo NECA Elder archivée. Tenue anthracite originale conservée ; formes latérales, dreadlocks et détails des mains réinterprétés. Membres éloignés masqués par le profil. Aucun miroir logiciel, costume canonique exact ou raccord animé validé. Marges visibles : 41 px en haut et 37 px en bas, plus courtes que demandé.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "elder-powerful-training-rear-lot11",
+      "studyId": "elder-powerful-training",
+      "label": "Ancien · gabarit puissant d’entraînement",
+      "bodyMorphId": "elder",
+      "buildId": "powerful",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/elder-powerful-training-rear-lot11.png",
+      "width": 1121,
+      "height": 1403,
+      "sha256": "7a4fb157dbdda0669ba21fe840fe6f6eea96fbd4d032c88537f94ae2cb2a6ac9",
+      "sourceUrls": [
+        "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+      ],
+      "note": "Vue de dos du gabarit puissant, visage non visible. La tenue anthracite originale prolonge le front LOT09 ; dos, plis, coiffure arrière et placement des perles sont reconstruits. Les mains sont reliées aux manches, mais leur rotation et le détail des doigts ne sont pas certifiés. Cette quatrième illustration complète les angles d’inspection, sans constituer un rig ni une animation. Marges visibles : 42 px en haut et 37 px en bas, plus courtes que demandé.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "huntress-lean-training-profile-left-lot11",
+      "studyId": "huntress-lean-training",
+      "label": "Chasseresse · gabarit sec d’entraînement",
+      "bodyMorphId": "huntress",
+      "buildId": "lean",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "profile-left",
+      "src": "/assets/produced-bodies/huntress-lean-training-profile-left-lot11.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "e0008a2279892fad4d5ad1fb755f37f7c1addb5bfd05228ad9ad90cdf5c1d423",
+      "sourceUrls": [
+        "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/"
+      ],
+      "note": "Profil gauche : côté anatomique gauche visible, regard vers la gauche de l’image. Vue du gabarit sec guidée par son front LOT09 et le visuel officiel Valkyrie. Silhouette fine et tenue anthracite originale conservées ; relief latéral du masque et chute des dreadlocks reconstruits. Les membres éloignés sont masqués. Il ne s’agit pas du costume PHG exact ni d’une anatomie canonique mesurée ou d’un raccord animé. Marges visibles : 7 px en haut et 33 px en bas, plus courtes que demandé.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "huntress-lean-training-profile-right-lot11",
+      "studyId": "huntress-lean-training",
+      "label": "Chasseresse · gabarit sec d’entraînement",
+      "bodyMorphId": "huntress",
+      "buildId": "lean",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "profile-right",
+      "src": "/assets/produced-bodies/huntress-lean-training-profile-right-lot11.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "9bc521fc792de47b9c6a88d3a8d2e23cfdb597bc31004696f081100fea6de53b",
+      "sourceUrls": [
+        "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/"
+      ],
+      "note": "Profil droit : côté anatomique droit visible, regard vers la droite de l’image. Vue générée séparément depuis le front du gabarit sec et le visuel officiel Valkyrie. Silhouette fine et tenue anthracite originale conservées ; relief latéral du masque et chute des dreadlocks reconstruits. Les membres éloignés sont masqués. Aucun miroir logiciel, costume PHG exact ou raccord animé validé. Marges visibles : 9 px en haut et 32 px en bas, plus courtes que demandé.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "super-balanced-training-profile-left-lot11",
+      "studyId": "super-balanced-training",
+      "label": "Super Predator · gabarit athlétique d’entraînement",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "profile-left",
+      "src": "/assets/produced-bodies/super-balanced-training-profile-left-lot11.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "5339cd51cbd25fd164371c40bb0fb32b607ac8fbbfafd76fbfa9e79bb0832739",
+      "sourceUrls": [
+        "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+      ],
+      "note": "Profil gauche : côté anatomique gauche visible, regard vers la gauche de l’image. Vue du gabarit d’entraînement anthracite du LOT08, avec crâne gris et rouge et dreadlocks conservés ; détails latéraux réinterprétés et membres éloignés masqués. La photo NECA Series 2 est issue de l’archive de production antérieure ; son URL n’a pas été revalidée ce lot. Ce gabarit générique ne constitue ni le costume Berserker du film ni le Berserker PHG, et ne valide pas le rig. Marges visibles : 14 px en haut et 22 px en bas, plus courtes que demandé.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ]
 }

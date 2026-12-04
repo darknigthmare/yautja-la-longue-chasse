@@ -65,6 +65,20 @@ rejects(lambda: m.build(inventory, bad), 'Invalid asset path')
 `);
 });
 
+test("the mounted cannon requires a finite native muzzle inside its source image", () => {
+  python(`
+for value in [None, {'x':-1,'y':20}, {'x':248,'y':float('nan')}, {'x':248,'y':99999}]:
+    bad = copy.deepcopy(assets)
+    cannon = next(asset for asset in bad['assets'] if asset['assetId'] == 'assassin-wrist-cannon-neca')
+    cannon['sourceMuzzle'] = value
+    rejects(lambda: m.build(inventory, bad), 'source muzzle')
+result = m.build(inventory, assets)
+cannon = next(asset for asset in result['assets'] if asset['id'] == 'assassin-wrist-cannon-neca')
+assert cannon['registration']['anchor'] == 'wrist-cannon'
+assert cannon['muzzle'] == {'x':248,'y':272}
+`);
+});
+
 test("PNG alpha is decoded for all five scanline filters and opaque or empty cutouts are rejected", () => {
   python(`
 def chunk(kind, payload):
