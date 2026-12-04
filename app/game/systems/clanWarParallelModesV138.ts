@@ -24,6 +24,7 @@ export function commandWarAssaultSurgeV138(
  const mission=state.active,arena=mission?.assault;
  if(state.sourceSha!==rules.metadata.sha256||mission?.mode!=="assault"||!arena)
   return deny(state,"Front d'assaut V6 absent ou source invalide.");
+ if(arena.mapV238)return deny(state,"Ce terrain exige un trajet continu : utilisez les destinations et passages du Dock.");
  if(warAssaultSupportBlocksCombatV237(arena,teamId))
   return deny(state,"Interrompez la prise en charge avant la percée ; le repli général conserve sa cadence physique.");
  if(!mission.teamIds.includes(teamId)||!arena.launched.includes(teamId)||

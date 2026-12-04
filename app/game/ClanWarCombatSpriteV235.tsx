@@ -2,11 +2,11 @@ import { resolveCombatArtV235, combatFrameV235, type CombatMotionV235 } from "./
 import ClanWarUnitSprite from "./ClanWarUnitSprite";
 import type { ClanWarUnitFacing } from "./systems/clanWarUnitSprites";
 
-export default function ClanWarCombatSpriteV235({ unitId, facing, bodyHeight = 66, motion = "idle", time = 0, label, decorative = false, className }: {
+export default function ClanWarCombatSpriteV235({ unitId, facing, bodyHeight = 66, motion = "idle", actionSemantic, time = 0, label, decorative = false, className }: {
   unitId: string; facing: ClanWarUnitFacing; bodyHeight?: number; motion?: CombatMotionV235;
-  time?: number; label?: string; decorative?: boolean; className?: string;
+  actionSemantic?: string; time?: number; label?: string; decorative?: boolean; className?: string;
 }) {
-  const art = resolveCombatArtV235(unitId, facing, motion);
+  const art = resolveCombatArtV235(unitId, facing, motion, actionSemantic);
   if (!art) return <ClanWarUnitSprite unitId={unitId} facing={facing} bodyHeight={bodyHeight} label={label} decorative={decorative} className={className}/>;
   const frame = combatFrameV235(art, time), scale = bodyHeight / art.referenceBodyHeight;
   return <svg className={className} width={frame.width * scale} height={frame.height * scale}

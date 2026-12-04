@@ -2,6 +2,8 @@ import type {WarRulesV6} from "./clanWarBibleV6";
 import {warOuterTravelLedgerV145} from "./clanWarTravelLedgerV145";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
 import {extractWarAssaultSupportV237} from "./clanWarAssaultCareV237";
+import {warAssaultAtExitV238} from "./clanWarAssaultMapsV238";
+import {extractWarAssaultMapV238,warAssaultObjectivesDoneV238} from "./clanWarAssaultMissionsV238";
 
 /**
  * Original V137 gameplay features. They operate only on the separate V115
@@ -26,13 +28,15 @@ export function withdrawWarAssaultSquadV137(
    (assault.extractedIds??[]).includes(teamId))
   return reject(state,"Seule une formation encore engagée et non retirée peut se replier.");
  const actor=assault.actors.find(a=>a.side==="ally"&&a.teamId===teamId&&a.hp>0);
- if(!actor||actor.x>18||actor.x<0)
+ if(!actor||!warAssaultAtExitV238(assault,actor)||actor.x<0)
   return reject(state,"Repli refusé : détachement vivant à ramener physiquement près de son bastion.");
  if(assault.ap<10)return reject(state,"Le couloir de repli exige 10 AP de simulation.");
  const next={...assault,ap:assault.ap-10,
   actors:assault.actors.filter(a=>a.id!==actor.id),
   ...(assault.supportV237?{supportV237:extractWarAssaultSupportV237(assault,teamId)}:{}),
+  ...(assault.mapV238?{mapV238:extractWarAssaultMapV238(assault,teamId)}:{}),
   extractedIds:[...(assault.extractedIds??[]),teamId]};
+ if(next.mapV238)next.mapV238={...next.mapV238,objectiveDone:warAssaultObjectivesDoneV238(next)};
  return accept({...state,active:{...mission,assault:next}},
   "Détachement "+teamId+" retiré vivant du bastion : 10 AP engagés. Retour sans recrutement ni annexion.");
 }

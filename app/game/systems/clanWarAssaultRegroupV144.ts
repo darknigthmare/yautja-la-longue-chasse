@@ -15,6 +15,7 @@ export function regroupWarAssaultV144(
  const fail=(message:string):WarOperationsUpdateV115=>({state,accepted:false,message});
  if(state.sourceSha!==rules.metadata.sha256||battle?.mode!=="assault"||!field)
   return fail("L'ordre de regroupement exige un assaut V6 actif.");
+ if(field.mapV238)return fail("Choisissez un point de rendez-vous du terrain ; les positions ne peuvent pas sauter une rampe.");
  if(warAssaultSupportBlocksCombatV237(field,supportId))
   return fail("Interrompez la prise en charge avant de déplacer le soutien ; le repli général est déjà engagé.");
  if(supportId===leaderId||!battle.teamIds.includes(supportId)||

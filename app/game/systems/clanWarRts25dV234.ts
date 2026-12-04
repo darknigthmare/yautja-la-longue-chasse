@@ -63,10 +63,19 @@ export interface WarRtsScenarioControlV234 {
   sightScreens: { x: number; y: number; width: number; height: number }[];
   passiveUnitIds: string[]; scriptedEnemyIds: string[];
   movementScale: Record<string, number>;
+  /** Source-validated V238 geometry/gabarits, not serialized unit statistics. */
+  unitTerrain?: Record<string, WarRtsTerrainV234>;
+  movementGates?: { id: string; x: number; y: number; width: number; height: number; capacity: number }[];
+  nonCombatantIds?: string[];
+  enemyPriorityUnitIds?: string[];
 }
 /** A newer source-validated wrapper owns terminal and partial extraction
  * checks. Direct V234/235/236 loads retain their original strict checks. */
-export interface WarRtsRestorePolicyV234 { missionManaged: true }
+export interface WarRtsRestorePolicyV234 {
+  missionManaged: true; terrain?: WarRtsTerrainV234;
+  evacuatedEnemyIds?: readonly string[]; downInDynamicSolids?: boolean;
+  buriedDropAreas?: readonly { x: number; y: number; width: number; height: number }[];
+}
 export interface WarRtsStateV234 {
   version: 234; mode: "free-exercise"; sourceSha: string;
   mission: WarRtsMissionV129; map: WarSourceMapV128; terrain: WarRtsTerrainV234;
@@ -299,9 +308,10 @@ function refreshFog(s: WarRtsStateV234) {
   s.explored = [...explored]; s.nextFogAt = s.time + .2;
 }
 export const WAR_RTS_FOG_SIZE_V234 = FOG;
+export function terrainWarRtsUnitV234(s: WarRtsStateV234, u: WarRtsUnitV234): WarRtsTerrainV234 { return s.scenarioControl?.unitTerrain?.[u.id] ?? s.terrain; }
 function planOrder(s: WarRtsStateV234, unit: WarRtsUnitV234, order: WarRtsOrderV234) {
   unit.order = copyOrder(order); unit.path = [];
-  if (order.point) unit.path = findPathWarRts25dV234(s.terrain, unit, order.point, unit.radius, s.power) ?? [];
+  if (order.point) unit.path = findPathWarRts25dV234(terrainWarRtsUnitV234(s, unit), unit, order.point, unit.radius, s.power) ?? [];
   unit.repathAt = s.time + .65;
 }
 function finishOrder(s: WarRtsStateV234, u: WarRtsUnitV234) {
@@ -340,10 +350,10 @@ export function commandWarRts25dV234(current: WarRtsStateV234, command: WarRtsCo
       const lateral = formation === "column" ? (i % 2 - .5) * 23 : formation === "line" ? (i - (selected.length - 1) / 2) * 24 : (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 21;
       const back = formation === "column" ? Math.floor(i / 2) * 26 : formation === "line" ? 0 : Math.ceil(i / 2) * 20;
       const desired = { x: command.point.x - cos * back - sin * lateral, y: command.point.y - sin * back + cos * lateral };
-      const goal = freePoint(current.terrain, desired, used, unit.radius, current.power);
+      const terrain = terrainWarRtsUnitV234(current, unit), goal = freePoint(terrain, desired, used, unit.radius, current.power);
       if (!goal || command.queued && unit.queue.length >= 8) return fail("Destination bloquée ou file de huit ordres déjà pleine.");
       const start = command.queued ? unit.queue.at(-1)?.point ?? unit.order.point ?? unit : unit;
-      const path = findPathWarRts25dV234(current.terrain, start, goal, unit.radius, current.power);
+      const path = findPathWarRts25dV234(terrain, start, goal, unit.radius, current.power);
       if (!path) return fail("Aucun passage praticable pour toute la formation.");
       used.push(goal); orders.push({ id: unit.id, order: { kind: command.kind, point: goal }, path });
     }
@@ -358,7 +368,7 @@ export function commandWarRts25dV234(current: WarRtsStateV234, command: WarRtsCo
   }
   if (command.kind === "attack") {
     const target = visibleWarRts25dEnemiesV234(current).find(u => u.id === command.targetId);
-    if (!target) return fail("La cible doit être vivante et réellement visible.");
+    if (!target || current.scenarioControl?.nonCombatantIds?.includes(target.id)) return fail("La cible doit être hostile, vivante et réellement visible.");
     if (command.queued && selected.some(u => u.queue.length >= 8)) return fail("La file d'ordres est pleine.");
     const s = clone(current);
     for (const u of s.units.filter(u => ids.has(u.id))) {
@@ -403,13 +413,14 @@ export function commandWarRts25dV234(current: WarRtsStateV234, command: WarRtsCo
   return fail("Ordre inconnu.");
 }
 function moveUnit(s: WarRtsStateV234, u: WarRtsUnitV234, dt: number) {
+  const terrain = terrainWarRtsUnitV234(s, u);
   while (u.path.length && distance(u, u.path[0]) < 1) u.path.shift();
   let goal = u.path[0]; if (!goal) return;
   if (s.time >= u.repathAt) {
     const stationary = s.units.filter(o => o.id !== u.id && alive(o) && !o.path.length && distance(o, u) < 160);
     const length = distance(u, goal), fraction = Math.min(1, 8 / length), ahead = { x: u.x + (goal.x - u.x) * fraction, y: u.y + (goal.y - u.y) * fraction };
     if (stationary.some(o => segmentCircle(u, ahead, o, u.radius + o.radius + .5))) {
-      const detour = findPathWarRts25dV234(s.terrain, u, goal, u.radius, s.power, stationary);
+      const detour = findPathWarRts25dV234(terrain, u, goal, u.radius, s.power, stationary);
       u.repathAt = s.time + .7;
       if (detour?.length) { u.path = [...detour, ...u.path.slice(1)]; goal = u.path[0]; }
     }
@@ -418,11 +429,15 @@ function moveUnit(s: WarRtsStateV234, u: WarRtsUnitV234, dt: number) {
   const others = s.units.filter(o => o.id !== u.id && alive(o) && distance(o, u) < 70);
   for (const turn of [0, .45, -.45, .85, -.85, 1.25, -1.25, 1.6, -1.6, 2.1, -2.1]) {
     const angle = base + turn, p = { x: u.x + Math.cos(angle) * amount, y: u.y + Math.sin(angle) * amount };
-    if (!clearSegmentWarRts25dV234(s.terrain, u, p, u.radius, s.power) || others.some(o => distance(p, o) < u.radius + o.radius + .5)) continue;
+    const gateFull = s.scenarioControl?.movementGates?.some(g => {
+      const within = (v: WarRtsPointV234, r = 0) => v.x >= g.x - r && v.x <= g.x + g.width + r && v.y >= g.y - r && v.y <= g.y + g.height + r;
+      return !within(u, u.radius) && within(p, u.radius) && s.units.filter(v => alive(v) && v.id !== u.id && within(v, v.radius)).length >= g.capacity;
+    });
+    if (gateFull || !clearSegmentWarRts25dV234(terrain, u, p, u.radius, s.power) || others.some(o => distance(p, o) < u.radius + o.radius + .5)) continue;
     u.x = p.x; u.y = p.y; u.facing = angle;
     if (distance(u, goal) < 1) u.path.shift();
-    else if (turn && !clearSegmentWarRts25dV234(s.terrain, u, goal, u.radius, s.power)) {
-      const remainder = findPathWarRts25dV234(s.terrain, u, goal, u.radius, s.power);
+    else if (turn && !clearSegmentWarRts25dV234(terrain, u, goal, u.radius, s.power)) {
+      const remainder = findPathWarRts25dV234(terrain, u, goal, u.radius, s.power);
       if (remainder) u.path = [...remainder, ...u.path.slice(1)];
     }
     return;
@@ -434,10 +449,10 @@ function attackTarget(s: WarRtsStateV234, u: WarRtsUnitV234): WarRtsUnitV234 | n
   const stance = s.combatModifiers?.stances[u.id], zone = s.combatModifiers?.guardZones[u.id];
   if (stance === "hold-fire" && u.order.kind !== "attack") return null;
   const vision = visionWarRts25dV234(s, u);
-  const enemies = s.units.filter(v => v.side !== u.side && alive(v) && distance(u, v) <= vision && sight(s, u, v) &&
+  const enemies = s.units.filter(v => v.side !== u.side && alive(v) && !s.scenarioControl?.nonCombatantIds?.includes(v.id) && distance(u, v) <= vision && sight(s, u, v) &&
     (u.order.kind === "attack" || !zone || distance(zone.anchor, v) <= zone.radius && Math.abs(Math.atan2(Math.sin(Math.atan2(v.y - u.y, v.x - u.x) - zone.facing), Math.cos(Math.atan2(v.y - u.y, v.x - u.x) - zone.facing))) <= zone.arc / 2));
   if (u.order.kind === "attack") return enemies.find(v => v.id === u.order.targetId) ?? null;
-  const priority = s.combatModifiers?.priorities[u.id] ?? [];
+  const priority = [...(u.side === "enemy" ? s.scenarioControl?.enemyPriorityUnitIds ?? [] : []), ...(s.combatModifiers?.priorities[u.id] ?? [])];
   const rank = (v: WarRtsUnitV234) => { const i = priority.indexOf(v.id); return i < 0 ? 1000 : i; };
   return enemies.filter(v => distance(u, v) <= (u.side === "enemy" || u.order.kind === "attack-move" || stance === "aggressive" ? vision : u.range))
     .sort((a, b) => rank(a) - rank(b) || distance(u, a) - distance(u, b) || a.id.localeCompare(b.id))[0] ?? null;
@@ -504,8 +519,8 @@ function update(s: WarRtsStateV234, dt: number) {
     const pursue = target && (u.side === "enemy" || u.order.kind === "attack" || u.order.kind === "attack-move" || s.combatModifiers?.stances[u.id] === "aggressive");
     if (pursue && s.time >= u.repathAt) {
       const angle = Math.atan2(u.y - target.y, u.x - target.x), desired = { x: target.x + Math.cos(angle) * u.range * .76, y: target.y + Math.sin(angle) * u.range * .76 };
-      const goal = freePoint(s.terrain, desired, [], u.radius, s.power);
-      if (goal) u.path = findPathWarRts25dV234(s.terrain, u, goal, u.radius, s.power) ?? [];
+      const terrain = terrainWarRtsUnitV234(s, u), goal = freePoint(terrain, desired, [], u.radius, s.power);
+      if (goal) u.path = findPathWarRts25dV234(terrain, u, goal, u.radius, s.power) ?? [];
       u.repathAt = s.time + .7;
       if (u.order.kind === "attack") u.order.point = copyPoint(target);
     }
@@ -514,7 +529,7 @@ function update(s: WarRtsStateV234, dt: number) {
     if (!u.path.length && !pursue) {
       if (u.order.kind === "move") finishOrder(s, u);
       else if (u.order.kind === "attack-move") {
-        if (u.order.point && distance(u, u.order.point) > 5 && s.time >= u.repathAt) { u.path = findPathWarRts25dV234(s.terrain, u, u.order.point, u.radius, s.power) ?? []; u.repathAt = s.time + .7; }
+        if (u.order.point && distance(u, u.order.point) > 5 && s.time >= u.repathAt) { u.path = findPathWarRts25dV234(terrainWarRtsUnitV234(s, u), u, u.order.point, u.radius, s.power) ?? []; u.repathAt = s.time + .7; }
         else if (!u.order.point || distance(u, u.order.point) <= 5) finishOrder(s, u);
       }
     }
@@ -585,6 +600,7 @@ export function restoreWarRts25dV234(raw: unknown, rules: Rules, reinforcementRo
     const v: unknown = typeof raw === "string" ? JSON.parse(raw) : raw;
     if (!record(v) || v.version !== 234 || v.mode !== "free-exercise" || v.sourceSha !== rules.metadata.sha256 || typeof v.missionId !== "string") return null;
     const s = createWarRts25dV234(v.missionId, rules);
+    if (policy?.terrain) s.terrain = policy.terrain;
     // V235 may restore paid arrivals, using source-derived profiles only. The
     // caller validates its payment ledger; snapshots never provide unit stats.
     if (reinforcementRoster.length > 16 || new Set(reinforcementRoster.map(r => r.squadId)).size !== reinforcementRoster.length) return null;
@@ -609,10 +625,10 @@ export function restoreWarRts25dV234(raw: unknown, rules: Rules, reinforcementRo
     }
     for (const original of s.units) {
       const u = v.units.find((item: unknown) => record(item) && item.id === original.id);
-      if (!record(u) || !finitePoint(u) || !canStandWarRts25dV234(s.terrain, u, original.radius, s.power || u.status === "down") || !bounded(u.hp, 0, original.maxHp) ||
+      if (!record(u) || !finitePoint(u) || (!(policy?.downInDynamicSolids && u.status === "down" && u.x >= 0 && u.y >= 0 && u.x <= s.terrain.width && u.y <= s.terrain.height) && !canStandWarRts25dV234(s.terrain, u, original.radius, s.power || u.status === "down")) || !bounded(u.hp, 0, original.maxHp) ||
         !bounded(u.facing, -Math.PI * 2, Math.PI * 2) || !bounded(u.cooldown, 0, 10) || !bounded(u.repathAt, 0, s.time + 10) ||
         !["active", "down", "evacuated"].includes(String(u.status)) || (u.hp === 0) !== (u.status === "down") ||
-        u.status === "evacuated" && (original.side !== "ally" || !policy?.missionManaged && s.phase !== "victory") ||
+        u.status === "evacuated" && (original.side !== "ally" && !policy?.evacuatedEnemyIds?.includes(original.id) || !policy?.missionManaged && s.phase !== "victory") ||
         !validOrder(u.order) || !Array.isArray(u.path) || u.path.length > 1000 || !Array.isArray(u.queue) || u.queue.length > 8 || !u.queue.every(validOrder)) return null;
       let previous: WarRtsPointV234 = u;
       for (const p of u.path) {

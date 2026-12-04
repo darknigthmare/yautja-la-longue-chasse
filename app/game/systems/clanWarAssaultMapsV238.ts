@@ -1,0 +1,170 @@
+import { CLAN_WAR_VARIANT_ATLAS_V120 } from "./clanWarVariantAtlasV120";
+import type { WarRulesV6 } from "./clanWarBibleV6";
+import type { WarAssaultV115, WarMissionActorV115 } from "./clanWarOperationsV115";
+
+/** V120 specifies situations, not coordinates. These two explicit graph
+ * interpretations are authored V238 balance, never 300 finished maps. */
+export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-004", "CW120-A-OR-010", "CW120-A-OR-019"] as const;
+export type WarAssaultScenarioIdV238 = typeof WAR_ASSAULT_SCENARIOS_V238[number];
+export type WarAssaultLayoutIdV238 = "CW120-A-OR-004" | "CW120-A-OR-010";
+export interface WarAssaultPositionV238 { edgeId: string; offset: number }
+export interface WarAssaultPointV238 { x: number; height: number }
+export interface WarAssaultNodeV238 extends WarAssaultPointV238 {
+  id: string; name: string; kind: "entry" | "rival" | "cover" | "passage" | "post";
+  integrity: number; radius: number;
+}
+export interface WarAssaultEdgeV238 {
+  id: string; from: string; to: string; name: string;
+  kind: "ground" | "ramp" | "bridge" | "tunnel";
+  speed: number; maxPc: number; blockedBy?: string;
+}
+export interface WarAssaultPostV238 {
+  id: string; name: string; nodeId: string; kind: "lock" | "occupy" | "battery";
+  requires?: string; work: number; hp: number;
+}
+export interface WarAssaultLayoutV238 {
+  id: WarAssaultLayoutIdV238; name: string; sourceLayout: string;
+  nodes: WarAssaultNodeV238[]; edges: WarAssaultEdgeV238[];
+  screens: { id: string; x: number; height: number; width: number; rise: number }[];
+  posts: WarAssaultPostV238[]; limit: number;
+}
+export interface WarAssaultStrandedFormationV238 {
+  id: string; originMissionId: string; territoryId: string; layoutId: WarAssaultLayoutIdV238;
+  actor: WarMissionActorV115; carriedPatientId: string | null;
+  specialSpent: boolean; medicalSpent: boolean; skill: "lock" | "rupture" | "net" | null;
+}
+export interface WarAssaultStrandedSiteV238 {
+  territoryId: string; layoutId: WarAssaultLayoutIdV238; originMissionId: string;
+  posts: WarAssaultMapStateV238["posts"]; covers: { id: string; integrity: number }[];
+}
+export interface WarAssaultMapStateV238 {
+  version: 238; scenarioId: WarAssaultScenarioIdV238; layoutId: WarAssaultLayoutIdV238;
+  posts: { id: string; hp: number; progress: number; done: boolean }[];
+  orders: Record<string, { nodeId: string; issuedAtTick: number }>;
+  work: Record<string, { postId: string; startedAtTick: number; position: WarAssaultPositionV238 }>;
+  shotUntil: Record<string, number>; isolatedTeamIds: string[];
+  origins: WarAssaultStrandedFormationV238[]; recoveredTeamIds: string[];
+  objectiveDone: boolean;
+}
+export interface WarAssaultMapEventV238 {
+  kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous";
+  actorId?: string; postId?: string; targetTeamId?: string; amount?: number;
+}
+const node = (id: string, name: string, x: number, height: number, kind: WarAssaultNodeV238["kind"], integrity = 0): WarAssaultNodeV238 =>
+  ({ id, name, x, height, kind, integrity, radius: kind === "post" ? 3 : 4 });
+const edge = (id: string, from: string, to: string, name: string, kind: WarAssaultEdgeV238["kind"] = "ground", speed = 1, maxPc = 12, blockedBy?: string): WarAssaultEdgeV238 =>
+  ({ id, from, to, name, kind, speed, maxPc, ...(blockedBy ? { blockedBy } : {}) });
+const source = (id: string) => CLAN_WAR_VARIANT_ATLAS_V120.find(item => item.id === id)!;
+const layouts: Record<WarAssaultLayoutIdV238, WarAssaultLayoutV238> = {
+  "CW120-A-OR-004": {
+    id: "CW120-A-OR-004", name: "Terrasses du double verrou", sourceLayout: source("CW120-A-OR-004").environment.layout, limit: 165,
+    nodes: [node("entry", "Brèche de retour", 6, 0, "entry"), node("approach", "Abri inférieur", 22, 0, "cover", 12),
+      node("lower", "Galerie de contournement", 44, 0, "cover", 14), node("threshold", "Seuil de la rampe est", 66, 0, "passage", 16),
+      node("rear", "Sortie du contournement", 86, 0, "cover", 10), node("rival", "Porte des réserves adverses", 95, 0, "rival"),
+      node("lock-first", "Premier verrou · terrasse basse", 34, 14, "post", 14),
+      node("lock-second", "Second verrou · terrasse haute", 66, 22, "post", 16), node("upper-east", "Balcon oriental", 82, 12, "cover", 12)],
+    edges: [edge("entry-road", "entry", "approach", "Approche dégagée"), edge("lower-west", "approach", "lower", "Détour inférieur"),
+      edge("lower-gallery", "lower", "threshold", "Galerie sous les terrasses", "tunnel", .8), edge("lower-east", "threshold", "rear", "Chemin de retour"),
+      edge("rival-road", "rear", "rival", "Arrivée visible des réserves"), edge("west-ramp", "approach", "lock-first", "Rampe légère · 3 PC maximum", "ramp", .7, 3),
+      edge("upper-span", "lock-first", "lock-second", "Passerelle verrouillée", "bridge", .85, 6, "first-lock"),
+      edge("east-ramp", "threshold", "upper-east", "Rampe de contournement", "ramp", .65),
+      edge("upper-return", "upper-east", "lock-second", "Corniche du second verrou", "bridge", .8, 6),
+      edge("rear-ramp", "upper-east", "rear", "Descente arrière", "ramp", .7)],
+    screens: [{ id: "terrace-mass", x: 43, height: 3, width: 18, rise: 9 }],
+    posts: [{ id: "first-lock", name: "Rétracter le premier verrou", nodeId: "lock-first", kind: "lock", work: 3, hp: 0 },
+      { id: "second-lock", name: "Neutraliser le second verrou", nodeId: "lock-second", kind: "lock", requires: "first-lock", work: 3, hp: 0 }],
+  },
+  "CW120-A-OR-010": {
+    id: "CW120-A-OR-010", name: "Deux versants et batterie haute", sourceLayout: source("CW120-A-OR-010").environment.layout, limit: 150,
+    nodes: [node("entry", "Brèche de retour", 6, 0, "entry"), node("approach", "Versant occidental", 24, 0, "cover", 10),
+      node("lower", "Rive couverte", 42, 0, "cover", 18), node("ford", "Détour du bassin", 56, -10, "passage", 10),
+      node("rear", "Versant oriental", 82, 0, "cover", 12), node("rival", "Passage des réserves adverses", 95, 0, "rival"),
+      node("threshold", "Crête d’observation", 40, 18, "passage", 14), node("battery", "Relais de la batterie haute", 64, 22, "post", 18),
+      node("upper-east", "Rampe orientale", 82, 14, "cover", 10)],
+    edges: [edge("entry-road", "entry", "approach", "Approche dégagée"), edge("west-bank", "approach", "lower", "Rive basse"),
+      edge("ford-west", "lower", "ford", "Descente du bassin", "ramp", .65), edge("ford-east", "ford", "rear", "Détour humide", "ground", .6),
+      edge("rival-road", "rear", "rival", "Pente d’arrivée"), edge("west-ramp", "approach", "threshold", "Montée de crête · 3 PC maximum", "ramp", .6, 3),
+      edge("ridge", "threshold", "battery", "Passage supérieur exposé", "bridge", .9, 6),
+      edge("east-ridge", "battery", "upper-east", "Contre-crête", "bridge", .85), edge("east-ramp", "upper-east", "rear", "Grande rampe orientale", "ramp", .7)],
+    screens: [{ id: "ridge-mass", x: 46, height: 3, width: 23, rise: 12 }],
+    posts: [{ id: "occupy-ridge", name: "Occuper la crête", nodeId: "threshold", kind: "occupy", work: 2, hp: 0 },
+      { id: "high-battery", name: "Neutraliser le relais de tir", nodeId: "battery", kind: "battery", requires: "occupy-ridge", work: 0, hp: 18 }],
+  },
+};
+export function warAssaultLayoutV238(id: unknown): WarAssaultLayoutV238 | null {
+  return id === "CW120-A-OR-004" || id === "CW120-A-OR-010" ? layouts[id] : null;
+}
+export function warAssaultScenarioV238(id: string) {
+  return WAR_ASSAULT_SCENARIOS_V238.includes(id as WarAssaultScenarioIdV238) ? source(id) : null;
+}
+export function warAssaultEdgeLengthV238(map: WarAssaultLayoutV238, path: WarAssaultEdgeV238): number {
+  const a = map.nodes.find(item => item.id === path.from)!, b = map.nodes.find(item => item.id === path.to)!;
+  return Math.hypot(a.x - b.x, a.height - b.height);
+}
+export function warAssaultNodePositionV238(map: WarAssaultLayoutV238, nodeId: string): WarAssaultPositionV238 {
+  const path = map.edges.find(item => item.from === nodeId || item.to === nodeId)!;
+  return { edgeId: path.id, offset: path.from === nodeId ? 0 : warAssaultEdgeLengthV238(map, path) };
+}
+export function warAssaultPointV238(map: WarAssaultLayoutV238, position: WarAssaultPositionV238): WarAssaultPointV238 {
+  const path = map.edges.find(item => item.id === position.edgeId)!;
+  const a = map.nodes.find(item => item.id === path.from)!, b = map.nodes.find(item => item.id === path.to)!;
+  const t = position.offset / warAssaultEdgeLengthV238(map, path);
+  return { x: a.x + (b.x - a.x) * t, height: a.height + (b.height - a.height) * t };
+}
+export function validWarAssaultPositionV238(map: WarAssaultLayoutV238, value: unknown): value is WarAssaultPositionV238 {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const p = value as WarAssaultPositionV238, path = map.edges.find(item => item.id === p.edgeId);
+  return !!path && Number.isFinite(p.offset) && p.offset >= 0 && p.offset <= warAssaultEdgeLengthV238(map, path) + 1e-8;
+}
+export function warAssaultActorPointV238(actor: Pick<WarMissionActorV115, "x" | "assaultPositionV238">, layoutId?: string): WarAssaultPointV238 {
+  const map = warAssaultLayoutV238(layoutId);
+  return map && actor.assaultPositionV238 ? warAssaultPointV238(map, actor.assaultPositionV238) : { x: actor.x, height: 0 };
+}
+export function warAssaultDistanceV238(a: Pick<WarMissionActorV115, "x" | "assaultPositionV238">, b: Pick<WarMissionActorV115, "x" | "assaultPositionV238">, layoutId?: string): number {
+  const p = warAssaultActorPointV238(a, layoutId), q = warAssaultActorPointV238(b, layoutId);
+  return Math.hypot(p.x - q.x, p.height - q.height);
+}
+function intersects(p: WarAssaultPointV238, q: WarAssaultPointV238, box: WarAssaultLayoutV238["screens"][number]): boolean {
+  let lo = 0, hi = 1;
+  for (const [start, delta, min, max] of [[p.x, q.x - p.x, box.x, box.x + box.width], [p.height, q.height - p.height, box.height, box.height + box.rise]]) {
+    if (Math.abs(delta) < 1e-9) { if (start < min || start > max) return false; continue; }
+    const t1 = (min - start) / delta, t2 = (max - start) / delta;
+    lo = Math.max(lo, Math.min(t1, t2)); hi = Math.min(hi, Math.max(t1, t2));
+    if (lo > hi) return false;
+  }
+  return hi > .001 && lo < .999;
+}
+export function warAssaultLineOfSightV238(arena: WarAssaultV115, a: WarMissionActorV115, b: WarMissionActorV115): boolean {
+  const map = warAssaultLayoutV238(arena.mapV238?.layoutId);
+  return !map || !map.screens.some(box => intersects(warAssaultActorPointV238(a, map.id), warAssaultActorPointV238(b, map.id), box));
+}
+export function warAssaultVisibleV238(arena: WarAssaultV115, observer: WarMissionActorV115, target: WarMissionActorV115, rules: WarRulesV6): boolean {
+  const distance = warAssaultDistanceV238(observer, target, arena.mapV238?.layoutId);
+  if (target.assaultCloak?.active && distance > (observer.unitId === "W3-U04" ? 7 : 2)) return false;
+  if (!arena.mapV238) return true;
+  const vision = Math.max(22, Math.min(38, 18 + (rules.units.find(unit => unit.id === observer.unitId)?.range ?? 1) * 2));
+  return distance <= vision && warAssaultLineOfSightV238(arena, observer, target);
+}
+export function warAssaultTargetableV238(arena: WarAssaultV115, observer: WarMissionActorV115, target: WarMissionActorV115, rules: WarRulesV6): boolean {
+  if (!warAssaultVisibleV238(arena, observer, target, rules)) return false;
+  if (!arena.mapV238) return !arena.actors.some(other => other.side !== observer.side && other.hp > 0 && other.id !== target.id && Math.abs(other.x - observer.x) < Math.abs(target.x - observer.x));
+  const a = warAssaultActorPointV238(observer, arena.mapV238.layoutId), b = warAssaultActorPointV238(target, arena.mapV238.layoutId);
+  const dx = b.x - a.x, dy = b.height - a.height, length2 = dx * dx + dy * dy;
+  return !arena.actors.some(other => {
+    if (other.side === observer.side || other.hp <= 0 || other.id === target.id || length2 < 1e-6) return false;
+    const p = warAssaultActorPointV238(other, arena.mapV238!.layoutId), t = ((p.x - a.x) * dx + (p.height - a.height) * dy) / length2;
+    return t > 0 && t < 1 && Math.hypot(p.x - a.x - t * dx, p.height - a.height - t * dy) < .75;
+  });
+}
+export function warAssaultMapActorVisibleV238(arena: WarAssaultV115, actor: WarMissionActorV115, rules: WarRulesV6): boolean {
+  return actor.side === "ally" || !arena.mapV238 || arena.actors.some(ally => ally.side === "ally" && ally.hp > 0 && warAssaultVisibleV238(arena, ally, actor, rules));
+}
+export function warAssaultEdgeOpenV238(mapState: WarAssaultMapStateV238, path: WarAssaultEdgeV238, actor: WarMissionActorV115, rules: WarRulesV6): boolean {
+  const pc = rules.units.find(unit => unit.id === actor.unitId)?.commandPoints ?? 99;
+  return pc <= path.maxPc && (!path.blockedBy || mapState.posts.some(post => post.id === path.blockedBy && post.done));
+}
+export function warAssaultAtExitV238(arena: WarAssaultV115, actor: WarMissionActorV115): boolean {
+  if (!arena.mapV238) return actor.x <= 18;
+  const map = warAssaultLayoutV238(arena.mapV238.layoutId)!, p = warAssaultActorPointV238(actor, map.id), end = map.nodes.find(item => item.id === "entry")!;
+  return Math.hypot(p.x - end.x, p.height - end.height) <= 3 && !arena.mapV238.isolatedTeamIds.includes(actor.teamId ?? "");
+}

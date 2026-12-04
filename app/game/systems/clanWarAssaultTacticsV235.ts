@@ -1,6 +1,7 @@
 import type { WarRulesV6 } from "./clanWarBibleV6";
 import type { WarAssaultV115, WarPlayableMissionV115 } from "./clanWarOperationsV115";
 import { planWarAssaultWavesV140 } from "./clanWarOpenBacklogV140";
+import {warAssaultLayoutV238,warAssaultMapActorVisibleV238} from "./clanWarAssaultMapsV238";
 
 /** These expose the existing exercise clock and costs; they are not new campaign rules. */
 export const WAR_ASSAULT_TICK_MS_V235 = 700;
@@ -31,21 +32,22 @@ export function warAssaultBriefV235(mission: WarPlayableMissionV115, rules: WarR
     .filter(wave => !issuedIds.has(wave.id) && wave.turn >= admissionFloor)
     .sort((a, b) => a.turn - b.turn || a.id.localeCompare(b.id)).slice(0, slots);
   const next = remaining[0] ?? null;
-  const rivals = arena.actors.filter(actor => actor.side === "rival" && actor.hp > 0);
+  const rivals = arena.actors.filter(actor => actor.side === "rival" && actor.hp > 0&&warAssaultMapActorVisibleV238(arena,actor,rules));
   const allies = arena.actors.filter(actor => actor.side === "ally" && actor.hp > 0);
   const waveEntranceBlocked = rivals.length >= 7 || arena.actors.some(actor => actor.hp > 0 && actor.x >= 95);
-  const exchangesRemaining = Math.max(0, WAR_ASSAULT_LIMIT_V235 - mission.tick);
+  const map=warAssaultLayoutV238(arena.mapV238?.layoutId);
+  const exchangesRemaining = Math.max(0, (map?.limit??WAR_ASSAULT_LIMIT_V235) - mission.tick);
   const nearestThreat = rivals.length ? Math.min(...rivals.map(actor => actor.x)) : null;
   const urgency = arena.ownBase <= 20 || (nearestThreat !== null && nearestThreat <= 18) || exchangesRemaining <= 15
     ? "critical" : arena.ownBase <= 40 || (nearestThreat !== null && nearestThreat <= 35) || exchangesRemaining <= 30
       ? "warning" : "steady";
-  const alert = arena.ownBase <= 20 ? "Bastion critique : protégez la ligne arrière."
+  const alert = arena.mapV238?.objectiveDone?"Objectifs réalisés. Ramenez physiquement les formations et les blessés avant l’échéance.":arena.ownBase <= 20 ? "Bastion critique : protégez la ligne arrière."
     : nearestThreat !== null && nearestThreat <= 18 ? "Une formation adverse menace le bastion."
-      : exchangesRemaining <= 15 ? "Derniers échanges : le bastion adverse doit tomber avant la fin du mandat."
+      : exchangesRemaining <= 15 ? map?"Derniers échanges : réalisez le contrat et rejoignez la sortie. Les personnes restées ici ne rentrent pas automatiquement.":"Derniers échanges : le bastion adverse doit tomber avant la fin du mandat."
         : arena.ownBase <= 40 ? "Le bastion est endommagé : une défense proche peut le protéger."
           : !allies.length && !arena.launched.length ? "Déployez une formation ou préparez vos renforts avant le premier contact."
             : !allies.length ? "Aucune formation sur la ligne. Vérifiez vos réserves et les possibilités de repli."
-              : !remaining.length ? "Aucun autre renfort prévu. Poursuivez l’assaut contre le bastion adverse."
+              : map?arena.mapV238?.scenarioId==="CW120-A-OR-019"?"Rejoignez les groupes isolés et évacuez les blessés par leurs passages réels.":"Rejoignez les postes par les rampes et réalisez leurs interventions dans l’ordre.":!remaining.length ? "Aucun autre renfort prévu. Poursuivez l’assaut contre le bastion adverse."
                 : "Préservez vos formations et ouvrez un passage vers le bastion adverse.";
   return {
     exchangesRemaining, urgency, alert, nearestThreat,

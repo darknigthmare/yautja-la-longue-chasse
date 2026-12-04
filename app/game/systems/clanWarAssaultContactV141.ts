@@ -16,9 +16,12 @@ export interface WarAssaultContactV141 {
 /** Optional authored terrain policy. Legacy archives omit it and retain the
  * original exchange. The policy cannot grant a second action or teleport. */
 export interface WarAssaultContactPolicyV236 {
- intentFor:(actor:WarMissionActorV115)=>{targetX:number;shoot:boolean;speedScale:number};
+ intentFor:(actor:WarMissionActorV115)=>{targetX:number;shoot:boolean;speedScale:number;moving?:boolean};
  damageFor:(attacker:WarMissionActorV115,target:WarMissionActorV115,damage:number)=>number;
  canStrikeBase:(actor:WarMissionActorV115)=>boolean;
+ distanceFor?:(a:WarMissionActorV115,b:WarMissionActorV115)=>number;
+ canTarget?:(a:WarMissionActorV115,b:WarMissionActorV115)=>boolean;
+ moveActors?:(actors:readonly WarMissionActorV115[],movers:readonly {actor:WarMissionActorV115;speed:number;targetX:number}[])=>Map<string,Pick<WarMissionActorV115,"x"|"assaultPositionV238">>;
 }
 const clamp=(x:number,min:number,max:number)=>Math.max(min,Math.min(max,x));
 const sourceUnit=(rules:WarRulesV6,id:string)=>rules.units.find(u=>u.id===id);
@@ -47,20 +50,21 @@ export function warAssaultContactV141(
  const shots:WarAssaultContactV141["shots"]=[];
  const focusedTeamIds:string[]=[];
  const movers:{actor:WarMissionActorV115;speed:number;targetX:number}[]=[];
+ const distance=(a:WarMissionActorV115,b:WarMissionActorV115)=>policy?.distanceFor?.(a,b)??Math.abs(a.x-b.x);
  for(const actor of alive){
   const unit=sourceUnit(rules,actor.unitId);
   const intent=policy?.intentFor(actor);
   const range=clamp((unit?.range??1)*2+3,5,22);
-  const opponents=alive.filter(other=>other.side!==actor.side&&other.hp>0)
-   .sort((a,b)=>Math.abs(actor.x-a.x)-Math.abs(actor.x-b.x)||a.id.localeCompare(b.id));
+  const opponents=alive.filter(other=>other.side!==actor.side&&other.hp>0&&(!policy?.canTarget||policy.canTarget(actor,other)))
+   .sort((a,b)=>distance(actor,a)-distance(actor,b)||a.id.localeCompare(b.id));
   const ordered=actor.side==="ally"&&actor.teamId?focusOrders[actor.teamId]:undefined;
   const focus=ordered&&ordered.expiresAtTick>=tick?
     opponents.find(other=>other.id===ordered.targetId&&warAssaultCanSeeActorV141(actor,other)&&
-      Math.abs(actor.x-other.x)<=range&&!opponents.some(blocker=>
-        blocker.id!==other.id&&Math.abs(blocker.x-actor.x)<Math.abs(other.x-actor.x))) : undefined;
+      distance(actor,other)<=range&&(!!policy?.canTarget||!opponents.some(blocker=>
+        blocker.id!==other.id&&distance(blocker,actor)<distance(other,actor)))) : undefined;
   const nearest=opponents[0];
   const hostile=focus??(nearest&&warAssaultCanSeeActorV141(actor,nearest)?nearest:undefined);
-  if((intent?.shoot??true)&&!actor.assaultCloak?.active&&hostile&&Math.abs(actor.x-hostile.x)<=range){
+  if((intent?.shoot??true)&&!actor.assaultCloak?.active&&hostile&&distance(actor,hostile)<=range){
    const unguarded=warAssaultActorDamageV237(actor,rules)+(focus?1:0);
    // Bracing mitigates each actual enemy hit by exactly one, but
    // never makes any living enemy strike magically harmless.
@@ -72,7 +76,7 @@ export function warAssaultContactV141(
      interposeOrders[hostile.teamId]:undefined;
    const guardian=protection&&protection.expiresAtTick>=tick&&damage>=2?
      alive.find(u=>u.side==="ally"&&u.teamId===protection.guardianTeamId&&
-       u.id!==hostile.id&&u.x<=hostile.x&&hostile.x-u.x<=6):undefined;
+       u.id!==hostile.id&&u.x<=hostile.x&&distance(hostile,u)<=6&&(!policy?.canTarget||policy.canTarget(u,hostile))):undefined;
    // A guardian cannot absorb more damage than its actual remaining HP.
    // Previously several simultaneous attacks could each redirect a point
    // into a one-HP guardian; extra redirected damage then disappeared after
@@ -90,12 +94,14 @@ export function warAssaultContactV141(
   }else if(!(actor.side==="ally"&&actor.teamId&&
      ((heldUntil[actor.teamId]??0)>tick||(bracedUntil[actor.teamId]??0)>tick))){
    const targetX=intent?.targetX??(actor.side==="ally"?94:6);
-   if(Math.abs(targetX-actor.x)>.001)movers.push({actor,targetX,
+   if(intent?.moving??Math.abs(targetX-actor.x)>.001)movers.push({actor,targetX,
     speed:clamp(2+(unit?.mobility??1)*.25,2,5)*(intent?.speedScale??1)});
   }
  }
  const next=original.map(a=>({...a,hp:Math.max(0,a.hp-(harm.get(a.id)??0))}));
  const amendments=new Map<string,number>();
+ const mappedMovement=policy?.moveActors?.(alive,movers);
+ if(!mappedMovement){
  const moving=new Set(movers.map(x=>x.actor.id));
  // Players behind their own line do not overtake a defender. Their
  // deployment x=5 may coincide; distinct destinations are reserved.
@@ -139,6 +145,7 @@ export function warAssaultContactV141(
    if(rightTravel>0)amendments.set(right.id,right.x-rightTravel*fraction);
   }
  }
+ }else for(const [id,moved] of mappedMovement)amendments.set(id,moved.x);
  // Each fighter chooses a formation OR its fortification in this exchange.
  // A defender on the arrival line cannot be shot while its bastion is struck
  // by that same actor as an additional attack, including simultaneous kills.
@@ -146,6 +153,7 @@ export function warAssaultContactV141(
  let ownBaseDamage=0,rivalBaseDamage=0;
  for(const actor of next){
   if(amendments.has(actor.id))actor.x=amendments.get(actor.id)!;
+  if(mappedMovement?.has(actor.id))actor.assaultPositionV238=mappedMovement.get(actor.id)!.assaultPositionV238;
   if(actor.hp<=0||fired.has(actor.id)||(policy&&!policy.canStrikeBase(actor)))continue;
   const damage=warAssaultActorDamageV237(actor,rules)*3;
   // Existing base-contact rule. The 1D edge cannot be crossed.

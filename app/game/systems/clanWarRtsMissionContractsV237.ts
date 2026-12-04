@@ -106,6 +106,7 @@ function copy(s: WarRtsStateV237): WarRtsStateV237 {
     milestones: [...m.milestones], reliefUnitIds: [...m.reliefUnitIds], isolatedUnitIds: [...m.isolatedUnitIds],
     weather: { ...m.weather, screens: m.weather.screens.map(p => ({ ...p })) }, report: { ...m.report, extractedUnitIds: [...m.report.extractedUnitIds], lostUnitIds: [...m.report.lostUnitIds], leftBehindUnitIds: [...m.report.leftBehindUnitIds], objectIds: [...m.report.objectIds] } } };
 }
+export const copyWarRtsStateV237 = copy;
 function legal(s: WarRtsStateV236, desired: Point, used: Point[] = []): Point {
   for (let ring = 0; ring < 18; ring++) for (let i = 0; i < (ring ? 16 : 1); i++) {
     const p = { x: desired.x + Math.cos(i / 16 * Math.PI * 2) * ring * 14, y: desired.y + Math.sin(i / 16 * Math.PI * 2) * ring * 14 };

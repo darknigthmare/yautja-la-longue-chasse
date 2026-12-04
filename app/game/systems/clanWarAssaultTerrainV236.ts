@@ -2,17 +2,22 @@ import type { WarRulesV6, WarTeamStateV6 } from "./clanWarBibleV6";
 import type { WarAssaultV115, WarMissionActorV115, WarOperationsStateV115, WarOperationsUpdateV115, WarPlayableMissionV115 } from "./clanWarOperationsV115";
 import { warAssaultCanSeeActorV141, type WarAssaultContactPolicyV236 } from "./clanWarAssaultContactV141";
 import { warAssaultActorDamageV237 } from "./clanWarAssaultReadinessV237";
+import { commandWarAssaultMapOrderV238 } from "./clanWarAssaultMissionsV238";
+import { warAssaultNavigationStatusV238 } from "./clanWarAssaultNavigationV238";
+import { warAssaultLayoutV238, warAssaultActorPointV238, warAssaultDistanceV238, warAssaultTargetableV238,
+  type WarAssaultLayoutIdV238 } from "./clanWarAssaultMapsV238";
 
 /** Authored exercise geometry, pinned to the supplied territory. These are
  * battle positions, not extra canonical territories or sources of income. */
 export interface WarAssaultPositionV236 {
-  id: string; name: string; x: number; radius: number; integrity: number; kind: "cover" | "passage";
+  id: string; name: string; x: number; radius: number; integrity: number; kind: "cover" | "passage"; height?: number;
 }
 export type WarAssaultOrderKindV236 = "position" | "hold" | "push" | "retreat";
 export interface WarAssaultOrderV236 { kind: WarAssaultOrderKindV236; targetX: number; positionId?: string; issuedAtTick: number }
 export type WarAssaultSkillV236 = "lock" | "rupture" | "net";
 export interface WarAssaultTacticsV236 {
   version: 236; territoryId: string;
+  layoutIdV238?: WarAssaultLayoutIdV238;
   covers: { id: string; integrity: number }[];
   orders: Record<string, WarAssaultOrderV236>;
   skillUses: Record<string, { kind: WarAssaultSkillV236; issuedAtTick: number }>;
@@ -38,9 +43,11 @@ const accepted = (state: WarOperationsStateV115, message: string): WarOperations
 const dictionary = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
 const own = (value: object, key: string) => Object.prototype.hasOwnProperty.call(value, key);
 
-export function warAssaultPositionsV236(territoryId: string, rules: WarRulesV6): WarAssaultPositionV236[] {
+export function warAssaultPositionsV236(territoryId: string, rules: WarRulesV6, layoutId?: string): WarAssaultPositionV236[] {
   const territory = rules.territories.find(item => item.id === territoryId);
   if (!territory) return [];
+  const map = warAssaultLayoutV238(layoutId);
+  if (map) return map.nodes.filter(node => node.integrity > 0).map(node => ({ ...node, kind: node.kind === "passage" ? "passage" : "cover" }));
   const shift = (territory.column + territory.row) % 5 - 2;
   const durability = clamp(8 + Math.floor(territory.terrainDefense / 3), 8, 18);
   return [
@@ -50,15 +57,19 @@ export function warAssaultPositionsV236(territoryId: string, rules: WarRulesV6):
   ];
 }
 
-export function createWarAssaultTacticsV236(territoryId: string, rules: WarRulesV6): WarAssaultTacticsV236 {
-  return { version: 236, territoryId, covers: warAssaultPositionsV236(territoryId, rules).map(({ id, integrity }) => ({ id, integrity })),
+export function createWarAssaultTacticsV236(territoryId: string, rules: WarRulesV6, layoutIdV238?: WarAssaultLayoutIdV238): WarAssaultTacticsV236 {
+  return { version: 236, territoryId, ...(layoutIdV238 ? {layoutIdV238} : {}), covers: warAssaultPositionsV236(territoryId, rules, layoutIdV238).map(({ id, integrity }) => ({ id, integrity })),
     orders: {}, skillUses: {}, lockedUntil: {}, recoveringUntil: {}, snares: {}, reachedPositionIds: [] };
 }
 
 export function warAssaultCoverV236(actor: WarMissionActorV115, tactics: WarAssaultTacticsV236, rules: WarRulesV6) {
-  return warAssaultPositionsV236(tactics.territoryId, rules).filter(position => Math.abs(position.x - actor.x) <= position.radius &&
+  return warAssaultPositionsV236(tactics.territoryId, rules, tactics.layoutIdV238).filter(position => warAssaultPositionDistanceV238(actor,position,tactics.layoutIdV238) <= position.radius &&
     (tactics.covers.find(cover => cover.id === position.id)?.integrity ?? 0) > 0)
-    .sort((a, b) => Math.abs(a.x - actor.x) - Math.abs(b.x - actor.x) || a.id.localeCompare(b.id))[0] ?? null;
+    .sort((a, b) => warAssaultPositionDistanceV238(actor,a,tactics.layoutIdV238) - warAssaultPositionDistanceV238(actor,b,tactics.layoutIdV238) || a.id.localeCompare(b.id))[0] ?? null;
+}
+export function warAssaultPositionDistanceV238(actor: WarMissionActorV115, position: WarAssaultPositionV236, layoutId?: string): number {
+  const point=warAssaultActorPointV238(actor,layoutId);
+  return Math.hypot(point.x-position.x,point.height-(position.height??0));
 }
 
 export function warAssaultOrderLabelV236(order: WarAssaultOrderV236 | undefined, rules: WarRulesV6, territoryId: string): string {
@@ -71,6 +82,7 @@ export function warAssaultOrderLabelV236(order: WarAssaultOrderV236 | undefined,
 export function warAssaultOrderCostV236(kind: WarAssaultOrderKindV236) { return kind === "retreat" ? 8 : 4; }
 
 export function warAssaultOrderStatusV236(actor: WarMissionActorV115, arena: WarAssaultV115, rules: WarRulesV6, tick: number) {
+  if(arena.mapV238)return warAssaultNavigationStatusV238(arena,actor,rules);
   const tactics = arena.tacticsV236;
   if (!tactics) return "Progression automatique";
   const order = actor.teamId ? tactics.orders[actor.teamId] : undefined;
@@ -93,6 +105,7 @@ export function warAssaultOrderStatusV236(actor: WarMissionActorV115, arena: War
 
 export function commandWarAssaultOrderV236(state: WarOperationsStateV115, teamId: string,
   kind: WarAssaultOrderKindV236, rules: WarRulesV6, positionId?: string): WarOperationsUpdateV115 {
+  if(state.active?.assault?.mapV238)return commandWarAssaultMapOrderV238(state,teamId,kind,rules,positionId);
   const mission = state.active, arena = mission?.assault, tactics = arena?.tacticsV236;
   if (state.sourceSha !== rules.metadata.sha256 || mission?.mode !== "assault" || !arena || !tactics)
     return reject(state, "Les positions tactiques équipent les nouveaux mandats d’assaut.");
@@ -159,7 +172,7 @@ export function resolveWarAssaultTerrainHitV236(arena: WarAssaultV115, attacker:
   let damage = incoming;
   if (!tactics) return { damage, tactics, events };
   const cover = warAssaultCoverV236(target, tactics, rules);
-  if (cover && (breach || ((sourceUnit(rules, attacker.unitId)?.range ?? 1) >= 3 && Math.abs(attacker.x - target.x) > 3))) {
+  if (cover && (breach || ((sourceUnit(rules, attacker.unitId)?.range ?? 1) >= 3 && warAssaultDistanceV238(attacker,target,tactics.layoutIdV238) > 3))) {
     const integrity = tactics.covers.find(item => item.id === cover.id)!.integrity;
     const loss = Math.min(integrity, breach ? 6 : Math.min(2, Math.max(0, damage - 1)));
     if (loss > 0) {
@@ -169,7 +182,7 @@ export function resolveWarAssaultTerrainHitV236(arena: WarAssaultV115, attacker:
     }
   }
   if (target.teamId && !target.assaultCloak?.active && (tactics.lockedUntil[target.teamId] ?? -1) >= tick &&
-    attacker.x >= target.x && Math.abs(attacker.x - target.x) <= 9 && damage > 1) {
+    attacker.x >= target.x && warAssaultDistanceV238(attacker,target,tactics.layoutIdV238) <= 9 && damage > 1) {
     damage -= 1;
     events.push({ kind: "brace-hit", actorId: attacker.id, targetId: target.id, amount: 1 });
   }
@@ -179,7 +192,7 @@ export function resolveWarAssaultTerrainHitV236(arena: WarAssaultV115, attacker:
 export function prepareWarAssaultTerrainV236(arena: WarAssaultV115, rules: WarRulesV6, tick: number,
   overrideIntent?: (actor:WarMissionActorV115)=>{targetX:number;shoot:boolean;speedScale:number}|null) {
   let tactics = arena.tacticsV236!;
-  const positions = warAssaultPositionsV236(tactics.territoryId, rules);
+  const positions = warAssaultPositionsV236(tactics.territoryId, rules, tactics.layoutIdV238);
   const passage = positions.find(position => position.kind === "passage")!;
   const events: WarAssaultTerrainEventV236[] = [];
   // Every fighter decides from the same start-of-exchange snapshot. Damage
@@ -226,8 +239,8 @@ export function prepareWarAssaultTerrainV236(arena: WarAssaultV115, rules: WarRu
   };
   return { policy, finish(survivors: readonly WarMissionActorV115[]) {
     const liveTeams = new Set(survivors.filter(actor => actor.side === "ally" && actor.hp > 0).map(actor => actor.teamId!));
-    const reached = positions.filter(position => survivors.some(actor => actor.side === "ally" && actor.hp > 0 && Math.abs(actor.x - position.x) <= position.radius) &&
-      !survivors.some(actor => actor.side === "rival" && actor.hp > 0 && Math.abs(actor.x - position.x) <= position.radius + 1)).map(position => position.id);
+    const reached = positions.filter(position => survivors.some(actor => actor.side === "ally" && actor.hp > 0 && warAssaultPositionDistanceV238(actor,position,tactics.layoutIdV238) <= position.radius) &&
+      !survivors.some(actor => actor.side === "rival" && actor.hp > 0 && warAssaultPositionDistanceV238(actor,position,tactics.layoutIdV238) <= position.radius + 1)).map(position => position.id);
     return { tactics: { ...tactics,
       orders: Object.fromEntries(Object.entries(tactics.orders).filter(([id]) => liveTeams.has(id))),
       lockedUntil: Object.fromEntries(Object.entries(tactics.lockedUntil).filter(([id, until]) => liveTeams.has(id) && until > tick)),
@@ -259,12 +272,15 @@ export function commandWarAssaultSkillV236(state: WarOperationsStateV115, teamId
     return reject(state, "Cette compétence a déjà consommé son usage pour le mandat.");
   if (actor.assaultCloak?.active) return reject(state, "Révélez la formation avant cette action.");
   if (arena.ap < skill.cost) return reject(state, `Cette compétence exige ${skill.cost} AP.`);
-  const target = arena.actors.filter(other => other.side === "rival" && other.hp > 0)
-    .sort((a, b) => Math.abs(actor.x - a.x) - Math.abs(actor.x - b.x) || a.id.localeCompare(b.id))[0];
-  if (skill.kind !== "lock" && (!target || !warAssaultCanSeeActorV141(actor, target) || Math.abs(actor.x - target.x) > rangeFor(rules, actor.unitId)))
+  if(arena.mapV238&&(arena.mapV238.isolatedTeamIds.includes(teamId)||arena.mapV238.work[teamId]))return reject(state,"La formation isolée ou occupée sur un poste ne peut engager sa compétence.");
+  if((arena.mapV238?.shotUntil[teamId]??0)>mission.tick)return reject(state,"Attendez l’échange suivant après le tir dirigé sur le relais.");
+  const target = arena.actors.filter(other => other.side === "rival" && other.hp > 0 && (!arena.mapV238||warAssaultTargetableV238(arena,actor,other,rules)))
+    .sort((a, b) => warAssaultDistanceV238(actor,a,tactics.layoutIdV238) - warAssaultDistanceV238(actor,b,tactics.layoutIdV238) || a.id.localeCompare(b.id))[0];
+  if (skill.kind !== "lock" && (!target || !warAssaultCanSeeActorV141(actor, target) || warAssaultDistanceV238(actor,target,tactics.layoutIdV238) > rangeFor(rules, actor.unitId)))
     return reject(state, "Aucune cible visible à portée, devant les autres formations adverses.");
-  const threshold = warAssaultPositionsV236(mission.targetId, rules).find(position => position.kind === "passage")!;
-  if (skill.kind === "lock" && Math.abs(actor.x - threshold.x) > threshold.radius)
+  const threshold = warAssaultPositionsV236(mission.targetId, rules, tactics.layoutIdV238).filter(position => position.kind === "passage")
+    .sort((a,b)=>warAssaultPositionDistanceV238(actor,a,tactics.layoutIdV238)-warAssaultPositionDistanceV238(actor,b,tactics.layoutIdV238))[0];
+  if (skill.kind === "lock" && warAssaultPositionDistanceV238(actor,threshold,tactics.layoutIdV238) > threshold.radius)
     return reject(state, "Rejoignez le seuil central pour verrouiller ce passage.");
   let nextTactics: WarAssaultTacticsV236 = { ...tactics, skillUses: { ...tactics.skillUses, [teamId]: { kind: skill.kind, issuedAtTick: mission.tick } } };
   let actors = arena.actors;
@@ -295,10 +311,12 @@ export function commandWarAssaultSkillV236(state: WarOperationsStateV115, teamId
  * Saved geometry is never trusted; only bounded damage/orders are restored. */
 export function validWarAssaultTacticsV236(value: unknown, mission: WarPlayableMissionV115, rules: WarRulesV6, teams: readonly WarTeamStateV6[]): value is WarAssaultTacticsV236 {
   if (!dictionary(value) || value.version !== 236 || value.territoryId !== mission.targetId) return false;
-  const positions = warAssaultPositionsV236(mission.targetId, rules), arena = mission.assault!;
+  const arena = mission.assault!;
+  if(value.layoutIdV238!==arena.mapV238?.layoutId)return false;
+  const positions = warAssaultPositionsV236(mission.targetId, rules, value.layoutIdV238 as string|undefined);
   if (!Array.isArray(value.covers) || value.covers.length !== positions.length || new Set(value.covers.map(cover => cover?.id)).size !== positions.length ||
     value.covers.some(cover => !dictionary(cover) || !positions.some(position => position.id === cover.id && Number.isInteger(cover.integrity) && Number(cover.integrity) >= 0 && Number(cover.integrity) <= position.integrity))) return false;
-  if (!Array.isArray(value.reachedPositionIds) || value.reachedPositionIds.length > 3 || new Set(value.reachedPositionIds).size !== value.reachedPositionIds.length || value.reachedPositionIds.some(id => !positions.some(position => position.id === id))) return false;
+  if (!Array.isArray(value.reachedPositionIds) || value.reachedPositionIds.length > positions.length || new Set(value.reachedPositionIds).size !== value.reachedPositionIds.length || value.reachedPositionIds.some(id => !positions.some(position => position.id === id))) return false;
   if (!dictionary(value.orders) || Object.keys(value.orders).length > 4 || Object.entries(value.orders).some(([id, order]) => {
     if (!arena.launched.includes(id) || !dictionary(order) || !["position", "hold", "push", "retreat"].includes(String(order.kind)) ||
       !Number.isInteger(order.issuedAtTick) || Number(order.issuedAtTick) < 0 || Number(order.issuedAtTick) > mission.tick || !Number.isFinite(order.targetX)) return true;

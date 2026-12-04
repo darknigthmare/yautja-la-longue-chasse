@@ -1,7 +1,7 @@
 import type { WarRulesV6 } from "./clanWarBibleV6";
 import {
   canStandWarRts25dV234, clearSegmentWarRts25dV234, findPathWarRts25dV234,
-  elevationWarRts25dV234, visiblePointWarRts25dV234, visionWarRts25dV234, sightWarRts25dV234,
+  elevationWarRts25dV234, visiblePointWarRts25dV234, visionWarRts25dV234, sightWarRts25dV234, terrainWarRtsUnitV234,
   type WarRtsPointV234, type WarRtsUnitV234, type WarRtsFormationV234, type WarRtsTerrainV234, type WarRtsRestorePolicyV234,
 } from "./clanWarRts25dV234";
 import {
@@ -136,7 +136,7 @@ function release(s: WarRtsStateV236, selected: Set<string>) {
   }
 }
 function route(s: WarRtsStateV236, u: WarRtsUnitV234, point: Point, aggressive = false): boolean {
-  const path = findPathWarRts25dV234(s.terrain, u, point, u.radius, s.power);
+  const path = findPathWarRts25dV234(terrainWarRtsUnitV234(s, u), u, point, u.radius, s.power);
   if (!path) return false;
   u.order = { kind: aggressive ? "attack-move" : "move", point: pt(point) }; u.path = path; u.queue = []; u.repathAt = s.time + .2; return true;
 }
@@ -225,9 +225,9 @@ function settleWorks(s: WarRtsStateV236) {
   for (const b of s.tacticsV236.structures) cancelWork(s, b);
   s.tacticsV236.orders = [];
 }
-function rebuildTerrain(s: WarRtsStateV236) {
+function rebuildTerrain(s: WarRtsStateV236, force = false) {
   const works = s.tacticsV236.structures.filter(solid), existing = s.terrain.obstacles.filter(o => o.id.startsWith(`W236-${s.mission.id}-WORK-`));
-  if (works.length === existing.length && works.every(b => existing.some(o => o.id === b.id && o.x === b.x && o.y === b.y && o.radius === b.radius))) return;
+  if (!force && works.length === existing.length && works.every(b => existing.some(o => o.id === b.id && o.x === b.x && o.y === b.y && o.radius === b.radius))) return;
   s.terrain = works.length ? { ...s.tacticsV236.baseTerrain, obstacles: [...s.tacticsV236.baseTerrain.obstacles, ...works.map(b => ({ id: b.id, kind: "rock" as const, shape: "circle" as const,
     x: b.x, y: b.y, width: b.radius * 2, height: b.radius * 2, radius: b.radius, elevation: b.structureId === "W3-S01" ? 30 : 12, opaque: false }))] } : s.tacticsV236.baseTerrain;
   for (const u of s.units.filter(alive)) {
@@ -237,6 +237,8 @@ function rebuildTerrain(s: WarRtsStateV236) {
   }
   s.nextFogAt = s.time;
 }
+/** Replace source-authored scenario geometry without dropping paid works. */
+export function replaceWarRtsBaseTerrainV236(s: WarRtsStateV236, terrain: WarRtsTerrainV234) { if (s.tacticsV236.baseTerrain !== terrain) { s.tacticsV236.baseTerrain = terrain; rebuildTerrain(s, true); } }
 function observed(s: WarRtsStateV236, u: WarRtsUnitV234, p: Point) {
   return dist(u, p) <= visionWarRts25dV234(s, u) && sightWarRts25dV234(s, u, p);
 }
@@ -296,7 +298,7 @@ function controlOrders(s: WarRtsStateV236) {
   t.orders = t.orders.filter(o => o.unitIds.length);
 }
 function workContested(s: WarRtsStateV236, point: Point, radius = 115) {
-  return s.units.some(u => u.side === "enemy" && alive(u) && dist(u, point) <= radius && clearSegmentWarRts25dV234(s.terrain, u, point, 0, s.power, true));
+  return s.units.some(u => u.side === "enemy" && alive(u) && !s.scenarioControl?.nonCombatantIds?.includes(u.id) && dist(u, point) <= radius && clearSegmentWarRts25dV234(s.terrain, u, point, 0, s.power, true));
 }
 function processWorks(s: WarRtsStateV236, dt: number) {
   for (const b of s.tacticsV236.structures) {
@@ -344,7 +346,7 @@ function enemyAi(s: WarRtsStateV236) {
   for (const plan of t.enemyPlans) {
     const members = foes.filter(u => u.squadId === plan.squadId); if (!members.length) continue;
     const leader = members[0], contacts = allies(s).filter(a => (plan.role !== "guard" || dist(plan.home, a) <= 300) && members.some(u => observed(s, u, a)));
-    contacts.sort((a, b) => Number((s.logisticsV235.carriedRav[b.id] ?? 0) > 0 || t.structures.some(w => w.kit.carrierId === b.id)) - Number((s.logisticsV235.carriedRav[a.id] ?? 0) > 0 || t.structures.some(w => w.kit.carrierId === a.id)) || a.hp / a.maxHp - b.hp / b.maxHp || dist(leader, a) - dist(leader, b));
+    contacts.sort((a, b) => Number(s.scenarioControl?.enemyPriorityUnitIds?.includes(b.id)) - Number(s.scenarioControl?.enemyPriorityUnitIds?.includes(a.id)) || Number((s.logisticsV235.carriedRav[b.id] ?? 0) > 0 || t.structures.some(w => w.kit.carrierId === b.id)) - Number((s.logisticsV235.carriedRav[a.id] ?? 0) > 0 || t.structures.some(w => w.kit.carrierId === a.id)) || a.hp / a.maxHp - b.hp / b.maxHp || dist(leader, a) - dist(leader, b));
     const wounded = members.reduce((n, u) => n + u.hp, 0) / members.reduce((n, u) => n + u.maxHp, 0) < .3;
     if (wounded) {
       if (plan.task !== "retreat" || contacts.length && dist(leader, plan.goal) < 35) {
@@ -422,6 +424,7 @@ export function restoreWarRts25dV236(raw: unknown, rules: Rules, policy?: WarRts
     if (saved.version !== 236 || !record(saved.field) || saved.field.version !== 235 || !record(saved.field.field) ||
       !record(saved.tacticsV236) || saved.tacticsV236.version !== 236 || typeof saved.field.field.missionId !== "string" || !num(saved.field.field.time, 0, 259200)) return null;
     const data = saved.tacticsV236, time = saved.field.field.time, original = createWarRts25dV236(saved.field.field.missionId, rules), template = original.tacticsV236;
+    if (policy?.terrain) { template.baseTerrain = policy.terrain; original.terrain = policy.terrain; }
     if (!Array.isArray(data.structures) || data.structures.length > 64 || !integer(data.nextId, 1, 20000) || !num(data.nextAiAt, 0, time + 1)) return null;
     const ids = new Set<string>(); let greatest = 0;
     function identity(v: unknown, kind: string): v is string {
@@ -466,7 +469,7 @@ export function restoreWarRts25dV236(raw: unknown, rules: Rules, policy?: WarRts
     const originals = new Map(s.units.map(u => [u.id, u.path.map(pt)])); rebuildTerrain(s);
     for (const u of s.units) {
       u.path = originals.get(u.id)!;
-      if (!canStandWarRts25dV234(s.terrain, u, u.radius, s.power || u.status === "down")) return null;
+      if (!(policy?.downInDynamicSolids && u.status === "down") && !canStandWarRts25dV234(s.terrain, u, u.radius, s.power || u.status === "down")) return null;
       let prior: Point = u;
       for (const p of u.path) { if (!clearSegmentWarRts25dV234(s.terrain, prior, p, u.radius, s.power)) return null; prior = p; }
     }

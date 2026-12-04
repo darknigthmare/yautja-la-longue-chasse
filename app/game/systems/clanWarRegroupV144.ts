@@ -13,6 +13,7 @@ export function commandWarAssaultRegroupV144(
  const mission=state.active,arena=mission?.assault;
  if(state.sourceSha!==rules.metadata.sha256||mission?.mode!=="assault"||!arena)
   return fail("Assaut et règles V6 d'origine nécessaires.");
+ if(arena.mapV238)return fail("Attribuez un trajet réel à chaque formation sur ce terrain à plusieurs niveaux.");
  if(warAssaultSupportBlocksCombatV237(arena,teamA,teamB))
   return fail("Les formations doivent être libres de tout soutien et du repli général avant ce regroupement.");
  if(teamA===teamB||!teamA||!teamB||arena.ap<16)

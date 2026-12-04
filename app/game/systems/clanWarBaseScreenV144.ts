@@ -1,6 +1,7 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
 import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
+import {warAssaultAtExitV238} from "./clanWarAssaultMapsV238";
 
 /** V144. A physically present, living V6 formation screens its OWN base
  * for at most three combat ticks. No healing, soldier creation or film-canon
@@ -20,7 +21,7 @@ export function commandWarAssaultBaseScreenV144(
  if(arena.baseScreen)return fail("Une formation protège déjà ce bastion.");
  if(arena.ap<16)return fail("L'écran de défense réclame 16 AP de simulation.");
  const squad=arena.actors.find(actor=>actor.side==="ally"&&
-   actor.teamId===teamId&&actor.hp>0&&actor.x>=0&&actor.x<=18);
+   actor.teamId===teamId&&actor.hp>0&&actor.x>=0&&warAssaultAtExitV238(arena,actor));
  if(!squad||!rules.units.some(u=>u.id===squad.unitId&&u.fullMembers>0))
   return fail("Un défenseur vivant doit être physiquement revenu près du bastion.");
  const baseScreen={teamId,expiresAtTick:mission.tick+3};

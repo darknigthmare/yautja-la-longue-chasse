@@ -2,6 +2,10 @@ import type { WarRulesV6 } from "./clanWarBibleV6";
 import type { WarAssaultV115, WarMissionActorV115, WarOperationsStateV115, WarOperationsUpdateV115, WarPlayableMissionV115 } from "./clanWarOperationsV115";
 import { warAssaultCoverV236 } from "./clanWarAssaultTerrainV236";
 import { warAssaultActorMaxHpV237 } from "./clanWarAssaultReadinessV237";
+import { warAssaultActorPointV238, warAssaultDistanceV238, warAssaultLineOfSightV238, warAssaultLayoutV238,
+  warAssaultPointV238, validWarAssaultPositionV238, warAssaultAtExitV238,
+  type WarAssaultPositionV238, type WarAssaultLayoutIdV238 } from "./clanWarAssaultMapsV238";
+import { warAssaultRouteV238 } from "./clanWarAssaultNavigationV238";
 
 /** W3-U17 C22/M22/N22, U18 C23/M23/N23, R15 C20 and R20 C25.
  * Transport concerns one existing member, never a resurrected combat actor.
@@ -9,6 +13,7 @@ import { warAssaultActorMaxHpV237 } from "./clanWarAssaultReadinessV237";
 export interface WarAssaultPatientV237 {
   id: string; teamId: string; memberId: string; unitId: string;
   territoryId: string; originMissionId: string; x: number;
+  positionV238?: WarAssaultPositionV238; layoutIdV238?: WarAssaultLayoutIdV238; strandedCarrierTeamIdV238?: string;
 }
 export interface WarAssaultFieldPatientV237 extends WarAssaultPatientV237 {
   phase: "waiting" | "carried" | "evacuated"; carrierTeamId: string | null; evacuatedByTeamId: string | null;
@@ -16,6 +21,7 @@ export interface WarAssaultFieldPatientV237 extends WarAssaultPatientV237 {
 export interface WarAssaultMedicalOrderV237 {
   targetTeamId: string; memberId: string; medicX: number; targetX: number;
   startedAtTick: number; progress: number; paidRav: number;
+  medicHeightV238?: number; targetHeightV238?: number;
 }
 export interface WarAssaultSupportV237 {
   version: 237; patients: WarAssaultFieldPatientV237[];
@@ -34,13 +40,25 @@ const accepted = (state: WarOperationsStateV115, message: string): WarOperations
 const unique = (ids: string[]) => [...new Set(ids)];
 const has = (object: object, key: string) => Object.prototype.hasOwnProperty.call(object, key);
 
-export function createWarAssaultSupportV237(state: WarOperationsStateV115, territoryId: string): WarAssaultSupportV237 {
-  return { version: 237, patients: (state.strandedPatientsV237 ?? []).filter(patient => patient.territoryId === territoryId)
-    .map(patient => ({ ...patient, phase: "waiting", carrierTeamId: null, evacuatedByTeamId: null })),
-    rescueOrders: {}, medicalOrders: {}, medicalUsedIds: [], threatTeamIds: [], extractedThreatIds: [], retreatRequestedAtTick: null };
+export function createWarAssaultSupportV237(state: WarOperationsStateV115, territoryId: string, layoutId?: WarAssaultLayoutIdV238,recoveredTeamIds?:readonly string[]): WarAssaultSupportV237 {
+  const patients:WarAssaultFieldPatientV237[]=(state.strandedPatientsV237??[]).filter(patient=>patient.territoryId===territoryId&&patient.layoutIdV238===layoutId&&(!patient.strandedCarrierTeamIdV238||recoveredTeamIds?.includes(patient.strandedCarrierTeamIdV238)))
+    .map(patient=>{const {strandedCarrierTeamIdV238,...fields}=patient;return {...fields,
+      phase:strandedCarrierTeamIdV238?"carried":"waiting",carrierTeamId:strandedCarrierTeamIdV238??null,evacuatedByTeamId:null};});
+  return { version: 237, patients,
+    rescueOrders: Object.fromEntries(patients.filter(patient=>patient.phase==="carried").map(patient=>[patient.carrierTeamId!,patient.id])),
+    medicalOrders: {}, medicalUsedIds: [], threatTeamIds: [], extractedThreatIds: [], retreatRequestedAtTick: null };
 }
 export function warAssaultPatientPositionV237(patient: WarAssaultFieldPatientV237, arena: WarAssaultV115): number {
   return patient.phase === "carried" && patient.carrierTeamId ? live(arena, patient.carrierTeamId)?.x ?? patient.x : patient.x;
+}
+export function warAssaultPatientGraphPositionV238(patient: WarAssaultFieldPatientV237, arena: WarAssaultV115): WarAssaultPositionV238|undefined {
+  return patient.phase==="carried"&&patient.carrierTeamId?live(arena,patient.carrierTeamId)?.assaultPositionV238??patient.positionV238:patient.positionV238;
+}
+function patientActor(patient:WarAssaultFieldPatientV237,arena:WarAssaultV115):WarMissionActorV115 {
+  return {id:patient.id,teamId:null,side:"ally",unitId:patient.unitId,hp:1,x:warAssaultPatientPositionV237(patient,arena),assaultPositionV238:warAssaultPatientGraphPositionV238(patient,arena)};
+}
+function graphFields(actor:WarMissionActorV115|undefined,arena:WarAssaultV115){
+  return arena.mapV238&&actor?.assaultPositionV238?{layoutIdV238:arena.mapV238.layoutId,positionV238:{...actor.assaultPositionV238}}:{};
 }
 export function warAssaultSupportBusyV237(arena: WarAssaultV115, teamId: string): boolean {
   const support = arena.supportV237;
@@ -48,7 +66,7 @@ export function warAssaultSupportBusyV237(arena: WarAssaultV115, teamId: string)
 }
 /** Old detail-drawer tactics share the same occupied hands and retreat phase. */
 export function warAssaultSupportBlocksCombatV237(arena: WarAssaultV115, ...teamIds: string[]): boolean {
-  return arena.supportV237?.retreatRequestedAtTick != null || teamIds.some(id => warAssaultSupportBusyV237(arena, id));
+  return arena.supportV237?.retreatRequestedAtTick != null || teamIds.some(id => warAssaultSupportBusyV237(arena, id)||arena.mapV238?.isolatedTeamIds.includes(id)||!!arena.mapV238?.work[id]);
 }
 export function warAssaultSupportStatusV237(arena: WarAssaultV115, teamId: string): string | null {
   const support = arena.supportV237;
@@ -78,9 +96,11 @@ export function commandWarAssaultRescueV237(state: WarOperationsStateV115, teamI
   if (!actor || actor.unitId !== "W3-U17" || !team || team.members.filter(member => member.status === "fit").length < 2)
     return reject(state, "Le transport réclame une équipe W3-U17 présente et au moins deux porteurs aptes.");
   if (support.retreatRequestedAtTick !== null) return reject(state, "Le repli général est engagé ; terminez les transports déjà pris en charge.");
+  if(arena.mapV238?.isolatedTeamIds.includes(teamId)||arena.mapV238?.work[teamId])return reject(state,"Les porteurs doivent être rejoints et libres de toute intervention sur un poste.");
   if (warAssaultSupportBusyV237(arena, teamId) || actor.assaultCloak?.active) return reject(state, "Libérez et révélez les porteurs avant une nouvelle prise en charge.");
   const patient = support.patients.find(item => item.id === patientId);
   if (!patient || patient.phase !== "waiting" || Object.values(support.rescueOrders).includes(patientId)) return reject(state, "Ce blessé n’attend pas une équipe libre sur le terrain.");
+  if(arena.mapV238&&(!patient.positionV238||!warAssaultRouteV238(arena.mapV238,actor,patient.positionV238,rules)))return reject(state,"Aucun passage praticable ne relie ces porteurs au blessé localisé.");
   if (arena.ap < 4) return reject(state, "La coordination du trajet des porteurs exige 4 AP.");
   return accepted({ ...state, active: { ...mission, assault: { ...arena, ap: arena.ap - 4,
     supportV237: { ...support, rescueOrders: { ...support.rescueOrders, [teamId]: patientId } } } } },
@@ -95,16 +115,18 @@ export function commandWarAssaultStabilizeV237(state: WarOperationsStateV115, me
   if (!medic || medic.unitId !== "W3-U18" || !target || medicTeamId === targetTeamId) return reject(state, "Un soigneur W3-U18 déployé doit intervenir sur une autre formation encore vivante.");
   if (support.retreatRequestedAtTick !== null || warAssaultSupportBusyV237(arena, medicTeamId) || support.medicalUsedIds.includes(medicTeamId))
     return reject(state, "Ce soigneur n’a plus de prise en charge disponible pour ce mandat.");
+  if(arena.mapV238?.isolatedTeamIds.includes(medicTeamId)||arena.mapV238?.isolatedTeamIds.includes(targetTeamId)||arena.mapV238?.work[medicTeamId])return reject(state,"La prise en charge demande deux formations rejointes et un soigneur libre de toute intervention.");
   if (Object.values(support.medicalOrders).some(order => order.targetTeamId === targetTeamId)) return reject(state, "Cette formation est déjà prise en charge.");
   if (medic.assaultCloak?.active || target.assaultCloak?.active) return reject(state, "Les deux formations doivent se révéler pour intervenir.");
-  if (Math.abs(medic.x - target.x) > 3) return reject(state, "Rapprochez le soigneur à trois unités de distance du patient.");
+  if (warAssaultDistanceV238(medic,target,arena.mapV238?.layoutId)>3||!warAssaultLineOfSightV238(arena,medic,target)) return reject(state, "Rapprochez le soigneur à trois unités réelles du patient, sans obstacle entre eux.");
   if (!warAssaultCoverV236(target, arena.tacticsV236, rules)) return reject(state, "La formation blessée doit occuper un couvert encore intact.");
   if (target.hp >= warAssaultActorMaxHpV237(target, rules)) return reject(state, "Cette formation n’a subi aucune perte de PV à stabiliser.");
   const owner = state.teams.find(team => team.id === targetTeamId);
   const memberId = target.assaultReadinessV237?.memberIds[0] ?? owner?.members.find(member => member.status === "fit")?.id;
   const cost = rules.units.find(unit => unit.id === "W3-U18")?.upkeepRav;
   if (!memberId || cost === undefined || !Number.isSafeInteger(cost) || cost < 0 || state.rav < cost) return reject(state, "Les consommables RAV ou l’identité du membre présent manquent.");
-  const order: WarAssaultMedicalOrderV237 = { targetTeamId, memberId, medicX: medic.x, targetX: target.x, progress: 0, startedAtTick: mission.tick, paidRav: cost };
+  const order: WarAssaultMedicalOrderV237 = { targetTeamId, memberId, medicX: medic.x, targetX: target.x, progress: 0, startedAtTick: mission.tick, paidRav: cost,
+    ...(arena.mapV238?{medicHeightV238:warAssaultActorPointV238(medic,arena.mapV238.layoutId).height,targetHeightV238:warAssaultActorPointV238(target,arena.mapV238.layoutId).height}:{}) };
   return accepted({ ...state, rav: state.rav - cost, active: { ...mission, assault: { ...arena,
     supportV237: { ...support, medicalUsedIds: [...support.medicalUsedIds, medicTeamId], medicalOrders: { ...support.medicalOrders, [medicTeamId]: order } } } } },
   `Stabilisation engagée : ${cost} RAV consommé(s), deux échanges sans mouvement ni impact. Au plus 4 PV tactiques ; aucun membre mort ou blessé d’archive n’est guéri.`);
@@ -114,6 +136,7 @@ export function cancelWarAssaultSupportV237(state: WarOperationsStateV115, teamI
   const mission = state.active, arena = mission?.assault, support = arena?.supportV237;
   if (state.sourceSha !== rules.metadata.sha256 || mission?.mode !== "assault" || !arena || !support || !warAssaultSupportBusyV237(arena, teamId))
     return reject(state, "Aucun ordre de soutien à interrompre pour cette formation.");
+  if(arena.mapV238?.isolatedTeamIds.includes(teamId))return reject(state,"Rejoignez d’abord les porteurs isolés ; leur patient et leur matériel restent sur place.");
   const rescueOrders = { ...support.rescueOrders }, medicalOrders = { ...support.medicalOrders };
   delete rescueOrders[teamId]; delete medicalOrders[teamId];
   const events: WarAssaultCareEventV237[] = [];
@@ -121,7 +144,7 @@ export function cancelWarAssaultSupportV237(state: WarOperationsStateV115, teamI
     if (patient.phase !== "carried" || patient.carrierTeamId !== teamId) return patient;
     const x = warAssaultPatientPositionV237(patient, arena);
     events.push({ kind: "drop", patientId: patient.id, actorId: teamId, x });
-    return { ...patient, x, phase: "waiting" as const, carrierTeamId: null };
+    return { ...patient, x, ...graphFields(live(arena,teamId),arena), phase: "waiting" as const, carrierTeamId: null };
   });
   const active = { ...mission, assault: { ...arena, supportV237: { ...support, rescueOrders, medicalOrders, patients } } };
   return { ...accepted({ ...state, active }, "Soutien interrompu, consommables et AP déjà engagés conservés. Un patient porté reste à la position réelle du porteur."),
@@ -132,12 +155,13 @@ export function requestWarAssaultRetreatV237(state: WarOperationsStateV115, rule
   const mission = state.active, arena = mission?.assault, support = arena?.supportV237;
   if (state.sourceSha !== rules.metadata.sha256 || mission?.mode !== "assault" || !arena || !support) return reject(state, "Aucun repli physique V237 disponible.");
   if (support.retreatRequestedAtTick !== null) return reject(state, "Le repli est déjà engagé. Les formations doivent rejoindre leur sortie.");
-  const returning = arena.actors.filter(actor => actor.side === "ally" && actor.hp > 0);
+  const returning = arena.actors.filter(actor => actor.side === "ally" && actor.hp > 0&&!arena.mapV238?.isolatedTeamIds.includes(actor.teamId!));
   const cost = returning.filter(actor => arena.tacticsV236?.orders[actor.teamId!]?.kind !== "retreat" &&
     !support.patients.some(patient => patient.phase === "carried" && patient.carrierTeamId === actor.teamId)).length * 8;
   if (arena.ap < cost) return reject(state, `Le repli des ${returning.length} formations demande ${cost} AP de coordination.`);
   const rescueOrders = Object.fromEntries(Object.entries(support.rescueOrders).filter(([id]) => support.patients.some(patient => patient.phase === "carried" && patient.carrierTeamId === id)));
   return accepted({ ...state, active: { ...mission, assault: { ...arena, ap: arena.ap - cost, deploymentQueue: [],
+    ...(arena.mapV238?{mapV238:{...arena.mapV238,work:{}}}:{}),
     supportV237: { ...support, retreatRequestedAtTick: mission.tick, medicalOrders: {}, rescueOrders } } } },
   `Repli engagé pour ${cost} AP. Retour physique, puis extraction à 10 AP par formation ; la réserve de ce mandat ne sera plus déployée.`);
 }
@@ -152,7 +176,7 @@ export function extractWarAssaultSupportV237(arena: WarAssaultV115, teamId: stri
     medicalOrders: Object.fromEntries(Object.entries(support.medicalOrders).filter(([id, order]) => id !== teamId && order.targetTeamId !== teamId)),
     extractedThreatIds: support.threatTeamIds.includes(teamId) ? unique([...support.extractedThreatIds, teamId]) : support.extractedThreatIds,
     patients: support.patients.map(patient => patient.phase === "carried" && patient.carrierTeamId === teamId
-      ? { ...patient, x: live(arena, teamId)?.x ?? patient.x, phase: "evacuated", carrierTeamId: null, evacuatedByTeamId: teamId } : patient) };
+      ? { ...patient, x: live(arena, teamId)?.x ?? patient.x, ...graphFields(live(arena,teamId),arena), phase: "evacuated", carrierTeamId: null, evacuatedByTeamId: teamId } : patient) };
 }
 
 export function markWarAssaultThreatV237(arena: WarAssaultV115, actorIds: readonly string[]): WarAssaultSupportV237 | undefined {
@@ -173,7 +197,9 @@ export function stepWarAssaultCareV237(state: WarOperationsStateV115, before: Wa
   let patients = support.patients.map(patient => ({ ...patient }));
   const rescueOrders = { ...support.rescueOrders }, medicalOrders = { ...support.medicalOrders };
   for (const patient of patients) if (patient.phase === "carried" && patient.carrierTeamId && !live(after, patient.carrierTeamId)) {
-    patient.x = defeated.find(actor => actor.teamId === patient.carrierTeamId)?.x ?? live(before, patient.carrierTeamId)?.x ?? patient.x;
+    const lostCarrier=defeated.find(actor=>actor.teamId===patient.carrierTeamId)??live(before,patient.carrierTeamId);
+    patient.x = lostCarrier?.x??patient.x;
+    Object.assign(patient,graphFields(lostCarrier,after));
     delete rescueOrders[patient.carrierTeamId]; patient.carrierTeamId = null; patient.phase = "waiting";
     events.push({ kind: "drop", patientId: patient.id, x: patient.x });
   }
@@ -183,16 +209,18 @@ export function stepWarAssaultCareV237(state: WarOperationsStateV115, before: Wa
     const member = team?.members.find(item => item.status === "fit");
     if (!member || patients.some(patient => patient.memberId === member.id)) continue;
     const patient: WarAssaultFieldPatientV237 = { id: `${mission.id}:${member.id}`, teamId: actor.teamId, memberId: member.id,
-      unitId: actor.unitId, territoryId: mission.targetId, originMissionId: mission.id, x: actor.x, phase: "waiting", carrierTeamId: null, evacuatedByTeamId: null };
+      unitId: actor.unitId, territoryId: mission.targetId, originMissionId: mission.id, x: actor.x, ...graphFields(actor,after), phase: "waiting", carrierTeamId: null, evacuatedByTeamId: null };
     patients.push(patient); events.push({ kind: "patient-down", patientId: patient.id, actorId: actor.id, x: actor.x });
   }
   for (const [medicId, order] of Object.entries(medicalOrders)) {
     const medic = live(after, medicId), target = live(after, order.targetTeamId);
     const previousMedic = live(before, medicId), previousTarget = live(before, order.targetTeamId);
+    const heightChanged=after.mapV238&&[ [medic,order.medicHeightV238],[previousMedic,order.medicHeightV238],[target,order.targetHeightV238],[previousTarget,order.targetHeightV238] ]
+      .some(([actor,height])=>!actor||Math.abs(warAssaultActorPointV238(actor as WarMissionActorV115,after.mapV238!.layoutId).height-Number(height))>.001);
     const interrupted = !medic || !target || medic.assaultCloak?.active || target.assaultCloak?.active ||
       !previousMedic || !previousTarget || Math.abs(previousMedic.x - order.medicX) > .001 || Math.abs(previousTarget.x - order.targetX) > .001 ||
       Math.abs(medic.x - order.medicX) > .001 || Math.abs(target.x - order.targetX) > .001 ||
-      Math.abs(medic.x - target.x) > 3 || !after.tacticsV236 || !warAssaultCoverV236(target, after.tacticsV236, rules) ||
+      heightChanged||warAssaultDistanceV238(medic,target,after.mapV238?.layoutId)>3||!warAssaultLineOfSightV238(after,medic,target)|| !after.tacticsV236 || !warAssaultCoverV236(target, after.tacticsV236, rules) ||
       shots.some(shot => shot.damage > 0 && (shot.targetId === medic.id || shot.targetId === target.id));
     if (interrupted) {
       delete medicalOrders[medicId]; events.push({ kind: "care-interrupted", actorId: medicId, targetId: order.targetTeamId, x: target?.x ?? order.targetX }); continue;
@@ -209,7 +237,8 @@ export function stepWarAssaultCareV237(state: WarOperationsStateV115, before: Wa
   for (const [carrierId, patientId] of Object.entries(rescueOrders)) {
     const carrier = live(after, carrierId), patient = patients.find(item => item.id === patientId);
     if (!carrier || !patient || patient.phase === "evacuated") { delete rescueOrders[carrierId]; continue; }
-    if (patient.phase === "waiting" && Math.abs(carrier.x - patient.x) <= 3 && !carrier.assaultCloak?.active) {
+    if (patient.phase === "waiting" && warAssaultDistanceV238(carrier,patientActor(patient,after),after.mapV238?.layoutId)<=3&&
+      warAssaultLineOfSightV238(after,carrier,patientActor(patient,after))&&!after.mapV238?.isolatedTeamIds.includes(carrierId)&&!carrier.assaultCloak?.active) {
       patient.phase = "carried"; patient.carrierTeamId = carrierId;
       events.push({ kind: "pickup", actorId: carrier.id, patientId, x: carrier.x });
     }
@@ -225,6 +254,8 @@ export function settleWarAssaultPatientsV237(state: WarOperationsStateV115, aren
   return [...outside, ...arena.supportV237.patients.filter(patient => patient.phase !== "evacuated").map(patient => ({
     id: patient.id, teamId: patient.teamId, memberId: patient.memberId, unitId: patient.unitId,
     territoryId: patient.territoryId, originMissionId: patient.originMissionId, x: warAssaultPatientPositionV237(patient, arena),
+    ...(patient.layoutIdV238?{layoutIdV238:patient.layoutIdV238,positionV238:warAssaultPatientGraphPositionV238(patient,arena),
+      ...(patient.phase==="carried"&&patient.carrierTeamId?{strandedCarrierTeamIdV238:patient.carrierTeamId}:{})}:{}),
   }))];
 }
 
@@ -233,6 +264,8 @@ const text = (value: unknown): value is string => typeof value === "string" && /
 const coord = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
 function validPatient(value: unknown, state: WarOperationsStateV115, rules: WarRulesV6): value is WarAssaultPatientV237 {
   if (!object(value) || !text(value.id) || !text(value.teamId) || !text(value.memberId) || !text(value.originMissionId) || !coord(value.x)) return false;
+  if(value.layoutIdV238!==undefined||value.positionV238!==undefined){const map=warAssaultLayoutV238(value.layoutIdV238);
+    if(!map||!validWarAssaultPositionV238(map,value.positionV238)||Math.abs(value.x-warAssaultPointV238(map,value.positionV238).x)>.00001)return false;}
   const owner = state.teams.find(team => team.id === value.teamId);
   return !!owner && owner.unitId === value.unitId && owner.members.some(member => member.id === value.memberId && member.status !== "dead") &&
     rules.territories.some(territory => territory.id === value.territoryId) && value.id === `${value.originMissionId}:${value.memberId}`;
@@ -243,6 +276,7 @@ export function validWarStrandedPatientsV237(state: WarOperationsStateV115, rule
     new Set(patients.map(patient => patient?.memberId)).size === patients.length &&
     patients.every(patient => validPatient(patient, state, rules) && state.teams.find(team => team.id === patient.teamId)?.members
       .some(member => member.id === patient.memberId && member.status === "wounded") &&
+      (patient.strandedCarrierTeamIdV238===undefined||state.strandedFormationsV238?.some(record=>record.actor.teamId===patient.strandedCarrierTeamIdV238&&record.carriedPatientId===patient.id&&record.layoutId===patient.layoutIdV238&&record.territoryId===patient.territoryId))&&
       !(state.pendingTreatments ?? []).some(order => order.memberId === patient.memberId));
 }
 export function validWarAssaultSupportV237(value: unknown, state: WarOperationsStateV115, mission: WarPlayableMissionV115, rules: WarRulesV6): value is WarAssaultSupportV237 {
@@ -261,13 +295,13 @@ export function validWarAssaultSupportV237(value: unknown, state: WarOperationsS
   const evacuated = patients.filter(patient => patient?.phase === "evacuated");
   if (new Set(evacuated.map(patient => patient.evacuatedByTeamId)).size !== evacuated.length) return false;
   if (patients.some(patient => {
-    if (!validPatient(patient, state, rules) || patient.territoryId !== mission.targetId || !["waiting", "carried", "evacuated"].includes(patient.phase)) return true;
+    if (!validPatient(patient, state, rules) || patient.territoryId !== mission.targetId || patient.layoutIdV238!==arena.mapV238?.layoutId || !["waiting", "carried", "evacuated"].includes(patient.phase)) return true;
     const old = state.strandedPatientsV237?.find(item => item.id === patient.id);
     if (!old && (patient.originMissionId !== mission.id || !arena.fallen.includes(patient.teamId))) return true;
     if (!old && state.teams.find(team => team.id === patient.teamId)?.members.find(member => member.status === "fit")?.id !== patient.memberId) return true;
-    if (old && (old.teamId !== patient.teamId || old.memberId !== patient.memberId || old.unitId !== patient.unitId || old.territoryId !== patient.territoryId)) return true;
+    if (old && (old.teamId !== patient.teamId || old.memberId !== patient.memberId || old.unitId !== patient.unitId || old.territoryId !== patient.territoryId||old.layoutIdV238!==patient.layoutIdV238)) return true;
     if (patient.phase === "evacuated") return patient.carrierTeamId !== null || typeof patient.evacuatedByTeamId !== "string" ||
-      !(arena.extractedIds ?? []).includes(patient.evacuatedByTeamId) || patient.x > 18 ||
+      !(arena.extractedIds ?? []).includes(patient.evacuatedByTeamId) || !warAssaultAtExitV238(arena,patientActor(patient,arena)) ||
       state.teams.find(team => team.id === patient.evacuatedByTeamId)?.unitId !== "W3-U17";
     if (patient.evacuatedByTeamId !== null) return true;
     if (patient.phase === "waiting") return patient.carrierTeamId !== null;
@@ -292,6 +326,7 @@ export function validWarAssaultSupportV237(value: unknown, state: WarOperationsS
       [0, 1].includes(Number(order.progress)) && Number.isInteger(order.progress) && coord(order.medicX) && coord(order.targetX) &&
       Number.isInteger(order.startedAtTick) && Number(order.startedAtTick) >= 0 && Number(order.startedAtTick) <= mission.tick &&
       Number(order.progress) <= mission.tick - Number(order.startedAtTick) &&
+      (!arena.mapV238||typeof order.medicHeightV238==="number"&&Number.isFinite(order.medicHeightV238)&&typeof order.targetHeightV238==="number"&&Number.isFinite(order.targetHeightV238))&&
       order.paidRav === rules.units.find(unit => unit.id === "W3-U18")?.upkeepRav &&
       state.teams.find(team => team.id === order.targetTeamId)?.members.some(member => member.id === order.memberId && member.status === "fit");
   });

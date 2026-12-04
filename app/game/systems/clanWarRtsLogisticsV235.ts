@@ -107,7 +107,7 @@ function attach(s: WarRtsStateV234, rules: Rules, partition: boolean): WarRtsSta
 export function createWarRts25dV235(id: string, rules: Rules): WarRtsStateV235 { return attach(createWarRts25dV234(id, rules), rules, true); }
 export function warRtsPostContestedV235(s: WarRtsStateV235, postId: string): boolean {
   const p = s.logisticsV235.posts.find(p => p.id === postId); if (!p) return false;
-  return s.units.some(u => u.side === "enemy" && alive(u) && withinReach(s, u, p, p.radius));
+  return s.units.some(u => u.side === "enemy" && alive(u) && !s.scenarioControl?.nonCombatantIds?.includes(u.id) && withinReach(s, u, p, p.radius));
 }
 function commandPoints(s: WarRtsStateV235) {
   const squads = new Map(allies(s).map(u => [u.squadId, u.unitId]));
@@ -315,7 +315,7 @@ function processHaul(s: WarRtsStateV235, j: WarRtsLogisticsJobV235, u: WarRtsUni
   }
   halt(u); j.phase = "working";
   if (!j.dropId && (p.owner !== "ally" || warRtsPostContestedV235(s, p.id))) return;
-  if (j.dropId && s.units.some(e => e.side === "enemy" && alive(e) && withinReach(s, e, target, 70))) return;
+  if (j.dropId && s.units.some(e => e.side === "enemy" && alive(e) && !s.scenarioControl?.nonCombatantIds?.includes(e.id) && withinReach(s, e, target, 70))) return;
   j.progress = Math.min(j.required, j.progress + dt);
   if (j.progress + 1e-8 < j.required) return;
   const carried = l.carriedRav[u.id] ?? 0, stock = drop ? drop.rav : p.reserve, amount = Math.min(capacity(u) - carried, stock);
@@ -502,7 +502,7 @@ export function restoreWarRts25dV235(raw: unknown, rules: Rules, checkedEngineer
     l.drops = [];
     for (const d of data.drops) {
       if (!record(d) || !validId(d.id, "LOT") || !number(d.x, 0, s.terrain.width) || !number(d.y, 0, s.terrain.height) ||
-        !canStandWarRts25dV234(s.terrain, { x: d.x, y: d.y }, 0, true) || !integer(d.rav, 1, 6)) return null;
+        (!canStandWarRts25dV234(s.terrain, { x: d.x, y: d.y }, 0, true) && !policy?.buriedDropAreas?.some(p => Number(d.x) >= p.x && Number(d.x) <= p.x + p.width && Number(d.y) >= p.y && Number(d.y) <= p.y + p.height)) || !integer(d.rav, 1, 6)) return null;
       l.drops.push({ id: d.id, x: d.x, y: d.y, rav: d.rav });
     }
     if (!Array.isArray(data.jobs) || data.jobs.length > s.units.length) return null;

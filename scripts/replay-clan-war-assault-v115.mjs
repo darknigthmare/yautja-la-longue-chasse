@@ -29,6 +29,8 @@ const exportsByFile = {
   clanWarBaseScreenV144: ['commandWarAssaultBaseScreenV144'],
   clanWarAssaultTerrainV236: ['commandWarAssaultOrderV236', 'commandWarAssaultSkillV236'],
   clanWarAssaultCareV237: ['commandWarAssaultRescueV237', 'commandWarAssaultStabilizeV237', 'cancelWarAssaultSupportV237'],
+  clanWarAssaultMissionsV238: ['commandWarAssaultNavigateV238','commandWarAssaultPostV238','cancelWarAssaultPostV238','commandWarAssaultRendezvousV238'],
+  clanWarAssaultMapsV238: ['warAssaultLayoutV238'],
 };
 const orders = {
   tick: ['stepAssaultV115', 0],
@@ -58,6 +60,10 @@ const orders = {
   rescue: ['commandWarAssaultRescueV237', 2],
   stabilize: ['commandWarAssaultStabilizeV237', 2],
   'cancel-support': ['cancelWarAssaultSupportV237', 1],
+  navigate: ['commandWarAssaultNavigateV238',2],
+  post: ['commandWarAssaultPostV238',2],
+  'cancel-post': ['cancelWarAssaultPostV238',1],
+  rendezvous: ['commandWarAssaultRendezvousV238',2],
 };
 
 export async function loadWarAssaultReplayRulesV115() {
@@ -98,7 +104,12 @@ function readRecipe(recipe) {
     }
   }
   const {initial, startedAt, targetId, teamIds, commands, finish} = recipe;
-  return {schema: recipeSchema, initial, startedAt, targetId, teamIds, commands, finish};
+  if(recipe.assaultScenarioId!==undefined&&!['CW120-A-OR-004','CW120-A-OR-010','CW120-A-OR-019'].includes(recipe.assaultScenarioId))throw new Error('Contrat V238 inconnu.');
+  if(recipe.recoveryLayoutId!==undefined&&!['CW120-A-OR-004','CW120-A-OR-010'].includes(recipe.recoveryLayoutId))throw new Error('Terrain de récupération inconnu.');
+  if(recipe.recoveryTeamIds!==undefined&&(!Array.isArray(recipe.recoveryTeamIds)||recipe.recoveryTeamIds.length>3||!recipe.recoveryTeamIds.every(isId)||new Set(recipe.recoveryTeamIds).size!==recipe.recoveryTeamIds.length))throw new Error('Lot de récupération invalide.');
+  return {schema: recipeSchema, initial, startedAt, targetId, teamIds, commands, finish,
+    ...(recipe.assaultScenarioId?{assaultScenarioId:recipe.assaultScenarioId}:{}),...(recipe.recoveryLayoutId?{recoveryLayoutId:recipe.recoveryLayoutId}:{}),
+    ...(recipe.recoveryTeamIds?{recoveryTeamIds:recipe.recoveryTeamIds}:{})};
 }
 
 function tacticalFrame(state, mission, rules) {
@@ -118,6 +129,7 @@ function tacticalFrame(state, mission, rules) {
       id: actor.id, unitId: actor.unitId, teamId: actor.teamId, side: actor.side, x: actor.x, hp: actor.hp,
       ...(actor.assaultCloak ? {cloak: actor.assaultCloak} : {}),
       ...(actor.assaultReadinessV237 ? {readiness: structuredClone(actor.assaultReadinessV237)} : {}),
+      ...(actor.assaultPositionV238?{position:structuredClone(actor.assaultPositionV238)}:{}),
     })),
     fallenTeamIds: [...arena.fallen], withdrawnTeamIds: [...(arena.extractedIds ?? [])],
     waves: (arena.spawnedWaves ?? []).map(wave => wave.id),
@@ -125,6 +137,7 @@ function tacticalFrame(state, mission, rules) {
     terrain: arena.tacticsV236 ? structuredClone(arena.tacticsV236) : null,
     support: arena.supportV237 ? structuredClone(arena.supportV237) : null,
     strandedPatients: structuredClone(state.strandedPatientsV237 ?? []),
+    ...(arena.mapV238?{map:structuredClone(arena.mapV238),strandedFormations:structuredClone(state.strandedFormationsV238??[]),strandedSites:structuredClone(state.strandedAssaultSitesV238??[])}:{}),
   };
 }
 
@@ -134,7 +147,7 @@ export function recordAssaultReplayV115(game, input) {
   const initial = recipe.initial === null ? game.createWarOperationsV115(rules)
     : game.readWarOperationsV115(JSON.stringify(recipe.initial), rules);
   if (!initial || initial.active) throw new Error('Archive initiale V115 invalide ou mission déjà en cours.');
-  const launch = game.beginWarOperationV115(initial, 'assault', recipe.targetId, recipe.teamIds, rules, recipe.startedAt);
+  const launch = game.beginWarOperationV115(initial, 'assault', recipe.targetId, recipe.teamIds, rules, recipe.startedAt,'recon',null,undefined,recipe.assaultScenarioId,recipe.recoveryLayoutId,recipe.recoveryTeamIds);
   if (!launch.accepted) throw new Error(launch.message);
   let state = launch.state;
   let mission = state.active;
@@ -158,13 +171,15 @@ export function recordAssaultReplayV115(game, input) {
       stateDigest: assaultReplayChecksumV115(state), ...tacticalFrame(state, mission, rules),
       ...(step ? {exchange: {shots: step.shots, defeated: step.defeated,
         terrainEvents: step.terrainEvents ?? [], careEvents: step.careEvents ?? [],
+        ...(step.mapEventsV238?{mapEvents:step.mapEventsV238}:{}),
         baseDamage: step.baseDamage ?? null, deployedTeamIds: step.deployedTeamIds ?? []}} : {}),
     });
   }
   for (const command of recipe.commands) execute(command);
   if (recipe.finish) {
-    for (let guard = 0; state.active && guard < 95; guard++) execute(['tick']);
-    if (state.active) throw new Error('L’assaut a dépassé le plafond de 95 tours.');
+    const limit=game.warAssaultLayoutV238(mission.assault.mapV238?.layoutId)?.limit??95;
+    for (let guard = 0; state.active && guard < limit; guard++) execute(['tick']);
+    if (state.active) throw new Error(`L’assaut a dépassé le plafond de ${limit} tours.`);
   }
   const territory = rules.territories.find(site => site.id === recipe.targetId);
   const payload = {

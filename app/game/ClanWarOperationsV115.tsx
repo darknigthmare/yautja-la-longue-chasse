@@ -60,6 +60,8 @@ import ClanWarUnitSprite from "./ClanWarUnitSprite";
 import ClanWarAssaultStageV234 from "./ClanWarAssaultStageV234";
 import ClanWarAssaultCommandDockV235 from "./ClanWarAssaultCommandDockV235";
 import { commandWarAssaultOrderV236 } from "./systems/clanWarAssaultTerrainV236";
+import {WAR_ASSAULT_SCENARIOS_V238,warAssaultScenarioV238,warAssaultLayoutV238,warAssaultActorPointV238,warAssaultTargetableV238} from "./systems/clanWarAssaultMapsV238";
+import {warAssaultScenarioIssueV238,warAssaultRecoveryLayoutV238} from "./systems/clanWarAssaultMissionsV238";
 import { warAssaultReadinessV237 } from "./systems/clanWarAssaultReadinessV237";
 import { WAR_ASSAULT_TICK_MS_V235, warAssaultBriefV235 } from "./systems/clanWarAssaultTacticsV235";
 import ClanWarRts25dV234 from "./ClanWarRts25dV234";
@@ -84,7 +86,7 @@ const modeLabels: Record<WarMissionModeV115, string> = {
   stealth: "Infiltration et sabotage", rts: "Bataille totale · commandement RTS",
 };
 const modeBriefings: Record<WarMissionModeV115, string> = {
-  assault: "Déployer vos formations sur une ligne de front et tenir votre bastion.",
+  assault: "Manœuvrer entre les terrasses, réaliser le contrat et ramener vos formations.",
   outer: "Confier une route à un détachement et suivre son retour au clan.",
   stealth: "Approcher sans bruit, neutraliser le relais et rejoindre l’extraction.",
   rts: "Commander en 2,5D : déplacements libres, formations et objectifs tactiques.",
@@ -150,6 +152,9 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   const [modernRtsOpen,setModernRtsOpen]=useState(false);
   const [assaultPaused,setAssaultPaused]=useState(false);
   const [assaultSelection,setAssaultSelection]=useState("");
+  const [assaultScenario,setAssaultScenario]=useState<string>("CW120-A-OR-004");
+  const [assaultRecoveryLayout,setAssaultRecoveryLayout]=useState("");
+  const [assaultRecoveryTeamIds,setAssaultRecoveryTeamIds]=useState<string[]>([]);
   const [assaultStep,setAssaultStep]=useState<WarAssaultStepV115|null>(null);
   const [fieldVisible,setFieldVisible]=useState(true);
   useEffect(()=>{
@@ -547,8 +552,14 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       selectedIds.map(id=>world.teams.find(team=>team.id===id)?.unitId??"")):null;
   const scenarioBrief=mode==="rts"&&rtsScenarioId!=="free"?warSourceRtsScenarioV119(rtsScenarioId,rules):null;
   const nativeIssue=mode==="stealth"&&nativeAction?warHeroActionIssueV116(world,rules,targetId,selectedIds,heroHunter):null;
+  const assaultScenarioBrief=mode==="assault"?warAssaultScenarioV238(assaultScenario):null;
+  const recoveryLayout=warAssaultRecoveryLayoutV238(world,targetId,assaultRecoveryLayout)||warAssaultRecoveryLayoutV238(world,targetId);
+  const recoveryCandidates=(world.strandedFormationsV238??[]).filter(record=>record.territoryId===targetId&&record.layoutId===recoveryLayout);
+  const selectedRecoveryIds=assaultRecoveryTeamIds.filter(id=>recoveryCandidates.some(record=>record.actor.teamId===id));
+  const recoveryPc=recoveryCandidates.filter(record=>selectedRecoveryIds.includes(record.actor.teamId!)).reduce((sum,record)=>sum+(rules.units.find(unit=>unit.id===record.actor.unitId)?.commandPoints??0),0);
+  const assaultIssue=mode==="assault"&&assaultScenario!=="legacy"?warAssaultScenarioIssueV238(world,targetId,selectedIds,assaultScenario,rules,recoveryLayout??undefined,selectedRecoveryIds):null;
   const requestIssue=hydrated?
-    warMissionEligibleV115(world,rules,targetId,selectedIds)??scenarioIssue??nativeIssue:"Chargement de l'archive";
+    warMissionEligibleV115(world,rules,targetId,selectedIds)??scenarioIssue??nativeIssue??assaultIssue:"Chargement de l'archive";
   const target=rules.territories.find(site=>site.id===targetId);
   const recruitUnit=rules.units.find(unit=>unit.id===recruitUnitId);
   const woundedMembers=world.teams.flatMap(team=>team.members.filter(member=>member.status==="wounded")
@@ -636,7 +647,8 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     }
     const result=beginWarOperationV115(worldRef.current,mode,targetId,selectedIds,rules,atTime,focus,
       mode==="rts"&&rtsScenarioId!=="free"?rtsScenarioId:null,
-      mode==="outer"?selectedOuterRoute?.passageIds:undefined);
+      mode==="outer"?selectedOuterRoute?.passageIds:undefined,
+      mode==="assault"&&assaultScenario!=="legacy"?assaultScenario:null,recoveryLayout??undefined,assaultScenario==="CW120-A-OR-019"?selectedRecoveryIds:undefined);
     if(result.accepted && mode==="rts") {
       setRtsSelectedId(result.state.active?.teamIds[0]??"");
       const enabled=toggleWarRtsRealtimeV115(result.state,true);
@@ -725,12 +737,20 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     <p className={styles.message} role="status" aria-live="polite">{message}</p>
     {completedAssaultReport&&completedAssault?.assault&&<section className={styles.standby} aria-label="Résultat de l’assaut" data-testid="clan-assault-result-v235">
       <div className={styles.standbyHeading}><div><span className={styles.overline}>ASSAUT TERMINÉ · {completedAssault.targetId}</span>
-        <h4>{completedAssaultReport.outcome==="victory"?"Bastion adverse neutralisé":completedAssaultReport.outcome==="retreat"?"Repli achevé":completedAssault.assault.ownBase<=0?"Votre bastion est tombé":"Mandat arrivé à son terme"}</h4></div>
+        <h4>{completedAssaultReport.outcome==="victory"?completedAssault.assault.mapV238?"Contrat accompli, retour constaté":"Bastion adverse neutralisé":completedAssaultReport.outcome==="retreat"?"Repli achevé":completedAssault.assault.ownBase<=0?"Votre bastion est tombé":"Mandat arrivé à son terme"}</h4></div>
         <strong>{completedAssault.tick} échanges</strong></div>
       <p>{completedAssaultReport.summary}</p>
       <p>Bastion du clan : <strong>{completedAssault.assault.ownBase}/80</strong> · Front adverse : <strong>{completedAssault.assault.rivalBase}/80</strong> · Formations extraites : <strong>{completedAssault.assault.extractedIds?.length??0}</strong> · Blessures consignées : <strong>{completedAssaultReport.woundedIds.length}</strong>.</p>
       {completedAssault.assault.supportV237&&<p>Patients ramenés : <strong>{completedAssault.assault.supportV237.patients.filter(patient=>patient.phase==="evacuated").length}</strong> · Blessés encore sur le terrain : <strong>{world.strandedPatientsV237?.length??0}</strong>. Leur identité et leur lieu sont conservés au triage.</p>}
       <button type="button" onClick={()=>setCommandPanel("reports")}>Consulter le compte rendu</button>
+    </section>}
+    {!current&&!!world.strandedFormationsV238?.length&&<section className={styles.standby} aria-label="Formations localisées sans retour" data-testid="clan-assault-stranded-formations-v238">
+      <h4>Formations restées sur le terrain</h4><p>Leur retour n’a pas été constaté. Leurs personnes, PV, matériel et patients restent conservés ; elles ne peuvent pas être recrutées ou déployées à nouveau.</p>
+      {world.strandedFormationsV238.map(record=>{const point=warAssaultActorPointV238(record.actor,record.layoutId);return <div className={styles.treatmentOrder} key={record.id}>
+        <span><strong>{teamsById(record.actor.teamId!)}</strong> · {record.actor.hp} PV · {record.territoryId} · {warAssaultLayoutV238(record.layoutId)?.name}<br/>
+          {record.actor.assaultPositionV238?.edgeId} · position {point.x.toFixed(1)}, hauteur {point.height.toFixed(1)}{record.carriedPatientId?` · patient ${record.carriedPatientId}`:""}</span>
+        <button type="button" disabled={blocked||!active} onClick={()=>{setMode("assault");setTargetId(record.territoryId);setAssaultScenario("CW120-A-OR-019");setAssaultRecoveryLayout(record.layoutId);setAssaultRecoveryTeamIds([record.actor.teamId!]);setSelectedIds([]);setBriefingStep("teams");setCommandPanel("briefing");}}>Préparer le rendez-vous</button>
+      </div>;})}
     </section>}
     {!current && <section className={styles.standby} aria-label="Choisir la prochaine opération">
       <div className={styles.standbyHeading}><div><span className={styles.overline}>SALLE DES MANDATS</span><h4>Votre prochain engagement</h4></div><span>{available.length} équipes disponibles</span></div>
@@ -794,9 +814,9 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
               const engaged = cloak?.active ?? false;
               const energy = cloak?.energy ?? WAR_ASSAULT_CLOAK_CAPACITY_V115;
               const seen = engaged && assault.actors.some(enemy =>
-                enemy.side === "rival" && enemy.hp > 0 && warAssaultCanSeeActorV141(enemy, actor) &&
-                !assault.actors.some(other => other.side === "ally" && other.hp > 0 && other.id !== actor.id &&
-                  Math.abs(other.x - enemy.x) < Math.abs(actor.x - enemy.x)));
+                enemy.side === "rival" && enemy.hp > 0 && (assault.mapV238?warAssaultTargetableV238(assault,enemy,actor,rules):warAssaultCanSeeActorV141(enemy, actor)) &&
+                (!!assault.mapV238||!assault.actors.some(other => other.side === "ally" && other.hp > 0 && other.id !== actor.id &&
+                  Math.abs(other.x - enemy.x) < Math.abs(actor.x - enemy.x))));
               const pendingFire = (assault.focusOrders?.[teamId]?.expiresAtTick ?? 0) > current.tick;
               return <div key={actor.id} data-war-assault-cloak={teamId}>
                 <button type="button" aria-pressed={engaged}
@@ -813,7 +833,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
          {assault.actors.filter(u=>u.side==="ally"&&u.hp>0&&u.teamId).map(ally=>{
           const unit=rules.units.find(u=>u.id===ally.unitId);
           const range=Math.max(5,Math.min(22,(unit?.range??1)*2+3));
-          const sight = assaultSightReadout(assault, ally, range, current.tick);
+          const sight = assaultSightReadout(assault, ally, range, current.tick,rules);
           return <div key={"focus-"+ally.id}>
             <ClanWarAssaultSignal state={sight.state} target={sight.target} team={teamsById(ally.teamId!)} />
             {sight.eligible.map(enemy=><button type="button"
@@ -1420,6 +1440,22 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
             {rules.territories.filter(site=>site.id!==world.baseId&&(!(mode==="stealth"&&nativeAction)||site.region==="W3-KR05")).map(site=><option key={site.id} value={site.id}>{site.id} · {site.name}</option>)}
           </select>
         </label>
+        {mode==="assault"&&<div className={styles.sourceScenario} data-testid="clan-assault-scenario-v238">
+          <label>Contrat et terrain latéral
+            <select value={assaultScenario} onChange={event=>setAssaultScenario(event.target.value)}>
+              {WAR_ASSAULT_SCENARIOS_V238.map(id=><option key={id} value={id}>{id} · {warAssaultScenarioV238(id)?.operation.missionType}</option>)}
+              <option value="legacy">Exercice linéaire historique · bastion et anciens blessés</option>
+            </select>
+          </label>
+          {assaultScenarioBrief&&<><strong>{assaultScenarioBrief.operation.missionType}</strong><p>{assaultScenarioBrief.operation.primaryObjective}</p>
+            <p>{assaultScenario==="CW120-A-OR-019"?"Retrouvez les personnes à leur emplacement sauvegardé, reprenez contact avec les formations isolées, puis ramenez-les à la brèche. Le terrain et les couverts conservent leur état.":"Les destinations, pentes, gabarits PC et lignes de vue sont physiques. Intervenez sur les postes, puis revenez à la brèche ; un objectif accompli sans retour ne clôture pas le contrat."}</p>
+            <small>Deux terrains construits depuis les descriptions V120, trois contrats raccordés. Distances, durée et coûts AP sont l’équilibrage de cet exercice.</small></>}
+          {assaultScenario==="CW120-A-OR-019"&&<label>Terrain enregistré
+            <select value={recoveryLayout??""} onChange={event=>setAssaultRecoveryLayout(event.target.value)}><option value="" disabled>Aucun terrain V238 à récupérer</option>
+              {(world.strandedAssaultSitesV238??[]).filter(site=>site.territoryId===targetId).map(site=><option key={site.layoutId} value={site.layoutId}>{warAssaultLayoutV238(site.layoutId)?.name}</option>)}
+            </select>
+          </label>}
+        </div>}
         {target && <><p className={styles.explain}><strong>{target.name}</strong> · {target.region} · défense de terrain {target.terrainDefense} · renseignement {world.intelIds.includes(target.id)?"obtenu":"non confirmé"} · pression d&apos;exercice {world.pressure[target.id]??0}.</p>
           <details className={styles.brief}><summary>Ordre territorial · Bible V6</summary>
             <p><strong>Mission :</strong> {target.objective}</p><p><strong>Reconnaissance :</strong> {target.reconnaissance}</p>
@@ -1459,6 +1495,15 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       </fieldset>
       <fieldset disabled={blocked} hidden={briefingStep!=="teams"} data-war-briefing-panel="teams">
         <legend>{mode==="stealth"&&nativeAction?"3. Affecter un combattant identifié":<>3. Affecter jusqu&apos;à {mode==="stealth"?"deux":"quatre"} équipes existantes</>}</legend>
+        {mode==="assault"&&assaultScenario==="CW120-A-OR-019"&&<section aria-label="Lot de récupération" data-testid="clan-assault-recovery-batch-v238">
+          <strong>Choisir les formations à récupérer pendant cette sortie</strong><p>Le secours et ce lot comptent ensemble dans les quatre groupes et {rules.parameters.pc_cap_1} PC. Les groupes hors lot et leurs patients portés restent enregistrés sur le terrain pour une autre sortie.</p>
+          <div className={styles.roster}>{recoveryCandidates.map(record=>{const unit=rules.units.find(unit=>unit.id===record.actor.unitId)!;return <label key={record.id}>
+            <input type="checkbox" checked={selectedRecoveryIds.includes(record.actor.teamId!)} onChange={event=>setAssaultRecoveryTeamIds(ids=>event.target.checked?[...ids,record.actor.teamId!]:ids.filter(id=>id!==record.actor.teamId))}/>
+            <span><strong>{unit.name} · {record.actor.hp} PV</strong><small>{unit.commandPoints} PC · {record.actor.assaultPositionV238?.edgeId}{record.carriedPatientId?` · patient ${record.carriedPatientId}`:""}</small></span>
+          </label>;})}</div>
+          <p>Cette sortie : {selectedIds.length+selectedRecoveryIds.length}/4 formations · {missionPc+recoveryPc}/{rules.parameters.pc_cap_1} PC. Hors lot : {recoveryCandidates.filter(record=>!selectedRecoveryIds.includes(record.actor.teamId!)).map(record=>record.actor.teamId).join(", ")||"aucune formation"}.</p>
+          <p>Les blessés au sol du terrain restent à récupérer par deux porteurs U17 aptes. Les formations sélectionnées gardent leurs PV et leur équipement jusqu’au rendez-vous physique.</p>
+        </section>}
         <div className={styles.roster}>
           {world.teams.map(team=>{
             const unit=rules.units.find(item=>item.id===team.unitId);
@@ -1553,7 +1598,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         <p>Ces membres restent blessés à leur dernier emplacement connu. Affectez W3-U17 à un assaut sur le même territoire, rejoignez le patient et ramenez-le avant de le traiter ici.</p>
         {world.strandedPatientsV237.map(patient=><div key={patient.id} className={styles.treatmentOrder}>
           <span><strong>{patient.memberId}</strong> · {rules.territories.find(site=>site.id===patient.territoryId)?.name??patient.territoryId} · position {Math.round(patient.x)} · {patient.originMissionId}</span>
-          <button type="button" disabled={blocked||!!current} onClick={()=>{setMode("assault");setTargetId(patient.territoryId);setSelectedIds([]);setBriefingStep("teams");setCommandPanel("briefing");}}>Préparer la récupération</button>
+          <button type="button" disabled={blocked||!!current} onClick={()=>{setMode("assault");setTargetId(patient.territoryId);setAssaultScenario(patient.layoutIdV238?"CW120-A-OR-019":"legacy");setAssaultRecoveryLayout(patient.layoutIdV238??"");setAssaultRecoveryTeamIds(patient.strandedCarrierTeamIdV238?[patient.strandedCarrierTeamIdV238]:[]);setSelectedIds([]);setBriefingStep("teams");setCommandPanel("briefing");}}>Préparer la récupération</button>
         </div>)}
       </section>}
       {(world.pendingTreatments??[]).map(order=><div className={styles.treatmentOrder} key={order.id}>

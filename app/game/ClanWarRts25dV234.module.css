@@ -61,3 +61,7 @@
 
 /* Physical mission contracts share the existing field drawer. */
 .menu .missionBrief{font-size:11px;line-height:1.6;border-left:2px solid #d5bc7b;padding:8px 11px;background:#a48d4d18;color:#d4d8b8}.menu .reportManifest{font-size:12px;line-height:1.7;color:#c7cfab;padding:9px 12px;border:1px solid #81926145}
+
+.checkpointTools{margin:18px 0;padding:14px;border:1px solid #72896c66;background:#0c1e19}.checkpointTools>p{font-size:14px;line-height:1.55;color:#b9cbb3;margin:0 0 10px}.checkpointTools button{font-size:14px}.archivePicker{display:flex;align-items:end;gap:10px;margin-top:12px}.archivePicker label{display:grid;gap:6px;flex:1;min-width:0;font-size:14px;color:#c5d1b6}.archivePicker select{width:100%;min-height:40px;padding:8px 12px;color:#e0e5d0;background:#11261e;border:1px solid #6d825a;font:inherit}.archivePicker button{min-height:40px}@media(max-width:620px){.archivePicker{align-items:stretch;flex-direction:column}}
+
+.saveGuardBadge{position:absolute;z-index:14;right:24px;top:88px;padding:8px 12px;border:1px solid #d5b66e;background:#2c291bee;color:#eee0b4;font:inherit;font-size:14px;cursor:pointer;max-width:calc(100% - 32px)}.saveGuardBadge:focus-visible{outline:2px solid #f1df99;outline-offset:3px}@media(max-width:740px){.saveGuardBadge{top:73px;right:12px;font-size:13px}}
