@@ -8,9 +8,12 @@ import { o6M27ChooseV217, o6M27StepV217, o6M27ViewV217, o6M28UnlockedV217 } from
 import { rankAtLeastV149 } from "../game/systems/residenceV149";
 import { CLAN_SHIP_SPACE_KINDS, type ClanShipSpaceKind } from "../game/systems/clanShipSpaceEncounter";
 import { spaceBoardingObjectiveV216 } from "../game/systems/spaceBoardingV216";
-import { OPEN_FOOT_ID_V227, OPEN_REGIONS_V225, createOpenWorldV225, openRegionsForV231, type OpenCompanionV225 } from "../game/systems/homeworldOpenWorldV225";
+import { OPEN_FOOT_ID_V227, OPEN_REGIONS_V225, createOpenWorldV225, openRegionsForV231, stepOpenWorldV225, type OpenCompanionV225, type OpenWorldStateV225 } from "../game/systems/homeworldOpenWorldV225";
 import { regionDistrictsV231, terrainDistrictApproachV231 } from "../game/systems/homeworldTerrainV231";
-import type { HomeworldRegionIdV68 } from "../game/systems/homeworldRegionsV68";
+import { HOMEWORLD_REGIONS_V68, type HomeworldRegionIdV68 } from "../game/systems/homeworldRegionsV68";
+import { activeInstanceZoneV241, instanceCollisionV241, instanceEntrancesV241 } from "../game/systems/homeworldInstancesV241";
+import { sampleRoadTerrainV237 } from "../game/systems/homeworldRoadNetworkV237";
+import type { HuntRoleV242, HuntsSetupV242 } from "../game/systems/homeworldHuntsV242";
 import { MOBILITY_CATALOGUE, SAND_SKIMMER_MODEL } from "../game/systems/mobility/catalogue";
 import type { SaveGame } from "../game/types";
 import styles from "./session.module.css";
@@ -20,13 +23,68 @@ interface Props {
   exercise: CampaignExercise; save: SaveGame; readSave: () => SaveGame;
   replaceSave: (next: SaveGame) => void; suspended: boolean; onNotify: (message: string) => void;
 }
-const EXPEDITIONS: Readonly<Record<string, unknown>> = {};
 const mount = MOBILITY_CATALOGUE.find(item => item.kind === "mount");
 const MODELS = [
   { id: OPEN_FOOT_ID_V227, label: "À pied" },
   { id: SAND_SKIMMER_MODEL, label: "Skimmer des dunes · engin d’essai" },
   ...(mount ? [{ id: mount.id, label: mount.name + " · monture d’essai" }] : []),
 ];
+type OpenWorldSceneV242 = "surface" | "cave-entry" | "cave-upper" | "cave-lower" | "elite-entry" | "elite-boss" | "elite-giant" | "elite-world-boss";
+const OPEN_WORLD_SCENES_V242: readonly { id: OpenWorldSceneV242; label: string; note: string }[] = [
+  { id: "surface", label: "Parcours libre · départ extérieur", note: "Le trajet et les accès se jouent avec les commandes natives depuis le départ choisi." },
+  { id: "cave-entry", label: "Seuil de grotte · entrée à jouer", note: "Le chasseur est placé devant la grotte régionale. À pied, E franchit le seuil ; les deux niveaux et leur sortie restent à parcourir." },
+  { id: "cave-upper", label: "Scène isolée · galerie haute", note: "L’entrée de grotte est préparée à pied. Les trois prédateurs, le relevé et le trajet jusqu’à l’escalier restent à jouer." },
+  { id: "cave-lower", label: "Scène isolée · dominant souterrain", note: "L’entrée et l’escalier sont préparés à pied, puis le chasseur est placé près du dominant. Aucun adversaire n’est déjà vaincu." },
+  { id: "elite-entry", label: "Passage élite · accès à vérifier", note: "Le départ est placé au passage extérieur. Change les prérequis d’essai pour vérifier chaque motif de refus, puis franchis le passage avec E." },
+  { id: "elite-boss", label: "Scène isolée · dominant élite", note: "Les prérequis de cette région et son entrée sont préparés. Le dominant et toutes les autres rencontres restent à combattre." },
+  { id: "elite-giant", label: "Scène isolée · géant", note: "Les prérequis et le voyage jusqu’au géant sont préparés. Sa santé complète, ses phases et les autres rencontres restent à jouer." },
+  { id: "elite-world-boss", label: "Scène isolée · boss mondial éveillé", note: "Les prérequis et le voyage sont préparés ; le dominant et le géant sont retirés pour éveiller le boss mondial. Ces deux défaites ne comptent pas comme des victoires jouées ni comme des objectifs accomplis." },
+];
+type HuntPrerequisitesV242 = "blooded" | "elite" | "expedition" | "prepared";
+const IDLE_TRAVERSAL_V242 = { throttle: 0, steer: 0, brake: false, boost: false, interact: false } as const;
+/** These positions exist only in the temporary /dev exercise. They are never a campaign baseline. */
+function prepareHuntExerciseV242(state: OpenWorldStateV225, scene: OpenWorldSceneV242, region: HomeworldRegionIdV68): OpenWorldStateV225 {
+  if (scene === "surface") return state;
+  const entrance = instanceEntrancesV241(state).find(item => item.id === (scene.startsWith("elite-") ? "elite-" : "cave-") + region)!;
+  const dx = entrance.x - state.x, dy = entrance.y - state.y;
+  Object.assign(state, { x: entrance.x, y: entrance.y, elevation: sampleRoadTerrainV237(entrance).elevation, speed: 0 });
+  state.companions = state.companions.map(companion => ({ ...companion, x: companion.x + dx, y: companion.y + dy }));
+  state.log = "Scène isolée · " + entrance.label;
+  if (scene.endsWith("entry")) return state;
+  // The preparation removes unrelated surface actors before using the real portal interaction.
+  state.enemies = {}; state.patrols = {};
+  let local = stepOpenWorldV225(state, { ...IDLE_TRAVERSAL_V242, interact: true }).state;
+  local = stepOpenWorldV225(local, IDLE_TRAVERSAL_V242).state;
+  if (scene === "cave-lower") {
+    const descent = activeInstanceZoneV241(local)?.portals.find(portal => portal.kind === "stairs-down");
+    if (descent) {
+      local.x = descent.x; local.y = descent.y; local.speed = 0;
+      local = stepOpenWorldV225(local, { ...IDLE_TRAVERSAL_V242, interact: true }).state;
+      local = stepOpenWorldV225(local, IDLE_TRAVERSAL_V242).state;
+    }
+  }
+  const zone = activeInstanceZoneV241(local);
+  const enemies = zone ? local.huntsV242?.zones[zone.id]?.enemies : undefined;
+  const role: HuntRoleV242 | null = scene === "elite-world-boss" ? "world-boss" : scene === "elite-giant" ? "giant"
+    : scene === "elite-boss" || scene === "cave-lower" ? "boss" : null;
+  if (scene === "elite-world-boss" && enemies) {
+    for (const enemy of enemies) if (enemy.role === "boss" || enemy.role === "giant") { enemy.hp = 0; enemy.phase = "down"; }
+    // No kill receipt is inserted: the prepared absence does not complete either objective.
+    local = stepOpenWorldV225(local, IDLE_TRAVERSAL_V242).state;
+  }
+  const target = role && zone ? local.huntsV242?.zones[zone.id]?.enemies.find(enemy => enemy.role === role) : null;
+  if (target && zone) {
+    const separation = role === "world-boss" ? 760 : role === "giant" ? 620 : 430;
+    placement: for (const offset of [Math.PI, Math.PI / 2, -Math.PI / 2, 0, Math.PI * .75, -Math.PI * .75]) {
+      const point = { x: target.x + Math.cos(offset) * separation, y: target.y + Math.sin(offset) * separation };
+      if (instanceCollisionV241(zone, point, local.mode === "foot" ? 12 : 24)) continue;
+      if (local.huntsV242!.zones[zone.id].enemies.some(enemy => enemy.hp > 0 && Math.hypot(enemy.x - point.x, enemy.y - point.y) < enemy.radius + 100)) continue;
+      local.x = point.x; local.y = point.y; local.heading = Math.atan2(target.y - point.y, target.x - point.x); local.speed = 0; break placement;
+    }
+  }
+  local.log = "Scène isolée · " + (target?.label ?? zone?.label ?? entrance.label) + ". Aucun règlement de campagne dans cet essai.";
+  return local;
+}
 
 function BoardingExercise({ suspended }: Pick<Props, "suspended">) {
   const [kind, setKind] = useState<ClanShipSpaceKind>("recovery");
@@ -73,49 +131,80 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   const [regionId, setRegionId] = useState<string | null>(null);
   const [startRegion, setStartRegion] = useState<HomeworldRegionIdV68 | "capital">("capital");
   const [startDistrict, setStartDistrict] = useState("");
+  const [scene, setScene] = useState<OpenWorldSceneV242>("surface");
+  const [prerequisites, setPrerequisites] = useState<HuntPrerequisitesV242>("blooded");
   const [withHound, setWithHound] = useState(false);
   const companions = useMemo<OpenCompanionV225[]>(() => withHound
     ? [{ kind: "hound", id: "dev-traversal-hound", name: "Pisteur d’essai", bond: 100 }] : [], [withHound]);
-  const isMount = MOBILITY_CATALOGUE.find(item => item.id === modelId)?.kind === "mount";
+  const selectedRegion = startRegion === "capital" ? "cold-crown" : startRegion;
+  const preparedEliteFight = scene === "elite-boss" || scene === "elite-giant" || scene === "elite-world-boss";
+  const effectivePrerequisites = preparedEliteFight ? "prepared" : prerequisites;
+  const preparedCave = scene === "cave-upper" || scene === "cave-lower";
+  const effectiveModelId = preparedCave ? OPEN_FOOT_ID_V227 : modelId;
+  const isMount = MOBILITY_CATALOGUE.find(item => item.id === effectiveModelId)?.kind === "mount";
+  const huntsSetupV242 = useMemo<HuntsSetupV242>(() => ({
+    rankId: effectivePrerequisites === "blooded" ? "blooded" : "elite",
+    expeditions: effectivePrerequisites === "expedition" || effectivePrerequisites === "prepared" ? [selectedRegion] : [],
+    completedContracts: effectivePrerequisites === "prepared" ? ["cave-" + selectedRegion + "-guardian"] : [],
+  }), [effectivePrerequisites, selectedRegion]);
+  const expeditions = useMemo<Readonly<Record<string, unknown>>>(() => Object.fromEntries(huntsSetupV242.expeditions.map(id => [id, { reported: true }])), [huntsSetupV242]);
   const initialState = useMemo(() => {
-    if (startRegion === "capital") return undefined;
-    const state = createOpenWorldV225(modelId, { worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, isMount, energy: 100, condition: 100,
-      companions, expeditions: EXPEDITIONS, mountBond: isMount ? 80 : 0 });
-    const district = regionDistrictsV231(startRegion).find(item => item.id === startDistrict);
-    const point = district ? terrainDistrictApproachV231(district) : openRegionsForV231(231).find(item => item.id === startRegion)!.gate;
-    return { ...state, ...point,
-      companions: state.companions.map(companion => ({ ...companion, x: companion.x + point.x - state.x, y: companion.y + point.y - state.y })),
-      log: "Départ de contrôle · " + (district?.name ?? openRegionsForV231(231).find(item => item.id === startRegion)!.name) };
-  }, [modelId, isMount, startRegion, startDistrict, companions]);
+    const state = createOpenWorldV225(effectiveModelId, { worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
+      huntsVersion: 242, huntsSetupV242, isMount, energy: 100, condition: 100, companions, expeditions, mountBond: isMount ? 80 : 0 });
+    if (scene !== "surface") return prepareHuntExerciseV242(state, scene, selectedRegion);
+    if (startRegion !== "capital") {
+      const district = regionDistrictsV231(startRegion).find(item => item.id === startDistrict);
+      const point = district ? terrainDistrictApproachV231(district) : openRegionsForV231(231).find(item => item.id === startRegion)!.gate;
+      const dx = point.x - state.x, dy = point.y - state.y;
+      Object.assign(state, point, { elevation: sampleRoadTerrainV237(point).elevation });
+      state.companions = state.companions.map(companion => ({ ...companion, x: companion.x + dx, y: companion.y + dy }));
+      state.log = "Départ de contrôle · " + (district?.name ?? HOMEWORLD_REGIONS_V68[startRegion].name);
+    }
+    return state;
+  }, [effectiveModelId, isMount, startRegion, startDistrict, companions, scene, selectedRegion, huntsSetupV242, expeditions]);
   const reset = () => { setReceipt(null); setRegionId(null); setRevision(value => value + 1); };
-  return <section className={styles.campaignLab} data-dev-homeworld-open>
-    <p>Le véhicule ou la monture est mis à disposition dans ce registre d’essai. Le réseau comprend des voies larges, des sentiers à pied, des passages de monture et des traversées sans trace. Choisis un sentier piéton depuis un transport : le guidage propose une dépose accessible, puis la suite à pied. À l’arrêt, F permet de descendre ; la destination reste active et le transport attend sur place. Départ réel des Forges, énergie et état à 100 ; lien de monture de test à 80. Aucun transport n’est ajouté à une campagne.</p>
-    <p>Les vigies complètent l’atlas avec les six secteurs de leur région et leurs approches. Le carnet sépare les lieux à explorer, les relevés de la sortie et les découvertes déjà rapportées. Examine les quatre types de sites pour voir leur confirmation ; chaque halte offre un repos par sortie.</p>
-    <p>Les grottes, les maisons de clan et l’accueil de la capitale ont maintenant leurs seuils sur la carte. Entre à pied avec E : le lieu charge son propre décor, sa carte et ses collisions. Les dix grottes possèdent une galerie haute et une chambre profonde reliées par un escalier. Dans les halls, distingue la sortie vers la traversée de l’accès au village ou au monde natal. Le transport et les compagnons attendent dehors.</p>
-    <label>Mode de traversée<select data-dev-open-world-model value={modelId} disabled={suspended} onChange={event => {
-      if (MODELS.some(item => item.id === event.target.value)) { setModelId(event.target.value); setReceipt(null); setRegionId(null); setRevision(value => value + 1); }
+  return <section className={styles.campaignLab} data-dev-homeworld-open data-dev-hunts-version="242" data-dev-hunts-scene={scene}>
+    <p>V242 · Cet essai utilise la traversée, les combats et les cartes du jeu dans un registre temporaire. Énergie et état commencent à 100 ; une monture d’essai a un lien à 80. Le parcours libre permet de jouer les trajets depuis les Forges ou un départ régional. Les scènes isolées préparent uniquement les accès et positions annoncés ci-dessous. Rien n’est attribué à une campagne.</p>
+    <p>Les voies larges, sentiers piétons, passages de monture et traversées sans trace gardent leurs accès propres. M ouvre la carte, J le carnet ; F permet de descendre ou remonter à l’arrêt. Une destination piétonne propose une dépose puis la marche. Les vigies révèlent les secteurs, les haltes offrent un repos par sortie et les lieux de clan disposent de vrais seuils.</p>
+    <p>Les dix grottes ont deux niveaux reliés par un escalier, des prédateurs, un dominant et deux contrats régionaux. Entre à pied avec E ; transport et compagnons restent dehors. Combats à pied avec X pour les lames, C pour le plasma et V pour l’esquive. Oriente le chasseur vers sa cible, évite les tracés orange et attaque pendant la récupération. Le carnet suit les objectifs et les récompenses à rapporter au clan.</p>
+    <p>Chacune des dix régions possède aussi un territoire élite extérieur avec des voies locales, des rencontres, un dominant, un géant et un boss mondial. L’accès exige le rang Élite, le rapport d’expédition régional et le contrat du dominant souterrain déjà remis. Le boss mondial s’éveille après la chute du dominant et du géant dans la même sortie. Les transports autorisés franchissent ces passages ; descends pour combattre.</p>
+    <label>Parcours ou scène<select data-dev-open-world-scene value={scene} disabled={suspended} onChange={event => {
+      const selected = OPEN_WORLD_SCENES_V242.find(item => item.id === event.target.value);
+      if (selected) { setScene(selected.id); if (selected.id !== "surface" && startRegion === "capital") setStartRegion("cold-crown"); setStartDistrict(""); reset(); }
+    }}>{OPEN_WORLD_SCENES_V242.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+    <p data-dev-open-world-preparation>{OPEN_WORLD_SCENES_V242.find(item => item.id === scene)!.note}</p>
+    <label>Mode de traversée<select data-dev-open-world-model value={modelId} disabled={suspended || preparedCave} onChange={event => {
+      if (MODELS.some(item => item.id === event.target.value)) { setModelId(event.target.value); reset(); }
     }}>{MODELS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+    {preparedCave && <p>Cette scène intérieure commence à pied. Le mode choisi reste disponible pour le parcours extérieur et les seuils à franchir.</p>}
     <label>Compagnon d’essai<select data-dev-open-world-companion value={withHound ? "hound" : "none"} disabled={suspended} onChange={event => {
       setWithHound(event.target.value === "hound"); reset();
     }}><option value="none">Sans compagnon</option><option value="hound">Chien de chasse · lien d’essai à 100</option></select></label>
-    <label>Départ d’essai<select data-dev-open-world-region value={startRegion} disabled={suspended} onChange={event => {
+    <label>{scene === "surface" ? "Départ d’essai" : "Région de la scène"}<select data-dev-open-world-region value={startRegion} disabled={suspended} onChange={event => {
       const selected = openRegionsForV231(231).find(item => item.id === event.target.value);
       if (event.target.value === "capital" || selected) { setStartRegion(selected?.id ?? "capital"); setStartDistrict(""); reset(); }
-    }}><option value="capital">Forges · départ de campagne</option>{openRegionsForV231(231).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-    {startRegion !== "capital" && <label>Secteur à parcourir<select data-dev-open-world-district value={startDistrict} disabled={suspended} onChange={event => {
+    }}>{scene === "surface" && <option value="capital">Forges · départ de campagne</option>}{openRegionsForV231(231).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+    {scene === "surface" && startRegion !== "capital" && <label>Secteur à parcourir<select data-dev-open-world-district value={startDistrict} disabled={suspended} onChange={event => {
       if (!event.target.value || regionDistrictsV231(startRegion).some(item => item.id === event.target.value)) { setStartDistrict(event.target.value); reset(); }
     }}><option value="">Porte régionale</option>{regionDistrictsV231(startRegion).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
-    {startRegion !== "capital" && <p>Départ de contrôle en région : ce parcours temporaire sert à examiner le relief, les passages et les sprites ; il n’accorde aucune récompense de campagne.</p>}
-    {!receipt ? <HomeworldOpenWorldV225 key={modelId + ":" + revision} modelId={modelId} isMount={isMount}
-      initialState={initialState}
-      mountBond={isMount ? 80 : 0} companions={companions} expeditions={EXPEDITIONS} energy={100} condition={100} suspended={suspended}
+    <label>Prérequis temporaires<select data-dev-open-world-prerequisites value={effectivePrerequisites} disabled={suspended || preparedEliteFight} onChange={event => {
+      const selected = event.target.value;
+      if (selected === "blooded" || selected === "elite" || selected === "expedition" || selected === "prepared") { setPrerequisites(selected); reset(); }
+    }}><option value="blooded">Blooded · grottes accessibles</option><option value="elite">Élite · rapport régional manquant</option>
+      <option value="expedition">Élite + rapport · contrat souterrain manquant</option><option value="prepared">Élite + rapport + contrat souterrain remis</option></select></label>
+    <p data-dev-open-world-prerequisites-summary>Rang préparé : {huntsSetupV242.rankId === "blooded" ? "Blooded" : "Élite"}. Rapport et contrat concernent uniquement {HOMEWORLD_REGIONS_V68[selectedRegion].name} : rapport {huntsSetupV242.expeditions.length ? "préparé" : "absent"}, contrat souterrain remis {huntsSetupV242.completedContracts.length ? "préparé" : "absent"}.
+      {preparedEliteFight && " Ces prérequis sont imposés par la scène isolée. Le passage élite permet de tester les refus."}</p>
+    {!receipt ? <HomeworldOpenWorldV225 key={effectiveModelId + ":" + revision} modelId={effectiveModelId} isMount={isMount}
+      initialState={initialState} huntsSetupV242={huntsSetupV242}
+      mountBond={isMount ? 80 : 0} companions={companions} expeditions={expeditions} energy={100} condition={100} suspended={suspended}
       onEnterRegion={(id, exit) => { setRegionId(id); setReceipt(exit); return true; }} onExit={exit => { setRegionId(null); setReceipt(exit); }} /> :
       <div data-dev-open-world-receipt data-region={regionId ?? "capital"}>
         <h3>{regionId ? "Porte atteinte · " + (OPEN_REGIONS_V225.find(region => region.id === regionId)?.name ?? regionId) : "Retour à la capitale"}</h3>
         <dl><dt>Distance jouée</dt><dd>{Math.round(receipt.distance)}</dd><dt>Énergie restante</dt><dd>{Math.round(receipt.energy)}</dd>
           <dt>État</dt><dd>{Math.round(receipt.condition)}</dd><dt>Régions visitées</dt><dd>{receipt.visited.join(", ") || "Aucune"}</dd>
-          <dt>Segments d’ordres natifs</dt><dd>{receipt.segments.length}</dd><dt>Lieux découverts</dt><dd>{receipt.discovered.length}</dd></dl>
-        <p>Ce relevé vient du moteur natif. Il reste local à l’essai et n’attribue ni territoire, ni prise, ni marques à une campagne.</p>
+          <dt>Segments d’ordres natifs</dt><dd>{receipt.segments.length}</dd><dt>Lieux découverts</dt><dd>{receipt.discovered.length}</dd>
+          <dt>Scène de départ</dt><dd>{OPEN_WORLD_SCENES_V242.find(item => item.id === scene)!.label}</dd></dl>
+        <p>Ce relevé décrit les actions jouées depuis le départ préparé de cet essai. Les prérequis et déplacements préparés ne sont pas des accomplissements de campagne. Pour vérifier le règlement des prises et la reprise d’une sortie, utilise le Garage de campagne.</p>
       </div>}
     <button type="button" data-dev-open-world-reset disabled={suspended} onClick={() => { setReceipt(null); setRegionId(null); setRevision(value => value + 1); }}>Recommencer la traversée</button>
   </section>;

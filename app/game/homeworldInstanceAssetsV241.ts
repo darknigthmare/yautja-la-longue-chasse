@@ -1,4 +1,5 @@
 /** V241 · A single decoded interior pack, independent of simulation and saves. */
+import { eliteAssetSourcesV242 } from './systems/homeworldEliteZonesV242';
 export const INSTANCE_ART_ROOT_V241 = '/game/homeworld/instances-v241/';
 /** Existing continuous materials are reused; the new isolated slabs remain placed props. */
 export const INSTANCE_GROUND_TEXTURES_V241 = Object.freeze({ cave: '/game/homeworld/traversal-v231/ground-basalt.webp', clan: '/game/homeworld/traversal-v231/ground-ruins.webp' });
@@ -17,7 +18,7 @@ export interface InstanceAssetStateV241 {
   readonly failed: readonly string[];
 }
 type ImageRecord = { image: HTMLImageElement; ready: boolean; failed: boolean; timeout: ReturnType<typeof setTimeout> | null };
-type Kind = 'cave' | 'clan-hall' | 'capital';
+type Kind = 'cave' | 'clan-hall' | 'capital' | 'elite-wilds';
 const listeners = new Set<() => void>();
 const activeImages = new Map<string, ImageRecord>();
 const exteriorImages = new Map<string, ImageRecord>();
@@ -78,7 +79,8 @@ export function requestInstanceAssetsV241(zoneId: string, kind: Kind): InstanceA
   exteriorImages.clear();
   activeKind = kind;
   const ids = kind === 'cave' ? INSTANCE_ASSET_IDS_V241.cave : INSTANCE_ASSET_IDS_V241.clan;
-  const sources = [...ids.map(id => INSTANCE_ART_ROOT_V241 + id + '.webp'), kind === 'cave' ? INSTANCE_GROUND_TEXTURES_V241.cave : INSTANCE_GROUND_TEXTURES_V241.clan];
+  const sources = kind === 'elite-wilds' ? [...eliteAssetSourcesV242(zoneId)]
+    : [...ids.map(id => INSTANCE_ART_ROOT_V241 + id + '.webp'), kind === 'cave' ? INSTANCE_GROUND_TEXTURES_V241.cave : INSTANCE_GROUND_TEXTURES_V241.clan];
   state = Object.freeze({ zoneId, status: 'loading', loaded: 0, total: sources.length, failed: Object.freeze([]) });
   const token = generation;
   let starting = true;
@@ -101,7 +103,7 @@ export function retryInstanceAssetsV241(): InstanceAssetStateV241 {
 }
 /** Interior lookup never starts a second zone's load. Exterior pieces are requested only when drawn. */
 export function instanceAssetImageV241(src: string): HTMLImageElement | null {
-  if (!src.startsWith(INSTANCE_ART_ROOT_V241) && !Object.values(INSTANCE_GROUND_TEXTURES_V241).some(material => material === src)) return null;
+  if (!activeImages.has(src) && !src.startsWith(INSTANCE_ART_ROOT_V241) && !Object.values(INSTANCE_GROUND_TEXTURES_V241).some(material => material === src)) return null;
   if (state.zoneId) { const image = activeImages.get(src); return image?.ready ? image.image : null; }
   let record = exteriorImages.get(src);
   if (!record) {

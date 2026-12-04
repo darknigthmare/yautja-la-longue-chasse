@@ -114,6 +114,7 @@ import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/pla
 import { normalizeClanLeaderV212 } from "./systems/clanLeaderV212";
 import { normalizeEndgameV213 } from "./systems/endgameV213";
 import { normalizeWildsV229 } from "./systems/homeworldWildsV229";
+import { normalizeHuntsCampaignV242 } from "./systems/homeworldHuntsV242";
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
@@ -1506,6 +1507,7 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.shipAppearance === undefined ? {} : { shipAppearance: normalizeShipAppearance(source.shipAppearance) }),
     ...(source.playerAnchorage === undefined ? {} : { playerAnchorage: normalizePlayerAnchorage(source.playerAnchorage) }),
     ...(normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldWildsV229: normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntsV242: normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) ? { endgameV213: normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) ? { clanLeaderV212: normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     codex: { unlockedEntryIds, scanCounts, discoveredEnemyIds },

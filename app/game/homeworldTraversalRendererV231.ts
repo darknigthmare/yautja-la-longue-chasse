@@ -36,8 +36,12 @@ import {
   homeworldLandmarkAssembliesInBoundsV241, homeworldLandmarkAssembliesV241, landmarkPieceFootprintV241,
   type LandmarkAssemblyV241, type LandmarkPieceV241,
 } from './systems/homeworldLandmarkAssembliesV241';
-import { INSTANCE_ART_ROOT_V241, instanceAssetImageV241 } from './homeworldInstanceAssetsV241';
+import { INSTANCE_ART_ROOT_V241, instanceAssetImageV241, instanceAssetsStateV241 } from './homeworldInstanceAssetsV241';
 import { drawInstanceWorldV241, paintInstanceMapV241, type TraversalInstanceViewV241 } from './homeworldInstanceRendererV241';
+import { createEliteProjectionV242, drawEliteWorldV242, enqueueEliteEntrancesV242, paintEliteMapV242 } from './homeworldEliteRendererV242';
+import { eliteZoneV242 } from './systems/homeworldEliteZonesV242';
+import { eliteAccessV242 } from './systems/homeworldHuntsV242';
+import { enqueueHuntsV242, type HuntRenderStatsV242 } from './homeworldHuntRendererV242';
 export { traversalInstanceWaypointAtMapV241, type TraversalInstanceViewV241, type TraversalInstanceWaypointV241 } from './homeworldInstanceRendererV241';
 
 export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string; transportId?: string }
@@ -415,9 +419,9 @@ export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny
   if (s.explorationVersion !== 232) return null;
   const W = openWorldConfigV231(s);
   if (instancesEnabledV241(s)) {
-    const entrance = instanceEntrancesV241().map(item => ({ item, distance: Math.hypot(item.x / W.width - nx, (item.y / W.height - ny) * .75) }))
+    const entrance = instanceEntrancesV241(s).map(item => ({ item, distance: Math.hypot(item.x / W.width - nx, (item.y / W.height - ny) * .75) }))
       .filter(item => item.distance < .016).sort((a, b) => a.distance - b.distance)[0]?.item;
-    if (entrance) return { x: entrance.x, y: entrance.y, label: 'Entrée · ' + entrance.label };
+    if (entrance) return { x: entrance.x, y: entrance.y, label: (entrance.kind === 'elite-wilds' ? 'Territoire élite · ' : 'Entrée · ') + entrance.label };
   }
   let closest: ExplorationSiteV232 | null = null, best = .036;
   for (const site of explorationSitesV232()) {
@@ -825,12 +829,18 @@ export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWo
   const g = canvas?.getContext('2d'); if (!g || !canvas) return;
   const zone = activeInstanceZoneV241(s);
   if (zone) {
-    paintInstanceMapV241(g, { x: 0, y: 0, width: canvas.width, height: canvas.height }, s, zone, compact, instancesV241);
+    const bounds = { x: 0, y: 0, width: canvas.width, height: canvas.height };
+    if (zone.kind === 'elite-wilds') paintEliteMapV242(g, bounds, s, eliteZoneV242(zone.id)!, compact, instancesV241);
+    else paintInstanceMapV241(g, bounds, s, zone, compact, instancesV241);
     canvas.dataset.instanceZoneV241 = zone.id; canvas.dataset.instanceLevelV241 = String(zone.level);
     canvas.dataset.instanceRoutePointsV241 = String(instancesV241?.zoneId === zone.id ? instancesV241.route?.length ?? 0 : 0);
     canvas.dataset.traversalRoutePoints = '0'; canvas.dataset.explorationSites = '0'; canvas.dataset.exploredSites = '0';
-    canvas.dataset.roadNetworkMode = 'foot'; return;
+    canvas.dataset.roadNetworkMode = zone.kind === 'elite-wilds' ? s.mode : 'foot';
+    if (zone.kind === 'elite-wilds') canvas.dataset.eliteZoneV242 = zone.id;
+    else delete canvas.dataset.eliteZoneV242;
+    return;
   }
+  delete canvas.dataset.eliteZoneV242;
   canvas.dataset.instanceZoneV241 = ''; canvas.dataset.instanceLevelV241 = ''; canvas.dataset.instanceRoutePointsV241 = '0';
   const exploration = explorationViewV240(s, explorationV240);
   paintMap(g, { x: 0, y: 0, width: canvas.width, height: canvas.height }, s, waypoint, compact, knownDiscoveries, route, transferV239, exploration);
@@ -856,6 +866,18 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
   if (!roadNetwork) for (const trail of s.openTrails) { trace(g, openTrailV225(trail, version), point, false); g.setLineDash([3, 3]); g.strokeStyle = '#c9bf8e88'; g.stroke(); } g.setLineDash([]);
   if (exploration) drawSurveyedDistrictsV240(g, b, s, exploration, compact, point);
   drawLandmarkMapV241(g, s, point, compact, exploration?.focusRegion);
+  if (s.huntsVersion === 242 && instancesEnabledV241(s)) for (const entrance of instanceEntrancesV241(s)) {
+    if (entrance.kind !== 'elite-wilds' || !entrance.region) continue;
+    if (exploration?.focusRegion && exploration.focusRegion !== entrance.region) continue;
+    const p = point(entrance), radius = compact ? 3.8 : 8;
+    const unlocked = s.huntsV242 && eliteAccessV242(s.huntsV242.progression, entrance.region).allowed;
+    g.save(); g.strokeStyle = unlocked ? '#d1ecae' : '#dbad77'; g.fillStyle = '#181e18'; g.lineWidth = compact ? 1 : 1.7;
+    g.beginPath(); g.moveTo(p.x, p.y - radius); g.lineTo(p.x + radius, p.y); g.lineTo(p.x, p.y + radius); g.lineTo(p.x - radius, p.y); g.closePath(); g.fill(); g.stroke();
+    if (unlocked) { g.beginPath(); g.arc(p.x, p.y, radius * .28, 0, Math.PI * 2); g.fillStyle = '#d1ecae'; g.fill(); }
+    else { g.beginPath(); g.moveTo(p.x - radius * .3, p.y); g.lineTo(p.x + radius * .3, p.y); g.stroke(); }
+    if (!compact) label(g, unlocked ? 'Élite · ouvert' : 'Élite · accès différé', { x: p.x, y: p.y - 14 }, 11, unlocked ? '#d1ecae' : '#dbad77');
+    g.restore();
+  }
   if (transfer) drawTransferFootRouteV239(g, transfer.footRoute, point, compact, b);
   if (route.length > 1) {
     if (roadNetwork) drawRoadGuidanceV237(g, route, point, compact);
@@ -925,10 +947,60 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const g = canvas?.getContext('2d'); if (!canvas || !g) return;
   const zone = activeInstanceZoneV241(s);
   if (zone) {
+    if (zone.kind === 'elite-wilds') {
+      const elite = eliteZoneV242(zone.id)!, projection = createEliteProjectionV242(s, canvas.width, canvas.height, options.zoom);
+      const parked = s.instancesV241?.returnPoint?.transportEntered ? parkedTransportForV238(s) : null;
+      const mobilityAction = parked ? traversalMobilityActionV238(s) : null;
+      let parkedArt = 'none';
+      let huntStats: HuntRenderStatsV242 | null = null;
+      drawEliteWorldV242(canvas, s, elite, options.instancesV241, options,
+        (context, p, zoom) => s.mode === 'foot' ? drawHunter(context, p, s.heading, s.distance, s.speed, s.tick, zoom)
+          : drawTransportPoseV238(context, p, s.mode, s.modelId, s.heading, zoom),
+        (context, project, zoom, queue) => {
+          if (parked && inBounds(parked, projection.bounds, 280)) queue.push({ depth: parked.y, draw: () => {
+            const p = project(parked), approach = project(parked.approach), nearby = Math.hypot(s.x - parked.approach.x, s.y - parked.approach.y) < 280;
+            context.save(); context.strokeStyle = '#86ddd0aa'; context.lineWidth = 1.5 * zoom;
+            context.beginPath(); context.ellipse(p.x, p.y, 52 * zoom, 25 * zoom, 0, 0, Math.PI * 2); context.stroke();
+            parkedArt = drawTransportPoseV238(context, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom);
+            if (nearby) {
+              context.strokeStyle = mobilityAction?.available ? '#a7ead1' : '#d8b27f'; context.setLineDash([4 * zoom, 5 * zoom]);
+              context.beginPath(); context.ellipse(approach.x, approach.y, 22 * zoom, 10 * zoom, 0, 0, Math.PI * 2); context.stroke(); context.setLineDash([]);
+              label(context, s.isMount ? 'Monture stationnée' : 'Engin stationné', { x: p.x, y: p.y - 108 * zoom }, 13 * zoom, '#b7eee0');
+              label(context, mobilityAction?.available ? 'F · Remonter' : mobilityAction?.reason ?? 'Rejoins ton transport',
+                { x: p.x, y: p.y - 88 * zoom }, 12 * zoom, mobilityAction?.available ? '#d9fff0' : '#e5c494');
+            }
+            context.restore();
+          } });
+          if (s.huntsVersion === 242 && s.huntsV242) huntStats = enqueueHuntsV242(context, { hunts: s.huntsV242, zoneId: elite.id,
+            region: elite.region, project, zoom, viewport: { width: canvas.width, height: canvas.height }, reducedMotion: options.reducedMotion }, queue);
+        });
+      canvas.dataset.instanceZoneV241 = elite.id; canvas.dataset.instanceLevelV241 = '0'; canvas.dataset.instanceLayoutV241 = 'elite';
+      canvas.dataset.instanceAssetStatusV241 = instanceAssetsStateV241().status;
+      canvas.dataset.instanceRoutePointsV241 = String(options.instancesV241?.zoneId === elite.id ? options.instancesV241.route?.length ?? 0 : 0);
+      canvas.dataset.visibleInstancePiecesV241 = '0'; canvas.dataset.loadedInstancePiecesV241 = '0';
+      canvas.dataset.weatherKind = 'elite'; canvas.dataset.weatherParticles = '0'; canvas.dataset.terrainElevation = String(s.elevation ?? 0);
+      canvas.dataset.visibleExplorationSites = '0'; canvas.dataset.visibleLandmarkAssembliesV241 = '0'; canvas.dataset.visibleLandmarkPiecesV241 = '0';
+      canvas.dataset.explorationFeedbackVisibleV240 = 'false'; canvas.dataset.transferWorldVisibleV239 = 'false';
+      canvas.dataset.traversalRoutePoints = '0'; canvas.dataset.visibleRoadNetworkRoutes = '0'; canvas.dataset.roadNetworkMode = s.mode;
+      canvas.dataset.parkedTransportVisible = String(!!parked && inBounds(parked, projection.bounds, 280)); canvas.dataset.parkedTransportArt = parkedArt;
+      canvas.dataset.parkedRemountReady = String(!!parked && !!mobilityAction?.available);
+      canvas.dataset.parkedTransport = parked ? s.modelId : ''; canvas.dataset.parkedTransportX = parked ? String(parked.x) : '';
+      canvas.dataset.parkedTransportY = parked ? String(parked.y) : '';
+      canvas.dataset.huntVisibleEnemiesV242 = String((huntStats as HuntRenderStatsV242 | null)?.visibleEnemies ?? 0);
+      canvas.dataset.huntRenderedEnemiesV242 = String((huntStats as HuntRenderStatsV242 | null)?.nativeSprites ?? 0);
+      canvas.dataset.huntTelegraphsV242 = String((huntStats as HuntRenderStatsV242 | null)?.telegraphs ?? 0);
+      canvas.dataset.huntEffectsV242 = String((huntStats as HuntRenderStatsV242 | null)?.effects ?? 0);
+      return;
+    }
+    delete canvas.dataset.eliteZoneV242;
     drawInstanceWorldV241(canvas, s, zone, options.instancesV241, options,
       (context, p, zoom) => drawHunter(context, p, s.heading, s.distance, s.speed, s.tick, zoom));
     return;
   }
+  delete canvas.dataset.eliteZoneV242; delete canvas.dataset.eliteVisibleDetailsV242;
+  delete canvas.dataset.eliteWorldWidthV242; delete canvas.dataset.eliteWorldHeightV242;
+  delete canvas.dataset.huntVisibleEnemiesV242; delete canvas.dataset.huntRenderedEnemiesV242;
+  delete canvas.dataset.huntTelegraphsV242; delete canvas.dataset.huntEffectsV242;
   canvas.dataset.instanceZoneV241 = ''; canvas.dataset.instanceLevelV241 = ''; canvas.dataset.instanceRoutePointsV241 = '0';
   canvas.dataset.instanceAssetStatusV241 = 'idle'; canvas.dataset.visibleInstancePiecesV241 = '0'; canvas.dataset.loadedInstancePiecesV241 = '0';
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s), cw = canvas.width, ch = canvas.height;
@@ -1135,6 +1207,8 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
       });
     }
   }
+  if (s.huntsVersion === 242 && instancesEnabledV241(s)) enqueueEliteEntrancesV242(g, bounds, point => project(point, z(point)), zoom, actors, sprite,
+    id => { const region = eliteZoneV242(id)?.region; return !!region && !!s.huntsV242 && eliteAccessV242(s.huntsV242.progression, region).allowed; });
   // Gate and POI identity comes from the same existing definitions used by interaction.
   for (const region of openRegionsForV231(s)) enqueue(region.gate, () => {
     const p = project(region.gate, z(region.gate)); drawNative(g, TERRAIN_SPRITES + 'ceremonial-waystone.webp', p, 140 * zoom);

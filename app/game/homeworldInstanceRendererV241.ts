@@ -6,6 +6,8 @@ import {
 } from './systems/homeworldInstancesV241';
 import { INSTANCE_ART_ROOT_V241, INSTANCE_GROUND_TEXTURES_V241, instanceAssetImageV241, instanceAssetsStateV241 } from './homeworldInstanceAssetsV241';
 import instanceArt from './data/homeworldInstanceArtV241.json';
+import { enqueueHuntsV242, paintHuntMapMarkersV242 } from './homeworldHuntRendererV242';
+import { traversalEliteWaypointAtMapV242 } from './homeworldEliteRendererV242';
 
 export interface TraversalInstanceWaypointV241 extends Vec {
   label: string; zoneId: string; portalId?: string; featureId?: string;
@@ -86,6 +88,7 @@ export function instanceMapTransformV241(zone: InstanceZoneV241, width: number, 
 export function traversalInstanceWaypointAtMapV241(s: OpenWorldStateV225, nx: number, ny: number, width = 960, height = 720): TraversalInstanceWaypointV241 | null {
   const zone = activeInstanceZoneV241(s);
   if (!zone || ![nx, ny, width, height].every(Number.isFinite) || nx < 0 || nx > 1 || ny < 0 || ny > 1 || width <= 0 || height <= 0) return null;
+  if (zone.kind === 'elite-wilds') return traversalEliteWaypointAtMapV242(s, nx, ny, width, height);
   const transform = instanceMapTransformV241(zone, width, height);
   const point = { x: (nx * width - transform.x) / transform.scale, y: (ny * height - transform.y) / transform.scale };
   const markers = [...zone.portals.map(portal => ({ ...portal, portalId: portal.id, featureId: undefined })),
@@ -136,6 +139,7 @@ export function paintInstanceMapV241(g: CanvasRenderingContext2D, bounds: Bounds
   if (view?.waypoint && finite(view.waypoint)) {
     const p = project(view.waypoint); g.strokeStyle = '#f1d59a'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, compact ? 6 : 11, 0, Math.PI * 2); g.stroke();
   }
+  if (s.huntsVersion === 242 && s.huntsV242) paintHuntMapMarkersV242(g, { hunts: s.huntsV242, zoneId: zone.id, project }, compact);
   const player = project(s); g.translate(player.x, player.y); g.rotate(s.heading); g.fillStyle = '#f6e8bb';
   g.beginPath(); g.moveTo(compact ? 6 : 10, 0); g.lineTo(compact ? -4 : -7, compact ? 3 : 6); g.lineTo(compact ? -4 : -7, compact ? -3 : -6); g.closePath(); g.fill(); g.restore();
   if (!compact) text(g, zone.label, { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height - 15 }, 14);
@@ -231,6 +235,10 @@ export function drawInstanceWorldV241(canvas: HTMLCanvasElement, s: OpenWorldSta
     }
   }
   queue.push({ depth: s.y, draw: () => drawPlayer(g, project(s), zoom) });
+  const huntStats = s.huntsVersion === 242 && s.huntsV242 && zone.region ? enqueueHuntsV242(g, {
+    hunts: s.huntsV242, zoneId: zone.id, region: zone.region, project, zoom,
+    viewport: { width: cw, height: ch }, reducedMotion: options.reducedMotion,
+  }, queue) : null;
   queue.sort((a, b) => a.depth - b.depth); for (const item of queue) item.draw();
   if (interaction && (interaction.portal || interaction.feature)) {
     const at = interaction.portal ?? interaction.feature!, p = project(at);
@@ -270,4 +278,13 @@ export function drawInstanceWorldV241(canvas: HTMLCanvasElement, s: OpenWorldSta
   canvas.dataset.explorationFeedbackVisibleV240 = 'false'; canvas.dataset.transferWorldVisibleV239 = 'false';
   canvas.dataset.traversalRoutePoints = '0'; canvas.dataset.visibleRoadNetworkRoutes = '0';
   canvas.dataset.visibleLandmarkAssembliesV241 = '0'; canvas.dataset.visibleLandmarkPiecesV241 = '0';
+  if (huntStats) {
+    canvas.dataset.huntVisibleEnemiesV242 = String(huntStats.visibleEnemies);
+    canvas.dataset.huntRenderedEnemiesV242 = String(huntStats.nativeSprites);
+    canvas.dataset.huntTelegraphsV242 = String(huntStats.telegraphs);
+    canvas.dataset.huntEffectsV242 = String(huntStats.effects);
+  } else {
+    delete canvas.dataset.huntVisibleEnemiesV242; delete canvas.dataset.huntRenderedEnemiesV242;
+    delete canvas.dataset.huntTelegraphsV242; delete canvas.dataset.huntEffectsV242;
+  }
 }

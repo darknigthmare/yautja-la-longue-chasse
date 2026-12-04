@@ -11,8 +11,12 @@ import { LIFE_POIS_V227 } from './openWorldLifeV227';
 import { OPEN_WORLD_V231, regionDistrictsV231, terrainDistrictApproachV231, terrainRoutesV231, terrainAnchorV231 } from './homeworldTerrainV231';
 import { roadNetworkCollisionV237, sampleRoadTerrainV237 } from './homeworldRoadNetworkV237';
 import { landmarkEntrancePlacementV241 } from './homeworldLandmarkLayoutV241';
+import { eliteCollisionV242, eliteEntrancesV242, eliteZoneV242, eliteZonesV242 } from './homeworldEliteZonesV242';
+import { eliteAccessV242, hasHuntThreatV242, recordHuntFeatureV242, huntBodyCollisionV242 } from './homeworldHuntsV242';
+import { stepHuntCombatV242, stepEliteMovementV242 } from './homeworldHuntIntegrationV242';
+import { emptyMobilityLevels, type MobilityLevels } from './mobility/catalogue';
 
-export type InstanceKindV241 = 'cave' | 'clan-hall' | 'capital';
+export type InstanceKindV241 = 'cave' | 'clan-hall' | 'capital' | 'elite-wilds';
 export interface InstanceEntranceV241 extends Vec {
   id: string; label: string; kind: InstanceKindV241; region: HomeworldRegionIdV68 | null;
   zoneId: string; sourceId: string; clan: string;
@@ -32,9 +36,11 @@ export interface InstanceZoneMetadataV241 {
 export interface InstanceZoneV241 extends InstanceZoneMetadataV241 {
   width: number; height: number; spawn: Vec; floors: readonly InstanceFloorV241[];
   obstacles: readonly InstanceObstacleV241[]; portals: readonly InstancePortalV241[]; features: readonly InstanceFeatureV241[];
-  palette: { ground: string; wall: string; accent: string }; layout: 'gallery' | 'loop' | 'ravine' | 'branches' | 'hall';
+  palette: { ground: string; wall: string; accent: string }; layout: 'gallery' | 'loop' | 'ravine' | 'branches' | 'hall' | 'elite';
 }
-export interface InstanceReturnPointV241 extends Vec { heading: number; elevation: number; entranceId: string }
+export interface InstanceReturnPointV241 extends Vec { heading: number; elevation: number; entranceId: string;
+  /** Only V242 outdoor extensions can carry the outing's original transport. */
+  transportEntered?: boolean }
 export interface InstancesStateV241 {
   activeZoneId: string | null; returnPoint: InstanceReturnPointV241 | null; visitedZones: string[];
   recordedFeatures: string[]; restedZones: string[]; interactHeld: boolean;
@@ -95,15 +101,22 @@ function buildEntrances(): readonly InstanceEntranceV241[] { return Object.freez
     zoneId: 'capital-clan-heart-hall', sourceId: 'capital', clan: 'Clan du chasseur' }),
 ]); }
 let entrancesCache: readonly InstanceEntranceV241[] | null = null;
-export const instanceEntrancesV241 = (): readonly InstanceEntranceV241[] => entrancesCache ??= buildEntrances();
-export const instanceEntranceV241 = (id: string): InstanceEntranceV241 | null => instanceEntrancesV241().find(entry => entry.id === id) ?? null;
+export const instanceEntrancesV241 = (context?: { huntsVersion?: number }): readonly InstanceEntranceV241[] => {
+  const entries = entrancesCache ??= buildEntrances();
+  return context?.huntsVersion === 242 ? [...entries, ...eliteEntrancesV242()] : entries;
+};
+export const instanceEntranceV241 = (id: string): InstanceEntranceV241 | null => instanceEntrancesV241().find(entry => entry.id === id)
+  ?? (id.startsWith('elite-') ? eliteEntrancesV242().find(entry => entry.id === id) ?? null : null);
 function buildMetadata(): readonly InstanceZoneMetadataV241[] { return Object.freeze(instanceEntrancesV241().flatMap<InstanceZoneMetadataV241>(entry => entry.kind === 'cave' ? [
   { id: entry.zoneId, complexId: entry.id, label: entry.label + ' · Galerie haute', kind: entry.kind, region: entry.region, level: -1 },
   { id: entry.id + '-lower', complexId: entry.id, label: entry.label + ' · Chambre profonde', kind: entry.kind, region: entry.region, level: -2 },
 ] : [{ id: entry.zoneId, complexId: entry.id, label: entry.label + ' · Salle d’accueil', kind: entry.kind, region: entry.region, level: 0 }])
   .map(value => Object.freeze(value))); }
 let metadataCache: readonly InstanceZoneMetadataV241[] | null = null;
-export const instanceZoneMetadataV241 = (): readonly InstanceZoneMetadataV241[] => metadataCache ??= buildMetadata();
+export const instanceZoneMetadataV241 = (context?: { huntsVersion?: number }): readonly InstanceZoneMetadataV241[] => {
+  const metadata = metadataCache ??= buildMetadata();
+  return context?.huntsVersion === 242 ? [...metadata, ...eliteZonesV242()] : metadata;
+};
 const floor = (x: number, y: number, width: number, height: number, kind: InstanceFloorV241['kind'] = 'room'): InstanceFloorV241 => ({ x, y, width, height, kind });
 /** Four topologies have distinct routes, not recoloured copies of one room. */
 const caveFloors = (variant: number): InstanceFloorV241[] => {
@@ -122,6 +135,7 @@ const caveFloors = (variant: number): InstanceFloorV241[] => {
 const zones = new Map<string, InstanceZoneV241>();
 export const INSTANCE_GEOMETRY_CACHE_LIMIT_V241 = 4;
 export function instanceZoneV241(id: string): InstanceZoneV241 | null {
+  if (id.startsWith('elite-')) return eliteZoneV242(id);
   const cached = zones.get(id); if (cached) { zones.delete(id); zones.set(id, cached); return cached; }
   const meta = instanceZoneMetadataV241().find(value => value.id === id); if (!meta) return null;
   const entrance = instanceEntranceV241(meta.complexId)!;
@@ -163,8 +177,10 @@ export function instanceZoneV241(id: string): InstanceZoneV241 | null {
   zones.set(id, zone); while (zones.size > INSTANCE_GEOMETRY_CACHE_LIMIT_V241) zones.delete(zones.keys().next().value!);
   return zone;
 }
-export function activeInstanceZoneV241(state: Pick<OpenWorldStateV225, 'instancesVersion' | 'instancesV241' | 'worldVersion' | 'explorationVersion' | 'roadNetworkVersion' | 'traversalMobilityVersion'>): InstanceZoneV241 | null {
-  return instancesEnabledV241(state) && state.instancesV241?.activeZoneId ? instanceZoneV241(state.instancesV241.activeZoneId) : null;
+export function activeInstanceZoneV241(state: Pick<OpenWorldStateV225, 'instancesVersion' | 'instancesV241' | 'worldVersion' | 'explorationVersion' | 'roadNetworkVersion' | 'traversalMobilityVersion' | 'huntsVersion'>): InstanceZoneV241 | null {
+  if (!instancesEnabledV241(state) || !state.instancesV241?.activeZoneId) return null;
+  if (state.instancesV241.activeZoneId.startsWith('elite-') && state.huntsVersion !== 242) return null;
+  return instanceZoneV241(state.instancesV241.activeZoneId);
 }
 export const instanceGeometryCacheSizeV241 = (): number => zones.size;
 function solidAt(zone: InstanceZoneV241, p: Vec, radius: number): boolean {
@@ -177,6 +193,7 @@ function solidAt(zone: InstanceZoneV241, p: Vec, radius: number): boolean {
   return zone.obstacles.some(o => distance(p, o) < radius + o.radius);
 }
 export function instanceCollisionV241(zone: InstanceZoneV241, p: Vec, radius = 10, from?: Vec): boolean {
+  if (zone.kind === 'elite-wilds') return eliteCollisionV242(eliteZoneV242(zone.id)!, p, radius, from);
   if (![p.x, p.y, radius, from?.x ?? 0, from?.y ?? 0].every(Number.isFinite) || radius < 0) return true;
   const steps = from ? Math.max(1, Math.ceil(distance(from, p) / Math.max(4, radius))) : 1;
   if (steps > 2000) return true;
@@ -195,14 +212,24 @@ export function instanceInteractionV241(state: OpenWorldStateV225): InstanceInte
   const zone = activeInstanceZoneV241(state);
   const candidate = (zone ? [...zone.portals.map(portal => ({ point: portal, portal, feature: null, entrance: null })),
     ...zone.features.map(feature => ({ point: feature, feature, portal: null, entrance: null }))]
-    : instanceEntrancesV241().map(entrance => ({ point: entrance, entrance, portal: null, feature: null })))
+    : instanceEntrancesV241(state).map(entrance => ({ point: entrance, entrance, portal: null, feature: null })))
     .map(item => ({ ...item, distance: distance(state, item.point) })).filter(item => item.distance <= 300)
     .sort((a, b) => a.distance - b.distance)[0];
   if (!candidate) return null;
   const { entrance, portal, feature } = candidate;
   let reason: string | null = candidate.distance > 110 ? 'Rejoins le seuil ou le point indiqué.' : null;
   if (!reason && state.health <= 0) reason = 'La traversée est terminée.';
-  if (!reason && state.mode !== 'foot') reason = 'Descends de ton transport pour entrer à pied.';
+  if (!reason && state.mode !== 'foot' && entrance?.kind !== 'elite-wilds' && zone?.kind !== 'elite-wilds') reason = 'Descends de ton transport pour entrer à pied.';
+  if (!reason && entrance?.kind === 'elite-wilds') {
+    const access = state.huntsV242 && entrance.region ? eliteAccessV242(state.huntsV242.progression, entrance.region) : null;
+    reason = access?.allowed ? null : access?.reason ?? 'Cette traversée ne possède pas les autorisations des terres élites.';
+  }
+  if (!reason && entrance?.kind === 'elite-wilds' && state.convoy?.loaded && !state.convoy.delivered) reason = 'Livre ton convoi avant de franchir ce passage.';
+  if (!reason && zone?.kind === 'elite-wilds' && feature && state.mode !== 'foot') reason = 'Descends de ton transport pour examiner ce lieu.';
+  if (!reason && zone?.kind === 'elite-wilds' && portal?.kind === 'exit' && state.instancesV241.returnPoint?.transportEntered && state.mode === 'foot')
+    reason = 'Reprends le transport entré avec toi avant de rejoindre la région.';
+  if (!reason && zone && state.huntsVersion === 242 && state.huntsV242 && hasHuntThreatV242(state.huntsV242, zone.id, state))
+    reason = 'Écarte la menace avant d’interagir ou de quitter le lieu.';
   if (!reason && Math.abs(state.speed) >= 8) reason = 'Immobilise-toi pour interagir.';
   if (!reason && !zone && Object.values(state.enemies).some(e => (e.phase === 'attack' || e.phase === 'warning') && distance(state, e) < 700))
     reason = 'Écarte la menace avant de franchir le seuil.';
@@ -211,7 +238,7 @@ export function instanceInteractionV241(state: OpenWorldStateV225): InstanceInte
     roadNetworkCollisionV237(candidate.point, 10, 'foot', state))) reason = 'Rejoins l’entrée par son accès dégagé.';
   if (!reason && zone && instanceCollisionV241(zone, candidate.point, 10, state)) reason = 'Rejoins ce point par la galerie.';
   const known = feature && state.instancesV241.recordedFeatures.includes(feature.id);
-  const rested = feature?.kind === 'rest' && state.instancesV241.restedZones.includes(zone!.id);
+  const rested = feature?.kind === 'rest' && state.instancesV241.restedZones.includes(zone!.kind === 'elite-wilds' ? feature.id : zone!.id);
   return { entrance, portal, feature, ready: reason === null, reason,
     label: entrance ? 'Entrer · ' + entrance.label : portal ? portal.label : feature?.kind === 'rest' ? rested ? 'Relire la halte' : 'Se reposer'
       : known ? 'Relire les marques' : feature!.label };
@@ -228,33 +255,38 @@ export function interactInstanceExteriorV241(state: OpenWorldStateV225, pressed:
   if (!pressed) return true;
   if (!interaction.ready) { state.log = interaction.reason!; events.push({ type: 'instance', action: 'refused', zoneId: null, text: state.log }); return true; }
   const entrance = interaction.entrance, zone = instanceZoneV241(entrance.zoneId)!;
-  state.instancesV241!.returnPoint = { x: state.x, y: state.y, heading: state.heading, elevation: state.elevation ?? 0, entranceId: entrance.id };
+  state.instancesV241!.returnPoint = { x: state.x, y: state.y, heading: state.heading, elevation: state.elevation ?? 0, entranceId: entrance.id,
+    ...(entrance.kind === 'elite-wilds' ? { transportEntered: state.mode !== 'foot' } : {}) };
   state.instancesV241!.activeZoneId = zone.id;
   state.x = zone.spawn.x; state.y = zone.spawn.y; state.heading = -Math.PI / 2; state.speed = 0; state.elevation = 0;
-  visitZone(state, zone.id); state.log = zone.label + '. Le transport et les compagnons attendent à l’extérieur.';
+  visitZone(state, zone.id); state.log = zone.label + (zone.kind === 'elite-wilds' ? '. Le passage de retour reste indiqué sur la carte.' : '. Le transport et les compagnons attendent à l’extérieur.');
   events.push({ type: 'instance', action: 'entered', zoneId: zone.id, text: state.log });
   return true;
 }
 /** Only local movement runs here. Exterior actors and parked resources are
  * unloaded from simulation until the player returns; no second world is copied. */
-export function stepActiveInstanceV241(previous: OpenWorldStateV225, input: OpenTravelInputV232): { state: OpenWorldStateV225; events: OpenEventV225[] } {
+export function stepActiveInstanceV241(previous: OpenWorldStateV225, input: OpenTravelInputV232, levels: MobilityLevels = emptyMobilityLevels()): { state: OpenWorldStateV225; events: OpenEventV225[] } {
   const zone = activeInstanceZoneV241(previous);
   if (!zone || !previous.instancesV241?.returnPoint) throw new TypeError('V241: invalid active instance state');
   const state: OpenWorldStateV225 = { ...previous, instancesV241: { ...previous.instancesV241,
     visitedZones: [...previous.instancesV241.visitedZones], recordedFeatures: [...previous.instancesV241.recordedFeatures], restedZones: [...previous.instancesV241.restedZones] },
-    discovered: [...previous.discovered], ...(previous.mobilityV238 ? { mobilityV238: { ...previous.mobilityV238 } } : {}),
+    discovered: [...previous.discovered], ...(previous.mobilityV238 ? { mobilityV238: { ...previous.mobilityV238,
+      parked: previous.mobilityV238.parked ? { ...previous.mobilityV238.parked, approach: { ...previous.mobilityV238.parked.approach } } : null } } : {}),
     ...(previous.exploration ? { exploration: { ...previous.exploration } } : {}) };
   const events: OpenEventV225[] = [], local = state.instancesV241!, dt = OPEN_WORLD_V231.step;
   if (state.health <= 0) return { state: { ...state, speed: 0 }, events };
   let pressed = !!input.interact && !local.interactHeld;
   local.interactHeld = !!input.interact;
   if (state.exploration) state.exploration.interactionHeld = !!input.interact;
-  if (state.mobilityV238) {
+  if (state.mobilityV238 && zone.kind !== 'elite-wilds') {
     const togglePressed = !!input.toggleMobility && !state.mobilityV238.toggleHeld;
     state.mobilityV238.toggleHeld = !!input.toggleMobility;
     if (togglePressed) { pressed = false; state.log = 'Ton transport attend à l’extérieur. Rejoins la sortie pour le reprendre.';
       events.push({ type: 'mobility', accepted: false, text: state.log }); }
   }
+  if (zone.kind === 'elite-wilds') {
+    if (stepEliteMovementV242(state, input, zone, levels, events)) pressed = false;
+  } else {
   state.overheated = state.heat >= 98 || (state.overheated && state.heat > 40);
   const boost = !!input.boost && input.throttle > 0 && !state.overheated;
   const target = input.brake ? 0 : input.throttle * 130 * (input.throttle < 0 ? .35 : boost ? 1.35 : 1);
@@ -262,11 +294,16 @@ export function stepActiveInstanceV241(previous: OpenWorldStateV225, input: Open
   const turn = input.steer * 4.2 * dt * (Math.abs(state.speed) > 3 ? Math.sign(state.speed) : .35);
   state.heading = Math.atan2(Math.sin(state.heading + turn), Math.cos(state.heading + turn));
   const next = { x: state.x + Math.cos(state.heading) * state.speed * dt, y: state.y + Math.sin(state.heading) * state.speed * dt };
-  if (instanceCollisionV241(zone, next, 10, state)) state.speed = 0;
+  if (instanceCollisionV241(zone, next, 10, state) || state.huntsVersion === 242 && huntBodyCollisionV242(state.huntsV242, zone.id, next, 10, state)) state.speed = 0;
   else { state.distance += distance(state, next); state.x = next.x; state.y = next.y; }
   state.energy = clamp(state.energy - (Math.abs(state.speed) > 1 ? .05 * (boost ? 4 : 1) : -.5) * dt, 0, 100);
   state.heat = clamp(state.heat + (boost ? 16 : -12) * dt, 0, 100);
   state.hitCooldown = Math.max(0, state.hitCooldown - dt); state.hitCooldownLife = Math.max(0, state.hitCooldownLife - dt);
+  }
+  if (state.huntsVersion === 242) stepHuntCombatV242(state, input, zone, events);
+  if (state.health <= 0 || state.mode !== 'foot' && state.condition <= 0) {
+    state.speed = 0; state.tick++; events.push({ type: 'down' }); return { state, events };
+  }
   if (pressed) {
     const interaction = instanceInteractionV241(state);
     if (interaction && (!interaction.ready || interaction.portal || interaction.feature)) {
@@ -289,8 +326,11 @@ export function stepActiveInstanceV241(previous: OpenWorldStateV225, input: Open
       } else if (interaction.feature) {
         const feature = interaction.feature;
         if (!local.recordedFeatures.includes(feature.id)) local.recordedFeatures.push(feature.id);
-        if (feature.kind === 'rest' && !local.restedZones.includes(zone.id)) {
-          local.restedZones.push(zone.id); state.health = Math.min(100, state.health + 25); state.energy = Math.min(100, state.energy + 35); state.heat = Math.max(0, state.heat - 45);
+        if (state.huntsVersion === 242 && state.huntsV242 && feature.kind === 'record')
+          state.huntsV242 = recordHuntFeatureV242(state.huntsV242, zone.id, feature.id);
+        const restKey = zone.kind === 'elite-wilds' ? feature.id : zone.id;
+        if (feature.kind === 'rest' && !local.restedZones.includes(restKey)) {
+          local.restedZones.push(restKey); state.health = Math.min(100, state.health + 25); state.energy = Math.min(100, state.energy + 35); state.heat = Math.max(0, state.heat - 45);
           state.log = 'Halte utilisée. ' + feature.text; events.push({ type: 'rest', text: state.log });
         } else { state.log = feature.text; events.push({ type: 'instance', action: 'recorded', zoneId: zone.id, text: state.log }); }
         const id = 'instance-' + feature.id; if (!state.discovered.includes(id)) state.discovered.push(id);

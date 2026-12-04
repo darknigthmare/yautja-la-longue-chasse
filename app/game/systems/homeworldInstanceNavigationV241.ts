@@ -1,6 +1,7 @@
 /** Local paths use the same floor union and swept collision as the instance simulation. */
 import { instanceCollisionV241, instanceZoneV241, type InstanceZoneV241 } from './homeworldInstancesV241';
 import type { Vec } from './homeworldOpenWorldV225';
+import { eliteNavigationV242, eliteZoneV242 } from './homeworldEliteZonesV242';
 
 export interface InstanceWaypointV241 extends Vec { label: string }
 export interface InstanceNavigationIntentV241 { zoneId: string; target: InstanceWaypointV241 | null }
@@ -12,17 +13,18 @@ const GRID = 80, RADIUS = 12;
 const distance = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 interface Grid { cols: number; rows: number; points: Vec[]; walkable: Uint8Array }
 const grids = new Map<string, Grid>();
-function gridFor(zone: InstanceZoneV241): Grid {
-  const cached = grids.get(zone.id);
-  if (cached) { grids.delete(zone.id); grids.set(zone.id, cached); return cached; }
+function gridFor(zone: InstanceZoneV241, radius = RADIUS): Grid {
+  const key = zone.id + ':' + radius;
+  const cached = grids.get(key);
+  if (cached) { grids.delete(key); grids.set(key, cached); return cached; }
   const cols = Math.ceil(zone.width / GRID), rows = Math.ceil(zone.height / GRID);
   const points: Vec[] = [], walkable = new Uint8Array(cols * rows);
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
     const point = { x: x * GRID + GRID / 2, y: y * GRID + GRID / 2 };
     const id = y * cols + x; points.push(point);
-    walkable[id] = Number(!instanceCollisionV241(zone, point, RADIUS));
+    walkable[id] = Number(!instanceCollisionV241(zone, point, radius));
   }
-  const grid = { cols, rows, points, walkable }; grids.set(zone.id, grid);
+  const grid = { cols, rows, points, walkable }; grids.set(key, grid);
   while (grids.size > 2) grids.delete(grids.keys().next().value!);
   return grid;
 }
@@ -51,24 +53,26 @@ function pop(heap: HeapItem[]): HeapItem {
   return result;
 }
 const routeLength = (points: readonly Vec[]) => points.slice(1).reduce((sum, p, i) => sum + distance(points[i], p), 0);
-const clear = (zone: InstanceZoneV241, a: Vec, b: Vec) => !instanceCollisionV241(zone, b, RADIUS, a);
+const clear = (zone: InstanceZoneV241, a: Vec, b: Vec, radius = RADIUS) => !instanceCollisionV241(zone, b, radius, a);
 
-export function planInstanceRouteV241(zoneId: string, from: Vec, target: InstanceWaypointV241): InstanceRouteV241 {
+export function planInstanceRouteV241(zoneId: string, from: Vec, target: InstanceWaypointV241, radius = RADIUS, mode: 'foot' | 'vehicle' | 'mount' | 'fauna' = 'foot'): InstanceRouteV241 {
   const result: InstanceRouteV241 = { zoneId, target: { ...target }, status: 'blocked', points: [], distance: 0,
     message: 'Aucun passage praticable vers ce repère.' };
   const zone = instanceZoneV241(zoneId);
+  if (zone?.kind === 'elite-wilds') return eliteNavigationV242(eliteZoneV242(zoneId)!, from, target, mode, radius);
   if (!zone || ![from.x, from.y, target.x, target.y].every(Number.isFinite)
-    || instanceCollisionV241(zone, from, RADIUS) || instanceCollisionV241(zone, target, RADIUS)) return result;
+    || !Number.isFinite(radius) || radius < 4 || radius > 160
+    || instanceCollisionV241(zone, from, radius) || instanceCollisionV241(zone, target, radius)) return result;
   let path: Vec[];
-  if (clear(zone, from, target)) path = [{ ...from }, { x: target.x, y: target.y }];
+  if (clear(zone, from, target, radius)) path = [{ ...from }, { x: target.x, y: target.y }];
   else {
-    const grid = gridFor(zone), total = grid.points.length;
+    const grid = gridFor(zone, radius), total = grid.points.length;
     const costs = new Float64Array(total).fill(Infinity), previous = new Int32Array(total).fill(-1);
     const done = new Uint8Array(total), heap: HeapItem[] = [];
     for (let id = 0; id < total; id++) {
       if (!grid.walkable[id]) continue;
       const step = distance(from, grid.points[id]);
-      if (step <= GRID * 2.2 && clear(zone, from, grid.points[id])) {
+      if (step <= GRID * 2.2 && clear(zone, from, grid.points[id], radius)) {
         costs[id] = step; push(heap, { id, cost: step, score: step + distance(grid.points[id], target) });
       }
     }
@@ -78,14 +82,14 @@ export function planInstanceRouteV241(zoneId: string, from: Vec, target: Instanc
       if (done[id] || current.cost !== costs[id]) continue;
       done[id] = 1;
       const point = grid.points[id];
-      if (distance(point, target) <= GRID * 2.2 && clear(zone, point, target)) { found = id; break; }
+      if (distance(point, target) <= GRID * 2.2 && clear(zone, point, target, radius)) { found = id; break; }
       const x = id % grid.cols, y = Math.floor(id / grid.cols);
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         if (!dx && !dy || x + dx < 0 || y + dy < 0 || x + dx >= grid.cols || y + dy >= grid.rows) continue;
         const nextId = (y + dy) * grid.cols + x + dx;
         if (done[nextId] || !grid.walkable[nextId]) continue;
         const next = grid.points[nextId], cost = costs[id] + distance(point, next);
-        if (cost >= costs[nextId] || !clear(zone, point, next)) continue;
+        if (cost >= costs[nextId] || !clear(zone, point, next, radius)) continue;
         costs[nextId] = cost; previous[nextId] = id;
         push(heap, { id: nextId, cost, score: cost + distance(next, target) });
       }
@@ -98,7 +102,7 @@ export function planInstanceRouteV241(zoneId: string, from: Vec, target: Instanc
     path = [reversed[0]];
     for (let i = 0; i < reversed.length - 1;) {
       let next = reversed.length - 1;
-      while (next > i + 1 && !clear(zone, reversed[i], reversed[next])) next--;
+      while (next > i + 1 && !clear(zone, reversed[i], reversed[next], radius)) next--;
       path.push(reversed[next]); i = next;
     }
   }
