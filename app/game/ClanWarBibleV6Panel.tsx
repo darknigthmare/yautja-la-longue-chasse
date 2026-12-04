@@ -24,13 +24,14 @@ import ClanWarGeoAiV126 from "./ClanWarGeoAiV126";
 import ClanWarSourceMapStudyV128 from "./ClanWarSourceMapStudyV128";
 import ClanWarRtsMissionStudyV129 from "./ClanWarRtsMissionStudyV129";
 import ClanWarRtsSquadsV133 from "./ClanWarRtsSquadsV133";
+import ClanWarRts25dV234 from "./ClanWarRts25dV234";
 import type { RecordedSceneAudioPort } from "./systems/sceneAudio";
 import type { W3S10MountCampaign } from "./systems/w3S10MountAdmission";
 import type { WarSourceRtsScenarioIdV119 } from "./systems/clanWarRtsScenariosV119";
 
 const COUNCIL_TOOL_GROUPS = [
   { id: "front", label: "Mandats", number: "I", description: "Déployer un détachement et préparer les batailles.", tools: [
-    ["missions", "Opérations jouables · 4 modes", "Déploiement"], ["exercise", "Jouer la reconnaissance", "Reconnaissance"], ["rtsSquads", "RTS W3 · escouades", "Escouades"],
+    ["missions", "Opérations jouables · 4 modes", "Déploiement"], ["exercise", "Jouer la reconnaissance", "Reconnaissance"], ["rtsSquads", "RTS W3 · bataille en 2,5D", "RTS 2,5D"],
   ] },
   { id: "forces", label: "Forces et logistique", number: "II", description: "Préparer les effectifs, les ouvrages et leur ravitaillement.", tools: [
     ["teams", "Simuler une équipe", "Préparation des équipes"], ["routes", "Passages de Korthas", "Routes et passages"], ["works", "Logistique et ouvrages", "Ouvrages"], ["specialized", "Six ateliers physiques", "Ateliers"], ["logistics", "Convoi des six ouvrages", "Convoi"],
@@ -63,6 +64,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
   }
   const [rulesGeneration, setRulesGeneration] = useState(0);
   const [requestedRtsPilot,setRequestedRtsPilot]=useState<WarSourceRtsScenarioIdV119|null>(null);
+  const [legacyRtsOpen,setLegacyRtsOpen]=useState(false);
   const rules = privateRules ?? DEFAULT_WAR_RULES_V6;
   const { metadata: WAR_BIBLE_V6, entries: WAR_BIBLE_ENTRIES_V6, sections: WAR_BIBLE_SECTIONS_V6, parameters: WAR_PARAMETERS_V6, units: WAR_UNITS_V6, specializations: WAR_SPECIALIZATIONS_V6, territories: WAR_TERRITORIES_V6, passages: WAR_PASSAGES_V6 } = rules;
   const [section, setSection] = useState<CouncilSection>("missions");
@@ -154,7 +156,12 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
     {section === "geoai" && <ClanWarGeoAiV126/>}
     {section === "w3maps" && <ClanWarSourceMapStudyV128 rules={rules}/>}
     {section === "rts24" && <ClanWarRtsMissionStudyV129 rules={rules}/>}
-     {section === "rtsSquads" && <ClanWarRtsSquadsV133 key={rulesGeneration} rules={rules} active={active && !sourceOpen && !rulesOpen} huntAccessibility={huntAccessibility}/>}
+    {section === "rtsSquads" && <>
+      {!legacyRtsOpen && <ClanWarRts25dV234 key={rulesGeneration} rules={rules} active={active && !sourceOpen && !rulesOpen}/>}
+      <details onToggle={event=>setLegacyRtsOpen(event.currentTarget.open)}><summary>Archives du commandement par cases</summary>
+        {legacyRtsOpen && <ClanWarRtsSquadsV133 key={rulesGeneration} rules={rules} active={active && !sourceOpen && !rulesOpen} huntAccessibility={huntAccessibility}/>}
+      </details>
+    </>}
     {section === "dossiers" && <ClanWarMissionDossiersV117 rules={rules}
       onOpenSandbox={()=>openOperationsPilotV116(null)}
       onOpenSourceRts={openOperationsPilotV116}/>}
