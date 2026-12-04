@@ -77,7 +77,7 @@ test('32 independently selectable source records never become NPC bodies or supe
 });
 
 test('all 2760 earlier records keep their identities, hashes, preferred selections and consumer kinds', () => {
-  const continuationPacks = new Set([pack, 'badlands-lighting-studies-20261204', 'customisation-lot10-pr257-sources']);
+  const continuationPacks = new Set([pack, 'badlands-lighting-studies-20261204', 'customisation-lot10-pr257-sources', 'homeworld-v241-pr255-sources-20261204', 'homeworld-mmk-pass7-source-access-20261204', 'homeworld-v236-pr255-sources-20261204']);
   const previous = library.RECENT_SPRITE_ASSETS_V85.filter(x => !continuationPacks.has(x.packId))
     .map(x => ({ id: x.id, identityId: x.identityId, sha256: x.sha256, preferredVersion: x.preferredVersion,
       kind: x.kind, packId: x.packId, groupId: x.groupId, runtimeUse: x.runtimeUse ?? null, src: x.src }))

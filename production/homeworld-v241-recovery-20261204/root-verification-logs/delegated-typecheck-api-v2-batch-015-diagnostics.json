@@ -1,0 +1,393 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2499,
+  "nextIndex": 2568,
+  "completedFiles": [
+    {
+      "index": 2499,
+      "path": "app/game/systems/pitImpactFeedback.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2500,
+      "path": "app/game/systems/pitLifecyclePresentationV93.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2501,
+      "path": "app/game/data/pitLifecycleReviewV94.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2502,
+      "path": "app/game/systems/pitLifecycleReviewV94.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2503,
+      "path": "app/game/systems/pitMasksBrokenPrologue.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2504,
+      "path": "app/game/systems/pitNarrativePresentationV58.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2505,
+      "path": "app/game/data/pitPresentationPlansV93.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2506,
+      "path": "app/game/systems/pitPresentationPlansV93.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2507,
+      "path": "app/game/systems/pitSelectionFlow.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2508,
+      "path": "app/game/systems/pitSelectionPresentationV1.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2509,
+      "path": "app/game/systems/pitTeamV209.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2510,
+      "path": "app/game/systems/pitThrowControlsV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2511,
+      "path": "app/game/systems/pitTraining.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2512,
+      "path": "app/game/systems/pitTrainingClock.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2513,
+      "path": "app/game/systems/pitTrainingLessons.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2514,
+      "path": "app/game/systems/pitTrainingBriefing.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2515,
+      "path": "app/game/systems/pitTribalDirectionV94.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2516,
+      "path": "app/game/systems/pitWorkbookCampaignV107.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2517,
+      "path": "app/game/systems/pitWorkbookCampaignV108.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2518,
+      "path": "app/game/systems/pitWorkbookPresentationClockV105.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2519,
+      "path": "app/game/systems/pitWorkbookSaveSessionV108.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2520,
+      "path": "app/game/systems/planetArrivalPresentation.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2521,
+      "path": "app/game/systems/planetArrivalPodFlight.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2522,
+      "path": "app/game/systems/planetArrivalAudio.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2523,
+      "path": "app/game/systems/planetArrivalShipMotionCalibrations.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2524,
+      "path": "app/game/systems/planetArrivalShipMotion.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2525,
+      "path": "app/game/systems/planetArrivalShipEffects.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2526,
+      "path": "app/game/systems/planetArrivalVfx.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2527,
+      "path": "app/game/systems/planetExportZipV114.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2528,
+      "path": "app/game/systems/planetProjectionParityV138.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2529,
+      "path": "app/game/systems/planetLoreSettingsV148.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2530,
+      "path": "app/game/systems/planetRenderSignatureV143.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2531,
+      "path": "app/game/systems/preyMausoleum.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2532,
+      "path": "app/game/systems/rankRiteDossierV168.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2533,
+      "path": "app/game/systems/recentSpriteCodexV85.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2534,
+      "path": "app/game/systems/shipOperationsV85.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2535,
+      "path": "app/game/systems/shipCampaignOperationsV87.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2536,
+      "path": "app/game/systems/skillCheckV208.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2537,
+      "path": "app/game/systems/spaceBoardingV216.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2538,
+      "path": "app/game/systems/templeMechanismsM017.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2539,
+      "path": "app/game/systems/useHunterGauntletV133.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2540,
+      "path": "app/game/systems/warConquestFrontR2M037.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2541,
+      "path": "app/game/systems/warpModuleBay.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2542,
+      "path": "app/game/systems/warpRealtimeV207.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2543,
+      "path": "app/game/systems/wolfCastleArt.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2544,
+      "path": "app/game/systems/wolfCastleAudio.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2545,
+      "path": "app/game/systems/yautjaTranslationV67.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2546,
+      "path": "app/game/systems/mobility/access.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2547,
+      "path": "app/game/systems/mobility/audio.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2548,
+      "path": "app/game/systems/mobility/controller.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2549,
+      "path": "app/game/systems/mobility/controls.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2550,
+      "path": "app/game/systems/mobility/workshop.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2551,
+      "path": "app/pit-lab/pitLabProduction.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2552,
+      "path": "app/solo-qa-v92/fixtures.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2553,
+      "path": "app/solo-qa-v92/fixtures.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2554,
+      "path": "desktop/release.mjs",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2555,
+      "path": "desktop/build-paths.mjs",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2556,
+      "path": "desktop/vite.config.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2557,
+      "path": "scripts/known-hunter-preview-v28.client.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2558,
+      "path": "scripts/known-yautja-preview-v27.client.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2559,
+      "path": "scripts/production-review-v33.client.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2560,
+      "path": "scripts/production-review-v34.client.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2561,
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2562,
+      "path": "scripts/render-open-world-v225.entry.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2563,
+      "path": "scripts/vehicle-assembly-review-v34.client.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2564,
+      "path": "tests/buriedCradle.test.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2565,
+      "path": "tests/clanChronicle.test.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2566,
+      "path": "tests/expeditionAnimationContract.test.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2567,
+      "path": "tests/homeworldPropPlacement.test.ts",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 23.992149505,
+  "finalMemoryKiB": {
+    "rss": 1744916,
+    "heapTotal": 1611572,
+    "heapUsed": 1588232,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 44718233,
+    "systemCPUTime": 2845656,
+    "maxRSS": 1744916,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 537983,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 56,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 19072,
+    "involuntaryContextSwitches": 3875
+  }
+}

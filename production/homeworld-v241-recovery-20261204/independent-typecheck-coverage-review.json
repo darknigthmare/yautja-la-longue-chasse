@@ -1,0 +1,1001 @@
+{
+  "schema": "yautja.independent-typecheck-coverage-review.v1",
+  "status": "PASS",
+  "reviewedAtUtc": "2026-12-04T20:28:30.344383+00:00",
+  "reviewer": "archive_inventory",
+  "reviewIndependence": "The reviewer did not execute the compiler, the API workers, the CLI enumeration or the browser. The reviewer read the implementation and frozen audit scripts, then independently read and rehashed their receipts and logs.",
+  "method": [
+    "Static reading of the installed TypeScript 5.9.3 implementation and unchanged tsconfig.json.",
+    "Static review of the frozen API worker and orchestrator, the supplemental configuration parser and the corrected CLI enumeration comparator.",
+    "Independent reconstruction of all 31 completed groups from their requests, diagnostics and execution receipts, matching every index and path against the common full-program scope.",
+    "Independent rereading of the raw CLI file-list log, including .mjs/.cjs extension handling, and exact comparison of names and order with the API scope.",
+    "Independent SHA-256 and byte-length verification of all 108 distinct evidence pins recursively referenced by the frozen consolidated receipt."
+  ],
+  "consolidatedReceipt": {
+    "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-complete-verification.json",
+    "bytes": 69940,
+    "sha256": "62365b2c9b8d98bce9cee47900159ae36bd694ec0195eb461a690382484f0665"
+  },
+  "scope": {
+    "receipt": {
+      "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-scope.json",
+      "bytes": 843193,
+      "sha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d"
+    },
+    "rootNames": 1559,
+    "sourceFiles": 3087,
+    "groups": 31,
+    "firstSemanticIndex": 0,
+    "lastSemanticIndexInclusive": 3086,
+    "checkedExactlyOnce": 3087,
+    "omittedSemanticTargets": 0,
+    "duplicateSemanticTargets": 0,
+    "sameNamesAndOrder": true,
+    "fullProgramRecreatedForEveryGroup": true,
+    "rootSetReducedForGroups": false,
+    "sourceScopeHashIdenticalInAllGroups": true,
+    "jsDocParsingMode": "ParseForTypeErrors (2)",
+    "options": "Original parsed configuration and project references; only the same CLI overrides noEmit:true and incremental:false are applied.",
+    "configuration": {
+      "path": "tsconfig.json",
+      "bytes": 887,
+      "sha256": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d"
+    },
+    "compiler": {
+      "version": "5.9.3",
+      "implementation": "node_modules/typescript/lib/typescript.js",
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+    },
+    "existingSkipLibCheckUnchanged": true,
+    "scopeBoundary": "The complete unchanged local tsconfig program, as independently enumerated by the CLI in the existing checkout."
+  },
+  "diagnosticCoverage": {
+    "configuration": {
+      "status": "PASS",
+      "receipt": {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-config-parsing-result.json",
+        "bytes": 2131,
+        "sha256": "5a1a6ab4ab12cecdb43cfbad1d99da20ad04f79491dfd0cf9a0956601a2704e5"
+      },
+      "diagnosticSources": {
+        "commandLineParseErrors": 0,
+        "unrecoverableConfigDiagnostics": 0,
+        "configFileParseDiagnostics": 0,
+        "parsedErrors": 0
+      },
+      "collection": "Command-line errors, unrecoverable configuration diagnostics, options.configFile.parseDiagnostics and parsed.errors.",
+      "configurationsRead": 1,
+      "inheritedConfigurations": [],
+      "referencedConfigurations": [],
+      "sameConfigBytesAndRootNames": true
+    },
+    "options": "Collected before and after each group from the complete program.",
+    "syntactic": "Collected for all SourceFiles in every group.",
+    "global": "Collected before and after each group; the public per-file semantic helper also preserves newly deferred global diagnostics.",
+    "semantic": "Every SourceFile is passed to Program.getSemanticDiagnostics(file), with no nodesToCheck, cancellation, custom filename filtering or reduced root set.",
+    "declarations": "Output declaration diagnostics are not applicable because declaration and composite are absent/false; that condition is asserted in every group. Declaration source files remain in the full program under its unchanged skipLibCheck setting.",
+    "emit": "Program.emit() diagnostics are collected with noEmit:true and incremental:false; no emitted files, and the host throws on an attempted write.",
+    "diagnosticCount": 0,
+    "allGroupExitCodesZero": true,
+    "incompleteOrInterruptedGroupsCanPass": false
+  },
+  "compilerImplementationBasis": [
+    {
+      "function": "getDiagnosticsHelper / getSemanticDiagnostics",
+      "path": "node_modules/typescript/lib/typescript.js",
+      "lines": [
+        127956,
+        127976
+      ],
+      "finding": "The all-files semantic API iterates program.getSourceFiles() using the same public per-file semantic helper."
+    },
+    {
+      "function": "initializeTypeChecker",
+      "path": "node_modules/typescript/lib/typescript.js",
+      "lines": [
+        93070,
+        93142
+      ],
+      "finding": "The complete source set is bound, and global symbols and augmentations are merged before per-file diagnostics."
+    },
+    {
+      "function": "getDiagnosticsWorker / getGlobalDiagnostics",
+      "path": "node_modules/typescript/lib/typescript.js",
+      "lines": [
+        91440,
+        91478
+      ],
+      "finding": "Pending diagnostics are completed; per-file checks retain newly deferred globals, with explicit final global collection in the worker."
+    },
+    {
+      "function": "getConfigFileParsingDiagnostics",
+      "path": "node_modules/typescript/lib/typescript.js",
+      "lines": [
+        126797,
+        126799
+      ],
+      "finding": "The CLI concatenates configFile.parseDiagnostics and parsed.errors; the supplementary receipt explicitly covers both."
+    },
+    {
+      "function": "performCompilation",
+      "path": "node_modules/typescript/lib/typescript.js",
+      "lines": [
+        137180,
+        137222
+      ],
+      "finding": "The CLI uses ParseForTypeErrors; the frozen V2 worker uses the same mode before createProgram."
+    }
+  ],
+  "failurePropagation": {
+    "contiguousGroupBoundariesRequired": true,
+    "identicalFullScopeRequired": true,
+    "allExpectedFilesRequired": true,
+    "allZeroExitCodesRequired": true,
+    "zeroDiagnosticsRequired": true,
+    "exceptionsCancellationMissingReceiptsAndSignalsAreFailures": true,
+    "stoppingAllowedOnlyAfterACompletedFileCheck": true
+  },
+  "cliScopeParity": {
+    "receipt": {
+      "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-cli-scope-result.json",
+      "bytes": 1949,
+      "sha256": "9ac10a206670c7ea03cf2d0f37a612aadd522aa1a9d3bd0968d30c5928f06002"
+    },
+    "status": "PASS",
+    "namesAndOrderIndependentlyRereadFromLog": true,
+    "apiSourceFiles": 3087,
+    "cliSourceFiles": 3087,
+    "mjsDependenciesIncluded": 3,
+    "missing": [],
+    "extra": [],
+    "scopeEnumerationOnly": true,
+    "provesSemanticTypecheckSuccess": false
+  },
+  "resultQualification": {
+    "completeCompilerApiValidation": "PASS",
+    "semanticCliTypecheckSucceeded": false,
+    "semanticCliAttemptsInterruptedBySigkill": 4,
+    "previousUnsuccessfulEvidencePreserved": true,
+    "listFilesOnlyProves": "Same complete local program file names and order; it is not a semantic typecheck.",
+    "applicationBuildClaimed": false,
+    "newBrowserOrBehavioralTestClaimed": false
+  },
+  "closedFindings": [
+    {
+      "id": "config-file-parse-diagnostics",
+      "resolution": "The unchanged V2 worker supplied parsed.errors; the separate pinned parser receipt adds configFile.parseDiagnostics and proves zero diagnostics in all four configuration categories. No group receipt was rewritten."
+    },
+    {
+      "id": "mjs-cli-enumeration",
+      "resolution": "The comparator extension pattern was corrected before its execution to include .mjs/.cjs. The final raw CLI log contains all three .mjs dependencies and exactly matches the complete API list."
+    }
+  ],
+  "groups": [
+    {
+      "group": 1,
+      "firstIndex": 0,
+      "lastIndexInclusive": 826,
+      "checkedSourceFiles": 827,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 2,
+      "firstIndex": 827,
+      "lastIndexInclusive": 954,
+      "checkedSourceFiles": 128,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 3,
+      "firstIndex": 955,
+      "lastIndexInclusive": 1074,
+      "checkedSourceFiles": 120,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 4,
+      "firstIndex": 1075,
+      "lastIndexInclusive": 1075,
+      "checkedSourceFiles": 1,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 5,
+      "firstIndex": 1076,
+      "lastIndexInclusive": 1191,
+      "checkedSourceFiles": 116,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 6,
+      "firstIndex": 1192,
+      "lastIndexInclusive": 1277,
+      "checkedSourceFiles": 86,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 7,
+      "firstIndex": 1278,
+      "lastIndexInclusive": 1325,
+      "checkedSourceFiles": 48,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 8,
+      "firstIndex": 1326,
+      "lastIndexInclusive": 1435,
+      "checkedSourceFiles": 110,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 9,
+      "firstIndex": 1436,
+      "lastIndexInclusive": 1436,
+      "checkedSourceFiles": 1,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 10,
+      "firstIndex": 1437,
+      "lastIndexInclusive": 1560,
+      "checkedSourceFiles": 124,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 11,
+      "firstIndex": 1561,
+      "lastIndexInclusive": 2212,
+      "checkedSourceFiles": 652,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 12,
+      "firstIndex": 2213,
+      "lastIndexInclusive": 2277,
+      "checkedSourceFiles": 65,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 13,
+      "firstIndex": 2278,
+      "lastIndexInclusive": 2453,
+      "checkedSourceFiles": 176,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 14,
+      "firstIndex": 2454,
+      "lastIndexInclusive": 2498,
+      "checkedSourceFiles": 45,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 15,
+      "firstIndex": 2499,
+      "lastIndexInclusive": 2567,
+      "checkedSourceFiles": 69,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 16,
+      "firstIndex": 2568,
+      "lastIndexInclusive": 2619,
+      "checkedSourceFiles": 52,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 17,
+      "firstIndex": 2620,
+      "lastIndexInclusive": 2654,
+      "checkedSourceFiles": 35,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 18,
+      "firstIndex": 2655,
+      "lastIndexInclusive": 2671,
+      "checkedSourceFiles": 17,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 19,
+      "firstIndex": 2672,
+      "lastIndexInclusive": 2697,
+      "checkedSourceFiles": 26,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 20,
+      "firstIndex": 2698,
+      "lastIndexInclusive": 2727,
+      "checkedSourceFiles": 30,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 21,
+      "firstIndex": 2728,
+      "lastIndexInclusive": 2744,
+      "checkedSourceFiles": 17,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 22,
+      "firstIndex": 2745,
+      "lastIndexInclusive": 2788,
+      "checkedSourceFiles": 44,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 23,
+      "firstIndex": 2789,
+      "lastIndexInclusive": 2830,
+      "checkedSourceFiles": 42,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 24,
+      "firstIndex": 2831,
+      "lastIndexInclusive": 2886,
+      "checkedSourceFiles": 56,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 25,
+      "firstIndex": 2887,
+      "lastIndexInclusive": 2919,
+      "checkedSourceFiles": 33,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 26,
+      "firstIndex": 2920,
+      "lastIndexInclusive": 2938,
+      "checkedSourceFiles": 19,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 27,
+      "firstIndex": 2939,
+      "lastIndexInclusive": 2939,
+      "checkedSourceFiles": 1,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 28,
+      "firstIndex": 2940,
+      "lastIndexInclusive": 2967,
+      "checkedSourceFiles": 28,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 29,
+      "firstIndex": 2968,
+      "lastIndexInclusive": 2993,
+      "checkedSourceFiles": 26,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 30,
+      "firstIndex": 2994,
+      "lastIndexInclusive": 3074,
+      "checkedSourceFiles": 81,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    {
+      "group": 31,
+      "firstIndex": 3075,
+      "lastIndexInclusive": 3086,
+      "checkedSourceFiles": 12,
+      "exitCode": 0,
+      "diagnostics": 0
+    }
+  ],
+  "evidenceIntegrity": {
+    "distinctEvidenceFilesRehashed": 108,
+    "matchingByteLengths": 108,
+    "matchingSha256": 108,
+    "missing": [],
+    "mismatches": [],
+    "files": [
+      {
+        "path": "node_modules/typescript/lib/typescript.js",
+        "bytes": 9112572,
+        "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-result.json",
+        "bytes": 3607,
+        "sha256": "e1a11a48bc775f90c32b88d820051bcc1e39517ab562cde82e4013de8e71a29c"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-001-diagnostics.json",
+        "bytes": 130932,
+        "sha256": "c942f5857fcf1c7fa51c2804870a801b0553682e2c1ea584c611fcbfd34e4136"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-001-execution.json",
+        "bytes": 1620,
+        "sha256": "7c73b6e2da2c3a8645224864c9b61f3885992d3bfcccddcd884816b9b9ed4b6d"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-001.log",
+        "bytes": 376378,
+        "sha256": "da82b1508dbb378cdb65ca4c113957e8374ee029ed75ac2d8d165c15d48162fa"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-002-diagnostics.json",
+        "bytes": 16796,
+        "sha256": "d7c80a8536eda90da163b72ee4a82f1b40b2d04fee451e721fcb4916f68d38c4"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-002-execution.json",
+        "bytes": 1615,
+        "sha256": "6533ac2263e7ac8590884fa4e91d4207286e3351f231d287b9c96c6b7a50f5af"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-002.log",
+        "bytes": 49818,
+        "sha256": "f8d6ba9ece5ab53dbb29d5d1e16ffe714e7fa74caca7a29c8e0a0a49373dea70"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-003-diagnostics.json",
+        "bytes": 15281,
+        "sha256": "4517666c5aacba169e461e2e12945414739ada52daac838f42fd0aee97616d2d"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-003-execution.json",
+        "bytes": 1617,
+        "sha256": "db217b837df41aa26ac7d5a909bb98e1fec2564ec14bb6dbc8d059b01c234b5a"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-003.log",
+        "bytes": 45675,
+        "sha256": "efa74d5aed0c0e28ff5209330ef773f9b0675aeb0c03b01ff8b275fc7479eb7f"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-004-diagnostics.json",
+        "bytes": 1416,
+        "sha256": "cc63b355f5a02a0583e710da82254b62c3748d70627f9c243862c9230d53b586"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-004-execution.json",
+        "bytes": 1614,
+        "sha256": "c4dcd1a4ce772158cf3516c3c14a1e3fff9d0fdcdaf4c474d6b315984767200a"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-004.log",
+        "bytes": 1089,
+        "sha256": "fb54341c7efa5d112a6356f2790236929969cf0857ed9ca1524907b75bcdc4e2"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-005-diagnostics.json",
+        "bytes": 15143,
+        "sha256": "15542f9a0cd680af55c2f66755203677193cf8b73fadd8ce41868f885c387506"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-005-execution.json",
+        "bytes": 1617,
+        "sha256": "ed699ee43e64f1cb64e96652a7a719016ae3ab60138c9f6e39b9c4df4e3b31f3"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-005.log",
+        "bytes": 44774,
+        "sha256": "b5989fdd566a60332344190949653c5c9f95e7996bf528dac5d90ab48db254e5"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-006-diagnostics.json",
+        "bytes": 11118,
+        "sha256": "69ad85b83068cfb1a92c110618f39ad1cc914fa92c765077d5f80a0c5937a447"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-006-execution.json",
+        "bytes": 1617,
+        "sha256": "d9c655927c06ecfad685af5cd4fa8712540f341be38a46ab1c80d3e7c98abe5d"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-006.log",
+        "bytes": 32586,
+        "sha256": "ac00c179cbeac3b21cadc6d6709accf5b30f199a2d57308531f5fb740493dbd1"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-007-diagnostics.json",
+        "bytes": 6851,
+        "sha256": "3a9f9fe0581c821cbf254afd936563f6ac01c3375d61086efbdb3234a1425491"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-007-execution.json",
+        "bytes": 1745,
+        "sha256": "19462abb2578454c89759b8c14b3f946aa845316ab1cc140dab5172de97576dd"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-007.log",
+        "bytes": 18673,
+        "sha256": "29de145274bc61ead2f00145a792d70f64ebc5850451ee8f77e6c4562314cb5f"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-008-diagnostics.json",
+        "bytes": 13864,
+        "sha256": "8df102166cdf6c040b4e3d5650e179f201be0822faaa67c8502c9bdea5ef093a"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-008-execution.json",
+        "bytes": 1741,
+        "sha256": "fe92fd48de9b0846c4555edbabf3115ccb531df96f2d217f9fd9e0a23934c247"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-008.log",
+        "bytes": 41469,
+        "sha256": "fa0599f7fc2198f8cc118676185ac9006a302f52cd27c1d43a6e85d7affee740"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-009-diagnostics.json",
+        "bytes": 1417,
+        "sha256": "3d818e800375b4119f3cb36643183d282359c17469077597127fd38087c106bb"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-009-execution.json",
+        "bytes": 1616,
+        "sha256": "96c8f0d21eb3ddf7b0b7a6879a080ca02f71717f1074f193d4dd7f22d1327d2d"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-009.log",
+        "bytes": 1082,
+        "sha256": "333c2edbe54b031fe5977f5f350a021060fca80071b9095a226e96383e42e8e2"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-010-diagnostics.json",
+        "bytes": 15734,
+        "sha256": "2452eb72f64a234a7cf089758bfb6c7b7ab2cbf2c44f06fe921807b2b4fd2df7"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-010-execution.json",
+        "bytes": 1615,
+        "sha256": "43b7d6c195f95b120503e84bc9ea44bdbab9bafe39e2bccc03a045f84aad450a"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-010.log",
+        "bytes": 47223,
+        "sha256": "0288762a0aba7d22f3ebd33f0fd76bc993e6a99621fb87c39b2bc7d08b7a347e"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-011-diagnostics.json",
+        "bytes": 106928,
+        "sha256": "609368a54002c1306a7d606954fbe8dd625042e0b3a638e9bf4d02025a6a5444"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-011-execution.json",
+        "bytes": 1618,
+        "sha256": "d0d8a889c27ae4b78db2d05545271207d3dd1ffaa72c86abd4515114066ef7da"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-011.log",
+        "bytes": 303507,
+        "sha256": "cc490bb84b7568b23465f7f901dd36325caf91c603919e398d2c1aef9c67912b"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-012-diagnostics.json",
+        "bytes": 8900,
+        "sha256": "184d1a732828ee340ec2031731a821d0465b18badb2a38c47adfcf66f39cb37d"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-012-execution.json",
+        "bytes": 1618,
+        "sha256": "c289145a628272db46da6361bc7d2789f97e8913f0f7fb81e856150762823761"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-012.log",
+        "bytes": 25110,
+        "sha256": "d6e72f02a6cf2e840bdb9dc6bbc678d33f233b65fa2fcb3611d026ac5bc3a503"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-013-diagnostics.json",
+        "bytes": 23159,
+        "sha256": "4894b4910dfe471681a023578b53553df30c791ca5e5a0cb73843319fec5d5d7"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-013-execution.json",
+        "bytes": 1744,
+        "sha256": "ea21d353986e503b1e4d304451b85ce568c9069a9f3e7849f5d8e37ad605c089"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-013.log",
+        "bytes": 69290,
+        "sha256": "8933f0b1742a37056ad90fb01c695f0ad04005cbce885667d3b05fe83e352d48"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-014-diagnostics.json",
+        "bytes": 6642,
+        "sha256": "14504f26c80144d62f05c9d4f590c6cdeffcb75225d80325177f63d1af08ce2f"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-014-execution.json",
+        "bytes": 1618,
+        "sha256": "9b15802bb68fa37057d534bf6ebd5340822a0f88e537eb8d56c3aa7dd251e0ee"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-014.log",
+        "bytes": 17706,
+        "sha256": "3274a472328a0b6de268dc6f1460aa791e436e77a98d79a0927f250a975aba0b"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-015-diagnostics.json",
+        "bytes": 9400,
+        "sha256": "a8004c4b3e57dbf88aeab646b40331a86e7556595aa1afd39948e0df85f2a009"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-015-execution.json",
+        "bytes": 1742,
+        "sha256": "95f29848480c47da99941838e3ecab8cbfa7e7e110bef6aa567621e12a10be09"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-015.log",
+        "bytes": 26727,
+        "sha256": "60d3a11fe9ce934612cc960668a8a3213a968a2a0c17c13efdf8a384aaff1860"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-016-diagnostics.json",
+        "bytes": 7193,
+        "sha256": "686093771f74929d835dfeddb142141db4e0a8d7e3ccc0b2af08a7710fc9b95a"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-016-execution.json",
+        "bytes": 1617,
+        "sha256": "167f239cec137a88e88b366bdc34f3bf258e338ba64d5313c125864f090c7edc"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-016.log",
+        "bytes": 19893,
+        "sha256": "37e907bfd85543fb0376aa89924aecb1706d7d630cd3bc46365fbe472e14a12d"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-017-diagnostics.json",
+        "bytes": 5148,
+        "sha256": "00ae0f271ec8d7ab7ab415b6bb89406e586c21208d2c08d4c90a19dbd24ebab2"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-017-execution.json",
+        "bytes": 1746,
+        "sha256": "b1e834b28e8fc73b4fd4ba8735e17894ff87265daae40b30e47422f1b18a88e6"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-017.log",
+        "bytes": 13397,
+        "sha256": "88beaea8a734caad2e4ae7b5c0af2092a7f8f75cdf400fa9250e5437dbd973cd"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-018-diagnostics.json",
+        "bytes": 3225,
+        "sha256": "7fb6ccf237885a4a18788e4ff6de0d3965b71855258945e034d26a5c26fdea08"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-018-execution.json",
+        "bytes": 1743,
+        "sha256": "e2d35f1a7fba1c6f19759c584c92cc35acb3938fea1da3b0b81ae5d4357fd945"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-018.log",
+        "bytes": 6989,
+        "sha256": "b567496b0d68d34f26b58c5f3730d235952812c972f811c91ae94b5e67eceece"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-019-diagnostics.json",
+        "bytes": 4231,
+        "sha256": "d0b164b5e265f997768159a5bb34cb1f1ca2130ef8003363c7a72dde6b25a08b"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-019-execution.json",
+        "bytes": 1742,
+        "sha256": "a4a62c8b002b90d573b83f8b5f428b3364f45d040be44a434d3524ea962d85a0"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-019.log",
+        "bytes": 10237,
+        "sha256": "9ca461b5b5ab185e4c78a49005d207f746a461cca932e4d746ecb96f16f9ae91"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-020-diagnostics.json",
+        "bytes": 4698,
+        "sha256": "d78493675e76d59e444457f1120e378c6b3d0b1ef83cac290f3d370e8812fb6d"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-020-execution.json",
+        "bytes": 1744,
+        "sha256": "839c0584e4f072ddf1e4040d3748597cdf25bc734c40d8f7511c9859c89fcc36"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-020.log",
+        "bytes": 11745,
+        "sha256": "cd41553af1936d908418be606187092c9355717800a29ce38a2b56dba540854f"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-021-diagnostics.json",
+        "bytes": 3197,
+        "sha256": "ac966865a7f90087764c58c6427319fe18747b8a4fffb9bbfa8aef142e1a56ce"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-021-execution.json",
+        "bytes": 1740,
+        "sha256": "ee631df672cafa30d2f78ce9ccfb54fa7072027315a8566af615edc2b4f4d2ca"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-021.log",
+        "bytes": 6960,
+        "sha256": "e6f30b9d8105c1202653ad2ae6f86e278edc2ea7f4874b502cbb2cd1253cc315"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-022-diagnostics.json",
+        "bytes": 6255,
+        "sha256": "8eeb77cb4341df2d5cb1526857f2dd8c076b4fd9e1cbcc93ac25fe20fad9b7b2"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-022-execution.json",
+        "bytes": 1618,
+        "sha256": "ce7c2675624199b2efa98a27a1c2f9a0c8c6e0e01c59f4d5407b5ef3007fe76b"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-022.log",
+        "bytes": 16870,
+        "sha256": "94d3d221635743faba681bb4f113f24c32f4820bef834fe3b5bb9ab4c1c94586"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-023-diagnostics.json",
+        "bytes": 5949,
+        "sha256": "ffdf39c633542ae524138de101926d496f801787fed18756ea56106aef836f81"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-023-execution.json",
+        "bytes": 1745,
+        "sha256": "70bab64839d72261d50cdb78e2d23efeee1e2975fde587e7082656770f4eff3d"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-023.log",
+        "bytes": 15969,
+        "sha256": "37d272e98db0fa6d85fd58c0f460c11ad59c15be08cd41689dbeecd7f7efce4f"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-024-diagnostics.json",
+        "bytes": 7747,
+        "sha256": "78b1e055ee3196a8ddf7c32ea1c32541a118d76cd95be2fb84b9ff23a37c7a1f"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-024-execution.json",
+        "bytes": 1742,
+        "sha256": "ced017d0156ede6819f9d6d1c212986955fbfdb3684f210566ec6c6d7b789aab"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-024.log",
+        "bytes": 21482,
+        "sha256": "89e96113b3d3daea01739a34f670070a33a64ac11bb735b3b07701c92100e883"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-025-diagnostics.json",
+        "bytes": 5004,
+        "sha256": "cb09c693232dca43ad7659a5c0b3fca0fb52cebcbf55c9fc5decd367d24bc61a"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-025-execution.json",
+        "bytes": 1617,
+        "sha256": "1030a05b743590c90e686df5f9d1daecdcc1fbf2b83c3bb71b094c5eff105e53"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-025.log",
+        "bytes": 12759,
+        "sha256": "c268b39ca72a1adfe532aba84e043f864f0f6cdcabd25e65cf367ebddff9c4fa"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-026-diagnostics.json",
+        "bytes": 3373,
+        "sha256": "ea34df9d4b3dc75f94aecae53d3eb0d80bd0d1ac2ce8b3e826d262ca46ced318"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-026-execution.json",
+        "bytes": 1740,
+        "sha256": "252d5416701b97d1bd83df167bcd4411f3339b0e9dc17b5f3c1f176b92404cea"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-026.log",
+        "bytes": 7579,
+        "sha256": "560f36e43ad830ed21205f699facb871a205963eac1c8f93aa977616aae1a72a"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-027-diagnostics.json",
+        "bytes": 1412,
+        "sha256": "a03c818d9c42441dacc2bd8af42ef46a7cd81b5d198b29d89103f4f8596a0736"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-027-execution.json",
+        "bytes": 1615,
+        "sha256": "f6590de45996b2ea16369313d8eb48b97f84ca9db0a69b95f4cef32aa535c210"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-027.log",
+        "bytes": 1092,
+        "sha256": "c9c61054075907968e79cf8889487193638ed2b2517942b205a3c11498afb5e1"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-028-diagnostics.json",
+        "bytes": 4398,
+        "sha256": "8e0ed3e3050524f5936edde8abbaa58d67e7cdea184d31bd6383247b4be9f912"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-028-execution.json",
+        "bytes": 1744,
+        "sha256": "96569b3278a6dfe1b94422e508900fa68de531cd9b45d291acc5c523a41d64b4"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-028.log",
+        "bytes": 10910,
+        "sha256": "9054d58437bcffdcd8c2a20699dc9603c2867bda57957026329fdd11abc57707"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-029-diagnostics.json",
+        "bytes": 4088,
+        "sha256": "63b49357146025ab33457e8cc139a6e4b20dddedb9d7124b8d4ff79919f6a5cd"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-029-execution.json",
+        "bytes": 1618,
+        "sha256": "ecdd4b468a0c02e946cde9f90150a3f9dea5db35768fb7723fb08da5cabab470"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-029.log",
+        "bytes": 10019,
+        "sha256": "b2c824dbcd8f730a1eaad6332ccd158212d99f5efb5747be390b5033d7b91e5e"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-030-diagnostics.json",
+        "bytes": 10921,
+        "sha256": "23a32d1f32f92dd974e8f2b7c8e66dbb3dbc391b2e67d7f90c122f595a969924"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-030-execution.json",
+        "bytes": 1615,
+        "sha256": "121f1836f3f075c2a15db2526bde637c2cf6ba5ad8fef5806795a4c13992fc17"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-030.log",
+        "bytes": 31538,
+        "sha256": "8ccd5ceb510b4d487426c80cae406eddb1514e0eb560319db98f81ddbd8aa0ca"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-031-diagnostics.json",
+        "bytes": 3087,
+        "sha256": "c40ea6d75554f91d97562f055f889954be0df6199db20776a64a882828e29c2b"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-031-execution.json",
+        "bytes": 1619,
+        "sha256": "122d98cc2e150b6008a878941ea48cdede6b63c7f883fbf683666cf360951a2c"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-031.log",
+        "bytes": 6015,
+        "sha256": "96b6a644589ff498d64f7d0cf0a188376c5b32aeccc80e6592eb8d10a66cbe30"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-result.json",
+        "bytes": 25074,
+        "sha256": "cd142420408e2217d8ee0d32da18bfcda1d24ca688ab5509b6a6102e00b4010c"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-runner.py.txt",
+        "bytes": 8588,
+        "sha256": "3b0820f081a66bec648014d59feb0124a07fca5757966b42b1b25bd1c5ce91a5"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-scope.json",
+        "bytes": 843193,
+        "sha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-worker.cjs.txt",
+        "bytes": 7934,
+        "sha256": "ae6fdd33c16a92b35638ebe80d2b48dfb22b7251366b00a95018bed441b94f00"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-cli-scope-result.json",
+        "bytes": 1949,
+        "sha256": "9ac10a206670c7ea03cf2d0f37a612aadd522aa1a9d3bd0968d30c5928f06002"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-cli-scope.py.txt",
+        "bytes": 4188,
+        "sha256": "50958594f3764fa37bf0a444394810e3b4e5e0e2e660ed04725e21ed4dcf2e42"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-config-parsing-result.json",
+        "bytes": 2131,
+        "sha256": "5a1a6ab4ab12cecdb43cfbad1d99da20ad04f79491dfd0cf9a0956601a2704e5"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-config-parsing.cjs.txt",
+        "bytes": 4877,
+        "sha256": "b343eb1ded8624cf44cc43332955149a7c526108507a2b0f25abbc1265259d70"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-first-attempt-result.json",
+        "bytes": 3442,
+        "sha256": "40ef92439cd96863660dc753425f2e2c7953d110b41002bcd1fda9f57eb9f8b4"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/typecheck-first-attempt-result.json",
+        "bytes": 288,
+        "sha256": "c3c3da8e66ea227fc851b319004a23735e13c611c2cae12f11b02a97e3439c12"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/typecheck-second-attempt-result.json",
+        "bytes": 288,
+        "sha256": "738979ef54a68e474c3e9f087f55d18e0e520b926c745dfa64b8c080b5fa1862"
+      },
+      {
+        "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/typecheck-third-attempt-result.json",
+        "bytes": 314,
+        "sha256": "82c66633d3214fb241c5b1ce652e7ebff5be1318d72c95421d806f96111b10ac"
+      },
+      {
+        "path": "tsconfig.json",
+        "bytes": 887,
+        "sha256": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d"
+      }
+    ]
+  },
+  "reviewedAuditScripts": [
+    {
+      "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-worker.source.txt",
+      "bytes": 7934,
+      "sha256": "ae6fdd33c16a92b35638ebe80d2b48dfb22b7251366b00a95018bed441b94f00"
+    },
+    {
+      "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-runner.source.txt",
+      "bytes": 8588,
+      "sha256": "3b0820f081a66bec648014d59feb0124a07fca5757966b42b1b25bd1c5ce91a5"
+    },
+    {
+      "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-config-parsing.cjs.txt",
+      "bytes": 4877,
+      "sha256": "b343eb1ded8624cf44cc43332955149a7c526108507a2b0f25abbc1265259d70"
+    },
+    {
+      "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-cli-scope.py.txt",
+      "bytes": 4188,
+      "sha256": "50958594f3764fa37bf0a444394810e3b4e5e0e2e660ed04725e21ed4dcf2e42"
+    }
+  ],
+  "openFindings": [],
+  "applicationSourceChangesByReviewer": false,
+  "configurationChangesByReviewer": false,
+  "compilerRunsByReviewer": 0,
+  "browserRunsByReviewer": 0,
+  "createdFile": "production/homeworld-v241-recovery-20261204/independent-typecheck-coverage-review.json",
+  "frozen": true
+}

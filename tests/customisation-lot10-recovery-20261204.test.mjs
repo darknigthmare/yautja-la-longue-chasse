@@ -13,6 +13,7 @@ const receipt = read(directory + 'manifest.json');
 const baseline = read(directory + 'baseline.json');
 const library = homeworldSceneSsrV78().load('app/game/systems/recentSpriteLibraryV85.ts');
 const pack = 'customisation-lot10-pr257-sources';
+const laterHomeworldPacks = new Set(['homeworld-v241-pr255-sources-20261204', 'homeworld-mmk-pass7-source-access-20261204', 'homeworld-v236-pr255-sources-20261204']);
 
 test('LOT10 retains exactly ten newly published PNGs at their native public paths', () => {
   assert.equal(manifest.assets.length, 10);
@@ -100,15 +101,15 @@ test('two equipment models and eight static body references never become NPC, ri
 });
 
 test('all 2794 baseline records and 66 packs retain their full ordered values', () => {
-  const previous = library.RECENT_SPRITE_ASSETS_V85.filter(asset => asset.packId !== pack);
-  const oldPacks = library.RECENT_SPRITE_LIBRARY_V85.packs.filter(item => item.id !== pack);
+  const previous = library.RECENT_SPRITE_ASSETS_V85.filter(asset => asset.packId !== pack && !laterHomeworldPacks.has(asset.packId));
+  const oldPacks = library.RECENT_SPRITE_LIBRARY_V85.packs.filter(item => item.id !== pack && !laterHomeworldPacks.has(item.id));
   assert.equal(previous.length, 2794);
   assert.equal(oldPacks.length, 66);
   assert.equal(digest(JSON.stringify(previous)), baseline.fullOrderedRecordsSha256);
   assert.equal(baseline.fullOrderedRecordsSha256, '914d3f53e927d6c2e62b2cbbb890f166220a6905b0fdaaf37a6081a908875b10');
   assert.equal(digest(JSON.stringify(oldPacks)), baseline.fullOrderedPacksSha256);
   assert.equal(baseline.fullOrderedPacksSha256, '2b521d0e06e1cd71af83674960930d86035e506c186bbb61c72ba9103a900757');
-  assert.equal(library.RECENT_SPRITE_ASSETS_V85.length, 2804);
+  assert.equal(library.RECENT_SPRITE_ASSETS_V85.filter(asset => !laterHomeworldPacks.has(asset.packId)).length, 2804);
   const counts = library.RECENT_SPRITE_LIBRARY_V85;
   assert.equal(counts.nativeArchiveCustomisationFiles20261204, 88);
   assert.equal(counts.nativeCustomisationPr257Sources, 5);

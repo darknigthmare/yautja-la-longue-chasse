@@ -24,7 +24,13 @@ export const RECENT_SPRITE_CODEX_V85:readonly RecentSpriteCodexRecordV85[]=RECEN
   ...(asset.canonicalSubject?[`Sujet déclaré par le producteur : ${asset.canonicalSubject}${asset.canonicalState?' ; état '+asset.canonicalState:''}. Cette désignation conserve sa portée documentaire, sans certification 1:1.`]:[]),
   ...(asset.supersedesIdentityId?[`Correction documentaire de ${asset.supersedesIdentityId} ; le fichier précédent reste conservé.`]:[]),
   ...(asset.supersededByIdentityId?[`Version conservée, corrigée par ${asset.supersededByIdentityId}.`]:[]),
-  asset.selectionPolicy==='latest-selected-only'
+  asset.nativeNature==='published-lossless-webp-component'
+   ?'WebP publié conservé sans modification. Ce composant provient du découpage de sa planche PNG ; les deux formats gardent leur provenance distincte.'
+   :asset.nativeNature==='published-lossy-webp-derivative'
+   ?'WebP publié conservé sans modification. Ce dérivé de diffusion reprend le même objet que son PNG natif, avec réduction et encodage de qualité 90 réalisés par le producteur.'
+   :asset.selectionPolicy==='exact-current-selection-from-producer-manifest'
+   ?'PNG natif de la sélection courante conservé sans modification. Les essais historiques écartés restent documentés dans la provenance et ne sont pas ajoutés à ce pack.'
+   :asset.selectionPolicy==='latest-selected-only'
    ?'PNG natif conservé sans modification. Seule la version de travail retenue dans le dernier pack est importée ; les reprises écartées restent répertoriées dans le manifeste de provenance.'
    :'PNG natif conservé sans modification. Les versions antérieures restent accessibles, même si une version plus récente est préférée pour cette identité.',
   'Rôle, costume, âge, espèce et morphologie ne sont pas interchangeables ; une référence statique ne remplace pas les cellules natives de marche.',
