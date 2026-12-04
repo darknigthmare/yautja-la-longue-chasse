@@ -1,6 +1,7 @@
 import { HOMEWORLD_REGIONS_V68, type HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
 import { eliteAccessV242, huntContractViewsV242, type HuntContractViewV242, type HuntEnemyV242,
   type HuntPointV242, type HuntsStateV242 } from './systems/homeworldHuntsV242';
+import { regionalCombatProfileV243, regionalGuardShapeV243, regionalHazardsV243, regionalShapeContainsV243 } from './systems/homeworldRegionalCombatV243';
 import styles from './HomeworldHuntPanelV242.module.css';
 
 export type HuntActionV242 = 'melee' | 'ranged' | 'dodge';
@@ -23,6 +24,11 @@ export function HomeworldHuntHudV242({ hunts, zoneId, region, player, disabled =
   player?: HuntPointV242 & { energy?: number }; disabled?: boolean; onAction?: (action: HuntActionV242) => void;
 }) {
   const target = huntHudTargetV242(hunts, zoneId, player), contract = currentContract(hunts, region, zoneId);
+  const regional = hunts.zones[zoneId]?.regionalCombatV243 ? regionalCombatProfileV243(region) : null;
+  const guarding = target && regional ? regionalGuardShapeV243(target) : null;
+  const nearbyHazard = regional && player ? regionalHazardsV243(hunts, zoneId)
+    .filter(hazard => hazard.zoneId === zoneId && regionalShapeContainsV243(hazard.shape, player, 110))
+    .sort((a, b) => Number(b.phase === 'active') - Number(a.phase === 'active') || a.remaining - b.remaining)[0] : null;
   const actions: { id: HuntActionV242; key: string; label: string; cooldown: number; cost: number }[] = [
     { id: 'melee', key: 'X', label: 'Lames', cooldown: hunts.meleeCooldown, cost: 0 },
     { id: 'ranged', key: 'C', label: 'Plasma', cooldown: hunts.rangedCooldown, cost: 12 },
@@ -36,6 +42,12 @@ export function HomeworldHuntHudV242({ hunts, zoneId, region, player, disabled =
         <strong data-state={target.phase}>{target.phase === 'windup' ? attackAnnouncement(target) : target.phase === 'strike' ? 'Écarte-toi !'
           : target.phase === 'recovery' ? 'Ouverture · dégâts renforcés' : target.phase === 'returning' ? 'Retour au territoire' : 'En chasse'}</strong></div>
     </div>}
+    {regional && (target || nearbyHazard) && <div className={styles.tactics} data-hunt-tactics-v243={region}>
+      <span>{regional.label}{guarding ? ' · garde frontale' : ''}</span><small>{regional.counter}</small>
+      {nearbyHazard && <strong data-hunt-hazard-v243={nearbyHazard.id} data-phase={nearbyHazard.phase}>
+        {nearbyHazard.label} · {nearbyHazard.phase === 'warning' ? 'impact dans ' : 'danger actif · '}{(Math.max(0, nearbyHazard.remaining) / 60).toFixed(1)} s
+      </strong>}
+    </div>}
     {contract && contract.status !== 'claimed' && <div className={styles.objective} data-hunt-contract={contract.id}>
       <span>{contract.status === 'ready' ? 'Contrat accompli · à rapporter au clan' : contract.label}</span>
       <strong>{contract.status === 'ready' ? 'Rejoins un hall de clan ou la capitale pour consigner la prise.' : contract.steps.find(step => !step.done)?.label}</strong>
@@ -43,8 +55,10 @@ export function HomeworldHuntHudV242({ hunts, zoneId, region, player, disabled =
     <div className={styles.actions} role="group" aria-label="Actions de combat">
       {actions.map(action => {
         const lowEnergy = (player?.energy ?? 100) < action.cost;
-        const unavailable = disabled || action.cooldown > 0 || lowEnergy;
-        const secondary = action.cooldown > 0 ? (action.cooldown / 60).toFixed(1) + ' s' : lowEnergy ? 'Énergie insuffisante' : action.cost ? action.cost + ' énergie' : 'Portée courte';
+        const commit = regional && action.id !== 'dodge' ? Math.max(hunts.regionalCombatV243?.attackCommitTicks ?? 0, hunts.invulnerableTicks) : 0;
+        const cooldown = Math.max(action.cooldown, commit), unavailable = disabled || cooldown > 0 || lowEnergy;
+        const secondary = cooldown > 0 ? (commit > action.cooldown ? 'Geste en cours · ' : '') + (cooldown / 60).toFixed(1) + ' s'
+          : lowEnergy ? 'Énergie insuffisante' : action.cost ? action.cost + ' énergie' : 'Portée courte';
         return <button key={action.id} type="button" className={styles.action} disabled={!onAction || unavailable}
           onClick={() => onAction?.(action.id)} data-hunt-action={action.id}
           aria-label={`${action.label} (${action.key})${unavailable ? ' · ' + secondary : ''}`}>
@@ -97,6 +111,10 @@ export function HomeworldHuntJournalV242({ hunts, region, zoneId, onGuide }: {
     <details className={styles.help}><summary>Techniques de chasse et retours au clan</summary>
       <p><kbd>X</kbd> : lames de poignet. <kbd>C</kbd> : tir plasma dans la direction du chasseur, 12 énergie. <kbd>V</kbd> : esquive dans cette direction, 20 énergie. <kbd>E</kbd> reste réservé aux lieux et aux relevés.</p>
       <p>Les tracés orange annoncent la zone d’une attaque. Une charge suit son axe ; une onde laisse un centre sûr. L’anneau vert marque une récupération où les dominants subissent davantage de dégâts.</p>
+      {hunts.regionalCombatV243 && <>
+        <p>Une attaque engage brièvement le geste suivant. Les secteurs pleins au bord nervuré indiquent une garde frontale : attaque par le flanc ou pendant la récupération. Chaque nouvelle zone hachurée possède son propre avertissement, puis sa durée de danger ; elle peut subsister après la chute de sa source.</p>
+        {region && <p><strong>{regionalCombatProfileV243(region).label}.</strong> {regionalCombatProfileV243(region).counter}</p>}
+      </>}
       <p>Les boss mondiaux s’éveillent après la chute du dominant et du géant du territoire pendant la même sortie. Les prises nommées et les contrats sont rémunérés une seule fois ; les prédateurs ordinaires sont plafonnés par région et par sortie.</p>
     </details>
   </section>;

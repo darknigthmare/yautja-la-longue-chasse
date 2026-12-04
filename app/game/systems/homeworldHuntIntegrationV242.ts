@@ -134,6 +134,7 @@ export function stepHuntCombatV242(state: OpenWorldStateV225, input: OpenTravelI
   const result = stepHuntsV242(state.huntsV242, { x: state.x, y: state.y, heading: state.heading,
     health: foot ? state.health : state.condition, energy: foot ? state.energy : state.mobilityV238?.footEnergy ?? 100 }, {
     zoneId: zone.id, region: zone.region, kind: zone.kind === 'cave' ? 'cave' : 'elite', level: zone.level,
+    ...(state.huntContentVersion === 243 ? { regionalCombatVersion: 243 as const } : {}),
     width: zone.width, height: zone.height, spawn: zone.spawn,
     ...(zone.kind === 'elite-wilds' ? { enemySpawns: eliteHuntSpawnsV242(zone.id) } : {}),
     recordedFeatures: state.instancesV241?.recordedFeatures,

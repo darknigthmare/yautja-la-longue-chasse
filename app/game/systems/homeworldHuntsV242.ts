@@ -6,6 +6,10 @@
  */
 import { HOMEWORLD_REGION_IDS_V68, HOMEWORLD_REGIONS_V68, type HomeworldRegionIdV68 } from './homeworldRegionsV68';
 import type { RankId } from '../types';
+import { regionalAttackV243, regionalAttackTimingV243, regionalCombatProfileV243, regionalDamageMultiplierV243,
+  regionalShapeContainsV243, cloneRegionalShapeV243, createRegionalHazardV243, REGIONAL_HAZARD_LIMIT_V243,
+  REGIONAL_HAZARD_HIT_COOLDOWN_V243, REGIONAL_PLAYER_ATTACK_COMMIT_V243,
+  type RegionalEnemyStateV243, type RegionalCombatStateV243, type RegionalZoneCombatV243 } from './homeworldRegionalCombatV243';
 
 export interface HuntPointV242 { x: number; y: number }
 export type HuntRoleV242 = 'guard' | 'boss' | 'giant' | 'world-boss';
@@ -19,17 +23,20 @@ export interface HuntEnemyV242 extends HuntPointV242 {
   phaseTicks: number; phaseIndex: 1 | 2 | 3; attack: HuntAttackV242; target: HuntPointV242;
   attackOrigin: HuntPointV242; attackRadius: number; heading: number; attackSerial: number; cooldown: number;
   path: HuntPointV242[]; pathTicks: number; lostTicks: number; strikeHit: boolean;
+  /** Absent in every historical V242 departure. */
+  regionalCombatV243?: RegionalEnemyStateV243;
 }
 export interface HuntEffectV242 extends HuntPointV242 {
   id: string; zoneId: string; kind: 'melee' | 'plasma' | 'dodge' | 'hit' | 'defeat' | 'phase'; target?: HuntPointV242;
   ttl: number; total: number; enemyId?: string;
 }
-export interface HuntZoneStateV242 { id: string; enemies: HuntEnemyV242[]; enteredTick: number }
+export interface HuntZoneStateV242 { id: string; enemies: HuntEnemyV242[]; enteredTick: number; regionalCombatV243?: RegionalZoneCombatV243 }
 export interface HuntsStateV242 {
   version: 242; activeZoneId: string | null; progression: HuntsSetupV242; zones: Record<string, HuntZoneStateV242>;
   kills: string[]; records: string[]; visitedZones: string[];
   meleeCooldown: number; rangedCooldown: number; dodgeCooldown: number; invulnerableTicks: number;
   dodgeHeld: boolean; effects: HuntEffectV242[]; tick: number;
+  regionalCombatV243?: RegionalCombatStateV243;
 }
 export interface HuntPlayerV242 extends HuntPointV242 { heading: number; health: number; energy: number }
 export interface HuntInputV242 { melee?: boolean; ranged?: boolean; dodge?: boolean }
@@ -37,6 +44,7 @@ export interface HuntSceneV242 {
   zoneId: string; region: HomeworldRegionIdV68; kind: 'cave' | 'elite'; level: number;
   width: number; height: number; spawn: HuntPointV242;
   enemySpawns?: readonly HuntEnemySpawnV242[]; recordedFeatures?: readonly string[];
+  regionalCombatVersion?: 243;
   collision: (point: HuntPointV242, radius: number, from?: HuntPointV242) => boolean;
   navigate?: (from: HuntPointV242, to: HuntPointV242, radius: number) => readonly HuntPointV242[];
 }
@@ -130,22 +138,32 @@ function safeSpawn(scene: HuntSceneV242, source: HuntEnemySpawnV242, radius: num
 function createZone(scene: HuntSceneV242, tick: number): HuntZoneStateV242 {
   const definitions = scene.enemySpawns ?? (scene.kind === 'cave' ? caveSpawns(scene) : []);
   if (definitions.length > 64 || new Set(definitions.map(e => e.id)).size !== definitions.length) throw new TypeError('V242: invalid encounter catalogue');
-  return { id: scene.zoneId, enteredTick: tick, enemies: definitions.map(source => {
+  return { id: scene.zoneId, enteredTick: tick,
+    ...(scene.regionalCombatVersion === 243 ? { regionalCombatV243: { hazards: [], serial: 0, hitCooldown: 0 } } : {}), enemies: definitions.map(source => {
     if (!roles.includes(source.role) || !finitePoint(source) || source.id.length > 160) throw new TypeError('V242: invalid encounter');
     const stats = HUNT_ROLE_STATS_V242[source.role], p = safeSpawn(scene, source, stats.radius), quarry = HUNT_REGIONAL_QUARRY_V242[scene.region];
     const hp = scene.kind === 'elite' ? stats.eliteHp : stats.hp;
-    return { ...p, id: source.id, zoneId: scene.zoneId, region: scene.region, role: source.role,
+    const enemy: HuntEnemyV242 = { ...p, id: source.id, zoneId: scene.zoneId, region: scene.region, role: source.role,
       label: source.role === 'world-boss' ? quarry.worldBoss : quarry[source.role], artId: scene.region + '-' + source.role,
       home: point(p), radius: stats.radius, hp, maxHp: hp, phase: source.role === 'world-boss' ? 'sealed' as const : 'idle' as const,
       phaseTicks: 0, phaseIndex: 1 as const, attack: 'claw' as const, target: point(p), attackOrigin: point(p), attackRadius: stats.radius + 100,
       heading: Math.PI, attackSerial: 0, cooldown: 0, path: [], pathTicks: 0, lostTicks: 0, strikeHit: false };
+    if (scene.regionalCombatVersion === 243) enemy.regionalCombatV243 = regionalAttackTimingV243(enemy, stats.windup, stats.recovery);
+    return enemy;
   }) };
 }
 function cloneActive(previous: HuntsStateV242, scene: HuntSceneV242, tick: number): HuntsStateV242 {
   const previousZone = previous.zones[scene.zoneId];
   const continuous = previous.activeZoneId === scene.zoneId && tick === previous.tick + 1;
-  return { ...previous, activeZoneId: scene.zoneId, zones: { ...previous.zones, [scene.zoneId]: previousZone ? { ...previousZone, enemies: previousZone.enemies.map(enemy => ({ ...enemy,
-    home: point(enemy.home), target: point(enemy.target), attackOrigin: point(enemy.attackOrigin), path: enemy.path.map(point) })) } : createZone(scene, tick) },
+  return { ...previous, activeZoneId: scene.zoneId,
+    ...(scene.regionalCombatVersion === 243 ? { regionalCombatV243: { version: 243 as const, attackCommitTicks: previous.regionalCombatV243?.attackCommitTicks ?? 0 } } : {}),
+    zones: { ...previous.zones, [scene.zoneId]: previousZone ? { ...previousZone,
+      ...(scene.regionalCombatVersion === 243 ? { regionalCombatV243: { serial: previousZone.regionalCombatV243?.serial ?? 0,
+        hitCooldown: previousZone.regionalCombatV243?.hitCooldown ?? 0,
+        hazards: (previousZone.regionalCombatV243?.hazards ?? []).map(hazard => ({ ...hazard, origin: point(hazard.origin), shape: cloneRegionalShapeV243(hazard.shape) })) } } : {}),
+      enemies: previousZone.enemies.map(enemy => ({ ...enemy, home: point(enemy.home), target: point(enemy.target), attackOrigin: point(enemy.attackOrigin), path: enemy.path.map(point),
+        ...(scene.regionalCombatVersion === 243 ? { regionalCombatV243: enemy.regionalCombatV243 ? { ...enemy.regionalCombatV243 }
+          : regionalAttackTimingV243(enemy, HUNT_ROLE_STATS_V242[enemy.role].windup, HUNT_ROLE_STATS_V242[enemy.role].recovery) } : {}) })) } : createZone(scene, tick) },
     kills: [...previous.kills], records: [...previous.records], visitedZones: [...previous.visitedZones],
     effects: continuous ? previous.effects.map(e => ({ ...e, ttl: e.ttl - 1 })).filter(e => e.ttl > 0 && e.zoneId === scene.zoneId) : [] };
 }
@@ -166,10 +184,7 @@ function segmentDistance(p: HuntPointV242, a: HuntPointV242, b: HuntPointV242): 
   return distance(p, { x: a.x + dx * t, y: a.y + dy * t });
 }
 export function huntShapeContainsV242(shape: HuntAttackShapeV242, p: HuntPointV242, radius = 10): boolean {
-  if (shape.kind === 'capsule') return segmentDistance(p, shape.from, shape.to) <= shape.radius + radius;
-  if (shape.kind === 'disc') return distance(shape.center, p) <= shape.radius + radius;
-  if (shape.kind === 'ring') { const d = distance(shape.center, p); return d + radius >= shape.innerRadius && d - radius <= shape.outerRadius; }
-  return distance(shape.origin, p) <= shape.radius + radius && Math.abs(angleDelta(Math.atan2(p.y - shape.origin.y, p.x - shape.origin.x), shape.heading)) <= shape.halfAngle;
+  return regionalShapeContainsV243(shape, p, radius);
 }
 export function hasHuntThreatV242(hunts: HuntsStateV242 | undefined, zoneId: string, player: HuntPointV242): boolean {
   return !!hunts?.zones[zoneId]?.enemies.some(enemy => enemy.hp > 0 && !['idle', 'sealed', 'down', 'returning'].includes(enemy.phase) &&
@@ -212,26 +227,35 @@ function attackFor(enemy: HuntEnemyV242): HuntAttackV242 {
   return (['ring', 'charge', 'slam', 'ring'] as const)[enemy.attackSerial % 4];
 }
 function armAttack(enemy: HuntEnemyV242, player: HuntPlayerV242, scene: HuntSceneV242): void {
-  enemy.attack = attackFor(enemy); enemy.attackOrigin = point(enemy); enemy.target = point(player);
+  const regional = scene.regionalCombatVersion === 243;
+  enemy.attack = regional ? regionalAttackV243(enemy) : attackFor(enemy); enemy.attackOrigin = point(enemy); enemy.target = point(player);
   enemy.heading = Math.atan2(player.y - enemy.y, player.x - enemy.x); enemy.phase = 'windup';
   enemy.phaseTicks = HUNT_ROLE_STATS_V242[enemy.role].windup; enemy.strikeHit = false; enemy.path = [];
+  if (regional) {
+    enemy.regionalCombatV243 = regionalAttackTimingV243(enemy, enemy.phaseTicks, HUNT_ROLE_STATS_V242[enemy.role].recovery);
+    enemy.phaseTicks = enemy.regionalCombatV243.windupTotal;
+  }
   enemy.attackRadius = enemy.attack === 'ring' ? enemy.radius + (enemy.role === 'world-boss' ? 350 : 240)
     : enemy.attack === 'slam' ? enemy.radius + 110 : enemy.radius + 100;
   if (enemy.attack === 'charge') {
-    const length = Math.min(distance(enemy, player) + 60, enemy.role === 'world-boss' ? 680 : 480);
+    const extra = regional ? regionalCombatProfileV243(enemy.region).chargeExtra * (enemy.role === 'guard' ? .5 : 1) : 0;
+    const length = Math.min(distance(enemy, player) + 60 + extra, (enemy.role === 'world-boss' ? 680 : 480) + extra);
     enemy.target = point(enemy);
     for (let d = 12; d <= length; d += 12) {
       const p = { x: enemy.attackOrigin.x + Math.cos(enemy.heading) * d, y: enemy.attackOrigin.y + Math.sin(enemy.heading) * d };
       if (scene.collision(p, enemy.radius, enemy.target)) break;
       enemy.target = p;
     }
+    if (regional) enemy.regionalCombatV243!.chargeLength = distance(enemy.attackOrigin, enemy.target);
   }
 }
-function hitEnemy(hunts: HuntsStateV242, enemy: HuntEnemyV242, base: number, events: HuntEventV242[]): void {
-  const vulnerable = enemy.phase === 'recovery', multiplier = enemy.role === 'guard' ? 1 : vulnerable ? 1.7 : .62;
+function hitEnemy(hunts: HuntsStateV242, enemy: HuntEnemyV242, base: number, events: HuntEventV242[], attacker?: HuntPointV242): void {
+  const vulnerable = enemy.phase === 'recovery', multiplier = attacker && enemy.regionalCombatV243
+    ? regionalDamageMultiplierV243(enemy, attacker) : enemy.role === 'guard' ? 1 : vulnerable ? 1.7 : .62;
   const amount = Math.round(base * multiplier); enemy.hp = Math.max(0, enemy.hp - amount);
   addEffect(hunts, { ...point(enemy), kind: 'hit', enemyId: enemy.id }, 16);
-  events.push({ type: 'hunt', action: 'damage', text: `${enemy.label} : ${amount} dégâts${vulnerable ? ' — ouverture exploitée' : ''}.`, enemyId: enemy.id, amount });
+  events.push({ type: 'hunt', action: 'damage', text: `${enemy.label} : ${amount} dégâts${vulnerable ? ' — ouverture exploitée'
+    : attacker && multiplier < .6 ? ' — garde frontale' : attacker && multiplier > 1 ? ' — flanc exposé' : ''}.`, enemyId: enemy.id, amount });
   if (enemy.hp === 0) {
     enemy.phase = 'down'; enemy.phaseTicks = 0;
     if (!hunts.kills.includes(enemy.id)) hunts.kills.push(enemy.id);
@@ -244,6 +268,36 @@ function canTarget(enemy: HuntEnemyV242, player: HuntPlayerV242, scene: HuntScen
     Math.abs(angleDelta(Math.atan2(enemy.y - player.y, enemy.x - player.x), player.heading)) <= angle && !scene.collision(enemy, 4, player);
 }
 
+/** Local clocks continue only in the active scene; source death never erases an
+ * already announced danger. One shared hit interval prevents stacked pools. */
+function stepRegionalHazardsV243(hunts: HuntsStateV242, player: HuntPlayerV242, scene: HuntSceneV242, events: HuntEventV242[]): void {
+  const regional = hunts.zones[scene.zoneId].regionalCombatV243!;
+  regional.hitCooldown = Math.max(0, regional.hitCooldown - 1);
+  for (const hazard of regional.hazards) {
+    if (hazard.phase === 'warning') {
+      if (--hazard.remaining <= 0) { hazard.phase = 'active'; hazard.remaining = hazard.activeTicks; hazard.total = hazard.activeTicks; }
+      continue;
+    }
+    hazard.pulseIn = Math.max(0, hazard.pulseIn - 1);
+    if ((!hazard.hit || hazard.pulseEvery > 0) && hazard.pulseIn === 0 && regional.hitCooldown === 0 && hunts.invulnerableTicks === 0 &&
+      huntShapeContainsV242(hazard.shape, player) && !scene.collision(player, 4, hazard.origin)) {
+      player.health = Math.max(0, player.health - hazard.damage); hazard.hit = true; hazard.pulseIn = hazard.pulseEvery;
+      regional.hitCooldown = REGIONAL_HAZARD_HIT_COOLDOWN_V243;
+      addEffect(hunts, { ...point(player), kind: 'hit', enemyId: hazard.enemyId }, 18);
+      events.push({ type: 'hunt', action: 'damage', enemyId: hazard.enemyId, amount: hazard.damage,
+        text: `${hazard.label} : −${hazard.damage} santé. Quitte la zone annoncée.` });
+    }
+    hazard.remaining--;
+  }
+  regional.hazards = regional.hazards.filter(hazard => hazard.remaining > 0);
+}
+function leaveRegionalHazardV243(hunts: HuntsStateV242, enemy: HuntEnemyV242): void {
+  const regional = hunts.zones[enemy.zoneId].regionalCombatV243!;
+  const hazard = createRegionalHazardV243(enemy, huntAttackShapeV242(enemy), regional.serial + 1);
+  if (!hazard || regional.hazards.some(existing => existing.enemyId === enemy.id) || regional.hazards.length >= REGIONAL_HAZARD_LIMIT_V243) return;
+  regional.serial++; regional.hazards.push(hazard);
+}
+
 /** One 60 Hz combat step. Input and previous state are never mutated. */
 export function stepHuntsV242(previous: HuntsStateV242, currentPlayer: HuntPlayerV242, scene: HuntSceneV242, input: HuntInputV242, tick: number):
   { hunts: HuntsStateV242; player: HuntPlayerV242; events: HuntEventV242[] } {
@@ -253,6 +307,8 @@ export function stepHuntsV242(previous: HuntsStateV242, currentPlayer: HuntPlaye
   if (!hunts.visitedZones.includes(scene.zoneId)) hunts.visitedZones.push(scene.zoneId);
   for (const id of scene.recordedFeatures ?? []) if (id === `${scene.zoneId}-record` && !hunts.records.includes(id)) hunts.records.push(id);
   const enemies = hunts.zones[scene.zoneId].enemies;
+  const regional = scene.regionalCombatVersion === 243;
+  if (regional) hunts.regionalCombatV243!.attackCommitTicks = Math.max(0, hunts.regionalCombatV243!.attackCommitTicks - 1);
   hunts.meleeCooldown = Math.max(0, hunts.meleeCooldown - 1); hunts.rangedCooldown = Math.max(0, hunts.rangedCooldown - 1);
   hunts.dodgeCooldown = Math.max(0, hunts.dodgeCooldown - 1); hunts.invulnerableTicks = Math.max(0, hunts.invulnerableTicks - 1);
   const dodgePressed = !!input.dodge && !hunts.dodgeHeld; hunts.dodgeHeld = !!input.dodge;
@@ -270,13 +326,15 @@ export function stepHuntsV242(previous: HuntsStateV242, currentPlayer: HuntPlaye
     addEffect(hunts, { ...origin, kind: 'dodge', target: point(player) }, 22);
     events.push({ type: 'hunt', action: 'dodge', text: 'Esquive — bref déplacement protégé.' });
   }
-  if (input.melee && hunts.meleeCooldown === 0 && hunts.invulnerableTicks === 0) {
+  if (input.melee && hunts.meleeCooldown === 0 && hunts.invulnerableTicks === 0 && (!regional || hunts.regionalCombatV243!.attackCommitTicks === 0)) {
+    if (regional) hunts.regionalCombatV243!.attackCommitTicks = REGIONAL_PLAYER_ATTACK_COMMIT_V243;
     hunts.meleeCooldown = 35; addEffect(hunts, { ...point(player), target: { x: player.x + Math.cos(player.heading) * 112, y: player.y + Math.sin(player.heading) * 112 }, kind: 'melee' }, 15);
     const target = enemies.filter(enemy => canTarget(enemy, player, scene, 110, Math.PI * .4)).sort((a, b) => distance(a, player) - distance(b, player))[0];
-    if (target) hitEnemy(hunts, target, 46, events);
+    if (target) hitEnemy(hunts, target, 46, events, regional ? player : undefined);
     events.push({ type: 'hunt', action: 'attack', text: 'Lames de poignet.', enemyId: target?.id });
   }
-  if (input.ranged && hunts.rangedCooldown === 0 && hunts.invulnerableTicks === 0 && player.energy >= 12) {
+  if (input.ranged && hunts.rangedCooldown === 0 && hunts.invulnerableTicks === 0 && player.energy >= 12 && (!regional || hunts.regionalCombatV243!.attackCommitTicks === 0)) {
+    if (regional) hunts.regionalCombatV243!.attackCommitTicks = REGIONAL_PLAYER_ATTACK_COMMIT_V243;
     hunts.rangedCooldown = 48; player.energy -= 12;
     const target = enemies.filter(enemy => canTarget(enemy, player, scene, 650, Math.PI * .19)).sort((a, b) => distance(a, player) - distance(b, player))[0];
     let endpoint = target ? point(target) : point(player);
@@ -286,9 +344,10 @@ export function stepHuntsV242(previous: HuntsStateV242, currentPlayer: HuntPlaye
       endpoint = next;
     }
     addEffect(hunts, { ...point(player), target: endpoint, kind: 'plasma' }, 18);
-    if (target) hitEnemy(hunts, target, 58, events);
+    if (target) hitEnemy(hunts, target, 58, events, regional ? player : undefined);
     events.push({ type: 'hunt', action: 'attack', text: 'Tir plasma — 12 énergie.', enemyId: target?.id });
   }
+  if (regional) stepRegionalHazardsV243(hunts, player, scene, events);
   for (const enemy of enemies) {
     if (enemy.hp <= 0) continue;
     const stats = HUNT_ROLE_STATS_V242[enemy.role]; enemy.cooldown = Math.max(0, enemy.cooldown - 1);
@@ -320,7 +379,8 @@ export function stepHuntsV242(previous: HuntsStateV242, currentPlayer: HuntPlaye
       continue;
     }
     if (enemy.phase === 'windup') {
-      if (--enemy.phaseTicks <= 0) { enemy.phase = 'strike'; enemy.phaseTicks = enemy.attack === 'charge' ? 24 : 10; }
+      if (--enemy.phaseTicks <= 0) { enemy.phase = 'strike'; enemy.phaseTicks = enemy.attack === 'charge'
+        ? regional ? Math.max(24, Math.ceil((enemy.regionalCombatV243?.chargeLength ?? 0) / (1600 / 60))) : 24 : 10; }
       continue;
     }
     if (enemy.phase === 'strike') {
@@ -334,7 +394,10 @@ export function stepHuntsV242(previous: HuntsStateV242, currentPlayer: HuntPlaye
           events.push({ type: 'hunt', action: 'damage', text: `${enemy.label} te touche : −${amount} santé.`, enemyId: enemy.id, amount });
         }
       }
-      if (--enemy.phaseTicks <= 0) { enemy.phase = 'recovery'; enemy.phaseTicks = stats.recovery; enemy.attackSerial++; }
+      if (--enemy.phaseTicks <= 0) {
+        if (regional) leaveRegionalHazardV243(hunts, enemy);
+        enemy.phase = 'recovery'; enemy.phaseTicks = regional ? enemy.regionalCombatV243!.recoveryTotal : stats.recovery; enemy.attackSerial++;
+      }
       continue;
     }
     if (enemy.phase === 'recovery') { if (--enemy.phaseTicks <= 0) { enemy.phase = 'pursuit'; enemy.cooldown = Math.max(28, 62 - enemy.phaseIndex * 10); } continue; }

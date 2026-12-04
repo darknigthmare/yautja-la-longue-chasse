@@ -287,4 +287,11 @@ export function drawInstanceWorldV241(canvas: HTMLCanvasElement, s: OpenWorldSta
     delete canvas.dataset.huntVisibleEnemiesV242; delete canvas.dataset.huntRenderedEnemiesV242;
     delete canvas.dataset.huntTelegraphsV242; delete canvas.dataset.huntEffectsV242;
   }
+  if (huntStats?.regionalHazardsV243 !== undefined) {
+    canvas.dataset.huntRegionalGuardsV243 = String(huntStats.regionalGuardsV243 ?? 0);
+    canvas.dataset.huntRegionalHazardsV243 = String(huntStats.regionalHazardsV243);
+  } else {
+    delete canvas.dataset.huntRegionalGuardsV243; delete canvas.dataset.huntRegionalHazardsV243;
+  }
+  delete canvas.dataset.huntDiscoveryVisibleV243; delete canvas.dataset.huntDiscoveryPartsV243; delete canvas.dataset.huntDiscoveryExaminingV243;
 }

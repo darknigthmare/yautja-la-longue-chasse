@@ -10,6 +10,7 @@ import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
 import HomeworldOpenWorldV225, { type OpenWorldExitV225 } from './HomeworldOpenWorldV225';
 import { huntsSetupFromSaveV242 } from './systems/homeworldHuntCampaignV242';
+import { huntContentSetupFromSaveV243 } from './systems/homeworldHuntContentCampaignV243';
 import type { HomeworldWildsV229 } from './systems/homeworldWildsV229';
 import { OPEN_CONVOYS_V225, OPEN_FOOT_ID_V227, type OpenCompanionV225, type OpenConvoyIdV225 } from './systems/homeworldOpenWorldV225';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
@@ -109,7 +110,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   if(!openWorld?.onTraversalReturnV236){setTravel(selection);return;}
   const existing=readTraversalCheckpointV236();setPendingTraversal(existing);
   if(existing.observed!==null||existing.failure){setMessage('Reprends ou abandonne explicitement le relevé existant avant de partir.');return;}
-  const baseline=createTraversalBaselineV236(save,selection,{roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
+  const baseline=createTraversalBaselineV236(save,selection,{roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
   const checkpoint=newTraversalCheckpointV236(baseline,crypto.randomUUID(),crypto.randomUUID());
   const result=writeTraversalCheckpointV236(checkpoint,null);if(!result.persisted){setMessage('Le départ n’a pas pu être enregistré. Aucun relevé existant n’a été remplacé.');refreshCheckpoint();return;}
   checkpointRef.current=checkpoint;setTravel({...selection,resume:resumeTraversalCheckpointV236(checkpoint)});setMessage('Traversée enregistrée.');
@@ -155,6 +156,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   {travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
      immersive knownDiscoveries={openWorld.wilds?.discovered} runId={travel.resume?.runId} resume={travel.resume}
      huntsSetupV242={huntsSetupFromSaveV242(save)}
+     huntContentSetupV243={huntContentSetupFromSaveV243(save)}
      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}
      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
@@ -189,6 +191,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
      <p>La carte indique aussi les maisons des clans et les grottes. Rejoins leur seuil à pied et utilise E pour entrer ; chaque étage possède sa carte, ses passages et son point de retour vers la surface.</p>
      <p>Les galeries abritent des prédateurs et un dominant dans leur chambre profonde. Consulte les contrats avec J ; X utilise les lames, C le plasma et V l’esquive. Rapporte tes prises vivant à un accueil de clan ou à la capitale pour les consigner.</p>
      <p>Chaque région possède aussi un vaste territoire élite, accessible au rang Élite après son rapport régional et la remise du contrat souterrain. Ses chemins accueillent les transports autorisés ; son world boss s’éveille après la chute du dominant et du géant.</p>
+     <p>Dans les territoires élite, maintiens E à pied et à l’arrêt pour examiner les indices. Le carnet indique leur ordre et la proie à chasser ensuite. Les relevés partiels se conservent après un retour vivant au clan ; chaque contrat achevé reçoit sa récompense une seule fois.</p>
      {choices.length===0?<p>Aucun engin en état (25 % et 10 d’énergie) ni monture à 50 de lien.</p>:<>
       <select aria-label="Engin ou monture" value={pick?.id} onChange={e=>setTravelPick(e.target.value)} disabled={!allowed}>{choices.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select>
       <select aria-label="Convoi" value={travelConvoy} onChange={e=>setTravelConvoy(e.target.value)} disabled={!allowed}><option value="">Sans convoi</option>{OPEN_CONVOYS_V225.map(c=><option key={c.id} value={c.id}>{c.label} · {c.kg} kg</option>)}</select>

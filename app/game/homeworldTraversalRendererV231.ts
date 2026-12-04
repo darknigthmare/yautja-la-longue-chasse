@@ -990,6 +990,13 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
       canvas.dataset.huntRenderedEnemiesV242 = String((huntStats as HuntRenderStatsV242 | null)?.nativeSprites ?? 0);
       canvas.dataset.huntTelegraphsV242 = String((huntStats as HuntRenderStatsV242 | null)?.telegraphs ?? 0);
       canvas.dataset.huntEffectsV242 = String((huntStats as HuntRenderStatsV242 | null)?.effects ?? 0);
+      const regionalStats = huntStats as HuntRenderStatsV242 | null;
+      if (regionalStats?.regionalHazardsV243 !== undefined) {
+        canvas.dataset.huntRegionalGuardsV243 = String(regionalStats.regionalGuardsV243 ?? 0);
+        canvas.dataset.huntRegionalHazardsV243 = String(regionalStats.regionalHazardsV243);
+      } else {
+        delete canvas.dataset.huntRegionalGuardsV243; delete canvas.dataset.huntRegionalHazardsV243;
+      }
       return;
     }
     delete canvas.dataset.eliteZoneV242;
@@ -1001,6 +1008,8 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   delete canvas.dataset.eliteWorldWidthV242; delete canvas.dataset.eliteWorldHeightV242;
   delete canvas.dataset.huntVisibleEnemiesV242; delete canvas.dataset.huntRenderedEnemiesV242;
   delete canvas.dataset.huntTelegraphsV242; delete canvas.dataset.huntEffectsV242;
+  delete canvas.dataset.huntRegionalGuardsV243; delete canvas.dataset.huntRegionalHazardsV243;
+  delete canvas.dataset.huntDiscoveryVisibleV243; delete canvas.dataset.huntDiscoveryPartsV243; delete canvas.dataset.huntDiscoveryExaminingV243;
   canvas.dataset.instanceZoneV241 = ''; canvas.dataset.instanceLevelV241 = ''; canvas.dataset.instanceRoutePointsV241 = '0';
   canvas.dataset.instanceAssetStatusV241 = 'idle'; canvas.dataset.visibleInstancePiecesV241 = '0'; canvas.dataset.loadedInstancePiecesV241 = '0';
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s), cw = canvas.width, ch = canvas.height;

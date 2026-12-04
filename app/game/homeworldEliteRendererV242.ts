@@ -5,6 +5,8 @@ import { eliteDetailsInBoundsV242, eliteTerrainAtV242, eliteEntrancesV242, elite
 import { instanceAssetImageV241 } from './homeworldInstanceAssetsV241';
 import type { TraversalInstanceViewV241, TraversalInstanceWaypointV241 } from './homeworldInstanceRendererV241';
 import { paintHuntMapMarkersV242 } from './homeworldHuntRendererV242';
+import { huntDiscoverySitesV243 } from './systems/homeworldHuntDiscoveryV243';
+import { enqueueHuntDiscoveryV243, paintHuntDiscoveryMapMarkersV243 } from './homeworldHuntDiscoveryRendererV243';
 
 type Bounds = Vec & { width: number; height: number };
 export type EliteDepthQueueV242 = { depth: number; draw: () => void }[];
@@ -43,6 +45,7 @@ export function traversalEliteWaypointAtMapV242(state: OpenWorldStateV225, nx: n
     ...zone.features.map(feature => ({ x: feature.x, y: feature.y, label: feature.label, featureId: feature.id })),
     ...zone.districts.map(district => ({ x: district.x, y: district.y, label: district.label })),
     ...zone.encounters.map(site => ({ x: site.x, y: site.y, label: site.kind === 'patrol' ? site.label : state.huntsV242?.zones[zone.id]?.enemies.find(enemy => enemy.id === site.id)?.label ?? site.label })),
+    ...(state.huntContentVersion === 243 && state.huntContentV243 ? huntDiscoverySitesV243(zone.id).map(site => ({ x: site.x, y: site.y, label: site.label })) : []),
     ...(parked ? [{ ...parked.approach, label: state.isMount ? 'Reprendre la monture' : 'Reprendre le véhicule' }] : [])];
   const nearby = markers.map(marker => ({ marker, gap: Math.hypot(marker.x - point.x, marker.y - point.y) * transform.scale }))
     .filter(candidate => candidate.gap <= 18).sort((a, b) => a.gap - b.gap);
@@ -76,6 +79,7 @@ export function paintEliteMapV242(g: CanvasRenderingContext2D, bounds: Bounds, s
   if (view?.route && view.route.length > 1) { path(g, view.route.filter(finite), project); g.strokeStyle = '#fff0b0'; g.lineWidth = compact ? 1.7 : 3; g.stroke(); }
   if (view?.waypoint) { const p = project(view.waypoint); g.strokeStyle = '#ffe4a0'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, compact ? 4 : 9, 0, Math.PI * 2); g.stroke(); }
   if (state.huntsVersion === 242 && state.huntsV242) paintHuntMapMarkersV242(g, { hunts: state.huntsV242, zoneId: zone.id, project }, compact);
+  if (state.huntContentVersion === 243 && state.huntContentV243) paintHuntDiscoveryMapMarkersV243(g, { content: state.huntContentV243, zoneId: zone.id, project }, compact);
   const parked = state.mode === 'foot' && state.instancesV241?.returnPoint?.transportEntered ? state.mobilityV238?.parked : null;
   if (parked) {
     const p = project(parked), radius = compact ? 4 : 7; g.fillStyle = '#7ce4d0'; g.strokeStyle = '#091d19'; g.lineWidth = 2;
@@ -139,6 +143,9 @@ export function drawEliteWorldV242(canvas: HTMLCanvasElement, state: OpenWorldSt
     if (!inside(portal, bounds, 250)) continue;
     for (const side of [-1, 1]) { const p = { x: portal.x + side * 115, y: portal.y - 35 }; queue.push({ depth: p.y, draw: () => asset(g, ROOT + 'ceremonial-waystone.webp', project(p), 118 * zoom, image) }); }
   }
+  const discoveryStats = state.huntContentVersion === 243 && state.huntContentV243
+    ? enqueueHuntDiscoveryV243(g, { content: state.huntContentV243, zoneId: zone.id, project, zoom, player: state,
+      viewport: { width: cw, height: ch }, image, reducedMotion: options.reducedMotion }, queue) : null;
   queue.push({ depth: state.y, draw: () => drawPlayer(g, project(state), zoom) });
   drawCombat?.(g, project, zoom, queue);
   queue.sort((a, b) => a.depth - b.depth); for (const item of queue) item.draw();
@@ -154,6 +161,13 @@ export function drawEliteWorldV242(canvas: HTMLCanvasElement, state: OpenWorldSt
   paintEliteMapV242(g, { x: cw - mapWidth - 18, y: ch - mapHeight - 22, width: mapWidth, height: mapHeight }, state, zone, true, view);
   canvas.dataset.eliteZoneV242 = zone.id; canvas.dataset.eliteVisibleDetailsV242 = String(visibleDetails.length);
   canvas.dataset.eliteWorldWidthV242 = String(zone.width); canvas.dataset.eliteWorldHeightV242 = String(zone.height);
+  if (discoveryStats) {
+    canvas.dataset.huntDiscoveryVisibleV243 = String(discoveryStats.visibleSites);
+    canvas.dataset.huntDiscoveryPartsV243 = String(discoveryStats.nativeParts);
+    canvas.dataset.huntDiscoveryExaminingV243 = String(discoveryStats.examining);
+  } else {
+    delete canvas.dataset.huntDiscoveryVisibleV243; delete canvas.dataset.huntDiscoveryPartsV243; delete canvas.dataset.huntDiscoveryExaminingV243;
+  }
 }
 
 /** Base-world thresholds reuse modular waystones and a brazier; their middle

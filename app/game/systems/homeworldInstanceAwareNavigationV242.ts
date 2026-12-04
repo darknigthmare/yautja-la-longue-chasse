@@ -11,11 +11,31 @@ import { parkedTransportCollisionV238 } from './homeworldTraversalParkingV238';
 import type { TraversalRoutePointV237, TraversalRouteV237, TraversalRouteProgressV237 } from './homeworldTraversalNavigationV237';
 
 const EPS = .001, LOCAL_RANGE = 300, LOCAL_SAMPLE_LIMIT = 8192;
+/** Advisory checks use the same short native sweeps as real movement. A long
+ * unmarked corridor can exceed the physics helper's single-call sample cap.
+ * This budget is shared by every segment of one composed itinerary. */
+export const INSTANCE_AWARE_SWEEP_LIMITS_V243 = Object.freeze({ segmentLength: 512, segmentsPerQuery: 512 });
+interface SweepBudgetV243 { remaining: number; exhausted: boolean }
 const distance = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 const accepted = (route: TraversalRouteV237) => route.status === 'ready' || route.status === 'arrived';
 const connector = (point: Vec, label: string): TraversalRoutePointV237 => ({ x: point.x, y: point.y, label, kind: 'connector', roadId: null, roadKind: null });
 const sourceOf = (state: OpenWorldStateV225, point: Vec, range: number) => instanceEntrancesV241(state)
   .map(entry => ({ entry, gap: distance(point, entry) })).filter(item => item.gap <= range).sort((a, b) => a.gap - b.gap)[0]?.entry ?? null;
+function nativeSweepClearV243(state: OpenWorldStateV225, a: Vec, b: Vec, mode: OpenWorldStateV225['mode'], radius: number,
+  budget: SweepBudgetV243): boolean {
+  if (![a.x, a.y, b.x, b.y, radius].every(Number.isFinite) || radius < 0) return false;
+  const count = Math.max(1, Math.ceil(distance(a, b) / INSTANCE_AWARE_SWEEP_LIMITS_V243.segmentLength));
+  if (count > budget.remaining) { budget.exhausted = true; return false; }
+  budget.remaining -= count;
+  const context = { ...state, mode };
+  let previous = a;
+  for (let i = 1; i <= count; i++) {
+    const point = { x: a.x + (b.x - a.x) * i / count, y: a.y + (b.y - a.y) * i / count };
+    if (openCollisionV225(point, radius, context, previous) || openCollisionV225(previous, radius, context, point)) return false;
+    previous = point;
+  }
+  return true;
+}
 function staticClear(state: OpenWorldStateV225, a: Vec, b: Vec, mode = state.mode, radius: 10 | 20 = mode === 'foot' ? 10 : 20): boolean {
   const context = { ...state, mode };
   if (openCollisionV225(b, radius, context, a) || openCollisionV225(a, radius, context, b)) return false;
@@ -53,12 +73,14 @@ function compose(base: TraversalRouteV237, prefix: readonly TraversalRoutePointV
   const route = routeAroundParkedTransportV238({ ...base, points, target: { x: target.x, y: target.y }, targetId: target.siteId ?? null,
     distance: length, status: length <= 36 ? 'arrived' : 'ready', next: points[1], nextLabel: points[1].label }, state);
   if (!accepted(route)) return route;
+  const budget: SweepBudgetV243 = { remaining: INSTANCE_AWARE_SWEEP_LIMITS_V243.segmentsPerQuery, exhausted: false };
   for (let i = 1; i < route.points.length; i++) {
     // The existing graph already proves ground and mode access; the new physical
     // structures and any local parked body must also agree with every segment.
-    if (openCollisionV225(route.points[i], route.radius, { ...state, mode: route.mode }, route.points[i - 1])
+    if (!nativeSweepClearV243(state, route.points[i - 1], route.points[i], route.mode, route.radius, budget)
       || route.parkingV238 && parkedTransportCollisionV238(route.parkingV238, route.points[i], route.radius, route.points[i - 1]))
-      return blocked(route, 'Un bâtiment ou un transport coupe ce raccord. Rejoins l’accès dégagé indiqué sur la carte.');
+      return blocked(route, budget.exhausted ? 'Ce trajet dépasse la portée de vérification. Choisis un repère intermédiaire.'
+        : 'Un obstacle coupe ce raccord. Rejoins l’accès dégagé indiqué sur la carte.');
   }
   return route;
 }
@@ -123,6 +145,7 @@ export function advanceInstanceAwareTraversalV242(route: TraversalRouteV237, sta
   if (state.huntsVersion !== 242 || state.instancesVersion !== 241 || state.instancesV241?.activeZoneId
     || progress.status !== 'ready' && progress.status !== 'arrived') return progress;
   const target = progress.next ?? route.target;
-  if (state.mode === route.mode && !openCollisionV225(target, route.radius, state, state)) return progress;
+  const budget: SweepBudgetV243 = { remaining: INSTANCE_AWARE_SWEEP_LIMITS_V243.segmentsPerQuery, exhausted: false };
+  if (state.mode === route.mode && nativeSweepClearV243(state, state, target, route.mode, route.radius, budget)) return progress;
   return { ...progress, status: 'off-network', next: null, nextLabel: 'Recalcul du passage autour du bâtiment.', segmentIndex: -1 };
 }

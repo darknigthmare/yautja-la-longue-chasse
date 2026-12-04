@@ -30,6 +30,9 @@ import { advanceInstanceRouteV241, cloneInstanceNavigationIntentV241, planInstan
 import { instanceAssetsStateV241, releaseInstanceAssetsV241, requestInstanceAssetsV241, retryInstanceAssetsV241, subscribeInstanceAssetsV241 } from './homeworldInstanceAssetsV241';
 import HomeworldInstancePanelV241 from './HomeworldInstancePanelV241';
 import { eliteAccessV242, type HuntsSetupV242 } from './systems/homeworldHuntsV242';
+import type { HuntContentSetupV243 } from './systems/homeworldHuntDiscoveryV243';
+import { huntContentHintForWorldV243 } from './systems/homeworldHuntContentIntegrationV243';
+import { HomeworldHuntDiscoveryPanelV243, HomeworldHuntDiscoveryHudV243 } from './HomeworldHuntDiscoveryPanelV243';
 import { huntReturnSecuredV242 } from './systems/homeworldHuntCampaignV242';
 import { eliteZoneV242, eliteRoadAtV242 } from './systems/homeworldEliteZonesV242';
 import { huntAssetsStateV242, requestHuntAssetsV242, releaseHuntAssetsV242, retryHuntAssetsV242, subscribeHuntAssetsV242 } from './homeworldHuntAssetsV242';
@@ -80,7 +83,7 @@ export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered:
  * V225 · Traversée du monde natal : conduite ou monte libre de la capitale aux dix régions, sentiers de
  * frontière, convois réels, chien et recrues qui suivent. Les portes ouvrent la région par onEnterRegion.
  */
-export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242 }: {
+export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242, huntContentSetupV243 }: {
   net?: boolean; mountBond?: number; modelId: string; isMount?: boolean; levels?: MobilityLevels; energy?: number; condition?: number; companions: OpenCompanionV225[];
   convoy?: OpenConvoyIdV225; expeditions: Readonly<Record<string, unknown>>; suspended?: boolean;
   onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean; onExit: (exit: OpenWorldExitV225) => boolean | void;
@@ -89,6 +92,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   knownDiscoveries?: readonly string[]; immersive?: boolean;
   runId?: string; resume?: TraversalResumeV236; onCheckpoint?: (exit: OpenWorldExitV225) => boolean;
   huntsSetupV242?: HuntsSetupV242;
+  huntContentSetupV243?: HuntContentSetupV243;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLElement>(null);
@@ -115,7 +119,8 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const showMap = mapOpen && !recoveryOpen;
   const dialogOpen = menuOpen || mapOpen || recoveryOpen;
   const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
-    ...(huntsSetupV242 ? { huntsVersion: 242, huntsSetupV242 } : {}) }));
+    ...(huntsSetupV242 ? { huntsVersion: 242, huntsSetupV242 } : {}),
+    ...(huntsSetupV242 && huntContentSetupV243 ? { huntContentVersion: 243, huntContentSetupV243 } : {}) }));
   const [intent, setIntent] = useState<TraversalNavigationIntentV239>(() => {
     const saved = restored?.navigationV239;
     const target = saved?.target?.transportId ? parkedTransportWaypointV238(initial) ?? saved.interrupted : saved?.target ?? null;
@@ -142,6 +147,12 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     || !!combatZone && (huntAssets.region !== combatZone.region || huntAssets.status !== 'ready'));
   const assetError = instanceAssets.status === 'error' || !!combatZone && huntAssets.status === 'error';
   const paused = suspended || !pageActive || dialogOpen || waitingForInstance;
+  const holdDiscoveryExamination = useCallback((held: boolean) => {
+    if (!held) { controls.current.release('discovery-examination'); return; }
+    if (paused || !pageActivitySnapshotV94()) return;
+    // Keep button focus so Enter/Space key-up and blur can release this source.
+    controls.current.press('discovery-examination', ['interact']);
+  }, [paused]);
   const [localIntent, setLocalIntent] = useState<InstanceNavigationIntentV241 | null>(() => cloneInstanceNavigationIntentV241(restored?.navigationV241));
   const localIntentRef = useRef(localIntent);
   const localWaypoint = activeZone && localIntent?.zoneId === activeZone.id ? localIntent.target : null;
@@ -176,6 +187,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     ...(initial.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
     ...(initial.instancesVersion === 241 ? { instancesVersion: 241 as const } : {}),
     ...(initial.huntsVersion === 242 && initial.huntsV242 ? { huntsVersion: 242 as const, huntsSetupV242: initial.huntsV242.progression } : {}),
+    ...(initial.huntContentVersion === 243 && initial.huntContentV243 ? { huntContentVersion: 243 as const, huntContentSetupV243: initial.huntContentV243.setup } : {}),
     companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]), net, mountBond }));
   const discoveries = useMemo(() => [...new Set([...knownDiscoveries, ...hud.discovered])], [knownDiscoveries, hud.discovered]);
   const knowledge = useMemo(() => explorationKnowledgeV240(hud, knownDiscoveries), [hud, knownDiscoveries]);
@@ -457,13 +469,14 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         else if (ev.type === 'hazard') push(ev.label);
         else if (ev.type === 'spotted') push(ev.by + ' repère une harde (' + openHerdsForV231(stateRef.current).find(h => h.id === ev.herd)!.name + ').');
         else if (ev.type === 'hound') push(ev.text);
-        else if (ev.type === 'threat' || ev.type === 'poi' || ev.type === 'npc' || ev.type === 'raid' || ev.type === 'rest' || ev.type === 'road-denied' || ev.type === 'mobility' || ev.type === 'instance' || ev.type === 'hunt') push(ev.text);
+        else if (ev.type === 'threat' || ev.type === 'poi' || ev.type === 'npc' || ev.type === 'raid' || ev.type === 'rest' || ev.type === 'road-denied' || ev.type === 'mobility' || ev.type === 'instance' || ev.type === 'hunt' || ev.type === 'discovery') push(ev.text);
         else if (ev.type === 'enemy-down') push(ev.label + ' abattu' + (ev.by === 'toi' ? '.' : ' (' + ev.by + ').'));
         else if (ev.type === 'down') { push(stateRef.current.mode === 'foot' ? 'Tu t’effondres : les tiens te ramènent.' : stateRef.current.mode === 'mount' ? 'Ta monture s’effondre : retour de sécurité.' : 'L’engin est hors d’usage : retour de sécurité.'); requestReturn(); return; }
         else if (ev.type === 'convoy-loaded' || ev.type === 'convoy-delivered') push(ev.type === 'convoy-loaded' ? 'Chargement arrimé.' : 'Convoi livré.');
       }
       if (events.some(event => event.type === 'mobility' && event.accepted) && !preserve()) return;
       if (events.some(event => event.type === 'instance' && event.action !== 'refused') && !preserve()) return;
+      if (events.some(event => event.type === 'discovery' && (event.action === 'recorded' || event.action === 'objective')) && !preserve()) return;
       if (checkpointCallback.current && stateRef.current.tick - checkpointTick.current >= Math.round(5 / OPEN_WORLD_V225.step) && !preserve()) return;
       drawOpenWorldV225(canvasRef.current, stateRef.current, viewRef.current);
       if (++frame % 6 === 0 || events.length > 0) setHud(stateRef.current);
@@ -507,6 +520,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const progress = explorationProgressV232(discoveries);
   const regionalProgress = explorationProgressV232(discoveries, selectedRegion);
   const sites = explorationSitesV232(selectedRegion);
+  const discoveryInteraction = huntContentHintForWorldV243(hud);
   const nearbyInstance = instanceInteractionV241(hud);
   const surfaceInteraction = activeZone ? null : traversalInteractionHintV232(hud, knowledge);
   const instanceInteraction = nearbyInstance && (activeZone || !surfaceInteraction || nearbyInstance.entrance
@@ -552,7 +566,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     data-instance-version={hud.instancesVersion ?? ''} data-instance-zone={activeZone?.id ?? ''} data-instance-level={activeZone?.level ?? ''}
     data-instance-visited={hud.instancesV241?.visitedZones.length ?? 0} data-instance-records={hud.instancesV241?.recordedFeatures.length ?? 0}
     data-instance-assets={activeZone ? instanceAssets.status : 'exterior'} data-instance-assets-loaded={activeZone ? instanceAssets.loaded : 0}
-    data-hunts-version={hud.huntsVersion ?? ''} data-hunts-assets={combatZone ? huntAssets.status : 'inactive'}
+    data-hunts-version={hud.huntsVersion ?? ''} data-hunt-content-version={hud.huntContentVersion ?? ''} data-hunts-assets={combatZone ? huntAssets.status : 'inactive'}
     data-hunt-kills={hud.huntsV242?.kills.length ?? 0} data-hunt-enemies={activeZone ? hud.huntsV242?.zones[activeZone.id]?.enemies.length ?? 0 : 0}
     data-hunt-bosses-down={activeZone ? hud.huntsV242?.zones[activeZone.id]?.enemies.filter(enemy => enemy.role !== 'guard' && enemy.hp <= 0).length ?? 0 : 0}
     data-hunt-energy={hud.mode === 'foot' ? hud.energy : hud.mobilityV238?.footEnergy ?? 0}
@@ -643,17 +657,19 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       </button>}
       {startingTicks + hud.tick - initial.tick >= OPEN_TRAVEL_MAX_TICKS_V227 - OPEN_TRAVEL_WARNING_TICKS_V231 && <p className={styles.recordingWarning} role="status">Retour automatique dans moins de deux minutes pour conserver le relevé de cette sortie. Tu pourras repartir après le retour.</p>}
     </div>
-    {interaction && !paused && <div className={styles.interaction} data-exploration-hint={interaction.siteId} data-interaction-ready={interaction.ready}>
+    {interaction && !discoveryInteraction && !paused && <div className={styles.interaction} data-exploration-hint={interaction.siteId} data-interaction-ready={interaction.ready}>
       <span>{interaction.label}</span><strong>{interaction.ready ? `E · ${interaction.action}` : interaction.reason || `Approche · ${Math.round(interaction.distance)} u`}</strong>
       {knowledge?.bySiteId[interaction.siteId] && <small>{knowledge.bySiteId[interaction.siteId].statusLabel}
         {activeFieldFeedback?.siteId === interaction.siteId ? ` · ${explorationFeedbackLabelV240(activeFieldFeedback, knowledge)}` : ''}</small>}
     </div>}
-    {instanceInteraction && !paused && <div className={styles.interaction} data-instance-interaction={instanceInteraction.entrance?.id ?? instanceInteraction.portal?.id ?? instanceInteraction.feature?.id}
+    {instanceInteraction && !discoveryInteraction && !paused && <div className={styles.interaction} data-instance-interaction={instanceInteraction.entrance?.id ?? instanceInteraction.portal?.id ?? instanceInteraction.feature?.id}
       data-interaction-ready={instanceInteraction.ready}>
       <span>{instanceInteraction.entrance?.clan ?? activeZone?.label}</span>
       <strong>{instanceInteraction.ready ? `E · ${instanceInteraction.label}` : instanceInteraction.reason}</strong>
       {!instanceInteraction.ready && <small>{instanceInteraction.label}</small>}
     </div>}
+    {discoveryInteraction && !paused && <HomeworldHuntDiscoveryHudV243 interaction={discoveryInteraction}
+      disabled={paused} onExamineHeld={holdDiscoveryExamination} />}
     {hud.hound && !activeZone && <div className={styles.houndOrders} role="group" aria-label="Ordres du chien">
       {HOUND_ORDERS.map(([order, label], index) => <button key={order} type="button" disabled={paused} aria-pressed={hud.hound?.order === order}
         onClick={() => { pendingHoundOrder.current = order; canvasRef.current?.focus({ preventScroll: true }); }}><kbd>{index + 1}</kbd> {label}</button>)}
@@ -701,6 +717,9 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           </nav>}
           {mapTab === 'journal' && hud.huntsV242 && <HomeworldHuntJournalV242 hunts={hud.huntsV242} region={activeZone?.region ?? selectedRegion}
             zoneId={activeZone?.id} onGuide={target => { if (target.zoneId === activeZone?.id) chooseLocalWaypoint(target); }} />}
+          {mapTab === 'journal' && hud.huntContentVersion === 243 && hud.huntContentV243 && <HomeworldHuntDiscoveryPanelV243
+            content={hud.huntContentV243} region={activeZone?.region ?? selectedRegion} zoneId={activeZone?.id} disabled={suspended}
+            onGuide={target => { if (target.zoneId === activeZone?.id) chooseLocalWaypoint(target); }} />}
           {activeZone ? <HomeworldInstancePanelV241 zone={activeZone} state={hud} tab={mapTab} mapRef={mapRef}
             waypoint={localWaypoint} route={localDisplayRoute} knownDiscoveries={knownDiscoveries} onChoose={chooseLocalWaypoint} /> : <>
           {transportWaypoint && <div className={styles.transportMapNote}>
@@ -803,6 +822,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
             {explorationEnabled && <div><dt>Explorer</dt><dd>J ouvre le carnet des 60 sites. Arrête-toi à portée et utilise E pour examiner, fouiller, relever un panorama ou te reposer à une halte sûre. Une vigie cartographie les six secteurs de sa région ; rapporte tes nouveaux relevés en rentrant au clan.</dd></div>}
             {instancesEnabled && <div><dt>Entrer dans un lieu</dt><dd>Les grottes, les maisons de clan et l’accueil de la capitale ont un seuil sur la carte. Entre à pied avec E. À l’intérieur, M montre le niveau courant et ses escaliers ; J conserve les relevés. Reviens par la sortie pour retrouver ton point d’entrée et ton transport.</dd></div>}
             {hud.huntsVersion === 242 && <div><dt>Combattre</dt><dd>X : lames de poignet · C : tir plasma · V : esquive. Vise avec l’orientation du chasseur. Les attaques annoncées au sol peuvent être évitées ; la récupération du boss ouvre une faiblesse.</dd></div>}
+            {hud.huntContentVersion === 243 && <div><dt>Examiner le terrain</dt><dd>Maintiens E pendant l’examen, à pied et immobile. Relâcher, bouger, attaquer ou subir une menace interrompt le relevé. Le carnet J indique les préalables et la proie attendue ; rapporte les découvertes vivant au clan.</dd></div>}
             {hud.huntsVersion === 242 && <div><dt>Terres élites</dt><dd>Rang Élite, rapport d’expédition régional et contrat du boss souterrain remis au clan. Les passages autorisés accueillent véhicules et montures. Le world boss s’éveille après la chute du dominant et du géant du territoire.</dd></div>}
             {hud.hound && <div><dt>Chien de chasse</dt><dd>1 : revenir · 2 : pister · 3 : rabattre · 4 : attaquer</dd></div>}
           </dl>

@@ -9,6 +9,8 @@ import { HOMEWORLD_REGION_IDS_V68 } from './homeworldRegionsV68';
 import { settleWildsV229 } from './homeworldWildsV229';
 import { settleHuntsV242 } from './homeworldHuntsV242';
 import { huntsSetupFromSaveV242, huntReturnSecuredV242 } from './homeworldHuntCampaignV242';
+import { huntContentSetupFromSaveV243 } from './homeworldHuntContentCampaignV243';
+import { settleHuntContentV243 } from './homeworldHuntDiscoveryV243';
 import { cloneTraversalNavigationIntentV239, validTraversalNavigationIntentV239,
   type TraversalNavigationIntentV239 } from './homeworldTraversalNavigationIntentV239';
 import { cloneInstanceNavigationIntentV241, type InstanceNavigationIntentV241 } from './homeworldInstanceNavigationV241';
@@ -85,9 +87,10 @@ export function traversalCompanionsV236(save: SaveGame): OpenCompanionV225[] {
 }
 
 /** Capture only inputs that affect this simulation; unrelated campaign writes do not invalidate it.
- * Fresh departures use V242. Rebuilding a previous departure supplies its exact optional revisions. */
+ * V242 remains the compatibility default; the Garage explicitly enables V243.
+ * Rebuilding a previous departure supplies its exact optional revisions. */
 export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236,
-  content: { roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242 } = { roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
+  content: { roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243 } = { roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
   const { modelId, isMount } = selection;
   const foot = modelId === OPEN_FOOT_ID_V227;
   const vehicle = save.mobilityV1?.owned.find(item => item.id === modelId);
@@ -95,6 +98,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
   const expeditions = save.homeworld.expeditions as Readonly<Record<string, unknown>>;
   if (content.instancesVersion === 241 && (content.roadNetworkVersion !== 237 || content.traversalMobilityVersion !== 238)) return null;
   if (content.huntsVersion === 242 && content.instancesVersion !== 241) return null;
+  if (content.huntContentVersion === 243 && content.huntsVersion !== 242) return null;
   if (content.traversalMobilityVersion === 238 && content.roadNetworkVersion !== 237) return null;
   if (save.mobilityV1?.active || save.mountRidesV156?.active || (foot && isMount)) return null;
   if (!foot && (!mobilityDefinition(modelId) || (isMount
@@ -113,6 +117,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
       ...(content.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
       ...(content.instancesVersion === 241 ? { instancesVersion: 241 as const } : {}),
       ...(content.huntsVersion === 242 ? { huntsVersion: 242 as const, huntsSetupV242: huntsSetupFromSaveV242(save) } : {}),
+      ...(content.huntContentVersion === 243 ? { huntContentVersion: 243 as const, huntContentSetupV243: huntContentSetupFromSaveV243(save) } : {}),
       companions: clone(traversalCompanionsV236(save)), convoy: selection.convoy ?? null,
       expeditions: HOMEWORLD_REGION_IDS_V68.filter(id => !!expeditions[id]).sort(),
       net: save.inventory.unlockedGearIds.includes('netgun' as never), mountBond: isMount ? mount!.bond : 0,
@@ -228,7 +233,7 @@ export function clearTraversalCheckpointV236(observed: string, storage?: Travers
 export function traversalBaselineMatchesV236(checkpoint: TraversalCheckpointV236, save: SaveGame): boolean {
   const { baseline } = checkpoint;
   const current = createTraversalBaselineV236(save, { modelId: baseline.modelId, isMount: baseline.isMount, convoy: baseline.setup.convoy ?? undefined },
-    { roadNetworkVersion: baseline.setup.roadNetworkVersion, traversalMobilityVersion: baseline.setup.traversalMobilityVersion, instancesVersion: baseline.setup.instancesVersion, huntsVersion: baseline.setup.huntsVersion });
+    { roadNetworkVersion: baseline.setup.roadNetworkVersion, traversalMobilityVersion: baseline.setup.traversalMobilityVersion, instancesVersion: baseline.setup.instancesVersion, huntsVersion: baseline.setup.huntsVersion, huntContentVersion: baseline.setup.huntContentVersion });
   return !!current && same(current, baseline);
 }
 
@@ -242,7 +247,7 @@ export function resumeTraversalCheckpointV236(checkpoint: TraversalCheckpointV23
     ...(localIntent && state.instancesV241?.activeZoneId === localIntent.zoneId ? { navigationV241: localIntent } : {}), state };
 }
 
-export type TraversalSettlementUpdateV236 = Partial<Pick<SaveGame, 'homeworldWildsV229' | 'homeworldHuntsV242' | 'profile' | 'houndsV147' | 'endgameV213' | 'mobilityV1' | 'mountsV153'>>;
+export type TraversalSettlementUpdateV236 = Partial<Pick<SaveGame, 'homeworldWildsV229' | 'homeworldHuntsV242' | 'homeworldHuntContentV243' | 'profile' | 'houndsV147' | 'endgameV213' | 'mobilityV1' | 'mountsV153'>>;
 export interface TraversalSettlementPlanV236 extends TraversalReceiptV236 { update: TraversalSettlementUpdateV236 | null }
 
 /** Pure settlement preparation. The caller commits this entire update in one campaign transaction. */
@@ -283,6 +288,17 @@ export function planTraversalReturnV236(save: SaveGame, checkpoint: TraversalChe
       settled.state.materials[material] = Math.min(999, (settled.state.materials[material] ?? 0) + count);
     settled.state.trophies.push(...hunts.trophies); settled.state.honorEarned += hunts.honorDelta;
     lines.push(...hunts.lines);
+  }
+  if (end.huntContentVersion === 243 && end.huntContentV243) {
+    const discoveries = settleHuntContentV243(save.homeworldHuntContentV243, save.createdAt, checkpoint.runId, end.huntContentV243,
+      { health: end.health, returned: huntReturnSecuredV242(end) });
+    if (!discoveries) return refuse('Le rapport des pistes régionales ne peut pas être confirmé.');
+    update.homeworldHuntContentV243 = discoveries.state;
+    update.profile.honor += discoveries.honorDelta; update.profile.clanMarks += discoveries.marksDelta;
+    for (const [material, count] of Object.entries(discoveries.materials))
+      settled.state.materials[material] = Math.min(999, (settled.state.materials[material] ?? 0) + count);
+    settled.state.honorEarned += discoveries.honorDelta;
+    lines.push(...discoveries.lines);
   }
   let hounds = save.houndsV147 ?? undefined;
   const active = activeHoundV147(hounds);

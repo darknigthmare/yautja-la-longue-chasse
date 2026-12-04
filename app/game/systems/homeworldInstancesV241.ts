@@ -14,6 +14,9 @@ import { landmarkEntrancePlacementV241 } from './homeworldLandmarkLayoutV241';
 import { eliteCollisionV242, eliteEntrancesV242, eliteZoneV242, eliteZonesV242 } from './homeworldEliteZonesV242';
 import { eliteAccessV242, hasHuntThreatV242, recordHuntFeatureV242, huntBodyCollisionV242 } from './homeworldHuntsV242';
 import { stepHuntCombatV242, stepEliteMovementV242 } from './homeworldHuntIntegrationV242';
+import { stepHuntContentForWorldV243 } from './homeworldHuntContentIntegrationV243';
+import { regionalHazardAtV243 } from './homeworldRegionalCombatV243';
+import { parkedTransportCollisionV238 } from './homeworldTraversalParkingV238';
 import { emptyMobilityLevels, type MobilityLevels } from './mobility/catalogue';
 
 export type InstanceKindV241 = 'cave' | 'clan-hall' | 'capital' | 'elite-wilds';
@@ -230,6 +233,11 @@ export function instanceInteractionV241(state: OpenWorldStateV225): InstanceInte
     reason = 'Reprends le transport entré avec toi avant de rejoindre la région.';
   if (!reason && zone && state.huntsVersion === 242 && state.huntsV242 && hasHuntThreatV242(state.huntsV242, zone.id, state))
     reason = 'Écarte la menace avant d’interagir ou de quitter le lieu.';
+  const parkedCover = state.instancesV241.returnPoint?.transportEntered ? state.mobilityV238?.parked : null;
+  if (!reason && zone && state.huntContentVersion === 243 && regionalHazardAtV243(state.huntsV242, zone.id, state,
+    (point, radius, from) => instanceCollisionV241(zone, point, radius, from)
+      || !!parkedCover && parkedTransportCollisionV238(parkedCover, point, radius, from), 12))
+    reason = 'Éloigne-toi de l’attaque annoncée ou de sa zone persistante avant d’interagir.';
   if (!reason && Math.abs(state.speed) >= 8) reason = 'Immobilise-toi pour interagir.';
   if (!reason && !zone && Object.values(state.enemies).some(e => (e.phase === 'attack' || e.phase === 'warning') && distance(state, e) < 700))
     reason = 'Écarte la menace avant de franchir le seuil.';
@@ -301,6 +309,7 @@ export function stepActiveInstanceV241(previous: OpenWorldStateV225, input: Open
   state.hitCooldown = Math.max(0, state.hitCooldown - dt); state.hitCooldownLife = Math.max(0, state.hitCooldownLife - dt);
   }
   if (state.huntsVersion === 242) stepHuntCombatV242(state, input, zone, events);
+  if (state.huntContentVersion === 243 && stepHuntContentForWorldV243(state, input, events)) pressed = false;
   if (state.health <= 0 || state.mode !== 'foot' && state.condition <= 0) {
     state.speed = 0; state.tick++; events.push({ type: 'down' }); return { state, events };
   }
