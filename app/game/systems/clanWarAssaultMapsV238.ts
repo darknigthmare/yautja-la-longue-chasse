@@ -5,9 +5,9 @@ import type { WarAssaultV115, WarMissionActorV115 } from "./clanWarOperationsV11
 /** V120 specifies situations, not coordinates. The V238/V239 explicit graphs
  * are authored exercise balance, never 300 finished maps. Existing geometry
  * and the archive version stay stable when another source contract is added. */
-export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-001", "CW120-A-OR-004", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019"] as const;
+export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-001", "CW120-A-OR-004", "CW120-A-OR-005", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019", "CW120-A-OR-020"] as const;
 export type WarAssaultScenarioIdV238 = typeof WAR_ASSAULT_SCENARIOS_V238[number];
-export type WarAssaultLayoutIdV238 = "CW120-A-OR-001" | "CW120-A-OR-004" | "CW120-A-OR-006" | "CW120-A-OR-010";
+export type WarAssaultLayoutIdV238 = "CW120-A-OR-001" | "CW120-A-OR-004" | "CW120-A-OR-005" | "CW120-A-OR-006" | "CW120-A-OR-010" | "CW120-A-OR-020";
 export interface WarAssaultPositionV238 { edgeId: string; offset: number }
 export interface WarAssaultPointV238 { x: number; height: number }
 export interface WarAssaultNodeV238 extends WarAssaultPointV238 {
@@ -22,6 +22,8 @@ export interface WarAssaultEdgeV238 {
 export interface WarAssaultPostV238 {
   id: string; name: string; nodeId: string; kind: "lock" | "occupy" | "battery" | "barrier" | "repair";
   requires?: string; work: number; hp: number; optional?: boolean; recoveryUsable?: boolean;
+  unitIdsV240?: readonly string[];
+  manualByV240?: string;
   fire?: { unitId: string; every: number; damage: number };
 }
 export interface WarAssaultLayoutV238 {
@@ -31,6 +33,8 @@ export interface WarAssaultLayoutV238 {
   posts: WarAssaultPostV238[]; limit: number;
   clockedV239?: true;
   instability?: { edgeId: string; warningAt: number; collapseAt: number; securedBy: string };
+  powerFailureAtV240?: number;
+  signalV240?: { warningAt: number; deadlineAt: number; silencedBy: readonly string[] };
   briefing?: string;
 }
 export interface WarAssaultStrandedFormationV238 {
@@ -42,6 +46,7 @@ export interface WarAssaultStrandedSiteV238 {
   territoryId: string; layoutId: WarAssaultLayoutIdV238; originMissionId: string;
   posts: WarAssaultMapStateV238["posts"]; covers: { id: string; integrity: number }[];
   elapsedV239?: number;
+  signalV240?: { silencedAt: number | null };
 }
 export interface WarAssaultMapStateV238 {
   version: 238; scenarioId: WarAssaultScenarioIdV238; layoutId: WarAssaultLayoutIdV238;
@@ -52,6 +57,7 @@ export interface WarAssaultMapStateV238 {
   origins: WarAssaultStrandedFormationV238[]; recoveredTeamIds: string[];
   objectiveDone: boolean;
   elapsedV239?: number;
+  signalV240?: { silencedAt: number | null };
 }
 export interface WarAssaultMapEventV238 {
   kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous" | "post-shot" | "path-warning" | "path-collapse" | "path-restored";
@@ -149,6 +155,55 @@ const layouts: Record<WarAssaultLayoutIdV238, WarAssaultLayoutV238> = {
     posts: [{ id: "military-lock", name: "Lever le blocage de la voie militaire", nodeId: "lock", kind: "lock", work: 4, hp: 0, recoveryUsable: true },
       { id: "shore-gallery", name: "Étayer et dégager la galerie basse", nodeId: "lower-west", kind: "repair", work: 5, hp: 0, optional: true, recoveryUsable: true }],
   },
+  "CW120-A-OR-005": {
+    id: "CW120-A-OR-005", name: "Chambres du guet et réserve de signal", sourceLayout: source("CW120-A-OR-005").environment.layout,
+    limit: 180, clockedV239: true, signalV240: { warningAt: 50, deadlineAt: 70, silencedBy: ["main-emitter", "reserve-cell"] },
+    briefing: "Le guet possède un émetteur et une réserve locale indépendante. Une équipe U20 doit isoler les deux avant l’échange de terrain 70, puis revenir. Couper un seul circuit laisse l’alarme active. Le tunnel léger évite les chambres hautes ; la dérivation de maintenance ouvre un retour plus large.",
+    nodes: [node("entry", "Sas de retour", 6, 0, "entry"), node("approach", "Chambre occidentale", 22, 0, "cover", 14),
+      node("maintenance", "Commande de maintenance", 30, -12, "post", 14), node("lower-east", "Chambre basse orientale", 68, -12, "cover", 14),
+      node("junction", "Chambre des deux circuits", 48, 0, "cover", 16), node("relay", "Émetteur principal", 58, 12, "post", 16),
+      node("reserve", "Réserve de signal indépendante", 76, 4, "post", 16), node("rear", "Sas des réserves adverses", 86, 0, "cover", 10),
+      node("rival", "Arrivée visible des réserves", 95, 0, "rival")],
+    edges: [edge("entry-road", "entry", "approach", "Approche du sas"), edge("chamber-west", "approach", "junction", "Première chambre"),
+      edge("relay-ascent", "junction", "relay", "Montée vers l’émetteur", "ramp", .8, 6),
+      edge("signal-balcony", "relay", "reserve", "Balcon des circuits · 6 PC", "bridge", .9, 6),
+      edge("reserve-ramp", "reserve", "rear", "Descente vers le sas", "ramp", .8), edge("rival-road", "rear", "rival", "Arrivée des renforts"),
+      edge("lower-descent", "approach", "maintenance", "Accès à la maintenance", "ramp", .8, 6),
+      edge("service-tunnel", "maintenance", "lower-east", "Tunnel léger · 3 PC", "tunnel", .85, 3),
+      edge("service-ascent", "lower-east", "reserve", "Retour de maintenance", "ramp", .8, 6),
+      edge("maintenance-gate", "junction", "rear", "Dérivation mécanique · 12 PC", "tunnel", .9, 12, "open-maintenance")],
+    screens: [{ id: "lower-chamber-roof", x: 34, height: -7, width: 28, rise: 4 },
+      { id: "maintenance-screen", x: 62, height: -2, width: 4, rise: 9, disabledBy: "open-maintenance" }],
+    posts: [{ id: "main-emitter", name: "Isoler l’émetteur principal", nodeId: "relay", kind: "lock", work: 3, hp: 0, unitIdsV240: ["W3-U20"], recoveryUsable: true },
+      { id: "reserve-cell", name: "Déconnecter la réserve de signal", nodeId: "reserve", kind: "lock", work: 4, hp: 0, unitIdsV240: ["W3-U20"], recoveryUsable: true },
+      { id: "open-maintenance", name: "Ouvrir la dérivation de retour", nodeId: "maintenance", kind: "lock", work: 3, hp: 0, optional: true, recoveryUsable: true }],
+  },
+  "CW120-A-OR-020": {
+    id: "CW120-A-OR-020", name: "Balcons de réparation et fosse centrale", sourceLayout: source("CW120-A-OR-020").environment.layout,
+    limit: 190, clockedV239: true, powerFailureAtV240: 26,
+    briefing: "Protégez vos artisans U20 jusqu’à la restauration de la porte en deux étapes. La panne à l’échange de terrain 26 interrompt le réglage motorisé ; le mécanisme manuel reste accessible par la fosse. La batterie couvre le balcon haut. La porte restaurée ouvre un passage de 12 PC ; l’artisan et son escorte doivent ensuite revenir.",
+    nodes: [node("entry", "Brèche de retour", 6, 0, "entry"), node("approach", "Abri occidental", 22, 0, "cover", 14),
+      node("workshop", "Plateforme des artisans", 42, 14, "post", 18), node("gate", "Porte à restaurer", 58, 14, "post", 18),
+      node("upper-east", "Balcon militaire", 74, 14, "cover", 14), node("battery", "Batterie de couverture", 78, 4, "post", 12),
+      node("rear", "Redoute orientale", 86, 0, "cover", 10), node("rival", "Arrivée visible des réserves", 95, 0, "rival"),
+      node("manual", "Mécanisme de secours dans la fosse", 38, -12, "post", 14), node("lower-east", "Rampe de sortie de fosse", 68, -12, "cover", 14)],
+    edges: [edge("entry-road", "entry", "approach", "Approche couverte"), edge("workshop-ramp", "approach", "workshop", "Montée des artisans · 6 PC", "ramp", .8, 6),
+      edge("workshop-balcony", "workshop", "gate", "Plateforme de réparation", "bridge", .9, 6),
+      edge("restored-door", "gate", "upper-east", "Porte restaurée · 12 PC", "bridge", 1, 12, "door-drive"),
+      edge("east-descent", "upper-east", "rear", "Descente du balcon", "ramp", .8, 6),
+      edge("battery-approach", "upper-east", "battery", "Approche de batterie", "ramp", .8, 6), edge("battery-rear", "battery", "rear", "Sortie de batterie", "ramp", .8),
+      edge("rival-road", "rear", "rival", "Arrivée des réserves"), edge("pit-descent", "approach", "manual", "Descente dans la fosse · 6 PC", "ramp", .75, 6),
+      edge("pit-service", "manual", "lower-east", "Chemin de secours en contrebas · 6 PC", "tunnel", .85, 6),
+      edge("pit-return", "lower-east", "rear", "Rampe orientale de la fosse", "ramp", .75, 6)],
+    screens: [{ id: "pit-roof", x: 43, height: -7, width: 19, rise: 4 },
+      { id: "workshop-cover", x: 45, height: 7, width: 5, rise: 5 }],
+    posts: [{ id: "door-frame", name: "Réparer le bâti de la porte · étape 1", nodeId: "workshop", kind: "repair", work: 3, hp: 0, unitIdsV240: ["W3-U20"], recoveryUsable: true },
+      { id: "door-drive", name: "Régler et ouvrir la porte · étape 2", nodeId: "gate", kind: "repair", requires: "door-frame", work: 4, hp: 0,
+        unitIdsV240: ["W3-U20"], manualByV240: "manual-drive", recoveryUsable: true },
+      { id: "manual-drive", name: "Raccorder la commande mécanique de secours", nodeId: "manual", kind: "repair", work: 3, hp: 0, optional: true, unitIdsV240: ["W3-U20"], recoveryUsable: true },
+      { id: "siege-battery", name: "Neutraliser la batterie du balcon", nodeId: "battery", kind: "battery", work: 0, hp: 18, optional: true,
+        fire: { unitId: "W3-U14", every: 3, damage: 4 }, recoveryUsable: true }],
+  },
 };
 export function warAssaultLayoutV238(id: unknown): WarAssaultLayoutV238 | null {
   return typeof id === "string" && Object.hasOwn(layouts, id) ? layouts[id as WarAssaultLayoutIdV238] : null;
@@ -235,10 +290,34 @@ export function warAssaultEdgeBlockedV239(field: WarAssaultMapStateV238, path: W
 }
 export function warAssaultTerrainStatusV239(field: WarAssaultMapStateV238): string | null {
   const map = warAssaultLayoutV238(field.layoutId), hazard = map?.instability;
+  if (map?.signalV240) {
+    const silencedAt = field.signalV240?.silencedAt, clock = field.elapsedV239 ?? 0;
+    if (silencedAt != null && silencedAt < map.signalV240.deadlineAt)
+      return `Deux circuits isolés à l’échange ${silencedAt} : alarme arrêtée. Le retour physique reste à réaliser.`;
+    if (clock >= map.signalV240.deadlineAt)
+      return "L’alarme a été transmise. Le mandat de guet a échoué ; un secours ultérieur conserve les personnes et l’état des circuits.";
+    const remaining = map.signalV240.silencedBy.filter(id => !field.posts.some(post => post.id === id && post.done)).length;
+    return `${clock >= map.signalV240.warningAt ? "ALARME IMMINENTE" : "Guet alimenté"} · ${map.signalV240.deadlineAt - clock} échange(s) avant transmission · ${remaining} circuit(s) encore actif(s). L’émetteur seul ne suffit pas.`;
+  }
+  if (map?.powerFailureAtV240 !== undefined) {
+    if (field.posts.some(post => post.id === "door-drive" && post.done)) return "Porte restaurée : le passage haut est ouvert. Ramenez les artisans et leur escorte.";
+    if ((field.elapsedV239 ?? 0) < map.powerFailureAtV240)
+      return `Alimentation instable · panne dans ${map.powerFailureAtV240 - (field.elapsedV239 ?? 0)} échange(s). Le circuit mécanique dans la fosse permet de poursuivre la réparation.`;
+    return field.posts.some(post => post.id === "manual-drive" && post.done)
+      ? "Alimentation coupée ; commande mécanique raccordée. L’artisan peut achever la deuxième étape au balcon."
+      : "PANNE ÉLECTRIQUE · réglage motorisé arrêté. Rejoignez le mécanisme de la fosse avec une équipe U20 ; le bâti déjà réparé est conservé.";
+  }
   if (!hazard) return null;
   if (field.posts.some(post => post.id === hazard.securedBy && post.done)) return "Galerie étayée et dégagée : le passage bas reste praticable dans les deux sens.";
   if (warAssaultGalleryCollapsedV239(field)) return "Galerie effondrée : les personnes engagées restent à leur position. Une équipe peut la rouvrir par cinq échanges d’intervention à l’entrée basse ; aucun retour n’est inventé.";
   return `${(field.elapsedV239 ?? 0) >= hazard.warningAt ? "ÉBOULEMENT IMMINENT" : "Galerie instable"} · ${hazard.collapseAt - (field.elapsedV239 ?? 0)} échange(s) avant fermeture. Étayez l’entrée basse ou ouvrez la voie militaire de retour.`;
+}
+/** Work is still paid and physically performed. This predicate only chooses
+ * whether a powered tool can run with the actual field clock and bypass. */
+export function warAssaultPostPoweredV240(field: WarAssaultMapStateV238, post: WarAssaultPostV238, elapsed = field.elapsedV239 ?? 0): boolean {
+  const failureAt = warAssaultLayoutV238(field.layoutId)?.powerFailureAtV240;
+  return !post.manualByV240 || failureAt === undefined || elapsed < failureAt ||
+    field.posts.some(item => item.id === post.manualByV240 && item.done);
 }
 export function warAssaultAtExitV238(arena: WarAssaultV115, actor: WarMissionActorV115): boolean {
   if (!arena.mapV238) return actor.x <= 18;

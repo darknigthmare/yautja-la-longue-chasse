@@ -1,0 +1,321 @@
+{
+  "scenario": "W3-RTS14",
+  "mode": "native-engine",
+  "fixtureMutations": [],
+  "enemiesActive": true,
+  "commands": [
+    {
+      "time": 0,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-install",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-2-M1"
+        ]
+      }
+    },
+    {
+      "time": 0,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-guard",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-3-M1",
+          "W234-W3-RTS14-ALLY-3-M2"
+        ]
+      }
+    },
+    {
+      "time": 0,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-align-W240-W3-RTS14-lot-1",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-1-M1",
+          "W234-W3-RTS14-ALLY-1-M2"
+        ]
+      }
+    },
+    {
+      "time": 15.699999999999955,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-haul-W240-W3-RTS14-lot-1",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-2-M1",
+          "W234-W3-RTS14-ALLY-1-M3"
+        ]
+      }
+    },
+    {
+      "time": 27.500000000000526,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-align-W240-W3-RTS14-lot-2",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-1-M1",
+          "W234-W3-RTS14-ALLY-1-M2"
+        ]
+      }
+    },
+    {
+      "time": 33.20000000000068,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-haul-W240-W3-RTS14-lot-2",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-2-M1",
+          "W234-W3-RTS14-ALLY-1-M3"
+        ]
+      }
+    },
+    {
+      "time": 43.300000000000104,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-align-W240-W3-RTS14-lot-3",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-1-M1",
+          "W234-W3-RTS14-ALLY-1-M2"
+        ]
+      }
+    },
+    {
+      "time": 49.49999999999975,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-haul-W240-W3-RTS14-lot-3",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-2-M1",
+          "W234-W3-RTS14-ALLY-1-M3"
+        ]
+      }
+    },
+    {
+      "time": 59.59999999999918,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-board",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-1-M1",
+          "W234-W3-RTS14-ALLY-1-M2",
+          "W234-W3-RTS14-ALLY-1-M3",
+          "W234-W3-RTS14-ALLY-2-M1",
+          "W234-W3-RTS14-ALLY-2-M2",
+          "W234-W3-RTS14-ALLY-3-M1",
+          "W234-W3-RTS14-ALLY-3-M2",
+          "W234-W3-RTS14-ALLY-3-M3"
+        ]
+      }
+    },
+    {
+      "time": 75.0999999999983,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-sail-home",
+        "unitIds": []
+      }
+    },
+    {
+      "time": 80.99999999999797,
+      "command": {
+        "kind": "mission-action",
+        "actionId": "W240-W3-RTS14-disembark",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-1-M1",
+          "W234-W3-RTS14-ALLY-1-M2",
+          "W234-W3-RTS14-ALLY-1-M3",
+          "W234-W3-RTS14-ALLY-2-M1",
+          "W234-W3-RTS14-ALLY-2-M2",
+          "W234-W3-RTS14-ALLY-3-M1",
+          "W234-W3-RTS14-ALLY-3-M2",
+          "W234-W3-RTS14-ALLY-3-M3"
+        ]
+      }
+    },
+    {
+      "time": 82.79999999999787,
+      "command": {
+        "kind": "mission-evacuate",
+        "unitIds": [
+          "W234-W3-RTS14-ALLY-1-M1",
+          "W234-W3-RTS14-ALLY-1-M2",
+          "W234-W3-RTS14-ALLY-1-M3",
+          "W234-W3-RTS14-ALLY-2-M1",
+          "W234-W3-RTS14-ALLY-2-M2",
+          "W234-W3-RTS14-ALLY-3-M1",
+          "W234-W3-RTS14-ALLY-3-M2",
+          "W234-W3-RTS14-ALLY-3-M3"
+        ]
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "stage": "initial",
+      "time": 0,
+      "phase": "active",
+      "liveAllies": 8,
+      "loadedLots": 0,
+      "recoveredLots": 0,
+      "peopleAboard": 0,
+      "extractedPeople": 0,
+      "hullIntegrity": 64,
+      "rivalPeopleLanded": 0,
+      "snapshotSha256": "0c90f33a2df6d64a0bd49bc8261fa27d21d3fb7c9316b03c3577be5922481b89"
+    },
+    {
+      "stage": "prepared",
+      "time": 15.699999999999955,
+      "phase": "active",
+      "liveAllies": 8,
+      "loadedLots": 0,
+      "recoveredLots": 0,
+      "peopleAboard": 0,
+      "extractedPeople": 0,
+      "hullIntegrity": 64,
+      "rivalPeopleLanded": 0,
+      "snapshotSha256": "706a4b01cef2552878ff8cd9dc86895e648321a1cf9a87c41643c2f6b38a730d"
+    },
+    {
+      "stage": "loaded-1",
+      "time": 27.500000000000526,
+      "phase": "active",
+      "liveAllies": 8,
+      "loadedLots": 1,
+      "recoveredLots": 0,
+      "peopleAboard": 0,
+      "extractedPeople": 0,
+      "hullIntegrity": 64,
+      "rivalPeopleLanded": 0,
+      "snapshotSha256": "b19fdd80bd401dcad23b6e68a5510e041984a4a7aade68894fc3f0bc747957da"
+    },
+    {
+      "stage": "loaded-2",
+      "time": 43.300000000000104,
+      "phase": "active",
+      "liveAllies": 8,
+      "loadedLots": 2,
+      "recoveredLots": 0,
+      "peopleAboard": 0,
+      "extractedPeople": 0,
+      "hullIntegrity": 64,
+      "rivalPeopleLanded": 0,
+      "snapshotSha256": "547fa6651fc6484c4870182ca71bc095e8569c7df58303ab5ee8f96585179af6"
+    },
+    {
+      "stage": "loaded-3",
+      "time": 59.59999999999918,
+      "phase": "active",
+      "liveAllies": 8,
+      "loadedLots": 3,
+      "recoveredLots": 0,
+      "peopleAboard": 0,
+      "extractedPeople": 0,
+      "hullIntegrity": 64,
+      "rivalPeopleLanded": 0,
+      "snapshotSha256": "4aa76ed983a3d61abd561968a4b2db3a11490a74b5ff9239fdce126bf6c4d4f2"
+    },
+    {
+      "stage": "people-boarded",
+      "time": 75.0999999999983,
+      "phase": "active",
+      "liveAllies": 8,
+      "loadedLots": 3,
+      "recoveredLots": 0,
+      "peopleAboard": 8,
+      "extractedPeople": 0,
+      "hullIntegrity": 64,
+      "rivalPeopleLanded": 3,
+      "snapshotSha256": "20f7ca1b298d01b72bb82d8e1b339389cecca68ee67e3a5e2b20c17287f70279"
+    },
+    {
+      "stage": "home-berth",
+      "time": 80.99999999999797,
+      "phase": "active",
+      "liveAllies": 8,
+      "loadedLots": 3,
+      "recoveredLots": 0,
+      "peopleAboard": 8,
+      "extractedPeople": 0,
+      "hullIntegrity": 64,
+      "rivalPeopleLanded": 3,
+      "snapshotSha256": "7cbb11fb146572baf1db144552ca9ccb62a0c434adf8c9051425f5b251413c9c"
+    },
+    {
+      "stage": "people-landed",
+      "time": 82.79999999999787,
+      "phase": "active",
+      "liveAllies": 8,
+      "loadedLots": 3,
+      "recoveredLots": 0,
+      "peopleAboard": 0,
+      "extractedPeople": 0,
+      "hullIntegrity": 64,
+      "rivalPeopleLanded": 3,
+      "snapshotSha256": "e26735b95c253b8a9f112f0dcc042732dcb75131db66d52b2208026eb1d65d33"
+    },
+    {
+      "stage": "returned",
+      "time": 83.96666666666447,
+      "phase": "victory",
+      "liveAllies": 0,
+      "loadedLots": 0,
+      "recoveredLots": 3,
+      "peopleAboard": 0,
+      "extractedPeople": 8,
+      "hullIntegrity": 64,
+      "rivalPeopleLanded": 3,
+      "snapshotSha256": "86f627b28004f84ec074ac8f6ebb02111756d5067cef22867ebbbd5b53f29ead"
+    }
+  ],
+  "result": {
+    "result": "victory",
+    "summary": "Les trois lots et les survivants ont réellement rejoint le retour. Pertes et dépenses restent celles du mandat ; aucun gain de campagne n'est appliqué.",
+    "extractedUnitIds": [
+      "W234-W3-RTS14-ALLY-1-M1",
+      "W234-W3-RTS14-ALLY-1-M2",
+      "W234-W3-RTS14-ALLY-1-M3",
+      "W234-W3-RTS14-ALLY-2-M1",
+      "W234-W3-RTS14-ALLY-2-M2",
+      "W234-W3-RTS14-ALLY-3-M1",
+      "W234-W3-RTS14-ALLY-3-M2",
+      "W234-W3-RTS14-ALLY-3-M3"
+    ],
+    "lostUnitIds": [],
+    "leftBehindUnitIds": [],
+    "objectIds": [
+      "W240-W3-RTS14-lot-1",
+      "W240-W3-RTS14-lot-2",
+      "W240-W3-RTS14-lot-3"
+    ],
+    "campaignApplied": false
+  },
+  "time": 83.96666666666447,
+  "maximumLoad": 17,
+  "capacity": 18,
+  "balance": {
+    "initial": 60,
+    "available": 40,
+    "inCaches": 20,
+    "carried": 0,
+    "dropped": 0,
+    "spent": 0,
+    "total": 60,
+    "balanced": true,
+    "commandPoints": 0,
+    "commandMaximum": 18,
+    "reservedCommand": 0
+  },
+  "ammunitionRavSpent": 0,
+  "hpChanges": [],
+  "sourceHashes": {
+    "app/game/systems/clanWarRtsCargoMissionsV240.ts": "1baca5095723cccfc83a6d3f59a9a307d969af8f2fa9b174cc1ae7221d45cafd",
+    "tests/clan-war-rts-cargo-missions-v240.test.mjs": "7a6711e2d5c5e95cc4c0f5060d6f2c80f775a43e7695a6ceb05165648cbcf3ca",
+    "scripts/qa-clan-war-rts14-v240.mjs": "eee9bdd1f00a31637e9126d5fe13fd0d483b4b99c951199748babf497e077378"
+  },
+  "limitations": [
+    "One deterministic route and source composition; not a balance certification.",
+    "Engine commands and checkpoints; no browser, Canvas or FPS assertion."
+  ]
+}

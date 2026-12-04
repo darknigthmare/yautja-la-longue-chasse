@@ -38,7 +38,7 @@ function targetAt(s, nodeId, unitId = "W3-U08", hp = 20) {
 }
 
 test("the two V120 contracts extend the four physical layouts without migrating V238 geometry", () => {
-  assert.equal(api.WAR_ASSAULT_SCENARIOS_V238.length, 5);
+  assert(["CW120-A-OR-001", "CW120-A-OR-004", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019"].every(id => api.WAR_ASSAULT_SCENARIOS_V238.includes(id)));
   for (const id of ["CW120-A-OR-001", "CW120-A-OR-006"]) { const s = begin(id).state; assert.equal(s.active.assault.mapV238.elapsedV239, 0); assert.equal(api.warAssaultScenarioV238(id).status, "design-only"); }
   for (const id of ["CW120-A-OR-004", "CW120-A-OR-010"]) { const s = begin(id).state; assert.equal(s.active.assault.mapV238.elapsedV239, undefined); assert.equal(save(s).active.assault.mapV238.layoutId, id); }
   const old = begin(null).state; assert(!old.active.assault.mapV238); assert.equal(old.active.assault.tacticsV236.covers.length, 3);

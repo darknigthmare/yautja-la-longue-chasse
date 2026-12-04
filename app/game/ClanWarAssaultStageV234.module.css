@@ -1,9 +1,11 @@
 .stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid #6d694c;border-radius:8px;background:#081713;color:#eee8cd;box-shadow:0 20px 70px #0007;font-family:inherit}
 .stage:focus-visible{outline:2px solid #d2d49a;outline-offset:3px}
 .careLabel{font-size:15px;fill:#d1efaf;paint-order:stroke;stroke:#10231b;stroke-width:4px;stroke-linejoin:round}.patientMarker text{fill:#ead2a3;font-size:13px;font-weight:600;paint-order:stroke;stroke:#15231b;stroke-width:3px;stroke-linejoin:round}.patientMarker[data-phase=carried] text{fill:#cce2b3}
-.stage:fullscreen,.stage.immersive{display:flex;flex-direction:column;width:100vw;height:100dvh;border:0;border-radius:0;background:#040b0a}
+.stage:fullscreen,.stage.immersive{display:flex;flex-direction:column;width:100vw;height:100dvh;border:0;border-radius:0;background:#040b0a;overflow-y:auto;overscroll-behavior:contain}
 .stage.immersive{position:fixed;inset:0;z-index:5000;max-width:none;margin:0}
-.stage:is(:fullscreen,.immersive) .viewport{flex:1;min-height:120px}.stage:is(:fullscreen,.immersive) .scene{height:100%;max-height:none;min-height:0;aspect-ratio:auto;width:100%}.stage:is(:fullscreen,.immersive) .deployment{max-height:38dvh;overflow:auto;flex:none}
+.stage:is(:fullscreen,.immersive) .viewport{flex:1;min-height:clamp(240px,42dvh,600px)}.stage:is(:fullscreen,.immersive) .scene{height:100%;max-height:none;min-height:0;aspect-ratio:auto;width:100%}.stage:is(:fullscreen,.immersive) .deployment{max-height:22dvh;min-height:140px;overflow:auto;overscroll-behavior:contain;flex:none}
+.stage:is(:fullscreen,.immersive)>.alert,.stage:is(:fullscreen,.immersive)>.terrainWarning{margin:0;flex:none}
+.stage>.fullscreenIssue{margin:0;padding:6px 18px;font-size:12px;line-height:1.4;flex:none}
 .bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:linear-gradient(90deg,#122921f5,#0b1714f5);border-bottom:1px solid #b1aa6833}
 .bar p,.bar h5{margin:0}
 .bar h5{font-size:clamp(16px,1.9vw,22px);font-weight:550;letter-spacing:.035em}

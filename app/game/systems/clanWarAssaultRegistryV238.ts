@@ -1,9 +1,9 @@
 import { estimateWarTeamV6, warTeamExperienceV6, type WarRulesV6, type WarTeamStateV6 } from "./clanWarBibleV6";
-import type { WarAssaultV115, WarMissionActorV115, WarOperationsStateV115, WarPlayableMissionV115 } from "./clanWarOperationsV115";
-import { warAssaultLayoutV238, warAssaultPointV238, validWarAssaultPositionV238, warAssaultScenarioV238,
+import type { WarMissionActorV115, WarOperationsStateV115, WarPlayableMissionV115 } from "./clanWarOperationsV115";
+import { warAssaultLayoutV238, warAssaultPointV238, validWarAssaultPositionV238, warAssaultScenarioV238, warAssaultPostPoweredV240,
   type WarAssaultMapStateV238, type WarAssaultStrandedFormationV238, type WarAssaultStrandedSiteV238,
 } from "./clanWarAssaultMapsV238";
-import { warAssaultObjectivesDoneV238 } from "./clanWarAssaultMissionsV238";
+import { warAssaultObjectivesDoneV238, warAssaultContractFailureV240 } from "./clanWarAssaultMissionsV238";
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
 const id = (value: unknown): value is string => typeof value === "string" && /^[a-zA-Z0-9:_-]{1,250}$/.test(value);
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
@@ -35,6 +35,14 @@ function validPosts(value: unknown, layoutId: unknown): value is WarAssaultMapSt
       (!source.requires || post.progress === 0 && post.hp === source.hp || value.some(item => item.id === source.requires && item.done));
   });
 }
+function validSignalV240(value: unknown, layoutId: unknown, elapsed: number | undefined, posts: WarAssaultMapStateV238["posts"]): boolean {
+  const signal = warAssaultLayoutV238(layoutId)?.signalV240;
+  if (!signal) return value === undefined;
+  if (!object(value)) return false;
+  const stopped = signal.silencedBy.every(id => posts.some(post => post.id === id && post.done));
+  return stopped ? Number.isSafeInteger(value.silencedAt) && Number(value.silencedAt) > 0 && Number(value.silencedAt) <= elapsed!
+    : value.silencedAt === null;
+}
 export function validWarStrandedAssaultV238(state: WarOperationsStateV115, rules: WarRulesV6): boolean {
   const records = state.strandedFormationsV238 ?? [], sites = state.strandedAssaultSitesV238 ?? [];
   if (!Array.isArray(records) || records.length > 16 || !Array.isArray(sites) || sites.length > 64 ||
@@ -43,7 +51,8 @@ export function validWarStrandedAssaultV238(state: WarOperationsStateV115, rules
   if (!sites.every(site => {
     const map = warAssaultLayoutV238(site?.layoutId);
     if (!map || !rules.territories.some(item => item.id === site.territoryId) || !id(site.originMissionId) || !validPosts(site.posts, map.id) ||
-      (map.clockedV239 ? !Number.isSafeInteger(site.elapsedV239) || site.elapsedV239! < 0 : site.elapsedV239 !== undefined)) return false;
+      (map.clockedV239 ? !Number.isSafeInteger(site.elapsedV239) || site.elapsedV239! < 0 : site.elapsedV239 !== undefined) ||
+      !validSignalV240(site.signalV240, map.id, site.elapsedV239, site.posts)) return false;
     const covers = map.nodes.filter(node => node.integrity > 0);
     return Array.isArray(site.covers) && site.covers.length === covers.length && new Set(site.covers.map(item => item?.id)).size === covers.length &&
       site.covers.every(cover => !!cover && covers.some(node => node.id === cover.id && Number.isInteger(cover.integrity) && cover.integrity >= 0 && cover.integrity <= node.integrity)) &&
@@ -84,6 +93,7 @@ export function validWarAssaultMapV238(value: unknown, state: WarOperationsState
   const field = value as unknown as WarAssaultMapStateV238;
   const savedSite = field.scenarioId === "CW120-A-OR-019" ? state.strandedAssaultSitesV238?.find(site => site.territoryId === mission.targetId && site.layoutId === map.id) : undefined;
   if (map.clockedV239 ? !Number.isSafeInteger(field.elapsedV239) || field.elapsedV239 !== (savedSite?.elapsedV239 ?? 0) + mission.tick : field.elapsedV239 !== undefined) return false;
+  if (!validSignalV240(field.signalV240, map.id, field.elapsedV239, field.posts) || warAssaultContractFailureV240({ ...arena, mapV238: field })) return false;
   if (!Array.isArray(field.origins) || field.origins.length > 3 || new Set(field.origins.map(item => item?.id)).size !== field.origins.length ||
     field.origins.some(origin => !origin || !state.strandedFormationsV238?.some(record => same(record, origin)) ||
       origin.territoryId !== mission.targetId || origin.layoutId !== map.id || !mission.teamIds.includes(origin.actor.teamId!) || !arena.launched.includes(origin.actor.teamId!))) return false;
@@ -116,7 +126,8 @@ export function validWarAssaultMapV238(value: unknown, state: WarOperationsState
     !Number.isInteger(order.issuedAtTick) || Number(order.issuedAtTick) < 0 || Number(order.issuedAtTick) > mission.tick)) return false;
   if (!object(field.work) || Object.keys(field.work).length > 4 || new Set(Object.values(field.work).map(order => order?.postId)).size !== Object.keys(field.work).length ||
     Object.entries(field.work).some(([teamId, order]) => !active(teamId) || field.isolatedTeamIds.includes(teamId) || !object(order) ||
-      !map.posts.some(post => post.id === order.postId && post.hp === 0 && (field.scenarioId !== "CW120-A-OR-019" || post.recoveryUsable)) ||
+      !map.posts.some(post => post.id === order.postId && post.hp === 0 && (field.scenarioId !== "CW120-A-OR-019" || post.recoveryUsable) &&
+        (!post.unitIdsV240 || arena.actors.some(actor => actor.teamId === teamId && post.unitIdsV240!.includes(actor.unitId))) && warAssaultPostPoweredV240(field, post)) ||
       field.posts.some(post => post.id === order.postId && post.done) ||
       !validWarAssaultPositionV238(map, order.position) || !Number.isInteger(order.startedAtTick) || Number(order.startedAtTick) < 0 || Number(order.startedAtTick) > mission.tick ||
       !!arena.supportV237!.medicalOrders[teamId] || !!arena.supportV237!.rescueOrders[teamId])) return false;
@@ -124,6 +135,8 @@ export function validWarAssaultMapV238(value: unknown, state: WarOperationsState
     !active(teamId) || !Number.isInteger(until) || Number(until) <= mission.tick || Number(until) > mission.tick + 1)) return false;
   if (field.scenarioId === "CW120-A-OR-019") {
     const site = savedSite;
+    if (map.signalV240 && (!site?.signalV240 || site.signalV240.silencedAt !== null && field.signalV240?.silencedAt !== site.signalV240.silencedAt ||
+      site.signalV240.silencedAt === null && field.signalV240?.silencedAt != null && field.signalV240.silencedAt < site.elapsedV239!)) return false;
     // V238 sites stay frozen. V239 explicitly allows paid physical clearance
     // during rescue, with monotone work/destruction; neither restoration nor
     // another sortie may reset an obstruction or its field clock.
@@ -156,7 +169,8 @@ export function settleWarAssaultRegistryV238(state: WarOperationsStateV115, miss
   const pendingPatients = patients?.some(patient => patient.territoryId === mission.targetId && patient.layoutIdV238 === field.layoutId);
   const site: WarAssaultStrandedSiteV238 = { territoryId: mission.targetId, layoutId: field.layoutId, originMissionId: mission.id,
     posts: field.posts.map(post => ({ ...post })), covers: arena.tacticsV236!.covers.map(cover => ({ ...cover })),
-    ...(field.elapsedV239 !== undefined ? { elapsedV239: field.elapsedV239 } : {}) };
+    ...(field.elapsedV239 !== undefined ? { elapsedV239: field.elapsedV239 } : {}),
+    ...(field.signalV240 ? { signalV240: { ...field.signalV240 } } : {}) };
   const outsideFormations=outside.some(record=>record.territoryId===mission.targetId&&record.layoutId===field.layoutId);
   return { formations: [...outside, ...survivors], sites: [...outsideSites, ...(survivors.length || pendingPatients||outsideFormations ? [site] : [])], survivors };
 }

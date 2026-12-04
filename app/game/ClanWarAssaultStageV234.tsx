@@ -14,12 +14,22 @@ import { warAssaultCoverV236, warAssaultEnemyIntentV236, warAssaultOrderStatusV2
 } from "./systems/clanWarAssaultTerrainV236";
 import { warAssaultActorMaxHpV237 } from "./systems/clanWarAssaultReadinessV237";
 import { warAssaultPatientPositionV237, warAssaultPatientGraphPositionV238, warAssaultSupportIntentV237, warAssaultSupportStatusV237 } from "./systems/clanWarAssaultCareV237";
-import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultMapActorVisibleV238,warAssaultPointV238,warAssaultScenarioV238,warAssaultNodePositionV238,
+import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultMapActorVisibleV238,warAssaultPointV238,warAssaultScenarioV238,warAssaultNodePositionV238, type WarAssaultPostV238,
   warAssaultScreenActiveV239,warAssaultEdgeBlockedV239,warAssaultTerrainStatusV239,warAssaultGalleryCollapsedV239} from "./systems/clanWarAssaultMapsV238";
 import {warAssaultRouteV238} from "./systems/clanWarAssaultNavigationV238";
 import { combatShotSemanticV237 } from "./systems/clanWarCombatPresentationV237";
 import terrainArt from "./data/clanWarTerrainArtV234.json";
 import styles from "./ClanWarAssaultStageV234.module.css";
+
+function assaultPostArtV240(post: WarAssaultPostV238, done: boolean): string {
+  if (post.id === "manual-drive") return done ? "mission-dock-lever-held" : "mission-dock-lever-idle";
+  if (post.id === "reserve-cell") return done ? "mission-circuit-destroyed" : "mission-circuit-intact";
+  if (post.id === "door-frame" || post.id === "door-drive" || post.id === "open-maintenance") return done ? "mission-lock-inactive" : "mission-lock-active";
+  return post.kind === "barrier" ? done ? "assault-breastwork-breached" : "assault-breastwork-intact"
+    : post.kind === "repair" ? done ? "beacon-active" : "beacon-disabled"
+    : post.kind === "lock" ? done ? "mission-lock-inactive" : "mission-lock-active"
+    : done ? "relay-disabled" : "relay-active";
+}
 
 interface Props {
   arena: WarAssaultV115;
@@ -319,7 +329,8 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
             <title>{edge.name} · {edge.maxPc} PC max · vitesse ×{edge.speed}{closed?" · fermé":""}</title>
           </g>;})}
         {map.posts.map(post=>{const node=map.nodes.find(item=>item.id===post.nodeId)!,saved=arena.mapV238!.posts.find(item=>item.id===post.id)!;return <g key={post.id} data-assault-map-post={post.id} data-completed={saved.done}>
-          <FieldObject id={post.kind==="barrier"?saved.done?"assault-breastwork-breached":"assault-breastwork-intact":post.kind==="repair"?saved.done?"beacon-active":"beacon-disabled":post.kind==="lock"?saved.done?"mission-lock-inactive":"mission-lock-active":saved.done?"relay-disabled":"relay-active"} x={mapX(node.x)+(post.kind==="barrier"?58:35)} y={mapY(node.height)} height={post.kind==="lock"||post.kind==="barrier"?110:95}/>
+          <title>{post.name}</title>
+          <FieldObject id={assaultPostArtV240(post,saved.done)} x={mapX(node.x)+(post.kind==="barrier"?58:35)} y={mapY(node.height)} height={post.kind==="lock"||post.kind==="barrier"?110:95}/>
           <text x={mapX(node.x)} y={mapY(node.height)-112} textAnchor="middle" className={styles.mapPost}>{saved.done?"✓ ":""}{post.hp>0?`${post.kind==="barrier"?"REMPART":post.fire?"BATTERIE":"RELAIS"} ${saved.hp} PV`:`${post.kind==="occupy"?"CRÊTE":post.kind==="repair"?"OUVRAGE": "VERROU"} ${saved.progress}/${post.work}`}</text>
           {post.fire&&!saved.done&&<text x={mapX(node.x)} y={mapY(node.height)-93} textAnchor="middle" className={styles.mapHint}>TIR / {post.fire.every} ÉCHANGES</text>}
         </g>;})}
@@ -522,6 +533,6 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       <span>Coordination <strong>{Math.floor(arena.ap)} AP</strong></span><span>Formations <strong>{allies.length}</strong></span>
       <span>Échange <strong>{tick} / {limit}</strong></span>
       <span className={styles.shortcuts}>Espace · pause &nbsp; N · 1 échange &nbsp; 1–4 · formations</span></footer>
-    {fullscreenIssue && <p role="status">{fullscreenIssue}</p>}
+    {fullscreenIssue && <p className={styles.fullscreenIssue} role="status">{fullscreenIssue}</p>}
   </section>;
 }

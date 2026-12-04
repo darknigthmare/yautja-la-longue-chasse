@@ -24,7 +24,7 @@ import { createWarAssaultSupportV237, requestWarAssaultRetreatV237, warAssaultSu
 import { withdrawWarAssaultSquadV137 } from "./clanWarParallelModesV137";
 import { warAssaultLayoutV238, warAssaultNodePositionV238, warAssaultAtExitV238, warAssaultDistanceV238, warAssaultTargetableV238,
   type WarAssaultPositionV238, type WarAssaultMapStateV238, type WarAssaultStrandedFormationV238, type WarAssaultStrandedSiteV238, type WarAssaultMapEventV238, type WarAssaultScenarioIdV238 } from "./clanWarAssaultMapsV238";
-import { createWarAssaultMapV238, warAssaultScenarioIssueV238, stepWarAssaultMissionV238, warAssaultObjectivesDoneV238, fireWarAssaultPostsV239 } from "./clanWarAssaultMissionsV238";
+import { createWarAssaultMapV238, warAssaultScenarioIssueV238, stepWarAssaultMissionV238, warAssaultObjectivesDoneV238, fireWarAssaultPostsV239, warAssaultContractFailureV240 } from "./clanWarAssaultMissionsV238";
 import { prepareWarAssaultNavigationV238 } from "./clanWarAssaultNavigationV238";
 import { validWarStrandedAssaultV238, validWarAssaultMapV238, validRecoveredAssaultActorV238, settleWarAssaultRegistryV238 } from "./clanWarAssaultRegistryV238";
 import { warMissionTerrainV116, warTerrainCellBlockedV116, warTerrainLineOfSightV116,
@@ -795,6 +795,11 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
   const assaultStep:WarAssaultStepV115 = {field:advanced.active!,shots:exchange.shots,defeated,
     baseDamage:{own:Math.max(0,arena.ownBase-nextArena.ownBase),rival:Math.max(0,arena.rivalBase-nextArena.rivalBase)},deployedTeamIds,
     terrainEvents:terrainResult?.events,careEvents,mapEventsV238:mapResult?[...(battery?.events??[]),...mapResult.events]:undefined};
+  const contractFailure = warAssaultContractFailureV240(nextArena);
+  if (contractFailure) {
+    const result = accept(recordOutcome(advanced,mission.id,"assault",null,mission.targetId,mission.teamIds,"defeat",nextArena.fallen,rules,contractFailure),contractFailure);
+    return {...result,assaultStep};
+  }
   const controlledAlive=nextArena.actors.some(actor=>actor.side==="ally"&&actor.hp>0&&!nextArena.mapV238?.isolatedTeamIds.includes(actor.teamId!));
   const mapReturned=!!nextArena.mapV238&&nextArena.ownBase>0&&nextArena.mapV238.objectiveDone&&!controlledAlive&&(nextArena.extractedIds??[]).length>0;
   if(mapReturned||nextArena.supportV237?.retreatRequestedAtTick!=null&&!controlledAlive&&(!nextArena.mapV238||nextArena.ownBase>0)){

@@ -1,0 +1,21 @@
+✔ 24 identities remain source-based; only new RTS14 gains cargo and V239 RTS14 remains legacy with unchanged people/RAV (1076.890314ms)
+✔ the existing kit is physically fetched and carried, a pause and checkpoint preserve mid-installation, and hands/roles are enforced (312.638838ms)
+✔ three cargo lots are aligned, hauled, loaded, returned and unloaded once; the same eight people sail and evacuate (971.216238ms)
+✔ guard departure suspends real traction and releases the whole pair; stop-loading preserves a partial lot outside the manifest (547.740499ms)
+✔ passengers never walk or provide vision through the water; transfers, cargo and people reserve finite capacity (524.939285ms)
+✔ the three source raiders arrive by their existing boat during rising water and use actual disembarkation, without hidden-map leakage (461.409715ms)
+✔ snapshots reject duplicated cargo, inflated hauling, fake recovery, uncounted passengers and misplaced hulls (116.04719ms)
+✔ paid reinforcements travel from the real depot and a boarding order cannot overbook the hull with waiting groups (201.49717ms)
+✔ rising water suspends a real partial haul, then the same lot resumes at ebb without duplication or reset (1329.977829ms)
+✔ a native hostile hull hit records actual boarded people and loaded cargo as losses; no loaded inventory survives sinking (466.078423ms)
+✔ a sunk empty transport allows explicit closure while preserving survivors left on the pier (29.566987ms)
+✔ coherent forged installation and cargo completion at t=0 is rejected by serial work and transport time bounds (27.342995ms)
+✔ loss of one approaching boarder preserves surviving reservations and an already-running transfer through save/reload (111.765371ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6693.252003
