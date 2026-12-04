@@ -60,14 +60,23 @@ Bryan Thomas Schmidt insiste sur la capacité des Predators à apprendre et à a
 
 [Entretien de Bryan Thomas Schmidt du 30 novembre 2023](https://www.avpgalaxy.net/website/interviews/byran-thomas-schmidt/), transcription de la première page, à propos notamment d'*Eyes of the Demon*, *If It Bleeds* et *Ultimate Prey*. La nouvelle effectivement lue ici est identifiée dans la section « The Titans ».
 
+## 7. Flesh and Blood : silence représenté et coopération mal comprise
+
+**Source d’auteur avant publication.** En décembre 2006, Robert Greenberger annonce des scènes au point de vue Predator sans dialogues, à la demande de Michael Jan Friedman. Il décrit des clans aux pratiques de chasse différentes et une coopération conflictuelle. Les chasseurs ignorent d’abord travailler pour un humain ; cette découverte détériore la relation. Ces propos concernent un manuscrit encore soumis aux changements du coauteur. Aucun passage du roman publié n’a été consulté ici.
+
+Greenberger emprunte sélectivement à *Forever Midnight*, dont le nom Hish. La famille endeuillée du synopsis est humaine. Elle ne documente donc pas une succession familiale yautja. [Entretien complet du coauteur](https://www.avpgalaxy.net/website/interviews/robert-greenberger/), questions sur la continuité, le point de vue et la coopération.
+
+**Pour les créations du jeu.** Conserver la pensée, l’attention et la décision d’un personnage même quand la scène lui donne peu de paroles. Dans une coopération, écrire ce qu’il croit accepter et le moment où une information nouvelle le conduit à réviser sa conduite. Un objectif partagé peut laisser subsister un désaccord sur la manière de l’atteindre. Le choix du silence ne permet pas de conclure à une incapacité linguistique de l’espèce.
+
 ## Lectures à compléter avant d'affirmer davantage
 
 | Texte ou question | Ce qui manque encore | Usage actuel dans la campagne |
 | --- | --- | --- |
 | *Aliens vs. Predator: Prey*, *War*, *Hunter's Planet* | Passages d'édition identifiables pour parenté, vie privée, deuil et descriptions de foyers. La [notice Titan de l'omnibus](https://titanbooks.com/8792-the-complete-aliens-vs-predator-omnibus/) confirme le corpus, sans apporter ces passages. | Garder les faits déjà sourcés sur Machiko dans les chapitres concernés ; ne pas compléter sa culture par une compilation sans provenance. |
 | Cetanu, Guerrier noir, traduction « Destructeur » | Attestation primaire et contexte exact. Cette passe n'en fournit pas de nouvelle. | Maintenir les distinctions du dossier [Rites et mémoire](RITES_ET_MEMOIRE.md). |
-| « Bitter Hunt » et autres nouvelles de vie privée | Texte et auteur de chaque passage, avec ce que sait le narrateur. | Pistes de lecture ; aucun modèle domestique général ajouté. |
+| « Bitter Hunt », « Field Trip » et « Proving Ground » | Le [registre des lectures ciblées](CORPUS_ET_PISTES.md#lectures-ciblées-pour-la-parenté-et-les-croyances) donne les auteurs et débuts de nouvelles vérifiés dans la table des matières. Leur prose reste à lire. | Pistes de lecture ; aucun modèle domestique général ajouté. |
 | *Rage War* | Passage nouveau qui précise une pratique sociale au-delà des événements déjà documentés. | Conserver les précédents de migration et de coopération du [chapitre existant](JEUX_RECITS_ET_CLANS.md). |
 | *If It Bleeds* et *Ultimate Prey* | Lecture de chaque nouvelle avant d'en expliquer les gestes, rites ou motifs particuliers. | Les notices et entretiens orientent la recherche ; ils ne valent pas lecture du recueil. |
 
 Une nouvelle entrée doit donner **l'auteur, l'œuvre, le passage, le point de vue et la portée**. Si seul un synopsis est disponible, consigner la prémisse et la question à vérifier. Les propositions de quêtes tirées de ces lectures demeurent des créations de notre campagne.
+

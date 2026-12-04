@@ -11,10 +11,12 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Écrire un renoncement, une reddition ou un témoin qui reparaît | [Quand le Yautja renonce à la prise](RENONCER_A_LA_PRISE.md) |
 | Écrire un apprenti, une chasseuse, un vétéran, un renégat ou un Enforcer | [Jeux, romans, comics et figurines sous licence](JEUX_RECITS_ET_CLANS.md) |
 | Comparer les règles d'équipement, les objectifs de clan et les comportements des jeux | [Huit jeux, manuels et entretiens](JEUX_ET_REGLES_DE_CHASSE.md) |
-| Écrire une revendication collective, une réputation ou une prise décevante | [Neuf œuvres et arcs de comics, avec leur niveau d'accès](COMICS_ET_PRESTIGE.md) |
+| Écrire une revendication collective, une réputation ou une prise décevante | [Comics, préquel de Badlands et niveaux d’accès](COMICS_ET_PRESTIGE.md) |
 | Distinguer une pensée yautja, un préjugé et une interprétation humaine | [Romans, nouvelles et points de vue](ROMANS_ET_POINTS_DE_VUE.md) |
 | Retrouver les documents effectivement consultés et les lectures encore ouvertes | [Corpus, animation et pistes de recherche](CORPUS_ET_PISTES.md) |
 | Dessiner un visage ou une pose, animer un déplacement, enregistrer une voix | [Gestes, mouvement, jeu masqué, mandibules et voix](GESTES_ET_VOIX.md) |
+| Donner au son un émetteur, au chant des pratiquants et à la musique une fonction | [Musique, chants et écoute](GESTES_ET_VOIX.md#chant-musique-et-sons-que-le-personnage-peut-entendre) |
+| Écrire la réaction d’un novice chargé d’une tâche ordinaire | [Proposition aux Citernes et critères de relecture](RELECTURE_DES_CREATIONS.md#une-récupération-aux-citernes--ce-que-le-novice-veut-prouver) |
 | Monter un rite à trois, faire revenir un corps, décider du sort d’un disparu | [Quatza-Rij, soins possibles, mémoire et croyances du clan](RITES_ET_MEMOIRE.md) |
 | Écrire une formation, une filiation ou l’admission d’un étranger | [Parenté, transmission et signes de famille](PARENTE_ET_TRANSMISSION.md) |
 | Rendre crédibles un dispensaire, une halte, un chenil ou une réserve de vivres | [Corps, soins, repos et compagnons](CORPS_SOINS_ET_COMPAGNONS.md) |
@@ -82,3 +84,4 @@ Le monde natal jouable possède des métiers et des lieux conçus pour lui. Aux 
 ### Mettre à jour ce chapitre
 
 Quand une nouvelle œuvre ou une scène contredit un exemple, consigner **l’œuvre, sa version, la scène, les individus concernés et ce qu’elle permet d’affirmer** dans le dossier correspondant. Puis relire les quêtes qui employaient l’ancienne formulation. Une traduction de fan ou une biographie de figurine peut mener à une piste précise. Sa portée et son origine restent visibles jusqu’au texte utilisé en jeu. [Langue des dialogues](../LANGUE_YAUTJA.md) · [Noms yautja déjà retenus](../NOMS_YAUTJA.md) · [Lexique de la campagne](../LEXIQUE_LORE_YAUTJA.md)
+

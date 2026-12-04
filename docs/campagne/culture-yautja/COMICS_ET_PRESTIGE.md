@@ -2,7 +2,7 @@
 
 [Référentiel culturel](README.md) · [Clans en conflit](CLANS_EN_CONFLIT.md) · Recherche du 4 décembre 2026
 
-**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Cette passe repose sur des entretiens, des présentations éditoriales et trois cases originales examinées ; elle ne prétend pas avoir lu intégralement les neuf œuvres ou arcs mentionnés.
+**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales et quatre planches lettrées du préquel de *Badlands*. Les limites de lecture de chaque entrée restent indiquées.
 
 ## 1. Aliens vs. Predator: Fire and Stone nº 1 — contester la revendication d'un compagnon
 
@@ -78,8 +78,17 @@ Accès : [catalogue Penguin Random House / Marvel Universe, recueil des nº 1–
 
 Accès : [présentation personnelle de Gailey](https://sarahgailey.com/awards-eligibility-2025-2026) ; [case de Fran Galán et lettrage de Clayton Cowles, reproduction examinée](https://www.avpcentral.com/images/hishinde/hishinde-leaving-the-field-of-kills.webp). Le nom **Hishinde**, présent dans les recensions, reste à contrôler dans le lettrage de l'œuvre. L'usage des badges visibles dans sa main demande le contexte des cases voisines.
 
+## 10. Predator: Badlands nº 1 — recevoir une tâche avant de pouvoir choisir sa chasse
+
+**Accès.** Quatre planches lettrées de l’aperçu officiel diffusé le 7 novembre 2025, fichiers `Preview-3` à `Preview-6` ; ces noms ne donnent pas la pagination imprimée. Numéro complet non lu.
+
+Dek juge la récupération trop facile et veut chasser. Kwei lui rappelle l’ordre paternel, sa formation inachevée et le camouflage qu’il pourra gagner. Il repart en annonçant son retour ; Dek entre dans l’épave. Ce dialogue situe une autorité familiale et un désir de reconnaissance. Il n’établit aucun calendrier d’apprentissage universel.
+
+Ethan Sacks, Elvin Ching et Oren Junior : [aperçu officiel diffusé par AIPT](https://aiptcomics.com/2025/11/07/marvel-preview-predator-badlands-1/). Le [geste alimentaire](CORPS_SOINS_ET_COMPAGNONS.md#nourriture-prise-et-trophée) de cet échange est relevé séparément. Pour une proposition jouable, voir [le novice chargé d’un retour aux Citernes](RELECTURE_DES_CREATIONS.md#une-récupération-aux-citernes--ce-que-le-novice-veut-prouver).
+
 ## Choisir une scène de référence sans perdre sa portée
 
 Pour une nouvelle création, joindre la case, le numéro et sa place dans l'échange dès qu'ils sont disponibles. Une reproduction recadrée peut montrer une prise d'appui, sans révéler qui a donné l'ordre. Un entretien peut expliquer une intention sans attester une suite encore hypothétique. Une couverture annonce une image ; elle ne suffit pas à prouver que l'action se produit dans le récit.
 
 Les entrées sans pagination restent utilisables pour les éléments effectivement visibles, avec cette limite conservée. Les usages de clan inventés à partir de ces exemples sont identifiés comme des choix de *La Longue Chasse*.
+

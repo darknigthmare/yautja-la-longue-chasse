@@ -50,6 +50,13 @@ Pour une prochaine scène, distribuer les rôles entre celui qui soutient encore
 
 **La croyance de celui qui observe.** IllFonic situe Valkyrie dans un récit nourri de légendes nordiques. Les guerriers humains cherchent auprès d’elle une mort glorieuse et le DLC évoque le Valhalla. Cette tradition est pertinente pour le point de vue de ces personnages et pour cette chasseuse en particulier. Un humain rencontré dans un autre DLC peut aussi interpréter comme un présage un geste dont un chasseur de la même meute connaît la raison concrète. Inscrire dans la fiche de dialogue à qui appartient chaque interprétation. [IllFonic, présentation de Valkyrie](https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/)
 
+### Ce qui fait d’un chant une pratique du clan
+
+Pour une création, identifier celui qui chante, ceux qui l’entendent et l’occasion qui les réunit. L’usage d’une musique dans la mise en scène demande une autre fiche : voir les [entretiens des compositeurs et les consignes sonores](GESTES_ET_VOIX.md#chant-musique-et-sons-que-le-personnage-peut-entendre). Un rite original peut être écrit pour notre clan dès lors que son origine et ses pratiquants sont nommés.
+
+Les attestations de Cetanu et du Guerrier noir restent à contrôler dans les textes de fiction. Les [lectures ciblées](CORPUS_ET_PISTES.md#lectures-ciblées-pour-la-parenté-et-les-croyances) permettent de poursuivre cette vérification sans convertir une table des matières en preuve narrative.
+
 ## Une scène proposée au mausolée
 
 **Proposition pour le hub.** Trois places ont été prévues pour les participants d’une ancienne chasse au Quatza-Rij. Un seul masque de terrain est revenu. À côté de lui, un ancien pose son masque cérémoniel aux trois cercles. Une novice croit y voir la preuve de trois morts. L’ancien lui remet le masque de terrain, reprend le sien et indique la piste des deux absents. Le joueur peut désormais distinguer les participants attendus, les restes effectivement retrouvés et le sort des disparus. Si l’un d’eux revient vivant, il peut reconnaître lui-même la part prise par celui qui manque encore. L’importance de l’absent se lit dans la place que les autres lui gardent.
+

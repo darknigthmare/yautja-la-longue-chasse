@@ -23,6 +23,10 @@ Sous la main d’un apprenti, le motif d’une famille peut être plus familier 
 
 Le feu de camp donne à voir comment naît cette proximité. [La scène et les gestes de Bud](CORPS_SOINS_ET_COMPAGNONS.md) Pour la troisième, le recueil Dark Horse rassemble la série originale et ses deux suites. Pour la dernière, la présentation NECA identifie les figurines de sa gamme. La seule juxtaposition de deux personnages dans un plan ou une série de figurines ne démontre pas leur filiation. [Entretien sur la fin de Badlands](https://ew.com/predator-badlands-director-what-ending-scene-means-for-potential-sequel-11845510) · [Recueil de la trilogie Machiko, Dark Horse](https://digital.darkhorse.com/books/9bb496a44e944fcda26662b44db247be/aliens-vs-predator-the-essential-comics-volume-1) · [Entretien avec Randy Stradley, Wizard, février 2010](https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/201002-wizard.pdf) · [Présentation de la Lost Tribe par NECA](https://store.necaonline.com/blogs/news/174246983-predators-introducing-the-lost-tribe-from-our-series-6-action-figures)
 
+## L’aîné, l’ordre reçu et le retour attendu
+
+Pour écrire un accompagnement, préciser qui fixe l’objectif, qui conduit le novice sur place, qui doit revenir le chercher et ce que chacun attend du retour. Ces responsabilités peuvent être séparées. La [scène du préquel de Badlands](COMICS_ET_PRESTIGE.md#10-predator-badlands-nº-1--recevoir-une-tâche-avant-de-pouvoir-choisir-sa-chasse) donne un précédent situé ; les critères d’évaluation de notre novice doivent être écrits pour son clan.
+
 ## Quatre scènes originales pour La Longue Chasse
 
 Ces scènes peuvent nourrir le monde natal, un pont de vaisseau ou une escale entre deux quêtes. Leurs gestes, leurs clans et leurs conséquences sont des créations du jeu.
@@ -39,4 +43,5 @@ Ces scènes peuvent nourrir le monde natal, un pont de vaisseau ou une escale en
 - **Nommer le lien avec précision.** Frère, formatrice, ancien du clan, personne admise à bord et compagnon choisi décrivent des obligations différentes. Un personnage peut en cumuler plusieurs. Montrer laquelle emporte sa décision lors d’un désaccord.
 - **Donner une source aux signes lisibles.** Pour l’équipement original du jeu, conserver dans la fiche de l’objet le sens de la marque de provenance, celui de l’indication d’usage et le nom du clan fictif qui l’emploie. Pour un glyphe de film dont la lecture reste inconnue, le décrire visuellement et garder sa traduction ouverte.
 - **Borner les conclusions sur la structure familiale.** L’arrivée attribuée à la mère de Dek à la fin de *Badlands* laisse sa relation future avec son fils à écrire. Elle n’établit ni la succession politique du monde natal ni la répartition ordinaire de l’éducation entre parents. Si un clan du jeu choisit un héritier, préciser qui a voix au chapitre et quel épisode a fondé cet usage local. [Dan Trachtenberg sur la fin ouverte](https://ew.com/predator-badlands-director-what-ending-scene-means-for-potential-sequel-11845510)
+
 

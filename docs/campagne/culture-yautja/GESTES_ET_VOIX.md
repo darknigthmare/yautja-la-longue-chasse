@@ -18,6 +18,14 @@ Les scènes de la deuxième colonne sont des repères à regarder dans l’œuvr
 
 Références de création pour ces modèles. [Kevin Peter Hall, archives Walt Disney](https://d23.com/20th-century-fox-spooktacular-1980s-predator/) · [Équipe de Stan Winston sur *Predator 2*](https://www.stanwinstonschool.com/blog/predator-2-making-the-predator-suits) · [DiLiegro, Gillis et Woodruff sur *Prey*](https://www.awn.com/vfxworld/how-prey-forged-new-look-iconic-sci-fi-creature) · [Trachtenberg sur les trois profils de *Killer of Killers*](https://www.decodingtv.com/p/dan-trachtenberg-predator-killer-of-killers-interview-behind-the-scenes) · [Disney, réalisateur et interprète de Dek](https://thewaltdisneycompany.com/news/predator-badlands/)
 
+## Les pieds et le matériel dans le dessin de Bad Blood
+
+Derek Thompson explique avoir exploité le pouce griffu du pied présent sur son modèle en vinyle de référence. Il se rappelle une attaque au pied dans le nº 2, dont la planche reste à retrouver. Avec Evan Dorkin, il décrit aussi l’Enforcer aux formes plus lisses et techniques et le Bad Blood chargé de restes de victimes, y compris de congénères. Ce sont des intentions de dessin pour ces personnages, sans anatomie universelle ni uniforme obligatoire des fonctions. [Entretien du 18 février 2026, passages sur les pieds et « Enforcer vs Bad Blood »](https://www.avpgalaxy.net/website/interviews/evan-dorkin-derek-thompson/), transcription condensée ; planche du nº 2 non examinée.
+
+**Consigne originale pour nos poses.** Avec une variante dont le pied permet la prise, dessiner le contact avant de déplacer le bassin. Montrer ce qui se referme, où porte le poids et comment l’appui se libère. Pour une autre anatomie ou une botte fermée, adapter le geste au modèle retenu. La taille d’un sprite peut imposer d’accentuer le changement d’appui ; elle ne justifie pas l’apparition d’un doigt supplémentaire entre deux images.
+
+**Pour la silhouette.** Choisir les objets que cet individu garde, remplace ou entretient, puis conserver leur emplacement entre les poses. Un équipement très orné ne prouve aucune faute. Une accusation exige les actes et les témoins prévus par la campagne.
+
 ## Construire une animation ou une série de sprites
 
 **Consignes de réalisation propres au jeu.** Partir de ce qui attire l’attention du personnage et de la décision qui suit. Relever les appuis, l’inclinaison du tronc, l’orientation du masque, les mains occupées et le poids de l’équipement sur la référence choisie. Vérifier ces mêmes éléments au changement de pose et à la taille réellement affichée dans le jeu.
@@ -51,6 +59,25 @@ Pour le visage masqué, déplacer l’expression vers la durée du regard, les �
 
 Références pour la voix. [Terhune, Spence et Henighan sur le son de *Prey*](https://www.asoundeffect.com/prey/) · [Watkins sur la grammaire et les formes d’adresse](https://www.latimes.com/entertainment-arts/movies/story/2025-11-10/predator-badlands-yautja-alien-language-dan-trachtenberg-britton-watkins) · [Schuster-Koloamatangi sur la posture et la voix](https://www.theaureview.com/watch/interview-dimitrius-koloamatangi-badlands/) · [Wētā FX sur la parole de Dek](https://www.awn.com/vfxworld/w-t-fx-turns-menacing-creature-leading-man-predator-badlands)
 
+## Chant, musique et sons que le personnage peut entendre
+
+Benjamin Wallfisch explique que **« Yautja Prayer »** est une pièce du générique de *Badlands*, dont des éléments ont été repris dans la partition. Dimitrius Schuster-Koloamatangi a enregistré des phrases chantées, ensuite transformées électroniquement. Ce témoignage documente la fabrication de la musique ; il ne décrit pas une cérémonie accomplie dans la scène. [Wallfisch, entretien du 13 novembre 2025](https://www.syfy.com/syfy-wire/how-predator-badlands-composers-created-yautja-choir-for-dan-trachtenberg-sequel).
+
+Sarah Schachner décrit séparément ses propres voix transformées, pensées pour une évocation ancestrale. Le motif qui accompagne la préparation des outils de Dek vient d’une flûte à trois tubes imprimée en 3D, puis traitée au vocodeur. C’est l’instrument de la compositrice ; aucun instrument traditionnel yautja n’est ainsi établi. [Schachner, entretien du 12 décembre 2025](https://www.dreadcentral.com/interviews/550751/ritual-of-sound-composer-sarah-schachner-talks-predator-badlands-and-giving-the-yautja-their-voice/).
+
+### Consignes sonores originales pour La Longue Chasse
+
+| Son choisi | À préciser dans la fiche de scène | Conséquence pour le personnage |
+| --- | --- | --- |
+| Souffle, clic ou voix produits par un corps | Émetteur, distance, obstacle et parties du visage visibles. | L’auditeur peut orienter son regard si ce son lui parvient. |
+| Signal de masque ou d’outil | Destinataire, canal privé ou haut-parleur, élément qui l’a déclenché. | Le porteur peut réagir à une information dont le voisin ne dispose pas. |
+| Musique qui accompagne l’action | Intention pour le joueur et moment où elle commence. | Elle n’ajoute aucune information à la perception du Yautja. |
+| Chant pratiqué par un groupe de notre campagne | Chanteurs, occasion, paroles ou fonction, clan auquel appartient l’usage. | Définir qui participe, qui écoute et ce que signifie un refus éventuel. |
+
+**Exemple pour la forge.** Dans une scène originale, un motif musical accompagne trois vérifications d’une lame. À la quatrième, l’attache émet un déclic irrégulier. Le personnage s’arrête à ce bruit concret. Le compositeur peut suspendre le motif au même instant ; l’animateur doit pouvoir montrer la raison de l’arrêt lorsque la musique est coupée. Si une vocalisation sert de repère accessible au joueur, conserver aussi le signal visuel correspondant.
+
+**Pour écrire une croyance**, relever les paroles et les actes de celui qui la pratique. Le titre d’une piste musicale et sa couleur ancestrale orientent une lecture artistique ; ils ne suffisent pas à nommer un dieu ou une prêtrise. [Rites, croyances et voix qui les énoncent](RITES_ET_MEMOIRE.md#qui-parle-des-dieux).
+
 ## Écrire sur une arme, un masque ou un vêtement
 
 Britton Watkins explique que les inscriptions destinées aux accessoires et à la tenue de Dek ont nécessité des traductions dès le début de son travail avec Wētā. L'entretien est accompagné de représentations des écritures et de leurs transcriptions fournies par le créateur. Ce sont des documents à consulter avant de présenter un glyphe comme porteur d'un sens attesté.
@@ -66,3 +93,4 @@ Britton Watkins explique que les inscriptions destinées aux accessoires et à l
 **Le Serment — proposition pour le crossover.** Le mentor en bure demande au joueur ce qu’il a vu lors de la confrontation avec les deux Sith yautja. Si le joueur lui rend la preuve qu’un des adversaires s’est retiré pour protéger l’autre, laisser le mentor examiner la trace avant de répondre. Sa réaction peut tenir à la manière dont son clan juge ce choix et à ce que son enseignement Jedi lui demande. Jouer la tension entre ces deux fidélités dans le temps qu’il met à rendre la preuve. La bure suit l’orientation du torse, les dreads et le paquetage gardent une silhouette yautja lisible en vue de dos. Le croisement avec les Jedi et les Sith appartient à *La Longue Chasse*.
 
 Une dernière vérification pour les deux scènes consiste à les regarder sans dialogue, puis à les écouter sans l’image. L’image doit révéler l’objet de l’attention et une décision. La voix ou les sons doivent ajouter une information, un rapport entre les personnages ou une incertitude. Si le texte explique tout ce que l’image ne montre pas, reprendre d’abord la pose de décision ou le choix de l’objet.
+

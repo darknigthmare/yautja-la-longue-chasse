@@ -11,6 +11,7 @@
 | Que sait-il quand il agit ? | Un angle de vue, un bruit reconnu, une blessure, un témoin nommé ou une archive située. Préciser une chose qu’il ignore, même si le joueur la sait. |
 | Quel usage pèse sur sa décision ? | Une œuvre et sa scène, ou une coutume originale attribuée au clan. Qui peut contester l’interprétation qu’il en donne ? Qu’est-ce que cela lui coûterait ? |
 | Quelle preuve soutient cette conduite ? | Préciser s'il s'agit d'une scène, d'une pensée attribuée, d'une case isolée, d'une règle de manuel ou d'une intention de production. Conserver la version et la limite d'accès. [Corpus consulté](CORPUS_ET_PISTES.md) |
+| Qui peut entendre ce son ? | Nommer l’émetteur, le canal et l’auditeur. Distinguer une perception du chasseur, une aide d’interface et la musique destinée au joueur. [Direction sonore](GESTES_ET_VOIX.md#chant-musique-et-sons-que-le-personnage-peut-entendre) |
 | Quel autre geste aurait été crédible ? | Une option qui change l’issue. L’adversaire dépose son arme, le novice réalise qu’il a suivi la mauvaise trace, un témoin rend au mort le mérite de sa prise. Choisir une réponse et montrer pourquoi. |
 | Comment le joueur lit-il ce choix ? | Un changement de posture, une distance, un objet dont la garde change, une phrase adressée à quelqu’un. En cas d’imitation, pouvoir retrouver qui a prononcé le fragment original. |
 | Si quelqu’un repart vivant, que sait-il du chasseur ? | Revoir l’ordre des gestes, nommer celui qui rompt la rencontre, puis comparer avec ce que le registre consigne. Une reddition à Kimberley et un gage à Norilsk donnent deux suites différentes. [Exemples tirés des films et de la campagne](RENONCER_A_LA_PRISE.md) |
@@ -31,6 +32,7 @@ La fidélité du personnage se vérifie dans son motif, son information, son rap
 | L'enquête traite une couleur du masque comme un verdict moral. | Définir la donnée du capteur, son moment et sa portée ; demander ensuite la preuve de l'acte jugé. | [Perception](PERCEPTION_ET_FAUSSES_PISTES.md), [Neuro Vision](JEUX_ET_REGLES_DE_CHASSE.md). |
 | Une pensée hostile d'un personnage devient une vérité du codex. | Garder le locuteur, son intérêt et les faits qu'il ignore. Une contradiction peut nourrir la scène. | [Romans et points de vue](ROMANS_ET_POINTS_DE_VUE.md). |
 | Un geste de secours ou une émotion disparaît pour rendre le Yautja plus dur. | Vérifier le lien, le coût et la décision du personnage. Décrire ce qu'il protège ou accepte de porter. | [Parenté](PARENTE_ET_TRANSMISSION.md), [gestes de groupe dans les comics](COMICS_ET_PRESTIGE.md). |
+| Une tâche ordinaire devient automatiquement une épreuve de mise à mort. | Définir le résultat demandé, le mérite que le novice voudrait obtenir et ce que son responsable constatera au retour. | [Préquel de Badlands](COMICS_ET_PRESTIGE.md#10-predator-badlands-nº-1--recevoir-une-tâche-avant-de-pouvoir-choisir-sa-chasse). |
 | Un chasseur récite des formules d'honneur sans enjeu précis. | Écrire ce qu'il réclame, reconnaît ou refuse dans cette rencontre ; décider qui peut le contredire. | [Comics](COMICS_ET_PRESTIGE.md), [films](FILMS_ET_SCENES.md). |
 | Une animation enchaîne course, soin et reprise sans conséquence physique. | Relever l'appui, la main occupée, la respiration, la durée de récupération et le matériel réellement porté. Adapter la cadence à la situation du personnage. | [Gestes et voix](GESTES_ET_VOIX.md), [manuels des jeux](JEUX_ET_REGLES_DE_CHASSE.md). |
 | Un changement d'apparence est décrit comme un changement d'espèce ou de caste. | Identifier ce qui change dans l'équipement, l'anatomie ou le statut ; documenter chacun séparément. | [Équipement d'apprentissage](EQUIPEMENT_D_APPRENTISSAGE.md), [Evolution et Extinction](JEUX_ET_REGLES_DE_CHASSE.md). |
@@ -121,6 +123,19 @@ Dans la mission **R2-M049**, le joueur adulte prépare les deux appuis. Il peut 
 
 **Test de relecture.** Couper le son et revoir l’instant où le novice hésite. Ses pieds ont-ils changé de place ? Peut-on distinguer la direction du bruit de celle qu’il choisit ? Relire ensuite le dernier échange. S’il fait de l’adulte l’auteur de la découverte ou félicite le novice pour une mise à mort, reprendre le texte. Dans cet exercice du clan, l’action qui compte est d’avoir repéré le brouteur. [Enseignement et point de vue](ENSEIGNER_PAR_L_EXEMPLE.md) · [Reconnaissance d’un acte à Bouvetøya](EPREUVE_DE_BOUVETOYA.md)
 
+### Une récupération aux Citernes · Ce que le novice veut prouver
+
+**Proposition originale, encore à implémenter.** Une responsable des Citernes charge un novice de ramener le régulateur d’un relais abandonné. Elle lui montre l’arrivée d’eau irrégulière et lui confie une gaine de transport. Son objectif est explicite : remettre le circuit en service. Le novice, qui espérait partir avec les chasseurs, referme la gaine sans la tester. Le joueur peut percevoir son impatience dans ce geste.
+
+Sur place, une piste animale traverse le passage. Le novice l’examine, puis regarde la gaine. La scène lui laisse un choix réel : remplir l’engagement, demander au joueur de couvrir le retour pendant qu’il vérifie la piste, ou partir seul en abandonnant la pièce. Aucun rugissement automatique ne remplace cette décision. Le joueur peut répondre à sa demande ; le novice doit alors tenir compte de cette réponse.
+
+Au retour, la responsable vérifie d’abord le débit. Si l’objet fonctionne, elle fait inscrire le nom de celui qui l’a rapporté sur le registre d’entretien. S’il a été abandonné, elle demande à quel endroit et dans quel état. Un trophée éventuel ne remplace pas l’information nécessaire au prochain départ. La réaction d’un compagnon peut différer : il peut admirer la prise et reprocher l’abandon du travail partagé. Le désaccord porte sur deux actes identifiables.
+
+**Ce qui appartient au jeu.** Le régulateur, le registre, les trois choix et les réactions sont inventés pour cette communauté. La [référence d’apprentissage](COMICS_ET_PRESTIGE.md#10-predator-badlands-nº-1--recevoir-une-tâche-avant-de-pouvoir-choisir-sa-chasse) sert à poser les questions d’autorité et d’attente ; elle ne prescrit pas ces réponses.
+
+**Relecture.** Sans dialogue, peut-on retrouver l’objet confié, l’instant de l’hésitation et le résultat constaté ? Avec le texte, comprend-on ce que chaque interlocuteur valorise ? La réussite de cette mission peut être reconnue par un geste de métier. Une nouvelle chasse pourra avoir d’autres témoins et d’autres enjeux.
+
 ## Décision de relecture
 
 **Garder** quand on peut retrouver le précédent ou l’invention locale, lire la perception du personnage et constater le coût ou la conséquence du choix. **Préciser** quand le résultat convient mais que le personnage sait quelque chose que la scène n’a jamais montré, ou que le clan qui impose l’usage reste indéterminé. **Réécrire** quand une espèce entière se résume à un stéréotype, qu’un rang remplace une motivation, ou que seule une réplique décorative distingue le Yautja d’un donneur de quête interchangeable.
+

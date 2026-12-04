@@ -4,7 +4,7 @@
 
 **Cette bible sert à retrouver une preuve et à prendre une décision de création.** Chaque ajout doit indiquer l'œuvre, le personnage, le document réellement consulté et ce qu'il permet d'affirmer. Le statut d'accès compte : lire un passage, examiner une case, consulter un manuel et lire une annonce ne donnent pas les mêmes informations.
 
-## Couverture de cette passe
+## Références réunies lors de la passe transversale
 
 | Média | Matière effectivement consultée | Où l'utiliser |
 | --- | --- | --- |
@@ -34,6 +34,30 @@ Un article du 27 avril 2026 signale des planches de personnages et d'armures par
 
 **Usage dans la bible.** Conserver une fiche de production et les questions à vérifier. Une description de concept ne suffit pas à attribuer un rite à un personnage du montage final. Si ces épisodes deviennent accessibles, relever leurs scènes et la version effectivement montrée avant de réviser la conduite du clan jouable.
 
+## Complément : apprentissage, corps, son et intentions d’auteur
+
+| Document nouvellement examiné | Accès réel | Dossier mis à jour |
+| --- | --- | --- |
+| Préquel *Predator: Badlands* nº 1 | Quatre planches lettrées d’un aperçu officiel ; numéro complet non lu. | [Comics](COMICS_ET_PRESTIGE.md), [parenté](PARENTE_ET_TRANSMISSION.md), [nourriture](CORPS_SOINS_ET_COMPAGNONS.md). |
+| Entretien Dorkin / Thompson sur *Bad Blood*, 18 février 2026 | Transcription condensée des auteurs ; la planche du nº 2 mentionnée par Thompson reste à retrouver. | [Pieds et matériel](GESTES_ET_VOIX.md#les-pieds-et-le-matériel-dans-le-dessin-de-bad-blood). |
+| Entretiens Wallfisch et Schachner, novembre et décembre 2025 | Déclarations directes sur la composition ; aucun chant présenté ici comme rite observé. | [Musique et écoute](GESTES_ET_VOIX.md#chant-musique-et-sons-que-le-personnage-peut-entendre), [rites](RITES_ET_MEMOIRE.md). |
+| Entretien Greenberger sur *Flesh and Blood*, décembre 2006 | Intention de coauteur avant finalisation ; édition publiée non lue. | [Point de vue et coopération](ROMANS_ET_POINTS_DE_VUE.md#7-flesh-and-blood--silence-représenté-et-coopération-mal-comprise). |
+| Table des matières originale d’*Eyes of the Demon* | Titres, auteurs et débuts des nouvelles ; aucun nouveau passage narratif obtenu pour les trois titres ci-dessous. | Lectures ciblées. |
+
+Cette recherche n’a pas donné de passage primaire supplémentaire sur les foyers des romans de Perry, ni confirmé « Cetanu = Destructeur ». Les aperçus et notices accessibles restent distincts des scènes encore à lire. Les recherches sur *Hunters*, *Homeworld*, *Captive* et *Kindred* n’ont pas apporté de nouvelle preuve assez située pour ajouter une règle de conduite à cette passe.
+
+## Lectures ciblées pour la parenté et les croyances
+
+La [table des matières publiée par Bryan Thomas Schmidt](https://bryanthomasschmidt.net/predator-eyes-of-the-demon/), responsable d’*Eyes of the Demon*, donne ces départs pour l’édition papier ISBN **9781803360294**. Les questions orientent la lecture ; elles n’affirment pas ce que contient chaque récit.
+
+| Nouvelle | Auteur et début vérifiés | Question de travail |
+| --- | --- | --- |
+| « Proving Ground » | Linda D. Addison, p. 79. | Quels actes distinguent une épreuve personnelle de la responsabilité envers un novice ? |
+| « Bitter Hunt » | Kim May, p. 163. | Comment le texte attribue-t-il les devoirs de parenté et les conséquences d’un échec ? |
+| « Field Trip » | Robert Greenberger, p. 183. | Qui enseigne, qui demande ou accepte de l’aide et qui formule une croyance ? |
+
+Pour *Aliens vs. Predator: Prey*, reprendre l’[édition Bantam de 1994](https://books.google.com/books/about/Prey.html?id=6FzBxSnlWGsC), puis relever les termes religieux avec leur locuteur. Pour *War* et *Hunter’s Planet*, relever les passages de vie de clan dans leur édition avant de fixer une coutume. Les seules notices n’apportent pas ces phrases. Dans les trois cas, noter si l’énoncé vient d’un narrateur, d’une pensée individuelle ou d’une règle reconnue par plusieurs membres.
+
 ## Questions encore ouvertes
 
 | Question utile au jeu | Document attendu pour la traiter | Ce que l'on peut déjà créer |
@@ -50,3 +74,4 @@ Un article du 27 avril 2026 signale des planches de personnages et d'armures par
 ## Règle de mise à jour
 
 Ajouter une source peut confirmer un précédent, le limiter à un individu ou le contredire. Dans les trois cas, conserver le document qui a conduit à modifier l'interprétation, puis vérifier les créations qui l'employaient. La [fiche de relecture](RELECTURE_DES_CREATIONS.md) relie cette provenance à ce que le joueur verra, entendra et pourra décider.
+
