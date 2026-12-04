@@ -1,0 +1,19 @@
+{
+  "schema": "yautja.human-concepts.browser.v2",
+  "status": "PASS",
+  "scope": "Real ClanChroniclePanel and recovered native PNGs in a component harness with the desktop document CSP; no mock images, campaign writes, animation or artistic certification.",
+  "checks": [
+    "existing-clan-panel-opens-the-100-profiles-and-200-static-references",
+    "new-and-reused-pixel-urls-decode-for-first-last-and-recovered-identities",
+    "accent-insensitive-search-and-source-biography-work-in-the-real-panel",
+    "original-size-link-opens-the-native-image",
+    "mobile-has-no-horizontal-overflow-and-empty-search-can-be-cleared",
+    "catalogue-navigation-keeps-campaign-and-local-storage-unchanged"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "captures": [
+    "desktop.png",
+    "mobile.png"
+  ]
+}

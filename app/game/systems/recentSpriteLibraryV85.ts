@@ -15,8 +15,11 @@ import enforcerProductionV614 from '../data/enforcerProductionV614.json';
 import npcProductionV615 from '../data/npcProductionV615.json';
 import enforcerAlternativesV107 from '../data/enforcerAlternativesV107.json';
 import npcMetadata from '../data/recentNpcSourceMetadataV85.json';
+import archiveRecovery20261204 from '../data/archiveRecoveredSprites20261204.json';
+import trophyRecovery20261204 from '../data/archiveRecoveredTrophySources20261204.json';
+import pitReferenceRecovery20261204 from '../data/archiveRecoveredPitReferences20261204.json';
 
-export type RecentSpriteKindV85='npc'|'fauna'|'flora'|'synthetic'|'texture'|'ship'|'equipment'|'reference';
+export type RecentSpriteKindV85='npc'|'fauna'|'flora'|'synthetic'|'texture'|'ship'|'equipment'|'reference'|'decor';
 export interface RecentSpriteSourceV85 {
  readonly id:string;readonly identityId:string;readonly label:string;readonly packId:string;readonly packLabel:string;
  readonly version:string;readonly priority:number;readonly preferredVersion:boolean;readonly kind:RecentSpriteKindV85;
@@ -30,6 +33,8 @@ export interface RecentSpriteSourceV85 {
  readonly bodyComposition?:'single-individual'|'rider-and-mount'|'reference-image';
  readonly sourceLimits?:readonly string[];
  readonly nativeNature?:string;
+ readonly selectionPolicy?:'latest-selected-only';
+ readonly runtimeUse?:'source-library-review';
 }
 /** Original imported pixels and their historical versions. This registry never
  * starts a pack script, grants a reward, swaps a costume or synthesizes frames. */
@@ -66,6 +71,9 @@ const enforcerEntriesV613=enforcerProductionV613.assets as readonly RecentSprite
 const enforcerEntriesV614=enforcerProductionV614.assets as readonly RecentSpriteSourceV85[];
 const npcEntriesV615=npcProductionV615.assets as readonly RecentSpriteSourceV85[];
 const enforcerAlternativeEntriesV107=enforcerAlternativesV107.assets as readonly RecentSpriteSourceV85[];
+// Latest selected originals are available for review. Their equipment/decor/reference
+// kinds keep them outside the NPC body consumers and do not imply a fitted rig.
+const archiveRecoveryEntries20261204=[...archiveRecovery20261204.assets,...trophyRecovery20261204.assets,...pitReferenceRecovery20261204.assets] as readonly RecentSpriteSourceV85[];
 const supersededBadlandsV85=new Map<string,string>();
 for(const asset of [...badlandsEntriesV85,...completionEntriesV87])if(asset.supersedesIdentityId)supersededBadlandsV85.set(asset.supersedesIdentityId,asset.identityId);
 for(const note of [...badlandsLatest.sourceCorrectionNotes,...driveCompletion.sourceCorrectionNotes] as readonly {id:number;fields?:{superseded_by_asset_id?:number;morphology_corrected_by_asset_id?:number}}[]){
@@ -74,10 +82,14 @@ for(const note of [...badlandsLatest.sourceCorrectionNotes,...driveCompletion.so
 }
 /** Corrections change only reference preference. Superseded files retain their
  * source ID, pixels and catalogue entry, without a body or animation override. */
-export const RECENT_SPRITE_ASSETS_V85:readonly RecentSpriteSourceV85[]=[...source.assets as readonly RecentSpriteSourceV85[],...driveEntriesV85,...badlandsEntriesV85,...approvedHunterEntriesV85,...garrisonEntriesV86,...completionEntriesV87,...archiveAuditEntriesV87,...newDepositsEntriesV87,...historicalRecoveryEntriesV88,...referenceRecoveryEntriesV89,...enforcerEntriesV611,...enforcerEntriesV612,...enforcerEntriesV613,...enforcerEntriesV614,...npcEntriesV615,...enforcerAlternativeEntriesV107].map(asset=>{
+export const RECENT_SPRITE_ASSETS_V85:readonly RecentSpriteSourceV85[]=[...archiveRecoveryEntries20261204,...source.assets as readonly RecentSpriteSourceV85[],...driveEntriesV85,...badlandsEntriesV85,...approvedHunterEntriesV85,...garrisonEntriesV86,...completionEntriesV87,...archiveAuditEntriesV87,...newDepositsEntriesV87,...historicalRecoveryEntriesV88,...referenceRecoveryEntriesV89,...enforcerEntriesV611,...enforcerEntriesV612,...enforcerEntriesV613,...enforcerEntriesV614,...npcEntriesV615,...enforcerAlternativeEntriesV107].map(asset=>{
  const replacement=supersededBadlandsV85.get(asset.identityId);return replacement?{...asset,preferredVersion:false,supersededByIdentityId:replacement}:asset;
 });
 export const RECENT_SPRITE_LIBRARY_V85={...source,assets:RECENT_SPRITE_ASSETS_V85,
+ nativeArchiveCustomisationFiles20261204:archiveRecovery20261204.summary.customisationSelected,
+ nativeArchiveHomeworldFiles20261204:archiveRecovery20261204.summary.homeworldSelected,
+ nativeArchiveTrophyGalleryFiles20261204:trophyRecovery20261204.summary.selectedPngs,
+ nativeArchivePitReferenceFiles20261204:pitReferenceRecovery20261204.summary.selectedPngs,
  nativeGarrisonFilesV86:driveGarrisons.summary.nativePngFiles,
  nativeRecoveredFilesV87:driveCompletion.summary.newDistinctPngFiles+driveArchiveAudit.summary.newDistinctPngFiles+driveNewDeposits.summary.newDistinctPngFiles,
  nativeRecoveredFilesV88:driveHistoricalRecoveryV88.summary.newDistinctPngFiles,
@@ -89,7 +101,7 @@ export const RECENT_SPRITE_LIBRARY_V85={...source,assets:RECENT_SPRITE_ASSETS_V8
  nativeNpcFilesV615:npcProductionV615.summary.nativePngFiles,
  nativeEnforcerAlternativeFilesV107:enforcerAlternativesV107.summary.nativePngFiles,
  uniqueReferencedHashes:new Set(RECENT_SPRITE_ASSETS_V85.map(asset=>asset.sha256)).size,
- packs:[...source.packs,{id:'drive-latest',label:'Derniers fichiers Drive · 7 octobre',version:'2026-10-07',priority:85,archive:'Fichiers Drive reçus individuellement',insideArchive:null,sha256:'',pngEntriesImported:driveEntriesV85.length,recordEntries:0,status:'source-import-authored-no-qa'},
+ packs:[...archiveRecovery20261204.packs,...trophyRecovery20261204.packs,...pitReferenceRecovery20261204.packs,...source.packs,{id:'drive-latest',label:'Derniers fichiers Drive · 7 octobre',version:'2026-10-07',priority:85,archive:'Fichiers Drive reçus individuellement',insideArchive:null,sha256:'',pngEntriesImported:driveEntriesV85.length,recordEntries:0,status:'source-import-authored-no-qa'},
   {id:'badlands-latest',label:'Badlands · ajouts V8 à V13',version:'V8–V13',priority:93,archive:'Six lots d’ajouts Drive',insideArchive:null,sha256:'',pngEntriesImported:badlandsEntriesV85.length,recordEntries:6,status:'source-import-authored-no-qa'},
   {id:'approved-hunters',label:'Portraits et créatures · sources récentes',version:'V14 / Wolf V1 profil V2',priority:94,archive:'Drive · dossier images validées PHG',insideArchive:null,sha256:'',pngEntriesImported:approvedHunterEntriesV85.length,recordEntries:7,status:'source-import-authored-no-qa'},...driveGarrisons.packs,...driveCompletion.packs,...driveArchiveAudit.packs,...driveNewDeposits.packs,...driveHistoricalRecoveryV88.packs,...driveReferenceRecoveryV89.packs,...enforcerProductionV611.packs,...enforcerProductionV612.packs,...enforcerProductionV613.packs,...enforcerProductionV614.packs,...npcProductionV615.packs,...enforcerAlternativesV107.packs]};
 export const RECENT_SPRITE_PREFERRED_V85=RECENT_SPRITE_ASSETS_V85.filter(asset=>asset.preferredVersion);
@@ -107,6 +119,7 @@ export const RECENT_SPRITE_KINDS_V85:readonly {id:RecentSpriteKindV85;label:stri
  {id:'synthetic',label:'Synthétiques'},{id:'texture',label:'Matériaux Hunting Grounds'},
  {id:'ship',label:'Coques et vaisseaux'},
  {id:'equipment',label:'Équipements et portions isolées'},
+ {id:'decor',label:'Décors, architecture et supports'},
  {id:'reference',label:'Illustrations et références historiques'},
 ];
 export const recentSpriteByIdV85=(id:string)=>RECENT_SPRITE_ASSETS_V85.find(asset=>asset.id===id)??null;

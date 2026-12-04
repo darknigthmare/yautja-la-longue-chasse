@@ -1,0 +1,21 @@
+{
+  "id": "H014",
+  "version": "2.0",
+  "generation_tool": "image_gen built-in",
+  "status": "complete",
+  "full_body": {
+    "path": "full_body/H014_full_body.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 2036314,
+    "sha256": "32115451932d34a1c291f1c6c5897d7dd61019d8be8e29090c182736c92f290e"
+  },
+  "portrait": {
+    "path": "portraits/H014_portrait.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2071448,
+    "sha256": "228e0a2fb0cbbb9b04269452d90e5eeb9e4ac777ad0059e0c6d7043bb32f14e1"
+  },
+  "revision_files": []
+}

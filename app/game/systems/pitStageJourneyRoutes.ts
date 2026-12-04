@@ -1,3 +1,4 @@
+import { PIT_DLC_CATALOGUE } from "./pitDlcCatalogue";
 import type { PitArenaId } from "./pitCombat";
 
 /** Original exhibition links between existing modular art kits, not canonical geography.
@@ -31,6 +32,12 @@ export const PIT_STAGE_JOURNEY_ROUTES = [
     label: "Cour des Navigateurs → salle des Routes Stellaires", entryLabel: "COUR DES NAVIGATEURS", destinationLabel: "SALLE DES ROUTES STELLAIRES", release: "V53" },
   { id: "audience-throne-passage-v1", entry: "arena-050-porte-de-l-audience", destination: "arena-020-trone-fracture",
     label: "Porte de l’Audience → Trône Fracturé", entryLabel: "PORTE DE L’AUDIENCE", destinationLabel: "TRÔNE FRACTURÉ", release: "V53" },
+  ...PIT_DLC_CATALOGUE.packs.map(pack => ({
+    id: `dlc-${pack.id}-passage-v1` as `dlc-${string}-passage-v1`,
+    entry: pack.stageIds[0], destination: pack.stageIds[1],
+    label: `${pack.stages[0].name} → ${pack.stages[1].name}`,
+    entryLabel: pack.stages[0].name, destinationLabel: pack.stages[1].name, release: "pack-v1",
+  })),
 ] as const satisfies readonly { id: string; entry: PitArenaId; destination: PitArenaId; label: string; entryLabel: string; destinationLabel: string; release: string }[];
 export type PitStageJourneyId = typeof PIT_STAGE_JOURNEY_ROUTES[number]["id"];
 export type PitStageJourneyDefinition = typeof PIT_STAGE_JOURNEY_ROUTES[number];

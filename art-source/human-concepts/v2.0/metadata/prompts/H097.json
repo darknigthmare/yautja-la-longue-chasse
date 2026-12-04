@@ -1,0 +1,33 @@
+{
+  "id": "H097",
+  "full_body_prompt": "Use case: photorealistic-natural. One original fictional adult French woman Camille Roussel, age52, born Marseille and now orbital tug pilot in imaginedyear2102. Medium-height sturdy work-worn build, lightly tanned fair skin with freckles, long strong nose, grey-green eyes, naturally lined face, salt-and-pepper grey hair in a loose short crop, determined tired expression. Worn muted ochre industrial flight coverall with dark flexible joint panels and practical fabric pressure-collar folded open, plain charcoal waist harness, grey scuffed magnet-compatible work boots. Rugged small navigation tablet with unlabeled dark screen carried in one hand, steel maintenance wrench in belt loop, small personal emergency beacon clipped high on chest, tiny plain metal ship plate pendant without legible engraving. Believable utilitarian human space worker, no elaborate alien armour, no helmet hiding face, no holograms. Full body top of head to both soles entirely visible with generous margins, relaxed three-quarter stance facing camera, vertical2:3 studio casting photo. Neutral dark olive-grey background and floor, soft side light with clear fill, cinematic photoreal adult skin and worn fabric detail. No words, logos, frame, watermark, collage, extra people, gore or youthful face.",
+  "tool": "builtin image_gen",
+  "portrait_prompt": "Use case: identity-preserve. New individual square head-and-shoulders photoreal portrait of exactly SAME fictional adult French woman Camille Roussel aged52 from reference. Preserve lined face and long nose, lightly tanned freckled complexion, grey-green eyes, short untidy salt-and-pepper grey hair with same parting, tired determined expression. Same worn ochre flight coverall with dark panels and folded collar, small orange personal beacon on strap, dark undershirt and tiny plain ship-plate necklace. Entire head with generous top margin and both shoulders to upper chest, eyes to viewer. Match dark olive-grey studio and cinematic soft side lighting with fill. Detailed mature skin wrinkles and fabrics, preserve52-year-old age, no retouching to youth, no logo/text/frame/collage/watermark/extra person/gore.",
+  "reference_for_portrait": "/workspace/scratch/6ac184d37189/output/human_images/full_body/H097_full_body.png",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Pistolet spatial utilitaire fictif",
+    "edits": [
+      {
+        "id": "H097",
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-2e6672a7-2812-4c93-a701-bec2d9f0bc6b.png",
+        "prompt": "Use case: precise-object-edit with identity preservation. Image 1 is the full-body edit target of fictional adult Camille Roussel, 52, Marseille orbital tug pilot, imagined year 2102. Image 2 is her exact facial identity and matching upper-clothing reference. Remove her free hand from her trouser pocket at image right and let that arm rest at her side holding one compact fictional utilitarian space pistol beside her thigh, muzzle pointing down, index finger outside trigger guard. Pistol design: credible matte dark industrial firearm, restrained near-future details, no glowing effects, no oversized fantasy weapon. Keep the rugged tablet in her other hand and the wrench at belt. Absolutely retain her exact mature face and skin, grey-streaked tied hair, build, weathered ochre and charcoal work coverall, original collar and chest zips, necklace, original backpack straps and orange personal beacon, boots, same olive-grey plain studio backdrop and lighting. Add no weapon sling or new chest straps. Keep full head-to-toes vertical framing and complete feet with margins. Only adjust the pocket hand and forearm for the gun. No text, no additional people, no collage.",
+        "references": [
+          "recovered_warriors/extracted_v1/full_body/H097_full_body.png",
+          "recovered_warriors/extracted_v1/portraits/H097_portrait.png"
+        ],
+        "visual_check": "Vue générée inspectée : pistolet spatial utilitaire visible tenu bas, tablette et clé conservées, visage mature/cheveux/tenue/balise concordants au portrait, tête-pieds complets.",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "final_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H097_full_body.png",
+        "sha256": "5e7f49be17e8c93bc2d585352424a068b0deb3c256d046a0cdf044d9a53f5e16",
+        "mode": "built-in image_gen; precise-object-edit with identity reference",
+        "portrait_preserved": true
+      }
+    ],
+    "full_body_current": "full_body/H097_full_body.png",
+    "portrait_current": "portraits/H097_portrait.png"
+  }
+}

@@ -59,6 +59,18 @@ const eslintConfig = defineConfig([
     "public/game/dlc/prey-1719/**",
     "dlc/avp-2004-predator/**",
     "dlc/avpr-wolf/**",
+    // Recovered source releases keep the archive bytes; maintained adapters are linted.
+    "dlc/jim-hopper/**",
+    "dlc/killer-of-killers/**",
+    "dlc/predator-2-1990/**",
+    // These players are generated from the source releases, like the Prey player.
+    "public/game/dlc/predator-1987/**",
+    "public/game/dlc/predator-2-1990/**",
+    "public/game/dlc/avp-2004-predator/**",
+    "public/game/dlc/avpr-wolf/**",
+    "public/game/dlc/the-predator-2018/**",
+    "public/game/dlc/jim-hopper/**",
+    "public/game/dlc/killer-of-killers/**",
     // Restored project source packs retain their historical code verbatim.
     "art-source/project-recovery-20261117/**",
     "tmp/**",

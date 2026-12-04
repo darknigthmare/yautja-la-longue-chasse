@@ -1,0 +1,19 @@
+{
+  "id": "H030",
+  "edit_type": "weapon_added_full_body",
+  "mode": "builtin_image_gen",
+  "prompt": "Use case: identity-preserve, precise-object-edit. Edit target Image 1 is the full-body photo of Devika aux Vannes H030; Image 2 is her exact face identity reference portrait. Produce ONE revised full-body photo of this same fictional adult woman. Change only the currently empty hand at image right so she holds a practical short iron sword at her side, blade lowered toward the floor and entirely visible. The sword has a simple straight double-edged iron blade and plain modest grip, plausible for Sind circa 790, not an ornate fantasy weapon. Preserve her exact face, age, expression, black-and-grey braid, blue headscarf and shoulder drapery, beige tunic and loose trousers, sash, rope, tool at belt, sandals, body proportions and the shovel held by the other hand. Preserve the olive studio background, natural soft side light, texture and colours. Do not add a chest strap or armour. Keep the full head, entire sword and both feet within the same vertical framing, generous margins. Natural hand anatomy and relaxed but competent armed stance. No blood, text, logo, frame, second person, collage or other additions.\n",
+  "reference_images": [
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H030_full_body.png",
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H030_portrait.png"
+  ],
+  "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-474383a4-62a4-4211-b705-5dc6e506dc78.png",
+  "output_file": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H030_full_body.png",
+  "width": 1024,
+  "height": 1536,
+  "bytes": 2048221,
+  "sha256": "9e2620996b7ca03337cd4c5c6c338231b6b6967f17c1106cd0d49fbbbf7f2eb8",
+  "portrait_preserved": true,
+  "portrait_sha256": "dbbff305774bdf4f2dd13f5293fcb938c8c3f469725140df95acfb62ceba31c1",
+  "visual_check": "passed: lowered iron sword fully visible, natural grip; full head and feet; exact face, braid, blue scarf, clothing and tools preserved; portrait remains consistent."
+}

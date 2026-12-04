@@ -1,0 +1,24 @@
+{
+  "id": "H020",
+  "source": "/workspace/scratch/6ac184d37189/generated_images/exec-adba3648-e111-43d2-8ff0-ea5ccfdbe621.png",
+  "prompt": "Use case: precise-object-edit, preserve identity. Edit image 1 full-body; image 2 is immutable portrait identity and upper chest reference. Branna, fictional 47-year-old Gaulish caravan defender and blacksmith circa 80 BCE. Replace only the hammer currently held low in her right hand on image left with a plain period-plausible IRON SWORD, straight double-edged iron blade with simple compact Celtic-era grip and minimal guard, no medieval cruciform crossguard. Hold sword down beside body, whole blade clear of legs and within frame. Add the removed small smith hammer tucked at her belt if space permits. Existing tongs and knife remain tools on belt. Preserve exact face, grey-red hair in bun, build, brown tunic, leather apron and apron straps across upper chest, trousers, boots, pose and studio olive background. No added shoulder strap or armor. Photorealistic cinematic natural side lighting, complete head-to-toe silhouette and weapon visible. No text, watermark, blood or other people.",
+  "reference_images": [
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H020_full_body.png",
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H020_portrait.png"
+  ],
+  "weapon": "Épée de fer",
+  "output": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H020_full_body.png",
+  "width": 1024,
+  "height": 1536,
+  "bytes": 1972147,
+  "sha256": "eb4b7740dfda7e72b076a1565a3b6bcd3025a411261c2770b6bfb21d6e6321c7",
+  "mode": "built-in image_gen",
+  "status": "verified",
+  "visual_check": {
+    "passed": true,
+    "weapon_visible": "Épée droite de fer entièrement visible, main basse ; outil de forge à la ceinture",
+    "identity_continuity": "Visage, cheveux gris-roux, tablier et bretelles conservés",
+    "full_body": "Tête et bottes complètes",
+    "portrait_regenerated": false
+  }
+}

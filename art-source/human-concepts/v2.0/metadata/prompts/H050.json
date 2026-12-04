@@ -1,0 +1,13 @@
+{
+  "id": "H050",
+  "name": "Étienne Ravel",
+  "full_body": "Image photographique individuelle de casting pour un jeu de chasse de science-fiction. Photoréalisme cinématographique sobre, personnage humain original, anatomie naturelle, peau et matières détaillées, vêtements pratiques historiquement crédibles usés, palette naturelle. Fond studio uni sombre gris olive, lumière latérale douce illuminant clairement le visage, léger contour lumineux, pas de décor narratif. Personnage adulte unique, aucun sosie de célébrité. Aucun texte, logo, cadre, collage, planche, gore, trophée humain ou accessoire futuriste. Une seule image par appel. EN PIED vertical2:3,tête et pieds entièrement visibles avec marge. Étienne Ravel,homme français des Cévennes1590,38ans,arquebusier mercenaire ancien serrurier. Grand maigre nerveux,visage étroit creusé,nez proéminent,taches de rousseur,peau claire rugueuse,yeux vert gris,cheveux châtain roux mi-longs,barbe rousse clairsemée en pointe et moustache. Veste pourpoint de cuir brun usé sur chemise lin sale,col simple,hauts-de-chausses brun sombre,bas laine gris et chaussures cuir lacées. Chapeau feutre mou brun bas ne cachant pas visage. Arquebuse à mèche métal bois portée vers le bas,épée courte en fourreau,poudre dans poire à ceinture et petite bourse serrée. Expression rusée méfiante,posture légèrement de biais. Arme XVIe siècle à mèche clairement ancienne,aucun fusil moderne,pas de munitions modernes,pas de décor militaire fantaisie.",
+  "portrait": "Use case identity-preserve. Nouvelle photo PORTRAIT CARRÉ1:1 tête et épaules d'Étienne Ravel38ans,strictement même mercenaire que référence. Conserver visage creusé,nez proéminent,taches de rousseur,peau claire,yeux vert gris,cheveux châtain roux,barbe pointue,moustache,chapeau feutre et pourpoint cuir. Tête chapeau entiers avec marge,visage grand net,expression rusée réservée,regard caméra. Même fond studio sombre gris olive,lumière latérale douce,photo cinéma naturelle,aucun texte/logo/cadre,une personne.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Arquebuse à mèche",
+    "edits": [],
+    "full_body_current": "full_body/H050_full_body.png",
+    "portrait_current": "portraits/H050_portrait.png"
+  }
+}

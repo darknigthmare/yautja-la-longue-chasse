@@ -1,0 +1,14 @@
+{
+  "id": "H004",
+  "full_body_prompt": "Use case: historical-scene. Full-body cinematic photographic character reference of H004 Aruk, ORIGINAL FICTIONAL ADULT man age41, obsidian craftsman and shrewd negotiator from central Anatolia around6500BCE. ONE character only, vertical3:4, his complete body and both feet inside frame with margin. Stocky compact build, warm olive-brown weathered skin, balding crown with dark wavy hair at sides, thick short dark beard with some grey, wide flattened nose, heavy brows, keen slightly suspicious hazel-brown eyes. Distinctive face, not a celebrity. Practical fully covering reconstruction of a Neolithic artisan: rough undyed plant-fibre tunic over a soft hide wrap, leather working belt tied with cord, simple hide foot coverings, no metallic buckles or advanced tailoring. Holds a half-worked shiny black obsidian block in an open palm, safely sheathed obsidian blade and a plain wooden club at the belt, small leather materials bag across shoulder. Grounded slightly turned stance, guarded expression. Cinematic photorealism, realistic skin pores, rough cloth and chipped volcanic glass, natural hands. Dark olive-grey studio backdrop with subtly dusty ground, soft side light and subdued earthy colors. No text, no label, no logo, no watermark, no inset portrait, no collage, no duplicates, no fantasy armor, no modern equipment, no gore.",
+  "full_body_source": "/workspace/scratch/6ac184d37189/generated_images/exec-f3e6f231-18de-4abb-9722-4662b1c0ce44.png",
+  "portrait_prompt": "Use case: identity-preserve. A separate SQUARE head-and-shoulders photorealistic portrait of H004 Aruk using the attached full-body image as the strict identity reference. Same original41-year-old fictional stocky man, balding crown, dark hair at sides, salt-dark short beard, warm olive-brown weathered skin, broad flattened nose, heavy eyebrows, shrewd hazel-brown eyes. Preserve exact face, age and hair, rough undyed tunic neckline and leather shoulder strap. Slightly turned head, guarded negotiating expression, eyes toward camera; entire head and shoulders, no cropped skull. Same soft lateral cinematic studio light and muted olive-grey backdrop. Detailed real skin, natural wrinkles and pores, honest casting portrait with no beautification. One person only, no text or logo, no watermark, no inset, no collage, no modern accessories.",
+  "portrait_source": "/workspace/scratch/6ac184d37189/generated_images/exec-b46d9604-51cd-4dd7-93de-231741ec9a9e.png",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Massue de bois",
+    "edits": [],
+    "full_body_current": "full_body/H004_full_body.png",
+    "portrait_current": "portraits/H004_portrait.png"
+  }
+}

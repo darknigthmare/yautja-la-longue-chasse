@@ -1,0 +1,13 @@
+{
+  "id": "H063",
+  "mode": "built-in image_gen",
+  "full_body": "Use case: historical-scene. ONE standalone vertical2:3 full-body casting photograph of Étienne Valcour, original adult Black Caribbean man age30, insurgent scout in Saint-Domingue circa1791, formerly enslaved and now protecting fugitives. Medium-tall wiry muscular build, dark warm brown skin, broad strong jaw, alert dark brown eyes, short tight black curls, faint moustache, small healed cheek scar, resolute watchful expression. Historically plausible practical late eighteenth-century Caribbean clothing: loose weathered cream linen shirt, dark blue simple waistcoat, rolled coarse trousers, cloth waist sash and weathered leather shoes, no chains. Wood-and-steel flintlock musket resting safely upright in hand, sheathed work machete at hip, simple travel gourd and small wooden button token. Neutral grounded three-quarter standing stance, realistic natural hands. Entire head and both feet fully visible with generous margins, musket completely in frame. Cinematic photorealistic casting for historical survival game, natural pores and rough linen texture. Simple dark olive-gray studio backdrop and soft readable side light with subtle ground shadow. No modern weapons, no modern insignia, no fantasy gear, no celebrity, no text/logo/watermark/border/collage, no other people, no gore.",
+  "portrait": "Use case: identity-preserve. ONE square1:1 head-and-shoulders portrait of exactly the man in the reference: Étienne Valcour, age30, Saint-Domingue insurgent scout circa1791. Preserve dark warm brown skin, broad jaw, alert dark eyes, short curled black hair, faint moustache, healed cheek scar, cream linen shirt, dark blue waistcoat, leather shoulder strap and small wooden token. Resolute watchful expression, slightly three-quarter pose at eye level, eyes toward camera, face unobstructed. Whole head and hair inside image with margin, upper chest and shoulders. Same simple dark olive-gray studio backdrop and readable soft side light, cinematic photographic realism, natural skin pores. No new identity or age change, no beauty filter, no modern details, no text/logo/watermark/border/collage, no other character.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Mousquet",
+    "edits": [],
+    "full_body_current": "full_body/H063_full_body.png",
+    "portrait_current": "portraits/H063_portrait.png"
+  }
+}

@@ -6,7 +6,7 @@ window.CAMPAIGN = (() => {
   }
   return [
     {id:'Q01', title:'Le masque dans le sel', world:0, minutes:15, sectors:[
-      sector('La tente sous la quille','cloister','talk',1,'Au refuge, un Yautja a décousu la manche de sa bure pour panser une brûlure. À ses pieds, un biomask répète une voix.','Rejoindre Sa’ren au refuge.','Le Jedi vous attend au premier abri.'),
+      sector('La tente sous la quille','cloister','talk',1,'Sa’ren attend sous la quille, la manche de sa bure décousue pour panser une brûlure. Le biomask qu’il t’a confié répète l’appel.','Retrouver Sa’ren et examiner la jugulaire du biomask.','Le Jedi tend le masque au premier abri. Retournez-le pour en examiner l’attache.'),
       sector('Le lit du lac','basin','track',2,'Le sel a pris l’empreinte d’une semelle et le bord d’une caisse. La marée de poussière les efface par endroits.','Relever les deux empreintes.','Un balayage thermique révèle les points de passage.'),
       sector('Les cairns blancs','gallery','recover',2,'Une vieille balise de clan a été couchée. Deux éléments du support manquent à l’appel.','Retrouver les attaches du biomask.','Les abords des salles restent plus sûrs que leur centre.'),
       sector('L’ombre du palan','switchback','track',3,'Une piste coupe trois fois les glissières du palan. La personne qui a porté le masque avait le pas régulier.','Suivre la piste jusqu’au palan.','Comparez les contacts successifs au biomask.'),

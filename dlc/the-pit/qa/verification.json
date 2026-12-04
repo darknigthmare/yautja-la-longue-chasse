@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04",
+  "sourceArchiveEntriesVerified": 238,
+  "panoramasDecoded": 18,
+  "referencePosesDecoded": 12,
+  "dlcBehavioralTests": {
+    "command": "node --test tests/pit-dlc-gameplay.test.mjs tests/pit-dlc-recovery.test.mjs",
+    "passed": 17,
+    "failed": 0
+  },
+  "existingContractTests": {
+    "command": "node --test tests/pit-combat.test.mjs tests/pit-replay.test.mjs tests/pit-replay-storage.test.mjs tests/pit-arena-extensions.test.mjs tests/pit-selection-presentation-v1.test.mjs",
+    "passed": 71,
+    "failed": 0
+  },
+  "browser": "real React components and authoritative combat engine in a local harness, desktop1366x900 andmobile390x844",
+  "oneToOneArtCertification": false
+}

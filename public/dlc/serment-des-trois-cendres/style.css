@@ -22,3 +22,10 @@ aside{padding:clamp(13px,1.6vw,25px);border:1px solid var(--edge);background:lin
 .cinder-items .cinder-blade-trace{flex:0 0 30px;margin-left:auto}
 
 .cinder-speaker{float:right;width:clamp(80px,21vw,140px);height:auto;object-fit:contain;margin:0 0 .5rem .8rem}
+
+.cinder-detail{width:100px;height:82px;object-fit:contain;background:#182723;border-radius:4px;vertical-align:middle}
+#cinder-evidence .cinder-detail{width:clamp(42px,10vw,66px);height:54px;flex:0 0 auto;align-self:center}
+#clan-contracts .cc-offer .cinder-detail{width:82px;height:66px;float:none;margin:.1rem 0}
+.speaker img[src*="portraits/"]{object-fit:contain}
+
+.maskInspection{display:block;width:100%;height:clamp(125px,25vh,220px);object-fit:contain;background:#121b16;border-radius:4px;margin-bottom:14px}

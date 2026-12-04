@@ -1,0 +1,14 @@
+{
+  "id": "H007",
+  "full_body_prompt": "Use case: historical-scene. A standalone cinematic photorealistic full-body character photograph of H007 Nekhar, an ORIGINAL FICTIONAL ADULT man age38, Egyptian royal guard from the Nile near Thebes around1900BCE, Middle Kingdom. One individual entirely inside vertical3:4 frame, from shaved head to both sandal-clad feet with margin. Tall broad-shouldered sturdy build, medium deep bronze-brown skin, long squared face, heavy lower eyelids, dark brown eyes, strong slightly hooked nose, clean-shaven head and face, disciplined stern expression. Practical historical reconstruction: plain off-white wrapped linen kilt below the knees, simple sleeveless linen upper garment, tied linen belt and leather sandals, restrained guard appearance with no pharaonic crown or gold fantasy armor. Holds a wood-and-hide tall shield and a bronze-tipped wooden spear; safely sheathed bronze dagger at waist; one small blue bead on a cord around his neck. Natural grounded guard stance, detailed realistic hands and scale. Premium cinematic casting photography, pores and worn linen/leather visible, soft lateral key light revealing face, dark olive-grey studio background with subdued ground. No text, no insignia lettering, no logo, no watermark, no inset portrait or collage, no modern objects, no celebrity likeness, no gore.",
+  "full_body_source": "/workspace/scratch/6ac184d37189/generated_images/exec-786293a4-f216-4108-b6c5-dea4c18027d0.png",
+  "portrait_prompt": "Use case: identity-preserve. A separate square head-and-shoulders photographic portrait of H007 Nekhar using this full-body image as the strict identity reference. Exactly the same original fictional38-year-old Egyptian man: shaved head and face, long squared face, dark brown eyes with heavy lower lids, strong nose, medium deep bronze-brown skin and stern disciplined expression. Keep the off-white sleeveless linen neckline and single blue bead on the neck cord. Slight three-quarter head angle, gaze toward viewer, entire skull visible with margin. Same soft lateral cinematic studio light and dark olive-grey background, honest natural pores and fine wrinkles, no glamour treatment. One face only, no modern additions, no pharaoh crown, no replacement identity, no text/logo/watermark/frame/collage.",
+  "portrait_source": "/workspace/scratch/6ac184d37189/generated_images/exec-da1cba38-3f6f-4b21-bd8e-27e3279bb679.png",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Lance de bronze",
+    "edits": [],
+    "full_body_current": "full_body/H007_full_body.png",
+    "portrait_current": "portraits/H007_portrait.png"
+  }
+}

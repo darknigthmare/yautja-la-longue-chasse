@@ -1,0 +1,33 @@
+{
+  "id": "H092",
+  "full_body_prompt": "Use case: photorealistic-natural. Single original fictional adult North African woman Soraya Haddad, age29, industrial rope-access technician from Sfax Tunisia, year2022. Short wiry athletic build, warm olive-brown skin, heart-shaped face, dark brown eyes, thick curly dark brown hair tied into compact braid, alert patient expression. Practical dusty mustard-yellow long-sleeve work jacket, charcoal reinforced work trousers, scuffed grey safety boots, complete correctly worn black and red industrial rope-access harness with chest and leg loops, descender and locking carabiners on gear loops, coiled static rope hanging safely at hip, white industrial climbing helmet held at side with headlamp fitted; face and hair unobstructed. Hands natural, no climbing stunt, tools plausible2022. Full body head to entire boot soles visible with space above and below, relaxed slight three-quarter standing stance toward camera. Vertical2:3 casting photo, photorealistic cinematic texture, natural skin pores, worn practical fabrics. Neutral dark olive-grey studio background and floor, soft side light and readable fill. One character, no logos, name tags, text, watermark, frame, collage or gore.",
+  "tool": "builtin image_gen",
+  "portrait_prompt": "Use case: identity-preserve. Create separate square head-and-shoulders cinematic photo of EXACT SAME fictional Tunisian woman Soraya Haddad age29 in reference. Keep her heart-shaped face, warm olive complexion, dark brown eyes, thick curly hair tied into braid and loose strands, same alert gentle expression, mustard-yellow work jacket and black industrial chest harness with red stitching and metal carabiner. Full hair and head visible with top margin, shoulders and upper chest, eyes toward camera, slight three-quarter angle. Same neutral dark olive-grey studio background, soft side light and readable fill, skin pores and worn workwear detail. Single portrait, no changes of ethnicity or age, no helmet added, no logos, text, watermark, border, collage, extra person or gore.",
+  "reference_for_portrait": "/workspace/scratch/6ac184d37189/output/human_images/full_body/H092_full_body.png",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Pistolet compact",
+    "edits": [
+      {
+        "id": "H092",
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-aebfaefc-1e45-4ccf-900e-3d90312eaff1.png",
+        "prompt": "Use case: precise-object-edit with identity preservation. Edit image 1, the complete full-body studio photo of fictional adult Soraya Haddad, Sfax, 2022. Image 2 is her matching portrait, an exact facial and upper clothing reference. Add one black compact 2022 semiautomatic pistol to her lowered free hand at image right, held clearly beside the thigh with muzzle pointing downward and index finger outside trigger guard; slightly separate that forearm from the rope only as needed to make the pistol visible. Keep the white helmet with lamp in her other hand, all rope and existing technical climbing harness. Absolutely retain her exact face, age, dark curly braid, build, mustard-yellow work jacket, dark work trousers, boots, all upper-body harness straps already present, the same olive-grey studio background and light, and the full head-to-toes composition. Do not add a weapon sling, any new chest strap, armor or extra weapon. Neutral roster photograph, no shooting, no text, no watermark, no collage. Preserve all face and clothing identity cues visible in the second reference.",
+        "references": [
+          "recovered_warriors/extracted_v1/full_body/H092_full_body.png",
+          "recovered_warriors/extracted_v1/portraits/H092_portrait.png"
+        ],
+        "visual_check": "Vue générée inspectée : pistolet compact visible, canon abaissé, visage/tresse/veste/harnais préservés, casque et corde conservés, tête-pieds complets.",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "final_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H092_full_body.png",
+        "sha256": "7f621afbbe13432364734f552cb2dc93a22326c7f736bfd80bcf346d9d5cea90",
+        "mode": "built-in image_gen; precise-object-edit with identity reference",
+        "portrait_preserved": true
+      }
+    ],
+    "full_body_current": "full_body/H092_full_body.png",
+    "portrait_current": "portraits/H092_portrait.png"
+  }
+}

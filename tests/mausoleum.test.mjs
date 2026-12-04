@@ -11,9 +11,9 @@ const interiors = await load("app/game/systems/homeworldInteriorsV64.ts");
 const access = (rank = "blooded", adjutant = false, preview = false) => ({ rank, adjutant, preview });
 const ticket = { ownerCreatedAt: "2026-09-30T09:00:00.000Z", chronicleId: "predator", galleryId: "first", actorX: 450, source: "homeworld" };
 
-test("nine chronicles retain their records; only the Badlands player is installed", () => {
-  assert.equal(museum.MAUSOLEUM_CHRONICLES.length, 9);
-  assert.equal(new Set(museum.MAUSOLEUM_CHRONICLES.map(item => item.id)).size, 9);
+test("ten chronicles retain their records; recovered prototypes require detected installation", () => {
+  assert.equal(museum.MAUSOLEUM_CHRONICLES.length, 10);
+  assert.equal(new Set(museum.MAUSOLEUM_CHRONICLES.map(item => item.id)).size, 10);
   assert.deepEqual(museum.MAUSOLEUM_INSTALLED_CAMPAIGNS.map(item => item.chronicleId), ["badlands"]);
   for (const item of museum.MAUSOLEUM_CHRONICLES) {
     if (item.id === "badlands") {
@@ -23,10 +23,14 @@ test("nine chronicles retain their records; only the Badlands player is installe
       assert.equal(item.production, "prototype");
       assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
       assert.match(item.unavailableReason, /locale et PC/);
-    } else {
+    } else if (item.id === "predators") {
       assert.equal(item.production, "not-produced");
       assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
       assert.match(item.unavailableReason, /non produite et non installée/);
+    } else {
+      assert.equal(item.production, "prototype");
+      assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
+      assert.match(item.unavailableReason, /lecteur doit être installé/);
     }
     for (const mask of item.masks) if (mask.src) assert(existsSync("public" + mask.src), mask.src);
   }

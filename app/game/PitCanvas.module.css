@@ -716,3 +716,9 @@
   .roundOutcomes > div { margin-top: 3px; }
   .roundOutcomes section { padding: 4px; }
 }
+
+/* Earned presentation labels; pack rewards never change fighter statistics. */
+.dlcCosmetics { position: absolute; z-index: 7; top: max(86px, calc(env(safe-area-inset-top) + 76px)); left: 20%; right: 20%; pointer-events: none; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding: .3rem .6rem; color: #e7d4a3; font-size: .75rem; }
+.dlcCosmetics [data-reward-type="title"] { letter-spacing: .08em; text-transform: uppercase; }
+.dlcCosmetics [data-reward-type="banner"] { padding: .2rem .8rem; background: #223b2d; border-block: 1px solid #81967b; }
+.dlcCosmetics [data-reward-type="profile-frame"] { padding: .2rem .6rem; border: 2px solid #bdab72; border-radius: .2rem; }
