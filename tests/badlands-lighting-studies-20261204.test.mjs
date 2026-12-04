@@ -86,11 +86,11 @@ test('lighting sources are selectable decors without body, rig, animation or rep
 });
 
 test('the 2760 earlier full records keep their complete values and order beside RTS32 and lighting2', () => {
-  const newPacks = new Set([pack, 'rts-v238-pr254-sources-20261204']);
+  const newPacks = new Set([pack, 'rts-v238-pr254-sources-20261204', 'customisation-lot10-pr257-sources']);
   const previous = library.RECENT_SPRITE_ASSETS_V85.filter(asset => !newPacks.has(asset.packId));
   assert.equal(previous.length, 2760);
   assert.equal(digest(JSON.stringify(previous)), '64f70501ece814d04662ce168b1c8fedcc9a5366e879259081f241207e285094');
-  assert.equal(library.RECENT_SPRITE_ASSETS_V85.length, 2794);
+  assert.equal(library.RECENT_SPRITE_ASSETS_V85.filter(asset => asset.packId !== 'customisation-lot10-pr257-sources').length, 2794);
   assert.equal(library.RECENT_SPRITE_ASSETS_V85.filter(asset => asset.packId === 'rts-v238-pr254-sources-20261204').length, 32);
   for (const filename of ['badlandsSourceRecovery20261204.json', 'badlandsNativeV15Sources20261204.json']) {
     for (const asset of read('app/game/data/' + filename).assets) {

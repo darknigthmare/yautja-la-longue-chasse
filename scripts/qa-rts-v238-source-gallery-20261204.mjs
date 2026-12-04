@@ -11,8 +11,10 @@ const require = createRequire(root + '/package.json');
 const { build } = require('esbuild');
 const { chromium } = require('playwright-core');
 const manifest = JSON.parse(await fs.readFile(root + '/app/game/data/rtsV238SourceRecovery20261204.json', 'utf8'));
-const withLighting = process.argv.includes('--with-lighting');
+const withLot10 = process.argv.includes('--with-lot10');
+const withLighting = process.argv.includes('--with-lighting') || withLot10;
 const lighting = withLighting ? JSON.parse(await fs.readFile(root + '/app/game/data/badlandsLightingStudies20261204.json', 'utf8')) : null;
+const lot10 = withLot10 ? JSON.parse(await fs.readFile(root + '/app/game/data/archiveRecoveredCustomisationPr257Lot10.json', 'utf8')) : null;
 await fs.mkdir(out, { recursive: true });
 const bundle = await build({ stdin: { contents: `import React from 'react'; import {createRoot} from 'react-dom/client'; import Library from './app/game/RecentSpriteLibraryV85'; createRoot(document.getElementById('root')).render(<Library onClose={()=>{document.getElementById('root').textContent='Archives fermées';}}/>);`, resolveDir: root, loader: 'tsx' }, bundle: true, outfile: out + '/preview.js', platform: 'browser', format: 'esm', jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' }, logLevel: 'silent', metafile: true });
 const executedInputs = await Promise.all([...Object.keys(bundle.metafile.inputs).filter(file => !file.startsWith('<') && !file.includes('node_modules/')), 'scripts/qa-rts-v238-source-gallery-20261204.mjs'].sort().map(async file => {
@@ -27,11 +29,13 @@ const server = http.createServer(async (req, res) => {
       res.end('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/preview.css"><div id="root"></div><script type="module" src="/preview.js"></script></html>');
       return;
     }
-    if (url.pathname === '/native-compositing') {
-      const originals = [...manifest.assets.filter(asset => asset.sourceImageRole === 'original'), ...(lighting?.assets ?? [])];
+    if (url.pathname === '/native-compositing' || url.pathname === '/lot10-compositing') {
+      const isLot10 = url.pathname === '/lot10-compositing';
+      const originals = isLot10 ? (lot10?.assets ?? []) : [...manifest.assets.filter(asset => asset.sourceImageRole === 'original'), ...(lighting?.assets ?? [])];
       const rows = originals.map(asset => '<section><h2>' + asset.label + '</h2><div class="row">' + ['light', 'dark', 'magenta'].map(background => '<figure class="' + background + '"><img src="' + asset.src + '" alt="' + asset.label + '"></figure>').join('') + '</div></section>').join('');
       res.setHeader('content-type', 'text/html');
-      res.end('<!doctype html><html lang="fr"><meta charset="utf-8"><title>Sources natives · compositing</title><style>body{font:16px sans-serif;background:#d9dde1;margin:20px}h1{font-size:22px}h2{font-size:16px;margin:12px 0 6px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}figure{margin:0;height:260px;display:grid;place-items:center;border:1px solid #999}img{max-width:96%;max-height:250px;object-fit:contain}.light{background:#fff}.dark{background:#101820}.magenta{background:#ff00cc}</style><h1>' + (withLighting ? 'Sept originaux RTS V238 et deux études Badlands' : 'Sept sources originales V238') + ' · clair, sombre, magenta</h1>' + rows + '</html>');
+      const title = isLot10 ? 'LOT10 · huit angles de trois études et deux modèles d’équipement' : withLighting ? 'Sept originaux RTS V238 et deux études Badlands' : 'Sept sources originales V238';
+      res.end('<!doctype html><html lang="fr"><meta charset="utf-8"><title>Sources natives · compositing</title><style>body{font:16px sans-serif;background:#d9dde1;margin:20px}h1{font-size:22px}h2{font-size:16px;margin:12px 0 6px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}figure{margin:0;height:260px;display:grid;place-items:center;border:1px solid #999}img{max-width:96%;max-height:250px;object-fit:contain}.light{background:#fff}.dark{background:#101820}.magenta{background:#ff00cc}</style><h1>' + title + ' · clair, sombre, magenta</h1>' + rows + '</html>');
       return;
     }
     const base = url.pathname.startsWith('/preview.') ? out : root + '/public';
@@ -181,6 +185,61 @@ try {
     await captureOverview('badlands-lighting-gallery.png');
     checks.push('lighting-shortcut-clears-search-after-both-native-comparisons');
   }
+  if (lot10) {
+    const lot10Shortcut = () => page.locator('[data-recovered-pack="customisation-pr257-lot10"]');
+    await lot10Shortcut().click();
+    await count(10).waitFor();
+    if ((await lot10Shortcut().textContent()).trim() !== 'Customisation · LOT10 · 8 vues / 2 équipements') throw Error('LOT10 view/model counts conflated');
+    checks.push('lot10-ten-source-images-separated-as-eight-views-and-two-equipment-models');
+    for (const [kind, expected] of [['reference', 8], ['equipment', 2], ['npc', 0]]) {
+      await page.getByLabel('Famille').selectOption(kind);
+      await count(expected).waitFor();
+      checks.push('lot10-kind-' + kind + '-' + expected);
+    }
+    await lot10Shortcut().click();
+    for (const [group, expected] of [['customisation-ahab', 1], ['customisation-exiled', 1], ['customisation-elder', 3], ['customisation-huntress', 2], ['customisation-young', 3]]) {
+      await page.getByLabel('Clan ou groupe').selectOption(group);
+      await count(expected).waitFor();
+      checks.push('lot10-group-' + group + '-' + expected);
+    }
+    await lot10Shortcut().click();
+    const comparisonIds = new Set(['ahab-wrist-blades-neca', 'exiled-hook-war-club-phg', 'elder-balanced-training-rear-lot10', 'huntress-balanced-training-profile-right-lot10', 'young-lean-training-profile-left-lot10']);
+    for (const asset of lot10.assets) {
+      await page.getByRole('searchbox').fill(asset.identityId);
+      await count(1).waitFor();
+      const selected = page.locator('[data-selected-sprite-v85="' + asset.id + '"]');
+      const image = selected.locator('[data-source-status-v85] img');
+      await image.evaluate(async image => { await image.decode(); });
+      const dimensions = await image.evaluate(image => ({ width: image.naturalWidth, height: image.naturalHeight }));
+      if (dimensions.width !== asset.width || dimensions.height !== asset.height) throw Error('LOT10 native dimensions differ: ' + asset.id);
+      await openDetails(selected.locator('details').first());
+      const delivery = selected.getByRole('link', { name: 'Livraison Git publiée · PR #257', exact: true });
+      if (await delivery.getAttribute('href') !== lot10.sourceDelivery.url) throw Error('LOT10 source commit differs');
+      for (const limit of asset.sourceLimits) await selected.getByText(limit, { exact: true }).waitFor();
+      const references = selected.locator('[data-source-references-v85]');
+      await openDetails(references);
+      for (const ref of asset.sourceReferences) {
+        if (typeof ref === 'string') {
+          if (await references.locator('a[data-source-reference-url-v85][href="' + ref + '"]').count() !== 1) throw Error('LOT10 official reference link missing');
+        } else {
+          const source = references.locator('img[src="' + ref.src + '"]');
+          await source.scrollIntoViewIfNeeded();
+          await source.evaluate(async image => { await image.decode(); });
+          const size = await source.evaluate(image => ({ width: image.naturalWidth, height: image.naturalHeight }));
+          if (size.width !== ref.width || size.height !== ref.height) throw Error('Retained LOT09 front dimensions differ');
+          if (await references.locator('[data-source-reference-publication-v85]').getAttribute('href') !== ref.publicationUrl) throw Error('Retained front publication missing');
+        }
+      }
+      decoded.push({ id: asset.id, role: asset.kind === 'reference' ? 'lot10-existing-body-study-view' : 'lot10-equipment-model', ...dimensions, references: asset.sourceReferences.length, studyId: asset.sourceStudyId, view: asset.sourceView });
+      checks.push(asset.id + '-native-source-angle-reference-and-limits-visible');
+      if (comparisonIds.has(asset.sourceAssetId)) await captureComparison(selected, 'lot10-' + asset.sourceAssetId + '-comparison.png');
+    }
+    await lot10Shortcut().click();
+    await count(10).waitFor();
+    if (await page.getByRole('searchbox').inputValue() !== '' || await page.getByLabel('Famille').inputValue() !== '' || await page.getByLabel('Clan ou groupe').inputValue() !== '') throw Error('LOT10 shortcut retained stale filters');
+    await captureOverview('customisation-lot10-gallery.png');
+    checks.push('lot10-shortcut-clears-search-kind-and-group-after-all-ten-sources');
+  }
   await shortcut().click();
   await count(32).waitFor();
   if (await page.getByRole('searchbox').inputValue() !== '' || await page.getByLabel('Famille').inputValue() !== '' || await page.getByLabel('Clan ou groupe').inputValue() !== '') throw Error('Shortcut retained stale filters');
@@ -194,10 +253,17 @@ try {
   if (await page.locator('img').count() !== (withLighting ? 27 : 21)) throw Error('Native source alpha sheet incomplete');
   await page.screenshot({ path: out + '/' + (withLighting ? 'rts-and-lighting-alpha-three-backgrounds.png' : 'originals-alpha-three-backgrounds.png'), fullPage: true });
   checks.push(withLighting ? 'seven-rts-originals-and-two-new-lighting-studies-composited-on-light-dark-magenta' : 'seven-native-originals-composited-on-light-dark-magenta');
+  if (lot10) {
+    await page.goto(origin + '/lot10-compositing', { waitUntil: 'networkidle' });
+    await page.locator('img').evaluateAll(async images => { await Promise.all(images.map(image => image.decode())); });
+    if (await page.locator('img').count() !== 30) throw Error('LOT10 native alpha sheet incomplete');
+    await page.screenshot({ path: out + '/customisation-lot10-alpha-three-backgrounds.png', fullPage: true });
+    checks.push('ten-lot10-native-sources-composited-on-light-dark-magenta');
+  }
   if (errors.length || httpErrors.length) throw Error(JSON.stringify({ errors, httpErrors }));
-  const result = { schema: withLighting ? 'yautja.recovery-continuation.source-gallery.browser.20261204.v1' : 'yautja.rts-v238-source-gallery.browser.20261204.v1', status: 'PASS', checks, pageErrors: errors, httpErrors,
+  const result = { schema: withLot10 ? 'yautja.customisation-lot10-recovery.source-gallery.browser.20261204.v1' : withLighting ? 'yautja.recovery-continuation.source-gallery.browser.20261204.v1' : 'yautja.rts-v238-source-gallery.browser.20261204.v1', status: 'PASS', checks, pageErrors: errors, httpErrors,
     executedInputs, nativeImagesDecoded: decoded, browserBundleSha256: createHash('sha256').update(await fs.readFile(out + '/preview.js')).digest('hex'),
-    viewport: { width: 1440, height: 1500 }, scope: 'Real V85 source-library component and V238 filter' + (withLighting ? ' plus two new Badlands lighting studies and native reference photographs' : '') + '. Native images, source comparisons, pagination and previous pack counters; no external RTS gameplay, animation playback or canonical artistic certification.' };
+    viewport: { width: 1440, height: 1500 }, scope: 'Real V85 source-library component and V238 filter' + (withLighting ? ' plus two new Badlands lighting studies and native reference photographs' : '') + (withLot10 ? ' plus ten LOT10 native sources, their retained LOT09 fronts and official reference links' : '') + '. Native images, source comparisons, pagination and previous pack counters; no external gameplay, animation playback or canonical artistic certification.' };
   await fs.writeFile(out + '/result.json', JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify({ status: result.status, checks: checks.length, decoded: decoded.length, errors, httpErrors }));
 } finally {
