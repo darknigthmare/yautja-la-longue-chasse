@@ -555,6 +555,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   const assaultScenarioBrief=mode==="assault"?warAssaultScenarioV238(assaultScenario):null;
   const recoveryLayout=warAssaultRecoveryLayoutV238(world,targetId,assaultRecoveryLayout)||warAssaultRecoveryLayoutV238(world,targetId);
   const recoveryCandidates=(world.strandedFormationsV238??[]).filter(record=>record.territoryId===targetId&&record.layoutId===recoveryLayout);
+  const recoveryCargo=world.strandedAssaultSitesV238?.find(site=>site.territoryId===targetId&&site.layoutId===recoveryLayout)?.cargoV241?.lots.filter(lot=>lot.phase==="waiting"||lot.phase==="carried")??[];
   const selectedRecoveryIds=assaultRecoveryTeamIds.filter(id=>recoveryCandidates.some(record=>record.actor.teamId===id));
   const recoveryPc=recoveryCandidates.filter(record=>selectedRecoveryIds.includes(record.actor.teamId!)).reduce((sum,record)=>sum+(rules.units.find(unit=>unit.id===record.actor.unitId)?.commandPoints??0),0);
   const assaultIssue=mode==="assault"&&assaultScenario!=="legacy"?warAssaultScenarioIssueV238(world,targetId,selectedIds,assaultScenario,rules,recoveryLayout??undefined,selectedRecoveryIds):null;
@@ -1448,12 +1449,12 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
             </select>
           </label>
           {assaultScenarioBrief&&<><strong>{assaultScenarioBrief.operation.missionType}</strong><p>{assaultScenarioBrief.operation.primaryObjective}</p>
-            <p>{assaultScenario==="CW120-A-OR-019"?"Retrouvez les personnes à leur emplacement sauvegardé, reprenez contact avec les formations isolées, puis ramenez-les à la brèche. Le terrain et les couverts conservent leur état.":"Les destinations, pentes, gabarits PC et lignes de vue sont physiques. Intervenez sur les postes, puis revenez à la brèche ; un objectif accompli sans retour ne clôture pas le contrat."}</p>
+            <p>{assaultScenario==="CW120-A-OR-019"?"Retrouvez les personnes et les charges à leur emplacement sauvegardé, reprenez contact avec les formations isolées, puis ramenez-les à la brèche. Le terrain et les couverts conservent leur état.":"Les destinations, pentes, gabarits PC et lignes de vue sont physiques. Intervenez sur les postes, puis revenez à la brèche ; un objectif accompli sans retour ne clôture pas le contrat."}</p>
             {warAssaultLayoutV238(assaultScenario)?.briefing&&<p>{warAssaultLayoutV238(assaultScenario)!.briefing}</p>}
-            <small>Six terrains construits depuis les descriptions V120, sept contrats raccordés. Distances, durée, cadences et coûts AP sont l’équilibrage de cet exercice.</small></>}
+            <small>Huit terrains construits depuis les descriptions V120, neuf contrats raccordés. Distances, durée, cadences et coûts AP sont l’équilibrage de cet exercice.</small></>}
           {assaultScenario==="CW120-A-OR-019"&&<label>Terrain enregistré
             <select value={recoveryLayout??""} onChange={event=>setAssaultRecoveryLayout(event.target.value)}><option value="" disabled>Aucun terrain V238 à récupérer</option>
-              {(world.strandedAssaultSitesV238??[]).filter(site=>site.territoryId===targetId).map(site=><option key={site.layoutId} value={site.layoutId}>{warAssaultLayoutV238(site.layoutId)?.name}</option>)}
+              {(world.strandedAssaultSitesV238??[]).filter(site=>site.territoryId===targetId).map(site=><option key={site.layoutId} value={site.layoutId}>{warAssaultLayoutV238(site.layoutId)?.name}{site.cargoV241?.lots.some(lot=>lot.phase==="waiting"||lot.phase==="carried")?" · charges à récupérer":""}</option>)}
             </select>
           </label>}
         </div>}
@@ -1504,6 +1505,10 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           </label>;})}</div>
           <p>Cette sortie : {selectedIds.length+selectedRecoveryIds.length}/4 formations · {missionPc+recoveryPc}/{rules.parameters.pc_cap_1} PC. Hors lot : {recoveryCandidates.filter(record=>!selectedRecoveryIds.includes(record.actor.teamId!)).map(record=>record.actor.teamId).join(", ")||"aucune formation"}.</p>
           <p>Les blessés au sol du terrain restent à récupérer par deux porteurs U17 aptes. Les formations sélectionnées gardent leurs PV et leur équipement jusqu’au rendez-vous physique.</p>
+          {recoveryCargo.length>0&&<div data-testid="clan-assault-recovery-cargo-v241"><strong>{recoveryCargo.length} charge(s) encore sur le terrain</strong>
+            <p>Affectez une formation U19 apte pour reprendre les lots déposés. Une formation porte une seule charge à la fois et doit la ramener à la brèche.</p>
+            <ul>{recoveryCargo.map(lot=><li key={lot.id}>{lot.id} · {lot.phase==="carried"?`portée par ${lot.carrierTeamId}`:"déposée"} · {lot.checkedAtElapsed===null?"contrôle à effectuer":"contrôle conservé"}</li>)}</ul>
+          </div>}
         </section>}
         <div className={styles.roster}>
           {world.teams.map(team=>{

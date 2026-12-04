@@ -5,9 +5,9 @@ import type { WarAssaultV115, WarMissionActorV115 } from "./clanWarOperationsV11
 /** V120 specifies situations, not coordinates. The V238/V239 explicit graphs
  * are authored exercise balance, never 300 finished maps. Existing geometry
  * and the archive version stay stable when another source contract is added. */
-export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-001", "CW120-A-OR-004", "CW120-A-OR-005", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019", "CW120-A-OR-020"] as const;
+export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-001", "CW120-A-OR-002", "CW120-A-OR-018", "CW120-A-OR-004", "CW120-A-OR-005", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019", "CW120-A-OR-020"] as const;
 export type WarAssaultScenarioIdV238 = typeof WAR_ASSAULT_SCENARIOS_V238[number];
-export type WarAssaultLayoutIdV238 = "CW120-A-OR-001" | "CW120-A-OR-004" | "CW120-A-OR-005" | "CW120-A-OR-006" | "CW120-A-OR-010" | "CW120-A-OR-020";
+export type WarAssaultLayoutIdV238 = "CW120-A-OR-001" | "CW120-A-OR-002" | "CW120-A-OR-018" | "CW120-A-OR-004" | "CW120-A-OR-005" | "CW120-A-OR-006" | "CW120-A-OR-010" | "CW120-A-OR-020";
 export interface WarAssaultPositionV238 { edgeId: string; offset: number }
 export interface WarAssaultPointV238 { x: number; height: number }
 export interface WarAssaultNodeV238 extends WarAssaultPointV238 {
@@ -18,6 +18,7 @@ export interface WarAssaultEdgeV238 {
   id: string; from: string; to: string; name: string;
   kind: "ground" | "ramp" | "bridge" | "tunnel";
   speed: number; maxPc: number; blockedBy?: string;
+  closedByV241?: string; opensAtV241?: number; exclusiveHeavyV241?: true;
 }
 export interface WarAssaultPostV238 {
   id: string; name: string; nodeId: string; kind: "lock" | "occupy" | "battery" | "barrier" | "repair";
@@ -29,13 +30,26 @@ export interface WarAssaultPostV238 {
 export interface WarAssaultLayoutV238 {
   id: WarAssaultLayoutIdV238; name: string; sourceLayout: string;
   nodes: WarAssaultNodeV238[]; edges: WarAssaultEdgeV238[];
-  screens: { id: string; x: number; height: number; width: number; rise: number; disabledBy?: string; whenCollapsed?: true }[];
+  screens: { id: string; x: number; height: number; width: number; rise: number; disabledBy?: string; whenCollapsed?: true; enabledByV241?: string }[];
   posts: WarAssaultPostV238[]; limit: number;
   clockedV239?: true;
   instability?: { edgeId: string; warningAt: number; collapseAt: number; securedBy: string };
   powerFailureAtV240?: number;
   signalV240?: { warningAt: number; deadlineAt: number; silencedBy: readonly string[] };
+  cargoV241?: { proofNodeId: string; guardNodeId: string; sourceNodes: readonly string[] };
+  interdictV241?: { opensAt: number; deadlineAt: number; gatePosts: readonly string[] };
   briefing?: string;
+}
+export interface WarAssaultCargoLotV241 {
+  id: string; phase: "waiting" | "carried" | "returned" | "lost";
+  position: WarAssaultPositionV238; carrierTeamId: string | null;
+  returnedByTeamId: string | null; lostWithTeamId: string | null;
+  proofProgress: number; checkedAtElapsed: number | null;
+}
+export interface WarAssaultCargoStateV241 { lots: WarAssaultCargoLotV241[] }
+export interface WarAssaultInterdictStateV241 {
+  observed: { rivalId: string; observerTeamId: string; elapsed: number } | null;
+  closedAtElapsed: number | null;
 }
 export interface WarAssaultStrandedFormationV238 {
   id: string; originMissionId: string; territoryId: string; layoutId: WarAssaultLayoutIdV238;
@@ -47,21 +61,25 @@ export interface WarAssaultStrandedSiteV238 {
   posts: WarAssaultMapStateV238["posts"]; covers: { id: string; integrity: number }[];
   elapsedV239?: number;
   signalV240?: { silencedAt: number | null };
+  cargoV241?: WarAssaultCargoStateV241;
+  interdictV241?: WarAssaultInterdictStateV241;
 }
 export interface WarAssaultMapStateV238 {
   version: 238; scenarioId: WarAssaultScenarioIdV238; layoutId: WarAssaultLayoutIdV238;
   posts: { id: string; hp: number; progress: number; done: boolean }[];
-  orders: Record<string, { nodeId: string; issuedAtTick: number }>;
+  orders: Record<string, { nodeId: string; issuedAtTick: number; cargoIdV241?: string }>;
   work: Record<string, { postId: string; startedAtTick: number; position: WarAssaultPositionV238 }>;
   shotUntil: Record<string, number>; isolatedTeamIds: string[];
   origins: WarAssaultStrandedFormationV238[]; recoveredTeamIds: string[];
   objectiveDone: boolean;
   elapsedV239?: number;
   signalV240?: { silencedAt: number | null };
+  cargoV241?: WarAssaultCargoStateV241;
+  interdictV241?: WarAssaultInterdictStateV241;
 }
 export interface WarAssaultMapEventV238 {
-  kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous" | "post-shot" | "path-warning" | "path-collapse" | "path-restored";
-  actorId?: string; postId?: string; targetTeamId?: string; amount?: number; edgeId?: string;
+  kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous" | "post-shot" | "path-warning" | "path-collapse" | "path-restored" | "cargo-picked" | "cargo-dropped" | "cargo-checked" | "cargo-work" | "cargo-lost" | "reserve-observed" | "secondary-opened" | "gates-closed";
+  actorId?: string; postId?: string; targetTeamId?: string; amount?: number; edgeId?: string; cargoId?: string;
 }
 const node = (id: string, name: string, x: number, height: number, kind: WarAssaultNodeV238["kind"], integrity = 0): WarAssaultNodeV238 =>
   ({ id, name, x, height, kind, integrity, radius: kind === "post" ? 3 : 4 });
@@ -69,6 +87,49 @@ const edge = (id: string, from: string, to: string, name: string, kind: WarAssau
   ({ id, from, to, name, kind, speed, maxPc, ...(blockedBy ? { blockedBy } : {}) });
 const source = (id: string) => CLAN_WAR_VARIANT_ATLAS_V120.find(item => item.id === id)!;
 const layouts: Record<WarAssaultLayoutIdV238, WarAssaultLayoutV238> = {
+  "CW120-A-OR-002": {
+    id: "CW120-A-OR-002", name: "Deux portes du rivage dentelé", sourceLayout: source("CW120-A-OR-002").environment.layout,
+    limit: 200, clockedV239: true, interdictV241: { opensAt: 28, deadlineAt: 76, gatePosts: ["main-gate", "secondary-gate"] },
+    briefing: "Observez la réserve réellement sortie du bord adverse, puis condamnez les deux portes. La porte haute s’ouvre à l’échange 28 ; les deux doivent être fermées avant l’échange 76. Les groupes déjà entrés restent présents. Le chemin de berge demeure ouvert pour le retour.",
+    nodes: [node("entry", "Goulet de retour", 6, 0, "entry"), node("approach", "Abri de berge", 24, 0, "cover", 14),
+      node("lower", "Dent rocheuse", 42, -8, "cover", 16), node("junction", "Carrefour des portes", 60, 0, "cover", 16),
+      node("main-gate", "Commande de la porte basse", 72, 0, "post", 14), node("rear", "Seuil adverse", 86, 0, "cover", 10),
+      node("rival", "Sortie visible de la réserve", 95, 0, "rival"), node("upper-west", "Montée du guet", 34, 15, "cover", 12),
+      node("secondary", "Commande de la seconde porte", 64, 15, "post", 16), node("upper-east", "Seuil de la porte haute", 84, 15, "cover", 10),
+      node("rival-upper", "Sortie haute des réserves", 95, 15, "passage")],
+    edges: [edge("entry-road", "entry", "approach", "Approche du goulet"), edge("bank-descent", "approach", "lower", "Berge basse", "ramp", .9),
+      edge("bank-return", "lower", "junction", "Retour de berge", "ramp", .85), edge("main-approach", "junction", "main-gate", "Accès à la commande"),
+      { ...edge("main-door", "main-gate", "rear", "Porte basse à condamner"), closedByV241: "main-gate" }, edge("rival-road", "rear", "rival", "Réserve visible"),
+      edge("west-ramp", "approach", "upper-west", "Montée du guet · 6 PC", "ramp", .85, 6), edge("upper-bank", "upper-west", "secondary", "Berge haute · 6 PC", "bridge", .9, 6),
+      edge("junction-ramp", "junction", "secondary", "Liaison des deux commandes", "ramp", .85, 6),
+      { ...edge("secondary-door", "secondary", "upper-east", "Porte haute à condamner", "bridge", .9, 6), opensAtV241: 28, closedByV241: "secondary-gate" },
+      edge("upper-rival", "upper-east", "rival-upper", "Approche de la seconde réserve", "bridge", .9, 6)],
+    screens: [{ id: "bank-rock", x: 43, height: 2, width: 10, rise: 6 },
+      { id: "closed-main-gate", x: 78, height: -2, width: 2, rise: 9, enabledByV241: "main-gate" },
+      { id: "closed-secondary-gate", x: 75, height: 13, width: 2, rise: 9, enabledByV241: "secondary-gate" }],
+    posts: [{ id: "main-gate", name: "Condamner la porte basse après observation", nodeId: "main-gate", kind: "lock", work: 3, hp: 0, recoveryUsable: true },
+      { id: "secondary-gate", name: "Bloquer la seconde sortie", nodeId: "secondary", kind: "lock", work: 4, hp: 0, recoveryUsable: true }],
+  },
+  "CW120-A-OR-018": {
+    id: "CW120-A-OR-018", name: "Méandres du portage et ponton unique", sourceLayout: source("CW120-A-OR-018").environment.layout,
+    limit: 240, clockedV239: true, cargoV241: { proofNodeId: "proof", guardNodeId: "guard", sourceNodes: ["cargo-west", "cargo-east"] },
+    briefing: "Deux formations U19 prennent chacune un lot identifié. Le ponton admet un seul groupe chargé à la fois ; le détour inférieur est réservé à 2 PC. Chaque charge doit atteindre le palier pendant qu’une escorte libre tient le poste avancé, puis revenir au goulet. Déposer garde la charge ici ; perdre son porteur avec la charge fait échouer le mandat.",
+    nodes: [node("entry", "Goulet de retour", 6, 0, "entry"), node("approach", "Abri des caissons", 22, 0, "cover", 18),
+      node("cargo-west", "Premier caisson identifié", 24, -10, "passage", 12), node("cargo-east", "Second caisson identifié", 30, -10, "passage", 12),
+      node("upper-west", "Entrée du ponton", 34, 12, "cover", 14), node("upper-east", "Sortie du ponton", 58, 12, "cover", 14),
+      node("proof", "Palier de contrôle des charges", 64, 0, "passage", 18), node("guard", "Écran de l’escorte", 74, 0, "cover", 20),
+      node("rear", "Retour des méandres", 85, 0, "cover", 10), node("rival", "Réserve adverse", 95, 0, "rival"),
+      node("lower", "Détour léger dans le calcaire", 44, -15, "cover", 12)],
+    edges: [edge("entry-road", "entry", "approach", "Approche des caissons"), edge("cargo-descent", "approach", "cargo-west", "Accès aux caissons", "ramp", .85, 6),
+      edge("cargo-line", "cargo-west", "cargo-east", "Allée des charges", "ground", 1, 6), edge("cargo-west-ramp", "cargo-west", "upper-west", "Rampe de sortie du premier caisson", "ramp", .95, 6), edge("cargo-return", "cargo-east", "upper-west", "Rampe de portage", "ramp", .8, 6),
+      edge("upper-ascent", "approach", "upper-west", "Montée du ponton", "ramp", .85, 6),
+      { ...edge("cargo-pontoon", "upper-west", "upper-east", "Ponton · un seul groupe lourd", "bridge", .85, 6), exclusiveHeavyV241: true },
+      edge("proof-descent", "upper-east", "proof", "Descente au palier", "ramp", .85, 6), edge("guard-road", "proof", "guard", "Approche protégée"),
+      edge("rear-road", "guard", "rear", "Méandre oriental"), edge("rival-road", "rear", "rival", "Arrivée visible des réserves"),
+      edge("light-descent", "approach", "lower", "Détour des éclaireurs · 2 PC", "ramp", .8, 2), edge("light-return", "lower", "proof", "Retour léger · 2 PC", "ramp", .8, 2)],
+    screens: [{ id: "calcareous-mass", x: 39, height: -8, width: 15, rise: 12 }],
+    posts: [],
+  },
   "CW120-A-OR-001": {
     id: "CW120-A-OR-001", name: "Anneau du rempart et batterie active", sourceLayout: source("CW120-A-OR-001").environment.layout,
     limit: 180, clockedV239: true,
@@ -274,22 +335,31 @@ export function warAssaultMapActorVisibleV238(arena: WarAssaultV115, actor: WarM
   return actor.side === "ally" || !arena.mapV238 || arena.actors.some(ally => ally.side === "ally" && ally.hp > 0 && warAssaultVisibleV238(arena, ally, actor, rules));
 }
 export function warAssaultEdgeOpenV238(mapState: WarAssaultMapStateV238, path: WarAssaultEdgeV238, actor: WarMissionActorV115, rules: WarRulesV6): boolean {
-  const pc = rules.units.find(unit => unit.id === actor.unitId)?.commandPoints ?? 99;
+  const pc = (rules.units.find(unit => unit.id === actor.unitId)?.commandPoints ?? 99) + (mapState.cargoV241?.lots.some(lot => lot.phase === "carried" && lot.carrierTeamId === actor.teamId) ? 2 : 0);
   return pc <= path.maxPc && !warAssaultEdgeBlockedV239(mapState, path);
 }
 export function warAssaultScreenActiveV239(field: WarAssaultMapStateV238, screen: WarAssaultLayoutV238["screens"][number]): boolean {
-  return (!screen.disabledBy || !field.posts.some(post => post.id === screen.disabledBy && post.done)) && (!screen.whenCollapsed || warAssaultGalleryCollapsedV239(field));
+  return (!screen.enabledByV241 || field.posts.some(post => post.id === screen.enabledByV241 && post.done)) && (!screen.disabledBy || !field.posts.some(post => post.id === screen.disabledBy && post.done)) && (!screen.whenCollapsed || warAssaultGalleryCollapsedV239(field));
 }
 export function warAssaultGalleryCollapsedV239(field: WarAssaultMapStateV238): boolean {
   const hazard = warAssaultLayoutV238(field.layoutId)?.instability;
   return !!hazard && (field.elapsedV239 ?? 0) >= hazard.collapseAt && !field.posts.some(post => post.id === hazard.securedBy && post.done);
 }
 export function warAssaultEdgeBlockedV239(field: WarAssaultMapStateV238, path: WarAssaultEdgeV238): boolean {
-  return !!path.blockedBy && !field.posts.some(post => post.id === path.blockedBy && post.done) ||
+  return !!path.closedByV241 && field.posts.some(post => post.id === path.closedByV241 && post.done) || path.opensAtV241 !== undefined && (field.elapsedV239 ?? 0) < path.opensAtV241 || !!path.blockedBy && !field.posts.some(post => post.id === path.blockedBy && post.done) ||
     warAssaultLayoutV238(field.layoutId)?.instability?.edgeId === path.id && warAssaultGalleryCollapsedV239(field);
 }
 export function warAssaultTerrainStatusV239(field: WarAssaultMapStateV238): string | null {
   const map = warAssaultLayoutV238(field.layoutId), hazard = map?.instability;
+  if (map?.cargoV241 && field.cargoV241) {
+    const lots = field.cargoV241.lots;
+    return `Charges : ${lots.filter(lot => lot.phase === "returned").length}/${lots.length} revenues · ${lots.filter(lot => lot.checkedAtElapsed !== null).length}/${lots.length} contrôlées au palier. Le ponton admet un seul groupe chargé ; l’escorte doit tenir le poste avancé pendant le contrôle.`;
+  }
+  if (map?.interdictV241 && field.interdictV241) {
+    const saved = field.interdictV241, clock = field.elapsedV239 ?? 0;
+    if (saved.closedAtElapsed !== null) return `Deux portes fermées à l’échange ${saved.closedAtElapsed}. Les adversaires déjà entrés restent présents ; revenez par la berge.`;
+    return `${saved.observed ? "Réserve observée" : "Observez la réserve sortie du bord adverse"} · ${clock < map.interdictV241.opensAt ? `porte haute dans ${map.interdictV241.opensAt - clock} échange(s)` : "porte haute ouverte"} · ${Math.max(0, map.interdictV241.deadlineAt - clock)} échange(s) pour bloquer les sorties.`;
+  }
   if (map?.signalV240) {
     const silencedAt = field.signalV240?.silencedAt, clock = field.elapsedV239 ?? 0;
     if (silencedAt != null && silencedAt < map.signalV240.deadlineAt)

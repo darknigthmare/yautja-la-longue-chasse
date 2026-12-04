@@ -48,7 +48,7 @@ function work(s, postId, i = 0) {
 }
 
 test("the source contracts require real artisans and preserve the older geometry and archive contracts", () => {
-  assert.equal(api.WAR_ASSAULT_SCENARIOS_V238.length, 7);
+  assert(api.WAR_ASSAULT_SCENARIOS_V238.includes("CW120-A-OR-005") && api.WAR_ASSAULT_SCENARIOS_V238.includes("CW120-A-OR-020"), "both V240 contracts stay admitted alongside later additions");
   for (const scenario of ["CW120-A-OR-005", "CW120-A-OR-020"]) {
     const s = begin(scenario).state; assert.equal(s.active.assault.mapV238.elapsedV239, 0);
     assert.equal(api.warAssaultScenarioV238(scenario).status, "design-only");

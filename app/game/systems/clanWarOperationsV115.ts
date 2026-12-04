@@ -1,3 +1,4 @@
+import { warAssaultCarriedCargoV241, warAssaultReserveEntryV241 } from "./clanWarAssaultLogisticsV241";
 import {
   applyWarResultV6, createWarTeamV6, planWarRouteV6, DEFAULT_WAR_RULES_V6,
   type WarRulesV6, type WarTeamStateV6,
@@ -516,6 +517,7 @@ function recordOutcome(
     sourceIds:["W3-V6", "V115-EXERCISE",
       ...(support?["W3-R15","W3-R20","W3-U17","W3-U18","V237-EXERCISE"]:[]),
       ...(fieldMap?[fieldMap.scenarioId,fieldMap.layoutId,"W3-R06","W3-R09","V238-EXERCISE"]:[]),
+      ...(fieldMap?.cargoV241||fieldMap?.interdictV241?["V241-EXERCISE"]:[]),
       ...(mode==="rts"&&state.active?.rts?.scripted?[state.active.rts.scripted.scenarioId]:[])], summary, engagementLog,
   };
   if(support)report.engagementLog=[...engagementLog,
@@ -528,6 +530,10 @@ function recordOutcome(
     report.engagementLog=[...(report.engagementLog??[]),...registry.survivors.map(record=>
       `${record.actor.teamId} reste localisée sur ${record.layoutId}, ${record.actor.assaultPositionV238!.edgeId} à ${record.actor.assaultPositionV238!.offset.toFixed(1)} ; ${record.actor.hp} PV, retour non constaté.`)].slice(-100);
   }
+  if(fieldMap?.cargoV241)report.engagementLog=[...(report.engagementLog??[]),...fieldMap.cargoV241.lots.map(lot=>
+    `${lot.id} : ${lot.phase==="returned"?`revenu avec ${lot.returnedByTeamId}`:lot.phase==="lost"?`perdu avec ${lot.lostWithTeamId}`:`conservé sur ${lot.position.edgeId} à ${lot.position.offset.toFixed(1)}${lot.carrierTeamId?`, porté par ${lot.carrierTeamId}`:""}`} ; ${lot.checkedAtElapsed===null?"palier non confirmé":`palier confirmé à l’échange ${lot.checkedAtElapsed}`}.`)].slice(-100);
+  if(fieldMap?.interdictV241)report.engagementLog=[...(report.engagementLog??[]),
+    `Réserve ${fieldMap.interdictV241.observed?`observée par ${fieldMap.interdictV241.observed.observerTeamId} à l’échange ${fieldMap.interdictV241.observed.elapsed}`:"non observée"} ; portes ${fieldMap.interdictV241.closedAtElapsed===null?"non condamnées ensemble":`fermées à l’échange ${fieldMap.interdictV241.closedAtElapsed}`}.`].slice(-100);
   return {...state,teams,assignments,intelIds,weakenedIds,escortedIds,pressure,
     ...(strandedPatientsV237?{strandedPatientsV237}:{}),
     ...(registry?{strandedFormationsV238:registry.formations,strandedAssaultSitesV238:registry.sites}:{}),
@@ -597,7 +603,7 @@ export function toggleWarAssaultCloakV115(
   if (!mission.teamIds.includes(teamId) || !arena.launched.includes(teamId) || !actor)
     return reject(state, "Le camouflage requiert un détachement vivant déjà déployé.");
   if(warAssaultSupportBusyV237(arena,teamId))return reject(state,"Interrompez la prise en charge avant le camouflage ; un patient ne disparaît pas avec son porteur.");
-  if(arena.mapV238?.isolatedTeamIds.includes(teamId)||arena.mapV238?.work[teamId])return reject(state,"Rejoignez le groupe isolé ou interrompez son travail sur le poste avant de changer son camouflage.");
+  if(warAssaultCarriedCargoV241(arena,teamId)||arena.mapV238?.isolatedTeamIds.includes(teamId)||arena.mapV238?.work[teamId])return reject(state,"Rejoignez le groupe isolé ou interrompez son travail sur le poste avant de changer son camouflage.");
   const cloak = actor.assaultCloak ?? { active: false, energy: WAR_ASSAULT_CLOAK_CAPACITY_V115 };
   if (!cloak.active && cloak.energy === 0)
     return reject(state, "Réserve vide. Repliez le détachement au bastion pour la recharger.");
@@ -637,7 +643,7 @@ export function issueWarAssaultSpecialV117(
   if(!actor) return reject(state,"Cette équipe n'est plus en position pour concentrer son attaque.");
   if(warAssaultSupportBusyV237(arena,teamId)||arena.supportV237?.retreatRequestedAtTick!=null)
     return reject(state,"Les mains de cette formation sont mobilisées par le soutien ou le repli.");
-  if(arena.mapV238?.isolatedTeamIds.includes(teamId)||arena.mapV238?.work[teamId]||(arena.mapV238?.shotUntil[teamId]??0)>mission.tick)return reject(state,"La formation doit être rejointe, libre et disponible pour tirer à cette cadence.");
+  if(warAssaultCarriedCargoV241(arena,teamId)||arena.mapV238?.isolatedTeamIds.includes(teamId)||arena.mapV238?.work[teamId]||(arena.mapV238?.shotUntil[teamId]??0)>mission.tick)return reject(state,"La formation doit être rejointe, libre et disponible pour tirer à cette cadence.");
   if(actor.assaultCloak?.active) return reject(state,"Désactivez le camouflage avant le feu concentré.");
   if((arena.tacticsV236?.recoveringUntil[teamId]??0)>mission.tick)
     return reject(state,"Le tireur doit terminer sa récupération avant une nouvelle attaque.");
@@ -720,14 +726,15 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
     notBeforeTick:reinforcementsSinceTick,wavesIssued,maximumWaves:profile.maximumWaves,
   });
   const spawnedWaves=[...(arena.spawnedWaves??[])];
-  if(wave&&wavesIssued<profile.maximumWaves&&
+  const reserveEntryV241=warAssaultReserveEntryV241(arena);
+  if(reserveEntryV241&&wave&&wavesIssued<profile.maximumWaves&&
      actors.filter(actor=>actor.side==="rival"&&actor.hp>0).length<7&&
      !actors.some(actor=>actor.hp>0&&actor.x>=95)&&
      !spawnedWaves.some(w=>w.id===wave.id)){
     const hp=Math.max(1,Math.ceil(lifeFor(wave.unitId,rules)*
       wave.effectiveMembers/wave.sourceFullMembers));
     actors.push({id:"rival-"+tick,teamId:null,unitId:wave.unitId,side:"rival",x:95,hp,
-      ...(arena.mapV238?{assaultPositionV238:warAssaultNodePositionV238(warAssaultLayoutV238(arena.mapV238.layoutId)!,"rival")}:{}),
+      ...(arena.mapV238?{assaultPositionV238:warAssaultNodePositionV238(warAssaultLayoutV238(arena.mapV238.layoutId)!,reserveEntryV241)}:{}),
       ...(arena.tacticsV236?{assaultSpawnHpV236:hp}:{})});
     spawnedWaves.push(wave);wavesIssued++;
   }
@@ -775,7 +782,7 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
   const defeated=exchange.actors.filter(actor=>actor.hp<=0);
   const care=arena.supportV237?stepWarAssaultCareV237(state,arena,nextArena,defeated,exchange.shots,rules):undefined;
   if(care)nextArena={...nextArena,actors:care.actors,supportV237:care.support};
-  const mapResult=arena.mapV238?stepWarAssaultMissionV238(arena,nextArena,exchange.shots,tick):undefined;
+  const mapResult=arena.mapV238?stepWarAssaultMissionV238(arena,nextArena,exchange.shots,tick,rules,defeated):undefined;
   if(mapResult)nextArena={...nextArena,mapV238:mapResult.map};
   let advanced:WarOperationsStateV115={...state,clock:state.clock+1,active:{...mission,tick,assault:nextArena}};
   const careEvents=care?.events??[];

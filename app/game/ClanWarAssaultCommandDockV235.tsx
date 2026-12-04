@@ -20,7 +20,8 @@ import { commandWarAssaultRescueV237, commandWarAssaultStabilizeV237, cancelWarA
 } from "./systems/clanWarAssaultCareV237";
 import { warAssaultReadinessV237, warAssaultActorMaxHpV237 } from "./systems/clanWarAssaultReadinessV237";
 import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultAtExitV238,warAssaultEdgeBlockedV239,warAssaultTerrainStatusV239} from "./systems/clanWarAssaultMapsV238";
-import {commandWarAssaultPostV238,cancelWarAssaultPostV238,commandWarAssaultRendezvousV238,commandWarAssaultNavigateV238} from "./systems/clanWarAssaultMissionsV238";
+import {commandWarAssaultPostV238,cancelWarAssaultPostV238,commandWarAssaultRendezvousV238,commandWarAssaultNavigateV238,commandWarAssaultCargoApproachV241} from "./systems/clanWarAssaultMissionsV238";
+import {commandWarAssaultCargoV241} from "./systems/clanWarAssaultLogisticsV241";
 import styles from "./ClanWarAssaultCommandDockV235.module.css";
 
 type Command = (state: WarOperationsStateV115) => WarOperationsUpdateV115;
@@ -125,7 +126,7 @@ export default function ClanWarAssaultCommandDockV235({ world, rules, active, se
     </div>
     {field&&map&&<section className={styles.mission} aria-label="Contrat physique du terrain" data-testid="clan-assault-mission-v238">
       <div className={styles.orderStatus}><span className={styles.kicker}>{field.scenarioId}</span><strong>{field.scenarioId==="CW120-A-OR-019"?"Récupération sur "+map.name:map.name}</strong>
-        <span>{field.objectiveDone?"Objectif validé. Rejoignez la brèche puis extrayez les formations pour terminer le mandat.":field.scenarioId==="CW120-A-OR-019"?"Rendez-vous au contact, reprise du commandement, puis retour effectif des formations et patients.":"Les postes exigent présence, ordre et temps réels. Une formation qui travaille ne tire pas ; un impact ou une contestation interrompt son intervention."}</span></div>
+        <span>{field.objectiveDone?"Objectif validé. Rejoignez la brèche puis extrayez les formations pour terminer le mandat.":field.scenarioId==="CW120-A-OR-019"?"Rendez-vous au contact, reprise du commandement, puis retour effectif des formations, patients et charges encore présents.":"Les postes exigent présence, ordre et temps réels. Une formation qui travaille ne tire pas ; un impact ou une contestation interrompt son intervention."}</span></div>
       {map.briefing&&<p className={styles.batchNote}>{map.briefing}</p>}
       {warAssaultTerrainStatusV239(field)&&<p className={styles.terrainWarning} role="status">Horloge du terrain : {field.elapsedV239} · {warAssaultTerrainStatusV239(field)}</p>}
       <div className={styles.missionActions}>{map.posts.filter(post=>field.scenarioId!=="CW120-A-OR-019"||post.recoveryUsable).map(post=>{
@@ -143,6 +144,17 @@ export default function ClanWarAssaultCommandDockV235({ world, rules, active, se
             onClick={()=>onCommand(state=>commandWarAssaultNavigateV238(state,selected,post.nodeId,rules))}>Rejoindre le poste · 4 AP</button>}
         </article>;
       })}</div>
+      {field.cargoV241&&<div className={styles.missionActions} aria-label="Charges du portage">{field.cargoV241.lots.map((lot,index)=>{
+        const preview=commandWarAssaultCargoV241(world,selected,lot.id,rules),travel=commandWarAssaultCargoApproachV241(world,selected,lot.id,rules);
+        const carrying=lot.phase==="carried"&&lot.carrierTeamId===selected;
+        return <article key={lot.id} data-assault-cargo={lot.id} data-phase={lot.phase}><strong>Lot identifié {index+1}</strong>
+          <span>{lot.phase==="returned"?"Revenu au goulet":lot.phase==="lost"?"Perdu avec sa formation porteuse":lot.phase==="carried"?"Transport par "+lot.carrierTeamId:"Déposé sur le terrain"} · {lot.checkedAtElapsed===null?`contrôle ${lot.proofProgress}/2`:`contrôlé à l’échange ${lot.checkedAtElapsed}`}</span>
+          {lot.phase!=="returned"&&lot.phase!=="lost"&&<><button type="button" disabled={!active||!preview.accepted} title={preview.message}
+            data-assault-cargo-action={lot.id} onClick={()=>onCommand(state=>commandWarAssaultCargoV241(state,selected,lot.id,rules))}>{carrying?"Déposer ici":"Prendre la charge · 4 AP"}</button><small>{preview.message}</small></>}
+          {lot.phase==="waiting"&&<button type="button" disabled={!active||!travel.accepted} title={travel.message} data-assault-cargo-approach={lot.id}
+            onClick={()=>onCommand(state=>commandWarAssaultCargoApproachV241(state,selected,lot.id,rules))}>Rejoindre la charge · 4 AP</button>}
+        </article>;
+      })}</div>}
       {!!field.isolatedTeamIds.length&&<div className={styles.missionActions}>{field.isolatedTeamIds.map(id=>{
         const target=arena.actors.find(unit=>unit.teamId===id)!,preview=commandWarAssaultRendezvousV238(world,selected,id,rules),point=warAssaultActorPointV238(target,field.layoutId);
         return <article key={id}><strong>Groupe isolé · {rules.units.find(unit=>unit.id===target.unitId)?.name}</strong><span>{target.hp} PV · position {point.x.toFixed(1)} · hauteur {point.height.toFixed(1)}</span>

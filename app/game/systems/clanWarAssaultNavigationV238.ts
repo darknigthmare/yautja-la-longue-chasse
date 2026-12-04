@@ -1,3 +1,4 @@
+import { warAssaultCarriedCargoV241 } from "./clanWarAssaultLogisticsV241";
 import type { WarRulesV6 } from "./clanWarBibleV6";
 import type { WarAssaultV115, WarMissionActorV115 } from "./clanWarOperationsV115";
 import type { WarAssaultContactPolicyV236 } from "./clanWarAssaultContactV141";
@@ -61,10 +62,20 @@ function goalFor(arena: WarAssaultV115, actor: WarMissionActorV115, rules: WarRu
       const near = warAssaultDistanceV238(actor,patientPosition,map.id)<=3&&warAssaultLineOfSightV238(arena,actor,patientPosition);
       return { goal: near ? current : patient.positionV238, shoot: false, speed: 1, label: "Rejoindre le blessé" };
     }
+    if (warAssaultCarriedCargoV241(arena, id)) {
+      const retreating = arena.supportV237?.retreatRequestedAtTick != null || arena.tacticsV236?.orders[id]?.kind === "retreat";
+      const ordered = state.orders[id], held = arena.tacticsV236?.orders[id]?.kind === "hold";
+      return { goal: retreating ? warAssaultNodePositionV238(map, "entry") : held ? current : ordered ? warAssaultNodePositionV238(map, ordered.nodeId) : current,
+        shoot: false, speed: .6, label: retreating ? "Charge transportée vers le goulet" : "Portage matériel · tirs suspendus" };
+    }
     if (arena.supportV237?.retreatRequestedAtTick != null || arena.tacticsV236?.orders[id]?.kind === "retreat")
       return { goal: warAssaultNodePositionV238(map, "entry"), shoot: false, speed: 1, label: "Retour par les passages praticables" };
     if (arena.tacticsV236?.orders[id]?.kind === "hold") return { goal: current, shoot: true, speed: 1, label: "Tenir la position" };
     const ordered = state.orders[id];
+    if (ordered?.cargoIdV241) {
+      const lot = state.cargoV241?.lots.find(item => item.id === ordered.cargoIdV241);
+      return { goal: lot?.phase === "waiting" ? lot.position : current, shoot: false, speed: 1, label: "Rejoindre la charge conservée" };
+    }
     if (ordered) {
       const goal = warAssaultNodePositionV238(map, ordered.nodeId), point = warAssaultPointV238(map, goal);
       const reached = warAssaultDistanceV238(actor, { x: point.x, assaultPositionV238: goal }, map.id) <= .3;
@@ -87,9 +98,15 @@ function goalFor(arena: WarAssaultV115, actor: WarMissionActorV115, rules: WarRu
     label: defend ? "Garde du poste militaire" : "Progression vers la brèche alliée" };
 }
 function advance(arena: WarAssaultV115, map: WarAssaultLayoutV238, movers: readonly { actor: WarMissionActorV115; speed: number }[],
-  routes: Map<string, WarAssaultRouteV238 | null>) {
+  routes: Map<string, WarAssaultRouteV238 | null>, rules: WarRulesV6) {
   const plans = new Map<string, { leg: WarAssaultRouteLegV238; to: number }>();
   const alive = arena.actors.filter(actor => actor.hp > 0);
+  const heavy = (actor: WarMissionActorV115) => !!warAssaultCarriedCargoV241(arena, actor.teamId) || (rules.units.find(unit => unit.id === actor.unitId)?.commandPoints ?? 0) > 3;
+  const heavyClaims = new Map<string, string>();
+  for (const actor of alive) {
+    const position = actor.assaultPositionV238!, path = map.edges.find(edge => edge.id === position.edgeId)!;
+    if (path.exclusiveHeavyV241 && heavy(actor) && position.offset > .001 && position.offset < warAssaultEdgeLengthV238(map, path) - .001) heavyClaims.set(path.id, actor.id);
+  }
   // Two allied branches may reach a merge within the formation clearance at
   // the same time. Give one branch priority and make the other physically
   // yield on its own edge. This spends normal movement, preserves all actors
@@ -146,6 +163,11 @@ function advance(arena: WarAssaultV115, map: WarAssaultLayoutV238, movers: reado
     if (yielding.has(actor.id)) { plans.set(actor.id, yielding.get(actor.id)!); continue; }
     const leg = routes.get(actor.id)?.legs[0]; if (!leg) continue;
     const path = map.edges.find(edge => edge.id === leg.edgeId)!, direction = Math.sign(leg.to - leg.from);
+    if (path.exclusiveHeavyV241 && heavy(actor)) {
+      const owner = heavyClaims.get(path.id);
+      if (owner && owner !== actor.id) continue;
+      heavyClaims.set(path.id, actor.id);
+    }
     let distance = Math.min(Math.abs(leg.to - leg.from), speed * path.speed);
     const start = warAssaultPointV238(map, { edgeId: leg.edgeId, offset: leg.from });
     const end = warAssaultPointV238(map, { edgeId: leg.edgeId, offset: leg.from + direction * distance });
@@ -197,7 +219,7 @@ export function prepareWarAssaultNavigationV238(arena: WarAssaultV115, rules: Wa
     ...terrain,
     distanceFor: (a, b) => warAssaultDistanceV238(a, b, map.id),
     canTarget: (a, b) => warAssaultTargetableV238(arena, a, b, rules),
-    moveActors: (_actors, movers) => advance(arena, map, movers, routes),
+    moveActors: (_actors, movers) => advance(arena, map, movers, routes, rules),
     intentFor(actor) {
       const goal = goals.get(actor.id)!, route = routes.get(actor.id);
       const id = actor.teamId, tactics = arena.tacticsV236!;

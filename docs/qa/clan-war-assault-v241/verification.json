@@ -1,0 +1,191 @@
+{
+  "schema": "clan-war-assault-verification-v241",
+  "recordedAt": "2026-12-04T22:18:52.070Z",
+  "baseCommit": "41812772155fceaf19361b7bde4d9d44cf45b472",
+  "scope": {
+    "authoredLayouts": 8,
+    "contracts": 9,
+    "addedContracts": [
+      {
+        "id": "CW120-A-OR-002",
+        "title": "Couper le renfort adverse"
+      },
+      {
+        "id": "CW120-A-OR-018",
+        "title": "Conserver le portage"
+      }
+    ],
+    "recovery": "CW120-A-OR-019 reuses the actual preserved layout, clock, cargo and gate state; cargo-only sites remain recoverable."
+  },
+  "sourceTests": {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/clan-war-assault-hud.test.mjs",
+      "tests/clan-war-assault-arrivals-and-contact.test.mjs",
+      "tests/clan-war-assault-special-v117.test.mjs",
+      "tests/clan-war-assault-command-v235.test.mjs",
+      "tests/clan-war-assault-terrain-v236.test.mjs",
+      "tests/clan-war-assault-care-v237.test.mjs",
+      "tests/clan-war-assault-maps-v238.test.mjs",
+      "tests/clan-war-assault-maps-v239.test.mjs",
+      "tests/clan-war-assault-maps-v240.test.mjs",
+      "tests/clan-war-operations-v115.test.mjs",
+      "tests/clan-war-assault-replay-v115.test.mjs",
+      "tests/clan-war-assault-logistics-v241.test.mjs"
+    ],
+    "log": "docs/qa/clan-war-assault-v241/tests.txt",
+    "files": 12,
+    "tests": 123,
+    "passed": 123,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 24249.483038,
+    "newTests": 13,
+    "fixtureBoundary": "Edge-case tests explicitly arrange AP, positions or health; those fixtures are not native route proofs.",
+    "earlierAttempt": {
+      "log": "docs/qa/clan-war-assault-v241/tests-parallel-attempt.txt",
+      "status": "failed",
+      "testsReported": 82,
+      "passed": 81,
+      "failed": 1,
+      "failure": "V240 worker ended with test failed; no assertion detail or established infrastructure cause.",
+      "resolution": "All 123 tests across the explicit twelve-file suite passed with --test-concurrency=1."
+    },
+    "afterRunEdits": [
+      "Removed an unused type import from the logistics module; native proof rerun afterwards.",
+      "Stage gate screen presentation now labels a closed gate without depicting collapse rubble; UI integration validation is recorded in the root V241 proof."
+    ]
+  },
+  "nativeEngineRoutes": {
+    "command": [
+      "node",
+      "scripts/qa-clan-war-assault-v241.mjs"
+    ],
+    "proof": "docs/qa/clan-war-assault-v241/native-routes.json",
+    "stdout": "docs/qa/clan-war-assault-v241/native-routes.txt",
+    "sourceHashesMatch": true,
+    "fixtureBoundary": "Only initial exercise roster is selected from unchanged V6 roles; subsequent accepted commands, AP, positions, readiness, health, waves and objective flags remain native.",
+    "sourceEnemiesActive": true,
+    "results": [
+      {
+        "scenario": "CW120-A-OR-002",
+        "exchanges": 63,
+        "acceptedCommands": 74,
+        "outcome": "victory",
+        "replayVerified": true,
+        "interdict": {
+          "observed": {
+            "rivalId": "rival-8",
+            "observerTeamId": "v241-team-0",
+            "elapsed": 19
+          },
+          "closedAtElapsed": 35
+        },
+        "maxLoadedGroupsOnPontoon": 0
+      },
+      {
+        "scenario": "CW120-A-OR-018",
+        "exchanges": 162,
+        "acceptedCommands": 180,
+        "outcome": "victory",
+        "replayVerified": true,
+        "cargo": {
+          "lots": [
+            {
+              "id": "portage-lot-1",
+              "phase": "returned",
+              "position": {
+                "edgeId": "entry-road",
+                "offset": 2.7999999999999976
+              },
+              "carrierTeamId": null,
+              "returnedByTeamId": "v241-team-0",
+              "lostWithTeamId": null,
+              "proofProgress": 2,
+              "checkedAtElapsed": 74
+            },
+            {
+              "id": "portage-lot-2",
+              "phase": "returned",
+              "position": {
+                "edgeId": "entry-road",
+                "offset": 2.7999999999999976
+              },
+              "carrierTeamId": null,
+              "returnedByTeamId": "v241-team-1",
+              "lostWithTeamId": null,
+              "proofProgress": 2,
+              "checkedAtElapsed": 92
+            }
+          ]
+        },
+        "maxLoadedGroupsOnPontoon": 1
+      }
+    ],
+    "cargoRecovery": {
+      "firstExchanges": 19,
+      "rescueExchanges": 40,
+      "firstOutcome": "retreat",
+      "rescueOutcome": "victory",
+      "replaysVerified": true,
+      "retainedCargoIds": [
+        "portage-lot-1",
+        "portage-lot-2"
+      ],
+      "noStrandedFormationAtRecoveryStart": true,
+      "originalFailedObjectiveRewritten": false
+    }
+  },
+  "staticChecks": {
+    "gitDiffCheckOwnedTrackedFiles": "passed",
+    "qaScriptNodeSyntax": "passed",
+    "strictTypeScript": "Integration validation owned by root; no claim in this assault proof.",
+    "commonLintAndRegression": "Integration validation owned by root; no claim in this assault proof."
+  },
+  "browser": {
+    "exercisedByThisProof": false,
+    "browserVictory": false,
+    "fpsMeasured": false
+  },
+  "evidenceGuidance": [
+    "AGENTS.md",
+    "docs/GAMEDEV_AGENT_GUIDE.md",
+    "node_modules/next/dist/docs/01-app/02-guides/interactive-apps.md",
+    "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9/router/references/custom-engines.md",
+    "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9/skills/disciplines/level-design/SKILL.md"
+  ],
+  "limitations": [
+    "The V120 catalogue remains design-only; this is not certification of all 300 variants.",
+    "Coordinates, timings and the partition into two finite cargo lots are authored exercise tuning.",
+    "Two U19 formations are two groups with source member identities, not two invented individual porters.",
+    "No added corrosive-fog damage system, mask-interference system or complete biome-specific environment art.",
+    "Save consistency checks do not authenticate a signed history of all past commands.",
+    "No new global campaign-resource transaction and no Next production build claim.",
+    "Art provenance and shared UI/browser validation belong to their separate V241 proofs."
+  ],
+  "sourceHashes": {
+    "app/game/systems/clanWarAssaultMapsV238.ts": "21942eb83d6e3148d7f5605da17036db4dc87e8c80261d91be551fdb2726c77c",
+    "app/game/systems/clanWarAssaultMissionsV238.ts": "cec33076fd685ea4d9588afd79b5fb930d74337decdec3aee31b977babd37fe4",
+    "app/game/systems/clanWarAssaultNavigationV238.ts": "2b1ab9f49d1c31d0ce23616baee70511f4e9d2dbcf9fca45aaba2592019f107f",
+    "app/game/systems/clanWarAssaultRegistryV238.ts": "559b07496147ffd135db46d029a7c6223046abf2b2324f99d3cc762149afd4d4",
+    "app/game/systems/clanWarAssaultLogisticsV241.ts": "f9f35ba2d3e0e15a42618a4fede0ccc6070d5bd79ee87ee411a99b273b62cfb9",
+    "app/game/systems/clanWarOperationsV115.ts": "a545f1674342c2e47b23d9c79f421772763d7e8d9f59018b91b0222643d61e55",
+    "app/game/ClanWarAssaultCommandDockV235.tsx": "9221eaf7ac1b2dc60e8d40aa1c02e0f91a86343ae57a699355486a696a4faed8",
+    "app/game/ClanWarAssaultStageV234.tsx": "dfe17ff006e7688528210c8461c43cf467394d47458bb37d3f2a18f42581f8eb",
+    "scripts/replay-clan-war-assault-v115.mjs": "083a256218c18bb32a94e8c254039f440f9f4b52e46a91b65f1f0fdab0c0f19e",
+    "scripts/qa-clan-war-assault-v241.mjs": "313d72714d6dee7873dc2408c60bd0823db8c636a934fed11680770ab019630b",
+    "tests/clan-war-assault-logistics-v241.test.mjs": "be463307d06ab7756df9f7317389104fd4936ff4871d074567906a306b0ebc94",
+    "tests/clan-war-assault-maps-v240.test.mjs": "87fca0fa7b90b8eb6e5c26a402b559bf9baf87da040f3b47a1a7eca87bd4f19a",
+    "docs/clan-war-assault-maps-v241.md": "5a4f4e4a5c438eecfb5af271ed40a6e909af5351689814e0c2c08d4849315c94"
+  },
+  "proofHashes": {
+    "docs/qa/clan-war-assault-v241/tests.txt": "c3b027c04c984787e2450cd3bfb8fbdd27eb79eb18258df1e7663f1366412e0b",
+    "docs/qa/clan-war-assault-v241/tests-parallel-attempt.txt": "a9679cdd832c489e40d20b94b57ae43c21830555ed7936dbe036d99bcb91674b",
+    "docs/qa/clan-war-assault-v241/native-routes.json": "66b854bce25d36a3f6da4b3b1de6cac544596fd26562334f5464e7cd5f4f0aa6",
+    "docs/qa/clan-war-assault-v241/native-routes.txt": "2cc84b4a48ae696f9e5fc8acc28a1dcf87c75a6d74306c9ddb98090cb90be34e"
+  }
+}

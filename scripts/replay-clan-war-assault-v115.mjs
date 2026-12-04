@@ -29,7 +29,8 @@ const exportsByFile = {
   clanWarBaseScreenV144: ['commandWarAssaultBaseScreenV144'],
   clanWarAssaultTerrainV236: ['commandWarAssaultOrderV236', 'commandWarAssaultSkillV236'],
   clanWarAssaultCareV237: ['commandWarAssaultRescueV237', 'commandWarAssaultStabilizeV237', 'cancelWarAssaultSupportV237'],
-  clanWarAssaultMissionsV238: ['commandWarAssaultNavigateV238','commandWarAssaultPostV238','cancelWarAssaultPostV238','commandWarAssaultRendezvousV238'],
+  clanWarAssaultMissionsV238: ['commandWarAssaultNavigateV238','commandWarAssaultPostV238','cancelWarAssaultPostV238','commandWarAssaultRendezvousV238','commandWarAssaultCargoApproachV241'],
+  clanWarAssaultLogisticsV241: ['commandWarAssaultCargoV241'],
   clanWarAssaultMapsV238: ['warAssaultLayoutV238'],
 };
 const orders = {
@@ -62,6 +63,8 @@ const orders = {
   'cancel-support': ['cancelWarAssaultSupportV237', 1],
   navigate: ['commandWarAssaultNavigateV238',2],
   post: ['commandWarAssaultPostV238',2],
+  cargo: ['commandWarAssaultCargoV241',2],
+  'cargo-approach': ['commandWarAssaultCargoApproachV241',2],
   'cancel-post': ['cancelWarAssaultPostV238',1],
   rendezvous: ['commandWarAssaultRendezvousV238',2],
 };
@@ -104,8 +107,8 @@ function readRecipe(recipe) {
     }
   }
   const {initial, startedAt, targetId, teamIds, commands, finish} = recipe;
-  if(recipe.assaultScenarioId!==undefined&&!['CW120-A-OR-001','CW120-A-OR-004','CW120-A-OR-005','CW120-A-OR-006','CW120-A-OR-010','CW120-A-OR-019','CW120-A-OR-020'].includes(recipe.assaultScenarioId))throw new Error('Contrat de terrain inconnu.');
-  if(recipe.recoveryLayoutId!==undefined&&!['CW120-A-OR-001','CW120-A-OR-004','CW120-A-OR-005','CW120-A-OR-006','CW120-A-OR-010','CW120-A-OR-020'].includes(recipe.recoveryLayoutId))throw new Error('Terrain de récupération inconnu.');
+  if(recipe.assaultScenarioId!==undefined&&!['CW120-A-OR-001','CW120-A-OR-002','CW120-A-OR-018','CW120-A-OR-004','CW120-A-OR-005','CW120-A-OR-006','CW120-A-OR-010','CW120-A-OR-019','CW120-A-OR-020'].includes(recipe.assaultScenarioId))throw new Error('Contrat de terrain inconnu.');
+  if(recipe.recoveryLayoutId!==undefined&&!['CW120-A-OR-001','CW120-A-OR-002','CW120-A-OR-018','CW120-A-OR-004','CW120-A-OR-005','CW120-A-OR-006','CW120-A-OR-010','CW120-A-OR-020'].includes(recipe.recoveryLayoutId))throw new Error('Terrain de récupération inconnu.');
   if(recipe.recoveryTeamIds!==undefined&&(!Array.isArray(recipe.recoveryTeamIds)||recipe.recoveryTeamIds.length>3||!recipe.recoveryTeamIds.every(isId)||new Set(recipe.recoveryTeamIds).size!==recipe.recoveryTeamIds.length))throw new Error('Lot de récupération invalide.');
   return {schema: recipeSchema, initial, startedAt, targetId, teamIds, commands, finish,
     ...(recipe.assaultScenarioId?{assaultScenarioId:recipe.assaultScenarioId}:{}),...(recipe.recoveryLayoutId?{recoveryLayoutId:recipe.recoveryLayoutId}:{}),
