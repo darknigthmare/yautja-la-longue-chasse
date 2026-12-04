@@ -1,0 +1,235 @@
+[
+  {
+    "unitId": "W3-U17",
+    "label": "Équipe d’extraction — portage",
+    "source": "u17-carry-right-original.png",
+    "identityFamily": "generated-v236",
+    "motion": "carry",
+    "actionSemantic": "carry-wounded",
+    "presentation": "two-porters-with-anonymous-covered-patient",
+    "fps": 6,
+    "loop": true,
+    "pivotKind": "formation",
+    "sourceIds": [
+      "W3-U17:C22",
+      "W3-U17:M22",
+      "W3-U17:N22"
+    ],
+    "references": [
+      "public/game/clan-war/v236/units/u17/right/walk-00.png",
+      "public/game/clan-war/v236/units/u17/left/walk-00.png"
+    ],
+    "review": "Two identifiable adult U17 porters hold connected rail handles around one covered anonymous patient. Four distinct loaded walking poses face right; hand/arm occlusions are retained. The generic patient cannot identify the real rescued member.",
+    "cells": [
+      {
+        "facing": "right",
+        "index": 0,
+        "bounds": [
+          0,
+          0,
+          763,
+          543
+        ]
+      },
+      {
+        "facing": "right",
+        "index": 1,
+        "bounds": [
+          763,
+          0,
+          1448,
+          543
+        ]
+      },
+      {
+        "facing": "right",
+        "index": 2,
+        "bounds": [
+          0,
+          543,
+          769,
+          1086
+        ]
+      },
+      {
+        "facing": "right",
+        "index": 3,
+        "bounds": [
+          769,
+          543,
+          1448,
+          1086
+        ]
+      }
+    ]
+  },
+  {
+    "unitId": "W3-U17",
+    "label": "Équipe d’extraction — portage",
+    "source": "u17-carry-left-original.png",
+    "identityFamily": "generated-v236",
+    "motion": "carry",
+    "actionSemantic": "carry-wounded",
+    "presentation": "two-porters-with-anonymous-covered-patient",
+    "fps": 6,
+    "loop": true,
+    "pivotKind": "formation",
+    "sourceIds": [
+      "W3-U17:C22",
+      "W3-U17:M22",
+      "W3-U17:N22"
+    ],
+    "references": [
+      "public/game/clan-war/v236/units/u17/right/walk-00.png",
+      "public/game/clan-war/v236/units/u17/left/walk-00.png",
+      "art-source/clan-war-v238/u17-carry-right-original.png"
+    ],
+    "review": "Independent left-facing group keeps near left arms and far right shoulder armour. The same kind of stretcher and covered generic patient is present. Four distinguishable loaded walking poses; precise gait continuity still requires human/in-game review.",
+    "cells": [
+      {
+        "facing": "left",
+        "index": 0,
+        "bounds": [
+          0,
+          0,
+          751,
+          543
+        ]
+      },
+      {
+        "facing": "left",
+        "index": 1,
+        "bounds": [
+          751,
+          0,
+          1448,
+          543
+        ]
+      },
+      {
+        "facing": "left",
+        "index": 2,
+        "bounds": [
+          0,
+          543,
+          755,
+          1086
+        ]
+      },
+      {
+        "facing": "left",
+        "index": 3,
+        "bounds": [
+          755,
+          543,
+          1448,
+          1086
+        ]
+      }
+    ]
+  },
+  {
+    "unitId": "W3-U18",
+    "label": "Soigneur de terrain — stabilisation",
+    "source": "u18-stabilize-original.png",
+    "identityFamily": "generated-v236",
+    "motion": "stabilize",
+    "actionSemantic": "field-stabilize",
+    "presentation": "single-medic-toward-off-sprite-patient",
+    "fps": 4,
+    "loop": false,
+    "pivotKind": "body",
+    "sourceIds": [
+      "W3-U18:C23",
+      "W3-U18:M23",
+      "W3-U18:N23"
+    ],
+    "references": [
+      "public/game/clan-war/v236/units/u18/right/walk-00.png",
+      "public/game/clan-war/v236/units/u18/left/walk-00.png"
+    ],
+    "review": "Single injector stays in the anatomical left hand; orange right wrist computer and right hip vials retain their sides. Preparation, intervention gesture, check and retraction differ visibly. No patient is embedded and no injury is depicted.",
+    "cells": [
+      {
+        "facing": "right",
+        "index": 0,
+        "bounds": [
+          0,
+          0,
+          351,
+          543
+        ]
+      },
+      {
+        "facing": "right",
+        "index": 1,
+        "bounds": [
+          351,
+          0,
+          735,
+          543
+        ]
+      },
+      {
+        "facing": "right",
+        "index": 2,
+        "bounds": [
+          735,
+          0,
+          1112,
+          543
+        ]
+      },
+      {
+        "facing": "right",
+        "index": 3,
+        "bounds": [
+          1112,
+          0,
+          1448,
+          543
+        ]
+      },
+      {
+        "facing": "left",
+        "index": 0,
+        "bounds": [
+          0,
+          543,
+          326,
+          1086
+        ]
+      },
+      {
+        "facing": "left",
+        "index": 1,
+        "bounds": [
+          326,
+          543,
+          704,
+          1086
+        ]
+      },
+      {
+        "facing": "left",
+        "index": 2,
+        "bounds": [
+          704,
+          543,
+          1095,
+          1086
+        ]
+      },
+      {
+        "facing": "left",
+        "index": 3,
+        "bounds": [
+          1095,
+          543,
+          1448,
+          1086
+        ]
+      }
+    ]
+  }
+]

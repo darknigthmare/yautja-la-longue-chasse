@@ -1,0 +1,1665 @@
+{
+  "baselineCommit": "55814456bd4751b6a36c6f98aca3b09566f3b978",
+  "publicationCommit": "a4c2465094c94d9a7f627a4132e1e8fd25a2a6cb",
+  "sourcePr": 254,
+  "sourceWave": "V238",
+  "pullRequests": [
+    {
+      "number": 116,
+      "title": "docs: bible de campagne, continuité et suivi de production",
+      "head": "claude/bible-de-campagne",
+      "head_sha": "0cc4923f47aee54199c80eacbe91f22076044546",
+      "state": "closed",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/116",
+      "updated_at": "2026-11-06T15:52:52Z"
+    },
+    {
+      "number": 146,
+      "title": "Reprise des archives du projet : sprites, DLC, packs et prompts",
+      "head": "codex/project-archive-recovery-20261117",
+      "head_sha": "6e2a5546bd75e95901235af8d503621d0bc2201d",
+      "state": "closed",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/146",
+      "updated_at": "2026-12-02T12:52:22Z"
+    },
+    {
+      "number": 234,
+      "title": "Yautja — personnalisation V187–V203, portraits, HUD et arrivée planétaire",
+      "head": "feat/customisation-v187-v203-sprites",
+      "head_sha": "e1608beeeb25d383ba127603e00d5b0b8a92834e",
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/234",
+      "updated_at": "2026-12-02T12:53:21Z"
+    },
+    {
+      "number": 236,
+      "title": "Yautja — campagne, chasses, Warp, coopération et monde ouvert (V204–V230)",
+      "head": "claude/bible-manquants-v204",
+      "head_sha": "d9b316b8b94c7c4663738113259fa666124c172c",
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/236",
+      "updated_at": "2026-12-03T13:23:37Z"
+    },
+    {
+      "number": 241,
+      "title": "Yautja · Tenues d’apprentissage des 17 gabarits jouables et HUD de campagne",
+      "head": "art/tenues-apprentissage-v214",
+      "head_sha": "73c69450c22c2504977c3a2aba8541ce692f238f",
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/241",
+      "updated_at": "2026-12-02T13:42:22Z"
+    },
+    {
+      "number": 252,
+      "title": "Raccorder la personnalisation, les campagnes et 800 décors aux essais natifs",
+      "head": "codex/bible-consolidation-20261203",
+      "head_sha": "15c78e760604a2af57b90310f29e41d69f6d9ea1",
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/252",
+      "updated_at": "2026-12-03T22:28:04Z"
+    },
+    {
+      "number": 254,
+      "title": "Assaut et RTS 2,5D — reliefs, 10 contrats et 515 sprites indépendants V238",
+      "head": "feat/clan-war-rts25d-assault-art",
+      "head_sha": "a4c2465094c94d9a7f627a4132e1e8fd25a2a6cb",
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/254",
+      "updated_at": "2026-12-04T17:05:00Z"
+    },
+    {
+      "number": 255,
+      "title": "Monde natal · Traversée V236–V240 : réseau, sorties mixtes et exploration",
+      "head": "feat/homeworld-traversee-v236",
+      "head_sha": "730bf15ae36594d05bce5d698f5c85f273a2fde0",
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/255",
+      "updated_at": "2026-12-04T17:54:58Z"
+    },
+    {
+      "number": 257,
+      "title": "Personnalisation LOT07–09 — 35 équipements et 9 études de corps",
+      "head": "feat/customisation-arsenal-lot08",
+      "head_sha": "c741751e83c3b1f02a070aea1dd7ec6308de453c",
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/257",
+      "updated_at": "2026-12-04T16:59:00Z"
+    }
+  ],
+  "images": [
+    {
+      "file": "art-source/clan-war-v238/u17-carry-right-original.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1692333,
+      "sha256": "762591291c6f7afeef7c68a7db9c6770b0550dd177a0358e2d3e45582b684de2",
+      "gitBlobSha1": "0a6a91755b38e57a5668813b7940da190f4cacc9",
+      "transparentPixels": 762588,
+      "maxAlpha": 255,
+      "byteIdenticalToToolOutput": true,
+      "saturatedRedOpacity": {
+        "total": 8852,
+        "alpha0": 0,
+        "alpha1to3": 8852,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "references": [
+        {
+          "path": "public/game/clan-war/v236/units/u17/right/walk-00.png",
+          "sha256": "7ac30fc4c0c2282e91401fb3a8abf8bda32cb342bfd5a438ad342bcaba398136"
+        },
+        {
+          "path": "public/game/clan-war/v236/units/u17/left/walk-00.png",
+          "sha256": "5ab23514b6e7ab418aed92e6f769db891292ee4a5b82c45604ece3dbc1105ec2"
+        }
+      ],
+      "sourceIds": [
+        "W3-U17:C22",
+        "W3-U17:M22",
+        "W3-U17:N22"
+      ],
+      "visualReview": "Two identifiable adult U17 porters hold connected rail handles around one covered anonymous patient. Four distinct loaded walking poses face right; hand/arm occlusions are retained. The generic patient cannot identify the real rescued member.",
+      "unitId": "W3-U17",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v238",
+      "presentation": "two-porters-with-anonymous-covered-patient",
+      "referenceBodyHeights": {
+        "right": 413
+      },
+      "sourcePath": "art-source/clan-war-v238/u17-carry-right-original.png",
+      "gitBlob": "0a6a91755b38e57a5668813b7940da190f4cacc9",
+      "kindOfSource": "original",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "file": "art-source/clan-war-v238/u17-carry-left-original.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1600666,
+      "sha256": "ced41d1f31b8e9f19f8a866934fcac906ac1b4ac706c2c1fc2e19b373a6b0200",
+      "gitBlobSha1": "9362a8e72ea1c04dd000bbbe39aa06d18571b2ba",
+      "transparentPixels": 911306,
+      "maxAlpha": 255,
+      "byteIdenticalToToolOutput": true,
+      "saturatedRedOpacity": {
+        "total": 6919,
+        "alpha0": 0,
+        "alpha1to3": 6919,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "references": [
+        {
+          "path": "public/game/clan-war/v236/units/u17/right/walk-00.png",
+          "sha256": "7ac30fc4c0c2282e91401fb3a8abf8bda32cb342bfd5a438ad342bcaba398136"
+        },
+        {
+          "path": "public/game/clan-war/v236/units/u17/left/walk-00.png",
+          "sha256": "5ab23514b6e7ab418aed92e6f769db891292ee4a5b82c45604ece3dbc1105ec2"
+        },
+        {
+          "path": "art-source/clan-war-v238/u17-carry-right-original.png",
+          "sha256": "762591291c6f7afeef7c68a7db9c6770b0550dd177a0358e2d3e45582b684de2"
+        }
+      ],
+      "sourceIds": [
+        "W3-U17:C22",
+        "W3-U17:M22",
+        "W3-U17:N22"
+      ],
+      "visualReview": "Independent left-facing group keeps near left arms and far right shoulder armour. The same kind of stretcher and covered generic patient is present. Four distinguishable loaded walking poses; precise gait continuity still requires human/in-game review.",
+      "unitId": "W3-U17",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v238",
+      "presentation": "two-porters-with-anonymous-covered-patient",
+      "referenceBodyHeights": {
+        "left": 419
+      },
+      "sourcePath": "art-source/clan-war-v238/u17-carry-left-original.png",
+      "gitBlob": "9362a8e72ea1c04dd000bbbe39aa06d18571b2ba",
+      "kindOfSource": "original",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "file": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1843432,
+      "sha256": "55e4be6300d31d62b3041cdd41c46a55db625665d86c434f9fb05937a788647d",
+      "gitBlobSha1": "4b02756625620f2b020e158fb453bc4ae6bd96dc",
+      "transparentPixels": 882882,
+      "maxAlpha": 255,
+      "byteIdenticalToToolOutput": true,
+      "saturatedRedOpacity": {
+        "total": 8872,
+        "alpha0": 0,
+        "alpha1to3": 8872,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "references": [
+        {
+          "path": "public/game/clan-war/v236/units/u18/right/walk-00.png",
+          "sha256": "bcb92e2fac3aa2c3aa5ef69607412c16846cfe5591ea24cb6defbdb18fa63663"
+        },
+        {
+          "path": "public/game/clan-war/v236/units/u18/left/walk-00.png",
+          "sha256": "6aab657b6a5d21cd383ae5891f0515f48338dc953508037810c3f62ce1d11878"
+        }
+      ],
+      "sourceIds": [
+        "W3-U18:C23",
+        "W3-U18:M23",
+        "W3-U18:N23"
+      ],
+      "visualReview": "Single injector stays in the anatomical left hand; orange right wrist computer and right hip vials retain their sides. Preparation, intervention gesture, check and retraction differ visibly. No patient is embedded and no injury is depicted.",
+      "unitId": "W3-U18",
+      "motion": "stabilize",
+      "actionSemantic": "field-stabilize",
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v238",
+      "presentation": "single-medic-toward-off-sprite-patient",
+      "referenceBodyHeights": {
+        "right": 497,
+        "left": 500
+      },
+      "sourcePath": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "gitBlob": "4b02756625620f2b020e158fb453bc4ae6bd96dc",
+      "kindOfSource": "original",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "file": "art-source/clan-war-v238/relay-kit-original.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1843349,
+      "sha256": "7bd6692ba45c2f6484ebe122218ea57e87e14a03ca46fb02607feb1c172748d5",
+      "gitBlobSha1": "36e7ea9e6297162272802c15eae137cddbdf2fb5",
+      "transparentPixels": 768350,
+      "maxAlpha": 255,
+      "byteIdenticalToToolOutput": true,
+      "saturatedRedOpacity": {
+        "total": 484,
+        "alpha0": 0,
+        "alpha1to3": 484,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "references": [
+        {
+          "path": "public/game/clan-war/v237/terrain/mission-circuit-intact.png",
+          "sha256": "81cb5a2f63fd1a842a1983f855e5e2b9c290acec3ba326bbad78f31ce88dbae2"
+        },
+        {
+          "path": "public/game/clan-war/v235/terrain/relay-active.png",
+          "sha256": "14e21a25299af1357c8b505a2f11b29c7bd1cdf2fe3073ba4baeb16d8fc5000d"
+        }
+      ],
+      "sourceIds": [
+        "W3-RTS07:E12",
+        "W3-RTS07:I12",
+        "W3-RTS07:K12",
+        "W3-RTS07:L12",
+        "W3-MAP04:H9",
+        "W3-MAP04:I9",
+        "CW120-A-OR-004"
+      ],
+      "visualReview": "Paired physical changes: damaged portable box, buckled opaque panel and mechanically retracted bolt. Matching source scale is preserved through shared referenceHeight per pair.",
+      "provenance": "generated-v238",
+      "sourcePath": "art-source/clan-war-v238/relay-kit-original.png",
+      "gitBlob": "36e7ea9e6297162272802c15eae137cddbdf2fb5",
+      "kindOfSource": "original",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "file": "art-source/clan-war-v238/root-bridge-original.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1921138,
+      "sha256": "b9fd237eb9022ce397292aa54ac3bf9009ff680fc9c97812b87c1dab9e80d346",
+      "gitBlobSha1": "a9cddcfb6d63cf4c722eff593c21b2b3ae3196d9",
+      "transparentPixels": 1109542,
+      "maxAlpha": 254,
+      "byteIdenticalToToolOutput": true,
+      "saturatedRedOpacity": {
+        "total": 0,
+        "alpha0": 0,
+        "alpha1to3": 0,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 0
+      },
+      "references": [
+        {
+          "path": "public/game/clan-war/v234/terrain/bridge.png",
+          "sha256": "3d1ddaf0e02375b3dc8a2ae1282abb943703e8ad14c915c07291d717f8934673"
+        },
+        {
+          "path": "public/game/clan-war/v235/terrain/jungle-tree.png",
+          "sha256": "af35de019a81ede73e4400938fa96efd9dc2cd2403adb439fa4e54725a33889a"
+        }
+      ],
+      "sourceIds": [
+        "W3-RTS12:I17",
+        "W3-RTS12:L17",
+        "W3-MAP06:G11"
+      ],
+      "visualReview": "Narrow continuous wooden tread inside braided root rails. Open space beneath remains transparent. Original root crossing, distinct from existing stone bridge.",
+      "provenance": "generated-v238",
+      "sourcePath": "art-source/clan-war-v238/root-bridge-original.png",
+      "gitBlob": "a9cddcfb6d63cf4c722eff593c21b2b3ae3196d9",
+      "kindOfSource": "original",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "file": "art-source/clan-war-v238/collapse-rubble-original.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1253787,
+      "sha256": "3c569e23e429efbb51e82071c73b7777a48485e50af2893b501b7f114b7b7f9e",
+      "gitBlobSha1": "77f9b6c946915c3f21290e4b7d7d12eed8805173",
+      "transparentPixels": 1088574,
+      "maxAlpha": 255,
+      "byteIdenticalToToolOutput": true,
+      "saturatedRedOpacity": {
+        "total": 228,
+        "alpha0": 0,
+        "alpha1to3": 228,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "references": [
+        {
+          "path": "public/game/clan-war/v235/terrain/ruined-arch.png",
+          "sha256": "28a948bcf1151ffc5a96dfcd3dda3f5b84334696c3241d699341a866e089b8fb"
+        },
+        {
+          "path": "public/game/clan-war/v235/terrain/relay-active.png",
+          "sha256": "14e21a25299af1357c8b505a2f11b29c7bd1cdf2fe3073ba4baeb16d8fc5000d"
+        }
+      ],
+      "sourceIds": [
+        "W3-RTS08:I13",
+        "W3-RTS08:L13",
+        "CW120-A-OR-019"
+      ],
+      "visualReview": "Compact solid mound of broken stone and dark alloy with bronze ribs, no surviving intact panel or arch. Its collision and visibility effects belong to gameplay, not to this image.",
+      "provenance": "generated-v238",
+      "sourcePath": "art-source/clan-war-v238/collapse-rubble-original.png",
+      "gitBlob": "77f9b6c946915c3f21290e4b7d7d12eed8805173",
+      "kindOfSource": "original",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "file": "art-source/clan-war-v238/coastal-transport-original.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1913742,
+      "sha256": "ff609547da33a12f02e291a347ceafc1f53fdc71bc8d9893873632d94d818d68",
+      "gitBlobSha1": "135ba6806b752c4fdd8596dfee8ffc06e0a19b87",
+      "transparentPixels": 1047852,
+      "maxAlpha": 254,
+      "byteIdenticalToToolOutput": true,
+      "saturatedRedOpacity": {
+        "total": 0,
+        "alpha0": 0,
+        "alpha1to3": 0,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 0
+      },
+      "references": [
+        {
+          "path": "public/game/clan-war/v235/terrain/relay-active.png",
+          "sha256": "14e21a25299af1357c8b505a2f11b29c7bd1cdf2fe3073ba4baeb16d8fc5000d"
+        }
+      ],
+      "sourceIds": [
+        "W3-RTS16:E21",
+        "W3-RTS16:I21",
+        "W3-RTS16:L21"
+      ],
+      "visualReview": "Original neutral shallow-draft utility transport, empty cargo deck and closed bow ramp, no passengers or weapons. One fixed isometric view; vehicle motion/occupancy remain gameplay states.",
+      "provenance": "generated-v238",
+      "sourcePath": "art-source/clan-war-v238/coastal-transport-original.png",
+      "gitBlob": "135ba6806b752c4fdd8596dfee8ffc06e0a19b87",
+      "kindOfSource": "original",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U17",
+      "facing": "right",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "frameIndex": 0,
+      "file": "public/game/clan-war/v238/units/u17/right/carry-00.png",
+      "source": "art-source/clan-war-v238/u17-carry-right-original.png",
+      "sourceRect": [
+        4,
+        51,
+        729,
+        427
+      ],
+      "sourceCell": [
+        0,
+        0,
+        763,
+        543
+      ],
+      "bytes": 436837,
+      "sha256": "8984c9a9d7f44feb2dcbae1a5ac0888e1e4c9526da84b9707ac4b8835635e5c6",
+      "gitBlobSha1": "1b12c61f4c85c0771af5a9ed48307798d7892b0b",
+      "rawPixelSha256": "5c1f055b397ec19727e28ad390f32eeb76a3d5674c8a60cfb3ae28a86c806565",
+      "width": 729,
+      "height": 427,
+      "pivot": [
+        346,
+        417
+      ],
+      "meaningfulSilhouetteHeight": 411,
+      "meaningfulPixels": 112016,
+      "fullyTransparentPixels": 121634,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 2364,
+        "alpha0": 0,
+        "alpha1to3": 2364,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u17/right/carry-00.png",
+      "gitBlob": "1b12c61f4c85c0771af5a9ed48307798d7892b0b",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U17",
+      "facing": "right",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "frameIndex": 1,
+      "file": "public/game/clan-war/v238/units/u17/right/carry-01.png",
+      "source": "art-source/clan-war-v238/u17-carry-right-original.png",
+      "sourceRect": [
+        793,
+        51,
+        600,
+        431
+      ],
+      "sourceCell": [
+        763,
+        0,
+        1448,
+        543
+      ],
+      "bytes": 396854,
+      "sha256": "26cc641251d809d061f15b0dd2b707f308fe507e46afae43c0e3a4f4663ec74f",
+      "gitBlobSha1": "c2e0827d43bf95f04426ba06f81c4f419321ac88",
+      "rawPixelSha256": "012d8f67b1fe36b3ce825e97189b05b164d449588e80872539342d8275a32c0d",
+      "width": 600,
+      "height": 431,
+      "pivot": [
+        285,
+        421
+      ],
+      "meaningfulSilhouetteHeight": 415,
+      "meaningfulPixels": 103308,
+      "fullyTransparentPixels": 92162,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 1136,
+        "alpha0": 0,
+        "alpha1to3": 1136,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u17/right/carry-01.png",
+      "gitBlob": "c2e0827d43bf95f04426ba06f81c4f419321ac88",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U17",
+      "facing": "right",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "frameIndex": 2,
+      "file": "public/game/clan-war/v238/units/u17/right/carry-02.png",
+      "source": "art-source/clan-war-v238/u17-carry-right-original.png",
+      "sourceRect": [
+        0,
+        594,
+        746,
+        427
+      ],
+      "sourceCell": [
+        0,
+        543,
+        769,
+        1086
+      ],
+      "bytes": 441984,
+      "sha256": "bce9e294d9078f6d5c8262182e8f5ca0e3acea3ac3aacc9cc31a9a8526b5b228",
+      "gitBlobSha1": "33aa2c5f43a8e16870b7f5572b0f458a97ce7c99",
+      "rawPixelSha256": "882113877b2f403f81defd3ebae0471d49a77e06fc4a64d447900d39769e04b3",
+      "width": 746,
+      "height": 427,
+      "pivot": [
+        352,
+        417
+      ],
+      "meaningfulSilhouetteHeight": 411,
+      "meaningfulPixels": 112183,
+      "fullyTransparentPixels": 113539,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 3771,
+        "alpha0": 0,
+        "alpha1to3": 3771,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u17/right/carry-02.png",
+      "gitBlob": "33aa2c5f43a8e16870b7f5572b0f458a97ce7c99",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U17",
+      "facing": "right",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "frameIndex": 3,
+      "file": "public/game/clan-war/v238/units/u17/right/carry-03.png",
+      "source": "art-source/clan-war-v238/u17-carry-right-original.png",
+      "sourceRect": [
+        791,
+        594,
+        602,
+        429
+      ],
+      "sourceCell": [
+        769,
+        543,
+        1448,
+        1086
+      ],
+      "bytes": 393456,
+      "sha256": "5e36e591962df5595b846d0d8699ae6ea06ff9efe6d93564ea261481c8469e02",
+      "gitBlobSha1": "77d43be8cc9a1f4f8e8910ace904fafbbc25cb4a",
+      "rawPixelSha256": "b8d6f0eaf283f262bc722ac54a72914950d290ad70a0bcea6174e5738260b5a2",
+      "width": 602,
+      "height": 429,
+      "pivot": [
+        286,
+        419
+      ],
+      "meaningfulSilhouetteHeight": 413,
+      "meaningfulPixels": 101384,
+      "fullyTransparentPixels": 78630,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 1566,
+        "alpha0": 0,
+        "alpha1to3": 1566,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u17/right/carry-03.png",
+      "gitBlob": "77d43be8cc9a1f4f8e8910ace904fafbbc25cb4a",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U17",
+      "facing": "left",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "frameIndex": 0,
+      "file": "public/game/clan-war/v238/units/u17/left/carry-00.png",
+      "source": "art-source/clan-war-v238/u17-carry-left-original.png",
+      "sourceRect": [
+        2,
+        51,
+        711,
+        431
+      ],
+      "sourceCell": [
+        0,
+        0,
+        751,
+        543
+      ],
+      "bytes": 436741,
+      "sha256": "8ad3cb133d02c3a75dbea6498a5bd8bcee5540e323d660ba47369efd15572896",
+      "gitBlobSha1": "42dbe2548904ae664f68d5e9008b0558d3ba1586",
+      "rawPixelSha256": "af8baa9dde3949d4354cabb46b2176a8b0e96f65e3bc74031346ed90999b653c",
+      "width": 711,
+      "height": 431,
+      "pivot": [
+        371,
+        421
+      ],
+      "meaningfulSilhouetteHeight": 415,
+      "meaningfulPixels": 116611,
+      "fullyTransparentPixels": 150126,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 2044,
+        "alpha0": 0,
+        "alpha1to3": 2044,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u17/left/carry-00.png",
+      "gitBlob": "42dbe2548904ae664f68d5e9008b0558d3ba1586",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U17",
+      "facing": "left",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "frameIndex": 1,
+      "file": "public/game/clan-war/v238/units/u17/left/carry-01.png",
+      "source": "art-source/clan-war-v238/u17-carry-left-original.png",
+      "sourceRect": [
+        788,
+        51,
+        586,
+        438
+      ],
+      "sourceCell": [
+        751,
+        0,
+        1448,
+        543
+      ],
+      "bytes": 390614,
+      "sha256": "f8cecc22b92020cc955f835a78e28f468da5689482e9949b798c35a884737b63",
+      "gitBlobSha1": "d1c7625cff6346c447855c18f8917aaceded6bad",
+      "rawPixelSha256": "ac5c9c9ed9cef53bd716644bc5975bc6b7dbaa5045be75ebd4c32b528d3d86d1",
+      "width": 586,
+      "height": 438,
+      "pivot": [
+        306,
+        428
+      ],
+      "meaningfulSilhouetteHeight": 422,
+      "meaningfulPixels": 105617,
+      "fullyTransparentPixels": 117740,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 1273,
+        "alpha0": 0,
+        "alpha1to3": 1273,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u17/left/carry-01.png",
+      "gitBlob": "d1c7625cff6346c447855c18f8917aaceded6bad",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U17",
+      "facing": "left",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "frameIndex": 2,
+      "file": "public/game/clan-war/v238/units/u17/left/carry-02.png",
+      "source": "art-source/clan-war-v238/u17-carry-left-original.png",
+      "sourceRect": [
+        3,
+        595,
+        721,
+        433
+      ],
+      "sourceCell": [
+        0,
+        543,
+        755,
+        1086
+      ],
+      "bytes": 445133,
+      "sha256": "b2e7adb595ddaeea259cc2ed3c978b31eb84491016bf7344f327f31ada186ecd",
+      "gitBlobSha1": "5b98954fd93e2dd41ad6c904c795bf47dbde4bf8",
+      "rawPixelSha256": "fc62e5d8a07b7d796e41d742eff95b2bf670079622597827b60e6902225f5eaa",
+      "width": 721,
+      "height": 433,
+      "pivot": [
+        372,
+        423
+      ],
+      "meaningfulSilhouetteHeight": 417,
+      "meaningfulPixels": 117691,
+      "fullyTransparentPixels": 142602,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 2654,
+        "alpha0": 0,
+        "alpha1to3": 2654,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u17/left/carry-02.png",
+      "gitBlob": "5b98954fd93e2dd41ad6c904c795bf47dbde4bf8",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U17",
+      "facing": "left",
+      "motion": "carry",
+      "actionSemantic": "carry-wounded",
+      "frameIndex": 3,
+      "file": "public/game/clan-war/v238/units/u17/left/carry-03.png",
+      "source": "art-source/clan-war-v238/u17-carry-left-original.png",
+      "sourceRect": [
+        785,
+        595,
+        617,
+        435
+      ],
+      "sourceCell": [
+        755,
+        543,
+        1448,
+        1086
+      ],
+      "bytes": 406773,
+      "sha256": "74115a064fe572e7196c8f64b4c338386abbdc56709035bee475c8262e24e156",
+      "gitBlobSha1": "2dba2e240f1d1a07cfc12075481ccacc25195744",
+      "rawPixelSha256": "7eb50cd2825014bd88eedb9017ff3915e39ba4cf4231a2fc3e1bafe621b9776b",
+      "width": 617,
+      "height": 435,
+      "pivot": [
+        314,
+        425
+      ],
+      "meaningfulSilhouetteHeight": 419,
+      "meaningfulPixels": 108340,
+      "fullyTransparentPixels": 109319,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 948,
+        "alpha0": 0,
+        "alpha1to3": 948,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u17/left/carry-03.png",
+      "gitBlob": "2dba2e240f1d1a07cfc12075481ccacc25195744",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U18",
+      "facing": "right",
+      "motion": "stabilize",
+      "actionSemantic": "field-stabilize",
+      "frameIndex": 0,
+      "file": "public/game/clan-war/v238/units/u18/right/stabilize-00.png",
+      "source": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "sourceRect": [
+        49,
+        6,
+        268,
+        513
+      ],
+      "sourceCell": [
+        0,
+        0,
+        351,
+        543
+      ],
+      "bytes": 241246,
+      "sha256": "5e4ff35f113b4df4ce2e1798413a647a42f93fc30676569eb2aee384fc587bf4",
+      "gitBlobSha1": "d251d5bea54727f14139db01a2c126062c0ef481",
+      "rawPixelSha256": "f33789a58d5b0f9ca4d17f642ef593d465d2db6c4a0c8d513eddd668d5251dc7",
+      "width": 268,
+      "height": 513,
+      "pivot": [
+        128,
+        503
+      ],
+      "meaningfulSilhouetteHeight": 497,
+      "meaningfulPixels": 64348,
+      "fullyTransparentPixels": 55888,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 757,
+        "alpha0": 0,
+        "alpha1to3": 757,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u18/right/stabilize-00.png",
+      "gitBlob": "d251d5bea54727f14139db01a2c126062c0ef481",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U18",
+      "facing": "right",
+      "motion": "stabilize",
+      "actionSemantic": "field-stabilize",
+      "frameIndex": 1,
+      "file": "public/game/clan-war/v238/units/u18/right/stabilize-01.png",
+      "source": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "sourceRect": [
+        384,
+        35,
+        340,
+        485
+      ],
+      "sourceCell": [
+        351,
+        0,
+        735,
+        543
+      ],
+      "bytes": 250117,
+      "sha256": "dd6ce29a1c402c7dfc2705df9b8d6dced41fdb07c86d0915ca141581954a68c9",
+      "gitBlobSha1": "d62f98bb6bcec290625a14c0f8fc4b6079b8851a",
+      "rawPixelSha256": "52b8e1f611c57e1423c139f9be1ae825bf713ae00b5b3bdbb0147b2d4141fe1c",
+      "width": 340,
+      "height": 485,
+      "pivot": [
+        110,
+        476
+      ],
+      "meaningfulSilhouetteHeight": 469,
+      "meaningfulPixels": 65813,
+      "fullyTransparentPixels": 78883,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 1039,
+        "alpha0": 0,
+        "alpha1to3": 1039,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u18/right/stabilize-01.png",
+      "gitBlob": "d62f98bb6bcec290625a14c0f8fc4b6079b8851a",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U18",
+      "facing": "right",
+      "motion": "stabilize",
+      "actionSemantic": "field-stabilize",
+      "frameIndex": 2,
+      "file": "public/game/clan-war/v238/units/u18/right/stabilize-02.png",
+      "source": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "sourceRect": [
+        746,
+        35,
+        341,
+        485
+      ],
+      "sourceCell": [
+        735,
+        0,
+        1112,
+        543
+      ],
+      "bytes": 248955,
+      "sha256": "d71a91edf9440d0f58bc93120030faef8168cbce3fffdff00a1e764312424a9b",
+      "gitBlobSha1": "a3ecaafcddbd56c40629ae61fb894be0bab25390",
+      "rawPixelSha256": "19c94e0076d3af01a241c432386db0f543e955ff754ffdc36def233af35eda1c",
+      "width": 341,
+      "height": 485,
+      "pivot": [
+        111,
+        475
+      ],
+      "meaningfulSilhouetteHeight": 469,
+      "meaningfulPixels": 64939,
+      "fullyTransparentPixels": 78285,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 851,
+        "alpha0": 0,
+        "alpha1to3": 851,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u18/right/stabilize-02.png",
+      "gitBlob": "a3ecaafcddbd56c40629ae61fb894be0bab25390",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U18",
+      "facing": "right",
+      "motion": "stabilize",
+      "actionSemantic": "field-stabilize",
+      "frameIndex": 3,
+      "file": "public/game/clan-war/v238/units/u18/right/stabilize-03.png",
+      "source": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "sourceRect": [
+        1136,
+        6,
+        267,
+        514
+      ],
+      "sourceCell": [
+        1112,
+        0,
+        1448,
+        543
+      ],
+      "bytes": 247012,
+      "sha256": "435f2c4de54ea39ac4f5dc7d522682f428de93518405fe408ed5a28a3a518ade",
+      "gitBlobSha1": "36a89677e7c1b6c8b548558a9f894ebcb775af80",
+      "rawPixelSha256": "71ddc3983ba63caa8577f8b4afd6cdee6c85842325bdf977af6dcbfab43f5090",
+      "width": 267,
+      "height": 514,
+      "pivot": [
+        123,
+        504
+      ],
+      "meaningfulSilhouetteHeight": 498,
+      "meaningfulPixels": 66078,
+      "fullyTransparentPixels": 54432,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 998,
+        "alpha0": 0,
+        "alpha1to3": 998,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u18/right/stabilize-03.png",
+      "gitBlob": "36a89677e7c1b6c8b548558a9f894ebcb775af80",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U18",
+      "facing": "left",
+      "motion": "stabilize",
+      "actionSemantic": "field-stabilize",
+      "frameIndex": 0,
+      "file": "public/game/clan-war/v238/units/u18/left/stabilize-00.png",
+      "source": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "sourceRect": [
+        40,
+        548,
+        272,
+        516
+      ],
+      "sourceCell": [
+        0,
+        543,
+        326,
+        1086
+      ],
+      "bytes": 240649,
+      "sha256": "9c88d1bcdf096f18737a90b9821f7b409e644a7a9b23dcfcf3e7460003ac4f10",
+      "gitBlobSha1": "dc467f04154ef924cdbb273c6e9a55bdbea72f14",
+      "rawPixelSha256": "2920e9728eec4701107be69d14433a8f85246a5273975f20bdd6da7959df1bac",
+      "width": 272,
+      "height": 516,
+      "pivot": [
+        147,
+        506
+      ],
+      "meaningfulSilhouetteHeight": 500,
+      "meaningfulPixels": 63591,
+      "fullyTransparentPixels": 57230,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 1123,
+        "alpha0": 0,
+        "alpha1to3": 1123,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u18/left/stabilize-00.png",
+      "gitBlob": "dc467f04154ef924cdbb273c6e9a55bdbea72f14",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U18",
+      "facing": "left",
+      "motion": "stabilize",
+      "actionSemantic": "field-stabilize",
+      "frameIndex": 1,
+      "file": "public/game/clan-war/v238/units/u18/left/stabilize-01.png",
+      "source": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "sourceRect": [
+        339,
+        581,
+        358,
+        482
+      ],
+      "sourceCell": [
+        326,
+        543,
+        704,
+        1086
+      ],
+      "bytes": 250778,
+      "sha256": "a6b927fb504358da617a885a0204bde3ac54ad53d80796b011ac1441b8b982bf",
+      "gitBlobSha1": "78fb8557c397d884d461786f828b535703bc2a5e",
+      "rawPixelSha256": "8a3fbf02eea4a7e17bab357aeb7859b2662887ec187cae9f499951b79216abef",
+      "width": 358,
+      "height": 482,
+      "pivot": [
+        230,
+        473
+      ],
+      "meaningfulSilhouetteHeight": 466,
+      "meaningfulPixels": 66072,
+      "fullyTransparentPixels": 87410,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 1776,
+        "alpha0": 0,
+        "alpha1to3": 1776,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u18/left/stabilize-01.png",
+      "gitBlob": "78fb8557c397d884d461786f828b535703bc2a5e",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U18",
+      "facing": "left",
+      "motion": "stabilize",
+      "actionSemantic": "field-stabilize",
+      "frameIndex": 2,
+      "file": "public/game/clan-war/v238/units/u18/left/stabilize-02.png",
+      "source": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "sourceRect": [
+        711,
+        577,
+        352,
+        486
+      ],
+      "sourceCell": [
+        704,
+        543,
+        1095,
+        1086
+      ],
+      "bytes": 256394,
+      "sha256": "fb3e745b26921f1f0e9d875e8f5fae963d4957ebd0554bcdb767193dce0670a9",
+      "gitBlobSha1": "a9d28488780000310921dbfc20f6a4e2e4e967f8",
+      "rawPixelSha256": "0c2a345cf86bad2876c58deb4165e4b5045be89915041681a4b5db7a110dc58c",
+      "width": 352,
+      "height": 486,
+      "pivot": [
+        225,
+        476
+      ],
+      "meaningfulSilhouetteHeight": 470,
+      "meaningfulPixels": 67273,
+      "fullyTransparentPixels": 85342,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 1271,
+        "alpha0": 0,
+        "alpha1to3": 1271,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u18/left/stabilize-02.png",
+      "gitBlob": "a9d28488780000310921dbfc20f6a4e2e4e967f8",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "unitId": "W3-U18",
+      "facing": "left",
+      "motion": "stabilize",
+      "actionSemantic": "field-stabilize",
+      "frameIndex": 3,
+      "file": "public/game/clan-war/v238/units/u18/left/stabilize-03.png",
+      "source": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "sourceRect": [
+        1127,
+        546,
+        270,
+        518
+      ],
+      "sourceCell": [
+        1095,
+        543,
+        1448,
+        1086
+      ],
+      "bytes": 252082,
+      "sha256": "5699f330f42804c76aec3f32961878957fb48773b11578d2fd6aaf21e876c080",
+      "gitBlobSha1": "6b2ab167ba906d9367b18e8bdf7761d78e4817dc",
+      "rawPixelSha256": "dc23df7e2b9b9ecfd56624e51744d04b0dd4757c99e198c8ddf2f12c72d9c92b",
+      "width": 270,
+      "height": 518,
+      "pivot": [
+        154,
+        508
+      ],
+      "meaningfulSilhouetteHeight": 502,
+      "meaningfulPixels": 66654,
+      "fullyTransparentPixels": 57192,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 1057,
+        "alpha0": 0,
+        "alpha1to3": 1057,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "sourcePath": "public/game/clan-war/v238/units/u18/left/stabilize-03.png",
+      "gitBlob": "6b2ab167ba906d9367b18e8bdf7761d78e4817dc",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "id": "mission-relay-box-intact",
+      "label": "Boîtier de relais intact",
+      "scaleFamily": "relay-box",
+      "file": "public/game/clan-war/v238/terrain/mission-relay-box-intact.png",
+      "source": "art-source/clan-war-v238/relay-kit-original.png",
+      "sourceRect": [
+        34,
+        96,
+        449,
+        403
+      ],
+      "sourceCell": [
+        0,
+        0,
+        496,
+        543
+      ],
+      "bytes": 385484,
+      "sha256": "8b6f47c1717203db771a0887612aa0f3cc5487e145f3dd8b3442dbdd9d1aff96",
+      "gitBlobSha1": "ad7c3a568f2312a83b6063540864b356a183e856",
+      "rawPixelSha256": "33f360a8f010559361e133ee7723d417c97f72c4de1100df77f84f5fe66c4206",
+      "width": 449,
+      "height": 403,
+      "pivot": [
+        224.5,
+        393
+      ],
+      "meaningfulSilhouetteHeight": 387,
+      "meaningfulPixels": 122820,
+      "fullyTransparentPixels": 46485,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 20,
+        "alpha0": 0,
+        "alpha1to3": 20,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 1
+      },
+      "referenceHeight": 403,
+      "sourcePath": "public/game/clan-war/v238/terrain/mission-relay-box-intact.png",
+      "gitBlob": "ad7c3a568f2312a83b6063540864b356a183e856",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "id": "mission-relay-panel-intact",
+      "label": "Panneau de relais intact",
+      "scaleFamily": "relay-panel",
+      "file": "public/game/clan-war/v238/terrain/mission-relay-panel-intact.png",
+      "source": "art-source/clan-war-v238/relay-kit-original.png",
+      "sourceRect": [
+        508,
+        32,
+        422,
+        476
+      ],
+      "sourceCell": [
+        496,
+        0,
+        950,
+        543
+      ],
+      "bytes": 412834,
+      "sha256": "7629121ca9ab4b3069fdb4c74684ef5157f8f7049124c89927fe3d71443e8d58",
+      "gitBlobSha1": "ef1813c6da42113deb43f09967c3f29fb4eb9c1e",
+      "rawPixelSha256": "b20fb99716a69a6f25f2f39f7aea81408cc5ca2fa5d35d6cea44705a1954c6b8",
+      "width": 422,
+      "height": 476,
+      "pivot": [
+        211,
+        467
+      ],
+      "meaningfulSilhouetteHeight": 460,
+      "meaningfulPixels": 138317,
+      "fullyTransparentPixels": 51697,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 22,
+        "alpha0": 0,
+        "alpha1to3": 22,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 1
+      },
+      "referenceHeight": 476,
+      "sourcePath": "public/game/clan-war/v238/terrain/mission-relay-panel-intact.png",
+      "gitBlob": "ef1813c6da42113deb43f09967c3f29fb4eb9c1e",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "id": "mission-lock-active",
+      "label": "Verrou fermé",
+      "scaleFamily": "mechanical-lock",
+      "file": "public/game/clan-war/v238/terrain/mission-lock-active.png",
+      "source": "art-source/clan-war-v238/relay-kit-original.png",
+      "sourceRect": [
+        970,
+        114,
+        452,
+        384
+      ],
+      "sourceCell": [
+        950,
+        0,
+        1448,
+        543
+      ],
+      "bytes": 323319,
+      "sha256": "87e6adf216a7ab8f40ae9dfc20d99586a71350240529c8426e518bdd1465bd77",
+      "gitBlobSha1": "dddfec641c7b885e3abb4195338cb23709c616c4",
+      "rawPixelSha256": "52d20875bc32e6cda9b67b6f2b97547b6ab09b42411d79de45d22be34c8bbd3a",
+      "width": 452,
+      "height": 384,
+      "pivot": [
+        226,
+        374
+      ],
+      "meaningfulSilhouetteHeight": 368,
+      "meaningfulPixels": 101011,
+      "fullyTransparentPixels": 63209,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 207,
+        "alpha0": 0,
+        "alpha1to3": 207,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "referenceHeight": 384,
+      "sourcePath": "public/game/clan-war/v238/terrain/mission-lock-active.png",
+      "gitBlob": "dddfec641c7b885e3abb4195338cb23709c616c4",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "id": "mission-relay-box-broken",
+      "label": "Boîtier de relais cassé",
+      "scaleFamily": "relay-box",
+      "file": "public/game/clan-war/v238/terrain/mission-relay-box-broken.png",
+      "source": "art-source/clan-war-v238/relay-kit-original.png",
+      "sourceRect": [
+        27,
+        581,
+        455,
+        440
+      ],
+      "sourceCell": [
+        0,
+        543,
+        490,
+        1086
+      ],
+      "bytes": 423841,
+      "sha256": "b499aee0881dbc0c18f68666d27e985f47b89d35e5d3d2bc437315827e08cd28",
+      "gitBlobSha1": "02005d6886c0dcd5a545a381016ab4067d170bcd",
+      "rawPixelSha256": "10b513ed903a42390be1554e8eb2de9a20438056fda6d35931c68b42436c2555",
+      "width": 455,
+      "height": 440,
+      "pivot": [
+        227.5,
+        430
+      ],
+      "meaningfulSilhouetteHeight": 424,
+      "meaningfulPixels": 133811,
+      "fullyTransparentPixels": 48710,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 16,
+        "alpha0": 0,
+        "alpha1to3": 16,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 1
+      },
+      "referenceHeight": 403,
+      "sourcePath": "public/game/clan-war/v238/terrain/mission-relay-box-broken.png",
+      "gitBlob": "02005d6886c0dcd5a545a381016ab4067d170bcd",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "id": "mission-relay-panel-broken",
+      "label": "Panneau de relais effondré",
+      "scaleFamily": "relay-panel",
+      "file": "public/game/clan-war/v238/terrain/mission-relay-panel-broken.png",
+      "source": "art-source/clan-war-v238/relay-kit-original.png",
+      "sourceRect": [
+        498,
+        658,
+        452,
+        354
+      ],
+      "sourceCell": [
+        490,
+        543,
+        960,
+        1086
+      ],
+      "bytes": 303630,
+      "sha256": "b0babf527b03590169b445626fe71e19460290cafcfc42049ee3e76018ec253d",
+      "gitBlobSha1": "12742d63ed069481586295aff1308baa0017216c",
+      "rawPixelSha256": "da190009a431b0912267c5a085e507b4e57835be04217f1a22896bdcb81a92fe",
+      "width": 452,
+      "height": 354,
+      "pivot": [
+        226,
+        344
+      ],
+      "meaningfulSilhouetteHeight": 338,
+      "meaningfulPixels": 90883,
+      "fullyTransparentPixels": 53869,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 7,
+        "alpha0": 0,
+        "alpha1to3": 7,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 1
+      },
+      "referenceHeight": 476,
+      "sourcePath": "public/game/clan-war/v238/terrain/mission-relay-panel-broken.png",
+      "gitBlob": "12742d63ed069481586295aff1308baa0017216c",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "id": "mission-lock-inactive",
+      "label": "Verrou rétracté",
+      "scaleFamily": "mechanical-lock",
+      "file": "public/game/clan-war/v238/terrain/mission-lock-inactive.png",
+      "source": "art-source/clan-war-v238/relay-kit-original.png",
+      "sourceRect": [
+        970,
+        619,
+        452,
+        383
+      ],
+      "sourceCell": [
+        960,
+        543,
+        1448,
+        1086
+      ],
+      "bytes": 307411,
+      "sha256": "f0421a206cf25859df04a35daccfb305919ff89ef5a6e8adf51c896da35efbde",
+      "gitBlobSha1": "9924dc1081504b8c22550eeb838fdf1f133c5faf",
+      "rawPixelSha256": "92ef7ad2540dc6336adfd813b842d930fdd535ca708986dc65a33b41d607e600",
+      "width": 452,
+      "height": 383,
+      "pivot": [
+        226,
+        373
+      ],
+      "meaningfulSilhouetteHeight": 367,
+      "meaningfulPixels": 96065,
+      "fullyTransparentPixels": 62919,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 212,
+        "alpha0": 0,
+        "alpha1to3": 212,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 1
+      },
+      "referenceHeight": 384,
+      "sourcePath": "public/game/clan-war/v238/terrain/mission-lock-inactive.png",
+      "gitBlob": "9924dc1081504b8c22550eeb838fdf1f133c5faf",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "id": "mission-root-bridge",
+      "label": "Pont de racines étroit",
+      "scaleFamily": "root-bridge",
+      "file": "public/game/clan-war/v238/terrain/mission-root-bridge.png",
+      "source": "art-source/clan-war-v238/root-bridge-original.png",
+      "sourceRect": [
+        62,
+        89,
+        1410,
+        815
+      ],
+      "sourceCell": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "bytes": 2211671,
+      "sha256": "e13aca26abec7b48a86ed7624a4190ca0c6499d23b5ebc8d77e75f56f3a228c4",
+      "gitBlobSha1": "484909f1efbcb7ac77be05ac4d7b94808655dd9d",
+      "rawPixelSha256": "d627dd8b5a98e6c103fc042a4f77d4fd487106a978ce8b6c696bc112d022eca0",
+      "width": 1410,
+      "height": 815,
+      "pivot": [
+        705,
+        805
+      ],
+      "meaningfulSilhouetteHeight": 799,
+      "meaningfulPixels": 430057,
+      "fullyTransparentPixels": 687035,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 0,
+        "alpha0": 0,
+        "alpha1to3": 0,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 0
+      },
+      "referenceHeight": 815,
+      "sourcePath": "public/game/clan-war/v238/terrain/mission-root-bridge.png",
+      "gitBlob": "484909f1efbcb7ac77be05ac4d7b94808655dd9d",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "id": "mission-collapse-rubble",
+      "label": "Décombres effondrés",
+      "scaleFamily": "collapse-rubble",
+      "file": "public/game/clan-war/v238/terrain/mission-collapse-rubble.png",
+      "source": "art-source/clan-war-v238/collapse-rubble-original.png",
+      "sourceRect": [
+        102,
+        269,
+        1051,
+        714
+      ],
+      "sourceCell": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "bytes": 1552611,
+      "sha256": "4296ef407edc777e19ede9908c3a235e5b015edc80e612f347eca1dd52ebb25e",
+      "gitBlobSha1": "d8f09577173f3d1633411d799b61aaf1d4bf635b",
+      "rawPixelSha256": "ab84d0167c9110f40acd1f1756aac32bd7278b009eac4157f3a98731b64e9c2a",
+      "width": 1051,
+      "height": 714,
+      "pivot": [
+        525.5,
+        704
+      ],
+      "meaningfulSilhouetteHeight": 698,
+      "meaningfulPixels": 466381,
+      "fullyTransparentPixels": 268655,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 228,
+        "alpha0": 0,
+        "alpha1to3": 228,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 2
+      },
+      "referenceHeight": 714,
+      "sourcePath": "public/game/clan-war/v238/terrain/mission-collapse-rubble.png",
+      "gitBlob": "d8f09577173f3d1633411d799b61aaf1d4bf635b",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    },
+    {
+      "id": "mission-coastal-transport",
+      "label": "Transport côtier",
+      "scaleFamily": "coastal-transport",
+      "file": "public/game/clan-war/v238/terrain/mission-coastal-transport.png",
+      "source": "art-source/clan-war-v238/coastal-transport-original.png",
+      "sourceRect": [
+        141,
+        101,
+        1238,
+        825
+      ],
+      "sourceCell": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "bytes": 2041106,
+      "sha256": "b487b38c53a6a2fc6997275d417e064d3936a7b79993b706e96d3732101f3c85",
+      "gitBlobSha1": "b223cf72ca8b94ec5f155d93b13aea68aea1e907",
+      "rawPixelSha256": "289a6a7aaea61b4e7fbe88b35731a051d5c21f7fa22ad97585df28d2af0a65f8",
+      "width": 1238,
+      "height": 825,
+      "pivot": [
+        619,
+        816
+      ],
+      "meaningfulSilhouetteHeight": 809,
+      "meaningfulPixels": 512132,
+      "fullyTransparentPixels": 496427,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0,
+      "saturatedRedOpacity": {
+        "total": 0,
+        "alpha0": 0,
+        "alpha1to3": 0,
+        "alpha4to16": 0,
+        "alpha17to128": 0,
+        "alphaAbove128": 0,
+        "maxAlpha": 0
+      },
+      "referenceHeight": 825,
+      "sourcePath": "public/game/clan-war/v238/terrain/mission-coastal-transport.png",
+      "gitBlob": "b223cf72ca8b94ec5f155d93b13aea68aea1e907",
+      "kindOfSource": "runtime-crop",
+      "presentAtSamePath": false,
+      "existingPathsWithSameBlob": []
+    }
+  ],
+  "metadataShaCheck": "All32 native/crop file bytes and Git blob identifiers declared in art-extraction-audit.json match GitHub content/tree metadata. Native bytes not yet materialized.",
+  "treeComparison": {
+    "head": "55814456bd4751b6a36c6f98aca3b09566f3b978",
+    "treeEntries": 39505,
+    "comparedImages": 32,
+    "samePathPresent": 0,
+    "sameBlobPresent": 0
+  },
+  "schema": "yautja.tracked-production-branch-delta.20261204.v1",
+  "scope": "Latest published delivery delta after the pinned-production-branches snapshot; no repeated closed family audit and no external gameplay merge."
+}

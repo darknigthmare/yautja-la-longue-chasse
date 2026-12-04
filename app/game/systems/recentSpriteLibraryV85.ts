@@ -23,6 +23,8 @@ import customisationGitPr257Lot09 from '../data/archiveRecoveredCustomisationPr2
 import xenoRecoveredStates20261204 from '../data/buriedCradleRecoveredStates20261204.json';
 import badlandsRecovery20261204 from '../data/badlandsSourceRecovery20261204.json';
 import badlandsNativeV15Sources20261204 from '../data/badlandsNativeV15Sources20261204.json';
+import rtsV238Sources20261204 from '../data/rtsV238SourceRecovery20261204.json';
+import badlandsLightingStudies20261204 from '../data/badlandsLightingStudies20261204.json';
 
 export type RecentSpriteKindV85='npc'|'fauna'|'flora'|'synthetic'|'texture'|'ship'|'equipment'|'reference'|'decor';
 export interface RecentSpriteReferenceV85 {
@@ -99,6 +101,8 @@ const archiveRecoveryEntries20261204=[
  ...xenoRecoveredStates20261204.assets,
  ...badlandsRecovery20261204.assets,
  ...badlandsNativeV15Sources20261204.assets,
+ ...rtsV238Sources20261204.assets,
+ ...badlandsLightingStudies20261204.assets,
 ] as readonly RecentSpriteSourceV85[];
 const supersededBadlandsV85=new Map<string,string>();
 for(const asset of [...badlandsEntriesV85,...completionEntriesV87])if(asset.supersedesIdentityId)supersededBadlandsV85.set(asset.supersedesIdentityId,asset.identityId);
@@ -121,6 +125,9 @@ export const RECENT_SPRITE_LIBRARY_V85={...source,assets:RECENT_SPRITE_ASSETS_V8
  nativeXenoReconstructedStates20261204:xenoRecoveredStates20261204.summary.selectedPngs,
  nativeBadlandsReconstructedSources20261204:badlandsRecovery20261204.summary.selectedPngs,
  nativeBadlandsV15Sources20261204:badlandsNativeV15Sources20261204.summary.selectedPngs,
+ nativeRtsV238Sources20261204:rtsV238Sources20261204.summary.originalSources,
+ nativeRtsV238RuntimeImages20261204:rtsV238Sources20261204.summary.runtimeImages,
+ nativeBadlandsLightingStudies20261204:badlandsLightingStudies20261204.summary.selectedPngs,
  nativeGarrisonFilesV86:driveGarrisons.summary.nativePngFiles,
  nativeRecoveredFilesV87:driveCompletion.summary.newDistinctPngFiles+driveArchiveAudit.summary.newDistinctPngFiles+driveNewDeposits.summary.newDistinctPngFiles,
  nativeRecoveredFilesV88:driveHistoricalRecoveryV88.summary.newDistinctPngFiles,
@@ -132,7 +139,7 @@ export const RECENT_SPRITE_LIBRARY_V85={...source,assets:RECENT_SPRITE_ASSETS_V8
  nativeNpcFilesV615:npcProductionV615.summary.nativePngFiles,
  nativeEnforcerAlternativeFilesV107:enforcerAlternativesV107.summary.nativePngFiles,
  uniqueReferencedHashes:new Set(RECENT_SPRITE_ASSETS_V85.map(asset=>asset.sha256)).size,
- packs:[...archiveRecovery20261204.packs,...trophyRecovery20261204.packs,...pitReferenceRecovery20261204.packs,...customisationGitPr257.packs,...customisationGitPr257Lot09.packs,...xenoRecoveredStates20261204.packs,...badlandsRecovery20261204.packs,...badlandsNativeV15Sources20261204.packs,...source.packs,{id:'drive-latest',label:'Derniers fichiers Drive · 7 octobre',version:'2026-10-07',priority:85,archive:'Fichiers Drive reçus individuellement',insideArchive:null,sha256:'',pngEntriesImported:driveEntriesV85.length,recordEntries:0,status:'source-import-authored-no-qa'},
+ packs:[...archiveRecovery20261204.packs,...trophyRecovery20261204.packs,...pitReferenceRecovery20261204.packs,...customisationGitPr257.packs,...customisationGitPr257Lot09.packs,...xenoRecoveredStates20261204.packs,...badlandsRecovery20261204.packs,...badlandsNativeV15Sources20261204.packs,...rtsV238Sources20261204.packs,...badlandsLightingStudies20261204.packs,...source.packs,{id:'drive-latest',label:'Derniers fichiers Drive · 7 octobre',version:'2026-10-07',priority:85,archive:'Fichiers Drive reçus individuellement',insideArchive:null,sha256:'',pngEntriesImported:driveEntriesV85.length,recordEntries:0,status:'source-import-authored-no-qa'},
   {id:'badlands-latest',label:'Badlands · ajouts V8 à V13',version:'V8–V13',priority:93,archive:'Six lots d’ajouts Drive',insideArchive:null,sha256:'',pngEntriesImported:badlandsEntriesV85.length,recordEntries:6,status:'source-import-authored-no-qa'},
   {id:'approved-hunters',label:'Portraits et créatures · sources récentes',version:'V14 / Wolf V1 profil V2',priority:94,archive:'Drive · dossier images validées PHG',insideArchive:null,sha256:'',pngEntriesImported:approvedHunterEntriesV85.length,recordEntries:7,status:'source-import-authored-no-qa'},...driveGarrisons.packs,...driveCompletion.packs,...driveArchiveAudit.packs,...driveNewDeposits.packs,...driveHistoricalRecoveryV88.packs,...driveReferenceRecoveryV89.packs,...enforcerProductionV611.packs,...enforcerProductionV612.packs,...enforcerProductionV613.packs,...enforcerProductionV614.packs,...npcProductionV615.packs,...enforcerAlternativesV107.packs]};
 export const RECENT_SPRITE_PREFERRED_V85=RECENT_SPRITE_ASSETS_V85.filter(asset=>asset.preferredVersion);

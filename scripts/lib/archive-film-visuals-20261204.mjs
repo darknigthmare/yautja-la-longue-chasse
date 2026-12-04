@@ -1,4 +1,71 @@
 /** Runtime-only connections for delivered art. The recovered players and source images stay byte-identical. */
+export const FILM_STATIC_PORTRAITS_20261204 = Object.freeze([
+  Object.freeze({
+    id: "city-hunter", packId: "predator-2-1990", label: "City Hunter masqué · adaptation NECA",
+    description: "Portrait fixe en garde, avec biomask et lames de poignet.",
+    src: "/game/sprites/v44/user-hunters/12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d.png",
+    width: 1024, height: 1536,
+    sha256: "12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d",
+    sourceStatus: "exact-original-bytes-still-active",
+    provenancePath: "production/lost-assets-recovery-20261204/neca-original61-reconciliation.json",
+    referenceLabel: "Référence NECA", referenceUrl: "https://necaonline.com/2016/10/predator-2-7-scale-action-figure-ultimate-city-hunter/",
+  }),
+  Object.freeze({
+    id: "oni", packId: "killer-of-killers", label: "Oni · adaptation KOK / PHG",
+    description: "Portrait fixe avec armure et fouet segmenté, issu des références KOK et PHG du projet.",
+    src: "/game/sprites/v5/film-plates/kok-oni.png", width: 923, height: 1532,
+    sha256: "968d395dbb32031759e656a2cef99e159bea67086100244a3da0772079bacb55",
+    sourceStatus: "existing-static-bitmap",
+    provenancePath: "public/game/sprites/v5/film-plates/manifest.json",
+    referenceLabel: "Référence PHG", referenceUrl: "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+  }),
+  Object.freeze({
+    id: "warlord", packId: "killer-of-killers", label: "Warlord · illustration du projet",
+    description: "Portrait fixe avec cape de trophées et grande hache.",
+    src: "/game/sprites/v5/film-plates/kok-warlord.png", width: 1102, height: 1219,
+    sha256: "5c9c973184e52fe425c5548ab1e93a0d83a685ba19440449bb3da2b519d92e8d",
+    sourceStatus: "existing-static-bitmap",
+    provenancePath: "public/game/sprites/v5/film-plates/manifest.json",
+    referenceLabel: "Film d’origine", referenceUrl: "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+  }),
+]);
+
+/** A DOM-only consultation panel. These stills never enter the combat image banks. */
+export function appendFilmStaticPortraits(container, portraits) {
+  if (!container || !portraits.length || container.querySelector("[data-archive-film-portraits]")) return;
+  const section = document.createElement("section");
+  section.dataset.archiveFilmPortraits = portraits[0].packId;
+  section.style.cssText = "grid-column:1 / -1;margin:16px 0;padding:14px;border:1px solid #3b4b52;border-radius:10px;background:#0a1013";
+  const title = document.createElement("h2"), note = document.createElement("p"), grid = document.createElement("div");
+  title.textContent = "Fiches visuelles · portraits fixes";
+  note.textContent = "Adaptations graphiques du projet. Fidélité artistique 1:1 non certifiée.";
+  grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px";
+  for (const portrait of portraits) {
+    const figure = document.createElement("figure"), image = document.createElement("img"), caption = document.createElement("figcaption");
+    figure.dataset.archiveFilmPortrait = portrait.id;
+    figure.dataset.sourceSha256 = portrait.sha256;
+    figure.style.cssText = "margin:0;min-width:0;padding:10px;border:1px solid #2d3b41;border-radius:8px;background:#10171a";
+    image.src = portrait.src; image.alt = portrait.label;
+    image.width = portrait.width; image.height = portrait.height; image.loading = "lazy";
+    image.style.cssText = "display:block;width:100%;height:280px;object-fit:contain;object-position:center;background:#080c0f;border-radius:6px";
+    const label = document.createElement("h3"), description = document.createElement("p"), links = document.createElement("p");
+    label.textContent = portrait.label; description.textContent = portrait.description;
+    links.style.cssText = "display:flex;flex-wrap:wrap;gap:12px";
+    for (const [text, href] of [
+      ["Image source", portrait.src],
+      ["Provenance", "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/55814456bd4751b6a36c6f98aca3b09566f3b978/" + portrait.provenancePath],
+      [portrait.referenceLabel, portrait.referenceUrl],
+    ]) {
+      const link = document.createElement("a"); link.textContent = text; link.href = href;
+      link.target = "_blank"; link.rel = "noopener noreferrer"; link.style.color = "#b3df8b"; links.append(link);
+    }
+    caption.append(label, description, links); figure.append(image, caption); grid.append(figure);
+  }
+  section.append(title, note, grid);
+  const before = [...container.children].find(child => child.tagName === "H2" || child.classList.contains("galleryitem"));
+  container.insertBefore(section, before || null);
+}
+
 export const KOK_RECOVERED_VISUALS = Object.freeze([
   {
     "id": "crop_circle",
@@ -338,7 +405,7 @@ export const KOK_RECOVERED_VISUALS = Object.freeze([
   }
 ]);
 
-export function createPredator2Visuals({ state, ctx, playerWeapon, makeImage = () => new Image() }) {
+export function createPredator2Visuals({ state, ctx, playerWeapon, makeImage = () => new Image(), portraits = [], appendPortraits = () => {} }) {
   const actors = ["harrigan", "danny", "leona", "jerry", "keyes", "willie", "city-hunter", "greyback", "snake", "scout", "boar", "stalker", "warrior", "shaman", "lost", "guardian"];
   const equipment = ["smart-disc", "medikit", "biomask", "combistick", "harrigan-shotgun", "wrist-blades", "net-gun", "speargun", "uv-lamp", "nitrogen-projector", "plasma-caster", "flintlock-1715"];
   const scenery = ["bathroom-mirror", "disc-impact", "freezer-pipe", "meat-hook", "medical-tile", "net-projectile", "owlf-nitrogen-tank", "owlf-uv-rig", "predator-blood", "roof-water-pipe", "sewer-ladder", "ship-console", "ship-door", "ship-trophy-rack", "subway-door", "subway-seat", "trophy-skull", "trophy-spine"];
@@ -359,7 +426,11 @@ export function createPredator2Visuals({ state, ctx, playerWeapon, makeImage = (
   }
   function illustrateCodex() {
     const card = document.querySelector("#overlay .card");
-    if (!card || card.querySelector("[data-predator2-recovered-art]")) return;
+    if (!card) return;
+    const introduction = [...card.children].find(child => child.tagName === "P" && child.textContent.includes("Les visuels sont originaux et schématiques"));
+    if (introduction) introduction.textContent = introduction.textContent.replace("Les visuels sont originaux et schématiques", "Les dessins historiques sont originaux et schématiques");
+    appendPortraits(card, portraits);
+    if (card.querySelector("[data-predator2-recovered-art]")) return;
     const details = document.createElement("details"); details.dataset.predator2RecoveredArt = "v0.2-v0.3";
     const summary = document.createElement("summary"); summary.textContent = "Personnages, équipements et décors — 46 dessins d’origine"; details.append(summary);
     const note = document.createElement("p"); note.className = "muted";
@@ -378,7 +449,7 @@ export function createPredator2Visuals({ state, ctx, playerWeapon, makeImage = (
   return { drawEquipment, illustrateCodex, assets: images };
 }
 
-export function createKokVisuals({ state, ctx, assets, images, animImages, supportImages, bgImages, imgLoad, getRoom, makeImage = () => new Image() }) {
+export function createKokVisuals({ state, ctx, assets, images, animImages, supportImages, bgImages, imgLoad, getRoom, makeImage = () => new Image(), portraits = [], appendPortraits = () => {} }) {
   const supportAnimations = {}, previous = new WeakMap();
   for (const [key, path] of Object.entries(assets?.support || {})) {
     if (!/_(idle|walk|attack|hurt)$/.test(key)) continue;
@@ -464,7 +535,9 @@ export function createKokVisuals({ state, ctx, assets, images, animImages, suppo
   }
   function illustrateGallery(recovered) {
     const list = document.querySelector("#galleryList");
-    if (!list || list.querySelector("[data-kok-recovered-art]")) return;
+    if (!list) return;
+    appendPortraits(list, portraits);
+    if (list.querySelector("[data-kok-recovered-art]")) return;
     const details = document.createElement("details"); details.dataset.kokRecoveredArt = "through-v0.4";
     details.style.gridColumn = "1 / -1";
     const summary = document.createElement("summary");
@@ -485,15 +558,16 @@ export function createKokVisuals({ state, ctx, assets, images, animImages, suppo
 }
 
 export function adaptFilmVisuals(source, id) {
+  const portraits = FILM_STATIC_PORTRAITS_20261204.filter(portrait => portrait.packId === id);
   if (id === "predator-2-1990" && source.includes("window.__predator2={state,DATA}")) {
     if (!source.includes("function draw()") || !source.includes("window.openCodex=()=>")) throw new Error("Predator 2 visual source changed");
-    return source + `\n// Delivered art connected without changing the V0.3 simulation or save schema.\nconst archiveP2Visuals = (${createPredator2Visuals.toString()})({state,ctx,playerWeapon});
+    return source + `\n// Delivered art connected without changing the V0.3 simulation or save schema.\nconst archiveP2Visuals = (${createPredator2Visuals.toString()})({state,ctx,playerWeapon,portraits:${JSON.stringify(portraits)},appendPortraits:(${appendFilmStaticPortraits.toString()})});
 const archiveP2Draw = draw; draw = () => {archiveP2Draw();archiveP2Visuals.drawEquipment(canvas.clientWidth,canvas.clientHeight)};
 const archiveP2Codex = window.openCodex; window.openCodex = () => {archiveP2Codex();archiveP2Visuals.illustrateCodex()};\n`;
   }
   if (id === "killer-of-killers" && source.includes("const CONTENT=") && source.includes("function drawEnemies()")) {
     if (!source.includes("function drawCryo(W,H)") || !source.includes("const ASSET=window.KOK_ASSET_DATA")) throw new Error("Killer of Killers visual source changed");
-    return source + `\n// Existing V0.5 actor/support art; no replacements for generic enemies or aircraft.\nconst archiveKokVisuals = (${createKokVisuals.toString()})({state,ctx,assets:ASSET,images,animImages,supportImages,bgImages,imgLoad,getRoom:room});
+    return source + `\n// Existing V0.5 actor/support art; no replacements for generic enemies or aircraft.\nconst archiveKokVisuals = (${createKokVisuals.toString()})({state,ctx,assets:ASSET,images,animImages,supportImages,bgImages,imgLoad,getRoom:room,portraits:${JSON.stringify(portraits)},appendPortraits:(${appendFilmStaticPortraits.toString()})});
 drawEnemies = archiveKokVisuals.drawEnemies; drawCompanions = archiveKokVisuals.drawCompanions; drawCryo = archiveKokVisuals.drawCryo;
 const archiveKokBackground = backgroundForTheme; backgroundForTheme = theme => archiveKokVisuals.background(theme,archiveKokBackground);
 const archiveKokGallery = buildGallery; buildGallery = () => {archiveKokGallery();archiveKokVisuals.illustrateGallery(${JSON.stringify(KOK_RECOVERED_VISUALS)})};\n`;

@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { createKokVisuals, createPredator2Visuals } from "../scripts/lib/archive-film-visuals-20261204.mjs";
+import { createKokVisuals, createPredator2Visuals, FILM_STATIC_PORTRAITS_20261204 } from "../scripts/lib/archive-film-visuals-20261204.mjs";
 import { buildArchiveDlcFiles } from "../scripts/prepare-archive-dlc-runtime.mjs";
 
 const digest = value => createHash("sha256").update(value).digest("hex");
@@ -36,6 +36,48 @@ function kokScene() {
   return { ...canvas, state, visual, room, bgImages };
 }
 const enemy = (name, more = {}) => ({ name, x: 400, y: 520, w: 64, h: 90, hp: 160, max: 160, attack: 0, stun: 0, boss: true, aiState: "patrol", ...more });
+
+test("the three fixed portraits reuse the exact current sources and preserve their existing provenance", async () => {
+  const portraits = FILM_STATIC_PORTRAITS_20261204;
+  assert.deepEqual(portraits.map(portrait => portrait.id), ["city-hunter", "oni", "warlord"]);
+  const neca = JSON.parse(await readFile("production/lost-assets-recovery-20261204/neca-original61-reconciliation.json", "utf8"));
+  const plates = JSON.parse(await readFile("public/game/sprites/v5/film-plates/manifest.json", "utf8"));
+  const manifest = JSON.parse(await readFile("production/lost-assets-recovery-20261204/campaign-films/portrait-reuse.json", "utf8"));
+  assert.equal(manifest.counts.newGenerations, 0); assert.equal(manifest.counts.newImageFiles, 0);
+  for (const portrait of portraits) {
+    const bytes = await readFile("public" + portrait.src);
+    assert.equal(bytes.subarray(1, 4).toString(), "PNG");
+    assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [portrait.width, portrait.height]);
+    assert.equal(digest(bytes), portrait.sha256, portrait.id);
+    assert.equal(manifest.portraits.find(item => item.id === portrait.id).sha256, portrait.sha256);
+    assert.equal(Object.hasOwn(portrait, "validated"), false); assert.equal(Object.hasOwn(portrait, "humanApproval"), false);
+    if (portrait.id === "city-hunter") {
+      const current = neca.records.find(item => item.id === "city_hunter").currentSelection;
+      assert.equal(portrait.src, current.src); assert.equal(portrait.sha256, current.sha256);
+      assert.match(portrait.label, /NECA/); assert.match(portrait.referenceUrl, /^https:\/\/necaonline\.com\//);
+    } else {
+      const entry = plates.entries.find(item => item.id === "kok-" + portrait.id);
+      assert.equal(portrait.src, entry.runtimeUrl); assert.equal(portrait.sha256, entry.metadata.sha256);
+    }
+  }
+});
+
+test("prepared readers receive only their own fixed portraits while every KOK animation retains its native bytes", async () => {
+  const catalogue = JSON.parse(await readFile("app/game/data/archiveDlcCatalogue.json", "utf8"));
+  for (const id of ["predator-2-1990", "killer-of-killers"]) {
+    const pack = catalogue.find(pack => pack.id === id), files = await buildArchiveDlcFiles(pack);
+    const scripts = [...files].filter(([name]) => name.endsWith(".js")).map(([, bytes]) => String(bytes)).join("\n");
+    for (const portrait of FILM_STATIC_PORTRAITS_20261204) {
+      assert.equal(scripts.includes(portrait.src), portrait.packId === id, `${id}: ${portrait.id}`);
+      assert.equal(files.has(portrait.src.slice(1)), false, "Do not make another copy of an existing portrait");
+    }
+    if (id === "killer-of-killers") {
+      const strips = [...files].filter(([name]) => name.startsWith("assets/animations/") && name.endsWith(".png"));
+      assert.ok(strips.length >= 49);
+      for (const [name, bytes] of strips) assert.equal(digest(bytes), digest(await readFile(pack.sourceRoot + "/" + name)), name);
+    }
+  }
+});
 
 test("Predator 2 restores all 28 omitted images byte-for-byte, overlays no old engine and retains all 18 V0.3 props", async () => {
   const provenance = JSON.parse(await readFile("dlc/predator-2-1990/recovered-art-v0.2.0/provenance.json", "utf8"));
