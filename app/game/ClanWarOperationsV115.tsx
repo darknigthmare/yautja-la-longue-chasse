@@ -59,6 +59,7 @@ import ClanWarOuterBriefingV115 from "./ClanWarOuterBriefingV115";
 import ClanWarUnitSprite from "./ClanWarUnitSprite";
 import ClanWarAssaultStageV234 from "./ClanWarAssaultStageV234";
 import ClanWarAssaultCommandDockV235 from "./ClanWarAssaultCommandDockV235";
+import { commandWarAssaultOrderV236 } from "./systems/clanWarAssaultTerrainV236";
 import { WAR_ASSAULT_TICK_MS_V235, warAssaultBriefV235 } from "./systems/clanWarAssaultTacticsV235";
 import ClanWarRts25dV234 from "./ClanWarRts25dV234";
 import {clanWarUnitSpriteSource} from "./systems/clanWarUnitSprites";
@@ -764,6 +765,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           paused={assaultPaused} onPause={()=>setAssaultPaused(value=>!value)}
           onAdvance={()=>{if(assaultPaused)commit(stepAssaultV115(worldRef.current,rules));}}
           brief={assaultBrief} selectedTeamId={assaultSelectedTeamId} onSelectTeam={setAssaultSelection} teamIds={current.teamIds}
+          onPositionOrder={positionId=>commit(commandWarAssaultOrderV236(worldRef.current,assaultSelectedTeamId,"position",rules,positionId))}
           lastStep={assaultStep} teamName={teamsById}>
           <ClanWarAssaultCommandDockV235 world={world} rules={rules} active={active&&hydrated&&!blocked&&commandPanel===null}
             selectedTeamId={assaultSelectedTeamId} onSelectTeam={setAssaultSelection}

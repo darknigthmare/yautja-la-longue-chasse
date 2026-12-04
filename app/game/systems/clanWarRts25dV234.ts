@@ -47,6 +47,15 @@ export interface WarRtsEffectV234 extends WarRtsPointV234 {
   sourceId?: string; targetId?: string;
   side: "ally" | "enemy"; life: number;
 }
+/** Derived tactical modifiers. V236 rebuilds these from paid, occupied works and
+ * saved orders; this cache is never trusted or serialized as source statistics. */
+export interface WarRtsCombatModifiersV234 {
+  visionBonus: Record<string, number>;
+  stances: Record<string, "defensive" | "aggressive" | "hold-fire">;
+  guardZones: Record<string, { anchor: WarRtsPointV234; radius: number; facing: number; arc: number }>;
+  priorities: Record<string, string[]>;
+  covers: { id: string; side: "ally" | "enemy"; x: number; y: number; radius: number; facing: number; arc: number; flat: number; defense: number }[];
+}
 export interface WarRtsStateV234 {
   version: 234; mode: "free-exercise"; sourceSha: string;
   mission: WarRtsMissionV129; map: WarSourceMapV128; terrain: WarRtsTerrainV234;
@@ -56,9 +65,10 @@ export interface WarRtsStateV234 {
   power: boolean; airlockStable: boolean; explored: string[]; effects: WarRtsEffectV234[];
   nextEffect: number; nextFogAt: number; extractionRequested: boolean;
   lastMessage: string; log: string[];
+  combatModifiers?: WarRtsCombatModifiersV234;
 }
 export type WarRtsCommandV234 =
-  | { kind: "move" | "attack-move"; unitIds: string[]; point: WarRtsPointV234; queued?: boolean; formation?: WarRtsFormationV234 }
+  | { kind: "move" | "attack-move"; unitIds: string[]; point: WarRtsPointV234; queued?: boolean; formation?: WarRtsFormationV234; facing?: number }
   | { kind: "attack"; unitIds: string[]; targetId: string; queued?: boolean }
   | { kind: "stop" | "hold" | "interact" | "extract" | "power" | "stabilize"; unitIds: string[] }
   | { kind: "pause"; paused: boolean }
@@ -255,20 +265,21 @@ export function createWarRts25dV234(id: string, rules: Rules): WarRtsStateV234 {
 function sight(s: WarRtsStateV234, a: WarRtsPointV234, b: WarRtsPointV234) {
   return clearSegmentWarRts25dV234(s.terrain, a, b, 0, s.power, true);
 }
+export const visionWarRts25dV234 = (s: WarRtsStateV234, u: WarRtsUnitV234) => u.vision + (s.combatModifiers?.visionBonus[u.id] ?? 0);
 export function visibleWarRts25dEnemiesV234(s: WarRtsStateV234): WarRtsUnitV234[] {
   const allies = activeAllies(s);
-  return s.units.filter(u => u.side === "enemy" && alive(u) && allies.some(a => distance(a, u) <= a.vision && sight(s, a, u)));
+  return s.units.filter(u => u.side === "enemy" && alive(u) && allies.some(a => distance(a, u) <= visionWarRts25dV234(s, a) && sight(s, a, u)));
 }
 export function visiblePointWarRts25dV234(s: WarRtsStateV234, p: WarRtsPointV234): boolean {
-  return activeAllies(s).some(u => distance(u, p) <= u.vision && sight(s, u, p));
+  return activeAllies(s).some(u => distance(u, p) <= visionWarRts25dV234(s, u) && sight(s, u, p));
 }
 function refreshFog(s: WarRtsStateV234) {
   const explored = new Set(s.explored), cols = Math.ceil(s.terrain.width / FOG), rows = Math.ceil(s.terrain.height / FOG);
   for (const unit of activeAllies(s)) {
-    const n = Math.ceil(unit.vision / FOG), cx = Math.floor(unit.x / FOG), cy = Math.floor(unit.y / FOG);
+    const vision = visionWarRts25dV234(s, unit), n = Math.ceil(vision / FOG), cx = Math.floor(unit.x / FOG), cy = Math.floor(unit.y / FOG);
     for (let y = Math.max(0, cy - n); y <= Math.min(rows - 1, cy + n); y++) for (let x = Math.max(0, cx - n); x <= Math.min(cols - 1, cx + n); x++) {
       const p = { x: (x + .5) * FOG, y: (y + .5) * FOG };
-      if (distance(unit, p) <= unit.vision && sight(s, unit, p)) explored.add(`${x},${y}`);
+      if (distance(unit, p) <= vision && sight(s, unit, p)) explored.add(`${x},${y}`);
     }
   }
   s.explored = [...explored]; s.nextFogAt = s.time + .2;
@@ -304,8 +315,9 @@ export function commandWarRts25dV234(current: WarRtsStateV234, command: WarRtsCo
   if (command.kind === "move" || command.kind === "attack-move") {
     if (!finitePoint(command.point) || command.point.x < 0 || command.point.y < 0 || command.point.x > current.terrain.width || command.point.y > current.terrain.height) return fail("Le point demandé est hors du terrain.");
     if (command.formation && !["line", "wedge", "column"].includes(command.formation)) return fail("Formation inconnue.");
+    if (command.facing !== undefined && (!Number.isFinite(command.facing) || Math.abs(command.facing) > Math.PI * 2)) return fail("Orientation invalide.");
     const center = selected.reduce((p, u) => ({ x: p.x + u.x / selected.length, y: p.y + u.y / selected.length }), { x: 0, y: 0 });
-    const angle = Math.atan2(command.point.y - center.y, command.point.x - center.x), cos = Math.cos(angle), sin = Math.sin(angle);
+    const angle = command.facing ?? Math.atan2(command.point.y - center.y, command.point.x - center.x), cos = Math.cos(angle), sin = Math.sin(angle);
     const used: WarRtsPointV234[] = activeAllies(current).filter(u => !ids.has(u.id)).map(copyPoint);
     const orders: { id: string; order: WarRtsOrderV234; path: WarRtsPointV234[] }[] = [];
     for (let i = 0; i < selected.length; i++) {
@@ -403,17 +415,26 @@ function moveUnit(s: WarRtsStateV234, u: WarRtsUnitV234, dt: number) {
 }
 function attackTarget(s: WarRtsStateV234, u: WarRtsUnitV234): WarRtsUnitV234 | null {
   if (u.order.kind === "move" || u.order.kind === "extract") return null;
-  const enemies = s.units.filter(v => v.side !== u.side && alive(v) && distance(u, v) <= u.vision && sight(s, u, v));
+  const stance = s.combatModifiers?.stances[u.id], zone = s.combatModifiers?.guardZones[u.id];
+  if (stance === "hold-fire" && u.order.kind !== "attack") return null;
+  const vision = visionWarRts25dV234(s, u);
+  const enemies = s.units.filter(v => v.side !== u.side && alive(v) && distance(u, v) <= vision && sight(s, u, v) &&
+    (u.order.kind === "attack" || !zone || distance(zone.anchor, v) <= zone.radius && Math.abs(Math.atan2(Math.sin(Math.atan2(v.y - u.y, v.x - u.x) - zone.facing), Math.cos(Math.atan2(v.y - u.y, v.x - u.x) - zone.facing))) <= zone.arc / 2));
   if (u.order.kind === "attack") return enemies.find(v => v.id === u.order.targetId) ?? null;
-  return enemies.filter(v => distance(u, v) <= (u.side === "enemy" || u.order.kind === "attack-move" ? u.vision : u.range))
-    .sort((a, b) => distance(u, a) - distance(u, b) || a.id.localeCompare(b.id))[0] ?? null;
+  const priority = s.combatModifiers?.priorities[u.id] ?? [];
+  const rank = (v: WarRtsUnitV234) => { const i = priority.indexOf(v.id); return i < 0 ? 1000 : i; };
+  return enemies.filter(v => distance(u, v) <= (u.side === "enemy" || u.order.kind === "attack-move" || stance === "aggressive" ? vision : u.range))
+    .sort((a, b) => rank(a) - rank(b) || distance(u, a) - distance(u, b) || a.id.localeCompare(b.id))[0] ?? null;
 }
 function attack(s: WarRtsStateV234, u: WarRtsUnitV234, target: WarRtsUnitV234) {
   const ranged = u.range > 70, cost = ranged ? .2 : 0;
   if (u.cooldown > 0 || u.side === "ally" && s.ravRemaining + .00001 < cost) return;
   const covered = s.terrain.covers.some(p => distance(p, target) < p.radius);
   const height = elevationWarRts25dV234(s.terrain, u) - elevationWarRts25dV234(s.terrain, target);
-  const damage = Math.max(1, u.attack - (covered ? 1 : 0) + (height > 18 ? 1 : 0));
+  const works = (s.combatModifiers?.covers ?? []).filter(p => p.side === target.side && distance(p, target) <= p.radius && height <= 18 &&
+    clearSegmentWarRts25dV234(s.terrain, p, target, 0, s.power, true) && Math.abs(Math.atan2(Math.sin(Math.atan2(u.y - p.y, u.x - p.x) - p.facing), Math.cos(Math.atan2(u.y - p.y, u.x - p.x) - p.facing))) <= p.arc / 2);
+  const flat = Math.max(0, ...works.map(p => p.flat)), defense = Math.max(0, ...works.map(p => p.defense));
+  const damage = Math.round(Math.max(1, (u.attack - Math.max(covered ? 1 : 0, flat) + (height > 18 ? 1 : 0)) / (1 + defense)) * 1000) / 1000;
   if (u.side === "ally") s.ravRemaining = Math.max(0, Math.round((s.ravRemaining - cost) * 1000) / 1000);
   u.cooldown = ranged ? 1.45 : .95; u.facing = Math.atan2(target.y - u.y, target.x - u.x);
   target.hp = Math.max(0, target.hp - damage);
@@ -464,7 +485,7 @@ function update(s: WarRtsStateV234, dt: number) {
     if (!alive(u)) continue; u.cooldown = Math.max(0, u.cooldown - dt);
     const target = attackTarget(s, u);
     if (target && distance(u, target) <= u.range && sight(s, u, target)) { attack(s, u, target); continue; }
-    const pursue = target && (u.side === "enemy" || u.order.kind === "attack" || u.order.kind === "attack-move");
+    const pursue = target && (u.side === "enemy" || u.order.kind === "attack" || u.order.kind === "attack-move" || s.combatModifiers?.stances[u.id] === "aggressive");
     if (pursue && s.time >= u.repathAt) {
       const angle = Math.atan2(u.y - target.y, u.x - target.x), desired = { x: target.x + Math.cos(angle) * u.range * .76, y: target.y + Math.sin(angle) * u.range * .76 };
       const goal = freePoint(s.terrain, desired, [], u.radius, s.power);

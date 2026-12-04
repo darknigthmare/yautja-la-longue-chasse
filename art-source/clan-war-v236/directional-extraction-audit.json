@@ -1,0 +1,655 @@
+{
+  "schema": "yautja.directional-art-audit.v236",
+  "generatedSources": 3,
+  "independentFrames": 24,
+  "files": [
+    {
+      "src": "/game/clan-war/v236/directions/u02/e.png",
+      "source": "u02-directions-original.png",
+      "sourceSha256": "e15783c4ee54f621cf5001a9fea9a6d3acaab87afa00b1efc3b50882849ca3c7",
+      "sourceRect": [
+        0,
+        0,
+        384,
+        496
+      ],
+      "width": 384,
+      "height": 496,
+      "pivot": [
+        211,
+        484
+      ],
+      "visibleBounds": [
+        119,
+        10,
+        261,
+        484
+      ],
+      "visiblePixels": 40493,
+      "pixelSha256": "11fec46315d622033a99ab219a48d550bf8162c954baf63f7024c621f34dcce3",
+      "fileSha256": "ddec0757dfd8bbe087db7dcb62ecc844f11dfe4604f611b24c16265f0291bb4c",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u02/se.png",
+      "source": "u02-directions-original.png",
+      "sourceSha256": "e15783c4ee54f621cf5001a9fea9a6d3acaab87afa00b1efc3b50882849ca3c7",
+      "sourceRect": [
+        384,
+        0,
+        384,
+        512
+      ],
+      "width": 384,
+      "height": 512,
+      "pivot": [
+        149,
+        486
+      ],
+      "visibleBounds": [
+        89,
+        9,
+        287,
+        486
+      ],
+      "visiblePixels": 56515,
+      "pixelSha256": "5e7319948264da9b0c61b36811cfe233b067f52c9a13e754681ea94c00be2389",
+      "fileSha256": "c671f50849b5f7c5835183c9f7070c2f12b3b758d7928a2da1c9bed713770cef",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u02/s.png",
+      "source": "u02-directions-original.png",
+      "sourceSha256": "e15783c4ee54f621cf5001a9fea9a6d3acaab87afa00b1efc3b50882849ca3c7",
+      "sourceRect": [
+        768,
+        0,
+        384,
+        492
+      ],
+      "width": 384,
+      "height": 492,
+      "pivot": [
+        191,
+        481
+      ],
+      "visibleBounds": [
+        85,
+        8,
+        290,
+        481
+      ],
+      "visiblePixels": 59747,
+      "pixelSha256": "1888e82e2371dcfff54cc860391ea2951fc12fa343ff1d9e5c2e03c1f6e13970",
+      "fileSha256": "b02c760a1c934f57182f6f5641df98b7840382fcec1b010167d6d86073450534",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u02/sw.png",
+      "source": "u02-directions-original.png",
+      "sourceSha256": "e15783c4ee54f621cf5001a9fea9a6d3acaab87afa00b1efc3b50882849ca3c7",
+      "sourceRect": [
+        1152,
+        0,
+        340,
+        502
+      ],
+      "width": 340,
+      "height": 502,
+      "pivot": [
+        216,
+        488
+      ],
+      "visibleBounds": [
+        94,
+        9,
+        275,
+        488
+      ],
+      "visiblePixels": 55771,
+      "pixelSha256": "127d46ad2ae117cf2297752cf6b73feae7c7aab2871a82fbf95e881be11ecfa2",
+      "fileSha256": "6e96d1528873d5084c78b655b5bf39a5ea0d86e47d25647525fab782aacea493",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u02/w.png",
+      "source": "u02-directions-original.png",
+      "sourceSha256": "e15783c4ee54f621cf5001a9fea9a6d3acaab87afa00b1efc3b50882849ca3c7",
+      "sourceRect": [
+        79,
+        512,
+        297,
+        504
+      ],
+      "width": 297,
+      "height": 504,
+      "pivot": [
+        90,
+        487
+      ],
+      "visibleBounds": [
+        45,
+        10,
+        185,
+        487
+      ],
+      "visiblePixels": 40663,
+      "pixelSha256": "e6c32233065507fbecfb56172250fa64b816bbb22a1019463f76e504b8062d92",
+      "fileSha256": "4fa03511461eab4a581f304dcd1b166fa08d8589c9d3ff69b3cc56bb0fc44ec9",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u02/nw.png",
+      "source": "u02-directions-original.png",
+      "sourceSha256": "e15783c4ee54f621cf5001a9fea9a6d3acaab87afa00b1efc3b50882849ca3c7",
+      "sourceRect": [
+        385,
+        512,
+        383,
+        489
+      ],
+      "width": 383,
+      "height": 489,
+      "pivot": [
+        143,
+        478
+      ],
+      "visibleBounds": [
+        89,
+        11,
+        283,
+        478
+      ],
+      "visiblePixels": 55599,
+      "pixelSha256": "cfc4a6a0db4bc767162bc3a0e8e06b3772a2fac0940e0e7ba7efcd5c3f2650ad",
+      "fileSha256": "31a57063a50d572251f6535563d48862bebf2384b951995ba05834ded7b47795",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u02/n.png",
+      "source": "u02-directions-original.png",
+      "sourceSha256": "e15783c4ee54f621cf5001a9fea9a6d3acaab87afa00b1efc3b50882849ca3c7",
+      "sourceRect": [
+        773,
+        512,
+        379,
+        489
+      ],
+      "width": 379,
+      "height": 489,
+      "pivot": [
+        183,
+        478
+      ],
+      "visibleBounds": [
+        78,
+        9,
+        289,
+        478
+      ],
+      "visiblePixels": 58796,
+      "pixelSha256": "cf6077adf674e3ab60ace4e7db0c8bcf26b88c431f125bbeb9724ed0ab890fa5",
+      "fileSha256": "64150f9c436999f7f2d27d4752802ab9efe74e4eaf6bb1baa88a0665b3d42fe7",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u02/ne.png",
+      "source": "u02-directions-original.png",
+      "sourceSha256": "e15783c4ee54f621cf5001a9fea9a6d3acaab87afa00b1efc3b50882849ca3c7",
+      "sourceRect": [
+        1153,
+        512,
+        345,
+        492
+      ],
+      "width": 345,
+      "height": 492,
+      "pivot": [
+        235,
+        481
+      ],
+      "visibleBounds": [
+        104,
+        12,
+        290,
+        481
+      ],
+      "visiblePixels": 55087,
+      "pixelSha256": "824d246415fe03082be8fbe0e5f32914ecbeaf36c9977540d016268872dc5186",
+      "fileSha256": "45e5377addec1ce0ab0bbdcba01c8a48aef83b2c9dde08a4f98f9b2f5612cbee",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u07/e.png",
+      "source": "u07-directions-original.png",
+      "sourceSha256": "9b1106df0e4f68b58f8067353b30c5b3af3369fbdf1a7511c010152021f8d768",
+      "sourceRect": [
+        0,
+        0,
+        443,
+        430
+      ],
+      "width": 443,
+      "height": 430,
+      "pivot": [
+        219,
+        419
+      ],
+      "visibleBounds": [
+        156,
+        8,
+        294,
+        419
+      ],
+      "visiblePixels": 36904,
+      "pixelSha256": "e37ae04d142286cc25ce58ef1787a63328d080ab0ee6bf50541f07b5849248ac",
+      "fileSha256": "9ef149cbed6b0f80cb8cb9dbe6ba693c2a12e93955c11bf506290f755848fba2",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u07/se.png",
+      "source": "u07-directions-original.png",
+      "sourceSha256": "9b1106df0e4f68b58f8067353b30c5b3af3369fbdf1a7511c010152021f8d768",
+      "sourceRect": [
+        443,
+        0,
+        444,
+        430
+      ],
+      "width": 444,
+      "height": 430,
+      "pivot": [
+        177,
+        419
+      ],
+      "visibleBounds": [
+        138,
+        7,
+        300,
+        419
+      ],
+      "visiblePixels": 40508,
+      "pixelSha256": "3e864e604938aebb77ed387801e4c574c1e4e5cb156255791595125e6ba4552f",
+      "fileSha256": "cf725f444559fa634c182f1aff9cf8044a82c25dc29de1309df86e9614f6c405",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u07/s.png",
+      "source": "u07-directions-original.png",
+      "sourceSha256": "9b1106df0e4f68b58f8067353b30c5b3af3369fbdf1a7511c010152021f8d768",
+      "sourceRect": [
+        887,
+        0,
+        443,
+        430
+      ],
+      "width": 443,
+      "height": 430,
+      "pivot": [
+        219,
+        415
+      ],
+      "visibleBounds": [
+        136,
+        8,
+        306,
+        415
+      ],
+      "visiblePixels": 42728,
+      "pixelSha256": "59e346ab86026c6ccae3c3a290961293b9973b846d3ecefd3e2684c9e20ae1d5",
+      "fileSha256": "dc2303e6b39c5f196817249f5526c61d1faae893f70a08aeccb0830bb4750736",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u07/sw.png",
+      "source": "u07-directions-original.png",
+      "sourceSha256": "9b1106df0e4f68b58f8067353b30c5b3af3369fbdf1a7511c010152021f8d768",
+      "sourceRect": [
+        1330,
+        0,
+        420,
+        430
+      ],
+      "width": 420,
+      "height": 430,
+      "pivot": [
+        257,
+        419
+      ],
+      "visibleBounds": [
+        143,
+        8,
+        301,
+        419
+      ],
+      "visiblePixels": 44492,
+      "pixelSha256": "19fe35a4853c5d6d34705b1899647f53b1ba79929e23aedd4afa9336580795ba",
+      "fileSha256": "2553153a9d48491b4bf782dbd02dee4512d9e7e7ba9e0af40e1fc3d453ab798c",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u07/w.png",
+      "source": "u07-directions-original.png",
+      "sourceSha256": "9b1106df0e4f68b58f8067353b30c5b3af3369fbdf1a7511c010152021f8d768",
+      "sourceRect": [
+        0,
+        430,
+        443,
+        457
+      ],
+      "width": 443,
+      "height": 457,
+      "pivot": [
+        217,
+        435
+      ],
+      "visibleBounds": [
+        163,
+        15,
+        286,
+        435
+      ],
+      "visiblePixels": 35086,
+      "pixelSha256": "8c71084f7a34f44bc936c9b37abe3ca684e3c49e3ca00568b24c94c7d5a94bb5",
+      "fileSha256": "618f0c8770a45f51ab4f078cf29257c394e2531a214052e58d12d8675ac1afba",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u07/nw.png",
+      "source": "u07-directions-original.png",
+      "sourceSha256": "9b1106df0e4f68b58f8067353b30c5b3af3369fbdf1a7511c010152021f8d768",
+      "sourceRect": [
+        443,
+        430,
+        444,
+        457
+      ],
+      "width": 444,
+      "height": 457,
+      "pivot": [
+        195,
+        429
+      ],
+      "visibleBounds": [
+        139,
+        15,
+        296,
+        429
+      ],
+      "visiblePixels": 40743,
+      "pixelSha256": "c58410553359ed4f62ebbbe5e25bb256859e73bd8342b8b404c5d8dbf8c11361",
+      "fileSha256": "27c962881d5abe032e46b51ef5bcc6c0d925de1e7a2e62f4e6d96751337759ef",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u07/n.png",
+      "source": "u07-directions-original.png",
+      "sourceSha256": "9b1106df0e4f68b58f8067353b30c5b3af3369fbdf1a7511c010152021f8d768",
+      "sourceRect": [
+        887,
+        430,
+        443,
+        457
+      ],
+      "width": 443,
+      "height": 457,
+      "pivot": [
+        222,
+        428
+      ],
+      "visibleBounds": [
+        137,
+        13,
+        304,
+        428
+      ],
+      "visiblePixels": 42866,
+      "pixelSha256": "719ec4325edd82dd0239ff48ea205d3054a0a5c3acf0e78b545f080d89cbf945",
+      "fileSha256": "28172d96d45eeaa8a772a2261eae3063b6699af9d304c1eb77f5869ac7d10703",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u07/ne.png",
+      "source": "u07-directions-original.png",
+      "sourceSha256": "9b1106df0e4f68b58f8067353b30c5b3af3369fbdf1a7511c010152021f8d768",
+      "sourceRect": [
+        1330,
+        430,
+        438,
+        457
+      ],
+      "width": 438,
+      "height": 457,
+      "pivot": [
+        248,
+        431
+      ],
+      "visibleBounds": [
+        137,
+        15,
+        298,
+        431
+      ],
+      "visiblePixels": 45335,
+      "pixelSha256": "ea00605efb28257bd48f263e5ac99a756681058d38814e96ef5ee89b18dd25fa",
+      "fileSha256": "e72c262b98fd8d0628185510be22604570721697f77473a0e66e40e1f0b38489",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u14/e.png",
+      "source": "u14-directions-original.png",
+      "sourceSha256": "62fb1a4add1a3b5be5c2952b369983b1182551342751674abe7b7a52a4b7a999",
+      "sourceRect": [
+        0,
+        0,
+        443,
+        443
+      ],
+      "width": 443,
+      "height": 443,
+      "pivot": [
+        226,
+        428
+      ],
+      "visibleBounds": [
+        151,
+        9,
+        299,
+        428
+      ],
+      "visiblePixels": 35173,
+      "pixelSha256": "fa80f6a124897dbcd63d0f57d404fd5b97bd0b5ed1868056e7ec654fea2409d7",
+      "fileSha256": "23aa694be49e3dbf0c30b22b9f424a16d57d66a9a4aafe2355c85eb7c2dd4d46",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u14/se.png",
+      "source": "u14-directions-original.png",
+      "sourceSha256": "62fb1a4add1a3b5be5c2952b369983b1182551342751674abe7b7a52a4b7a999",
+      "sourceRect": [
+        443,
+        0,
+        444,
+        443
+      ],
+      "width": 444,
+      "height": 443,
+      "pivot": [
+        184,
+        426
+      ],
+      "visibleBounds": [
+        140,
+        8,
+        301,
+        426
+      ],
+      "visiblePixels": 45918,
+      "pixelSha256": "6bfeebef356e0d5939fe4e8d0caa4d671922054074499f07e3932a28596dbbf1",
+      "fileSha256": "fdf37db86413d185dc39b5b108ed29d93c6bd7e1167fa52b8f40b39b5c548666",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u14/s.png",
+      "source": "u14-directions-original.png",
+      "sourceSha256": "62fb1a4add1a3b5be5c2952b369983b1182551342751674abe7b7a52a4b7a999",
+      "sourceRect": [
+        887,
+        0,
+        439,
+        443
+      ],
+      "width": 439,
+      "height": 443,
+      "pivot": [
+        220,
+        421
+      ],
+      "visibleBounds": [
+        125,
+        9,
+        310,
+        421
+      ],
+      "visiblePixels": 49926,
+      "pixelSha256": "4a9bd8669ad158d83002a401a3c292acd139f1766d3797168c26dee25e172e5b",
+      "fileSha256": "316fe24708448c0a0a06cbaa9bae7834ec89a37cca5e95bc589bc7f406521bdd",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u14/sw.png",
+      "source": "u14-directions-original.png",
+      "sourceSha256": "62fb1a4add1a3b5be5c2952b369983b1182551342751674abe7b7a52a4b7a999",
+      "sourceRect": [
+        1330,
+        0,
+        428,
+        437
+      ],
+      "width": 428,
+      "height": 437,
+      "pivot": [
+        242,
+        425
+      ],
+      "visibleBounds": [
+        114,
+        6,
+        291,
+        425
+      ],
+      "visiblePixels": 48751,
+      "pixelSha256": "bc5be5eab0cfcd3fbd44e4e39303ea0a5b27b574ec6f171eddc4041bc7227740",
+      "fileSha256": "6ab2ca098890fad8377d9817ad601253d958895b2ca479a06f559c8b99d41035",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u14/w.png",
+      "source": "u14-directions-original.png",
+      "sourceSha256": "62fb1a4add1a3b5be5c2952b369983b1182551342751674abe7b7a52a4b7a999",
+      "sourceRect": [
+        0,
+        443,
+        443,
+        444
+      ],
+      "width": 443,
+      "height": 444,
+      "pivot": [
+        206,
+        428
+      ],
+      "visibleBounds": [
+        144,
+        8,
+        287,
+        428
+      ],
+      "visiblePixels": 34152,
+      "pixelSha256": "b1066be78d0ebd3b9e80bf4a026f58ff948af41b34d344ad4679a9dd77eb4af0",
+      "fileSha256": "2477276d3e4845d167203b4d187faffa8ec6f113dcb4730c126f012c669714a0",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u14/nw.png",
+      "source": "u14-directions-original.png",
+      "sourceSha256": "62fb1a4add1a3b5be5c2952b369983b1182551342751674abe7b7a52a4b7a999",
+      "sourceRect": [
+        443,
+        443,
+        444,
+        437
+      ],
+      "width": 444,
+      "height": 437,
+      "pivot": [
+        183,
+        425
+      ],
+      "visibleBounds": [
+        137,
+        10,
+        308,
+        425
+      ],
+      "visiblePixels": 48288,
+      "pixelSha256": "b6c31f16db3ff02900e743fdb11a102f5ea871ef43e80430ac1582ffe633f52e",
+      "fileSha256": "9bdda48e93043a922496112a42a9e98202e41693571f1ae8d4858015a9f51307",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u14/n.png",
+      "source": "u14-directions-original.png",
+      "sourceSha256": "62fb1a4add1a3b5be5c2952b369983b1182551342751674abe7b7a52a4b7a999",
+      "sourceRect": [
+        887,
+        443,
+        443,
+        437
+      ],
+      "width": 443,
+      "height": 437,
+      "pivot": [
+        215,
+        425
+      ],
+      "visibleBounds": [
+        123,
+        11,
+        308,
+        425
+      ],
+      "visiblePixels": 50550,
+      "pixelSha256": "00bfc05268b354268d3666c618fb584bcabf077d262f93010e8065888e9d356b",
+      "fileSha256": "c928f9cb7a9fa5ba3bf6d8e9ae18b7ca5292575a80b3edd2915b92cf713af223",
+      "originalPixelsPreserved": true
+    },
+    {
+      "src": "/game/clan-war/v236/directions/u14/ne.png",
+      "source": "u14-directions-original.png",
+      "sourceSha256": "62fb1a4add1a3b5be5c2952b369983b1182551342751674abe7b7a52a4b7a999",
+      "sourceRect": [
+        1330,
+        443,
+        408,
+        438
+      ],
+      "width": 408,
+      "height": 438,
+      "pivot": [
+        253,
+        426
+      ],
+      "visibleBounds": [
+        127,
+        11,
+        303,
+        426
+      ],
+      "visiblePixels": 49154,
+      "pixelSha256": "89399d8ccc8494d4c6ec5106910399226cef3dcce470cef8854a64804a14e47f",
+      "fileSha256": "d5c8d9f43a79444097e712afe342229b6dafe7709784d9dd2fea8befa292f34c",
+      "originalPixelsPreserved": true
+    }
+  ]
+}

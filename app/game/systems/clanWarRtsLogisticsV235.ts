@@ -35,6 +35,8 @@ export interface WarRtsLogisticsJobV235 {
 export interface WarRtsLogisticsV235 {
   version: 235; posts: WarRtsPostV235[]; reserveInitial: number; reserveCollected: number;
   recruitmentSpent: number; constructionSpent: number; medicalSpent: number; ammunitionSpent: number;
+  /** Optional V236 ledger, checked against source-priced works by its wrapper. */
+  engineeringSpent?: number;
   reinforcements: WarRtsReinforcementV235[]; jobs: WarRtsLogisticsJobV235[];
   carriedRav: Record<string, number>; drops: (WarRtsPointV234 & { id: string; rav: number })[];
   nextOrder: number; catalog: WarUnitDefinitionV6[];
@@ -114,7 +116,7 @@ function commandPoints(s: WarRtsStateV235) {
 }
 export function warRtsLogisticsBalanceV235(s: WarRtsStateV235) {
   const l = s.logisticsV235, inCaches = l.posts.reduce((n, p) => n + p.reserve, 0), carried = Object.values(l.carriedRav).reduce((a, b) => a + b, 0), dropped = l.drops.reduce((n, d) => n + d.rav, 0);
-  const spent = l.recruitmentSpent + l.constructionSpent + l.medicalSpent + l.ammunitionSpent;
+  const spent = l.recruitmentSpent + l.constructionSpent + l.medicalSpent + l.ammunitionSpent + (l.engineeringSpent ?? 0);
   return { initial: s.initialRav, available: s.ravRemaining, inCaches, carried, dropped, spent, total: round(s.ravRemaining + inCaches + carried + dropped + spent), balanced: Math.abs(s.initialRav - s.ravRemaining - inCaches - carried - dropped - spent) < .002,
     commandPoints: commandPoints(s), commandMaximum: s.pcMaximum, reservedCommand: l.reinforcements.filter(r => r.status === "pending").reduce((n, r) => n + r.commandPoints, 0) };
 }
@@ -409,6 +411,8 @@ export function stepWarRts25dV235(current: WarRtsStateV235, seconds: number): Wa
 
 export type WarRts25dStateV235 = WarRtsStateV235;
 export type WarRts25dCommandV235 = WarRtsCommandV235;
+/** Copy the mutable field/logistics layers for later exercise extensions. */
+export const copyWarRtsStateV235 = clone;
 
 /** Only dynamic exercise data is stored. The workbook, prices, terrain and all
  * combat profiles are reconstructed from the matching source on restore. */
@@ -424,7 +428,7 @@ const close = (a: number, b: number) => Math.abs(a - b) < 1e-6;
  * caches start empty and prior ranged expenditure becomes the opening ledger.
  * V235 restores are transactional; an invalid ledger, order or identity rejects
  * the entire checkpoint and cannot partially alter the caller's current game. */
-export function restoreWarRts25dV235(raw: unknown, rules: Rules): WarRtsStateV235 | null {
+export function restoreWarRts25dV235(raw: unknown, rules: Rules, checkedEngineeringSpent = 0): WarRtsStateV235 | null {
   try {
     if (typeof raw === "string" && raw.length > 750000) return null;
     const saved: unknown = typeof raw === "string" ? JSON.parse(raw) : raw;
@@ -453,6 +457,8 @@ export function restoreWarRts25dV235(raw: unknown, rules: Rules): WarRtsStateV23
     const field = restoreWarRts25dV234(saved.field, rules, tickets.filter(r => r.status === "arrived"));
     if (!field) return null;
     const s = attach(field, rules, false), l = s.logisticsV235;
+    if (!number(checkedEngineeringSpent, 0, s.initialRav) || (data.engineeringSpent ?? 0) !== checkedEngineeringSpent) return null;
+    if (data.engineeringSpent !== undefined) l.engineeringSpent = checkedEngineeringSpent;
     l.reinforcements = tickets; l.nextOrder = data.nextOrder;
     for (const key of ["reserveInitial", "reserveCollected", "recruitmentSpent", "constructionSpent", "medicalSpent", "ammunitionSpent"] as const) {
       if (!number(data[key], 0, s.initialRav)) return null;

@@ -3,17 +3,20 @@
 import { useEffect, useState } from "react";
 import { DEFAULT_WAR_RULES_V6 } from "./systems/clanWarBibleV6";
 import { CLAN_WAR_COMBAT_ART_V235, resolveCombatArtV235, combatFrameV235, type CombatMotionV235 } from "./systems/clanWarCombatArtV235";
+import { CLAN_WAR_DIRECTIONAL_ART_V236 } from "./systems/clanWarDirectionalArtV236";
 import styles from "./ClanWarArtGalleryV235.module.css";
 
 const art = CLAN_WAR_COMBAT_ART_V235;
+const directional = CLAN_WAR_DIRECTIONAL_ART_V236;
+const angleRoles = [...new Set(directional.map(entry => entry.unitId))];
 const unitIds = [...new Set(art.entries.map(entry => entry.unitId))].sort();
 const animated = new Set(art.entries.filter(entry => entry.frames.length > 1).map(entry => entry.unitId));
-const unitFrameCount = new Set(art.entries.flatMap(entry => entry.frames.map(frame => frame.src))).size;
+const unitFrameCount = new Set([...art.entries.flatMap(entry => entry.frames.map(frame => frame.src)), ...directional.flatMap(entry => entry.frames.map(frame => frame.src))]).size;
 const effectFrameCount = art.effects.reduce((sum, effect) => sum + effect.frames.length, 0);
 const labels = { idle: "Garde", walk: "Marche", attack: "Attaque" };
 
 export default function ClanWarArtGalleryV235() {
-  const [tab, setTab] = useState<"units" | "effects" | "terrain">("units");
+  const [tab, setTab] = useState<"units" | "directions" | "effects" | "terrain" | "coverage">("units");
   const [motion, setMotion] = useState<CombatMotionV235>("walk");
   const [paused, setPaused] = useState(false), [time, setTime] = useState(0);
   const [query, setQuery] = useState(""), [background, setBackground] = useState<"dark" | "light">("dark");
@@ -30,8 +33,8 @@ export default function ClanWarArtGalleryV235() {
   const match = (text: string) => text.toLocaleLowerCase("fr").includes(query.toLocaleLowerCase("fr"));
   return <main className={styles.page} data-background={background}>
     <header className={styles.header}><div><span>YAUTJA · LA LONGUE CHASSE</span><h1>Atelier du clan</h1><p>Unités, effets et décors indépendants des deux champs de bataille.</p></div><a href="/clan-war/rts">Entrer sur le terrain ↗</a></header>
-    <div className={styles.counts}><div><b>{unitIds.length}</b><span>rôles · {animated.size} animés</span></div><div><b>{unitFrameCount}</b><span>poses indépendantes</span></div><div><b>{art.effects.length}</b><span>effets · {effectFrameCount} images</span></div><div><b>{art.terrain.length}</b><span>décors et structures</span></div></div>
-    <div className={styles.toolbar}><nav aria-label="Familles de sprites">{([['units','Unités'],['effects','Effets'],['terrain','Terrain & décors']] as const).map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</nav>
+    <div className={styles.counts}><div><b>{unitIds.length}</b><span>rôles · {animated.size} animés</span></div><div><b>{unitFrameCount}</b><span>poses · dont {directional.length} angles RTS</span></div><div><b>{art.effects.length}</b><span>effets · {effectFrameCount} images</span></div><div><b>{art.terrain.length}</b><span>décors et structures</span></div></div>
+    <div className={styles.toolbar}><nav aria-label="Familles de sprites">{([['units','Unités'],['directions','Vues RTS'],['effects','Effets'],['terrain','Terrain & décors'],['coverage','Couverture']] as const).map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</nav>
       <label className={styles.search}><span>Rechercher</span><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nom ou identifiant"/></label>
       <button type="button" onClick={()=>setPaused(!paused)} aria-pressed={paused}>{paused?'Animer':'Figer les poses'}</button><button type="button" onClick={()=>setBackground(background==='dark'?'light':'dark')}>Fond {background==='dark'?'clair':'sombre'}</button>
     </div>
@@ -44,8 +47,10 @@ export default function ClanWarArtGalleryV235() {
           const frame=combatFrameV235(entry,elapsed);
           return <div key={facing}><div className={styles.spriteStage}><svg viewBox={`0 0 ${frame.width} ${frame.height}`} role="img" aria-label={`${name(id)}, vers la ${facing==='left'?'gauche':'droite'}`}><image href={frame.src} width={frame.width} height={frame.height}/></svg></div><span>{facing==='left'?'Gauche':'Droite'} · {entry.frames.length===1?'Pose fixe':labels[entry.motion]}{entry.motion!==motion?' (repli)':''}</span><a href={frame.src} download>PNG affiché ↓</a></div>;
         })}</div>
-        <details><summary>Toutes les poses de ce rôle</summary><div className={styles.downloads}>{art.entries.filter(entry=>entry.unitId===id).flatMap(entry=>entry.frames.map((frame,index)=><a key={frame.src} href={frame.src} download>{entry.facing==='left'?'G':'D'} · {labels[entry.motion]} {index+1}<small>{entry.provenance==='authored-static-native'?'Source existante':entry.provenance?.includes('234')?'Génération V234':'Génération V235'}</small></a>))}</div></details>
+        <details><summary>Toutes les poses de ce rôle</summary><div className={styles.downloads}>{art.entries.filter(entry=>entry.unitId===id).flatMap(entry=>entry.frames.map((frame,index)=><a key={frame.src} href={frame.src} download>{entry.facing==='left'?'G':'D'} · {labels[entry.motion]} {index+1}<small>{entry.provenance==='authored-static-native'?'Source existante':entry.provenance?.includes('234')?'Génération V234':entry.provenance?.includes('236')?'Génération V236':'Génération V235'}</small></a>))}</div></details>
       </article>)}</section></>}
+    {tab==='directions'&&<><p className={styles.note}>{directional.length} vues fixes sous huit angles pour {angleRoles.length} rôles. Le terrain utilise ces vues à l’arrêt ; la marche et les attaques conservent leurs vrais cycles latéraux. Ces rotations ne sont pas comptées comme des animations supplémentaires.</p><section className={styles.angleGrid}>{angleRoles.filter(id=>match(`${id} ${name(id)}`)).map(id=><article key={id} className={styles.card}><header><span>{id} · RTS 2,5D</span><h2>{name(id)}</h2><small>Huit orientations dessinées · aucune image retournée automatiquement</small></header><div className={styles.angleViews}>{directional.filter(entry=>entry.unitId===id).map(entry=>{const frame=entry.frames[0];return <figure key={entry.direction}><div className={styles.spriteStage}><img src={frame.src} width={frame.width} height={frame.height} alt={`${name(id)}, orientation ${entry.direction}`} loading="lazy"/></div><figcaption>{entry.direction}<a href={frame.src} download>PNG indépendant</a></figcaption></figure>;})}</div></article>)}</section></>}
+    {tab==='coverage'&&<><p className={styles.note}>Disponibilité réellement utilisée en jeu. Une pose de repli, une inspection d’outil et une image fixe ne valident pas une animation d’attaque. Les animations de blessure et de chute restent à produire.</p><div className={styles.coverage}><table><caption>Animations et angles disponibles par rôle</caption><thead><tr><th>Rôle</th><th>Marche G</th><th>Marche D</th><th>Attaque G</th><th>Attaque D</th><th>Vues RTS</th></tr></thead><tbody>{unitIds.filter(id=>match(`${id} ${name(id)}`)).map(id=><tr key={id}><th>{id}<span>{name(id)}</span></th>{(['walk','attack'] as const).flatMap(action=>(['left','right'] as const).map(facing=>{const entry=resolveCombatArtV235(id,facing,action);const available=entry?.motion===action&&entry.frames.length>1;return <td key={`${action}-${facing}`} data-ready={available}>{available?`${entry.frames.length} images`:'À produire'}</td>;}))}<td data-ready={angleRoles.includes(id)}>{angleRoles.includes(id)?'8 angles fixes':'2 profils'}</td></tr>)}</tbody></table></div></>}
     {tab==='effects'&&<><p className={styles.note}>Aperçu en boucle pour examiner les images. Dans les batailles, les impacts, tirs et soins suivent les événements réels.</p><section className={styles.grid}>{art.effects.filter(effect=>match(effect.id)).map(effect=>{
       const frame=effect.frames[Math.floor(time*effect.fps)%effect.frames.length];
       return <article className={styles.card} key={effect.id}><header><span>VFX · {effect.frames.length} IMAGES</span><h2>{effect.id}</h2></header><div className={styles.effectStage}><img src={frame.src} width={frame.width} height={frame.height} alt={effect.id}/></div><div className={styles.downloads}>{effect.frames.map((image,index)=><a key={image.src} href={image.src} download>Image {index+1} ↓</a>)}</div></article>;

@@ -12,6 +12,13 @@ export interface WarAssaultContactV141 {
  advancements:{actorId:string;from:number;to:number}[];
  focusedTeamIds:string[];
 }
+/** Optional authored terrain policy. Legacy archives omit it and retain the
+ * original exchange. The policy cannot grant a second action or teleport. */
+export interface WarAssaultContactPolicyV236 {
+ intentFor:(actor:WarMissionActorV115)=>{targetX:number;shoot:boolean;speedScale:number};
+ damageFor:(attacker:WarMissionActorV115,target:WarMissionActorV115,damage:number)=>number;
+ canStrikeBase:(actor:WarMissionActorV115)=>boolean;
+}
 const clamp=(x:number,min:number,max:number)=>Math.max(min,Math.min(max,x));
 const sourceUnit=(rules:WarRulesV6,id:string)=>rules.units.find(u=>u.id===id);
 
@@ -30,6 +37,7 @@ export function warAssaultContactV141(
  focusOrders:Readonly<Record<string,{targetId:string;expiresAtTick:number}>>={},
  bracedUntil:Readonly<Record<string,number>>={},
  interposeOrders:Readonly<Record<string,{guardianTeamId:string;expiresAtTick:number}>>={},
+ policy?:WarAssaultContactPolicyV236,
 ):WarAssaultContactV141{
  // Compute every tick with stable actor ordering, independent of array
  // insertion so multiple protective transfers resolve deterministically.
@@ -37,9 +45,10 @@ export function warAssaultContactV141(
  const harm=new Map<string,number>();
  const shots:WarAssaultContactV141["shots"]=[];
  const focusedTeamIds:string[]=[];
- const movers:{actor:WarMissionActorV115;speed:number}[]=[];
+ const movers:{actor:WarMissionActorV115;speed:number;targetX:number}[]=[];
  for(const actor of alive){
   const unit=sourceUnit(rules,actor.unitId);
+  const intent=policy?.intentFor(actor);
   const range=clamp((unit?.range??1)*2+3,5,22);
   const opponents=alive.filter(other=>other.side!==actor.side&&other.hp>0)
    .sort((a,b)=>Math.abs(actor.x-a.x)-Math.abs(actor.x-b.x)||a.id.localeCompare(b.id));
@@ -50,13 +59,14 @@ export function warAssaultContactV141(
         blocker.id!==other.id&&Math.abs(blocker.x-actor.x)<Math.abs(other.x-actor.x))) : undefined;
   const nearest=opponents[0];
   const hostile=focus??(nearest&&warAssaultCanSeeActorV141(actor,nearest)?nearest:undefined);
-  if(!actor.assaultCloak?.active&&hostile&&Math.abs(actor.x-hostile.x)<=range){
+  if((intent?.shoot??true)&&!actor.assaultCloak?.active&&hostile&&Math.abs(actor.x-hostile.x)<=range){
    const unguarded=clamp(Math.ceil((unit?.attack??3)/3),2,15)+(focus?1:0);
    // Bracing mitigates each actual enemy hit by exactly one, but
    // never makes any living enemy strike magically harmless.
    const defensive=hostile.side==="ally"&&hostile.teamId&&
      (bracedUntil[hostile.teamId]??0)>tick?1:0;
-   const damage=Math.max(1,unguarded-defensive);
+   const incoming=Math.max(1,unguarded-defensive);
+   const damage=policy?policy.damageFor(actor,hostile,incoming):incoming;
    const protection=hostile.side==="ally"&&hostile.teamId?
      interposeOrders[hostile.teamId]:undefined;
    const guardian=protection&&protection.expiresAtTick>=tick&&damage>=2?
@@ -78,7 +88,9 @@ export function warAssaultContactV141(
    if(focus&&actor.teamId)focusedTeamIds.push(actor.teamId);
   }else if(!(actor.side==="ally"&&actor.teamId&&
      ((heldUntil[actor.teamId]??0)>tick||(bracedUntil[actor.teamId]??0)>tick))){
-   movers.push({actor,speed:clamp(2+(unit?.mobility??1)*.25,2,5)});
+   const targetX=intent?.targetX??(actor.side==="ally"?94:6);
+   if(Math.abs(targetX-actor.x)>.001)movers.push({actor,targetX,
+    speed:clamp(2+(unit?.mobility??1)*.25,2,5)*(intent?.speedScale??1)});
   }
  }
  const next=original.map(a=>({...a,hp:Math.max(0,a.hp-(harm.get(a.id)??0))}));
@@ -91,9 +103,9 @@ export function warAssaultContactV141(
   (a.actor.side==="ally"?b.actor.x-a.actor.x:a.actor.x-b.actor.x)||
   a.actor.id.localeCompare(b.actor.id):
   a.actor.side.localeCompare(b.actor.side));
- for(const {actor,speed} of movers){
-  const dir=actor.side==="ally"?1:-1;
-  let to=clamp(actor.x+dir*speed,6,94);
+ for(const {actor,speed,targetX} of movers){
+  const dir=policy?Math.sign(targetX-actor.x):actor.side==="ally"?1:-1;
+  let to=clamp(actor.x+dir*Math.min(speed,Math.abs(targetX-actor.x)),6,94);
   const blockers=alive.filter(a=>a.id!==actor.id&&
     (a.x-actor.x)*dir>0&&(a.x-to)*dir<=0);
   if(blockers.length){
@@ -113,9 +125,9 @@ export function warAssaultContactV141(
  // group travels backwards or faster; no damage, AP or archived identity is
  // changed. Existing crossed legacy positions are never teleported apart.
  for(const left of alive){
-  if(left.side!=="ally")continue;
+  if(!policy&&left.side!=="ally")continue;
   for(const right of alive){
-   if(right.side!=="rival"||left.x>=right.x)continue;
+   if((!policy&&right.side!=="rival")||left.x>=right.x)continue;
    const leftTravel=Math.max(0,(amendments.get(left.id)??left.x)-left.x);
    const rightTravel=Math.max(0,right.x-(amendments.get(right.id)??right.x));
    const travel=leftTravel+rightTravel;
@@ -133,7 +145,7 @@ export function warAssaultContactV141(
  let ownBaseDamage=0,rivalBaseDamage=0;
  for(const actor of next){
   if(amendments.has(actor.id))actor.x=amendments.get(actor.id)!;
-  if(actor.hp<=0||fired.has(actor.id))continue;
+  if(actor.hp<=0||fired.has(actor.id)||(policy&&!policy.canStrikeBase(actor)))continue;
   const unit=sourceUnit(rules,actor.unitId);
   const damage=clamp(Math.ceil((unit?.attack??3)/3),2,15)*3;
   // Existing base-contact rule. The 1D edge cannot be crossed.

@@ -1,10 +1,13 @@
-import { createWarRts25dV234, elevationWarRts25dV234, visibleWarRts25dEnemiesV234, visiblePointWarRts25dV234, WAR_RTS_FOG_SIZE_V234, warRtsEnvironmentalWindowV234 } from "./systems/clanWarRts25dV234";
+import { createWarRts25dV234, elevationWarRts25dV234, visibleWarRts25dEnemiesV234, visiblePointWarRts25dV234, visionWarRts25dV234, WAR_RTS_FOG_SIZE_V234, warRtsEnvironmentalWindowV234 } from "./systems/clanWarRts25dV234";
 import { clanWarFieldArt } from "./systems/clanWarFieldArt";
 import { resolveCombatArtV235, combatFrameV235, getClanWarEffectV235, getClanWarTerrainV235, CLAN_WAR_COMBAT_ART_V235 } from "./systems/clanWarCombatArtV235";
+import { resolveDirectionalArtV236 } from "./systems/clanWarDirectionalArtV236";
+import { previewWarRtsBuildV236, warRtsStructureActiveV236, WAR_RTS_TACTICAL_BALANCE_V236, type WarRtsTacticsV236, type WarRtsStateV236 } from "./systems/clanWarRtsTacticsV236";
+import type { RtsPlanningV236 } from "./ClanWarRtsTacticsPanelV236";
 import type { WarRtsLogisticsV235 } from "./systems/clanWarRtsLogisticsV235";
 import terrainArt from "./data/clanWarTerrainArtV234.json";
 
-export type RtsFieldV234 = ReturnType<typeof createWarRts25dV234> & { logisticsV235?: WarRtsLogisticsV235 };
+export type RtsFieldV234 = ReturnType<typeof createWarRts25dV234> & { logisticsV235?: WarRtsLogisticsV235; tacticsV236?: WarRtsTacticsV236 };
 export type RtsActorV234 = RtsFieldV234["units"][number];
 export interface FieldPointV234 { x: number; y: number }
 export interface RtsCameraV234 extends FieldPointV234 { zoom: number }
@@ -13,13 +16,15 @@ export interface RtsDragV234 { start: FieldPointV234; end: FieldPointV234 }
 export interface RtsRenderV234 {
   camera: RtsCameraV234; viewport: RtsViewportV234; selected: ReadonlySet<string>;
   drag: RtsDragV234 | null; pointer: FieldPointV234 | null; attackMove: boolean;
-  reducedMotion: boolean;
+  reducedMotion: boolean; planning?: RtsPlanningV236 | null; formation?: "line" | "wedge" | "column";
 }
 const SX = .74, SY = .38;
 const loadedImages = new Map<string, HTMLImageElement>();
 const failedImages = new Set<string>();
 let effectsPrimed = false;
 const groundCaches = new WeakMap<object, { canvas: HTMLCanvasElement; x: number; y: number; scale: number; textured: boolean }>();
+const placementChecks = new WeakMap<HTMLCanvasElement, { checkedAt: number; mission: string; key: string; result: ReturnType<typeof previewWarRtsBuildV236> }>();
+const workReceipts = new WeakMap<HTMLCanvasElement, { mission: string; time: number; progress: Map<string, number>; working: Map<string, number>; destroyed: Set<string>; breaks: { x: number; y: number; at: number }[] }>();
 const fogCanvases = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
 const medicalReceipts = new WeakMap<HTMLCanvasElement, { mission: string; time: number; seen: Set<string>; pulses: { at: number; x: number; y: number }[] }>();
 const noise = (x: number, y: number, seed = 0) => {
@@ -88,7 +93,8 @@ function terrainGround(state: RtsFieldV234) {
   const id = state.map.id;
   const material = state.map.worldStratum === "orbital-vessel" ? "vessel" : state.map.worldStratum === "subsurface" || id === "W3-MAP03" || id === "W3-MAP04" ? "volcanic" : id === "W3-MAP09" ? "ice" : id === "W3-MAP01" || id === "W3-MAP02" ? "ridge" : null;
   const texture = spriteImage(material ? getClanWarTerrainV235(material)!.src : "/game/clan-war/v234/terrain/ground-jungle.png");
-  const cached = groundCaches.get(state.terrain);
+  const groundIdentity = state.tacticsV236?.baseTerrain ?? state.terrain;
+  const cached = groundCaches.get(groundIdentity);
   if (cached && cached.textured === !!texture) return cached;
   const scale = .7, margin = 180, width = state.terrain.width, height = state.terrain.height;
   const x = -height * SX - margin, y = -margin;
@@ -129,6 +135,7 @@ function terrainGround(state: RtsFieldV234) {
   }
   // Contact shadows integrate the raised obstacles into the ground.
   for (const obstacle of state.terrain.obstacles) {
+    if (obstacle.id.startsWith("W236-")) continue;
     const at = obstacle.shape === "rect" ? { x: obstacle.x + obstacle.width / 2, y: obstacle.y + obstacle.height / 2 } : obstacle;
     const p = project(at), radius = Math.max(34, obstacle.radius || obstacle.width * .7);
     ctx.save(); ctx.translate(p.x + 9, p.y + 8); ctx.scale(1, .44);
@@ -151,7 +158,7 @@ function terrainGround(state: RtsFieldV234) {
     ctx.strokeStyle = "rgba(205,186,128,.08)"; ctx.lineWidth = 15; ctx.stroke();
   }
   ctx.restore();
-  const result = { canvas, x, y, scale, textured: !!texture }; groundCaches.set(state.terrain, result); return result;
+  const result = { canvas, x, y, scale, textured: !!texture }; groundCaches.set(groundIdentity, result); return result;
 }
 function drawRock(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, height: number, seed: number, palette: ReturnType<typeof groundPalette>) {
   const points: FieldPointV234[] = [];
@@ -205,7 +212,14 @@ function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: Rts
   const desiredMotion = shot && !reduced ? "attack" : moving && !reduced ? "walk" : "idle";
   const motion = resolveCombatArtV235(unit.unitId, facing, desiredMotion);
   let drawn = false;
-  if (motion && motion.frames.length) {
+  // The new angles are real stationary views. Keep true walk/attack cycles
+  // while acting; a turnaround must never be sold as a moving animation.
+  const directional = !moving && !shot ? resolveDirectionalArtV236(unit.unitId, unit.facing) : null;
+  if (directional) {
+    const frame = directional.frames[0], img = spriteImage(frame.src);
+    if (img) { const scale = 68 / directional.referenceBodyHeight; ctx.drawImage(img, 0, 0, frame.width, frame.height, -frame.pivot[0] * scale, -frame.pivot[1] * scale, frame.width * scale, frame.height * scale); drawn = true; }
+  }
+  if (!drawn && motion && motion.frames.length) {
     // Prime the whole independent sequence once; never flash another identity while it loads.
     for (const candidate of motion.frames) spriteImage(candidate.src);
     const frame = combatFrameV235(motion, reduced ? 0 : motion.motion === "attack" && shot ? Math.max(0, .22 - shot.life) : state.time);
@@ -224,6 +238,10 @@ function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: Rts
   ctx.fillStyle = color; ctx.beginPath(); ctx.arc(0, 12, selected ? 2.5 : 1.7, 0, Math.PI * 2); ctx.fill();
   const cargo = state.logisticsV235?.carriedRav[unit.id] ?? 0;
   if (cargo > 0) { ctx.fillStyle = "#d2be7e"; ctx.fillRect(22, -27, 8, 8); ctx.fillStyle = "#efe1b5"; ctx.font = "10px system-ui"; ctx.textAlign = "center"; ctx.fillText(String(cargo), 26, -32); }
+  if (state.tacticsV236?.structures.some(work => work.kit.carrierId === unit.id && work.kit.state === "carried")) {
+    ctx.strokeStyle = "#d2ba77"; ctx.lineWidth = 1.5; ctx.strokeRect(21, -28, 12, 12); ctx.beginPath(); ctx.moveTo(24, -23); ctx.lineTo(30, -23); ctx.moveTo(27, -26); ctx.lineTo(27, -19); ctx.stroke();
+  }
+  if (selected && state.tacticsV236?.stances[unit.id] === "hold-fire") { ctx.fillStyle = "#c2b992"; ctx.font = "11px system-ui"; ctx.textAlign = "center"; ctx.fillText("CESSEZ-LE-FEU", 0, -89); }
   if (moving && !reduced && !state.paused) { ctx.globalAlpha = .4; combatEffect(ctx, "dust-step", state.time % .4, -4, 8, 35); }
   ctx.restore();
 }
@@ -248,7 +266,7 @@ function drawFog(ctx: CanvasRenderingContext2D, state: RtsFieldV234, render: Rts
     fog.fillStyle = edge; fog.fillRect(-radius, -radius, radius * 2, radius * 2); fog.restore();
   }
   for (const unit of state.units.filter(u => u.side === "ally" && u.status === "active" && u.hp > 0)) {
-    const p = rtsWorldToScreenV234(unit, state, render.camera, render.viewport), r = unit.vision * render.camera.zoom * .95;
+    const p = rtsWorldToScreenV234(unit, state, render.camera, render.viewport), r = visionWarRts25dV234(state, unit) * render.camera.zoom * .95;
     fog.save(); fog.translate(p.x, p.y); fog.scale(1, .53);
     const gradient = fog.createRadialGradient(0, 0, r * .32, 0, 0, r); gradient.addColorStop(0, "rgba(0,0,0,1)"); gradient.addColorStop(.7, "rgba(0,0,0,.96)"); gradient.addColorStop(1, "rgba(0,0,0,0)"); fog.fillStyle = gradient; fog.beginPath(); fog.arc(0, 0, r, 0, Math.PI * 2); fog.fill(); fog.restore();
   }
@@ -273,6 +291,99 @@ function drawMedicalPulses(ctx: CanvasRenderingContext2D, state: RtsFieldV234, r
     combatEffect(ctx, "heal-pulse", state.time - pulse.at, p.x, p.y - 20 * render.camera.zoom, 90 * render.camera.zoom);
   }
 }
+function updateWorkReceipts(ctx: CanvasRenderingContext2D, state: RtsFieldV234) {
+  if (!state.tacticsV236) return null;
+  const sites = state.tacticsV236.structures;
+  let memory = workReceipts.get(ctx.canvas);
+  if (!memory || memory.mission !== state.mission.id || state.time < memory.time) {
+    memory = { mission: state.mission.id, time: state.time, progress: new Map(sites.map(site => [site.id, site.progress])), working: new Map(), destroyed: new Set(sites.filter(site => site.phase === "destroyed").map(site => site.id)), breaks: [] };
+    workReceipts.set(ctx.canvas, memory);
+  }
+  for (const site of sites) {
+    const previous = memory.progress.get(site.id) ?? 0;
+    if (site.progress > previous) memory.working.set(site.id, state.time);
+    memory.progress.set(site.id, site.progress);
+    if (site.phase === "destroyed" && !memory.destroyed.has(site.id)) { memory.destroyed.add(site.id); memory.breaks.push({ x: site.x, y: site.y, at: state.time }); }
+  }
+  memory.time = state.time; memory.breaks = memory.breaks.filter(burst => state.time - burst.at < .5);
+  return memory;
+}
+function groundRing(ctx: CanvasRenderingContext2D, project: (point: FieldPointV234) => FieldPointV234, at: FieldPointV234, radius: number, color: string, opacity: number) {
+  const points = Array.from({ length: 40 }, (_, i) => project({ x: at.x + Math.cos(i * Math.PI / 20) * radius, y: at.y + Math.sin(i * Math.PI / 20) * radius }));
+  ctx.save(); ctx.globalAlpha = opacity; polygon(ctx, points, color); ctx.globalAlpha = .7; ctx.lineWidth = 1; polygon(ctx, points, "transparent", color); ctx.restore();
+}
+function groundArc(ctx: CanvasRenderingContext2D, project: (point: FieldPointV234) => FieldPointV234, at: FieldPointV234, radius: number, facing: number, arc: number, color: string, opacity: number) {
+  const points = [project(at), ...Array.from({ length: 29 }, (_, i) => { const angle = facing - arc / 2 + arc * i / 28; return project({ x: at.x + Math.cos(angle) * radius, y: at.y + Math.sin(angle) * radius }); })];
+  ctx.save(); ctx.globalAlpha = opacity; polygon(ctx, points, color); ctx.globalAlpha = .65; ctx.lineWidth = 1; polygon(ctx, points, "transparent", color); ctx.restore();
+}
+function groundArrow(ctx: CanvasRenderingContext2D, project: (point: FieldPointV234) => FieldPointV234, at: FieldPointV234, facing: number, color: string) {
+  const start = project(at), end = project({ x: at.x + Math.cos(facing) * 70, y: at.y + Math.sin(facing) * 70 });
+  const angle = Math.atan2(end.y - start.y, end.x - start.x);
+  ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(start.x, start.y); ctx.lineTo(end.x, end.y); ctx.stroke();
+  polygon(ctx, [end, { x: end.x - Math.cos(angle - .45) * 10, y: end.y - Math.sin(angle - .45) * 10 }, { x: end.x - Math.cos(angle + .45) * 10, y: end.y - Math.sin(angle + .45) * 10 }], color); ctx.restore();
+}
+function drawTacticalOrders(ctx: CanvasRenderingContext2D, state: RtsFieldV234, render: RtsRenderV234) {
+  const tactics = state.tacticsV236; if (!tactics) return;
+  const project = (point: FieldPointV234) => rtsWorldToScreenV234(point, state, render.camera, render.viewport);
+  ctx.save();
+  for (const order of tactics.orders) {
+    if (!order.unitIds.some(id => render.selected.has(id))) continue;
+    const color = order.kind === "patrol" ? "#9ad2bd" : "#d2d794";
+    if (order.kind === "patrol") {
+      ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.setLineDash([6, 6]); ctx.beginPath();
+      order.points.forEach((point, index) => { const p = project(point); if (!index) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+      order.points.forEach((point, index) => { const p = project(point); ctx.fillStyle = "#10271f"; ctx.strokeStyle = color; ctx.beginPath(); ctx.arc(p.x, p.y, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = color; ctx.font = "600 11px system-ui"; ctx.textAlign = "center"; ctx.fillText(String(index + 1), p.x, p.y + 4); });
+    }
+    for (const [id, point] of Object.entries(order.slots)) {
+      if (!render.selected.has(id)) continue;
+      const p = project(point); ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.strokeRect(p.x - 4, p.y - 3, 8, 6);
+    }
+    if (order.kind === "guard") {
+      const id = order.unitIds.find(id => render.selected.has(id)), zone = id ? state.combatModifiers?.guardZones[id] : undefined;
+      if (zone) groundArc(ctx, project, zone.anchor, zone.radius, zone.facing, zone.arc, color, .035);
+      groundArrow(ctx, project, order.points[0], order.facing, color);
+    }
+  }
+  ctx.restore();
+}
+function drawTacticalPlacement(ctx: CanvasRenderingContext2D, state: RtsFieldV234, render: RtsRenderV234) {
+  const plan = render.planning; if (!plan || !render.pointer || !state.tacticsV236 || !state.logisticsV235) return;
+  const project = (point: FieldPointV234) => rtsWorldToScreenV234(point, state, render.camera, render.viewport);
+  const point = plan.anchor ?? rtsScreenToWorldV234(render.pointer, state, render.camera, render.viewport), p = project(point);
+  ctx.save();
+  if (plan.kind === "build-structure" && plan.structureId) {
+    // Path and clearance validation is throttled only for the ghost. The real
+    // command always validates the exact point again before spending any RAV.
+    const now = performance.now(), selected = [...render.selected];
+    // Paused cancellation may change an occupied footprint without changing
+    // time or RAV (a kit that left the depot is not refunded).
+    const works = state.tacticsV236.structures.map(site => `${site.id}:${site.phase}`).join(',');
+    const key = `${state.mission.id}:${plan.structureId}:${point.x.toFixed(1)}:${point.y.toFixed(1)}:${plan.facing.toFixed(3)}:${selected.join(',')}:${Math.floor(state.time * 4)}:${state.ravRemaining}:${state.power}:${works}`;
+    let cached = placementChecks.get(ctx.canvas);
+    if (!cached || cached.mission !== state.mission.id || cached.key !== key && now - cached.checkedAt >= 125) {
+      cached = { checkedAt: now, mission: state.mission.id, key, result: previewWarRtsBuildV236(state as WarRtsStateV236, plan.structureId, point, plan.facing, selected) }; placementChecks.set(ctx.canvas, cached);
+    }
+    const pending = cached.key !== key, valid = !pending && cached.result.valid, color = pending ? "#a9b5b0" : valid ? "#c1df99" : "#e3947b";
+    ctx.globalAlpha = .45; terrainSprite(ctx, `${plan.structureId}-ready`, p.x, p.y, (plan.structureId === "W3-S01" ? 106 : plan.structureId === "W3-S06" ? 66 : 83) * render.camera.zoom); ctx.globalAlpha = 1;
+    groundRing(ctx, project, point, cached.result.radius + 4, color, .15); groundArrow(ctx, project, point, plan.facing, color);
+    const access = project({ x: point.x - Math.cos(plan.facing) * (cached.result.radius + 28), y: point.y - Math.sin(plan.facing) * (cached.result.radius + 28) });
+    ctx.strokeStyle = color; ctx.strokeRect(access.x - 5, access.y - 4, 10, 8);
+    const text = pending ? "Vérification de l’accès…" : valid ? `${cached.result.costRav} RAV · kit à acheminer · cliquer pour placer` : cached.result.reason;
+    ctx.font = "12px system-ui"; ctx.textAlign = "center"; const textWidth = ctx.measureText(text).width;
+    const tx = bound(p.x, textWidth / 2 + 12, Math.max(textWidth / 2 + 12, render.viewport.width - textWidth / 2 - 12));
+    ctx.fillStyle = "#12261fee"; ctx.fillRect(tx - textWidth / 2 - 9, p.y + 24, textWidth + 18, 26); ctx.fillStyle = color; ctx.fillText(text, tx, p.y + 41);
+  } else if (plan.kind === "patrol") {
+    const points = [...plan.points, point]; ctx.strokeStyle = "#a6d9c3"; ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ctx.beginPath();
+    points.forEach((at, index) => { const q = project(at); if (index) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); }); ctx.stroke(); ctx.setLineDash([]);
+    for (const [index, at] of points.entries()) { groundRing(ctx, project, at, 17, "#c0dfb1", .15); const q = project(at); ctx.fillStyle = "#e0e9c6"; ctx.font = "600 12px system-ui"; ctx.textAlign = "center"; ctx.fillText(String(index + 1), q.x, q.y - 14); }
+  } else {
+    groundRing(ctx, project, point, 22, "#d4dfa1", .14);
+    if (plan.kind === "guard-position") groundArc(ctx, project, point, WAR_RTS_TACTICAL_BALANCE_V236.guardRadius, plan.facing, Math.PI * 2 / 3, "#cad997", .045);
+    groundArrow(ctx, project, point, plan.facing, "#e0e2b0");
+  }
+  ctx.restore();
+}
 export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV234, render: RtsRenderV234) {
   if (!effectsPrimed) { for (const effect of CLAN_WAR_COMBAT_ART_V235.effects) for (const frame of effect.frames) spriteImage(frame.src); effectsPrimed = true; }
   const { camera, viewport, selected } = render, { width, height } = viewport, z = camera.zoom;
@@ -282,7 +393,9 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   ctx.drawImage(ground.canvas, (ground.x - center.x) * z + width / 2, (ground.y - center.y) * z + height / 2, ground.canvas.width / ground.scale * z, ground.canvas.height / ground.scale * z);
   const project = (p: FieldPointV234) => rtsWorldToScreenV234(p, state, camera, viewport), palette = groundPalette(state);
   const drawables: { depth: number; draw: () => void }[] = [];
+  const workMemory = updateWorkReceipts(ctx, state);
   for (const obstacle of state.terrain.obstacles) {
+    if (obstacle.id.startsWith("W236-")) continue;
     const at = obstacle.shape === "rect" ? { x: obstacle.x + obstacle.width / 2, y: obstacle.y + obstacle.height / 2 } : obstacle;
     const p = project(at), radius = obstacle.radius || Math.max(obstacle.width, obstacle.height) * .5;
     if (p.x < -150 * z || p.x > width + 150 * z || p.y < -180 * z || p.y > height + 180 * z) continue;
@@ -351,6 +464,32 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
     const p = project(drop);
     drawables.push({ depth: drop.x + drop.y, draw: () => fieldProp(ctx, "supply-open", p.x, p.y, 23 * z) });
   }
+  for (const site of state.tacticsV236?.structures ?? []) {
+    if (site.phase === "cancelled") continue;
+    const p = project(site), ready = site.phase === "ready", ruined = site.phase === "destroyed", building = site.phase === "building";
+    if (p.x < -160 || p.x > width + 160 || p.y < -160 || p.y > height + 160) continue;
+    const active = !!state.logisticsV235 && warRtsStructureActiveV236(state as WarRtsStateV236, site);
+    const color = ruined ? "#9e7a63" : active ? "#c9dda0" : "#d0b779";
+    if (!ruined) {
+      groundRing(ctx, project, site, site.radius + 3, color, .09);
+      if (active && site.structureId !== "W3-S01") groundArc(ctx, project, site, site.radius + 52, site.facing, Math.PI * .9, color, .09);
+      const approach = project(site.approach); ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.strokeRect(approach.x - 3 * z, approach.y - 3 * z, 6 * z, 6 * z);
+    }
+    drawables.push({ depth: site.x + site.y, draw: () => {
+      ctx.save();
+      ctx.fillStyle = "rgba(2,8,5,.36)"; ctx.beginPath(); ctx.ellipse(p.x + 5 * z, p.y + 3 * z, (site.radius + 12) * z, (site.radius + 12) * .45 * z, 0, 0, Math.PI * 2); ctx.fill();
+      if (!ready && !ruined) ctx.globalAlpha = building ? .3 + .7 * site.progress / site.requiredSeconds : .22;
+      const size = ruined ? site.structureId === "W3-S01" ? 60 : 48 : site.structureId === "W3-S01" ? 106 : site.structureId === "W3-S06" ? 66 : 83;
+      terrainSprite(ctx, `${site.structureId}-${ruined ? "destroyed" : "ready"}`, p.x, p.y, size * z);
+      ctx.restore();
+      if (building && !render.reducedMotion && !state.paused && state.time - (workMemory?.working.get(site.id) ?? -Infinity) < .15) combatEffect(ctx, "construction-dust", state.time, p.x, p.y + 5 * z, 58 * z);
+      if (building || ready) {
+        ctx.fillStyle = "#12261b"; ctx.fillRect(p.x - 25 * z, p.y - (size + 8) * z, 50 * z, 4 * z);
+        ctx.fillStyle = color; ctx.fillRect(p.x - 25 * z, p.y - (size + 8) * z, 50 * z * (ready ? site.hp / site.maxHp : site.progress / site.requiredSeconds), 4 * z);
+      }
+    } });
+    if (site.kit.state === "ground") { const kit = project(site.kit); drawables.push({ depth: site.kit.x + site.kit.y, draw: () => fieldProp(ctx, "supply-open", kit.x, kit.y, 26 * z) }); }
+  }
   const currentObjective = state.objectives.find(o => !o.completed);
   for (const objective of state.objectives) {
     const p = project(objective); if (p.x < -100 || p.x > width + 100 || p.y < -100 || p.y > height + 100) continue;
@@ -389,6 +528,7 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
     } else { ctx.strokeStyle = effect.kind === "order" ? "#e2df98" : "#ffd991"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(p.x, p.y, (12 + effect.life * 13) * z, (5 + effect.life * 6) * z, 0, 0, Math.PI * 2); ctx.stroke(); }
     ctx.restore();
   }
+  if (!render.reducedMotion) for (const burst of workMemory?.breaks ?? []) { const p = project(burst); combatEffect(ctx, "cover-break", state.time - burst.at, p.x, p.y, 95 * z); }
   drawMedicalPulses(ctx, state, render);
   drawFog(ctx, state, render);
   for (const post of state.logisticsV235?.posts ?? []) {
@@ -404,6 +544,8 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
       ctx.fillStyle = "#f6df9e"; ctx.font = "600 12px system-ui"; ctx.textAlign = "center"; ctx.fillText("OBJECTIF " + (state.objectives.indexOf(currentObjective) + 1), p.x, p.y - 85 * z);
     }
   }
+  drawTacticalOrders(ctx, state, render);
+  drawTacticalPlacement(ctx, state, render);
   if (render.drag) {
     const { start, end } = render.drag; ctx.fillStyle = "rgba(170,211,124,.12)"; ctx.strokeStyle = "#d2e8a0"; ctx.lineWidth = 1;
     ctx.fillRect(start.x, start.y, end.x - start.x, end.y - start.y); ctx.strokeRect(start.x, start.y, end.x - start.x, end.y - start.y);
@@ -435,6 +577,11 @@ export function drawRtsMinimapV234(ctx: CanvasRenderingContext2D, state: RtsFiel
     ctx.fillStyle = post.owner === "ally" ? "#9dc795" : post.owner === "enemy" ? "#e69b74" : "#d2bd84";
     const x = post.x * sx, y = post.y * sy;
     ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x + 4, y); ctx.lineTo(x, y + 4); ctx.lineTo(x - 4, y); ctx.closePath(); ctx.fill();
+  }
+  for (const site of state.tacticsV236?.structures ?? []) {
+    if (site.phase === "cancelled" || site.phase === "destroyed") continue;
+    ctx.strokeStyle = site.phase === "ready" ? "#c5d98d" : "#d5af6d"; ctx.lineWidth = 1.2;
+    ctx.strokeRect(site.x * sx - 3, site.y * sy - 3, 6, 6);
   }
   ctx.strokeStyle = "rgba(225,234,201,.7)"; ctx.lineWidth = 1; ctx.beginPath();
   [{ x: 0, y: 0 }, { x: viewport.width, y: 0 }, { x: viewport.width, y: viewport.height }, { x: 0, y: viewport.height }].forEach((p, i) => { const q = rtsScreenToWorldV234(p, state, camera, viewport); if (i) ctx.lineTo(q.x * sx, q.y * sy); else ctx.moveTo(q.x * sx, q.y * sy); });

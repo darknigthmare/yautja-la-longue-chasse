@@ -40,7 +40,8 @@ test('an effect outside its real event interval does not loop unless explicitly 
 
 test('the 230 runtime PNGs are individual, unique, correctly sized files covered by preserved-pixel audits', async () => {
   const frames = [...all.entries.flatMap(entry => entry.frames), ...all.effects.flatMap(effect => effect.frames), ...all.terrain];
-  const files = new Map(frames.map(frame => [frame.src, frame]));
+  // This historical audit covers the immutable V235 pack; V236 additions have their own pixel audit.
+  const files = new Map(frames.filter(frame => frame.src.startsWith('/game/clan-war/v235/')).map(frame => [frame.src, frame]));
   assert.equal(files.size, 230);
   const auditDirectory = 'art-source/clan-war-v235';
   const old = JSON.parse(await fs.readFile(path.join(auditDirectory, 'existing-extraction-audit.json'), 'utf8'));

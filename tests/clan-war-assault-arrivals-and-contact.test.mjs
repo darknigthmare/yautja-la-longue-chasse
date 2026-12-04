@@ -215,7 +215,9 @@ test("a physical meeting survives the real V115 archive without new AP or source
  const deployed=api.deployAssaultUnitV115(ready,team.id,rules);assert.equal(deployed.accepted,true);
  const member=deployed.state.active.assault.actors.find(actor=>actor.teamId===team.id);assert(member);
  const staged={...deployed.state,active:{...deployed.state.active,assault:{
-  ...deployed.state.active.assault,actors:[{...member,x:40},
+  // This fixture proves the old archived contact rule. New V236 mandates
+  // explicitly add a rough threshold, covered by their own movement tests.
+  ...deployed.state.active.assault,tacticsV236:undefined,actors:[{...member,x:40},
    {id:"rival-meeting",teamId:null,side:"rival",unitId:team.unitId,x:46,hp:member.hp}],
  }}};
  const before=JSON.stringify(staged),loaded=restored(staged);

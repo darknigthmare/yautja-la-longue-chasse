@@ -1,5 +1,8 @@
 import nativeArt from "../data/clanWarIndependentArtV235.json";
 import generatedArt from "../data/clanWarUnitArtV235.json";
+import generatedArtV236 from "../data/clanWarUnitArtV236.json";
+import tacticalEffectsV236 from "../data/clanWarTacticalEffectsV236.json";
+import structureArtV236 from "../data/clanWarStructureArtV236.json";
 import visualArt from "../data/clanWarVisualAssetsV235.json";
 import groundArt from "../data/clanWarGroundArtV235.json";
 import type { ClanWarUnitFacing } from "./clanWarUnitSprites";
@@ -23,11 +26,13 @@ export interface CombatTerrainV235 {
   visibleBounds?: [number, number, number, number];
 }
 const entries = [
+  ...(generatedArtV236 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v236" })),
   ...(generatedArt as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v235" })),
   ...(nativeArt as unknown as { entries: CombatArtV235[] }).entries,
 ];
 const visual = visualArt as unknown as { effects: CombatEffectV235[]; terrain: CombatTerrainV235[] };
-const terrain = [...visual.terrain, ...groundArt.entries.map(entry => ({ ...entry, pivot: [entry.width / 2, entry.height] as [number, number] }))];
+const effects = [...(tacticalEffectsV236 as unknown as { effects: CombatEffectV235[] }).effects, ...visual.effects];
+const terrain = [...(structureArtV236 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...visual.terrain, ...groundArt.entries.map(entry => ({ ...entry, pivot: [entry.width / 2, entry.height] as [number, number] }))];
 
 /** Resolve a complete identity/side from one generation before falling back to
  * another source. An unavailable action cannot swap a masked variant's face. */
@@ -54,7 +59,7 @@ export function combatFrameV235(art: CombatArtV235, seconds: number): CombatFram
 /** Effects are presentation only. Callers must supply the age of a committed
  * shot, impact, treatment or extraction event, never advance combat here. */
 export function getClanWarEffectV235(id: string, seconds: number): CombatFrameV235 | null {
-  const effect = visual.effects.find(entry => entry.id === id);
+  const effect = effects.find(entry => entry.id === id);
   if (!effect?.frames.length || !Number.isFinite(seconds) || seconds < 0) return null;
   const index = Math.floor(seconds * Math.max(1, effect.fps));
   if (!effect.loop && index >= effect.frames.length) return null;
@@ -65,4 +70,4 @@ export function getClanWarTerrainV235(id: string): CombatTerrainV235 | null {
   return terrain.find(entry => entry.id === id) ?? null;
 }
 
-export const CLAN_WAR_COMBAT_ART_V235 = { entries, effects: visual.effects, terrain };
+export const CLAN_WAR_COMBAT_ART_V235 = { entries, effects, terrain };
