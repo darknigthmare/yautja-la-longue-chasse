@@ -70,8 +70,10 @@
 .transferMapNote p { margin: 0; color: #9cc9df; }
 .recordingWarning { margin: 10px 0 0; padding: 8px 10px; color: #f1d7ac; background: #30271fdf; border-left: 2px solid #d5af6d; font-size: 13px; line-height: 1.4; }
 .stage .journalProgress { margin-top: 10px; min-height: 32px; padding: 5px 10px; font-size: 14px; background: #12201bbd; }
+.journalProgress small { display: block; margin-top: 3px; color: #b7c8b7; font-size: 11px; }
 .interaction { position: absolute; bottom: 225px; left: 50%; transform: translateX(-50%); width: min(440px, 72%); display: grid; gap: 5px; text-align: center; padding: 10px 18px; border-bottom: 1px solid #bca56e88; background: linear-gradient(90deg, transparent, #0b1915ec 20%, #0b1915ec 80%, transparent); pointer-events: none; }
 .interaction > span { color: #bec7ad; font-size: 14px; }.interaction strong { color: #f0dfb7; font-size: 16px; font-weight: 500; }
+.interaction small { color: #b9cbbd; font-size: 12px; line-height: 1.4; }
 .interaction[data-interaction-ready='false'] strong { color: #acb49d; font-size: 14px; }
 .houndOrders { position: absolute; right: 24px; bottom: 78px; display: flex; gap: 4px; }
 .houndOrders button { min-height: 36px; padding: 6px 9px; font-size: 14px; }.houndOrders kbd { border: 0; padding: 0; margin: 0 4px 0 0; }
@@ -88,6 +90,15 @@
 .mapDialog { width: min(1160px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 18px; }
 .mapTabs { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1 / -1; padding-bottom: 12px; border-bottom: 1px solid #b49b6133; }
 .mapTabs button { font-size: 14px; }.mapTabs button:last-child { margin-left: auto; }
+.surveySummary { grid-column: 1 / -1; padding: 10px 12px; border-left: 2px solid #82b8b2; background: #0c2020a6; }
+.surveySummary > div { display: flex; flex-wrap: wrap; gap: 5px 18px; align-items: baseline; }
+.surveySummary strong { color: #c1e0d5; font-size: 14px; font-weight: 500; }
+.surveySummary span, .surveySummary p { color: #b3c9bd; font-size: 12px; line-height: 1.5; }
+.surveySummary p { margin: 4px 0 0; }
+.siteLegend { margin-top: 8px; }
+.siteLegend > span { display: inline-flex; align-items: center; gap: 5px; }
+.siteLegend > small { color: #b3c9bd; font-size: 11px; line-height: 1.5; }
+.siteLegend svg { flex: 0 0 auto; }
 .roadLegend { grid-column: 1 / -1; padding: 10px 12px 12px; border: 1px solid #9fa27b40; background: #0b1811b8; }
 .roadLegend > p { margin: 0 0 10px; color: #b9c3aa; font-size: 13px; line-height: 1.5; }
 .roadLegend > p strong { color: #e2d6af; font-weight: 500; }
@@ -123,12 +134,16 @@
 .sectorDestinations { display: grid; gap: 5px; border-top: 1px solid #b49b6133; padding-top: 10px; margin-top: 8px; }
 .sectorDestinations h3 { font-size: 14px; color: #b8c2aa; margin: 0 0 6px; font-weight: 500; }
 .sectorDestinations button { display: grid; gap: 4px; }.sectorDestinations small { color: #a7b394; font-size: 12px; }
+.unchartedNote { color: #a7b9ab; font-size: 12px; line-height: 1.5; margin: 0; grid-column: 1 / -1; }
 .activeWaypoint { display: grid; gap: 7px; padding-top: 12px; margin-top: 10px; border-top: 1px solid #b49b6133; font-size: 14px; color: #d8c08b; }.activeWaypoint strong { font-weight: 500; }
 .journalEntries { max-height: 56svh; overflow-y: auto; padding: 2px 6px 6px 2px; }
 .journalSummary { margin: 0 0 16px; color: #d4c397; font-size: 14px; }
 .journalEntry { padding: 18px; margin-bottom: 10px; border: 1px solid #8e9b7938; border-left: 2px solid #7d8f6c; background: #0e1e17ad; }
 .journalEntry[data-discovered='true'] { border-left-color: #d2b37a; }.journalEntry h3 { margin: 7px 0 9px; font: 500 22px Georgia, serif; color: #e2d4b0; }
+.journalEntry[data-exploration-status='reported'] { border-left-color: #94c9b0; }
+.journalEntry[data-exploration-status='rested'] { border-left-color: #a9aaa0; }
 .journalEntry p { margin: 0 0 14px; color: #bdc5ad; font-size: 15px; line-height: 1.6; }.journalEntry button { font-size: 14px; }
+.journalEntry .siteAvailability { color: #c1d0ad; font-size: 13px; }
 .siteType { color: #b1b797; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .mapDialog > p { grid-column: 1 / -1; margin: 0; color: #adb79f; font-size: 13px; line-height: 1.5; }
 @media (max-width: 900px) {
@@ -173,6 +188,7 @@
   .interaction { bottom: 340px; width: 86%; padding: 9px 10px; }.interaction strong { font-size: 14px; }
   .mapTabs { margin: 14px 0; }.mapTabs button { font-size: 14px; flex: 1; }.mapTabs button:last-child { margin-left: 0; }
   .roadLegend { margin: 0 0 12px; padding: 9px; }.roadLegend strong { font-size: 12px; }.roadLegend > p { font-size: 12px; }
+  .surveySummary { margin: 0 0 12px; }
   .destinations { display: block; max-height: none; }.destinations > button { display: inline-block; width: calc(50% - 4px); margin: 2px; font-size: 14px; }
   .regionPicker { font-size: 14px; }.sectorDestinations { grid-template-columns: 1fr 1fr; }.sectorDestinations h3 { grid-column: 1 / -1; }.sectorDestinations button { font-size: 14px; }
   .journalEntries { max-height: 46svh; }.journalEntry { padding: 14px; }.journalEntry h3 { font-size: 20px; }.journalEntry p { font-size: 14px; }

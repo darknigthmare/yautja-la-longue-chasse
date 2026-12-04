@@ -7,7 +7,7 @@ import {
   type OpenWorldStateV225, type Vec,
 } from './systems/homeworldOpenWorldV225';
 import {
-  regionDistrictsV231, sampleTerrainV231, terrainDetailsInCellV231,
+  regionDistrictsV231, sampleTerrainV231, terrainDetailsInCellV231, terrainDistrictApproachV231,
   terrainFeaturesV231, terrainRoutesV231, visibleTerrainV231,
   type TerrainFeatureV231,
 } from './systems/homeworldTerrainV231';
@@ -15,8 +15,8 @@ import { LIFE_POIS_V227, LIFE_TRAVELLERS_V227 } from './systems/openWorldLifeV22
 import { homeworldYouthFrameV74, type HomeworldYouthDirectionV74 } from './systems/homeworldYouthMotionV74';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
 import {
-  explorationInteractionV232, explorationSitesV232,
-  type ExplorationSiteV232,
+  explorationInteractionV232, explorationSiteV232, explorationSitesV232,
+  type ExplorationKindV232, type ExplorationSiteV232,
 } from './systems/homeworldExplorationV232';
 import { drawTraversalAtmosphereV232 } from './homeworldTraversalAtmosphereV232';
 import { MOUNTAIN_RAMP_UV_V231, rampProjectionMeshV232, type RampProjectionMeshV232 } from './homeworldTraversalRampProjectionV232';
@@ -27,15 +27,25 @@ import {
   type RoadNetworkRouteV237,
 } from './systems/homeworldRoadNetworkV237';
 import { parkedTransportAtMapV238 } from './systems/homeworldTraversalTransportGuidanceV238';
+import {
+  EXPLORATION_FEEDBACK_TICKS_V240, explorationFeedbackLabelV240, explorationInteractionPresentationV240,
+  type ExplorationFeedbackV240, type ExplorationKnowledgeV240, type ExplorationSiteStatusV240,
+} from './systems/homeworldExplorationKnowledgeV240';
 
 export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string; transportId?: string }
 export interface TraversalTransferV239 extends Vec { label: string; footRoute: readonly Vec[] }
+export interface TraversalExplorationViewV240 {
+  knowledge: ExplorationKnowledgeV240;
+  focusRegion?: HomeworldRegionIdV68;
+  feedback?: ExplorationFeedbackV240 | null;
+}
 export interface TraversalViewV231 {
   waypoint?: TraversalWaypointV231 | null; zoom?: number; reducedMotion?: boolean;
   knownDiscoveries?: readonly string[];
   route?: readonly Vec[];
   nextPassage?: (Vec & { label: string; distance: number }) | null;
   transferV239?: TraversalTransferV239 | null;
+  explorationV240?: TraversalExplorationViewV240 | null;
 }
 type Bounds = { x: number; y: number; width: number; height: number };
 type Palette = { ground: string; light: string; rock: string; shade: string; path: string; glow: string };
@@ -270,6 +280,123 @@ function drawTransferSymbolV239(g: CanvasRenderingContext2D, p: Vec, radius: num
 }
 const transferLabelV239 = (text: string) => text.length > 48 ? text.slice(0, 47) + '…' : text;
 
+const EXPLORATION_STATUS_COLORS_V240: Readonly<Record<ExplorationSiteStatusV240, string>> = {
+  unexplored: '#c1cbbf', recorded: '#e5c789', reported: '#94c9b0', rested: '#a9aaa0',
+};
+const EXPLORATION_FEEDBACK_COLORS_V240: Readonly<Record<ExplorationKindV232, string>> = {
+  camp: '#b8d7a2', vista: '#a4ded2', cache: '#f0ce8b', archive: '#cbc2e1',
+};
+const explorationViewV240 = (s: OpenWorldStateV225, view?: TraversalExplorationViewV240 | null) =>
+  s.worldVersion === 231 && s.explorationVersion === 232 && view?.knowledge.version === 240 ? view : null;
+
+/** Silhouettes carry function; colour carries actual outing/campaign knowledge. */
+function drawExplorationSymbolV240(g: CanvasRenderingContext2D, p: Vec, kind: ExplorationKindV232,
+  radius: number, status: ExplorationSiteStatusV240, accent?: string) {
+  const color = accent ?? EXPLORATION_STATUS_COLORS_V240[status], filled = status !== 'unexplored';
+  g.save(); g.translate(p.x, p.y); g.setLineDash([]);
+  g.lineWidth = radius < 4 ? .9 : 1.4; g.strokeStyle = color; g.fillStyle = filled ? color : '#14251f';
+  g.beginPath();
+  if (kind === 'camp') {
+    g.moveTo(0, -radius * 1.15); g.lineTo(radius, radius * .8); g.lineTo(-radius, radius * .8);
+  } else if (kind === 'vista') {
+    g.ellipse(0, 0, radius * 1.3, radius * .8, 0, 0, Math.PI * 2);
+  } else if (kind === 'cache') {
+    g.rect(-radius * 1.15, -radius * .8, radius * 2.3, radius * 1.6);
+  } else {
+    g.moveTo(-radius * .65, radius); g.lineTo(radius * .65, radius);
+    g.lineTo(radius * .65, -radius * .6); g.lineTo(0, -radius * 1.15); g.lineTo(-radius * .65, -radius * .6);
+  }
+  g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = filled ? '#1a3027' : color; g.fillStyle = g.strokeStyle; g.lineWidth = radius < 4 ? .8 : 1.1;
+  g.beginPath();
+  if (kind === 'vista') { g.arc(0, 0, radius * .3, 0, Math.PI * 2); g.fill(); }
+  else if (kind === 'cache') { g.moveTo(-radius * .9, -radius * .18); g.lineTo(radius * .9, -radius * .18); g.stroke(); }
+  else if (kind === 'archive') { g.moveTo(0, -radius * .45); g.lineTo(0, radius * .55); g.stroke(); }
+  else if (radius >= 4) { g.moveTo(0, -radius * .15); g.lineTo(0, radius * .8); g.stroke(); }
+  g.restore();
+}
+
+/** Survey is a bounded live annotation, never a geography cache key or a fog mask.
+ * Every circle, approach and name comes from the existing terrain catalogue. */
+function drawSurveyedDistrictsV240(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
+  view: TraversalExplorationViewV240, compact: boolean, point: (p: Vec) => Vec) {
+  const charted = new Set(view.knowledge.chartedDistrictIds);
+  const focus = compact ? regionAtV225(s)?.id : view.focusRegion ?? regionAtV225(s)?.id;
+  const districts = regionDistrictsV231().filter(district => charted.has(district.id));
+  g.save(); g.beginPath(); g.rect(b.x, b.y, b.width, b.height); g.clip();
+  for (const district of districts) {
+    const p = point(district.center), edge = point({ x: district.center.x + district.radius, y: district.center.y + district.radius });
+    g.strokeStyle = district.region === focus ? '#a7c7b1' : '#a7c7b159';
+    g.lineWidth = compact ? .65 : 1; g.setLineDash(compact ? [1, 3] : [3, 5]);
+    g.beginPath(); g.ellipse(p.x, p.y, edge.x - p.x, edge.y - p.y, 0, 0, Math.PI * 2); g.stroke();
+    const approach = point(terrainDistrictApproachV231(district)), r = compact ? 1.6 : 3.5;
+    g.save(); g.translate(approach.x, approach.y); g.rotate(Math.atan2(p.y - approach.y, p.x - approach.x));
+    g.strokeStyle = '#b5d7b6'; g.lineWidth = compact ? .9 : 1.4; g.setLineDash([]);
+    g.beginPath(); g.moveTo(-r, -r); g.lineTo(0, 0); g.lineTo(-r, r); g.stroke(); g.restore();
+  }
+  // At most six atlas labels, with small collision-aware callouts. Mini-map symbols
+  // stay legible without a wall of place names; routes are drawn over this layer.
+  if (!compact && b.width >= 360) {
+    g.font = '11px sans-serif'; g.textAlign = 'left'; g.setLineDash([]);
+    const occupied: Bounds[] = openRegionsForV231(s).map(region => {
+      const p = point(region.gate), width = region.name.length * 8;
+      return { x: p.x - width / 2, y: p.y + 8, width, height: 19 };
+    });
+    const overlaps = (a: Bounds, c: Bounds) => a.x < c.x + c.width + 5 && a.x + a.width + 5 > c.x
+      && a.y < c.y + c.height + 4 && a.y + a.height + 4 > c.y;
+    for (const district of districts.filter(district => district.region === focus).slice(0, 6)) {
+      const p = point(district.center), edge = point({ x: district.center.x + district.radius, y: district.center.y });
+      const width = Math.min(b.width - 20, g.measureText(district.name).width + 4), radius = edge.x - p.x;
+      let box: Bounds | undefined;
+      for (const offset of [0, -24, 24, -48, 48, -72, 72, -96, 96]) {
+        for (const x of [p.x + radius + 7, p.x - radius - width - 7]) {
+          const candidate = { x: Math.max(b.x + 8, Math.min(b.x + b.width - width - 8, x)),
+            y: Math.max(b.y + 5, Math.min(b.y + b.height - 50, p.y - 7 + offset)), width, height: 16 };
+          if (!occupied.some(other => overlaps(candidate, other))) { box = candidate; break; }
+        }
+        if (box) break;
+      }
+      if (!box) continue;
+      occupied.push(box);
+      g.strokeStyle = '#a7c7b177'; g.lineWidth = .8; g.beginPath(); g.moveTo(p.x, p.y);
+      g.lineTo(Math.max(box.x, Math.min(box.x + box.width, p.x)), box.y + 8); g.stroke();
+      g.strokeStyle = '#10201be8'; g.lineWidth = 3; g.strokeText(district.name, box.x + 2, box.y + 12);
+      g.fillStyle = '#c4ddcb'; g.fillText(district.name, box.x + 2, box.y + 12);
+    }
+  }
+  g.restore();
+}
+
+function activeExplorationFeedbackV240(s: OpenWorldStateV225, view: TraversalExplorationViewV240 | null) {
+  const feedback = view?.feedback;
+  if (!feedback || !Number.isSafeInteger(feedback.tick) || !Number.isSafeInteger(s.tick)) return null;
+  const age = s.tick - feedback.tick, site = explorationSiteV232(feedback.siteId);
+  if (age < 0 || age >= EXPLORATION_FEEDBACK_TICKS_V240 || !site || site.kind !== feedback.kind
+    || !view?.knowledge.bySiteId[site.id]?.known) return null;
+  return { feedback, site, age };
+}
+
+function drawExplorationFeedbackV240(g: CanvasRenderingContext2D, p: Vec, feedback: ExplorationFeedbackV240,
+  age: number, zoom: number, reducedMotion: boolean, knowledge: ExplorationKnowledgeV240, cw: number, ch: number) {
+  const progress = reducedMotion ? 0 : age / EXPLORATION_FEEDBACK_TICKS_V240;
+  const color = EXPLORATION_FEEDBACK_COLORS_V240[feedback.kind], radius = (48 + progress * 24) * zoom;
+  g.save(); g.globalAlpha = reducedMotion ? .95 : 1 - progress * .65;
+  g.strokeStyle = color; g.lineWidth = 1.7 * zoom; g.setLineDash([]);
+  g.beginPath(); g.ellipse(p.x, p.y, radius, radius * .43, 0, 0, Math.PI * 2); g.stroke();
+  drawExplorationSymbolV240(g, { x: p.x, y: p.y + 24 * zoom }, feedback.kind, 6 * zoom, 'unexplored', color);
+  label(g, explorationFeedbackLabelV240(feedback, knowledge), {
+    x: Math.max(150, Math.min(cw - 150, p.x)),
+    y: Math.max(24, Math.min(ch - 28, p.y + (51 - progress * 7) * zoom)),
+  }, 13 * zoom, color);
+  g.restore();
+}
+
+function explorationCanvasDataV240(canvas: HTMLCanvasElement, view: TraversalExplorationViewV240 | null) {
+  canvas.dataset.explorationPresentationVersion = view ? '240' : 'legacy';
+  canvas.dataset.chartedDistrictsV240 = String(view?.knowledge.chartedDistrictIds.length ?? 0);
+  canvas.dataset.reportedExplorationSitesV240 = String(view?.knowledge.reportedSiteIds.length ?? 0);
+}
+
 /** Atlas interaction returns a destination only; it never moves the actor or writes a save. */
 export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny: number): TraversalWaypointV231 | null {
   if (!Number.isFinite(nx) || !Number.isFinite(ny) || nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
@@ -285,11 +412,12 @@ export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny
 }
 
 /** Shared simulation decisions drive the DOM hint and the nearby ground ring. */
-export function traversalInteractionHintV232(s: OpenWorldStateV225) {
-  const interaction = explorationInteractionV232(s, usesRoadNetworkV237(s) ? sampleRoadTerrainV237 : sampleTerrainV231); if (!interaction) return null;
+export function traversalInteractionHintV232(s: OpenWorldStateV225, knowledge?: ExplorationKnowledgeV240 | null) {
+  const interaction = explorationInteractionPresentationV240(
+    explorationInteractionV232(s, usesRoadNetworkV237(s) ? sampleRoadTerrainV237 : sampleTerrainV231), knowledge ?? null); if (!interaction) return null;
   const { site, action, ready, reason } = interaction;
   return { siteId: site.id, label: site.label, action, ready, reason,
-    distance: Math.hypot(site.x - s.x, site.y - s.y), visited: s.discovered.includes(site.id) };
+    distance: Math.hypot(site.x - s.x, site.y - s.y), visited: knowledge?.bySiteId[site.id]?.known ?? s.discovered.includes(site.id) };
 }
 
 /** Exact Voronoi polygons, cached at two historical world versions; no world-size bitmap. */
@@ -593,27 +721,31 @@ function mapBase(version: 225 | 231, roadMode?: OpenWorldStateV225['mode'], comp
   mapCache.set(key, canvas); return canvas;
 }
 
-export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, waypoint?: TraversalWaypointV231 | null, compact = false, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = [], transferV239?: TraversalTransferV239 | null) {
+export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, waypoint?: TraversalWaypointV231 | null, compact = false, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = [], transferV239?: TraversalTransferV239 | null, explorationV240?: TraversalExplorationViewV240 | null) {
   const g = canvas?.getContext('2d'); if (!g || !canvas) return;
-  paintMap(g, { x: 0, y: 0, width: canvas.width, height: canvas.height }, s, waypoint, compact, knownDiscoveries, route, transferV239);
-  const known = new Set([...s.discovered, ...knownDiscoveries]);
+  const exploration = explorationViewV240(s, explorationV240);
+  paintMap(g, { x: 0, y: 0, width: canvas.width, height: canvas.height }, s, waypoint, compact, knownDiscoveries, route, transferV239, exploration);
+  const known = new Set(exploration?.knowledge.knownSiteIds ?? [...s.discovered, ...knownDiscoveries]);
   const sites = s.explorationVersion === 232 ? explorationSitesV232() : [];
   canvas.dataset.explorationSites = String(sites.length);
   canvas.dataset.exploredSites = String(sites.filter(site => known.has(site.id)).length);
   canvas.dataset.traversalRoutePoints = String(route.length);
   canvas.dataset.roadNetworkVersion = usesRoadNetworkV237(s) ? '237' : 'legacy';
   canvas.dataset.roadNetworkMode = s.mode;
+  explorationCanvasDataV240(canvas, exploration);
   transportCanvasDataV238(canvas, s);
 }
-function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225, waypoint: TraversalWaypointV231 | null | undefined, compact: boolean, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = [], transferV239?: TraversalTransferV239 | null) {
+function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225, waypoint: TraversalWaypointV231 | null | undefined, compact: boolean, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = [], transferV239?: TraversalTransferV239 | null, explorationV240?: TraversalExplorationViewV240 | null) {
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s);
   const roadNetwork = usesRoadNetworkV237(s);
   const parked = parkedTransportForV238(s);
   const transfer = transferViewV239(s, transferV239);
+  const exploration = explorationViewV240(s, explorationV240);
   const point = (p: Vec) => ({ x: b.x + p.x / W.width * b.width, y: b.y + p.y / W.height * b.height });
   g.save(); g.fillStyle = '#0a100fe8'; g.fillRect(b.x - 6, b.y - 6, b.width + 12, b.height + 12);
   g.drawImage(mapBase(version, roadNetwork ? s.mode : undefined, compact), b.x, b.y, b.width, b.height); g.strokeStyle = '#a998655c'; g.lineWidth = 1; g.strokeRect(b.x, b.y, b.width, b.height);
   if (!roadNetwork) for (const trail of s.openTrails) { trace(g, openTrailV225(trail, version), point, false); g.setLineDash([3, 3]); g.strokeStyle = '#c9bf8e88'; g.stroke(); } g.setLineDash([]);
+  if (exploration) drawSurveyedDistrictsV240(g, b, s, exploration, compact, point);
   if (transfer) drawTransferFootRouteV239(g, transfer.footRoute, point, compact, b);
   if (route.length > 1) {
     if (roadNetwork) drawRoadGuidanceV237(g, route, point, compact);
@@ -623,12 +755,16 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
     }
   }
   if (s.explorationVersion === 232) {
-    const known = new Set([...s.discovered, ...knownDiscoveries]), currentRegion = regionAtV225(s)?.id;
+    const known = new Set(exploration?.knowledge.knownSiteIds ?? [...s.discovered, ...knownDiscoveries]), currentRegion = regionAtV225(s)?.id;
     for (const site of explorationSitesV232()) {
       const visited = known.has(site.id);
       // The compact atlas keeps nearby unexplored sites and durable discoveries readable.
       if (compact && !visited && site.region !== currentRegion && site.id !== waypoint?.siteId) continue;
       const p = point(site), r = compact ? 2.2 : 5;
+      if (exploration) {
+        drawExplorationSymbolV240(g, p, site.kind, compact ? 3 : 5, exploration.knowledge.bySiteId[site.id]?.status ?? 'unexplored');
+        continue;
+      }
       g.beginPath();
       if (site.kind === 'camp') {
         g.moveTo(p.x, p.y - r * 1.15); g.lineTo(p.x + r, p.y + r * .8); g.lineTo(p.x - r, p.y + r * .8);
@@ -641,10 +777,18 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
     if (!compact) {
       g.fillStyle = '#0d1712dc'; g.fillRect(b.x, b.y + b.height - 28, b.width, 28);
       g.fillStyle = '#cfd2bf'; g.textAlign = 'left'; g.font = '12px sans-serif';
-      g.fillText('◇ À relever    ◆ Relevé    △ Halte', b.x + 12, b.y + b.height - 10);
-      if (parked) {
-        drawParkedTransportMarkerV238(g, { x: b.x + 310, y: b.y + b.height - 14 }, s.isMount, true);
-        g.fillStyle = '#b7eee0'; g.fillText(s.isMount ? 'Monture stationnée' : 'Engin stationné', b.x + 322, b.y + b.height - 10);
+      if (exploration) {
+        const legend: readonly [ExplorationKindV232, string, number][] = [['camp', 'Halte', 18], ['vista', 'Vigie', 95], ['cache', 'Cache', 168], ['archive', 'Mémoire', 248]];
+        for (const [kind, text, x] of legend) {
+          drawExplorationSymbolV240(g, { x: b.x + x, y: b.y + b.height - 14 }, kind, 4.5, 'unexplored');
+          g.fillText(text, b.x + x + 12, b.y + b.height - 10);
+        }
+        if (b.width >= 700) { g.fillStyle = '#b7c8b7'; g.fillText('Or : sortie · vert : rapporté', b.x + 332, b.y + b.height - 10); }
+      } else g.fillText('◇ À relever    ◆ Relevé    △ Halte', b.x + 12, b.y + b.height - 10);
+      if (parked && (!exploration || b.width >= 540)) {
+        const x = exploration ? b.x + b.width - 172 : b.x + 310;
+        drawParkedTransportMarkerV238(g, { x, y: b.y + b.height - 14 }, s.isMount, true);
+        g.fillStyle = '#b7eee0'; g.fillText(s.isMount ? 'Monture stationnée' : 'Engin stationné', x + 12, b.y + b.height - 10);
       }
     }
   }
@@ -673,6 +817,8 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const roadNetwork = usesRoadNetworkV237(s);
   const parked = parkedTransportForV238(s);
   const transfer = transferViewV239(s, options.transferV239);
+  const exploration = explorationViewV240(s, options.explorationV240);
+  const feedback = activeExplorationFeedbackV240(s, exploration);
   const mobilityAction = parked ? traversalMobilityActionV238(s) : null;
   const recoveringTransport = !!parked && options.waypoint?.transportId === s.modelId;
   const viewWidth = Math.max(760, Math.min(1440, cw * 1.15));
@@ -694,8 +840,8 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const features = version === 231 ? visibleTerrainV231(bounds) : [];
   const simTick = options.reducedMotion ? 0 : s.tick;
   const explorationSites = s.explorationVersion === 232 ? explorationSitesV232() : [];
-  const knownDiscoveries = new Set([...s.discovered, ...(options.knownDiscoveries ?? [])]);
-  const interaction = explorationInteractionV232(s, terrainSample);
+  const knownDiscoveries = new Set(exploration?.knowledge.knownSiteIds ?? [...s.discovered, ...(options.knownDiscoveries ?? [])]);
+  const interaction = explorationInteractionPresentationV240(explorationInteractionV232(s, terrainSample), exploration?.knowledge ?? null);
   let visibleSites = 0, loadedSites = 0, missingSites = 0, loadingSites = 0;
   let visibleRoadMarkers = 0;
   let parkedArt = 'none';
@@ -790,11 +936,13 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
       const focused = interaction?.site.id === site.id;
       // The sensor mark identifies an interaction, including while its native art loads.
       // It never counts as loaded artwork and its filled state requires a real discovery.
-      g.save(); g.strokeStyle = known ? '#d4bd86' : '#c1d9bf';
+      const status = exploration?.knowledge.bySiteId[site.id]?.status ?? 'unexplored';
+      g.save(); g.strokeStyle = exploration ? EXPLORATION_STATUS_COLORS_V240[status] : known ? '#d4bd86' : '#c1d9bf';
       g.lineWidth = (focused && close ? 2 : 1.25) * zoom;
       g.globalAlpha = focused ? .8 : .48; g.beginPath();
       g.ellipse(p.x, p.y + 6 * zoom, 35 * zoom, 15 * zoom, 0, 0, Math.PI * 2); g.stroke();
-      if (known) { g.globalAlpha = .78; g.fillStyle = '#e5c789'; g.beginPath(); g.arc(p.x, p.y + 6 * zoom, 2.5 * zoom, 0, Math.PI * 2); g.fill(); }
+      if (exploration) { g.globalAlpha = focused ? 1 : .82; drawExplorationSymbolV240(g, { x: p.x, y: p.y + 6 * zoom }, site.kind, 6 * zoom, status); }
+      else if (known) { g.globalAlpha = .78; g.fillStyle = '#e5c789'; g.beginPath(); g.arc(p.x, p.y + 6 * zoom, 2.5 * zoom, 0, Math.PI * 2); g.fill(); }
       g.restore();
       if (focused) {
         const height = art ? width * art.naturalHeight / art.naturalWidth : width;
@@ -904,6 +1052,13 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     else drawTransportPoseV238(g, p, s.mode, s.modelId, s.heading, zoom);
   });
   actors.sort((a, b) => a.depth - b.depth); for (const actor of actors) actor.draw();
+  let feedbackWorldVisible = false;
+  if (feedback && exploration && inBounds(feedback.site, bounds, 80)) {
+    const p = project(feedback.site, z(feedback.site));
+    feedbackWorldVisible = p.x >= -20 && p.x <= cw + 20 && p.y >= -20 && p.y <= ch + 20;
+    if (feedbackWorldVisible) drawExplorationFeedbackV240(g, p, feedback.feedback, feedback.age, zoom,
+      !!options.reducedMotion, exploration.knowledge, cw, ch);
+  }
   let transferWorldVisible = false;
   if (transfer && inBounds(transfer, bounds, 80)) {
     const p = project(transfer, z(transfer));
@@ -926,7 +1081,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const vignette = g.createRadialGradient(cw * .5, ch * .5, ch * .2, cw * .5, ch * .5, cw * .72);
   vignette.addColorStop(0, '#00000000'); vignette.addColorStop(1, '#000a0866'); g.fillStyle = vignette; g.fillRect(0, 0, cw, ch);
   const mw = Math.min(190, Math.max(110, cw * .18)), mh = mw * .75;
-  paintMap(g, { x: cw - mw - 24, y: ch - mh - 155, width: mw, height: mh }, s, options.waypoint, true, options.knownDiscoveries, options.route, transfer);
+  paintMap(g, { x: cw - mw - 24, y: ch - mh - 155, width: mw, height: mh }, s, options.waypoint, true, options.knownDiscoveries, options.route, transfer, exploration);
   if (options.waypoint) {
     const target = options.nextPassage ?? options.waypoint;
     const distance = Math.hypot(target.x - s.x, target.y - s.y), p = project(target, z(target));
@@ -953,6 +1108,9 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   canvas.dataset.nextPassageX = options.nextPassage ? String(options.nextPassage.x) : '';
   canvas.dataset.nextPassageY = options.nextPassage ? String(options.nextPassage.y) : '';
   canvas.dataset.transferWorldVisibleV239 = String(transferWorldVisible);
+  explorationCanvasDataV240(canvas, exploration);
+  canvas.dataset.explorationFeedbackVisibleV240 = String(feedbackWorldVisible);
+  canvas.dataset.explorationFeedbackSiteV240 = feedbackWorldVisible ? feedback!.site.id : '';
   transportCanvasDataV238(canvas, s);
   canvas.dataset.parkedTransportVisible = String(!!parked && inBounds(parked, bounds, 280));
   canvas.dataset.parkedTransportArt = parkedArt;

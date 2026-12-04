@@ -44,12 +44,14 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-homeworld-open", category: "exercises", kind: "exercise", exercise: "open-world",
     label: "Monde natal · Traversée libre des dix régions",
-    description: "Les dix régions, soixante sites et un réseau de boucles locales et de liaisons latérales : voies larges, sentiers à pied, passages de monture et traversées sans trace. Le guidage propose une dépose puis la marche pour rejoindre un sentier piéton ; la destination est conservée à la reprise de campagne.",
+    description: "Les dix régions, soixante sites et un réseau de voies larges, sentiers à pied, passages de monture et traversées sans trace. Les vigies révèlent les secteurs et leurs approches sur l’atlas. Le carnet distingue les nouveaux relevés et ceux rapportés au clan ; le guidage peut combiner dépose et marche.",
     walkthrough: ["Pars des Forges ou choisis un départ de contrôle dans une région et l’un de ses secteurs. Examine les ravins, gués, ponts et rampes avec les commandes du jeu.",
       "Ouvre la carte avec M ou le carnet avec J, choisis un site et suis les passages autorisés à ton mode. Compare le même trajet à pied, en véhicule et en monture ; les raccourcis exclusifs et les alternatives communes changent le parcours.",
       "Dans le désert, observe les traversées sans trace : les pointillés figurent sur l’atlas, le sol naturel reste visible dans la scène. Les sentiers étroits refusent les transports ; les passages de monture refusent la traversée à pied.",
       "Depuis un véhicule ou une monture, choisis un sentier piéton dans les passages de la région. Suis le tracé doré jusqu’à la dépose bleue, arrête-toi et descends avec F. Les pointillés bleus annoncent la suite à pied ; le guidage la recalcule depuis ta vraie position.",
       "À l’arrêt sur un sol accessible, utilise F pour descendre. Éloigne-toi à pied, sélectionne Retrouver mon transport, puis reviens au point d’approche et remonte avec F. Le kilométrage du véhicule exclut la marche.",
+      "Examine une vigie avec E, puis ouvre M : les six secteurs de sa région deviennent cartographiés. Choisis l’une de leurs approches pour t’y guider. Dans J, les autres sites restent à explorer ; le panorama ne remplace pas leur visite.",
+      "Compare une halte, une cache, une mémoire et une vigie : chacune confirme son interaction dans la scène. Les haltes affichent si leur repos a déjà été utilisé pendant la sortie. Les découvertes rapportées restent consultables lors des départs suivants.",
       "Approche un site, arrête-toi et utilise E pour l’examiner, puis rapporte tes découvertes. Les ordres du chien sont inclus dans le relevé ; recommencer remet cet essai à zéro. Dans le garage de campagne, choisis une destination carte ouverte, recharge et reprends : la destination revient, même sans déplacement après le choix."],
   },
   {

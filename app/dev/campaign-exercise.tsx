@@ -90,6 +90,7 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   const reset = () => { setReceipt(null); setRegionId(null); setRevision(value => value + 1); };
   return <section className={styles.campaignLab} data-dev-homeworld-open>
     <p>Le véhicule ou la monture est mis à disposition dans ce registre d’essai. Le réseau comprend des voies larges, des sentiers à pied, des passages de monture et des traversées sans trace. Choisis un sentier piéton depuis un transport : le guidage propose une dépose accessible, puis la suite à pied. À l’arrêt, F permet de descendre ; la destination reste active et le transport attend sur place. Départ réel des Forges, énergie et état à 100 ; lien de monture de test à 80. Aucun transport n’est ajouté à une campagne.</p>
+    <p>Les vigies complètent l’atlas avec les six secteurs de leur région et leurs approches. Le carnet sépare les lieux à explorer, les relevés de la sortie et les découvertes déjà rapportées. Examine les quatre types de sites pour voir leur confirmation ; chaque halte offre un repos par sortie.</p>
     <label>Mode de traversée<select data-dev-open-world-model value={modelId} disabled={suspended} onChange={event => {
       if (MODELS.some(item => item.id === event.target.value)) { setModelId(event.target.value); setReceipt(null); setRegionId(null); setRevision(value => value + 1); }
     }}>{MODELS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
