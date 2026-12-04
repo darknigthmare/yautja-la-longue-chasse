@@ -361,6 +361,27 @@
       "preferred_png": {
         "revision_of": null
       }
+    },
+    {
+      "id": "sinestro-corps-sword-neca",
+      "family_label_fr": "Sinestro Corps",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "sinestro-corps-spear-neca",
+      "family_label_fr": "Sinestro Corps",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "assassin-wristblade-neca",
+      "family_label_fr": "Assassin",
+      "preferred_png": {
+        "revision_of": null
+      }
     }
   ],
   "catalogue_groups": [
@@ -1022,8 +1043,59 @@
       "preferred_asset_ids": [
         "warrior-flail-neca-r2"
       ]
+    },
+    {
+      "id": "sinestro-corps-sword-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Sinestro Corps Predator — épée jaune NECA",
+      "basis_fr": "Épée jaune complète du Sinestro Corps Predator NECA. Modèle du crossover ; les dimensions et les détails reconstruits ne sont pas certifiés 1:1.",
+      "main_component_or_view_ids": [
+        "sinestro-corps-sword-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-sinestro-arme-sinestro-corps-predator-sword"
+      ],
+      "preferred_asset_ids": [
+        "sinestro-corps-sword-neca"
+      ]
+    },
+    {
+      "id": "sinestro-corps-spear-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Sinestro Corps Predator — lance jaune NECA",
+      "basis_fr": "Lance jaune complète du Sinestro Corps Predator NECA. Elle utilise le profil de jeu des armes d’hast ; la référence ne fournit pas de caractéristiques chiffrées canoniques.",
+      "main_component_or_view_ids": [
+        "sinestro-corps-spear-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-sinestro-arme-secondaire-sinestro-corps-predator-spear"
+      ],
+      "preferred_asset_ids": [
+        "sinestro-corps-spear-neca"
+      ]
+    },
+    {
+      "id": "assassin-wristblade-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Assassin — lame de poignet amovible NECA",
+      "basis_fr": "Lame de poignet amovible Assassin NECA, équipée dans le boîtier de lames existant du chasseur. Le PNG représente la lame fonctionnelle, pas un nouveau gauntlet ; attache cachée et revers non validés.",
+      "main_component_or_view_ids": [
+        "assassin-wristblade-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-assassin-lames-poignet-assassin-wristblade-amovible"
+      ],
+      "preferred_asset_ids": [
+        "assassin-wristblade-neca"
+      ]
     }
   ],
   "productionDate": "2026-12-04",
-  "continuation": "LOT08 : groupes et rôles explicites pour chaque PNG, sans changement des identités du LOT07."
+  "continuation": "LOT08–LOT09 : groupes et rôles explicites pour chaque PNG, sans changement des identités du LOT07. Les images des revues retenues sont rapprochées du catalogue."
 }

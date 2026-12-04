@@ -309,6 +309,50 @@ def verify_native_files(result, root=ROOT):
     return {"verifiedPngFiles": len(result["assets"]), "nativeBytes": total_bytes}
 
 
+def verify_generation_handoffs(result, root=ROOT):
+    """Retained production handoffs must reach the actual equipment catalogue.
+
+    Review files are repository-owned. Only their public asset paths are used;
+    optional historical scratch paths in provenance never participate in a check.
+    Failed or discarded attempts belong in each review's exclusions, not images.
+    """
+    reviews = sorted((root / "production/produced-arsenal").glob("lot*-generated-review.json"))
+    if not reviews:
+        raise ValueError("Missing retained generation handoffs in production/produced-arsenal")
+    assets = {asset["id"]: asset for asset in result["assets"]}
+    entries = {entry["id"]: entry for entry in result["entries"]}
+    retained = set()
+    for path in reviews:
+        review = json.loads(path.read_text())
+        if not isinstance(review, dict) or review.get("schemaVersion") != 1 or not isinstance(review.get("images"), list):
+            raise ValueError(f"Invalid generation handoff: {path.name}")
+        for image in review["images"]:
+            if not isinstance(image, dict) or not isinstance(image.get("id"), str):
+                raise ValueError(f"Invalid retained image in {path.name}")
+            asset_id = image["id"]
+            asset = assets.get(asset_id)
+            entry = entries.get(image.get("targetEntryId"))
+            if not asset or not entry:
+                raise ValueError(f"Retained generation is absent from arsenal: {asset_id} ({path.name})")
+            expected_path = f"public/assets/produced-arsenal/{asset_id}.png"
+            if image.get("assetPath") != expected_path:
+                raise ValueError(f"Invalid retained generation path: {asset_id}")
+            if (image.get("sha256") != asset["sha256"] or image.get("bytes") != asset["bytes"]
+                    or image.get("dimensions") != [asset["width"], asset["height"]]):
+                raise ValueError(f"Retained generation metadata differs from native asset: {asset_id}")
+            visual = next((view for view in entry["visuals"] if view["assetId"] == asset_id), None)
+            if not visual:
+                raise ValueError(f"Retained generation is not linked to its equipment: {asset_id}")
+            recommendation = image.get("runtimeRecommendation", {})
+            if not isinstance(recommendation, dict):
+                raise ValueError(f"Invalid runtime recommendation for {asset_id}")
+            if recommendation.get("useAsDefaultCompleteWeapon") is False:
+                if entry["defaultAssetId"] == asset_id or visual["role"] in ("main", "paired"):
+                    raise ValueError(f"Incomplete component cannot replace the complete weapon: {asset_id}")
+            retained.add(asset_id)
+    return {"generationReviewFiles": len(reviews), "retainedGenerationImagesVerified": len(retained)}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", type=Path, default=SOURCE_DIRECTORY / "inventory.json")
@@ -322,7 +366,7 @@ if __name__ == "__main__":
         if args.check:
             if not args.out.exists() or args.out.read_text() != encoded:
                 raise ValueError("Runtime catalogue is stale; run scripts/build-produced-arsenal-manifest.py")
-            verification = verify_native_files(result)
+            verification = {**verify_native_files(result), **verify_generation_handoffs(result)}
         else:
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(encoded)

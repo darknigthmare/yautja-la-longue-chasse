@@ -15,6 +15,7 @@ const result = await build({
     export * from "./app/game/producedBodyStudies.ts";
     export { default as ProducedBodyStudy } from "./app/game/ProducedBodyStudy.tsx";
     export { applyHunterLookChoice } from "./app/game/hunterLookAppearance.ts";
+    export { PHG_BODY_REFERENCES_V177, applyPhgBodyReferenceV177 } from "./app/game/phgCustomizationReferencesV177.ts";
     export { defaultSave, normalizeHunterAppearanceV146 } from "./app/game/save.ts";
   `, resolveDir: root, loader: "ts" },
   bundle: true, packages: "external", format: "cjs", platform: "node", target: "es2022",
@@ -49,6 +50,26 @@ test("a named morphology profile cannot inherit an unrelated reference image", (
   assert.deepEqual(m.producedBodyStudiesFor({ bodyMorphId: "classic" }, catalogue).map(study => study.id), ["generic"]);
   assert.deepEqual(m.producedBodyStudiesFor({ bodyMorphId: "classic", morphologyProfileIdV185: "classic-jungle-screen" }, catalogue).map(study => study.id), ["jungle"]);
   assert.deepEqual(m.producedBodyStudiesFor({ bodyMorphId: "classic", morphologyProfileIdV185: "alpha-neca-founder" }, catalogue), []);
+});
+
+test("named Hunting Grounds references cannot inherit a generic body through their approximate morph", () => {
+  for (const reference of m.PHG_BODY_REFERENCES_V177) {
+    const appearance = m.applyPhgBodyReferenceV177(m.defaultSave().appearance, reference.id);
+    for (const archetype of m.PRODUCED_BODY_ARCHETYPES.filter(item => item.bodyMorphId === appearance.bodyMorphId)) {
+      assert.deepEqual(m.producedBodyStudiesFor({ ...appearance, bodyBuildIdV180: archetype.buildId }), [],
+        `${reference.id} must not inherit ${archetype.key}`);
+    }
+  }
+  assert.deepEqual(m.producedBodyStudiesFor({ bodyMorphId: "super", morphologyProfileIdV185: "super-berserker-screen",
+    phgBodyReferenceIdV177: "berserker-m" }), [], "a film anatomy profile cannot bypass the PHG reference");
+
+  const selected = m.applyPhgBodyReferenceV177(m.defaultSave().appearance, "valkyrie");
+  const restored = m.normalizeHunterAppearanceV146(JSON.parse(JSON.stringify(selected)));
+  assert.equal(restored.phgBodyReferenceIdV177, "valkyrie");
+  assert.deepEqual(m.producedBodyStudiesFor(restored), []);
+  const generic = m.applyHunterLookChoice(restored, "bodyMorphId", "huntress");
+  assert.equal(generic.phgBodyReferenceIdV177, undefined);
+  assert.ok(m.producedBodyStudiesFor(generic).some(study => study.id === "huntress-balanced-training"));
 });
 
 test("views retain their true angle and missing views do not become reflected profiles or a synthetic rear", () => {
@@ -88,10 +109,18 @@ test("retained native PNGs are published with matching identities, dimensions an
 });
 
 test("the actual rendered study uses native art dimensions and keeps its fixed-reference role clear", () => {
-  for (const appearance of [{ bodyMorphId: "classic" }, { bodyMorphId: "super" }]) {
+  for (const archetype of m.PRODUCED_BODY_ARCHETYPES) {
+    const appearance = { bodyMorphId: archetype.bodyMorphId, bodyBuildIdV180: archetype.buildId };
     const [study] = m.producedBodyStudiesFor(appearance);
-    const asset = m.producedBodyStudyView(study, "front");
     const markup = renderToStaticMarkup(createElement(m.ProducedBodyStudy, { appearance }));
+    if (!study) {
+      assert.match(markup, /data-produced-body-empty/, archetype.key);
+      assert.doesNotMatch(markup, /<img|<button/, archetype.key);
+      continue;
+    }
+    const asset = m.producedBodyStudyView(study, "front");
+    assert.equal(asset.bodyMorphId, appearance.bodyMorphId);
+    assert.equal(asset.buildId, appearance.bodyBuildIdV180);
     assert.ok(markup.includes(`data-produced-body-study="${study.id}"`));
     assert.ok(markup.includes(`src="${asset.src}"`));
     assert.ok(markup.includes(`width="${asset.width}" height="${asset.height}"`));
@@ -102,12 +131,18 @@ test("the actual rendered study uses native art dimensions and keeps its fixed-r
   }
 });
 
-test("an unavailable named profile displays an empty state without broken images or active view buttons", () => {
-  const markup = renderToStaticMarkup(createElement(m.ProducedBodyStudy, {
-    appearance: { bodyMorphId: "classic", bodyBuildIdV180: "balanced", morphologyProfileIdV185: "alpha-neca-founder" },
-  }));
-  assert.match(markup, /data-produced-body-empty/);
-  assert.doesNotMatch(markup, /<img|<button/);
+test("an unavailable named reference displays an empty state without broken images or active view buttons", () => {
+  for (const appearance of [
+    { bodyMorphId: "classic", bodyBuildIdV180: "balanced", morphologyProfileIdV185: "alpha-neca-founder" },
+    { bodyMorphId: "huntress", phgBodyReferenceIdV177: "valkyrie" },
+    { bodyMorphId: "huntress", phgBodyReferenceIdV177: "cleopatra" },
+    { bodyMorphId: "super", phgBodyReferenceIdV177: "berserker-m" },
+  ]) {
+    const markup = renderToStaticMarkup(createElement(m.ProducedBodyStudy, { appearance }));
+    assert.match(markup, /data-produced-body-empty/);
+    assert.doesNotMatch(markup, /<img|<button/);
+    if (appearance.phgBodyReferenceIdV177) assert.match(markup, /dédiée à cette référence Hunting Grounds/);
+  }
 });
 
 test("existing saved body choices continue to round-trip with the equipped appearance and arsenal intact", () => {

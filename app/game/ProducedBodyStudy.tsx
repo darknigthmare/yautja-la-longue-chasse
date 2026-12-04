@@ -25,7 +25,7 @@ function BodyStudyImage({ asset }: { asset: ProducedBodyStudyAsset }) {
 
 /** Follows the existing, persisted morph/build choice without replacing equipped character rendering. */
 export default function ProducedBodyStudy({ appearance }: {
-  appearance: Pick<HunterAppearance, "bodyMorphId" | "bodyBuildIdV180" | "morphologyProfileIdV185">;
+  appearance: Pick<HunterAppearance, "bodyMorphId" | "bodyBuildIdV180" | "morphologyProfileIdV185" | "phgBodyReferenceIdV177">;
 }) {
   const headingId = useId();
   const selectId = useId();
@@ -34,7 +34,9 @@ export default function ProducedBodyStudy({ appearance }: {
   const studies = producedBodyStudiesFor(appearance);
   const study = studies.find(candidate => candidate.id === studyId) ?? studies[0];
   if (!study) return <p className={styles.empty} data-produced-body-empty>
-    Aucune étude plein corps disponible pour cette combinaison.
+    {appearance.phgBodyReferenceIdV177
+      ? "Aucune étude plein corps dédiée à cette référence Hunting Grounds."
+      : "Aucune étude plein corps disponible pour cette combinaison."}
   </p>;
   const asset = producedBodyStudyView(study, view);
 

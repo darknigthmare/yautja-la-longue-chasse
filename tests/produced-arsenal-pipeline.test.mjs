@@ -110,3 +110,30 @@ with tempfile.TemporaryDirectory() as temporary:
     rejects(lambda: m.verify_native_files(single, fixture), 'not a symlink')
 `);
 });
+
+test("retained generation handoffs cannot omit an equipment binding or promote an incomplete component", () => {
+  python(`
+result = m.build(inventory, assets)
+asset = next(asset for asset in result['assets'] if asset['id'] == 'warrior-flail-neca-r2')
+handoff = {'id':asset['id'], 'targetEntryId':'warrior-flail-neca',
+    'assetPath':'public' + asset['src'], 'sha256':asset['sha256'], 'bytes':asset['bytes'],
+    'dimensions':[asset['width'],asset['height']]}
+with tempfile.TemporaryDirectory() as temporary:
+    fixture = pathlib.Path(temporary); directory = fixture / 'production/produced-arsenal'; directory.mkdir(parents=True)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'Missing retained generation handoffs')
+    path = directory / 'lot-test-generated-review.json'
+    def write(image): path.write_text(json.dumps({'schemaVersion':1,'images':[image]}))
+    write(handoff)
+    assert m.verify_generation_handoffs(result, fixture) == {'generationReviewFiles':1,'retainedGenerationImagesVerified':1}
+    bad = copy.deepcopy(handoff); bad['targetEntryId'] = 'unregistered-weapon'; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'absent from arsenal')
+    bad = copy.deepcopy(handoff); bad['sha256'] = '0' * 64; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'metadata differs')
+    bad = copy.deepcopy(handoff); bad['targetEntryId'] = 'feral-combistick'; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'not linked to its equipment')
+    bad = copy.deepcopy(handoff); bad['runtimeRecommendation'] = {'useAsDefaultCompleteWeapon':False}; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'Incomplete component')
+    bad = copy.deepcopy(handoff); bad['runtimeRecommendation'] = None; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'Invalid runtime recommendation')
+`);
+});

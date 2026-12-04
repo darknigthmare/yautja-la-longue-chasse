@@ -87,6 +87,25 @@ test("Feral's separated blade is available for inspection but never replaces the
   assert.deepEqual(producedImages(preview(save)), ["/assets/produced-arsenal/feral-combistick-collapsed.png"]);
 });
 
+test("the Assassin blade equips the existing wrist housing and follows its deployment state", () => {
+  const entry = m.producedArsenalById("assassin-wristblade-neca");
+  assert.deepEqual(entry.binding, { kind: "weapon", id: "wristblades" });
+  assert.deepEqual(entry.visuals.map(visual => visual.role), ["main"]);
+  const save = select(entry.id);
+  assert.equal(save.loadout.weaponIds[0], "wristblades");
+  const equipped = m.producedArsenalVisualsFor(save.appearance, "wristblades");
+  assert.deepEqual(equipped.map(visual => visual.id), ["assassin-wristblade-neca"]);
+  for (const bladesExtended of [false, true]) {
+    const markup = preview(save, { bladesExtended });
+    assert.match(markup, /data-rig-slot="blade-housing"/);
+    assert.doesNotMatch(markup, /data-rig-slot="wristblades"/);
+    const blade = markup.match(/<img\b[^>]*data-rig-slot="produced-wristblades-assassin-wristblade-neca"[^>]*>/);
+    assert.ok(blade, "the selected native blade has its own wrist layer");
+    assert.match(blade[0], new RegExp(`opacity:${bladesExtended ? 1 : 0}(?:;|\")`));
+    assert.deepEqual(producedImages(markup), ["/assets/produced-arsenal/assassin-wristblade-neca.png"]);
+  }
+});
+
 test("each equipped model is present in the real hunter DOM, including paired blades and gear", () => {
   for (const entry of m.PRODUCED_ARSENAL) {
     const save = select(entry.id);

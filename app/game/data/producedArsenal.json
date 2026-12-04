@@ -278,6 +278,44 @@
       "canonicalFidelity": "not-certified-1-to-1"
     },
     {
+      "id": "assassin-wristblade-neca",
+      "src": "/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 54,
+        "y": 79,
+        "width": 1623,
+        "height": 741
+      },
+      "pivot": {
+        "x": 132,
+        "y": 165
+      },
+      "pivotStatus": "model-assisted-candidate-blade-root",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 212,
+          "y": 216
+        },
+        "longSideRigPx": 105,
+        "rotationDegrees": -22.762,
+        "status": "working-placement"
+      },
+      "sha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+      "bytes": 611674,
+      "referenceIds": [
+        "v183-assassin-lames-poignet-assassin-wristblade-amovible"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
       "id": "boar-removable-shoulder-cannon-neca",
       "src": "/assets/produced-arsenal/boar-removable-shoulder-cannon-neca.png",
       "width": 1536,
@@ -1824,6 +1862,82 @@
       "canonicalFidelity": "not-certified-1-to-1"
     },
     {
+      "id": "sinestro-corps-spear-neca",
+      "src": "/assets/produced-arsenal/sinestro-corps-spear-neca.png",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 317,
+        "y": 17,
+        "width": 75,
+        "height": 2128
+      },
+      "pivot": {
+        "x": 361,
+        "y": 996
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 210,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0",
+      "bytes": 206675,
+      "referenceIds": [
+        "v183-sinestro-arme-secondaire-sinestro-corps-predator-spear"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "sinestro-corps-sword-neca",
+      "src": "/assets/produced-arsenal/sinestro-corps-sword-neca.png",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 228,
+        "y": 71,
+        "width": 252,
+        "height": 2020
+      },
+      "pivot": {
+        "x": 350,
+        "y": 1880
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 150,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "52ae561489354aaf63626b0451a286f2abc9e8137ce2dcf918f7e376a95c14e7",
+      "bytes": 607142,
+      "referenceIds": [
+        "v183-sinestro-arme-sinestro-corps-predator-sword"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
       "id": "snake-double-bladed-scythe-neca",
       "src": "/assets/produced-arsenal/snake-double-bladed-scythe-neca.png",
       "width": 1312,
@@ -2154,6 +2268,35 @@
       ],
       "grouping": "separate-pair-components",
       "note": "Deux composants de longueur différente rattachés au même variant_id de paire. PNG séparés conservés ; montage et échelle commune non validés.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "assassin-wristblade-neca",
+      "label": "Assassin — lame de poignet amovible NECA",
+      "family": "wrist-blades",
+      "character": "Assassin",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "v183-assassin-lames-poignet-assassin-wristblade-amovible"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+      ],
+      "defaultAssetId": "assassin-wristblade-neca",
+      "visuals": [
+        {
+          "assetId": "assassin-wristblade-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Lame de poignet amovible Assassin NECA, équipée dans le boîtier de lames existant du chasseur. Le PNG représente la lame fonctionnelle, pas un nouveau gauntlet ; attache cachée et revers non validés.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"
@@ -2846,6 +2989,64 @@
       ],
       "grouping": "single-component",
       "note": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "sinestro-corps-spear-neca",
+      "label": "Sinestro Corps Predator — lance jaune NECA",
+      "family": "polearm",
+      "character": "Sinestro Corps",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "v183-sinestro-arme-secondaire-sinestro-corps-predator-spear"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1"
+      ],
+      "defaultAssetId": "sinestro-corps-spear-neca",
+      "visuals": [
+        {
+          "assetId": "sinestro-corps-spear-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Lance jaune complète du Sinestro Corps Predator NECA. Elle utilise le profil de jeu des armes d’hast ; la référence ne fournit pas de caractéristiques chiffrées canoniques.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "sinestro-corps-sword-neca",
+      "label": "Sinestro Corps Predator — épée jaune NECA",
+      "family": "sword",
+      "character": "Sinestro Corps",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "v183-sinestro-arme-sinestro-corps-predator-sword"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1"
+      ],
+      "defaultAssetId": "sinestro-corps-sword-neca",
+      "visuals": [
+        {
+          "assetId": "sinestro-corps-sword-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Épée jaune complète du Sinestro Corps Predator NECA. Modèle du crossover ; les dimensions et les détails reconstruits ne sont pas certifiés 1:1.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

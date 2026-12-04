@@ -97,9 +97,12 @@ export const PRODUCED_BODY_ARCHETYPES = Object.freeze(Object.entries(HUNTER_ALLO
 
 /** Named anatomy references never silently borrow another individual's body. */
 export function producedBodyStudiesFor(
-  appearance: Pick<HunterAppearance, "bodyMorphId" | "bodyBuildIdV180" | "morphologyProfileIdV185">,
+  appearance: Pick<HunterAppearance, "bodyMorphId" | "bodyBuildIdV180" | "morphologyProfileIdV185" | "phgBodyReferenceIdV177">,
   catalogue: readonly ProducedBodyStudyAsset[] = PRODUCED_BODY_STUDIES,
 ): readonly ProducedBodyStudy[] {
+  // PHG's nearest runtime morph is only a proxy. No current study is dedicated
+  // to a PHG body reference, including training clothing inspired by Valkyrie.
+  if (appearance.phgBodyReferenceIdV177) return [];
   const buildId = appearance.bodyBuildIdV180 ?? "balanced";
   const assets = catalogue.filter(asset => asset.bodyMorphId === appearance.bodyMorphId && asset.buildId === buildId
     && (appearance.morphologyProfileIdV185 ? asset.profileIds.includes(appearance.morphologyProfileIdV185) : asset.matchWithoutProfile));

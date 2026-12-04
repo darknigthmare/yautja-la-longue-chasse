@@ -5,6 +5,7 @@ on:
     paths:
       - 'app/game/data/producedArsenal.json'
       - 'production/arsenal-lot07/**'
+      - 'production/produced-arsenal/lot*-generated-review.json'
       - 'public/assets/produced-arsenal/**'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
@@ -14,6 +15,7 @@ on:
     paths:
       - 'app/game/data/producedArsenal.json'
       - 'production/arsenal-lot07/**'
+      - 'production/produced-arsenal/lot*-generated-review.json'
       - 'public/assets/produced-arsenal/**'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
@@ -40,6 +42,7 @@ jobs:
           sparse-checkout: |
             /app/game/data/producedArsenal.json
             /production/arsenal-lot07/
+            /production/produced-arsenal/lot*-generated-review.json
             /public/assets/produced-arsenal/
             /scripts/build-produced-arsenal-manifest.py
       - name: Verify coverage, PNG integrity and catalogue freshness

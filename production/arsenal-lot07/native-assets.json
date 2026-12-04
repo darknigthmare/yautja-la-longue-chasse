@@ -1546,6 +1546,111 @@
       "registrationNotesFr": [
         "Moitié de lance séparée ; référence consultable, jamais le visuel principal équipé."
       ]
+    },
+    {
+      "assetId": "sinestro-corps-sword-neca",
+      "root_id": "sinestro-corps-sword-neca",
+      "variant_id": "v183-sinestro-arme-sinestro-corps-predator-sword",
+      "label_fr": "Sinestro Corps Predator — épée jaune NECA",
+      "family": "sinestro-corps",
+      "functional_family": "sword",
+      "category": "weapon",
+      "catalogue_group_id": "sinestro-corps-sword-neca",
+      "src": "/assets/produced-arsenal/sinestro-corps-sword-neca.png",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 228,
+        "y": 71,
+        "width": 252,
+        "height": 2020
+      },
+      "sha256": "52ae561489354aaf63626b0451a286f2abc9e8137ce2dcf918f7e376a95c14e7",
+      "bytes": 607142,
+      "reference_source": "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1",
+      "declared_reference_source": "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1",
+      "sourcePivot": {
+        "x": 350,
+        "y": 1880
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "suggestedRigLongSidePx": 150,
+      "suggestedRotationDegrees": 90,
+      "production_batch": "lot09",
+      "visualRole": "main",
+      "registrationNotesFr": [
+        "Prise au centre du manche annelé. Axe vertical de la lame orienté vers +X par rotation du calque au rendu ; calibration de travail à contrôler en jeu."
+      ]
+    },
+    {
+      "assetId": "sinestro-corps-spear-neca",
+      "root_id": "sinestro-corps-spear-neca",
+      "variant_id": "v183-sinestro-arme-secondaire-sinestro-corps-predator-spear",
+      "label_fr": "Sinestro Corps Predator — lance jaune NECA",
+      "family": "sinestro-corps",
+      "functional_family": "polearm",
+      "category": "weapon",
+      "catalogue_group_id": "sinestro-corps-spear-neca",
+      "src": "/assets/produced-arsenal/sinestro-corps-spear-neca.png",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 317,
+        "y": 17,
+        "width": 75,
+        "height": 2128
+      },
+      "sha256": "d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0",
+      "bytes": 206675,
+      "reference_source": "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1",
+      "declared_reference_source": "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1",
+      "sourcePivot": {
+        "x": 361,
+        "y": 996
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "suggestedRigLongSidePx": 210,
+      "suggestedRotationDegrees": 90,
+      "production_batch": "lot09",
+      "visualRole": "main",
+      "registrationNotesFr": [
+        "Prise sur le renflement central annelé, pointe principale vers +X après rotation du calque. Limites alpha ≥ 128 pour exclure les franges faibles ; calibration de travail à contrôler en jeu."
+      ]
+    },
+    {
+      "assetId": "assassin-wristblade-neca",
+      "root_id": "assassin-wristblade-neca",
+      "variant_id": "v183-assassin-lames-poignet-assassin-wristblade-amovible",
+      "label_fr": "Assassin — lame de poignet amovible NECA",
+      "family": "assassin",
+      "functional_family": "wrist-blades",
+      "category": "weapon",
+      "catalogue_group_id": "assassin-wristblade-neca",
+      "src": "/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 54,
+        "y": 79,
+        "width": 1623,
+        "height": 741
+      },
+      "sha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+      "bytes": 611674,
+      "reference_source": "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure",
+      "declared_reference_source": "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure",
+      "sourcePivot": {
+        "x": 132,
+        "y": 165
+      },
+      "pivotStatus": "model-assisted-candidate-blade-root",
+      "suggestedRigLongSidePx": 105,
+      "suggestedRotationDegrees": -22.762,
+      "production_batch": "lot09",
+      "visualRole": "main",
+      "registrationNotesFr": [
+        "Racine visible candidate à (132, 165), axe racine–pointe photographié vers (1674, 812) redressé vers +X au rendu. Le boîtier existant est conservé ; pose et enfichage restent à contrôler en jeu."
+      ]
     }
   ]
 }

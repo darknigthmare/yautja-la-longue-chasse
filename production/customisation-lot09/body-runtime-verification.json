@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOT09 accepted body images and exact appearance matching; no weapon or gameplay rig change",
+  "catalogue": {
+    "manifest": "app/game/data/producedBodyStudies.json",
+    "manifestSha256": "b4d2cb2c52fe36861a30c4f023509b40039452a4ae47a7b161a8b0ae77025b0c",
+    "assets": 9,
+    "studies": 9,
+    "declaredArchetypes": 17,
+    "archetypesWithAnyStudy": 7,
+    "archetypesWithWorkingTemplate": 6,
+    "completeWorkingTemplateStudies": 0,
+    "missingArchetypes": [
+      "classic-lean",
+      "classic-powerful",
+      "elder-lean",
+      "super-powerful",
+      "super-colossal",
+      "feral-lean",
+      "feral-balanced",
+      "feral-powerful",
+      "huntress-powerful",
+      "young-balanced"
+    ]
+  },
+  "behavioralTests": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/produced-body-studies.test.mjs tests/hunter-look-basics.test.mjs",
+    "report": "body-runtime-tests.tap",
+    "exitCode": 0,
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "scope": [
+      "Exact morph/build and named anatomy matching",
+      "All 34 named PHG references across their allowed builds",
+      "PHG reference save round-trip and explicit return to generic anatomy",
+      "Static React render for all 17 archetypes and named-reference empty states",
+      "Native PNG identity, dimensions and hashes",
+      "Existing equipped appearance and arsenal save fields preserved"
+    ]
+  },
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0,
+    "files": [
+      "app/game/producedBodyStudies.ts",
+      "app/game/ProducedBodyStudy.tsx",
+      "tests/produced-body-studies.test.mjs",
+      "scripts/audit-produced-body-studies.mjs"
+    ]
+  },
+  "typecheck": {
+    "report": "body-runtime-typecheck.json",
+    "selectedRoots": 4,
+    "diagnostics": 0,
+    "globalProjectTypecheck": false
+  },
+  "browser": {
+    "status": "not-run",
+    "reason": "Known Chromium paths absent at LOT09 start; the LOT08 standard download returned HTTP 403. No repeat download attempted.",
+    "interactions": 0,
+    "screenshots": 0
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "humanArtValidated": false,
+  "gameplayRigModified": false
+}

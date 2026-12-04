@@ -141,6 +141,42 @@ test("the runtime loads only equipped native models, their states and pairs", ()
   assert.ok(!caster.some(visual => visual.role === "support"), "an uncalibrated support is not fetched without a rendering use");
 });
 
+test("LOT09 models load from their selected family and enter the actual melee runtime", () => {
+  for (const [id, family] of [
+    ["sinestro-corps-sword-neca", "sword"],
+    ["sinestro-corps-spear-neca", "polearm"],
+    ["assassin-wristblade-neca", "wristblades"],
+  ]) {
+    const runtime = nativeRuntime(), f = fixture("combistick");
+    const equipped = m.equipProducedArsenal({
+      appearance: {}, loadout: f.loadout,
+      inventory: { ...f.inventory, unlockedWeaponIds: m.WEAPONS.map(weapon => weapon.id),
+        unlockedGearIds: f.loadout.gearIds },
+    }, id);
+    assert.equal(equipped.ok, true, id);
+    const { appearance, loadout, inventory } = equipped.save;
+    f.state.player.activeWeaponSlot = family === "wristblades" ? 0 : 1;
+    assert.equal(loadout.weaponIds[f.state.player.activeWeaponSlot], family, id);
+    const bank = { hunterProducedArsenal: {}, hunterWeapons: {} }, requests = [];
+    runtime.queueProducedArsenalRuntime(appearance, loadout, bank, (path, assign) => requests.push({ path, assign }));
+    assert.deepEqual(requests.map(request => request.path), [`/assets/produced-arsenal/${id}.png`], id);
+    const asset = m.producedArsenalVisualFor(appearance, family);
+    requests[0].assign({ id, naturalWidth: asset.width, naturalHeight: asset.height });
+    if (family !== "wristblades") {
+      runtime.drawHunterHandWeapon({}, f.state, loadout, bank, { facing: 1 }, appearance);
+      assert.equal(runtime.draws.at(-1).image.id, id);
+    }
+    f.state.enemies = [prey("contact", 390, 380)];
+    runtime.playerMelee(f.state, f.mission, loadout, inventory);
+    assert.equal(f.state.player.melee.profile.weaponId, family, id);
+    assert.equal(f.state.player.melee.phase, "startup", id);
+    assert.ok(f.state.player.stamina < 100, id);
+    runtime.updatePlayerMeleeCombat(f.state, f.mission, f.state.player.melee.phaseRemainingSeconds + 0.001);
+    assert.equal(runtime.hits.length, 1, id);
+    assert.ok(runtime.hits[0].damage > 0, id);
+  }
+});
+
 test("native hand sprites share placement and aim transforms, select compact states and preserve colors", () => {
   const runtime = nativeRuntime();
   const f = fixture("sword");
