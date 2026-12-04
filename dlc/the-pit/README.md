@@ -80,11 +80,20 @@ n’est pas une réinstallation autonome du système de packs V43.
 ## Défis et progression
 
 Les 54 objectifs et 54 récompenses de présentation d’origine sont conservés.
-**53 objectifs sont compatibles avec les techniques actuelles par défaut.**
-`tracker-challenge-2`, « Le gantelet attend », exige trois contres de technique
-de l’ancien Tracker. Ce contre a été remplacé par les règles actuelles de son
-Hellhound. L’objectif reste consultable, explicitement indisponible, sans
-restaurer le vieux contre ni compter une garde comme un contre.
+**Les 54 objectifs disposent maintenant d'une technique compatible.**
+Les 53 autres conservent leurs règles actuelles par défaut.
+`tracker-challenge-2`, « Le gantelet attend », sélectionne explicitement la
+recette `gauntlet-counter-v43` et demande trois vrais contres suivis d'une
+victoire. Les paramètres du pack sont raccordés à la résolution de contre
+déjà présente dans le moteur actuel ; le moteur historique n'est pas réinstallé.
+Sans ce choix, Tracker conserve son chien. Les gardes ordinaires, les tentatives
+dans le vide et les touches du chien ne sont pas des contres.
+
+Le choix de technique est conservé dans les règles, états et replays. Les
+options de duel et d'entraînement permettent sa pratique ; l'interface indique
+la commande Technique et la nécessité d'anticiper l'attaque à courte portée.
+La [note de continuation](../CONTINUATION_20261204.md) et son rapport distinguent
+ce raccord des résultats historiques qui comptaient 53 défis disponibles.
 
 Les défis de boss utilisent les techniques du joueur choisi ; un défi demandant
 des touches causant des dégâts ne peut pas être lancé avec une technique de
@@ -151,9 +160,14 @@ si Chromium n’est pas à son emplacement par défaut. `PIT_DLC_QA_OUTPUT` perm
 de changer le dossier de résultats ; sa valeur par défaut est
 `outputs/qa-pit-dlc-20261204`. Le scénario compile la fixture réelle, démarre son
 serveur local sur un port libre, vérifie les interactions et ferme le tout.
-Les captures et le bundle de travail ne sont pas versionnés. Le rapport
-`qa/browser-report-20261204.json` contient les résultats et les empreintes des
-164 fichiers utilisés lors du contrôle.
+Le bundle de travail reste temporaire. Le rapport
+`qa/browser-report-20261204.json` conserve les résultats initiaux et les
+empreintes des 164 fichiers de cette première recette. La nouvelle recette
+avec Tracker est consignée séparément dans
+`qa/tracker-continuation-20261204/report.json`, avec ses quatre captures et
+le reçu de validation. Ces preuves portent sur le panneau, le suivi de
+progression et le moteur réels dans leur harnais isolé, sans prétendre à un
+parcours humain complet du jeu.
 
 Les contrôles techniques ne certifient pas une fidélité artistique ou canonique
 1:1. Les documents `source-v1/VERIFICATIONS*` décrivent le travail historique

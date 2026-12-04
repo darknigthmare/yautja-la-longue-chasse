@@ -1,0 +1,73 @@
+{
+  "reviewer": "independent upload_blobs agent",
+  "scope": "Read-only review of uncommitted Tracker gauntlet and LOT08 source integration delta; no source edits or publication by reviewer",
+  "reviewedAtUtc": "2026-12-04T15:49:00.265093+00:00",
+  "baseCommit": "d63172b1ec20554cd1af6b7a5a7ec0857d396c9e",
+  "blockingFindingsRemaining": [],
+  "findingsResolved": [
+    {
+      "issue": "Persisted free-duel Tracker recipe leaked into arcade/circuit/descent and imposed encounter launch paths",
+      "resolution": "Shared resolveTrackerTechniqueSelection filters by nextMode and imposed contexts at actual launch and preview/art consumers; test executed and passed"
+    },
+    {
+      "issue": "Mode guard initially hid existing cosmetic hound selector in narrative modes",
+      "resolution": "Cosmetic picker restored to previous scope; only new counter picker/help restricted; final JSX read and git diff --check passed"
+    }
+  ],
+  "independentExecutedTests": [
+    {
+      "command": "node --test tests/pit-tracker-gauntlet.test.mjs tests/pit-tracker-hound-v56.test.mjs tests/pit-replay.test.mjs tests/customisation-git-continuation-20261204.test.mjs",
+      "tests": 37,
+      "passed": 37,
+      "failed": 0
+    },
+    {
+      "command": "node --test tests/pit-authored-movesets-ui-v92.test.mjs tests/pit-technique-ui.test.mjs",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "scopeNote": "Executed after actual launch mode guard; final cosmetic picker-only restoration subsequently read"
+    }
+  ],
+  "trackerReviewed": [
+    "Source technique and attack exact to archive JSON, hound default retained",
+    "Three real counter impacts and full win eligible in both slots; guards, whiffs, distant contacts, hound hits excluded",
+    "Counter choice preserved in rounds, rematch, training reset, active snapshot restoration and replay",
+    "New recipe rejected on foreign fighters and engines older than 11; historic V6 and existing default replays pass",
+    "Challenge session snapshots recipe; pack, live-mode, continuous-frame, owner and deduplication rules retained",
+    "No hound effect emitted under gauntlet recipe; hound art request follows filtered rendered choice"
+  ],
+  "lot08": {
+    "sourceCommit": "e814f6f5bd9855f59f5b08282e9a32e3fd6bdd9f",
+    "sourceRepo": "/workspace/scratch/4dc85fec7c5a/yautja",
+    "nativeFiles": 5,
+    "bytes": 6939935,
+    "independentByteComparison": "Every target PNG compared directly with git show of immutable source commit; equality true for 5/5, expected manifest SHA256 and Git blob SHA1 all match",
+    "prior88ManifestByteIdenticalToBase": true,
+    "collisionsWithExistingArchiveRecoveryHashIdIdentity": [],
+    "kinds": {
+      "equipment": 3,
+      "reference": 2
+    },
+    "npcConsumerLeakage": false,
+    "artisticApprovalClaimed": false
+  },
+  "limits": [
+    "No browser session or production deployment of this new delta executed by reviewer; collaborator browser evidence reviewed by root",
+    "No global build certification from scoped unit/SSR tests",
+    "No artistic or canonical 1:1 certification; source studies remain static references"
+  ],
+  "reviewedSourceSha256": {
+    "app/game/PitCanvas.tsx": "09d4b472ecd94a8d8bea645580997e1ffe5502125dad3015436cd514bfdd9788",
+    "app/game/PitDlcPackPanel.tsx": "5e82a07c3c1184602a98d23cd9b400f511d3c76765d7f032ce6f6a61456b4388",
+    "app/game/systems/pitCombat.ts": "537e5ff9a09cf74783d5731e024aa5459dc9b211569a8d618a89c583305260c8",
+    "app/game/systems/pitCompanion.ts": "1f35274151d70f56aa1cb7d34260e69afd4e664fbf6e4f926b7e3bed80a80dac",
+    "app/game/systems/pitDlcChallenges.ts": "61fba9016268fd26fc2737a0c3ecefd7b707733f61452194dc9c66d74a057bef",
+    "app/game/systems/pitReplay.ts": "5fd3febebe5eccaab18275d1f4f24677f6e2639e6738c21c9036690e50d7553e",
+    "app/game/systems/recentSpriteLibraryV85.ts": "ebedfd0a1e33521528b5adfa6250e8ce01ff27606021b40b80bf9ba548fe7435",
+    "app/game/RecentSpriteLibraryV85.tsx": "1b5b71b07320af53a54e1030933763145306e438d4dac703b449a365e6ffe900",
+    "app/game/data/archiveRecoveredCustomisationPr257.json": "e81eae4939c259ffbf5bdccf54cd51d7e6c931dc8aa6125bbe277db8e923dba5",
+    "tests/pit-tracker-gauntlet.test.mjs": "21866f82783b28a1490142a076f926e942a36fb4b2dc9493642d0440bfec7713",
+    "tests/customisation-git-continuation-20261204.test.mjs": "afccc194d4de1c5a742f4d365308683663c8911d70c32fe4f4e6a9184a0db3c6"
+  }
+}

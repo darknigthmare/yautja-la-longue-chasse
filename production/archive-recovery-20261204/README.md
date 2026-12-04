@@ -1,6 +1,6 @@
 # Derniers packs extraits — 4 décembre 2026
 
-Quatre packs sont raccordés à la bibliothèque visuelle existante du jeu,
+Quatre packs d'archives et la suite Git LOT08 sont raccordés à la bibliothèque visuelle existante du jeu,
 accessible dans **Menu → Archives → Sprites**. Les boutons « Customisation »,
 « Homeworld », « Galerie des trophées » et « The PIT » ouvrent directement
 leur sélection. Les filtres, fiches, provenance et liens vers les PNG originaux
@@ -10,11 +10,13 @@ Cendres** reçoit également sa dernière livraison complète.
 | Source retenue | PNG importés | Choix de version |
 | --- | ---: | --- |
 | `YAUTJA_CUSTOMISATION_LOT07_20261204.zip` | 88 | Sélection de travail du dernier lot cumulatif complet contrôlé ; 26 reprises non retenues sont exclues. |
+| PR257, commit `e814f6f` — suite LOT08 | 5 | Cinq sources nouvelles déjà publiées sur GitHub, raccordées à la galerie ; aucun ZIP supplémentaire ni fusion de gameplay. |
 | `YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip` | 150 | 50 pièces de marché, 50 de montures et 50 de chenils ; les 83 sources précédentes sont déjà présentes dans Git. |
 | `Yautja_Galerie_Trophees_128_Sprites_Independants_V1.zip` | 128 | Petits décors et supports statiques, conservés à leur définition native ; aucune collection ou acquisition de trophée créée. |
 | `THE_PIT_REFERENCES_12_SPRITES_V1.zip` | 12 | Dix PNG absents et deux déjà présents comme sources, désormais consultables ; aucune nouvelle identité jouable ajoutée. |
 
-La bibliothèque gagne **378 fiches**. Les 238 PNG Customisation/Homeworld
+La bibliothèque récupérée compte **383 fiches** : les 378 du lot initial et
+cinq sources LOT08 supplémentaires. Les 238 PNG Customisation/Homeworld
 totalisent **386 912 149 octets** ; les 128 PNG de la galerie des trophées
 ajoutent **1 587 595 octets**. Ils sont conservés sans édition dans
 `public/game/imports/archive-recovery-20261204/`. Les douze références PIT
@@ -27,6 +29,15 @@ Chaque pack possède son reçu de provenance : [Customisation lot 07](customisat
 [Homeworld](homeworld-batch50.json), [galerie des trophées](trophy-gallery.json)
 et [références PIT](../../dlc/the-pit/reference-packs/source-map.json).
 Le choix, les exclusions et les limitations fournies restent consultables.
+
+La [suite LOT08 de la PR257](customisation-pr257.json) conserve ses cinq PNG
+dans leurs chemins `public/assets/` déjà publiés, pour **6 939 935 octets**.
+Le filtre « Customisation · LOT08 · 5 sources » expose le fléau Warrior,
+la moitié à lame du combistick Feral, la main City corrigée, l'étude Greyback
+et le gabarit Super habillé. Les 88 sélections LOT07 restent identiques.
+L'ancienne main City à six doigts n'était pas présente dans cette galerie.
+Les détails et qualifications se trouvent dans la
+[note de continuation](../../dlc/CONTINUATION_20261204.md).
 
 Le lot 07 apporte **86 équipements ou états et 2 études de corps équipées**.
 Le choix explicite de la meilleure version de travail prime sur le numéro de
@@ -64,6 +75,8 @@ et les limites, séparément des résultats historiques du lot 05.
 
 - `app/game/data/archiveRecoveredSprites20261204.json` décrit les 238 sources
   légères chargées par `recentSpriteLibraryV85.ts` et `recentSpriteCodexV85.ts`.
+- `app/game/data/archiveRecoveredCustomisationPr257.json` ajoute les cinq
+  références de la livraison Git LOT08 sans charger son code de gameplay.
 - Le panneau `RecentSpriteLibraryV85.tsx` affiche les deux packs, la sélection
   courante, les groupes, les dimensions et le PNG original à sa proportion native.
 - Le registre réserve ces fichiers à `source-library-review` : aucune
@@ -156,30 +169,36 @@ l’exclusion du HTML embarquant la galerie. **Quatre tests dédiés et six
 vérifications navigateur passent**, sans erreur JavaScript ou HTTP, avec le
 vrai panneau du clan, ses images et la politique CSP de l’application PC :
 [rapport et captures](human-concepts-browser/report.json). Ce raccord est
-indépendant des 378 fiches de la bibliothèque décrites plus haut.
+indépendant des 383 fiches de la bibliothèque décrites plus haut.
 
 ## Vérification
 
-**Neuf tests de bibliothèque passent** : sélection, exclusions, empreintes
+**Quatorze tests de bibliothèque passent** : sélection, exclusions, empreintes
 des fichiers servis, dimensions, groupes, registre/codex et impossibilité
 d’utiliser les sources comme corps de PNJ. La reprise vérifie également
 les 65 sélections conservées, les 23 ajouts et l’absence de la copie R1 obsolète.
+Les cinq tests de la suite Git LOT08 vérifient sa provenance, ses identités,
+les octets publiés et la conservation des 88 sélections LOT07.
 **Sept tests du Serment avaient passé la recette précédente**,
 dont deux scénarios de compatibilité des sauvegardes exécutés dans Chromium.
 
 La recette de galerie utilise le vrai composant React, ses registres et les
-PNG publics dans un serveur local isolé. **Douze contrôles passent sans erreur
+PNG publics dans un serveur local isolé. **Seize contrôles passent sans erreur
 JavaScript ni HTTP** : quatre raccourcis, images natives visibles, groupes,
 pagination, recherche, réinitialisation, fermeture, sélection Feral R3 et
 décodage des 23 nouveaux PNG aux dimensions natives. Les nouvelles captures
-Feral R3 et Snake ont été ouvertes. Cette recette ne parcourt pas le menu du
+Feral R3 et Snake ont été ouvertes. Les quatre contrôles supplémentaires LOT08
+vérifient le filtre des cinq sources, leurs dimensions natives, la main City R2,
+la provenance Git et le classement des deux études de corps. Les captures
+LOT08 et City ont été inspectées. Cette recette ne parcourt pas le menu du
 jeu complet et ne certifie pas la fidélité artistique ou le calage au rig.
 [Résultats lot 07 et portée](customisation-lot07-qa.json).
+[Résultats actuels LOT08 et conservation du lot 07](customisation-pr257-qa.json).
 Les anciens résultats TypeScript, ESLint et galerie restent consignés dans
 le [reçu historique](qa-summary.json), sans leur attribuer les nouveaux fichiers.
 
 ```bash
-node --experimental-strip-types --test tests/archive-recovery-20261204.test.mjs
+node --experimental-strip-types --test tests/archive-recovery-20261204.test.mjs tests/customisation-git-continuation-20261204.test.mjs
 CHROMIUM_EXECUTABLE=/chemin/vers/chromium node scripts/qa-archive-recovery-gallery-20261204.mjs
 CHROMIUM_EXECUTABLE=/chemin/vers/chromium node --test tests/trois-cendres-campaign.test.mjs tests/trois-cendres-contracts.test.mjs tests/trois-cendres-archive-recovery-20261204.test.mjs
 ```

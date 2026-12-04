@@ -1,0 +1,423 @@
+{
+  "observedAtUTC": "2026-12-04 15:36:46 UTC",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 256,
+  "commit": "d63172b1ec20554cd1af6b7a5a7ec0857d396c9e",
+  "tree": "f03c9f28d222e3e9eceeb5dcc231037318741b5b",
+  "qualificationScope": "Read-only remote CI and preview-deployment audit. Results belong to this exact commit/tree and do not certify subsequent modifications.",
+  "github": {
+    "checks": {
+      "total": 11,
+      "allSuccessful": true,
+      "entries": [
+        {
+          "name": "Native P0 pixels, source pins and deterministic XLSX",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358890904/job/145130732022",
+          "completedAt": "2026-12-04T14:54:34Z"
+        },
+        {
+          "name": "validate",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358890931/job/145130728553",
+          "completedAt": "2026-12-04T14:57:17Z"
+        },
+        {
+          "name": "Native named mask candidates, source pins and workbook",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358890745/job/145130728534",
+          "completedAt": "2026-12-04T14:54:48Z"
+        },
+        {
+          "name": "Qualified source references, native A/B pixels and paired workbook",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358890894/job/145130728155",
+          "completedAt": "2026-12-04T14:54:45Z"
+        },
+        {
+          "name": "Original A bytes, PHG B native pixels and paired workbook",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358891128/job/145130727597",
+          "completedAt": "2026-12-04T14:54:40Z"
+        },
+        {
+          "name": "Official-source mask candidates, source pins and workbook",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358891047/job/145130727423",
+          "completedAt": "2026-12-04T14:54:48Z"
+        },
+        {
+          "name": "Exact C pixels, inherited qualifications and immutable A/B/R",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358890885/job/145130726961",
+          "completedAt": "2026-12-04T14:55:04Z"
+        },
+        {
+          "name": "verify-committed-pack",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358890918/job/145130726904",
+          "completedAt": "2026-12-04T14:56:53Z"
+        },
+        {
+          "name": "Exact C pixels, inherited qualifications and immutable A/B/R",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358890938/job/145130726828",
+          "completedAt": "2026-12-04T14:55:06Z"
+        },
+        {
+          "name": "V113/V114 source cells, native candidate pins and historical preservation",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358890833/job/145130726324",
+          "completedAt": "2026-12-04T14:56:15Z"
+        },
+        {
+          "name": "Vercel Preview Comments",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/runs/145130700658",
+          "completedAt": "2026-12-04T14:54:12Z"
+        }
+      ]
+    },
+    "commitStatuses": [
+      {
+        "context": "Vercel",
+        "state": "success",
+        "target_url": "https://vercel.com/darknigthmares-projects/yautja-la-longue-chasse/HX3B1eG1zDDgDGxWv2UXEragATXG"
+      }
+    ],
+    "validate": {
+      "workflow": "Mobility gameplay and workbook verification",
+      "workflowFile": ".github/workflows/mobility-publish-source-20261108.yml",
+      "runId": 47358890931,
+      "jobId": 145130728553,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47358890931/job/145130728553",
+      "conclusion": "success",
+      "checkoutCommit": "c38c837f11846094ebfb57ed5df842ba93ff4221",
+      "checkoutTree": "f03c9f28d222e3e9eceeb5dcc231037318741b5b",
+      "checkoutTreeMatchesPublishedTree": true,
+      "nodeVersion": "22",
+      "executed": {
+        "canonicalCatalogue": {
+          "models": 50,
+          "byteIdenticalFiles": 5
+        },
+        "workbook": {
+          "sheets": 24,
+          "preservedHistoricalCells": 2428,
+          "formulaCount": 780,
+          "formulaErrors": 0,
+          "cachedSummaryValuesChecked": 16
+        },
+        "existingRuntimeSpriteCopies": 3,
+        "behaviorTests": {
+          "passed": 194,
+          "failed": 0,
+          "skipped": 0
+        },
+        "qaDriverTests": {
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "typeScript": {
+          "configuration": "tests/mobility/tsconfig.json",
+          "scope": "Mobility targeted configuration",
+          "passed": true
+        },
+        "nativeGarageBrowserChecks": 29,
+        "multitouchAndGamepadApiBrowserChecks": 12,
+        "readOnlyGitDiff": true,
+        "artifact": {
+          "id": 15854076353,
+          "name": "mobility-validation-evidence",
+          "bytes": 4511317,
+          "sha256": "dff467bc146272e921b176a6d7d851e2b3bce67a927b7bcf26bb66b9d84cbfa1"
+        }
+      },
+      "limits": [
+        "This validate job does not run a global Next production build or global TypeScript configuration.",
+        "Its browser checks concern the mobility/garage fixture and controls, not the recovered DLC campaign players.",
+        "Vercel Preview Comments success alone only reports the comment integration; deployment success is evidenced separately below."
+      ]
+    }
+  },
+  "vercel": {
+    "deploymentId": "dpl_HX3B1eG1zDDgDGxWv2UXEragATXG",
+    "projectId": "prj_BIXQYu9PfyNrwR53zzG1938KUgpP",
+    "teamId": "team_VrIjq2UWV6VaHZr7DdQFwvfu",
+    "inspectorUrl": "https://vercel.com/darknigthmares-projects/yautja-la-longue-chasse/HX3B1eG1zDDgDGxWv2UXEragATXG",
+    "previewUrl": "https://yautja-la-longue-chasse-mfifwu1mr-darknigthmares-projects.vercel.app",
+    "branch": "feat/latest-dlc-archive-integration-20261204",
+    "commit": "d63172b1ec20554cd1af6b7a5a7ec0857d396c9e",
+    "state": "READY",
+    "readyState": "READY",
+    "target": null,
+    "readyAtUTC": "2026-12-04T15:36:03.943Z",
+    "aliasError": null,
+    "productionBuild": {
+      "command": "node scripts/build-production-v94.mjs",
+      "framework": "Next.js 16.3.5 (webpack)",
+      "compiler": "Compiled successfully in 94s",
+      "typeScript": "Finished TypeScript in 2.1min",
+      "generatedPages": {
+        "completed": 12,
+        "total": 12,
+        "duration": "6.9s"
+      },
+      "compiledPitCssGate": "PASS",
+      "nativeGit": {
+        "status": "already-self-contained",
+        "commit": "d63172b1ec20554cd1af6b7a5a7ec0857d396c9e",
+        "tree": "f03c9f28d222e3e9eceeb5dcc231037318741b5b"
+      },
+      "pitPacks": "18/18 prepared; existing combat recipes preserved",
+      "localCampaignPlayers": "Excluded from hosted build by existing policy",
+      "nativeOrigin": {
+        "status": "external-native-origin",
+        "files": 0,
+        "bytes": 0,
+        "originalSourcesPreserved": true
+      },
+      "staticOutput": {
+        "status": "compacted",
+        "outputFiles": 12323,
+        "linkedFiles": 12059,
+        "unmatchedFiles": 264,
+        "sizeMismatches": 0,
+        "hashMismatches": 0,
+        "modeMismatches": 0,
+        "filesystemMismatches": 0,
+        "linkFailures": 0
+      },
+      "buildCompletedLog": "Build Completed in /vercel/output [10m]",
+      "deploymentCompletedLog": "Deployment completed"
+    },
+    "observedWarnings": [
+      "package.json node >=22.13.0 caused Vercel to use Node 26.x despite project setting 24.x; this was a warning, not a build failure.",
+      "module.register() deprecation warnings occurred; build completed successfully."
+    ],
+    "selectedLogEvents": [
+      {
+        "at": "2026-12-04T15:25:16.600Z",
+        "timestamp": 1796397916600,
+        "type": "stderr",
+        "text": "Warning: Detected \"engines\": { \"node\": \">=22.13.0\" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version"
+      },
+      {
+        "at": "2026-12-04T15:25:16.600Z",
+        "timestamp": 1796397916600,
+        "type": "stderr",
+        "text": "Warning: Due to \"engines\": { \"node\": \">=22.13.0\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"24.x\") will not apply, Node.js Version \"26.x\" will be used instead. Learn More: https://vercel.link/node-version"
+      },
+      {
+        "at": "2026-12-04T15:25:17.799Z",
+        "timestamp": 1796397917799,
+        "type": "stdout",
+        "text": "Detected Next.js version: 16.3.5"
+      },
+      {
+        "at": "2026-12-04T15:25:17.875Z",
+        "timestamp": 1796397917875,
+        "type": "stdout",
+        "text": "Running \"node scripts/build-production-v94.mjs\""
+      },
+      {
+        "at": "2026-12-04T15:25:17.909Z",
+        "timestamp": 1796397917909,
+        "type": "stdout",
+        "text": "[production] native-git"
+      },
+      {
+        "at": "2026-12-04T15:25:18.019Z",
+        "timestamp": 1796397918019,
+        "type": "stdout",
+        "text": "{\"status\":\"already-self-contained\",\"sha\":\"d63172b1ec20554cd1af6b7a5a7ec0857d396c9e\",\"tree\":\"f03c9f28d222e3e9eceeb5dcc231037318741b5b\"}"
+      },
+      {
+        "at": "2026-12-04T15:25:18.025Z",
+        "timestamp": 1796397918025,
+        "type": "stdout",
+        "text": "[production] dlc"
+      },
+      {
+        "at": "2026-12-04T15:25:18.062Z",
+        "timestamp": 1796397918062,
+        "type": "stdout",
+        "text": "[DLC] Hosted build: PIT packs prepared; local campaign players remain excluded."
+      },
+      {
+        "at": "2026-12-04T15:25:18.221Z",
+        "timestamp": 1796397918221,
+        "type": "stdout",
+        "text": "THE PIT: 18/18 packs, existing combat recipes preserved."
+      },
+      {
+        "at": "2026-12-04T15:25:18.232Z",
+        "timestamp": 1796397918232,
+        "type": "stdout",
+        "text": "[production] audio"
+      },
+      {
+        "at": "2026-12-04T15:25:18.332Z",
+        "timestamp": 1796397918332,
+        "type": "stdout",
+        "text": "[production] next"
+      },
+      {
+        "at": "2026-12-04T15:25:18.910Z",
+        "timestamp": 1796397918910,
+        "type": "stdout",
+        "text": "▲ Next.js 16.3.5 (webpack)"
+      },
+      {
+        "at": "2026-12-04T15:26:57.653Z",
+        "timestamp": 1796398017653,
+        "type": "stdout",
+        "text": "✓ Compiled successfully in 94s"
+      },
+      {
+        "at": "2026-12-04T15:29:01.643Z",
+        "timestamp": 1796398141643,
+        "type": "stdout",
+        "text": "  Finished TypeScript in 2.1min ..."
+      },
+      {
+        "at": "2026-12-04T15:29:09.957Z",
+        "timestamp": 1796398149957,
+        "type": "stdout",
+        "text": "✓ Generating static pages using 1 worker (12/12) in 6.9s"
+      },
+      {
+        "at": "2026-12-04T15:29:21.688Z",
+        "timestamp": 1796398161688,
+        "type": "stderr",
+        "text": "Warning: Due to \"engines\": { \"node\": \">=22.13.0\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"24.x\") will not apply, Node.js Version \"26.x\" will be used instead. Learn More: https://vercel.link/node-version"
+      },
+      {
+        "at": "2026-12-04T15:29:21.689Z",
+        "timestamp": 1796398161689,
+        "type": "stderr",
+        "text": "Warning: Detected \"engines\": { \"node\": \">=22.13.0\" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version"
+      },
+      {
+        "at": "2026-12-04T15:29:21.699Z",
+        "timestamp": 1796398161699,
+        "type": "stderr",
+        "text": "Warning: Detected \"engines\": { \"node\": \">=22.13.0\" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version"
+      },
+      {
+        "at": "2026-12-04T15:29:21.699Z",
+        "timestamp": 1796398161699,
+        "type": "stderr",
+        "text": "Warning: Due to \"engines\": { \"node\": \">=22.13.0\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"24.x\") will not apply, Node.js Version \"26.x\" will be used instead. Learn More: https://vercel.link/node-version"
+      },
+      {
+        "at": "2026-12-04T15:29:21.781Z",
+        "timestamp": 1796398161781,
+        "type": "stdout",
+        "text": "[production] pit-css"
+      },
+      {
+        "at": "2026-12-04T15:29:22.002Z",
+        "timestamp": 1796398162002,
+        "type": "stdout",
+        "text": "  \"scope\": \"Root game route compiled CSS referenced by its webpack client manifest; no source CSS is read.\","
+      },
+      {
+        "at": "2026-12-04T15:29:22.002Z",
+        "timestamp": 1796398162002,
+        "type": "stdout",
+        "text": "  \"status\": \"PASS\","
+      },
+      {
+        "at": "2026-12-04T15:29:22.005Z",
+        "timestamp": 1796398162005,
+        "type": "stdout",
+        "text": "      \"status\": \"PASS\","
+      },
+      {
+        "at": "2026-12-04T15:29:22.008Z",
+        "timestamp": 1796398162008,
+        "type": "stdout",
+        "text": "      \"status\": \"PASS\","
+      },
+      {
+        "at": "2026-12-04T15:29:22.010Z",
+        "timestamp": 1796398162010,
+        "type": "stdout",
+        "text": "      \"status\": \"PASS\","
+      },
+      {
+        "at": "2026-12-04T15:29:22.011Z",
+        "timestamp": 1796398162011,
+        "type": "stdout",
+        "text": "      \"status\": \"PASS\","
+      },
+      {
+        "at": "2026-12-04T15:29:22.015Z",
+        "timestamp": 1796398162015,
+        "type": "stdout",
+        "text": "[production] native-origin"
+      },
+      {
+        "at": "2026-12-04T15:29:22.127Z",
+        "timestamp": 1796398162127,
+        "type": "stdout",
+        "text": "{\"status\":\"external-native-origin\",\"files\":0,\"bytes\":0,\"sha\":\"d63172b1ec20554cd1af6b7a5a7ec0857d396c9e\",\"prefix\":\"/game/imports/v85\",\"originalSourcesPreserved\":true}"
+      },
+      {
+        "at": "2026-12-04T15:29:22.133Z",
+        "timestamp": 1796398162133,
+        "type": "stdout",
+        "text": "[production] static-output"
+      },
+      {
+        "at": "2026-12-04T15:29:22.191Z",
+        "timestamp": 1796398162191,
+        "type": "stdout",
+        "text": "{\"status\":\"static-volume-preflight\",\"sameVolume\":false,\"sourceDevice\":\"34\",\"destinationDevice\":\"65024\",\"finalVolumeRoot\":\"/vercel/output\",\"sourceFreeBytes\":24955420672,\"destinationFreeBytes\":24955420672}"
+      },
+      {
+        "at": "2026-12-04T15:32:38.178Z",
+        "timestamp": 1796398358178,
+        "type": "stdout",
+        "text": "{\"status\":\"compacted\",\"outputFiles\":12323,\"linkedFiles\":12059,\"bytesSaved\":10660277190,\"alreadyLinked\":0,\"unmatchedFiles\":264,\"sizeMismatches\":0,\"hashMismatches\":0,\"modeMismatches\":0,\"filesystemMismatches\":0,\"linkFailures\":0,\"sameVolume\":false,\"freeBytesBefore\":24955420672,\"freeBytesAfterLinks\":24217112576,\"sourceFreeBytesAfter\":24217112576,\"finalVolumeRoot\":\"/vercel/output\",\"finalVolumeFreeBytesBefore\":24955420672,\"finalVolumeFreeBytesAfter\":24217112576,\"reclamation\":{\"sameVolume\":false,\"freeBytesBefore\":24217112576,\"freeBytesAfterCache\":24217112576,\"freeBytesAfter\":24217112576,\"requiredCopyBytes\":10695629351,\"reserveBytes\":536870912,\"cache\":{\"files\":0,\"bytes\":0},\"ephemeralClone\":{\"files\":0,\"bytes\":0}}}"
+      },
+      {
+        "at": "2026-12-04T15:34:58.363Z",
+        "timestamp": 1796398498363,
+        "type": "stderr",
+        "text": "Build Completed in /vercel/output [10m]"
+      },
+      {
+        "at": "2026-12-04T15:34:58.395Z",
+        "timestamp": 1796398498395,
+        "type": "stdout",
+        "text": "Deploying outputs..."
+      },
+      {
+        "at": "2026-12-04T15:36:04.037Z",
+        "timestamp": 1796398564037,
+        "type": "stdout",
+        "text": "Deployment completed"
+      }
+    ],
+    "limits": [
+      "Preview target (target null), not production promotion.",
+      "No HTTP or interactive browser QA of this deployed preview performed in this audit.",
+      "Build/TypeScript success does not establish full campaign completion or artistic validation.",
+      "The first event query was truncated; follow-up bounded queries supplied the cited missing events. These excerpts are selected evidence, not a complete log archive."
+    ]
+  }
+}

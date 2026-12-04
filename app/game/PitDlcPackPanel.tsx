@@ -5,7 +5,7 @@ import { PIT_DLC_CATALOGUE, getPitDlcPack, pitDlcStageArtUrl, type PitDlcChallen
 import { isPitDlcArenaAvailable, isPitDlcPackAvailable, refreshPitDlc } from "./systems/pitDlcRuntime";
 import { isPitVersusFighterId, canPitFighterEnterMode, type PitVersusFighterId } from "./systems/pitRosterExpansion";
 import { type PitArenaId } from "./systems/pitCombat";
-import { getPitDlcChallengeAvailability } from "./systems/pitDlcChallenges";
+import { getPitDlcChallengeAvailability, getPitDlcChallengeCombatOptions } from "./systems/pitDlcChallenges";
 import type { PitFighterId } from "./systems/pitCombat";
 import { usePitDlc } from "./usePitDlc";
 import PitDlcSilhouette from "./PitDlcSilhouette";
@@ -68,6 +68,7 @@ export default function PitDlcPackPanel(props: Props) {
         return <article key={challenge.id} data-pit-dlc-challenge={challenge.id}>
         <h4>{challenge.title}{props.completedChallengeIds?.includes(challenge.id) ? " · ACCOMPLI" : ""}</h4>
         <p>{challenge.objective}</p>
+        {getPitDlcChallengeCombatOptions(challenge, pack.fighterId as PitFighterId).trackerTechnique && <p data-pit-tracker-challenge-technique>Ce défi sélectionne le Contre au gantelet du pack. À courte portée, utilisez Technique juste avant l’attaque adverse ; les gardes seules ne comptent pas.</p>}
         <small>Récompense : {pack.rewardDefinitions.find(reward => reward.id === challenge.cosmeticReward)?.label ?? challenge.cosmeticReward}</small>
         {!support.available && <p data-pit-dlc-challenge-unavailable>{support.reason} L’objectif d’origine est conservé.</p>}
         {props.onChallenge ? <button type="button" disabled={props.locked || !available || !props.progressionReady || !support.available} onClick={() => props.onChallenge?.(pack, challenge)}>Relever le défi</button> : null}

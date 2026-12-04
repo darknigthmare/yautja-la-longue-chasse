@@ -47,8 +47,9 @@ export default function RecentSpriteLibraryV85({onClose}:{onClose:()=>void}){
  return<div className={styles.overlay}><section ref={panel} className={styles.library} role="dialog" aria-modal="true" aria-labelledby={titleId} data-recent-sprite-library-v85="true">
   <header className={styles.header}><div><p className={styles.eyebrow}>ARCHIVES VISUELLES · CHASSE ET MONDE NATAL</p><h2 id={titleId}>Personnages, équipements et décors</h2></div><button ref={closeButton} type="button" onClick={onClose} aria-label="Fermer la bibliothèque">Fermer</button></header>
   <p>Consultez les variantes documentées par clan, lignée et fonction. Les images sont présentées dans leur orientation d’origine ; les poses fixes et les versions antérieures gardent leur fiche source.</p>
-  <div className={styles.recoveredPacks} aria-label="Derniers packs extraits">
+  <div className={styles.recoveredPacks} aria-label="Dernières sources livrées">
    <button type="button" data-recovered-pack="customisation" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('archive-customisation-lot05-20261204');resetPage();}}>Customisation · {RECENT_SPRITE_LIBRARY_V85.nativeArchiveCustomisationFiles20261204} sélections</button>
+   <button type="button" data-recovered-pack="customisation-pr257" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('customisation-lot08-pr257-sources');resetPage();}}>Customisation · LOT08 · {RECENT_SPRITE_LIBRARY_V85.nativeCustomisationPr257Sources} sources</button>
    <button type="button" data-recovered-pack="homeworld" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('archive-homeworld-batch50-20261204');resetPage();}}>Homeworld · {RECENT_SPRITE_LIBRARY_V85.nativeArchiveHomeworldFiles20261204} décors</button>
    <button type="button" data-recovered-pack="trophy-gallery" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('archive-trophy-gallery-v1-20261204');resetPage();}}>Galerie des trophées · {RECENT_SPRITE_LIBRARY_V85.nativeArchiveTrophyGalleryFiles20261204} décors</button>
    <button type="button" data-recovered-pack="pit-references" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('archive-pit-references-v1-20261204');resetPage();}}>The PIT · {RECENT_SPRITE_LIBRARY_V85.nativeArchivePitReferenceFiles20261204} références</button>
@@ -68,6 +69,7 @@ export default function RecentSpriteLibraryV85({onClose}:{onClose:()=>void}){
     <p>{selected.width} × {selected.height} · {selected.pose}</p><p className={styles.status}>Statut source : {selected.sourceStatus}{selected.producerStatus?' · '+selected.producerStatus:''}</p>
     <p>{selected.sourceNote}</p><p>{selected.sourceArchive}{selected.insideArchive?' → '+selected.insideArchive:''}</p>
     <details><summary>Identité et provenance</summary><p>Identité : {selected.identityId}</p><p>Fichier : {selected.sourcePath}</p><p className={styles.hash}>SHA256 {selected.sha256}</p>
+     {selected.sourceDelivery&&<p><a href={selected.sourceDelivery.url} target="_blank" rel="noopener noreferrer">Livraison Git publiée · PR #{selected.sourceDelivery.pullRequest}</a></p>}
      {record&&<ul>{record.constraints.map((constraint,index)=><li key={index}>{constraint}</li>)}</ul>}
      {!!record?.historicalVariants.length&&<p>Autres fiches de cette identité : {record.historicalVariants.length}. Activez l’historique pour les consulter.</p>}
     </details></div><a href={selected.src} target="_blank" rel="noopener noreferrer">Image originale</a></figcaption>

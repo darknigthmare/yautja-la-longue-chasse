@@ -240,7 +240,7 @@ test('sidecar persistence merges concurrent unlocks without resetting prior resu
   assert.equal(p.savePitDlcProgress(progress, unavailable), false);
 });
 
-test('the eighteen source packs retain thirty-six stages and flag Tracker’s removed counter without changing its current moveset', async () => {
+test('the eighteen source packs retain thirty-six stages and offer Tracker’s archived counter without changing its default moveset', async () => {
   const actualBundle = await build({
     stdin: { contents: [
       'export * from "./app/game/systems/pitCombat";',
@@ -273,8 +273,9 @@ test('the eighteen source packs retain thirty-six stages and flag Tracker’s re
       assert(pack.rewards.includes(challenge.cosmeticReward));
       if (pack.role === 'fighter' && challenge.kind === 'parries') {
         if (pack.fighterId === 'tracker') {
-          assert.equal(live.getPitDlcChallengeAvailability(challenge, pack.fighterId).available, false);
-          assert.equal(live.PIT_FIGHTERS[pack.fighterId].technique.trigger, 'contact', 'keep the current Hellhound recipe instead of restoring the old V43 counter');
+          assert.equal(live.getPitDlcChallengeAvailability(challenge, pack.fighterId).available, true);
+          assert.equal(live.getPitDlcChallengeCombatOptions(challenge, pack.fighterId).trackerTechnique, 'gauntlet-counter-v43');
+          assert.equal(live.PIT_FIGHTERS[pack.fighterId].technique.trigger, 'contact', 'keep the current Hellhound as the default recipe');
         } else {
           assert.equal(live.PIT_FIGHTERS[pack.fighterId].technique.trigger, 'counter');
           assert.equal(live.getPitDlcChallengeAvailability(challenge, pack.fighterId).available, true);

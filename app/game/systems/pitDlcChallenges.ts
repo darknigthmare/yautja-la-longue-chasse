@@ -6,6 +6,7 @@ import {
   PIT_DLC_CATALOGUE, getPitDlcPack, getPitDlcStagePack,
   type PitDlcChallenge,
 } from './pitDlcCatalogue';
+import { PIT_TRACKER_GAUNTLET_RECIPE, type PitTrackerTechniqueRecipe } from './pitCompanion';
 
 /** This profile sidecar is intentionally independent of the canonical PIT save.
  * Installation state never filters it: removing a pack preserves its rewards. */
@@ -37,6 +38,7 @@ export interface PitDlcChallengeSession {
   readonly packId: string;
   readonly arenaId: string;
   readonly stageJourneyId: string | undefined;
+  readonly trackerTechnique: PitTrackerTechniqueRecipe | undefined;
   readonly playerSlot: 0 | 1;
   readonly fighterIds: readonly [PitFighterId, PitFighterId];
   readonly valid: boolean;
@@ -162,6 +164,7 @@ export function createPitDlcChallengeSession(state: PitCombatState, options: Pit
   return {
     resultId: options.resultId, ownerSaveCreatedAt: options.ownerSaveCreatedAt,
     packId: pack.id, arenaId: state.arenaId, stageJourneyId: state.rules.stageJourney,
+    trackerTechnique: state.rules.trackerTechnique,
     playerSlot: options.playerSlot, fighterIds: [state.fighters[0].definitionId, state.fighters[1].definitionId],
     valid: true, lastFrame: state.frame, lastRound: state.round, lastPhase: state.phase,
     lastPlayerHealth: player.health, activeFrames: 0,
@@ -178,6 +181,8 @@ export function recordPitDlcChallengeFrame(session: PitDlcChallengeSession | nul
   if (state.frame === session.lastFrame) return session;
   if (state.frame !== session.lastFrame + 1 || state.rules.mode !== 'match'
     || state.arenaId !== session.arenaId || state.rules.stageJourney !== session.stageJourneyId
+    || state.rules.trackerTechnique !== session.trackerTechnique
+    || state.fighters.some(fighter => fighter.trackerTechnique !== (fighter.definitionId === 'tracker' ? session.trackerTechnique : undefined))
     || state.fighters.some((fighter, slot) => fighter.definitionId !== session.fighterIds[slot])
     || session.lastPhase === 'match-over') return { ...session, valid: false };
   const player = state.fighters[session.playerSlot];
@@ -215,9 +220,16 @@ function satisfiesChallenge(challenge: PitDlcChallenge, session: PitDlcChallenge
     default: return false;
   }
 }
-/** Preserve historical objectives even when a later moveset removed the required action. */
+/** Restore only the source technique required by this particular archived objective.
+ * The launcher still checks the pack installation and the active save owner. */
+export function getPitDlcChallengeCombatOptions(challenge: PitDlcChallenge, playerId: PitFighterId): { trackerTechnique?: PitTrackerTechniqueRecipe } {
+  return playerId === 'tracker' && challenge.id === 'tracker-challenge-2' && challenge.kind === 'parries'
+    ? { trackerTechnique: PIT_TRACKER_GAUNTLET_RECIPE } : {};
+}
+
+/** An archived objective is available only when its required action is playable. */
 export function getPitDlcChallengeAvailability(challenge: PitDlcChallenge, playerId: PitFighterId): { available: boolean; reason?: string } {
-  const technique = getPitCurrentFighterDefinition(playerId).technique;
+  const technique = getPitCurrentFighterDefinition(playerId, undefined, getPitDlcChallengeCombatOptions(challenge, playerId).trackerTechnique).technique;
   if (challenge.kind === 'parries' && technique.trigger !== 'counter') return {
     available: false, reason: 'Ce défi demande un contre de technique absent du jeu de coups actuel de ce combattant.',
   };

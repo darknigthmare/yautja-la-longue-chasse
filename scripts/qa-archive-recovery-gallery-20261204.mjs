@@ -106,11 +106,42 @@ try {
   await nativeImage.evaluate(async image => { await image.decode(); await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); });
   await page.screenshot({ path: out + '/pit-references.png', fullPage: false });
   checks.push('pit-12-static-references-native-png');
+  await page.locator('[data-recovered-pack="customisation-pr257"]').click();
+  await page.getByText('5 fiche(s) · page 1 sur 1', { exact: true }).waitFor();
+  await nativeImage.evaluate(async image => { await image.decode(); });
+  await page.getByText('Identité et provenance', { exact: true }).click();
+  const gitLink = page.getByRole('link', { name: 'Livraison Git publiée · PR #257', exact: true });
+  await gitLink.waitFor();
+  if ((await gitLink.getAttribute('href')) !== 'https://github.com/darknigthmare/yautja-la-longue-chasse/tree/e814f6f5bd9855f59f5b08282e9a32e3fd6bdd9f') throw Error('LOT08 provenance is not pinned to its published commit');
+  checks.push('lot08-distinct-filter-five-sources-pinned-git-provenance');
+  await page.screenshot({ path: out + '/customisation-lot08.png', fullPage: false });
+  await page.getByRole('searchbox').fill('city-hand-open');
+  await page.getByText('1 fiche(s) · page 1 sur 1', { exact: true }).waitFor();
+  await page.locator('[data-selected-sprite-v85="archive-20261204:city-hand-open-r2"]').waitFor();
+  await page.getByRole('checkbox').check();
+  await page.getByText('1 fiche(s) · page 1 sur 1', { exact: true }).waitFor();
+  await nativeImage.evaluate(async image => { await image.decode(); });
+  if (!(await page.getByRole('link', { name: 'Image originale', exact: true }).getAttribute('href')).endsWith('/city-hand-open-lot08-r2.png')) throw Error('Rejected City hand replaced the published R2');
+  checks.push('lot08-city-corrected-r2-only-even-with-history');
+  await page.screenshot({ path: out + '/customisation-lot08-city-r2.png', fullPage: false });
+  await page.locator('[data-recovered-pack="customisation-pr257"]').click();
+  await page.getByLabel('Famille').selectOption('reference');
+  await page.getByText('2 fiche(s) · page 1 sur 1', { exact: true }).waitFor();
+  checks.push('lot08-two-body-studies-filtered-as-reference');
+  const continuation = JSON.parse(await fs.readFile(root + '/app/game/data/archiveRecoveredCustomisationPr257.json', 'utf8'));
+  const continuationDecoded = await page.evaluate(async assets => Promise.all(assets.map(asset => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve({ id: asset.id, width: image.naturalWidth, height: image.naturalHeight });
+    image.onerror = () => reject(Error('Failed LOT08 native PNG: ' + asset.id));
+    image.src = asset.src;
+  }))), continuation.assets.map(asset => ({ id: asset.id, src: asset.src })));
+  if (continuationDecoded.length !== 5 || continuationDecoded.some((item, index) => item.width !== continuation.assets[index].width || item.height !== continuation.assets[index].height)) throw Error('LOT08 PNG dimensions mismatch');
+  checks.push('lot08-all-five-published-pngs-decode-at-native-dimensions');
   await page.keyboard.press('Escape');
   await page.getByText('Archives fermées', { exact: true }).waitFor();
   checks.push('escape-closes-panel');
   if (errors.length || httpErrors.length) throw Error(JSON.stringify({ errors, httpErrors }));
-  await fs.writeFile(out + '/result.json', JSON.stringify({ status: 'passed', checks, pageErrors: errors, httpErrors, addedNativePngsDecoded: decoded,
+  await fs.writeFile(out + '/result.json', JSON.stringify({ status: 'passed', checks, pageErrors: errors, httpErrors, addedNativePngsDecoded: decoded, gitContinuationNativePngsDecoded: continuationDecoded,
     scope: 'Actual existing library component and selected public PNGs in an isolated browser harness; full game navigation not exercised.',
     viewport: { width: 1440, height: 1100 } }, null, 2));
   console.log(JSON.stringify({ status: 'passed', checks, pageErrors: errors, httpErrors }));

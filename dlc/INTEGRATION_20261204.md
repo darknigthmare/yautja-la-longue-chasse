@@ -1,5 +1,11 @@
 # Dernières archives DLC et packs — 4 décembre 2026
 
+Cette note décrit la livraison initiale publiée au commit `d63172b`.
+La [continuation du même jour](CONTINUATION_20261204.md) documente le raccord
+du contre Tracker, les cinq sources LOT08 et les preuves de compilation
+obtenues après cette première qualification. Ses résultats sont séparés des
+preuves historiques ci-dessous.
+
 ## Périmètre et choix des versions
 
 Cette livraison complète la branche de consolidation
