@@ -96,6 +96,7 @@ import { CLAN_SHIP_CREW_NAMES } from "./systems/clanShipCrewNames";
 import { gainBondV147, woundHoundV147 } from "./systems/huntingHoundsV147";
 import { OPEN_FOOT_ID_V227, replayOpenTravelV227, validTravelSegmentsV227, validTravelSetupV227 } from "./systems/homeworldOpenWorldV225";
 import { settleWildsV229 } from "./systems/homeworldWildsV229";
+import { ownsTraversalCheckpointV236, planTraversalReturnV236, type TraversalCheckpointV236, type TraversalReceiptV236, type TraversalSettlementUpdateV236 } from "./systems/homeworldTraversalCheckpointV236";
 import type { OpenWorldExitV225 } from "./HomeworldOpenWorldV225";
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
@@ -3426,7 +3427,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setScreen("homeworld");
   }, [entry.ownerCreatedAt, regionalLoopSuspendedM014, screen]);
 
-  const openHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09): boolean => {
+  const openHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09, traversalUpdate?: TraversalSettlementUpdateV236): boolean => {
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || current.homeworldPassageV67) return false;
     if (!tribunalAccessV147(current.tribunalV147).city) { setToast("La cité est fermée pendant l’exil."); return false; }
@@ -3445,7 +3446,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const binding = bindContractsVillageRunV68(current.homeworld.contractsV68, regionId, state.runId);
     // V160 : la même sortie est liée aux épreuves de mini-arc suivies, dans la même écriture.
     const arcsBinding = bindMinorArcsRunV160(current.minorArcsV160, current.createdAt, regionId, state.runId);
-    if (!binding.ok || !arcsBinding.ok || !persistSocialProgress({ homeworldRegionV68: state, homeworld: { ...current.homeworld, contractsV68: binding.state },
+    if (!binding.ok || !arcsBinding.ok || !persistSocialProgress({ ...traversalUpdate, homeworldRegionV68: state, homeworld: { ...current.homeworld, contractsV68: binding.state },
       ...(arcsBinding.changed && arcsBinding.state ? { minorArcsV160: arcsBinding.state } : {}) })) return false;
     if (arrival) acknowledgeSkiffReceiptW3S09(arrival);
     setHubLocation("homeworld"); setScreen("homeworld-region-v68"); return true;
@@ -3462,7 +3463,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       : owned ? { energy: owned.energy, condition: owned.condition } : null;
     if (!start) return ["Engin ou monture introuvable : rien n’est réglé."];
     const end = replayOpenTravelV227(travel.modelId, start, exit.setup, exit.segments, owned?.upgrades);
-    const runId = globalThis.crypto.randomUUID();
+    const runId = exit.runId ?? globalThis.crypto.randomUUID();
     const settled = settleWildsV229(current.homeworldWildsV229, current.createdAt, runId, end, { reserveCeded: !!current.clanLeaderV212?.reserveCeded });
     if (!settled) return [];
     let hounds = current.houndsV147 ?? undefined;
@@ -3478,6 +3479,21 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       ...(hounds !== current.houndsV147 && hounds ? { houndsV147: hounds } : {}), ...(endgame ? { endgameV213: endgame } : {}) });
     return ok ? settled.lines : ["Sauvegarde refusée : rien n’est réglé."];
   }, [entry.ownerCreatedAt, persistSocialProgress]);
+  // V236: same replay, one durable transaction for rewards and transport wear, with stable run identity.
+  const onTraversalReturnV236 = useCallback((exit: OpenWorldExitV225, checkpoint: TraversalCheckpointV236, regionId?: HomeworldRegionIdV68): TraversalReceiptV236 => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || checkpoint.baseline.ownerCreatedAt !== current.createdAt ||
+        exit.runId !== checkpoint.runId || JSON.stringify(exit.setup) !== JSON.stringify(checkpoint.baseline.setup) ||
+        JSON.stringify(exit.segments) !== JSON.stringify(checkpoint.segments) || !ownsTraversalCheckpointV236(checkpoint)) {
+      return { accepted: false, lines: ['Le relevé a changé ou appartient à une autre session. Il reste conservé.'] };
+    }
+    const plan = planTraversalReturnV236(current, checkpoint);
+    if (!plan.accepted) return plan;
+    // Gate checks and the return share the existing entry transaction. A refused gate settles nothing.
+    const accepted = regionId ? openHomeworldRegionV68(regionId, undefined, plan.update ?? undefined)
+      : !plan.update || persistSocialProgress(plan.update);
+    return accepted ? { accepted: true, lines: plan.lines } : { accepted: false, lines: ['Retour non confirmé. Le relevé est conservé ; réessaie sans quitter la traversée.'] };
+  }, [entry.ownerCreatedAt, openHomeworldRegionV68, persistSocialProgress]);
   // V225 : traversée du monde natal depuis les Forges ; les portes ouvrent la vraie région.
   const activeHoundForTravel = activeHoundV147(save.houndsV147);
   const mobilityOpenWorldV225 = useMemo(() => ({
@@ -3489,9 +3505,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     expeditions: save.homeworld.expeditions as Readonly<Record<string, unknown>>,
     onEnterRegion: (regionId: HomeworldRegionIdV68) => openHomeworldRegionV68(regionId),
     onWildsReport: onWildsReportV229,
+    onTraversalReturnV236,
     net: save.inventory.unlockedGearIds.includes("netgun" as never),
     wilds: save.homeworldWildsV229,
-  }), [activeHoundForTravel, save.clanShipOperations?.recruitedNpcIds, save.homeworld.expeditions, openHomeworldRegionV68, onWildsReportV229, save.inventory.unlockedGearIds, save.homeworldWildsV229]);
+  }), [activeHoundForTravel, save.clanShipOperations?.recruitedNpcIds, save.homeworld.expeditions, openHomeworldRegionV68, onWildsReportV229, onTraversalReturnV236, save.inventory.unlockedGearIds, save.homeworldWildsV229]);
   /** V150: guests set out / go home and absence is counted with each region checkpoint (same write). */
   const settleResidenceLifeForRegionV150 = useCallback((current: SaveGame, state: HomeworldRegionStateV68): { residenceLifeV150?: SaveGame["residenceLifeV150"] } => {
     if (isFutureResidenceLifeV150(current.residenceLifeV150) || isFutureResidenceV149(current.residenceV149)) return {};

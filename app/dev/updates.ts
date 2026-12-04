@@ -44,9 +44,10 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-homeworld-open", category: "exercises", kind: "exercise", exercise: "open-world",
     label: "Monde natal · Traversée libre des dix régions",
-    description: "La vraie carte de conduite, à pied, en skimmer ou sur une monture mise à disposition dans l’essai.",
-    walkthrough: ["Pars des Forges, pilote sur les routes et inspecte les régions. Les commandes du terrain restent les mêmes que dans le jeu.",
-      "Franchis une porte ou rentre à la capitale pour lire le relevé natif : distance, énergie, état et lieux découverts. Un service suspend la sortie ; recommencer remet le trajet à zéro."],
+    description: "Les dix régions agrandies, soixante sites et un guidage par les passages praticables, à pied, en skimmer ou sur une monture d’essai. Vigies, caches et mémoires disposent de décors propres à chaque région.",
+    walkthrough: ["Pars des Forges ou choisis un départ de contrôle dans une région et l’un de ses secteurs. Examine les ravins, gués, ponts et rampes avec les commandes du jeu.",
+      "Ouvre la carte avec M ou le carnet avec J, choisis un site et suis les prochains passages du guidage. La distance annoncée suit la route ; un départ hors réseau te demande de rejoindre un sentier.",
+      "Approche un site, arrête-toi et utilise E pour l’examiner, puis rapporte tes découvertes. Les ordres du chien sont inclus dans le relevé ; recommencer remet cet essai à zéro. La reprise après fermeture se teste dans le garage de campagne."],
   },
   {
     id: "dev-isles-world", category: "exercises", kind: "isles",

@@ -1,0 +1,617 @@
+/** Canvas presentation only. Geography/collisions remain owned by the versioned simulation. */
+import {
+  capitalPlacesForV231, enemyDefV227, hazardActiveV225,
+  herdPositionV225, lifeAnchorV227, obstaclesInCellV225, openConvoysForV231,
+  openHerdsForV231, openRegionsForV231, openRoadsV225, openTrailV225,
+  openWorldConfigV231, regionAtV225, travellerPositionV227,
+  type OpenWorldStateV225, type Vec,
+} from './systems/homeworldOpenWorldV225';
+import {
+  regionDistrictsV231, sampleTerrainV231, terrainDetailsInCellV231,
+  terrainFeaturesV231, terrainRoutesV231, visibleTerrainV231,
+  type TerrainFeatureV231,
+} from './systems/homeworldTerrainV231';
+import { LIFE_POIS_V227, LIFE_TRAVELLERS_V227 } from './systems/openWorldLifeV227';
+import { homeworldYouthFrameV74, type HomeworldYouthDirectionV74 } from './systems/homeworldYouthMotionV74';
+import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
+import {
+  explorationInteractionV232, explorationSitesV232,
+  type ExplorationSiteV232,
+} from './systems/homeworldExplorationV232';
+import { drawTraversalAtmosphereV232 } from './homeworldTraversalAtmosphereV232';
+import { MOUNTAIN_RAMP_UV_V231, rampProjectionMeshV232, type RampProjectionMeshV232 } from './homeworldTraversalRampProjectionV232';
+import traversalSiteArtV236 from './data/homeworldTraversalSiteArtV236.json';
+
+export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string }
+export interface TraversalViewV231 {
+  waypoint?: TraversalWaypointV231 | null; zoom?: number; reducedMotion?: boolean;
+  knownDiscoveries?: readonly string[];
+  route?: readonly Vec[];
+  nextPassage?: (Vec & { label: string; distance: number }) | null;
+}
+type Bounds = { x: number; y: number; width: number; height: number };
+type Palette = { ground: string; light: string; rock: string; shade: string; path: string; glow: string };
+const PALETTES: Record<HomeworldRegionIdV68, Palette> = {
+  'cold-crown': { ground: '#647a81', light: '#b3c3c4', rock: '#465b65', shade: '#243c48', path: '#a8afb0', glow: '#b4e8ec' },
+  'storm-chain': { ground: '#393e43', light: '#677276', rock: '#51575e', shade: '#1e262e', path: '#827a6a', glow: '#c4d6e5' },
+  'leviathan-coast': { ground: '#42564f', light: '#788677', rock: '#4d5a58', shade: '#193a40', path: '#a4916a', glow: '#86c5bd' },
+  'forbidden-reserve': { ground: '#404b31', light: '#657346', rock: '#666451', shade: '#202e26', path: '#8b8058', glow: '#b7bd7a' },
+  'luminous-marshes': { ground: '#283e36', light: '#466c50', rock: '#46544c', shade: '#152c29', path: '#79744e', glow: '#61d8b8' },
+  'pillar-jungle': { ground: '#2c3c2a', light: '#496340', rock: '#565b42', shade: '#18291e', path: '#7d7450', glow: '#b9c378' },
+  'glass-desert': { ground: '#827047', light: '#ad9766', rock: '#635a48', shade: '#463c31', path: '#c1a477', glow: '#debd76' },
+  'thermal-caves': { ground: '#493b34', light: '#756553', rock: '#5e5147', shade: '#282727', path: '#958265', glow: '#dfb278' },
+  'ash-marches': { ground: '#39302c', light: '#655044', rock: '#4c4540', shade: '#211e1d', path: '#87725b', glow: '#f1964a' },
+  'first-city-ruins': { ground: '#46463d', light: '#74715c', rock: '#686550', shade: '#2a2d28', path: '#a39572', glow: '#d3b878' },
+};
+const CAPITAL_PALETTE: Palette = { ground: '#353630', light: '#5e5d4c', rock: '#514d42', shade: '#252824', path: '#99886b', glow: '#e4be75' };
+const TERRAIN_SPRITES = '/game/homeworld/traversal-v231/';
+const EXPLORATION_SPRITES = '/game/homeworld/traversal-v232/';
+const WAYSTATION_WIDTHS: Readonly<Record<HomeworldRegionIdV68, number>> = {
+  'cold-crown': 180, 'storm-chain': 165, 'leviathan-coast': 180, 'forbidden-reserve': 160,
+  'luminous-marshes': 175, 'pillar-jungle': 180, 'glass-desert': 180, 'thermal-caves': 160,
+  'ash-marches': 170, 'first-city-ruins': 160,
+};
+const images = new Map<string, HTMLImageElement>();
+const failed = new Set<string>();
+/** Image loads are initiated by visible objects only, with bounded decoded-image retention. */
+function sprite(src: string): HTMLImageElement | null {
+  if (typeof Image === 'undefined' || failed.has(src)) return null;
+  let image = images.get(src);
+  if (!image) {
+    image = new Image(); image.decoding = 'async';
+    image.onerror = () => { failed.add(src); images.delete(src); };
+    image.src = src; images.set(src, image);
+    if (images.size > 64) { const key = images.keys().next().value; if (key) images.delete(key); }
+  }
+  return image.complete && image.naturalWidth > 0 ? image : null;
+}
+const inBounds = (p: Vec, b: Bounds, margin = 180) => p.x > b.x - margin && p.x < b.x + b.width + margin && p.y > b.y - margin && p.y < b.y + b.height + margin;
+
+/** Atlas interaction returns a destination only; it never moves the actor or writes a save. */
+export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny: number): TraversalWaypointV231 | null {
+  if (s.explorationVersion !== 232 || !Number.isFinite(nx) || !Number.isFinite(ny) || nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
+  const W = openWorldConfigV231(s);
+  let closest: ExplorationSiteV232 | null = null, best = .036;
+  for (const site of explorationSitesV232()) {
+    const distance = Math.hypot(site.x / W.width - nx, (site.y / W.height - ny) * .75);
+    if (distance < best) { closest = site; best = distance; }
+  }
+  return closest ? { x: closest.x, y: closest.y, label: closest.label, siteId: closest.id } : null;
+}
+
+/** Shared simulation decisions drive the DOM hint and the nearby ground ring. */
+export function traversalInteractionHintV232(s: OpenWorldStateV225) {
+  const interaction = explorationInteractionV232(s); if (!interaction) return null;
+  const { site, action, ready, reason } = interaction;
+  return { siteId: site.id, label: site.label, action, ready, reason,
+    distance: Math.hypot(site.x - s.x, site.y - s.y), visited: s.discovered.includes(site.id) };
+}
+
+/** Exact Voronoi polygons, cached at two historical world versions; no world-size bitmap. */
+const polygons = new Map<number, { id: HomeworldRegionIdV68; points: Vec[] }[]>();
+function biomePolygons(version: 225 | 231) {
+  const cached = polygons.get(version); if (cached) return cached;
+  const W = openWorldConfigV231(version), regions = openRegionsForV231(version);
+  const result = regions.map(region => {
+    let points: Vec[] = [{ x: 0, y: 0 }, { x: W.width, y: 0 }, { x: W.width, y: W.height }, { x: 0, y: W.height }];
+    for (const other of regions) {
+      if (other.id === region.id) continue;
+      const dx = other.gate.x - region.gate.x, dy = other.gate.y - region.gate.y;
+      const limit = (other.gate.x ** 2 + other.gate.y ** 2 - region.gate.x ** 2 - region.gate.y ** 2) / 2;
+      const clipped: Vec[] = [];
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i], b = points[(i + 1) % points.length];
+        const da = a.x * dx + a.y * dy - limit, db = b.x * dx + b.y * dy - limit;
+        if (da <= 0) clipped.push(a);
+        if ((da <= 0) !== (db <= 0)) { const t = da / (da - db); clipped.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }); }
+      }
+      points = clipped;
+    }
+    return { id: region.id, points };
+  });
+  polygons.set(version, result); return result;
+}
+function trace(g: CanvasRenderingContext2D, points: readonly Vec[], project: (p: Vec) => Vec, close = true) {
+  if (!points.length) return;
+  g.beginPath(); points.forEach((point, index) => { const p = project(point); if (index) g.lineTo(p.x, p.y); else g.moveTo(p.x, p.y); });
+  if (close) g.closePath();
+}
+const terrainColor = (f: TerrainFeatureV231) => ({
+  stream: '#214f59', pool: '#193943', marsh: '#25473b', lava: '#d45522',
+  ravine: '#151d21', crevasse: '#183544', bridge: '#8a7f64',
+  ramp: PALETTES[f.region].path, terrace: PALETTES[f.region].light,
+  ridge: PALETTES[f.region].rock, ruins: '#6f6b55', geyser: '#887159',
+}[f.kind]);
+
+const GROUND_TEXTURES: Record<HomeworldRegionIdV68, string> = {
+  'cold-crown': 'ground-frost', 'storm-chain': 'ground-basalt', 'ash-marches': 'ground-basalt',
+  'leviathan-coast': 'ground-coast', 'forbidden-reserve': 'ground-jungle', 'pillar-jungle': 'ground-jungle',
+  'luminous-marshes': 'ground-marsh', 'glass-desert': 'ground-glass-sand',
+  'thermal-caves': 'ground-sulfur', 'first-city-ruins': 'ground-ruins',
+};
+const GROUND_DETAIL_IDS = new Set(['ice-crevasse', 'ash-lava-fissure', 'alien-stream-bend', 'stream-ford', 'lava-crust-island', 'talus-slope']);
+/** The authored seamless material is sampled whole, with one source pixel per world unit.
+ * No crop, mirrored illustration, generated geometry or independent animation is involved. */
+function surfacePattern(g: CanvasRenderingContext2D, id: string, project: (p: Vec, z?: number) => Vec, zoom: number, elevation = 0) {
+  const image = sprite(TERRAIN_SPRITES + id + '.webp'); if (!image) return null;
+  const pattern = g.createPattern(image, 'repeat'); if (!pattern) return null;
+  const origin = project({ x: 0, y: 0 }, elevation);
+  pattern.setTransform(new DOMMatrix([zoom, 0, 0, zoom * .8, origin.x, origin.y]));
+  return pattern;
+}
+function textureCurrentPath(g: CanvasRenderingContext2D, id: string, project: (p: Vec, z?: number) => Vec, zoom: number, elevation = 0, alpha = 1) {
+  const pattern = surfacePattern(g, id, project, zoom, elevation); if (!pattern) return false;
+  g.save(); g.clip(); g.globalAlpha = alpha; g.fillStyle = pattern; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.restore(); return true;
+}
+function drawChannelMaterial(g: CanvasRenderingContext2D, feature: TerrainFeatureV231, project: (p: Vec, z?: number) => Vec, zoom: number) {
+  if (feature.kind !== 'stream' && feature.kind !== 'lava') return;
+  const pattern = surfacePattern(g, feature.kind === 'stream' ? 'surface-water' : 'surface-lava', project, zoom, feature.elevation);
+  if (!pattern) return;
+  const radius = feature.width * .48;
+  g.save(); g.beginPath();
+  // Clip the native material to the actual river/lava footprint instead of placing a large
+  // standalone stream illustration across a passable bank, bridge or neighbouring path.
+  for (let i = 1; i < feature.points.length; i++) {
+    const a = feature.points[i - 1], b = feature.points[i], length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    const nx = -(b.y - a.y) / length * radius, ny = (b.x - a.x) / length * radius;
+    const points = [{ x: a.x - nx, y: a.y - ny }, { x: b.x - nx, y: b.y - ny }, { x: b.x + nx, y: b.y + ny }, { x: a.x + nx, y: a.y + ny }];
+    points.forEach((v, index) => { const p = project(v, feature.elevation); if (index) g.lineTo(p.x, p.y); else g.moveTo(p.x, p.y); }); g.closePath();
+  }
+  for (const point of feature.points) { const p = project(point, feature.elevation); g.moveTo(p.x + radius * zoom, p.y); g.ellipse(p.x, p.y, radius * zoom, radius * zoom * .8, 0, 0, Math.PI * 2); }
+  g.clip(); g.fillStyle = pattern; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.restore();
+}
+
+function drawLandform(g: CanvasRenderingContext2D, f: TerrainFeatureV231, project: (p: Vec, z?: number) => Vec, zoom: number, tick: number) {
+  const p = (v: Vec) => project(v, f.elevation);
+  const palette = PALETTES[f.region];
+  if (f.shape === 'polygon') {
+    if ((f.kind === 'bridge' || f.kind === 'ramp') && sprite(TERRAIN_SPRITES + f.spriteId + '.webp')) return;
+    if (f.elevation > f.baseElevation && f.kind !== 'ramp') {
+      // Southern cliff faces are connected to the exact walkable top polygon.
+      for (let i = 0; i < f.points.length; i++) {
+        const a = f.points[i], b = f.points[(i + 1) % f.points.length];
+        if (b.x >= a.x) continue;
+        const topA = p(a), topB = p(b), lowA = project(a, f.baseElevation), lowB = project(b, f.baseElevation);
+        trace(g, [topA, topB, lowB, lowA], v => v);
+        const shade = g.createLinearGradient(0, topA.y, 0, lowA.y);
+        shade.addColorStop(0, palette.rock); shade.addColorStop(1, palette.shade); g.fillStyle = shade; g.fill();
+        textureCurrentPath(g, GROUND_TEXTURES[f.region], project, zoom, f.elevation, .38);
+        g.strokeStyle = '#141a1799'; g.lineWidth = Math.max(1, zoom * 2); g.stroke();
+        for (let n = 1; n < 6; n++) {
+          const t = n / 6; g.strokeStyle = '#0b11112e'; g.beginPath();
+          g.moveTo(topA.x + (topB.x - topA.x) * t, topA.y + (topB.y - topA.y) * t);
+          g.lineTo(lowA.x + (lowB.x - lowA.x) * t + 6 * zoom, lowA.y + (lowB.y - lowA.y) * t); g.stroke();
+        }
+      }
+    }
+    // Ramps sample their real varying elevation rather than lifting a flat decal.
+    if (f.kind === 'ramp') {
+      trace(g, f.points.map((v, index) => project(v, index < 2 ? f.baseElevation : f.elevation)), v => v);
+    } else trace(g, f.points, p);
+    if (f.kind === 'bridge' || f.kind === 'ramp') {
+      // Loading fallback is subdued; a ford must never gain an opaque ochre platform.
+      g.save(); g.globalAlpha = .2; g.fillStyle = f.spriteId === 'stream-ford' ? '#29433f' : palette.rock; g.fill(); g.restore();
+    } else {
+      g.fillStyle = terrainColor(f); g.fill();
+      const material = f.kind === 'pool' ? 'surface-water' : f.kind === 'geyser' ? 'ground-sulfur'
+        : f.kind === 'marsh' ? 'ground-marsh' : GROUND_TEXTURES[f.region];
+      textureCurrentPath(g, material, project, zoom, f.elevation);
+      g.strokeStyle = f.kind === 'pool' ? '#142d2a44' : `${palette.shade}55`; g.lineWidth = Math.max(1, zoom); g.stroke();
+    }
+  } else {
+    trace(g, f.points, p, false); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = palette.shade + '88'; g.lineWidth = (f.width + 16) * zoom; g.stroke();
+    // The projected material footprint is compressed in Y. Keep its surrounding
+    // bank dark so the wider screen-space stroke cannot expose a bright colour band.
+    g.strokeStyle = f.kind === 'stream' || f.kind === 'lava' ? palette.shade : terrainColor(f);
+    g.lineWidth = f.width * zoom; g.stroke();
+    if (f.kind === 'stream' || f.kind === 'lava') {
+      drawChannelMaterial(g, f, project, zoom);
+      trace(g, f.points, p, false); g.lineCap = 'butt';
+      g.strokeStyle = f.kind === 'lava' ? '#db9a4f22' : '#b4e1d612'; g.lineWidth = Math.max(.7, zoom);
+      g.setLineDash([35 * zoom, 230 * zoom, 16 * zoom, 170 * zoom]); g.lineDashOffset = -tick * .18 * zoom; g.stroke(); g.setLineDash([]);
+    }
+  }
+}
+
+function drawNative(g: CanvasRenderingContext2D, src: string, p: Vec, width: number, pivot = .75, alpha = 1): boolean {
+  const image = sprite(src); if (!image) return false;
+  const height = width * image.naturalHeight / image.naturalWidth;
+  g.save(); g.globalAlpha = alpha; g.drawImage(image, p.x - width * .5, p.y - height * pivot, width, height); g.restore(); return true;
+}
+type RampRasterV232 = { image: HTMLImageElement; canvas: HTMLCanvasElement; x: number; y: number; width: number; height: number };
+/** At most four 1024² rasters (~16 MiB RGBA). A corrected ramp still costs one draw per frame. */
+const rampRastersV232 = new Map<string, RampRasterV232>();
+function rampRasterV232(feature: TerrainFeatureV231, image: HTMLImageElement, mesh: RampProjectionMeshV232): RampRasterV232 | null {
+  const cached = rampRastersV232.get(feature.id);
+  if (cached?.image === image) return cached;
+  const plane = mesh.vertices.map(v => ({ x: v.x, y: v.y * .8 - v.elevation * .6 }));
+  const x = Math.min(...plane.map(p => p.x)) - 2, y = Math.min(...plane.map(p => p.y)) - 2;
+  const width = Math.max(...plane.map(p => p.x)) - x + 2, height = Math.max(...plane.map(p => p.y)) - y + 2;
+  const scale = Math.min(1.25, 1024 / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.min(1024, Math.ceil(width * scale)); canvas.height = Math.min(1024, Math.ceil(height * scale));
+  const g = canvas.getContext('2d'); if (!g) return null;
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  for (const triangle of mesh.triangles) {
+    const source = triangle.map(i => ({ x: mesh.vertices[i].u * image.naturalWidth, y: mesh.vertices[i].v * image.naturalHeight }));
+    const target = triangle.map(i => ({ x: (plane[i].x - x) * scale, y: (plane[i].y - y) * scale }));
+    const [a, b, c] = source, [p, q, r] = target;
+    const sx = b.x - a.x, sy = b.y - a.y, tx = c.x - a.x, ty = c.y - a.y, determinant = sx * ty - tx * sy;
+    if (Math.abs(determinant) < 1e-8) continue;
+    const aa = ((q.x - p.x) * ty - (r.x - p.x) * sy) / determinant;
+    const ab = ((q.y - p.y) * ty - (r.y - p.y) * sy) / determinant;
+    const ac = (sx * (r.x - p.x) - tx * (q.x - p.x)) / determinant;
+    const ad = (sx * (r.y - p.y) - tx * (q.y - p.y)) / determinant;
+    g.save();
+    // Subpixel overlap prevents anti-aliased cracks at shared edges. Texture coordinates
+    // remain unchanged; only the clip expands by half a raster pixel.
+    const center = { x: (p.x + q.x + r.x) / 3, y: (p.y + q.y + r.y) / 3 };
+    trace(g, target.map(v => { const length = Math.hypot(v.x - center.x, v.y - center.y) || 1;
+      return { x: v.x + (v.x - center.x) / length * .5, y: v.y + (v.y - center.y) / length * .5 }; }), v => v);
+    g.clip(); g.transform(aa, ab, ac, ad, p.x - aa * a.x - ac * a.y, p.y - ab * a.x - ad * a.y);
+    // Restrict each texture draw to the native source window needed by this triangle.
+    const cropX = Math.max(0, Math.floor(Math.min(a.x, b.x, c.x)) - 1), cropY = Math.max(0, Math.floor(Math.min(a.y, b.y, c.y)) - 1);
+    const cropW = Math.min(image.naturalWidth, Math.ceil(Math.max(a.x, b.x, c.x)) + 1) - cropX;
+    const cropH = Math.min(image.naturalHeight, Math.ceil(Math.max(a.y, b.y, c.y)) + 1) - cropY;
+    g.drawImage(image, cropX, cropY, cropW, cropH, cropX, cropY, cropW, cropH); g.restore();
+  }
+  const result = { image, canvas, x, y, width: canvas.width / scale, height: canvas.height / scale };
+  if (rampRastersV232.size >= 4) rampRastersV232.delete(rampRastersV232.keys().next().value!);
+  rampRastersV232.set(feature.id, result); return result;
+}
+/** A bridge/ramp deck belongs to its collision quad, even when a district faces another heading.
+ * Source top is the far edge. The affine transform preserves all native pixels and their alpha;
+ * the exact geometric floor remains underneath transparent margins. */
+function drawGroundQuad(g: CanvasRenderingContext2D, src: string, points: readonly Vec[], project: (p: Vec, z?: number) => Vec, baseElevation: number, elevation: number, feature: TerrainFeatureV231, zoom: number) {
+  if (points.length !== 4) return false;
+  const image = sprite(src); if (!image) return false;
+  const mesh = src.endsWith('/mountain-ramp.webp') ? rampProjectionMeshV232(feature) : null;
+  const corrected = mesh ? rampRasterV232(feature, image, mesh) : null;
+  if (corrected) {
+    const at = project({ x: corrected.x, y: corrected.y / .8 });
+    g.drawImage(corrected.canvas, at.x, at.y, corrected.width * zoom, corrected.height * zoom); return true;
+  }
+  const a = project(points[3], elevation), b = project(points[2], elevation), d = project(points[0], baseElevation);
+  // Measured usable deck/path, rather than the transparent image margins. Native side walls
+  // remain outside the walkable quad. Ford/island assets keep their complete ground window.
+  const uv = src.endsWith('/basalt-bridge.webp') ? [.335, .08, .319, .86]
+    : src.endsWith('/mountain-ramp.webp') ? MOUNTAIN_RAMP_UV_V231 : [0, 0, 1, 1];
+  const sourceWidth = image.naturalWidth * uv[2], sourceHeight = image.naturalHeight * uv[3];
+  g.save();
+  g.transform((b.x - a.x) / sourceWidth, (b.y - a.y) / sourceWidth,
+    (d.x - a.x) / sourceHeight, (d.y - a.y) / sourceHeight, a.x, a.y);
+  g.translate(-image.naturalWidth * uv[0], -image.naturalHeight * uv[1]);
+  g.drawImage(image, 0, 0); g.restore(); return true;
+}
+function drawGroundShadow(g: CanvasRenderingContext2D, p: Vec, radius: number) {
+  g.fillStyle = '#0b100e55'; g.beginPath(); g.ellipse(p.x + radius * .12, p.y + radius * .08, radius, radius * .36, 0, 0, Math.PI * 2); g.fill();
+}
+function drawHunter(g: CanvasRenderingContext2D, p: Vec, heading: number, distance: number, speed: number, tick: number, zoom: number) {
+  const directions: HomeworldYouthDirectionV74[] = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne'];
+  const { frame, source } = homeworldYouthFrameV74({ seconds: tick / 60, moving: Math.abs(speed) > 5,
+    distanceWorld: distance, velocity: { x: Math.cos(heading) * Math.abs(speed), y: Math.sin(heading) * Math.abs(speed) },
+    lastDirection: directions[(Math.round(heading / (Math.PI / 4)) + 8) % 8] });
+  drawGroundShadow(g, p, 16 * zoom);
+  const image = sprite(source.src);
+  if (image) { const scale = 68 * zoom / frame.bodyHeight; const [x, y, w, h] = frame.rect;
+    g.drawImage(image, x, y, w, h, p.x - frame.pivot[0] * scale, p.y - frame.pivot[1] * scale, w * scale, h * scale); }
+  else { g.strokeStyle = '#ded6b5'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y - 14 * zoom, 12 * zoom, 0, Math.PI * 2); g.stroke(); }
+}
+
+const FAUNA: Partial<Record<HomeworldRegionIdV68, string>> = {
+  'ash-marches': 'cinder-12/basalt-ram', 'pillar-jungle': 'oseris-iv/amber-jaw-stalker',
+  'luminous-marshes': 'naraka-delta/mire-shell', 'glass-desert': 'serekh-9/burrow-snake',
+  'leviathan-coast': 'pelagos-m/shellback', 'cold-crown': 'nivalis-k/snow-prowler',
+  'storm-chain': 'cinder-12/smoke-wyvern',
+};
+const FAUNA_NAMES: Partial<Record<HomeworldRegionIdV68, RegExp>> = {
+  'ash-marches': /brouteur/i, 'pillar-jungle': /traqueur/i, 'luminous-marshes': /carapace/i,
+  'glass-desert': /fouisseur/i, 'leviathan-coast': /carapace/i, 'cold-crown': /pisteur/i, 'storm-chain': /planeur/i,
+};
+function drawFauna(g: CanvasRenderingContext2D, p: Vec, region: HomeworldRegionIdV68, zoom: number, alert = false, speciesLabel?: string) {
+  const key = !speciesLabel || FAUNA_NAMES[region]?.test(speciesLabel) ? FAUNA[region] : undefined;
+  const image = key ? sprite(`/game/sprites/v8/ecology/${key}-sheet.png`) : null;
+  drawGroundShadow(g, p, 26 * zoom);
+  // The six-pose V8 sheet is only accepted at its declared dimensions. A held idle is not relabelled as a walk animation.
+  if (image && image.naturalWidth === 1536 && image.naturalHeight === 192) {
+    const scale = .42 * zoom; g.drawImage(image, 0, 0, 256, 192, p.x - 128 * scale, p.y - 185 * scale, 256 * scale, 192 * scale);
+  } else { g.strokeStyle = alert ? '#e18a65' : '#d3c7a6'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y - 9 * zoom, 19 * zoom, 11 * zoom, 0, 0, Math.PI * 2); g.stroke(); }
+}
+
+/** A fixed 960×720 atlas is enough even when the playable geography grows 64-fold. */
+const mapCache = new Map<number, HTMLCanvasElement>();
+function mapBase(version: 225 | 231) {
+  const cached = mapCache.get(version); if (cached) return cached;
+  const W = openWorldConfigV231(version), canvas = document.createElement('canvas'); canvas.width = 960; canvas.height = 720;
+  const g = canvas.getContext('2d')!; const point = (p: Vec) => ({ x: p.x / W.width * 960, y: p.y / W.height * 720 });
+  g.fillStyle = '#17221e'; g.fillRect(0, 0, 960, 720);
+  for (const region of biomePolygons(version)) { trace(g, region.points, point); g.fillStyle = PALETTES[region.id].ground; g.fill(); g.strokeStyle = '#d7c69826'; g.lineWidth = 1; g.stroke(); }
+  if (version === 231) for (const f of terrainFeaturesV231()) {
+    trace(g, f.points, point, f.shape === 'polygon'); g.fillStyle = terrainColor(f); g.strokeStyle = terrainColor(f);
+    if (f.shape === 'polygon') g.fill(); else { g.lineWidth = Math.max(.8, f.width / W.width * 960); g.stroke(); }
+  }
+  g.strokeStyle = '#dbc39499'; g.lineWidth = 2;
+  for (const [a, b] of openRoadsV225(version)) { trace(g, [a, b], point, false); g.stroke(); }
+  const capital = point(W.capital); g.fillStyle = '#ead9a6'; g.beginPath(); g.arc(capital.x, capital.y, 7, 0, Math.PI * 2); g.fill();
+  mapCache.set(version, canvas); return canvas;
+}
+
+export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, waypoint?: TraversalWaypointV231 | null, compact = false, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = []) {
+  const g = canvas?.getContext('2d'); if (!g || !canvas) return;
+  paintMap(g, { x: 0, y: 0, width: canvas.width, height: canvas.height }, s, waypoint, compact, knownDiscoveries, route);
+  const known = new Set([...s.discovered, ...knownDiscoveries]);
+  const sites = s.explorationVersion === 232 ? explorationSitesV232() : [];
+  canvas.dataset.explorationSites = String(sites.length);
+  canvas.dataset.exploredSites = String(sites.filter(site => known.has(site.id)).length);
+  canvas.dataset.traversalRoutePoints = String(route.length);
+}
+function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225, waypoint: TraversalWaypointV231 | null | undefined, compact: boolean, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = []) {
+  const version = s.worldVersion ?? 225, W = openWorldConfigV231(s);
+  const point = (p: Vec) => ({ x: b.x + p.x / W.width * b.width, y: b.y + p.y / W.height * b.height });
+  g.save(); g.fillStyle = '#0a100fe8'; g.fillRect(b.x - 6, b.y - 6, b.width + 12, b.height + 12);
+  g.drawImage(mapBase(version), b.x, b.y, b.width, b.height); g.strokeStyle = '#a998655c'; g.lineWidth = 1; g.strokeRect(b.x, b.y, b.width, b.height);
+  for (const trail of s.openTrails) { trace(g, openTrailV225(trail, version), point, false); g.setLineDash([3, 3]); g.strokeStyle = '#c9bf8e88'; g.stroke(); } g.setLineDash([]);
+  if (route.length > 1) {
+    trace(g, route, point, false); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#17281ee6'; g.lineWidth = compact ? 4 : 7; g.stroke();
+    g.strokeStyle = '#f3db9f'; g.lineWidth = compact ? 2 : 3; g.stroke();
+  }
+  if (s.explorationVersion === 232) {
+    const known = new Set([...s.discovered, ...knownDiscoveries]), currentRegion = regionAtV225(s)?.id;
+    for (const site of explorationSitesV232()) {
+      const visited = known.has(site.id);
+      // The compact atlas keeps nearby unexplored sites and durable discoveries readable.
+      if (compact && !visited && site.region !== currentRegion && site.id !== waypoint?.siteId) continue;
+      const p = point(site), r = compact ? 2.2 : 5;
+      g.beginPath();
+      if (site.kind === 'camp') {
+        g.moveTo(p.x, p.y - r * 1.15); g.lineTo(p.x + r, p.y + r * .8); g.lineTo(p.x - r, p.y + r * .8);
+      } else {
+        g.moveTo(p.x, p.y - r); g.lineTo(p.x + r, p.y); g.lineTo(p.x, p.y + r); g.lineTo(p.x - r, p.y);
+      }
+      g.closePath(); g.strokeStyle = visited ? '#e5c789' : '#c1cbbf'; g.lineWidth = compact ? .9 : 1.5;
+      g.fillStyle = visited ? '#e5c789' : '#182a25'; g.fill(); g.stroke();
+    }
+    if (!compact) {
+      g.fillStyle = '#0d1712dc'; g.fillRect(b.x, b.y + b.height - 28, b.width, 28);
+      g.fillStyle = '#cfd2bf'; g.textAlign = 'left'; g.font = '12px sans-serif';
+      g.fillText('◇ À relever    ◆ Relevé    △ Halte', b.x + 12, b.y + b.height - 10);
+    }
+  }
+  g.font = `${compact ? 11 : 15}px sans-serif`; g.textAlign = 'center';
+  for (const region of openRegionsForV231(s)) {
+    const p = point(region.gate); g.fillStyle = s.visited.includes(region.id) ? '#f0d7a2' : '#c1c4ad';
+    g.beginPath(); g.arc(p.x, p.y, compact ? 2 : 4, 0, Math.PI * 2); g.fill();
+    if (!compact) { g.strokeStyle = '#152019'; g.lineWidth = 4; g.strokeText(region.name, p.x, p.y + 22); g.fillText(region.name, p.x, p.y + 22); }
+  }
+  if (waypoint) { const p = point(waypoint); g.strokeStyle = '#eed39a'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, compact ? 6 : 12, 0, Math.PI * 2); g.stroke(); }
+  const p = point(s); g.translate(p.x, p.y); g.rotate(s.heading); g.fillStyle = '#faffed'; g.beginPath(); g.moveTo(compact ? 5 : 10, 0); g.lineTo(compact ? -3 : -6, compact ? -3 : -6); g.lineTo(compact ? -3 : -6, compact ? 3 : 6); g.closePath(); g.fill();
+  g.restore();
+}
+
+export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, options: TraversalViewV231 = {}) {
+  const g = canvas?.getContext('2d'); if (!canvas || !g) return;
+  const version = s.worldVersion ?? 225, W = openWorldConfigV231(s), cw = canvas.width, ch = canvas.height;
+  const viewWidth = Math.max(760, Math.min(1440, cw * 1.15));
+  const zoom = (options.zoom ?? 1) * cw / viewWidth, aspect = .8;
+  const here = regionAtV225(s), palette = here ? PALETTES[here.id] : CAPITAL_PALETTE;
+  const altitude = version === 231 ? sampleTerrainV231(s).elevation : 0;
+  const project = (p: Vec, z = 0) => ({ x: (p.x - s.x) * zoom + cw * .5, y: (p.y - s.y) * zoom * aspect - (z - altitude) * zoom * .6 + ch * .56 });
+  const bounds = { x: s.x - cw / zoom * .55, y: s.y - ch / (zoom * aspect) * .8, width: cw / zoom * 1.1, height: ch / (zoom * aspect) * 1.6 };
+  g.clearRect(0, 0, cw, ch); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.fillStyle = '#141a17'; g.fillRect(0, 0, cw, ch);
+  for (const region of biomePolygons(version)) {
+    const xs = region.points.map(p => p.x), ys = region.points.map(p => p.y);
+    if (Math.max(...xs) < bounds.x || Math.min(...xs) > bounds.x + bounds.width || Math.max(...ys) < bounds.y || Math.min(...ys) > bounds.y + bounds.height) continue;
+    trace(g, region.points, p => project(p)); g.fillStyle = PALETTES[region.id].ground; g.fill();
+    textureCurrentPath(g, GROUND_TEXTURES[region.id], project, zoom);
+  }
+  const features = version === 231 ? visibleTerrainV231(bounds) : [];
+  const simTick = options.reducedMotion ? 0 : s.tick;
+  const explorationSites = s.explorationVersion === 232 ? explorationSitesV232() : [];
+  const knownDiscoveries = new Set([...s.discovered, ...(options.knownDiscoveries ?? [])]);
+  const interaction = explorationInteractionV232(s);
+  let visibleSites = 0, loadedSites = 0, missingSites = 0, loadingSites = 0;
+  for (const f of [...features].sort((a, b) => a.elevation - b.elevation)) drawLandform(g, f, project, zoom, simTick);
+  // Roads and approaches use the same path points and widths as terrain clearance.
+  const routes = version === 231 ? terrainRoutesV231() : openRoadsV225(version).map((points, index) => ({ id: `legacy-${index}`, kind: 'road' as const, points, width: 180 }));
+  const drawRoutes = () => { for (const route of routes) {
+    const intersectsView = route.points.slice(1).some((b, index) => {
+      const a = route.points[index], margin = route.width;
+      return Math.max(a.x, b.x) + margin >= bounds.x && Math.min(a.x, b.x) - margin <= bounds.x + bounds.width
+        && Math.max(a.y, b.y) + margin >= bounds.y && Math.min(a.y, b.y) - margin <= bounds.y + bounds.height;
+    });
+    if (!intersectsView) continue;
+    trace(g, route.points, p => project(p, version === 231 ? sampleTerrainV231(p).elevation : 0), false);
+    g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#111a1648'; g.lineWidth = route.width * zoom; g.stroke();
+    g.strokeStyle = palette.path + (route.kind === 'road' ? '78' : '54'); g.lineWidth = Math.max(10, route.width * .62) * zoom; g.stroke();
+    g.strokeStyle = '#d9c99c18'; g.lineWidth = route.width * .16 * zoom; g.stroke();
+  } };
+  const capital = project(W.capital); g.fillStyle = '#36372c'; g.beginPath(); g.ellipse(capital.x, capital.y, W.capital.radius * zoom, W.capital.radius * zoom * aspect, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#bcaa7255'; g.lineWidth = 12 * zoom; g.stroke();
+  const actors: { depth: number; draw: () => void }[] = [];
+  const z = (p: Vec) => version === 231 ? sampleTerrainV231(p).elevation : 0;
+  const enqueue = (point: Vec, draw: () => void) => { if (inBounds(point, bounds, 280)) actors.push({ depth: point.y, draw }); };
+  if (version === 231) {
+    const cell = W.cell;
+    for (let x = Math.floor(bounds.x / cell) - 1; x <= (bounds.x + bounds.width) / cell + 1; x++) for (let y = Math.floor(bounds.y / cell) - 1; y <= (bounds.y + bounds.height) / cell + 1; y++) {
+      for (const detail of terrainDetailsInCellV231(x, y)) {
+        if (!inBounds(detail, bounds, 280)) continue;
+        const ground = GROUND_DETAIL_IDS.has(detail.spriteId);
+        const drawDetail = () => {
+          const p = project(detail, detail.elevation), radius = detail.radius * zoom;
+          if (!ground) drawGroundShadow(g, p, radius * .8);
+          const obscuresPlayer = !ground && detail.y > s.y && detail.y - s.y < 190 && Math.abs(detail.x - s.x) < detail.radius * 1.3;
+          drawNative(g, TERRAIN_SPRITES + detail.spriteId + '.webp', p, Math.max(65, detail.radius * 3.2) * detail.scale * zoom, ground ? .5 : .75, obscuresPlayer ? .42 : 1);
+        };
+        if (ground) drawDetail(); else enqueue(detail, drawDetail);
+      }
+    }
+    for (const f of features) {
+      const center = { x: f.bounds.x + f.bounds.width * .5, y: f.bounds.y + f.bounds.height * .5 };
+      if (!inBounds(center, bounds)) continue;
+      // Long channels already use clipped native material continuously along their footprint.
+      // Keep the separately authored waterfall; do not overlay an unrelated curved river at a centroid.
+      if ((f.kind === 'stream' || f.kind === 'lava') && f.spriteId !== 'basalt-waterfall') continue;
+      const ground = ['crevasse', 'ravine', 'stream', 'lava', 'pool', 'marsh', 'bridge', 'ramp'].includes(f.kind);
+      const drawFeatureSprite = () => {
+        if ((f.kind === 'bridge' || f.kind === 'ramp') && f.points.length === 4) {
+          drawGroundQuad(g, TERRAIN_SPRITES + f.spriteId + '.webp', f.points, project,
+            f.kind === 'ramp' ? f.baseElevation : f.elevation, f.elevation, f, zoom);
+          return;
+        }
+        const width = Math.min(720, Math.max(180, Math.min(f.bounds.width, f.bounds.height) * 1.25));
+        const p = project(center, f.kind === 'ramp' ? z(center) : f.elevation);
+        drawNative(g, TERRAIN_SPRITES + f.spriteId + '.webp', p, width * zoom, ground ? .5 : .75, ground ? .84 : 1);
+      };
+      if (ground) drawFeatureSprite(); else enqueue(center, drawFeatureSprite);
+    }
+  } else {
+    for (let x = Math.floor(bounds.x / W.cell); x <= (bounds.x + bounds.width) / W.cell; x++) for (let y = Math.floor(bounds.y / W.cell); y <= (bounds.y + bounds.height) / W.cell; y++) {
+      for (const obstacle of obstaclesInCellV225(x, y)) enqueue(obstacle, () => drawNative(g, TERRAIN_SPRITES + 'storm-basalt-ridge.webp', project(obstacle), obstacle.r * 3 * zoom));
+    }
+  }
+  drawRoutes();
+  for (const site of explorationSites) {
+    if (!inBounds(site, bounds, 280)) continue;
+    visibleSites++;
+    // These are the same usable approaches selected by the exploration system. Their
+    // endpoints remain physical; the decorative marker is not a fast-travel entrance.
+    if (site.approach.length > 1) {
+      trace(g, site.approach, point => project(point, z(point)), false);
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 48 * zoom;
+      g.strokeStyle = '#101a1638'; g.stroke(); g.lineWidth = 28 * zoom;
+      g.strokeStyle = PALETTES[site.region].path + '70'; g.stroke();
+      g.lineWidth = 5 * zoom; g.strokeStyle = '#ead9a02b'; g.stroke();
+    }
+    enqueue(site, () => {
+      const p = project(site, z(site)), known = knownDiscoveries.has(site.id);
+      const functionalArt = site.kind === 'camp' ? null : traversalSiteArtV236.assets[site.spriteId as keyof typeof traversalSiteArtV236.assets];
+      const src = functionalArt?.src ?? EXPLORATION_SPRITES + site.spriteId + '.webp';
+      const width = (functionalArt?.drawWidthWorld ?? WAYSTATION_WIDTHS[site.region]) * zoom;
+      const pivot = functionalArt?.pivotY ?? .83;
+      const obscuresPlayer = site.y > s.y && site.y - s.y < 180 && Math.abs(site.x - s.x) < 90;
+      const art = sprite(src);
+      if (art) drawGroundShadow(g, p, width * .36);
+      if (drawNative(g, src, p, width, pivot, obscuresPlayer ? .48 : 1)) loadedSites++;
+      else if (failed.has(src)) missingSites++;
+      else loadingSites++;
+      const close = Math.hypot(site.x - s.x, site.y - s.y) <= site.radius;
+      const focused = interaction?.site.id === site.id;
+      // The sensor mark identifies an interaction, including while its native art loads.
+      // It never counts as loaded artwork and its filled state requires a real discovery.
+      g.save(); g.strokeStyle = known ? '#d4bd86' : '#c1d9bf';
+      g.lineWidth = (focused && close ? 2 : 1.25) * zoom;
+      g.globalAlpha = focused ? .8 : .48; g.beginPath();
+      g.ellipse(p.x, p.y + 6 * zoom, 35 * zoom, 15 * zoom, 0, 0, Math.PI * 2); g.stroke();
+      if (known) { g.globalAlpha = .78; g.fillStyle = '#e5c789'; g.beginPath(); g.arc(p.x, p.y + 6 * zoom, 2.5 * zoom, 0, Math.PI * 2); g.fill(); }
+      g.restore();
+      if (focused) {
+        const height = art ? width * art.naturalHeight / art.naturalWidth : width;
+        label(g, site.label, { x: p.x, y: p.y - height * pivot - 18 * zoom }, 14 * zoom);
+      }
+    });
+  }
+  // Gate and POI identity comes from the same existing definitions used by interaction.
+  for (const region of openRegionsForV231(s)) enqueue(region.gate, () => {
+    const p = project(region.gate, z(region.gate)); drawNative(g, TERRAIN_SPRITES + 'ceremonial-waystone.webp', p, 140 * zoom);
+    g.strokeStyle = '#f0d7a2'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 54 * zoom, 28 * zoom, 0, 0, Math.PI * 2); g.stroke();
+    label(g, 'E · ' + region.name, { x: p.x, y: p.y - 105 * zoom }, 14 * zoom);
+  });
+  for (const place of Object.values(capitalPlacesForV231(s))) enqueue(place, () => {
+    const p = project(place); drawNative(g, TERRAIN_SPRITES + 'ceremonial-waystone.webp', p, 110 * zoom); label(g, place.label, { x: p.x, y: p.y - 78 * zoom }, 14 * zoom);
+  });
+  for (const poi of LIFE_POIS_V227) { const point = lifeAnchorV227(poi.region, poi.at, version); enqueue(point, () => {
+    const p = project(point, z(point)); const known = s.discovered.includes(poi.id);
+    const id = poi.kind === 'sanctuaire' ? 'ancient-hunt-obelisk' : poi.kind === 'vigie' ? 'reserve-stone-arch' : 'ceremonial-waystone';
+    drawNative(g, TERRAIN_SPRITES + id + '.webp', p, (poi.kind === 'village' ? 210 : 120) * zoom);
+    g.fillStyle = known ? '#e0bd79' : '#afba9e'; g.beginPath(); g.arc(p.x, p.y, 5 * zoom, 0, Math.PI * 2); g.fill();
+    if (known || Math.hypot(point.x - s.x, point.y - s.y) < 280) label(g, (known ? '' : 'Lieu inconnu · ') + poi.label, { x: p.x, y: p.y + 25 * zoom }, 13 * zoom);
+  }); }
+  for (const herd of openHerdsForV231(s)) {
+    if (s.hound?.down.includes(herd.id)) continue;
+    const point = herdPositionV225(herd, s.tick, s.hound?.driven[herd.id] ?? null);
+    for (let i = 0; i < herd.count; i++) { const p = { x: point.x + i % 3 * 60, y: point.y + Math.floor(i / 3) * 52 }; enqueue(p, () => drawFauna(g, project(p, z(p)), herd.region, zoom)); }
+  }
+  for (const traveller of LIFE_TRAVELLERS_V227) { const point = travellerPositionV227(traveller.id, s.tick, version); enqueue(point, () => drawHunter(g, project(point, z(point)), 0, s.tick * .9, 50, s.tick, zoom)); }
+  for (const [key, enemy] of Object.entries(s.enemies)) {
+    if (enemy.phase === 'down' || !inBounds(enemy, bounds)) continue;
+    const def = key.startsWith('pillard#') ? null : enemyDefV227(key, s);
+    const hidden = enemy.phase === 'dormant' && def && ['burrow', 'submerged', 'ambush', 'dive', 'surge'].includes(def.behavior);
+    if (hidden) continue;
+    enqueue(enemy, () => {
+      const p = project(enemy, z(enemy));
+      if (enemy.phase === 'warning') { g.strokeStyle = '#ec8c55aa'; g.lineWidth = 3; g.beginPath(); g.ellipse(p.x, p.y, (45 + enemy.t % 15) * zoom, 25 * zoom, 0, 0, Math.PI * 2); g.stroke(); }
+      if (!def || /bad.?blood|renegat/.test(def.id)) drawHunter(g, p, Math.atan2(s.y - enemy.y, s.x - enemy.x), s.tick, def?.speed ?? 80, s.tick, zoom);
+      else drawFauna(g, p, def.region, zoom, true, def.label);
+      if (enemy.phase !== 'dormant') { g.fillStyle = '#1b1715'; g.fillRect(p.x - 24 * zoom, p.y - 77 * zoom, 48 * zoom, 4 * zoom); g.fillStyle = '#da7652'; g.fillRect(p.x - 24 * zoom, p.y - 77 * zoom, 48 * zoom * Math.max(0, Math.min(1, enemy.hp / (def?.hp ?? 120))), 4 * zoom); }
+    });
+  }
+  for (const patrol of Object.values(s.patrols)) for (let i = 0; i < 3; i++) { const p = { x: patrol.x + i * 36, y: patrol.y }; enqueue(p, () => drawHunter(g, project(p, z(p)), 0, s.tick, 60, s.tick, zoom)); }
+  for (const companion of s.companions) enqueue(companion, () => {
+    const p = project(companion, z(companion));
+    if (companion.kind === 'hound') { drawGroundShadow(g, p, 20 * zoom); drawNative(g, '/game/hounds/v147/field-hound.webp', p, 65 * zoom, .88); }
+    else drawHunter(g, p, s.heading, s.distance, s.speed, s.tick, zoom);
+  });
+  enqueue(s, () => {
+    const p = project(s, altitude);
+    g.strokeStyle = '#f0deb477'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 25 * zoom, 12 * zoom, 0, 0, Math.PI * 2); g.stroke();
+    if (s.mode === 'foot') drawHunter(g, p, s.heading, s.distance, s.speed, s.tick, zoom);
+    else {
+      const transportId = s.mode === 'vehicle' && s.modelId === 'sand_skimmer' ? 'sand-skimmer-traversal'
+        : s.mode === 'mount' && s.modelId === 'kha_rha' ? 'kha-rha-traversal' : null;
+      const transport = transportId ? sprite(TERRAIN_SPRITES + transportId + '.webp') : null;
+      if (transport) {
+        // Two source-matched, north-facing orthographic held poses. Rotation follows the real
+        // controller heading; it does not invent a gait, seated rider or animation frames.
+        const height = s.mode === 'vehicle' ? 168 : 148, width = height * transport.naturalWidth / transport.naturalHeight;
+        drawGroundShadow(g, p, 36 * zoom); g.save(); g.translate(p.x, p.y); g.scale(zoom, zoom * aspect); g.rotate(s.heading + Math.PI / 2);
+        g.drawImage(transport, -width / 2, -height / 2, width, height); g.restore();
+      } else {
+        // Other catalogue identities keep their sensor indicator until their own native art exists.
+        g.save(); g.translate(p.x, p.y); g.rotate(s.heading); g.fillStyle = '#c5c6a9'; g.strokeStyle = '#ece1be'; g.lineWidth = 2 * zoom;
+        g.beginPath(); g.moveTo(37 * zoom, 0); g.lineTo(-22 * zoom, 18 * zoom); g.lineTo(-15 * zoom, 0); g.lineTo(-22 * zoom, -18 * zoom); g.closePath(); g.fill(); g.stroke(); g.restore();
+      }
+    }
+  });
+  actors.sort((a, b) => a.depth - b.depth); for (const actor of actors) actor.draw();
+  for (const convoy of openConvoysForV231(s)) if (s.convoy?.id === convoy.id) {
+    const target = s.convoy.loaded ? convoy.to : convoy.from;
+    if (inBounds(target, bounds)) { const p = project(target, z(target)); g.strokeStyle = '#ffd792'; g.lineWidth = 3 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 70 * zoom, 40 * zoom, 0, 0, Math.PI * 2); g.stroke(); label(g, 'E · ' + (s.convoy.loaded ? 'Livrer' : 'Charger'), { x: p.x, y: p.y + 60 * zoom }, 16 * zoom); }
+  }
+  const atmosphere = drawTraversalAtmosphereV232(g, here?.id ?? null, s.tick,
+    { reducedMotion: options.reducedMotion, hazardous: hazardActiveV225(here, s.tick) });
+  const vignette = g.createRadialGradient(cw * .5, ch * .5, ch * .2, cw * .5, ch * .5, cw * .72);
+  vignette.addColorStop(0, '#00000000'); vignette.addColorStop(1, '#000a0866'); g.fillStyle = vignette; g.fillRect(0, 0, cw, ch);
+  const mw = Math.min(190, Math.max(110, cw * .18)), mh = mw * .75;
+  paintMap(g, { x: cw - mw - 24, y: ch - mh - 155, width: mw, height: mh }, s, options.waypoint, true, options.knownDiscoveries, options.route);
+  if (options.waypoint) {
+    const target = options.nextPassage ?? options.waypoint;
+    const distance = Math.hypot(target.x - s.x, target.y - s.y), p = project(target, z(target));
+    const x = Math.min(cw - 60, Math.max(60, p.x)), y = Math.min(ch - 190, Math.max(125, p.y));
+    g.strokeStyle = '#e9c78e'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 11, 0, Math.PI * 2); g.stroke();
+    label(g, `${options.nextPassage ? 'Prochain passage' : 'Repère'} · ${Math.round(distance).toLocaleString('fr-FR')} u`, { x, y: y - 22 }, 14);
+  }
+  canvas.dataset.terrainVersion = String(version);
+  canvas.dataset.terrainElevation = String(Math.round(altitude));
+  canvas.dataset.visibleTerrainFeatures = String(features.length);
+  canvas.dataset.visibleWorldObjects = String(actors.length);
+  canvas.dataset.visibleExplorationSites = String(visibleSites);
+  canvas.dataset.loadedExplorationSprites = String(loadedSites);
+  canvas.dataset.missingExplorationSprites = String(missingSites);
+  canvas.dataset.loadingExplorationSprites = String(loadingSites);
+  canvas.dataset.weatherKind = atmosphere.kind;
+  canvas.dataset.weatherParticles = String(atmosphere.particles);
+  canvas.dataset.traversalRoutePoints = String(options.route?.length ?? 0);
+  canvas.dataset.nextPassageX = options.nextPassage ? String(options.nextPassage.x) : '';
+  canvas.dataset.nextPassageY = options.nextPassage ? String(options.nextPassage.y) : '';
+}
+function label(g: CanvasRenderingContext2D, text: string, p: Vec, size: number) {
+  g.save(); g.font = `500 ${Math.max(12, size)}px sans-serif`; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#101a16e0'; g.strokeText(text, p.x, p.y); g.fillStyle = '#e8dfbc'; g.fillText(text, p.x, p.y); g.restore();
+}
+
+export function traversalDistrictNameV231(s: OpenWorldStateV225) {
+  if (s.worldVersion !== 231) return '';
+  const id = sampleTerrainV231(s).districtId;
+  return regionDistrictsV231().find(district => district.id === id)?.name ?? '';
+}

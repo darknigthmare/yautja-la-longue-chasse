@@ -1,0 +1,22 @@
+{
+  "schema": "yautja.traversal-waystations-visual-review.v232",
+  "date": "2026-12-04",
+  "reviewer": "assistant-model",
+  "humanArtisticApproval": false,
+  "canon1to1Validated": false,
+  "imagesReviewed": 10,
+  "observed": [
+    "Ten independent single-pose environment sprites, one for each region",
+    "Full objects visible with no opaque edge clipping",
+    "Muted basalt/bronze direction consistent with V231 environment assets",
+    "Readable entrances or approach ledges; no characters, lettering or watermarks",
+    "Every region has its own silhouette and biome surface dressing"
+  ],
+  "limits": [
+    "No human art approval",
+    "Game-original structures; no claim of film-exact canonical sites",
+    "Projection, pivot and world scale still require the consuming scene review",
+    "Baked flames, steam and foliage are single-pose pixels, not independent animation frames"
+  ],
+  "contactSheet": "contact-sheet.png"
+}

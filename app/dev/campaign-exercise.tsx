@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import SpaceBoardingV216 from "../game/SpaceBoardingV216";
 import OriginCompanionsPanelO6M27, { type O6M27ActionV217 } from "../game/OriginCompanionsPanelO6M27";
 import HomeworldOpenWorldV225, { type OpenWorldExitV225 } from "../game/HomeworldOpenWorldV225";
@@ -8,7 +8,9 @@ import { o6M27ChooseV217, o6M27StepV217, o6M27ViewV217, o6M28UnlockedV217 } from
 import { rankAtLeastV149 } from "../game/systems/residenceV149";
 import { CLAN_SHIP_SPACE_KINDS, type ClanShipSpaceKind } from "../game/systems/clanShipSpaceEncounter";
 import { spaceBoardingObjectiveV216 } from "../game/systems/spaceBoardingV216";
-import { OPEN_FOOT_ID_V227, OPEN_REGIONS_V225, type OpenCompanionV225 } from "../game/systems/homeworldOpenWorldV225";
+import { OPEN_FOOT_ID_V227, OPEN_REGIONS_V225, createOpenWorldV225, openRegionsForV231, type OpenCompanionV225 } from "../game/systems/homeworldOpenWorldV225";
+import { regionDistrictsV231, terrainDistrictApproachV231 } from "../game/systems/homeworldTerrainV231";
+import type { HomeworldRegionIdV68 } from "../game/systems/homeworldRegionsV68";
 import { MOBILITY_CATALOGUE, SAND_SKIMMER_MODEL } from "../game/systems/mobility/catalogue";
 import type { SaveGame } from "../game/types";
 import styles from "./session.module.css";
@@ -18,7 +20,6 @@ interface Props {
   exercise: CampaignExercise; save: SaveGame; readSave: () => SaveGame;
   replaceSave: (next: SaveGame) => void; suspended: boolean; onNotify: (message: string) => void;
 }
-const COMPANIONS: OpenCompanionV225[] = [];
 const EXPEDITIONS: Readonly<Record<string, unknown>> = {};
 const mount = MOBILITY_CATALOGUE.find(item => item.kind === "mount");
 const MODELS = [
@@ -70,14 +71,42 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   const [modelId, setModelId] = useState(SAND_SKIMMER_MODEL);
   const [revision, setRevision] = useState(0), [receipt, setReceipt] = useState<OpenWorldExitV225 | null>(null);
   const [regionId, setRegionId] = useState<string | null>(null);
+  const [startRegion, setStartRegion] = useState<HomeworldRegionIdV68 | "capital">("capital");
+  const [startDistrict, setStartDistrict] = useState("");
+  const [withHound, setWithHound] = useState(false);
+  const companions = useMemo<OpenCompanionV225[]>(() => withHound
+    ? [{ kind: "hound", id: "dev-traversal-hound", name: "Pisteur d’essai", bond: 100 }] : [], [withHound]);
   const isMount = MOBILITY_CATALOGUE.find(item => item.id === modelId)?.kind === "mount";
+  const initialState = useMemo(() => {
+    if (startRegion === "capital") return undefined;
+    const state = createOpenWorldV225(modelId, { worldVersion: 231, explorationVersion: 232, isMount, energy: 100, condition: 100,
+      companions, expeditions: EXPEDITIONS, mountBond: isMount ? 80 : 0 });
+    const district = regionDistrictsV231(startRegion).find(item => item.id === startDistrict);
+    const point = district ? terrainDistrictApproachV231(district) : openRegionsForV231(231).find(item => item.id === startRegion)!.gate;
+    return { ...state, ...point,
+      companions: state.companions.map(companion => ({ ...companion, x: companion.x + point.x - state.x, y: companion.y + point.y - state.y })),
+      log: "Départ de contrôle · " + (district?.name ?? openRegionsForV231(231).find(item => item.id === startRegion)!.name) };
+  }, [modelId, isMount, startRegion, startDistrict, companions]);
+  const reset = () => { setReceipt(null); setRegionId(null); setRevision(value => value + 1); };
   return <section className={styles.campaignLab} data-dev-homeworld-open>
     <p>Le véhicule ou la monture est mis à disposition dans ce registre d’essai. Départ réel des Forges, énergie et état à 100 ; lien de monture de test à 80. Aucun transport n’est ajouté à une campagne.</p>
     <label>Mode de traversée<select data-dev-open-world-model value={modelId} disabled={suspended} onChange={event => {
       if (MODELS.some(item => item.id === event.target.value)) { setModelId(event.target.value); setReceipt(null); setRegionId(null); setRevision(value => value + 1); }
     }}>{MODELS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+    <label>Compagnon d’essai<select data-dev-open-world-companion value={withHound ? "hound" : "none"} disabled={suspended} onChange={event => {
+      setWithHound(event.target.value === "hound"); reset();
+    }}><option value="none">Sans compagnon</option><option value="hound">Chien de chasse · lien d’essai à 100</option></select></label>
+    <label>Départ d’essai<select data-dev-open-world-region value={startRegion} disabled={suspended} onChange={event => {
+      const selected = openRegionsForV231(231).find(item => item.id === event.target.value);
+      if (event.target.value === "capital" || selected) { setStartRegion(selected?.id ?? "capital"); setStartDistrict(""); reset(); }
+    }}><option value="capital">Forges · départ de campagne</option>{openRegionsForV231(231).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+    {startRegion !== "capital" && <label>Secteur à parcourir<select data-dev-open-world-district value={startDistrict} disabled={suspended} onChange={event => {
+      if (!event.target.value || regionDistrictsV231(startRegion).some(item => item.id === event.target.value)) { setStartDistrict(event.target.value); reset(); }
+    }}><option value="">Porte régionale</option>{regionDistrictsV231(startRegion).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
+    {startRegion !== "capital" && <p>Départ de contrôle en région : ce parcours temporaire sert à examiner le relief, les passages et les sprites ; il n’accorde aucune récompense de campagne.</p>}
     {!receipt ? <HomeworldOpenWorldV225 key={modelId + ":" + revision} modelId={modelId} isMount={isMount}
-      mountBond={isMount ? 80 : 0} companions={COMPANIONS} expeditions={EXPEDITIONS} energy={100} condition={100} suspended={suspended}
+      initialState={initialState}
+      mountBond={isMount ? 80 : 0} companions={companions} expeditions={EXPEDITIONS} energy={100} condition={100} suspended={suspended}
       onEnterRegion={(id, exit) => { setRegionId(id); setReceipt(exit); return true; }} onExit={exit => { setRegionId(null); setReceipt(exit); }} /> :
       <div data-dev-open-world-receipt data-region={regionId ?? "capital"}>
         <h3>{regionId ? "Porte atteinte · " + (OPEN_REGIONS_V225.find(region => region.id === regionId)?.name ?? regionId) : "Retour à la capitale"}</h3>

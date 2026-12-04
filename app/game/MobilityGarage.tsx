@@ -1,5 +1,5 @@
 "use client";
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import type {SaveGame} from './types';
 import type {GameSfxId} from './sound';
 import type {SceneAudioPort} from './systems/sceneAudio';
@@ -17,31 +17,102 @@ import MobilityMountsV153 from './MobilityMountsV153';
 import type {MountWriterV153} from './systems/mobility/mountsV153';
 import MountRidingYardV156 from './MountRidingYardV156';
 import type {MountRideWriterV156} from './systems/mobility/mountRidingV156';
+import { clearTraversalCheckpointV236, createTraversalBaselineV236, newTraversalCheckpointV236, ownsTraversalCheckpointV236,
+ readTraversalCheckpointV236, resumeTraversalCheckpointV236, traversalBaselineMatchesV236, writeTraversalCheckpointV236,
+ type TraversalCheckpointReadV236, type TraversalCheckpointV236, type TraversalReceiptV236, type TraversalResumeV236 } from './systems/homeworldTraversalCheckpointV236';
 import styles from './MobilityGarage.module.css';
 /** V225 : traversée libre du monde natal (portes des régions, sentiers, compagnons). */
 export interface MobilityOpenWorldPortV225 { companions: OpenCompanionV225[]; expeditions: Readonly<Record<string, unknown>>; onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean;
   /** V229 : règlement des terres sauvages (honneur, matériaux, trophées, captures), avant l’écriture du registre de l’engin. */
-  onWildsReport?: (exit: OpenWorldExitV225, travel: { modelId: string; isMount: boolean }) => string[]; net?: boolean; wilds?: HomeworldWildsV229 }
+  onWildsReport?: (exit: OpenWorldExitV225, travel: { modelId: string; isMount: boolean }) => string[];
+  /** V236: return/gate entry, rewards and transport wear share one campaign transaction. */
+  onTraversalReturnV236?: (exit: OpenWorldExitV225, checkpoint: TraversalCheckpointV236, regionId?: HomeworldRegionIdV68) => TraversalReceiptV236; net?: boolean; wilds?: HomeworldWildsV229 }
 export interface MobilityGarageProps {openWorld?:MobilityOpenWorldPortV225;save:SaveGame;suspended?:boolean;onCommand:MobilityWriter;onMountCommand?:MountWriterV153;onRideCommand?:MountRideWriterV156;onClose:()=>void;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
 const modeLabels:Record<string,string>={purchase:'Échange aux Forges',quest:'Quête / recrutement',craft:'Fabrication',faction:'Réservé à une faction','training-loan':'Formation / remise du clan','clan-service':'Service du clan',insertion:'Insertion',narrative:'Narration','non-pilotable':'Non pilotable'};
 export default function MobilityGarage({openWorld,save,suspended=false,onCommand,onMountCommand,onRideCommand,onClose,onSound,createSceneAudio}:MobilityGarageProps){
- const [travel,setTravel]=useState<{modelId:string;isMount:boolean;convoy?:OpenConvoyIdV225}|null>(null);
+ const [travel,setTravel]=useState<{modelId:string;isMount:boolean;convoy?:OpenConvoyIdV225;resume?:TraversalResumeV236}|null>(null);
+ const checkpointRef=useRef<TraversalCheckpointV236|null>(null);
+ const pendingCheckpointRef=useRef<{previous:TraversalCheckpointV236;next:TraversalCheckpointV236}|null>(null);
+ const [pendingTraversal,setPendingTraversal]=useState<TraversalCheckpointReadV236>({checkpoint:null,observed:null,failure:null});
+ const refreshCheckpoint=()=>setPendingTraversal(readTraversalCheckpointV236());
+ useEffect(()=>{
+  const read=()=>{
+   const loaded=readTraversalCheckpointV236();
+   if(!travel&&loaded.checkpoint?.baseline.ownerCreatedAt===save.createdAt&&save.homeworldWildsV229?.settledRuns.includes(loaded.checkpoint.runId)&&loaded.observed!==null&&clearTraversalCheckpointV236(loaded.observed))setPendingTraversal(readTraversalCheckpointV236());
+   else setPendingTraversal(loaded);
+  };read();
+  window.addEventListener('storage',read);return()=>window.removeEventListener('storage',read);
+ },[save.createdAt,save.homeworldWildsV229,travel]);
  const [travelPick,setTravelPick]=useState(''),[travelConvoy,setTravelConvoy]=useState('');
  const [selected,setSelected]=useState(FORGE_DELIVERY_MODEL),[filter,setFilter]=useState('all'),[message,setMessage]=useState('');
  const ledger=useMemo(()=>save.mobilityV1??createMobilityLedger(save.createdAt),[save.mobilityV1,save.createdAt]);
  // V227 : la traversée est rejouée par le registre de l’engin ou de la monture (usure, énergie, fatigue).
- const reportTravel=(exit:OpenWorldExitV225)=>{if(!travel||!exit.segments.length)return;
+ const reportTravel=(exit:OpenWorldExitV225)=>{if(!travel||!exit.segments.length)return [];
   const wildLines=openWorld?.onWildsReport?.(exit,travel)??[];if(wildLines.length)setMessage(wildLines.join(' '));
-  if(travel.modelId===OPEN_FOOT_ID_V227)return;
+  if(travel.modelId===OPEN_FOOT_ID_V227)return wildLines;
   const mounts=save.mountsV153;
   const r=travel.isMount?(mounts&&onMountCommand?onMountCommand({type:'open-ride',mountId:travel.modelId,setup:exit.setup,segments:exit.segments,ownerCreatedAt:save.createdAt,expectedRevision:mounts.revision}):null)
    :onCommand({type:'open-travel',modelId:travel.modelId,setup:exit.setup,segments:exit.segments,ownerCreatedAt:save.createdAt,expectedRevision:ledger.revision});
-  if(r)setMessage([r.message,...wildLines].join(' '));};
+  if(r)setMessage([r.message,...wildLines].join(' '));return [...(r?[r.message]:[]),...wildLines];};
+ const preserveTraversal=(exit:OpenWorldExitV225):boolean=>{
+  // Retain the exact attempt across a failed readback; never regenerate its timestamp on retry.
+  const pending=pendingCheckpointRef.current;
+  if(pending){
+   const recovered=writeTraversalCheckpointV236(pending.next,pending.previous);
+   if(!recovered.persisted){setMessage('Le dernier relevé n’est pas encore confirmé. Il reste disponible pour réessayer.');return false;}
+   checkpointRef.current=pending.next;pendingCheckpointRef.current=null;
+  }
+  const previous=checkpointRef.current;if(!previous)return !openWorld?.onTraversalReturnV236;
+  if(save.homeworldWildsV229?.settledRuns.includes(previous.runId)&&JSON.stringify(exit.segments)===JSON.stringify(previous.segments))return ownsTraversalCheckpointV236(previous);
+  if(exit.runId!==previous.runId||JSON.stringify(exit.setup)!==JSON.stringify(previous.baseline.setup)||!traversalBaselineMatchesV236(previous,save)){
+   setMessage('Le départ de cette traversée a changé. Le relevé précédent est conservé.');return false;
+  }
+  if(JSON.stringify(exit.segments)===JSON.stringify(previous.segments))return ownsTraversalCheckpointV236(previous);
+  const next:TraversalCheckpointV236={...previous,sequence:previous.sequence+1,savedAt:new Date().toISOString(),segments:exit.segments.map(segment=>[...segment])};
+  pendingCheckpointRef.current={previous,next};
+  const result=writeTraversalCheckpointV236(next,previous);
+  if(result.persisted){checkpointRef.current=next;pendingCheckpointRef.current=null;return true;}
+  setMessage(result.failure==='changed-record'?'Une autre session a repris cette traversée. Ce relevé n’a pas remplacé le sien.':'La reprise n’a pas pu être sauvegardée. Le dernier relevé confirmé est conservé.');return false;
+ };
+ const finishTraversal=(exit:OpenWorldExitV225,regionId?:HomeworldRegionIdV68):boolean=>{
+  if(!travel||!openWorld)return false;
+  const checkpoint=checkpointRef.current;
+  if(checkpoint&&openWorld.onTraversalReturnV236){
+   if(!preserveTraversal(exit))return false;
+   const confirmed=checkpointRef.current!;
+   const receipt=openWorld.onTraversalReturnV236(exit,confirmed,regionId);
+   setMessage(receipt.lines.join(' '));if(!receipt.accepted)return false;
+   clearTraversalCheckpointV236(JSON.stringify(confirmed));checkpointRef.current=null;refreshCheckpoint();setTravel(null);return true;
+  }
+  if(regionId){const entered=openWorld.onEnterRegion(regionId,exit);if(entered){reportTravel(exit);setTravel(null);}return entered;}
+  const report=reportTravel(exit);setTravel(null);
+  const reason=exit.returnReason==='duration'?'Retour automatique à la capitale · limite de 30 minutes atteinte, relevé préservé':exit.returnReason==='commands'?'Retour automatique à la capitale · capacité du relevé atteinte, relevé préservé':'Retour à la capitale';
+  setMessage([reason+' · '+Math.round(exit.distance)+' u parcourues'+(exit.delivered?' · convoi livré':'')+'.',...report].join(' '));return true;
+ };
+ const launchTraversal=(selection:{modelId:string;isMount:boolean;convoy?:OpenConvoyIdV225})=>{
+  if(!openWorld?.onTraversalReturnV236){setTravel(selection);return;}
+  const existing=readTraversalCheckpointV236();setPendingTraversal(existing);
+  if(existing.observed!==null||existing.failure){setMessage('Reprends ou abandonne explicitement le relevé existant avant de partir.');return;}
+  const baseline=createTraversalBaselineV236(save,selection);if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
+  const checkpoint=newTraversalCheckpointV236(baseline,crypto.randomUUID(),crypto.randomUUID());
+  const result=writeTraversalCheckpointV236(checkpoint,null);if(!result.persisted){setMessage('Le départ n’a pas pu être enregistré. Aucun relevé existant n’a été remplacé.');refreshCheckpoint();return;}
+  checkpointRef.current=checkpoint;setTravel({...selection,resume:resumeTraversalCheckpointV236(checkpoint)});setMessage('Traversée enregistrée.');
+ };
+ const resumeTraversal=()=>{
+  const candidate=pendingTraversal.checkpoint;if(candidate&&save.homeworldWildsV229?.settledRuns.includes(candidate.runId)){setMessage('Cette traversée a déjà été consignée.');if(pendingTraversal.observed!==null)clearTraversalCheckpointV236(pendingTraversal.observed);refreshCheckpoint();return;}
+  if(!candidate||!traversalBaselineMatchesV236(candidate,save)){setMessage('Ce relevé ne correspond plus au départ de la campagne. Il est conservé.');return;}
+  const claimed:TraversalCheckpointV236={...candidate,leaseId:crypto.randomUUID(),sequence:candidate.sequence+1,savedAt:new Date().toISOString()};
+  const result=writeTraversalCheckpointV236(claimed,candidate);if(!result.persisted){setMessage('Une reprise plus récente ou une erreur de stockage empêche cette reprise.');refreshCheckpoint();return;}
+  checkpointRef.current=claimed;
+  setTravel({modelId:claimed.baseline.modelId,isMount:claimed.baseline.isMount,convoy:claimed.baseline.setup.convoy??undefined,resume:resumeTraversalCheckpointV236(claimed)});
+  setMessage('Traversée reprise au dernier relevé confirmé.');
+ };
  const model=MOBILITY_CATALOGUE.find(d=>d.id===selected)!;
  const owned=ledger.owned.find(v=>v.id===model.id);
  const stats=owned?mobilityStats(model.id,owned.upgrades,owned.condition):mobilityStats(model.id);
  const ride=save.mountRidesV156?.active?save.mountRidesV156:null;
  const rideMount=save.mountsV153?.mounts.find(mount=>mount.id===ride?.active?.mountId);
+ const travelMount=travel?.isMount?save.mountsV153?.mounts.find(mount=>mount.id===travel.modelId):undefined;
  const allowed=!suspended&&!ledger.active&&!ride;
  const order=(action:MobilityOrder)=>{if(!allowed)return;const r=onCommand({...action,ownerCreatedAt:save.createdAt,expectedRevision:ledger.revision});setMessage(r.message);if(r.accepted)onSound?.('select');return r;};
  const entries=MOBILITY_CATALOGUE.filter(d=>filter==='all'||filter==='owned'&&(ledger.owned.some(v=>v.id===d.id)||!!save.mountsV153?.mounts.some(v=>v.id===d.id))||filter==='sale'&&d.shopEnabled||filter==='pilotable'&&d.trialEnabled||filter===d.kind);
@@ -65,11 +136,15 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
  return <section className={styles.shell} aria-labelledby="mobility-title" data-mobility-garage>
   <header className={styles.heading}><div><small>FORGES · COMPTOIR DES CONVOIS</small><h2 id="mobility-title">Registre de mobilité</h2><p>Échanges, entretien et aire de conduite du clan</p></div><div className={styles.balance}><strong>{save.profile.clanMarks.toLocaleString('fr-FR')}</strong><span>marques de clan</span><span>Marque de pilote : {ledger.circulationPermit?'gravée':'à obtenir'}</span><span data-mobility-owned-count={ledger.owned.length}>{ledger.owned.length} engin(s) au hangar</span></div></header>
   {ledger.recoveryDebt>0&&<section className={styles.notice} aria-label="Dû de remorquage"><strong>Récupération à régler · {ledger.recoveryDebt} marques</strong><p>Le retour de sécurité conserve les dommages et la réserve. Les sorties personnelles et l’atelier sont suspendus jusqu’au règlement ; les chasses à pied restent accessibles.</p><button disabled={!allowed||save.profile.clanMarks<ledger.recoveryDebt} onClick={()=>order({type:'settle-recovery',expectedCost:ledger.recoveryDebt})}>Régler le remorquage · {ledger.recoveryDebt} marques</button></section>}
-  {travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
-     net={!!openWorld.net} mountBond={save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
-     levels={ledger.owned.find(v=>v.id===travel.modelId)?.upgrades} energy={ledger.owned.find(v=>v.id===travel.modelId)?.energy}
-     condition={ledger.owned.find(v=>v.id===travel.modelId)?.condition} companions={openWorld.companions} expeditions={openWorld.expeditions} suspended={suspended}
-     onEnterRegion={(id,exit)=>{reportTravel(exit);return openWorld.onEnterRegion(id,exit);}} onExit={exit=>{reportTravel(exit);setTravel(null);setMessage('Retour à la capitale · '+Math.round(exit.distance)+' u parcourues'+(exit.delivered?' · convoi livré':'')+(exit.visited.length?' · régions traversées : '+exit.visited.length:'')+'.');}}/>
+  {travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
+     immersive knownDiscoveries={openWorld.wilds?.discovered} runId={travel.resume?.runId} resume={travel.resume}
+     onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}
+     net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
+     levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+     energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+     condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+     companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
+     onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>
   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>
    {openWorld&&(()=>{const choices=[...ledger.owned.filter(v=>v.condition>=25&&v.energy>=10&&mobilityDefinition(v.id)).map(v=>({id:v.id,isMount:false,label:mobilityDefinition(v.id)!.name+' · état '+Math.round(v.condition)})),
      ...(save.mountsV153?.mounts??[]).filter(m=>m.bond>=50&&m.injury<50&&mobilityDefinition(m.id)).map(m=>({id:m.id,isMount:true,label:mobilityDefinition(m.id)!.name+' (monture, lien '+m.bond+', fatigue '+m.fatigue+')'})),
@@ -81,12 +156,20 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
       <p>Prises dignes : {w.tally.worthy} · partagées (recrues, patrouilles) : {w.tally.shared} · Bad Bloods : {w.tally.badBloods} · captures : {w.tally.captures} · relâchées : {w.tally.released}</p>
       {w.trophies.length>0&&<ul>{w.trophies.map(t=><li key={t.id+t.runId}>{t.label}{t.by==='hound'?' (chien)':''}</li>)}</ul>}
       <p>Matériaux : {Object.entries(w.materials).map(([m,n])=>m+' ×'+n).join(', ')||'aucun'}</p></details>}
+     {openWorld.onTraversalReturnV236&&pendingTraversal.observed!==null&&<div data-traversal-resume-v236>
+      <strong>Une traversée est en attente</strong>
+      <p>{pendingTraversal.checkpoint?`${pendingTraversal.checkpoint.baseline.modelId===OPEN_FOOT_ID_V227?'À pied':mobilityDefinition(pendingTraversal.checkpoint.baseline.modelId)?.name??'Traversée'} · ${Math.floor(pendingTraversal.checkpoint.segments.reduce((n,segment)=>n+segment[3],0)/60)} secondes de parcours conservées.`:'Le relevé ne peut pas être lu par cette version ; il reste conservé.'}</p>
+      {pendingTraversal.checkpoint&&pendingTraversal.checkpoint.baseline.ownerCreatedAt!==save.createdAt&&<p>Le relevé appartient à une autre campagne.</p>}
+      {pendingTraversal.checkpoint?.baseline.ownerCreatedAt===save.createdAt&&!traversalBaselineMatchesV236(pendingTraversal.checkpoint,save)&&<p>Le départ a changé depuis ce relevé ; il ne peut pas être appliqué à l’état actuel.</p>}
+      <button disabled={!allowed||!pendingTraversal.checkpoint||!traversalBaselineMatchesV236(pendingTraversal.checkpoint,save)} onClick={resumeTraversal}>Reprendre la traversée</button>
+      <button disabled={suspended} onClick={()=>{if(pendingTraversal.observed!==null&&clearTraversalCheckpointV236(pendingTraversal.observed)){setMessage('Relevé de traversée abandonné, sans attribuer de récompense.');refreshCheckpoint();}else{setMessage('Le relevé a changé ou ne peut pas être effacé.');refreshCheckpoint();}}}>Abandonner ce relevé</button>
+     </div>}
      <strong>Traversée du monde natal</strong>
      <p>Sors par la porte des Forges : routes vers les dix régions, sentiers de frontière ouverts par tes expéditions, convois livrés aux vrais lieux.{openWorld.companions.length?' Avec toi : '+openWorld.companions.map(c=>c.name).join(', ')+'.':''}</p>
      {choices.length===0?<p>Aucun engin en état (25 % et 10 d’énergie) ni monture à 50 de lien.</p>:<>
       <select aria-label="Engin ou monture" value={pick?.id} onChange={e=>setTravelPick(e.target.value)} disabled={!allowed}>{choices.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select>
       <select aria-label="Convoi" value={travelConvoy} onChange={e=>setTravelConvoy(e.target.value)} disabled={!allowed}><option value="">Sans convoi</option>{OPEN_CONVOYS_V225.map(c=><option key={c.id} value={c.id}>{c.label} · {c.kg} kg</option>)}</select>
-      <button disabled={!allowed||!pick} onClick={()=>pick&&setTravel({modelId:pick.id,isMount:pick.isMount,convoy:(travelConvoy||undefined) as OpenConvoyIdV225|undefined})}>Partir</button></>}
+      <button disabled={!allowed||!pick||!!(openWorld.onTraversalReturnV236&&pendingTraversal.observed!==null)} onClick={()=>pick&&launchTraversal({modelId:pick.id,isMount:pick.isMount,convoy:(travelConvoy||undefined) as OpenConvoyIdV225|undefined})}>Partir</button></>}
     </section>;})()}
    <section className={styles.notice} aria-label="Engin d’apprentissage"><strong>{ledger.circulationPermit?'Aire des convois':'Obtenir la marque de pilote'}</strong><p>Un Grav-Sled est confié pour les trois balises, un chargement et le retour au sas. Cet engin confié ne donne ni propriété, ni rang, ni honneur.</p><button onClick={()=>order({type:'start',modelId:'scout_grav_sled',loaned:true})} disabled={!allowed}>Prendre le Grav-Sled de formation</button></section>
    <section className={styles.notice} aria-label="Remise du Grav-Sled" data-mobility-training-reward={reward?.status??'unearned'}>

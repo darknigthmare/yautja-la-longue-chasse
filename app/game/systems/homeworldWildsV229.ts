@@ -16,6 +16,7 @@
  */
 import type { OpenWorldStateV225, TakeV229 } from "./homeworldOpenWorldV225";
 import { LIFE_POIS_V227 } from "./openWorldLifeV227";
+import { explorationCacheLootV232, explorationSiteV232 } from "./homeworldExplorationV232";
 import type { HomeworldRegionIdV68 } from "./homeworldRegionsV68";
 
 export interface WildTrophyV229 { id: string; label: string; region: HomeworldRegionIdV68 | null; tier: string; by: "player" | "hound"; runId: string }
@@ -70,8 +71,8 @@ export function settleWildsV229(prev: HomeworldWildsV229 | null | undefined, own
   for (const id of end.prayed) if (!s.prayed.includes(id)) { s.prayed.push(id); honor += WILD_HONOR_V229.sanctuaire; }
   for (const id of end.looted) if (!s.looted.includes(id)) {
     s.looted.push(id);
-    for (const [m, n] of Object.entries(CACHE_LOOT_V229[id] ?? { "matériaux de cache": 2 })) add(m, n);
-    lines.push((LIFE_POIS_V227.find(p => p.id === id)?.label ?? id) + " : butin rapporté.");
+    for (const [m, n] of Object.entries(CACHE_LOOT_V229[id] ?? explorationCacheLootV232(id) ?? { "matériaux de cache": 2 })) add(m, n);
+    lines.push((LIFE_POIS_V227.find(p => p.id === id)?.label ?? explorationSiteV232(id)?.label ?? id) + " : butin rapporté.");
   }
   const capturedForReserve: string[] = [];
   for (const c of end.captured) {

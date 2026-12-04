@@ -1,0 +1,225 @@
+{
+  "schema": "yautja.traversal-functional-sites-generation.v236",
+  "date": "2026-12-04",
+  "generator": "OpenAI built-in image_gen",
+  "promptSource": "prompts.json",
+  "referenceUse": "Three V232 station sprites visually inspected for art direction. No reference images supplied for new generations. Targeted background corrections used their own generated image paths.",
+  "sourceImagesUnmodified": true,
+  "assets": [
+    {
+      "id": "ash-marches-archive",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/ash-marches-archive.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "ash-marches-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/ash-marches-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "ash-marches-vista",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/ash-marches-vista.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "cold-crown-archive",
+      "originalGenerationFilename": "exec-29496f7b-e135-46af-9f0e-2bc4126649b1.png",
+      "sourceFile": "originals/cold-crown-archive.png",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "cold-crown-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/cold-crown-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true,
+      "backgroundCorrection": {
+        "sourceGenerationFilename": "exec-cc0d3dc5-907c-44ed-a4ed-a052e0498ccf.png",
+        "prompt": "Use case: background-extraction. Edit only the background of this existing game prop. Preserve the entire chest exactly: silhouette, material, textures, perspective, color, surface lighting, lid, feet, handles and framing. Remove the diffuse grey background glow, halo, haze and vignette around and beneath the chest. Output a clean genuinely transparent RGBA cutout: all pixels outside the physical chest itself must be alpha zero, with natural antialiased edge pixels only. No replacement backdrop. No cast shadow outside its physical base. Do not crop or redraw the chest."
+      }
+    },
+    {
+      "id": "cold-crown-vista",
+      "originalGenerationFilename": "exec-6ca889d4-d0d9-453a-bcce-12559132d3dd.png",
+      "sourceFile": "originals/cold-crown-vista.png",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "first-city-ruins-archive",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/first-city-ruins-archive.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "first-city-ruins-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/first-city-ruins-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "first-city-ruins-vista",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/first-city-ruins-vista.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "forbidden-reserve-archive",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/forbidden-reserve-archive.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "forbidden-reserve-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/forbidden-reserve-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "forbidden-reserve-vista",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/forbidden-reserve-vista.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "glass-desert-archive",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/glass-desert-archive.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "glass-desert-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/glass-desert-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "glass-desert-vista",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/glass-desert-vista.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "leviathan-coast-archive",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/leviathan-coast-archive.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "leviathan-coast-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/leviathan-coast-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "leviathan-coast-vista",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/leviathan-coast-vista.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "luminous-marshes-archive",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/luminous-marshes-archive.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "luminous-marshes-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/luminous-marshes-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "luminous-marshes-vista",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/luminous-marshes-vista.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "pillar-jungle-archive",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/pillar-jungle-archive.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "pillar-jungle-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/pillar-jungle-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "pillar-jungle-vista",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/pillar-jungle-vista.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "storm-chain-archive",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/storm-chain-archive.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "storm-chain-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/storm-chain-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true,
+      "backgroundCorrection": {
+        "sourceGenerationFilename": "exec-afe87cd6-8c64-4b66-956c-c4beceaa3c3e.png",
+        "prompt": "Use case: background-extraction. Edit only the background of this existing game prop. Preserve the entire chest exactly: silhouette, material, textures, perspective, color, surface lighting, lid, feet, handles and framing. Remove the diffuse grey background glow, halo, haze and vignette around and beneath the chest. Output a clean genuinely transparent RGBA cutout: all pixels outside the physical chest itself must be alpha zero, with natural antialiased edge pixels only. No replacement backdrop. No cast shadow outside its physical base. Do not crop or redraw the chest."
+      }
+    },
+    {
+      "id": "storm-chain-vista",
+      "originalGenerationFilename": "exec-62ce1af5-d2f9-4939-96b3-ac6d7774d800.png",
+      "sourceFile": "originals/storm-chain-vista.png",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "thermal-caves-archive",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/thermal-caves-archive.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "thermal-caves-cache",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/thermal-caves-cache.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    },
+    {
+      "id": "thermal-caves-vista",
+      "automaticSourcePath": null,
+      "sourceFile": "originals/thermal-caves-vista.png",
+      "persistence": "image_url decoded verbatim for project consumption",
+      "transparentBackgroundRequested": true
+    }
+  ]
+}

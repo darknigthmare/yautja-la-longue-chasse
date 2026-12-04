@@ -1,61 +1,230 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { pageActivitySnapshotV94, serverPageActivityV94, subscribePageActivityV94 } from './systems/pageActivityV94';
 import { mobilityDefinition, type MobilityLevels } from './systems/mobility/catalogue';
 import { MobilityHeldControls } from './systems/mobility/controls';
 import {
-  CAPITAL_PLACES_V225, FRONTIER_TRAILS_V225, OPEN_CONVOYS_V225, OPEN_HERDS_V225, OPEN_REGIONS_V225, OPEN_WORLD_V225,
-  OPEN_FOOT_ID_V227, encodeTravelInputV227, enemyDefV227, lifeAnchorV227, travellerPositionV227,
+  OPEN_REGIONS_V225, OPEN_WORLD_V225, openConvoysForV231, openHerdsForV231, openRegionsForV231,
+  OPEN_FOOT_ID_V227, recordTravelInputV231, OPEN_TRAVEL_MAX_TICKS_V227, OPEN_TRAVEL_WARNING_TICKS_V231,
   type OpenTravelSegmentV227, type OpenTravelSetupV227,
-  createOpenWorldV225, hazardActiveV225, herdPositionV225, obstaclesInCellV225, openRoadsV225, openTrailV225, orderHoundV225,
+  createOpenWorldV225,
   regionAtV225, stepOpenWorldV225, type OpenCompanionV225, type OpenConvoyIdV225, type OpenEventV225, type OpenWorldStateV225,
 } from './systems/homeworldOpenWorldV225';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
-import { LIFE_POIS_V227, LIFE_TRAVELLERS_V227 } from './systems/openWorldLifeV227';
 import type { HoundOrderIdV147 } from './systems/huntingHoundsV147';
+import { drawTraversalMapV231, drawTraversalWorldV231, traversalDistrictNameV231, traversalInteractionHintV232, traversalWaypointAtMapV232, type TraversalViewV231, type TraversalWaypointV231 } from './homeworldTraversalRendererV231';
+import { explorationSitesV232, explorationProgressV232 } from './systems/homeworldExplorationV232';
+import type { TraversalResumeV236 } from './systems/homeworldTraversalCheckpointV236';
+import { advanceTraversalRouteV236, planTraversalRouteV236, type TraversalRouteV236 } from './systems/homeworldTraversalNavigationV236';
+import styles from './HomeworldOpenWorldV231.module.css';
 
 const KEYMAP: Record<string, ('forward' | 'reverse' | 'left' | 'right' | 'brake' | 'boost' | 'interact')[]> = {
   ArrowUp: ['forward'], KeyW: ['forward'], KeyZ: ['forward'], ArrowDown: ['reverse'], KeyS: ['reverse'],
   ArrowLeft: ['left'], KeyA: ['left'], KeyQ: ['left'], ArrowRight: ['right'], KeyD: ['right'],
   Space: ['brake'], ShiftLeft: ['boost'], ShiftRight: ['boost'], KeyE: ['interact'], Enter: ['interact'],
 };
-const HOUND_KEYS: Record<string, HoundOrderIdV147> = { Digit1: 'recall', Digit2: 'track', Digit3: 'drive', Digit4: 'attack' };
+type TraversalHoundOrder = Exclude<HoundOrderIdV147, 'signature'>;
+const HOUND_KEYS: Record<string, TraversalHoundOrder> = { Digit1: 'recall', Digit2: 'track', Digit3: 'drive', Digit4: 'attack' };
+const EMPTY_DISCOVERIES: readonly string[] = [];
+const SITE_KINDS = { camp: 'Halte', vista: 'Panorama', cache: 'Cache', archive: 'Mémoire du clan' } as const;
+const HOUND_ORDERS = [['recall', 'Rappeler'], ['track', 'Pister'], ['drive', 'Rabattre'], ['attack', 'Attaquer']] as const;
 
 export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered: OpenConvoyIdV225 | null; condition: number; energy: number; distance: number; houndKills: number;
   /** V227 : relevé à rejouer par le registre (engin ou monture), prises et lieux découverts. */
-  segments: OpenTravelSegmentV227[]; setup: OpenTravelSetupV227; kills: number; discovered: string[] }
+  segments: OpenTravelSegmentV227[]; setup: OpenTravelSetupV227; kills: number; discovered: string[]; returnReason?: "duration" | "commands"; runId?: string }
 
 /**
  * V225 · Traversée du monde natal : conduite ou monte libre de la capitale aux dix régions, sentiers de
  * frontière, convois réels, chien et recrues qui suivent. Les portes ouvrent la région par onEnterRegion.
  */
-export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState }: {
+export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint }: {
   net?: boolean; mountBond?: number; modelId: string; isMount?: boolean; levels?: MobilityLevels; energy?: number; condition?: number; companions: OpenCompanionV225[];
   convoy?: OpenConvoyIdV225; expeditions: Readonly<Record<string, unknown>>; suspended?: boolean;
-  onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean; onExit: (exit: OpenWorldExitV225) => void;
+  onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean; onExit: (exit: OpenWorldExitV225) => boolean | void;
   initialState?: OpenWorldStateV225;
+  /** Previous expeditions inform the journal; they never seed a replay or its rewards. */
+  knownDiscoveries?: readonly string[]; immersive?: boolean;
+  runId?: string; resume?: TraversalResumeV236; onCheckpoint?: (exit: OpenWorldExitV225) => boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLElement>(null);
   const pageActive = useSyncExternalStore(subscribePageActivityV94, pageActivitySnapshotV94, serverPageActivityV94);
-  const paused = suspended || !pageActive;
-  const [initial] = useState<OpenWorldStateV225>(() => initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond }));
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [checkpointFailed, setCheckpointFailed] = useState(false);
+  const [returnFailed, setReturnFailed] = useState(false);
+  const [lastCheckpointTick, setLastCheckpointTick] = useState<number | null>(restored ? restored.state.tick : null);
+  const [mapOpen, setMapOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const coversViewport = immersive || expanded;
+  const [mapTab, setMapTab] = useState<'atlas' | 'journal'>('atlas');
+  const [mapRegion, setMapRegion] = useState<HomeworldRegionIdV68 | null>(null);
+  const [waypoint, setWaypoint] = useState<TraversalWaypointV231 | null>(null);
+  const [navigation, setNavigation] = useState<TraversalRouteV236 | null>(null);
+  const plannedRoute = useRef<TraversalRouteV236 | null>(null);
+  const routeOrigin = useRef<{ key: string; x: number; y: number; tick: number } | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const viewRef = useRef<TraversalViewV231>({ zoom: 1 });
+  const mapRef = useRef<HTMLCanvasElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  // Recovery owns its dialog even if Escape and an asynchronous failure arrive
+  // in the same render. A stale shortcut must never hide a paused failed outing.
+  const recoveryOpen = checkpointFailed || returnFailed;
+  const showMap = mapOpen && !recoveryOpen;
+  const dialogOpen = menuOpen || mapOpen || recoveryOpen;
+  const paused = suspended || !pageActive || dialogOpen;
+  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond, worldVersion: 231, explorationVersion: 232 }));
   const stateRef = useRef<OpenWorldStateV225>(initial);
   const controls = useRef(new MobilityHeldControls());
+  const pendingHoundOrder = useRef<TraversalHoundOrder | undefined>(undefined);
+  // Discrete actions survive a press/release between two simulation frames.
+  const pendingInteract = useRef(false);
   const [hud, setHud] = useState(initial);
   const [feed, setFeed] = useState<string[]>([]);
   const def = mobilityDefinition(modelId);
-  const segments = useRef<OpenTravelSegmentV227[]>([]);
-  const setup: OpenTravelSetupV227 = { companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]), net, mountBond };
+  const [startingTicks] = useState(() => restored?.segments.reduce((total, segment) => total + segment[3], 0) ?? 0);
+  const [initialSegments] = useState(() => restored?.segments.map(segment => [...segment] as OpenTravelSegmentV227) ?? []);
+  const segments = useRef<OpenTravelSegmentV227[]>(initialSegments);
+  const recordedTicks = useRef(startingTicks);
+  const completed = useRef(false);
+  const checkpointTick = useRef(initial.tick);
+  const checkpointCallback = useRef(onCheckpoint);
+  checkpointCallback.current = onCheckpoint;
+  const exitCallback = useRef(onExit); exitCallback.current = onExit;
+  const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;
+  const [sessionRunId] = useState(restored?.runId ?? runId);
+  const [setup] = useState<OpenTravelSetupV227>(() => restored?.setup ?? ({ worldVersion: initial.worldVersion ?? 225, explorationVersion: initial.explorationVersion, companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]), net, mountBond }));
+  const discoveries = useMemo(() => [...new Set([...knownDiscoveries, ...hud.discovered])], [knownDiscoveries, hud.discovered]);
+  const routeProgress = useMemo(() => navigation && (navigation.status === 'ready' || navigation.status === 'arrived')
+    ? advanceTraversalRouteV236(navigation, hud) : null, [navigation, hud]);
   const summary = (s: OpenWorldStateV225): OpenWorldExitV225 => ({ visited: s.visited, delivered: s.convoy?.delivered ? s.convoy.id : null,
     condition: s.condition, energy: s.energy, distance: s.distance, houndKills: s.hound?.down.length ?? 0,
-    segments: segments.current.map(x => [...x] as OpenTravelSegmentV227), setup, kills: s.kills, discovered: s.discovered });
+    segments: segments.current.map(x => [...x] as OpenTravelSegmentV227), setup, kills: s.kills, discovered: s.discovered, ...(sessionRunId ? { runId: sessionRunId } : {}) });
   const push = (line: string) => setFeed(f => [line, ...f].slice(0, 5));
+  const preserve = (reportFailure = true) => {
+    if (completed.current || !checkpointCallback.current) return true;
+    let ok = false;
+    try { ok = checkpointCallback.current(summary(stateRef.current)); } catch { /* Keep the live outing available for retry. */ }
+    if (ok) {
+      checkpointTick.current = stateRef.current.tick;
+      if (reportFailure) { setLastCheckpointTick(stateRef.current.tick); setCheckpointFailed(false); }
+    } else if (reportFailure) {
+      controls.current.clear(); pendingInteract.current = false; pendingHoundOrder.current = undefined;
+      setHud(stateRef.current); setCheckpointFailed(true); setMenuOpen(true); setMapOpen(false);
+    }
+    return ok;
+  };
+  const requestReturn = (reason?: OpenWorldExitV225['returnReason']) => {
+    if (completed.current || !preserve()) return;
+    completed.current = true;
+    let accepted: boolean | void = false;
+    try { accepted = exitCallback.current({ ...summary(stateRef.current), ...(reason ? { returnReason: reason } : {}) }); } catch { /* The same recorded outing remains available. */ }
+    if (accepted === false) {
+      completed.current = false; setReturnFailed(true); setMenuOpen(true); setMapOpen(false);
+      controls.current.clear(); pendingInteract.current = false; pendingHoundOrder.current = undefined;
+    }
+  };
 
   useEffect(() => {
-    controls.current.clear();
-    if (paused) { drawOpenWorldV225(canvasRef.current, stateRef.current); return; }
+    const hidden = () => { if (document.visibilityState === 'hidden') preserve(false); };
+    const pagehide = () => preserve(false);
+    document.addEventListener('visibilitychange', hidden);
+    window.addEventListener('pagehide', pagehide);
+    return () => { document.removeEventListener('visibilitychange', hidden); window.removeEventListener('pagehide', pagehide); preserve(false); };
+  // The recorder and latest callback live in refs; the initial setup belongs to this outing.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!waypoint || initial.worldVersion !== 231) {
+      plannedRoute.current = null; routeOrigin.current = null; setNavigation(null); return;
+    }
+    const key = waypoint.siteId ?? `${waypoint.x}:${waypoint.y}`;
+    const previous = routeOrigin.current, route = plannedRoute.current;
+    const changed = !previous || previous.key !== key;
+    const moved = previous && Math.hypot(previous.x - hud.x, previous.y - hud.y) > 80;
+    const progress = route && (route.status === 'ready' || route.status === 'arrived') ? advanceTraversalRouteV236(route, hud) : null;
+    const shouldReplan = moved && previous && hud.tick - previous.tick >= Math.round(1 / OPEN_WORLD_V225.step)
+      && (!progress || progress.status === 'off-network');
+    if (!changed && !shouldReplan) return;
+    const next = planTraversalRouteV236(hud, waypoint, { radius: hud.mode === 'foot' ? 10 : 20, targetId: waypoint.siteId });
+    routeOrigin.current = { key, x: hud.x, y: hud.y, tick: hud.tick };
+    plannedRoute.current = next; setNavigation(next);
+  }, [waypoint, hud, initial.worldVersion]);
+
+  useEffect(() => {
+    const route = navigation && (navigation.status === 'ready' || navigation.status === 'arrived') && routeProgress?.status !== 'off-network' ? navigation.points : [];
+    const next = routeProgress?.status === 'ready' && routeProgress.next ? { ...routeProgress.next, distance: routeProgress.distance } : null;
+    viewRef.current = { ...viewRef.current, zoom, waypoint, knownDiscoveries: discoveries, route, nextPassage: next };
+    // Active frames already draw in RAF; HUD updates must not redraw the whole scene.
+    if (paused) drawOpenWorldV225(canvasRef.current, stateRef.current, viewRef.current);
+    if (showMap && mapTab === 'atlas') drawTraversalMapV231(mapRef.current, stateRef.current, waypoint, false, discoveries, route);
+  }, [zoom, waypoint, showMap, mapTab, discoveries, paused, navigation, routeProgress]);
+
+  useEffect(() => {
+    const element = host.current, canvas = canvasRef.current;
+    if (!element || !canvas) return;
+    const resize = () => {
+      const bounds = element.getBoundingClientRect();
+      const width = Math.max(320, Math.round(bounds.width)), height = Math.max(240, Math.round(bounds.height));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width; canvas.height = height;
+        drawOpenWorldV225(canvas, stateRef.current, viewRef.current);
+      }
+    };
+    resize();
+    const observer = new ResizeObserver(resize); observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => { viewRef.current.reducedMotion = query.matches; };
+    update(); query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const element = host.current;
+    if (!element) return;
+    const shortcuts = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || suspended) return;
+      if (!(event.target instanceof Element) || !host.current?.contains(event.target)) return;
+      if (event.code === 'Tab' && (coversViewport || dialogOpen)) {
+        const scope = dialogOpen ? dialogRef.current : element;
+        const items = [...(scope?.querySelectorAll<HTMLElement>('button:not(:disabled),select:not(:disabled),input:not(:disabled),a[href],[tabindex="0"]') ?? [])]
+          .filter(item => item.getClientRects().length > 0);
+        const first = items[0], last = items[items.length - 1];
+        event.stopPropagation();
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        return;
+      }
+      if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      if (event.code === 'Escape') {
+        event.preventDefault(); event.stopPropagation(); controls.current.clear(); pendingInteract.current = false;
+        if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; }
+        if (mapOpen) setMapOpen(false); else setMenuOpen(open => !open);
+      } else if (event.code === 'KeyM' || event.code === 'KeyJ') {
+        event.preventDefault(); event.stopPropagation(); controls.current.clear(); pendingInteract.current = false; setMenuOpen(false);
+        if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; }
+        const tab = event.code === 'KeyJ' ? 'journal' : 'atlas';
+        setMapOpen(open => mapTab === tab ? !open : true); setMapTab(tab);
+      }
+    };
+    // Own the shortcut before the Garage's ancestor dialog handles Escape/Tab.
+    element.addEventListener('keydown', shortcuts);
+    return () => element.removeEventListener('keydown', shortcuts);
+  }, [mapOpen, mapTab, menuOpen, dialogOpen, coversViewport, suspended, checkpointFailed, returnFailed]);
+
+  useEffect(() => {
+    if (dialogOpen) dialogRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
+    else canvasRef.current?.focus({ preventScroll: true });
+  }, [dialogOpen, showMap]);
+
+  useEffect(() => {
+    controls.current.clear(); pendingHoundOrder.current = undefined; pendingInteract.current = false;
+    if (paused) { preserve(); drawOpenWorldV225(canvasRef.current, stateRef.current, viewRef.current); return; }
     if (document.activeElement === document.body) canvasRef.current?.focus({ preventScroll: true });
     const down = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !pageActivitySnapshotV94()) return;
@@ -64,45 +233,64 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       if (target.closest('input,textarea,select,button,a,[contenteditable="true"]')) return;
       const modal = target.closest('dialog,[role="dialog"]');
       if (modal && !modal.contains(host.current)) return;
-      if (HOUND_KEYS[e.code]) { stateRef.current = orderHoundV225(stateRef.current, HOUND_KEYS[e.code]); push(stateRef.current.log); return; }
-      const c = KEYMAP[e.code]; if (!c) return; e.preventDefault(); controls.current.press('k:' + e.code, c);
+      if (HOUND_KEYS[e.code]) { e.preventDefault(); e.stopPropagation(); if (!e.repeat && stateRef.current.hound) pendingHoundOrder.current = HOUND_KEYS[e.code]; return; }
+      const c = KEYMAP[e.code]; if (!c) return; e.preventDefault(); e.stopPropagation();
+      controls.current.press('k:' + e.code, c);
+      if (!e.repeat && c.includes('interact')) pendingInteract.current = true;
     };
     const up = (e: KeyboardEvent) => controls.current.release('k:' + e.code);
-    const clear = () => controls.current.clear();
+    const clear = () => { controls.current.clear(); pendingHoundOrder.current = undefined; pendingInteract.current = false; };
     const visibility = () => { if (!pageActivitySnapshotV94()) clear(); };
-    window.addEventListener('keydown', down); window.addEventListener('keyup', up);
+    const element = host.current;
+    element?.addEventListener('keydown', down); window.addEventListener('keyup', up);
     window.addEventListener('blur', clear); document.addEventListener('visibilitychange', visibility);
     let raf = 0, last = performance.now(), acc = 0, frame = 0;
     const loop = (now: number) => {
-      if (!pageActivitySnapshotV94()) { controls.current.clear(); last = now; acc = 0; raf = requestAnimationFrame(loop); return; }
+      if (!pageActivitySnapshotV94()) { clear(); last = now; acc = 0; raf = requestAnimationFrame(loop); return; }
       acc = Math.min(.25, acc + (now - last) / 1000); last = now;
       const events: OpenEventV225[] = [];
       while (acc >= OPEN_WORLD_V225.step) {
-        const input = controls.current.resolve();
-        encodeTravelInputV227(segments.current, input);
+        const heldInput = controls.current.resolve();
+        const input = { ...heldInput,
+          // A second quick tap also needs a recorded release if no frame saw keyup.
+          interact: pendingInteract.current ? stateRef.current.exploration?.interactionHeld !== true : heldInput.interact,
+          houndOrder: pendingHoundOrder.current };
+        const recording = recordTravelInputV231(segments.current, input, recordedTicks.current);
+        if (!recording.recorded) { requestReturn(recording.limit ?? "commands"); return; }
+        recordedTicks.current = recording.ticks;
+        pendingHoundOrder.current = undefined;
+        if (input.interact) pendingInteract.current = false;
         const r = stepOpenWorldV225(stateRef.current, input, levels);
         stateRef.current = r.state; events.push(...r.events); acc -= OPEN_WORLD_V225.step;
+        if (recording.limit) { requestReturn(recording.limit); return; }
       }
       for (const ev of events) {
-        if (ev.type === 'gate') { if (onEnterRegion(ev.regionId, summary(stateRef.current))) return; push('Accès refusé à cette région.'); }
-        else if (ev.type === 'capital') { onExit(summary(stateRef.current)); return; }
+        if (ev.type === 'gate') {
+          if (!preserve()) return;
+          completed.current = true;
+          try { if (regionCallback.current(ev.regionId, summary(stateRef.current))) return; }
+          catch { completed.current = false; setReturnFailed(true); setMenuOpen(true); setMapOpen(false); return; }
+          completed.current = false; push('Accès refusé à cette région.');
+        }
+        else if (ev.type === 'capital') { requestReturn(); return; }
         else if (ev.type === 'region') push('Tu entres dans ' + OPEN_REGIONS_V225.find(r => r.id === ev.regionId)!.name + '.');
         else if (ev.type === 'hazard') push(ev.label);
-        else if (ev.type === 'spotted') push(ev.by + ' repère une harde (' + OPEN_HERDS_V225.find(h => h.id === ev.herd)!.name + ').');
+        else if (ev.type === 'spotted') push(ev.by + ' repère une harde (' + openHerdsForV231(stateRef.current).find(h => h.id === ev.herd)!.name + ').');
         else if (ev.type === 'hound') push(ev.text);
         else if (ev.type === 'threat' || ev.type === 'poi' || ev.type === 'npc' || ev.type === 'raid' || ev.type === 'rest') push(ev.text);
         else if (ev.type === 'enemy-down') push(ev.label + ' abattu' + (ev.by === 'toi' ? '.' : ' (' + ev.by + ').'));
-        else if (ev.type === 'down') { push(isMount ? 'Ta monture s’effondre : retour de sécurité.' : modelId === OPEN_FOOT_ID_V227 ? 'Tu t’effondres : les tiens te ramènent.' : 'L’engin est hors d’usage : retour de sécurité.'); onExit(summary(stateRef.current)); return; }
+        else if (ev.type === 'down') { push(isMount ? 'Ta monture s’effondre : retour de sécurité.' : modelId === OPEN_FOOT_ID_V227 ? 'Tu t’effondres : les tiens te ramènent.' : 'L’engin est hors d’usage : retour de sécurité.'); requestReturn(); return; }
         else if (ev.type === 'convoy-loaded' || ev.type === 'convoy-delivered') push(ev.type === 'convoy-loaded' ? 'Chargement arrimé.' : 'Convoi livré.');
       }
-      drawOpenWorldV225(canvasRef.current, stateRef.current);
-      if (++frame % 6 === 0) setHud(stateRef.current);
+      if (checkpointCallback.current && stateRef.current.tick - checkpointTick.current >= Math.round(5 / OPEN_WORLD_V225.step) && !preserve()) return;
+      drawOpenWorldV225(canvasRef.current, stateRef.current, viewRef.current);
+      if (++frame % 6 === 0 || events.length > 0) setHud(stateRef.current);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     const held = controls.current;
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', down); window.removeEventListener('keyup', up);
-      window.removeEventListener('blur', clear); document.removeEventListener('visibilitychange', visibility); held.clear(); };
+    return () => { cancelAnimationFrame(raf); element?.removeEventListener('keydown', down); window.removeEventListener('keyup', up);
+      window.removeEventListener('blur', clear); document.removeEventListener('visibilitychange', visibility); held.clear(); pendingInteract.current = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paused]);
 
@@ -110,14 +298,16 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     if (paused || !pageActivitySnapshotV94()) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
-    controls.current.press('p:' + event.pointerId, [control]);
     canvasRef.current?.focus({ preventScroll: true });
+    controls.current.press('p:' + event.pointerId, [control]);
+    if (control === 'interact') pendingInteract.current = true;
   };
   const pointerUp = (event: ReactPointerEvent<HTMLButtonElement>) => controls.current.release('p:' + event.pointerId);
   const controlKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, control: 'forward' | 'reverse' | 'left' | 'right' | 'brake' | 'boost' | 'interact') => {
     if (paused || (event.key !== 'Enter' && event.key !== ' ') || !pageActivitySnapshotV94()) return;
     event.preventDefault();
     controls.current.press('b:' + control, [control]);
+    if (!event.repeat && control === 'interact') pendingInteract.current = true;
   };
   const controlKeyUp = (event: ReactKeyboardEvent<HTMLButtonElement>, control: string) => {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); controls.current.release('b:' + control); }
@@ -126,102 +316,158 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     ['brake', 'Freiner'], ['boost', 'Poussée'], ['interact', 'Interagir']] as const;
 
   const region = regionAtV225(hud);
-  const conv = hud.convoy ? OPEN_CONVOYS_V225.find(c => c.id === hud.convoy!.id) : null;
-  return <section ref={host} data-homeworld-open-world-v225={modelId} aria-label="Traversée du monde natal"
-    data-open-world-paused={paused} data-open-world-x={hud.x} data-open-world-y={hud.y} data-open-world-tick={hud.tick}
-    data-open-world-distance={hud.distance} data-open-world-speed={hud.speed}>
-    <header><strong>{modelId === OPEN_FOOT_ID_V227 ? 'À pied' : def?.name ?? modelId}</strong> · {region ? region.name : 'Capitale'} · {Math.round(Math.abs(hud.speed))} u/s ·
-      {hud.mode === 'foot' ? <> santé {Math.round(hud.health)} · souffle {Math.round(hud.energy)}</> : <>{isMount ? ' endurance ' : ' énergie '}{Math.round(hud.energy)} · état {Math.round(hud.condition)} · chaleur {Math.round(hud.heat)}</>}
-      {' · prises '}{hud.kills} · lieux {hud.discovered.length}{hud.raid === 'active' ? ' · PILLARDS' : ''}
-      {conv && <> · convoi : {conv.label} ({hud.convoy!.delivered ? 'livré' : hud.convoy!.loaded ? conv.kg + ' kg à bord' : 'à charger'})</>}</header>
-    {paused && <p role="status">Traversée suspendue. Les commandes et le temps de terrain reprendront avec cette scène.</p>}
-    <canvas ref={canvasRef} tabIndex={paused ? -1 : 0} onBlur={() => controls.current.clear()} width={960} height={540} style={{ width: '100%', maxWidth: 960, background: '#11161a' }}
-      aria-label="Monde natal : capitale au centre, routes vers les dix régions, sentiers de frontière" />
-    <div role="group" aria-label="Commandes de traversée" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+  const conv = hud.convoy ? openConvoysForV231(hud).find(c => c.id === hud.convoy!.id) : null;
+  const district = traversalDistrictNameV231(hud);
+  const resume = () => { if (checkpointFailed && !preserve()) return; controls.current.clear(); pendingInteract.current = false; setReturnFailed(false); setMenuOpen(false); setMapOpen(false); };
+  const openMenu = () => { controls.current.clear(); pendingInteract.current = false; setMapOpen(false); setMenuOpen(true); };
+  const openMap = () => { controls.current.clear(); pendingInteract.current = false; if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('atlas'); setMapOpen(true); };
+  const openJournal = () => { controls.current.clear(); pendingInteract.current = false; if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('journal'); setMapOpen(true); };
+  const selectedRegion = mapRegion ?? region?.id ?? 'first-city-ruins';
+  const explorationEnabled = hud.explorationVersion === 232;
+  const progress = explorationProgressV232(discoveries);
+  const regionalProgress = explorationProgressV232(discoveries, selectedRegion);
+  const sites = explorationSitesV232(selectedRegion);
+  const interaction = traversalInteractionHintV232(hud);
+  const nearestUnexplored = explorationEnabled ? [...explorationSitesV232()].filter(site => !discoveries.includes(site.id))
+    .sort((a, b) => Math.hypot(a.x - hud.x, a.y - hud.y) - Math.hypot(b.x - hud.x, b.y - hud.y))[0] : undefined;
+  const pointToSite = (site: { id: string; x: number; y: number; label: string }) => setWaypoint({ x: site.x, y: site.y, label: site.label, siteId: site.id });
+  const routeStatus = routeProgress?.status ?? navigation?.status;
+  const routeDistance = routeProgress?.distance ?? navigation?.distance ?? 0;
+  const routeMessage = routeStatus === 'ready' ? routeProgress?.nextLabel ?? navigation?.nextLabel
+    : routeStatus === 'arrived' ? 'Destination atteinte · approche puis utilise E'
+    : routeStatus === 'off-network' ? 'Rejoins une route ou une approche dégagée pour retrouver le guidage.'
+    : navigation?.message ?? 'Recherche des passages…';
+  const trapDialog = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return;
+    const items = [...event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),select:not(:disabled),a[href],input:not(:disabled),[tabindex="0"]')];
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+  };
+  return <section ref={host} className={`${styles.stage} ${coversViewport ? styles.immersive : ''}`} data-homeworld-open-world-v225={modelId} aria-label="Traversée du monde natal"
+    role={coversViewport ? 'dialog' : undefined} aria-modal={coversViewport ? true : undefined}
+    data-traversal-expanded={expanded}
+    data-open-world-version={initial.worldVersion ?? 225} data-open-world-paused={paused} data-open-world-x={hud.x} data-open-world-y={hud.y} data-open-world-tick={hud.tick}
+    data-open-world-distance={hud.distance} data-open-world-speed={hud.speed} data-exploration-version={hud.explorationVersion ?? ''}
+    data-exploration-discovered={progress.discovered} data-hound-order={hud.hound?.order ?? ''}
+    data-traversal-resumed={startingTicks > 0} data-traversal-checkpoint={!onCheckpoint ? 'disabled' : checkpointFailed ? 'failed' : lastCheckpointTick === null ? 'pending' : 'saved'}
+    data-traversal-recovery={checkpointFailed ? 'checkpoint' : returnFailed ? 'return' : 'none'}
+    data-traversal-route={routeStatus ?? 'none'} data-traversal-route-distance={Math.round(routeDistance)}>
+    <canvas ref={canvasRef} className={styles.canvas} tabIndex={paused ? -1 : 0} onBlur={() => { controls.current.clear(); pendingInteract.current = false; }} width={1600} height={900}
+      aria-label="Traversée libre du monde natal. ZQSD ou flèches pour diriger, E pour interagir, M pour la carte, J pour le carnet, Échap pour la pause." />
+    <header className={styles.heading}>
+      <span className={styles.eyebrow}>Monde natal · Traversée libre</span>
+      <strong>{region ? region.name : 'Les portes de la capitale'}</strong>
+      <span className={styles.district}>{district || (region ? 'Les terres du clan' : 'Route des Forges')}</span>
+    </header>
+    <nav className={styles.actions} aria-label="Vue de la traversée">
+      <button type="button" onClick={openMap} disabled={suspended} aria-keyshortcuts="M">Carte <kbd>M</kbd></button>
+      {explorationEnabled && <button type="button" onClick={openJournal} disabled={suspended} aria-keyshortcuts="J">Carnet <kbd>J</kbd></button>}
+      <button type="button" onClick={openMenu} disabled={suspended} aria-keyshortcuts="Escape">Pause <kbd>Échap</kbd></button>
+      <button type="button" aria-label={expanded ? 'Réduire la vue de traversée' : 'Afficher la traversée en plein écran'} onClick={() => {
+        const focusTerrain = () => canvasRef.current?.focus({ preventScroll: true });
+        const fitWindow = () => { setExpanded(true); focusTerrain(); };
+        if (expanded) { setExpanded(false); focusTerrain(); }
+        else if (document.fullscreenElement === host.current) void document.exitFullscreen().then(focusTerrain).catch(focusTerrain);
+        else if (host.current?.requestFullscreen) void host.current.requestFullscreen().then(focusTerrain).catch(fitWindow);
+        else fitWindow();
+      }}>{expanded ? 'Réduire la vue' : 'Plein écran'}</button>
+    </nav>
+    {conv && <div className={styles.objective}><span>Convoi</span><strong>{conv.label}</strong><small>{hud.convoy!.delivered ? 'Livraison accomplie' : hud.convoy!.loaded ? `${conv.kg} kg à bord · rejoindre la destination` : 'Rejoindre le point de chargement'}</small></div>}
+    {waypoint && <aside className={styles.guidance} aria-label="Guidage de traversée" data-route-status={routeStatus}>
+      <span>{routeStatus === 'ready' ? `${Math.round(routeDistance).toLocaleString('fr-FR')} u par les passages` : routeStatus === 'arrived' ? 'À destination' : 'Repère de destination'}</span>
+      <strong>{waypoint.label}</strong><small>{routeMessage}</small>
+    </aside>}
+    {hud.raid === 'active' && <p className={styles.danger} role="status">Pillards à proximité</p>}
+    <div className={styles.telemetry} aria-label="État du chasseur et de sa traversée">
+      <span className={styles.mode}>{modelId === OPEN_FOOT_ID_V227 ? 'Chasseur à pied' : def?.name ?? modelId}</span>
+      <div className={styles.meters}>
+        <label><span>{hud.mode === 'foot' ? 'Santé' : 'État'} <b>{Math.round(hud.mode === 'foot' ? hud.health : hud.condition)}</b></span><meter min={0} max={100} value={hud.mode === 'foot' ? hud.health : hud.condition} /></label>
+        <label><span>{hud.mode === 'foot' ? 'Souffle' : isMount ? 'Endurance' : 'Énergie'} <b>{Math.round(hud.energy)}</b></span><meter min={0} max={100} value={hud.energy} /></label>
+      </div>
+      <span className={styles.progress}>{hud.visited.length}/10 régions · {hud.discovered.length} lieux · {hud.kills} prises</span>
+      {explorationEnabled && <button type="button" className={styles.journalProgress} onClick={openJournal} disabled={suspended}>{progress.discovered}/60 sites relevés</button>}
+      {startingTicks + hud.tick - initial.tick >= OPEN_TRAVEL_MAX_TICKS_V227 - OPEN_TRAVEL_WARNING_TICKS_V231 && <p className={styles.recordingWarning} role="status">Retour automatique dans moins de deux minutes pour conserver le relevé de cette sortie. Tu pourras repartir après le retour.</p>}
+    </div>
+    {interaction && !paused && <div className={styles.interaction} data-exploration-hint={interaction.siteId} data-interaction-ready={interaction.ready}>
+      <span>{interaction.label}</span><strong>{interaction.ready ? `E · ${interaction.action}` : interaction.reason || `Approche · ${Math.round(interaction.distance)} u`}</strong>
+    </div>}
+    {hud.hound && <div className={styles.houndOrders} role="group" aria-label="Ordres du chien">
+      {HOUND_ORDERS.map(([order, label], index) => <button key={order} type="button" disabled={paused} aria-pressed={hud.hound?.order === order}
+        onClick={() => { pendingHoundOrder.current = order; canvasRef.current?.focus({ preventScroll: true }); }}><kbd>{index + 1}</kbd> {label}</button>)}
+    </div>}
+    <div className={styles.events} aria-live="polite" aria-atomic="false">{feed.slice(0, 2).map((line, index) => <p key={index}>{line}</p>)}</div>
+    <div className={styles.controls} role="group" aria-label="Commandes de traversée">
       {buttons.map(([control, label]) => <button type="button" key={control} disabled={paused}
-        data-open-world-control={control} style={{ touchAction: 'none', minHeight: 44 }}
+        data-open-world-control={control} aria-label={label}
         onPointerDown={event => pointerDown(event, control)} onPointerUp={pointerUp} onPointerCancel={pointerUp} onLostPointerCapture={pointerUp}
         onKeyDown={event => controlKeyDown(event, control)} onKeyUp={event => controlKeyUp(event, control)}
+        onClick={event => { if (control === 'interact' && event.detail === 0 && !paused && pageActivitySnapshotV94()) {
+          canvasRef.current?.focus({ preventScroll: true }); pendingInteract.current = true;
+        } }}
         onBlur={() => controls.current.release('b:' + control)}>{label}</button>)}
     </div>
-    <p>Diriger : flèches / ZQSD · frein : Espace · poussée : Maj · E : porte, chargement, repos au village, parler, fouiller une cache, honorer un sanctuaire, frapper (à pied), filet sur une bête blessée qui fuit{hud.hound ? ' · chien : 1 revenir, 2 pister, 3 rabattre, 4 attaquer' : ''}</p>
-    <ul aria-live="polite">{feed.map((l, i) => <li key={i}>{l}</li>)}</ul>
-    <button type="button" disabled={paused} onClick={() => { if (!paused) onExit(summary(stateRef.current)); }}>Rentrer à la capitale</button>
+    <p className={styles.quickHelp}>ZQSD / flèches · E interagir · Maj accélérer · Espace freiner</p>
+    {(suspended || !pageActive) && !dialogOpen && <div className={styles.suspended} role="status">Traversée suspendue</div>}
+    {dialogOpen && <div className={styles.scrim}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={showMap ? 'Carte du monde natal' : 'Pause de la traversée'} className={showMap ? styles.mapDialog : styles.pauseDialog} onKeyDown={trapDialog}>
+        <header className={styles.dialogHeading}><div><span className={styles.eyebrow}>{showMap ? 'Cartographie du clan' : 'Traversée suspendue'}</span><h2>{showMap ? mapTab === 'journal' ? 'Carnet de terrain' : 'Les dix territoires' : 'La longue chasse'}</h2></div><button type="button" onClick={resume}>Reprendre</button></header>
+        {showMap ? <>
+          {explorationEnabled && <nav className={styles.mapTabs} aria-label="Pages du carnet">
+            <button type="button" aria-pressed={mapTab === 'atlas'} onClick={() => setMapTab('atlas')}>Atlas des régions</button>
+            <button type="button" aria-pressed={mapTab === 'journal'} onClick={() => setMapTab('journal')}>Relevés · {progress.discovered}/60</button>
+            {nearestUnexplored && <button type="button" onClick={() => { pointToSite(nearestUnexplored); setMapRegion(nearestUnexplored.region); }}>Repérer le site le plus proche</button>}
+          </nav>}
+          {mapTab === 'atlas' ? <canvas ref={mapRef} width={960} height={720} className={styles.worldMap}
+            onClick={event => { const canvas = event.currentTarget, bounds = canvas.getBoundingClientRect();
+              const scale = Math.min(bounds.width / canvas.width, bounds.height / canvas.height), width = canvas.width * scale, height = canvas.height * scale;
+              const target = traversalWaypointAtMapV232(hud, (event.clientX - bounds.left - (bounds.width - width) / 2) / width, (event.clientY - bounds.top - (bounds.height - height) / 2) / height); if (target) setWaypoint(target); }}
+            aria-label="Carte des dix régions et des sites. Choisis aussi une destination dans la liste pour placer un repère." /> :
+            <div className={styles.journalEntries} aria-label="Relevés de la région">
+              <p className={styles.journalSummary}>{regionalProgress.discovered}/{regionalProgress.total} sites relevés · {openRegionsForV231(hud).find(target => target.id === selectedRegion)?.name}</p>
+              {sites.map(site => { const known = discoveries.includes(site.id); return <article key={site.id} className={styles.journalEntry} data-exploration-entry={site.id} data-discovered={known}>
+                <span className={styles.siteType}>{SITE_KINDS[site.kind]} · {known ? 'Consigné' : 'À explorer'}</span>
+                <h3>{site.label}</h3><p>{known ? site.line : 'Rejoins ce lieu et examine-le pour inscrire son relevé dans ton carnet.'}</p>
+                <button type="button" onClick={() => pointToSite(site)} aria-pressed={waypoint?.label === site.label}>Placer un repère · {Math.round(Math.hypot(site.x - hud.x, site.y - hud.y)).toLocaleString('fr-FR')} u</button>
+              </article>; })}
+            </div>}
+          <div className={styles.destinations} aria-label="Choisir un repère de navigation">
+            {explorationEnabled && <label className={styles.regionPicker}>Région du carnet<select value={selectedRegion} onChange={event => setMapRegion(event.target.value as HomeworldRegionIdV68)}>
+              {openRegionsForV231(hud).map(target => <option key={target.id} value={target.id}>{target.name}</option>)}
+            </select></label>}
+            {mapTab === 'atlas' && openRegionsForV231(hud).map(target => <button type="button" key={target.id} data-traversal-destination={target.id} aria-pressed={waypoint?.label === target.name} onClick={() => { setWaypoint({ ...target.gate, label: target.name }); setMapRegion(target.id); }}>{target.name}</button>)}
+            {explorationEnabled && <div className={styles.sectorDestinations}><h3>Sites de la région</h3>{sites.map(site => <button key={site.id} type="button" data-traversal-site={site.id} onClick={() => pointToSite(site)} aria-pressed={waypoint?.label === site.label}>
+              <span>{site.label}</span><small>{SITE_KINDS[site.kind]} · {discoveries.includes(site.id) ? 'Consigné' : 'À explorer'}</small>
+            </button>)}</div>}
+            {waypoint && <div className={styles.activeWaypoint}><strong>{waypoint.label}</strong><span>{routeMessage}</span>
+              {routeStatus === 'ready' && <span>{Math.round(routeDistance).toLocaleString('fr-FR')} u par les passages praticables</span>}
+              <button type="button" onClick={() => setWaypoint(null)}>Effacer le repère</button></div>}
+          </div>
+          <p>Choisis une porte ou un site pour tracer un itinéraire par les passages praticables. Sur le terrain, le cercle clair indique le prochain passage. Hors du réseau, rejoins une route dégagée pour retrouver le guidage. Les relevés rapportés se retrouvent lors des prochaines sorties.</p>
+        </> : <>
+          <p className={styles.pauseLocation}>{region?.name ?? 'Capitale'}{district ? ` · ${district}` : ''}</p>
+          {onCheckpoint && <div className={styles.checkpointStatus} role={checkpointFailed || returnFailed ? 'alert' : 'status'}>
+            <strong>{checkpointFailed ? 'La sortie attend sa sauvegarde' : returnFailed ? 'Le retour attend sa confirmation' : 'Reprise de la traversée disponible'}</strong>
+            <p>{checkpointFailed ? 'La progression reste ouverte ici. Réessaie de la conserver avant de fermer cette page.' : returnFailed ? 'Le retour n’a pas pu être enregistré. Ton relevé est conservé : réessaie sans quitter cette page.' : 'La position, les découvertes et les ordres de cette sortie sont conservés. Depuis le garage, tu pourras reprendre après avoir fermé le jeu.'}</p>
+            {checkpointFailed && <button type="button" onClick={() => preserve()}>Réessayer la sauvegarde</button>}
+          </div>}
+          <dl className={styles.instructions}>
+            <div><dt>Se déplacer</dt><dd>Flèches ou ZQSD · Maj : poussée · Espace : frein</dd></div>
+            <div><dt>Interagir</dt><dd>E : porte, convoi, village, cache, sanctuaire, attaque ou filet selon la proximité</dd></div>
+            <div><dt>Durée de sortie</dt><dd>30 minutes de terrain actif au maximum. Un avertissement précède le retour automatique ; la pause et la carte arrêtent ce temps.</dd></div>
+            <div><dt>Lire le terrain</dt><dd>Les rampes donnent accès aux terrasses. Les ponts et les gués franchissent les coupures du relief.</dd></div>
+            {explorationEnabled && <div><dt>Explorer</dt><dd>J ouvre le carnet des 60 sites. Arrête-toi à portée et utilise E pour examiner, fouiller, relever un panorama ou te reposer à une halte sûre.</dd></div>}
+            {hud.hound && <div><dt>Chien de chasse</dt><dd>1 : revenir · 2 : pister · 3 : rabattre · 4 : attaquer</dd></div>}
+          </dl>
+          <div className={styles.zoomControls} role="group" aria-label="Distance de la caméra"><span>Caméra</span>{[[.8, 'Vue large'], [1, 'Standard'], [1.25, 'Vue proche']].map(([value, name]) => <button type="button" key={name} aria-pressed={zoom === value} onClick={() => setZoom(Number(value))}>{name}</button>)}</div>
+          <div className={styles.pauseFooter}><button type="button" onClick={openMap}>Consulter la carte</button>{explorationEnabled && <button type="button" onClick={openJournal}>Lire le carnet</button>}<button type="button" disabled={suspended} onClick={() => requestReturn()}>{returnFailed ? 'Réessayer le retour' : 'Rentrer à la capitale'}</button></div>
+        </>}
+      </div>
+    </div>}
   </section>;
 }
 
-// ——— Rendu Canvas 2D (vue de dessus, caméra centrée) ———
-let biomeCache: HTMLCanvasElement | null = null;
-function biomeMap(): HTMLCanvasElement {
-  if (biomeCache) return biomeCache;
-  const W = OPEN_WORLD_V225, k = 40, c = document.createElement('canvas');
-  c.width = W.width / k; c.height = W.height / k;
-  const g = c.getContext('2d')!;
-  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
-    const r = regionAtV225({ x: x * k, y: y * k });
-    g.fillStyle = r ? r.color : '#3b3530'; g.fillRect(x, y, 1, 1);
-  }
-  return (biomeCache = c);
-}
-export function drawOpenWorldV225(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225) {
-  const g = canvas?.getContext('2d'); if (!canvas || !g) return;
-  const W = OPEN_WORLD_V225, cw = canvas.width, ch = canvas.height, ox = s.x - cw / 2, oy = s.y - ch / 2;
-  g.imageSmoothingEnabled = false;
-  g.drawImage(biomeMap(), ox / 40, oy / 40, cw / 40, ch / 40, 0, 0, cw, ch);
-  const region = regionAtV225(s);
-  if (hazardActiveV225(region, s.tick)) { g.fillStyle = 'rgba(255,140,60,.12)'; g.fillRect(0, 0, cw, ch); }
-  g.lineCap = 'round';
-  g.strokeStyle = '#b9a98a'; g.lineWidth = 90; g.globalAlpha = .45;
-  for (const [a, b] of openRoadsV225()) { g.beginPath(); g.moveTo(a.x - ox, a.y - oy); g.lineTo(b.x - ox, b.y - oy); g.stroke(); }
-  g.globalAlpha = 1; g.lineWidth = 6; g.setLineDash([24, 18]);
-  for (const t of FRONTIER_TRAILS_V225) {
-    const open = s.openTrails.some(o => o[0] === t[0] && o[1] === t[1]);
-    const [a, b] = openTrailV225(t); g.strokeStyle = open ? '#d9c38f' : 'rgba(80,80,80,.6)';
-    g.beginPath(); g.moveTo(a.x - ox, a.y - oy); g.lineTo(b.x - ox, b.y - oy); g.stroke();
-  }
-  g.setLineDash([]);
-  g.fillStyle = '#2a2420'; g.beginPath(); g.arc(W.capital.x - ox, W.capital.y - oy, W.capital.radius, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#e8d7a8'; g.font = '14px sans-serif';
-  for (const p of Object.values(CAPITAL_PLACES_V225)) { g.fillRect(p.x - ox - 6, p.y - oy - 6, 12, 12); g.fillText(p.label, p.x - ox + 10, p.y - oy + 4); }
-  for (const r of OPEN_REGIONS_V225) { g.strokeStyle = '#f2e3b3'; g.lineWidth = 3; g.strokeRect(r.gate.x - ox - 40, r.gate.y - oy - 40, 80, 80); g.fillText('Porte · ' + r.name, r.gate.x - ox - 40, r.gate.y - oy - 50); }
-  const cx0 = Math.floor(ox / W.cell) - 1, cy0 = Math.floor(oy / W.cell) - 1;
-  g.fillStyle = '#1c1a18';
-  for (let cx = cx0; cx < cx0 + cw / W.cell + 3; cx++) for (let cy = cy0; cy < cy0 + ch / W.cell + 3; cy++)
-    for (const o of obstaclesInCellV225(cx, cy)) { g.beginPath(); g.arc(o.x - ox, o.y - oy, o.r, 0, Math.PI * 2); g.fill(); }
-  for (const h of OPEN_HERDS_V225) {
-    if (s.hound?.down.includes(h.id)) continue;
-    const p = herdPositionV225(h, s.tick, s.hound?.driven[h.id] ?? null);
-    g.fillStyle = s.hound?.marked === h.id ? '#ffcf4a' : '#d8d1c0';
-    for (let i = 0; i < h.count; i++) { g.beginPath(); g.ellipse(p.x - ox + (i % 3) * 22, p.y - oy + Math.floor(i / 3) * 18, 9, 6, 0, 0, Math.PI * 2); g.fill(); }
-  }
-  g.font = '13px sans-serif';
-  for (const p of LIFE_POIS_V227) {
-    const a = lifeAnchorV227(p.region, p.at); if (Math.abs(a.x - s.x) > cw || Math.abs(a.y - s.y) > ch) continue;
-    const known = s.discovered.includes(p.id);
-    g.fillStyle = known ? '#f3d27a' : 'rgba(243,210,122,.35)'; g.beginPath(); g.moveTo(a.x - ox, a.y - oy - 14); g.lineTo(a.x - ox + 12, a.y - oy + 8); g.lineTo(a.x - ox - 12, a.y - oy + 8); g.fill();
-    if (known) g.fillText(p.label, a.x - ox + 14, a.y - oy);
-  }
-  for (const t of LIFE_TRAVELLERS_V227) {
-    const p = travellerPositionV227(t.id, s.tick); if (Math.abs(p.x - s.x) > cw || Math.abs(p.y - s.y) > ch) continue;
-    g.fillStyle = '#9ec7e8'; g.fillRect(p.x - ox - 7, p.y - oy - 7, 14, 14);
-  }
-  for (const [key, e] of Object.entries(s.enemies)) {
-    if (e.phase === 'down' || Math.abs(e.x - s.x) > cw || Math.abs(e.y - s.y) > ch) continue;
-    const beh = key.startsWith('pillard#') ? 'pack' : enemyDefV227(key).behavior;
-    const hidden = e.phase === 'dormant' && (beh === 'burrow' || beh === 'submerged' || beh === 'ambush' || beh === 'dive' || beh === 'surge');
-    if (e.phase === 'warning') { g.strokeStyle = 'rgba(255,90,60,.8)'; g.lineWidth = 3; g.beginPath(); g.arc(e.x - ox, e.y - oy, 40 + (e.t % 20), 0, Math.PI * 2); g.stroke(); }
-    if (hidden) continue;
-    g.fillStyle = e.phase === 'retreat' ? '#8c5a4a' : '#d4462f'; g.beginPath(); g.arc(e.x - ox, e.y - oy, beh === 'pack' ? 10 : 20, 0, Math.PI * 2); g.fill();
-  }
-  for (const p of Object.values(s.patrols)) { if (Math.abs(p.x - s.x) > cw || Math.abs(p.y - s.y) > ch) continue; g.fillStyle = '#e0b04a'; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(p.x - ox + i * 18, p.y - oy, 8, 0, Math.PI * 2); g.fill(); } }
-  for (const c of s.companions) { g.fillStyle = c.kind === 'hound' ? '#c2733e' : '#7fb0a6'; g.beginPath(); g.arc(c.x - ox, c.y - oy, c.kind === 'hound' ? 8 : 11, 0, Math.PI * 2); g.fill(); }
-  for (const v of OPEN_CONVOYS_V225) if (s.convoy?.id === v.id) {
-    const p = s.convoy.loaded ? v.to : v.from; g.strokeStyle = '#ffcf4a'; g.lineWidth = 4; g.beginPath(); g.arc(p.x - ox, p.y - oy, 60, 0, Math.PI * 2); g.stroke();
-  }
-  g.save(); g.translate(cw / 2, ch / 2); g.rotate(s.heading);
-  g.fillStyle = '#e6e2d6'; g.beginPath(); g.moveTo(26, 0); g.lineTo(-18, 14); g.lineTo(-12, 0); g.lineTo(-18, -14); g.closePath(); g.fill(); g.restore();
-  // Mini-carte.
-  const mw = 180, mh = 135; g.globalAlpha = .9; g.drawImage(biomeMap(), cw - mw - 10, 10, mw, mh); g.globalAlpha = 1;
-  g.strokeStyle = '#000'; g.strokeRect(cw - mw - 10, 10, mw, mh);
-  g.fillStyle = '#fff'; g.fillRect(cw - mw - 10 + s.x / W.width * mw - 2, 10 + s.y / W.height * mh - 2, 4, 4);
+/** Retained export for the native scene QA harness. */
+export function drawOpenWorldV225(canvas: HTMLCanvasElement | null, state: OpenWorldStateV225, view: TraversalViewV231 = {}) {
+  drawTraversalWorldV231(canvas, state, view);
 }
