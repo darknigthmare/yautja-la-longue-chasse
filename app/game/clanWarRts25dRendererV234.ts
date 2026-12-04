@@ -2,12 +2,14 @@ import { createWarRts25dV234, elevationWarRts25dV234, visibleWarRts25dEnemiesV23
 import { clanWarFieldArt } from "./systems/clanWarFieldArt";
 import { resolveCombatArtV235, combatFrameV235, getClanWarEffectV235, getClanWarTerrainV235, CLAN_WAR_COMBAT_ART_V235 } from "./systems/clanWarCombatArtV235";
 import { resolveDirectionalArtV236 } from "./systems/clanWarDirectionalArtV236";
+import { updateCombatPresentationV237, combatShotSemanticV237, combatEffectVisibleV237, type CombatPresentationV237, type CombatShotReceiptV237 } from "./systems/clanWarCombatPresentationV237";
 import { previewWarRtsBuildV236, warRtsStructureActiveV236, WAR_RTS_TACTICAL_BALANCE_V236, type WarRtsTacticsV236, type WarRtsStateV236 } from "./systems/clanWarRtsTacticsV236";
 import type { RtsPlanningV236 } from "./ClanWarRtsTacticsPanelV236";
 import type { WarRtsLogisticsV235 } from "./systems/clanWarRtsLogisticsV235";
+import { warRtsMissionTargetsV237, type WarRtsStateV237, type WarRtsMissionTargetV237 } from "./systems/clanWarRtsMissionContractsV237";
 import terrainArt from "./data/clanWarTerrainArtV234.json";
 
-export type RtsFieldV234 = ReturnType<typeof createWarRts25dV234> & { logisticsV235?: WarRtsLogisticsV235; tacticsV236?: WarRtsTacticsV236 };
+export type RtsFieldV234 = ReturnType<typeof createWarRts25dV234> & { logisticsV235?: WarRtsLogisticsV235; tacticsV236?: WarRtsTacticsV236; missionV237?: WarRtsStateV237["missionV237"] };
 export type RtsActorV234 = RtsFieldV234["units"][number];
 export interface FieldPointV234 { x: number; y: number }
 export interface RtsCameraV234 extends FieldPointV234 { zoom: number }
@@ -27,6 +29,11 @@ const placementChecks = new WeakMap<HTMLCanvasElement, { checkedAt: number; miss
 const workReceipts = new WeakMap<HTMLCanvasElement, { mission: string; time: number; progress: Map<string, number>; working: Map<string, number>; destroyed: Set<string>; breaks: { x: number; y: number; at: number }[] }>();
 const fogCanvases = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
 const medicalReceipts = new WeakMap<HTMLCanvasElement, { mission: string; time: number; seen: Set<string>; pulses: { at: number; x: number; y: number }[] }>();
+const combatReceipts = new WeakMap<HTMLCanvasElement, CombatPresentationV237>();
+export function resetRtsPresentationV237(canvas: HTMLCanvasElement | null) {
+  if (!canvas) return;
+  combatReceipts.delete(canvas); medicalReceipts.delete(canvas); workReceipts.delete(canvas);
+}
 const noise = (x: number, y: number, seed = 0) => {
   const n = Math.sin(x * 127.1 + y * 311.7 + seed * .013) * 43758.5453;
   return n - Math.floor(n);
@@ -201,20 +208,33 @@ function combatEffect(ctx: CanvasRenderingContext2D, id: string, age: number, x:
   ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
   ctx.drawImage(img, -frame.pivot[0] * scale, -frame.pivot[1] * scale, frame.width * scale, frame.height * scale); ctx.restore(); return true;
 }
-function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: RtsFieldV234, p: FieldPointV234, zoom: number, selected: boolean, reduced: boolean) {
+function missionPropV237(state: RtsFieldV234, target: WarRtsMissionTargetV237): string {
+  const object = state.missionV237?.objects.find(item => item.id === target.id);
+  if (object) return object.kind === "regulator" ? "mission-regulator" : object.kind === "beacon" || object.kind === "decoy" ? "mission-portable-beacon" : "supply-sealed";
+  const device = state.missionV237?.devices.find(item => item.id === target.id);
+  if (device?.kind === "valve") return device.phase === "ready" ? "mission-valve-open" : "mission-valve-closed";
+  if (device?.kind === "circuit") return device.integrity <= 0 ? "mission-circuit-destroyed" : "mission-circuit-intact";
+  if (device?.kind === "filter") return "core-active";
+  if (device?.kind === "guard-post") return "W3-S07";
+  return "beacon-active";
+}
+function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: RtsFieldV234, p: FieldPointV234, zoom: number, selected: boolean, reduced: boolean, receipt?: CombatShotReceiptV237) {
   const ally = unit.side === "ally", moving = unit.path.length > 0;
   const color = ally ? "#b3d48b" : "#ef785d";
   ctx.save(); ctx.translate(p.x, p.y); ctx.scale(zoom, zoom);
   ctx.fillStyle = "rgba(0,7,4,.5)"; ctx.beginPath(); ctx.ellipse(4, 2, 19, 7, .07, 0, Math.PI * 2); ctx.fill();
   if (selected) { ctx.strokeStyle = "#d8ed9c"; ctx.lineWidth = 1.8; ctx.fillStyle = "rgba(182,217,110,.13)"; ctx.beginPath(); ctx.ellipse(0, 1, 23, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  const attackAge = receipt ? state.time - receipt.at : Infinity;
+  const shotFacing = receipt && attackAge < 1.2 ? receipt.facing : unit.facing;
+  const attackFacing = Math.cos(shotFacing) - Math.sin(shotFacing) < 0 ? "left" : "right";
+  const attackArt = receipt && !reduced ? resolveCombatArtV235(unit.unitId, attackFacing, "attack", combatShotSemanticV237(unit.unitId)) : null;
+  const attacking = attackArt?.motion === "attack" && attackAge >= 0 && attackAge < attackArt.frames.length / attackArt.fps;
   const facing = Math.cos(unit.facing) - Math.sin(unit.facing) < 0 ? "left" : "right";
-  const shot = state.effects.find(effect => effect.kind === "shot" && effect.sourceId === unit.id);
-  const desiredMotion = shot && !reduced ? "attack" : moving && !reduced ? "walk" : "idle";
-  const motion = resolveCombatArtV235(unit.unitId, facing, desiredMotion);
+  const motion = attacking ? attackArt : resolveCombatArtV235(unit.unitId, facing, moving && !reduced ? "walk" : "idle");
   let drawn = false;
   // The new angles are real stationary views. Keep true walk/attack cycles
   // while acting; a turnaround must never be sold as a moving animation.
-  const directional = !moving && !shot ? resolveDirectionalArtV236(unit.unitId, unit.facing) : null;
+  const directional = !moving && !attacking ? resolveDirectionalArtV236(unit.unitId, unit.facing) : null;
   if (directional) {
     const frame = directional.frames[0], img = spriteImage(frame.src);
     if (img) { const scale = 68 / directional.referenceBodyHeight; ctx.drawImage(img, 0, 0, frame.width, frame.height, -frame.pivot[0] * scale, -frame.pivot[1] * scale, frame.width * scale, frame.height * scale); drawn = true; }
@@ -222,7 +242,7 @@ function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: Rts
   if (!drawn && motion && motion.frames.length) {
     // Prime the whole independent sequence once; never flash another identity while it loads.
     for (const candidate of motion.frames) spriteImage(candidate.src);
-    const frame = combatFrameV235(motion, reduced ? 0 : motion.motion === "attack" && shot ? Math.max(0, .22 - shot.life) : state.time);
+    const frame = combatFrameV235(motion, reduced ? 0 : attacking ? attackAge : state.time);
     const requested = spriteImage(frame.src), chosen = requested ? frame : motion.frames[0];
     const img = requested ?? spriteImage(chosen.src);
     if (img) { const [x, y, w, h] = chosen.rect, scale = 68 / motion.referenceBodyHeight; ctx.drawImage(img, x, y, w, h, -chosen.pivot[0] * scale, -chosen.pivot[1] * scale, w * scale, h * scale); drawn = true; }
@@ -241,6 +261,12 @@ function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: Rts
   if (state.tacticsV236?.structures.some(work => work.kit.carrierId === unit.id && work.kit.state === "carried")) {
     ctx.strokeStyle = "#d2ba77"; ctx.lineWidth = 1.5; ctx.strokeRect(21, -28, 12, 12); ctx.beginPath(); ctx.moveTo(24, -23); ctx.lineTo(30, -23); ctx.moveTo(27, -26); ctx.lineTo(27, -19); ctx.stroke();
   }
+  const missionCargo = state.missionV237?.objects.find(object => object.status === "carried" && object.carrierId === unit.id);
+  if (missionCargo) {
+    const art = missionCargo.kind === "regulator" ? "mission-regulator" : missionCargo.kind === "beacon" || missionCargo.kind === "decoy" ? "mission-portable-beacon" : "supply-sealed";
+    fieldProp(ctx, art, -25, -13, 23);
+  }
+  if (selected && state.missionV237?.extraction.requestedUnitIds.includes(unit.id)) { ctx.fillStyle = "#bfdcc7"; ctx.font = "10px system-ui"; ctx.textAlign = "center"; ctx.fillText("EN RETOUR", 0, -100); }
   if (selected && state.tacticsV236?.stances[unit.id] === "hold-fire") { ctx.fillStyle = "#c2b992"; ctx.font = "11px system-ui"; ctx.textAlign = "center"; ctx.fillText("CESSEZ-LE-FEU", 0, -89); }
   if (moving && !reduced && !state.paused) { ctx.globalAlpha = .4; combatEffect(ctx, "dust-step", state.time % .4, -4, 8, 35); }
   ctx.restore();
@@ -393,6 +419,13 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   ctx.drawImage(ground.canvas, (ground.x - center.x) * z + width / 2, (ground.y - center.y) * z + height / 2, ground.canvas.width / ground.scale * z, ground.canvas.height / ground.scale * z);
   const project = (p: FieldPointV234) => rtsWorldToScreenV234(p, state, camera, viewport), palette = groundPalette(state);
   const drawables: { depth: number; draw: () => void }[] = [];
+  const physicalMission = state.missionV237?.mode === "physical";
+  const missionTargets = physicalMission ? warRtsMissionTargetsV237(state as WarRtsStateV237).filter(target => target.known) : [];
+  const visibleEnemies = new Set(visibleWarRts25dEnemiesV234(state).map(u => u.id));
+  const observedEffects = state.effects.filter(effect => combatEffectVisibleV237(effect, visibleEnemies,
+    effect.kind === "impact" || effect.side === "enemy" && effect.kind !== "shot" ? visiblePointWarRts25dV234(state, effect) : true));
+  const combatMemory = updateCombatPresentationV237(combatReceipts.get(ctx.canvas), { mission: state.mission, time: state.time, nextEffect: state.nextEffect, effects: observedEffects });
+  combatReceipts.set(ctx.canvas, combatMemory);
   const workMemory = updateWorkReceipts(ctx, state);
   for (const obstacle of state.terrain.obstacles) {
     if (obstacle.id.startsWith("W236-")) continue;
@@ -426,12 +459,11 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
     drawables.push({ depth: cover.x + cover.y, draw: () => { ctx.save(); ctx.translate(p.x, p.y); ctx.scale(z, z); if (!terrainSprite(ctx, state.map.worldStratum === "subsurface" ? "glow-mushrooms" : "fern-dense", 0, 0, 42)) drawCover(ctx, { x: 0, y: 0 }, cover.radius * .9, palette, cover.x + cover.y); ctx.restore(); } });
   }
   const environment = warRtsEnvironmentalWindowV234(state);
-  for (const hazard of state.terrain.hazards) {
+  for (const hazard of physicalMission ? [] : state.terrain.hazards) {
     const p = project(hazard); ctx.strokeStyle = environment.active ? "#ef8f52" : "#d8c27688"; ctx.fillStyle = environment.active ? "#a84f3438" : "#b59e4420"; ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.ellipse(p.x, p.y, hazard.radius * z, hazard.radius * z * .5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = environment.active ? "#f2b879" : "#b9af7d"; ctx.font = "bold 14px system-ui"; ctx.textAlign = "center"; ctx.fillText("!", p.x, p.y + 4);
   }
-  const visibleEnemies = new Set(visibleWarRts25dEnemiesV234(state).map(u => u.id));
   for (const unit of state.units) {
     if (unit.status !== "active" || unit.hp <= 0 || (unit.side === "enemy" && !visibleEnemies.has(unit.id))) continue;
     const p = project(unit); if (p.x < -90 || p.x > width + 90 || p.y < -100 || p.y > height + 90) continue;
@@ -439,12 +471,16 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
       ctx.beginPath(); ctx.moveTo(p.x, p.y); for (const point of unit.path) { const q = project(point); ctx.lineTo(q.x, q.y); }
       ctx.strokeStyle = "rgba(205,229,151,.37)"; ctx.lineWidth = 1; ctx.setLineDash([6, 5]); ctx.stroke(); ctx.setLineDash([]);
     }
-    drawables.push({ depth: unit.x + unit.y + 4, draw: () => drawActor(ctx, unit, state, p, z, selected.has(unit.id), render.reducedMotion) });
+    drawables.push({ depth: unit.x + unit.y + 4, draw: () => drawActor(ctx, unit, state, p, z, selected.has(unit.id), render.reducedMotion, combatMemory.shots.get(unit.id)) });
   }
-  const extraction = project(state.terrain.extraction);
-  ctx.strokeStyle = "#a2caca"; ctx.lineWidth = 1.3; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.ellipse(extraction.x, extraction.y, 50 * z, 24 * z, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+  const extractionPoint = physicalMission ? state.missionV237!.extraction : state.terrain.extraction;
+  const extraction = project(extractionPoint);
+  ctx.setLineDash([12, 8]);
+  if (physicalMission) groundRing(ctx, project, extractionPoint, state.missionV237!.extraction.radius, "#a2caca", .05);
+  else { ctx.strokeStyle = "#a2caca"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.ellipse(extraction.x, extraction.y, 50 * z, 24 * z, 0, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.setLineDash([]);
   if (!state.logisticsV235) drawables.push({ depth: state.terrain.extraction.x + state.terrain.extraction.y - 30, draw: () => fieldProp(ctx, "relay-active", extraction.x - 25 * z, extraction.y - 10 * z, 78 * z) });
-  if (state.extractionRequested && !render.reducedMotion) combatEffect(ctx, "extraction-ring", state.time, extraction.x, extraction.y + 15 * z, 128 * z);
+  if ((state.extractionRequested || state.missionV237?.extraction.requestedUnitIds.length) && !render.reducedMotion) combatEffect(ctx, "extraction-ring", state.time, extraction.x, extraction.y + 15 * z, 128 * z);
   for (const post of state.logisticsV235?.posts ?? []) {
     if (post.owner !== "ally" && !visiblePointWarRts25dV234(state, post)) continue;
     const p = project(post), color = post.owner === "ally" ? "#b3d48b" : post.owner === "enemy" ? "#ec9878" : "#d2be86";
@@ -490,20 +526,47 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
     } });
     if (site.kit.state === "ground") { const kit = project(site.kit); drawables.push({ depth: site.kit.x + site.kit.y, draw: () => fieldProp(ctx, "supply-open", kit.x, kit.y, 26 * z) }); }
   }
-  const currentObjective = state.objectives.find(o => !o.completed);
-  for (const objective of state.objectives) {
+  const currentObjective = physicalMission ? null : state.objectives.find(o => !o.completed);
+  for (const objective of physicalMission ? [] : state.objectives) {
     const p = project(objective); if (p.x < -100 || p.x > width + 100 || p.y < -100 || p.y > height + 100) continue;
     drawables.push({ depth: objective.x + objective.y, draw: () => {
       fieldProp(ctx, objective.completed ? "beacon-disabled" : objective.kind === "repair" || objective.kind === "install" ? "core-active" : "beacon-active", p.x, p.y, 70 * z);
     } });
   }
-  if (state.escort && !state.escort.extracted) {
+  if (!physicalMission && state.escort && !state.escort.extracted) {
     const escort = state.escort, p = project(escort);
     const known = escort.secured || visiblePointWarRts25dV234(state, escort);
     if (known) drawables.push({ depth: escort.x + escort.y, draw: () => fieldProp(ctx, "supply-sealed", p.x, p.y, 34 * z) });
   }
+  for (const target of missionTargets) {
+    if (target.kind === "unit" || target.kind === "extraction" || target.carrierId) continue;
+    const object = state.missionV237?.objects.find(item => item.id === target.id);
+    if (object && ["extracted", "lost", "delivered"].includes(object.status)) continue;
+    const p = project(target);
+    if (p.x < -90 || p.x > width + 90 || p.y < -100 || p.y > height + 80) continue;
+    const device = state.missionV237?.devices.find(item => item.id === target.id);
+    const size = target.kind === "object" ? 32 : device?.kind === "valve" ? 44 : 64;
+    groundRing(ctx, project, target, target.kind === "object" ? 22 : device?.radius ?? 38, "#d8c384", .06);
+    drawables.push({ depth: target.x + target.y, draw: () => {
+      fieldProp(ctx, missionPropV237(state, target), p.x, p.y, size * z);
+      if (device && device.integrity < device.maxIntegrity) {
+        ctx.fillStyle = "#17271e"; ctx.fillRect(p.x - 22 * z, p.y - (size + 8) * z, 44 * z, 4 * z);
+        ctx.fillStyle = device.integrity > device.maxIntegrity * .35 ? "#b3c58a" : "#e29a76";
+        ctx.fillRect(p.x - 22 * z, p.y - (size + 8) * z, 44 * z * device.integrity / Math.max(1, device.maxIntegrity), 4 * z);
+      }
+    } });
+  }
+  for (const screen of state.missionV237?.weather.phase === "active" ? state.missionV237.weather.screens : []) {
+    const at = { x: screen.x + screen.width / 2, y: screen.y + screen.height / 2 }, p = project(at);
+    drawables.push({ depth: at.x + at.y + 40, draw: () => {
+      ctx.save(); ctx.translate(p.x, p.y - 20 * z); ctx.scale(1, .6);
+      const radius = Math.max(45, (screen.width + screen.height) * .5) * z;
+      const cloud = ctx.createRadialGradient(0, 0, 0, 0, 0, radius); cloud.addColorStop(0, "rgba(190,205,186,.46)"); cloud.addColorStop(1, "rgba(176,197,173,0)");
+      ctx.fillStyle = cloud; ctx.fillRect(-radius, -radius, radius * 2, radius * 2); ctx.restore();
+    } });
+  }
   drawables.sort((a, b) => a.depth - b.depth).forEach(item => item.draw());
-  for (const effect of state.effects) {
+  for (const effect of observedEffects) {
     const p = project(effect), to = effect.toX === undefined ? p : project({ x: effect.toX, y: effect.toY ?? effect.y });
     const source = state.units.find(u => u.id === effect.sourceId), plasma = source?.unitId === "W3-U14";
     const age = Math.max(0, .22 - effect.life);
@@ -531,11 +594,32 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   if (!render.reducedMotion) for (const burst of workMemory?.breaks ?? []) { const p = project(burst); combatEffect(ctx, "cover-break", state.time - burst.at, p.x, p.y, 95 * z); }
   drawMedicalPulses(ctx, state, render);
   drawFog(ctx, state, render);
+  for (const target of missionTargets) {
+    if (target.carrierId || target.kind === "unit") continue;
+    const object = state.missionV237?.objects.find(item => item.id === target.id);
+    if (object && ["extracted", "lost", "delivered"].includes(object.status)) continue;
+    const p = project(target);
+    if (p.x < 40 || p.x > width - 40 || p.y < 115 || p.y > height - 20) continue;
+    ctx.fillStyle = target.kind === "extraction" ? "#b8d5c3" : "#ecdbab"; ctx.font = "600 11px system-ui"; ctx.textAlign = "center";
+    ctx.fillText(target.label, p.x, p.y - (target.kind === "object" ? 45 : target.kind === "extraction" ? 34 : 80) * z);
+    if (target.progress !== undefined && target.required && target.progress > 0 && target.progress < target.required) {
+      ctx.fillStyle = "#192c20"; ctx.fillRect(p.x - 24 * z, p.y + 10 * z, 48 * z, 3 * z);
+      ctx.fillStyle = "#d9c88c"; ctx.fillRect(p.x - 24 * z, p.y + 10 * z, 48 * z * target.progress / target.required, 3 * z);
+    }
+  }
+  if (state.missionV237?.weather.kind === "wind" && state.missionV237.weather.phase === "active" && !render.reducedMotion) {
+    ctx.save(); ctx.strokeStyle = "rgba(202,213,181,.16)"; ctx.lineWidth = 1;
+    for (let i = 0; i < 16; i++) {
+      const x = ((i * 193 + state.time * 260) % (width + 170)) - 85, y = (i * 101) % height;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 75, y + 9); ctx.stroke();
+    }
+    ctx.restore();
+  }
   for (const post of state.logisticsV235?.posts ?? []) {
     if (post.owner !== "ally" && !visiblePointWarRts25dV234(state, post)) continue;
     const p = project(post); if (p.x < 40 || p.x > width - 40 || p.y < 115 || p.y > height - 20) continue;
     ctx.fillStyle = post.owner === "ally" ? "#ccdba4" : "#dfc58e"; ctx.font = "600 11px system-ui"; ctx.textAlign = "center";
-    ctx.fillText(post.kind === "depot" ? post.medical.phase === "ready" ? "DÉPÔT · SOINS" : "DÉPÔT DE RETOUR" : `${post.owner === "ally" ? "RÉSERVE" : "POSTE À SÉCURISER"} · ${post.reserve} RAV`, p.x, p.y - (post.kind === "depot" ? 104 : 75) * z);
+    ctx.fillText(post.kind === "depot" ? post.medical.phase === "ready" ? "DÉPÔT · SOINS" : "DÉPÔT LOGISTIQUE" : `${post.owner === "ally" ? "RÉSERVE" : "POSTE À SÉCURISER"} · ${post.reserve} RAV`, p.x, p.y - (post.kind === "depot" ? 104 : 75) * z);
   }
   if (currentObjective) {
     const p = project(currentObjective);
@@ -569,8 +653,13 @@ export function drawRtsMinimapV234(ctx: CanvasRenderingContext2D, state: RtsFiel
     if (unit.hp <= 0 || unit.status !== "active") continue;
     ctx.fillStyle = unit.side === "ally" ? "#cfdf91" : "#ff8b67"; ctx.fillRect(unit.x * sx - 1.5, unit.y * sy - 1.5, 3, 3);
   }
-  for (const objective of state.objectives) {
+  for (const objective of state.missionV237?.mode === "physical" ? [] : state.objectives) {
     ctx.strokeStyle = objective.completed ? "#77a183" : "#ebca72"; ctx.lineWidth = 1; ctx.strokeRect(objective.x * sx - 3, objective.y * sy - 3, 6, 6);
+  }
+  if (state.missionV237?.mode === "physical") for (const target of warRtsMissionTargetsV237(state as WarRtsStateV237)) {
+    if (!target.known || target.kind === "unit") continue;
+    ctx.strokeStyle = target.kind === "extraction" ? "#aed7c4" : "#e4cb87"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(target.x * sx, target.y * sy, target.kind === "extraction" ? 4 : 3, 0, Math.PI * 2); ctx.stroke();
   }
   for (const post of state.logisticsV235?.posts ?? []) {
     if (post.owner !== "ally" && !visiblePointWarRts25dV234(state, post)) continue;

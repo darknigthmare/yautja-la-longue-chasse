@@ -1,6 +1,7 @@
 import type { WarRulesV6, WarTeamStateV6 } from "./clanWarBibleV6";
 import type { WarAssaultV115, WarMissionActorV115, WarOperationsStateV115, WarOperationsUpdateV115, WarPlayableMissionV115 } from "./clanWarOperationsV115";
 import { warAssaultCanSeeActorV141, type WarAssaultContactPolicyV236 } from "./clanWarAssaultContactV141";
+import { warAssaultActorDamageV237 } from "./clanWarAssaultReadinessV237";
 
 /** Authored exercise geometry, pinned to the supplied territory. These are
  * battle positions, not extra canonical territories or sources of income. */
@@ -99,6 +100,8 @@ export function commandWarAssaultOrderV236(state: WarOperationsStateV115, teamId
     return reject(state, "Ordre ou formation hors de ce mandat.");
   const actor = arena.actors.find(item => item.side === "ally" && item.teamId === teamId && item.hp > 0);
   if (!actor) return reject(state, "Déployez cette formation avant de lui attribuer une position.");
+  if(arena.supportV237&&(arena.supportV237.rescueOrders[teamId]||arena.supportV237.medicalOrders[teamId]||arena.supportV237.retreatRequestedAtTick!==null))
+    return reject(state,"Interrompez la prise en charge avant de changer de position ; le repli général reste prioritaire.");
   const position = warAssaultPositionsV236(mission.targetId, rules).find(item => item.id === positionId);
   if (kind === "position" && !position) return reject(state, "Cette position ne fait pas partie du front.");
   const targetX = kind === "position" ? position!.x : kind === "hold" ? actor.x : kind === "retreat" ? 12 : 94;
@@ -173,7 +176,8 @@ export function resolveWarAssaultTerrainHitV236(arena: WarAssaultV115, attacker:
   return { damage, tactics, events };
 }
 
-export function prepareWarAssaultTerrainV236(arena: WarAssaultV115, rules: WarRulesV6, tick: number) {
+export function prepareWarAssaultTerrainV236(arena: WarAssaultV115, rules: WarRulesV6, tick: number,
+  overrideIntent?: (actor:WarMissionActorV115)=>{targetX:number;shoot:boolean;speedScale:number}|null) {
   let tactics = arena.tacticsV236!;
   const positions = warAssaultPositionsV236(tactics.territoryId, rules);
   const passage = positions.find(position => position.kind === "passage")!;
@@ -185,13 +189,14 @@ export function prepareWarAssaultTerrainV236(arena: WarAssaultV115, rules: WarRu
     .map(actor => [actor.id, warAssaultEnemyIntentV236(actor, arena, rules)] as const));
   const policy: WarAssaultContactPolicyV236 = {
     intentFor(actor) {
+      const supportIntent=overrideIntent?.(actor);
       const order = actor.teamId ? tactics.orders[actor.teamId] : undefined;
       const enemyIntent = rivalIntents.get(actor.id);
       const locked = !!actor.teamId && (tactics.lockedUntil[actor.teamId] ?? -1) >= tick;
       const snared = (tactics.snares[actor.id]?.until ?? -1) >= tick;
       const position = order?.kind === "position" ? positions.find(item => item.id === order.positionId) : undefined;
       const occupying = !!position && Math.abs(actor.x - position.x) <= position.radius;
-      const targetX = locked || snared || occupying ? actor.x : enemyIntent?.targetX ?? order?.targetX ?? (actor.side === "ally" ? 94 : 6);
+      const targetX = locked || snared || (occupying&&!supportIntent) ? actor.x : supportIntent?.targetX ?? enemyIntent?.targetX ?? order?.targetX ?? (actor.side === "ally" ? 94 : 6);
       const direction = Math.sign(targetX - actor.x);
       // The rough threshold taxes the actual segment being crossed, including
       // its entrance. Waiting at a position never incurs fictitious travel.
@@ -204,8 +209,8 @@ export function prepareWarAssaultTerrainV236(arena: WarAssaultV115, rules: WarRu
         (tactics.lockedUntil[other.teamId] ?? -1) >= tick && Math.abs(other.x - actor.x) <= 9 &&
         (other.x - actor.x) * direction > 0);
       const recovering = !!actor.teamId && (tactics.recoveringUntil[actor.teamId] ?? -1) >= tick;
-      return { targetX, shoot: !recovering && (enemyIntent?.shoot ?? (order?.kind !== "retreat" && (!position || occupying))),
-        speedScale: lockedEnemy ? .35 : terrainScale };
+      return { targetX, shoot: !recovering && (supportIntent?.shoot ?? enemyIntent?.shoot ?? (order?.kind !== "retreat" && (!position || occupying))),
+        speedScale: (lockedEnemy ? .35 : terrainScale)*(supportIntent?.speedScale??1) };
     },
     damageFor(attacker, target, incoming) {
       const resolved = resolveWarAssaultTerrainHitV236({ ...arena, tacticsV236: tactics }, attacker, target, incoming, rules, tick);
@@ -213,6 +218,7 @@ export function prepareWarAssaultTerrainV236(arena: WarAssaultV115, rules: WarRu
       return resolved.damage;
     },
     canStrikeBase(actor) {
+      if(overrideIntent?.(actor)?.shoot===false)return false;
       const order = actor.teamId ? tactics.orders[actor.teamId] : undefined;
       return (!actor.teamId || (tactics.recoveringUntil[actor.teamId] ?? -1) < tick) &&
         order?.kind !== "retreat" && (rivalIntents.get(actor.id)?.shoot ?? true);
@@ -245,6 +251,8 @@ export function commandWarAssaultSkillV236(state: WarOperationsStateV115, teamId
     return reject(state, "Compétence indisponible sur ce mandat.");
   const actor = arena.actors.find(item => item.side === "ally" && item.teamId === teamId && item.hp > 0);
   if (!actor) return reject(state, "La formation doit être déployée et encore présente.");
+  if(arena.supportV237&&(arena.supportV237.rescueOrders[teamId]||arena.supportV237.medicalOrders[teamId]||arena.supportV237.retreatRequestedAtTick!==null))
+    return reject(state,"Cette formation reste mobilisée par une prise en charge ou le repli général.");
   const skill = warAssaultSkillV236(actor.unitId);
   if (!skill) return reject(state, "Ce profil n’a pas de compétence de terrain dans cet exercice.");
   if (tactics.skillUses[teamId] || (skill.kind === "rupture" && arena.usedSpecials?.includes(teamId)))
@@ -270,13 +278,14 @@ export function commandWarAssaultSkillV236(state: WarOperationsStateV115, teamId
     nextTactics = { ...nextTactics, snares: { ...tactics.snares, [target!.id]: { sourceTeamId: teamId, until: mission.tick + 2 } } };
     events = [{ kind: "net", actorId: actor.id, targetId: target!.id }];
   } else {
-    const hit = resolveWarAssaultTerrainHitV236({ ...arena, tacticsV236: nextTactics }, actor, target!, damageFor(rules, actor.unitId) * 2, rules, mission.tick, true);
+    const hit = resolveWarAssaultTerrainHitV236({ ...arena, tacticsV236: nextTactics }, actor, target!, warAssaultActorDamageV237(actor, rules) * 2, rules, mission.tick, true);
     nextTactics = { ...hit.tactics!, recoveringUntil: { ...tactics.recoveringUntil, [teamId]: mission.tick + 2 } };
     events = hit.events;
     actors = arena.actors.map(item => item.id === target!.id ? { ...item, hp: Math.max(0, item.hp - hit.damage) } : item);
     shots.push({ attackerId: actor.id, targetId: target!.id, damage: Math.min(target!.hp, hit.damage) });
   }
   const active = { ...mission, assault: { ...arena, ap: arena.ap - skill.cost, actors, tacticsV236: nextTactics,
+    ...(arena.supportV237&&skill.kind!=="lock"?{supportV237:{...arena.supportV237,threatTeamIds:[...new Set([...arena.supportV237.threatTeamIds,teamId])]}}:{}),
     ...(skill.kind === "rupture" ? { usedSpecials: [...(arena.usedSpecials ?? []), teamId] } : {}) } };
   return { ...accepted({ ...state, active }, `${skill.label} · ${skill.cost} AP consommés. ${skill.detail}`),
     assaultStep: { field: active, shots, defeated: actors.filter(item => item.hp <= 0), terrainEvents: events } };

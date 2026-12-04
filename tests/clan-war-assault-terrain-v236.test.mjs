@@ -46,10 +46,11 @@ test("new mandates contain deterministic bounded terrain; legacy archives keep t
   assert.equal(positions(state).length, 3);
   assert.deepEqual(arena.tacticsV236.covers, positions(state).map(({ id, integrity }) => ({ id, integrity })));
   assert(api.readWarOperationsV115(JSON.stringify(state), rules));
-  const legacy = withArena(state, { tacticsV236: undefined });
+  const legacy = withArena(state, { tacticsV236: undefined, supportV237: undefined,
+    actors: arena.actors.map(actor => ({ ...actor, assaultReadinessV237: undefined })) });
   const loaded = api.readWarOperationsV115(JSON.stringify(legacy), rules);
   assert(loaded); assert.equal(loaded.active.assault.tacticsV236, undefined);
-  const actor = { ...arena.actors[0], x: positions(state)[1].x - 3 };
+  const actor = { ...loaded.active.assault.actors[0], x: positions(state)[1].x - 3 };
   const next = api.stepAssaultV115(withArena(loaded, { actors: [actor] }), rules);
   assert.equal(next.state.active.assault.actors[0].x - actor.x, 3.25);
   assert.equal(api.commandWarAssaultOrderV236(legacy, actor.teamId, "hold", rules).accepted, false);

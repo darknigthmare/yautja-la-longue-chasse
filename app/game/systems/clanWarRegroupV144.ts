@@ -1,5 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
 
 /** V144 original-game two-team fallback: two EXISTING deployed groups on
  * their own half of the lane pay exactly 16 AP and each moves at most
@@ -12,6 +13,8 @@ export function commandWarAssaultRegroupV144(
  const mission=state.active,arena=mission?.assault;
  if(state.sourceSha!==rules.metadata.sha256||mission?.mode!=="assault"||!arena)
   return fail("Assaut et règles V6 d'origine nécessaires.");
+ if(warAssaultSupportBlocksCombatV237(arena,teamA,teamB))
+  return fail("Les formations doivent être libres de tout soutien et du repli général avant ce regroupement.");
  if(teamA===teamB||!teamA||!teamB||arena.ap<16)
   return fail("Deux formations différentes et 16 AP sont nécessaires.");
  const ids=[teamA,teamB];

@@ -1,12 +1,12 @@
 import type { WarRulesV6 } from "./clanWarBibleV6";
 import {
   canStandWarRts25dV234, clearSegmentWarRts25dV234, findPathWarRts25dV234,
-  elevationWarRts25dV234, visiblePointWarRts25dV234, visionWarRts25dV234,
-  type WarRtsPointV234, type WarRtsUnitV234, type WarRtsFormationV234, type WarRtsTerrainV234,
+  elevationWarRts25dV234, visiblePointWarRts25dV234, visionWarRts25dV234, sightWarRts25dV234,
+  type WarRtsPointV234, type WarRtsUnitV234, type WarRtsFormationV234, type WarRtsTerrainV234, type WarRtsRestorePolicyV234,
 } from "./clanWarRts25dV234";
 import {
   createWarRts25dV235, commandWarRts25dV235, stepWarRts25dV235, copyWarRtsStateV235,
-  serializeWarRts25dV235, restoreWarRts25dV235, warRtsPostContestedV235, warRtsLogisticsBalanceV235,
+  serializeWarRts25dV235, restoreWarRts25dV235, warRtsPostContestedV235, warRtsLogisticsBalanceV235, settleWarRtsLogisticsV235,
   type WarRtsStateV235, type WarRtsCommandV235,
 } from "./clanWarRtsLogisticsV235";
 
@@ -74,6 +74,8 @@ function copy(s: WarRtsStateV236): WarRtsStateV236 {
     structures: t.structures.map(b => ({ ...b, approach: pt(b.approach), kit: { ...b.kit } })),
     enemyPlans: t.enemyPlans.map(p => ({ ...p, home: pt(p.home), goal: pt(p.goal) })) } };
 }
+export const copyWarRtsStateV236 = copy;
+export function settleWarRtsStateV236(s: WarRtsStateV236) { release(s, new Set(s.units.filter(u => !alive(u)).map(u => u.id))); if (s.phase !== "active") settleWorks(s); settleWarRtsLogisticsV235(s); rebuildTerrain(s); rebuildModifiers(s); }
 function catalog(rules: Rules): WarRtsWorkDefinitionV236[] {
   return ([['W3-S01', 'W3-U02', 16, 20], ['W3-S06', 'W3-U13', 22, 28], ['W3-S07', 'W3-U07', 24, 34]] as const).map(([structureId, operator, radius, maxHp]) => {
     const row = rules.entries.find(e => e.id === structureId && e.sheet === "Structures de guerre");
@@ -236,7 +238,7 @@ function rebuildTerrain(s: WarRtsStateV236) {
   s.nextFogAt = s.time;
 }
 function observed(s: WarRtsStateV236, u: WarRtsUnitV234, p: Point) {
-  return dist(u, p) <= visionWarRts25dV234(s, u) && clearSegmentWarRts25dV234(s.terrain, u, p, 0, s.power, true);
+  return dist(u, p) <= visionWarRts25dV234(s, u) && sightWarRts25dV234(s, u, p);
 }
 function occupied(s: WarRtsStateV236, b: WarRtsStructureV236) {
   return allies(s).filter(u => u.unitId === b.operatorUnitId && dist(u, b) <= b.radius + 52 && clearSegmentWarRts25dV234(s.terrain, b, u, 0, s.power, true));
@@ -337,7 +339,7 @@ function processWorks(s: WarRtsStateV236, dt: number) {
 function enemyAi(s: WarRtsStateV236) {
   const t = s.tacticsV236;
   if (s.time < t.nextAiAt) return; t.nextAiAt = s.time + .8;
-  const foes = s.units.filter(u => u.side === "enemy" && alive(u));
+  const foes = s.units.filter(u => u.side === "enemy" && alive(u) && !s.scenarioControl?.scriptedEnemyIds.includes(u.id));
   for (const post of s.logisticsV235.posts) if (!t.knownEnemyPosts.includes(post.id) && foes.some(u => observed(s, u, post))) t.knownEnemyPosts.push(post.id);
   for (const plan of t.enemyPlans) {
     const members = foes.filter(u => u.squadId === plan.squadId); if (!members.length) continue;
@@ -369,7 +371,7 @@ function enemyAi(s: WarRtsStateV236) {
   }
 }
 function assaultWorks(s: WarRtsStateV236) {
-  for (const u of s.units.filter(u => u.side === "enemy" && alive(u) && u.cooldown <= 0)) {
+  for (const u of s.units.filter(u => u.side === "enemy" && alive(u) && u.cooldown <= 0 && !s.scenarioControl?.passiveUnitIds.includes(u.id))) {
     const target = s.tacticsV236.structures.filter(b => operational(b) && (solid(b) || b.kit.state === "ground"))
       .map(b => ({ b, point: b.kit.state === "ground" ? b.kit : b }))
       .filter(v => dist(u, v.point) <= u.range && observed(s, u, v.point)).sort((a, b) => dist(u, a.point) - dist(u, b.point))[0];
@@ -411,7 +413,7 @@ const integer = (v: unknown, min: number, max: number): v is number => num(v, mi
 const equal = (a: Point, b: Point) => dist(a, b) < 1e-6;
 /** Load source profiles first; validate the complete works ledger before the
  * V235 resource validator accepts its additional engineering expenditure. */
-export function restoreWarRts25dV236(raw: unknown, rules: Rules): WarRtsStateV236 | null {
+export function restoreWarRts25dV236(raw: unknown, rules: Rules, policy?: WarRtsRestorePolicyV234): WarRtsStateV236 | null {
   try {
     if (typeof raw === "string" && raw.length > 1000000) return null;
     const saved: unknown = typeof raw === "string" ? JSON.parse(raw) : raw;
@@ -456,7 +458,7 @@ export function restoreWarRts25dV236(raw: unknown, rules: Rules): WarRtsStateV23
     const present = structures.filter(operational);
     if (present.length > 4 || present.some((b, i) => present.slice(i + 1).some(other => dist(b, other) < b.radius + other.radius + 30))) return null;
     const paid = round(structures.reduce((n, b) => n + (b.refunded ? 0 : b.costRav) + b.maintenancePaid * b.upkeepRav, 0));
-    const field = restoreWarRts25dV235(saved.field, rules, paid); if (!field) return null;
+    const field = restoreWarRts25dV235(saved.field, rules, paid, policy); if (!field) return null;
     const s = attach(field, rules), t = s.tacticsV236;
     t.structures = structures; t.nextId = data.nextId; t.nextAiAt = data.nextAiAt;
     // Rebuild geometry without repairing paths: a load must reject an invalid

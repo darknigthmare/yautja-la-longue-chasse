@@ -1,5 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
 
 /**
  * V142: paid fire control over an EXISTING, physically seen rival.
@@ -15,6 +16,8 @@ export function issueWarAssaultFocusV142(
   ({state,accepted:false,message});
  if(mission?.mode!=="assault"||!arena||state.sourceSha!==rules.metadata.sha256)
   return fail("Le contrôle du tir réclame un assaut actif avec les vraies données V6.");
+ if(warAssaultSupportBlocksCombatV237(arena,teamId))
+  return fail("La formation a suspendu son tir pour le soutien ou le repli général.");
  if(!mission.teamIds.includes(teamId)||!arena.launched.includes(teamId)||
   (arena.extractedIds??[]).includes(teamId)||
   (arena.focusUsedIds??[]).includes(teamId))

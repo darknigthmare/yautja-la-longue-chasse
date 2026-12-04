@@ -1,5 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
 
 /**
  * V144: physically regroup ONE already deployed V6 squad around another
@@ -14,6 +15,8 @@ export function regroupWarAssaultV144(
  const fail=(message:string):WarOperationsUpdateV115=>({state,accepted:false,message});
  if(state.sourceSha!==rules.metadata.sha256||battle?.mode!=="assault"||!field)
   return fail("L'ordre de regroupement exige un assaut V6 actif.");
+ if(warAssaultSupportBlocksCombatV237(field,supportId))
+  return fail("Interrompez la prise en charge avant de déplacer le soutien ; le repli général est déjà engagé.");
  if(supportId===leaderId||!battle.teamIds.includes(supportId)||
     !battle.teamIds.includes(leaderId)||
     !field.launched.includes(supportId)||!field.launched.includes(leaderId)||

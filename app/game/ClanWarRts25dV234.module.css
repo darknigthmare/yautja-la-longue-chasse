@@ -58,3 +58,6 @@
   .standalone .feedback,.immersive .feedback,.root:fullscreen .feedback{bottom:166px}.standalone .objective,.immersive .objective,.root:fullscreen .objective{width:220px;padding:8px}.standalone .objectiveTask p,.immersive .objectiveTask p,.root:fullscreen .objectiveTask p{display:none}
   .root[data-logistics-open=true] .commandDeck{visibility:hidden}.root[data-logistics-open=true] .logisticsHost{bottom:9px}
 }
+
+/* Physical mission contracts share the existing field drawer. */
+.menu .missionBrief{font-size:11px;line-height:1.6;border-left:2px solid #d5bc7b;padding:8px 11px;background:#a48d4d18;color:#d4d8b8}.menu .reportManifest{font-size:12px;line-height:1.7;color:#c7cfab;padding:9px 12px;border:1px solid #81926145}

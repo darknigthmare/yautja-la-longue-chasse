@@ -1,6 +1,7 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import {warOuterTravelLedgerV145} from "./clanWarTravelLedgerV145";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {extractWarAssaultSupportV237} from "./clanWarAssaultCareV237";
 
 /**
  * Original V137 gameplay features. They operate only on the separate V115
@@ -30,6 +31,7 @@ export function withdrawWarAssaultSquadV137(
  if(assault.ap<10)return reject(state,"Le couloir de repli exige 10 AP de simulation.");
  const next={...assault,ap:assault.ap-10,
   actors:assault.actors.filter(a=>a.id!==actor.id),
+  ...(assault.supportV237?{supportV237:extractWarAssaultSupportV237(assault,teamId)}:{}),
   extractedIds:[...(assault.extractedIds??[]),teamId]};
  return accept({...state,active:{...mission,assault:next}},
   "Détachement "+teamId+" retiré vivant du bastion : 10 AP engagés. Retour sans recrutement ni annexion.");

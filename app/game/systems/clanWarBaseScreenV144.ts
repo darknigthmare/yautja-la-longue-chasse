@@ -1,5 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
 
 /** V144. A physically present, living V6 formation screens its OWN base
  * for at most three combat ticks. No healing, soldier creation or film-canon
@@ -11,6 +12,8 @@ export function commandWarAssaultBaseScreenV144(
  const fail=(message:string):WarOperationsUpdateV115=>({state,accepted:false,message});
  if(state.sourceSha!==rules.metadata.sha256||mission?.mode!=="assault"||!arena)
   return fail("Une bataille latérale de la Bible V6 est requise.");
+ if(warAssaultSupportBlocksCombatV237(arena,teamId))
+  return fail("Le soutien ou le repli général occupe déjà cette formation.");
  if(!mission.teamIds.includes(teamId)||!arena.launched.includes(teamId)||
    (arena.extractedIds??[]).includes(teamId)||(arena.baseScreenUsedIds??[]).includes(teamId))
   return fail("Une formation existante ne peut protéger son bastion qu'une seule fois.");

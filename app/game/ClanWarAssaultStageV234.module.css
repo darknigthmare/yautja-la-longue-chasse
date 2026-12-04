@@ -1,5 +1,6 @@
 .stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid #6d694c;border-radius:8px;background:#081713;color:#eee8cd;box-shadow:0 20px 70px #0007;font-family:inherit}
 .stage:focus-visible{outline:2px solid #d2d49a;outline-offset:3px}
+.careLabel{font-size:15px;fill:#d1efaf;paint-order:stroke;stroke:#10231b;stroke-width:4px;stroke-linejoin:round}.patientMarker text{fill:#ead2a3;font-size:13px;font-weight:600;paint-order:stroke;stroke:#15231b;stroke-width:3px;stroke-linejoin:round}.patientMarker[data-phase=carried] text{fill:#cce2b3}
 .stage:fullscreen,.stage.immersive{display:flex;flex-direction:column;width:100vw;height:100dvh;border:0;border-radius:0;background:#040b0a}
 .stage.immersive{position:fixed;inset:0;z-index:5000;max-width:none;margin:0}
 .stage:is(:fullscreen,.immersive) .viewport{flex:1;min-height:120px}.stage:is(:fullscreen,.immersive) .scene{height:100%;max-height:none;min-height:0;aspect-ratio:auto;width:100%}.stage:is(:fullscreen,.immersive) .deployment{max-height:38dvh;overflow:auto;flex:none}

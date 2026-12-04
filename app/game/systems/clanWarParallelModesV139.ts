@@ -1,5 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
 
 /** Original V139 tactical fallback; modifies only V115 free-exercise state.
  * No teleport, free troop, canon claim, RAV budget substitution or V85 capture.
@@ -11,6 +12,8 @@ export function fallbackWarAssaultV139(
  const reject=(message:string):WarOperationsUpdateV115=>({state,accepted:false,message});
  if(mission?.mode!=="assault"||!arena||state.sourceSha!==rules.metadata.sha256)
   return reject("Aucune bataille latérale compatible avec la Bible V6.");
+ if(warAssaultSupportBlocksCombatV237(arena,teamId))
+  return reject("Le soutien et le repli général suivent leur trajet réel ; aucun pas tactique ne peut accélérer un portage.");
  if(!mission.teamIds.includes(teamId)||!arena.launched.includes(teamId)||
    (arena.extractedIds??[]).includes(teamId))
   return reject("Ce groupe n'est pas physiquement engagé dans le couloir de retour.");

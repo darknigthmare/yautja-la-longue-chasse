@@ -50,9 +50,10 @@ function pair(){
    state=api.stepAssaultV115(state,rules).state;
   }
   const [guardian,targetId]=teams;
-  state={...state,active:{...state.active,assault:{...state.active.assault,
-   actors:state.active.assault.actors.map(u=>u.teamId===guardian?{...u,x:18,hp:28}:
-    u.teamId===targetId?{...u,x:22,hp:28}:u)}}};
+  // V145 exercises historical synthetic HP independently of V237 readiness.
+  state={...state,active:{...state.active,assault:{...state.active.assault,supportV237:undefined,
+   actors:state.active.assault.actors.map(u=>u.teamId===guardian?{...u,x:18,hp:28,assaultReadinessV237:undefined}:
+    u.teamId===targetId?{...u,x:22,hp:28,assaultReadinessV237:undefined}:u)}}};
   return {state,guardian,target:targetId};
  }
  assert.fail("No affordable pair from source V6");

@@ -1,4 +1,5 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
+import {warAssaultActorDamageV237} from "./clanWarAssaultReadinessV237";
 import type {WarMissionActorV115} from "./clanWarOperationsV115";
 
 /** V141 assault exchange — pure and order-independent. Original game rule:
@@ -60,7 +61,7 @@ export function warAssaultContactV141(
   const nearest=opponents[0];
   const hostile=focus??(nearest&&warAssaultCanSeeActorV141(actor,nearest)?nearest:undefined);
   if((intent?.shoot??true)&&!actor.assaultCloak?.active&&hostile&&Math.abs(actor.x-hostile.x)<=range){
-   const unguarded=clamp(Math.ceil((unit?.attack??3)/3),2,15)+(focus?1:0);
+   const unguarded=warAssaultActorDamageV237(actor,rules)+(focus?1:0);
    // Bracing mitigates each actual enemy hit by exactly one, but
    // never makes any living enemy strike magically harmless.
    const defensive=hostile.side==="ally"&&hostile.teamId&&
@@ -146,8 +147,7 @@ export function warAssaultContactV141(
  for(const actor of next){
   if(amendments.has(actor.id))actor.x=amendments.get(actor.id)!;
   if(actor.hp<=0||fired.has(actor.id)||(policy&&!policy.canStrikeBase(actor)))continue;
-  const unit=sourceUnit(rules,actor.unitId);
-  const damage=clamp(Math.ceil((unit?.attack??3)/3),2,15)*3;
+  const damage=warAssaultActorDamageV237(actor,rules)*3;
   // Existing base-contact rule. The 1D edge cannot be crossed.
   if(actor.side==="ally"&&actor.x>=94&&!actor.assaultCloak?.active){rivalBaseDamage+=damage;actor.x=94;}
   else if(actor.side==="rival"&&actor.x<=6){ownBaseDamage+=damage;actor.x=6;}

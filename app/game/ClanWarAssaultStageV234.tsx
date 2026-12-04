@@ -12,6 +12,9 @@ import { WAR_ASSAULT_LIMIT_V235, warAssaultKeyboardV235, type warAssaultBriefV23
 import { warAssaultCoverV236, warAssaultEnemyIntentV236, warAssaultOrderStatusV236,
   warAssaultPositionsV236,
 } from "./systems/clanWarAssaultTerrainV236";
+import { warAssaultActorMaxHpV237 } from "./systems/clanWarAssaultReadinessV237";
+import { warAssaultPatientPositionV237, warAssaultSupportIntentV237, warAssaultSupportStatusV237 } from "./systems/clanWarAssaultCareV237";
+import { combatShotSemanticV237 } from "./systems/clanWarCombatPresentationV237";
 import terrainArt from "./data/clanWarTerrainArtV234.json";
 import styles from "./ClanWarAssaultStageV234.module.css";
 
@@ -34,7 +37,7 @@ interface Props {
   teamName: (id: string) => string;
   children?: ReactNode;
 }
-type Track = { from: number; to: number; started: number; attackAt: number; hitAt: number; initialHp: number; facing: ClanWarUnitFacing };
+type Track = { from: number; to: number; started: number; attackAt: number; hitAt: number; initialHp: number; facing: ClanWarUnitFacing; attackSemantic: string };
 const ground = 510;
 const mapX = (x: number) => 70 + x * 14.6;
 const lerp = (a: number, b: number, n: number) => a + (b - a) * Math.max(0, Math.min(1, n));
@@ -78,11 +81,11 @@ function CombatEffect({ id, age, x, y, height, opacity = 1, rotation = 0, fallba
     data-assault-effect={id} aria-hidden="true"/>;
 }
 
-function AnimatedUnit({ actor, facing, motion, age, clock, bodyHeight, x, name }: {
+function AnimatedUnit({ actor, facing, motion, age, clock, bodyHeight, x, name, actionSemantic }: {
   actor: WarMissionActorV115; motion: CombatMotionV235; age: number;
-  bodyHeight: number; x: number; name: string; facing: ClanWarUnitFacing; clock: number;
+  bodyHeight: number; x: number; name: string; facing: ClanWarUnitFacing; clock: number; actionSemantic: string;
 }) {
-  const art = resolveCombatArtV235(actor.unitId, facing, motion);
+  const art = resolveCombatArtV235(actor.unitId, facing, motion, actionSemantic);
   if (!art) return <ClanWarUnitSprite unitId={actor.unitId} facing={facing}
     bodyHeight={bodyHeight} ground={{ x, y: ground }} label={name}/>;
   const frame = combatFrameV235(art, art.motion === "attack" ? age : clock), scale = bodyHeight / art.referenceBodyHeight;
@@ -163,14 +166,15 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         !!attackReceipt.terrainEvents?.some(event => event.kind === "net" && event.actorId === actor.id));
       const arrived = freshShot && attackReceipt.deployedTeamIds?.includes(actor.teamId ?? "");
       const oldX = previous ? trackX(previous, stamp) : arrived ? 5 : freshShot && actor.id === `rival-${tick}` ? 95 : actor.x;
-      const targetId = attacking ? attackReceipt.shots.find(shot => shot.attackerId === actor.id)?.targetId : undefined;
+      const net=attacking?attackReceipt.terrainEvents?.find(event=>event.kind==="net"&&event.actorId===actor.id):undefined;
+      const targetId = attacking ? net?.targetId??attackReceipt.shots.find(shot => shot.attackerId === actor.id)?.targetId : undefined;
       const target = targetId ? arena.actors.find(unit => unit.id === targetId) ?? attackReceipt?.defeated.find(unit => unit.id === targetId) : undefined;
-      const source = rules.units.find(unit => unit.id === actor.unitId);
-      const nativeHp = actor.assaultSpawnHpV236 ?? Math.max(6, Math.min(45, Math.round((source?.defense ?? 1) / 2) + (source?.fullMembers ?? 1) * 2));
+      const nativeHp = warAssaultActorMaxHpV237(actor,rules);
       tracks.current.set(actor.id, {
         from: reducedMotion || !enabled ? actor.x : previous?.to === actor.x ? previous.from : oldX, to: actor.x,
         started: !enabled ? stamp - .64 : previous?.to === actor.x ? previous.started : stamp,
         attackAt: attacking ? stamp : previous?.attackAt ?? -10,
+        attackSemantic: attacking ? net ? "net-launch" : combatShotSemanticV237(actor.unitId) : previous?.attackSemantic ?? combatShotSemanticV237(actor.unitId),
         hitAt: hit ? stamp : previous?.hitAt ?? -10,
         initialHp: Math.max(actor.hp, nativeHp, previous?.initialHp ?? actor.hp),
         facing: target ? target.x < actor.x ? "left" : "right"
@@ -210,6 +214,9 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
   const tactics = arena.tacticsV236;
   const positions = tactics ? warAssaultPositionsV236(tactics.territoryId, rules) : [];
   const currentOrder = tactics?.orders[selectedTeamId];
+  const support=arena.supportV237;
+  const returning=support?.retreatRequestedAtTick!=null;
+  const supportIntent=selectedActor?warAssaultSupportIntentV237(selectedActor,arena):null;
   return <section ref={root} className={`${styles.stage} ${immersive ? styles.immersive : ""}`} data-testid="clan-assault-stage-v234"
     data-paused={!enabled} data-assault-tick={tick} data-urgency={brief.urgency} tabIndex={active ? 0 : -1}
     aria-label="Champ de bataille de l’assaut latéral" aria-keyshortcuts="Space N 1 2 3 4"
@@ -236,7 +243,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         <button type="button" disabled={!active || !paused} onClick={onAdvance} title="Avance un échange réel pendant la pause." aria-keyshortcuts="N">1 échange</button>
         <button type="button" onClick={() => void toggleFullscreen()} aria-label={fullScreen || immersive ? "Réduire l’assaut" : "Afficher l’assaut en plein écran"}>{fullScreen || immersive ? "Réduire" : "Plein écran"}</button></div></header>
     <div className={styles.briefing}>
-      <div className={styles.objective}><span className={styles.eyebrow}>OBJECTIF DU MANDAT</span><strong>Abattre le bastion adverse</strong><span>Votre bastion doit survivre. Échéance : {WAR_ASSAULT_LIMIT_V235} échanges.{tactics && ` Positions atteintes : ${tactics.reachedPositionIds.length} / 3.`}</span></div>
+      <div className={styles.objective}><span className={styles.eyebrow}>OBJECTIF DU MANDAT</span><strong>{returning?"Ramener les survivants à la sortie":"Abattre le bastion adverse"}</strong><span>{returning?"Retour physique et extraction à 10 AP par formation. Les porteurs ramènent leur patient.":"Votre bastion doit survivre."} Échéance : {WAR_ASSAULT_LIMIT_V235} échanges.{tactics && ` Positions atteintes : ${tactics.reachedPositionIds.length} / 3.`}</span></div>
       <div className={styles.countdown}><strong>{brief.exchangesRemaining}</strong><span>échanges restants</span><progress max={WAR_ASSAULT_LIMIT_V235} value={brief.exchangesRemaining} aria-label="Échanges avant la fin du mandat"/></div>
       <div className={styles.waves}><span>RENFORTS ADVERSES <strong>{brief.waves.issued} / {brief.waves.total}</strong></span>
         <div className={styles.waveTrack} aria-hidden="true">{Array.from({ length: brief.waves.total }, (_, index) => <i key={index} data-arrived={index < brief.waves.issued}/>)}</div>
@@ -244,7 +251,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
           : `${nextWaveUnit?.name ?? brief.waves.next.unitId} · dans ${brief.waves.untilNext} échange${brief.waves.untilNext === 1 ? "" : "s"}`
           : "Aucune autre arrivée prévue"}</small></div>
     </div>
-    <p className={styles.alert} role="status" aria-live="polite">{brief.alert}</p>
+    <p className={styles.alert} role="status" aria-live="polite">{returning?"Repli en cours : les blessés restés dehors conservent leur position pour une récupération ultérieure.":brief.alert}{!!support?.patients.filter(patient=>patient.phase==="waiting").length&&` ${support.patients.filter(patient=>patient.phase==="waiting").length} blessé(s) attendent les porteurs W3-U17.`}</p>
     <div className={styles.viewport} onPointerDown={event => {
       if (!(event.target as Element).closest("[role=button]")) root.current?.focus({ preventScroll: true });
     }}>
@@ -312,7 +319,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         const track = tracks.current.get(selectedActor.id), x = mapX(track ? trackX(track, clock) : selectedActor.x);
         const range = Math.max(5, Math.min(22, (rules.units.find(unit => unit.id === selectedActor.unitId)?.range ?? 1) * 2 + 3)) * 14.6;
         return <g aria-hidden="true"><path d={`M${Math.max(70, x - range)} ${ground + 7}H${Math.min(1530, x + range)}`} stroke="#d5c58a" strokeWidth="3" strokeDasharray="7 8" opacity=".55"/>
-          {currentOrder && Math.abs(currentOrder.targetX - selectedActor.x) > 4 && <path d={`M${x} ${ground + 58}H${mapX(currentOrder.targetX)}`} stroke="#d5d99c" strokeWidth="2" strokeDasharray="7 7" markerEnd={`url(#${uid}-order-arrow)`} opacity=".8"/>}
+          {(supportIntent??currentOrder) && Math.abs((supportIntent??currentOrder)!.targetX - selectedActor.x) > 4 && <path d={`M${x} ${ground + 58}H${mapX((supportIntent??currentOrder)!.targetX)}`} stroke="#d5d99c" strokeWidth="2" strokeDasharray="7 7" markerEnd={`url(#${uid}-order-arrow)`} opacity=".8"/>}
           <ellipse cx={x} cy={ground + 3} rx="49" ry="10" fill="#d5c58a" fillOpacity=".12" stroke="#e9d39b" strokeWidth="2"/></g>;
       })()}
       {fighters.map(actor => {
@@ -325,7 +332,8 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         const definition = rules.units.find(unit => unit.id === actor.unitId);
         const name = actor.teamId ? teamName(actor.teamId) : definition?.name ?? actor.unitId;
         const facing = track?.facing ?? (actor.side === "ally" ? "right" : "left");
-        const available = resolveCombatArtV235(actor.unitId, facing, motion) ?? clanWarUnitSpriteSource(actor.unitId, facing, definition?.name);
+        const actionSemantic=track?.attackSemantic??combatShotSemanticV237(actor.unitId);
+        const available = resolveCombatArtV235(actor.unitId, facing, motion, actionSemantic) ?? clanWarUnitSpriteSource(actor.unitId, facing, definition?.name);
         const hit = !!track && clock - track.hitAt < .3;
         const shot = attackReceipt?.shots.find(item => item.targetId === actor.id);
         const attacker = shot ? arena.actors.find(unit => unit.id === shot.attackerId) ?? attackReceipt?.defeated.find(unit => unit.id === shot.attackerId) : undefined;
@@ -344,7 +352,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
           data-war-assault-actor={actor.id} data-war-assault-unit={actor.unitId} data-war-assault-hp={actor.hp}
           data-war-assault-motion={motion} data-war-assault-world-x={actor.x}>
           <ellipse cx={x} cy={ground + 1} rx="39" ry="8" fill="#07110c" opacity=".6"/>
-          {available ? <AnimatedUnit actor={actor} facing={facing} motion={motion} age={attackAge} clock={reducedMotion ? 0 : clock} bodyHeight={170} x={x} name={name}/>
+          {available ? <AnimatedUnit actor={actor} facing={facing} motion={motion} actionSemantic={actionSemantic} age={attackAge} clock={reducedMotion ? 0 : clock} bodyHeight={170} x={x} name={name}/>
             : <g transform={`translate(${x},${ground - 50})`}><path d="M0-31 16-9 10 16 21 50H-21L-10 16-16-9Z" fill={actor.side === "ally" ? "#9aad91" : "#ba8a76"}/><title>{name} · repère tactique</title></g>}
           {moving && !reducedMotion && <CombatEffect id="dust-step" age={clock % .38} x={x} y={ground + 8} height={44} opacity={.55}/>}
           {snared && <g aria-label="Immobilisé par un filet" className={styles.snare}><CombatEffect id="net-snare"
@@ -353,6 +361,8 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
           {locked && <ellipse cx={x} cy={ground + 4} rx="56" ry="13" fill="#adbe7244" stroke="#d5d99c" strokeWidth="3"/>}
           {cover && <path d={`M${x - 42} ${ground - 17}l7 7 7-7v-12h-14Z`} fill="#b9ca8d" stroke="#20351e" strokeWidth="2"><title>{cover.name} · protection de terrain</title></path>}
           {enemyIntent && enemyIntent.kind !== "advance" && !snared && <text x={x} y={ground - 217} textAnchor="middle" className={styles.intentLabel}>{enemyIntent.label}</text>}
+          {actor.teamId&&warAssaultSupportStatusV237(arena,actor.teamId)&&<text x={x} y={ground-235} textAnchor="middle" className={styles.careLabel}>
+            {support?.medicalOrders[actor.teamId]?`STABILISATION ${support.medicalOrders[actor.teamId].progress}/2`:support?.patients.some(patient=>patient.carrierTeamId===actor.teamId)?"PATIENT TRANSPORTÉ":support?.rescueOrders[actor.teamId]?"VERS LE BLESSÉ":"RETOUR"}</text>}
           {hit && !reducedMotion && <CombatEffect id={attackReceipt?.terrainEvents?.some(event => event.kind === "brace-hit" && event.targetId === actor.id) ? "brace-impact" : attacker?.unitId === "W3-U14" ? "plasma-impact" : (arena.bracedUntil?.[actor.teamId ?? ""] ?? 0) > tick ? "shield-hit" : "sparks-impact"}
             age={clock - track.hitAt} x={x} y={ground - 75} height={100}
             fallback={<circle cx={x} cy={ground - 83} r={22 * (1 - (clock - track.hitAt) / .3)} fill="#d5e59b" opacity=".65"/>}/>}
@@ -361,6 +371,25 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
           <text x={x} y={ground + 37} textAnchor="middle" fill={actor.side === "ally" ? "#d7e4c4" : "#e5bfab"} className={styles.actorLabel}>{actor.hp} PV</text>
         </g>;
       })}
+      {support?.patients.filter(patient=>patient.phase!=="evacuated").map(patient=>{
+        const carrier=patient.carrierTeamId?fighters.find(actor=>actor.teamId===patient.carrierTeamId):undefined;
+        const track=carrier?tracks.current.get(carrier.id):undefined;
+        const x=mapX(track?trackX(track,clock):warAssaultPatientPositionV237(patient,arena));
+        const y=patient.phase==="carried"?ground-34:ground+8;
+        return <g key={patient.id} className={styles.patientMarker} data-assault-field-patient={patient.id} data-phase={patient.phase}
+          role="img" aria-label={`${patient.memberId}, ${patient.phase==="carried"?"transporté vers la sortie":"blessé à récupérer sur le terrain"}`}>
+          <ellipse cx={x} cy={y+8} rx="27" ry="8" fill="#071710" opacity=".8"/>
+          <rect x={x-23} y={y-10} width="46" height="12" rx="4" fill="#788b66" stroke="#e1c68e" strokeWidth="2"/>
+          <circle cx={x} cy={y-26} r="12" fill="#173329" stroke="#d8c692" strokeWidth="2"/>
+          <path d={`M${x-6} ${y-26}h12M${x} ${y-32}v12`} stroke="#e3d3a9" strokeWidth="3"/>
+          <text x={x} y={y+30} textAnchor="middle">{patient.phase==="carried"?"PORTAGE":"BLESSÉ · "+patient.unitId}</text>
+          <title>{patient.memberId} · {patient.id}</title>
+        </g>;
+      })}
+      {attackReceipt?.careEvents?.filter(event=>event.kind==="healed"&&event.amount).map((event,index)=>receiptAge>=0&&receiptAge<.65&&<g key={`care-${index}`} aria-hidden="true">
+        {!reducedMotion&&<CombatEffect id="heal-pulse" age={receiptAge} x={mapX(event.x)} y={ground-40} height={145}/>}
+        <text x={mapX(event.x)} y={ground-198-(reducedMotion?0:receiptAge*30)} textAnchor="middle" className={styles.careLabel}>+{event.amount} PV</text>
+      </g>)}
       {!reducedMotion && attackReceipt?.shots.map((shot, i) => {
         const actor = arena.actors.find(unit => unit.id === shot.attackerId) ?? attackReceipt.defeated.find(unit => unit.id === shot.attackerId);
         const target = arena.actors.find(unit => unit.id === shot.targetId) ?? attackReceipt.defeated.find(unit => unit.id === shot.targetId);

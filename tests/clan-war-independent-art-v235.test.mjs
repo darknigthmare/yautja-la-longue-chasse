@@ -17,14 +17,16 @@ test('all thirty roles have genuinely separate left/right files, and missing act
     for (const facing of ['left', 'right']) for (const motion of ['idle', 'walk', 'attack']) {
       const art = api.resolveCombatArtV235(id, facing, motion);
       assert.equal(art.unitId, id); assert.equal(art.facing, facing);
-      assert.equal(art.provenance, api.resolveCombatArtV235(id, facing, 'idle').provenance);
+      const idle = api.resolveCombatArtV235(id, facing, 'idle');
+      assert.equal(art.identityFamily ?? art.provenance, idle.identityFamily ?? idle.provenance,
+        'separately generated actions retain their explicitly referenced visual identity');
       for (const seconds of [NaN, -10, 0, 10, Infinity]) assert(art.frames.includes(api.combatFrameV235(art, seconds)));
     }
   }
   const idle = api.resolveCombatArtV235('W3-U09', 'left', 'idle');
   assert.equal(idle.derivedStill, true); assert.equal(idle.frames.length, 1);
   assert.equal(api.resolveCombatArtV235('W3-U09', 'left', 'attack').motion, 'attack');
-  assert.equal(api.resolveCombatArtV235('W3-U09', 'right', 'attack').motion, 'idle');
+  assert.equal(api.resolveCombatArtV235('W3-U09', 'right', 'attack').motion, 'attack');
   assert.equal(api.resolveCombatArtV235('UNKNOWN', 'left', 'walk'), null);
 });
 

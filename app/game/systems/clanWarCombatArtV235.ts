@@ -1,8 +1,10 @@
 import nativeArt from "../data/clanWarIndependentArtV235.json";
 import generatedArt from "../data/clanWarUnitArtV235.json";
 import generatedArtV236 from "../data/clanWarUnitArtV236.json";
+import generatedArtV237 from "../data/clanWarUnitArtV237.json";
 import tacticalEffectsV236 from "../data/clanWarTacticalEffectsV236.json";
 import structureArtV236 from "../data/clanWarStructureArtV236.json";
+import missionArtV237 from "../data/clanWarMissionArtV237.json";
 import visualArt from "../data/clanWarVisualAssetsV235.json";
 import groundArt from "../data/clanWarGroundArtV235.json";
 import type { ClanWarUnitFacing } from "./clanWarUnitSprites";
@@ -16,6 +18,11 @@ export interface CombatArtV235 {
   unitId: string; facing: ClanWarUnitFacing; motion: CombatMotionV235;
   fps: number; referenceBodyHeight: number; frames: CombatFrameV235[];
   provenance?: string;
+  /** Visual identity used across separately generated actions. Provenance
+   * continues to identify the actual generation of each source image. */
+  identityFamily?: string;
+  /** A net launch, for example, must only accompany a committed net action. */
+  actionSemantic?: string;
   derivedStill?: boolean;
 }
 export interface CombatEffectV235 {
@@ -26,28 +33,34 @@ export interface CombatTerrainV235 {
   visibleBounds?: [number, number, number, number];
 }
 const entries = [
+  ...(generatedArtV237 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v237" })),
   ...(generatedArtV236 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v236" })),
-  ...(generatedArt as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v235" })),
+  ...(generatedArt as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v235",
+    actionSemantic: entry.actionSemantic ?? (entry.unitId === "W3-U09" && entry.motion === "attack" ? "disc-throw" : undefined) })),
   ...(nativeArt as unknown as { entries: CombatArtV235[] }).entries,
 ];
 const visual = visualArt as unknown as { effects: CombatEffectV235[]; terrain: CombatTerrainV235[] };
 const effects = [...(tacticalEffectsV236 as unknown as { effects: CombatEffectV235[] }).effects, ...visual.effects];
-const terrain = [...(structureArtV236 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...visual.terrain, ...groundArt.entries.map(entry => ({ ...entry, pivot: [entry.width / 2, entry.height] as [number, number] }))];
+const terrain = [...(missionArtV237 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...(structureArtV236 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...visual.terrain, ...groundArt.entries.map(entry => ({ ...entry, pivot: [entry.width / 2, entry.height] as [number, number] }))];
 
-/** Resolve a complete identity/side from one generation before falling back to
- * another source. An unavailable action cannot swap a masked variant's face. */
-export function resolveCombatArtV235(unitId: string, facing: ClanWarUnitFacing, motion: CombatMotionV235): CombatArtV235 | null {
+/** Resolve a complete visual identity/side before falling back. Actions may
+ * come from a later generation when their explicit family references the
+ * original identity; generation provenance remains independent. */
+export function resolveCombatArtV235(unitId: string, facing: ClanWarUnitFacing, motion: CombatMotionV235, actionSemantic?: string): CombatArtV235 | null {
   const identity = entries.filter(entry => entry.unitId === unitId && entry.facing === facing && entry.frames.length > 0);
   if (!identity.length) return null;
-  const provenance = identity[0].provenance;
-  const family = provenance ? identity.filter(entry => entry.provenance === provenance) : identity;
-  const exact = family.find(entry => entry.motion === motion);
+  const familyOf = (entry: CombatArtV235) => entry.identityFamily ?? entry.provenance;
+  const preferred = familyOf(identity[0]);
+  const family = preferred ? identity.filter(entry => familyOf(entry) === preferred) : identity;
+  const exact = family.find(entry => entry.motion === motion &&
+    (!actionSemantic || !entry.actionSemantic || entry.actionSemantic === actionSemantic));
   if (exact) return exact;
   const idle = family.find(entry => entry.motion === "idle");
   if (idle) return idle;
   // A role with a walk and a throw but no idle must not keep walking in place.
   // Hold a real frame; this is explicitly a fallback, not an extra animation.
-  return { ...family[0], motion: "idle", fps: 1, frames: [family[0].frames[0]], derivedStill: true };
+  const still = family.find(entry => entry.motion === "walk") ?? family[0];
+  return { ...still, motion: "idle", fps: 1, frames: [still.frames[0]], derivedStill: true };
 }
 
 export function combatFrameV235(art: CombatArtV235, seconds: number): CombatFrameV235 {

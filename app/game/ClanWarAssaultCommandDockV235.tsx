@@ -15,6 +15,10 @@ import { WAR_ASSAULT_CLOAK_CAPACITY_V115 } from "./systems/clanWarAssaultContact
 import { commandWarAssaultOrderV236, commandWarAssaultSkillV236, warAssaultPositionsV236,
   warAssaultOrderStatusV236, warAssaultSkillV236,
 } from "./systems/clanWarAssaultTerrainV236";
+import { commandWarAssaultRescueV237, commandWarAssaultStabilizeV237, cancelWarAssaultSupportV237,
+  warAssaultSupportBusyV237, warAssaultSupportStatusV237, warAssaultPatientPositionV237,
+} from "./systems/clanWarAssaultCareV237";
+import { warAssaultReadinessV237, warAssaultActorMaxHpV237 } from "./systems/clanWarAssaultReadinessV237";
 import styles from "./ClanWarAssaultCommandDockV235.module.css";
 
 type Command = (state: WarOperationsStateV115) => WarOperationsUpdateV115;
@@ -43,6 +47,9 @@ export default function ClanWarAssaultCommandDockV235({ world, rules, active, se
   const tactics = arena.tacticsV236;
   const positions = tactics ? warAssaultPositionsV236(mission.targetId, rules) : [];
   const skill = actor ? warAssaultSkillV236(actor.unitId) : null;
+  const support=arena.supportV237;
+  const readiness=actor?.assaultReadinessV237??(support&&team?warAssaultReadinessV237(team,rules):null);
+  const supportStatus=warAssaultSupportStatusV237(arena,selected);
   const actions: { id: string; label: string; cost: string; detail: string; run: Command; pressed?: boolean }[] = actor ? [
     { id: "cloak", label: actor.assaultCloak?.active ? "Révéler la formation" : "Camouflage", cost: `${actor.assaultCloak?.energy ?? WAR_ASSAULT_CLOAK_CAPACITY_V115}/${WAR_ASSAULT_CLOAK_CAPACITY_V115} charges`,
       detail: "Retient ses tirs ; recharge près du bastion.", pressed: !!actor.assaultCloak?.active,
@@ -55,6 +62,8 @@ export default function ClanWarAssaultCommandDockV235({ world, rules, active, se
       run: state => issueWarAssaultSpecialV117(state, selected, rules) },
     ...(tactics && skill ? [{ id: "role-skill", label: skill.label, cost: `${skill.cost} AP`, detail: skill.detail,
       run: (state: WarOperationsStateV115) => commandWarAssaultSkillV236(state, selected, rules) }] : []),
+    ...(warAssaultSupportBusyV237(arena,selected)?[{id:"cancel-support",label:"Interrompre le soutien",cost:"Sans remboursement",detail:"Le blessé porté est déposé ici ; le matériel médical engagé reste consommé.",
+      run:(state:WarOperationsStateV115)=>cancelWarAssaultSupportV237(state,selected,rules)}]:[]),
     actor.x <= 18
       ? { id: "extract", label: "Extraire la formation", cost: "10 AP", detail: "Retour vivant. Aucun redéploiement ce mandat.", run: state => withdrawWarAssaultSquadV137(state, selected, rules) }
       : tactics ? { id: "retreat", label: "Repli continu", cost: "8 AP", detail: "Recule physiquement jusqu’à la zone d’extraction, sans tirer. Les alliés peuvent bloquer le retour.",
@@ -90,14 +99,15 @@ export default function ClanWarAssaultCommandDockV235({ world, rules, active, se
     </div>
     <div className={styles.selection}>
       <div className={styles.selectedLabel}><span className={styles.kicker}>FORMATION SÉLECTIONNÉE</span><strong>{unit?.name ?? selected}</strong>
-        <span>{actor ? `${actor.hp} PV · position ${Math.round(actor.x)} / 100` : queued ? "Renfort préparé" : launched ? "Engagement terminé pour cette formation" : "Réserve de ce mandat"}</span></div>
+        <span>{actor ? `${actor.hp}/${warAssaultActorMaxHpV237(actor,rules)} PV · position ${Math.round(actor.x)} / 100` : queued ? "Renfort préparé" : launched ? "Engagement terminé pour cette formation" : "Réserve de ce mandat"}</span>
+        {readiness&&<span>{readiness.memberIds.length}/{unit?.fullMembers} aptes · {readiness.xp} XP · fatigue {readiness.fatigue}/100 · {readiness.damage} dégâts / frappe</span>}</div>
       {!launched ? <div className={styles.reserve}>
         <button type="button" className={styles.primary} disabled={!active || !deploy.accepted}
           onClick={() => onCommand(state => deployAssaultUnitV115(state, selected, rules))} title={deploy.accepted ? "Rejoint immédiatement la ligne." : deploy.message}>
           Déployer · {cost} AP
         </button>
         {queued ? <button type="button" disabled={!active} onClick={() => onCommand(state => cancelWarAssaultDeploymentV235(state, selected, rules))}>Retirer de la file</button>
-          : <button type="button" disabled={!active} onClick={() => onCommand(state => queueWarAssaultDeploymentV235(state, selected, rules))}>Préparer en file · {cost} AP à l’arrivée</button>}
+          : <button type="button" disabled={!active||support?.retreatRequestedAtTick!=null} onClick={() => onCommand(state => queueWarAssaultDeploymentV235(state, selected, rules))}>Préparer en file · {cost} AP à l’arrivée</button>}
         <p>{queued ? `Position ${queue.indexOf(selected) + 1}. Déploiement automatique lorsque les AP et l’entrée le permettent ; la pause suspend la file.`
           : deploy.accepted ? "La formation est prête. L’ordre dépense ses AP une seule fois." : deploy.message}</p>
       </div> : actor ? <div className={styles.actions} data-terrain={!!tactics}>{actions.map(action => {
@@ -110,9 +120,34 @@ export default function ClanWarAssaultCommandDockV235({ world, rules, active, se
         ? "Cette formation a quitté le terrain vivante. Son identité reste réservée jusqu’à la fin du mandat."
         : "Cette formation ne peut plus recevoir d’ordre. Sélectionnez une réserve ou un détachement encore présent."}</p>}
     </div>
+    {support&&<section className={styles.support} aria-label="Soutien médical et extraction des blessés" data-testid="clan-assault-support-v237">
+      <div><span className={styles.kicker}>PERSONNES ET SOUTIEN DE TERRAIN</span>
+        <strong>{supportStatus??`${support.patients.filter(patient=>patient.phase!=="evacuated").length} blessé(s) à ramener · ${support.patients.filter(patient=>patient.phase==="evacuated").length} évacué(s)`}</strong>
+        <p>Les blessés conservent leur identité. Les soins de combat ne ressuscitent personne ; seuls les patients ramenés peuvent être traités au camp.</p></div>
+      {actor?.unitId==="W3-U18"&&<div className={styles.supportActions}>{arena.actors.filter(target=>target.side==="ally"&&target.hp>0&&target.teamId!==selected).map(target=>{
+        const preview=commandWarAssaultStabilizeV237(world,selected,target.teamId!,rules);
+        return <button type="button" key={target.id} disabled={!active||!preview.accepted} data-assault-stabilize={target.teamId}
+          title={preview.message} onClick={()=>onCommand(state=>commandWarAssaultStabilizeV237(state,selected,target.teamId!,rules))}>
+          <strong>Stabiliser {rules.units.find(item=>item.id===target.unitId)?.name??target.unitId}</strong>
+          <span>{rules.units.find(item=>item.id==="W3-U18")?.upkeepRav} RAV · 2 échanges · +4 PV maximum</span>
+          <small>{preview.accepted?"Restez immobiles et à couvert ; tout impact interrompt la prise en charge.":preview.message}</small>
+        </button>;
+      })}</div>}
+      {!!support.patients.length&&<div className={styles.supportActions}>{support.patients.map(patient=>{
+        const preview=commandWarAssaultRescueV237(world,selected,patient.id,rules);
+        return <article key={patient.id} data-assault-patient={patient.id} data-phase={patient.phase}>
+          <strong>{world.teams.find(item=>item.id===patient.teamId)?.members.find(member=>member.id===patient.memberId)?.name??patient.memberId}</strong>
+          <span>{patient.memberId} · {patient.phase==="evacuated"?"Évacué, reste blessé":patient.phase==="carried"?"Transport par "+patient.carrierTeamId:`À récupérer · position ${Math.round(warAssaultPatientPositionV237(patient,arena))}`}</span>
+          {patient.phase==="waiting"&&<button type="button" disabled={!active||!preview.accepted} title={preview.message}
+            onClick={()=>onCommand(state=>commandWarAssaultRescueV237(state,selected,patient.id,rules))}>Rejoindre et évacuer · 4 AP</button>}
+          {patient.phase==="waiting"&&actor?.unitId!=="W3-U17"&&<small>Sélectionnez une équipe d’extraction W3-U17 avec deux porteurs aptes.</small>}
+        </article>;
+      })}</div>}
+      {support.retreatRequestedAtTick!==null&&<p role="status">Retour général engagé. Chaque formation s’extrait réellement à 18 ou moins pour 10 AP. Les équipes restées en réserve sont libérées à la clôture.</p>}
+    </section>}
     {tactics && <section className={styles.terrainOrders} aria-label="Positions et ordres du terrain" data-testid="clan-assault-terrain-orders-v236">
       <div className={styles.orderStatus}><span className={styles.kicker}>MANŒUVRE DE LA FORMATION</span>
-        <strong>{actor ? warAssaultOrderStatusV236(actor, arena, rules, mission.tick) : "Déployez une formation pour lui attribuer une position"}</strong>
+        <strong>{supportStatus??(actor ? warAssaultOrderStatusV236(actor, arena, rules, mission.tick) : "Déployez une formation pour lui attribuer une position")}</strong>
         <span>Occuper : déplacement sans tirer, puis maintien du couvert. Pousser : combat en avançant. Aucun franchissement des autres formations.</span>
       </div>
       <div className={styles.positionOrders}>{positions.map(position => {

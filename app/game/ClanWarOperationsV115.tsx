@@ -60,6 +60,7 @@ import ClanWarUnitSprite from "./ClanWarUnitSprite";
 import ClanWarAssaultStageV234 from "./ClanWarAssaultStageV234";
 import ClanWarAssaultCommandDockV235 from "./ClanWarAssaultCommandDockV235";
 import { commandWarAssaultOrderV236 } from "./systems/clanWarAssaultTerrainV236";
+import { warAssaultReadinessV237 } from "./systems/clanWarAssaultReadinessV237";
 import { WAR_ASSAULT_TICK_MS_V235, warAssaultBriefV235 } from "./systems/clanWarAssaultTacticsV235";
 import ClanWarRts25dV234 from "./ClanWarRts25dV234";
 import {clanWarUnitSpriteSource} from "./systems/clanWarUnitSprites";
@@ -724,10 +725,11 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     <p className={styles.message} role="status" aria-live="polite">{message}</p>
     {completedAssaultReport&&completedAssault?.assault&&<section className={styles.standby} aria-label="Résultat de l’assaut" data-testid="clan-assault-result-v235">
       <div className={styles.standbyHeading}><div><span className={styles.overline}>ASSAUT TERMINÉ · {completedAssault.targetId}</span>
-        <h4>{completedAssaultReport.outcome==="victory"?"Bastion adverse neutralisé":completedAssault.assault.ownBase<=0?"Votre bastion est tombé":"Mandat arrivé à son terme"}</h4></div>
+        <h4>{completedAssaultReport.outcome==="victory"?"Bastion adverse neutralisé":completedAssaultReport.outcome==="retreat"?"Repli achevé":completedAssault.assault.ownBase<=0?"Votre bastion est tombé":"Mandat arrivé à son terme"}</h4></div>
         <strong>{completedAssault.tick} échanges</strong></div>
       <p>{completedAssaultReport.summary}</p>
       <p>Bastion du clan : <strong>{completedAssault.assault.ownBase}/80</strong> · Front adverse : <strong>{completedAssault.assault.rivalBase}/80</strong> · Formations extraites : <strong>{completedAssault.assault.extractedIds?.length??0}</strong> · Blessures consignées : <strong>{completedAssaultReport.woundedIds.length}</strong>.</p>
+      {completedAssault.assault.supportV237&&<p>Patients ramenés : <strong>{completedAssault.assault.supportV237.patients.filter(patient=>patient.phase==="evacuated").length}</strong> · Blessés encore sur le terrain : <strong>{world.strandedPatientsV237?.length??0}</strong>. Leur identité et leur lieu sont conservés au triage.</p>}
       <button type="button" onClick={()=>setCommandPanel("reports")}>Consulter le compte rendu</button>
     </section>}
     {!current && <section className={styles.standby} aria-label="Choisir la prochaine opération">
@@ -742,12 +744,19 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         <p>{world.teams.some(team=>team.unitId==="W3-U07")&&<>Les lanciers de seuil peuvent être affectés à l&apos;assaut. </>}Le tireur de plasma rejoint votre détachement depuis les renforts.</p>
         <button type="button" disabled={blocked||!active} onClick={()=>{setRecruitUnitId("W3-U14");setCommandPanel("recruitment");}}>Préparer le tireur de plasma</button>
       </div>}
+      {(["W3-U17","W3-U18"] as const).filter(id=>!world.teams.some(team=>team.unitId===id)).map(id=>{
+        const source=rules.units.find(unit=>unit.id===id);if(!source)return null;
+        return <div key={id} className={styles.cards}>
+          <p>{id==="W3-U17"?"L’équipe d’extraction ramène les blessés identifiés depuis leur position réelle. Prévoyez deux porteurs aptes et un passage de retour.":"Le soigneur stabilise une formation encore vivante au contact et à couvert. Son intervention consomme des RAV et peut être interrompue."}</p>
+          <button type="button" disabled={blocked||!active} onClick={()=>{setRecruitUnitId(id);setCommandPanel("recruitment");}}>Préparer {source.name} · {source.recruitmentRav} RAV</button>
+        </div>;
+      })}
     </section>}
 
     {current && <section className={styles.battle} aria-label="Mission jouable active" data-mode={current.mode}>
       <div className={styles.battleHeader}><div><span className={styles.overline}>{current.id} · {current.targetId} · action {current.tick}</span>
         <h4>{modeLabels[current.mode]}</h4></div>
-        <button type="button" disabled={blocked} onClick={retreatCurrentV116}>Ordonner le repli</button></div>
+        <button type="button" disabled={blocked||assault?.supportV237?.retreatRequestedAtTick!=null} onClick={retreatCurrentV116}>{assault?.supportV237?.retreatRequestedAtTick!=null?"Retour physique en cours":"Ordonner le repli"}</button></div>
       {!assault&&<div className={styles.combatReadout} aria-label="État actuel du champ de bataille">
         {stealth&&<><span>Alerte <strong>{stealth.alarm}</strong></span><span>Énergie <strong>{stealth.energy}</strong></span><span>Relais <strong>{stealth.sabotaged?"Neutralisé":"Actif"}</strong></span></>}
         {rts&&<><span>Escouades <strong>{rts.actors.filter(actor=>actor.side==="ally"&&actor.hp>0).length}</strong></span><span>Tenue <strong>{rts.hold}/{rts.realtime?3:2}</strong></span><span>Commandement <strong>{rts.realtime?"Temps réel":"Alterné"}</strong></span></>}
@@ -1455,11 +1464,13 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
             const unit=rules.units.find(item=>item.id===team.unitId);
             const engaged=world.assignments[team.id],chosen=selectedIds.includes(team.id);
             const fit=team.members.filter(member=>member.status==="fit").length;
+            const readiness=mode==="assault"?warAssaultReadinessV237(team,rules):null;
             return <label key={team.id} className={styles.team} data-engaged={Boolean(engaged)}>
               <span><input type="checkbox" checked={chosen} disabled={(!chosen&&Boolean(engaged))||(!chosen&&fit===0)||(!chosen&&mode==="stealth"&&nativeAction&&(unit?.fullMembers!==1||team.members.length!==1||selectedIds.length>=1))} onChange={event=>setSelectedIds(list=>event.target.checked?[...list,team.id]:list.filter(id=>id!==team.id))}/>
                 <strong>{unit?.name??team.unitId}</strong><small>{team.id} · {unit?.commandPoints} PC · {unit?.upkeepRav} RAV</small></span>
               <small>{unit?.role} · ATQ {unit?.attack} · DEF {unit?.defense} · MOB {unit?.mobility}</small>
               <small>{fit}/{team.members.length} aptes · fatigue {team.fatigue} · {engaged?"engagé "+engaged:"disponible"}</small>
+              {readiness&&<small>Départ réel : {readiness.maxHp} PV · {readiness.damage} dégâts par frappe · {readiness.xp} XP. Effectif et fatigue pris en compte.</small>}
             </label>;
           })}
         </div>
@@ -1522,7 +1533,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
         <label>Personne blessée à relever
           <select value={careMemberId} disabled={blocked} onChange={event=>setCareMemberId(event.target.value)}>
             <option value="">Choisir un blessé disponible</option>
-            {woundedMembers.map(({member,team})=><option key={member.id} value={member.id}>{team.id} · {member.id} · XP {member.xp}</option>)}
+            {woundedMembers.map(({member,team})=><option key={member.id} value={member.id} disabled={world.strandedPatientsV237?.some(patient=>patient.memberId===member.id)}>{team.id} · {member.id} · XP {member.xp}{world.strandedPatientsV237?.some(patient=>patient.memberId===member.id)?" · récupération sur le terrain requise":""}</option>)}
           </select>
         </label>
         <label>Soigneur de terrain recruté
@@ -1531,12 +1542,20 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
             {freeMedics.map(team=><option key={team.id} value={team.id}>{team.id} · {team.members.filter(member=>member.status==="fit").length} apte(s)</option>)}
           </select>
         </label>
-        <button type="button" disabled={blocked||!carePatient||!careMedic||
+        <button type="button" disabled={blocked||!carePatient||!careMedic||world.strandedPatientsV237?.some(patient=>patient.memberId===careMemberId)||
           carePatient.team.id===careMedic.id||world.rav<careFee||(world.pendingTreatments?.length??0)>=2}
           onClick={()=>commit(queueWarTreatmentV116(worldRef.current,carePatient?.team.id??"",
             careMemberId,careMedicTeamId,Date.now(),rules))}>Engager les soins · {careFee} RAV</button>
       </div>
       <p className={styles.explain}>Un traitement immobilise les deux équipes, bloque les doubles missions et conserve les identités. La guérison exige une échéance réelle et un membre soigneur encore apte.</p>
+      {!!world.strandedPatientsV237?.length&&<section aria-label="Blessés encore présents sur le terrain" data-testid="clan-assault-stranded-v237">
+        <h4>Récupérations à organiser</h4>
+        <p>Ces membres restent blessés à leur dernier emplacement connu. Affectez W3-U17 à un assaut sur le même territoire, rejoignez le patient et ramenez-le avant de le traiter ici.</p>
+        {world.strandedPatientsV237.map(patient=><div key={patient.id} className={styles.treatmentOrder}>
+          <span><strong>{patient.memberId}</strong> · {rules.territories.find(site=>site.id===patient.territoryId)?.name??patient.territoryId} · position {Math.round(patient.x)} · {patient.originMissionId}</span>
+          <button type="button" disabled={blocked||!!current} onClick={()=>{setMode("assault");setTargetId(patient.territoryId);setSelectedIds([]);setBriefingStep("teams");setCommandPanel("briefing");}}>Préparer la récupération</button>
+        </div>)}
+      </section>}
       {(world.pendingTreatments??[]).map(order=><div className={styles.treatmentOrder} key={order.id}>
         <span><strong>{order.id}</strong> · {order.memberId} pris en charge par {order.medicTeamId} ·
           {formatTime(Math.max(0,Math.ceil((order.dueAt-now)/1000)))} restant</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DEFAULT_WAR_RULES_V6 } from "./systems/clanWarBibleV6";
 import { CLAN_WAR_COMBAT_ART_V235, resolveCombatArtV235, combatFrameV235, type CombatMotionV235 } from "./systems/clanWarCombatArtV235";
 import { CLAN_WAR_DIRECTIONAL_ART_V236 } from "./systems/clanWarDirectionalArtV236";
@@ -16,22 +16,40 @@ const effectFrameCount = art.effects.reduce((sum, effect) => sum + effect.frames
 const labels = { idle: "Garde", walk: "Marche", attack: "Attaque" };
 
 export default function ClanWarArtGalleryV235() {
+  const gallery = useRef<HTMLElement>(null);
+  const [visibleUnits, setVisibleUnits] = useState<ReadonlySet<string>>(() => new Set());
   const [tab, setTab] = useState<"units" | "directions" | "effects" | "terrain" | "coverage">("units");
   const [motion, setMotion] = useState<CombatMotionV235>("walk");
   const [paused, setPaused] = useState(false), [time, setTime] = useState(0);
   const [query, setQuery] = useState(""), [background, setBackground] = useState<"dark" | "light">("dark");
   useEffect(() => {
+    if (tab !== "units") return;
+    const observer = new IntersectionObserver(changes => {
+      setVisibleUnits(previous => {
+        const next = new Set(previous); let changed = false;
+        for (const change of changes) {
+          const id = (change.target as HTMLElement).dataset.visualUnit;
+          if (!id || next.has(id) === change.isIntersecting) continue;
+          changed = true; if (change.isIntersecting) next.add(id); else next.delete(id);
+        }
+        return changed ? next : previous;
+      });
+    }, { rootMargin: "160px" });
+    gallery.current?.querySelectorAll("[data-visual-unit]").forEach(card => observer.observe(card));
+    return () => observer.disconnect();
+  }, [tab, query]);
+  useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0, last = 0;
     const tick = (stamp: number) => {
-      if (stamp - last > 80) { setTime(stamp / 1000); last = stamp; }
+      if (!document.hidden && stamp - last > 80) { setTime(stamp / 1000); last = stamp; }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick); return () => cancelAnimationFrame(frame);
   }, [paused]);
   const name = (id: string) => DEFAULT_WAR_RULES_V6.units.find(unit => unit.id === id)?.name ?? id;
   const match = (text: string) => text.toLocaleLowerCase("fr").includes(query.toLocaleLowerCase("fr"));
-  return <main className={styles.page} data-background={background}>
+  return <main ref={gallery} className={styles.page} data-background={background}>
     <header className={styles.header}><div><span>YAUTJA · LA LONGUE CHASSE</span><h1>Atelier du clan</h1><p>Unités, effets et décors indépendants des deux champs de bataille.</p></div><a href="/clan-war/rts">Entrer sur le terrain ↗</a></header>
     <div className={styles.counts}><div><b>{unitIds.length}</b><span>rôles · {animated.size} animés</span></div><div><b>{unitFrameCount}</b><span>poses · dont {directional.length} angles RTS</span></div><div><b>{art.effects.length}</b><span>effets · {effectFrameCount} images</span></div><div><b>{art.terrain.length}</b><span>décors et structures</span></div></div>
     <div className={styles.toolbar}><nav aria-label="Familles de sprites">{([['units','Unités'],['directions','Vues RTS'],['effects','Effets'],['terrain','Terrain & décors'],['coverage','Couverture']] as const).map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</nav>
@@ -40,14 +58,16 @@ export default function ClanWarArtGalleryV235() {
     </div>
     {tab==='units'&&<><div className={styles.motions}><span>Mouvement demandé</span>{(['idle','walk','attack'] as const).map(value=><button key={value} type="button" aria-pressed={motion===value} onClick={()=>{setMotion(value);setTime(0);}}>{labels[value]}</button>)}</div>
       <p className={styles.note}>Chaque orientation conserve son équipement. Lorsqu’une action manque, le personnage garde une pose disponible ; l’étiquette indique ce qui est réellement affiché. La fidélité visuelle reste à valider.</p>
-      <section className={styles.grid} aria-label="Rôles du clan">{unitIds.filter(id=>match(`${id} ${name(id)}`)).map(id=><article key={id} className={styles.card}><header><span>{id}</span><h2>{name(id)}</h2><small>{animated.has(id)?'Séquences disponibles':'Deux poses fixes'}</small></header>
+      <section className={styles.grid} aria-label="Rôles du clan">{unitIds.filter(id=>match(`${id} ${name(id)}`)).map(id=><article key={id} data-visual-unit={id} className={styles.card}><header><span>{id}</span><h2>{name(id)}</h2><small>{animated.has(id)?'Séquences disponibles':'Deux poses fixes'}</small></header>
         <div className={styles.directions}>{(['left','right'] as const).map(facing=>{
           const entry=resolveCombatArtV235(id,facing,motion)!;
           const cycle=entry.frames.length/Math.max(1,entry.fps), elapsed=entry.motion==='attack'?time%Math.max(1,cycle+.6):time;
           const frame=combatFrameV235(entry,elapsed);
-          return <div key={facing}><div className={styles.spriteStage}><svg viewBox={`0 0 ${frame.width} ${frame.height}`} role="img" aria-label={`${name(id)}, vers la ${facing==='left'?'gauche':'droite'}`}><image href={frame.src} width={frame.width} height={frame.height}/></svg></div><span>{facing==='left'?'Gauche':'Droite'} · {entry.frames.length===1?'Pose fixe':labels[entry.motion]}{entry.motion!==motion?' (repli)':''}</span><a href={frame.src} download>PNG affiché ↓</a></div>;
+          return <div key={facing}><div className={styles.spriteStage}><svg viewBox={`0 0 ${frame.width} ${frame.height}`} role="img" aria-label={`${name(id)}, vers la ${facing==='left'?'gauche':'droite'}`}>
+            {visibleUnits.has(id) && <image href={frame.src} width={frame.width} height={frame.height}/>}
+          </svg></div><span>{facing==='left'?'Gauche':'Droite'} · {entry.frames.length===1?'Pose fixe':labels[entry.motion]}{entry.motion!==motion?' (repli)':''}</span><a href={frame.src} download>PNG affiché ↓</a></div>;
         })}</div>
-        <details><summary>Toutes les poses de ce rôle</summary><div className={styles.downloads}>{art.entries.filter(entry=>entry.unitId===id).flatMap(entry=>entry.frames.map((frame,index)=><a key={frame.src} href={frame.src} download>{entry.facing==='left'?'G':'D'} · {labels[entry.motion]} {index+1}<small>{entry.provenance==='authored-static-native'?'Source existante':entry.provenance?.includes('234')?'Génération V234':entry.provenance?.includes('236')?'Génération V236':'Génération V235'}</small></a>))}</div></details>
+        <details><summary>Toutes les poses de ce rôle</summary><div className={styles.downloads}>{art.entries.filter(entry=>entry.unitId===id).flatMap(entry=>entry.frames.map((frame,index)=><a key={frame.src} href={frame.src} download>{entry.facing==='left'?'G':'D'} · {labels[entry.motion]} {index+1}<small>{entry.provenance==='authored-static-native'?'Source existante':entry.provenance?.includes('234')?'Génération V234':entry.provenance?.includes('237')?'Génération V237':entry.provenance?.includes('236')?'Génération V236':'Génération V235'}</small></a>))}</div></details>
       </article>)}</section></>}
     {tab==='directions'&&<><p className={styles.note}>{directional.length} vues fixes sous huit angles pour {angleRoles.length} rôles. Le terrain utilise ces vues à l’arrêt ; la marche et les attaques conservent leurs vrais cycles latéraux. Ces rotations ne sont pas comptées comme des animations supplémentaires.</p><section className={styles.angleGrid}>{angleRoles.filter(id=>match(`${id} ${name(id)}`)).map(id=><article key={id} className={styles.card}><header><span>{id} · RTS 2,5D</span><h2>{name(id)}</h2><small>Huit orientations dessinées · aucune image retournée automatiquement</small></header><div className={styles.angleViews}>{directional.filter(entry=>entry.unitId===id).map(entry=>{const frame=entry.frames[0];return <figure key={entry.direction}><div className={styles.spriteStage}><img src={frame.src} width={frame.width} height={frame.height} alt={`${name(id)}, orientation ${entry.direction}`} loading="lazy"/></div><figcaption>{entry.direction}<a href={frame.src} download>PNG indépendant</a></figcaption></figure>;})}</div></article>)}</section></>}
     {tab==='coverage'&&<><p className={styles.note}>Disponibilité réellement utilisée en jeu. Une pose de repli, une inspection d’outil et une image fixe ne valident pas une animation d’attaque. Les animations de blessure et de chute restent à produire.</p><div className={styles.coverage}><table><caption>Animations et angles disponibles par rôle</caption><thead><tr><th>Rôle</th><th>Marche G</th><th>Marche D</th><th>Attaque G</th><th>Attaque D</th><th>Vues RTS</th></tr></thead><tbody>{unitIds.filter(id=>match(`${id} ${name(id)}`)).map(id=><tr key={id}><th>{id}<span>{name(id)}</span></th>{(['walk','attack'] as const).flatMap(action=>(['left','right'] as const).map(facing=>{const entry=resolveCombatArtV235(id,facing,action);const available=entry?.motion===action&&entry.frames.length>1;return <td key={`${action}-${facing}`} data-ready={available}>{available?`${entry.frames.length} images`:'À produire'}</td>;}))}<td data-ready={angleRoles.includes(id)}>{angleRoles.includes(id)?'8 angles fixes':'2 profils'}</td></tr>)}</tbody></table></div></>}

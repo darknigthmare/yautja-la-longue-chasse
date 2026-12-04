@@ -56,6 +56,17 @@ export interface WarRtsCombatModifiersV234 {
   priorities: Record<string, string[]>;
   covers: { id: string; side: "ally" | "enemy"; x: number; y: number; radius: number; facing: number; arc: number; flat: number; defense: number }[];
 }
+/** Derived V237 mission policy. Rebuilt from a validated mission contract;
+ * never loaded from the V234 snapshot or treated as source unit statistics. */
+export interface WarRtsScenarioControlV234 {
+  managed: true; visionLimit: number | null;
+  sightScreens: { x: number; y: number; width: number; height: number }[];
+  passiveUnitIds: string[]; scriptedEnemyIds: string[];
+  movementScale: Record<string, number>;
+}
+/** A newer source-validated wrapper owns terminal and partial extraction
+ * checks. Direct V234/235/236 loads retain their original strict checks. */
+export interface WarRtsRestorePolicyV234 { missionManaged: true }
 export interface WarRtsStateV234 {
   version: 234; mode: "free-exercise"; sourceSha: string;
   mission: WarRtsMissionV129; map: WarSourceMapV128; terrain: WarRtsTerrainV234;
@@ -66,6 +77,7 @@ export interface WarRtsStateV234 {
   nextEffect: number; nextFogAt: number; extractionRequested: boolean;
   lastMessage: string; log: string[];
   combatModifiers?: WarRtsCombatModifiersV234;
+  scenarioControl?: WarRtsScenarioControlV234;
 }
 export type WarRtsCommandV234 =
   | { kind: "move" | "attack-move"; unitIds: string[]; point: WarRtsPointV234; queued?: boolean; formation?: WarRtsFormationV234; facing?: number }
@@ -262,10 +274,12 @@ export function createWarRts25dV234(id: string, rules: Rules): WarRtsStateV234 {
   };
   refreshFog(state); return state;
 }
-function sight(s: WarRtsStateV234, a: WarRtsPointV234, b: WarRtsPointV234) {
-  return clearSegmentWarRts25dV234(s.terrain, a, b, 0, s.power, true);
+export function sightWarRts25dV234(s: WarRtsStateV234, a: WarRtsPointV234, b: WarRtsPointV234) {
+  return clearSegmentWarRts25dV234(s.terrain, a, b, 0, s.power, true) &&
+    !(s.scenarioControl?.sightScreens ?? []).some(screen => segmentRect(a, b, { ...screen, id: "steam", kind: "rock", shape: "rect", radius: 0, elevation: 0, opaque: true }, 0));
 }
-export const visionWarRts25dV234 = (s: WarRtsStateV234, u: WarRtsUnitV234) => u.vision + (s.combatModifiers?.visionBonus[u.id] ?? 0);
+const sight = sightWarRts25dV234;
+export const visionWarRts25dV234 = (s: WarRtsStateV234, u: WarRtsUnitV234) => Math.min(u.vision + (s.combatModifiers?.visionBonus[u.id] ?? 0), s.scenarioControl?.visionLimit ?? Infinity);
 export function visibleWarRts25dEnemiesV234(s: WarRtsStateV234): WarRtsUnitV234[] {
   const allies = activeAllies(s);
   return s.units.filter(u => u.side === "enemy" && alive(u) && allies.some(a => distance(a, u) <= visionWarRts25dV234(s, a) && sight(s, a, u)));
@@ -300,6 +314,7 @@ function emit(s: WarRtsStateV234, kind: WarRtsEffectV234["kind"], p: WarRtsPoint
 export function commandWarRts25dV234(current: WarRtsStateV234, command: WarRtsCommandV234): WarRtsUpdateV234 {
   const fail = (message: string): WarRtsUpdateV234 => ({ state: current, accepted: false, message });
   if (!command || current.phase !== "active") return fail("La bataille est terminée.");
+  if (current.scenarioControl?.managed && ["interact", "extract", "power", "stabilize", "retreat"].includes(command.kind)) return fail("Ce mandat utilise son dossier de mission : objets, opérateurs et extraction nommée.");
   if (command.kind === "pause") {
     if (typeof command.paused !== "boolean") return fail("Commande de pause invalide.");
     return { state: { ...current, paused: command.paused }, accepted: true, message: command.paused ? "Pause tactique." : "Bataille reprise." };
@@ -399,7 +414,7 @@ function moveUnit(s: WarRtsStateV234, u: WarRtsUnitV234, dt: number) {
       if (detour?.length) { u.path = [...detour, ...u.path.slice(1)]; goal = u.path[0]; }
     }
   }
-  const d = distance(u, goal), amount = Math.min(d, u.speed * dt), base = Math.atan2(goal.y - u.y, goal.x - u.x);
+  const d = distance(u, goal), amount = Math.min(d, u.speed * (s.scenarioControl?.movementScale[u.id] ?? 1) * dt), base = Math.atan2(goal.y - u.y, goal.x - u.x);
   const others = s.units.filter(o => o.id !== u.id && alive(o) && distance(o, u) < 70);
   for (const turn of [0, .45, -.45, .85, -.85, 1.25, -1.25, 1.6, -1.6, 2.1, -2.1]) {
     const angle = base + turn, p = { x: u.x + Math.cos(angle) * amount, y: u.y + Math.sin(angle) * amount };
@@ -414,6 +429,7 @@ function moveUnit(s: WarRtsStateV234, u: WarRtsUnitV234, dt: number) {
   }
 }
 function attackTarget(s: WarRtsStateV234, u: WarRtsUnitV234): WarRtsUnitV234 | null {
+  if (s.scenarioControl?.passiveUnitIds.includes(u.id)) return null;
   if (u.order.kind === "move" || u.order.kind === "extract") return null;
   const stance = s.combatModifiers?.stances[u.id], zone = s.combatModifiers?.guardZones[u.id];
   if (stance === "hold-fire" && u.order.kind !== "attack") return null;
@@ -504,17 +520,17 @@ function update(s: WarRtsStateV234, dt: number) {
     }
   }
   const environmentBeat = Math.floor((s.time + 1e-8) / 3);
-  if (environmentBeat > previousEnvironmentBeat && [3, 4].includes(environmentBeat % 8)) {
+  if (!s.scenarioControl?.managed && environmentBeat > previousEnvironmentBeat && [3, 4].includes(environmentBeat % 8)) {
     for (const u of s.units) if (alive(u) && s.terrain.hazards.some(p => distance(p, u) <= p.radius)) {
       u.hp = Math.max(0, u.hp - 2); emit(s, "impact", u, u.side, undefined, undefined, u.id);
       if (u.hp === 0) { u.status = "down"; u.path = []; u.queue = []; u.order = { kind: "hold" }; }
     }
-    if (s.escort?.secured && s.terrain.hazards.some(p => distance(p, s.escort!) <= p.radius)) s.escort.hp = Math.max(0, s.escort.hp - 2);
+    if (!s.scenarioControl?.managed && s.escort?.secured && s.terrain.hazards.some(p => distance(p, s.escort!) <= p.radius)) s.escort.hp = Math.max(0, s.escort.hp - 2);
   }
-  processObjectives(s, dt); processEscort(s, dt);
-  if (!activeAllies(s).length) { s.phase = "defeat"; note(s, "Tous les combattants sont hors de combat."); }
-  else if (s.escort && s.escort.hp <= 0) { s.phase = "defeat"; note(s, "L'escorte a été perdue dans le danger régional."); }
-  if (s.phase === "active" && s.extractionRequested && activeAllies(s).length > 0 && s.objectives.every(o => o.completed) && activeAllies(s).every(u => distance(u, s.terrain.extraction) <= 140) &&
+  if (!s.scenarioControl?.managed) { processObjectives(s, dt); processEscort(s, dt); }
+  if (!s.scenarioControl?.managed && !activeAllies(s).length) { s.phase = "defeat"; note(s, "Tous les combattants sont hors de combat."); }
+  else if (!s.scenarioControl?.managed && s.escort && s.escort.hp <= 0) { s.phase = "defeat"; note(s, "L'escorte a été perdue dans le danger régional."); }
+  if (!s.scenarioControl?.managed && s.phase === "active" && s.extractionRequested && activeAllies(s).length > 0 && s.objectives.every(o => o.completed) && activeAllies(s).every(u => distance(u, s.terrain.extraction) <= 140) &&
     (!s.escort || s.escort.secured && s.escort.hp > 0 && distance(s.escort, s.terrain.extraction) <= 95 && (!cargo(s.escort) || s.units.some(u => u.id === s.escort?.carrierId && alive(u))))) {
     s.phase = "victory"; if (s.escort) s.escort.extracted = true;
     for (const u of activeAllies(s)) { u.status = "evacuated"; u.path = []; u.queue = []; }
@@ -563,7 +579,7 @@ export function serializeWarRts25dV234(s: WarRtsStateV234): string {
 }
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const bounded = (v: unknown, min: number, max: number): v is number => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
-export function restoreWarRts25dV234(raw: unknown, rules: Rules, reinforcementRoster: readonly { unitId: string; squadId: string }[] = []): WarRtsStateV234 | null {
+export function restoreWarRts25dV234(raw: unknown, rules: Rules, reinforcementRoster: readonly { unitId: string; squadId: string }[] = [], policy?: WarRtsRestorePolicyV234): WarRtsStateV234 | null {
   try {
     if (typeof raw === "string" && raw.length > 500000) return null;
     const v: unknown = typeof raw === "string" ? JSON.parse(raw) : raw;
@@ -596,7 +612,7 @@ export function restoreWarRts25dV234(raw: unknown, rules: Rules, reinforcementRo
       if (!record(u) || !finitePoint(u) || !canStandWarRts25dV234(s.terrain, u, original.radius, s.power || u.status === "down") || !bounded(u.hp, 0, original.maxHp) ||
         !bounded(u.facing, -Math.PI * 2, Math.PI * 2) || !bounded(u.cooldown, 0, 10) || !bounded(u.repathAt, 0, s.time + 10) ||
         !["active", "down", "evacuated"].includes(String(u.status)) || (u.hp === 0) !== (u.status === "down") ||
-        u.status === "evacuated" && (original.side !== "ally" || s.phase !== "victory") ||
+        u.status === "evacuated" && (original.side !== "ally" || !policy?.missionManaged && s.phase !== "victory") ||
         !validOrder(u.order) || !Array.isArray(u.path) || u.path.length > 1000 || !Array.isArray(u.queue) || u.queue.length > 8 || !u.queue.every(validOrder)) return null;
       let previous: WarRtsPointV234 = u;
       for (const p of u.path) {
@@ -628,8 +644,8 @@ export function restoreWarRts25dV234(raw: unknown, rules: Rules, reinforcementRo
     if (!Array.isArray(v.explored) || v.explored.length > cols * rows || new Set(v.explored).size !== v.explored.length ||
       !v.explored.every((key: unknown) => typeof key === "string" && /^\d{1,3},\d{1,3}$/.test(key) && Number(key.split(",")[0]) < cols && Number(key.split(",")[1]) < rows) ||
       typeof v.lastMessage !== "string" || v.lastMessage.length > 1000 || !Array.isArray(v.log) || v.log.length > 30 || !v.log.every((x: unknown) => typeof x === "string" && x.length <= 1200)) return null;
-    if (s.phase === "victory" && (s.objectives.some(o => !o.completed) || s.units.some(u => u.side === "ally" && u.status === "active") || s.escort && !s.escort.extracted)) return null;
-    if (s.phase === "defeat" && activeAllies(s).length && (!s.escort || s.escort.hp > 0)) return null;
+    if (!policy?.missionManaged && s.phase === "victory" && (s.objectives.some(o => !o.completed) || s.units.some(u => u.side === "ally" && u.status === "active") || s.escort && !s.escort.extracted)) return null;
+    if (!policy?.missionManaged && s.phase === "defeat" && activeAllies(s).length && (!s.escort || s.escort.hp > 0)) return null;
     s.explored = [...v.explored] as string[]; s.log = [...v.log] as string[]; s.lastMessage = v.lastMessage; s.nextFogAt = s.time;
     return s;
   } catch { return null; }

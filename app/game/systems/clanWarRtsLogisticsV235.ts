@@ -3,7 +3,7 @@ import {
   createWarRts25dV234, commandWarRts25dV234, stepWarRts25dV234,
   serializeWarRts25dV234, restoreWarRts25dV234, makeWarRtsMembersV234,
   canStandWarRts25dV234, clearSegmentWarRts25dV234,
-  type WarRtsStateV234, type WarRtsUnitV234, type WarRtsPointV234, type WarRtsCommandV234,
+  type WarRtsStateV234, type WarRtsUnitV234, type WarRtsPointV234, type WarRtsCommandV234, type WarRtsRestorePolicyV234,
 } from "./clanWarRts25dV234";
 
 type Rules = Pick<WarRulesV6, "metadata" | "entries" | "units">;
@@ -391,10 +391,10 @@ export function stepWarRts25dV235(current: WarRtsStateV235, seconds: number): Wa
     }
     if (s.phase === "active") {
       processJobs(s, dt); arrive(s);
-      if (!allies(s).length && (!s.logisticsV235.reinforcements.some(r => r.status === "pending") || depot(s).owner !== "ally")) {
+      if (!s.scenarioControl?.managed && !allies(s).length && (!s.logisticsV235.reinforcements.some(r => r.status === "pending") || depot(s).owner !== "ally")) {
         s.phase = "defeat"; note(s, "Aucun survivant ni renfort encore déployable.");
       }
-      if (s.phase === "active" && s.extractionRequested && depot(s).owner === "ally" && !warRtsPostContestedV235(s, depot(s).id) && allies(s).length > 0 &&
+      if (!s.scenarioControl?.managed && s.phase === "active" && s.extractionRequested && depot(s).owner === "ally" && !warRtsPostContestedV235(s, depot(s).id) && allies(s).length > 0 &&
         s.objectives.every(o => o.completed) && allies(s).every(u => distance(u, s.terrain.extraction) <= 140) &&
         (!s.escort || s.escort.secured && s.escort.hp > 0 && distance(s.escort, s.terrain.extraction) <= 95 &&
           (!["heavy-cargo", "equipment", "beacon"].includes(s.escort.kind) || allies(s).some(u => u.id === s.escort?.carrierId)))) {
@@ -413,6 +413,8 @@ export type WarRts25dStateV235 = WarRtsStateV235;
 export type WarRts25dCommandV235 = WarRtsCommandV235;
 /** Copy the mutable field/logistics layers for later exercise extensions. */
 export const copyWarRtsStateV235 = clone;
+/** Settle only existing paid reservations after an external mission outcome. */
+export function settleWarRtsLogisticsV235(s: WarRtsStateV235) { droppedCargo(s); if (s.phase !== "active") settlePending(s); s.pcCommitted = commandPoints(s); }
 
 /** Only dynamic exercise data is stored. The workbook, prices, terrain and all
  * combat profiles are reconstructed from the matching source on restore. */
@@ -428,7 +430,7 @@ const close = (a: number, b: number) => Math.abs(a - b) < 1e-6;
  * caches start empty and prior ranged expenditure becomes the opening ledger.
  * V235 restores are transactional; an invalid ledger, order or identity rejects
  * the entire checkpoint and cannot partially alter the caller's current game. */
-export function restoreWarRts25dV235(raw: unknown, rules: Rules, checkedEngineeringSpent = 0): WarRtsStateV235 | null {
+export function restoreWarRts25dV235(raw: unknown, rules: Rules, checkedEngineeringSpent = 0, policy?: WarRtsRestorePolicyV234): WarRtsStateV235 | null {
   try {
     if (typeof raw === "string" && raw.length > 750000) return null;
     const saved: unknown = typeof raw === "string" ? JSON.parse(raw) : raw;
@@ -454,7 +456,7 @@ export function restoreWarRts25dV235(raw: unknown, rules: Rules, checkedEngineer
         orderedAt: r.orderedAt, readyAt: r.readyAt, status: r.status as WarRtsReinforcementV235["status"] });
     }
     if (tickets.filter(r => r.status === "pending").length > 3 || tickets.filter(r => r.status !== "cancelled").length > 16) return null;
-    const field = restoreWarRts25dV234(saved.field, rules, tickets.filter(r => r.status === "arrived"));
+    const field = restoreWarRts25dV234(saved.field, rules, tickets.filter(r => r.status === "arrived"), policy);
     if (!field) return null;
     const s = attach(field, rules, false), l = s.logisticsV235;
     if (!number(checkedEngineeringSpent, 0, s.initialRav) || (data.engineeringSpent ?? 0) !== checkedEngineeringSpent) return null;

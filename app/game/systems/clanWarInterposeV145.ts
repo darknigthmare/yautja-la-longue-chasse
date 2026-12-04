@@ -1,5 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
 
 /** V145 — one-time, paid protective interposition, not a new Predator
  * shield weapon or automatic reinforcement. A living rear-guard may absorb
@@ -13,6 +14,8 @@ export function commandWarAssaultInterposeV145(
  const mission=state.active,arena=mission?.assault;
  if(state.sourceSha!==rules.metadata.sha256||mission?.mode!=="assault"||!arena)
   return reject("La manœuvre exige un assaut en cours et des règles V6 vérifiées.");
+ if(warAssaultSupportBlocksCombatV237(arena,guardianTeamId))
+  return reject("Le protecteur doit avoir les mains libres et ne pas être engagé dans le repli général.");
  if(!guardianTeamId||!protectedTeamId||guardianTeamId===protectedTeamId||
    !mission.teamIds.includes(guardianTeamId)||!mission.teamIds.includes(protectedTeamId))
   return reject("Deux formations engagées et distinctes doivent être désignées.");

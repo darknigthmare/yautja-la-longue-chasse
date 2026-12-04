@@ -13,6 +13,8 @@ const exportsByFile = {
     'beginWarOperationV115', 'leaveWarOperationV115', 'stepAssaultV115',
     'deployAssaultUnitV115', 'toggleWarAssaultCloakV115', 'upgradeWarAssaultApV117',
     'issueWarAssaultSpecialV117', 'warAssaultWaveProfileV140',
+    'queueWarAssaultDeploymentV235', 'cancelWarAssaultDeploymentV235',
+    'queueWarRecruitmentV115', 'settleWarRecruitmentsV115',
   ],
   clanWarParallelModesV135: ['reinforceWarAssaultLineV135'],
   clanWarParallelModesV136: ['orderWarAssaultHoldV136'],
@@ -25,6 +27,8 @@ const exportsByFile = {
   clanWarInterposeV145: ['commandWarAssaultInterposeV145'],
   clanWarAssaultRegroupV144: ['regroupWarAssaultV144'],
   clanWarBaseScreenV144: ['commandWarAssaultBaseScreenV144'],
+  clanWarAssaultTerrainV236: ['commandWarAssaultOrderV236', 'commandWarAssaultSkillV236'],
+  clanWarAssaultCareV237: ['commandWarAssaultRescueV237', 'commandWarAssaultStabilizeV237', 'cancelWarAssaultSupportV237'],
 };
 const orders = {
   tick: ['stepAssaultV115', 0],
@@ -44,6 +48,16 @@ const orders = {
   interpose: ['commandWarAssaultInterposeV145', 2],
   'regroup-support': ['regroupWarAssaultV144', 2],
   'base-screen': ['commandWarAssaultBaseScreenV144', 1],
+  queue: ['queueWarAssaultDeploymentV235', 1],
+  'cancel-queue': ['cancelWarAssaultDeploymentV235', 1],
+  position: ['commandWarAssaultOrderV236', 2],
+  push: ['commandWarAssaultOrderV236', 1],
+  'hold-position': ['commandWarAssaultOrderV236', 1],
+  'retreat-continuous': ['commandWarAssaultOrderV236', 1],
+  'role-skill': ['commandWarAssaultSkillV236', 1],
+  rescue: ['commandWarAssaultRescueV237', 2],
+  stabilize: ['commandWarAssaultStabilizeV237', 2],
+  'cancel-support': ['cancelWarAssaultSupportV237', 1],
 };
 
 export async function loadWarAssaultReplayRulesV115() {
@@ -68,7 +82,7 @@ export function assaultReplayChecksumV115(value) {
 }
 
 function readRecipe(recipe) {
-  const isId = value => typeof value === 'string' && value.length > 0 && value.length <= 120;
+  const isId = value => typeof value === 'string' && value.length > 0 && value.length <= 250;
   if (!recipe || recipe.schema !== recipeSchema || !Number.isSafeInteger(recipe.startedAt) ||
       recipe.startedAt < 0 || !isId(recipe.targetId) || !Array.isArray(recipe.teamIds) ||
       recipe.teamIds.length < 1 || recipe.teamIds.length > 16 || !recipe.teamIds.every(isId) ||
@@ -103,9 +117,14 @@ function tacticalFrame(state, mission, rules) {
     actors: arena.actors.map(actor => ({
       id: actor.id, unitId: actor.unitId, teamId: actor.teamId, side: actor.side, x: actor.x, hp: actor.hp,
       ...(actor.assaultCloak ? {cloak: actor.assaultCloak} : {}),
+      ...(actor.assaultReadinessV237 ? {readiness: structuredClone(actor.assaultReadinessV237)} : {}),
     })),
     fallenTeamIds: [...arena.fallen], withdrawnTeamIds: [...(arena.extractedIds ?? [])],
     waves: (arena.spawnedWaves ?? []).map(wave => wave.id),
+    deploymentQueue: [...(arena.deploymentQueue ?? [])],
+    terrain: arena.tacticsV236 ? structuredClone(arena.tacticsV236) : null,
+    support: arena.supportV237 ? structuredClone(arena.supportV237) : null,
+    strandedPatients: structuredClone(state.strandedPatientsV237 ?? []),
   };
 }
 
@@ -127,14 +146,19 @@ export function recordAssaultReplayV115(game, input) {
   function execute(command) {
     if (!state.active) throw new Error('La recette contient un ordre après le rapport final.');
     const [kind, ...args] = command;
-    const next = game[orders[kind][0]](state, ...args, rules);
+    const terrainOrder = {position: 'position', push: 'push', 'hold-position': 'hold', 'retreat-continuous': 'retreat'}[kind];
+    const next = terrainOrder
+      ? game.commandWarAssaultOrderV236(state, args[0], terrainOrder, rules, args[1])
+      : game[orders[kind][0]](state, ...args, rules);
     state = next.state;
     const step = next.assaultStep;
     mission = step?.field ?? state.active ?? mission;
     frames.push({
       command, accepted: next.accepted, message: next.message,
       stateDigest: assaultReplayChecksumV115(state), ...tacticalFrame(state, mission, rules),
-      ...(step ? {exchange: {shots: step.shots, defeated: step.defeated}} : {}),
+      ...(step ? {exchange: {shots: step.shots, defeated: step.defeated,
+        terrainEvents: step.terrainEvents ?? [], careEvents: step.careEvents ?? [],
+        baseDamage: step.baseDamage ?? null, deployedTeamIds: step.deployedTeamIds ?? []}} : {}),
     });
   }
   for (const command of recipe.commands) execute(command);
