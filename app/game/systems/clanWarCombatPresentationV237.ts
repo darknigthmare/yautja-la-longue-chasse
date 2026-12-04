@@ -43,7 +43,7 @@ export function updateCombatPresentationV237(previous: CombatPresentationV237 | 
 
 /** Only U15's dedicated net command may play its net-launch animation. */
 export function combatShotSemanticV237(unitId: string): string {
-  return unitId === "W3-U07" ? "spear-strike" : unitId === "W3-U09" ? "disc-throw" : unitId === "W3-U14" ? "plasma-shot" : "ranged-shot";
+  return unitId === "W3-U07" ? "spear-strike" : unitId === "W3-U08" ? "wrist-blade-strike" : unitId === "W3-U09" ? "disc-throw" : unitId === "W3-U10" ? "shield-bash" : unitId === "W3-U14" ? "plasma-shot" : "ranged-shot";
 }
 
 /** Translucent fog is presentation, not an information boundary. A muzzle or

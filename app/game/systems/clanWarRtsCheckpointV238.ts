@@ -33,6 +33,7 @@ export function createRtsCheckpointStoreV238<T>(options: {
 }) {
   const { storage, key, decode, lock } = options;
   const archivePrefix = `${key}.archive.`;
+  const archivePrefixes = [...new Set([key, ...options.previousKeys])].map(candidate => `${candidate}.archive.`);
   let expectedPrimary: string | null = null;
   let expectedSource: RtsCheckpointSlotV238 | null = null;
   let armed = false, generation = 0;
@@ -47,7 +48,7 @@ export function createRtsCheckpointStoreV238<T>(options: {
   }
   function matches() {
     return storage.getItem(key) === expectedPrimary &&
-      (expectedPrimary !== null || !expectedSource || storage.getItem(expectedSource.key) === expectedSource.raw);
+      (expectedPrimary !== null || (expectedSource ? storage.getItem(expectedSource.key) === expectedSource.raw : latest() === null));
   }
   function begin() {
     generation++;
@@ -115,12 +116,12 @@ export function createRtsCheckpointStoreV238<T>(options: {
     try {
       for (let index = 0; index < storage.length; index++) {
         const candidate = storage.key(index);
-        if (!candidate?.startsWith(archivePrefix)) continue;
+        if (!candidate || !archivePrefixes.some(prefix => candidate.startsWith(prefix))) continue;
         const raw = storage.getItem(candidate);
         if (raw !== null) items.push({ key: candidate, raw });
       }
     } catch { /* Export any entries already read; never remove a checkpoint. */ }
-    return items.sort((a, b) => b.key.localeCompare(a.key));
+    return items.sort((a, b) => b.key.split(".archive.").at(-1)!.localeCompare(a.key.split(".archive.").at(-1)!) || b.key.localeCompare(a.key));
   }
   begin();
   return { inspect, resume, write, archives, startNew: begin };

@@ -26,3 +26,4 @@
 @media(max-width:650px){.formations{grid-template-columns:repeat(2,minmax(0,1fr))}.topline{flex-wrap:wrap;gap:8px}.topline strong{font-size:20px}.income{font-size:10px}.dock .upgrade{font-size:11px}.actions{grid-template-columns:repeat(5,118px)}.dock{gap:9px}.formation strong{font-size:12px}.formation small{font-size:10px}}
 @media(max-width:800px){.positionOrders{grid-template-columns:repeat(3,148px) repeat(2,90px);overflow-x:auto;padding-bottom:5px}.actions[data-terrain=true]{grid-template-columns:repeat(4,140px)}.orderStatus .kicker{display:none}}
 @media(prefers-reduced-motion:reduce){.apTrack i{transition:none}}
+.terrainWarning{margin:0;padding:9px 11px;background:#3a301b;border:1px solid #8e7846;border-radius:4px;color:#edcf94;font-size:12px;line-height:1.55}

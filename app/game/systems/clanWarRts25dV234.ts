@@ -10,7 +10,7 @@ export const WAR_RTS_25D_CELL_V234 = 72;
 const NAV = 24;
 const FOG = 96;
 const RADIUS = 8;
-export interface WarRtsPointV234 { x: number; y: number }
+export interface WarRtsPointV234 { x: number; y: number; level?: number }
 export type WarRtsFormationV234 = "line" | "wedge" | "column";
 export interface WarRtsObstacleV234 extends WarRtsPointV234 {
   id: string; kind: "rock" | "water" | "lava" | "door"; shape: "circle" | "rect";
@@ -68,6 +68,11 @@ export interface WarRtsScenarioControlV234 {
   movementGates?: { id: string; x: number; y: number; width: number; height: number; capacity: number }[];
   nonCombatantIds?: string[];
   enemyPriorityUnitIds?: string[];
+  /** Source-validated V239 planes and controlled physical transfers. */
+  unitLevels?: Record<string, number>; levelHeights?: Record<number, number>;
+  unitHeights?: Record<string, number>; suspendedUnitIds?: string[];
+  visionDisabledUnitIds?: string[];
+  sightVolumes?: { x: number; y: number; width: number; height: number; minHeight: number; maxHeight: number }[];
 }
 /** A newer source-validated wrapper owns terminal and partial extraction
  * checks. Direct V234/235/236 loads retain their original strict checks. */
@@ -75,6 +80,8 @@ export interface WarRtsRestorePolicyV234 {
   missionManaged: true; terrain?: WarRtsTerrainV234;
   evacuatedEnemyIds?: readonly string[]; downInDynamicSolids?: boolean;
   buriedDropAreas?: readonly { x: number; y: number; width: number; height: number }[];
+  unitTerrain?: Record<string, WarRtsTerrainV234>;
+  unitLevels?: Record<string, number>; nonCollidingUnitIds?: readonly string[];
 }
 export interface WarRtsStateV234 {
   version: 234; mode: "free-exercise"; sourceSha: string;
@@ -284,22 +291,41 @@ export function createWarRts25dV234(id: string, rules: Rules): WarRtsStateV234 {
   refreshFog(state); return state;
 }
 export function sightWarRts25dV234(s: WarRtsStateV234, a: WarRtsPointV234, b: WarRtsPointV234) {
+  if (s.scenarioControl?.sightVolumes) {
+    const az = heightWarRts25dV234(s, a) + 12, bz = heightWarRts25dV234(s, b) + 12;
+    return !s.scenarioControl.sightVolumes.some(v => {
+      let lo = 0, hi = 1;
+      for (const [start, end, min, max] of [[a.x, b.x, v.x, v.x + v.width], [a.y, b.y, v.y, v.y + v.height], [az, bz, v.minHeight, v.maxHeight]]) {
+        const d = end - start;
+        if (Math.abs(d) < 1e-8) { if (start < min || start > max) return false; }
+        else { const p = (min - start) / d, q = (max - start) / d; lo = Math.max(lo, Math.min(p, q)); hi = Math.min(hi, Math.max(p, q)); if (lo > hi) return false; }
+      }
+      return hi > 0 && lo < 1;
+    });
+  }
   return clearSegmentWarRts25dV234(s.terrain, a, b, 0, s.power, true) &&
     !(s.scenarioControl?.sightScreens ?? []).some(screen => segmentRect(a, b, { ...screen, id: "steam", kind: "rock", shape: "rect", radius: 0, elevation: 0, opaque: true }, 0));
 }
 const sight = sightWarRts25dV234;
-export const visionWarRts25dV234 = (s: WarRtsStateV234, u: WarRtsUnitV234) => Math.min(u.vision + (s.combatModifiers?.visionBonus[u.id] ?? 0), s.scenarioControl?.visionLimit ?? Infinity);
+export function heightWarRts25dV234(s: WarRtsStateV234, p: WarRtsPointV234): number {
+  const uid = "id" in p ? String(p.id) : "", c = s.scenarioControl;
+  return elevationWarRts25dV234(s.terrain, p) + (c?.unitHeights?.[uid] ?? c?.levelHeights?.[c?.unitLevels?.[uid] ?? p.level ?? 0] ?? 0);
+}
+export function distanceWarRts25dV234(s: WarRtsStateV234, a: WarRtsPointV234, b: WarRtsPointV234): number { return s.scenarioControl?.unitLevels ? Math.hypot(a.x - b.x, a.y - b.y, heightWarRts25dV234(s, a) - heightWarRts25dV234(s, b)) : distance(a, b); }
+function collides(s: WarRtsStateV234, a: WarRtsUnitV234, b: WarRtsUnitV234) { return !s.scenarioControl?.suspendedUnitIds?.includes(b.id) && (s.scenarioControl?.unitLevels?.[a.id] ?? 0) === (s.scenarioControl?.unitLevels?.[b.id] ?? 0); }
+export const visionWarRts25dV234 = (s: WarRtsStateV234, u: WarRtsUnitV234) => s.scenarioControl?.nonCombatantIds?.includes(u.id) || s.scenarioControl?.visionDisabledUnitIds?.includes(u.id) ? 0 : Math.min(u.vision + (s.combatModifiers?.visionBonus[u.id] ?? 0), s.scenarioControl?.visionLimit ?? Infinity);
 export function visibleWarRts25dEnemiesV234(s: WarRtsStateV234): WarRtsUnitV234[] {
   const allies = activeAllies(s);
-  return s.units.filter(u => u.side === "enemy" && alive(u) && allies.some(a => distance(a, u) <= visionWarRts25dV234(s, a) && sight(s, a, u)));
+  return s.units.filter(u => u.side === "enemy" && alive(u) && allies.some(a => visionWarRts25dV234(s, a) > 0 && distanceWarRts25dV234(s, a, u) <= visionWarRts25dV234(s, a) && sight(s, a, u)));
 }
 export function visiblePointWarRts25dV234(s: WarRtsStateV234, p: WarRtsPointV234): boolean {
-  return activeAllies(s).some(u => distance(u, p) <= visionWarRts25dV234(s, u) && sight(s, u, p));
+  return activeAllies(s).some(u => visionWarRts25dV234(s, u) > 0 && distanceWarRts25dV234(s, u, p) <= visionWarRts25dV234(s, u) && sight(s, u, p));
 }
 function refreshFog(s: WarRtsStateV234) {
   const explored = new Set(s.explored), cols = Math.ceil(s.terrain.width / FOG), rows = Math.ceil(s.terrain.height / FOG);
   for (const unit of activeAllies(s)) {
     const vision = visionWarRts25dV234(s, unit), n = Math.ceil(vision / FOG), cx = Math.floor(unit.x / FOG), cy = Math.floor(unit.y / FOG);
+    if (vision <= 0) continue;
     for (let y = Math.max(0, cy - n); y <= Math.min(rows - 1, cy + n); y++) for (let x = Math.max(0, cx - n); x <= Math.min(cols - 1, cx + n); x++) {
       const p = { x: (x + .5) * FOG, y: (y + .5) * FOG };
       if (distance(unit, p) <= vision && sight(s, unit, p)) explored.add(`${x},${y}`);
@@ -318,7 +344,7 @@ function finishOrder(s: WarRtsStateV234, u: WarRtsUnitV234) {
   const next = u.queue.shift(); if (next) planOrder(s, u, next); else { u.order = { kind: "hold" }; u.path = []; }
 }
 function emit(s: WarRtsStateV234, kind: WarRtsEffectV234["kind"], p: WarRtsPointV234, side: "ally" | "enemy", to?: WarRtsPointV234, sourceId?: string, targetId?: string) {
-  s.effects.push({ id: s.nextEffect++, kind, ...copyPoint(p), side, life: kind === "order" ? .9 : .22, ...(to ? { toX: to.x, toY: to.y } : {}), ...(sourceId ? { sourceId } : {}), ...(targetId ? { targetId } : {}) });
+  s.effects.push({ id: s.nextEffect++, kind, ...copyPoint(p), ...(p.level !== undefined ? { level: p.level } : {}), side, life: kind === "order" ? .9 : .22, ...(to ? { toX: to.x, toY: to.y } : {}), ...(sourceId ? { sourceId } : {}), ...(targetId ? { targetId } : {}) });
   if (s.effects.length > 150) s.effects.splice(0, s.effects.length - 150);
 }
 export function commandWarRts25dV234(current: WarRtsStateV234, command: WarRtsCommandV234): WarRtsUpdateV234 {
@@ -343,7 +369,7 @@ export function commandWarRts25dV234(current: WarRtsStateV234, command: WarRtsCo
     if (command.facing !== undefined && (!Number.isFinite(command.facing) || Math.abs(command.facing) > Math.PI * 2)) return fail("Orientation invalide.");
     const center = selected.reduce((p, u) => ({ x: p.x + u.x / selected.length, y: p.y + u.y / selected.length }), { x: 0, y: 0 });
     const angle = command.facing ?? Math.atan2(command.point.y - center.y, command.point.x - center.x), cos = Math.cos(angle), sin = Math.sin(angle);
-    const used: WarRtsPointV234[] = activeAllies(current).filter(u => !ids.has(u.id)).map(copyPoint);
+    const used: WarRtsPointV234[] = activeAllies(current).filter(u => !ids.has(u.id) && selected.some(v => collides(current, v, u))).map(copyPoint);
     const orders: { id: string; order: WarRtsOrderV234; path: WarRtsPointV234[] }[] = [];
     for (let i = 0; i < selected.length; i++) {
       const unit = selected[i], formation = command.formation ?? "wedge";
@@ -417,7 +443,7 @@ function moveUnit(s: WarRtsStateV234, u: WarRtsUnitV234, dt: number) {
   while (u.path.length && distance(u, u.path[0]) < 1) u.path.shift();
   let goal = u.path[0]; if (!goal) return;
   if (s.time >= u.repathAt) {
-    const stationary = s.units.filter(o => o.id !== u.id && alive(o) && !o.path.length && distance(o, u) < 160);
+    const stationary = s.units.filter(o => o.id !== u.id && alive(o) && collides(s, u, o) && !o.path.length && distance(o, u) < 160);
     const length = distance(u, goal), fraction = Math.min(1, 8 / length), ahead = { x: u.x + (goal.x - u.x) * fraction, y: u.y + (goal.y - u.y) * fraction };
     if (stationary.some(o => segmentCircle(u, ahead, o, u.radius + o.radius + .5))) {
       const detour = findPathWarRts25dV234(terrain, u, goal, u.radius, s.power, stationary);
@@ -426,12 +452,12 @@ function moveUnit(s: WarRtsStateV234, u: WarRtsUnitV234, dt: number) {
     }
   }
   const d = distance(u, goal), amount = Math.min(d, u.speed * (s.scenarioControl?.movementScale[u.id] ?? 1) * dt), base = Math.atan2(goal.y - u.y, goal.x - u.x);
-  const others = s.units.filter(o => o.id !== u.id && alive(o) && distance(o, u) < 70);
+  const others = s.units.filter(o => o.id !== u.id && alive(o) && collides(s, u, o) && distance(o, u) < 70);
   for (const turn of [0, .45, -.45, .85, -.85, 1.25, -1.25, 1.6, -1.6, 2.1, -2.1]) {
     const angle = base + turn, p = { x: u.x + Math.cos(angle) * amount, y: u.y + Math.sin(angle) * amount };
     const gateFull = s.scenarioControl?.movementGates?.some(g => {
       const within = (v: WarRtsPointV234, r = 0) => v.x >= g.x - r && v.x <= g.x + g.width + r && v.y >= g.y - r && v.y <= g.y + g.height + r;
-      return !within(u, u.radius) && within(p, u.radius) && s.units.filter(v => alive(v) && v.id !== u.id && within(v, v.radius)).length >= g.capacity;
+      return !within(u, u.radius) && within(p, u.radius) && s.units.filter(v => alive(v) && v.id !== u.id && collides(s, u, v) && within(v, v.radius)).length >= g.capacity;
     });
     if (gateFull || !clearSegmentWarRts25dV234(terrain, u, p, u.radius, s.power) || others.some(o => distance(p, o) < u.radius + o.radius + .5)) continue;
     u.x = p.x; u.y = p.y; u.facing = angle;
@@ -449,19 +475,19 @@ function attackTarget(s: WarRtsStateV234, u: WarRtsUnitV234): WarRtsUnitV234 | n
   const stance = s.combatModifiers?.stances[u.id], zone = s.combatModifiers?.guardZones[u.id];
   if (stance === "hold-fire" && u.order.kind !== "attack") return null;
   const vision = visionWarRts25dV234(s, u);
-  const enemies = s.units.filter(v => v.side !== u.side && alive(v) && !s.scenarioControl?.nonCombatantIds?.includes(v.id) && distance(u, v) <= vision && sight(s, u, v) &&
+  const enemies = s.units.filter(v => v.side !== u.side && alive(v) && !s.scenarioControl?.nonCombatantIds?.includes(v.id) && distanceWarRts25dV234(s, u, v) <= vision && sight(s, u, v) &&
     (u.order.kind === "attack" || !zone || distance(zone.anchor, v) <= zone.radius && Math.abs(Math.atan2(Math.sin(Math.atan2(v.y - u.y, v.x - u.x) - zone.facing), Math.cos(Math.atan2(v.y - u.y, v.x - u.x) - zone.facing))) <= zone.arc / 2));
   if (u.order.kind === "attack") return enemies.find(v => v.id === u.order.targetId) ?? null;
   const priority = [...(u.side === "enemy" ? s.scenarioControl?.enemyPriorityUnitIds ?? [] : []), ...(s.combatModifiers?.priorities[u.id] ?? [])];
   const rank = (v: WarRtsUnitV234) => { const i = priority.indexOf(v.id); return i < 0 ? 1000 : i; };
-  return enemies.filter(v => distance(u, v) <= (u.side === "enemy" || u.order.kind === "attack-move" || stance === "aggressive" ? vision : u.range))
+  return enemies.filter(v => distanceWarRts25dV234(s, u, v) <= (u.side === "enemy" || u.order.kind === "attack-move" || stance === "aggressive" ? vision : u.range))
     .sort((a, b) => rank(a) - rank(b) || distance(u, a) - distance(u, b) || a.id.localeCompare(b.id))[0] ?? null;
 }
 function attack(s: WarRtsStateV234, u: WarRtsUnitV234, target: WarRtsUnitV234) {
   const ranged = u.range > 70, cost = ranged ? .2 : 0;
   if (u.cooldown > 0 || u.side === "ally" && s.ravRemaining + .00001 < cost) return;
   const covered = s.terrain.covers.some(p => distance(p, target) < p.radius);
-  const height = elevationWarRts25dV234(s.terrain, u) - elevationWarRts25dV234(s.terrain, target);
+  const height = heightWarRts25dV234(s, u) - heightWarRts25dV234(s, target);
   const works = (s.combatModifiers?.covers ?? []).filter(p => p.side === target.side && distance(p, target) <= p.radius && height <= 18 &&
     clearSegmentWarRts25dV234(s.terrain, p, target, 0, s.power, true) && Math.abs(Math.atan2(Math.sin(Math.atan2(u.y - p.y, u.x - p.x) - p.facing), Math.cos(Math.atan2(u.y - p.y, u.x - p.x) - p.facing))) <= p.arc / 2);
   const flat = Math.max(0, ...works.map(p => p.flat)), defense = Math.max(0, ...works.map(p => p.defense));
@@ -514,9 +540,10 @@ function update(s: WarRtsStateV234, dt: number) {
   s.effects = s.effects.filter(e => e.life > 0);
   for (const u of s.units) {
     if (!alive(u)) continue; u.cooldown = Math.max(0, u.cooldown - dt);
+    if (s.scenarioControl?.suspendedUnitIds?.includes(u.id)) continue;
     const target = attackTarget(s, u);
-    if (target && distance(u, target) <= u.range && sight(s, u, target)) { attack(s, u, target); continue; }
-    const pursue = target && (u.side === "enemy" || u.order.kind === "attack" || u.order.kind === "attack-move" || s.combatModifiers?.stances[u.id] === "aggressive");
+    if (target && distanceWarRts25dV234(s, u, target) <= u.range && sight(s, u, target)) { attack(s, u, target); continue; }
+    const pursue = target && (u.side === "enemy" || u.order.kind === "attack" || u.order.kind === "attack-move" || s.combatModifiers?.stances[u.id] === "aggressive") && (s.scenarioControl?.unitLevels?.[u.id] ?? 0) === (s.scenarioControl?.unitLevels?.[target.id] ?? 0);
     if (pursue && s.time >= u.repathAt) {
       const angle = Math.atan2(u.y - target.y, u.x - target.x), desired = { x: target.x + Math.cos(angle) * u.range * .76, y: target.y + Math.sin(angle) * u.range * .76 };
       const terrain = terrainWarRtsUnitV234(s, u), goal = freePoint(terrain, desired, [], u.radius, s.power);
@@ -616,30 +643,31 @@ export function restoreWarRts25dV234(raw: unknown, rules: Rules, reinforcementRo
     s.power = v.power; s.airlockStable = v.airlockStable; s.extractionRequested = v.extractionRequested;
     if (!Array.isArray(v.units) || v.units.length !== s.units.length || new Set(v.units.map(u => record(u) ? u.id : null)).size !== s.units.length) return null;
     const ids = new Set(s.units.map(u => u.id));
-    function validOrder(value: unknown): value is WarRtsOrderV234 {
+    function validOrder(value: unknown, terrain = s.terrain): value is WarRtsOrderV234 {
       if (!record(value) || !["move", "attack-move", "attack", "hold", "interact", "extract"].includes(String(value.kind))) return false;
-      if ((value.kind !== "hold" || value.point !== undefined) && (!finitePoint(value.point) || !canStandWarRts25dV234(s.terrain, value.point, RADIUS, true))) return false;
+      if ((value.kind !== "hold" || value.point !== undefined) && (!finitePoint(value.point) || !canStandWarRts25dV234(value.kind === "attack" ? s.terrain : terrain, value.point, RADIUS, true))) return false;
       if (value.kind === "attack" && (typeof value.targetId !== "string" || !ids.has(value.targetId))) return false;
       if (value.kind === "interact" && !s.objectives.some(o => o.id === value.objectiveId)) return false;
       return true;
     }
     for (const original of s.units) {
       const u = v.units.find((item: unknown) => record(item) && item.id === original.id);
-      if (!record(u) || !finitePoint(u) || (!(policy?.downInDynamicSolids && u.status === "down" && u.x >= 0 && u.y >= 0 && u.x <= s.terrain.width && u.y <= s.terrain.height) && !canStandWarRts25dV234(s.terrain, u, original.radius, s.power || u.status === "down")) || !bounded(u.hp, 0, original.maxHp) ||
+      const terrain = policy?.unitTerrain?.[original.id] ?? s.terrain;
+      if (!record(u) || !finitePoint(u) || (!(policy?.downInDynamicSolids && u.status === "down" && u.x >= 0 && u.y >= 0 && u.x <= s.terrain.width && u.y <= s.terrain.height) && !canStandWarRts25dV234(terrain, u, original.radius, s.power || u.status === "down")) || !bounded(u.hp, 0, original.maxHp) ||
         !bounded(u.facing, -Math.PI * 2, Math.PI * 2) || !bounded(u.cooldown, 0, 10) || !bounded(u.repathAt, 0, s.time + 10) ||
         !["active", "down", "evacuated"].includes(String(u.status)) || (u.hp === 0) !== (u.status === "down") ||
         u.status === "evacuated" && (original.side !== "ally" && !policy?.evacuatedEnemyIds?.includes(original.id) || !policy?.missionManaged && s.phase !== "victory") ||
-        !validOrder(u.order) || !Array.isArray(u.path) || u.path.length > 1000 || !Array.isArray(u.queue) || u.queue.length > 8 || !u.queue.every(validOrder)) return null;
+        !validOrder(u.order, terrain) || !Array.isArray(u.path) || u.path.length > 1000 || !Array.isArray(u.queue) || u.queue.length > 8 || !u.queue.every(o => validOrder(o, terrain))) return null;
       let previous: WarRtsPointV234 = u;
       for (const p of u.path) {
-        if (!finitePoint(p) || !clearSegmentWarRts25dV234(s.terrain, previous, p, original.radius, s.power)) return null;
+        if (!finitePoint(p) || !clearSegmentWarRts25dV234(terrain, previous, p, original.radius, s.power)) return null;
         previous = p;
       }
       Object.assign(original, { x: u.x, y: u.y, hp: u.hp, facing: u.facing, cooldown: u.cooldown, status: u.status,
         order: copyOrder(u.order), path: (u.path as WarRtsPointV234[]).map(copyPoint), queue: (u.queue as WarRtsOrderV234[]).map(copyOrder), repathAt: u.repathAt });
     }
     const living = s.units.filter(alive);
-    for (let i = 0; i < living.length; i++) for (let j = i + 1; j < living.length; j++) if (distance(living[i], living[j]) < living[i].radius + living[j].radius - .05) return null;
+    for (let i = 0; i < living.length; i++) for (let j = i + 1; j < living.length; j++) if (!policy?.nonCollidingUnitIds?.includes(living[i].id) && !policy?.nonCollidingUnitIds?.includes(living[j].id) && (policy?.unitLevels?.[living[i].id] ?? 0) === (policy?.unitLevels?.[living[j].id] ?? 0) && distance(living[i], living[j]) < living[i].radius + living[j].radius - .05) return null;
     if (!Array.isArray(v.objectives) || v.objectives.length !== s.objectives.length) return null;
     let incomplete = false;
     for (let i = 0; i < s.objectives.length; i++) {

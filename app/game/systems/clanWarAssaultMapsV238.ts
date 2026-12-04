@@ -2,11 +2,12 @@ import { CLAN_WAR_VARIANT_ATLAS_V120 } from "./clanWarVariantAtlasV120";
 import type { WarRulesV6 } from "./clanWarBibleV6";
 import type { WarAssaultV115, WarMissionActorV115 } from "./clanWarOperationsV115";
 
-/** V120 specifies situations, not coordinates. These two explicit graph
- * interpretations are authored V238 balance, never 300 finished maps. */
-export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-004", "CW120-A-OR-010", "CW120-A-OR-019"] as const;
+/** V120 specifies situations, not coordinates. The V238/V239 explicit graphs
+ * are authored exercise balance, never 300 finished maps. Existing geometry
+ * and the archive version stay stable when another source contract is added. */
+export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-001", "CW120-A-OR-004", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019"] as const;
 export type WarAssaultScenarioIdV238 = typeof WAR_ASSAULT_SCENARIOS_V238[number];
-export type WarAssaultLayoutIdV238 = "CW120-A-OR-004" | "CW120-A-OR-010";
+export type WarAssaultLayoutIdV238 = "CW120-A-OR-001" | "CW120-A-OR-004" | "CW120-A-OR-006" | "CW120-A-OR-010";
 export interface WarAssaultPositionV238 { edgeId: string; offset: number }
 export interface WarAssaultPointV238 { x: number; height: number }
 export interface WarAssaultNodeV238 extends WarAssaultPointV238 {
@@ -19,14 +20,18 @@ export interface WarAssaultEdgeV238 {
   speed: number; maxPc: number; blockedBy?: string;
 }
 export interface WarAssaultPostV238 {
-  id: string; name: string; nodeId: string; kind: "lock" | "occupy" | "battery";
-  requires?: string; work: number; hp: number;
+  id: string; name: string; nodeId: string; kind: "lock" | "occupy" | "battery" | "barrier" | "repair";
+  requires?: string; work: number; hp: number; optional?: boolean; recoveryUsable?: boolean;
+  fire?: { unitId: string; every: number; damage: number };
 }
 export interface WarAssaultLayoutV238 {
   id: WarAssaultLayoutIdV238; name: string; sourceLayout: string;
   nodes: WarAssaultNodeV238[]; edges: WarAssaultEdgeV238[];
-  screens: { id: string; x: number; height: number; width: number; rise: number }[];
+  screens: { id: string; x: number; height: number; width: number; rise: number; disabledBy?: string; whenCollapsed?: true }[];
   posts: WarAssaultPostV238[]; limit: number;
+  clockedV239?: true;
+  instability?: { edgeId: string; warningAt: number; collapseAt: number; securedBy: string };
+  briefing?: string;
 }
 export interface WarAssaultStrandedFormationV238 {
   id: string; originMissionId: string; territoryId: string; layoutId: WarAssaultLayoutIdV238;
@@ -36,6 +41,7 @@ export interface WarAssaultStrandedFormationV238 {
 export interface WarAssaultStrandedSiteV238 {
   territoryId: string; layoutId: WarAssaultLayoutIdV238; originMissionId: string;
   posts: WarAssaultMapStateV238["posts"]; covers: { id: string; integrity: number }[];
+  elapsedV239?: number;
 }
 export interface WarAssaultMapStateV238 {
   version: 238; scenarioId: WarAssaultScenarioIdV238; layoutId: WarAssaultLayoutIdV238;
@@ -45,10 +51,11 @@ export interface WarAssaultMapStateV238 {
   shotUntil: Record<string, number>; isolatedTeamIds: string[];
   origins: WarAssaultStrandedFormationV238[]; recoveredTeamIds: string[];
   objectiveDone: boolean;
+  elapsedV239?: number;
 }
 export interface WarAssaultMapEventV238 {
-  kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous";
-  actorId?: string; postId?: string; targetTeamId?: string; amount?: number;
+  kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous" | "post-shot" | "path-warning" | "path-collapse" | "path-restored";
+  actorId?: string; postId?: string; targetTeamId?: string; amount?: number; edgeId?: string;
 }
 const node = (id: string, name: string, x: number, height: number, kind: WarAssaultNodeV238["kind"], integrity = 0): WarAssaultNodeV238 =>
   ({ id, name, x, height, kind, integrity, radius: kind === "post" ? 3 : 4 });
@@ -56,6 +63,33 @@ const edge = (id: string, from: string, to: string, name: string, kind: WarAssau
   ({ id, from, to, name, kind, speed, maxPc, ...(blockedBy ? { blockedBy } : {}) });
 const source = (id: string) => CLAN_WAR_VARIANT_ATLAS_V120.find(item => item.id === id)!;
 const layouts: Record<WarAssaultLayoutIdV238, WarAssaultLayoutV238> = {
+  "CW120-A-OR-001": {
+    id: "CW120-A-OR-001", name: "Anneau du rempart et batterie active", sourceLayout: source("CW120-A-OR-001").environment.layout,
+    limit: 180, clockedV239: true,
+    briefing: "Trois accès : brèche militaire à ouvrir, passerelle supérieure à réparer, détour bas limité à 3 PC. La batterie tire selon sa portée et sa ligne de vue tous les trois échanges. Neutralisez l’ouvrage et la batterie, puis revenez par la brèche alliée.",
+    nodes: [node("entry", "Brèche de retour", 6, 0, "entry"), node("approach", "Abri de reconnaissance", 22, 0, "cover", 14),
+      node("breach", "Pied du rempart", 44, 0, "post"), node("courtyard", "Cour militaire", 68, 0, "cover", 12),
+      node("upper-west", "Ancrage de la passerelle brisée", 32, 18, "passage", 12), node("upper-east", "Balcon de contournement", 68, 18, "cover", 8),
+      node("battery", "Batterie de défense", 78, 10, "post", 10), node("rear", "Sortie orientale", 86, 0, "cover", 8),
+      node("rival", "Arrivée des réserves adverses", 95, 0, "rival"), node("lower-west", "Descente latérale", 32, -12, "cover", 12),
+      node("lower-east", "Retour du passage bas", 68, -12, "cover", 12)],
+    edges: [edge("entry-road", "entry", "approach", "Approche dégagée"), edge("front-road", "approach", "breach", "Approche du rempart"),
+      edge("breach-lane", "breach", "courtyard", "Voie militaire sous le rempart", "ground", 1, 12, "breastwork"),
+      edge("west-ramp", "approach", "upper-west", "Rampe de la passerelle · 6 PC", "ramp", .75, 6),
+      edge("broken-span", "upper-west", "upper-east", "Passerelle brisée à rétablir", "bridge", .8, 6, "repair-span"),
+      edge("upper-battery", "upper-east", "battery", "Approche supérieure de la batterie", "ramp", .8, 6),
+      edge("battery-ramp", "courtyard", "battery", "Rampe militaire", "ramp", .8), edge("battery-east", "battery", "rear", "Descente orientale", "ramp", .7),
+      edge("courtyard-road", "courtyard", "rear", "Couloir de retour"), edge("rival-road", "rear", "rival", "Porte des réserves"),
+      edge("lower-descent", "approach", "lower-west", "Descente légère · 3 PC", "ramp", .8, 3),
+      edge("lower-gallery", "lower-west", "lower-east", "Galerie de contournement · 3 PC", "tunnel", .9, 3),
+      edge("lower-ascent", "lower-east", "courtyard", "Remontée légère", "ramp", .7, 3)],
+    screens: [{ id: "breastwork-screen", x: 46, height: -2, width: 4, rise: 10, disabledBy: "breastwork" },
+      { id: "gallery-roof", x: 36, height: -7, width: 23, rise: 4 }],
+    posts: [{ id: "breastwork", name: "Ouvrir une brèche dans le rempart", nodeId: "breach", kind: "barrier", work: 0, hp: 18, recoveryUsable: true },
+      { id: "defense-battery", name: "Neutraliser la batterie de défense", nodeId: "battery", kind: "battery", work: 0, hp: 18,
+        fire: { unitId: "W3-U14", every: 3, damage: 4 }, recoveryUsable: true },
+      { id: "repair-span", name: "Rétablir la passerelle supérieure", nodeId: "upper-west", kind: "repair", work: 4, hp: 0, optional: true, recoveryUsable: true }],
+  },
   "CW120-A-OR-004": {
     id: "CW120-A-OR-004", name: "Terrasses du double verrou", sourceLayout: source("CW120-A-OR-004").environment.layout, limit: 165,
     nodes: [node("entry", "Brèche de retour", 6, 0, "entry"), node("approach", "Abri inférieur", 22, 0, "cover", 12),
@@ -90,9 +124,34 @@ const layouts: Record<WarAssaultLayoutIdV238, WarAssaultLayoutV238> = {
     posts: [{ id: "occupy-ridge", name: "Occuper la crête", nodeId: "threshold", kind: "occupy", work: 2, hp: 0 },
       { id: "high-battery", name: "Neutraliser le relais de tir", nodeId: "battery", kind: "battery", requires: "occupy-ridge", work: 0, hp: 18 }],
   },
+  "CW120-A-OR-006": {
+    id: "CW120-A-OR-006", name: "Pontons et galerie de sortie", sourceLayout: source("CW120-A-OR-006").environment.layout,
+    limit: 180, clockedV239: true, instability: { edgeId: "secondary-gallery", warningAt: 24, collapseAt: 42, securedBy: "shore-gallery" },
+    briefing: "Les pontons hauts admettent 3 PC ; la galerie basse admet 6 PC mais se ferme à l’échange de terrain 42. Étayez-la depuis l’entrée basse, ou ouvrez le blocage militaire à l’autre bout pour libérer la route durable de 12 PC. Le terrain garde son horloge lors d’une sortie de secours.",
+    nodes: [node("entry", "Goulet d’extraction", 6, 0, "entry"), node("approach", "Rive occidentale", 24, 0, "cover", 12),
+      node("lock", "Commande du blocage militaire", 72, 0, "post", 12), node("rear", "Redoute orientale", 86, 0, "cover", 12),
+      node("rival", "Arrivée des réserves adverses", 95, 0, "rival"), node("upper-west", "Accès aux pontons", 34, 18, "passage", 12),
+      node("upper-middle", "Ponton central", 52, 18, "cover", 8), node("upper-east", "Ponton oriental", 72, 18, "cover", 8),
+      node("lower-west", "Étais et déblaiement de galerie", 32, -12, "post", 10), node("lower-east", "Sortie de la galerie secondaire", 68, -12, "cover", 10)],
+    edges: [edge("entry-road", "entry", "approach", "Approche du goulet"),
+      edge("sealed-gallery", "approach", "lock", "Voie militaire durable · 12 PC", "ground", 1, 12, "military-lock"),
+      edge("upper-ascent", "approach", "upper-west", "Montée vers les pontons · 3 PC", "ramp", .65, 3),
+      edge("west-pontoon", "upper-west", "upper-middle", "Ponton occidental · 3 PC", "bridge", .75, 3),
+      edge("east-pontoon", "upper-middle", "upper-east", "Ponton oriental · 3 PC", "bridge", .75, 3),
+      edge("upper-descent", "upper-east", "lock", "Descente au verrou · 3 PC", "ramp", .7, 3),
+      edge("lower-descent", "approach", "lower-west", "Descente secondaire · 6 PC", "ramp", .75, 6),
+      edge("secondary-gallery", "lower-west", "lower-east", "Galerie instable · 6 PC", "tunnel", .95, 6),
+      edge("lower-ascent", "lower-east", "lock", "Remontée de galerie · 6 PC", "ramp", .75, 6),
+      edge("east-road", "lock", "rear", "Route de la redoute"), edge("rival-road", "rear", "rival", "Arrivée visible des réserves")],
+    screens: [{ id: "military-screen", x: 50, height: -2, width: 5, rise: 10, disabledBy: "military-lock" },
+      { id: "gallery-roof", x: 38, height: -7, width: 24, rise: 4 },
+      { id: "gallery-collapse", x: 48, height: -15, width: 5, rise: 8, whenCollapsed: true }],
+    posts: [{ id: "military-lock", name: "Lever le blocage de la voie militaire", nodeId: "lock", kind: "lock", work: 4, hp: 0, recoveryUsable: true },
+      { id: "shore-gallery", name: "Étayer et dégager la galerie basse", nodeId: "lower-west", kind: "repair", work: 5, hp: 0, optional: true, recoveryUsable: true }],
+  },
 };
 export function warAssaultLayoutV238(id: unknown): WarAssaultLayoutV238 | null {
-  return id === "CW120-A-OR-004" || id === "CW120-A-OR-010" ? layouts[id] : null;
+  return typeof id === "string" && Object.hasOwn(layouts, id) ? layouts[id as WarAssaultLayoutIdV238] : null;
 }
 export function warAssaultScenarioV238(id: string) {
   return WAR_ASSAULT_SCENARIOS_V238.includes(id as WarAssaultScenarioIdV238) ? source(id) : null;
@@ -136,7 +195,7 @@ function intersects(p: WarAssaultPointV238, q: WarAssaultPointV238, box: WarAssa
 }
 export function warAssaultLineOfSightV238(arena: WarAssaultV115, a: WarMissionActorV115, b: WarMissionActorV115): boolean {
   const map = warAssaultLayoutV238(arena.mapV238?.layoutId);
-  return !map || !map.screens.some(box => intersects(warAssaultActorPointV238(a, map.id), warAssaultActorPointV238(b, map.id), box));
+  return !map || !map.screens.some(box => warAssaultScreenActiveV239(arena.mapV238!, box) && intersects(warAssaultActorPointV238(a, map.id), warAssaultActorPointV238(b, map.id), box));
 }
 export function warAssaultVisibleV238(arena: WarAssaultV115, observer: WarMissionActorV115, target: WarMissionActorV115, rules: WarRulesV6): boolean {
   const distance = warAssaultDistanceV238(observer, target, arena.mapV238?.layoutId);
@@ -161,7 +220,25 @@ export function warAssaultMapActorVisibleV238(arena: WarAssaultV115, actor: WarM
 }
 export function warAssaultEdgeOpenV238(mapState: WarAssaultMapStateV238, path: WarAssaultEdgeV238, actor: WarMissionActorV115, rules: WarRulesV6): boolean {
   const pc = rules.units.find(unit => unit.id === actor.unitId)?.commandPoints ?? 99;
-  return pc <= path.maxPc && (!path.blockedBy || mapState.posts.some(post => post.id === path.blockedBy && post.done));
+  return pc <= path.maxPc && !warAssaultEdgeBlockedV239(mapState, path);
+}
+export function warAssaultScreenActiveV239(field: WarAssaultMapStateV238, screen: WarAssaultLayoutV238["screens"][number]): boolean {
+  return (!screen.disabledBy || !field.posts.some(post => post.id === screen.disabledBy && post.done)) && (!screen.whenCollapsed || warAssaultGalleryCollapsedV239(field));
+}
+export function warAssaultGalleryCollapsedV239(field: WarAssaultMapStateV238): boolean {
+  const hazard = warAssaultLayoutV238(field.layoutId)?.instability;
+  return !!hazard && (field.elapsedV239 ?? 0) >= hazard.collapseAt && !field.posts.some(post => post.id === hazard.securedBy && post.done);
+}
+export function warAssaultEdgeBlockedV239(field: WarAssaultMapStateV238, path: WarAssaultEdgeV238): boolean {
+  return !!path.blockedBy && !field.posts.some(post => post.id === path.blockedBy && post.done) ||
+    warAssaultLayoutV238(field.layoutId)?.instability?.edgeId === path.id && warAssaultGalleryCollapsedV239(field);
+}
+export function warAssaultTerrainStatusV239(field: WarAssaultMapStateV238): string | null {
+  const map = warAssaultLayoutV238(field.layoutId), hazard = map?.instability;
+  if (!hazard) return null;
+  if (field.posts.some(post => post.id === hazard.securedBy && post.done)) return "Galerie étayée et dégagée : le passage bas reste praticable dans les deux sens.";
+  if (warAssaultGalleryCollapsedV239(field)) return "Galerie effondrée : les personnes engagées restent à leur position. Une équipe peut la rouvrir par cinq échanges d’intervention à l’entrée basse ; aucun retour n’est inventé.";
+  return `${(field.elapsedV239 ?? 0) >= hazard.warningAt ? "ÉBOULEMENT IMMINENT" : "Galerie instable"} · ${hazard.collapseAt - (field.elapsedV239 ?? 0)} échange(s) avant fermeture. Étayez l’entrée basse ou ouvrez la voie militaire de retour.`;
 }
 export function warAssaultAtExitV238(arena: WarAssaultV115, actor: WarMissionActorV115): boolean {
   if (!arena.mapV238) return actor.x <= 18;

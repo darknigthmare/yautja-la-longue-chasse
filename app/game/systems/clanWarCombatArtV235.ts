@@ -3,10 +3,13 @@ import generatedArt from "../data/clanWarUnitArtV235.json";
 import generatedArtV236 from "../data/clanWarUnitArtV236.json";
 import generatedArtV237 from "../data/clanWarUnitArtV237.json";
 import supportArtV238 from "../data/clanWarSupportArtV238.json";
+import generatedArtV239 from "../data/clanWarUnitArtV239.json";
+import faunaArtV239 from "../data/clanWarFaunaArtV239.json";
 import tacticalEffectsV236 from "../data/clanWarTacticalEffectsV236.json";
 import structureArtV236 from "../data/clanWarStructureArtV236.json";
 import missionArtV237 from "../data/clanWarMissionArtV237.json";
 import missionArtV238 from "../data/clanWarMissionArtV238.json";
+import missionArtV239 from "../data/clanWarMissionArtV239.json";
 import visualArt from "../data/clanWarVisualAssetsV235.json";
 import groundArt from "../data/clanWarGroundArtV235.json";
 import type { ClanWarUnitFacing } from "./clanWarUnitSprites";
@@ -38,7 +41,21 @@ export interface CombatTerrainV235 {
   referenceHeight?: number;
   visibleBounds?: [number, number, number, number];
 }
+export interface ClanWarFaunaArtV239 {
+  id: string; label?: string; facing: ClanWarUnitFacing; motion: "walk";
+  semantic: "ground-crossing"; fps: number; referenceBodyHeight: number;
+  frames: CombatFrameV235[];
+}
+export const CLAN_WAR_FAUNA_ART_V239 = (faunaArtV239 as unknown as { entries: ClanWarFaunaArtV239[] }).entries;
+export function resolveClanWarFaunaV239(id: string, facing: ClanWarUnitFacing): ClanWarFaunaArtV239 | null {
+  return CLAN_WAR_FAUNA_ART_V239.find(entry => entry.id === id && entry.facing === facing && entry.frames.length > 0) ?? null;
+}
+export function clanWarFaunaFrameV239(art: ClanWarFaunaArtV239, seconds: number): CombatFrameV235 {
+  const age = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
+  return art.frames[Math.floor(age * Math.max(1, art.fps)) % art.frames.length];
+}
 const entries = [
+  ...(generatedArtV239 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v239" })),
   ...(supportArtV238 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v238" })),
   ...(generatedArtV237 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v237" })),
   ...(generatedArtV236 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v236" })),
@@ -48,7 +65,7 @@ const entries = [
 ];
 const visual = visualArt as unknown as { effects: CombatEffectV235[]; terrain: CombatTerrainV235[] };
 const effects = [...(tacticalEffectsV236 as unknown as { effects: CombatEffectV235[] }).effects, ...visual.effects];
-const terrain: CombatTerrainV235[] = [...(missionArtV238 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...(missionArtV237 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...(structureArtV236 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...visual.terrain, ...groundArt.entries.map(entry => ({ ...entry, pivot: [entry.width / 2, entry.height] as [number, number] }))];
+const terrain: CombatTerrainV235[] = [...(missionArtV239 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...(missionArtV238 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...(missionArtV237 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...(structureArtV236 as unknown as { terrain: CombatTerrainV235[] }).terrain, ...visual.terrain, ...groundArt.entries.map(entry => ({ ...entry, pivot: [entry.width / 2, entry.height] as [number, number] }))];
 
 /** Resolve a complete visual identity/side before falling back. Actions may
  * come from a later generation when their explicit family references the

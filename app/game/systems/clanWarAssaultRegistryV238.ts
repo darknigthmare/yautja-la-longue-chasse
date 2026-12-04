@@ -31,7 +31,7 @@ function validPosts(value: unknown, layoutId: unknown): value is WarAssaultMapSt
     const source = map.posts.find(item => item.id === post.id);
     return !!source && Number.isInteger(post.hp) && Number(post.hp) >= 0 && Number(post.hp) <= source.hp &&
       Number.isInteger(post.progress) && Number(post.progress) >= 0 && Number(post.progress) <= source.work &&
-      post.done === (source.kind === "battery" ? post.hp === 0 : post.progress === source.work) &&
+      post.done === (source.hp > 0 ? post.hp === 0 : post.progress === source.work) &&
       (!source.requires || post.progress === 0 && post.hp === source.hp || value.some(item => item.id === source.requires && item.done));
   });
 }
@@ -42,7 +42,8 @@ export function validWarStrandedAssaultV238(state: WarOperationsStateV115, rules
     new Set(sites.map(item => `${item?.territoryId}:${item?.layoutId}`)).size !== sites.length) return false;
   if (!sites.every(site => {
     const map = warAssaultLayoutV238(site?.layoutId);
-    if (!map || !rules.territories.some(item => item.id === site.territoryId) || !id(site.originMissionId) || !validPosts(site.posts, map.id)) return false;
+    if (!map || !rules.territories.some(item => item.id === site.territoryId) || !id(site.originMissionId) || !validPosts(site.posts, map.id) ||
+      (map.clockedV239 ? !Number.isSafeInteger(site.elapsedV239) || site.elapsedV239! < 0 : site.elapsedV239 !== undefined)) return false;
     const covers = map.nodes.filter(node => node.integrity > 0);
     return Array.isArray(site.covers) && site.covers.length === covers.length && new Set(site.covers.map(item => item?.id)).size === covers.length &&
       site.covers.every(cover => !!cover && covers.some(node => node.id === cover.id && Number.isInteger(cover.integrity) && cover.integrity >= 0 && cover.integrity <= node.integrity)) &&
@@ -81,6 +82,8 @@ export function validWarAssaultMapV238(value: unknown, state: WarOperationsState
   if (!map || !arena.supportV237 || arena.tacticsV236?.layoutIdV238 !== map.id || !validPosts(value.posts, map.id) ||
     value.scenarioId !== "CW120-A-OR-019" && value.scenarioId !== map.id || typeof value.objectiveDone !== "boolean") return false;
   const field = value as unknown as WarAssaultMapStateV238;
+  const savedSite = field.scenarioId === "CW120-A-OR-019" ? state.strandedAssaultSitesV238?.find(site => site.territoryId === mission.targetId && site.layoutId === map.id) : undefined;
+  if (map.clockedV239 ? !Number.isSafeInteger(field.elapsedV239) || field.elapsedV239 !== (savedSite?.elapsedV239 ?? 0) + mission.tick : field.elapsedV239 !== undefined) return false;
   if (!Array.isArray(field.origins) || field.origins.length > 3 || new Set(field.origins.map(item => item?.id)).size !== field.origins.length ||
     field.origins.some(origin => !origin || !state.strandedFormationsV238?.some(record => same(record, origin)) ||
       origin.territoryId !== mission.targetId || origin.layoutId !== map.id || !mission.teamIds.includes(origin.actor.teamId!) || !arena.launched.includes(origin.actor.teamId!))) return false;
@@ -113,15 +116,21 @@ export function validWarAssaultMapV238(value: unknown, state: WarOperationsState
     !Number.isInteger(order.issuedAtTick) || Number(order.issuedAtTick) < 0 || Number(order.issuedAtTick) > mission.tick)) return false;
   if (!object(field.work) || Object.keys(field.work).length > 4 || new Set(Object.values(field.work).map(order => order?.postId)).size !== Object.keys(field.work).length ||
     Object.entries(field.work).some(([teamId, order]) => !active(teamId) || field.isolatedTeamIds.includes(teamId) || !object(order) ||
-      !map.posts.some(post => post.id === order.postId && post.kind !== "battery") ||
+      !map.posts.some(post => post.id === order.postId && post.hp === 0 && (field.scenarioId !== "CW120-A-OR-019" || post.recoveryUsable)) ||
       field.posts.some(post => post.id === order.postId && post.done) ||
       !validWarAssaultPositionV238(map, order.position) || !Number.isInteger(order.startedAtTick) || Number(order.startedAtTick) < 0 || Number(order.startedAtTick) > mission.tick ||
       !!arena.supportV237!.medicalOrders[teamId] || !!arena.supportV237!.rescueOrders[teamId])) return false;
   if (!object(field.shotUntil) || Object.keys(field.shotUntil).length > 4 || Object.entries(field.shotUntil).some(([teamId, until]) =>
     !active(teamId) || !Number.isInteger(until) || Number(until) <= mission.tick || Number(until) > mission.tick + 1)) return false;
   if (field.scenarioId === "CW120-A-OR-019") {
-    const site = state.strandedAssaultSitesV238?.find(item => item.territoryId === mission.targetId && item.layoutId === map.id);
-    if (!site || !same(field.posts, site.posts) || Object.keys(field.work).length || Object.keys(field.shotUntil).length ||
+    const site = savedSite;
+    // V238 sites stay frozen. V239 explicitly allows paid physical clearance
+    // during rescue, with monotone work/destruction; neither restoration nor
+    // another sortie may reset an obstruction or its field clock.
+    if (!site || field.posts.some(post => {
+      const old = site.posts.find(item => item.id === post.id)!, source = map.posts.find(item => item.id === post.id)!;
+      return source.recoveryUsable ? post.hp > old.hp || post.progress < old.progress || old.done && !post.done : !same(post, old);
+    }) || !map.posts.some(post => post.recoveryUsable) && (Object.keys(field.work).length || Object.keys(field.shotUntil).length) ||
       arena.tacticsV236!.covers.some(cover => cover.integrity > (site.covers.find(item => item.id === cover.id)?.integrity ?? -1))) return false;
     const oldPatients=(state.strandedPatientsV237??[]).filter(patient=>patient.territoryId===mission.targetId&&patient.layoutIdV238===map.id&&(!patient.strandedCarrierTeamIdV238||originIds.includes(patient.strandedCarrierTeamIdV238)));
     if(!field.origins.length&&!oldPatients.length||oldPatients.some(patient=>!arena.supportV237!.patients.some(item=>item.id===patient.id)))return false;
@@ -146,7 +155,8 @@ export function settleWarAssaultRegistryV238(state: WarOperationsStateV115, miss
   const outsideSites = (state.strandedAssaultSitesV238 ?? []).filter(site => !(site.territoryId === mission.targetId && site.layoutId === field.layoutId));
   const pendingPatients = patients?.some(patient => patient.territoryId === mission.targetId && patient.layoutIdV238 === field.layoutId);
   const site: WarAssaultStrandedSiteV238 = { territoryId: mission.targetId, layoutId: field.layoutId, originMissionId: mission.id,
-    posts: field.posts.map(post => ({ ...post })), covers: arena.tacticsV236!.covers.map(cover => ({ ...cover })) };
+    posts: field.posts.map(post => ({ ...post })), covers: arena.tacticsV236!.covers.map(cover => ({ ...cover })),
+    ...(field.elapsedV239 !== undefined ? { elapsedV239: field.elapsedV239 } : {}) };
   const outsideFormations=outside.some(record=>record.territoryId===mission.targetId&&record.layoutId===field.layoutId);
   return { formations: [...outside, ...survivors], sites: [...outsideSites, ...(survivors.length || pendingPatients||outsideFormations ? [site] : [])], survivors };
 }

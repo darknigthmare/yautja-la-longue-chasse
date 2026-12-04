@@ -14,7 +14,8 @@ import { warAssaultCoverV236, warAssaultEnemyIntentV236, warAssaultOrderStatusV2
 } from "./systems/clanWarAssaultTerrainV236";
 import { warAssaultActorMaxHpV237 } from "./systems/clanWarAssaultReadinessV237";
 import { warAssaultPatientPositionV237, warAssaultPatientGraphPositionV238, warAssaultSupportIntentV237, warAssaultSupportStatusV237 } from "./systems/clanWarAssaultCareV237";
-import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultMapActorVisibleV238,warAssaultPointV238,warAssaultScenarioV238,warAssaultNodePositionV238} from "./systems/clanWarAssaultMapsV238";
+import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultMapActorVisibleV238,warAssaultPointV238,warAssaultScenarioV238,warAssaultNodePositionV238,
+  warAssaultScreenActiveV239,warAssaultEdgeBlockedV239,warAssaultTerrainStatusV239,warAssaultGalleryCollapsedV239} from "./systems/clanWarAssaultMapsV238";
 import {warAssaultRouteV238} from "./systems/clanWarAssaultNavigationV238";
 import { combatShotSemanticV237 } from "./systems/clanWarCombatPresentationV237";
 import terrainArt from "./data/clanWarTerrainArtV234.json";
@@ -263,6 +264,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
           : "Aucune autre arrivée prévue"}</small></div>
     </div>
     <p className={styles.alert} role="status" aria-live="polite">{returning?"Repli en cours : les blessés restés dehors conservent leur position pour une récupération ultérieure.":brief.alert}{!!support?.patients.filter(patient=>patient.phase==="waiting").length&&` ${support.patients.filter(patient=>patient.phase==="waiting").length} blessé(s) attendent les porteurs W3-U17.`}</p>
+    {arena.mapV238&&warAssaultTerrainStatusV239(arena.mapV238)&&<p className={styles.terrainWarning} data-collapsed={warAssaultGalleryCollapsedV239(arena.mapV238)} role="status">{warAssaultTerrainStatusV239(arena.mapV238)}</p>}
     <div className={styles.viewport} onPointerDown={event => {
       if (!(event.target as Element).closest("[role=button]")) root.current?.focus({ preventScroll: true });
     }}>
@@ -306,19 +308,20 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       <path d="M0 503Q180 492 350 505T650 502 1050 504 1300 501 1600 504" fill="none" stroke="#a89a68" strokeWidth="4" opacity=".6"/>
       {Array.from({ length: 28 }, (_, i) => <path key={i} d={`M${i * 61 - 8} ${512 + i % 4 * 3}l9-10 14 2 7 11Z`} fill={i % 2 ? "#596240" : "#3e5135"}/>)}
       {map&&<g data-assault-layout={map.id}>
-        {map.screens.map(screen=><g key={screen.id}><rect x={mapX(screen.x)} y={mapY(screen.height+screen.rise)} width={screen.width*14.6} height={screen.rise*8} rx="10" fill="#273329" stroke="#70816a" strokeWidth="3"/>
-          <TerrainDecoration id="mission-collapse-rubble" x={mapX(screen.x+screen.width/2)} y={mapY(screen.height)} height={screen.rise*8+23}/>
-          <text x={mapX(screen.x+screen.width/2)} y={mapY(screen.height+screen.rise/2)} textAnchor="middle" className={styles.mapHint}>RELIEF OPAQUE</text></g>)}
-        {map.edges.map(edge=>{const a=map.nodes.find(node=>node.id===edge.from)!,b=map.nodes.find(node=>node.id===edge.to)!,closed=edge.blockedBy&&!arena.mapV238!.posts.find(post=>post.id===edge.blockedBy)?.done;
+        {map.screens.filter(screen=>warAssaultScreenActiveV239(arena.mapV238!,screen)).map(screen=><g key={screen.id} data-assault-screen={screen.id}><rect x={mapX(screen.x)} y={mapY(screen.height+screen.rise)} width={screen.width*14.6} height={screen.rise*8} rx="10" fill="#273329" stroke="#70816a" strokeWidth="3"/>
+          {!screen.disabledBy&&<TerrainDecoration id="mission-collapse-rubble" x={mapX(screen.x+screen.width/2)} y={mapY(screen.height)} height={screen.rise*8+23}/>}
+          <text x={mapX(screen.x+screen.width/2)} y={mapY(screen.height+screen.rise/2)} textAnchor="middle" className={styles.mapHint}>{screen.whenCollapsed?"ÉBOULEMENT":screen.disabledBy?"OUVRAGE OPAQUE":"RELIEF OPAQUE"}</text></g>)}
+        {map.edges.map(edge=>{const a=map.nodes.find(node=>node.id===edge.from)!,b=map.nodes.find(node=>node.id===edge.to)!,closed=warAssaultEdgeBlockedV239(arena.mapV238!,edge);
           return <g key={edge.id} data-assault-path={edge.id} data-closed={!!closed}>
             <path d={`M${mapX(a.x)} ${mapY(a.height)+5}L${mapX(b.x)} ${mapY(b.height)+5}`} stroke="#14281f" strokeWidth="25"/>
             <path d={`M${mapX(a.x)} ${mapY(a.height)}L${mapX(b.x)} ${mapY(b.height)}`} stroke={closed?"#a06c4e":edge.kind==="bridge"?"#c3ba86":"#93a07a"} strokeWidth="8" strokeDasharray={closed?"10 9":edge.kind==="tunnel"?"3 5":undefined}/>
             {edge.kind==="bridge"&&<path d={`M${mapX(a.x)} ${mapY(a.height)+13}L${mapX(b.x)} ${mapY(b.height)+13}`} stroke="#766d4d" strokeWidth="4"/>}
-            <title>{edge.name} · {edge.maxPc} PC max · vitesse ×{edge.speed}{closed?" · verrou fermé":""}</title>
+            <title>{edge.name} · {edge.maxPc} PC max · vitesse ×{edge.speed}{closed?" · fermé":""}</title>
           </g>;})}
         {map.posts.map(post=>{const node=map.nodes.find(item=>item.id===post.nodeId)!,saved=arena.mapV238!.posts.find(item=>item.id===post.id)!;return <g key={post.id} data-assault-map-post={post.id} data-completed={saved.done}>
-          <FieldObject id={post.kind==="lock"?saved.done?"mission-lock-inactive":"mission-lock-active":saved.done?"relay-disabled":"relay-active"} x={mapX(node.x)+35} y={mapY(node.height)} height={post.kind==="lock"?110:95}/>
-          <text x={mapX(node.x)} y={mapY(node.height)-112} textAnchor="middle" className={styles.mapPost}>{saved.done?"✓ ":""}{post.kind==="battery"?`RELAIS ${saved.hp} PV`:post.kind==="occupy"?`CRÊTE ${saved.progress}/${post.work}`:post.id==="first-lock"?`VERROU 1 · ${saved.progress}/${post.work}`:`VERROU 2 · ${saved.progress}/${post.work}`}</text>
+          <FieldObject id={post.kind==="barrier"?saved.done?"assault-breastwork-breached":"assault-breastwork-intact":post.kind==="repair"?saved.done?"beacon-active":"beacon-disabled":post.kind==="lock"?saved.done?"mission-lock-inactive":"mission-lock-active":saved.done?"relay-disabled":"relay-active"} x={mapX(node.x)+(post.kind==="barrier"?58:35)} y={mapY(node.height)} height={post.kind==="lock"||post.kind==="barrier"?110:95}/>
+          <text x={mapX(node.x)} y={mapY(node.height)-112} textAnchor="middle" className={styles.mapPost}>{saved.done?"✓ ":""}{post.hp>0?`${post.kind==="barrier"?"REMPART":post.fire?"BATTERIE":"RELAIS"} ${saved.hp} PV`:`${post.kind==="occupy"?"CRÊTE":post.kind==="repair"?"OUVRAGE": "VERROU"} ${saved.progress}/${post.work}`}</text>
+          {post.fire&&!saved.done&&<text x={mapX(node.x)} y={mapY(node.height)-93} textAnchor="middle" className={styles.mapHint}>TIR / {post.fire.every} ÉCHANGES</text>}
         </g>;})}
       </g>}
       {positions.map(position => {
@@ -436,7 +439,9 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         <text x={mapX(event.x)} y={ground-198-(reducedMotion?0:receiptAge*30)} textAnchor="middle" className={styles.careLabel}>+{event.amount} PV</text>
       </g>)}
       {!reducedMotion && attackReceipt?.shots.map((shot, i) => {
-        const actor = arena.actors.find(unit => unit.id === shot.attackerId) ?? attackReceipt.defeated.find(unit => unit.id === shot.attackerId);
+        const post=map?.posts.find(item=>item.id===shot.attackerId&&item.fire),position=post?warAssaultNodePositionV238(map!,post.nodeId):undefined;
+        const actor = arena.actors.find(unit => unit.id === shot.attackerId) ?? attackReceipt.defeated.find(unit => unit.id === shot.attackerId) ??
+          (post&&position?{id:post.id,x:warAssaultPointV238(map!,position).x,unitId:post.fire!.unitId,assaultPositionV238:position}:undefined);
         const target = arena.actors.find(unit => unit.id === shot.targetId) ?? attackReceipt.defeated.find(unit => unit.id === shot.targetId);
         const track = presentation.tracks.get(shot.attackerId);
         const age = receiptAge;
@@ -469,10 +474,10 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         </g>;
       })}
       {map&&attackReceipt?.mapEventsV238?.map((event,index)=>{
-        if(receiptAge<0||receiptAge>.65)return null;const post=map.posts.find(item=>item.id===event.postId),node=map.nodes.find(item=>item.id===post?.nodeId);
-        if(!node)return null;const x=mapX(node.x),y=mapY(node.height);
-        return <g key={`map-event-${index}`} aria-hidden="true">{event.kind==="post-hit"&&!reducedMotion&&<CombatEffect id="sparks-impact" age={receiptAge} x={x+35} y={y-65} height={95}/>}
-          <text x={x} y={y-140-receiptAge*15} textAnchor="middle" className={styles.careLabel}>{event.kind==="post-hit"?`−${event.amount} PV`:event.kind==="post-done"?"ÉTAPE RÉALISÉE":event.kind==="interrupted"?"INTERROMPU":"INTERVENTION"}</text></g>;
+        if(receiptAge<0||receiptAge>.65||event.kind==="post-shot")return null;const post=map.posts.find(item=>item.id===event.postId),edge=map.edges.find(item=>item.id===event.edgeId),node=map.nodes.find(item=>item.id===post?.nodeId);
+        if(!node)return null;const a=edge?map.nodes.find(item=>item.id===edge.from)!:node,b=edge?map.nodes.find(item=>item.id===edge.to)!:node,x=mapX((a.x+b.x)/2),y=mapY((a.height+b.height)/2);
+        return <g key={`map-event-${index}`} aria-hidden="true">{(event.kind==="post-hit"||event.kind==="path-collapse")&&!reducedMotion&&<CombatEffect id={event.kind==="path-collapse"?"cover-break":"sparks-impact"} age={receiptAge} x={x+35} y={y-65} height={95}/>}
+          <text x={x} y={y-140-receiptAge*15} textAnchor="middle" className={styles.careLabel}>{event.kind==="post-hit"?`−${event.amount} PV`:event.kind==="path-collapse"?"GALERIE FERMÉE":event.kind==="path-restored"?"PASSAGE RÉTABLI":event.kind==="path-warning"?"ÉBOULEMENT IMMINENT":event.kind==="post-done"?"ÉTAPE RÉALISÉE":event.kind==="interrupted"?"INTERROMPU":"INTERVENTION"}</text></g>;
       })}
       {!reducedMotion && receiptAge >= 0 && receiptAge < .6 && attackReceipt?.baseDamage && <>
         {attackReceipt.baseDamage.own > 0 && <CombatEffect id="sparks-impact" age={receiptAge} x={94} y={ground - 95} height={155}/>}

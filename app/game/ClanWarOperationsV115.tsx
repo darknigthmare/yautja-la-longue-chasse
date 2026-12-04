@@ -1449,7 +1449,8 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           </label>
           {assaultScenarioBrief&&<><strong>{assaultScenarioBrief.operation.missionType}</strong><p>{assaultScenarioBrief.operation.primaryObjective}</p>
             <p>{assaultScenario==="CW120-A-OR-019"?"Retrouvez les personnes à leur emplacement sauvegardé, reprenez contact avec les formations isolées, puis ramenez-les à la brèche. Le terrain et les couverts conservent leur état.":"Les destinations, pentes, gabarits PC et lignes de vue sont physiques. Intervenez sur les postes, puis revenez à la brèche ; un objectif accompli sans retour ne clôture pas le contrat."}</p>
-            <small>Deux terrains construits depuis les descriptions V120, trois contrats raccordés. Distances, durée et coûts AP sont l’équilibrage de cet exercice.</small></>}
+            {warAssaultLayoutV238(assaultScenario)?.briefing&&<p>{warAssaultLayoutV238(assaultScenario)!.briefing}</p>}
+            <small>Quatre terrains construits depuis les descriptions V120, cinq contrats raccordés. Distances, durée, cadences et coûts AP sont l’équilibrage de cet exercice.</small></>}
           {assaultScenario==="CW120-A-OR-019"&&<label>Terrain enregistré
             <select value={recoveryLayout??""} onChange={event=>setAssaultRecoveryLayout(event.target.value)}><option value="" disabled>Aucun terrain V238 à récupérer</option>
               {(world.strandedAssaultSitesV238??[]).filter(site=>site.territoryId===targetId).map(site=><option key={site.layoutId} value={site.layoutId}>{warAssaultLayoutV238(site.layoutId)?.name}</option>)}

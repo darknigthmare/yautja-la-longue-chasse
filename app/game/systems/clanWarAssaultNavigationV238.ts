@@ -90,7 +90,60 @@ function advance(arena: WarAssaultV115, map: WarAssaultLayoutV238, movers: reado
   routes: Map<string, WarAssaultRouteV238 | null>) {
   const plans = new Map<string, { leg: WarAssaultRouteLegV238; to: number }>();
   const alive = arena.actors.filter(actor => actor.hp > 0);
+  // Two allied branches may reach a merge within the formation clearance at
+  // the same time. Give one branch priority and make the other physically
+  // yield on its own edge. This spends normal movement, preserves all actors
+  // and never permits opposing formations to cross through one another.
+  const incoming = new Map<string, { actor: WarMissionActorV115; speed: number; leg: WarAssaultRouteLegV238; distance: number }[]>();
+  for (const mover of movers) {
+    const legs = routes.get(mover.actor.id)?.legs; if (!legs || legs.length < 2) continue;
+    const leg = legs[0], path = map.edges.find(edge => edge.id === leg.edgeId)!, length = warAssaultEdgeLengthV238(map, path);
+    const nodeId = leg.to < .00001 ? path.from : Math.abs(leg.to - length) < .00001 ? path.to : null;
+    const distance = Math.abs(leg.to - leg.from); if (!nodeId || distance > 1.6) continue;
+    const key = `${mover.actor.side}:${nodeId}:${legs[1].edgeId}`;
+    incoming.set(key, [...(incoming.get(key) ?? []), { ...mover, leg, distance }]);
+  }
+  const yielding = new Map<string, { leg: WarAssaultRouteLegV238; to: number }>();
+  for (const group of incoming.values()) {
+    const fronts = [...group].sort((a, b) => a.distance - b.distance || a.actor.id.localeCompare(b.actor.id))
+      .filter((item, index, list) => list.findIndex(other => other.leg.edgeId === item.leg.edgeId) === index);
+    if (fronts.length < 2 || fronts[0].actor.side !== "ally") continue;
+    for (const priority of fronts) {
+      const candidates = new Map<string, { leg: WarAssaultRouteLegV238; to: number }>(); let possible = true;
+      for (const other of fronts.filter(item => item !== priority)) {
+        const path = map.edges.find(edge => edge.id === other.leg.edgeId)!, direction = -Math.sign(other.leg.to - other.leg.from), endOffset = other.leg.to;
+        // A four-group return may have two queues at the same junction. Move
+        // the needed tail with its front, never compress it into another unit.
+        const queue = alive.filter(actor => actor.side === other.actor.side && actor.assaultPositionV238?.edgeId === path.id)
+          .map(actor => ({ actor, distance: Math.abs(actor.assaultPositionV238!.offset - endOffset) }))
+          .filter(item => item.distance >= other.distance - .00001).sort((a, b) => a.distance - b.distance || a.actor.id.localeCompare(b.actor.id));
+        let clearance = 1.6;
+        for (const queued of queue) {
+          if (queued.distance >= clearance - .00001) break;
+          const mover = movers.find(item => item.actor.id === queued.actor.id), legs = routes.get(queued.actor.id)?.legs;
+          const distance = clearance - queued.distance, to = endOffset + direction * clearance;
+          if (!mover || !legs || legs[0]?.edgeId !== path.id || legs[0].to !== endOffset ||
+            legs[1]?.edgeId !== routes.get(other.actor.id)?.legs[1]?.edgeId || distance > mover.speed * path.speed + .00001 ||
+            to < 0 || to > warAssaultEdgeLengthV238(map, path)) { possible = false; break; }
+          candidates.set(queued.actor.id, { leg: { ...legs[0], to }, to }); clearance += .75;
+        }
+        if (!possible) break;
+      }
+      if (possible) for (const [id, plan] of candidates) {
+        const start = warAssaultPointV238(map, { edgeId: plan.leg.edgeId, offset: plan.leg.from }), end = warAssaultPointV238(map, { edgeId: plan.leg.edgeId, offset: plan.to });
+        const distance = Math.hypot(end.x - start.x, end.height - start.height); if (distance < .00001) continue;
+        if (alive.some(actor => {
+          if (actor.id === id) return false;
+          const moving = candidates.get(actor.id), point = moving ? warAssaultPointV238(map, { edgeId: moving.leg.edgeId, offset: moving.to }) : warAssaultActorPointV238(actor, map.id);
+          const ux = (end.x - start.x) / distance, uy = (end.height - start.height) / distance, ahead = (point.x - start.x) * ux + (point.height - start.height) * uy;
+          return ahead > .001 && ahead < distance + .75 - .00001 && Math.abs((point.x - start.x) * uy - (point.height - start.height) * ux) < .7;
+        })) { possible = false; break; }
+      }
+      if (possible) { for (const [id, plan] of candidates) yielding.set(id, plan); break; }
+    }
+  }
   for (const { actor, speed } of [...movers].sort((a, b) => a.actor.id.localeCompare(b.actor.id))) {
+    if (yielding.has(actor.id)) { plans.set(actor.id, yielding.get(actor.id)!); continue; }
     const leg = routes.get(actor.id)?.legs[0]; if (!leg) continue;
     const path = map.edges.find(edge => edge.id === leg.edgeId)!, direction = Math.sign(leg.to - leg.from);
     let distance = Math.min(Math.abs(leg.to - leg.from), speed * path.speed);
@@ -101,7 +154,8 @@ function advance(arena: WarAssaultV115, map: WarAssaultLayoutV238, movers: reado
     const ux = (end.x - start.x) / length, uy = (end.height - start.height) / length;
     for (const other of alive) {
       if (other.id === actor.id) continue;
-      const point = warAssaultActorPointV238(other, map.id), ahead = (point.x - start.x) * ux + (point.height - start.height) * uy;
+      const yieldPlan = yielding.get(other.id);
+      const point = yieldPlan ? warAssaultPointV238(map, { edgeId: yieldPlan.leg.edgeId, offset: yieldPlan.to }) : warAssaultActorPointV238(other, map.id), ahead = (point.x - start.x) * ux + (point.height - start.height) * uy;
       const perpendicular = Math.abs((point.x - start.x) * uy - (point.height - start.height) * ux);
       if (ahead > .001 && ahead <= distance + .75 && perpendicular < .7) distance = Math.max(0, Math.min(distance, ahead - .75));
     }
@@ -113,14 +167,17 @@ function advance(arena: WarAssaultV115, map: WarAssaultLayoutV238, movers: reado
     const left = a.leg.from <= b.leg.from ? a : b, right = left === a ? b : a;
     const first = Math.max(0, left.to - left.leg.from), second = Math.max(0, right.leg.from - right.to);
     const available = Math.max(0, right.leg.from - left.leg.from - .75);
-    if (first + second > available && first + second > 0) {
+    if (first + second > available + 1e-8 && first + second > 0) {
       const factor = available / (first + second);
-      left.to = left.leg.from + first * factor; right.to = right.leg.from - second * factor;
+      // Only clip travel CLOSING this gap. A leader leaving the gap must not
+      // lose its forward motion because its follower reached the clearance.
+      if (first > 0) left.to = left.leg.from + first * factor;
+      if (second > 0) right.to = right.leg.from - second * factor;
     }
   }
   const result = new Map<string, { x: number; assaultPositionV238: WarAssaultPositionV238 }>();
   const occupied = alive.filter(actor => !plans.has(actor.id)).map(actor => warAssaultActorPointV238(actor, map.id));
-  for (const [id, plan] of values.sort((a, b) => a[0].localeCompare(b[0]))) {
+  for (const [id, plan] of values.sort((a, b) => Number(yielding.has(b[0])) - Number(yielding.has(a[0])) || a[0].localeCompare(b[0]))) {
     let offset = plan.to;
     let point = warAssaultPointV238(map, { edgeId: plan.leg.edgeId, offset });
     const direction = Math.sign(offset - plan.leg.from);

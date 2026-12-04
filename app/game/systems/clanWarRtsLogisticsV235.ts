@@ -60,7 +60,7 @@ const round = (n: number) => Math.round(n * 1000) / 1000;
 const capacity = (u: WarRtsUnitV234) => u.unitId === "W3-U19" ? WAR_RTS_LOGISTICS_BALANCE_V235.carrierCapacity : WAR_RTS_LOGISTICS_BALANCE_V235.otherCapacity;
 const depot = (s: WarRtsStateV235) => s.logisticsV235.posts.find(p => p.kind === "depot")!;
 const withinReach = (s: WarRtsStateV234, u: WarRtsUnitV234, p: WarRtsPointV234, radius: number) =>
-  distance(u, p) <= radius && clearSegmentWarRts25dV234(s.terrain, u, p, u.radius, s.power);
+  !s.scenarioControl?.suspendedUnitIds?.includes(u.id) && (s.scenarioControl?.unitLevels?.[u.id] ?? 0) === (p.level ?? 0) && distance(u, p) <= radius && clearSegmentWarRts25dV234(s.terrain, u, p, u.radius, s.power);
 function clone(s: WarRtsStateV235): WarRtsStateV235 {
   const l = s.logisticsV235;
   return { ...s, units: s.units.map(u => ({ ...u, path: u.path.map(copyPoint), queue: u.queue.map(o => ({ ...o, ...(o.point ? { point: copyPoint(o.point) } : {}) })), order: { ...u.order, ...(u.order.point ? { point: copyPoint(u.order.point) } : {}) } })),

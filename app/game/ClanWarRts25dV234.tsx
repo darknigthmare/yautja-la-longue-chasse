@@ -1,19 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useId, useMemo, useRef, useState } from "react";
 import type { WarRulesV6 } from "./systems/clanWarBibleV6";
 import {
   currentWarRtsObjectiveV234, warRtsObjectiveStatusV234,
-  visibleWarRts25dEnemiesV234, visiblePointWarRts25dV234,
+  visibleWarRts25dEnemiesV234,
 } from "./systems/clanWarRts25dV234";
 import {
   warRtsLogisticsBalanceV235, type WarRtsPostV235,
 } from "./systems/clanWarRtsLogisticsV235";
 import {
-  createWarRts25dV238, commandWarRts25dV238, stepWarRts25dV238,
-  serializeWarRts25dV238, restoreWarRts25dV238, type WarRtsStateV238,
-  warRtsMissionObjectivesV238, warRtsMissionTargetsV238, warRtsMissionContractV238, isWarRtsPhysicalMissionV238,
-} from "./systems/clanWarRtsExtendedMissionsV238";
+  createWarRts25dV239, commandWarRts25dV239, stepWarRts25dV239,
+  serializeWarRts25dV239, restoreWarRts25dV239, type WarRtsStateV239,
+  warRtsMissionObjectivesV239, warRtsMissionTargetsV239, warRtsMissionContractV239, isWarRtsPhysicalMissionV239,
+  warRtsUnitLevelV239, warRtsUnitAvailableV239, warRtsVisiblePointV239, type WarRtsLevelIdV239,
+} from "./systems/clanWarRtsTraversalMissionsV239";
 import ClanWarRtsTacticsPanelV236, { type RtsPlanningV236, type RtsPlanningModeV236, type RtsBuildIdV236 } from "./ClanWarRtsTacticsPanelV236";
 import { WAR_SOURCE_RTS_IDS_V129 } from "./systems/clanWarRtsSourceMissionsV129";
 import {
@@ -23,20 +24,20 @@ import {
 } from "./clanWarRts25dRendererV234";
 import ClanWarCombatSpriteV235 from "./ClanWarCombatSpriteV235";
 import ClanWarRtsLogisticsPanelV235 from "./ClanWarRtsLogisticsPanelV235";
-import ClanWarRtsMissionPanelV238 from "./ClanWarRtsMissionPanelV238";
+import ClanWarRtsMissionPanelV239 from "./ClanWarRtsMissionPanelV239";
 import { createRtsCheckpointStoreV238, type RtsCheckpointViewV238, type RtsCheckpointSlotV238, type RtsCheckpointIssueV238, type RtsCheckpointLockV238 } from "./systems/clanWarRtsCheckpointV238";
 import styles from "./ClanWarRts25dV234.module.css";
 
-type WarRts25dCommandV238 = Parameters<typeof commandWarRts25dV238>[1];
-const STORAGE = "yautja.clan-war.rts25d.v238";
-const PREVIOUS_STORAGE = ["yautja.clan-war.rts25d.v237", "yautja.clan-war.rts25d.v236", "yautja.clan-war.rts25d.v235", "yautja.clan-war.rts25d.v234"];
+type WarRts25dCommandV239 = Parameters<typeof commandWarRts25dV239>[1];
+const STORAGE = "yautja.clan-war.rts25d.v239";
+const PREVIOUS_STORAGE = ["yautja.clan-war.rts25d.v238", "yautja.clan-war.rts25d.v237", "yautja.clan-war.rts25d.v236", "yautja.clan-war.rts25d.v235", "yautja.clan-war.rts25d.v234"];
 const bounded = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 const timeLabel = (t: number) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 type Formation = "line" | "wedge" | "column";
 type Gesture = { start: FieldPointV234; last: FieldPointV234; mode: "select" | "pan" | "plan"; shifted: boolean; pointerId: number };
 interface Props { rules: WarRulesV6; active?: boolean; onClose?: () => void; initialMissionId?: string; standalone?: boolean }
-function initialize(id: string, rules: WarRulesV6) { const state = createWarRts25dV238(id, rules); return { ...state, paused: true }; }
-type CheckpointStoreV238 = ReturnType<typeof createRtsCheckpointStoreV238<WarRtsStateV238>>;
+function initialize(id: string, rules: WarRulesV6) { const state = createWarRts25dV239(id, rules); return { ...state, paused: true }; }
+type CheckpointStoreV238 = ReturnType<typeof createRtsCheckpointStoreV238<WarRtsStateV239>>;
 const checkpointMessages: Record<RtsCheckpointIssueV238, string> = {
   none: "Enregistrement automatique actif pour cette partie.",
   occupied: "Une position est déjà conservée. Reprenez-la, ou archivez-la avant d’enregistrer cette partie.",
@@ -47,18 +48,21 @@ const checkpointMessages: Record<RtsCheckpointIssueV238, string> = {
   superseded: "L’enregistrement de la partie précédente a été annulé.",
 };
 function archiveLabel(key: string) {
-  const match = key.slice(STORAGE.length + 9).match(/^(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})/);
-  return match ? new Date(`${match[1]}T${match[2]}:${match[3]}:${match[4]}Z`).toLocaleString("fr-FR") : "Position archivée";
+  const match = key.split(".archive.").at(-1)?.match(/^(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})/);
+  const version = key.match(/\.v(\d+)\.archive\./)?.[1];
+  const date = match ? new Date(`${match[1]}T${match[2]}:${match[3]}:${match[4]}Z`).toLocaleString("fr-FR") : "Position archivée";
+  return version ? `${date} · V${version}` : date;
 }
 function downloadCheckpoint(raw: string, label: string) {
   const url = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
   const link = document.createElement("a"); link.href = url; link.download = `${label}.json`; link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-function knownPost(state: WarRtsStateV238, post: WarRtsPostV235) {
-  return post.owner === "ally" || visiblePointWarRts25dV234(state, post);
+function knownPost(state: WarRtsStateV239, post: WarRtsPostV235) {
+  return post.owner === "ally" || warRtsVisiblePointV239(state, post);
 }
-function hitLogisticsPost(point: FieldPointV234, state: WarRtsStateV238, camera: RtsCameraV234, viewport: RtsViewportV234) {
+function hitLogisticsPost(point: FieldPointV234, state: WarRtsStateV239, camera: RtsCameraV234, viewport: RtsViewportV234) {
+  if ((camera.level ?? 0) !== 0) return null;
   let closest: WarRtsPostV235 | null = null, best = Infinity;
   for (const post of state.logisticsV235.posts) {
     if (!knownPost(state, post)) continue;
@@ -68,12 +72,15 @@ function hitLogisticsPost(point: FieldPointV234, state: WarRtsStateV238, camera:
   }
   return closest;
 }
-function hitMissionTarget(point: FieldPointV234, state: WarRtsStateV238, camera: RtsCameraV234, viewport: RtsViewportV234) {
-  if (warRtsMissionContractV238(state).mode !== "physical") return null;
-  const targets = warRtsMissionTargetsV238(state).filter(target => target.known);
+function hitMissionTarget(point: FieldPointV234, state: WarRtsStateV239, camera: RtsCameraV234, viewport: RtsViewportV234) {
+  if (warRtsMissionContractV239(state).mode !== "physical") return null;
+  const targets = warRtsMissionTargetsV239(state).filter(target => target.known);
   let closest: typeof targets[number] | null = null, best = Infinity;
   for (const target of targets) {
-    const projected = rtsWorldToScreenV234(target, state, camera, viewport);
+    const connection = target.kind === "connection" ? warRtsMissionContractV239(state).connections.find(item => item.id === target.id) : null;
+    const endpoint = connection ? [connection.from, connection.to].find(item => item.level === (camera.level ?? 0)) : null;
+    if ((endpoint?.level ?? target.level ?? 0) !== (camera.level ?? 0)) continue;
+    const projected = rtsWorldToScreenV234(endpoint ?? target, state, camera, viewport);
     const distance = Math.hypot((point.x - projected.x) / .85, point.y - (projected.y - 17 * camera.zoom));
     if (distance < Math.max(25, 40 * camera.zoom) && distance < best) { closest = target; best = distance; }
   }
@@ -88,16 +95,16 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   const [selection, setSelection] = useState<string[]>([]);
   const selectionRef = useRef(new Set<string>());
   const [formation, setFormation] = useState<Formation>("wedge");
-  const formationRef = useRef(formation); formationRef.current = formation;
+  const formationRef = useRef(formation);
   const [attackMove, setAttackMove] = useState(false);
   const attackRef = useRef(false);
   const [menu, setMenu] = useState<"briefing" | "pause" | null>("briefing");
-  const menuRef = useRef(menu); menuRef.current = menu;
+  const menuRef = useRef(menu);
   const [missionChoice, setMissionChoice] = useState(initialMissionId);
   const [feedback, setFeedback] = useState("Les détachements attendent votre signal.");
   const [saveNotice, setSaveNotice] = useState("");
   const [savedAvailable, setSavedAvailable] = useState(false);
-  const rulesRef = useRef(rules); rulesRef.current = rules;
+  const rulesRef = useRef(rules);
   const checkpointRef = useRef<CheckpointStoreV238 | null>(null);
   const [checkpointView, setCheckpointView] = useState<RtsCheckpointViewV238 | null>(null);
   const [checkpointArchives, setCheckpointArchives] = useState<RtsCheckpointSlotV238[]>([]);
@@ -108,12 +115,12 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   const [immersive, setImmersive] = useState(false);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [logisticsOpen, setLogisticsOpen] = useState(false);
-  const logisticsRef = useRef(false); logisticsRef.current = logisticsOpen;
+  const logisticsRef = useRef(false);
   const [tacticsOpen, setTacticsOpen] = useState(false);
-  const tacticsRef = useRef(false); tacticsRef.current = tacticsOpen;
+  const tacticsRef = useRef(false);
   const tacticsHost = useRef<HTMLDivElement>(null);
   const [missionOpen, setMissionOpen] = useState(false);
-  const missionRef = useRef(false); missionRef.current = missionOpen;
+  const missionRef = useRef(false);
   const missionHost = useRef<HTMLDivElement>(null);
   const [missionTargetId, setMissionTargetId] = useState<string | null>(null);
   const [planning, setPlanning] = useState<RtsPlanningV236 | null>(null);
@@ -123,28 +130,40 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   const logisticsReturnFocus = useRef<HTMLElement | null>(null), immersiveReturnFocus = useRef<HTMLElement | null>(null);
   const identifier = useId().replace(/:/g, ""), controlsId = `rts-controls-${identifier}`, logisticsId = `rts-logistics-${identifier}`;
   const [groups, setGroups] = useState<Record<string, string[]>>({});
-  const groupsRef = useRef(groups); groupsRef.current = groups;
+  const groupsRef = useRef(groups);
   const [help, setHelp] = useState(false);
   const [hidden, setHidden] = useState(false);
   const hiddenRef = useRef(false);
-  const activeRef = useRef(active); activeRef.current = active;
+  const activeRef = useRef(active);
   const reducedRef = useRef(false);
   const [assetIssue, setAssetIssue] = useState("");
   const rootRef = useRef<HTMLElement>(null), canvasRef = useRef<HTMLCanvasElement>(null), miniRef = useRef<HTMLCanvasElement>(null);
   const viewportRef = useRef<RtsViewportV234>({ width: 1200, height: 720 });
   const camera = useRef<RtsCameraV234>({ x: snapshot.terrain.start.x + 120, y: snapshot.terrain.start.y - 100, zoom: 1.05 });
+  const [activeLevel, setActiveLevel] = useState<WarRtsLevelIdV239>(0);
+  const selectionPlane = useRef<WarRtsLevelIdV239 | null>(null);
   const gesture = useRef<Gesture | null>(null), dragRef = useRef<RtsDragV234 | null>(null), pointerRef = useRef<FieldPointV234 | null>(null);
   const keys = useRef(new Set<string>());
   const lastPaint = useRef(0);
   const [zoomLabel, setZoomLabel] = useState(105);
 
+  // Imperative callbacks and the frame loop observe committed React values.
+  useLayoutEffect(() => {
+    formationRef.current = formation; menuRef.current = menu; rulesRef.current = rules;
+    logisticsRef.current = logisticsOpen; tacticsRef.current = tacticsOpen; missionRef.current = missionOpen;
+    groupsRef.current = groups; activeRef.current = active;
+  }, [formation, menu, rules, logisticsOpen, tacticsOpen, missionOpen, groups, active]);
+
   const setSelected = useCallback((ids: string[]) => {
     const live = new Set(stateRef.current.units.filter(u => u.side === "ally" && u.status === "active" && u.hp > 0).map(u => u.id));
     const next = [...new Set(ids)].filter(id => live.has(id)); selectionRef.current = new Set(next); setSelection(next);
+    const levels = [...new Set(next.map(id => warRtsUnitLevelV239(stateRef.current, id)))];
+    selectionPlane.current = levels.length === 1 ? levels[0] : null;
+    if (levels.length === 1) { camera.current = { ...camera.current, level: levels[0] }; setActiveLevel(levels[0]); }
   }, []);
   function armAttack(enabled: boolean) { if (enabled) cancelPlanning(); attackRef.current = enabled; setAttackMove(enabled); }
-  const updateSnapshot = useCallback((state: WarRtsStateV238) => { stateRef.current = state; setSnapshot(state); }, []);
-  const command = useCallback((cmd: WarRts25dCommandV238) => {
+  const updateSnapshot = useCallback((state: WarRtsStateV239) => { stateRef.current = state; setSnapshot(state); }, []);
+  const command = useCallback((cmd: WarRts25dCommandV239) => {
     if (!activeRef.current || hiddenRef.current) return false;
     if ("postId" in cmd) {
       const post = stateRef.current.logisticsV235.posts.find(item => item.id === cmd.postId);
@@ -154,27 +173,43 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     if ("unitIds" in cmd) {
       const available = new Set(stateRef.current.units.filter(u => u.side === "ally" && u.hp > 0 && u.status === "active").map(u => u.id));
       const ids = cmd.unitIds.filter(id => available.has(id));
-      if (!ids.length) { setFeedback("Sélectionnez un combattant apte."); return false; }
+      if (!ids.length && cmd.kind !== "mission-action") { setFeedback("Sélectionnez un combattant apte."); return false; }
       order = { ...cmd, unitIds: ids };
     }
-    const result = commandWarRts25dV238(stateRef.current, order);
+    const result = commandWarRts25dV239(stateRef.current, order);
     if (result.accepted) updateSnapshot(result.state);
     setFeedback(result.message); return result.accepted;
   }, [updateSnapshot]);
   function centerAt(point: FieldPointV234) {
     const state = stateRef.current;
-    camera.current = { ...camera.current, x: bounded(point.x, 0, state.terrain.width), y: bounded(point.y, 0, state.terrain.height) };
+    const unit = point.id ? state.units.find(unit => unit.id === point.id) : null;
+    const requestedLevel = point.level ?? (unit ? warRtsUnitLevelV239(state, unit) : 0);
+    const level = requestedLevel === 1 || requestedLevel === 2 ? requestedLevel : 0;
+    camera.current = { ...camera.current, x: bounded(point.x, 0, state.terrain.width), y: bounded(point.y, 0, state.terrain.height), level };
+    setActiveLevel(level);
+  }
+  function chooseLevel(level: WarRtsLevelIdV239) {
+    const state = stateRef.current, plane = warRtsMissionContractV239(state).levels.find(item => item.id === level);
+    if (!plane) return;
+    cancelPlanning(); gesture.current = null; dragRef.current = null; keys.current.clear();
+    camera.current = { ...camera.current, level }; setActiveLevel(level);
+    setSelected([...selectionRef.current].filter(id => warRtsUnitLevelV239(state, id) === level && warRtsUnitAvailableV239(state, id)));
+    setFeedback(`${plane.label} : les ordres de déplacement restent sur ce niveau. Utilisez une liaison pour changer de hauteur.`);
   }
   function focusSelection() {
     const selected = stateRef.current.units.filter(u => selectionRef.current.has(u.id) && u.hp > 0);
-    if (selected.length) centerAt({ x: selected.reduce((n, u) => n + u.x, 0) / selected.length, y: selected.reduce((n, u) => n + u.y, 0) / selected.length });
+    if (selected.length) {
+      const state = stateRef.current, first = selected.find(unit => warRtsUnitLevelV239(state, unit) === (camera.current.level ?? 0)) ?? selected[0];
+      const level = warRtsUnitLevelV239(state, first), plane = selected.filter(unit => warRtsUnitLevelV239(state, unit) === level);
+      centerAt({ x: plane.reduce((n, unit) => n + unit.x, 0) / plane.length, y: plane.reduce((n, unit) => n + unit.y, 0) / plane.length, level });
+    }
     else centerAt(stateRef.current.terrain.start);
   }
   function focusObjective() {
     const state = stateRef.current;
-    const objective = warRtsMissionObjectivesV238(state).find(item => !item.completed);
-    const target = warRtsMissionTargetsV238(state).find(item => item.known && item.id === objective?.targetId);
-    centerAt(target ?? (warRtsMissionContractV238(state).mode === "physical" ? warRtsMissionContractV238(state).extraction : currentWarRtsObjectiveV234(state) ?? state.terrain.extraction));
+    const objective = warRtsMissionObjectivesV239(state).find(item => !item.completed);
+    const target = warRtsMissionTargetsV239(state).find(item => item.known && item.id === objective?.targetId);
+    centerAt(target ?? (warRtsMissionContractV239(state).mode === "physical" ? warRtsMissionContractV239(state).extraction : currentWarRtsObjectiveV234(state) ?? state.terrain.extraction));
   }
   function choosePost(id: string) {
     const post = stateRef.current.logisticsV235.posts.find(item => item.id === id);
@@ -214,12 +249,14 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     setHelp(false); cancelPlanning(); armAttack(false); keys.current.clear();
   }
   function interactWithMission() {
-    if (warRtsMissionContractV238(stateRef.current).mode === "physical") openMission();
+    if (warRtsMissionContractV239(stateRef.current).mode === "physical") openMission();
     else command({ kind: "interact", unitIds: [...selectionRef.current] });
   }
   function startPlanning(kind: RtsPlanningModeV236, structureId?: RtsBuildIdV236) {
-    const first = stateRef.current.units.find(unit => selectionRef.current.has(unit.id) && unit.side === "ally" && unit.hp > 0);
+    const first = stateRef.current.units.find(unit => selectionRef.current.has(unit.id) && unit.side === "ally" && unit.hp > 0 && warRtsUnitAvailableV239(stateRef.current, unit));
     if (!first) { setFeedback("Sélectionnez les chasseurs qui exécuteront cet ordre."); return; }
+    if ([...selectionRef.current].some(id => warRtsUnitLevelV239(stateRef.current, id) !== (camera.current.level ?? 0))) { setFeedback("Choisissez un détachement sur le niveau affiché pour préparer son déplacement."); return; }
+    if (kind === "build-structure" && (camera.current.level ?? 0) > 0) { setFeedback("Les ouvrages de terrain se montent au sol. Rejoignez un accès pour redescendre les constructeurs."); return; }
     armAttack(false); setTacticsOpen(false); setLogisticsOpen(false); setMissionOpen(false); setHelp(false); keys.current.clear();
     updatePlanning({ kind, structureId, points: [], facing: first.facing });
     setFeedback(kind === "patrol" ? "Patrouille : choisissez le premier point, puis le second." : kind === "build-structure" ? "Choisissez un emplacement libre. R tourne l’ouvrage ; Échap annule." : "Cliquez sur la position, puis glissez pour orienter le détachement.");
@@ -257,7 +294,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
         ? (name, work) => navigator.locks.request(name, { mode: "exclusive" }, () => work()) : undefined;
       checkpointRef.current = createRtsCheckpointStoreV238({
         storage: localStorage, key: STORAGE, previousKeys: PREVIOUS_STORAGE,
-        decode: raw => restoreWarRts25dV238(raw, rulesRef.current), lock,
+        decode: raw => restoreWarRts25dV239(raw, rulesRef.current), lock,
         archiveId: () => `${new Date().toISOString().replaceAll(":", "-")}-${crypto.randomUUID()}`,
       });
     }
@@ -278,26 +315,26 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     if (savingRef.current || !activeRef.current) return false;
     savingRef.current = true; setSaving(true);
     try {
-      const result = await checkpointStore().write(serializeWarRts25dV238(stateRef.current), replace);
+      const result = await checkpointStore().write(serializeWarRts25dV239(stateRef.current), replace);
       refreshCheckpoint();
       setSaveNotice(result.saved ? result.archivedKey ? "Ancienne position archivée ; cette partie est enregistrée." : "Position, objets, passages et personnes enregistrés." : checkpointMessages[result.issue]);
       return result.saved;
     } catch { setSaveNotice(checkpointMessages.unavailable); return false; }
     finally { savingRef.current = false; setSaving(false); }
   }
-  saveRef.current = save;
+  useLayoutEffect(() => { saveRef.current = save; });
   function exportCurrent() {
-    try { downloadCheckpoint(serializeWarRts25dV238(stateRef.current), `yautja-rts-${stateRef.current.mission.id.toLowerCase()}-v238`); }
+    try { downloadCheckpoint(serializeWarRts25dV239(stateRef.current), `yautja-rts-${stateRef.current.mission.id.toLowerCase()}-v239`); }
     catch { setSaveNotice("La position courante ne peut pas être exportée."); }
   }
   function exportStored(slot?: RtsCheckpointSlotV238) {
     const stored = slot ?? refreshCheckpoint()?.slot;
     if (stored) downloadCheckpoint(stored.raw, `yautja-rts-position-conservee-${new Date().toISOString().slice(0, 10)}`);
   }
-  function applyResumed(state: WarRtsStateV238, notice: string) {
+  function applyResumed(state: WarRtsStateV239, notice: string) {
     loadGeneration.current++;
     resetRtsPresentationV237(canvasRef.current);
-    updateSnapshot({ ...state, paused: true }); setSelected(state.units.filter(u => u.side === "ally" && u.hp > 0 && u.status === "active").map(u => u.id));
+    updateSnapshot({ ...state, paused: true }); setSelected(state.units.filter(u => u.side === "ally" && u.hp > 0 && u.status === "active" && warRtsUnitAvailableV239(state, u) && warRtsUnitLevelV239(state, u) === 0).map(u => u.id));
     setMissionChoice(state.mission.id); setMenu(state.phase === "active" ? "pause" : null); setLogisticsOpen(false); setTacticsOpen(false); setMissionOpen(false); setMissionTargetId(null); cancelPlanning(); setSelectedPostId(null); setGroups({});
     armAttack(false); setSaveNotice(notice);
     const unit = state.units.find(u => u.side === "ally" && u.status === "active"); centerAt(unit ?? state.terrain.start);
@@ -309,7 +346,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     try {
       const raw = await file.text();
       if (request !== loadGeneration.current) return;
-      const state = restoreWarRts25dV238(raw, rulesRef.current);
+      const state = restoreWarRts25dV239(raw, rulesRef.current);
       if (!state) { setSaveNotice("Ce fichier ne correspond pas à une position valide pour les règles chargées."); return; }
       startCheckpointSession();
       applyResumed(state, "Position importée en pause. Les positions et archives locales sont conservées.");
@@ -320,8 +357,8 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     try {
       const state = initialize(id, rules); startCheckpointSession(); setSaveNotice(""); resetRtsPresentationV237(canvasRef.current); updateSnapshot(state); setSelected([]); setGroups({});
       setLogisticsOpen(false); setTacticsOpen(false); setMissionOpen(false); setMissionTargetId(null); cancelPlanning(); setSelectedPostId(null);
-      camera.current = { x: state.terrain.start.x + 100, y: state.terrain.start.y - 80, zoom: 1.05 };
-      setZoomLabel(105); armAttack(false); setMissionChoice(id); setFeedback("Les détachements sont en place. Donnez le signal du départ."); setMenu("briefing");
+      camera.current = { x: state.terrain.start.x + 100, y: state.terrain.start.y - 80, zoom: 1.05, level: 0 };
+      setActiveLevel(0); setZoomLabel(105); armAttack(false); setMissionChoice(id); setFeedback("Les détachements sont en place. Donnez le signal du départ."); setMenu("briefing");
     } catch { setFeedback("Ce mandat ne peut pas être ouvert avec les règles chargées."); }
   }
   function resumeSaved() {
@@ -345,7 +382,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     // A newer decision to play takes precedence over a delayed file read.
     loadGeneration.current++;
     command({ kind: "pause", paused: false }); setMenu(null); setHelp(false);
-    if (!selectionRef.current.size) setSelected(stateRef.current.units.filter(u => u.side === "ally" && u.status === "active").map(u => u.id));
+    if (!selectionRef.current.size) setSelected(stateRef.current.units.filter(u => u.side === "ally" && u.status === "active" && warRtsUnitAvailableV239(stateRef.current, u) && warRtsUnitLevelV239(stateRef.current, u) === 0).map(u => u.id));
     canvasRef.current?.focus();
   }
   function togglePause() {
@@ -375,6 +412,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   function issueAt(point: FieldPointV234, queued: boolean) {
     const state = stateRef.current, ids = [...selectionRef.current];
     if (!ids.length) { setFeedback("Sélectionnez un combattant ou un détachement."); return; }
+    if (ids.some(id => warRtsUnitLevelV239(state, id) !== (camera.current.level ?? 0))) { setFeedback("Sélectionnez les combattants du niveau affiché avant de donner un ordre sur le terrain."); return; }
     const enemy = rtsHitUnitV234(point, state, camera.current, viewportRef.current, "enemy");
     if (enemy) command({ kind: "attack", unitIds: ids, targetId: enemy.id, queued });
     else command({ kind: attackRef.current ? "attack-move" : "move", unitIds: ids, point: rtsScreenToWorldV234(point, state, camera.current, viewportRef.current), formation: formationRef.current, queued });
@@ -416,7 +454,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     const state = stateRef.current;
     if (drag) {
       const x1 = Math.min(drag.start.x, drag.end.x), x2 = Math.max(drag.start.x, drag.end.x), y1 = Math.min(drag.start.y, drag.end.y), y2 = Math.max(drag.start.y, drag.end.y);
-      const inside = state.units.filter(u => { if (u.side !== "ally" || u.status !== "active" || u.hp <= 0) return false; const p = rtsWorldToScreenV234(u, state, camera.current, viewportRef.current); return p.x >= x1 && p.x <= x2 && p.y - 24 * camera.current.zoom >= y1 && p.y - 24 * camera.current.zoom <= y2; }).map(u => u.id);
+      const inside = state.units.filter(u => { if (u.side !== "ally" || !warRtsUnitAvailableV239(state, u) || warRtsUnitLevelV239(state, u) !== (camera.current.level ?? 0)) return false; const p = rtsWorldToScreenV234(u, state, camera.current, viewportRef.current); return p.x >= x1 && p.x <= x2 && p.y - 24 * camera.current.zoom >= y1 && p.y - 24 * camera.current.zoom <= y2; }).map(u => u.id);
       setSelected(current.shifted ? [...selectionRef.current, ...inside] : inside); return;
     }
     const unit = rtsHitUnitV234(point, state, camera.current, viewportRef.current, "ally");
@@ -498,7 +536,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
       visibility();
     });
     const storageChanged = (event: StorageEvent) => {
-      if (event.key === null || event.key === STORAGE || event.key.startsWith(`${STORAGE}.archive.`) || PREVIOUS_STORAGE.includes(event.key)) refreshCheckpoint();
+      if (event.key === null || event.key === STORAGE || [STORAGE, ...PREVIOUS_STORAGE].some(key => event.key!.startsWith(`${key}.archive.`)) || PREVIOUS_STORAGE.includes(event.key)) refreshCheckpoint();
     };
     document.addEventListener("visibilitychange", visibility); window.addEventListener("blur", blur); window.addEventListener("storage", storageChanged); preference.addEventListener("change", changed);
     return () => { cancelAnimationFrame(initialFrame); document.removeEventListener("visibilitychange", visibility); window.removeEventListener("blur", blur); window.removeEventListener("storage", storageChanged); preference.removeEventListener("change", changed); };
@@ -507,7 +545,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     const timer = window.setInterval(() => { if (!activeRef.current || hiddenRef.current || menuRef.current === "briefing" || stateRef.current.time === 0) return; void saveRef.current(); }, 5000);
     const pagehide = () => {
       if (activeRef.current && stateRef.current.time > 0) {
-        try { void checkpointRef.current?.write(serializeWarRts25dV238(stateRef.current)); } catch { /* Preserve the previous checkpoint and live state. */ }
+        try { void checkpointRef.current?.write(serializeWarRts25dV239(stateRef.current)); } catch { /* Preserve the previous checkpoint and live state. */ }
       }
     };
     const hide = () => { if (document.hidden) pagehide(); };
@@ -533,10 +571,17 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
         if (dx || dy) camera.current = panRtsCameraV234(camera.current, dx * 560 * dt / camera.current.zoom, dy * 560 * dt / camera.current.zoom, stateRef.current);
         if (!stateRef.current.paused && stateRef.current.phase === "active") {
           accumulator += dt; let steps = 0;
-          while (accumulator >= 1 / 30 && steps < 3) { stateRef.current = stepWarRts25dV238(stateRef.current, 1 / 30); accumulator -= 1 / 30; steps++; }
+          while (accumulator >= 1 / 30 && steps < 3) { stateRef.current = stepWarRts25dV239(stateRef.current, 1 / 30); accumulator -= 1 / 30; steps++; }
         } else accumulator = 0;
       } else accumulator = 0;
       if (activeRef.current && !hiddenRef.current) {
+        if (stateRef.current.missionV239 && selectionRef.current.size) {
+          const levels = [...new Set([...selectionRef.current].filter(id => warRtsUnitAvailableV239(stateRef.current, id)).map(id => warRtsUnitLevelV239(stateRef.current, id)))];
+          if (levels.length === 1) {
+            if (selectionPlane.current !== null && levels[0] !== selectionPlane.current) { camera.current = { ...camera.current, level: levels[0] }; setActiveLevel(levels[0]); }
+            selectionPlane.current = levels[0];
+          }
+        }
         drawRts25dV234(context, stateRef.current, { camera: camera.current, viewport: viewportRef.current, selected: selectionRef.current, drag: dragRef.current, pointer: pointerRef.current, attackMove: attackRef.current, planning: planningRef.current, formation: formationRef.current, reducedMotion: reducedRef.current });
         if (stamp - lastMini > 180) { const mini = miniRef.current?.getContext("2d"); if (mini) drawRtsMinimapV234(mini, stateRef.current, camera.current, viewportRef.current); lastMini = stamp; }
       }
@@ -588,10 +633,10 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   const selectedUnits = snapshot.units.filter(u => selection.includes(u.id) && u.side === "ally" && u.hp > 0 && u.status === "active");
   const allies = snapshot.units.filter(u => u.side === "ally"), aliveAllies = allies.filter(u => u.status === "active" && u.hp > 0);
   const squads = useMemo(() => [...new Set(allies.map(u => u.squadId))].map(id => ({ id, units: allies.filter(u => u.squadId === id) })), [allies]);
-  const missionObjectives = warRtsMissionObjectivesV238(snapshot);
+  const missionObjectives = warRtsMissionObjectivesV239(snapshot);
   const objective = missionObjectives.find(item => !item.completed), objectiveIndex = objective ? missionObjectives.indexOf(objective) : missionObjectives.length;
   const sourceObjective = currentWarRtsObjectiveV234(snapshot);
-  const missionContract = warRtsMissionContractV238(snapshot);
+  const missionContract = warRtsMissionContractV239(snapshot);
   const physicalMission = missionContract.mode === "physical";
   const objectiveStatus = objective?.status || warRtsObjectiveStatusV234(snapshot);
   const visibleEnemies = visibleWarRts25dEnemiesV234(snapshot);
@@ -602,13 +647,15 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     ?? snapshot.logisticsV235.posts.find(post => post.kind === "depot" && knownPost(snapshot, post))
     ?? snapshot.logisticsV235.posts.find(post => knownPost(snapshot, post));
   const blocked = !active || hidden || snapshot.phase !== "active" || menu !== null;
+  const canFieldOrder = selectedUnits.length > 0 && selectedUnits.every(unit => warRtsUnitAvailableV239(snapshot, unit) && warRtsUnitLevelV239(snapshot, unit) === activeLevel);
   const selectedHp = selectedUnits.reduce((n, u) => n + u.hp, 0), selectedMax = selectedUnits.reduce((n, u) => n + u.maxHp, 0);
   const complete = snapshot.phase !== "active";
   const fieldHelpVisible = help && !menu && !complete;
-  const instructions = <><p>Cliquer ou tracer un rectangle pour sélectionner. <b>Maj</b> ajoute à la sélection. Double-clic : même rôle. <b>C</b> : combattant suivant.</p><p><b>Clic droit</b> sur le terrain : déplacement. Sur un adversaire visible : attaque. <b>Maj + ordre</b> : ajouter au trajet.</p><p><b>Flèches / ZQSD</b> : caméra. <b>Molette</b> : zoom. <b>Molette enfoncée</b> ou <b>Alt + glisser</b> : déplacer la vue.</p><p><b>L</b> ou clic sur un poste reconnu : logistique. Sécuriser les postes, ramener les cargaisons et recruter depuis le dépôt.</p><p><b>P</b> : patrouille en deux points. <b>G</b> : position défensive. <b>T</b> : tactique et constructions. Glisser pour orienter une formation ; <b>R</b> tourne un ouvrage.</p><p><b>M</b> : objets, opérateurs et personnes du mandat. <b>E</b> ouvre les actions de mission ; sélectionnez le rôle indiqué avant de l’affecter.</p><p><b>Espace</b> : pause tactique. <b>Échap</b> : fermer le panneau ou ouvrir le menu. <b>Tab</b> parcourt les commandes. Sur écran tactile : sélectionner un détachement, puis toucher sa destination.</p></>;
+  const instructions = <><p>Cliquer ou tracer un rectangle pour sélectionner. <b>Maj</b> ajoute à la sélection. Double-clic : même rôle. <b>C</b> : combattant suivant.</p><p><b>Clic droit</b> sur le terrain : déplacement. Sur un adversaire visible : attaque. <b>Maj + ordre</b> : ajouter au trajet.</p><p><b>Flèches / ZQSD</b> : caméra. <b>Molette</b> : zoom. <b>Molette enfoncée</b> ou <b>Alt + glisser</b> : déplacer la vue.</p><p><b>L</b> ou clic sur un poste reconnu : logistique. Sécuriser les postes, ramener les cargaisons et recruter depuis le dépôt.</p><p><b>P</b> : patrouille en deux points. <b>G</b> : position défensive. <b>T</b> : tactique et constructions. Glisser pour orienter une formation ; <b>R</b> tourne un ouvrage.</p><p><b>M</b> : objets, opérateurs et personnes du mandat. <b>E</b> ouvre les actions de mission ; sélectionnez le rôle indiqué avant de l’affecter.</p>{missionContract.levels.length > 1 && <p><b>Niveaux</b> : observez le sol, les passerelles ou les branches. Les grimpeurs sécurisent les ancrages dans les ordres de mission ; un clic de déplacement conserve la hauteur.</p>}{missionContract.boarding && <p><b>Barque</b> : ouvrez les ordres de mission pour naviguer, embarquer ou débarquer. Les passagers à bord ne reçoivent pas d’ordres de marche.</p>}<p><b>Espace</b> : pause tactique. <b>Échap</b> : fermer le panneau ou ouvrir le menu. <b>Tab</b> parcourt les commandes. Sur écran tactile : sélectionner un détachement, puis toucher sa destination.</p></>;
   return <section ref={rootRef} className={`${styles.root} ${immersive ? styles.immersive : ""} ${standalone ? styles.standalone : ""}`} data-testid="clan-rts25d-v234"
     data-rts-phase={snapshot.phase} data-rts-time={snapshot.time.toFixed(2)} data-rts-paused={snapshot.paused || !active || hidden || menu !== null}
     data-rts-selection={selection.join(",")} data-rts-mission={snapshot.mission.id} data-rts-mission-contract={missionContract.mode} data-logistics-open={(logisticsOpen || tacticsOpen || missionOpen) && !menu} data-planning={planning?.kind ?? ""} data-standalone={standalone}
+    data-rts-level={activeLevel} data-save-protected={!!checkpointView && !checkpointView.automatic && !menu && !complete}
     role={immersive ? "dialog" : "region"} aria-modal={immersive || undefined}
     onKeyDown={keyboard} onKeyUp={event => keys.current.delete(event.key.toLowerCase())} aria-label="Guerre des clans, commandement RTS en 2,5D">
     <div className={styles.viewport}>
@@ -616,7 +663,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
         aria-keyshortcuts="Space A E H X F L C P G T R M"
         aria-describedby={controlsId} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp}
         onPointerCancel={() => { gesture.current = null; dragRef.current = null; }} onContextMenu={event => event.preventDefault()}
-        onDoubleClick={event => { const u = rtsHitUnitV234(atCanvas(event), stateRef.current, camera.current, viewportRef.current, "ally"); if (u) setSelected(stateRef.current.units.filter(a => a.side === "ally" && a.unitId === u.unitId).map(a => a.id)); }} />
+        onDoubleClick={event => { const u = rtsHitUnitV234(atCanvas(event), stateRef.current, camera.current, viewportRef.current, "ally"); if (u) setSelected(stateRef.current.units.filter(a => a.side === "ally" && a.unitId === u.unitId && warRtsUnitAvailableV239(stateRef.current, a) && warRtsUnitLevelV239(stateRef.current, a) === (camera.current.level ?? 0)).map(a => a.id)); }} />
       <header className={styles.topbar}>
         <div className={styles.identity}><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M5 8 21 3 37 8 35 28 28 38 21 43 14 38 7 28Z"/><path d="m12 16 6 3-5 5m17-8-6 3 5 5M16 30l5 6 5-6M21 7v17"/></svg><div><span>LA LONGUE CHASSE</span><strong>GUERRE DES CLANS</strong></div></div>
         <div className={styles.resources} aria-label="Ressources et effectifs du mandat">
@@ -652,6 +699,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
         </button>}
       </aside>
       <div className={styles.cameraTools} aria-label="Caméra"><button type="button" onClick={() => setZoom(camera.current.zoom / 1.2)} aria-label="Dézoomer">−</button><output>{zoomLabel}%</output><button type="button" onClick={() => setZoom(camera.current.zoom * 1.2)} aria-label="Zoomer">+</button><button type="button" onClick={focusSelection} aria-label="Centrer sur la sélection">◎</button></div>
+      {missionContract.levels.length > 1 && <div className={styles.levelTools} role="toolbar" aria-label="Plan de commandement"><span>NIVEAU</span><div>{missionContract.levels.map(plane => <button key={plane.id} type="button" disabled={blocked} aria-pressed={plane.id === activeLevel} onClick={() => chooseLevel(plane.id)}>{plane.label}</button>)}</div></div>}
       {(snapshot.paused || !active || hidden) && menu === null && !complete && <div className={styles.pauseMarker}>BATAILLE SUSPENDUE <span>Les ordres peuvent être préparés.</span></div>}
       {planning && !menu && !complete && <div className={styles.planBanner} role="status">
         <div><b>{planning.kind === "patrol" ? `Patrouille · repère ${planning.points.length + 1}/2` : planning.kind === "build-structure" ? "Implanter l’ouvrage" : planning.kind === "guard-position" ? "Orienter la défense" : "Déployer la formation"}</b><span>{planning.kind === "patrol" ? "Cliquez sur le terrain pour fixer les deux extrémités." : planning.kind === "build-structure" ? "Le contour indique la validité. Cliquez pour confirmer." : "Cliquez puis glissez pour choisir le front."}</span></div>
@@ -659,14 +707,14 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
       </div>}
       <div className={styles.feedback} role="status" aria-live="polite">{assetIssue || feedback}</div>
       <footer className={styles.commandDeck}>
-        <div className={styles.minimapBlock}><div className={styles.minimapLabel}><span>RELEVÉ TACTIQUE</span><b>{visibleEnemies.length} contact{visibleEnemies.length > 1 ? "s" : ""}</b></div><canvas ref={miniRef} width={220} height={138} className={styles.minimap} role="img" aria-label="Minicarte. Cliquer pour déplacer la caméra." onPointerDown={event => { const box = event.currentTarget.getBoundingClientRect(); centerAt({ x: (event.clientX - box.left) / box.width * snapshot.terrain.width, y: (event.clientY - box.top) / box.height * snapshot.terrain.height }); }}/><div className={styles.minimapFoot}><span>{snapshot.map.biome}</span><button type="button" onClick={() => setHelp(!help)} aria-label="Afficher les commandes">?</button></div></div>
-        <div className={styles.squadPanel}><div className={styles.deckTitle}><span>DÉTACHEMENTS</span><button type="button" onClick={() => setSelected(aliveAllies.map(u => u.id))}>Tous</button></div><div className={styles.squads}>{squads.map((squad, index) => { const living = squad.units.filter(u => u.status === "active" && u.hp > 0), lead = squad.units[0], selected = living.some(u => selection.includes(u.id)); return <button type="button" key={squad.id} className={styles.squad} data-selected={selected} disabled={!living.length} aria-pressed={selected} aria-label={`Sélectionner ${lead.name}, ${living.length} combattants`} onClick={event => chooseSquad(living.map(u => u.id), event.shiftKey)} onDoubleClick={() => { chooseSquad(living.map(u => u.id), false); centerAt(living[0] ?? snapshot.terrain.start); }}><span className={styles.squadIndex}>{String(index + 1).padStart(2, "0")}</span><ClanWarCombatSpriteV235 unitId={lead.unitId} facing="right" bodyHeight={66} decorative/><strong>{lead.name}</strong><span className={styles.squadCount}>{living.length} / {squad.units.length}</span><i style={{ width: `${squad.units.reduce((n, u) => n + Math.max(0, u.hp), 0) / squad.units.reduce((n, u) => n + u.maxHp, 0) * 100}%` }}/></button>; })}</div><div className={styles.groupRow}><span>GROUPES</span>{[1, 2, 3, 4, 5].map(n => <button key={n} type="button" data-filled={!!groups[String(n)]?.length} aria-label={`Groupe ${n}. Majuscule et clic pour affecter la sélection.`} onClick={event => groupKey(String(n), event.shiftKey)} title="Maj + clic pour affecter">{n}</button>)}<small>Ctrl + chiffre pour affecter</small></div></div>
+        <div className={styles.minimapBlock}><div className={styles.minimapLabel}><span>RELEVÉ TACTIQUE</span><b>{visibleEnemies.length} contact{visibleEnemies.length > 1 ? "s" : ""}</b></div><canvas ref={miniRef} width={220} height={138} className={styles.minimap} role="img" aria-label="Minicarte. Cliquer pour déplacer la caméra." onPointerDown={event => { const box = event.currentTarget.getBoundingClientRect(); centerAt({ x: (event.clientX - box.left) / box.width * snapshot.terrain.width, y: (event.clientY - box.top) / box.height * snapshot.terrain.height, level: camera.current.level ?? 0 }); }}/><div className={styles.minimapFoot}>{missionContract.levels.length > 1 ? <button type="button" className={styles.levelShortcut} onClick={() => openMission()} aria-label="Changer de niveau depuis les ordres de mission">{activeLevel === 0 ? "Sol" : activeLevel === 1 ? "Passerelles" : "Branches"} ▴</button> : <span>{snapshot.map.biome}</span>}<button type="button" onClick={() => setHelp(!help)} aria-label="Afficher les commandes">?</button></div></div>
+        <div className={styles.squadPanel}><div className={styles.deckTitle}><span>DÉTACHEMENTS</span><button type="button" onClick={() => setSelected(aliveAllies.filter(unit => warRtsUnitAvailableV239(snapshot, unit) && warRtsUnitLevelV239(snapshot, unit) === activeLevel).map(unit => unit.id))}>Tous à ce niveau</button></div><div className={styles.squads}>{squads.map((squad, index) => { const living = squad.units.filter(u => u.status === "active" && u.hp > 0), lead = squad.units[0], selected = living.some(u => selection.includes(u.id)); return <button type="button" key={squad.id} className={styles.squad} data-selected={selected} disabled={!living.length} aria-pressed={selected} aria-label={`Sélectionner ${lead.name}, ${living.length} combattants`} onClick={event => chooseSquad(living.map(u => u.id), event.shiftKey)} onDoubleClick={() => { chooseSquad(living.map(u => u.id), false); centerAt(living[0] ?? snapshot.terrain.start); }}><span className={styles.squadIndex}>{String(index + 1).padStart(2, "0")}</span><ClanWarCombatSpriteV235 unitId={lead.unitId} facing="right" bodyHeight={66} decorative/><strong>{lead.name}</strong><span className={styles.squadCount}>{living.length} / {squad.units.length}</span><i style={{ width: `${squad.units.reduce((n, u) => n + Math.max(0, u.hp), 0) / squad.units.reduce((n, u) => n + u.maxHp, 0) * 100}%` }}/></button>; })}</div><div className={styles.groupRow}><span>GROUPES</span>{[1, 2, 3, 4, 5].map(n => <button key={n} type="button" data-filled={!!groups[String(n)]?.length} aria-label={`Groupe ${n}. Majuscule et clic pour affecter la sélection.`} onClick={event => groupKey(String(n), event.shiftKey)} title="Maj + clic pour affecter">{n}</button>)}<small>Ctrl + chiffre pour affecter</small></div></div>
         <div className={styles.selectionPanel}><div className={styles.deckTitle}><span>{selectedUnits.length ? `${selectedUnits.length} CHASSEUR${selectedUnits.length > 1 ? "S" : ""} SÉLECTIONNÉ${selectedUnits.length > 1 ? "S" : ""}` : "SÉLECTION"}</span><b>{selectedHp}<small> / {selectedMax} PV</small></b></div><div className={styles.orderGrid}>
-          <button type="button" data-active={attackMove} disabled={blocked || !selectedUnits.length} onClick={() => armAttack(!attackMove)}><span>⌖</span>Avancer et combattre<kbd>A</kbd></button>
-          <button type="button" disabled={blocked || !selectedUnits.length} onClick={() => command({ kind: "hold", unitIds: [...selectionRef.current] })}><span>◇</span>Tenir la position<kbd>H</kbd></button>
-          <button type="button" disabled={blocked || !selectedUnits.length} onClick={() => command({ kind: "stop", unitIds: [...selectionRef.current] })}><span>■</span>Arrêter<kbd>X</kbd></button>
-          <button type="button" disabled={blocked || !selectedUnits.length} onClick={interactWithMission}><span>◎</span>{physicalMission ? "Actions de mission" : "Accomplir l’objectif"}<kbd>E</kbd></button>
-          <button type="button" disabled={blocked || !selectedUnits.length} onClick={() => command(physicalMission ? { kind: "mission-evacuate", unitIds: [...selectionRef.current] } : { kind: "extract", unitIds: aliveAllies.map(u => u.id) })}><span>⌂</span>{physicalMission ? "Évacuer la sélection" : "Extraction"}</button>
+          <button type="button" data-active={attackMove} disabled={blocked || !canFieldOrder} onClick={() => armAttack(!attackMove)}><span>⌖</span>Avancer et combattre<kbd>A</kbd></button>
+          <button type="button" disabled={blocked || !canFieldOrder} onClick={() => command({ kind: "hold", unitIds: [...selectionRef.current] })}><span>◇</span>Tenir la position<kbd>H</kbd></button>
+          <button type="button" disabled={blocked || !canFieldOrder} onClick={() => command({ kind: "stop", unitIds: [...selectionRef.current] })}><span>■</span>Arrêter<kbd>X</kbd></button>
+          <button type="button" disabled={blocked || !physicalMission && !selectedUnits.length} onClick={interactWithMission}><span>◎</span>{physicalMission ? "Actions de mission" : "Accomplir l’objectif"}<kbd>E</kbd></button>
+          <button type="button" disabled={blocked || !canFieldOrder || physicalMission && activeLevel !== 0} onClick={() => command(physicalMission ? { kind: "mission-evacuate", unitIds: [...selectionRef.current] } : { kind: "extract", unitIds: aliveAllies.map(u => u.id) })}><span>⌂</span>{physicalMission ? "Évacuer la sélection" : "Extraction"}</button>
           <button type="button" disabled={blocked} onClick={focusSelection}><span>⊙</span>Voir la sélection<kbd>↖</kbd></button>
         </div><div className={styles.formation}><span>FORMATION</span>{(["line", "wedge", "column"] as const).map(f => <button type="button" key={f} aria-pressed={formation === f} onClick={() => { setFormation(f); formationRef.current = f; }}>{f === "line" ? "Ligne" : f === "wedge" ? "Pointe" : "Colonne"}</button>)}</div></div>
       </footer>
@@ -678,7 +726,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
         <ClanWarRtsTacticsPanelV236 state={snapshot} selected={selection} blocked={blocked} onPlan={startPlanning} onCommand={command} onFocus={centerAt} onClose={closeTactics}/>
       </div>}
       {missionOpen && !menu && !complete && <div ref={missionHost} id={`rts-mission-${identifier}`} className={styles.logisticsHost}>
-        <ClanWarRtsMissionPanelV238 state={snapshot} selected={selection} targetId={missionTargetId} blocked={blocked} feedback={feedback} onCommand={command} onFocus={centerAt} onSelect={setSelected} onClose={closeMission}/>
+        <ClanWarRtsMissionPanelV239 state={snapshot} selected={selection} targetId={missionTargetId} blocked={blocked} feedback={feedback} activeLevel={activeLevel} onLevel={chooseLevel} onCommand={command} onFocus={centerAt} onSelect={setSelected} onClose={closeMission}/>
       </div>}
       {fieldHelpVisible && <aside className={styles.help} id={controlsId}><button type="button" className={styles.helpClose} onClick={() => setHelp(false)} aria-label="Fermer l’aide">×</button><h4>COMMANDER LES DÉTACHEMENTS</h4>{instructions}</aside>}
       <p className={styles.srOnly} id={!fieldHelpVisible && !(help && menu) ? controlsId : undefined}>Clic et glisser pour sélectionner. Clic droit pour les ordres. A pour avancer en combattant, E pour l’objectif, H pour tenir, X pour arrêter. M ouvre les ordres de mission, L ouvre la logistique, C sélectionne le combattant suivant. Tab parcourt les commandes. Maj permet d’enchaîner les destinations. Flèches, ZQSD et molette contrôlent la caméra. Espace pour suspendre.</p>
@@ -703,7 +751,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
         </section>
         {help && <div className={styles.inlineHelp} id={controlsId} tabIndex={0} aria-label="Aide aux commandes">{instructions}</div>}
         {!physicalMission && (sourceObjective?.requiresPower || sourceObjective?.requiresPressure) && <div className={styles.menuButtons}>{sourceObjective.requiresPower && <button type="button" onClick={() => { command({ kind: "power", unitIds: [...selectionRef.current] }); }}>Actionner le circuit</button>}{sourceObjective.requiresPressure && <button type="button" onClick={() => { command({ kind: "stabilize", unitIds: [...selectionRef.current] }); }}>Stabiliser la pression</button>}</div>}
-        <div className={styles.missionPicker}><label>Choisir un mandat<select value={missionChoice} onChange={event => setMissionChoice(event.target.value)}>{WAR_SOURCE_RTS_IDS_V129.map(id => <option value={id} key={id}>{id} · {rules.entries.find(row => row.sheet === "Scénarios RTS" && row.id === id)?.title ?? id}{isWarRtsPhysicalMissionV238(id) ? " · contrat physique" : " · objectifs génériques"}</option>)}</select></label><button type="button" onClick={() => restart(missionChoice)}>Préparer ce mandat</button></div>
+        <div className={styles.missionPicker}><label>Choisir un mandat<select value={missionChoice} onChange={event => setMissionChoice(event.target.value)}>{WAR_SOURCE_RTS_IDS_V129.map(id => <option value={id} key={id}>{id} · {rules.entries.find(row => row.sheet === "Scénarios RTS" && row.id === id)?.title ?? id}{isWarRtsPhysicalMissionV239(id) ? " · contrat physique" : " · objectifs génériques"}</option>)}</select></label><button type="button" onClick={() => restart(missionChoice)}>Préparer ce mandat</button></div>
         {onClose && <button type="button" className={styles.exit} disabled={saving} onClick={() => { void returnToClan(); }}>Retour au commandement du clan</button>}
         {onClose && snapshot.time > 0 && checkpointView && !checkpointView.automatic && <button type="button" className={styles.exit} disabled={saving} onClick={onClose}>Quitter sans enregistrer cette partie</button>}
         <a className={styles.atelierLink} href="/clan-war/atelier" target="_blank" rel="noopener noreferrer">Atelier visuel · sprites et effets <span aria-label="dans un nouvel onglet">↗</span></a>

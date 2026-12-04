@@ -314,13 +314,14 @@ export function validWarAssaultTacticsV236(value: unknown, mission: WarPlayableM
   const arena = mission.assault!;
   if(value.layoutIdV238!==arena.mapV238?.layoutId)return false;
   const positions = warAssaultPositionsV236(mission.targetId, rules, value.layoutIdV238 as string|undefined);
+  const destinations = warAssaultLayoutV238(value.layoutIdV238)?.nodes.filter(node => node.kind !== "entry" && node.kind !== "rival") ?? positions;
   if (!Array.isArray(value.covers) || value.covers.length !== positions.length || new Set(value.covers.map(cover => cover?.id)).size !== positions.length ||
     value.covers.some(cover => !dictionary(cover) || !positions.some(position => position.id === cover.id && Number.isInteger(cover.integrity) && Number(cover.integrity) >= 0 && Number(cover.integrity) <= position.integrity))) return false;
   if (!Array.isArray(value.reachedPositionIds) || value.reachedPositionIds.length > positions.length || new Set(value.reachedPositionIds).size !== value.reachedPositionIds.length || value.reachedPositionIds.some(id => !positions.some(position => position.id === id))) return false;
   if (!dictionary(value.orders) || Object.keys(value.orders).length > 4 || Object.entries(value.orders).some(([id, order]) => {
     if (!arena.launched.includes(id) || !dictionary(order) || !["position", "hold", "push", "retreat"].includes(String(order.kind)) ||
       !Number.isInteger(order.issuedAtTick) || Number(order.issuedAtTick) < 0 || Number(order.issuedAtTick) > mission.tick || !Number.isFinite(order.targetX)) return true;
-    if (order.kind === "position") return !positions.some(position => position.id === order.positionId && position.x === order.targetX);
+    if (order.kind === "position") return !destinations.some(position => position.id === order.positionId && position.x === order.targetX);
     if (own(order, "positionId")) return true;
     return order.kind === "push" ? order.targetX !== 94 : order.kind === "retreat" ? order.targetX !== 12 : Number(order.targetX) < 0 || Number(order.targetX) > 100;
   })) return false;

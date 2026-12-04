@@ -1,9 +1,10 @@
 import type { WarRulesV6 } from "./clanWarBibleV6";
 import type { WarAssaultV115, WarMissionActorV115, WarOperationsStateV115, WarOperationsUpdateV115 } from "./clanWarOperationsV115";
 import { warAssaultActorDamageV237 } from "./clanWarAssaultReadinessV237";
+import type { WarAssaultContactPolicyV236 } from "./clanWarAssaultContactV141";
 import { warAssaultRouteV238 } from "./clanWarAssaultNavigationV238";
 import { warAssaultActorPointV238, warAssaultDistanceV238, warAssaultLayoutV238, warAssaultLineOfSightV238,
-  warAssaultNodePositionV238, warAssaultPointV238, warAssaultScenarioV238, warAssaultTargetableV238,
+  warAssaultNodePositionV238, warAssaultPointV238, warAssaultScenarioV238, warAssaultTargetableV238, warAssaultGalleryCollapsedV239,
   type WarAssaultLayoutIdV238, type WarAssaultMapStateV238, type WarAssaultMapEventV238, type WarAssaultScenarioIdV238,
 } from "./clanWarAssaultMapsV238";
 const fail = (state: WarOperationsStateV115, message: string): WarOperationsUpdateV115 => ({ state, accepted: false, message });
@@ -14,7 +15,7 @@ export function warAssaultRecoveryLayoutV238(state: WarOperationsStateV115, targ
 }
 export function warAssaultScenarioIssueV238(state: WarOperationsStateV115, targetId: string, teamIds: readonly string[], scenarioId: string,
   rules: WarRulesV6, recoveryLayoutId?: string, recoveryTeamIds?:readonly string[]): string | null {
-  if (!warAssaultScenarioV238(scenarioId)) return "Ce contrat ne fait pas partie des trois raccords V238 déclarés.";
+  if (!warAssaultScenarioV238(scenarioId)) return "Ce contrat ne fait pas partie des cinq raccords V238/V239 déclarés.";
   if (scenarioId !== "CW120-A-OR-019") {
     return state.strandedAssaultSitesV238?.some(site => site.territoryId === targetId && site.layoutId === scenarioId)
       ? "Des personnes restent sur ce terrain. Préparez leur récupération avant de recommencer cet exercice." : null;
@@ -42,7 +43,7 @@ export function createWarAssaultMapV238(state: WarOperationsStateV115, targetId:
   return { version: 238, scenarioId, layoutId,
     posts: site ? site.posts.map(post => ({ ...post })) : map.posts.map(post => ({ id: post.id, hp: post.hp, progress: 0, done: false })),
     orders: {}, work: {}, shotUntil: {}, isolatedTeamIds: origins.map(item => item.actor.teamId!), origins,
-    recoveredTeamIds: [], objectiveDone: false };
+    recoveredTeamIds: [], objectiveDone: false, ...(map.clockedV239 ? { elapsedV239: site?.elapsedV239 ?? 0 } : {}) };
 }
 function commandIssue(arena: WarAssaultV115, teamId: string): string | null {
   if (arena.mapV238!.isolatedTeamIds.includes(teamId)) return "Cette formation est localisée mais isolée : rejoignez-la avant de lui transmettre un nouvel ordre.";
@@ -82,29 +83,30 @@ export function commandWarAssaultMapOrderV238(state: WarOperationsStateV115, tea
 export function commandWarAssaultPostV238(state: WarOperationsStateV115, teamId: string, postId: string, rules: WarRulesV6): WarOperationsUpdateV115 {
   const mission = state.active, arena = mission?.assault, field = arena?.mapV238;
   if (state.sourceSha !== rules.metadata.sha256 || mission?.mode !== "assault" || !arena || !field) return fail(state, "Aucun contrat de terrain actif.");
-  if (field.scenarioId === "CW120-A-OR-019") return fail(state, "Ce mandat vise le retour des personnes localisées ; il ne réinitialise pas les postes du terrain.");
   const actor = live(arena, teamId); if (!actor) return fail(state, "La formation doit être sur le terrain.");
   const issue = commandIssue(arena, teamId); if (issue) return fail(state, issue);
   const map = warAssaultLayoutV238(field.layoutId)!, post = map.posts.find(item => item.id === postId), saved = field.posts.find(item => item.id === postId);
   if (!post || !saved || saved.done) return fail(state, "Ce dispositif n’attend plus d’intervention.");
+  if (field.scenarioId === "CW120-A-OR-019" && !post.recoveryUsable) return fail(state, "Ce mandat vise le retour des personnes localisées ; ce poste historique n’a pas d’intervention de secours.");
   if (post.requires && !field.posts.some(item => item.id === post.requires && item.done)) return fail(state, "Réalisez d’abord l’étape précédente du contrat.");
   if (actor.assaultCloak?.active) return fail(state, "Révélez la formation avant d’intervenir sur ce poste.");
   const position = warAssaultNodePositionV238(map, post.nodeId), point = warAssaultPointV238(map, position);
   const target: WarMissionActorV115 = { id: post.id, teamId: null, unitId: "", side: "rival", x: point.x, hp: saved.hp, assaultPositionV238: position };
   const distance = warAssaultDistanceV238(actor, target, map.id);
-  if (post.kind === "battery") {
+  if (post.hp > 0) {
     const range = Math.max(5, Math.min(22, (rules.units.find(unit => unit.id === actor.unitId)?.range ?? 1) * 2 + 3));
-    if (distance > range || !warAssaultLineOfSightV238(arena, actor, target)) return fail(state, "Le relais doit être à portée réelle avec une ligne de tir dégagée.");
+    if (distance > range || !warAssaultLineOfSightV238(arena, actor, target)) return fail(state, "L’ouvrage doit être à portée réelle avec une ligne de tir dégagée.");
     if (!warAssaultTargetableV238(arena,actor,target,rules))
       return fail(state, "Un défenseur encore présent doit être traité avant de viser le relais derrière lui.");
     if ((field.shotUntil[teamId] ?? -1) > mission.tick||(arena.tacticsV236?.recoveringUntil[teamId]??-1)>mission.tick) return fail(state, "Attendez la cadence suivante et la fin du refroidissement avant un autre tir sur le relais.");
     if (arena.ap < 12) return fail(state, "Le tir dirigé sur le relais exige 12 AP.");
     const damage = Math.min(saved.hp, Math.max(1, warAssaultActorDamageV237(actor, rules)));
     const posts = field.posts.map(item => item.id === postId ? { ...item, hp: item.hp - damage, done: item.hp <= damage } : item);
-    const mapV238 = { ...field, posts, shotUntil: { ...field.shotUntil, [teamId]: mission.tick + 1 }, objectiveDone: posts.every(item => item.done) };
+    const mapV238 = { ...field, posts, shotUntil: { ...field.shotUntil, [teamId]: mission.tick + 1 } };
+    mapV238.objectiveDone = warAssaultObjectivesDoneV238({ ...arena, mapV238 });
     const active = { ...mission, assault: { ...arena, ap: arena.ap - 12, mapV238,
       supportV237: { ...arena.supportV237!, threatTeamIds: [...new Set([...arena.supportV237!.threatTeamIds, teamId])] } } };
-    return { ...okay({ ...state, active }, `Tir réel : ${damage} PV retirés au relais pour 12 AP. Le retour reste à réaliser.`),
+    return { ...okay({ ...state, active }, `Tir réel : ${damage} PV retirés à l’ouvrage pour 12 AP. Le retour reste à réaliser.`),
       assaultStep: { field: active, shots: [], defeated: [], mapEventsV238: [{ kind: "post-hit", actorId: actor.id, postId, amount: damage }] } };
   }
   if (distance > 2 || !warAssaultLineOfSightV238(arena, actor, target)) return fail(state, "La formation doit rejoindre physiquement le dispositif.");
@@ -138,7 +140,39 @@ export function warAssaultObjectivesDoneV238(arena: WarAssaultV115): boolean {
   const field = arena.mapV238; if (!field) return false;
   return field.scenarioId === "CW120-A-OR-019"
     ? (arena.supportV237?.patients ?? []).every(patient => patient.phase === "evacuated") && field.origins.every(origin => (arena.extractedIds ?? []).includes(origin.actor.teamId!))
-    : field.posts.every(post => post.done);
+    : warAssaultLayoutV238(field.layoutId)!.posts.filter(post => !post.optional).every(post => field.posts.find(saved => saved.id === post.id)?.done);
+}
+/** A source-described military battery is a finite post, not a free rival
+ * formation. Its authored cadence uses the SAME preserved field clock and
+ * the source U14 range, with a four-damage authored installation. Only visible targets receive hits;
+ * cover, brace and protective transfers consume their normal budgets. */
+export function fireWarAssaultPostsV239(before: WarAssaultV115, moved: readonly WarMissionActorV115[], tick: number,
+  rules: WarRulesV6, damageFor: WarAssaultContactPolicyV236["damageFor"]) {
+  const field = before.mapV238!, map = warAssaultLayoutV238(field.layoutId)!;
+  const shots: { attackerId: string; targetId: string; damage: number }[] = [], events: WarAssaultMapEventV238[] = [];
+  const harm = new Map<string, number>(), elapsed = (field.elapsedV239 ?? 0) + 1;
+  for (const post of map.posts.filter(post => post.fire).sort((a, b) => a.id.localeCompare(b.id))) {
+    const saved = field.posts.find(item => item.id === post.id)!, fire = post.fire!;
+    if (saved.done || elapsed % fire.every !== 0) continue;
+    const position = warAssaultNodePositionV238(map, post.nodeId), point = warAssaultPointV238(map, position);
+    const source: WarMissionActorV115 = { id: post.id, teamId: null, unitId: fire.unitId, side: "rival", x: point.x, hp: saved.hp, assaultPositionV238: position };
+    const range = Math.max(5, Math.min(22, (rules.units.find(unit => unit.id === fire.unitId)?.range ?? 1) * 2 + 3));
+    const target = before.actors.filter(actor => actor.side === "ally" && actor.hp > 0 && warAssaultDistanceV238(source, actor, map.id) <= range && warAssaultTargetableV238(before, source, actor, rules))
+      .sort((a, b) => warAssaultDistanceV238(source, a, map.id) - warAssaultDistanceV238(source, b, map.id) || a.id.localeCompare(b.id))[0];
+    if (!target) continue;
+    const brace = target.teamId && (before.bracedUntil?.[target.teamId] ?? 0) > tick ? 1 : 0;
+    const damage = damageFor(source, target, Math.max(1, fire.damage - brace));
+    const order = target.teamId ? before.interposeOrders?.[target.teamId] : undefined;
+    const guardian = order && order.expiresAtTick >= tick && damage >= 2 ? before.actors.find(actor => actor.side === "ally" && actor.teamId === order.guardianTeamId &&
+      actor.id !== target.id && actor.hp > 0 && actor.x <= target.x && warAssaultDistanceV238(target, actor, map.id) <= 6 && warAssaultTargetableV238(before, actor, target, rules)) : undefined;
+    const absorbed = guardian && (moved.find(actor => actor.id === guardian.id)?.hp ?? 0) - (harm.get(guardian.id) ?? 0) >= 1 ? 1 : 0;
+    for (const [victim, dealt] of [[target, damage - absorbed], ...(guardian && absorbed ? [[guardian, absorbed]] : [])] as [WarMissionActorV115, number][]) {
+      harm.set(victim.id, (harm.get(victim.id) ?? 0) + dealt);
+      shots.push({ attackerId: source.id, targetId: victim.id, damage: dealt });
+      events.push({ kind: "post-shot", actorId: source.id, postId: post.id, targetTeamId: victim.teamId!, amount: dealt });
+    }
+  }
+  return { actors: moved.map(actor => ({ ...actor, hp: Math.max(0, actor.hp - (harm.get(actor.id) ?? 0)) })), shots, events };
 }
 export function stepWarAssaultMissionV238(before: WarAssaultV115, after: WarAssaultV115, shots: readonly { targetId: string; damage: number }[], tick: number) {
   const field = after.mapV238!, map = warAssaultLayoutV238(field.layoutId)!, work = { ...field.work }, posts = field.posts.map(post => ({ ...post }));
@@ -158,10 +192,18 @@ export function stepWarAssaultMissionV238(before: WarAssaultV115, after: WarAssa
     if (saved.done) delete work[id];
   }
   const liveIds = new Set(after.actors.filter(actor => actor.side === "ally" && actor.hp > 0).map(actor => actor.teamId!));
-  const next = { ...field, posts, work,
+  const next = { ...field, posts, work, ...(map.clockedV239 ? { elapsedV239: field.elapsedV239! + 1 } : {}),
     orders: Object.fromEntries(Object.entries(field.orders).filter(([id]) => liveIds.has(id))),
     isolatedTeamIds: field.isolatedTeamIds.filter(id => liveIds.has(id)),
     shotUntil: Object.fromEntries(Object.entries(field.shotUntil).filter(([id, until]) => liveIds.has(id) && until > tick)) };
+  const hazard = map.instability;
+  if (hazard) {
+    const wasClosed = warAssaultGalleryCollapsedV239(field), closed = warAssaultGalleryCollapsedV239(next);
+    if (!wasClosed && closed) events.push({ kind: "path-collapse", edgeId: hazard.edgeId, postId: hazard.securedBy });
+    else if (wasClosed && !closed) events.push({ kind: "path-restored", edgeId: hazard.edgeId, postId: hazard.securedBy });
+    else if (next.elapsedV239 === hazard.warningAt && !next.posts.find(post => post.id === hazard.securedBy)?.done)
+      events.push({ kind: "path-warning", edgeId: hazard.edgeId, postId: hazard.securedBy });
+  }
   next.objectiveDone = warAssaultObjectivesDoneV238({ ...after, mapV238: next });
   return { map: next, events };
 }

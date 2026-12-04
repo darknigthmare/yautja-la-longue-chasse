@@ -39,7 +39,13 @@ test('new role walks resolve without inventing an attack or replacing their gene
     assert.equal(walk.motion, 'walk'); assert.equal(walk.frames.length, 4); assert.equal(new Set(walk.frames.map(frame => frame.src)).size, 4);
     const idle = api.resolveCombatArtV235(role, facing, 'idle'), attack = api.resolveCombatArtV235(role, facing, 'attack');
     assert.equal(idle.frames.length, 1); assert.equal(idle.derivedStill, true);
-    assert.equal(attack.motion, 'idle'); assert.equal(attack.provenance, walk.provenance);
+    if (role === 'W3-U08' || role === 'W3-U10') {
+      assert.equal(attack.motion, 'attack'); assert.equal(attack.provenance, 'generated-v239');
+      assert.equal(attack.identityFamily, walk.identityFamily ?? walk.provenance);
+      assert.equal(attack.actionSemantic, role === 'W3-U08' ? 'wrist-blade-strike' : 'shield-bash');
+    } else {
+      assert.equal(attack.motion, 'idle'); assert.equal(attack.provenance, walk.provenance);
+    }
     assert.equal(api.combatFrameV235(walk, 4 / walk.fps).src, walk.frames[0].src);
   }
 });

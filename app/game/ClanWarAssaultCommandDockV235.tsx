@@ -19,8 +19,8 @@ import { commandWarAssaultRescueV237, commandWarAssaultStabilizeV237, cancelWarA
   warAssaultSupportBusyV237, warAssaultSupportStatusV237, warAssaultPatientPositionV237,
 } from "./systems/clanWarAssaultCareV237";
 import { warAssaultReadinessV237, warAssaultActorMaxHpV237 } from "./systems/clanWarAssaultReadinessV237";
-import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultAtExitV238} from "./systems/clanWarAssaultMapsV238";
-import {commandWarAssaultPostV238,cancelWarAssaultPostV238,commandWarAssaultRendezvousV238} from "./systems/clanWarAssaultMissionsV238";
+import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultAtExitV238,warAssaultEdgeBlockedV239,warAssaultTerrainStatusV239} from "./systems/clanWarAssaultMapsV238";
+import {commandWarAssaultPostV238,cancelWarAssaultPostV238,commandWarAssaultRendezvousV238,commandWarAssaultNavigateV238} from "./systems/clanWarAssaultMissionsV238";
 import styles from "./ClanWarAssaultCommandDockV235.module.css";
 
 type Command = (state: WarOperationsStateV115) => WarOperationsUpdateV115;
@@ -126,22 +126,27 @@ export default function ClanWarAssaultCommandDockV235({ world, rules, active, se
     {field&&map&&<section className={styles.mission} aria-label="Contrat physique du terrain" data-testid="clan-assault-mission-v238">
       <div className={styles.orderStatus}><span className={styles.kicker}>{field.scenarioId}</span><strong>{field.scenarioId==="CW120-A-OR-019"?"Récupération sur "+map.name:map.name}</strong>
         <span>{field.objectiveDone?"Objectif validé. Rejoignez la brèche puis extrayez les formations pour terminer le mandat.":field.scenarioId==="CW120-A-OR-019"?"Rendez-vous au contact, reprise du commandement, puis retour effectif des formations et patients.":"Les postes exigent présence, ordre et temps réels. Une formation qui travaille ne tire pas ; un impact ou une contestation interrompt son intervention."}</span></div>
-      {field.scenarioId!=="CW120-A-OR-019"&&<div className={styles.missionActions}>{map.posts.map(post=>{
-        const saved=field.posts.find(item=>item.id===post.id)!,preview=commandWarAssaultPostV238(world,selected,post.id,rules),operator=Object.entries(field.work).find(([,order])=>order.postId===post.id)?.[0];
+      {map.briefing&&<p className={styles.batchNote}>{map.briefing}</p>}
+      {warAssaultTerrainStatusV239(field)&&<p className={styles.terrainWarning} role="status">Horloge du terrain : {field.elapsedV239} · {warAssaultTerrainStatusV239(field)}</p>}
+      <div className={styles.missionActions}>{map.posts.filter(post=>field.scenarioId!=="CW120-A-OR-019"||post.recoveryUsable).map(post=>{
+        const saved=field.posts.find(item=>item.id===post.id)!,preview=commandWarAssaultPostV238(world,selected,post.id,rules),travel=commandWarAssaultNavigateV238(world,selected,post.nodeId,rules),operator=Object.entries(field.work).find(([,order])=>order.postId===post.id)?.[0];
         return <article key={post.id} data-completed={saved.done}><strong>{post.name}</strong>
-          <span>{saved.done?"Étape réalisée":post.kind==="battery"?`${saved.hp}/${post.hp} PV du relais · 12 AP / tir dirigé`:`${saved.progress}/${post.work} échanges · 4 AP pour intervenir`}</span>
+          <span>{saved.done?"Étape réalisée":post.hp>0?`${saved.hp}/${post.hp} PV de l’ouvrage · 12 AP / tir dirigé`:`${saved.progress}/${post.work} échanges · 4 AP pour intervenir`}{post.optional?" · voie facultative":""}</span>
+          {post.fire&&!saved.done&&<small>Batterie active · {post.fire.damage} dégâts avant protections · tir réel tous les {post.fire.every} échanges, si une formation est visible à portée.</small>}
           {post.requires&&!field.posts.find(item=>item.id===post.requires)?.done&&<small>Étape précédente requise : {map.posts.find(item=>item.id===post.requires)?.name}</small>}
           {operator?<><small>Intervention de {world.teams.find(team=>team.id===operator)?.unitId??operator}</small><button type="button" disabled={!active} onClick={()=>onCommand(state=>cancelWarAssaultPostV238(state,operator,rules))}>Interrompre · aucun remboursement</button></>:!saved.done&&<button type="button" disabled={!active||!preview.accepted} title={preview.message} data-assault-post={post.id}
-            onClick={()=>onCommand(state=>commandWarAssaultPostV238(state,selected,post.id,rules))}>{post.kind==="battery"?"Tirer sur le relais":"Intervenir au contact"}</button>}
+            onClick={()=>onCommand(state=>commandWarAssaultPostV238(state,selected,post.id,rules))}>{post.hp>0?"Frapper l’ouvrage":"Intervenir au contact"}</button>}
           {!saved.done&&!operator&&<small>{preview.accepted?"Ordre disponible pour la formation sélectionnée.":preview.message}</small>}
+          {!saved.done&&!operator&&<button type="button" disabled={!active||!travel.accepted} title={travel.message} data-assault-post-approach={post.id}
+            onClick={()=>onCommand(state=>commandWarAssaultNavigateV238(state,selected,post.nodeId,rules))}>Rejoindre le poste · 4 AP</button>}
         </article>;
-      })}</div>}
+      })}</div>
       {!!field.isolatedTeamIds.length&&<div className={styles.missionActions}>{field.isolatedTeamIds.map(id=>{
         const target=arena.actors.find(unit=>unit.teamId===id)!,preview=commandWarAssaultRendezvousV238(world,selected,id,rules),point=warAssaultActorPointV238(target,field.layoutId);
         return <article key={id}><strong>Groupe isolé · {rules.units.find(unit=>unit.id===target.unitId)?.name}</strong><span>{target.hp} PV · position {point.x.toFixed(1)} · hauteur {point.height.toFixed(1)}</span>
           <button type="button" disabled={!active||!preview.accepted} title={preview.message} data-assault-rendezvous={id} onClick={()=>onCommand(state=>commandWarAssaultRendezvousV238(state,selected,id,rules))}>Reprendre contact · 4 AP</button><small>{preview.message}</small></article>;
       })}</div>}
-      <details><summary>Passages, pente et gabarit</summary><ul>{map.edges.map(edge=><li key={edge.id}>{edge.name} · {edge.maxPc} PC max · vitesse ×{edge.speed}{edge.blockedBy?field.posts.find(post=>post.id===edge.blockedBy)?.done?" · ouvert":" · verrou fermé":""}</li>)}</ul></details>
+      <details><summary>Passages, pente et gabarit</summary><ul>{map.edges.map(edge=><li key={edge.id}>{edge.name} · {edge.maxPc} PC max · vitesse ×{edge.speed}{warAssaultEdgeBlockedV239(field,edge)?" · fermé":edge.blockedBy||map.instability?.edgeId===edge.id?" · ouvert":""}</li>)}</ul></details>
       {field.scenarioId==="CW120-A-OR-019"&&<p className={styles.batchNote}>Hors de ce lot, conservées pour une autre sortie : {(world.strandedFormationsV238??[]).filter(record=>record.territoryId===mission.targetId&&record.layoutId===field.layoutId&&!field.origins.some(origin=>origin.id===record.id)).map(record=>record.actor.teamId).join(", ")||"aucune formation"}.</p>}
     </section>}
     {support&&<section className={styles.support} aria-label="Soutien médical et extraction des blessés" data-testid="clan-assault-support-v237">
