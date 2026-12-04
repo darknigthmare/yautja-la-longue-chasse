@@ -7,8 +7,8 @@ Cette recette porte sur les modifications V243 préparées depuis le commit V242
 des rapports sont réunies dans
 [verification-summary.json](homeworld-v243/verification-summary.json).
 
-Les résultats ci-dessous sont locaux et antérieurs à la publication. Le statut
-de publication et les contrôles distants du commit exact sont suivis dans la
+Les résultats locaux ci-dessous ont été recueillis avant publication. Les
+contrôles distants sont consignés dans leur section et suivis dans la
 [PR 255](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/255).
 Un succès sur le commit V242 précédent ne valide pas la V243.
 
@@ -129,16 +129,26 @@ Les douze dernières erreurs consultées étaient des messages de métadonnées 
 l'extension du navigateur ; cet échantillon ne certifie pas l'absence de toute
 erreur de console dans l'application.
 
-## Contrôle distant prévu dans la PR
+## Contrôles distants exécutés
 
-Le workflow `.github/workflows/homeworld-hunts-v243.yml` sélectionne **110 tests
+Le workflow `.github/workflows/homeworld-hunts-v243.yml` exécute **100 tests
 dans 10 suites**, puis compile la fixture et conserve le TAP en artefact. Il
 utilise le SHA exact de la branche PR, des permissions en lecture et les vingt
 assets existants nécessaires aux découvertes dans son checkout partiel.
 
-Le présent document décrit ce dispositif, pas un résultat distant anticipé.
-Les résultats effectifs et leurs liens sont à consulter dans la PR sur le
-commit publié. Une compilation de fixture ne constitue pas un build complet.
+Sur le commit d'implémentation `22638b203d982db1a6387543f88c50bb130609b2`, les
+trois workflows ont terminé avec succès :
+
+- [V243 — terrain, combat et retours sauvegardés](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47440602721) : **100 tests, 100 réussis, zéro échec ou test ignoré**, puis compilation de la fixture ; 221,045 secondes pour les tests.
+- [Mobilité et classeur](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47440602609).
+- [Éléments de clan et commandes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47440602295).
+
+Le nombre 100 provient du TAP distant, remplaçant l'estimation initiale de 110.
+Ces tests réexécutent une partie des 368 tests locaux ; ils ne s'ajoutent pas au
+total unique. Les trois métadonnées de run confirment le même SHA de tête.
+Cette mise à jour documentaire ne modifie aucune source de jeu. Les éventuels
+nouveaux contrôles de la branche restent visibles dans la PR. Une compilation
+de fixture ne constitue pas un build complet Next/vinext.
 
 ## Limites restantes
 
