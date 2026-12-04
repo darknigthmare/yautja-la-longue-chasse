@@ -3455,7 +3455,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const onWildsReportV229 = useCallback((exit: OpenWorldExitV225, travel: { modelId: string; isMount: boolean }): string[] => {
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !exit.segments.length) return [];
-    if (!validTravelSetupV227(exit.setup) || !validTravelSegmentsV227(exit.segments)) return ["Relevé de traversée invalide : rien n’est réglé."];
+    if (!validTravelSetupV227(exit.setup) || !validTravelSegmentsV227(exit.segments, exit.setup)) return ["Relevé de traversée invalide : rien n’est réglé."];
     const owned = current.mobilityV1?.owned.find(v => v.id === travel.modelId);
     const mount = current.mountsV153?.mounts.find(m => m.id === travel.modelId);
     const start = travel.modelId === OPEN_FOOT_ID_V227 ? { energy: 100, condition: 100 }

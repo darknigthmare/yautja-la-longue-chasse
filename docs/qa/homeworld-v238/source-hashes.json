@@ -1,0 +1,116 @@
+[
+  {
+    "path": "app/dev/campaign-exercise.tsx",
+    "sha256": "02a5ec78a71779a45b85035f06eba70f9ad3e8f0e7519684cb725b179ac0eaaf",
+    "sha": "48426475e6879ff0e7b0e4959de97568123abfcd",
+    "bytes": 11441
+  },
+  {
+    "path": "app/dev/updates.ts",
+    "sha256": "7b0619b1b4d6aaefa221543590e8f7e6e5534f4008f6b1d72a190c6b42e62184",
+    "sha": "df893fe04c7917f9eee19226349ccb604c902636",
+    "bytes": 21934
+  },
+  {
+    "path": "app/game/GameClient.tsx",
+    "sha256": "7303ec7867170c254427d4b8c27ca5dc48363ba3f656e6fa21fce1f087009d64",
+    "sha": "fcf2a762bc6ecfab3294b778b29c6829ea03df63",
+    "bytes": 517920
+  },
+  {
+    "path": "app/game/HomeworldOpenWorldV225.tsx",
+    "sha256": "c7e475618e753e83cf6cfb5f96374310e487e109e7cad271562ae2ac98472b8b",
+    "sha": "a124c2bdde5a57296c883aa21b45821bfa0b8a4d",
+    "bytes": 50102
+  },
+  {
+    "path": "app/game/HomeworldOpenWorldV231.module.css",
+    "sha256": "1185b0439d76e4c0106c07a09dab30b3de0636e094592ce715981b29a22c1ebb",
+    "sha": "74f5358feba5df09af2859808d9b5a83c6578108",
+    "bytes": 18152
+  },
+  {
+    "path": "app/game/homeworldTraversalRendererV231.ts",
+    "sha256": "4c7b329a0f3b3d0ed1367a4f4b29e3116bb79bb2daa96d915c55cee7a74e1418",
+    "sha": "62f27328d63ae75e2f55cc99bde2e79f1817a1c9",
+    "bytes": 65253
+  },
+  {
+    "path": "app/game/MobilityGarage.tsx",
+    "sha256": "e8b09a7be0a8f4709a856a7171aa8947ea808b61afbaa1407452e39928c5511c",
+    "sha": "3ab4925ff12e5f65e7428d588a4fd7384d323184",
+    "bytes": 31476
+  },
+  {
+    "path": "app/game/systems/homeworldOpenWorldV225.ts",
+    "sha256": "3e260b8c645cc0e59bf565b0176cf9681693529da2ba37dfef9ea294a8f5b478",
+    "sha": "ae399db011c967d927fae2d5275dc99bf436991f",
+    "bytes": 62865
+  },
+  {
+    "path": "app/game/systems/homeworldTraversalCheckpointV236.ts",
+    "sha256": "34b23498673275a4166810f506bc073a777797bf1b96989edc0da4971a846db6",
+    "sha": "9b68fb37c08f4cfc641c2e56917214075d94993e",
+    "bytes": 17650
+  },
+  {
+    "path": "app/game/systems/homeworldTraversalParkingV238.ts",
+    "sha256": "d3d308281d4a5098c506405cca0a33f927fadc94cb3939c5b0316cdb4fe4dec3",
+    "sha": "8ea263abf73266d39408e6cd97a59afd65539025",
+    "bytes": 647
+  },
+  {
+    "path": "app/game/systems/homeworldTraversalTransportGuidanceV238.ts",
+    "sha256": "6269351badddc578a655459804b43bc4f87f0ddfd8752145368023966a9bb593",
+    "sha": "b1b8dbaa448a167f197422f6f156e34cdb4b1c07",
+    "bytes": 11252
+  },
+  {
+    "path": "app/game/systems/mobility/ledger.ts",
+    "sha256": "45d5af51a9a920b888d4bd162541384b97012f71d17f81ea3c055621b72d9d98",
+    "sha": "83dd07df89440a581bc4f93c2d150bc1c7851785",
+    "bytes": 28858
+  },
+  {
+    "path": "app/game/systems/mobility/mountsV153.ts",
+    "sha256": "3e0f15972960981c94d4864ff03d244809ad13f35cca0b33237cfca75cca2830",
+    "sha": "d03788077ce78d57b3247e40f425f4b4d512cce3",
+    "bytes": 37580
+  },
+  {
+    "path": "scripts/qa-homeworld-traversal-v236.mjs",
+    "sha256": "57fe057a33ca0893fe0a1d5d338520bf77a7124b3e13d297f8dea1eeb5a02e00",
+    "sha": "fb591bf49e0d4b3fce7321ce24252adce45cc3cd",
+    "bytes": 1744
+  },
+  {
+    "path": "tests/browser/homeworld-traversal-v236.fixture.tsx",
+    "sha256": "5b444471a26aeb454a7d16d431496b428c60ef39f208e6dc5c7a41eb704be940",
+    "sha": "26672ccaca40fc286031c0eed49311ee93695997",
+    "bytes": 10264
+  },
+  {
+    "path": "tests/fixtures/homeworld-transport-render-legacy-v237.json",
+    "sha256": "ace9845b75a09f5da6c28c0099181e8050f948fc7b5c059e7dfaad6d02ae008f",
+    "sha": "fd1f3a0876e26084747200352603f9482057c8e6",
+    "bytes": 1089
+  },
+  {
+    "path": "tests/homeworld-mixed-travel-v238.test.mjs",
+    "sha256": "dcf0db759248054775cfd9eb00482714860124af0ea38c115aaf78b0d06ce2c3",
+    "sha": "6d4e5d42685e496d9e3e30b8b72a2d2272bc1416",
+    "bytes": 21418
+  },
+  {
+    "path": "tests/homeworld-transport-guidance-v238.test.mjs",
+    "sha256": "7716c4f841fbe347713ad83edaa85c15a90f1f7917f677725371ba017d68bb1c",
+    "sha": "21a443e2d298e8905efae37119f02b95cbb1ed30",
+    "bytes": 15380
+  },
+  {
+    "path": "tests/homeworld-transport-render-v238.test.mjs",
+    "sha256": "bf3f15d7361b89934b138886c0a70bd5a1e4ea26aa75660d3e5d52089289b8c5",
+    "sha": "00c80479d2cf4bd18af6cd6acf28a692896e5f7f",
+    "bytes": 9374
+  }
+]

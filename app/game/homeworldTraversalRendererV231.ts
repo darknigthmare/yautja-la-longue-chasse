@@ -3,7 +3,7 @@ import {
   capitalPlacesForV231, enemyDefV227, hazardActiveV225,
   herdPositionV225, lifeAnchorV227, obstaclesInCellV225, openConvoysForV231,
   openHerdsForV231, openRegionsForV231, openRoadsV225, openTrailV225,
-  openWorldConfigV231, regionAtV225, travellerPositionV227,
+  openWorldConfigV231, regionAtV225, travellerPositionV227, traversalMobilityActionV238,
   type OpenWorldStateV225, type Vec,
 } from './systems/homeworldOpenWorldV225';
 import {
@@ -26,8 +26,9 @@ import {
   roadNetworkRoutesV237, sampleRoadTerrainV237,
   type RoadNetworkRouteV237,
 } from './systems/homeworldRoadNetworkV237';
+import { parkedTransportAtMapV238 } from './systems/homeworldTraversalTransportGuidanceV238';
 
-export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string }
+export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string; transportId?: string }
 export interface TraversalViewV231 {
   waypoint?: TraversalWaypointV231 | null; zoom?: number; reducedMotion?: boolean;
   knownDiscoveries?: readonly string[];
@@ -72,6 +73,8 @@ function sprite(src: string): HTMLImageElement | null {
 }
 const inBounds = (p: Vec, b: Bounds, margin = 180) => p.x > b.x - margin && p.x < b.x + b.width + margin && p.y > b.y - margin && p.y < b.y + b.height + margin;
 const usesRoadNetworkV237 = (s: OpenWorldStateV225) => s.worldVersion === 231 && s.roadNetworkVersion === 237;
+const parkedTransportForV238 = (s: OpenWorldStateV225) => usesRoadNetworkV237(s) && s.traversalMobilityVersion === 238 && s.mode === 'foot'
+  ? s.mobilityV238?.parked ?? null : null;
 const routeInBoundsV237 = (route: RoadNetworkRouteV237, bounds: Bounds) => route.points.slice(1).some((b, index) => {
   const a = route.points[index], margin = route.width;
   return Math.max(a.x, b.x) + margin >= bounds.x && Math.min(a.x, b.x) - margin <= bounds.x + bounds.width
@@ -235,7 +238,9 @@ function drawRoadGuidanceV237(g: CanvasRenderingContext2D, route: readonly Vec[]
 
 /** Atlas interaction returns a destination only; it never moves the actor or writes a save. */
 export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny: number): TraversalWaypointV231 | null {
-  if (s.explorationVersion !== 232 || !Number.isFinite(nx) || !Number.isFinite(ny) || nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
+  if (!Number.isFinite(nx) || !Number.isFinite(ny) || nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
+  const transport = parkedTransportAtMapV238(s, nx, ny); if (transport) return transport;
+  if (s.explorationVersion !== 232) return null;
   const W = openWorldConfigV231(s);
   let closest: ExplorationSiteV232 | null = null, best = .036;
   for (const site of explorationSitesV232()) {
@@ -465,6 +470,52 @@ function drawHunter(g: CanvasRenderingContext2D, p: Vec, heading: number, distan
   else { g.strokeStyle = '#ded6b5'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y - 14 * zoom, 12 * zoom, 0, Math.PI * 2); g.stroke(); }
 }
 
+/** The same held native pose serves a ridden and a parked transport. Parking never invents another model or an animation. */
+function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehicle' | 'mount', modelId: string, heading: number, zoom: number) {
+  const transportId = mode === 'vehicle' && modelId === 'sand_skimmer' ? 'sand-skimmer-traversal'
+    : mode === 'mount' && modelId === 'kha_rha' ? 'kha-rha-traversal' : null;
+  const transport = transportId ? sprite(TERRAIN_SPRITES + transportId + '.webp') : null;
+  if (transport) {
+    const height = mode === 'vehicle' ? 168 : 148, width = height * transport.naturalWidth / transport.naturalHeight;
+    drawGroundShadow(g, p, 36 * zoom); g.save(); g.translate(p.x, p.y); g.scale(zoom, zoom * .8); g.rotate(heading + Math.PI / 2);
+    g.drawImage(transport, -width / 2, -height / 2, width, height); g.restore();
+    return 'native';
+  }
+  // Catalogue identities without native art keep their existing sensor indicator.
+  g.save(); g.translate(p.x, p.y); g.rotate(heading); g.fillStyle = '#c5c6a9'; g.strokeStyle = '#ece1be'; g.lineWidth = 2 * zoom;
+  g.beginPath(); g.moveTo(37 * zoom, 0); g.lineTo(-22 * zoom, 18 * zoom); g.lineTo(-15 * zoom, 0); g.lineTo(-22 * zoom, -18 * zoom); g.closePath(); g.fill(); g.stroke(); g.restore();
+  return 'indicator';
+}
+
+/** A parked asset is a live overlay, independent of the cached geography and the selected destination. */
+function drawParkedTransportMarkerV238(g: CanvasRenderingContext2D, point: Vec, mount: boolean, compact: boolean) {
+  const radius = compact ? 5 : 9;
+  g.save(); g.translate(point.x, point.y); g.setLineDash([]);
+  g.fillStyle = '#102623'; g.strokeStyle = '#86ddd0'; g.lineWidth = compact ? 1.2 : 1.7;
+  g.beginPath(); g.rect(-radius, -radius, radius * 2, radius * 2); g.fill(); g.stroke();
+  g.strokeStyle = '#d9fff0'; g.lineWidth = compact ? 1 : 1.4; g.beginPath();
+  if (mount) {
+    g.arc(0, -radius * .15, radius * .48, Math.PI, 0, true);
+    g.moveTo(-radius * .48, -radius * .15); g.lineTo(-radius * .48, -radius * .66);
+    g.moveTo(radius * .48, -radius * .15); g.lineTo(radius * .48, -radius * .66);
+  } else {
+    g.rect(-radius * .56, -radius * .34, radius * 1.12, radius * .68);
+    g.moveTo(-radius * .72, -radius * .5); g.lineTo(-radius * .72, radius * .5);
+    g.moveTo(radius * .72, -radius * .5); g.lineTo(radius * .72, radius * .5);
+  }
+  g.stroke(); g.restore();
+}
+
+function transportCanvasDataV238(canvas: HTMLCanvasElement, s: OpenWorldStateV225) {
+  const parked = parkedTransportForV238(s);
+  canvas.dataset.traversalMobilityVersion = s.traversalMobilityVersion === 238 ? '238' : 'legacy';
+  canvas.dataset.parkedTransport = parked ? s.modelId : '';
+  canvas.dataset.parkedTransportX = parked ? String(parked.x) : '';
+  canvas.dataset.parkedTransportY = parked ? String(parked.y) : '';
+  canvas.dataset.parkedApproachX = parked ? String(parked.approach.x) : '';
+  canvas.dataset.parkedApproachY = parked ? String(parked.approach.y) : '';
+}
+
 const FAUNA: Partial<Record<HomeworldRegionIdV68, string>> = {
   'ash-marches': 'cinder-12/basalt-ram', 'pillar-jungle': 'oseris-iv/amber-jaw-stalker',
   'luminous-marshes': 'naraka-delta/mire-shell', 'glass-desert': 'serekh-9/burrow-snake',
@@ -518,10 +569,12 @@ export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWo
   canvas.dataset.traversalRoutePoints = String(route.length);
   canvas.dataset.roadNetworkVersion = usesRoadNetworkV237(s) ? '237' : 'legacy';
   canvas.dataset.roadNetworkMode = s.mode;
+  transportCanvasDataV238(canvas, s);
 }
 function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225, waypoint: TraversalWaypointV231 | null | undefined, compact: boolean, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = []) {
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s);
   const roadNetwork = usesRoadNetworkV237(s);
+  const parked = parkedTransportForV238(s);
   const point = (p: Vec) => ({ x: b.x + p.x / W.width * b.width, y: b.y + p.y / W.height * b.height });
   g.save(); g.fillStyle = '#0a100fe8'; g.fillRect(b.x - 6, b.y - 6, b.width + 12, b.height + 12);
   g.drawImage(mapBase(version, roadNetwork ? s.mode : undefined, compact), b.x, b.y, b.width, b.height); g.strokeStyle = '#a998655c'; g.lineWidth = 1; g.strokeRect(b.x, b.y, b.width, b.height);
@@ -553,6 +606,10 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
       g.fillStyle = '#0d1712dc'; g.fillRect(b.x, b.y + b.height - 28, b.width, 28);
       g.fillStyle = '#cfd2bf'; g.textAlign = 'left'; g.font = '12px sans-serif';
       g.fillText('◇ À relever    ◆ Relevé    △ Halte', b.x + 12, b.y + b.height - 10);
+      if (parked) {
+        drawParkedTransportMarkerV238(g, { x: b.x + 310, y: b.y + b.height - 14 }, s.isMount, true);
+        g.fillStyle = '#b7eee0'; g.fillText(s.isMount ? 'Monture stationnée' : 'Engin stationné', b.x + 322, b.y + b.height - 10);
+      }
     }
   }
   g.font = `${compact ? 11 : 15}px sans-serif`; g.textAlign = 'center';
@@ -561,6 +618,7 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
     g.beginPath(); g.arc(p.x, p.y, compact ? 2 : 4, 0, Math.PI * 2); g.fill();
     if (!compact) { g.strokeStyle = '#152019'; g.lineWidth = 4; g.strokeText(region.name, p.x, p.y + 22); g.fillText(region.name, p.x, p.y + 22); }
   }
+  if (parked) drawParkedTransportMarkerV238(g, point(parked), s.isMount, compact);
   if (waypoint) { const p = point(waypoint); g.strokeStyle = '#eed39a'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, compact ? 6 : 12, 0, Math.PI * 2); g.stroke(); }
   const p = point(s); g.translate(p.x, p.y); g.rotate(s.heading); g.fillStyle = '#faffed'; g.beginPath(); g.moveTo(compact ? 5 : 10, 0); g.lineTo(compact ? -3 : -6, compact ? -3 : -6); g.lineTo(compact ? -3 : -6, compact ? 3 : 6); g.closePath(); g.fill();
   g.restore();
@@ -570,6 +628,9 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const g = canvas?.getContext('2d'); if (!canvas || !g) return;
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s), cw = canvas.width, ch = canvas.height;
   const roadNetwork = usesRoadNetworkV237(s);
+  const parked = parkedTransportForV238(s);
+  const mobilityAction = parked ? traversalMobilityActionV238(s) : null;
+  const recoveringTransport = !!parked && options.waypoint?.transportId === s.modelId;
   const viewWidth = Math.max(760, Math.min(1440, cw * 1.15));
   const zoom = (options.zoom ?? 1) * cw / viewWidth, aspect = .8;
   const here = regionAtV225(s), palette = here ? PALETTES[here.id] : CAPITAL_PALETTE;
@@ -593,6 +654,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const interaction = explorationInteractionV232(s, terrainSample);
   let visibleSites = 0, loadedSites = 0, missingSites = 0, loadingSites = 0;
   let visibleRoadMarkers = 0;
+  let parkedArt = 'none';
   for (const f of [...features].sort((a, b) => a.elevation - b.elevation)) drawLandform(g, f, project, zoom, simTick);
   // Roads and approaches use the same path points and widths as terrain clearance.
   const routes = roadNetwork ? [] : version === 231 ? terrainRoutesV231() : openRoadsV225(version).map((points, index) => ({ id: `legacy-${index}`, kind: 'road' as const, points, width: 180 }));
@@ -771,26 +833,31 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     if (companion.kind === 'hound') { drawGroundShadow(g, p, 20 * zoom); drawNative(g, '/game/hounds/v147/field-hound.webp', p, 65 * zoom, .88); }
     else drawHunter(g, p, s.heading, s.distance, s.speed, s.tick, zoom);
   });
+  if (parked) enqueue(parked, () => {
+    const p = project(parked, z(parked)), approach = mobilityAction?.point ?? parked.approach;
+    const nearby = Math.hypot(s.x - approach.x, s.y - approach.y) < 280;
+    g.save();
+    g.strokeStyle = '#86ddd0aa'; g.lineWidth = 1.5 * zoom; g.beginPath();
+    g.ellipse(p.x, p.y, 52 * zoom, 25 * zoom, 0, 0, Math.PI * 2); g.stroke();
+    // Both the position and heading come from the parked snapshot, never the walking actor.
+    parkedArt = drawTransportPoseV238(g, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom);
+    if (nearby || recoveringTransport) {
+      const boarding = project(approach, z(approach));
+      g.strokeStyle = mobilityAction?.available ? '#a7ead1' : '#d8b27f'; g.lineWidth = 1.5 * zoom;
+      g.setLineDash([4 * zoom, 5 * zoom]); g.beginPath();
+      g.ellipse(boarding.x, boarding.y, 22 * zoom, 10 * zoom, 0, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+      label(g, s.isMount ? 'Monture stationnée' : 'Engin stationné', { x: p.x, y: p.y - 108 * zoom }, 13 * zoom, '#b7eee0');
+      if (nearby && mobilityAction?.action === 'remount') label(g,
+        mobilityAction.available ? 'F · Remonter' : mobilityAction.reason ?? 'Approche pour remonter',
+        { x: p.x, y: p.y - 88 * zoom }, 12 * zoom, mobilityAction.available ? '#d9fff0' : '#e5c494');
+    }
+    g.restore();
+  });
   enqueue(s, () => {
     const p = project(s, altitude);
     g.strokeStyle = '#f0deb477'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 25 * zoom, 12 * zoom, 0, 0, Math.PI * 2); g.stroke();
     if (s.mode === 'foot') drawHunter(g, p, s.heading, s.distance, s.speed, s.tick, zoom);
-    else {
-      const transportId = s.mode === 'vehicle' && s.modelId === 'sand_skimmer' ? 'sand-skimmer-traversal'
-        : s.mode === 'mount' && s.modelId === 'kha_rha' ? 'kha-rha-traversal' : null;
-      const transport = transportId ? sprite(TERRAIN_SPRITES + transportId + '.webp') : null;
-      if (transport) {
-        // Two source-matched, north-facing orthographic held poses. Rotation follows the real
-        // controller heading; it does not invent a gait, seated rider or animation frames.
-        const height = s.mode === 'vehicle' ? 168 : 148, width = height * transport.naturalWidth / transport.naturalHeight;
-        drawGroundShadow(g, p, 36 * zoom); g.save(); g.translate(p.x, p.y); g.scale(zoom, zoom * aspect); g.rotate(s.heading + Math.PI / 2);
-        g.drawImage(transport, -width / 2, -height / 2, width, height); g.restore();
-      } else {
-        // Other catalogue identities keep their sensor indicator until their own native art exists.
-        g.save(); g.translate(p.x, p.y); g.rotate(s.heading); g.fillStyle = '#c5c6a9'; g.strokeStyle = '#ece1be'; g.lineWidth = 2 * zoom;
-        g.beginPath(); g.moveTo(37 * zoom, 0); g.lineTo(-22 * zoom, 18 * zoom); g.lineTo(-15 * zoom, 0); g.lineTo(-22 * zoom, -18 * zoom); g.closePath(); g.fill(); g.stroke(); g.restore();
-      }
-    }
+    else drawTransportPoseV238(g, p, s.mode, s.modelId, s.heading, zoom);
   });
   actors.sort((a, b) => a.depth - b.depth); for (const actor of actors) actor.draw();
   for (const convoy of openConvoysForV231(s)) if (s.convoy?.id === convoy.id) {
@@ -807,8 +874,8 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     const target = options.nextPassage ?? options.waypoint;
     const distance = Math.hypot(target.x - s.x, target.y - s.y), p = project(target, z(target));
     const x = Math.min(cw - 60, Math.max(60, p.x)), y = Math.min(ch - 190, Math.max(125, p.y));
-    g.strokeStyle = '#e9c78e'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 11, 0, Math.PI * 2); g.stroke();
-    label(g, `${options.nextPassage ? 'Prochain passage' : 'Repère'} · ${Math.round(distance).toLocaleString('fr-FR')} u`, { x, y: y - 22 }, 14);
+    g.strokeStyle = recoveringTransport && !options.nextPassage ? '#86ddd0' : '#e9c78e'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 11, 0, Math.PI * 2); g.stroke();
+    label(g, `${options.nextPassage ? 'Prochain passage' : recoveringTransport ? 'Transport' : 'Repère'} · ${Math.round(distance).toLocaleString('fr-FR')} u`, { x, y: y - 22 }, 14);
   }
   canvas.dataset.terrainVersion = String(version);
   canvas.dataset.roadNetworkVersion = roadNetwork ? '237' : 'legacy';
@@ -828,6 +895,10 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   canvas.dataset.traversalRoutePoints = String(options.route?.length ?? 0);
   canvas.dataset.nextPassageX = options.nextPassage ? String(options.nextPassage.x) : '';
   canvas.dataset.nextPassageY = options.nextPassage ? String(options.nextPassage.y) : '';
+  transportCanvasDataV238(canvas, s);
+  canvas.dataset.parkedTransportVisible = String(!!parked && inBounds(parked, bounds, 280));
+  canvas.dataset.parkedTransportArt = parkedArt;
+  canvas.dataset.parkedRemountReady = String(!!parked && !!mobilityAction?.available);
 }
 function label(g: CanvasRenderingContext2D, text: string, p: Vec, size: number, color = '#e8dfbc') {
   g.save(); g.font = `500 ${Math.max(12, size)}px sans-serif`; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#101a16e0'; g.strokeText(text, p.x, p.y); g.fillStyle = color; g.fillText(text, p.x, p.y); g.restore();

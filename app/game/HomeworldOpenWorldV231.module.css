@@ -57,6 +57,12 @@
 .meters label + label meter::-webkit-meter-optimum-value { background: #c6a76c; }
 .meters label + label meter::-moz-meter-bar { background: #c6a76c; }
 .progress { display: block; margin-top: 12px; color: #acb59c; font-size: 12px; letter-spacing: .03em; }
+.parkedTransport { display: grid; gap: 7px; margin-top: 12px; padding: 8px 10px; border-left: 2px solid #85c4c0; background: #10211be0; }
+.parkedTransport > span { color: #b6d6c9; font-size: 12px; line-height: 1.4; }
+.stage .parkedTransport button { min-height: 34px; padding: 5px 8px; text-align: left; font-size: 12px; }
+.mobilityHint { margin: 9px 0 0; color: #c9c4a8; font-size: 12px; line-height: 1.45; }
+.transportMapNote { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 9px 12px; border-left: 2px solid #85c4c0; background: #10211be0; color: #bed6ca; font-size: 13px; }
+.transportMapNote button { font-size: 13px; }
 .recordingWarning { margin: 10px 0 0; padding: 8px 10px; color: #f1d7ac; background: #30271fdf; border-left: 2px solid #d5af6d; font-size: 13px; line-height: 1.4; }
 .stage .journalProgress { margin-top: 10px; min-height: 32px; padding: 5px 10px; font-size: 14px; background: #12201bbd; }
 .interaction { position: absolute; bottom: 225px; left: 50%; transform: translateX(-50%); width: min(440px, 72%); display: grid; gap: 5px; text-align: center; padding: 10px 18px; border-bottom: 1px solid #bca56e88; background: linear-gradient(90deg, transparent, #0b1915ec 20%, #0b1915ec 80%, transparent); pointer-events: none; }
@@ -145,6 +151,8 @@
   .stage:has(.guidance):has(.objective) .danger { top: 333px; }
   .telemetry { left: 15px; bottom: 162px; width: 165px; }.mode { font-size: 12px; }.progress { font-size: 10px; }
   .roadReadout { margin-bottom: 8px; font-size: 11px; padding: 5px 7px; }.roadReadout small { font-size: 10px; }
+  .parkedTransport { margin-top: 8px; padding: 6px 7px; gap: 4px; }.parkedTransport > span, .mobilityHint { font-size: 10px; }
+  .stage .parkedTransport button { font-size: 11px; min-height: 36px; }
   .controls { left: 15px; right: 15px; bottom: 17px; }.controls button { flex: 1 0 22%; font-size: 12px; min-height: 42px; }
   .quickHelp { left: 15px; bottom: 106px; font-size: 11px; }.events { left: 10%; width: 80%; bottom: 285px; }
   .events p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

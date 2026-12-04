@@ -74,14 +74,15 @@ export function traversalCompanionsV236(save: SaveGame): OpenCompanionV225[] {
 }
 
 /** Capture only inputs that affect this simulation; unrelated campaign writes do not invalidate it.
- * Fresh departures use V237. Rebuilding a previous departure supplies its exact optional revision. */
+ * Fresh departures use V238. Rebuilding a previous departure supplies its exact optional revisions. */
 export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236,
-  content: { roadNetworkVersion?: 237 } = { roadNetworkVersion: 237 }): TraversalBaselineV236 | null {
+  content: { roadNetworkVersion?: 237; traversalMobilityVersion?: 238 } = { roadNetworkVersion: 237, traversalMobilityVersion: 238 }): TraversalBaselineV236 | null {
   const { modelId, isMount } = selection;
   const foot = modelId === OPEN_FOOT_ID_V227;
   const vehicle = save.mobilityV1?.owned.find(item => item.id === modelId);
   const mount = save.mountsV153?.mounts.find(item => item.id === modelId);
   const expeditions = save.homeworld.expeditions as Readonly<Record<string, unknown>>;
+  if (content.traversalMobilityVersion === 238 && content.roadNetworkVersion !== 237) return null;
   if (save.mobilityV1?.active || save.mountRidesV156?.active || (foot && isMount)) return null;
   if (!foot && (!mobilityDefinition(modelId) || (isMount
     ? !mount || mount.bond < 50 || mount.injury >= 50 || save.mountsV153?.session
@@ -96,6 +97,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
     setup: {
       worldVersion: 231, explorationVersion: 232,
       ...(content.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),
+      ...(content.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
       companions: clone(traversalCompanionsV236(save)), convoy: selection.convoy ?? null,
       expeditions: HOMEWORLD_REGION_IDS_V68.filter(id => !!expeditions[id]).sort(),
       net: save.inventory.unlockedGearIds.includes('netgun' as never), mountBond: isMount ? mount!.bond : 0,
@@ -123,7 +125,7 @@ export function validTraversalCheckpointV236(value: unknown): value is Traversal
   return record(value) && keys(value, ['version', 'runId', 'leaseId', 'sequence', 'savedAt', 'baseline', 'segments']) &&
     value.version === 236 && identifier(value.runId) && identifier(value.leaseId) && revision(value.sequence) &&
     typeof value.savedAt === 'string' && value.savedAt.length <= 64 && Number.isFinite(Date.parse(value.savedAt)) && validBaseline(value.baseline) &&
-    Array.isArray(value.segments) && (value.segments.length === 0 || validTravelSegmentsV227(value.segments));
+    Array.isArray(value.segments) && (value.segments.length === 0 || validTravelSegmentsV227(value.segments, value.baseline.setup));
 }
 
 function storageFor(storage?: TraversalStorageV236 | null): TraversalStorageV236 | null {
@@ -203,7 +205,7 @@ export function clearTraversalCheckpointV236(observed: string, storage?: Travers
 export function traversalBaselineMatchesV236(checkpoint: TraversalCheckpointV236, save: SaveGame): boolean {
   const { baseline } = checkpoint;
   const current = createTraversalBaselineV236(save, { modelId: baseline.modelId, isMount: baseline.isMount, convoy: baseline.setup.convoy ?? undefined },
-    { roadNetworkVersion: baseline.setup.roadNetworkVersion });
+    { roadNetworkVersion: baseline.setup.roadNetworkVersion, traversalMobilityVersion: baseline.setup.traversalMobilityVersion });
   return !!current && same(current, baseline);
 }
 

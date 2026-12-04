@@ -63,7 +63,7 @@ function Fixture() {
   const sceneSite = explorationSitesV232().find(site => site.id === siteId) ?? explorationSitesV232()[1];
   const siteState = useMemo(() => {
     const state = createOpenWorldV225(sceneModel, { isMount: sceneIsMount, mountBond: sceneIsMount ? 80 : 0,
-      companions: [], expeditions: {}, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237 });
+      companions: [], expeditions: {}, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238 });
     const point = view === 'routes' ? roadStart === 'middle' && sceneRoad.allowedModes.includes(state.mode)
       ? roadNetworkMidpointV237(sceneRoad) : sceneRoad.points[0] : sceneSite;
     state.x = point.x; state.y = point.y; state.elevation = sampleRoadTerrainV237(point).elevation;
@@ -83,7 +83,7 @@ function Fixture() {
   return <>
     <aside className="qa-controls" aria-label="Contrôles de recette" data-qa-checkpoint-ticks={record?.ticks ?? ''}
       data-qa-checkpoint-sequence={record?.sequence ?? ''} data-qa-settled-runs={save.homeworldWildsV229?.settledRuns.length ?? 0}>
-      <details><summary>Recette V237 · {view === 'garage' ? 'campagne isolée' : 'scènes sans sauvegarde'}</summary><div className="qa-controls-panel">
+      <details><summary>Recette V238 · {view === 'garage' ? 'campagne isolée' : 'scènes sans sauvegarde'}</summary><div className="qa-controls-panel">
       <button onClick={() => { quotaFailure = !failWrite; setFailWrite(!failWrite); }}>Sauvegarde : {failWrite ? 'en échec' : 'autorisée'}</button>
       <button onClick={() => setFailReturn(!failReturn)}>Retour : {failReturn ? 'refusé' : 'autorisé'}</button>
       <button onClick={() => location.reload()}>Recharger l’essai</button>
@@ -99,7 +99,7 @@ function Fixture() {
         <option value="entry">Entrée · vérifier le franchissement</option><option value="middle">Milieu · mode autorisé seulement</option>
       </select></label></>}
       {view !== 'garage' && <label>Mode de recette<select aria-label="Mode de recette" value={sceneModel} onChange={event => setSceneModel(event.target.value)}>
-        <option value={OPEN_FOOT_ID_V227}>À pied</option><option value="clan_hoverbike">Glisseur de clan</option>
+        <option value={OPEN_FOOT_ID_V227}>À pied</option><option value="clan_hoverbike">Glisseur de clan</option><option value="sand_skimmer">Skimmer des dunes · engin d’essai</option>
         {QA_MOUNT && <option value={QA_MOUNT.id}>{QA_MOUNT.name} · monture d’essai</option>}
       </select></label>}
       <output>{record ? `${record.ticks} pas conservés` : 'Aucune sortie en attente'} · {save.homeworldWildsV229?.settledRuns.length ?? 0} retour(s)</output>
