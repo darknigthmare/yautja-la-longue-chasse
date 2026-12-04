@@ -51,7 +51,7 @@ function load(): SaveGame {
 function Fixture() {
   const [save, setSave] = useState(load), current = useRef(save);
   const [failWrite, setFailWrite] = useState(false), [failReturn, setFailReturn] = useState(false);
-  const [record, setRecord] = useState<{ ticks: number; sequence: number } | null>(null);
+  const [record, setRecord] = useState<{ ticks: number; sequence: number; destination: string; interrupted: string } | null>(null);
   const [view, setView] = useState<'garage' | 'sites' | 'routes'>('garage');
   const [siteId, setSiteId] = useState('field-cold-crown-district-2');
   const [sceneModel, setSceneModel] = useState(OPEN_FOOT_ID_V227);
@@ -75,7 +75,8 @@ function Fixture() {
     const timer = setInterval(() => {
       const raw = localStorage.getItem(TRAVERSAL_CHECKPOINT_KEY_V236);
       const cp = raw ? JSON.parse(raw) : null;
-      setRecord(cp ? { ticks: cp.segments.reduce((total: number, segment: number[]) => total + segment[3], 0), sequence: cp.sequence } : null);
+      setRecord(cp ? { ticks: cp.segments.reduce((total: number, segment: number[]) => total + segment[3], 0), sequence: cp.sequence,
+        destination: cp.navigationV239?.target?.label ?? '', interrupted: cp.navigationV239?.interrupted?.label ?? '' } : null);
     }, 500);
     return () => clearInterval(timer);
   }, []);
@@ -83,7 +84,7 @@ function Fixture() {
   return <>
     <aside className="qa-controls" aria-label="Contrôles de recette" data-qa-checkpoint-ticks={record?.ticks ?? ''}
       data-qa-checkpoint-sequence={record?.sequence ?? ''} data-qa-settled-runs={save.homeworldWildsV229?.settledRuns.length ?? 0}>
-      <details><summary>Recette V238 · {view === 'garage' ? 'campagne isolée' : 'scènes sans sauvegarde'}</summary><div className="qa-controls-panel">
+      <details><summary>Recette V239 · {view === 'garage' ? 'campagne isolée' : 'scènes sans sauvegarde'}</summary><div className="qa-controls-panel">
       <button onClick={() => { quotaFailure = !failWrite; setFailWrite(!failWrite); }}>Sauvegarde : {failWrite ? 'en échec' : 'autorisée'}</button>
       <button onClick={() => setFailReturn(!failReturn)}>Retour : {failReturn ? 'refusé' : 'autorisé'}</button>
       <button onClick={() => location.reload()}>Recharger l’essai</button>
@@ -102,7 +103,9 @@ function Fixture() {
         <option value={OPEN_FOOT_ID_V227}>À pied</option><option value="clan_hoverbike">Glisseur de clan</option><option value="sand_skimmer">Skimmer des dunes · engin d’essai</option>
         {QA_MOUNT && <option value={QA_MOUNT.id}>{QA_MOUNT.name} · monture d’essai</option>}
       </select></label>}
-      <output>{record ? `${record.ticks} pas conservés` : 'Aucune sortie en attente'} · {save.homeworldWildsV229?.settledRuns.length ?? 0} retour(s)</output>
+      <output data-qa-checkpoint-destination={record?.destination ?? ''} data-qa-checkpoint-interrupted={record?.interrupted ?? ''}>
+        {record ? `${record.ticks} pas conservés` : 'Aucune sortie en attente'} · {save.homeworldWildsV229?.settledRuns.length ?? 0} retour(s)
+        {record?.destination ? ` · Destination : ${record.destination}` : ''}</output>
       </div></details>
     </aside>
     {view !== 'garage' ? <HomeworldOpenWorldV225 key={view + sceneSite.id + sceneModel + sceneRoad.id + roadStart} modelId={sceneModel} isMount={sceneIsMount} mountBond={sceneIsMount ? 80 : 0} companions={[]} expeditions={{}}

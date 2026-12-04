@@ -20,6 +20,7 @@ import type {MountRideWriterV156} from './systems/mobility/mountRidingV156';
 import { clearTraversalCheckpointV236, createTraversalBaselineV236, newTraversalCheckpointV236, ownsTraversalCheckpointV236,
  readTraversalCheckpointV236, resumeTraversalCheckpointV236, traversalBaselineMatchesV236, writeTraversalCheckpointV236,
  type TraversalCheckpointReadV236, type TraversalCheckpointV236, type TraversalReceiptV236, type TraversalResumeV236 } from './systems/homeworldTraversalCheckpointV236';
+import { cloneTraversalNavigationIntentV239, validTraversalNavigationIntentV239 } from './systems/homeworldTraversalNavigationIntentV239';
 import styles from './MobilityGarage.module.css';
 /** V225 : traversée libre du monde natal (portes des régions, sentiers, compagnons). */
 export interface MobilityOpenWorldPortV225 { companions: OpenCompanionV225[]; expeditions: Readonly<Record<string, unknown>>; onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean;
@@ -67,8 +68,15 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   if(exit.runId!==previous.runId||JSON.stringify(exit.setup)!==JSON.stringify(previous.baseline.setup)||!traversalBaselineMatchesV236(previous,save)){
    setMessage('Le départ de cette traversée a changé. Le relevé précédent est conservé.');return false;
   }
-  if(JSON.stringify(exit.segments)===JSON.stringify(previous.segments))return ownsTraversalCheckpointV236(previous);
-  const next:TraversalCheckpointV236={...previous,sequence:previous.sequence+1,savedAt:new Date().toISOString(),segments:exit.segments.map(segment=>[...segment])};
+  if(exit.navigationV239!==undefined&&(!validTraversalNavigationIntentV239(exit.navigationV239)||
+   (exit.navigationV239.target?.transportId!==undefined&&exit.navigationV239.target.transportId!==previous.baseline.modelId))){
+   setMessage('Le repère de navigation n’est pas valide. Le dernier relevé confirmé est conservé.');return false;
+  }
+  // An older caller omits this field; only an explicit null/null intent clears its saved guidance.
+  const navigation=exit.navigationV239===undefined?previous.navigationV239:exit.navigationV239;
+  if(JSON.stringify(exit.segments)===JSON.stringify(previous.segments)&&JSON.stringify(navigation)===JSON.stringify(previous.navigationV239))return ownsTraversalCheckpointV236(previous);
+  const next:TraversalCheckpointV236={...previous,sequence:previous.sequence+1,savedAt:new Date().toISOString(),segments:exit.segments.map(segment=>[...segment]),
+   ...(navigation===undefined?{}:{navigationV239:cloneTraversalNavigationIntentV239(navigation)})};
   pendingCheckpointRef.current={previous,next};
   const result=writeTraversalCheckpointV236(next,previous);
   if(result.persisted){checkpointRef.current=next;pendingCheckpointRef.current=null;return true;}

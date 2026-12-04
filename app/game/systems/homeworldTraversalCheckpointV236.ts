@@ -7,6 +7,8 @@ import { activeHoundV147, gainBondV147, houndAptitudeV147, HOUND_APTITUDES_V147,
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
 import { HOMEWORLD_REGION_IDS_V68 } from './homeworldRegionsV68';
 import { settleWildsV229 } from './homeworldWildsV229';
+import { cloneTraversalNavigationIntentV239, validTraversalNavigationIntentV239,
+  type TraversalNavigationIntentV239 } from './homeworldTraversalNavigationIntentV239';
 import {
   OPEN_FOOT_ID_V227, replayOpenTravelV227, validTravelSegmentsV227, validTravelSetupV227,
   type OpenCompanionV225, type OpenConvoyIdV225, type OpenTravelSegmentV227, type OpenTravelSetupV227, type OpenWorldStateV225,
@@ -41,12 +43,15 @@ export interface TraversalCheckpointV236 {
   savedAt: string;
   baseline: TraversalBaselineV236;
   segments: OpenTravelSegmentV227[];
+  /** Optional guidance preferences; never inputs to simulation or settlement. */
+  navigationV239?: TraversalNavigationIntentV239;
 }
 export interface TraversalResumeV236 {
   runId: string;
   state: OpenWorldStateV225;
   setup: OpenTravelSetupV227;
   segments: OpenTravelSegmentV227[];
+  navigationV239?: TraversalNavigationIntentV239;
 }
 export interface TraversalReceiptV236 { accepted: boolean; lines: string[] }
 export type TraversalCheckpointFailureV236 = 'storage-unavailable' | 'read-failed' | 'invalid-record' | 'protected-record' | 'changed-record' | 'write-failed';
@@ -122,10 +127,15 @@ function validBaseline(value: unknown): value is TraversalBaselineV236 {
 }
 
 export function validTraversalCheckpointV236(value: unknown): value is TraversalCheckpointV236 {
-  return record(value) && keys(value, ['version', 'runId', 'leaseId', 'sequence', 'savedAt', 'baseline', 'segments']) &&
+  if (!record(value)) return false;
+  const allowed = ['version', 'runId', 'leaseId', 'sequence', 'savedAt', 'baseline', 'segments'];
+  if (Object.hasOwn(value, 'navigationV239')) allowed.push('navigationV239');
+  return keys(value, allowed) &&
     value.version === 236 && identifier(value.runId) && identifier(value.leaseId) && revision(value.sequence) &&
     typeof value.savedAt === 'string' && value.savedAt.length <= 64 && Number.isFinite(Date.parse(value.savedAt)) && validBaseline(value.baseline) &&
-    Array.isArray(value.segments) && (value.segments.length === 0 || validTravelSegmentsV227(value.segments, value.baseline.setup));
+    Array.isArray(value.segments) && (value.segments.length === 0 || validTravelSegmentsV227(value.segments, value.baseline.setup)) &&
+    (!Object.hasOwn(value, 'navigationV239') || (validTraversalNavigationIntentV239(value.navigationV239) &&
+      (!value.navigationV239.target?.transportId || value.navigationV239.target.transportId === value.baseline.modelId)));
 }
 
 function storageFor(storage?: TraversalStorageV236 | null): TraversalStorageV236 | null {
@@ -167,7 +177,8 @@ export function writeTraversalCheckpointV236(next: TraversalCheckpointV236, expe
   if (!target) return { persisted: false, failure: 'storage-unavailable' };
   if (!validTraversalCheckpointV236(next)) return { persisted: false, failure: 'invalid-record' };
   if (expected && (next.runId !== expected.runId || !same(next.baseline, expected.baseline) || next.sequence !== expected.sequence + 1 ||
-      !extendsRecordedInput(next.segments, expected.segments) || (next.leaseId !== expected.leaseId && !same(next.segments, expected.segments))))
+      !extendsRecordedInput(next.segments, expected.segments) || (next.leaseId !== expected.leaseId &&
+        (!same(next.segments, expected.segments) || !same(next.navigationV239, expected.navigationV239)))))
     return { persisted: false, failure: 'changed-record' };
   if (!expected && (next.sequence !== 0 || next.segments.length !== 0)) return { persisted: false, failure: 'changed-record' };
   if (archiveTransferPending(target)) return { persisted: false, failure: 'protected-record' };
@@ -213,6 +224,7 @@ export function resumeTraversalCheckpointV236(checkpoint: TraversalCheckpointV23
   if (!validTraversalCheckpointV236(checkpoint)) throw new TypeError('Relevé de traversée invalide.');
   const { baseline } = checkpoint;
   return { runId: checkpoint.runId, setup: clone(baseline.setup), segments: clone(checkpoint.segments),
+    ...(checkpoint.navigationV239 ? { navigationV239: cloneTraversalNavigationIntentV239(checkpoint.navigationV239) } : {}),
     state: replayOpenTravelV227(baseline.modelId, baseline, baseline.setup, checkpoint.segments, baseline.levels) };
 }
 

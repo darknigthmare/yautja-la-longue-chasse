@@ -89,7 +89,7 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   }, [modelId, isMount, startRegion, startDistrict, companions]);
   const reset = () => { setReceipt(null); setRegionId(null); setRevision(value => value + 1); };
   return <section className={styles.campaignLab} data-dev-homeworld-open>
-    <p>Le véhicule ou la monture est mis à disposition dans ce registre d’essai. Le réseau comprend des voies larges, des sentiers à pied, des passages de monture et des traversées sans trace. À l’arrêt, F permet de descendre ; le transport attend sur place et son repère reste sur la carte. Départ réel des Forges, énergie et état à 100 ; lien de monture de test à 80. Aucun transport n’est ajouté à une campagne.</p>
+    <p>Le véhicule ou la monture est mis à disposition dans ce registre d’essai. Le réseau comprend des voies larges, des sentiers à pied, des passages de monture et des traversées sans trace. Choisis un sentier piéton depuis un transport : le guidage propose une dépose accessible, puis la suite à pied. À l’arrêt, F permet de descendre ; la destination reste active et le transport attend sur place. Départ réel des Forges, énergie et état à 100 ; lien de monture de test à 80. Aucun transport n’est ajouté à une campagne.</p>
     <label>Mode de traversée<select data-dev-open-world-model value={modelId} disabled={suspended} onChange={event => {
       if (MODELS.some(item => item.id === event.target.value)) { setModelId(event.target.value); setReceipt(null); setRegionId(null); setRevision(value => value + 1); }
     }}>{MODELS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>

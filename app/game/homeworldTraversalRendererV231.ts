@@ -29,11 +29,13 @@ import {
 import { parkedTransportAtMapV238 } from './systems/homeworldTraversalTransportGuidanceV238';
 
 export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string; transportId?: string }
+export interface TraversalTransferV239 extends Vec { label: string; footRoute: readonly Vec[] }
 export interface TraversalViewV231 {
   waypoint?: TraversalWaypointV231 | null; zoom?: number; reducedMotion?: boolean;
   knownDiscoveries?: readonly string[];
   route?: readonly Vec[];
   nextPassage?: (Vec & { label: string; distance: number }) | null;
+  transferV239?: TraversalTransferV239 | null;
 }
 type Bounds = { x: number; y: number; width: number; height: number };
 type Palette = { ground: string; light: string; rock: string; shade: string; path: string; glow: string };
@@ -235,6 +237,38 @@ function drawRoadGuidanceV237(g: CanvasRenderingContext2D, route: readonly Vec[]
   }
   g.restore();
 }
+
+const TRANSFER_COLOR_V239 = '#9cc9df';
+const TRANSFER_ROUTE_POINT_LIMIT_V239 = 1024;
+function transferViewV239(s: OpenWorldStateV225, transfer?: TraversalTransferV239 | null) {
+  const W = openWorldConfigV231(s);
+  return transfer && usesRoadNetworkV237(s) && Number.isFinite(transfer.x) && Number.isFinite(transfer.y)
+    && transfer.x >= 0 && transfer.x <= W.width && transfer.y >= 0 && transfer.y <= W.height ? transfer : null;
+}
+/** A secondary sensor route belongs only to the atlas; it never creates a ground surface. */
+function drawTransferFootRouteV239(g: CanvasRenderingContext2D, route: readonly Vec[], project: (p: Vec) => Vec, compact: boolean, bounds: Bounds) {
+  if (route.length < 2 || route.length > TRANSFER_ROUTE_POINT_LIMIT_V239
+    || route.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y))) return;
+  g.save(); g.beginPath(); g.rect(bounds.x, bounds.y, bounds.width, bounds.height); g.clip();
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash(compact ? [2, 3] : [5, 6]);
+  trace(g, route, project, false); g.strokeStyle = '#10272be6'; g.lineWidth = compact ? 3.5 : 5; g.stroke();
+  g.strokeStyle = TRANSFER_COLOR_V239; g.lineWidth = compact ? 1.5 : 2.2; g.stroke(); g.restore();
+}
+function drawTransferSymbolV239(g: CanvasRenderingContext2D, p: Vec, radius: number) {
+  g.save(); g.translate(p.x, p.y); g.setLineDash([]);
+  g.fillStyle = '#14252b'; g.strokeStyle = TRANSFER_COLOR_V239; g.lineWidth = radius > 6 ? 1.7 : 1.2;
+  g.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const angle = Math.PI / 3 * i - Math.PI / 2, x = Math.cos(angle) * radius, y = Math.sin(angle) * radius;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.closePath(); g.fill(); g.stroke();
+  // Two short footprints distinguish a dismount point from a destination or parked body.
+  g.strokeStyle = '#e0f2f6'; g.lineWidth = radius > 6 ? 2 : 1;
+  g.beginPath(); g.moveTo(-radius * .23, -radius * .32); g.lineTo(-radius * .23, radius * .12);
+  g.moveTo(radius * .23, -radius * .08); g.lineTo(radius * .23, radius * .36); g.stroke(); g.restore();
+}
+const transferLabelV239 = (text: string) => text.length > 48 ? text.slice(0, 47) + '…' : text;
 
 /** Atlas interaction returns a destination only; it never moves the actor or writes a save. */
 export function traversalWaypointAtMapV232(s: OpenWorldStateV225, nx: number, ny: number): TraversalWaypointV231 | null {
@@ -559,9 +593,9 @@ function mapBase(version: 225 | 231, roadMode?: OpenWorldStateV225['mode'], comp
   mapCache.set(key, canvas); return canvas;
 }
 
-export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, waypoint?: TraversalWaypointV231 | null, compact = false, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = []) {
+export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, waypoint?: TraversalWaypointV231 | null, compact = false, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = [], transferV239?: TraversalTransferV239 | null) {
   const g = canvas?.getContext('2d'); if (!g || !canvas) return;
-  paintMap(g, { x: 0, y: 0, width: canvas.width, height: canvas.height }, s, waypoint, compact, knownDiscoveries, route);
+  paintMap(g, { x: 0, y: 0, width: canvas.width, height: canvas.height }, s, waypoint, compact, knownDiscoveries, route, transferV239);
   const known = new Set([...s.discovered, ...knownDiscoveries]);
   const sites = s.explorationVersion === 232 ? explorationSitesV232() : [];
   canvas.dataset.explorationSites = String(sites.length);
@@ -571,14 +605,16 @@ export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWo
   canvas.dataset.roadNetworkMode = s.mode;
   transportCanvasDataV238(canvas, s);
 }
-function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225, waypoint: TraversalWaypointV231 | null | undefined, compact: boolean, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = []) {
+function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225, waypoint: TraversalWaypointV231 | null | undefined, compact: boolean, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = [], transferV239?: TraversalTransferV239 | null) {
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s);
   const roadNetwork = usesRoadNetworkV237(s);
   const parked = parkedTransportForV238(s);
+  const transfer = transferViewV239(s, transferV239);
   const point = (p: Vec) => ({ x: b.x + p.x / W.width * b.width, y: b.y + p.y / W.height * b.height });
   g.save(); g.fillStyle = '#0a100fe8'; g.fillRect(b.x - 6, b.y - 6, b.width + 12, b.height + 12);
   g.drawImage(mapBase(version, roadNetwork ? s.mode : undefined, compact), b.x, b.y, b.width, b.height); g.strokeStyle = '#a998655c'; g.lineWidth = 1; g.strokeRect(b.x, b.y, b.width, b.height);
   if (!roadNetwork) for (const trail of s.openTrails) { trace(g, openTrailV225(trail, version), point, false); g.setLineDash([3, 3]); g.strokeStyle = '#c9bf8e88'; g.stroke(); } g.setLineDash([]);
+  if (transfer) drawTransferFootRouteV239(g, transfer.footRoute, point, compact, b);
   if (route.length > 1) {
     if (roadNetwork) drawRoadGuidanceV237(g, route, point, compact);
     else {
@@ -619,6 +655,13 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
     if (!compact) { g.strokeStyle = '#152019'; g.lineWidth = 4; g.strokeText(region.name, p.x, p.y + 22); g.fillText(region.name, p.x, p.y + 22); }
   }
   if (parked) drawParkedTransportMarkerV238(g, point(parked), s.isMount, compact);
+  if (transfer) {
+    const p = point(transfer); drawTransferSymbolV239(g, p, compact ? 5 : 9);
+    if (!compact) label(g, transferLabelV239(transfer.label), {
+      x: Math.max(b.x + 95, Math.min(b.x + b.width - 95, p.x)),
+      y: Math.max(b.y + 16, Math.min(b.y + b.height - 38, p.y - 17)),
+    }, 12, TRANSFER_COLOR_V239);
+  }
   if (waypoint) { const p = point(waypoint); g.strokeStyle = '#eed39a'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, compact ? 6 : 12, 0, Math.PI * 2); g.stroke(); }
   const p = point(s); g.translate(p.x, p.y); g.rotate(s.heading); g.fillStyle = '#faffed'; g.beginPath(); g.moveTo(compact ? 5 : 10, 0); g.lineTo(compact ? -3 : -6, compact ? -3 : -6); g.lineTo(compact ? -3 : -6, compact ? 3 : 6); g.closePath(); g.fill();
   g.restore();
@@ -629,6 +672,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const version = s.worldVersion ?? 225, W = openWorldConfigV231(s), cw = canvas.width, ch = canvas.height;
   const roadNetwork = usesRoadNetworkV237(s);
   const parked = parkedTransportForV238(s);
+  const transfer = transferViewV239(s, options.transferV239);
   const mobilityAction = parked ? traversalMobilityActionV238(s) : null;
   const recoveringTransport = !!parked && options.waypoint?.transportId === s.modelId;
   const viewWidth = Math.max(760, Math.min(1440, cw * 1.15));
@@ -860,6 +904,19 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     else drawTransportPoseV238(g, p, s.mode, s.modelId, s.heading, zoom);
   });
   actors.sort((a, b) => a.depth - b.depth); for (const actor of actors) actor.draw();
+  let transferWorldVisible = false;
+  if (transfer && inBounds(transfer, bounds, 80)) {
+    const p = project(transfer, z(transfer));
+    transferWorldVisible = p.x >= -80 && p.x <= cw + 80 && p.y >= -80 && p.y <= ch + 80;
+    if (transferWorldVisible) {
+      // A local projected signal, not a lane decal or a change to the physical parking point.
+      g.save(); g.strokeStyle = TRANSFER_COLOR_V239; g.lineWidth = 1.7 * zoom; g.setLineDash([5 * zoom, 4 * zoom]);
+      g.beginPath(); g.ellipse(p.x, p.y, 42 * zoom, 18 * zoom, 0, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.moveTo(p.x, p.y - 8 * zoom); g.lineTo(p.x, p.y - 31 * zoom); g.stroke(); g.restore();
+      drawTransferSymbolV239(g, { x: p.x, y: p.y - 42 * zoom }, 10 * zoom);
+      label(g, transferLabelV239(transfer.label), { x: p.x, y: p.y - 64 * zoom }, 13 * zoom, TRANSFER_COLOR_V239);
+    }
+  }
   for (const convoy of openConvoysForV231(s)) if (s.convoy?.id === convoy.id) {
     const target = s.convoy.loaded ? convoy.to : convoy.from;
     if (inBounds(target, bounds)) { const p = project(target, z(target)); g.strokeStyle = '#ffd792'; g.lineWidth = 3 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 70 * zoom, 40 * zoom, 0, 0, Math.PI * 2); g.stroke(); label(g, 'E · ' + (s.convoy.loaded ? 'Livrer' : 'Charger'), { x: p.x, y: p.y + 60 * zoom }, 16 * zoom); }
@@ -869,7 +926,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const vignette = g.createRadialGradient(cw * .5, ch * .5, ch * .2, cw * .5, ch * .5, cw * .72);
   vignette.addColorStop(0, '#00000000'); vignette.addColorStop(1, '#000a0866'); g.fillStyle = vignette; g.fillRect(0, 0, cw, ch);
   const mw = Math.min(190, Math.max(110, cw * .18)), mh = mw * .75;
-  paintMap(g, { x: cw - mw - 24, y: ch - mh - 155, width: mw, height: mh }, s, options.waypoint, true, options.knownDiscoveries, options.route);
+  paintMap(g, { x: cw - mw - 24, y: ch - mh - 155, width: mw, height: mh }, s, options.waypoint, true, options.knownDiscoveries, options.route, transfer);
   if (options.waypoint) {
     const target = options.nextPassage ?? options.waypoint;
     const distance = Math.hypot(target.x - s.x, target.y - s.y), p = project(target, z(target));
@@ -895,6 +952,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   canvas.dataset.traversalRoutePoints = String(options.route?.length ?? 0);
   canvas.dataset.nextPassageX = options.nextPassage ? String(options.nextPassage.x) : '';
   canvas.dataset.nextPassageY = options.nextPassage ? String(options.nextPassage.y) : '';
+  canvas.dataset.transferWorldVisibleV239 = String(transferWorldVisible);
   transportCanvasDataV238(canvas, s);
   canvas.dataset.parkedTransportVisible = String(!!parked && inBounds(parked, bounds, 280));
   canvas.dataset.parkedTransportArt = parkedArt;
