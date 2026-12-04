@@ -50,6 +50,10 @@ export default function RecentSpriteLibraryV85({onClose}:{onClose:()=>void}){
   <div className={styles.recoveredPacks} aria-label="Dernières sources livrées">
    <button type="button" data-recovered-pack="customisation" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('archive-customisation-lot05-20261204');resetPage();}}>Customisation · {RECENT_SPRITE_LIBRARY_V85.nativeArchiveCustomisationFiles20261204} sélections</button>
    <button type="button" data-recovered-pack="customisation-pr257" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('customisation-lot08-pr257-sources');resetPage();}}>Customisation · LOT08 · {RECENT_SPRITE_LIBRARY_V85.nativeCustomisationPr257Sources} sources</button>
+   <button type="button" data-recovered-pack="customisation-pr257-lot09" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('customisation-lot09-pr257-sources');resetPage();}}>Customisation · LOT09 · {RECENT_SPRITE_LIBRARY_V85.nativeCustomisationPr257Lot09Sources} sources</button>
+   <button type="button" data-recovered-pack="xeno-reconstructed-states" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('xeno-prime-reconstruction-20261204');resetPage();}}>Xeno Prime · {RECENT_SPRITE_LIBRARY_V85.nativeXenoReconstructedStates20261204} états reconstruits</button>
+   <button type="button" data-recovered-pack="badlands-reconstructed-sources" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('badlands-recovery-20261204-sources');resetPage();}}>Badlands · {RECENT_SPRITE_LIBRARY_V85.nativeBadlandsReconstructedSources20261204} sources reconstruites</button>
+   <button type="button" data-recovered-pack="badlands-v15-native" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('badlands-v15-native-20261204');resetPage();}}>Badlands · V15 · {RECENT_SPRITE_LIBRARY_V85.nativeBadlandsV15Sources20261204} originaux publiés</button>
    <button type="button" data-recovered-pack="homeworld" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('archive-homeworld-batch50-20261204');resetPage();}}>Homeworld · {RECENT_SPRITE_LIBRARY_V85.nativeArchiveHomeworldFiles20261204} décors</button>
    <button type="button" data-recovered-pack="trophy-gallery" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('archive-trophy-gallery-v1-20261204');resetPage();}}>Galerie des trophées · {RECENT_SPRITE_LIBRARY_V85.nativeArchiveTrophyGalleryFiles20261204} décors</button>
    <button type="button" data-recovered-pack="pit-references" onClick={()=>{setQuery('');setKind('');setGroup('');setIncludeHistory(false);setPack('archive-pit-references-v1-20261204');resetPage();}}>The PIT · {RECENT_SPRITE_LIBRARY_V85.nativeArchivePitReferenceFiles20261204} références</button>
@@ -72,7 +76,15 @@ export default function RecentSpriteLibraryV85({onClose}:{onClose:()=>void}){
      {selected.sourceDelivery&&<p><a href={selected.sourceDelivery.url} target="_blank" rel="noopener noreferrer">Livraison Git publiée · PR #{selected.sourceDelivery.pullRequest}</a></p>}
      {record&&<ul>{record.constraints.map((constraint,index)=><li key={index}>{constraint}</li>)}</ul>}
      {!!record?.historicalVariants.length&&<p>Autres fiches de cette identité : {record.historicalVariants.length}. Activez l’historique pour les consulter.</p>}
-    </details></div><a href={selected.src} target="_blank" rel="noopener noreferrer">Image originale</a></figcaption>
+    </details>
+    {!!selected.sourceReferences?.length&&<details data-source-references-v85><summary>Bases natives de comparaison</summary>{selected.sourceReferenceBasis&&<p>{selected.sourceReferenceBasis}</p>}{selected.sourceReferences.map((reference,index)=>typeof reference==='string'
+    ?<p key={`${reference}-${index}`}><a data-source-reference-url-v85 href={reference} target="_blank" rel="noopener noreferrer" style={{overflowWrap:'anywhere'}}>{reference}</a></p>
+    :<figure key={reference.id}>
+    <figcaption>{reference.id} · {reference.label}</figcaption><a href={reference.src} target="_blank" rel="noopener noreferrer"><img src={reference.src} alt={`Base native ${reference.id} · ${reference.label}`} width={reference.width} height={reference.height} loading="lazy" style={{width:'100%',height:300,objectFit:'contain'}}/></a>
+    <p>{reference.width} × {reference.height} · <a href={reference.src} target="_blank" rel="noopener noreferrer">Ouvrir cette base native</a></p>
+    {reference.publicationUrl&&<p><a data-source-reference-publication-v85 href={reference.publicationUrl} target="_blank" rel="noopener noreferrer">Publication source · {reference.publicationLabel??reference.label}</a></p>}
+    </figure>)}</details>}
+   </div><a href={selected.src} target="_blank" rel="noopener noreferrer">Image originale</a></figcaption>
   </figure>}
   <div className={styles.grid}>{visible.map(asset=><button type="button" key={asset.id} className={styles.card} aria-pressed={asset.id===selected?.id} onClick={()=>setSelectedId(asset.id)}>
    <SourceImageV85 asset={asset} thumbnail/><strong>{asset.label}</strong><small>{asset.groupLabel} · {asset.version}</small><small>{asset.preferredVersion?'Version préférée de cette identité':'Version conservée ou provisoire'}</small>

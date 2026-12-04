@@ -1,0 +1,108 @@
+{
+  "scope": "Read-only browser compositing of native PNGs over contrast backgrounds; no image file pixels changed.",
+  "images": [
+    {
+      "src": "/base-037.png",
+      "width": 1536,
+      "height": 1024,
+      "complete": true
+    },
+    {
+      "src": "/new-037.png",
+      "width": 1536,
+      "height": 1024,
+      "complete": true
+    },
+    {
+      "src": "/base-038.png",
+      "width": 1774,
+      "height": 887,
+      "complete": true
+    },
+    {
+      "src": "/new-038.png",
+      "width": 1774,
+      "height": 887,
+      "complete": true
+    },
+    {
+      "src": "/base-039.png",
+      "width": 1024,
+      "height": 1536,
+      "complete": true
+    },
+    {
+      "src": "/new-039.png",
+      "width": 1024,
+      "height": 1536,
+      "complete": true
+    },
+    {
+      "src": "/base-040.png",
+      "width": 1536,
+      "height": 1024,
+      "complete": true
+    },
+    {
+      "src": "/new-040.png",
+      "width": 1536,
+      "height": 1024,
+      "complete": true
+    },
+    {
+      "src": "/base-041.png",
+      "width": 1536,
+      "height": 1024,
+      "complete": true
+    },
+    {
+      "src": "/new-041.png",
+      "width": 1536,
+      "height": 1024,
+      "complete": true
+    },
+    {
+      "src": "/base-045.png",
+      "width": 1536,
+      "height": 1024,
+      "complete": true
+    },
+    {
+      "src": "/new-045.png",
+      "width": 1536,
+      "height": 1024,
+      "complete": true
+    },
+    {
+      "src": "/base-044.png",
+      "width": 1254,
+      "height": 1254,
+      "complete": true
+    },
+    {
+      "src": "/new-044.png",
+      "width": 1254,
+      "height": 1254,
+      "complete": true
+    },
+    {
+      "src": "/base-059.png",
+      "width": 1672,
+      "height": 941,
+      "complete": true
+    },
+    {
+      "src": "/new-059.png",
+      "width": 1671,
+      "height": 941,
+      "complete": true
+    }
+  ],
+  "screenshots": [
+    "comparison-white.png",
+    "comparison-magenta.png",
+    "comparison-dark.png"
+  ],
+  "pageErrors": [],
+  "status": "passed"
+}

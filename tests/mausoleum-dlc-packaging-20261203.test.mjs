@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { relative, resolve } from "node:path";
 import test from "node:test";
 import { APP_ORIGIN, CSP, documentPolicy } from "../desktop/protocol.mjs";
 import { installedDlcPreparationSteps } from "../scripts/prepare-installed-dlc.mjs";
@@ -65,4 +65,18 @@ test("local PREY recipes remain stamped and the preparation orchestrator respect
   assert.equal(localSteps.find(step => step.id === "prey").args[0], resolve("dlc/prey-2022/tools/prepare-runtime.mjs"));
   assert.deepEqual(installedDlcPreparationSteps(process.cwd(), true).map(step => step.id), ["pit-packs"]);
   assert.equal(pkg.scripts["build:production"], "node scripts/build-production-v94.mjs");
+});
+
+test("desktop provenance stamps all current film roots, image overlays and every DLC preparation recipe", async () => {
+  const { DESKTOP_SOURCE_PATHS } = await import("../scripts/stamp-desktop-build.mjs");
+  const catalogue = JSON.parse(readFileSync("app/game/data/archiveDlcCatalogue.json", "utf8"));
+  for (const pack of catalogue) {
+    assert.ok(DESKTOP_SOURCE_PATHS.includes(pack.sourceRoot), pack.id);
+    for (const overlay of pack.assetOverlays ?? []) assert.ok(DESKTOP_SOURCE_PATHS.includes(overlay.sourceRoot), overlay.sourceRoot);
+  }
+  for (const step of installedDlcPreparationSteps(process.cwd(), false)) assert.ok(DESKTOP_SOURCE_PATHS.includes(relative(process.cwd(), step.args[0])), step.id);
+  assert.ok(DESKTOP_SOURCE_PATHS.includes("scripts/prepare-installed-dlc.mjs"));
+  assert.ok(DESKTOP_SOURCE_PATHS.includes("dlc/the-pit/packs"));
+  const source = readFileSync("scripts/prepare-archive-dlc-runtime.mjs", "utf8");
+  for (const [, helper] of source.matchAll(/from "\.\/lib\/([^"\n]+\.mjs)"/g)) assert.ok(DESKTOP_SOURCE_PATHS.includes("scripts/lib/" + helper), helper);
 });

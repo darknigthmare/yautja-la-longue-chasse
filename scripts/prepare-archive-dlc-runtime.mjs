@@ -4,10 +4,13 @@ import { lstat, mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/
 import { dirname, extname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Script } from "node:vm";
+import { adaptFilmVisuals } from "./lib/archive-film-visuals-20261204.mjs";
+import { adaptAvpFilmVisuals } from "./lib/avp-film-visuals-20261204.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const CATALOGUE_PATH = "app/game/data/archiveDlcCatalogue.json";
 const RUNTIME_EXTENSIONS = new Set([".js", ".css", ".json", ".svg", ".png", ".webp", ".jpg", ".jpeg", ".gif", ".ogg", ".wav", ".mp3", ".mp4", ".woff", ".woff2"]);
+const ART_EXTENSIONS = new Set([".svg", ".png", ".webp", ".jpg", ".jpeg", ".gif"]);
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 
 /** Serialized into each player's own document; never changes the host window's APIs. */
@@ -192,7 +195,8 @@ const ACTIONS = new Map([
 ]);
 
 export function adaptArchiveSource(source, pack) {
-  let code = source;
+  let code = adaptFilmVisuals(source, pack.id);
+  if (pack.id === "avp-2004-predator") code = adaptAvpFilmVisuals(code);
   if (pack.id === "killer-of-killers" && code.includes("new ResizeObserver(resize).observe(canvas)")) {
     // The recovered player resized its observed canvas synchronously and caused a ResizeObserver loop.
     const originalResize = 'function resize(){const r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.floor(r.width*DPR));canvas.height=Math.max(1,Math.floor(r.height*DPR))}new ResizeObserver(resize).observe(canvas);';
@@ -234,12 +238,14 @@ export async function buildArchiveDlcFiles(pack, root = ROOT) {
   const original = await readFile(sourceEntry);
   let html = original.toString("utf8");
   if (!/<canvas\b/i.test(html) || !/<head\b/i.test(html) || !/<\/body>/i.test(html)) throw new Error(`${pack.id}: no standalone game document`);
-  async function collect(path) {
-    const absolute = safeChild(sourceRoot, path), info = await lstat(absolute);
+  async function collect(path, fromRoot = sourceRoot, artOnly = false) {
+    const absolute = safeChild(fromRoot, path), info = await lstat(absolute);
     if (info.isSymbolicLink()) throw new Error(`${pack.id}: symlink in runtime`);
     if (info.isDirectory()) {
-      for (const entry of (await readdir(absolute)).sort()) await collect(path + "/" + entry);
+      for (const entry of (await readdir(absolute)).sort()) await collect(path + "/" + entry, fromRoot, artOnly);
     } else if (info.isFile() && RUNTIME_EXTENSIONS.has(extname(path))) {
+      if (artOnly && !ART_EXTENSIONS.has(extname(path))) throw new Error(`${pack.id}: recovered overlay must contain only images`);
+      if (files.has(path)) throw new Error(`${pack.id}: recovered overlay cannot replace a latest runtime file: ${path}`);
       const content = await readFile(absolute);
       const prepared = extname(path) === ".js" ? adaptArchiveSource(content.toString("utf8"), pack) : content;
       if (extname(path) === ".js") new Script(prepared, { filename: path });
@@ -247,6 +253,12 @@ export async function buildArchiveDlcFiles(pack, root = ROOT) {
     } else throw new Error(`${pack.id}: non-runtime file ${path}`);
   }
   for (const path of pack.include) await collect(path);
+  if (pack.assetOverlays !== undefined && !Array.isArray(pack.assetOverlays)) throw new Error("Invalid asset overlays");
+  for (const overlay of pack.assetOverlays ?? []) {
+    const overlayRoot = safeChild(root, overlay.sourceRoot), info = await lstat(overlayRoot);
+    if (info.isSymbolicLink() || !info.isDirectory() || !Array.isArray(overlay.include)) throw new Error("Invalid asset overlay source");
+    for (const path of overlay.include) await collect(path, overlayRoot, true);
+  }
   let inlineIndex = 0;
   html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (whole, attributes, code) => {
     if (/\bsrc\s*=/i.test(attributes)) return whole;

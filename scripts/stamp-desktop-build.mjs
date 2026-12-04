@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { createReadStream } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -12,7 +12,14 @@ const PREY_DLC_PATHS = [
   "dlc/prey-2022/v0.6.0/src", "dlc/prey-2022/v0.6.0/assets/icons",
   "dlc/prey-2022/runtime", "dlc/prey-2022/tools/prepare-runtime.mjs", "dlc/prey-2022/tools/attach-sprites.mjs", "dlc/prey-2022/tools/attach-scenery.mjs", "dlc/prey-2022/tools/attach-props.mjs",
 ];
-export const DESKTOP_SOURCE_PATHS = [...PREY_DLC_PATHS, "app", "desktop", "public", "package.json", "package-lock.json", "tsconfig.json", "scripts/stamp-desktop-build.mjs", "scripts/package-desktop.mjs", "scripts/archive-desktop.mjs"];
+// Generated film players are ignored by Git; stamp their actual inputs, including recovered image overlays.
+const archiveCatalogue = JSON.parse(readFileSync(new URL("../app/game/data/archiveDlcCatalogue.json", import.meta.url), "utf8"));
+const FILM_DLC_SOURCE_PATHS = archiveCatalogue.flatMap(pack => [pack.sourceRoot, ...(pack.assetOverlays ?? []).map(overlay => overlay.sourceRoot)]);
+const DLC_PREPARATION_PATHS = ["scripts/prepare-installed-dlc.mjs", "scripts/prepare-archive-dlc-runtime.mjs",
+  "scripts/lib/archive-film-visuals-20261204.mjs", "scripts/lib/avp-film-visuals-20261204.mjs",
+  "scripts/prepare-pit-dlc-packs.mjs", "dlc/the-pit/packs"];
+export const DESKTOP_SOURCE_PATHS = [...new Set([...PREY_DLC_PATHS, ...FILM_DLC_SOURCE_PATHS, ...DLC_PREPARATION_PATHS,
+  "app", "desktop", "public", "package.json", "package-lock.json", "tsconfig.json", "scripts/stamp-desktop-build.mjs", "scripts/package-desktop.mjs", "scripts/archive-desktop.mjs"])];
 const sha256 = file => new Promise((resolve, reject) => { const hash = createHash("sha256"); const stream = createReadStream(file); stream.on("data",chunk=>hash.update(chunk)); stream.on("error",reject); stream.on("end",()=>resolve(hash.digest("hex"))); });
 export async function desktopSourceStamp() {
   const listed = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ...DESKTOP_SOURCE_PATHS], { cwd: root, encoding: "utf8" });

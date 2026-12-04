@@ -19,8 +19,17 @@ import archiveRecovery20261204 from '../data/archiveRecoveredSprites20261204.jso
 import trophyRecovery20261204 from '../data/archiveRecoveredTrophySources20261204.json';
 import pitReferenceRecovery20261204 from '../data/archiveRecoveredPitReferences20261204.json';
 import customisationGitPr257 from '../data/archiveRecoveredCustomisationPr257.json';
+import customisationGitPr257Lot09 from '../data/archiveRecoveredCustomisationPr257Lot09.json';
+import xenoRecoveredStates20261204 from '../data/buriedCradleRecoveredStates20261204.json';
+import badlandsRecovery20261204 from '../data/badlandsSourceRecovery20261204.json';
+import badlandsNativeV15Sources20261204 from '../data/badlandsNativeV15Sources20261204.json';
 
 export type RecentSpriteKindV85='npc'|'fauna'|'flora'|'synthetic'|'texture'|'ship'|'equipment'|'reference'|'decor';
+export interface RecentSpriteReferenceV85 {
+ readonly id:string;readonly label:string;readonly src:string;readonly sourcePath:string;
+ readonly sha256:string;readonly width:number;readonly height:number;
+ readonly publicationUrl?:string;readonly publicationLabel?:string;
+}
 export interface RecentSpriteSourceV85 {
  readonly id:string;readonly identityId:string;readonly label:string;readonly packId:string;readonly packLabel:string;
  readonly version:string;readonly priority:number;readonly preferredVersion:boolean;readonly kind:RecentSpriteKindV85;
@@ -35,8 +44,12 @@ export interface RecentSpriteSourceV85 {
  readonly sourceLimits?:readonly string[];
  readonly nativeNature?:string;
  readonly selectionPolicy?:'latest-selected-only';
- readonly runtimeUse?:'source-library-review';
+ readonly runtimeUse?:'source-library-review'|'post-boss-scenery';
  readonly sourceDelivery?:{readonly kind:'git-commit';readonly repository:string;readonly commit:string;readonly pullRequest:number;readonly url:string};
+ // Earlier Badlands imports retain URL-only references. New deliveries can
+ // also expose a local native copy with dimensions and source provenance.
+ readonly sourceReferences?:readonly (string|RecentSpriteReferenceV85)[];
+ readonly sourceReferenceBasis?:string;
 }
 /** Original imported pixels and their historical versions. This registry never
  * starts a pack script, grants a reward, swaps a costume or synthesizes frames. */
@@ -75,7 +88,18 @@ const npcEntriesV615=npcProductionV615.assets as readonly RecentSpriteSourceV85[
 const enforcerAlternativeEntriesV107=enforcerAlternativesV107.assets as readonly RecentSpriteSourceV85[];
 // Latest selected originals are available for review. Their equipment/decor/reference
 // kinds keep them outside the NPC body consumers and do not imply a fitted rig.
-const archiveRecoveryEntries20261204=[...archiveRecovery20261204.assets,...trophyRecovery20261204.assets,...pitReferenceRecovery20261204.assets,...customisationGitPr257.assets] as readonly RecentSpriteSourceV85[];
+// Add later deliveries through their own manifests so each historical receipt
+// keeps its source commit, selection and review status.
+const archiveRecoveryEntries20261204=[
+ ...archiveRecovery20261204.assets,
+ ...trophyRecovery20261204.assets,
+ ...pitReferenceRecovery20261204.assets,
+ ...customisationGitPr257.assets,
+ ...customisationGitPr257Lot09.assets,
+ ...xenoRecoveredStates20261204.assets,
+ ...badlandsRecovery20261204.assets,
+ ...badlandsNativeV15Sources20261204.assets,
+] as readonly RecentSpriteSourceV85[];
 const supersededBadlandsV85=new Map<string,string>();
 for(const asset of [...badlandsEntriesV85,...completionEntriesV87])if(asset.supersedesIdentityId)supersededBadlandsV85.set(asset.supersedesIdentityId,asset.identityId);
 for(const note of [...badlandsLatest.sourceCorrectionNotes,...driveCompletion.sourceCorrectionNotes] as readonly {id:number;fields?:{superseded_by_asset_id?:number;morphology_corrected_by_asset_id?:number}}[]){
@@ -93,6 +117,10 @@ export const RECENT_SPRITE_LIBRARY_V85={...source,assets:RECENT_SPRITE_ASSETS_V8
  nativeArchiveTrophyGalleryFiles20261204:trophyRecovery20261204.summary.selectedPngs,
  nativeArchivePitReferenceFiles20261204:pitReferenceRecovery20261204.summary.selectedPngs,
  nativeCustomisationPr257Sources:customisationGitPr257.summary.selectedPngs,
+ nativeCustomisationPr257Lot09Sources:customisationGitPr257Lot09.summary.selectedPngs,
+ nativeXenoReconstructedStates20261204:xenoRecoveredStates20261204.summary.selectedPngs,
+ nativeBadlandsReconstructedSources20261204:badlandsRecovery20261204.summary.selectedPngs,
+ nativeBadlandsV15Sources20261204:badlandsNativeV15Sources20261204.summary.selectedPngs,
  nativeGarrisonFilesV86:driveGarrisons.summary.nativePngFiles,
  nativeRecoveredFilesV87:driveCompletion.summary.newDistinctPngFiles+driveArchiveAudit.summary.newDistinctPngFiles+driveNewDeposits.summary.newDistinctPngFiles,
  nativeRecoveredFilesV88:driveHistoricalRecoveryV88.summary.newDistinctPngFiles,
@@ -104,7 +132,7 @@ export const RECENT_SPRITE_LIBRARY_V85={...source,assets:RECENT_SPRITE_ASSETS_V8
  nativeNpcFilesV615:npcProductionV615.summary.nativePngFiles,
  nativeEnforcerAlternativeFilesV107:enforcerAlternativesV107.summary.nativePngFiles,
  uniqueReferencedHashes:new Set(RECENT_SPRITE_ASSETS_V85.map(asset=>asset.sha256)).size,
- packs:[...archiveRecovery20261204.packs,...trophyRecovery20261204.packs,...pitReferenceRecovery20261204.packs,...customisationGitPr257.packs,...source.packs,{id:'drive-latest',label:'Derniers fichiers Drive · 7 octobre',version:'2026-10-07',priority:85,archive:'Fichiers Drive reçus individuellement',insideArchive:null,sha256:'',pngEntriesImported:driveEntriesV85.length,recordEntries:0,status:'source-import-authored-no-qa'},
+ packs:[...archiveRecovery20261204.packs,...trophyRecovery20261204.packs,...pitReferenceRecovery20261204.packs,...customisationGitPr257.packs,...customisationGitPr257Lot09.packs,...xenoRecoveredStates20261204.packs,...badlandsRecovery20261204.packs,...badlandsNativeV15Sources20261204.packs,...source.packs,{id:'drive-latest',label:'Derniers fichiers Drive · 7 octobre',version:'2026-10-07',priority:85,archive:'Fichiers Drive reçus individuellement',insideArchive:null,sha256:'',pngEntriesImported:driveEntriesV85.length,recordEntries:0,status:'source-import-authored-no-qa'},
   {id:'badlands-latest',label:'Badlands · ajouts V8 à V13',version:'V8–V13',priority:93,archive:'Six lots d’ajouts Drive',insideArchive:null,sha256:'',pngEntriesImported:badlandsEntriesV85.length,recordEntries:6,status:'source-import-authored-no-qa'},
   {id:'approved-hunters',label:'Portraits et créatures · sources récentes',version:'V14 / Wolf V1 profil V2',priority:94,archive:'Drive · dossier images validées PHG',insideArchive:null,sha256:'',pngEntriesImported:approvedHunterEntriesV85.length,recordEntries:7,status:'source-import-authored-no-qa'},...driveGarrisons.packs,...driveCompletion.packs,...driveArchiveAudit.packs,...driveNewDeposits.packs,...driveHistoricalRecoveryV88.packs,...driveReferenceRecoveryV89.packs,...enforcerProductionV611.packs,...enforcerProductionV612.packs,...enforcerProductionV613.packs,...enforcerProductionV614.packs,...npcProductionV615.packs,...enforcerAlternativesV107.packs]};
 export const RECENT_SPRITE_PREFERRED_V85=RECENT_SPRITE_ASSETS_V85.filter(asset=>asset.preferredVersion);
