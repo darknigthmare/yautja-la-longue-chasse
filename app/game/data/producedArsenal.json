@@ -20,6 +20,10 @@
         "y": 1440
       },
       "pivotStatus": "model-assisted-native-visual-candidate",
+      "muzzle": {
+        "x": 480,
+        "y": 60
+      },
       "registration": {
         "anchor": "hand-grip",
         "rigPivot": {
@@ -491,6 +495,10 @@
         "y": 435
       },
       "pivotStatus": "model-assisted-native-visual-candidate",
+      "muzzle": {
+        "x": 1335,
+        "y": 255
+      },
       "registration": {
         "anchor": "hand-grip",
         "rigPivot": {
@@ -878,6 +886,10 @@
         "y": 1327
       },
       "pivotStatus": "model-assisted-native-visual-candidate",
+      "muzzle": {
+        "x": 364,
+        "y": 24
+      },
       "registration": {
         "anchor": "hand-grip",
         "rigPivot": {
@@ -1225,6 +1237,10 @@
         "y": 1050
       },
       "pivotStatus": "model-assisted-native-visual-candidate",
+      "muzzle": {
+        "x": 561,
+        "y": 115
+      },
       "registration": {
         "anchor": "hand-grip",
         "rigPivot": {
@@ -1263,6 +1279,10 @@
         "y": 550
       },
       "pivotStatus": "model-assisted-native-visual-candidate",
+      "muzzle": {
+        "x": 116,
+        "y": 355
+      },
       "registration": {
         "anchor": "hand-grip",
         "rigPivot": {
@@ -1920,6 +1940,10 @@
         "y": 1070
       },
       "pivotStatus": "model-assisted-native-visual-candidate",
+      "muzzle": {
+        "x": 455,
+        "y": 30
+      },
       "registration": {
         "anchor": "hand-grip",
         "rigPivot": {

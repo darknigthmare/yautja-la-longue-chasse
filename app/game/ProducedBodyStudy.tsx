@@ -36,7 +36,7 @@ export default function ProducedBodyStudy({ appearance }: {
   if (!study) return <p className={styles.empty} data-produced-body-empty>
     {appearance.phgBodyReferenceIdV177
       ? "Aucune étude plein corps dédiée à cette référence Hunting Grounds."
-      : "Aucune étude plein corps disponible pour cette combinaison."}
+      : "Aucune étude équipée dédiée à cette combinaison."}
   </p>;
   const asset = producedBodyStudyView(study, view);
   const profileHint = asset.view === "profile-left"
@@ -47,7 +47,7 @@ export default function ProducedBodyStudy({ appearance }: {
 
   return <section className={styles.study} aria-labelledby={headingId} data-produced-body-study={study.id}>
     <header className={styles.header}>
-      <h3 id={headingId}>Gabarit de référence</h3>
+      <h3 id={headingId}>Étude de référence</h3>
       <span>{study.bodyRole === "equipped-study" ? "Étude équipée" : "Gabarit de travail"}</span>
     </header>
     {studies.length > 1 && <div className={styles.choice}>
@@ -56,7 +56,7 @@ export default function ProducedBodyStudy({ appearance }: {
         {studies.map(candidate => <option key={candidate.id} value={candidate.id}>{candidate.label}</option>)}
       </select>
     </div>}
-    <div className={styles.views} role="group" aria-label="Vues disponibles du gabarit">
+    <div className={styles.views} role="group" aria-label="Vues disponibles de l’étude">
       {study.views.map(candidate => <button key={candidate.id} type="button"
         aria-pressed={candidate.view === asset.view} onClick={() => setView(candidate.view)}>
         {PRODUCED_BODY_VIEW_LABELS[candidate.view]}

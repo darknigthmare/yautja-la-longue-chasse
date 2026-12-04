@@ -19,7 +19,8 @@ const bundle = await build({
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/hunterRig.ts";
-    export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, resolveHunterWeaponAttack } from "./app/game/systems/huntSystems.ts";
+    export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, hunterWeaponChargeRatio, resolveHunterWeaponAttack } from "./app/game/systems/huntSystems.ts";
+    export { PILOT_MISSION_ID, OSERIS_VERTICAL_BOUNDS } from "./app/game/systems/metroidvaniaPilot.ts";
   `, resolveDir: root, loader: "ts" },
   bundle: true, packages: "external", format: "cjs", platform: "node", target: "es2022",
   jsx: "automatic", write: false, logLevel: "silent",
@@ -32,7 +33,7 @@ const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "clamp", "selectedHandWeapon", "equippedWeapon",
   "applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer", "drawHunterHandWeapon", "drawHunterWristCannon",
-  "hunterWeaponProjectileOrigin", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon"];
+  "hunterWeaponProjectileOrigin", "solveProducedRifleAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -46,6 +47,7 @@ const runtime = runInNewContext(`${code}\n({${names.join(",")}})`, {
   // Cosmetic processing and field work are inactive for these uncolored weapon
   // layers; the real pose solver, bone matrices and Canvas transforms all run.
   pieceZoneColorsV148: () => null, currentHuntFieldWorkV112: () => null,
+  isHeld: (input, action) => input.held.has(action),
   forceDecloak() {}, announce() {}, queueSound() {}, emitNoise() {},
   ACHERON_VACUUM_MISSION: "other-mission",
 });
@@ -178,21 +180,93 @@ test("the actual DOM and Canvas agree on native firing axes and exact grips on b
   }
 });
 
-test("new ranged shots originate at the hand actually rendered, with or without aiming", () => {
-  for (const weaponId of ["rifle", "energy-rifle", "spear-gun", "grappling-hook"]) {
-    for (const aiming of [false, true]) for (const facing of [-1, 1]) {
-      const aimAngle = facing > 0 ? -0.5 : Math.PI + 0.5;
-      const f = fixture(weaponId, undefined, aiming, facing, aimAngle);
+test("each produced rifle fires from its visible native launch point across aim, facing and body scale", () => {
+  const entries = m.PRODUCED_ARSENAL.filter(entry => ["rifle", "energy-rifle", "spear-gun"].includes(entry.binding.id));
+  assert.equal(entries.length, 6);
+  for (const entry of entries) {
+    for (const aiming of [false, true]) for (const facing of [-1, 1])
+      for (const localAim of [-0.65, 0, 0.65]) for (const height of [96, 153.6]) {
+      const aimAngle = facing > 0 ? localAim : Math.PI - localAim;
+      const f = fixture(entry.binding.id, entry.id, aiming, facing, aimAngle);
+      f.state.player.height = height;
+      assert.ok(f.visual.muzzle, entry.id);
       const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, aiming ? aimAngle : undefined);
       const canvas = canvasRecorder();
       runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
-      const renderedGrip = point(canvas.draws[0].matrix, f.visual.pivot);
-      runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory);
+      const renderedMuzzle = point(canvas.draws[0].matrix, f.visual.muzzle);
+      assert.ok(Math.hypot(renderedMuzzle.x - frame.anchors.handGrip.x,
+        renderedMuzzle.y - frame.anchors.handGrip.y) > 3, `${entry.id}: launch point is beyond the hand`);
+      runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
       assert.equal(f.state.projectiles.length, 1);
-      pointClose(f.state.projectiles[0], renderedGrip);
-      pointClose(f.state.projectiles[0], frame.anchors.handGrip);
+      pointClose(f.state.projectiles[0], renderedMuzzle, 1e-8, `${entry.id}:${aiming}:${facing}:${localAim}:${height}`);
+      directionClose({ x: f.state.projectiles[0].velocityX, y: f.state.projectiles[0].velocityY }, aimAngle);
     }
   }
+});
+
+test("the grappling hook still launches from the rendered hand", () => {
+  for (const aiming of [false, true]) for (const facing of [-1, 1]) {
+    const aimAngle = facing > 0 ? -0.5 : Math.PI + 0.5;
+    const f = fixture("grappling-hook", undefined, aiming, facing, aimAngle);
+    const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, aiming ? aimAngle : undefined);
+    const canvas = canvasRecorder();
+    runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+    pointClose(f.state.projectiles[0], point(canvas.draws[0].matrix, f.visual.pivot));
+    pointClose(f.state.projectiles[0], frame.anchors.handGrip);
+  }
+});
+
+test("rifle targeting agrees with the native muzzle rendered after the aim update", () => {
+  const entries = m.PRODUCED_ARSENAL.filter(entry => ["rifle", "energy-rifle", "spear-gun"].includes(entry.binding.id));
+  for (const entry of entries) for (const facing of [-1, 1]) {
+    const aimAngle = facing > 0 ? 0.45 : Math.PI - 0.45;
+    const f = fixture(entry.binding.id, entry.id, true, facing, aimAngle);
+    Object.assign(f.state, { enemies: [], boss: { active: false }, cameraX: 0, cameraY: 0,
+      world: { missionId: "ordinary", width: 2000, floorY: 700 } });
+    f.state.player.aimPoint = { x: 0, y: 0 };
+    const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, aimAngle);
+    const canvas = canvasRecorder();
+    runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    const muzzle = point(canvas.draws[0].matrix, f.visual.muzzle);
+    const target = { x: muzzle.x + facing * 160, y: muzzle.y - 60 };
+    const input = { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: target };
+    runtime.updateAimState(f.state, input, f.loadout, 1 / 60, f.inventory, f.appearance);
+    const updatedFrame = runtime.solvePlayerRigFrame(f.state, f.state.player, f.state.player.aimAngle);
+    const updatedCanvas = canvasRecorder();
+    runtime.drawHunterHandWeapon(updatedCanvas.context, f.state, f.loadout, f.assets, updatedFrame, f.appearance);
+    const updatedMuzzle = point(updatedCanvas.draws[0].matrix, f.visual.muzzle);
+    directionClose({ x: target.x - updatedMuzzle.x, y: target.y - updatedMuzzle.y }, f.state.player.aimAngle, 1e-5);
+    pointClose(f.state.player.aimPoint, target);
+  }
+});
+
+test("a newly aimed rifle shot reaches the pointer after a nearby angle or facing change", t => {
+  const entries = m.PRODUCED_ARSENAL.filter(entry => ["rifle", "energy-rifle", "spear-gun"].includes(entry.binding.id));
+  let worst = { error: 0, case: "" };
+  for (const entry of entries) for (const initialFacing of [-1, 1]) for (const targetSide of [-1, 1])
+    for (const separation of [90, 180]) for (const verticalOffset of [-70, 30]) {
+    const initialAngle = initialFacing > 0 ? 0.6 : Math.PI - 0.6;
+    const f = fixture(entry.binding.id, entry.id, true, initialFacing, initialAngle);
+    Object.assign(f.state, { enemies: [], boss: { active: false }, cameraX: 0, cameraY: 0,
+      world: { missionId: "ordinary", width: 2000, floorY: 700 } });
+    f.state.player.aimPoint = { x: 0, y: 0 };
+    const target = { x: f.state.player.x + f.state.player.width / 2 + targetSide * separation,
+      y: f.state.player.y + f.state.player.height * 0.45 + verticalOffset };
+    runtime.updateAimState(f.state, { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: target },
+      f.loadout, 1 / 60, f.inventory, f.appearance);
+    runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+    const shot = f.state.projectiles[0];
+    assert.ok(shot, entry.id);
+    const dx = target.x - shot.x, dy = target.y - shot.y;
+    const speed = Math.hypot(shot.velocityX, shot.velocityY);
+    const error = Math.abs(dx * shot.velocityY - dy * shot.velocityX) / speed;
+    const label = `${entry.id}:from${initialFacing}:to${targetSide}:range${separation}:y${verticalOffset}`;
+    assert.ok(dx * shot.velocityX + dy * shot.velocityY > 0, `${label}: target lies ahead of the visible barrel`);
+    if (error > worst.error) worst = { error, case: label };
+  }
+  t.diagnostic(`96 final trajectories; maximum pointer-ray error ${worst.error} px (${worst.case})`);
+  assert.ok(worst.error < 0.01, `Final projectile misses pointer by ${worst.error} px (${worst.case})`);
 });
 
 test("the authored legacy bow aim convention remains unchanged in both renderers", () => {

@@ -1,5 +1,42 @@
 {
   "schemaVersion": 1,
+  "studyPolicies": [
+    {
+      "studyId": "super-balanced-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Images et preuves antérieures conservées ; aucune équivalence canonique ou validation 1:1 acquise."
+    },
+    {
+      "studyId": "huntress-balanced-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Cette étude ne représente pas la Valkyrie équipée de Hunting Grounds. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "huntress-lean-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Valkyrie n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "elder-balanced-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude équipée de Greyback est une référence individuelle distincte. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "elder-powerful-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Greyback n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "young-lean-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude de novice adulte ne devient pas une référence canonique de Scar. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "berserker-neca-equipped-lot12",
+      "disposition": "archived-reference-mismatch",
+      "reason": "LOT12 : tentative conservée uniquement dans les archives après comparaison à la source NECA. Tête, mandibules et thorax amplifiés, plaques et coiffure réinterprétées, lame issue du poing non démontrée par la référence. Aucun remplacement actif du Berserker existant et aucune fidélité 1:1 validée."
+    }
+  ],
   "assets": [
     {
       "id": "classic-balanced-city-reference-body",
@@ -483,6 +520,52 @@
         "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
       ],
       "note": "Profil gauche : côté anatomique gauche visible, regard vers la gauche de l’image. Vue du gabarit d’entraînement anthracite du LOT08, avec crâne gris et rouge et dreadlocks conservés ; détails latéraux réinterprétés et membres éloignés masqués. La photo NECA Series 2 est issue de l’archive de production antérieure ; son URL n’a pas été revalidée ce lot. Ce gabarit générique ne constitue ni le costume Berserker du film ni le Berserker PHG, et ne valide pas le rig. Marges visibles : 14 px en haut et 22 px en bas, plus courtes que demandé.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "elder-balanced-greyback-equipped-front-lot12",
+      "studyId": "elder-greyback-equipped-lot12",
+      "label": "Greyback · tenue équipée de référence",
+      "bodyMorphId": "elder",
+      "buildId": "balanced",
+      "profileIds": [
+        "elder-greyback-screen"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "equipped-study",
+      "view": "front",
+      "src": "/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "efd70a0717091b8b4d4f2fcb853a46f068d9a195ea5f5b39695713fcf34e0ae4",
+      "sourceUrls": [
+        "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+      ],
+      "note": "Étude frontale de Greyback équipé depuis la photo entière NECA Ultimate Elder. Filet, armure asymétrique, canon d’épaule et accessoires de chasse présents ; aucune tenue d’entraînement. Tête et thorax légèrement amplifiés, posture redressée ; gravures, trophées et mailles réinterprétés. Résidus alpha faibles aux bords et marges verticales courtes. Référence individuelle limitée au profil Greyback et au gabarit elder-balanced ; aucune équivalence à tous les Anciens, animation ou fidélité 1:1 validée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "berserker-neca-equipped-front-lot12",
+      "studyId": "berserker-neca-equipped-lot12",
+      "label": "Berserker démasqué · étude équipée NECA Series 2",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "profileIds": [
+        "super-berserker-screen"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "equipped-study",
+      "view": "front",
+      "src": "/assets/produced-bodies/berserker-neca-equipped-front-lot12.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "c6684e2f6ac9ace33384e784f522c195e10bb19528ba0c6416aee04f90685323",
+      "sourceUrls": [
+        "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+      ],
+      "note": "Tenue équipée identifiable sans pull, mais tête, mandibules et thorax amplifiés ; plaques et coiffure réinterprétées. La lame paraît sortir du poing et son implantation ne correspond pas clairement à la source. Conservation documentaire après revue indépendante root, avec politique archived-reference-mismatch ; cette tentative ne devient pas une nouvelle référence active. Source de groupe limitée à667×500 pixels. Marges verticales courtes et résidus alpha faibles aux bords. Aucune fidélité1:1 ni validation humaine acquise.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
     }

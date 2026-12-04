@@ -121,6 +121,16 @@ test("bad asset identity, duplicate models and invalid family bindings are not c
   assert.ok(!m.compileProducedArsenalCatalogue(badAsset).entries.some(entry => entry.id === first.id));
 });
 
+test("a firearm without its native launch point is not exposed as an equipable model", () => {
+  const firearms = raw.entries.filter(entry => ["rifle", "energy-rifle", "spear-gun", "wrist-cannon"].includes(entry.binding.id));
+  assert.equal(firearms.length, 7);
+  for (const entry of firearms) {
+    const bad = structuredClone(raw);
+    delete bad.assets.find(asset => asset.id === entry.defaultAssetId).muzzle;
+    assert.ok(!m.compileProducedArsenalCatalogue(bad).entries.some(item => item.id === entry.id), entry.id);
+  }
+});
+
 test("native grip maps exactly to the same rig pivot under scale and rotation", () => {
   const visual = m.producedArsenalEntryVisual(m.producedArsenalById("samurai-katana-neca"));
   const sourcePivot = { x: 120, y: 680 }, rigPivot = { x: 218, y: 229 };

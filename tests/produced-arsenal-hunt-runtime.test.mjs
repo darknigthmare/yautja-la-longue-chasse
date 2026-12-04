@@ -26,7 +26,7 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const names = [
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer",
-  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "hunterWeaponProjectileOrigin",
+  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "hunterWeaponProjectileOrigin", "solveProducedRifleAim",
   "selectWeaponSlot", "wristCannonActionBlocked", "wristCannonAimAngle",
   "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",
@@ -64,9 +64,8 @@ function nativeRuntime() {
     stepHuntPlasmaLock() { throw new Error("a hand weapon must not acquire the shoulder-caster lock"); },
     solvePlayerRigFrame: (_state, _player, handAim, wristAim) => {
       rigAimAngles.push(handAim);
-      if (wristAim !== undefined) return m.solveHunterRig({ pose: "idle", phase: 0, facing: _player.facing,
-        wristAimAngle: wristAim, aimAngle: _player.aimAngle });
-      return { facing: _player.facing, anchors: { handGrip: { x: 100, y: 50 }, muzzle: { x: 70, y: 10 } } };
+      return m.solveHunterRig({ pose: "idle", phase: 0, facing: _player.facing,
+        handAimAngle: handAim, wristAimAngle: wristAim, aimAngle: _player.aimAngle });
     },
     drawRegisteredLayer: (_context, image, _frame, bone, options) => {
       if (!image) return false;
@@ -229,18 +228,21 @@ test("new melee families enter the real melee runtime and the whip restrains onl
   }
 });
 
-test("the energy rifle charges, fires from the hand, spends its real energy and never uses a caster lock", () => {
+test("the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock", () => {
   const runtime = nativeRuntime(), f = fixture("energy-rifle");
   const input = { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: { x: 700, y: 50 } };
   runtime.updateAimState(f.state, input, f.loadout, 1.3, f.inventory, { biomaskId: "jungle" });
   assert.equal(f.state.player.weaponChargeSeconds, 1.3);
   assert.equal(f.state.plasmaLock, null);
   f.state.plasmaLock = { progress: 1, point: { x: 100, y: -400 } };
+  f.state.player.aimAngle = 0;
   const attack = m.resolveHunterWeaponAttack("energy-rifle", m.effectiveWeaponStats("energy-rifle", 0), 1.3);
   runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory);
   assert.equal(f.state.projectiles.length, 1);
   const shot = f.state.projectiles[0];
-  assert.equal(shot.x, 100); assert.equal(shot.y, 50); assert.equal(shot.velocityY, 0);
+  const hand = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, handAimAngle: 0, aimAngle: 0 }).anchors.handGrip;
+  assert.ok(Math.hypot(shot.x - hand.x, shot.y - hand.y) > 3);
+  assert.equal(shot.velocityY, 0, "a shoulder lock never redirects a rifle shot");
   assert.equal(shot.splashRadius, 68); assert.equal(shot.damage, attack.damage);
   assert.equal(f.state.player.energy, 100 - attack.energyCost);
   assert.equal(f.state.player.weaponChargeSeconds, 0);

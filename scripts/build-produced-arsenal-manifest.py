@@ -179,6 +179,10 @@ def build(inventory, files):
             default = next(asset for asset in main_assets if "long" in asset["assetId"])
         if not any(visual["assetId"] == default["assetId"] and visual["role"] == "main" for visual in visuals):
             raise ValueError(f"Default view is not a complete main image for {group['id']}")
+        if binding["id"] in ("rifle", "energy-rifle", "spear-gun", "wrist-cannon"):
+            for visual in visuals:
+                if visual["role"] == "main" and not source_assets[visual["assetId"]].get("sourceMuzzle"):
+                    raise ValueError(f"Missing source muzzle for {visual['assetId']}")
         entry = {
             "id": group["id"], "label": group.get("label_fr") or LABELS.get(group["id"], main_assets[0]["label_fr"]),
             "family": family, "character": source_items.get(main_assets[0]["root_id"], {}).get("family_label_fr", main_assets[0]["family"]),

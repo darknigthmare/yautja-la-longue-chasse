@@ -15,6 +15,7 @@ const result = await build({
     export * from "./app/game/producedBodyStudies.ts";
     export { default as ProducedBodyStudy } from "./app/game/ProducedBodyStudy.tsx";
     export { applyHunterLookChoice } from "./app/game/hunterLookAppearance.ts";
+    export { HUNTER_MORPHOLOGY_PROFILES_V185, applyHunterMorphologyProfileV185 } from "./app/game/hunterMorphologyProfilesV185.ts";
     export { PHG_BODY_REFERENCES_V177, applyPhgBodyReferenceV177 } from "./app/game/phgCustomizationReferencesV177.ts";
     export { defaultSave, normalizeHunterAppearanceV146 } from "./app/game/save.ts";
   `, resolveDir: root, loader: "ts" },
@@ -31,7 +32,7 @@ const fixture = (id, fields = {}) => ({
   label: "Étude de contrôle", bodyMorphId: "classic", buildId: "balanced", profileIds: [],
   matchWithoutProfile: true, view: "front", ...fields,
 });
-const compile = assets => m.compileProducedBodyStudies({ schemaVersion: 1, assets });
+const compile = (assets, studyPolicies = []) => m.compileProducedBodyStudies({ schemaVersion: 1, assets, studyPolicies });
 
 test("body studies follow the exact morph and build and never borrow a missing body's illustration", () => {
   const catalogue = compile([fixture("classic-balanced"), fixture("classic-lean", { buildId: "lean" }),
@@ -52,24 +53,111 @@ test("a named morphology profile cannot inherit an unrelated reference image", (
   assert.deepEqual(m.producedBodyStudiesFor({ bodyMorphId: "classic", morphologyProfileIdV185: "alpha-neca-founder" }, catalogue), []);
 });
 
-test("named Hunting Grounds references cannot inherit a generic body through their approximate morph", () => {
+test("named Hunting Grounds references require a dedicated identity and an exact build", () => {
+  const dedicated = fixture("valkyrie-only", { bodyMorphId: "huntress", phgReferenceIds: ["valkyrie"], matchWithoutProfile: false });
+  const catalogue = compile([fixture("generic"), dedicated,
+    fixture("film-berserker", { bodyMorphId: "super", profileIds: ["super-berserker-screen"] })]);
   for (const reference of m.PHG_BODY_REFERENCES_V177) {
     const appearance = m.applyPhgBodyReferenceV177(m.defaultSave().appearance, reference.id);
     for (const archetype of m.PRODUCED_BODY_ARCHETYPES.filter(item => item.bodyMorphId === appearance.bodyMorphId)) {
-      assert.deepEqual(m.producedBodyStudiesFor({ ...appearance, bodyBuildIdV180: archetype.buildId }), [],
+      assert.deepEqual(m.producedBodyStudiesFor({ ...appearance, bodyBuildIdV180: archetype.buildId }, catalogue).map(study => study.id),
+        reference.id === "valkyrie" && archetype.buildId === "balanced" ? ["valkyrie-only"] : [],
         `${reference.id} must not inherit ${archetype.key}`);
     }
   }
   assert.deepEqual(m.producedBodyStudiesFor({ bodyMorphId: "super", morphologyProfileIdV185: "super-berserker-screen",
-    phgBodyReferenceIdV177: "berserker-m" }), [], "a film anatomy profile cannot bypass the PHG reference");
+    phgBodyReferenceIdV177: "berserker-m" }, catalogue), [], "a film anatomy profile cannot bypass the PHG reference");
 
   const selected = m.applyPhgBodyReferenceV177(m.defaultSave().appearance, "valkyrie");
   const restored = m.normalizeHunterAppearanceV146(JSON.parse(JSON.stringify(selected)));
   assert.equal(restored.phgBodyReferenceIdV177, "valkyrie");
-  assert.deepEqual(m.producedBodyStudiesFor(restored), []);
+  assert.deepEqual(m.producedBodyStudiesFor(restored, catalogue).map(study => study.id), ["valkyrie-only"]);
   const generic = m.applyHunterLookChoice(restored, "bodyMorphId", "huntress");
   assert.equal(generic.phgBodyReferenceIdV177, undefined);
-  assert.ok(m.producedBodyStudiesFor(generic).some(study => study.id === "huntress-balanced-training"));
+  assert.deepEqual(m.producedBodyStudiesFor(generic, catalogue), [], "a named PHG image is never a generic huntress template");
+  assert.deepEqual(m.producedBodyStudiesFor(generic), [], "retired training clothing is not offered as a replacement");
+});
+
+test("archived clothing remains in the catalogue but cannot be selected as a body reference", () => {
+  const reason = "Tenue originale non canonique conservée uniquement dans les archives.";
+  const catalogue = compile([fixture("retired", { bodyRole: "neutral-working-template" }), fixture("equipped")],
+    [{ studyId: "retired", disposition: "archived-noncanonical-clothing", reason }]);
+  assert.equal(catalogue.length, 2, "archiving does not delete the authored asset");
+  assert.equal(catalogue[0].disposition, "archived-noncanonical-clothing");
+  assert.equal(catalogue[0].dispositionReason, reason);
+  assert.deepEqual(m.producedBodyStudiesFor({ bodyMorphId: "classic" }, catalogue).map(study => study.id), ["equipped"]);
+  const archived = m.PRODUCED_BODY_STUDIES.filter(asset => asset.disposition === "archived-noncanonical-clothing");
+  assert.equal(archived.length, 20);
+  assert.deepEqual([...new Set(archived.map(asset => asset.studyId))].sort(), [
+    "elder-balanced-training", "elder-powerful-training", "huntress-balanced-training",
+    "huntress-lean-training", "super-balanced-training", "young-lean-training",
+  ]);
+  for (const archetype of m.PRODUCED_BODY_ARCHETYPES) {
+    const appearance = { bodyMorphId: archetype.bodyMorphId, bodyBuildIdV180: archetype.buildId };
+    const markup = renderToStaticMarkup(createElement(m.ProducedBodyStudy, { appearance }));
+    for (const asset of archived) assert.ok(!markup.includes(asset.src) && !markup.includes(`value="${asset.studyId}"`), asset.id);
+  }
+});
+
+test("equipped references take priority over any active original working template", () => {
+  const catalogue = compile([fixture("working", { bodyRole: "neutral-working-template" }), fixture("equipped")]);
+  assert.deepEqual(m.producedBodyStudiesFor({ bodyMorphId: "classic" }, catalogue).map(study => study.id), ["equipped", "working"]);
+});
+
+test("the retained Greyback study is dedicated while the mismatched Berserker attempt stays archived", () => {
+  const greyback = m.PRODUCED_BODY_STUDIES.find(asset => asset.id === "elder-balanced-greyback-equipped-front-lot12");
+  const berserker = m.PRODUCED_BODY_STUDIES.find(asset => asset.id === "berserker-neca-equipped-front-lot12");
+  assert.equal(greyback?.disposition, "active");
+  assert.deepEqual(greyback.profileIds, ["elder-greyback-screen"]);
+  assert.equal(greyback.matchWithoutProfile, false);
+  assert.equal(berserker?.disposition, "archived-reference-mismatch");
+  assert.ok(berserker.dispositionReason);
+  const named = { bodyMorphId: "elder", bodyBuildIdV180: "balanced", morphologyProfileIdV185: "elder-greyback-screen" };
+  assert.deepEqual(m.producedBodyStudiesFor(named).map(study => study.id), ["elder-greyback-equipped-lot12"]);
+  for (const appearance of [
+    { ...named, bodyBuildIdV180: "lean" }, { ...named, bodyBuildIdV180: "powerful" },
+    { ...named, phgBodyReferenceIdV177: "elder" }, { bodyMorphId: "elder", bodyBuildIdV180: "balanced" },
+  ]) assert.ok(!m.producedBodyStudiesFor(appearance).some(study => study.id === greyback.studyId));
+  const markup = renderToStaticMarkup(createElement(m.ProducedBodyStudy, { appearance: named }));
+  assert.ok(markup.includes(`data-produced-body-asset="${greyback.id}"`));
+  assert.ok(markup.includes(`width="${greyback.width}" height="${greyback.height}"`));
+  assert.match(markup, /Étude de référence/);
+  assert.match(markup, /fidélité 1:1 à vérifier/);
+  assert.equal([...markup.matchAll(/aria-pressed=/g)].length, 1, "only the real front view is offered");
+  for (const appearance of [
+    { bodyMorphId: "super", bodyBuildIdV180: "balanced" },
+    { bodyMorphId: "super", bodyBuildIdV180: "balanced", morphologyProfileIdV185: "super-berserker-screen" },
+    { bodyMorphId: "super", bodyBuildIdV180: "balanced", phgBodyReferenceIdV177: "berserker-m" },
+  ]) {
+    assert.ok(!m.producedBodyStudiesFor(appearance).some(study => study.id === berserker.studyId));
+    assert.ok(!renderToStaticMarkup(createElement(m.ProducedBodyStudy, { appearance })).includes(berserker.src));
+  }
+});
+
+test("named Greyback selection persists without absorbing an unrelated PHG identity", () => {
+  const base = { ...m.defaultSave().appearance, producedArsenalSelections: { rifle: "emissary-neca-rifle" } };
+  for (const [id, bodyMorphId] of [["elder-greyback-screen", "elder"]]) {
+    const reference = m.HUNTER_MORPHOLOGY_PROFILES_V185.find(profile => profile.id === id);
+    assert.equal(reference?.classType, "screen-individual");
+    assert.equal(reference?.assetStatus, "reference-only-no-certified-1to1-rig");
+    const fromPhg = m.applyPhgBodyReferenceV177(base, "valkyrie");
+    const chosen = m.applyHunterLookChoice(fromPhg, "morphologyProfileIdV185", id);
+    assert.equal(chosen.phgBodyReferenceIdV177, undefined);
+    assert.equal(chosen.morphologyProfileIdV185, id);
+    assert.equal(chosen.bodyMorphId, bodyMorphId);
+    const restored = m.normalizeHunterAppearanceV146(JSON.parse(JSON.stringify(chosen)));
+    assert.equal(restored.morphologyProfileIdV185, id);
+    assert.equal(restored.biomaskId, base.biomaskId);
+    assert.equal(restored.armorStyleId, base.armorStyleId);
+    assert.deepEqual(restored.producedArsenalSelections, base.producedArsenalSelections);
+    const backToPhg = m.applyPhgBodyReferenceV177(restored, "valkyrie");
+    assert.equal(backToPhg.morphologyProfileIdV185, undefined);
+    assert.equal(backToPhg.phgBodyReferenceIdV177, "valkyrie");
+    const catalogue = compile([fixture("named", { bodyMorphId, profileIds: [id], matchWithoutProfile: false })]);
+    assert.deepEqual(m.producedBodyStudiesFor({ bodyMorphId }, catalogue), []);
+    assert.deepEqual(m.producedBodyStudiesFor({ ...restored, bodyBuildIdV180: "balanced" }, catalogue).map(study => study.id), ["named"]);
+    assert.deepEqual(m.producedBodyStudiesFor({ ...restored, bodyBuildIdV180: "lean" }, catalogue), []);
+  }
 });
 
 test("views retain their true angle and missing views do not become reflected profiles or a synthetic rear", () => {
@@ -102,9 +190,16 @@ test("invalid assets and ambiguous study or view identities are rejected", () =>
   assert.deepEqual(compile([fixture("x", { src: "/assets/produced-bodies/../private.png" })]), []);
   assert.deepEqual(compile([fixture("x", { bodyMorphId: "young", buildId: "colossal" })]), []);
   assert.deepEqual(compile([fixture("x", { profileIds: ["feral-prey-screen"] })]), []);
+  assert.deepEqual(compile([fixture("x", { phgReferenceIds: ["unknown-phg"], matchWithoutProfile: false })]), []);
+  assert.deepEqual(compile([fixture("x", { phgReferenceIds: ["valkyrie"], matchWithoutProfile: false })]), []);
+  assert.deepEqual(compile([fixture("x", { bodyMorphId: "huntress", phgReferenceIds: ["valkyrie"] })]), []);
   assert.deepEqual(compile([fixture("x", { studyId: "same" }), fixture("y", { studyId: "same" })]), []);
   assert.deepEqual(compile([fixture("x", { studyId: "same" }), fixture("y", { studyId: "same", view: "rear", buildId: "lean" })]), []);
   assert.deepEqual(m.compileProducedBodyStudies({ schemaVersion: 9, assets: [] }), []);
+  assert.deepEqual(compile([fixture("x")], [{ studyId: "missing", disposition: "archived-noncanonical-clothing", reason: "Retirée" }]), []);
+  assert.deepEqual(compile([fixture("x")], [{ studyId: "x", disposition: "unrecognized", reason: "Retirée" }]), []);
+  const retired = { studyId: "x", disposition: "archived-noncanonical-clothing", reason: "Retirée" };
+  assert.deepEqual(compile([fixture("x")], [retired, retired]), []);
 });
 
 test("retained native PNGs are published with matching identities, dimensions and hashes", () => {
@@ -152,7 +247,7 @@ test("the actual rendered study uses native art dimensions and keeps its fixed-r
 test("an unavailable named reference displays an empty state without broken images or active view buttons", () => {
   for (const appearance of [
     { bodyMorphId: "classic", bodyBuildIdV180: "balanced", morphologyProfileIdV185: "alpha-neca-founder" },
-    { bodyMorphId: "huntress", phgBodyReferenceIdV177: "valkyrie" },
+    { bodyMorphId: "huntress", bodyBuildIdV180: "powerful", phgBodyReferenceIdV177: "valkyrie" },
     { bodyMorphId: "huntress", phgBodyReferenceIdV177: "cleopatra" },
     { bodyMorphId: "super", phgBodyReferenceIdV177: "berserker-m" },
   ]) {

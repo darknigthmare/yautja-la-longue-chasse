@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "reviewer": "canonical_bodies_lot12",
+  "producer": "root",
+  "independentOfGeneration": true,
+  "humanArtValidated": false,
+  "scope": "Comparaison visuelle des pixels natifs à la référence photographique fournie ; métadonnées alpha lues sans modifier l’image. Ni contrôle du rig, ni essai navigateur, ni certification canonique.",
+  "assets": [
+    {
+      "id": "elder-balanced-greyback-equipped-front-lot12",
+      "studyId": "elder-greyback-equipped-lot12",
+      "assetPath": "public/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+      "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-21399a63-dba9-4ac7-9ce4-cdae5a7a63cb.png",
+      "sha256": "efd70a0717091b8b4d4f2fcb853a46f068d9a195ea5f5b39695713fcf34e0ae4",
+      "reference": {
+        "path": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/elder-neca-ultimate-front.jpg",
+        "url": "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/",
+        "sha256": "963c4bd3b173ca76e356f9c2bfeb5ea21e33e65f183426d1a41bc366fb0dd069",
+        "dimensions": [
+          1707,
+          2560
+        ],
+        "visuallyInspected": true,
+        "coverage": "Personnage entier ; jambes et pieds visibles dans la photo source."
+      },
+      "visuallyInspected": true,
+      "reviewVerdict": "retained-study",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "findings": {
+        "outfit": "Le filet sur le torse et les cuisses, les plaques métalliques, les sangles et les accessoires de chasse ont remplacé la tenue anthracite originale. Aucun pull ni pantalon humain ajouté.",
+        "asymmetry": "La plaque thoracique et la grande épaulière restent du côté gauche anatomique, à droite de l’image, avec le canon au-dessus ; bras droit avec tissu brun et brassard distincts. L’asymétrie est conservée.",
+        "identity": "Dôme crânien pâle sillonné, mandibules, anneaux sous la bouche et dreadlocks à perles dorées permettent de reconnaître la référence Elder/Greyback.",
+        "equipment": "Canon d’épaule, filet, bandoulière diagonale, trophées osseux, pistolet doré fixé horizontalement à la ceinture, objet rond à la hanche, protections des jambes et pieds griffus sont présents dans les mêmes zones générales que la source.",
+        "completeness": "Un personnage entier du sommet du crâne aux doigts de pied. Aucun membre supplémentaire manifeste. Les deux mains restent dégagées.",
+        "framing": "Pose frontale de référence globalement reprise, mais tête moins inclinée, buste plus redressé et jambes légèrement régularisées. Le rendu est une étude recréée, pas un détourage exact de la photo.",
+        "proportions": "Le rapport tête/corps et la largeur du torse paraissent un peu augmentés ; la longueur apparente des jambes et les formes de certaines plaques diffèrent légèrement de la figurine.",
+        "smallDetails": "Les gravures, les contours des plaques, la disposition et la forme des petits trophées ainsi que des mailles sont réinterprétés. L’éclairage neutre réduit les reflets orange de la photographie.",
+        "alpha": "RGBA avec une zone extérieure largement alpha0. Résidus alpha faibles jusqu’aux bords : ce n’est pas un détourage parfaitement propre. Le halo noir/gris affiché dans l’aperçu ne doit pas être décrit comme opaque sur la seule base de l’affichage."
+      },
+      "nativeChecks": {
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "bytes": 2247718,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1062926,
+        "alphaBoundsAboveZero": [
+          2,
+          20,
+          1004,
+          1536
+        ],
+        "alphaBoundsAtLeast8": [
+          113,
+          58,
+          878,
+          1503
+        ],
+        "alphaBoundsAtLeast128": [
+          113,
+          59,
+          877,
+          1502
+        ],
+        "alphaBorderMax": 1,
+        "softwarePixelEdits": 0,
+        "nativePixelsModified": false
+      },
+      "retentionReason": "Référence équipée individuelle utile pour Greyback, fidèle aux grandes zones de costume observables et sans tenue humaine inventée. Maintenir le profil exact elder-greyback-screen et la mention étude non validée ; ne pas l’étendre à tous les Anciens.",
+      "limits": [
+        "Aucune fidélité 1:1 certifiée.",
+        "Aucun angle latéral ni dos produit par cette image.",
+        "Aucun raccord au corps animé ou au gameplay vérifié par cette revue.",
+        "Marges verticales inférieures aux 8% demandés : 58 px en haut et 33 px en bas pour alpha≥8."
+      ]
+    },
+    {
+      "id": "young-balanced-scar-equipped-three-quarter-lot12",
+      "studyId": "scar-equipped-lot12",
+      "reviewVerdict": "not-reviewable-no-output",
+      "visuallyInspected": false,
+      "generatedOriginal": null,
+      "assetPath": null,
+      "reason": "Le journal du producteur consigne un refus en sortie du service image ; aucun PNG à comparer.",
+      "producerLog": "production/customisation-lot12/body-generation-greyback-scar.json",
+      "reportedError": {
+        "code": "moderation_blocked",
+        "stage": "output",
+        "categories": [
+          "other"
+        ],
+        "requestId": "3f7619f1-25ed-4c3c-b129-fa30b1af1754"
+      },
+      "retryCount": 0,
+      "humanArtValidated": false
+    }
+  ]
+}

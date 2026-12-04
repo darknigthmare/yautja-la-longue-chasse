@@ -101,8 +101,12 @@ export function applyPhgBodyReferenceV177(appearance: HunterAppearance, id: stri
     return { ...appearance, presetId: "custom", phgBodyReferenceIdV177: undefined };
   }
   const reference = phgBodyReferenceV177(id);
-  return reference ? { ...appearance, presetId: "custom",
-    bodyMorphId: reference.closestRuntimeMorph, phgBodyReferenceIdV177: reference.id } : appearance;
+  if (!reference) return appearance;
+  const next: HunterAppearance = { ...appearance, presetId: "custom",
+    bodyMorphId: reference.closestRuntimeMorph, phgBodyReferenceIdV177: reference.id };
+  // The chosen PHG identity replaces a previously selected film / figure profile.
+  delete next.morphologyProfileIdV185;
+  return next;
 }
 
 export type PhgCoverageV177 = "existing-partial" | "reference-only";

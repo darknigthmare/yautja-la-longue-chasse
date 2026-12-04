@@ -28,7 +28,7 @@ export interface ProducedArsenalAsset {
   readonly bounds: ProducedArsenalBounds;
   /** Source-pixel grip, never a physical measurement or canonical dimension. */
   readonly pivot: ProducedArsenalPoint;
-  /** Inspected source-pixel barrel opening, projected by the exact rendered model transform. */
+  /** Inspected native launch point, projected by the exact rendered model transform. */
   readonly muzzle?: ProducedArsenalPoint;
   readonly pivotStatus: string;
   readonly registration: ProducedArsenalRegistration;
@@ -133,7 +133,7 @@ export function compileProducedArsenalCatalogue(raw: unknown): {
         state: spec.state as ProducedArsenalVisualState }));
     }
     if (visuals.length !== entry.visuals.length || !visuals.some(visual => visual.id === entry.defaultAssetId && visual.role === "main")) continue;
-    if (entry.binding.id === "wrist-cannon" &&
+    if (["rifle", "energy-rifle", "spear-gun", "wrist-cannon"].includes(entry.binding.id) &&
       visuals.some(visual => visual.role === "main" && !visual.muzzle)) continue;
     entries.push(Object.freeze({ ...entry, binding: Object.freeze({ ...entry.binding }),
       visuals: Object.freeze(visuals) }) as unknown as ProducedArsenalEntry);

@@ -162,6 +162,7 @@ export type HunterOfficialSelectionsV181 = Partial<Record<HunterOfficialSlotV181
 /** V185: sourced morphological individuals/families, never 17 proven biological species. */
 export type HunterMorphologyProfileIdV185 =
   | "classic-jungle-screen" | "super-berserker-screen" | "feral-prey-screen"
+  | "elder-greyback-screen"
   | "alpha-neca-founder" | "spiked-tail-kenner" | "hornhead-life-and-death"
   | "stalker-kenner-glow" | "ghost-kenner-series16" | "nightstorm-kenner"
   | "clan-leader-kenner" | "viper-serpent-clan" | "bionic-phg"

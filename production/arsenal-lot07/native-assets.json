@@ -425,7 +425,17 @@
       "sha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7",
       "bytes": 968186,
       "reference_source": "https://necaonline.com/2017/05/predator-7-scale-action-figure-ultimate-ahab-predator/",
-      "declared_reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1"
+      "declared_reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "sourceMuzzle": {
+        "x": 480,
+        "y": 60
+      },
+      "muzzleStatus": "model-assisted-candidate-native-launch-point",
+      "muzzleNotesFr": [
+        "Point de sortie de travail à l’extrémité antérieure visible du fusil biomécanique ; aucune ouverture interne cachée n’est supposée.",
+        "LOT12 : point projeté par la transformation native et la main réellement affichées, sans modifier les pixels, le pivot, l’échelle ou l’équilibrage.",
+        "Calibration visuelle de travail ; non certifiée 1:1, sans mesure physique ni validation artistique humaine."
+      ]
     },
     {
       "assetId": "ahab-spear-r2",
@@ -695,7 +705,17 @@
       "sha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
       "bytes": 1765795,
       "reference_source": "https://www.toyark.com/2019/01/22/neca-predator-series-18-figures-toyark-photo-shoot-329884",
-      "declared_reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1"
+      "declared_reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1",
+      "sourceMuzzle": {
+        "x": 1335,
+        "y": 255
+      },
+      "muzzleStatus": "model-assisted-candidate-native-launch-point",
+      "muzzleNotesFr": [
+        "Point de sortie de travail au centre du bord antérieur évasé visible, à droite du PNG natif.",
+        "LOT12 : point projeté par la transformation native et la main réellement affichées, sans modifier les pixels, le pivot, l’échelle ou l’équilibrage.",
+        "Calibration visuelle de travail ; non certifiée 1:1, sans mesure physique ni validation artistique humaine."
+      ]
     },
     {
       "assetId": "city-combistick-collapsed",
@@ -875,7 +895,17 @@
       "sha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
       "bytes": 763610,
       "reference_source": "https://necaonline.com/2018/05/predator-2018-action-figure-2/",
-      "declared_reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-1-4-scale-tmnt-shredder-ultimate-emissary-predator-1-godzilla-king-of-the-monsters-mothra-and-ultimate-dancing-clown-pennywise"
+      "declared_reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-1-4-scale-tmnt-shredder-ultimate-emissary-predator-1-godzilla-king-of-the-monsters-mothra-and-ultimate-dancing-clown-pennywise",
+      "sourceMuzzle": {
+        "x": 364,
+        "y": 24
+      },
+      "muzzleStatus": "model-assisted-candidate-native-launch-point",
+      "muzzleNotesFr": [
+        "Centre de la bouche visible au sommet du canon vertical du PNG natif.",
+        "LOT12 : point projeté par la transformation native et la main réellement affichées, sans modifier les pixels, le pivot, l’échelle ou l’équilibrage.",
+        "Calibration visuelle de travail ; non certifiée 1:1, sans mesure physique ni validation artistique humaine."
+      ]
     },
     {
       "assetId": "emissary2-rifle-packout-view-neca",
@@ -965,7 +995,17 @@
       "sha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
       "bytes": 346587,
       "reference_source": "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator",
-      "declared_reference_source": "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+      "declared_reference_source": "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator",
+      "sourceMuzzle": {
+        "x": 561,
+        "y": 115
+      },
+      "muzzleStatus": "model-assisted-candidate-native-launch-point",
+      "muzzleNotesFr": [
+        "Sortie centrale à l’extrémité visible des rails du fusil-lance vertical ; une seule trajectoire de jeu existante.",
+        "LOT12 : point projeté par la transformation native et la main réellement affichées, sans modifier les pixels, le pivot, l’échelle ou l’équilibrage.",
+        "Calibration visuelle de travail ; non certifiée 1:1, sans mesure physique ni validation artistique humaine."
+      ]
     },
     {
       "assetId": "fugitive-lab-rifle-neca",
@@ -995,7 +1035,17 @@
       "sha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
       "bytes": 1199034,
       "reference_source": "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-fugitive-predator-lab-escape/",
-      "declared_reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-laurie-strode-ultimate-lab-escape-predator-karate-kid-assortment-and-tournament-2-pack-and-ultra-deluxe-crash-1"
+      "declared_reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-laurie-strode-ultimate-lab-escape-predator-karate-kid-assortment-and-tournament-2-pack-and-ultra-deluxe-crash-1",
+      "sourceMuzzle": {
+        "x": 116,
+        "y": 355
+      },
+      "muzzleStatus": "model-assisted-candidate-native-launch-point",
+      "muzzleNotesFr": [
+        "Centre de la bouche du canon à gauche du PNG natif ; la réflexion de rendu existante est conservée.",
+        "LOT12 : point projeté par la transformation native et la main réellement affichées, sans modifier les pixels, le pivot, l’échelle ou l’équilibrage.",
+        "Calibration visuelle de travail ; non certifiée 1:1, sans mesure physique ni validation artistique humaine."
+      ]
     },
     {
       "assetId": "fugitive-lab-shuriken-neca",
@@ -1235,7 +1285,17 @@
       "sha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
       "bytes": 1915215,
       "reference_source": "https://necaonline.com/2016/11/closer-look-video-game-appearance-ultimate-scarface-predator/",
-      "declared_reference_source": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-video-game-appearance-ultimate-scarface-predator"
+      "declared_reference_source": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-video-game-appearance-ultimate-scarface-predator",
+      "sourceMuzzle": {
+        "x": 455,
+        "y": 30
+      },
+      "muzzleStatus": "model-assisted-candidate-native-launch-point",
+      "muzzleNotesFr": [
+        "Origine de départ au bout du trait visible le plus avancé ; les trois traits figurés ne créent pas un tir triple de jeu.",
+        "LOT12 : point projeté par la transformation native et la main réellement affichées, sans modifier les pixels, le pivot, l’échelle ou l’équilibrage.",
+        "Calibration visuelle de travail ; non certifiée 1:1, sans mesure physique ni validation artistique humaine."
+      ]
     },
     {
       "assetId": "shaman-ritual-staff-neca-r2",

@@ -4463,7 +4463,7 @@ function drawHunterWristCannon(
   });
 }
 
-/** Share the mounted native barrel opening between targeting and the actual shot. */
+/** Use the native launch point under the same bone, aim and registration as the visible model. */
 function hunterWeaponProjectileOrigin(
   frame: HunterRigFrame,
   weaponId: WeaponId,
@@ -4471,12 +4471,47 @@ function hunterWeaponProjectileOrigin(
   appearance?: HunterAppearance,
 ): Vec2 | null {
   if (weaponId === "plasma-caster") return frame.anchors.muzzle;
+  if (weaponId === "rifle" || weaponId === "energy-rifle" || weaponId === "spear-gun") {
+    const visual = producedArsenalVisualFor(appearance ?? {}, weaponId);
+    if (!visual?.muzzle) return null;
+    const hand = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront");
+    const model = aimAngle === undefined ? hand : multiplyAffine(hand,
+      producedArsenalAimRegistration(hand, aimAngle, visual.registration.rigPivot));
+    return producedArsenalMuzzlePoint(visual, model);
+  }
   if (weaponId !== "wrist-cannon") return frame.anchors.handGrip;
   const visual = producedArsenalVisualFor(appearance ?? {}, weaponId);
   if (!visual) return null;
   const forearm = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower");
   const mount = producedArsenalWristCannonRegistration(visual, forearm, appearance?.bodyMorphId ?? "classic", aimAngle);
   return producedArsenalMuzzlePoint(visual, multiplyAffine(forearm, mount));
+}
+
+/** Close the hand-pose/launch-point feedback within this input update, before a shot can consume it. */
+function solveProducedRifleAim(state: GameState, weaponId: WeaponId, appearance: HunterAppearance): number {
+  const player = state.player;
+  const normalize = (angle: number): number => {
+    const local = player.facing > 0 ? angle : Math.PI - angle;
+    const wrapped = Math.atan2(Math.sin(local), Math.cos(local));
+    return player.facing > 0 ? wrapped : Math.PI - wrapped;
+  };
+  let angle = normalize(player.aimAngle);
+  let bestAngle = angle, bestError = Infinity;
+  for (let iteration = 0; iteration < 24; iteration++) {
+    const frame = solvePlayerRigFrame(state, player, angle);
+    const origin = hunterWeaponProjectileOrigin(frame, weaponId, angle, appearance);
+    if (!origin) break;
+    const dx = player.aimPoint.x - origin.x, dy = player.aimPoint.y - origin.y;
+    const forward = dx * Math.cos(angle) + dy * Math.sin(angle);
+    const error = Math.abs(dx * Math.sin(angle) - dy * Math.cos(angle));
+    if (forward > 0 && error < bestError) { bestAngle = angle; bestError = error; }
+    if (forward > 0 && error < 1e-6) return angle;
+    const wanted = normalize(Math.atan2(dy, dx));
+    const step = Math.atan2(Math.sin(wanted - angle), Math.cos(wanted - angle));
+    angle = normalize(angle + step * 0.65);
+  }
+  // Keep the best forward candidate if a point inside the weapon has no converged forward ray.
+  return bestAngle;
 }
 
 function drawHunterTrophyLayers(
@@ -8496,9 +8531,10 @@ function playerWeapon(
     }
   }
   if (player.weaponCooldown > 0) return;
-  // A new wrist module must have its authored mount and muzzle, never a hand placeholder.
-  if (weapon.id === "wrist-cannon" && (wristCannonActionBlocked(state) ||
-    !producedArsenalVisualFor(appearance ?? {}, weapon.id)?.muzzle)) return;
+  if (weapon.id === "wrist-cannon" && wristCannonActionBlocked(state)) return;
+  // Produced firearms require the same authored launch point as their visible model.
+  if ((weapon.id === "rifle" || weapon.id === "energy-rifle" || weapon.id === "spear-gun" || weapon.id === "wrist-cannon") &&
+    !producedArsenalVisualFor(appearance ?? {}, weapon.id)?.muzzle) return;
   if (weaponDefinition.attackType === "melee") {
     playerMelee(state, mission, loadout, inventory);
     return;
@@ -8546,7 +8582,8 @@ function playerWeapon(
       ? player.aimAngle : undefined,
     hunterWeaponUsesWristAim(weapon.id) ? wristCannonAimAngle(state) : undefined,
   );
-  const projectileOrigin = hunterWeaponProjectileOrigin(rigFrame, weapon.id, player.aimAngle, appearance)!;
+  const projectileOrigin = hunterWeaponProjectileOrigin(rigFrame, weapon.id,
+    player.aiming || hunterWeaponUsesWristAim(weapon.id) ? player.aimAngle : undefined, appearance)!;
   const plasmaLock = weapon.id === "plasma-caster" && player.aiming && player.maskOn
     ? state.plasmaLock
     : null;
@@ -9285,7 +9322,7 @@ function updateAimState(
   const origin = hunterWeaponUsesWristAim(activeWeaponId)
     ? hunterWeaponProjectileOrigin(frame, activeWeaponId, wristCannonAimAngle(state), appearance) ?? frame.anchors.handGrip
     : handWeaponId
-    ? frame.anchors.handGrip
+    ? hunterWeaponProjectileOrigin(frame, handWeaponId, player.aiming ? player.aimAngle : undefined, appearance) ?? frame.anchors.handGrip
     : frame.anchors.muzzle;
   const targets = [
     ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
@@ -9352,6 +9389,9 @@ function updateAimState(
     player.facing = dx >= 0 ? 1 : -1;
   }
   player.aimAngle = Math.atan2(dy, dx);
+  if (player.aiming && (activeWeaponId === "rifle" || activeWeaponId === "energy-rifle" || activeWeaponId === "spear-gun")) {
+    player.aimAngle = solveProducedRifleAim(state, activeWeaponId, appearance);
+  }
 }
 
 function updateHunterRig(player: PlayerState, delta: number, extracting: boolean, scanning = false): void {
