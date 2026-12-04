@@ -1,6 +1,6 @@
 # Culture et comportement des Yautja
 
-Chapitre de la [bible de campagne](../BIBLE_DE_CAMPAGNE.md) · 2 décembre 2026
+Chapitre de la [bible de campagne](../BIBLE_DE_CAMPAGNE.md) · 4 décembre 2026
 
 Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du congénère qu’il vient de tuer. Greyback s’avance et lui tend un vieux pistolet. Le groupe emporte son mort, Harrigan repart vivant. Pour écrire l’Ancien, il faut comprendre ce qu’il a reconnu chez l’adversaire. Remplacer « merci » par un grognement tout en lui faisant distribuer une prime raconterait une autre scène. [La scène expliquée par le studio de Stan Winston](https://www.stanwinstonschool.com/blog/predator-2-making-the-predator-suits)
 
@@ -10,6 +10,10 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Faire réagir celui qui porte le corps, le survivant ou l’Ancien qui les reçoit | [Qui a vu tomber le chasseur ?](RITES_ET_MEMOIRE.md#ceux-qui-ont-vu-tomber-le-chasseur) |
 | Écrire un renoncement, une reddition ou un témoin qui reparaît | [Quand le Yautja renonce à la prise](RENONCER_A_LA_PRISE.md) |
 | Écrire un apprenti, une chasseuse, un vétéran, un renégat ou un Enforcer | [Jeux, romans, comics et figurines sous licence](JEUX_RECITS_ET_CLANS.md) |
+| Comparer les règles d'équipement, les objectifs de clan et les comportements des jeux | [Huit jeux, manuels et entretiens](JEUX_ET_REGLES_DE_CHASSE.md) |
+| Écrire une revendication collective, une réputation ou une prise décevante | [Neuf œuvres et arcs de comics, avec leur niveau d'accès](COMICS_ET_PRESTIGE.md) |
+| Distinguer une pensée yautja, un préjugé et une interprétation humaine | [Romans, nouvelles et points de vue](ROMANS_ET_POINTS_DE_VUE.md) |
+| Retrouver les documents effectivement consultés et les lectures encore ouvertes | [Corpus, animation et pistes de recherche](CORPUS_ET_PISTES.md) |
 | Dessiner un visage ou une pose, animer un déplacement, enregistrer une voix | [Gestes, mouvement, jeu masqué, mandibules et voix](GESTES_ET_VOIX.md) |
 | Monter un rite à trois, faire revenir un corps, décider du sort d’un disparu | [Quatza-Rij, soins possibles, mémoire et croyances du clan](RITES_ET_MEMOIRE.md) |
 | Écrire une formation, une filiation ou l’admission d’un étranger | [Parenté, transmission et signes de famille](PARENTE_ET_TRANSMISSION.md) |
@@ -37,6 +41,8 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | **Créé pour La Longue Chasse** | Nommer le clan, le territoire, le témoin qui fait autorité et la conséquence jouable. Notre tribunal, nos Marques et les six origines relèvent de la campagne. |
 
 Deux œuvres peuvent faire autorité sur deux personnages différents. Conserver la provenance des deux versions. Un récit situé chez le clan de *Badlands* peut prendre sa propre dureté au sérieux. Un récit de Greyback peut prendre tout aussi au sérieux le respect accordé à Harrigan. Un crossover précise ce que le protagoniste a appris dans son clan et ce qu’il a acquis ailleurs. [Témoignage de Dan Trachtenberg sur la diversité de cette culture](https://www.slashfilm.com/1881588/predator-killer-of-killers-director-dan-trachtenberg-interview/)
+
+**Pour les ajouts tirés d'un autre média**, noter aussi ce qui a été réellement consulté : passage, case, manuel, entretien ou annonce. Attribuer une pensée à son locuteur et une règle d'équipement à sa version du jeu. Avant de reprendre une pratique pour notre clan, utiliser les [questions de transfert entre médias](RELECTURE_DES_CREATIONS.md#passer-dun-média-à-une-création-du-jeu).
 
 ## Chasser, défendre, secourir, juger
 

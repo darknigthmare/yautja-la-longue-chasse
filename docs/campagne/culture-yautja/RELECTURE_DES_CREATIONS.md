@@ -10,6 +10,7 @@
 | Pourquoi agit-il aujourd’hui ? | Une prise revendiquée, une promesse, un manque, une intrusion, un ordre ou un lien personnel. Qu’aurait-il fait si le joueur n’était jamais venu ? |
 | Que sait-il quand il agit ? | Un angle de vue, un bruit reconnu, une blessure, un témoin nommé ou une archive située. Préciser une chose qu’il ignore, même si le joueur la sait. |
 | Quel usage pèse sur sa décision ? | Une œuvre et sa scène, ou une coutume originale attribuée au clan. Qui peut contester l’interprétation qu’il en donne ? Qu’est-ce que cela lui coûterait ? |
+| Quelle preuve soutient cette conduite ? | Préciser s'il s'agit d'une scène, d'une pensée attribuée, d'une case isolée, d'une règle de manuel ou d'une intention de production. Conserver la version et la limite d'accès. [Corpus consulté](CORPUS_ET_PISTES.md) |
 | Quel autre geste aurait été crédible ? | Une option qui change l’issue. L’adversaire dépose son arme, le novice réalise qu’il a suivi la mauvaise trace, un témoin rend au mort le mérite de sa prise. Choisir une réponse et montrer pourquoi. |
 | Comment le joueur lit-il ce choix ? | Un changement de posture, une distance, un objet dont la garde change, une phrase adressée à quelqu’un. En cas d’imitation, pouvoir retrouver qui a prononcé le fragment original. |
 | Si quelqu’un repart vivant, que sait-il du chasseur ? | Revoir l’ordre des gestes, nommer celui qui rompt la rencontre, puis comparer avec ce que le registre consigne. Une reddition à Kimberley et un gage à Norilsk donnent deux suites différentes. [Exemples tirés des films et de la campagne](RENONCER_A_LA_PRISE.md) |
@@ -17,6 +18,24 @@
 | Qu’est-ce qui change après son geste ? | Une relation reconnue, un passage ouvert, une arme rendue, une place laissée vide, un corps ramené, une poursuite abandonnée. Si le moteur consigne seulement le fait, limiter le texte affiché à cette conséquence. |
 
 **Essai rapide.** Enlever les mots « honneur », « clan » et « trophée » de la réplique. Si la scène conserve un enjeu propre à ces personnages, les mots peuvent revenir là où ils comptent. Si un distributeur de contrats anonyme pourrait remplacer le chasseur sans que le geste ou l’issue changent, retravailler le motif et le rapport entre les protagonistes. Enlever ensuite la voix pour vérifier ce qui passe par la posture, puis remettre les sous-titres pour vérifier ce qu’ils ajoutent. [Gestes et voix](GESTES_ET_VOIX.md)
+
+## Passer d'un média à une création du jeu
+
+La fidélité du personnage se vérifie dans son motif, son information, son rapport aux autres et la façon dont son corps accomplit le geste. Le nombre de mots d'une réplique ou la violence d'une réaction ne suffisent pas à la mesurer. Les exemples ci-dessous sont des **consignes originales de création pour La Longue Chasse** ; les dossiers liés donnent leurs précédents et leurs limites.
+
+| Risque dans une création | Décision à rendre explicite | Où vérifier la référence |
+| --- | --- | --- |
+| Tous les chasseurs réagissent de la même façon à une victoire humaine. | Établir ce que ce groupe sait de l'adversaire et ce qu'il juge dans l'événement. Prévoir le motif du respect, du refus ou de la poursuite retenue. | [Films](FILMS_ET_SCENES.md), [jeux](JEUX_ET_REGLES_DE_CHASSE.md). |
+| L'Ancien attribue seul une prise à celui qui lui parle. | Nommer les participants, leur contribution et les témoins. Un autre membre du groupe peut contester cette attribution par une parole ou un geste précis. | [Comics et prestige](COMICS_ET_PRESTIGE.md). |
+| Le chasseur se fie au joueur comme s'il connaissait déjà son intention. | Donner au Yautja un indice accessible. Distinguer service reçu, intention comprise et engagement accepté. | [Jeux et règles de chasse](JEUX_ET_REGLES_DE_CHASSE.md), [dette et réciprocité](DETTE_ET_RECIPROCITE.md). |
+| L'enquête traite une couleur du masque comme un verdict moral. | Définir la donnée du capteur, son moment et sa portée ; demander ensuite la preuve de l'acte jugé. | [Perception](PERCEPTION_ET_FAUSSES_PISTES.md), [Neuro Vision](JEUX_ET_REGLES_DE_CHASSE.md). |
+| Une pensée hostile d'un personnage devient une vérité du codex. | Garder le locuteur, son intérêt et les faits qu'il ignore. Une contradiction peut nourrir la scène. | [Romans et points de vue](ROMANS_ET_POINTS_DE_VUE.md). |
+| Un geste de secours ou une émotion disparaît pour rendre le Yautja plus dur. | Vérifier le lien, le coût et la décision du personnage. Décrire ce qu'il protège ou accepte de porter. | [Parenté](PARENTE_ET_TRANSMISSION.md), [gestes de groupe dans les comics](COMICS_ET_PRESTIGE.md). |
+| Un chasseur récite des formules d'honneur sans enjeu précis. | Écrire ce qu'il réclame, reconnaît ou refuse dans cette rencontre ; décider qui peut le contredire. | [Comics](COMICS_ET_PRESTIGE.md), [films](FILMS_ET_SCENES.md). |
+| Une animation enchaîne course, soin et reprise sans conséquence physique. | Relever l'appui, la main occupée, la respiration, la durée de récupération et le matériel réellement porté. Adapter la cadence à la situation du personnage. | [Gestes et voix](GESTES_ET_VOIX.md), [manuels des jeux](JEUX_ET_REGLES_DE_CHASSE.md). |
+| Un changement d'apparence est décrit comme un changement d'espèce ou de caste. | Identifier ce qui change dans l'équipement, l'anatomie ou le statut ; documenter chacun séparément. | [Équipement d'apprentissage](EQUIPEMENT_D_APPRENTISSAGE.md), [Evolution et Extinction](JEUX_ET_REGLES_DE_CHASSE.md). |
+
+Pour la fiche de production, terminer par cinq lignes courtes : **référence ; point de vue ; usage du clan ou choix individuel ; geste lisible ; conséquence**. Si la source ne permet pas de trancher, nommer la décision originale prise pour la campagne. Cette mention laisse une règle exploitable au prochain auteur sans transformer l'invention en fait de franchise.
 
 ## Visuels en jeu
 

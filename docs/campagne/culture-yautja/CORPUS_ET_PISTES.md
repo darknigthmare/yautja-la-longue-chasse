@@ -1,0 +1,52 @@
+# Corpus consulté et pistes de lecture
+
+[Référentiel culturel](README.md) · État de la recherche : 4 décembre 2026
+
+**Cette bible sert à retrouver une preuve et à prendre une décision de création.** Chaque ajout doit indiquer l'œuvre, le personnage, le document réellement consulté et ce qu'il permet d'affirmer. Le statut d'accès compte : lire un passage, examiner une case, consulter un manuel et lire une annonce ne donnent pas les mêmes informations.
+
+## Couverture de cette passe
+
+| Média | Matière effectivement consultée | Où l'utiliser |
+| --- | --- | --- |
+| Films | Compléments d'entretiens de production sur *Badlands*, notamment le camouflage, les liens fraternels et la langue. Les repères des neuf films déjà établis sont conservés. | [Films et scènes](FILMS_ET_SCENES.md), [gestes et voix](GESTES_ET_VOIX.md). |
+| Jeux | Manuels, guide officiel et entretiens pour *AvP / Classic 2000*, *AvP2*, *Primal Hunt*, *Extinction*, *Concrete Jungle*, *AvP* (2010), *Evolution* et *Hunting Grounds*. | [Jeux et règles de chasse](JEUX_ET_REGLES_DE_CHASSE.md). |
+| Comics | Entretiens, présentations éditoriales et trois cases originales examinées, sur neuf œuvres ou arcs. La fiche de *The Last Hunt* demeure limitée à sa prémisse. | [Comics et prestige](COMICS_ET_PRESTIGE.md). |
+| Romans et nouvelles | Deux extraits de fiction : prologue de *Rift War* et début de « The Titans » ; entretiens d'auteurs et d'éditeur, billet de Steve Perry et notice d'omnibus. | [Romans et points de vue](ROMANS_ET_POINTS_DE_VUE.md). |
+| Animation et série | Communiqué de studio pour *Killer of Killers* ; notices d'entretiens de participants et signalement de documents visuels pour *Annihilation*. | Distinctions ci-dessous. |
+
+Les documents accessibles par un index sont signalés dans leur fiche. Les manuels et cases hébergés par des tiers conservent l'identité de leur créateur et la limite de la reproduction. Cette passe n'est ni un visionnage intégral de tous les médias ni une lecture complète des séries et recueils.
+
+## Animation et série : conserver le statut du document
+
+### Killer of Killers est un long métrage d'anthologie
+
+Le communiqué officiel de 20th Century Studios présente *Predator: Killer of Killers* comme un **film d'animation** organisé autour de trois histoires, annoncé pour le 6 juin 2025. Son découpage ne suffit pas à le classer comme série télévisée. Les scènes et leur usage pour l'arène restent dans le [dossier des films](FILMS_ET_SCENES.md).
+
+[Communiqué Disney du 9 avril 2025](https://press.disney.co.uk/news/predator-killer-of-killers-to-premiere-june-6-exclusively-on-disney).
+
+### Aliens vs. Predator: Annihilation : documents de production, épisodes non examinés
+
+Les notices du podcast **Best TV Never Made**, des 31 juillet et 7 août 2023, présentent les entretiens d'Eric Calderon et Dave Baker sur un projet d'anime de dix épisodes. Elles distinguent leur proposition et leurs scripts d'une autre approche retenue par le studio japonais.
+
+Un article du 27 avril 2026 signale des planches de personnages et d'armures partagées par Josh Izzo, ancien responsable des licences. **Ce signalement a été lu ; les planches elles-mêmes n'ont pas été analysées dans cette passe.** Les épisodes n'ont pas été accessibles pour la recherche.
+
+[Notices originales du podcast](https://podcasts.apple.com/us/podcast/best-tv-never-made/id1689979199) ; [article annonçant les dessins partagés par Izzo](https://www.avpgalaxy.net/2026/04/27/heres-a-look-at-the-characters-from-the-cancelled-avp-anime/).
+
+**Usage dans la bible.** Conserver une fiche de production et les questions à vérifier. Une description de concept ne suffit pas à attribuer un rite à un personnage du montage final. Si ces épisodes deviennent accessibles, relever leurs scènes et la version effectivement montrée avant de réviser la conduite du clan jouable.
+
+## Questions encore ouvertes
+
+| Question utile au jeu | Document attendu pour la traiter | Ce que l'on peut déjà créer |
+| --- | --- | --- |
+| Comment se déroule une journée sans chasse ? | Passages domestiques situés, avec personnages, lieu et point de vue. | Une journée propre à une communauté de la campagne, attribuée comme telle. |
+| Qui élève les jeunes et à quel âge ? | Scènes de formation et de foyer, avec les liens réellement nommés. | La transmission d'un geste par un mentor identifié, sans calendrier biologique inventé. |
+| Comment un lien de couple ou de parenté engage-t-il un devoir ? | Passage primaire, continuité et usages de ce groupe. | Une relation individuelle qui entre en conflit avec une obligation explicite. |
+| Qui reconnaît une autorité au-dessus d'un groupe ? | Décision montrée, personnes présentes et moyens de la contester. | Une autorité locale établie par notre campagne. |
+| Que désignent exactement Cetanu et le Guerrier noir ? | Texte d'édition et contexte, notamment pour la traduction « Destructeur ». | Les croyances originales déjà distinguées dans [Rites et mémoire](RITES_ET_MEMOIRE.md). |
+| Que voit-on avant et après les cases reproduites ? | Numéro et planches adjacentes de *Hunters* et *Deadliest of the Species*, récit complet de Gailey. | Les gestes directement visibles, avec l'absence de contexte signalée. |
+| Quelle règle d'équipement conserve notre jeu ? | Version de manuel et comportement voulu pour notre matériel. | Une règle stable de campagne, avec son effet et son éventuelle justification culturelle. |
+| Comment citer une nouvelle d'anthologie ? | Auteur, titre de la nouvelle et passage, en plus du titre du recueil. | Une idée originale inspirée du thème, sans attribuer un événement au texte encore non lu. |
+
+## Règle de mise à jour
+
+Ajouter une source peut confirmer un précédent, le limiter à un individu ou le contredire. Dans les trois cas, conserver le document qui a conduit à modifier l'interprétation, puis vérifier les créations qui l'employaient. La [fiche de relecture](RELECTURE_DES_CREATIONS.md) relie cette provenance à ce que le joueur verra, entendra et pourra décider.

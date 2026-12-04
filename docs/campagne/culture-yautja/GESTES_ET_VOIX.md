@@ -51,6 +51,14 @@ Pour le visage masqué, déplacer l’expression vers la durée du regard, les �
 
 Références pour la voix. [Terhune, Spence et Henighan sur le son de *Prey*](https://www.asoundeffect.com/prey/) · [Watkins sur la grammaire et les formes d’adresse](https://www.latimes.com/entertainment-arts/movies/story/2025-11-10/predator-badlands-yautja-alien-language-dan-trachtenberg-britton-watkins) · [Schuster-Koloamatangi sur la posture et la voix](https://www.theaureview.com/watch/interview-dimitrius-koloamatangi-badlands/) · [Wētā FX sur la parole de Dek](https://www.awn.com/vfxworld/w-t-fx-turns-menacing-creature-leading-man-predator-badlands)
 
+## Écrire sur une arme, un masque ou un vêtement
+
+Britton Watkins explique que les inscriptions destinées aux accessoires et à la tenue de Dek ont nécessité des traductions dès le début de son travail avec Wētā. L'entretien est accompagné de représentations des écritures et de leurs transcriptions fournies par le créateur. Ce sont des documents à consulter avant de présenter un glyphe comme porteur d'un sens attesté.
+
+**Pour une création du jeu.** Associer à chaque inscription sa lecture, sa source et son auteur dans la fiction. Si elle est inventée, l'indiquer dans la fiche artistique. Conserver cette distinction avec le vocabulaire des romans dans le [dossier des points de vue](ROMANS_ET_POINTS_DE_VUE.md). Une suite de signes décoratifs ne devient pas automatiquement une traduction vérifiée.
+
+[Watkins, entretien du 15 décembre 2025, première page](https://www.avpgalaxy.net/website/interviews/britton-watkins/) ; [présentation des documents graphiques de l'entretien](https://www.avpgalaxy.net/2025/12/15/behind-the-mandibles-interview-with-predator-language-creator-britton-watkins-avp-galaxy-podcast-233/). La galerie est une piste de référence ; ses signes n'ont pas été déchiffrés dans cette passe.
+
 ## Éprouver l’écriture sur deux scènes du projet
 
 **Mémoire de biomask — proposition pour le jeu.** Une archive s’interrompt alors que le porteur regarde une autre silhouette sortir du champ. Le survivant rejoue cet instant, s’arrête sur la direction du masque et laisse le joueur examiner ce que le défunt regardait. Si l’on découvre qu’il couvrait la fuite d’un jeune, le geste final peut être de rapporter le masque à celui qui a survécu. La lecture d’une archive de derniers instants relève de cette série de quêtes. Le sens du geste doit être découvert sur place et la vengeance demeure une issue parmi d’autres.

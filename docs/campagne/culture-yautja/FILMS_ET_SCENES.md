@@ -74,6 +74,16 @@ Neuf films ou longs métrages d’animation, de 1987 à 2025, fournissent des pr
 
 [Disney, témoignages du réalisateur et de l’interprète de Dek](https://thewaltdisneycompany.com/news/predator-badlands/) · [Disney+, entretien avec Dan Trachtenberg](https://www.disneyplus.com/en-au/explore/articles/dan-trachtenberg-interview-predator-badlands) · [Britton Watkins sur la langue créée pour le film](https://www.latimes.com/entertainment-arts/movies/story/2025-11-10/predator-badlands-yautja-alien-language-dan-trachtenberg-britton-watkins)
 
+## Badlands : technologie et attachement, précisions de production
+
+Dans l'entretien publié par BroBible en 2026, Dan Trachtenberg explique que l'usage des capacités et des outils fait partie de sa lecture du chasseur. Il distingue le choix du Jungle Hunter de combattre plus directement de l'usage du camouflage par le père de Dek, conçu pour paraître répréhensible dans cette confrontation. L'équipement seul ne donne donc pas la règle complète du défi.
+
+Il décrit aussi l'ouverture avec Kwei comme l'association d'un entraînement dangereux et d'un attachement fraternel protecteur.
+
+**Pour le jeu.** Établir ce qu'un protagoniste a accepté avant de juger sa conduite. Pour la parenté, montrer ce que le lien lui fait risquer. La dureté de l'épreuve et l'affection peuvent coexister chez ces individus.
+
+[Entretien de Dan Trachtenberg, sections « Cloaking and Honor » et « Kwei & the Emotional Opening », mis à jour le 11 mai 2026](https://brobible.com/culture/article/dan-trachtenberg-predator-badlands-interview/).
+
 ## Choisir un précédent au moment d’écrire
 
 | Question pour l’auteur | Précédents à comparer | Décision à prendre dans la scène |

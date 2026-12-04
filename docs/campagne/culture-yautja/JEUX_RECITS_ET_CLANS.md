@@ -2,6 +2,10 @@
 
 Un ancien peut réserver une proie à un novice, se réserver une chasse pour lui-même ou laisser vivre un adversaire. Pour choisir entre ces gestes, identifier le personnage, ce qu’il a vu et le droit qu’il exerce dans son clan. Les exemples ci-dessous donnent chacun une œuvre de référence et une manière de traduire ce précédent dans *La Longue Chasse*.
 
+## Approfondissements par média
+
+Les nouvelles lectures du 4 décembre 2026 sont réparties entre [jeux et règles de chasse](JEUX_ET_REGLES_DE_CHASSE.md), [comics et prestige](COMICS_ET_PRESTIGE.md), et [romans et points de vue](ROMANS_ET_POINTS_DE_VUE.md). Chaque entrée précise le document effectivement consulté et sépare le fait de la proposition pour la campagne. Le [corpus et ses pistes](CORPUS_ET_PISTES.md) conserve les limites d'accès et les passages encore recherchés.
+
 ## Qui mène, qui décide, qui peut contester
 
 | Figure | Ce que montre la source | Comment l’écrire dans le jeu |
