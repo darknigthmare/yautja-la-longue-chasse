@@ -27,6 +27,10 @@ Le feu de camp donne à voir comment naît cette proximité. [La scène et les g
 
 Pour écrire un accompagnement, préciser qui fixe l’objectif, qui conduit le novice sur place, qui doit revenir le chercher et ce que chacun attend du retour. Ces responsabilités peuvent être séparées. La [scène du préquel de Badlands](COMICS_ET_PRESTIGE.md#10-predator-badlands-nº-1--recevoir-une-tâche-avant-de-pouvoir-choisir-sa-chasse) donne un précédent situé ; les critères d’évaluation de notre novice doivent être écrits pour son clan.
 
+## Parenté et fonction politique
+
+Pour notre campagne, préciser ce qu’un lien de parenté permet de réclamer et ce qu’il ne dispense pas de faire reconnaître. Un héritier, un commandant chargé d’une expédition et un membre du conseil peuvent avoir trois autorités différentes. La fiche de scène doit nommer celle qui intervient dans le conflit. Les [mandats et successions](JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée) distinguent les précédents de supports différents et les règles retenues pour le jeu.
+
 ## Quatre scènes originales pour La Longue Chasse
 
 Ces scènes peuvent nourrir le monde natal, un pont de vaisseau ou une escale entre deux quêtes. Leurs gestes, leurs clans et leurs conséquences sont des créations du jeu.
@@ -43,5 +47,6 @@ Ces scènes peuvent nourrir le monde natal, un pont de vaisseau ou une escale en
 - **Nommer le lien avec précision.** Frère, formatrice, ancien du clan, personne admise à bord et compagnon choisi décrivent des obligations différentes. Un personnage peut en cumuler plusieurs. Montrer laquelle emporte sa décision lors d’un désaccord.
 - **Donner une source aux signes lisibles.** Pour l’équipement original du jeu, conserver dans la fiche de l’objet le sens de la marque de provenance, celui de l’indication d’usage et le nom du clan fictif qui l’emploie. Pour un glyphe de film dont la lecture reste inconnue, le décrire visuellement et garder sa traduction ouverte.
 - **Borner les conclusions sur la structure familiale.** L’arrivée attribuée à la mère de Dek à la fin de *Badlands* laisse sa relation future avec son fils à écrire. Elle n’établit ni la succession politique du monde natal ni la répartition ordinaire de l’éducation entre parents. Si un clan du jeu choisit un héritier, préciser qui a voix au chapitre et quel épisode a fondé cet usage local. [Dan Trachtenberg sur la fin ouverte](https://ew.com/predator-badlands-director-what-ending-scene-means-for-potential-sequel-11845510)
+
 
 

@@ -14,7 +14,7 @@ Pour le sprite, utiliser le modèle Sideshow **400100** comme référence de ce 
 
 ## Une autre épreuve devant les anciens
 
-Dans *Alien vs Predator* sur Atari Jaguar, le manuel appelle l’épreuve **Trial of Honor**. Les anciens évaluent le jeune et la perspective de chasser à leurs côtés donne son prix à la réussite. L’objectif de cette campagne est le crâne d’une reine xénomorphe. Le jeu retire des points d’honneur au joueur qui tue sous camouflage et conditionne l’accès à certaines armes à son score. Cette pénalité appartient au règlement de cette épreuve dans ce titre. Pour un défi du clan, faire connaître l’interdit avant le départ et en montrer ensuite la conséquence concrète, par exemple l’ancien qui referme le râtelier à la fin de l’épreuve. [Atari/Rebellion, manuel Jaguar, « Predator Scenario », pages imprimées 19 à 24](https://www.digitpress.com/library/manuals/jaguar/alien%20vs%20predator.pdf#page=23)
+Dans *Alien vs Predator* sur Atari Jaguar, le manuel appelle l’épreuve **Trial of Honor**. Les anciens évaluent le jeune et la perspective de chasser à leurs côtés donne son prix à la réussite. L’objectif de cette campagne est le crâne d’une reine xénomorphe. Le jeu retire des points d’honneur au joueur qui tue sous camouflage et conditionne l’accès à certaines armes à son score. Cette pénalité appartient au règlement de cette épreuve dans ce titre. Pour un défi du clan, faire connaître l’interdit avant le départ et en montrer ensuite la conséquence concrète, par exemple l’ancien qui referme le râtelier à la fin de l’épreuve. [Atari/Rebellion, manuel Jaguar, « Predator Scenario », pages imprimées 19 et 24–25](https://www.digitpress.com/library/manuals/jaguar/alien%20vs%20predator.pdf#page=23)
 
 ## À qui revient le masque du mort
 
@@ -59,4 +59,5 @@ Les attestations de Cetanu et du Guerrier noir restent à contrôler dans les te
 ## Une scène proposée au mausolée
 
 **Proposition pour le hub.** Trois places ont été prévues pour les participants d’une ancienne chasse au Quatza-Rij. Un seul masque de terrain est revenu. À côté de lui, un ancien pose son masque cérémoniel aux trois cercles. Une novice croit y voir la preuve de trois morts. L’ancien lui remet le masque de terrain, reprend le sien et indique la piste des deux absents. Le joueur peut désormais distinguer les participants attendus, les restes effectivement retrouvés et le sort des disparus. Si l’un d’eux revient vivant, il peut reconnaître lui-même la part prise par celui qui manque encore. L’importance de l’absent se lit dans la place que les autres lui gardent.
+
 

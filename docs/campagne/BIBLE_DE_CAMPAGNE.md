@@ -14,7 +14,7 @@ La carrière de The PIT suit le chasseur de ta sauvegarde au fil de six rangs. L
 
 **Culture et comportement des Yautja.** Pour écrire une quête, faire réagir un PNJ ou animer une chasse, retrouver la scène de référence, le clan qui en suit l’usage et le geste que le joueur peut lire. Le chapitre relie les neuf films, les récits sous licence et les cas du jeu. [Consulter le référentiel culturel](culture-yautja/README.md) · [Fiche de relecture des créations](culture-yautja/RELECTURE_DES_CREATIONS.md)
 
-**4 décembre 2026 · Lectures de la culture yautja.** Les approfondissements comparent les [manuels et récits de huit jeux](culture-yautja/JEUX_ET_REGLES_DE_CHASSE.md), les [conduites de groupe dans les comics](culture-yautja/COMICS_ET_PRESTIGE.md) et les [points de vue des romans et nouvelles](culture-yautja/ROMANS_ET_POINTS_DE_VUE.md). Le [corpus consulté](culture-yautja/CORPUS_ET_PISTES.md) distingue les extraits lus, les intentions de production, les annonces et les passages encore à vérifier. Pour chaque création, conserver le motif du personnage, ce qu'il sait et le geste qui rend sa décision lisible.
+**4 décembre 2026 · Lectures de la culture yautja.** Les approfondissements comparent les [manuels et récits des jeux](culture-yautja/JEUX_ET_REGLES_DE_CHASSE.md), les [conduites de groupe dans les comics](culture-yautja/COMICS_ET_PRESTIGE.md) et les [points de vue des romans et nouvelles](culture-yautja/ROMANS_ET_POINTS_DE_VUE.md). Le [corpus consulté](culture-yautja/CORPUS_ET_PISTES.md) distingue les extraits lus, les intentions de production, les annonces et les passages encore à vérifier. Pour chaque création, conserver le motif du personnage, ce qu'il sait et le geste qui rend sa décision lisible.
 
 **Apprentissage, gestes et écoute.** Pour une tâche ordinaire, préciser l’objectif confié et ce que le novice voudrait prouver. Pour une pose, vérifier les appuis et le matériel du personnage retenu. Pour un son, distinguer ce qu’entend le chasseur de la musique destinée au joueur. Les nouveaux repères et leurs limites figurent dans les [compléments de recherche](culture-yautja/CORPUS_ET_PISTES.md#complément--apprentissage-corps-son-et-intentions-dauteur) et dans la [proposition aux Citernes](culture-yautja/RELECTURE_DES_CREATIONS.md#une-récupération-aux-citernes--ce-que-le-novice-veut-prouver).
 
@@ -388,18 +388,20 @@ Règle de la note : le rang monte avec l'histoire et la professionnalisation ; c
 - le pack Unblooded part déjà hors du monde, encadré, contre des Xénomorphes de base : c'est un transport du clan, pas un vaisseau personnel ;
 - après Elite, la progression passe par les ruches (Queen Hunt) : 3 pour Clan Leader, 5 + Reine Mère pour Adjudicator.
 
-### Titres canon hors de l'échelle
+<a id="titres-canon-hors-de-léchelle"></a>
 
-Ces titres existent dans le canon et s'obtiennent en parallèle des Levels, selon le parcours. Leurs conditions sont *(proposées)*.
+### Titres parallèles et précédents des œuvres
 
-| Titre | Canon | Condition proposée | Effet proposé |
+Les désignations citées viennent de continuités différentes. La campagne en fait des fonctions parallèles aux Levels, selon le parcours. Leurs conditions d’accès, leur succession et leurs prérogatives sont des choix du jeu ; elles ne forment pas une hiérarchie universelle de la franchise.
+
+| Titre | Précédent et portée | Condition proposée | Effet proposé |
 | --- | --- | --- | --- |
 | Battlemaster | Choisit la bataille ouverte plutôt que la voie de chef de clan ; Ny'ytap l'obtient en battant un clan rival qui vendait de la technologie yautja (*Rift War*) | Elite ou plus ; vaincre en guerre ouverte un clan coupable de trafic de technologie, sans prendre la tête d'un clan | commande des troupes de choc en guerre des clans ; exclusif avec Clan Leader tant qu'il le garde |
 | Warlord | Commande un territoire par la guerre organisée, avec arènes et chasse de captifs (*Killer of Killers*) | Clan Leader ; tenir 3 territoires en guerre des clans | arènes sur les mondes conquis ; armées plus grandes ; risque d'honneur si captifs indignes |
-| Prince | Fils du Roi, dans la lignée royale ; l'aîné ou le plus fort doit succéder (*Predator vs. Black Panther*, AVP 2) | Clan Leader ; être reconnu héritier par un Roi (alliance par la guerre ou mission d'honneur pour lui) ; O2 Héritier du masque peut y accéder par sa lignée | siège à la cour ; peut être défié par les autres Princes |
-| King | Commande de nombreux clans sur une région de chasse (trilogie *Rage War*, *Predator vs. Black Panther*) | Warlord ou Prince ; rassembler 5 clans sous sa bannière | contrôle d'une région entière de la carte des Guerres des clans ; trône fait de crêtes de reines |
+| Prince | Héritier reconnu par le Roi dans la campagne. Le père roi et les fils rivaux de *Predator vs. Black Panther* donnent un précédent situé, sans loi de succession attestée dans l’extrait lu. | Clan Leader ; être reconnu héritier par un Roi (alliance par la guerre ou mission d'honneur pour lui) ; O2 Héritier du masque peut y accéder par sa lignée | siège à la cour ; peut être défié par les autres Princes |
+| King | Souverain de plusieurs clans sur une région dans la campagne. Le précédent royal du crossover *Predator vs. Black Panther* ne définit pas la juridiction de tous les chefs yautja. | Warlord ou Prince ; rassembler 5 clans sous sa bannière | contrôle d'une région entière de la carte des Guerres des clans ; trône fait de crêtes de reines |
 
-Source : [rangs et titres](https://www.avpcentral.com/predator-ranks-titles-and-hierarchy).
+Sources du contrôle : [planches de Black Panther et portée du crossover](culture-yautja/COMICS_ET_PRESTIGE.md#8-predator-vs-black-panther-2024--rechercher-une-ressource-pour-surpasser-son-frère) ; [mandats, parenté et succession](culture-yautja/JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée). L’[inventaire secondaire des titres](https://www.avpcentral.com/predator-ranks-titles-and-hierarchy) sert au repérage des œuvres.
 
 ## Influence des six départs
 
@@ -619,7 +621,7 @@ roster et les distinctions de l'arène ne modifient pas automatiquement la campa
 
 **Cités :** chaque clan a sa cité sur Yautja Prime. La cité déjà construite (12 quartiers) devient celle du clan d'origine du joueur ; les cités des clans alliés et rivaux se visitent par les régions et les skiffs. *(Proposé : 3 cités visitables au départ, plus la cité du clan fondé par le joueur.)*
 
-**Matriarches :** pouvoir politique. Les Matriarches arbitrent les clans et choisissent les alliances ; la fondation d'un clan, le titre de King et l'entrée en guerre passent par leur reconnaissance. Canon : la Matriarche est la consort du Roi et gère les affaires internes (*Prey*, *The Hunt Begins*) ; la mère de Dek commande son propre vaisseau (*Badlands*).
+**Matriarches : pouvoir politique de notre campagne.** Les Matriarches arbitrent les clans et choisissent les alliances ; la fondation d'un clan, le titre de King et l'entrée en guerre passent par leur reconnaissance. Le conseil et cette articulation des pouvoirs sont des choix de *La Longue Chasse*. Le [mandat décrit dans AvP Unleashed](culture-yautja/JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée) constitue un précédent distinct ; il ne fixe pas de lien conjugal avec un roi.
 
 **Langue :** les Yautja parlent leur langue (cliquetis et voix yautja), sous-titrée en français ; les humains parlent normalement.
 
@@ -868,7 +870,7 @@ Luminescents── Jungle des Piliers    Désert de Verre
 | Ssik'thar | *(proposé)* | second de Viper, négocie l'immunité ; peut trahir le joueur selon son honneur |
 | Vhar'nesh | *(proposé)* | maître des poisons et des pièges du clan ; échange les améliorations de discrétion |
 
-**Matriarches** — le canon donne la fonction (consort du Roi, affaires internes ; la mère de Dek commande son propre vaisseau dans *Badlands*) mais aucun nom utilisable. Conseil de trois *(proposé)* :
+**Matriarches du jeu** — leurs fonctions et leurs noms sont des créations pour les communautés de la campagne. Les [sources de comparaison](culture-yautja/JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée) gardent leur portée propre. Conseil de trois *(proposé)* :
 
 | Personnage | Rôle |
 | --- | --- |

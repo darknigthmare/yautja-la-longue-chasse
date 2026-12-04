@@ -80,6 +80,17 @@ Dans la présentation de Valkyrie, Lucas Pederson d'IllFonic explique que des gu
 
 [Présentation signée IllFonic, 16 février 2021](https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/). Notice de personnage sous licence ; elle ne vaut pas règlement de tous les clans.
 
+## 10. Alien vs Predator sur Jaguar : l’hypothèse d’un observateur et la consigne du rite
+
+Le paragraphe d’analyse ouvrant **« Predator Scenario »** envisage que les visiteurs aient répondu au signal de détresse pour apporter une aide. La formulation reste hypothétique. Le discours d’épreuve qui suit s’adresse au jeune guerrier sous le regard des anciens. Distinguer ces voix empêche de transformer l’explication de l’observateur en motif prouvé du chasseur.
+
+Le règlement d’honneur, déjà relevé dans [Rites et mémoire](RITES_ET_MEMOIRE.md#une-autre-épreuve-devant-les-anciens), demeure propre à ce titre. Les seuils de points ne décrivent pas une mesure biologique ou une connaissance automatique partagée par tous les clans.
+
+**Proposition pour une archive de mission.** Une fiche humaine peut porter « secours possible » tandis qu’un témoin décrit un objet emporté. La quête doit donner les faits qui permettent au joueur de confirmer ou de réviser cette interprétation. L’étiquette du dossier ne remplace pas l’enquête.
+
+Accès : Atari / Rebellion, manuel original numérisé, [page imprimée 19](https://www.digitpress.com/library/manuals/jaguar/alien%20vs%20predator.pdf#page=23) et contrôle du système d’honneur [page imprimée 25](https://www.digitpress.com/library/manuals/jaguar/alien%20vs%20predator.pdf#page=29). Les pages ont été examinées visuellement ; la [transcription AtariAge](https://atariage.com/manual_html_page.php?SoftwareID=2538) aide au repérage.
+
 ## Ce qui reste à confronter à l'œuvre
 
 Les bandes OWLF et les variantes des campagnes demandent leur enregistrement, leur version et leur locuteur avant une nouvelle affirmation. L'appellation **Prince** donnée au protagoniste d'AvP2 demande aussi une provenance précise ; elle n'est pas utilisée ici comme rang certain. Les classes, Predkour, Cleopatra, les soins par sanglier et les profils Bionic et Exiled ont déjà leurs repères dans [Jeux, récits et clans](JEUX_RECITS_ET_CLANS.md).
+

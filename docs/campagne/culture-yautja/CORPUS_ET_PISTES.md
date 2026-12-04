@@ -58,6 +58,21 @@ La [table des matières publiée par Bryan Thomas Schmidt](https://bryanthomassc
 
 Pour *Aliens vs. Predator: Prey*, reprendre l’[édition Bantam de 1994](https://books.google.com/books/about/Prey.html?id=6FzBxSnlWGsC), puis relever les termes religieux avec leur locuteur. Pour *War* et *Hunter’s Planet*, relever les passages de vie de clan dans leur édition avant de fixer une coutume. Les seules notices n’apportent pas ces phrases. Dans les trois cas, noter si l’énoncé vient d’un narrateur, d’une pensée individuelle ou d’une règle reconnue par plusieurs membres.
 
+## Contrôle de la hiérarchie et de la conduite du groupe
+
+| Source ou contrôle | Accès et apport documentaire | Conséquence dans la bible |
+| --- | --- | --- |
+| *Predator vs. Black Panther* nº 1 | Cinq planches d’aperçu examinées ; trois concernent les chasseurs. | L’entrée passe du catalogue à un extrait lu. La portée du précédent royal est précisée. |
+| *Predator vs. Wolverine* nº 1 | Cinq planches d’aperçu examinées. | Distinguer le geste montré et le point de vue de la proie. |
+| Ian Whyte, entretien du 11 janvier 2007 | Déclarations de l’interprète ; antérieures à la sortie d’*AVPR*. | Différencier les tempéraments corporels sans créer des grades à partir de comparaisons d’acteur. |
+| Brian Prince / Kyle Strauts, entretien du 5 octobre 2018 | Préparation de jeu incluant des personnages supprimés du montage. | Exercice original de coordination ; aucun langage gestuel général déclaré. |
+| *AvP Unleashed* 1.1, « Elders » | Page imprimée 116, page 114 du PDF : texte et page contrôlés. | Corriger l’attribution de fonctions politiques et de successions dans la bible principale. |
+| Manuel Jaguar, « Predator Scenario » | Pages imprimées 19 et 25 examinées. | Séparer hypothèse d’analyse et règle de l’épreuve déjà référencée. |
+
+Les dossiers [comics](COMICS_ET_PRESTIGE.md), [gestes](GESTES_ET_VOIX.md), [groupe](GROUPE_ET_RIVALITES.md) et [mandats](JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée) contiennent les liens et repères. Les planches servent à la recherche et ne sont pas redistribuées dans le dépôt.
+
+**Nouvelle lecture ciblée.** La table originale d’*Aliens vs. Predators: Ultimate Prey* situe **« First Hunt », de Bryan Thomas Schmidt, p. 217**, édition papier ISBN **9781789097948**. [Table publiée par le responsable de l’anthologie](https://bryanthomasschmidt.net/aliens-vs-predators-ultimate-prey/). Son texte n’a pas été obtenu ici. Les recherches sur les autres romans de cette passe n’ont pas apporté de nouveau passage culturel à intégrer ; les résumés secondaires restent des pistes.
+
 ## Questions encore ouvertes
 
 | Question utile au jeu | Document attendu pour la traiter | Ce que l'on peut déjà créer |
@@ -74,4 +89,5 @@ Pour *Aliens vs. Predator: Prey*, reprendre l’[édition Bantam de 1994](https:
 ## Règle de mise à jour
 
 Ajouter une source peut confirmer un précédent, le limiter à un individu ou le contredire. Dans les trois cas, conserver le document qui a conduit à modifier l'interprétation, puis vérifier les créations qui l'employaient. La [fiche de relecture](RELECTURE_DES_CREATIONS.md) relie cette provenance à ce que le joueur verra, entendra et pourra décider.
+
 

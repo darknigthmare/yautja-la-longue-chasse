@@ -2,7 +2,7 @@
 
 [Référentiel culturel](README.md) · [Clans en conflit](CLANS_EN_CONFLIT.md) · Recherche du 4 décembre 2026
 
-**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales et quatre planches lettrées du préquel de *Badlands*. Les limites de lecture de chaque entrée restent indiquées.
+**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales, quatre planches lettrées du préquel de *Badlands* et les aperçus des nº 1 de *Predator vs. Black Panther* et *Predator vs. Wolverine*. Les limites de lecture de chaque entrée restent indiquées.
 
 ## 1. Aliens vs. Predator: Fire and Stone nº 1 — contester la revendication d'un compagnon
 
@@ -64,11 +64,13 @@ Accès : [déclaration de Brisson dans le communiqué Marvel reproduit par AIPT,
 
 ## 8. Predator vs. Black Panther (2024) — rechercher une ressource pour surpasser son frère
 
-Le catalogue officiel décrit un jeune chasseur qui cherche le **vibranium** afin de forger des armes et de surpasser son frère.
+Le catalogue officiel décrit un jeune chasseur qui cherche le **vibranium** afin de forger des armes et de surpasser son frère. [Catalogue Penguin Random House / Marvel, recueil des nº 1–4](https://www.penguinrandomhouse.com/books/769516/predator-vs-black-panther-by-benjamin-percy/).
 
-**Pour le jeu.** Une expédition peut engager une rivalité familiale et les capacités matérielles du groupe. Définir à qui reviendra la ressource et ce que son détenteur pourra en faire. Ce précédent appartient au crossover Marvel ; il ne fixe pas l'organisation politique de tous les clans ni une présence du vibranium dans notre campagne.
+**Extrait désormais examiné.** Deux frères dirigent des clans rivaux. Leur père, roi, favorise le plus puissant en lui prêtant une lance-trophée. L’autre fils, né petit et sans une jambe, a réclamé l’épreuve. L’avenir du trône est évoqué comme possibilité. L’extrait ne fixe ni primogéniture ni succession obligatoire et ne montre aucune Matriarche.
 
-Accès : [catalogue Penguin Random House / Marvel Universe, recueil des nº 1–4](https://www.penguinrandomhouse.com/books/769516/predator-vs-black-panther-by-benjamin-percy/). Le catalogue a été consulté ; cette entrée ne prétend pas analyser les quatre numéros.
+Accès : Benjamin Percy et Chris Allen, nº 1, [aperçu officiel publié par ComicList](https://gocollect.com/blog/comiclist-previews-predator-vs-black-panther-1-of-4). Cinq planches `Preview-2` à `Preview-6` examinées ; seules 2–4 concernent ces chasseurs. Ces identifiants ne sont pas une pagination imprimée. Série complète non lue.
+
+**Pour le jeu.** Définir le destinataire d’un prêt et celui qui garde le pouvoir de le reprendre. Distinguer propriété, droit d’usage et marque de confiance. La fonction politique et la succession retenues pour notre campagne restent des choix explicites ; le précédent appartient à ce crossover Marvel.
 
 ## 9. Black, White & Blood nº 1 (2025), « A Place of No Honor » — ressortir sans trophée
 
@@ -86,9 +88,18 @@ Dek juge la récupération trop facile et veut chasser. Kwei lui rappelle l’or
 
 Ethan Sacks, Elvin Ching et Oren Junior : [aperçu officiel diffusé par AIPT](https://aiptcomics.com/2025/11/07/marvel-preview-predator-badlands-1/). Le [geste alimentaire](CORPS_SOINS_ET_COMPAGNONS.md#nourriture-prise-et-trophée) de cet échange est relevé séparément. Pour une proposition jouable, voir [le novice chargé d’un retour aux Citernes](RELECTURE_DES_CREATIONS.md#une-récupération-aux-citernes--ce-que-le-novice-veut-prouver).
 
+## 11. Predator vs. Wolverine nº 1 — ce que la proie croit comprendre
+
+Logan fuit déjà blessé. L’aperçu montre une visée thermique et un tir de plasma, puis un chasseur qui se dévoile et déploie ses lames près de la falaise. Le souhait d’être vu et reconnu à la fin de la poursuite est formulé dans les cartouches de Logan. Cette interprétation appartient à la proie ; ce n’est pas une pensée directement attribuée au Yautja.
+
+**Usage pour la relecture.** Inscrire séparément l’action visible et l’intention qu’un témoin lui prête. Cette poursuite ne donne pas une obligation de duel équitable, ni une règle d’abandon automatique devant toute blessure.
+
+Accès : Benjamin Percy, Greg Land, Ken Lashley et Andrea Di Vito, Marvel, 2023 ; [aperçu officiel du nº 1](https://aiptcomics.com/2023/09/15/marvel-preview-predator-vs-wolverine-1/), cinq planches `Preview-2` à `Preview-6` examinées. Numéro complet non lu ; continuité de crossover.
+
 ## Choisir une scène de référence sans perdre sa portée
 
 Pour une nouvelle création, joindre la case, le numéro et sa place dans l'échange dès qu'ils sont disponibles. Une reproduction recadrée peut montrer une prise d'appui, sans révéler qui a donné l'ordre. Un entretien peut expliquer une intention sans attester une suite encore hypothétique. Une couverture annonce une image ; elle ne suffit pas à prouver que l'action se produit dans le récit.
 
 Les entrées sans pagination restent utilisables pour les éléments effectivement visibles, avec cette limite conservée. Les usages de clan inventés à partir de ces exemples sont identifiés comme des choix de *La Longue Chasse*.
+
 

@@ -18,6 +18,14 @@ Les scènes de la deuxième colonne sont des repères à regarder dans l’œuvr
 
 Références de création pour ces modèles. [Kevin Peter Hall, archives Walt Disney](https://d23.com/20th-century-fox-spooktacular-1980s-predator/) · [Équipe de Stan Winston sur *Predator 2*](https://www.stanwinstonschool.com/blog/predator-2-making-the-predator-suits) · [DiLiegro, Gillis et Woodruff sur *Prey*](https://www.awn.com/vfxworld/how-prey-forged-new-look-iconic-sci-fi-creature) · [Trachtenberg sur les trois profils de *Killer of Killers*](https://www.decodingtv.com/p/dan-trachtenberg-predator-killer-of-killers-interview-behind-the-scenes) · [Disney, réalisateur et interprète de Dek](https://thewaltdisneycompany.com/news/predator-badlands/)
 
+## Distinguer le tempérament dans une même famille de silhouettes
+
+Ian Whyte explique avoir étudié Kevin Peter Hall image par image pour conserver une continuité gestuelle. Il recherche une dignité particulière pour Scar, un engagement immédiat pour Celtic et l’assurance expérimentée d’un vétéran pour le chasseur d’*AVPR*. L’émotion continue derrière le masque. Ses comparaisons humaines décrivent son travail d’acteur ; elles n’établissent ni royauté pour Scar ni profession mercenaire pour Chopper. L’entretien précède la sortie d’*AVPR*. [Whyte, 11 janvier 2007, réponses sur Hall et les différences entre personnages](https://www.avpgalaxy.net/website/interviews/ian-whyte/).
+
+**Proposition de direction.** Dans une rencontre originale, le premier chasseur engage son poids dès qu’il reconnaît l’adversaire. Le second finit une vérification d’équipement avant d’avancer. Donner à chacun une raison située. À taille de jeu, le délai, l’axe du masque et la préparation des mains doivent suffire à les distinguer. L’âge ou le rang ne déclenchent pas seuls une pose obligatoire.
+
+Pour plusieurs chasseurs, compléter ce travail par la [transmission visible d’un signal entre compagnons](GROUPE_ET_RIVALITES.md#recevoir-un-signal-avant-de-partir-ensemble).
+
 ## Les pieds et le matériel dans le dessin de Bad Blood
 
 Derek Thompson explique avoir exploité le pouce griffu du pied présent sur son modèle en vinyle de référence. Il se rappelle une attaque au pied dans le nº 2, dont la planche reste à retrouver. Avec Evan Dorkin, il décrit aussi l’Enforcer aux formes plus lisses et techniques et le Bad Blood chargé de restes de victimes, y compris de congénères. Ce sont des intentions de dessin pour ces personnages, sans anatomie universelle ni uniforme obligatoire des fonctions. [Entretien du 18 février 2026, passages sur les pieds et « Enforcer vs Bad Blood »](https://www.avpgalaxy.net/website/interviews/evan-dorkin-derek-thompson/), transcription condensée ; planche du nº 2 non examinée.
@@ -93,4 +101,5 @@ Britton Watkins explique que les inscriptions destinées aux accessoires et à l
 **Le Serment — proposition pour le crossover.** Le mentor en bure demande au joueur ce qu’il a vu lors de la confrontation avec les deux Sith yautja. Si le joueur lui rend la preuve qu’un des adversaires s’est retiré pour protéger l’autre, laisser le mentor examiner la trace avant de répondre. Sa réaction peut tenir à la manière dont son clan juge ce choix et à ce que son enseignement Jedi lui demande. Jouer la tension entre ces deux fidélités dans le temps qu’il met à rendre la preuve. La bure suit l’orientation du torse, les dreads et le paquetage gardent une silhouette yautja lisible en vue de dos. Le croisement avec les Jedi et les Sith appartient à *La Longue Chasse*.
 
 Une dernière vérification pour les deux scènes consiste à les regarder sans dialogue, puis à les écouter sans l’image. L’image doit révéler l’objet de l’attention et une décision. La voix ou les sons doivent ajouter une information, un rapport entre les personnages ou une incertitude. Si le texte explique tout ce que l’image ne montre pas, reprendre d’abord la pose de décision ou le choix de l’objet.
+
 
