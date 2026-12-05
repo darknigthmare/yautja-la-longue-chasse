@@ -1,4 +1,5 @@
 /** Runtime-only connections for delivered art. The recovered players and source images stay byte-identical. */
+import { readFileSync } from "node:fs";
 import { createKokUrsaProfile, KOK_URSA_READER_PORTRAIT_20261205 } from "./kok-ursa-profile-20261205.mjs";
 import { PREDATOR2_HARRIGAN_READER_PORTRAIT_20261205 } from "./predator2-harrigan-portrait-20261205.mjs";
 
@@ -33,7 +34,41 @@ export const FILM_STATIC_PORTRAITS_20261204 = Object.freeze([
   }),
 ]);
 
-export const FILM_READER_PORTRAITS = Object.freeze([...FILM_STATIC_PORTRAITS_20261204, KOK_URSA_READER_PORTRAIT_20261205, PREDATOR2_HARRIGAN_READER_PORTRAIT_20261205]);
+// Reuse the current source catalogue at preparation time. The serialized
+// reader receives only these fixed consultation records, never an actor bank.
+export const FILM_STATIC_CANDIDATES_20261205 = Object.freeze([
+  {
+    id: "fugitive-candidate-20261205", packId: "the-predator-2018",
+    manifest: "predator2018SourceRecovery20261205.json",
+    sourceId: "predator-2018:recovery-20261205:fugitive-armored",
+    commit: "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37",
+    referenceUrl: "https://www.20thcenturystudios.com/movies/the-predator",
+  },
+].map(input => {
+  const catalogue = JSON.parse(readFileSync(new URL("../../app/game/data/" + input.manifest, import.meta.url), "utf8"));
+  const source = catalogue.assets.find(asset => asset.id === input.sourceId);
+  if (!source || source.kind !== "reference" || source.preferredVersion !== true
+    || source.sourceStatus !== "generated-reconstruction-candidate" || source.runtimeUse !== "source-library-review"
+    || [source.humanArtValidated, source.canonCertified, source.animationReady, source.rigReady, source.gameplayIntegrated].some(flag => flag !== false)) {
+    throw new Error("Film consultation candidate contract changed: " + input.sourceId);
+  }
+  const repository = "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/" + input.commit + "/";
+  return Object.freeze({
+    id: input.id, packId: input.packId, sourceIdentityId: source.identityId,
+    label: source.label, description: source.sourceNote,
+    src: source.src, width: source.width, height: source.height, sha256: source.sha256,
+    sourceStatus: source.sourceStatus,
+    statusLabel: "Reconstruction générée · candidat statique non validé",
+    provenanceCommit: input.commit, provenancePath: source.provenancePath, provenanceUrl: repository + source.provenancePath,
+    reviewUrl: repository + source.qaPath, sourceManifestUrl: repository + "app/game/data/" + input.manifest,
+    referenceLabel: "Référence studio", referenceUrl: input.referenceUrl,
+    limits: Object.freeze([...source.sourceLimits]),
+    sourceReferences: Object.freeze(source.sourceReferences.map(reference => typeof reference === "string" ? reference : Object.freeze({ ...reference }))),
+    humanArtValidated: false, canonCertified: false, animationReady: false, rigReady: false, gameplayIntegrated: false,
+  });
+}));
+
+export const FILM_READER_PORTRAITS = Object.freeze([...FILM_STATIC_PORTRAITS_20261204, KOK_URSA_READER_PORTRAIT_20261205, PREDATOR2_HARRIGAN_READER_PORTRAIT_20261205, ...FILM_STATIC_CANDIDATES_20261205]);
 
 /** A DOM-only consultation panel. These stills never enter the combat image banks. */
 export function appendFilmStaticPortraits(container, portraits) {
@@ -49,6 +84,16 @@ export function appendFilmStaticPortraits(container, portraits) {
     const figure = document.createElement("figure"), image = document.createElement("img"), caption = document.createElement("figcaption");
     figure.dataset.archiveFilmPortrait = portrait.id;
     figure.dataset.sourceSha256 = portrait.sha256;
+    if (portrait.statusLabel) {
+      figure.dataset.sourceStatus = portrait.sourceStatus;
+      figure.dataset.sourceIdentity = portrait.sourceIdentityId;
+    }
+    // KOK's native window keydown maps Tab to the world map, including
+    // while a gallery is open. Keep browser link navigation on the published
+    // Ursa card; all commands outside it retain their native path.
+    if (portrait.packId === "killer-of-killers" && portrait.id === "ursa") figure.addEventListener("keydown", event => {
+      if (event.key === "Tab") event.stopPropagation();
+    });
     figure.style.cssText = "margin:0;min-width:0;padding:10px;border:1px solid #2d3b41;border-radius:8px;background:#10171a";
     image.src = portrait.src; image.alt = portrait.label;
     image.width = portrait.width; image.height = portrait.height; image.loading = "lazy";
@@ -60,12 +105,17 @@ export function appendFilmStaticPortraits(container, portraits) {
       ["Image source", portrait.src],
       ...(portrait.provenanceCommit === null ? [] : [["Provenance", "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/" + (portrait.provenanceCommit || "55814456bd4751b6a36c6f98aca3b09566f3b978") + "/" + portrait.provenancePath]]),
       [portrait.referenceLabel, portrait.referenceUrl],
-      ...(portrait.sourceReferences || []).map(reference => [reference.label, reference.src]),
+      ...(portrait.statusLabel ? [] : (portrait.sourceReferences || []).map(reference => [reference.label, reference.src])),
     ]) {
       const link = document.createElement("a"); link.textContent = text; link.href = href;
       link.target = "_blank"; link.rel = "noopener noreferrer"; link.style.color = "#b3df8b"; links.append(link);
     }
-    caption.append(label, description, links);
+    caption.append(label);
+    if (portrait.statusLabel) {
+      const status = document.createElement("p"); status.dataset.archiveFilmCandidateStatus = "true";
+      status.textContent = portrait.statusLabel; caption.append(status);
+    }
+    caption.append(description, links);
     if (portrait.provenanceCommit === null) {
       const source = document.createElement("p"), details = document.createElement("details"), summary = document.createElement("summary");
       source.textContent = "Portrait candidat · nouvelle génération";
@@ -74,6 +124,28 @@ export function appendFilmStaticPortraits(container, portraits) {
       const fingerprint = document.createElement("p"), sourcePath = document.createElement("p");
       fingerprint.textContent = "SHA-256 : " + portrait.sha256; sourcePath.textContent = "Dossier source : " + portrait.provenancePath;
       details.append(summary, fingerprint, sourcePath); caption.append(source, details);
+    }
+    if (portrait.limits?.length) {
+      const details = document.createElement("details"), summary = document.createElement("summary"), list = document.createElement("ul");
+      details.dataset.archiveFilmCandidateLimits = portrait.id;
+      summary.textContent = "Limites et références de cette reconstruction";
+      for (const limit of portrait.limits) { const item = document.createElement("li"); item.textContent = limit; list.append(item); }
+      details.append(summary, list);
+      const references = document.createElement("ul");
+      for (const reference of portrait.sourceReferences || []) {
+        const item = document.createElement("li"), link = document.createElement("a");
+        link.href = typeof reference === "string" ? reference : reference.src;
+        link.textContent = typeof reference === "string" ? reference : reference.label;
+        link.target = "_blank"; link.rel = "noopener noreferrer";
+        link.style.cssText = "color:#b3df8b;overflow-wrap:anywhere";
+        item.append(link); references.append(item);
+      }
+      for (const [label, href] of [["Revue documentée du candidat", portrait.reviewUrl], ["Manifeste de la source", portrait.sourceManifestUrl]]) {
+        const item = document.createElement("li"), link = document.createElement("a");
+        link.textContent = label; link.href = href; link.target = "_blank"; link.rel = "noopener noreferrer";
+        link.style.color = "#b3df8b"; item.append(link); references.append(item);
+      }
+      details.append(references); caption.append(details);
     }
     figure.append(image, caption); grid.append(figure);
   }
@@ -575,6 +647,20 @@ export function createKokVisuals({ state, ctx, assets, images, animImages, suppo
 
 export function adaptFilmVisuals(source, id) {
   const portraits = FILM_READER_PORTRAITS.filter(portrait => portrait.packId === id);
+  if (id === "the-predator-2018" && (source.includes("const D=window.TP_DATA;") || source.includes("function showCodex(){"))) {
+    // showCodex and its menu callback live inside the native IIFE. Insert only
+    // the DOM consultation after the new Codex box is attached, before its
+    // original Retour handler; no global wrapper or actor function is needed.
+    const start = "function showCodex(){";
+    const end = "app.append(box);$('#back').onclick=()=>{box.remove();state.screen='menu'}}";
+    const startIndex = source.indexOf(start), endIndex = source.indexOf(end, startIndex);
+    if (!source.includes("const D=window.TP_DATA;") || source.split(start).length !== 2
+      || source.split(end).length !== 2 || endIndex < startIndex || source.includes("archive-film-candidates-20261205")) {
+      throw new Error("The Predator 2018 codex insertion point changed");
+    }
+    const insertion = `app.append(box);/* archive-film-candidates-20261205 */(${appendFilmStaticPortraits.toString()})(box.querySelector('.panel'),${JSON.stringify(portraits)});$('#back').onclick=()=>{box.remove();state.screen='menu'}}`;
+    return source.slice(0, endIndex) + insertion + source.slice(endIndex + end.length);
+  }
   if (id === "predator-2-1990" && source.includes("window.__predator2={state,DATA}")) {
     if (!source.includes("function draw()") || !source.includes("window.openCodex=()=>")) throw new Error("Predator 2 visual source changed");
     return source + `\n// Delivered art connected without changing the V0.3 simulation or save schema.\nconst archiveP2Visuals = (${createPredator2Visuals.toString()})({state,ctx,playerWeapon,portraits:${JSON.stringify(portraits)},appendPortraits:(${appendFilmStaticPortraits.toString()})});
