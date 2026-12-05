@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3109,
-  "bytes": 1350703382,
+  "files": 3118,
+  "bytes": 1350863778,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -235,13 +235,13 @@
     },
     {
       "path": "app/game/CampaignMainMenu.module.css",
-      "bytes": 15237,
-      "sha256": "493fb0aa0f7e8d5ff1b2a33382ccd2fc3cbf89c6540d0b47eaef4ca4249d3162"
+      "bytes": 15074,
+      "sha256": "8c9bf9a67fa8ff77f6d972b7c54dd723d30ff05d3056f0814b8e6d3a4481ac2a"
     },
     {
       "path": "app/game/CampaignMainMenu.tsx",
-      "bytes": 47051,
-      "sha256": "1956255b5ec9b7da82c40960ba39d9297494f6c7bd73a5bf31b82626dda3a7a5"
+      "bytes": 47378,
+      "sha256": "d754c7096252da215aada14d313d32553cfb9219b5504484ce0533a131aebc22"
     },
     {
       "path": "app/game/CatalogueHunterBrowser.tsx",
@@ -260,8 +260,8 @@
     },
     {
       "path": "app/game/ClanChroniclePanel.tsx",
-      "bytes": 26241,
-      "sha256": "bdbe28836f7f7a1a961c54b228fb6cb4dc203740efde7b19d0726952e0becd40"
+      "bytes": 27925,
+      "sha256": "fb8665b72986dec83e0d6963f556c321873897bd05f7cc6596c88c5349b95c50"
     },
     {
       "path": "app/game/ClanHullExteriorV172.module.css",
@@ -885,8 +885,8 @@
     },
     {
       "path": "app/game/EliteRecognition.tsx",
-      "bytes": 7536,
-      "sha256": "fd1cf65be24544f8045fe24db08dcfb3958fa0d21e477d87c344686534d31159"
+      "bytes": 7554,
+      "sha256": "177fa8e4b2c3eadba7f87ef36aa5d6111375130c8505643f15d8decb1225991e"
     },
     {
       "path": "app/game/EnemyBestiaryV7.tsx",
@@ -1015,8 +1015,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 497269,
-      "sha256": "3e8dd27514bdeb4ea4eff49c3fcd06a0ba861a00ea78cd439b1cc39401f67c98"
+      "bytes": 499539,
+      "sha256": "81fec5b11198844bbe1e3e5aeb09781fc6ec556f99b108bf45085e255070a457"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1120,8 +1120,8 @@
     },
     {
       "path": "app/game/HomeworldAdjutantM029.tsx",
-      "bytes": 2364,
-      "sha256": "45b8192c83a46fb05bc23e01bf3fe885e8241ea5c9e3e90248a188ccfb9a9e55"
+      "bytes": 2355,
+      "sha256": "44b889870f718d03962b4a002f7c0023041910731d9b242d467768d6cbbe14c1"
     },
     {
       "path": "app/game/HomeworldArchitectureV75.tsx",
@@ -1405,8 +1405,8 @@
     },
     {
       "path": "app/game/HomeworldHub.tsx",
-      "bytes": 241153,
-      "sha256": "b46cebc699889136cd2a93f574670069f9550b64a49ea4957af2e865d61e2ad1"
+      "bytes": 243942,
+      "sha256": "c5e004c21b8d53e783de5ff81624e9e96e0f1098c0cd0fa9c430be987cf35a72"
     },
     {
       "path": "app/game/HomeworldInteriorDecorV76.tsx",
@@ -1780,8 +1780,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 546617,
-      "sha256": "aaa8d923bb1215f2246f46bda3b44c196c9d16d73a3b47672186499627e9b99c"
+      "bytes": 548877,
+      "sha256": "2909251d2b8f92801253844973094c197728d26cb18fa3aa1b3aa75656a0b1c2"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -1947,6 +1947,16 @@
       "path": "app/game/MainMenuBonusModesV81.tsx",
       "bytes": 17309,
       "sha256": "3919be47bce5379642a8dfaca3edd3ff843da4e103587e2a86efecb04d223375"
+    },
+    {
+      "path": "app/game/MainMenuSceneryV1.module.css",
+      "bytes": 3025,
+      "sha256": "612380b230310f3a958808e96b9f801be074b2aab7cdfe95c662fef1839690aa"
+    },
+    {
+      "path": "app/game/MainMenuSceneryV1.tsx",
+      "bytes": 7779,
+      "sha256": "4e8ea010da133c86e00a1588a412f05de85511405a0a7c70e3d52e548c7df65a"
     },
     {
       "path": "app/game/Mausoleum.module.css",
@@ -2394,6 +2404,16 @@
       "sha256": "4602c5fe3ae3094acfdab16f2444f85ddbf6c9a936388bffba37f46e1dc0ab8d"
     },
     {
+      "path": "app/game/QuatzaMaskCeremonyL03.module.css",
+      "bytes": 3263,
+      "sha256": "e309672fcbfafc544cb39bc992dd756e1e402ef910747e6c681a1230f8f6909a"
+    },
+    {
+      "path": "app/game/QuatzaMaskCeremonyL03.tsx",
+      "bytes": 9781,
+      "sha256": "901a44568785af08c23199bd7c8624b0335764f7ea997367784162b5e6178bb3"
+    },
+    {
       "path": "app/game/QuatzaRijScene.module.css",
       "bytes": 2833,
       "sha256": "2fe55b00132da1f04f8eea73fd3bb59ca568b9ec74a8cdc1f9293b43e04d274d"
@@ -2710,8 +2730,8 @@
     },
     {
       "path": "app/game/WarpEpochsPanelV165.tsx",
-      "bytes": 25276,
-      "sha256": "5ba6fc71642ebdacc3b19e3b513274e7e18176a85c9b7d82570f1da21a73c439"
+      "bytes": 25269,
+      "sha256": "07de942b68322d09931e3e2d45ed9063f43cfe65791ae830d78a8efc8493fead"
     },
     {
       "path": "app/game/WarpFjordScene.module.css",
@@ -2860,8 +2880,8 @@
     },
     {
       "path": "app/game/catalogueRoster.ts",
-      "bytes": 86976,
-      "sha256": "ca949c7a225edd8c7fecc3ce6cf5f0db1963bd7d6cf0f7555bc99457d84e335a"
+      "bytes": 87023,
+      "sha256": "41b079b304d8851b1782a577584189f13a3bb998c7fc8f56b16801b487770c59"
     },
     {
       "path": "app/game/clanPaletteContextV146.ts",
@@ -2915,8 +2935,8 @@
     },
     {
       "path": "app/game/data.ts",
-      "bytes": 57597,
-      "sha256": "4d182c5e24cc0c693eae3b64d5e765f4c9829349f54ea748b97519717818530e"
+      "bytes": 59172,
+      "sha256": "1c4b71abc1686eb5f790361b62d6c13a67be2cddc1019e2ac91c74f911cb7af2"
     },
     {
       "path": "app/game/data/badlandsLatestSpritesV85.json",
@@ -3420,8 +3440,8 @@
     },
     {
       "path": "app/game/data/islesBossesV1.json",
-      "bytes": 6828,
-      "sha256": "19b0a383464761cfd887e80f5449d8a58464436e7642cb774a4126c6dc920cff"
+      "bytes": 6849,
+      "sha256": "629dac063c8f33ffe20de2b925cfb64375f578095f492b5fc7852ca2f7891e25"
     },
     {
       "path": "app/game/data/islesFreeHuntV1.json",
@@ -3431,7 +3451,7 @@
     {
       "path": "app/game/data/islesLivingWorldV1.json",
       "bytes": 78159,
-      "sha256": "a6a6573dc9de317f293ae3e10ff8c2c72ec82770dbaecf7d4d6cb115f23666eb"
+      "sha256": "56b886843b5e953990b09293a9815739cb0759f1a69b71cc610a782d1484495c"
     },
     {
       "path": "app/game/data/islesMapTestV1.json",
@@ -3502,6 +3522,11 @@
       "path": "app/game/data/islesVerdantWorldV1.json",
       "bytes": 3726,
       "sha256": "33e7b78186f893baad2d0cfa204b32fcc67ecd5257248461ca5fe2b23ab9dab2"
+    },
+    {
+      "path": "app/game/data/mainMenuSceneV1.json",
+      "bytes": 84358,
+      "sha256": "9166a87dd49b467da5f43272c5ffd4d28ec497d6e432bdcef812d863c4fb3180"
     },
     {
       "path": "app/game/data/npcProductionV615.json",
@@ -3875,8 +3900,8 @@
     },
     {
       "path": "app/game/ecologyV8.ts",
-      "bytes": 45638,
-      "sha256": "b5af8bbe06d6be49890d22275c371aef6b3a8755a2c40b96439e196e21bda286"
+      "bytes": 45737,
+      "sha256": "772388ffa5bd74aef0194a3a0a36915f74d49081973dc5701692c24a634a4c14"
     },
     {
       "path": "app/game/enemyRosterV7.ts",
@@ -4020,8 +4045,8 @@
     },
     {
       "path": "app/game/honorRules.ts",
-      "bytes": 2070,
-      "sha256": "dedbfb7973306196892ec36c71c25e77f47ed8a922d46a8a933c226c2a365245"
+      "bytes": 2249,
+      "sha256": "a93b2bf49b6c5c9f2ffcf908c9aaa83467604953f968bab8dc10c1ba37582e0d"
     },
     {
       "path": "app/game/huntAnnouncementQueueV78.ts",
@@ -4095,8 +4120,8 @@
     },
     {
       "path": "app/game/hunterLore.ts",
-      "bytes": 61259,
-      "sha256": "3d2a9bb8b60f52a61dee828ec8e5c03d0b1fcdbbf9338968ac014704df990f65"
+      "bytes": 61515,
+      "sha256": "7cf83f9a459f9db2a408eb2973740597b86168922b23cc3242ef3a74f491369a"
     },
     {
       "path": "app/game/hunterMarksArtV146.ts",
@@ -4730,8 +4755,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 147870,
-      "sha256": "535e02189a3207b57b621703382cd0f77ebf5cf7c3d715ec80be4fce7e1f5b10"
+      "bytes": 149497,
+      "sha256": "51e5d9e9614cde4b88c3e7a9402086d08046e1b578b5ea8cb6b2495551ddd559"
     },
     {
       "path": "app/game/ship-level.css",
@@ -4860,8 +4885,8 @@
     },
     {
       "path": "app/game/systems/buriedCradleCampaign.ts",
-      "bytes": 17321,
-      "sha256": "8d376dd2407783fa595866cad3793e57a4327d9238df440d92aa9c35c944bf5c"
+      "bytes": 17333,
+      "sha256": "ad3aa130bbdeed41c2394e11dbb257275384566b06c7dde094bcf664f16e0631"
     },
     {
       "path": "app/game/systems/buriedCradleReturn.ts",
@@ -4900,8 +4925,8 @@
     },
     {
       "path": "app/game/systems/campaignSlots.ts",
-      "bytes": 66117,
-      "sha256": "5013f76c3b18767e9cd6317b898f475a50203319f453635de0f870d298a27e53"
+      "bytes": 67437,
+      "sha256": "04987a18cae46ef68e03cd7daa24f29f94261a4491b19d99b083bff34ee830e3"
     },
     {
       "path": "app/game/systems/campaignSoloV66.ts",
@@ -4915,23 +4940,23 @@
     },
     {
       "path": "app/game/systems/campaignSoloV68.ts",
-      "bytes": 8257,
-      "sha256": "80bd041cd8f2873c6e958d5af813352e2a7befd1a505bb06f6775732b91dcb83"
+      "bytes": 8260,
+      "sha256": "ddd0d64e206643d5b0206bae3824f0c95c9d4c10c09ba8aca0ec2b414fa9967b"
     },
     {
       "path": "app/game/systems/campaignSoloV69.ts",
-      "bytes": 8126,
-      "sha256": "5e95990df9c39f3c339a1f3d7c001afa09d756537d66701dcdaa891f525f69c2"
+      "bytes": 8719,
+      "sha256": "262a078624d82a2b1e347777e22c63caeb5b620a22d1ac4aa8cdf8e84b5e02bb"
     },
     {
       "path": "app/game/systems/campaignSoloV70.ts",
-      "bytes": 22331,
-      "sha256": "25ae6d38c9226643036b636d6943a5b8b73f8660a46c41c1091ec8b9a4a137b4"
+      "bytes": 23002,
+      "sha256": "be51fc628ec501acb07fbd0926e2b456225a87b9a1960e10ee6fc7a978962dd7"
     },
     {
       "path": "app/game/systems/campaignSoloV90.ts",
-      "bytes": 6850,
-      "sha256": "f6e3790c07d8c08af18421c521af536c4db2375cf283cff907bf185a4dd84f7b"
+      "bytes": 7354,
+      "sha256": "39a2aad15885a8418c442b39c6aa679c9aa1187d0e20b806ea081da21f81558a"
     },
     {
       "path": "app/game/systems/campaignSoloV90Progress.ts",
@@ -4940,8 +4965,8 @@
     },
     {
       "path": "app/game/systems/campaignWelcomeV69.ts",
-      "bytes": 5136,
-      "sha256": "89e636a5ab8cf80a5dd8eb285755d3201aa7cba8f699c98068d7b2ef083c4c83"
+      "bytes": 8091,
+      "sha256": "36823e1c1857095e5a0a6b255e3699261cbe9e6b86c9e11f8ce6441903f87b55"
     },
     {
       "path": "app/game/systems/campaignWorldResumeV70.ts",
@@ -4975,8 +5000,8 @@
     },
     {
       "path": "app/game/systems/clanChronicle.ts",
-      "bytes": 20246,
-      "sha256": "c4c686c89d47b6ba840250c3d739b60e972bdee19d55481893f4d20bb9124022"
+      "bytes": 24245,
+      "sha256": "e73542a33b35ca9ed90009c2f8f98038ffbd11a3808ffe82e50723314c6bdc2a"
     },
     {
       "path": "app/game/systems/clanHoistMaintenanceV90.ts",
@@ -5045,8 +5070,8 @@
     },
     {
       "path": "app/game/systems/clanShipOperations.ts",
-      "bytes": 73986,
-      "sha256": "8fbaf97eb9f8e6d81574450d7eea3f613a5f7fe186b6b68215105b8a6f363bda"
+      "bytes": 73998,
+      "sha256": "1513be4fe58f954d95f217f51a9dbd087522e982c98e20659f0214b014c48945"
     },
     {
       "path": "app/game/systems/clanShipOperationsAudio.ts",
@@ -5200,8 +5225,8 @@
     },
     {
       "path": "app/game/systems/clanWarEarthV126.ts",
-      "bytes": 10146,
-      "sha256": "696dcfda750d1ee0306380777761d32d007ce6e5ea33f7cc6aa2d6db3bc4c47c"
+      "bytes": 10242,
+      "sha256": "e52c3d1c76c249f4ab1bbf51fc5f33a635012fb05201ebbb31a3019842774427"
     },
     {
       "path": "app/game/systems/clanWarEncounterDirectorV127.ts",
@@ -5730,8 +5755,8 @@
     },
     {
       "path": "app/game/systems/cntlipV77.ts",
-      "bytes": 19302,
-      "sha256": "52ae87b7c086a37e6115bd2a9b293c6656572a4fbef3483504474ee46cad9606"
+      "bytes": 19327,
+      "sha256": "2a38ffb4ccc73e473bf9e2a1c8499e4033d9f6abb58d6e159e836af9f01bdf24"
     },
     {
       "path": "app/game/systems/cohortRaceCourseO6.ts",
@@ -5855,18 +5880,18 @@
     },
     {
       "path": "app/game/systems/eliteClanRitesV175.ts",
-      "bytes": 5889,
-      "sha256": "f60dc8f96163ac9088259f57ea54dfc46519155134d25365ad19da4e87148fd2"
+      "bytes": 5912,
+      "sha256": "6615a1370c4fde36da179d5b82af690b3bc41cae01d74d0c42da0e063748e1c7"
     },
     {
       "path": "app/game/systems/eliteMasteryV170.ts",
-      "bytes": 9004,
-      "sha256": "9c213eb8760ecade6b5fc03627f5b3e529cf14efdd7e1243df347d7262e1561e"
+      "bytes": 9027,
+      "sha256": "7551270b9b1a33f70c0d4b6180e2712677fb7d487048db1f14fff698f43336b6"
     },
     {
       "path": "app/game/systems/eliteRecognitionV174.ts",
-      "bytes": 15063,
-      "sha256": "5d2b8f3f905f3e39adaba223631ea355959638f846d0f5f90905618f72c42bb5"
+      "bytes": 15420,
+      "sha256": "a9c919ca0d7b98690d65c4229e2ce3f7faae1c41f96b46864ffe92d53fa80a19"
     },
     {
       "path": "app/game/systems/expansionExplorationRegions.ts",
@@ -6035,8 +6060,8 @@
     },
     {
       "path": "app/game/systems/heritageV152.ts",
-      "bytes": 32618,
-      "sha256": "bb38fb917e769ddef8fac98ebfe399ca8f49b14b780bc8557603695e8098f3e6"
+      "bytes": 32630,
+      "sha256": "a60bf5e225799eb886b7f6f832f6795873df534eb92001ee506542c287fc9215"
     },
     {
       "path": "app/game/systems/homeworld.ts",
@@ -6045,8 +6070,8 @@
     },
     {
       "path": "app/game/systems/homeworldAccessV69.ts",
-      "bytes": 1785,
-      "sha256": "7c10f37c8631e04e254f554ba44d262822d9af626c9d72a62f504e60ccdfa709"
+      "bytes": 1807,
+      "sha256": "f755bd229595cf1875c1acbc03bf767d63a6ba4d1e5a96d3350687d04091b2ea"
     },
     {
       "path": "app/game/systems/homeworldActivityAccessV112.ts",
@@ -6055,8 +6080,8 @@
     },
     {
       "path": "app/game/systems/homeworldAdjutantM029.ts",
-      "bytes": 9549,
-      "sha256": "df6ed2d05ac6e67ea451d7098d52740c4bd10c922bccacce1e9e642287cf3bd6"
+      "bytes": 9552,
+      "sha256": "6c9e0979dc48a30ccff6143ccdddf2e63ccbf07aab975a3511048c8d48168830"
     },
     {
       "path": "app/game/systems/homeworldArchitectureArtV75.ts",
@@ -6385,8 +6410,8 @@
     },
     {
       "path": "app/game/systems/homeworldCntlipPhysicalV77.ts",
-      "bytes": 5463,
-      "sha256": "0a19fa44e79e8a6d4216642c64f6e87ee8e0ef1d9fa6fdf26c26d8958e83d36a"
+      "bytes": 5474,
+      "sha256": "183e018a612782aa9f7cf8aba2ecdcb716aa4afdedcab9a2fb3fa7f98801ff88"
     },
     {
       "path": "app/game/systems/homeworldConceptRefsV77.ts",
@@ -6740,8 +6765,8 @@
     },
     {
       "path": "app/game/systems/homeworldPassageV67.ts",
-      "bytes": 15091,
-      "sha256": "bedd50b9b65d5cc350c74141f8a781ede9c1022c6c460d0fe47b9f935041ea18"
+      "bytes": 15103,
+      "sha256": "330fd16faa6ab6b3a0585ad23962fea696c63ac49ff833b470dfa0fa55a617bf"
     },
     {
       "path": "app/game/systems/homeworldPlacementGrammarV81.ts",
@@ -6840,8 +6865,8 @@
     },
     {
       "path": "app/game/systems/homeworldReturnM039.ts",
-      "bytes": 5778,
-      "sha256": "c4aae86757d04b5ee6bf472a345efc17ebd1c646457853f876ff39e9b28f2bf2"
+      "bytes": 5801,
+      "sha256": "bd44e443d63e83b93dbf6f7f908fa808b437e61ade55ef012cfeb9aa568897af"
     },
     {
       "path": "app/game/systems/homeworldRouteM034.ts",
@@ -7085,8 +7110,8 @@
     },
     {
       "path": "app/game/systems/honorTribunalV147.ts",
-      "bytes": 36463,
-      "sha256": "769ba30024f1c4c42c6d9d5a32e6ee520c52f3705747395fd35f9bdcceaf4fe5"
+      "bytes": 36670,
+      "sha256": "eba90dcda4215af33f39278b9a4b4462040a264437139e7b419f18d14e815cea"
     },
     {
       "path": "app/game/systems/houndKennelV147.ts",
@@ -7102,6 +7127,11 @@
       "path": "app/game/systems/huntAccessibilityV112.ts",
       "bytes": 5573,
       "sha256": "8a5268dc1d2e52451f4e9d1390d59a7f974a45c2c7425238cdf5769ff1edfac8"
+    },
+    {
+      "path": "app/game/systems/huntCodeV1.ts",
+      "bytes": 3112,
+      "sha256": "1d581e6652bbf899ae774102e88baa4371a75d56c019f429411b01eea9bbf6ad"
     },
     {
       "path": "app/game/systems/huntExpansionLayoutsV157.ts",
@@ -7230,13 +7260,18 @@
     },
     {
       "path": "app/game/systems/mainMenuModesV81.ts",
-      "bytes": 3488,
-      "sha256": "03a17054d87f8fccf392a91cb3e583234982f6f9b31e2ab5c4a4dd31d0fbfd45"
+      "bytes": 3500,
+      "sha256": "1b19935ba8430cb6f50503dd6af09cd4e2a19fc7525f072f37a89286becad36c"
+    },
+    {
+      "path": "app/game/systems/mainMenuSceneV1.ts",
+      "bytes": 9656,
+      "sha256": "1d43fea42b0817087fd84418bee303a473cdc451108cbfe504cadbc8817462bc"
     },
     {
       "path": "app/game/systems/mausoleum.ts",
-      "bytes": 15533,
-      "sha256": "2b4f91963f94419e41a2e49e967e6b031a735e6fbe225b89d0cf22f638600200"
+      "bytes": 15545,
+      "sha256": "f68253d264e3eea06a6364ed4fa62caa48e73dd358d314db333636d0fcb41406"
     },
     {
       "path": "app/game/systems/mausoleumCinemaM058.ts",
@@ -7247,6 +7282,11 @@
       "path": "app/game/systems/menuNavigation.ts",
       "bytes": 2254,
       "sha256": "0b51fd81acffe645a799a6247a0192a760b111e813733bfc38dc905a66a140cf"
+    },
+    {
+      "path": "app/game/systems/menuSceneKeyV1.ts",
+      "bytes": 3489,
+      "sha256": "10d23ef82436e48a2a40ee8a3f2bd4eb3fbe61b5d72644007579d0699c7e1fe5"
     },
     {
       "path": "app/game/systems/metroidvaniaPilot.ts",
@@ -8005,8 +8045,8 @@
     },
     {
       "path": "app/game/systems/planetLoreSettingsV148.ts",
-      "bytes": 5036,
-      "sha256": "c5f30ca6058dbb4e110237f6493ba2491ff25646a238318dcf7406cb4c3535da"
+      "bytes": 5129,
+      "sha256": "9c0b9891ac21c51970f5418eb705a33302fb81ce0cdb6675fedc24fb95b01f10"
     },
     {
       "path": "app/game/systems/planetMaterialProfilesV103.ts",
@@ -8044,9 +8084,14 @@
       "sha256": "cf7709212f8c3c782d5d77fec43db751e5c05cfc6d5d2d1e573a356948864c09"
     },
     {
+      "path": "app/game/systems/quatzaMaskCeremonyL03.ts",
+      "bytes": 8163,
+      "sha256": "ee8ac2298f025b1fd1bce7bf439b2eca20b99538858990e4b81c792947d28fca"
+    },
+    {
       "path": "app/game/systems/quatzaRij.ts",
-      "bytes": 33122,
-      "sha256": "d2b06c1705745eabbc542653cfe556e2edb21219fde4383a7faeb60999472c97"
+      "bytes": 33779,
+      "sha256": "6863695551cbdb43e3c00f3e916a3dbc8ebea3cfda143ea0f6c2349459a68b5c"
     },
     {
       "path": "app/game/systems/queenDescent.ts",
@@ -8110,8 +8155,8 @@
     },
     {
       "path": "app/game/systems/shipAcquisitionV89.ts",
-      "bytes": 33829,
-      "sha256": "d074e3ccc516cfd64b211ffc99181dba4b7acbae1848e8624ab7582986cb6266"
+      "bytes": 33840,
+      "sha256": "3ae781adfdb217ca8a5dff01e1bbac6cf3efa4f151dffbc532af466cef7cae9b"
     },
     {
       "path": "app/game/systems/shipAppearance.ts",
@@ -8270,8 +8315,8 @@
     },
     {
       "path": "app/game/systems/warConquestR2M037.ts",
-      "bytes": 9348,
-      "sha256": "2320645c02c65e5aa2fd8f3a2592cd04856b475ddbb0860ccf9d569f47df4a87"
+      "bytes": 9360,
+      "sha256": "8b970d4dbf5cb47d5a3a09d4b777e7ecbc65a82b3d6570c73402091faff4d783"
     },
     {
       "path": "app/game/systems/warNarrativeR2M035.ts",
@@ -8310,8 +8355,8 @@
     },
     {
       "path": "app/game/systems/warpEpochsV165.ts",
-      "bytes": 92341,
-      "sha256": "4fe937662b2a5fefc914af33af860f8228cc5d622068491fd4ca0a676b2e9e99"
+      "bytes": 92393,
+      "sha256": "4b6bdd79534c1aef3473e45b1ffe223e25880e9c3849df4278739b2af1b7fa4e"
     },
     {
       "path": "app/game/systems/warpFieldJournalV165.ts",
@@ -8405,8 +8450,8 @@
     },
     {
       "path": "app/game/systems/youthCampaign.ts",
-      "bytes": 18581,
-      "sha256": "cfa2b20636873881b451504a41b2072e589fae26a5e13a2452243156f022f7a1"
+      "bytes": 19339,
+      "sha256": "37e6f8dfb826b5b89a6537d3ba00e6977671884b3d62a69ac64cd50c9743e137"
     },
     {
       "path": "app/game/systems/youthCityErrandV172.ts",
@@ -8475,8 +8520,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 28247,
-      "sha256": "cbde4c972f6c1aa3fd87b4b79517909a212e6d242219bdc65897edd7f7bb02ee"
+      "bytes": 29548,
+      "sha256": "f6de69d97dbd1b95a73b926ef88dc0851fb160fc5ed8ddde1f20bfab44612abf"
     },
     {
       "path": "app/game/useGeneratedWarCatalogV102.ts",
@@ -14105,8 +14150,8 @@
     },
     {
       "path": "scripts/qa-m015-ceremony-audio-20261128.mjs",
-      "bytes": 9085,
-      "sha256": "c4f7db321c987b295b37566badeea17ea2bae8cef7aedca18977461f9151cd5a"
+      "bytes": 9146,
+      "sha256": "9b340ab672976cc0fedf9a7d01032a3d97e1dcd28cd4cda4641bcf49015eaa25"
     },
     {
       "path": "scripts/qa-menu-native-dialog-20261109.mjs",
@@ -14960,8 +15005,8 @@
     },
     {
       "path": "tests/helpers/solo-v68-played-route.mjs",
-      "bytes": 3167,
-      "sha256": "4f00bc5f93f162e40ce9ca59de4ecce294580301ca181c111b70ae83f74c9719"
+      "bytes": 4112,
+      "sha256": "5726c94025d4a090f431b78c31ded39aedfd7bf1127d903b8e36e07672b37bb5"
     },
     {
       "path": "tests/helpers/solo-v69-played-route.mjs",

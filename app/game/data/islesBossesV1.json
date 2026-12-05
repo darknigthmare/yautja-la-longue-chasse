@@ -73,8 +73,8 @@
     "reward": {"honor": 0, "reputation": 0, "fault": false, "badBlood": false, "codex": ["L’arme rendue"],
      "trophies": [{"kind": "hale-mask", "label": "Le masque volé de Hale", "honor": 0}], "flags": ["weaponRecovered"]},
     "options": {
-     "finish": {"label": "L’achever", "honor": -100, "reputation": -3, "fault": true, "badBlood": true, "codex": ["La fin de Hale : achevé"], "trophies": [], "flags": [],
-      "text": "À l'autel, Sœur-de-Pierre vous tourne le dos : « Un vieillard sans arme. Tu sais ce que tu es devenu. »"},
+     "finish": {"label": "L’achever", "honor": -100, "reputation": -3, "fault": true, "badBlood": false, "codex": ["La fin de Hale : achevé"], "trophies": [], "flags": ["tribunal"],
+      "text": "À l'autel, Sœur-de-Pierre vous tourne le dos : « Un vieillard sans arme. Le conseil jugera ce que tu es devenu. »"},
      "cold": {"label": "Le laisser au froid", "honor": 0, "reputation": 0, "fault": false, "badBlood": false, "codex": ["La fin de Hale : le froid"], "trophies": [], "flags": [],
       "line": {"speaker": "Hale", "text": "Tu me dois ça… Tu me le dois…"},
       "text": "Hale crie dans la tempête, puis se tait. À l'autel : « Le froid l'a jugé. Pas toi. »"},

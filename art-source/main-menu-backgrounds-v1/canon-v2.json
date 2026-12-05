@@ -1,0 +1,310 @@
+{
+ "version": 1,
+ "doc": "Prompt-ready visual canon of the main-menu backgrounds (Predator franchise + this game's Bible). Read by scripts/build-menu-backgrounds-v2.mjs: plate prompts (PLATE generations only) get the subjects whose plateRules match the background (rule text = rig + role-layer texts + group + place; scope roles = role-layer texts only); lore or Yautja/xenomorph extras and shared elements get the subjects whose layerRules match their prompt; each actor of actors-v2.json lists its subjects in `canon`. Night/mood edits and layer cuts never carry canon (they edit an existing painting). Subjects describe how things look, they never add objects to a composition. xeno subjects are refused outside xenoCanonBackgrounds. No real actor, no film character, no logo: canonical designs only. `source` = Bible section (docs/campagne/BIBLE_DE_CAMPAGNE.md) or film; `status` = film (seen on screen), bible (decided by the project from canon), project (project invention, not canon).",
+ "preface": "Predator-franchise canon (match these established designs; original composition, never a film still, no actor likeness, no logo):",
+ "subjects": {
+  "yautja-body": {
+   "status": "film",
+   "source": "Predator (1987), Predator 2 (1990); Bible « Catalogue des variantes d'équipement » DR-01/DR-02",
+   "text": "Adult Yautja anatomy: towering humanoid about 2.2 m tall, heavier and broader than a human, thick neck, powerful arms and legs, clawed fingers; leathery reptilian skin, pale yellow-olive to tan on the chest with dark brown-black mottled spots on the back and limbs; long thick black dreadlock-like quills growing from the back of the head, banded with small metal rings."
+  },
+  "yautja-face": {
+   "status": "film",
+   "source": "Predator (1987); Bible « Animation faciale : mandibules » (four mandibles, each with its tusk)",
+   "text": "Unmasked Yautja face: high ridged cranium with a crest, small deep-set eyes under a heavy brow, four mandibles each tipped with a tusk framing an inner mouth with small teeth; no nose, no lips, no human features."
+  },
+  "jungle-hunter-kit": {
+   "status": "film",
+   "source": "Predator (1987); Bible « Époque, cités, Matriarches, races » (Jungle Hunter = default race), MK-01, AR-01, PC-01",
+   "text": "Classic Jungle Hunter kit: smooth dark steel bio-mask with a rounded brow ridge and two triangular eye lenses, black mesh-net bodysuit, minimal dark bronze armour plates on chest, shoulders and shins, loincloth, a wrist gauntlet on each forearm with twin serrated wrist blades on the right one, one plasmacaster on an articulated mount on the LEFT shoulder (far side, barrel above the shoulder line), small trophy bones at the belt."
+  },
+  "unblooded-kit": {
+   "status": "bible",
+   "source": "Bible « Échelle des rangs » Level 1 Unblooded (mask, small wrist blade, combistick; plasma caster only at Blooded) and MK-13 training mask",
+   "text": "Unblooded rank kit: slimmer adolescent Yautja, shorter dreads with few rings; plain training bio-mask of copper-toned metal without ornaments or trophies, black mesh net with only a few light plates, one small wrist blade, a training spear or collapsed combistick; NO shoulder plasmacaster (energy weapons come only at Blooded)."
+  },
+  "youngling": {
+   "status": "bible",
+   "source": "Bible « Échelle des rangs » Level 0 Youngling, « Enfance (Youngling) »; no on-screen Yautja child in the films (project depiction)",
+   "text": "Youngling, a Yautja child of nursery age: same species anatomy at child scale, oversized ridged head, four small tusked mandibles, short stubby dread quills without rings, mottled tan skin; simple hide wrap; no mask, no weapons, no armour."
+  },
+  "elder": {
+   "status": "film",
+   "source": "Alien vs. Predator (2004) Elder; Bible DR-05 elder dreads, MK-15 elder mask, « Échelle des rangs » Level 6",
+   "text": "Elder: aged but still massive Yautja, slightly stooped, very long grey dreadlocks fading to white with engraved silver-bronze rings near the roots, weathered paler skin, unmasked ridged face with four tusked mandibles unless the request names a ceremonial mask, long ceremonial cape of hide, trophy necklace of small skulls and teeth, tall carved staff-spear."
+  },
+  "temple-guard": {
+   "status": "bible",
+   "source": "Bible L-09 (Temple Guards), DR-06 temple dreads, AR-03 medium armour (AVP 2004)",
+   "text": "Temple Guard: full steel bio-mask with an engraved brow, dreads gathered at the crown by an engraved bronze band, polished heavier plates on both shoulders, chest and shins over the mesh net, short hide cape, extended combistick spear."
+  },
+  "hellhound": {
+   "status": "film",
+   "source": "Predators (2010) hunting hounds of the Super Predators; Bible « Époque, cités, Matriarches, races » (chiens: modèle chiens des Super Predators) and « Chiens de chasse : commandes »",
+   "text": "Yautja hunting hound in the design of the Super Predators' hounds: big lean quadruped the size of a large boar, deep chest and powerful shoulders, long narrow wedge-shaped head with protruding tusks and many teeth, a crest of long backward-sweeping quills on the head and a row of tall quills down the spine, coarse dark grey-brown mottled hide, clawed feet; it stands and moves like a hunting dog on four legs, never sits upright like a statue or gargoyle, no wings."
+  },
+  "heavy-mount": {
+   "status": "project",
+   "source": "Project bestiary public/game/homeworld/v77/fauna/mounts-bestiary-sheet-1.png (Vorga'nari, heavy transport mount; canonicalFidelity unverified); Bible « Montures »",
+   "text": "Heavy transport mount of Yautja Prime (project bestiary): massive four-legged reptilian beast, beaked armoured head bearing long forward-curving horns, thick brown plated and scaled hide, short powerful clawed legs, heavy tail, leather harness straps and a bronze cargo frame."
+  },
+  "canopy-flier": {
+   "status": "project",
+   "source": "Project bestiary public/game/homeworld/v77/fauna/prime-bestiary-sheet-1.png (Zirr'vex, canopy flier; canonicalFidelity unverified)",
+   "text": "Flying hunter of Yautja Prime (project bestiary): large insect-like predator with a dark spiny armoured segmented body, narrow fanged head with small glowing eyes, two pairs of long translucent veined wings tinted turquoise, long thin legs trailing under the body."
+  },
+  "yautja-prime": {
+   "status": "bible",
+   "source": "Bible « Monde natal et hub », « Noms du classeur V6 » (10 regions), « Époque, cités » ; Yautja favour hot climates (Predator, Predator 2)",
+   "text": "Yautja Prime, the Yautja homeworld: a harsh hot world of dark basalt, ash, red rock, glassy desert and dense humid jungle under a heavy hazy sky; nothing human, no Earth plants or animals."
+  },
+  "yautja-architecture": {
+   "status": "bible",
+   "source": "Bible « Époque, cités » (clan cities), « Contraintes d'habitat » (SOURCES_LORE.md), « Langue yautja »; glyph style of the films' wrist and ship displays",
+   "text": "Yautja architecture is monumental, tribal and martial, never human: stepped masses of dark basalt, bronze-capped ribs and buttresses, bone and stretched hide, carved abstract glyph motifs of dots and angular strokes (never letters or readable text), bronze braziers."
+  },
+  "yautja-trophy": {
+   "status": "film",
+   "source": "Predator (1987), Predator 2 (1990) trophy hunting; Bible « Trophées : usages »",
+   "text": "Yautja trophies: cleaned, polished skulls and spines of hunted beasts mounted on bronze pylons, posts or in carved niches, ordered like a hunter's record; no fresh gore, no human remains on display."
+  },
+  "yautja-statue": {
+   "status": "film",
+   "source": "Predator films (Yautja silhouette); Bible MK-01 bio-mask",
+   "text": "Carved figures show canon Yautja: tall heavy-shouldered hunters with dreadlocks to the shoulders, angular bio-masks or four-mandibled tusked faces, mesh and armour plates, combisticks."
+  },
+  "yautja-gear": {
+   "status": "film",
+   "source": "Predator (1987), Predator 2 (1990), AVP (2004); Bible « Biomasques » MK-01, « Armures » AR-01, « Canons plasma » PC-01, « Armes et accessoires »",
+   "text": "Yautja equipment: smooth metal bio-mask with an angular brow ridge and two dark eye lenses, black mesh-net bodysuit, segmented dark bronze armour plates, wrist gauntlet with twin serrated wrist blades, shoulder plasmacaster on an articulated arm, telescopic combistick spear, bladed smart disc."
+  },
+  "yautja-glyphs": {
+   "status": "film",
+   "source": "Predator films (wrist-gauntlet and ship glyphs); Bible « Langue yautja »",
+   "text": "Yautja markings: abstract glyph motifs of dots and angular strokes and clan symbols, painted or etched, never letters or readable text."
+  },
+  "yautja-ship": {
+   "status": "film",
+   "source": "Predator 2 (1990), AVP (2004), Predators (2010) ships; Bible « Référentiel lore 1:1 » and L-09 (clan ship up to 1 km, shaped like a marine creature or a bird of prey)",
+   "text": "Yautja spacecraft: organic bio-mechanical hull shaped like a marine predator or a bird of prey, ribbed and segmented plating, spined fins and mandible-like prongs at the bow, weathered dark bronze, gunmetal and verdigris, sparse turquoise engine glow and small red running lights; never a human spaceship or aircraft."
+  },
+  "yautja-ship-interior": {
+   "status": "film",
+   "source": "Predator 2 (1990) ship trophy room, AVP (2004) clan ship; Bible L-09, « Navire de clan : gestion »",
+   "text": "Yautja ship interior: dim, smoky and humid, ribbed vaults of dark bronze and charcoal metal like a creature's ribcage, steam vents, teal-green ambient light with small red accent lights, wall panels etched with dot-and-stroke glyphs (not letters)."
+  },
+  "yautja-tech": {
+   "status": "project",
+   "source": "Project invention (no maintenance drone in the Bible), styled after Yautja ship technology (Predator 2, AVP 2004)",
+   "text": "Yautja technology look: dark bronze and gunmetal in organic ribbed shapes, engraved dot-and-stroke glyph motifs (unreadable), small turquoise status lights; nothing like a human drone."
+  },
+  "hunting-pyramid": {
+   "status": "film",
+   "source": "Alien vs. Predator (2004) pyramid; Bible « Référentiel lore 1:1 » (Blooding) and L-04",
+   "text": "The Yautja hunting pyramid as in AVP: a stepped stone temple built by the Yautja under ice, carvings blending Aztec, Egyptian and Khmer motifs around Yautja glyphs, heavy sliding stone blocks, sacrificial chambers."
+  },
+  "game-preserve": {
+   "status": "film",
+   "source": "Predators (2010) game-preserve planet; Bible « Modes annexes » (réserve sur le modèle de la planète-réserve des Super Predators)",
+   "text": "A Yautja game-preserve planet: untamed alien wilderness kept as a hunting ground; any Yautja installation is sparse and weathered (stone and bronze beacon pylons, trap stakes, cages)."
+  },
+  "royal-yautja": {
+   "status": "project",
+   "source": "Project location wolf-orbital-castle (app/game/systems/wolfCastle.ts); Bible « Titres canon hors de l'échelle » (King, Prince)",
+   "text": "Yautja royal architecture: black stone and gold-bronze in heavy ribbed forms, trophy plinths, canopies of hide and bone, red ceremonial light; the same tribal-martial Yautja language, never a human medieval castle or palace."
+  },
+  "xeno-hive": {
+   "status": "film",
+   "xeno": true,
+   "source": "Alien (1979), Aliens (1986), AVP (2004) hives and eggs; Bible L-04, L-07, « Ruches et Reine Mère »",
+   "text": "Xenomorph hive: biomechanical secreted resin of fused ribbed tubes and bone-like struts coating every surface, glossy black-grey, humid; leathery eggs with a closed four-lobed top."
+  },
+  "xeno-body": {
+   "status": "film",
+   "xeno": true,
+   "source": "Aliens (1986), AVP (2004) xenomorph drones; Bible L-04 (Kainde Amedha)",
+   "text": "Xenomorph drone: glossy black biomechanical exoskeleton, long smooth eyeless domed head, inner jaw, four dorsal tubes on the back, ribbed torso, thin limbs with long clawed fingers, digitigrade legs, long segmented tail ending in a blade."
+  },
+  "xeno-trophy": {
+   "status": "film",
+   "xeno": true,
+   "source": "Predator 2 (1990) trophy wall, AVP (2004); Bible « Référentiel lore 1:1 » (queen crest = major trophy)",
+   "text": "Xenomorph trophies: a cleaned elongated eyeless domed skull of glossy black-grey chitin; a queen's crest is a broad flat fan-shaped head shield with ridged edges."
+  },
+  "era-841-norse": {
+   "status": "bible",
+   "source": "Bible L-10 W-01 (Scandinavia, 841, Predator: Killer of Killers)",
+   "text": "Historically accurate Viking-Age Scandinavia around 841: turf-roofed timber longhouses, clinker-built longships with a carved prow, wool and fur clothing, round wooden shields, iron helmets without horns; no fantasy elements."
+  },
+  "era-1629-japan": {
+   "status": "bible",
+   "source": "Bible L-10 W-02 (feudal Japan, 1629, Predator: Killer of Killers)",
+   "text": "Historically accurate early Edo-period Japan around 1629: castle keep with white plaster walls, dark curved tile roofs and a battered fitted-stone base, stone lanterns, guards in lacquered armour with yari spears; no fantasy elements."
+  },
+  "era-1715-harbour": {
+   "status": "bible",
+   "source": "Bible L-10 W-03 (1715, the flintlock pistol of Predator 2 and Prey); the harbour's region is not fixed by the Bible",
+   "text": "Historically accurate early 18th-century colonial harbour around 1715: square-rigged wooden sailing ships, a stone bastion fort with cannons, timber wharves, period working clothes; no flags with readable symbols."
+  },
+  "era-1719-plains": {
+   "status": "film",
+   "source": "Prey (2022); Bible L-10 W-04 (Northern Great Plains, 1719)",
+   "text": "The Northern Great Plains in 1719: untouched shortgrass prairie and rolling hills, bison herds, no roads, fences, rails, wagons or settlements."
+  },
+  "era-1942-desert": {
+   "status": "bible",
+   "source": "Bible L-10 W-05 (North Africa, 1942, Predator: Killer of Killers)",
+   "text": "Historically accurate 1942 North African desert airfield: period single-engine propeller fighters in sand camouflage, canvas tents, fuel drums, khaki uniforms; no legible insignia or markings."
+  },
+  "era-modern": {
+   "status": "bible",
+   "source": "Bible « Époque, cités » (the player is born in the films' era, 1987-2025)",
+   "text": "Present-day Earth (the era of the films): contemporary buildings, vehicles and equipment, no futuristic technology, no legible signs or brands."
+  }
+ },
+ "plateRules": [
+  {
+   "subject": "yautja-prime",
+   "match": "group:[ABCD]\\b",
+   "notIds": [
+    "MMB-011",
+    "MMB-017"
+   ]
+  },
+  {
+   "subject": "yautja-architecture",
+   "match": "^(?=.*group:[ABCD]\\b).*\\b(city|village|huts?|temple|citadel|forges?|workshop|dojo|plaza|lodges?|market|rampart|arena|courtyard|gate|camp|quays?|archive|statues?|altar|steles?|ruins|causeway|refuge|harbour|stilt|viaduct|enclave|pens|dwellings|waymarker|waystation|towers?|mausoleum)\\b",
+   "notIds": [
+    "MMB-011",
+    "MMB-017"
+   ]
+  },
+  {
+   "subject": "yautja-architecture",
+   "ids": [
+    "MMB-093",
+    "MMB-094",
+    "MMB-099"
+   ]
+  },
+  {
+   "subject": "yautja-ship-interior",
+   "match": "^(?=.*group:[EF]\\b).*\\binterior\\b"
+  },
+  {
+   "subject": "royal-yautja",
+   "match": "group:J\\b"
+  },
+  {
+   "subject": "game-preserve",
+   "match": "group:K\\b"
+  },
+  {
+   "subject": "hunting-pyramid",
+   "ids": [
+    "MMB-017"
+   ]
+  },
+  {
+   "subject": "yautja-ship",
+   "match": "\\b(Yautja (transport|shuttle|ship|warships?|personal ship|dropships?|drop pod)|mothership|drop pod|dropships?|organic Yautja (ship|warships))\\b",
+   "scope": "roles"
+  },
+  {
+   "subject": "yautja-gear",
+   "match": "\\b(bio-mask|combisticks?|smart disc|wrist blades|plasma casters?)\\b"
+  },
+  {
+   "subject": "yautja-statue",
+   "match": "\\bstatues?\\b"
+  },
+  {
+   "subject": "yautja-trophy",
+   "match": "\\b(skulls?|trophy|trophies)\\b"
+  },
+  {
+   "subject": "xeno-hive",
+   "match": "\\b(resin|hive|eggs?)\\b"
+  },
+  {
+   "subject": "xeno-trophy",
+   "match": "\\bxenomorph (skull|queen crest)\\b"
+  },
+  {
+   "subject": "era-841-norse",
+   "ids": [
+    "MMB-088"
+   ]
+  },
+  {
+   "subject": "era-1629-japan",
+   "ids": [
+    "MMB-089"
+   ]
+  },
+  {
+   "subject": "era-1715-harbour",
+   "ids": [
+    "MMB-090"
+   ]
+  },
+  {
+   "subject": "era-1719-plains",
+   "ids": [
+    "MMB-091"
+   ]
+  },
+  {
+   "subject": "era-1942-desert",
+   "ids": [
+    "MMB-092"
+   ]
+  },
+  {
+   "subject": "era-modern",
+   "ids": [
+    "MMB-095",
+    "MMB-097",
+    "MMB-098"
+   ]
+  }
+ ],
+ "layerRules": [
+  {
+   "subject": "xeno-body",
+   "match": "\\bxenomorph (drone|silhouette)\\b"
+  },
+  {
+   "subject": "xeno-hive",
+   "match": "\\bxenomorph egg\\b"
+  },
+  {
+   "subject": "yautja-body",
+   "match": "^(?!.*\\b(ship|dropship|banner|xenomorph|younglings?)\\b).*\\b(Yautja|hunters?|elders?)\\b"
+  },
+  {
+   "subject": "elder",
+   "match": "\\belders?\\b"
+  },
+  {
+   "subject": "youngling",
+   "match": "\\byounglings?\\b"
+  },
+  {
+   "subject": "unblooded-kit",
+   "match": "^(?!.*\\byounglings?\\b).*\\b(unblooded|young Yautja)\\b"
+  },
+  {
+   "subject": "jungle-hunter-kit",
+   "match": "^(?!.*\\b(young|younglings?|unblooded|elders?|smith|civilians|spectators?|porters|exile|crowd|ship|dropship)\\b).*\\bhunters?\\b"
+  },
+  {
+   "subject": "yautja-ship",
+   "match": "\\bYautja (ship|dropship)\\b"
+  },
+  {
+   "subject": "yautja-glyphs",
+   "match": "\\bbanner\\b"
+  }
+ ]
+}

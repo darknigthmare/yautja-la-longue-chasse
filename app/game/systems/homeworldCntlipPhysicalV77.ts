@@ -50,7 +50,7 @@ export function homeworldCntlipEligibleV77(save:Pick<SaveGame,'profile'|'prologu
   if(!save.prologue)return true; // Preserved autonomous adult legacy campaign.
   const rank=getChronicleRank(save.prologue.chronicle);
   return save.prologue.status==='completed' && save.homeworld.greetedNpcIds.includes('hunt-king') &&
-    ['young-blood','blooded','elite','elder','ancient'].includes(rank??'');
+    ['young-blood','blooded','adjutant','elite','elder','ancient'].includes(rank??'');
 }
 /** Context is rebuilt from current physical refs for every action. Neither
  * actions nor UI can assert that a remote NPC, table or adult rite is present. */

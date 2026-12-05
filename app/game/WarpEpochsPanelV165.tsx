@@ -174,7 +174,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
     </article>;
   };
   const conditionRows = [
-    ["blooded", "Rang Blooded"], ["ship", "Vaisseau personnel possédé"], ["adjutant", "Fonction Adjutant"],
+    ["blooded", "Rang Blooded"], ["ship", "Vaisseau personnel possédé"], ["adjutant", "Rang Adjutant"],
     ["quest", "Quête commune réussie"], ["module", "Module installé"],
   ] as const;
 
@@ -205,7 +205,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       <h3>Quête commune (R2-M030 → R2-M032)</h3>
       {spatialRoute && <>
         {!canWork && commonView.section !== "ready" && <p className={styles.missing}>
-          L’accès à l’observatoire exige Blooded, le dossier Adjutant et la coque remise au chantier naval.
+          L’accès à l’observatoire exige Blooded, le rang Adjutant et la coque remise au chantier naval.
         </p>}
         <WarpCommonSceneR2 key={commonView.section} view={commonView} identity={save} disabled={!canWork}
           onCommand={command => apply(advanceWarpCommonRouteV165(state, ctx, hull?.instanceId, command))} />

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { thresholds as p, thresholdsCampaignRoute, thresholdsInput, environment, stamp } from './helpers/solo-v69-played-route.mjs';
-import { cohortCampaignRoute } from './helpers/solo-v68-played-route.mjs';
+import { cohortCampaignRoute, withLegacyCohortRite } from './helpers/solo-v68-played-route.mjs';
 import { homeworldQaModelV64 } from '../scripts/homeworld-qa-model-v64.mjs';
 
 test('twelve actual scene receipts certify preparation without changing rites, rank, weapons, old branches or kill statistics', () => {
@@ -16,9 +16,17 @@ test('twelve actual scene receipts certify preparation without changing rites, r
 
 test('a loose Young Blood rite or incomplete V68 cannot start the preparation', () => {
   const origin = cohortCampaignRoute().save;
-  for (const change of [s => { s.soloV68 = null; }, s => { s.soloV67 = null; }, s => { s.prologue.chronicle.rites.pop(); }, s => { s.soloV68.receipts.pop(); }, s => { s.youthTraining.receipts.pop(); }]) {
+  for (const change of [s => { s.soloV68 = null; }, s => { s.soloV67 = null; }, s => { s.soloV68.receipts.pop(); }, s => { s.youthTraining.receipts.pop(); }]) {
     const save = structuredClone(origin); change(save); assert.equal(p.canStartSoloV69(save), false); assert.equal(p.startSoloV69Campaign(save, stamp), null);
   }
+  // A loose legacy Young Blood rite cannot be attached to an incomplete cohort.
+  const bible = cohortCampaignRoute({ riteOrder: 'bible' }).save;
+  const loose = withLegacyCohortRite(bible); loose.soloV68.receipts.pop();
+  assert.equal(p.canStartSoloV69(loose), false); assert.equal(p.startSoloV69Campaign(loose, stamp), null);
+  // Bible order (5 December 2026): the completed cohort without rank starts the thresholds as Unblooded.
+  assert.equal(p.canStartSoloV69(bible), true);
+  const withoutLegacy = structuredClone(origin); withoutLegacy.prologue.chronicle.rites.pop();
+  assert.equal(p.canStartSoloV69(withoutLegacy), true);
 });
 
 test('only one physical journey can be active; a certified preparation does not erase a later region', () => {

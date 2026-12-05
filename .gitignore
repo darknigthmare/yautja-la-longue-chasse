@@ -76,3 +76,8 @@ docs/consistency-failures.md
 # Optional agent catalog checkouts
 /.ai-tools/3dviz-pro-max/upstream/
 /.ai-tools/gamedev-skills/upstream/
+
+# Main-menu background sources (GPT Image PNG: plates, cuts, extras, shared, actors) stay out of git;
+# their sha256 ledger art-source/main-menu-backgrounds-v1/sources.sha256.json is committed.
+art-source/main-menu-backgrounds-v1/**/*.png
+art-source/main-menu-backgrounds-v1/**/*.png.tmp

@@ -124,7 +124,7 @@ export function isEliteMasterySuccessor(previous: EliteMasteryV170, next: EliteM
 
 export function canEnterEliteMastery(save: MasterySave): boolean {
   const rank = save.prologue ? getChronicleRank(save.prologue.chronicle) : save.profile.rankId;
-  return (rank === "blooded" || rank === "elite" || rank === "elder" || rank === "ancient") && !rankTrialsBlockedV147(save.tribunalV147);
+  return (rank === "blooded" || rank === "adjutant" || rank === "elite" || rank === "elder" || rank === "ancient") && !rankTrialsBlockedV147(save.tribunalV147);
 }
 
 export function masteryActionAt(state: EliteMasteryV170, point: MasteryPoint): Station | undefined {

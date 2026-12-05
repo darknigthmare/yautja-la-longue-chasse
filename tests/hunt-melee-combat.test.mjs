@@ -417,6 +417,10 @@ test("an accepted locked technique leaves its target untouched until the active 
     forceDecloak: (state) => {
       state.player.cloaked = false;
     },
+    // The cloak holds through an attack; a strike only makes it flicker.
+    disturbCloak: (state, source) => {
+      state.cloakDisturbances = [...(state.cloakDisturbances ?? []), source];
+    },
     announce: () => undefined,
   });
 
@@ -682,6 +686,7 @@ test("the native hunt routes a successful parry through normal melee collision a
     effectiveArmorStats: () => ({ meleeDamageMultiplier: 1 }),
     resolveHunterWeaponAttack: () => ({ ...profile, meleeReachPx: profile.reachPx, staminaCost: 8 }),
     forceDecloak: (state) => { state.player.cloaked = false; },
+    disturbCloak: (state, source) => { state.cloakDisturbances = [...(state.cloakDisturbances ?? []), source]; },
     huntStructuralBarrierV94: () => barrier,
     damageEnemy: (_state, _mission, enemy, damage, sourceKind) => {
       hits.push({ id: enemy.id, damage, sourceKind });
@@ -718,7 +723,8 @@ test("the native hunt routes a successful parry through normal melee collision a
   assert.equal(state.player.melee.actionKind, "riposte");
   assert.equal(state.player.facing, 1);
   assert.equal(state.player.stamina, 100 - 8 * melee.huntMeleeStaminaMultiplier("riposte"));
-  assert.equal(state.player.cloaked, false);
+  assert.equal(state.player.cloaked, true, "a riposte no longer drops the cloak");
+  assert.deepEqual(state.cloakDisturbances, ["melee"], "the blade strike makes the cloak flicker");
   assert.deepEqual(hits, [], "starting a riposte must never damage immediately");
   const paidStamina = state.player.stamina;
   compiled.exports.playerMelee(state, mission, loadout, inventory);
