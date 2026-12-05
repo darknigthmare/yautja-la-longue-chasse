@@ -1,13 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { SaveGame } from "./types";
+import { MISSION_BY_ID } from "./data";
 import { applyTribunalActionToSaveV147 } from "./save";
 import { CHRONICLE_RANK_LABELS } from "./systems/clanChronicle";
 import {
-  GRAVITY_LABELS_V147, INFRACTIONS_V147, JUDGE_LABELS_V147, REPARATION_TRIAL_PLACEHOLDER_V147, TRACE_KIND_LABELS_V147,
+  GRAVITY_LABELS_V147, INFRACTIONS_V147, JUDGE_LABELS_V147, REPARATION_TRIAL_RULE_V147, TRACE_KIND_LABELS_V147,
   accusationCaseV147, baseGravityV147, callableWitnesses, defenseTraces, tribunalStatusV147,
   type TribunalActionV147, type TribunalOutcomeV147,
 } from "./systems/honorTribunalV147";
+import { reparationReturnReadyV147 } from "./systems/tribunalReparationHuntV147";
 import { YautjaTermV67 } from "./YautjaTranslationV67";
 import justiceStyles from "./JusticePanel.module.css";
 import styles from "./HonorTribunalPanelV147.module.css";
@@ -37,6 +39,9 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
   const trial = tribunal?.trial ?? null;
   const infraction = trial ? tribunal!.infractions.find(i => i.id === trial.infractionId) ?? null : null;
   const pending = tribunal?.infractions.filter(i => !i.verdictId) ?? [];
+  const reparationHunt = tribunal?.reparation?.hunt;
+  const reparationMission = reparationHunt ? MISSION_BY_ID[reparationHunt.missionId] : null;
+  const reparationReady = reparationReturnReadyV147(tribunal, save.createdAt, save.missionProgress);
 
   const perform = (action: TribunalActionV147) => {
     const { update, result } = applyTribunalActionToSaveV147(current.current, action);
@@ -109,9 +114,17 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
 
     {tribunal?.reparation && <section className={justiceStyles.detention} aria-labelledby="tribunal-v147-reparation">
       <h4 id="tribunal-v147-reparation">{tribunal.reparation.kind === "imposed" ? "Épreuve imposée" : "Épreuve de réparation"}</h4>
-      <p>{REPARATION_TRIAL_PLACEHOLDER_V147}</p>
-      <p>Chasses terminées : {save.statistics.missionsCompleted} (au verdict : {tribunal.reparation.missionsCompletedAtSentence}).</p>
-      <button type="button" onClick={() => perform({ type: "complete-reparation" })}>Présenter l&apos;épreuve accomplie</button>
+      <p>{REPARATION_TRIAL_RULE_V147}</p>
+      {!reparationHunt && <p>Ton prochain départ engagera l&apos;épreuve. Les chasses anciennes ne permettent pas d&apos;en établir le déroulement.</p>}
+      {reparationHunt && reparationMission && <>
+        <p><strong>{reparationMission.title}</strong> · {reparationHunt.outcome === "active" ? "chasse engagée, retour attendu"
+          : reparationReady ? "retour recevable — présente-le au tribunal"
+          : reparationHunt.outcome === "conduct-breached" ? "retour accompli, mais les consignes de l’épreuve ne sont pas toutes établies"
+          : reparationHunt.outcome === "abandoned" ? "repli — tu peux repartir pour l’épreuve" : "échec — tu peux repartir pour l’épreuve"}.</p>
+        <ul>{reparationMission.honorRules.map(rule => <li key={rule.id}>{rule.label}</li>)}</ul>
+        {reparationHunt.outcome === "conduct-breached" && <p>Le gel reste en place. Engage une nouvelle chasse et respecte ses consignes.</p>}
+      </>}
+      <button type="button" disabled={!reparationReady} onClick={() => perform({ type: "complete-reparation" })}>Présenter l&apos;épreuve accomplie</button>
     </section>}
 
     {tribunal?.exile && <section className={justiceStyles.detention} aria-labelledby="tribunal-v147-exile">

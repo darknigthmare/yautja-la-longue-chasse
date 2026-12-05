@@ -176,7 +176,9 @@ export function aidHuntCompanion(member: HuntCompanion, player: WorldRect & { gr
   if (!canAidHuntCompanion(member, player, world, covers)) return false;
   player.medicomps -= 1;
   member.health = Math.min(member.maxHealth, member.health + member.maxHealth * .55);
-  member.status = 'active'; member.order = 'follow'; member.invulnerability = 1.2; member.blockedSeconds = 0;
+  // Treatment restores capacity, not the instruction to leave a held position.
+  // The existing follow/hold command remains separate, including after a fall.
+  member.status = 'active'; member.invulnerability = 1.2; member.blockedSeconds = 0;
   return true;
 }
 

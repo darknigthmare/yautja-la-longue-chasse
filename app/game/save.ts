@@ -57,6 +57,7 @@ import {
   applyTribunalActionV147, effectiveRankV147, keepsTribunalDossierV147, normalizeHonorTribunalV147, recordInfractionV147,
   tribunalVersionStatusV147, type RecordInfractionInputV147, type TribunalActionResultV147, type TribunalActionV147,
 } from "./systems/honorTribunalV147";
+import { tribunalReparationMatchesCampaignV147 } from "./systems/tribunalReparationHuntV147";
 import { defaultHomeworldProgress, normalizeHomeworldProgress } from "./systems/homeworld";
 import { triadCityHasNewTempleOrderM016, triadCityMatchesSaveM016, triadCityMatchesWriteM016 } from "./systems/homeworldTriadM016";
 import {normalizeCntlipLedgerV77} from './systems/cntlipLedgerV77';
@@ -2191,6 +2192,9 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   const selectedAdjutant = isRecord(value.homeworld) ? value.homeworld.adjutantM029 : undefined;
   if (isRecord(selectedAdjutant) && Number(selectedAdjutant.version) > 1) return { save: null, failure: "future-version" };
   const save = normalizeSave(value);
+  if (!tribunalReparationMatchesCampaignV147(save.tribunalV147, save.createdAt, save.missionProgress)) {
+    return { save: null, failure: "invalid-save" };
+  }
   if (isRecord(value.legacyFinaleR2) && Number(value.legacyFinaleR2.version) > 2) {
     return { save: null, failure: "future-version" };
   }
@@ -3202,6 +3206,8 @@ export interface TribunalSaveUpdateV147 {
 export function applyTribunalActionToSaveV147(save: SaveGame, action: TribunalActionV147, now = new Date().toISOString()): TribunalSaveUpdateV147 {
   const tribunal = save.tribunalV147 ?? null;
   const result = applyTribunalActionV147(tribunal, action, {
+    ownerCreatedAt: save.createdAt,
+    missionProgress: save.missionProgress,
     honor: save.profile.honor, rankId: save.profile.rankId,
     currentRankThreshold: RANK_THRESHOLDS[save.profile.rankId],
     missionsCompleted: save.statistics.missionsCompleted,

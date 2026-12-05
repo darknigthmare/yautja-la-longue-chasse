@@ -9,7 +9,9 @@ const read = relative => readFileSync(root + relative, "utf8");
 
 const entry = `
 export * from "./app/game/systems/honorTribunalV147.ts";
-export { normalizeSave, defaultSave, parseSaveImport, applyTribunalActionToSaveV147, recordInfractionOnSaveV147, RANK_THRESHOLDS } from "./app/game/save.ts";
+export * from "./app/game/systems/tribunalReparationHuntV147.ts";
+export { MISSION_BY_ID } from "./app/game/data.ts";
+export { normalizeSave, defaultSave, parseSaveImport, applyMissionResult, applyTribunalActionToSaveV147, recordInfractionOnSaveV147, RANK_THRESHOLDS } from "./app/game/save.ts";
 `;
 const bundle = build({
   stdin: { contents: entry, resolveDir: root, loader: "ts" },
@@ -36,7 +38,22 @@ function record(m, t, kind, extra = [], jurisdiction = "internal") {
   return r;
 }
 function ctx(over = {}) {
-  return { honor: 3000, rankId: "elder", currentRankThreshold: 1800, missionsCompleted: 4, declaration: "recognized", now: NOW, ...over };
+  return { ownerCreatedAt: NOW, missionProgress: { "jungle-vey": { attempts: 1, completions: 1 } }, honor: 3000, rankId: "elder", currentRankThreshold: 1800, missionsCompleted: 4, declaration: "recognized", now: NOW, ...over };
+}
+function withHuntReturn(m, tribunal, ownerCreatedAt = NOW) {
+  const mission = m.MISSION_BY_ID["jungle-vey"];
+  const session = { ownerSaveCreatedAt: ownerCreatedAt, missionId: mission.id, encounterRun: 0, missionCompletions: 0,
+    startedAt: "2026-11-06T11:00:00.000Z", runId: "reparation-run" };
+  const before = m.normalizeSave({ ...m.defaultSave(ownerCreatedAt), tribunalV147: m.bindTribunalReparationHuntV147(tribunal, session) });
+  const result = { missionId: mission.id, difficultyId: "hunter", outcome: "success", score: 80, elapsedSeconds: 300,
+    completedObjectiveIds: mission.objectives.map(o => o.id),
+    honorEvents: mission.honorRules.map(r => ({ id: `honor-rule:${r.id}`, label: r.label, kind: "objective", value: r.bonus })),
+    trophyQuality: "blooded", trophyClaims: [{ id: "reparation-apex", definitionId: mission.trophy.id,
+      targetName: mission.targetName, targetKind: mission.targetKind, partId: mission.trophy.partId, condition: "intact", quality: "blooded" }],
+    harvestEncounterRunV112: 0, kills: 4, scans: 3, secondWindUsed: false, completedAt: "2026-11-06T11:05:00.000Z" };
+  const settled = m.settleTribunalReparationHuntV147(before, m.applyMissionResult(before, result), result, session);
+  assert.equal(settled.tribunalV147.reparation.hunt.outcome, "success");
+  return settled.tribunalV147;
 }
 /** Plays a whole trial and returns the last result. */
 function playTrial(m, t, infractionId, { present = [], call = [] } = {}, context = ctx()) {
@@ -99,6 +116,21 @@ test("V147 blame costs 100 honour and nothing else; repeated abandonment becomes
   assert.equal(v.verdict.outcome, "judgment");
 });
 
+test("V147 pending, acquitted or unlinked accusations do not establish repetition", async () => {
+  const m = await bundle;
+  const first = record(m, null, "leave-tech-or-fallen", [contrary]);
+  const second = record(m, first.tribunal, "leave-tech-or-fallen");
+  const later = second.tribunal.infractions.find(i => i.id === second.infractionId);
+  assert.equal(m.baseGravityV147(second.tribunal, later), "blame", "an earlier pending accusation is not a conviction");
+  assert.equal(playTrial(m, second.tribunal, second.infractionId).verdict.outcome, "blame");
+  const acquitted = playTrial(m, second.tribunal, first.infractionId, { present: ["trophy-c"] });
+  assert.equal(playTrial(m, acquitted.tribunal, second.infractionId).verdict.outcome, "blame", "an acquitted act is not a precedent");
+  const imported = structuredClone(second.tribunal);
+  imported.infractions[0].verdictId = "missing-verdict";
+  const normalized = m.normalizeHonorTribunalV147(imported);
+  assert.equal(playTrial(m, normalized, second.infractionId).verdict.outcome, "blame", "a missing verdict grants no established status");
+});
+
 test("V147 judgment: 500 to 1500 honour, rank frozen until reparation, acquired rank kept", async () => {
   const m = await bundle;
   const { tribunal, infractionId } = record(m, null, "kill-defenseless-or-unworthy");
@@ -109,9 +141,10 @@ test("V147 judgment: 500 to 1500 honour, rank frozen until reparation, acquired 
   assert.deepEqual(v.tribunal.freeze, { verdictId: v.verdict.id, rankId: "elder" });
   assert.equal(m.effectiveRankV147("elite", v.tribunal), "elder", "rank acquired stays");
   assert.equal(m.rankTrialsBlockedV147(v.tribunal), true);
-  // Reparation needs a hunt completed after the verdict.
+  // Counts alone never prove the departure or its conduct.
   assert.equal(m.applyTribunalActionV147(v.tribunal, { type: "complete-reparation" }, ctx({ missionsCompleted: 4 })).ok, false);
-  const done = m.applyTribunalActionV147(v.tribunal, { type: "complete-reparation" }, ctx({ missionsCompleted: 5 }));
+  assert.equal(m.applyTribunalActionV147(v.tribunal, { type: "complete-reparation" }, ctx({ missionsCompleted: 5 })).ok, false);
+  const done = m.applyTribunalActionV147(withHuntReturn(m, v.tribunal), { type: "complete-reparation" }, ctx({ missionsCompleted: 5 }));
   assert.equal(done.ok, true);
   assert.equal(done.tribunal.freeze, null);
   assert.equal(m.rankTrialsBlockedV147(done.tribunal), false);
@@ -145,7 +178,7 @@ test("V147 exile: honour of the current rank, Bad Blood, no city or clan ship, o
   assert.equal(r.ok, false, "no trial before surrender");
   r = m.applyTribunalActionV147(v.tribunal, { type: "surrender" }, ctx({ honor: 1800, declaration: "bad-blood" }));
   assert.equal(r.ok, true);
-  r = m.applyTribunalActionV147(r.tribunal, { type: "complete-reparation" }, ctx({ honor: 1800, declaration: "bad-blood", missionsCompleted: 5 }));
+  r = m.applyTribunalActionV147(withHuntReturn(m, r.tribunal), { type: "complete-reparation" }, ctx({ honor: 1800, declaration: "bad-blood", missionsCompleted: 5 }));
   assert.equal(r.ok, true);
   assert.equal(r.declaration, "recognized");
   assert.equal(r.tribunal.secondChanceUsed, true);
@@ -182,7 +215,7 @@ test("V147 save: field only when present, rank frozen in the profile, future ver
   const round = m.parseSaveImport(JSON.stringify(current));
   assert.equal(round.failure, null);
   assert.deepEqual(round.save.tribunalV147, current.tribunalV147);
-  const future = m.parseSaveImport(JSON.stringify({ ...current, tribunalV147: { ...current.tribunalV147, version: 2 } }));
+  const future = m.parseSaveImport(JSON.stringify({ ...current, tribunalV147: { ...current.tribunalV147, version: m.HONOR_TRIBUNAL_VERSION_V147 + 1 } }));
   assert.equal(future.failure, "future-version");
 });
 
@@ -197,7 +230,8 @@ test("V166 keeps a migrated freeze through an honour threshold and promotes only
   save.profile.honor = 5200;
   delete save.profile.acquiredRankIdV166;
   save.statistics.missionsCompleted = 5;
-  save.tribunalV147 = sentenced.tribunal;
+  save.tribunalV147 = withHuntReturn(m, sentenced.tribunal, save.createdAt);
+  save.missionProgress["jungle-vey"] = { ...save.missionProgress["jungle-vey"], status: "completed", attempts: 1, completions: 1 };
 
   const frozen = m.normalizeSave(save);
   assert.equal(frozen.profile.rankId, "blooded");
@@ -281,7 +315,7 @@ test("V147 exile permits only the current berth departure and freeze preserves e
   assert.equal(m.tribunalBlocksChroniclePromotionV147(sentenced, "elder", "ancient"), true);
   assert.equal(m.tribunalBlocksChroniclePromotionV147(sentenced, "blooded", "blooded"), false);
   assert.equal(m.tribunalBlocksChroniclePromotionV147(sentenced, "elder", null), false);
-  const reparated = m.applyTribunalActionV147(sentenced, { type: "complete-reparation" }, ctx({ missionsCompleted: 5 }));
+  const reparated = m.applyTribunalActionV147(withHuntReturn(m, sentenced), { type: "complete-reparation" }, ctx({ missionsCompleted: 5 }));
   assert.equal(reparated.ok, true);
   assert.equal(m.tribunalBlocksChroniclePromotionV147(reparated.tribunal, "elder", "ancient"), false);
 });

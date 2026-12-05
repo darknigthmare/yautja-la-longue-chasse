@@ -7,6 +7,19 @@ const storage=save=>{
   const values=new Map([[key,JSON.stringify(save)]]);
   return {values,getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
 };
+test('historical observation campaigns import without a fabricated new rule or rewritten receipts',()=>{
+  for(const candidate of [run.commits[0].after,run.save]) {
+    const historical=structuredClone(candidate);
+    delete historical.soloV69.checkpoint.observationRules;
+    const imported=p.parseSaveImport(JSON.stringify(historical));
+    assert.equal(imported.failure,null);
+    assert.equal(Object.hasOwn(imported.save.soloV69.checkpoint,'observationRules'),false);
+    assert.deepEqual(imported.save.soloV69.receipts,historical.soloV69.receipts);
+    assert.deepEqual(imported.save.prologue.chronicle,historical.prologue.chronicle);
+    const changed={...imported.save.soloV69.checkpoint,observationRules:1};
+    assert.equal(thresholds.withSoloV69Checkpoint(imported.save,changed,stamp),null);
+  }
+});
 test('every actual V69 receipt survives the real save parser, while orphan and future chapters stay refused',()=>{
   for(const save of [run.origin,...run.commits.map(c=>c.after)]) {
     const parsed=p.parseSaveImport(JSON.stringify(save));assert.equal(parsed.failure,null);

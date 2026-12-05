@@ -404,6 +404,7 @@ import { recordGlassDesertExpedition, type HomeworldProgress, type HomeworldServ
 import type { GlassDesertProof } from "./systems/glassDesert";
 
 import { tribunalAccessV147, tribunalBlocksChroniclePromotionV147, tribunalClanShipDepartureV147 } from "./systems/honorTribunalV147";
+import { bindTribunalReparationHuntV147, settleTribunalReparationHuntV147 } from "./systems/tribunalReparationHuntV147";
 import { advanceJusticeTime, applyJusticeAction, getJusticeStatus, getJusticeRouteControl, type JusticeProgress, type JusticeJurisdictionId } from "./systems/justice";
 
 import { normalizeHomeworldExpeditionProof, type HomeworldExpeditionProof } from "./systems/homeworldExpedition";
@@ -4278,10 +4279,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       encounterRun: runtimeSave.missionProgress[selectedMission.id].attempts, shipId: personalShipId, insertion: chosenInsertion,
     });
     if (!companions.accepted) { setToast(companions.message); return; }
+    const tribunal = bindTribunalReparationHuntV147(runtimeSave.tribunalV147, {
+      ownerSaveCreatedAt: runtimeSave.createdAt, missionId: selectedMission.id,
+      encounterRun: arrival.encounterRun, startedAt: now, runId,
+      missionCompletions: runtimeSave.missionProgress[selectedMission.id].completions,
+    });
     if (!persistSocialProgress({ planetArrival: arrival, planetArrivalRun: run,
       ...(cloakDebit ? { shipInsertionEnergy: cloakDebit.state } : {}),
       ...(binding?.changed ? { clanShipOperations: binding.state } : {}),
       ...(companions.changed ? { companionResidence: companions.state } : {}),
+      ...(tribunal !== runtimeSave.tribunalV147 ? { tribunalV147: tribunal } : {}),
     })) {
       setToast('Le départ n’a pas été confirmé dans la campagne. Réessaie depuis le briefing.'); return;
     }
@@ -4538,7 +4545,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Le résultat ne correspond pas à la tentative active. La chasse et ses archives sont conservées.");
         return;
       }
-      let next = { ...settled, planetArrival: null, planetArrivalRun: null };
+      let next: SaveGame = { ...settled, planetArrival: null, planetArrivalRun: null };
       const runInsertion = normalizePlanetInsertionPlan(session?.configuration.insertion);
       if (runInsertion?.team === 'triad' && session) {
         const shipId = session.configuration.insertionShipId;
@@ -4582,6 +4589,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         if (queen.changed) next = { ...next, queenHuntV163: queen.state };
         if (queen.changed || !queen.accepted) queenHuntMessage = queen.message;
       }
+      // The tribunal accepts only this bound departure's actual, settled return.
+      if (session) next = settleTribunalReparationHuntV147(current, next, result, session);
       setPendingHuntResult(null);
       missionSettlementRef.current = true;
       const written = writeSaveWithStatus(next);

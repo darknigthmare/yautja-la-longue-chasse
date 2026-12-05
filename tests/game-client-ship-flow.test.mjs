@@ -36,6 +36,8 @@ const dependencies = await build({
     'export { applyMissionResult as applyRealMissionResult } from "./app/game/save.ts";',
     'export { blackGodStatusV162 } from "./app/game/systems/blackGodV162.ts";',
     'export { tribunalBlocksChroniclePromotionV147 } from "./app/game/systems/honorTribunalV147.ts";',
+    'export { bindTribunalReparationHuntV147, settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147.ts";',
+    'export { recordInfractionOnSaveV147, applyTribunalActionToSaveV147, parseSaveImport, exportSave } from "./app/game/save.ts";',
     'export { getChronicleRank } from "./app/game/systems/clanChronicle.ts";',
     'export { settleQueenHuntMissionV163 } from "./app/game/systems/queenHuntV163.ts";',
   ].join('\n'), resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts' },
@@ -1431,4 +1433,114 @@ test('clan contract release waits for a confirmed campaign write before deleting
   callback('rejectActiveHuntResume', environment)();
   assert.equal(environment.save.clanShipOperations.activeContract.missionEncounterRun, null);
   assert.equal(environment.activeHuntSessionRef.current, null);
+});
+
+function tribunalTransactionFixture() {
+  const result = fixture(), { environment, observations } = result;
+  runInNewContext(`
+    const at = new Date(Date.now() - 60000).toISOString();
+    const caseRecord = recordInfractionOnSaveV147(save, {
+      kind: 'kill-defenseless-or-unworthy', jurisdiction: 'internal', recordedAt: at,
+      witnesses: [], traces: [{ id: 'scene-act', kind: 'mask-recording', label: 'Acte de la scène de test', shows: 'act' }],
+    });
+    save = { ...save, tribunalV147: caseRecord.tribunalV147 };
+    for (const action of [{ type: 'open-trial', infractionId: caseRecord.infractionId }, { type: 'hear-accusation' },
+      { type: 'close-evidence' }, { type: 'close-witnesses' }, { type: 'hear-verdict' }]) {
+      const step = applyTribunalActionToSaveV147(save, action, at);
+      if (!step.result.ok) throw Error(step.result.message);
+      save = normalizeSave({ ...save, ...step.update });
+    }
+    saveRef.current = save;
+    applyMissionResult = applyRealMissionResult;
+    makeTribunalResult = (outcome = 'success', keepConduct = true) => {
+      const session = activeHuntSessionRef.current;
+      return {
+        missionId: selectedMission.id, difficultyId: 'hunter', outcome, score: 80, scans: 3, elapsedSeconds: 180,
+        completedObjectiveIds: selectedMission.objectives.filter(item => item.required || item.kind === 'extract').map(item => item.id),
+        honorEvents: keepConduct ? selectedMission.honorRules.map(rule => ({ id: 'honor-rule:' + rule.id,
+          label: rule.label, value: rule.bonus, kind: rule.condition === 'target-scanned-before-strike' ? 'scan' : 'objective' })) : [],
+        trophyQuality: outcome === 'success' ? 'elite' : null, kills: 3, secondWindUsed: false,
+        harvestEncounterRunV112: session.encounterRun, completedAt: new Date(Date.parse(session.startedAt) + 180000).toISOString(),
+      };
+    };
+  `, environment);
+  const values = new Map();
+  const storage = {
+    rejectBound: false, rejectReturned: false,
+    getItem: key => values.get(key) ?? null,
+    setItem(key, value) {
+      if (key === environment.SAVE_STORAGE_KEY) {
+        const outcome = JSON.parse(value).tribunalV147?.reparation?.hunt?.outcome;
+        if ((this.rejectBound && outcome === 'active') || (this.rejectReturned && outcome === 'success')) throw Error('quota');
+      }
+      values.set(key, value);
+    },
+    removeItem: key => values.delete(key),
+  };
+  environment.window = { localStorage: storage };
+  const initial = environment.durableSaveWrite(environment.save);
+  assert.ok(initial.persisted, initial.failure);
+  environment.save = initial.save; environment.saveRef.current = initial.save;
+  environment.writeSaveWithStatus = save => {
+    observations.writes++; observations.events.push('write');
+    return environment.durableSaveWrite(save);
+  };
+  const durable = () => environment.loadSaveWithStatus().save;
+  return { ...result, storage, durable };
+}
+
+test('tribunal reparation follows real departure, arrival, accepted result and durable presentation', () => {
+  const { environment, depart, arrive, finish, durable } = tribunalTransactionFixture();
+  depart();
+  assert.equal(durable().tribunalV147.reparation.hunt.outcome, 'active');
+  assert.equal(durable().tribunalV147.reparation.hunt.startedAt, environment.save.planetArrivalRun.startedAt);
+  assert.equal(arrive(), true);
+  finish(environment.makeTribunalResult());
+  const returned = durable();
+  assert.equal(returned.tribunalV147.reparation.hunt.outcome, 'success');
+  assert.ok(returned.tribunalV147.freeze, 'the hunter still needs to present the return');
+  const presentation = environment.applyTribunalActionToSaveV147(returned, { type: 'complete-reparation' });
+  assert.ok(presentation.result.ok, presentation.result.message);
+  assert.ok(environment.persistSocialProgress(presentation.update));
+  assert.equal(durable().tribunalV147.freeze, null);
+  assert.equal(durable().missionProgress[MISSION_ID].completions, 1);
+});
+
+test('tribunal reparation departure and return remain atomic across refused writes and retry', () => {
+  const { environment, observations, storage, depart, arrive, finish, durable } = tribunalTransactionFixture();
+  storage.rejectBound = true;
+  depart();
+  assert.equal(durable().tribunalV147.reparation.hunt, null);
+  assert.equal(durable().planetArrival ?? null, null);
+  assert.equal(observations.screen, 'deck');
+  storage.rejectBound = false;
+  depart();
+  assert.equal(arrive(), true);
+  const report = environment.makeTribunalResult();
+  const runId = environment.activeHuntSessionRef.current.runId;
+  storage.rejectReturned = true;
+  finish(report);
+  assert.equal(durable().tribunalV147.reparation.hunt.outcome, 'active');
+  assert.equal(durable().missionProgress[MISSION_ID].attempts, 0);
+  assert.equal(environment.pendingTerminalRunRef.current, runId);
+  assert.equal(environment.save.tribunalV147.reparation.hunt.outcome, 'success', 'the pending result remains exportable');
+  storage.rejectReturned = false;
+  callback('persist', environment)(environment.save);
+  assert.equal(environment.pendingTerminalRunRef.current, null);
+  assert.equal(durable().tribunalV147.reparation.hunt.outcome, 'success');
+  assert.equal(durable().missionProgress[MISSION_ID].completions, 1);
+  finish(report);
+  assert.equal(durable().missionProgress[MISSION_ID].completions, 1);
+});
+
+test('tribunal reparation consumer preserves retreat and conduct failures without releasing the sentence', () => {
+  for (const [outcome, conduct, expected] of [['abandoned', true, 'abandoned'], ['failed', true, 'failed'], ['success', false, 'conduct-breached']]) {
+    const { environment, launch, finish, durable } = tribunalTransactionFixture();
+    launch();
+    finish(environment.makeTribunalResult(outcome, conduct), outcome === 'abandoned');
+    assert.equal(durable().tribunalV147.reparation.hunt.outcome, expected);
+    assert.ok(durable().tribunalV147.freeze);
+    assert.equal(durable().tribunalV147.verdicts.length, 1, 'no invented infraction for failure or retreat');
+    assert.equal(environment.applyTribunalActionToSaveV147(durable(), { type: 'complete-reparation' }).result.ok, false);
+  }
 });

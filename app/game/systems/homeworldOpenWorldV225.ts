@@ -16,7 +16,7 @@
 import { mobilityDefinition, mobilityStats, emptyMobilityLevels, type MobilityLevels } from "./mobility/catalogue";
 import type { MobilityInput } from "./mobility/course";
 import { HOMEWORLD_REGION_IDS_V68, REGION_FAUNA_ART_V68, type HomeworldRegionIdV68 } from "./homeworldRegionsV68";
-import { isOrderUnlockedV147, type HoundOrderIdV147 } from "./huntingHoundsV147";
+import { HOUND_ORDER_IDS_V147, isOrderUnlockedV147, type HoundOrderIdV147 } from "./huntingHoundsV147";
 import { CLAN_PATROLS_V229, LIFE_ENEMIES_V227, LIFE_POIS_V227, LIFE_TRAVELLERS_V227, SPAWN_CAMPS_V229, type LifeEnemyV227 } from "./openWorldLifeV227";
 /** V229 : menaces écrites (V227) et camps du bestiaire (V229), recalés dans leur propre région (sinon écartés). */
 let allEnemiesCache: readonly LifeEnemyV227[] | null = null;
@@ -191,6 +191,7 @@ export type OpenEventV225 =
   | { type: "region"; regionId: HomeworldRegionIdV68 } | { type: "hazard"; label: string } | { type: "spotted"; herd: string; by: string }
   | { type: "hound"; text: string }
   | { type: "threat"; enemy: string; text: string } | { type: "enemy-down"; enemy: string; label: string; by: string }
+  | { type: "enemy-captured"; enemy: string; label: string }
   | { type: "hit"; enemy: string; damage: number } | { type: "poi"; poi: string; text: string } | { type: "npc"; text: string }
   | { type: "raid"; text: string } | { type: "rest"; text: string } | { type: "down" };
 
@@ -237,6 +238,7 @@ const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
 
 /** Ordre au chien actif ; refusé si le lien ne l'a pas débloqué. */
 export function orderHoundV225(s: OpenWorldStateV225, order: HoundOrderIdV147): OpenWorldStateV225 {
+  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) return s;
   const hound = s.companions.find(c => c.kind === "hound");
   if (!hound || !s.hound) return { ...s, log: "Aucun chien ne t’accompagne." };
   if (!isOrderUnlockedV147(order, hound.bond, hound.aptitude)) return { ...s, log: hound.name + " ne connaît pas encore cet ordre (lien " + hound.bond + ")." };
@@ -293,6 +295,10 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: MobilityInput
     else s.condition = clamp(s.condition - region.hazard.wear * (1 - .5 * affinity), 0, 100);
     if ((s.tick + region.gate.x) % region.hazard.period === 0) events.push({ type: "hazard", label: region.hazard.label });
   }
+  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) {
+    s.speed = 0; s.tick++; events.push({ type: "down" });
+    return { state: s, events };
+  }
   // Régions traversées.
   const here = regionAtV225(s);
   if (here && !s.visited.includes(here.id)) { s.visited.push(here.id); events.push({ type: "region", regionId: here.id }); }
@@ -323,8 +329,12 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: MobilityInput
     }
   });
   stepLifeV227(s, input, stats.collisionResistance, events);
+  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) {
+    s.speed = 0; s.tick++;
+    return { state: s, events };
+  }
   // Interaction : portes, capitale, convois (la frappe à pied prime, voir stepLifeV227).
-  if (input.interact && Math.abs(s.speed) < 8 && !events.some(e => e.type === "hit" || e.type === "enemy-down")) {
+  if (input.interact && Math.abs(s.speed) < 8 && !events.some(e => e.type === "hit" || e.type === "enemy-down" || e.type === "enemy-captured")) {
     const gate = OPEN_REGIONS_V225.find(r => dist(s, r.gate) < 180);
     if (convoy && s.convoy && !s.convoy.loaded && dist(s, convoy.from) < 160) {
       if (stats.capacity < convoy.kg) s.log = "Charge de " + convoy.kg + " kg trop lourde pour cet engin.";
@@ -401,10 +411,11 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
     }
     if (e.phase === "warning") { if (--e.t <= 0) e.phase = "attack"; continue; }
     // Capture au filet (à pied, filet possédé) : bête capturable blessée qui rompt.
-    if (e.phase === "retreat" && s.mode === "foot" && input.interact && s.net && dist(s, e) < 90 && !raider && enemyDefV227(key).capturable !== false &&
+    if (e.phase === "retreat" && s.mode === "foot" && input.interact && s.hitCooldownLife === 0 && s.net && dist(s, e) < 90 && !raider && enemyDefV227(key).capturable === true &&
       e.hp < def.hp * .3 && enemyDefV227(key).tier !== "nommé") {
       s.captured.push(key.split("#")[0]); e.phase = "down"; e.t = s.tick + (enemyDefV227(key).respawn ?? 0);
-      events.push({ type: "enemy-down", enemy: key, label: def.label + " (capturé au filet)", by: "toi" });
+      s.hitCooldownLife = .45;
+      events.push({ type: "enemy-captured", enemy: key, label: def.label });
       continue;
     }
     if (e.phase === "retreat") {
@@ -430,20 +441,25 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
         events.push({ type: "raid", text: "Les pillards arrachent le chargement. Reprends-le au départ du convoi." });
       }
       if (hound && dist(hound, e) < 120 && !s.houndWounded && def.damage >= 15) { s.houndWounded = true; events.push({ type: "hound", text: hound.name + " est blessé : soins au Chenil des Pisteurs." }); }
-      if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) events.push({ type: "down" });
+      if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) { events.push({ type: "down" }); return; }
     }
     // Dégâts reçus : percussion à vitesse, frappe à pied (Agir), recrues et chien en soutien.
     let taken = 0, by = "toi", byKind: TakeV229["by"] = "player";
+    // Ordre déterministe des impacts du pas : le premier coup qui termine la cible garde son auteur.
+    // Un soutien arrivé après la mort ne peut ni remplacer ce nom ni transformer sa prise en la nôtre.
+    const strike = (damage: number, kind: TakeV229["by"], name: string) => {
+      if (e.hp <= 0) return;
+      e.hp -= damage; taken += damage; byKind = kind; by = name;
+    };
     // Monture : au lien 75, la charge montée double l'impact (bible, « Montures » : charge au seuil 75).
     const charge = s.mode === "mount" && s.mountBond >= 75 && input.boost ? 2 : 1;
-    if (s.mode !== "foot" && Math.abs(s.speed) > 60 && dist(s, e) < 60 && s.hitCooldownLife === 0) { taken += Math.abs(s.speed) * .35 * charge; s.hitCooldownLife = .6; }
-    if (s.mode === "foot" && input.interact && dist(s, e) < 75 && s.hitCooldownLife === 0) { taken += 34; s.hitCooldownLife = .45; }
+    if (s.mode !== "foot" && Math.abs(s.speed) > 60 && dist(s, e) < 60 && s.hitCooldownLife === 0) { strike(Math.abs(s.speed) * .35 * charge, "player", "toi"); s.hitCooldownLife = .6; }
+    if (s.mode === "foot" && input.interact && dist(s, e) < 75 && s.hitCooldownLife === 0) { strike(34, "player", "toi"); s.hitCooldownLife = .45; }
     // Le chien défend : il mord la bête qui t'attaque, sauf rappel (sa prise compte comme la tienne).
-    if (hound && s.hound && s.hound.order !== "recall" && e.phase === "attack" && dist(hound, e) < 260) { taken += 10 * dt; if (taken < 1) { by = hound.name; byKind = "hound"; } }
-    for (const r of recruits) if (dist(r, e) < 520) { taken += 14 * dt; if (byKind !== "player" || taken < 1) { by = r.name; byKind = "recruit"; } }
-    for (const p of Object.values(s.patrols)) if (dist(p, e) < 450 && e.phase === "attack") { taken += 12 * dt; if (taken < 1) { by = "Patrouille du clan"; byKind = "patrol"; } }
+    if (hound && s.hound && s.hound.order !== "recall" && e.phase === "attack" && dist(hound, e) < 260) strike(10 * dt, "hound", hound.name);
+    for (const r of recruits) if (dist(r, e) < 520) strike(14 * dt, "recruit", r.name);
+    for (const p of Object.values(s.patrols)) if (dist(p, e) < 450 && e.phase === "attack") strike(12 * dt, "patrol", "Patrouille du clan");
     if (taken > 0) {
-      e.hp -= taken;
       if (taken >= 1) events.push({ type: "hit", enemy: key, damage: Math.round(taken) });
       if (e.hp <= 0) {
         e.phase = "down"; s.kills++;
@@ -461,10 +477,21 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
 }
 
 // ——— V227 · Sauvegarde de la traversée : ordres compressés, rejoués par le registre ———
-export interface OpenTravelSetupV227 { companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number }
+export interface OpenTravelHoundOrderV227 { tick: number; order: HoundOrderIdV147 }
+export interface OpenTravelSetupV227 {
+  companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number;
+  /** Ordres réellement donnés pendant la sortie, avant le pas indiqué. Absent des anciens relevés. */
+  houndOrders?: OpenTravelHoundOrderV227[];
+}
 /** [throttle, steer, flags (1 frein, 2 poussée, 4 agir), nombre de pas]. */
 export type OpenTravelSegmentV227 = [number, number, number, number];
 export const OPEN_TRAVEL_MAX_TICKS_V227 = 60 * 60 * 30;
+/** Même commande pour le clavier et le relevé : le retour ne doit pas oublier le travail du chien. */
+export function recordTravelHoundOrderV227(s: OpenWorldStateV225, orders: OpenTravelHoundOrderV227[], order: HoundOrderIdV147): OpenWorldStateV225 {
+  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) return s;
+  orders.push({ tick: s.tick, order });
+  return orderHoundV225(s, order);
+}
 export function encodeTravelInputV227(segments: OpenTravelSegmentV227[], input: MobilityInput): OpenTravelSegmentV227[] {
   const flags = (input.brake ? 1 : 0) | (input.boost ? 2 : 0) | (input.interact ? 4 : 0);
   const last = segments.at(-1);
@@ -487,8 +514,20 @@ export function replayOpenTravelV227(modelId: string, start: { isMount?: boolean
   segments: OpenTravelSegmentV227[], levels?: MobilityLevels): OpenWorldStateV225 {
   let s = createOpenWorldV225(modelId, { isMount: start.isMount, energy: start.energy, condition: start.condition, companions: setup.companions,
     convoy: setup.convoy ?? undefined, expeditions: Object.fromEntries(setup.expeditions.map(k => [k, true])), net: !!setup.net, mountBond: setup.mountBond ?? 0 });
-  for (const [throttle, steer, flags, n] of segments) for (let i = 0; i < n; i++)
+  const orders = setup.houndOrders ?? [];
+  let orderIndex = 0, tick = 0;
+  const applyOrders = () => {
+    while (orderIndex < orders.length && orders[orderIndex].tick === tick) {
+      s = orderHoundV225(s, orders[orderIndex].order); orderIndex++;
+    }
+  };
+  for (const [throttle, steer, flags, n] of segments) for (let i = 0; i < n; i++) {
+    applyOrders();
     s = stepOpenWorldV225(s, { throttle: throttle as -1 | 0 | 1, steer: steer as -1 | 0 | 1, brake: !!(flags & 1), boost: !!(flags & 2), interact: !!(flags & 4) }, levels).state;
+    tick++;
+  }
+  // Le joueur peut donner son dernier ordre puis rentrer avant le prochain pas de simulation.
+  applyOrders();
   return s;
 }
 export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
@@ -497,5 +536,8 @@ export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
   return Array.isArray(o.companions) && o.companions.length <= 3 && o.companions.every(c => c && (c.kind === "hound" || c.kind === "recruit") &&
     typeof c.id === "string" && typeof c.name === "string" && Number.isInteger(c.bond) && c.bond >= 0 && c.bond <= 100) &&
     (o.convoy === null || OPEN_CONVOYS_V225.some(c => c.id === o.convoy)) && Array.isArray(o.expeditions) && o.expeditions.every(e => typeof e === "string") && o.expeditions.length <= 10 &&
-    (o.net === undefined || typeof o.net === "boolean") && (o.mountBond === undefined || (Number.isInteger(o.mountBond) && o.mountBond >= 0 && o.mountBond <= 100));
+    (o.net === undefined || typeof o.net === "boolean") && (o.mountBond === undefined || (Number.isInteger(o.mountBond) && o.mountBond >= 0 && o.mountBond <= 100)) &&
+    (o.houndOrders === undefined || (Array.isArray(o.houndOrders) && o.houndOrders.length <= 20000 && o.houndOrders.every((command, i, commands) =>
+      command && Number.isInteger(command.tick) && command.tick >= 0 && command.tick <= OPEN_TRAVEL_MAX_TICKS_V227 &&
+      (i === 0 || command.tick >= commands[i - 1].tick) && HOUND_ORDER_IDS_V147.includes(command.order))));
 }

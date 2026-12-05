@@ -6,8 +6,8 @@ import { MobilityHeldControls } from './systems/mobility/controls';
 import {
   CAPITAL_PLACES_V225, FRONTIER_TRAILS_V225, OPEN_CONVOYS_V225, OPEN_HERDS_V225, OPEN_REGIONS_V225, OPEN_WORLD_V225,
   OPEN_FOOT_ID_V227, encodeTravelInputV227, enemyDefV227, lifeAnchorV227, travellerPositionV227,
-  type OpenTravelSegmentV227, type OpenTravelSetupV227,
-  createOpenWorldV225, hazardActiveV225, herdPositionV225, obstaclesInCellV225, openRoadsV225, openTrailV225, orderHoundV225,
+  type OpenTravelSegmentV227, type OpenTravelSetupV227, type OpenTravelHoundOrderV227,
+  createOpenWorldV225, hazardActiveV225, herdPositionV225, obstaclesInCellV225, openRoadsV225, openTrailV225, recordTravelHoundOrderV227,
   regionAtV225, stepOpenWorldV225, type OpenCompanionV225, type OpenConvoyIdV225, type OpenEventV225, type OpenWorldStateV225,
 } from './systems/homeworldOpenWorldV225';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
@@ -43,16 +43,22 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const [feed, setFeed] = useState<string[]>([]);
   const def = mobilityDefinition(modelId);
   const segments = useRef<OpenTravelSegmentV227[]>([]);
+  const houndOrders = useRef<OpenTravelHoundOrderV227[]>([]);
   const setup: OpenTravelSetupV227 = { companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]), net, mountBond };
   const summary = (s: OpenWorldStateV225): OpenWorldExitV225 => ({ visited: s.visited, delivered: s.convoy?.delivered ? s.convoy.id : null,
     condition: s.condition, energy: s.energy, distance: s.distance, houndKills: s.hound?.down.length ?? 0,
-    segments: segments.current.map(x => [...x] as OpenTravelSegmentV227), setup, kills: s.kills, discovered: s.discovered });
+    segments: segments.current.map(x => [...x] as OpenTravelSegmentV227),
+    setup: { ...setup, houndOrders: houndOrders.current.map(command => ({ ...command })) }, kills: s.kills, discovered: s.discovered });
   const push = (line: string) => setFeed(f => [line, ...f].slice(0, 5));
 
   useEffect(() => {
     if (suspended) return;
     const down = (e: KeyboardEvent) => {
-      if (HOUND_KEYS[e.code]) { stateRef.current = orderHoundV225(stateRef.current, HOUND_KEYS[e.code]); push(stateRef.current.log); return; }
+      if (HOUND_KEYS[e.code]) {
+        e.preventDefault();
+        if (!e.repeat) { stateRef.current = recordTravelHoundOrderV227(stateRef.current, houndOrders.current, HOUND_KEYS[e.code]); push(stateRef.current.log); }
+        return;
+      }
       const c = KEYMAP[e.code]; if (!c) return; e.preventDefault(); controls.current.press('k:' + e.code, c);
     };
     const up = (e: KeyboardEvent) => controls.current.release('k:' + e.code);
@@ -76,6 +82,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         else if (ev.type === 'hound') push(ev.text);
         else if (ev.type === 'threat' || ev.type === 'poi' || ev.type === 'npc' || ev.type === 'raid' || ev.type === 'rest') push(ev.text);
         else if (ev.type === 'enemy-down') push(ev.label + ' abattu' + (ev.by === 'toi' ? '.' : ' (' + ev.by + ').'));
+        else if (ev.type === 'enemy-captured') push(ev.label + ' immobilisé vivant dans le filet.');
         else if (ev.type === 'down') { push(isMount ? 'Ta monture s’effondre : retour de sécurité.' : modelId === OPEN_FOOT_ID_V227 ? 'Tu t’effondres : les tiens te ramènent.' : 'L’engin est hors d’usage : retour de sécurité.'); onExit(summary(stateRef.current)); return; }
         else if (ev.type === 'convoy-loaded' || ev.type === 'convoy-delivered') push(ev.type === 'convoy-loaded' ? 'Chargement arrimé.' : 'Convoi livré.');
       }

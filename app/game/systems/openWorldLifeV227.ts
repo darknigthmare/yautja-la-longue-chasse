@@ -20,8 +20,8 @@ export interface LifeEnemyV227 {
 export interface LifePoiV227 { id: string; region: HomeworldRegionIdV68; kind: "camp" | "sanctuaire" | "cache" | "village" | "vigie"; label: string; at: { f: number; side: number }; line: string }
 export interface LifeNpcV227 { id: string; region: HomeworldRegionIdV68; label: string; line: string }
 
-const E = (id: string, region: HomeworldRegionIdV68, label: string, behavior: LifeBehaviorV227, f: number, side: number, count: number, hp: number, damage: number, speed: number, aggro: number, warning: string, tell = 90): LifeEnemyV227 =>
-  ({ id, region, label, behavior, at: { f, side }, count, hp, damage, speed, aggro, warning, tell });
+const E = (id: string, region: HomeworldRegionIdV68, label: string, behavior: LifeBehaviorV227, f: number, side: number, count: number, hp: number, damage: number, speed: number, aggro: number, warning: string, tell = 90, capturable = true): LifeEnemyV227 =>
+  ({ id, region, label, behavior, at: { f, side }, count, hp, damage, speed, aggro, warning, tell, capturable });
 export const LIFE_ENEMIES_V227: readonly LifeEnemyV227[] = Object.freeze([
   E("verre-fouisseur-1", "glass-desert", "Grand fouisseur du verre", "burrow", .18, 600, 1, 220, 18, 150, 420, "Le sable vibre sous toi : quelque chose remonte."),
   E("verre-fouisseur-2", "glass-desert", "Grand fouisseur du verre", "burrow", .32, -700, 1, 220, 18, 150, 420, "Le sable vibre sous toi : quelque chose remonte."),
@@ -34,10 +34,11 @@ export const LIFE_ENEMIES_V227: readonly LifeEnemyV227[] = Object.freeze([
   E("marais-sangsues", "luminous-marshes", "Nuée de sangsues lumineuses", "pack", .34, -400, 4, 25, 4, 160, 380, "L’eau se met à briller autour de toi."),
   E("orages-planeur", "storm-chain", "Planeur des crêtes", "dive", .2, 0, 2, 90, 14, 260, 560, "Une ombre passe entre deux éclairs."),
   E("rivage-carapace", "leviathan-coast", "Carapace du rivage", "herd-guard", .22, 350, 1, 260, 18, 120, 260, "La carapace se dresse et claque des pinces."),
-  E("rivage-houle", "leviathan-coast", "Houle du léviathan", "surge", .06, -300, 1, 9999, 22, 0, 500, "La mer se retire d’un coup.", 150),
+  E("rivage-houle", "leviathan-coast", "Houle du léviathan", "surge", .06, -300, 1, 9999, 22, 0, 500, "La mer se retire d’un coup.", 150, false),
   E("givre-meute", "cold-crown", "Meute de pisteurs des neiges", "pack", .25, 400, 3, 70, 8, 220, 520, "Des hurlements dans le blizzard."),
   E("thermes-ver", "thermal-caves", "Ver thermique", "burrow", .08, 300, 1, 180, 16, 140, 360, "Un geyser fuse hors de son rythme."),
-  E("ruines-badbloods", "first-city-ruins", "Camp de Bad Bloods", "camp", .3, -700, 2, 120, 15, 200, 480, "Des trophées volés pendent aux colonnes : un camp de renégats."),
+  // Ce filet alimente une réserve de faune : il ne transforme pas les Yautja du camp en spécimens.
+  E("ruines-badbloods", "first-city-ruins", "Camp de Bad Bloods", "camp", .3, -700, 2, 120, 15, 200, 480, "Des trophées volés pendent aux colonnes : un camp de renégats.", 90, false),
   E("reserve-echappe", "forbidden-reserve", "Spécimen échappé du confinement", "ambush", .25, 0, 1, 260, 24, 240, 360, "Les balises du confinement clignotent en rouge."),
 ]);
 

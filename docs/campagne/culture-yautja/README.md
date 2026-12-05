@@ -101,6 +101,8 @@ Le monde natal jouable possède des métiers et des lieux conçus pour lui. Aux 
 
 La [passe du 5 décembre 2026](CORRECTIONS_DU_JEU_20261205.md) relie ces principes aux fonctions réellement exécutées : perte de contact et coordination des chasseurs, déplacements au sol, désarmement de Mira et Strand, dossier du tribunal avec source réelle, soins des compagnons, mémoire des retours et paroles de la cité. Le rapport donne les fichiers, les tests et les limites encore ouvertes. Pour une nouvelle création, vérifier le geste, son affichage, la sauvegarde et le souvenir du témoin ensemble.
 
+La [suite de cette passe](CORRECTIONS_DU_JEU_20261205_SUITE.md) corrige l'observation du novice, la consigne conservée après un soin, la capture vivante, l'auteur du coup fatal, les ordres du chien au retour et l'arrêt des actions après effondrement. Le tribunal distingue désormais l'accusation du précédent jugé ; sa réparation dépend d'une chasse liée à la peine et de son retour conforme. Le rapport précise les migrations, les contrôles réellement joués et les limites de cette épreuve sur les missions existantes.
+
 ### Mettre à jour ce chapitre
 
 Quand une nouvelle œuvre ou une scène contredit un exemple, consigner **l’œuvre, sa version, la scène, les individus concernés et ce qu’elle permet d’affirmer** dans le dossier correspondant. Puis relire les quêtes qui employaient l’ancienne formulation. Une traduction de fan ou une biographie de figurine peut mener à une piste précise. Sa portée et son origine restent visibles jusqu’au texte utilisé en jeu. [Langue des dialogues](../LANGUE_YAUTJA.md) · [Noms yautja déjà retenus](../NOMS_YAUTJA.md) · [Lexique de la campagne](../LEXIQUE_LORE_YAUTJA.md)

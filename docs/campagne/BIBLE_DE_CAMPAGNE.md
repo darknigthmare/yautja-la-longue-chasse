@@ -1161,6 +1161,8 @@ En coop, les deux invités prennent la place des alliés IA en phases 1 et 2 ; l
 
 Un procès bien mené (preuve d'une contrainte, témoin qui confirme) peut faire descendre la peine d'un cran.
 
+**Application dans le jeu, 5 décembre 2026 :** une accusation encore en attente ou un acquittement n'établit pas une récidive. Pour la réparation et l'épreuve imposée après reddition, le clan lie le prochain départ à une chasse existante : objectifs, extraction et consignes du briefing doivent être accomplis, puis le retour présenté au tribunal. Un échec ou un repli laisse l'épreuve ouverte sans ajouter de faute. Le seul compteur des chasses ne suffit plus. Ce choix de campagne ne crée ni loi universelle yautja ni nouvelle mission dédiée ; les anciennes réparations déjà terminées restent acquises. [Raccords jouables, sauvegardes et limites](culture-yautja/CORRECTIONS_DU_JEU_20261205_SUITE.md#8-réparer-demande-un-départ-et-un-retour-reconnaissables).
+
 ### Langue yautja
 
 Le français s’affiche dès l’ouverture des dialogues. Une annotation en caractères latins peut accompagner le texte quand une forme documentée correspond à la notion ou à la réplique.
