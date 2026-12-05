@@ -1,0 +1,9 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-12-05",
+  "artStatus": "generated-unvalidated",
+  "purpose": "Remove surrounding soft generation residue before clothing export",
+  "prompt": "Edit this exact game clothing sprite. Remove the entire gray glow/haze/shadow surrounding the trousers, including all haze in the gap between the legs. The output must be a clean opaque black leather trousers cutout with a genuinely fully transparent background right up to the sharply anti-aliased garment edges. Preserve the existing trousers silhouette, front view, wide leg stance, proportions, seams, knee ribbing, dark painted surface, shading INSIDE the clothing and full uncut cuffs exactly. Do not alter the design and do not add a background, glow, floor or shadow. Only the trousers themselves should have visible alpha. Transparent background required.",
+  "reference": "generated/ref09-black-trousers-v1.png",
+  "output": "generated/ref09-black-trousers-v2.png"
+}

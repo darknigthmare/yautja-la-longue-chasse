@@ -338,6 +338,8 @@ export interface HunterAppearance {
   officialSelectionsV181?: HunterOfficialSelectionsV181;
   /** Stable produced model IDs, independent of image revisions and gameplay unlocks. */
   producedArsenalSelections?: Partial<Record<WeaponId | GearId, string>>;
+  /** User-reference character and replaceable parts; cosmetic only, normalized by save.ts. */
+  userVariant?: import("./userHunterVariants").UserHunterVariantSelection;
   /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */
   /** V185 source profile for existing rig; not a claim of a new Yautja race or 1:1 sprite. */
   morphologyProfileIdV185?: HunterMorphologyProfileIdV185;

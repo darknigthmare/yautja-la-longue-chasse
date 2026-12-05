@@ -2511,6 +2511,1850 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+      "width": 161,
+      "height": 102,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 160,
+        "height": 100
+      },
+      "pivot": {
+        "x": 99.82,
+        "y": 86.7
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 105,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "d292fea8371d6f836573eb9c02a196098a248b829ad31e6c5994ed59e66aa26f",
+      "bytes": 29896,
+      "referenceIds": [
+        "ref-02"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 8.05,
+        "y": 34.68
+      }
+    },
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+      "width": 211,
+      "height": 118,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 209,
+        "height": 118
+      },
+      "pivot": {
+        "x": 137.15,
+        "y": 100.3
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "e3e1e7e2d19af3be04347eb90d383807946f3f846631ffe0b99866c13ea24d99",
+      "bytes": 44093,
+      "referenceIds": [
+        "ref-02"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 6.33,
+        "y": 36.58
+      }
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png",
+      "width": 438,
+      "height": 131,
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "width": 435,
+        "height": 129
+      },
+      "pivot": {
+        "x": 372.3,
+        "y": 66.81
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "cbb62bdda2772c3d65f941c645a737c42a435120b8d9d147654d9fce9a382428",
+      "bytes": 71852,
+      "referenceIds": [
+        "ref-03"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-2.png",
+      "width": 220,
+      "height": 129,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 219,
+        "height": 127
+      },
+      "pivot": {
+        "x": 154.0,
+        "y": 109.64999999999999
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 86,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "cd3731bbd69586e20cb620db1e46b1d028002c47d2015953cec26f30fe0d44a6",
+      "bytes": 42319,
+      "referenceIds": [
+        "ref-03"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 4.4,
+        "y": 32.25
+      }
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-1.png",
+      "width": 193,
+      "height": 277,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 193,
+        "height": 277
+      },
+      "pivot": {
+        "x": 111.94,
+        "y": 116.33999999999999
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 112,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": false
+      },
+      "sha256": "a0261354657f0760a5e3862c86b6f09ea691056527feaa2bff54d50042ff319b",
+      "bytes": 58492,
+      "referenceIds": [
+        "ref-04"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 185.28,
+        "y": 83.1
+      }
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-2.png",
+      "width": 486,
+      "height": 83,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 486,
+        "height": 83
+      },
+      "pivot": {
+        "x": 92.34,
+        "y": 41.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "0b653da24be063c750c21d06077638a846d7123fa35a90380f5a6e1e3063f575",
+      "bytes": 55377,
+      "referenceIds": [
+        "ref-04"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-3.png",
+      "width": 493,
+      "height": 84,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 493,
+        "height": 84
+      },
+      "pivot": {
+        "x": 93.67,
+        "y": 42.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "ee1bd3092af485eb8b30226f7aff477ff5d84d4a3ac9d7632773297625b8517b",
+      "bytes": 55586,
+      "referenceIds": [
+        "ref-04"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-1.png",
+      "width": 820,
+      "height": 96,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 819,
+        "height": 94
+      },
+      "pivot": {
+        "x": 746.2,
+        "y": 49.92
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "e6b5b2df2b96d3803286aaf4bca9325ea3c3f43e952689649f31c79599e26a98",
+      "bytes": 125173,
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png",
+      "width": 299,
+      "height": 37,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 297,
+        "height": 35
+      },
+      "pivot": {
+        "x": 275.08,
+        "y": 18.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 83,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "71e68c25880e797eb36f16cfe48e80232b384813c6966acf8a0b6357791d8860",
+      "bytes": 14914,
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png",
+      "width": 299,
+      "height": 36,
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "width": 296,
+        "height": 34
+      },
+      "pivot": {
+        "x": 275.08,
+        "y": 18.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 83,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "40e88c2fe41d28b41d14a7067c92b2dd4e27bbfe9ac4e5fcd68cd0733d649a0e",
+      "bytes": 15178,
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref06-dual-red-discs-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-1.png",
+      "width": 263,
+      "height": 189,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 262,
+        "height": 187
+      },
+      "pivot": {
+        "x": 131.5,
+        "y": 94.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 105,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "6bf7f7ef7b4d33754c19b1de480333a12a9df264e509cc895b2c9654302762de",
+      "bytes": 28448,
+      "referenceIds": [
+        "ref-06"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref06-dual-red-discs-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-2.png",
+      "width": 264,
+      "height": 192,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 263,
+        "height": 190
+      },
+      "pivot": {
+        "x": 132.0,
+        "y": 96.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 105,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "f0110397e11a89b8a0ddf0e3819d816ae53df01c239d5a0cbde18595bf09dc95",
+      "bytes": 28893,
+      "referenceIds": [
+        "ref-06"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref06-polearm-partner-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref06-polearm-partner-weapon-1.png",
+      "width": 1117,
+      "height": 157,
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "width": 1115,
+        "height": 155
+      },
+      "pivot": {
+        "x": 569.67,
+        "y": 86.35000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 190,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "a7ee12fec1af1586dce42822481c4d7debc9b8ee8a4bd109704988649bcb2cf3",
+      "bytes": 98129,
+      "referenceIds": [
+        "ref-06"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref06-polearm-partner-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref06-polearm-partner-weapon-2.png",
+      "width": 275,
+      "height": 142,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 273,
+        "height": 141
+      },
+      "pivot": {
+        "x": 225.5,
+        "y": 110.76
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 78,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "37f79c0567b012fa9b649029c5afba5df73360bce2712ffbc2a7ccb6b6f45ada",
+      "bytes": 51901,
+      "referenceIds": [
+        "ref-06"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 5.5,
+        "y": 52.54
+      }
+    },
+    {
+      "id": "user-ref07-blue-dreads-polearm-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref07-blue-dreads-polearm-weapon-1.png",
+      "width": 861,
+      "height": 95,
+      "bounds": {
+        "x": 1,
+        "y": 2,
+        "width": 859,
+        "height": 92
+      },
+      "pivot": {
+        "x": 430.5,
+        "y": 47.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 200,
+        "rotationDegrees": -65,
+        "status": "working-placement"
+      },
+      "sha256": "f9f56a625fcd21f524559a149fda1bbfb9f2815e72b9417340e583d5f50f7d03",
+      "bytes": 66399,
+      "referenceIds": [
+        "ref-07"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-1.png",
+      "width": 1150,
+      "height": 66,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 1147,
+        "height": 64
+      },
+      "pivot": {
+        "x": 644.0000000000001,
+        "y": 33.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 190,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "99de7abfb5d42af26d41454402995526802f28dfffd76574738876dce44300e4",
+      "bytes": 97510,
+      "referenceIds": [
+        "ref-08"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-2.png",
+      "width": 140,
+      "height": 168,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 138,
+        "height": 168
+      },
+      "pivot": {
+        "x": 65.8,
+        "y": 144.48
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 76,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": false
+      },
+      "sha256": "94a6b263b7302e10b0ec232c6dafa2f53a183f810ea01465445dd58d438c12a1",
+      "bytes": 36703,
+      "referenceIds": [
+        "ref-08"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 133.0,
+        "y": 35.28
+      }
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-1.png",
+      "width": 1264,
+      "height": 112,
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "width": 1261,
+        "height": 109
+      },
+      "pivot": {
+        "x": 758.4,
+        "y": 48.16
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 190,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "991f17d3a34081fac86c63ada4ee9f20c38a3f28cd6e626a799c2ac76d396f29",
+      "bytes": 93736,
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-2.png",
+      "width": 126,
+      "height": 179,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 125,
+        "height": 178
+      },
+      "pivot": {
+        "x": 55.44,
+        "y": 143.20000000000002
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 76,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": false
+      },
+      "sha256": "b8ae30f0a4b757b118cf68eca88b3596a79b0cf903182465a564e97114a1fa25",
+      "bytes": 26413,
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 118.44,
+        "y": 48.330000000000005
+      }
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png",
+      "width": 28,
+      "height": 171,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 26,
+        "height": 169
+      },
+      "pivot": {
+        "x": 14.0,
+        "y": 147.06
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "f1d47b9b86b38e9396ca02f231e8113b67123cc3efcfd670d2c350ce6ee01f77",
+      "bytes": 6488,
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-4",
+      "src": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png",
+      "width": 27,
+      "height": 171,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 25,
+        "height": 169
+      },
+      "pivot": {
+        "x": 13.5,
+        "y": 147.06
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "b6fbd7eba53094951237e57fcce8465cc9633203fe2d567c8809448cc88e8001",
+      "bytes": 6596,
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref10-heavy-cannon-statue-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref10-heavy-cannon-statue-weapon-1.png",
+      "width": 200,
+      "height": 272,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 272
+      },
+      "pivot": {
+        "x": 124.0,
+        "y": 176.8
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 127,
+        "rotationDegrees": 50,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "2f1e089dd1174f882e11c5f8541ea5d394d9e8859ab6f4d12c6363a5ff559291",
+      "bytes": 71404,
+      "referenceIds": [
+        "ref-10"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 46.0,
+        "y": 57.12
+      }
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-1.png",
+      "width": 209,
+      "height": 70,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 207,
+        "height": 68
+      },
+      "pivot": {
+        "x": 173.47,
+        "y": 38.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "e60fdea27168bda0ea38dab8b42e19933f119f10b916b6ef6e1c26269d45b6e3",
+      "bytes": 25288,
+      "referenceIds": [
+        "ref-11"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-2.png",
+      "width": 183,
+      "height": 120,
+      "bounds": {
+        "x": 2,
+        "y": 0,
+        "width": 181,
+        "height": 119
+      },
+      "pivot": {
+        "x": 131.76,
+        "y": 92.4
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "7b9616ac39d08d9cc83b068547389e2a7c5a28e6c86c075ddc4d27e07ba4e257",
+      "bytes": 28109,
+      "referenceIds": [
+        "ref-11"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-3.png",
+      "width": 927,
+      "height": 50,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 924,
+        "height": 48
+      },
+      "pivot": {
+        "x": 463.5,
+        "y": 25.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "ee35bd23f466b8d7d37c7c4d964cd50ac1112b142c5a075be42edeb7adf9a83c",
+      "bytes": 61961,
+      "referenceIds": [
+        "ref-11"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png",
+      "width": 228,
+      "height": 119,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 228,
+        "height": 118
+      },
+      "pivot": {
+        "x": 186.95999999999998,
+        "y": 77.35000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "aff2785c96eaa09969f7690cdca825cd54395903a5927af7057d5f0ee2022dff",
+      "bytes": 28165,
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png",
+      "width": 217,
+      "height": 120,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 216,
+        "height": 118
+      },
+      "pivot": {
+        "x": 34.72,
+        "y": 78.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "8148949b4c534b6c6c45464f4e6b161363dd731eb257a7aac759cbdf27559a8e",
+      "bytes": 27486,
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-3.png",
+      "width": 448,
+      "height": 120,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 447,
+        "height": 118
+      },
+      "pivot": {
+        "x": 385.28,
+        "y": 75.6
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "4fb5ef52621ef0ec721352a73129c6782bd6123b08ca8d8ed30fbbc2b077898c",
+      "bytes": 72815,
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 4.48,
+        "y": 50.4
+      }
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-4.png",
+      "width": 317,
+      "height": 139,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 316,
+        "height": 137
+      },
+      "pivot": {
+        "x": 110.94999999999999,
+        "y": 90.35000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 16,
+        "status": "working-placement",
+        "flipX": false
+      },
+      "sha256": "2fdfc8a9018b588e7f9d1aaf0ce6207edf559504f038cc0510dc081493889f56",
+      "bytes": 56090,
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 297.97999999999996,
+        "y": 44.480000000000004
+      }
+    },
+    {
+      "id": "user-ref13-silhouette-b-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-b-weapon-1.png",
+      "width": 492,
+      "height": 92,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 492,
+        "height": 91
+      },
+      "pivot": {
+        "x": 442.8,
+        "y": 55.199999999999996
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "0240f8d0c8533843b60bd848857d1f4ae41819f85d6331bf268d28e8e614266b",
+      "bytes": 53768,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-1.png",
+      "width": 157,
+      "height": 116,
+      "bounds": {
+        "x": 5,
+        "y": 1,
+        "width": 151,
+        "height": 114
+      },
+      "pivot": {
+        "x": 117.75,
+        "y": 81.19999999999999
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "0911d3e1c49d151a89eff9f6853c50f5c5497b5266fdf22602243389a99e5bf5",
+      "bytes": 18306,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 62.800000000000004,
+        "y": 23.200000000000003
+      }
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-2.png",
+      "width": 154,
+      "height": 118,
+      "bounds": {
+        "x": 5,
+        "y": 2,
+        "width": 149,
+        "height": 115
+      },
+      "pivot": {
+        "x": 115.5,
+        "y": 82.6
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "c910cf9aa052554883550385c1269e996723af06d1303c04e6c8ae8b27262ad1",
+      "bytes": 18035,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 61.6,
+        "y": 23.6
+      }
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png",
+      "width": 454,
+      "height": 109,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 452,
+        "height": 107
+      },
+      "pivot": {
+        "x": 399.52,
+        "y": 38.15
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "c39728b063b30ca0e26c5ffeec6d702f86428a667965e2059a9b0ec5c1479f7e",
+      "bytes": 45429,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref13-silhouette-d-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-d-weapon-1.png",
+      "width": 161,
+      "height": 150,
+      "bounds": {
+        "x": 1,
+        "y": 2,
+        "width": 159,
+        "height": 146
+      },
+      "pivot": {
+        "x": 64.4,
+        "y": 120.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": false
+      },
+      "sha256": "f2ed66401717576ae189e69023bdd1f78242ae01cba31f0131831929c112a316",
+      "bytes": 28352,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 151.34,
+        "y": 33.0
+      }
+    },
+    {
+      "id": "user-ref13-silhouette-d-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-d-weapon-2.png",
+      "width": 152,
+      "height": 38,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 150,
+        "height": 37
+      },
+      "pivot": {
+        "x": 24.32,
+        "y": 20.14
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "0517cc1d0e6d9d733601158aac93059ee21430d9ce03043398860b1007519e66",
+      "bytes": 10502,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref13-silhouette-f-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-f-weapon-1.png",
+      "width": 195,
+      "height": 72,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 193,
+        "height": 71
+      },
+      "pivot": {
+        "x": 39.0,
+        "y": 28.8
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "54b6f90940f5127534f9cb8148f210790de4bc656c10b81710bca0d3c394ebf7",
+      "bytes": 18879,
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref15-dark-maroon-blade-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref15-dark-maroon-blade-weapon-1.png",
+      "width": 743,
+      "height": 86,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 742,
+        "height": 84
+      },
+      "pivot": {
+        "x": 646.41,
+        "y": 43.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "de26427dabb258ef02e892518d6781f8837bf45296558b68dacc9aacdfd3c1da",
+      "bytes": 81799,
+      "referenceIds": [
+        "ref-15"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref16-phantom-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref16-phantom-weapon-1.png",
+      "width": 65,
+      "height": 158,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 63,
+        "height": 156
+      },
+      "pivot": {
+        "x": 32.5,
+        "y": 134.29999999999998
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": false
+      },
+      "sha256": "1ae525dc7a49cc6e7f60f039a85244a5c9ba86f88add5b515e032c1826fe3aa3",
+      "bytes": 19949,
+      "referenceIds": [
+        "ref-16"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 32.5,
+        "y": 30.02
+      }
+    },
+    {
+      "id": "user-ref16-phantom-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref16-phantom-weapon-2.png",
+      "width": 477,
+      "height": 63,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 475,
+        "height": 60
+      },
+      "pivot": {
+        "x": 419.76,
+        "y": 31.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "d9b3dd689427d1d0eedc6d278f550bbcd69e60cbcee3077551cada093393a719",
+      "bytes": 48204,
+      "referenceIds": [
+        "ref-16"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref17-axe-cannon-statue-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-1.png",
+      "width": 260,
+      "height": 274,
+      "bounds": {
+        "x": 0,
+        "y": 2,
+        "width": 259,
+        "height": 271
+      },
+      "pivot": {
+        "x": 150.79999999999998,
+        "y": 205.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": -30,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "6b993cee733900e6e329503c7ac5ffc92215bbc0feecfb395f14029cb4647803",
+      "bytes": 116624,
+      "referenceIds": [
+        "ref-17"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 15.6,
+        "y": 158.92
+      }
+    },
+    {
+      "id": "user-ref17-axe-cannon-statue-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-2.png",
+      "width": 987,
+      "height": 158,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 985,
+        "height": 156
+      },
+      "pivot": {
+        "x": 493.5,
+        "y": 79.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "a7d3b77dc958b565fdbe2d7593872a59dfdd1e762cb577667ab3c7d953ccc35f",
+      "bytes": 130985,
+      "referenceIds": [
+        "ref-17"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref19-ancient-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-ancient-weapon-1.png",
+      "width": 370,
+      "height": 61,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 367,
+        "height": 60
+      },
+      "pivot": {
+        "x": 40.7,
+        "y": 30.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 110,
+        "rotationDegrees": 68,
+        "status": "working-placement"
+      },
+      "sha256": "4c758f30245ae62905ef629a7f9b6c1382c7ed429fa1750fd7637db0d73d39aa",
+      "bytes": 39203,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref19-blooded-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-blooded-weapon-1.png",
+      "width": 111,
+      "height": 152,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 109,
+        "height": 151
+      },
+      "pivot": {
+        "x": 51.06,
+        "y": 98.8
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 83,
+        "rotationDegrees": -10,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "128469fc8d50cb376352b0393ccd383e45814a14746be542f5c33b1e0532c944",
+      "bytes": 26832,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 3.33,
+        "y": 38.0
+      }
+    },
+    {
+      "id": "user-ref19-blooded-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref19-blooded-weapon-2.png",
+      "width": 89,
+      "height": 126,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 88,
+        "height": 125
+      },
+      "pivot": {
+        "x": 31.15,
+        "y": 6.300000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 62,
+        "rotationDegrees": -25,
+        "status": "working-placement"
+      },
+      "sha256": "19ce7218831b41ece1f194b22ec212c869945dd2c0fbde8fb2a4629be7fbf28a",
+      "bytes": 14111,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref19-clan-leader-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-clan-leader-weapon-1.png",
+      "width": 109,
+      "height": 1005,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 108,
+        "height": 1004
+      },
+      "pivot": {
+        "x": 54.5,
+        "y": 603.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 245,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "b85d9e259267825e9cef19bc80a874d7afec1892c6993cb24f6a2dc60079866b",
+      "bytes": 110845,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref19-clan-leader-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref19-clan-leader-weapon-2.png",
+      "width": 84,
+      "height": 533,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 82,
+        "height": 532
+      },
+      "pivot": {
+        "x": 42.0,
+        "y": 63.96
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 150,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "4948fee963abedeac6355b72e5cc57da682064bc6a1a5850ed76b16b5094fa9d",
+      "bytes": 62272,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref19-elite-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-elite-weapon-1.png",
+      "width": 422,
+      "height": 44,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 419,
+        "height": 42
+      },
+      "pivot": {
+        "x": 42.2,
+        "y": 22.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 110,
+        "rotationDegrees": 68,
+        "status": "working-placement"
+      },
+      "sha256": "aa241f4df56c64d3ea0c1850f56182c298fd4656c1412e072caa95441f23f0b0",
+      "bytes": 33065,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-unblooded-weapon-1.png",
+      "width": 889,
+      "height": 83,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 887,
+        "height": 80
+      },
+      "pivot": {
+        "x": 444.5,
+        "y": 41.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 180,
+        "rotationDegrees": -65,
+        "status": "working-placement"
+      },
+      "sha256": "f77a522a6f85753b157f8eee2ae211f36fae35ccab37961f2d72a8ea4c81e87e",
+      "bytes": 74411,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png",
+      "width": 33,
+      "height": 166,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 31,
+        "height": 164
+      },
+      "pivot": {
+        "x": 16.5,
+        "y": 16.6
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 58,
+        "rotationDegrees": -25,
+        "status": "working-placement"
+      },
+      "sha256": "e8b4d4544ae73d21b373323e71b4c189deb7e63b6f9d23f8ed018fdd57aba6e8",
+      "bytes": 9499,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ],
   "entries": [
@@ -3874,6 +5718,1329 @@
       ],
       "grouping": "single-component",
       "note": "Arc Yautja PHG de production Ophion Studios, premier modèle natif explicite de la famille yautja-bow. Réemploie les flèches, la charge, les coûts et la récupération existants de La Longue Chasse. L’ancien arc implicite reste disponible sans sélection de modèle ; aucun nouveau profil ni statistique PHG ne sont revendiqués.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-1",
+      "label": "Canon rotatif dorsal · Armure mécanique sable à deux armes dorsales",
+      "family": "plasma-caster",
+      "character": "Armure mécanique sable à deux armes dorsales",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-02"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref02-heavy-twin-cannon-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref02-heavy-twin-cannon-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 1d9d724bc0f7b065575890e7a8d3fd5f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-2",
+      "label": "Canon rotatif et grappe de tubes rouges · Armure mécanique sable à deux armes dorsales",
+      "family": "plasma-caster",
+      "character": "Armure mécanique sable à deux armes dorsales",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-02"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref02-heavy-twin-cannon-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref02-heavy-twin-cannon-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 1d9d724bc0f7b065575890e7a8d3fd5f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-1",
+      "label": "Lames doubles de poignet rouges · Masque à pointes et armure rouge/ardoise",
+      "family": "wristblades",
+      "character": "Masque à pointes et armure rouge/ardoise",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-03"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref03-crimson-horned-mask-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref03-crimson-horned-mask-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 30eb7fbacc791c5b4adf26cc36e5e29a.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-2",
+      "label": "Canon d’épaule rouge · Masque à pointes et armure rouge/ardoise",
+      "family": "plasma-caster",
+      "character": "Masque à pointes et armure rouge/ardoise",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-03"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref03-crimson-horned-mask-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref03-crimson-horned-mask-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 30eb7fbacc791c5b4adf26cc36e5e29a.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-1",
+      "label": "Gros canon d’épaule gris · Armure lourde grise à grand canon",
+      "family": "plasma-caster",
+      "character": "Armure lourde grise à grand canon",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-04"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref04-grayscale-heavy-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref04-grayscale-heavy-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 30f2d0fe5c643b3b017c20c04110f9ca.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-2",
+      "label": "Lames doubles gauche · Armure lourde grise à grand canon",
+      "family": "wristblades",
+      "character": "Armure lourde grise à grand canon",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-04"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref04-grayscale-heavy-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref04-grayscale-heavy-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 30f2d0fe5c643b3b017c20c04110f9ca.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-3",
+      "label": "Lames doubles droite · Armure lourde grise à grand canon",
+      "family": "wristblades",
+      "character": "Armure lourde grise à grand canon",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-04"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref04-grayscale-heavy-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref04-grayscale-heavy-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 30f2d0fe5c643b3b017c20c04110f9ca.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-1",
+      "label": "Grande lame de chasse · Masque doré, armure olive et grande lame",
+      "family": "sword",
+      "character": "Masque doré, armure olive et grande lame",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref05-gold-mask-jungle-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref05-gold-mask-jungle-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3bee4aeca8726146aabc30c61e11ddcd.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-2",
+      "label": "Lame de poignet haute · Masque doré, armure olive et grande lame",
+      "family": "wristblades",
+      "character": "Masque doré, armure olive et grande lame",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref05-gold-mask-jungle-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref05-gold-mask-jungle-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3bee4aeca8726146aabc30c61e11ddcd.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-3",
+      "label": "Lame de poignet basse · Masque doré, armure olive et grande lame",
+      "family": "wristblades",
+      "character": "Masque doré, armure olive et grande lame",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref05-gold-mask-jungle-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref05-gold-mask-jungle-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3bee4aeca8726146aabc30c61e11ddcd.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref06-dual-red-discs-weapon-1",
+      "label": "Disque à lames rayonnantes gauche · Chasseur aux deux armes rayonnantes rouges",
+      "family": "shuriken",
+      "character": "Chasseur aux deux armes rayonnantes rouges",
+      "binding": {
+        "kind": "weapon",
+        "id": "shuriken"
+      },
+      "referenceIds": [
+        "ref-06"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref06-dual-red-discs-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref06-dual-red-discs-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 6d976cc838c8593265feea67dacfe11f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref06-dual-red-discs-weapon-2",
+      "label": "Disque à lames rayonnantes droite · Chasseur aux deux armes rayonnantes rouges",
+      "family": "shuriken",
+      "character": "Chasseur aux deux armes rayonnantes rouges",
+      "binding": {
+        "kind": "weapon",
+        "id": "shuriken"
+      },
+      "referenceIds": [
+        "ref-06"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref06-dual-red-discs-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref06-dual-red-discs-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 6d976cc838c8593265feea67dacfe11f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref06-polearm-partner-weapon-1",
+      "label": "Grande arme d’hast noire · Compagnon à grande arme d’hast",
+      "family": "polearm",
+      "character": "Compagnon à grande arme d’hast",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "ref-06"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref06-polearm-partner-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref06-polearm-partner-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 6d976cc838c8593265feea67dacfe11f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref06-polearm-partner-weapon-2",
+      "label": "Arme de poing noire à voyants rouges · Compagnon à grande arme d’hast",
+      "family": "energy-rifle",
+      "character": "Compagnon à grande arme d’hast",
+      "binding": {
+        "kind": "weapon",
+        "id": "energy-rifle"
+      },
+      "referenceIds": [
+        "ref-06"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref06-polearm-partner-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref06-polearm-partner-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 6d976cc838c8593265feea67dacfe11f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref07-blue-dreads-polearm-weapon-1",
+      "label": "Arme d’hast à deux pointes · Dreadlocks bleues et arme d’hast horizontale",
+      "family": "polearm",
+      "character": "Dreadlocks bleues et arme d’hast horizontale",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "ref-07"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref07-blue-dreads-polearm-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref07-blue-dreads-polearm-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 74a7572fdaafcb5081e906d0cd4e1a4b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-1",
+      "label": "Lance barbelée argentée · Armure argentée et trophées osseux",
+      "family": "combistick",
+      "character": "Armure argentée et trophées osseux",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "ref-08"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref08-silver-bone-trophies-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref08-silver-bone-trophies-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 855213a12497c10b9e542c3096884a1f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-2",
+      "label": "Canon compact argenté · Armure argentée et trophées osseux",
+      "family": "plasma-caster",
+      "character": "Armure argentée et trophées osseux",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-08"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref08-silver-bone-trophies-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref08-silver-bone-trophies-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 855213a12497c10b9e542c3096884a1f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-1",
+      "label": "Longue lance noire · Chasseur au harnais et pantalon noirs",
+      "family": "polearm",
+      "character": "Chasseur au harnais et pantalon noirs",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref09-black-harness-hunter-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref09-black-harness-hunter-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 9a668a42cfe17adc4e10698280768ce7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-2",
+      "label": "Canon compact noir · Chasseur au harnais et pantalon noirs",
+      "family": "plasma-caster",
+      "character": "Chasseur au harnais et pantalon noirs",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref09-black-harness-hunter-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref09-black-harness-hunter-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 9a668a42cfe17adc4e10698280768ce7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-3",
+      "label": "Lame longue de poignet gauche · Chasseur au harnais et pantalon noirs",
+      "family": "wristblades",
+      "character": "Chasseur au harnais et pantalon noirs",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref09-black-harness-hunter-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref09-black-harness-hunter-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 9a668a42cfe17adc4e10698280768ce7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-4",
+      "label": "Lame longue de poignet droite · Chasseur au harnais et pantalon noirs",
+      "family": "wristblades",
+      "character": "Chasseur au harnais et pantalon noirs",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref09-black-harness-hunter-weapon-4",
+      "visuals": [
+        {
+          "assetId": "user-ref09-black-harness-hunter-weapon-4",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 9a668a42cfe17adc4e10698280768ce7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref10-heavy-cannon-statue-weapon-1",
+      "label": "Canon dorsal lourd à grande bouche · Chasseur découvert au très gros canon dorsal",
+      "family": "plasma-caster",
+      "character": "Chasseur découvert au très gros canon dorsal",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-10"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref10-heavy-cannon-statue-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref10-heavy-cannon-statue-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 9cf79404222bc29ca008d670c7fa661a.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-1",
+      "label": "Lames de poignet argent · Armure argentée, planche face et dos",
+      "family": "wristblades",
+      "character": "Armure argentée, planche face et dos",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-11"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref11-silver-reference-sheet-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref11-silver-reference-sheet-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur a289a1a822b6cc2bcdac3bff5c801a08.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-2",
+      "label": "Lame à poignée courbe · Armure argentée, planche face et dos",
+      "family": "sword",
+      "character": "Armure argentée, planche face et dos",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "ref-11"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref11-silver-reference-sheet-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref11-silver-reference-sheet-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur a289a1a822b6cc2bcdac3bff5c801a08.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-3",
+      "label": "Lance à deux pointes · Armure argentée, planche face et dos",
+      "family": "combistick",
+      "character": "Armure argentée, planche face et dos",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "ref-11"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref11-silver-reference-sheet-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref11-silver-reference-sheet-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur a289a1a822b6cc2bcdac3bff5c801a08.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-1",
+      "label": "Lame croissant gauche · Guerrier cybernétique à couronne de pointes",
+      "family": "wristblades",
+      "character": "Guerrier cybernétique à couronne de pointes",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref12-crowned-cyber-hunter-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref12-crowned-cyber-hunter-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b0bab706ea50301783c2e69e8efed807.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-2",
+      "label": "Lame croissant droite · Guerrier cybernétique à couronne de pointes",
+      "family": "wristblades",
+      "character": "Guerrier cybernétique à couronne de pointes",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref12-crowned-cyber-hunter-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref12-crowned-cyber-hunter-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b0bab706ea50301783c2e69e8efed807.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "label": "Canon dorsal long · Guerrier cybernétique à couronne de pointes",
+      "family": "plasma-caster",
+      "character": "Guerrier cybernétique à couronne de pointes",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref12-crowned-cyber-hunter-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b0bab706ea50301783c2e69e8efed807.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "label": "Lanceur dorsal rectangulaire · Guerrier cybernétique à couronne de pointes",
+      "family": "plasma-caster",
+      "character": "Guerrier cybernétique à couronne de pointes",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-12"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "visuals": [
+        {
+          "assetId": "user-ref12-crowned-cyber-hunter-weapon-4",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b0bab706ea50301783c2e69e8efed807.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref13-silhouette-b-weapon-1",
+      "label": "Lame ramifiée ajourée · Masque allongé rougeâtre en bond",
+      "family": "wristblades",
+      "character": "Masque allongé rougeâtre en bond",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-b-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-b-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-1",
+      "label": "Émetteur dorsal bleu gauche · Figure ramassée à deux émetteurs bleus",
+      "family": "plasma-caster",
+      "character": "Figure ramassée à deux émetteurs bleus",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-c-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-c-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-2",
+      "label": "Émetteur dorsal bleu droit · Figure ramassée à deux émetteurs bleus",
+      "family": "plasma-caster",
+      "character": "Figure ramassée à deux émetteurs bleus",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-c-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-c-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-3",
+      "label": "Lame noire ramifiée longue · Figure ramassée à deux émetteurs bleus",
+      "family": "wristblades",
+      "character": "Figure ramassée à deux émetteurs bleus",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-c-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-c-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref13-silhouette-d-weapon-1",
+      "label": "Canon dorsal unique · Masque rond clair, armure verte",
+      "family": "plasma-caster",
+      "character": "Masque rond clair, armure verte",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-d-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-d-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref13-silhouette-d-weapon-2",
+      "label": "Petite lame de poignet · Masque rond clair, armure verte",
+      "family": "wristblades",
+      "character": "Masque rond clair, armure verte",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-d-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-d-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref13-silhouette-f-weapon-1",
+      "label": "Accessoire vert à silhouette de lame · Tête découverte sombre, accessoire vert",
+      "family": "sword",
+      "character": "Tête découverte sombre, accessoire vert",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "ref-13"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref13-silhouette-f-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref13-silhouette-f-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur b33d2d2a85e72f6ddb261854b433ac94.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref15-dark-maroon-blade-weapon-1",
+      "label": "Grande lame sombre · Chasseur sombre bordeaux à grande lame",
+      "family": "sword",
+      "character": "Chasseur sombre bordeaux à grande lame",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "ref-15"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref15-dark-maroon-blade-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref15-dark-maroon-blade-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur c84426870e557bc12ed09c6baf02a5dc.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref16-phantom-weapon-1",
+      "label": "Module dorsal triangulaire · Predator Phantom — titre visible dans la référence",
+      "family": "plasma-caster",
+      "character": "Predator Phantom — titre visible dans la référence",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-16"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref16-phantom-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref16-phantom-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur cab0e0742fc6d06221e1d99f1d7f7682.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref16-phantom-weapon-2",
+      "label": "Lame de poignet cyan · Predator Phantom — titre visible dans la référence",
+      "family": "wristblades",
+      "character": "Predator Phantom — titre visible dans la référence",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-16"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref16-phantom-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref16-phantom-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur cab0e0742fc6d06221e1d99f1d7f7682.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref17-axe-cannon-statue-weapon-1",
+      "label": "Canon d'épaule massif sculpté · Chasseur découvert, hache et grand canon",
+      "family": "plasma-caster",
+      "character": "Chasseur découvert, hache et grand canon",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-17"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref17-axe-cannon-statue-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref17-axe-cannon-statue-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur ccd6c0df8deccb9cd4de502d2a68c282.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref17-axe-cannon-statue-weapon-2",
+      "label": "Hache d'hast ornée · Chasseur découvert, hache et grand canon",
+      "family": "polearm",
+      "character": "Chasseur découvert, hache et grand canon",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "ref-17"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref17-axe-cannon-statue-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref17-axe-cannon-statue-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur ccd6c0df8deccb9cd4de502d2a68c282.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref19-ancient-weapon-1",
+      "label": "Longues doubles lames Ancient · Ancient Predator — légende de la planche",
+      "family": "wristblades",
+      "character": "Ancient Predator — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-ancient-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref19-ancient-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref19-blooded-weapon-1",
+      "label": "Canon d’épaule compact · Blooded — légende de la planche",
+      "family": "plasma-caster",
+      "character": "Blooded — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-blooded-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref19-blooded-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref19-blooded-weapon-2",
+      "label": "Lames de gantelet · Blooded — légende de la planche",
+      "family": "wristblades",
+      "character": "Blooded — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-blooded-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref19-blooded-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref19-clan-leader-weapon-1",
+      "label": "Bâton crâne du chef · Clan Leader — légende de la planche",
+      "family": "polearm",
+      "character": "Clan Leader — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-clan-leader-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref19-clan-leader-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref19-clan-leader-weapon-2",
+      "label": "Épée cérémonielle · Clan Leader — légende de la planche",
+      "family": "sword",
+      "character": "Clan Leader — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-clan-leader-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref19-clan-leader-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref19-elite-weapon-1",
+      "label": "Doubles lames longues Elite · Elite — légende de la planche",
+      "family": "wristblades",
+      "character": "Elite — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-elite-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref19-elite-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-1",
+      "label": "Lame ramifiée double · Unblooded — légende de la planche",
+      "family": "polearm",
+      "character": "Unblooded — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-unblooded-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref19-unblooded-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-2",
+      "label": "Lame de poignet courbe · Unblooded — légende de la planche",
+      "family": "wristblades",
+      "character": "Unblooded — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-unblooded-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref19-unblooded-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

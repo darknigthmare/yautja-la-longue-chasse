@@ -1,0 +1,1075 @@
+{
+  "variant": {
+    "id": "ref07-blue-dreads-polearm",
+    "name": "Dreadlocks bleues et arme d’hast horizontale",
+    "referenceId": "ref-07",
+    "description": "Masque vert à front arrondi et yeux rouges; Dreadlocks bleues longues; Grande épaulière à trois pointes à droite de l’image.",
+    "fullBodySrc": "/assets/user-variants/ref07-blue-dreads-polearm/full.png",
+    "referenceSrc": "/assets/user-variants/ref-07.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 91.44782,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 73.17172,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 58.21856,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 164.55218,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 182.82828,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 197.78144,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 108.06245,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 94.77074,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 88.12489,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 147.93755,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 161.22926,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 167.87511,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 589 × 956 : corps entier lisible, détails textiles en traits. Parties cachées/reconstituées : Extrémités de l’arme aux bords de l’image, lame droite partiellement coupée, Dos, dessous du masque et sous-couches. Pièces d’équipement redessinées à partir de la référence. Résille du plastron partiellement opaque ; gravures reconstituées.",
+    "defaultPartIds": [
+      "ref07-blue-dreads-polearm-head",
+      "ref07-blue-dreads-polearm-torso",
+      "ref07-blue-dreads-polearm-pelvis",
+      "ref07-blue-dreads-polearm-upper-arm-back",
+      "ref07-blue-dreads-polearm-upper-arm-front",
+      "ref07-blue-dreads-polearm-forearm-back",
+      "ref07-blue-dreads-polearm-forearm-front",
+      "ref07-blue-dreads-polearm-hand-back",
+      "ref07-blue-dreads-polearm-hand-front",
+      "ref07-blue-dreads-polearm-thigh-back",
+      "ref07-blue-dreads-polearm-thigh-front",
+      "ref07-blue-dreads-polearm-shin-back",
+      "ref07-blue-dreads-polearm-shin-front",
+      "ref07-blue-dreads-polearm-foot-back",
+      "ref07-blue-dreads-polearm-foot-front",
+      "ref07-blue-dreads-polearm-mask",
+      "ref07-blue-dreads-polearm-dreads",
+      "ref07-blue-dreads-polearm-shoulder-back",
+      "ref07-blue-dreads-polearm-shoulder-front",
+      "ref07-blue-dreads-polearm-chest",
+      "ref07-blue-dreads-polearm-gauntlet-back",
+      "ref07-blue-dreads-polearm-gauntlet-front",
+      "ref07-blue-dreads-polearm-belt",
+      "ref07-blue-dreads-polearm-thigh-armor-back",
+      "ref07-blue-dreads-polearm-thigh-armor-front",
+      "ref07-blue-dreads-polearm-greave-back",
+      "ref07-blue-dreads-polearm-greave-front"
+    ],
+    "weaponEntryIds": [
+      "user-ref07-blue-dreads-polearm-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref07-blue-dreads-polearm-head",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 89.35699,
+        "y": 24.0,
+        "width": 78.77948,
+        "height": 77.65939
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-torso",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 79.2762,
+        "y": 76.6441,
+        "width": 97.82096,
+        "height": 118.3559
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-pelvis",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 90.85044,
+        "y": 156.54367,
+        "width": 75.79258,
+        "height": 88.86026
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-upper-arm-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 62.47489,
+        "y": 88.96507,
+        "width": 41.44323,
+        "height": 70.93886
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-upper-arm-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 152.45524,
+        "y": 88.96507,
+        "width": 42.18996,
+        "height": 70.93886
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-forearm-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 48.66048,
+        "y": 138.24891,
+        "width": 36.21616,
+        "height": 64.21834
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-forearm-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 172.24345,
+        "y": 138.24891,
+        "width": 35.09607,
+        "height": 64.5917
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-hand-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 44.92686,
+        "y": 187.53275,
+        "width": 28.37555,
+        "height": 38.82969
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-hand-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 172.24345,
+        "y": 187.53275,
+        "width": 38.82969,
+        "height": 39.57642
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-thigh-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 83.00983,
+        "y": 179.31878,
+        "width": 31.73581,
+        "height": 97.4476
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-thigh-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 141.25437,
+        "y": 179.31878,
+        "width": 32.48253,
+        "height": 97.4476
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-shin-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 72.18231,
+        "y": 250.25764,
+        "width": 35.84279,
+        "height": 101.18122
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-shin-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 148.34825,
+        "y": 250.25764,
+        "width": 35.09607,
+        "height": 101.18122
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-foot-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 55.75437,
+        "y": 333.1441,
+        "width": 40.69651,
+        "height": 32.8559
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-foot-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 159.17576,
+        "y": 333.1441,
+        "width": 41.81659,
+        "height": 32.8559
+      },
+      "removable": false
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-mask",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "mask",
+      "name": "Biomask au croissant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 99.75513,
+        "y": 25.71,
+        "width": 56.48974,
+        "height": 73.53
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-dreads",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "dreads",
+      "name": "Longues dreadlocks bleues",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 83.1405,
+        "y": 25.71,
+        "width": 89.719,
+        "height": 92.34
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-shoulder-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "shoulder-back",
+      "name": "Épaulière à plaques",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 64.86441,
+        "y": 88.98,
+        "width": 41.53657,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-shoulder-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "shoulder-front",
+      "name": "Épaulière dentelée",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 149.59902,
+        "y": 88.98,
+        "width": 41.53657,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-chest",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "chest",
+      "name": "Plastron, harnais et résille",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 91.44782,
+        "y": 90.69,
+        "width": 73.10437,
+        "height": 87.21
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-gauntlet-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 41.37478,
+        "y": 145.18881,
+        "width": 46.97927,
+        "height": 58.58238
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-gauntlet-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 167.64596,
+        "y": 145.18881,
+        "width": 46.97927,
+        "height": 58.58238
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-belt",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "belt",
+      "name": "Ceinture et pagne",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 86.46343,
+        "y": 171.06,
+        "width": 83.07314,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-thigh-armor-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard arrière",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 78.15611,
+        "y": 191.58,
+        "width": 34.89072,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-thigh-armor-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard avant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 142.95317,
+        "y": 191.58,
+        "width": 34.89072,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-greave-back",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "greave-back",
+      "name": "Grève arrière",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 71.23066,
+        "y": 280.00965,
+        "width": 47.08016,
+        "height": 65.96069
+      },
+      "removable": true
+    },
+    {
+      "id": "ref07-blue-dreads-polearm-greave-front",
+      "variantId": "ref07-blue-dreads-polearm",
+      "slot": "greave-front",
+      "name": "Grève avant",
+      "src": "/assets/user-variants/ref07-blue-dreads-polearm/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 137.68918,
+        "y": 280.00965,
+        "width": 47.08016,
+        "height": 65.96069
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref07-blue-dreads-polearm-weapon-1",
+      "label": "Arme d’hast à deux pointes · Dreadlocks bleues et arme d’hast horizontale",
+      "family": "polearm",
+      "character": "Dreadlocks bleues et arme d’hast horizontale",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "ref-07"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref07-blue-dreads-polearm-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref07-blue-dreads-polearm-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 74a7572fdaafcb5081e906d0cd4e1a4b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref07-blue-dreads-polearm-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref07-blue-dreads-polearm-weapon-1.png",
+      "width": 861,
+      "height": 95,
+      "bounds": {
+        "x": 1,
+        "y": 2,
+        "width": 859,
+        "height": 92
+      },
+      "pivot": {
+        "x": 430.5,
+        "y": 47.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 200,
+        "rotationDegrees": -65,
+        "status": "working-placement"
+      },
+      "sha256": "f9f56a625fcd21f524559a149fda1bbfb9f2815e72b9417340e583d5f50f7d03",
+      "bytes": 66399,
+      "referenceIds": [
+        "ref-07"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "ref07-blue-dreads-polearm",
+    "sourceKitSha256": "e296fee357d4b605b1f9b75e33cef14fd3c71cf6e4f6bd645279757bddb7ed74",
+    "equipmentSources": {},
+    "fullCrop": [
+      27,
+      12,
+      439,
+      925
+    ],
+    "bodyCrop": [
+      503,
+      21,
+      445,
+      916
+    ],
+    "sourceBodySize": [
+      445,
+      916
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 12,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/head.png",
+        "width": 211,
+        "height": 208,
+        "sha256": "fd3b456425f48ce9dfc471bd07dc793d7a43d56025ccb28e0ea4300fd062a389",
+        "bytes": 59843,
+        "visiblePixels": 19848,
+        "transparentPixels": 24040,
+        "bounds": [
+          0,
+          0,
+          211,
+          208
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/torso.png",
+        "width": 262,
+        "height": 317,
+        "sha256": "fb5969956396ccfcc2bd3ee29271eaca387dca881001da2f934bebb17c91ece1",
+        "bytes": 135932,
+        "visiblePixels": 48297,
+        "transparentPixels": 34757,
+        "bounds": [
+          0,
+          0,
+          262,
+          317
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/pelvis.png",
+        "width": 203,
+        "height": 238,
+        "sha256": "e4eaea2f7b0d24805d2824dd452099faa6d1642b866b2988249190c4645fa949",
+        "bytes": 69556,
+        "visiblePixels": 25175,
+        "transparentPixels": 23139,
+        "bounds": [
+          0,
+          0,
+          203,
+          238
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/upper-arm-back.png",
+        "width": 111,
+        "height": 190,
+        "sha256": "731104dfa393b20804a601e331b217c5c6f2cfa006cde18195da425db14e3f5d",
+        "bytes": 28337,
+        "visiblePixels": 9312,
+        "transparentPixels": 11778,
+        "bounds": [
+          0,
+          0,
+          111,
+          190
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/upper-arm-front.png",
+        "width": 113,
+        "height": 190,
+        "sha256": "119e58bfcfb397ff6bb33316c5969327500c757dbf3ae5db0a0498a6596487be",
+        "bytes": 30498,
+        "visiblePixels": 9864,
+        "transparentPixels": 11606,
+        "bounds": [
+          0,
+          0,
+          113,
+          190
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/forearm-back.png",
+        "width": 97,
+        "height": 172,
+        "sha256": "2b0535e4cd1679eec04e437852e401ae8c58e05aa313c8380ca3096e884bbbce",
+        "bytes": 23411,
+        "visiblePixels": 7466,
+        "transparentPixels": 9218,
+        "bounds": [
+          0,
+          0,
+          97,
+          172
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/forearm-front.png",
+        "width": 94,
+        "height": 173,
+        "sha256": "1c4a5a3db68d54ef335f75e6dc8a6db8d5faf6690ff7af894daf45a5dfc533b2",
+        "bytes": 23736,
+        "visiblePixels": 7538,
+        "transparentPixels": 8724,
+        "bounds": [
+          0,
+          0,
+          94,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/hand-back.png",
+        "width": 76,
+        "height": 104,
+        "sha256": "f9786a61709bdd01fac87f1576dd7e18bd222bc051e44098055e446b2dbee53a",
+        "bytes": 13205,
+        "visiblePixels": 3993,
+        "transparentPixels": 3911,
+        "bounds": [
+          0,
+          0,
+          76,
+          104
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/hand-front.png",
+        "width": 104,
+        "height": 106,
+        "sha256": "1af1cfa6cfbe6d08fd09a6ba49162c6472765f6db0a14cf9144d4e5089be92a3",
+        "bytes": 13214,
+        "visiblePixels": 3953,
+        "transparentPixels": 7071,
+        "bounds": [
+          0,
+          0,
+          104,
+          106
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/thigh-back.png",
+        "width": 85,
+        "height": 261,
+        "sha256": "3b5915c6c61bbc8bd590d71ab0d15c0c309c8de7a1233ded1391d787c25dbc5d",
+        "bytes": 48761,
+        "visiblePixels": 17508,
+        "transparentPixels": 4677,
+        "bounds": [
+          0,
+          0,
+          85,
+          261
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/thigh-front.png",
+        "width": 87,
+        "height": 261,
+        "sha256": "8a1be78c8e0144691257c8038baeb8b75c65c9751c1b68a8aedc342461b08be6",
+        "bytes": 50846,
+        "visiblePixels": 18113,
+        "transparentPixels": 4594,
+        "bounds": [
+          0,
+          0,
+          87,
+          261
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/shin-back.png",
+        "width": 96,
+        "height": 271,
+        "sha256": "b86701e76440af93d3b758f3ca3fa4c2d28339afe41ab627d2eb679c0965c961",
+        "bytes": 46336,
+        "visiblePixels": 16034,
+        "transparentPixels": 9982,
+        "bounds": [
+          0,
+          0,
+          96,
+          271
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/shin-front.png",
+        "width": 94,
+        "height": 271,
+        "sha256": "6f3959a3038f5104dfcf0de27183510030157ddae1c76ac80f9fc51c4fda10ec",
+        "bytes": 47109,
+        "visiblePixels": 16222,
+        "transparentPixels": 9252,
+        "bounds": [
+          0,
+          0,
+          94,
+          271
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/foot-back.png",
+        "width": 109,
+        "height": 88,
+        "sha256": "1d4c22a104a25f7d432060f4977a8d3681da8f62fddf60080684ccea52838f85",
+        "bytes": 18173,
+        "visiblePixels": 5908,
+        "transparentPixels": 3684,
+        "bounds": [
+          0,
+          0,
+          109,
+          88
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/foot-front.png",
+        "width": 112,
+        "height": 88,
+        "sha256": "dbbbd179e5de342cffb48f77d1e5bdab33573f80b0b7a419989fece7580bfdd1",
+        "bytes": 19004,
+        "visiblePixels": 6085,
+        "transparentPixels": 3771,
+        "bounds": [
+          0,
+          0,
+          112,
+          88
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/mask.png",
+        "width": 148,
+        "height": 173,
+        "sha256": "8befc4216a353d38ee83ec53546e99948b56542eef3c91a0099d09dfe087c2e1",
+        "bytes": 47270,
+        "visiblePixels": 17460,
+        "transparentPixels": 8144,
+        "bounds": [
+          0,
+          0,
+          148,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/dreads.png",
+        "width": 215,
+        "height": 208,
+        "sha256": "f1d44b8a79a580d5ca32ae3aeac145f3ec43051a0768fdf7e43282e14622eab2",
+        "bytes": 71554,
+        "visiblePixels": 25290,
+        "transparentPixels": 19430,
+        "bounds": [
+          0,
+          0,
+          215,
+          208
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/shoulder-back.png",
+        "width": 119,
+        "height": 135,
+        "sha256": "fc5a893f6fb26c7b36b636bf18f7c2325f6e21f95f73e9838d87d6ecc5d2c527",
+        "bytes": 30325,
+        "visiblePixels": 10072,
+        "transparentPixels": 5993,
+        "bounds": [
+          0,
+          0,
+          119,
+          135
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/shoulder-front.png",
+        "width": 157,
+        "height": 166,
+        "sha256": "b82ddd4691830d167d503d92d5b0a10ed39a5eafe758406f3d96880e75a58a91",
+        "bytes": 43668,
+        "visiblePixels": 14979,
+        "transparentPixels": 11083,
+        "bounds": [
+          0,
+          0,
+          157,
+          166
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/chest.png",
+        "width": 196,
+        "height": 241,
+        "sha256": "da1c3ae3ffffa0a1b40ce97ac563ed13e9c207da87c1d7e988ea3f47b9ab889f",
+        "bytes": 111274,
+        "visiblePixels": 37731,
+        "transparentPixels": 9505,
+        "bounds": [
+          0,
+          0,
+          196,
+          241
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/gauntlet-back.png",
+        "width": 120,
+        "height": 158,
+        "sha256": "46fdb810923b87050f66211afc550da346fb9ffb4a30e8b004e80646c52565fe",
+        "bytes": 28574,
+        "visiblePixels": 9345,
+        "transparentPixels": 9615,
+        "bounds": [
+          8,
+          9,
+          114,
+          147
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/gauntlet-front.png",
+        "width": 123,
+        "height": 160,
+        "sha256": "55b62f1dd9c48122548dd0da8a3bfa32f5e98c643abff7cb52ce003065894068",
+        "bytes": 29301,
+        "visiblePixels": 9494,
+        "transparentPixels": 10186,
+        "bounds": [
+          8,
+          9,
+          114,
+          147
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/belt.png",
+        "width": 198,
+        "height": 222,
+        "sha256": "692e21399972f9534953b8f71049efeedede44cc8c2fb1ac25820837d9ab8e90",
+        "bytes": 71104,
+        "visiblePixels": 25884,
+        "transparentPixels": 18072,
+        "bounds": [
+          0,
+          0,
+          198,
+          222
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/thigh-armor-back.png",
+        "width": 80,
+        "height": 138,
+        "sha256": "fa679a285712a808440e1afb3d39449cf6bcea29c595cb5e4c7e613a5f9e7958",
+        "bytes": 19385,
+        "visiblePixels": 6714,
+        "transparentPixels": 4326,
+        "bounds": [
+          0,
+          0,
+          80,
+          138
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/thigh-armor-front.png",
+        "width": 76,
+        "height": 138,
+        "sha256": "acfe561d4d516cbac2e172012b1e34e40845faacfc7ec9ff1aff394a1195a616",
+        "bytes": 19173,
+        "visiblePixels": 6494,
+        "transparentPixels": 3994,
+        "bounds": [
+          0,
+          0,
+          76,
+          138
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/greave-back.png",
+        "width": 128,
+        "height": 190,
+        "sha256": "6281ef72b3be76ba450ff622e7b1346b6bc68b2f2f808dff8c715fa8898409b5",
+        "bytes": 37687,
+        "visiblePixels": 13848,
+        "transparentPixels": 10472,
+        "bounds": [
+          12,
+          2,
+          125,
+          185
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/greave-front.png",
+        "width": 125,
+        "height": 188,
+        "sha256": "bdc614667197512130e49e1d93cffea5920bb22a37b9aa400337ec8b43c0ca70",
+        "bytes": 37183,
+        "visiblePixels": 13567,
+        "transparentPixels": 9933,
+        "bounds": [
+          3,
+          2,
+          113,
+          182
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref07-blue-dreads-polearm/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "389db2d17182288b90cb569d6d2542496389e01abdc59c0ad405e80e8bfa442e",
+        "bytes": 1242104,
+        "visiblePixels": 496299,
+        "transparentPixels": 1076565,
+        "bounds": [
+          175,
+          96,
+          849,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref07-blue-dreads-polearm-weapon-1.png",
+        "width": 861,
+        "height": 95,
+        "sha256": "f9f56a625fcd21f524559a149fda1bbfb9f2815e72b9417340e583d5f50f7d03",
+        "bytes": 66399,
+        "visiblePixels": 22849,
+        "transparentPixels": 58946,
+        "bounds": [
+          0,
+          0,
+          861,
+          95
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

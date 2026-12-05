@@ -26,6 +26,8 @@ try {
         'export { default as Region } from "./app/game/HomeworldRegionV68.tsx";',
         'export { default as Modular } from "./app/game/HomeworldModularHunter.tsx";',
         'export { defaultSave } from "./app/game/save.ts";',
+        'export * from "./app/game/userHunterVariants.ts";',
+        'export { producedArsenalById, producedArsenalVisualFor } from "./app/game/producedArsenal.ts";',
         'export { createNurseryCampaign } from "./app/game/systems/nurseryCampaign.ts";',
         'export { readHunterGauntletV133 } from "./app/game/systems/useHunterGauntletV133.ts";',
         'export { DEFAULT_SHIP_ID } from "./app/game/shipCatalogue.ts";',
@@ -170,6 +172,29 @@ for (const scene of ["hub", "passage", "region"]) {
     assert.match(player, /data-armor-module="chest-classic"/);
     assert.doesNotMatch(player, /data-armor-module="(?:bracer|thigh|thigh-lower|knee|shin)"/);
     assert.doesNotMatch(player, /data-homeworld-layer="blade-housing"/);
+  });
+
+  test(scene + ": the actual player forwards custom anatomy, removed mask, swapped armor and its native weapon", () => {
+    const save = adultSave();
+    const variant = api.USER_HUNTER_VARIANTS.find(item => item.id === "ref07-blue-dreads-polearm");
+    assert.ok(variant);
+    save.appearance = api.selectUserHunterPart(api.selectUserHunterVariant(save.appearance, variant.id), "mask", null);
+    const donor = api.USER_HUNTER_PARTS.find(part => part.slot === "chest" && part.variantId !== variant.id);
+    assert.ok(donor);
+    save.appearance = api.selectUserHunterPart(save.appearance, "chest", donor.id);
+    const weapon = variant.weaponEntryIds.map(api.producedArsenalById).find(item => item?.binding.kind === "weapon");
+    assert.ok(weapon);
+    save.appearance.producedArsenalSelections = {[weapon.binding.id]:weapon.id};
+    save.loadout.weaponIds = ["wristblades",weapon.binding.id];
+    const native = api.producedArsenalVisualFor(save.appearance,weapon.binding.id);
+    const player = renderPlayer(scene,save);
+    assert.match(player,/data-modular-status="user-variant-rig"/);
+    assert.ok(player.includes(`data-user-variant="${variant.id}"`));
+    assert.doesNotMatch(player,/data-rig-slot="user-variant-mask"/);
+    assert.ok(player.includes(`src="${donor.src}"`));
+    assert.ok(player.includes(`src="${native.src}"`));
+    const placement=api.userHunterVariantGroundPlacement(save.appearance);
+    for (const [key,value] of Object.entries(placement)) assert.ok(player.includes(`${key}:${value}px`),`${scene}:${key} uses selected anatomy ground calibration`);
   });
 
   test(scene + ": the existing named whole-character plate remains unchanged", () => {

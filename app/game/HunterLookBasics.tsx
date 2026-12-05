@@ -19,6 +19,7 @@ import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import BiomaskEditions from "./BiomaskEditions";
 import BiomaskArchive from "./BiomaskArchive";
 import ProducedBodyStudy from "./ProducedBodyStudy";
+import UserHunterVariantEditor from "./UserHunterVariantEditor";
 import styles from "./HunterLookBasics.module.css";
 
 interface LookOption<Id> {
@@ -75,8 +76,9 @@ function LookSelect<Id extends string | null>({
 }
 
 
-type DrawerId = "body" | "lineage" | "dreads" | "skin" | "face" | "mask" | "armor" | "back" | "cyber" | "assemblies";
+type DrawerId = "body" | "lineage" | "dreads" | "skin" | "face" | "mask" | "armor" | "back" | "cyber" | "assemblies" | "variants";
 const DRAWERS: readonly { id: DrawerId; glyph: string; label: string }[] = [
+  { id: "variants", glyph: "⌘", label: "Variantes" },
   { id: "body", glyph: "⟟", label: "Corps" },
   { id: "lineage", glyph: "⌬", label: "Lignée" },
   { id: "dreads", glyph: "⫶", label: "Dreads" },
@@ -133,6 +135,7 @@ export default function HunterLookBasics({
   const [drawer, setDrawer] = useState<DrawerId>("body");
   const tabIds = useId();
   const modified: Partial<Record<DrawerId, boolean>> = {
+    variants: Boolean(appearance.userVariant),
     body: Boolean(appearance.bodyBuildIdV180),
     lineage: Boolean(appearance.morphologyProfileIdV185),
     dreads: Boolean(appearance.dreadAdornmentIdV180) || hunterLookToneOverridden(appearance, "dreadTintId"),
@@ -182,6 +185,8 @@ export default function HunterLookBasics({
         </button>)}
       </nav>
       <div className={styles.drawerHost}>
+        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance}
+          disabled={disabled} onChange={next => onChange(next, "userVariant")} />)}
         {panel("body", "Anatomie et corpulence", <>
           {trainingPreview && <TrainingPortraitV214 appearance={appearance} />}
           <LookSelect label="Gabarit anatomique" value={appearance.bodyMorphId}

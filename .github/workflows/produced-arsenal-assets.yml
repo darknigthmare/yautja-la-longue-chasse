@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/userHunterVariants.json'
+      - 'production/user-variants-20261205/compiled/**'
       - 'production/arsenal-lot07/**'
       - 'production/produced-arsenal/lot*-generated-review.json'
       - 'public/assets/produced-arsenal/**'
@@ -14,6 +16,8 @@ on:
       - 'feat/customisation-arsenal-lot08'
     paths:
       - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/userHunterVariants.json'
+      - 'production/user-variants-20261205/compiled/**'
       - 'production/arsenal-lot07/**'
       - 'production/produced-arsenal/lot*-generated-review.json'
       - 'public/assets/produced-arsenal/**'
@@ -41,6 +45,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /app/game/data/producedArsenal.json
+            /app/game/data/userHunterVariants.json
+            /production/user-variants-20261205/compiled/
             /production/arsenal-lot07/
             /production/produced-arsenal/lot*-generated-review.json
             /public/assets/produced-arsenal/
