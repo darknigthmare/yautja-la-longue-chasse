@@ -150,7 +150,9 @@ test('the three choices and their effects; a blow finishes him, walking away lea
   const {state} = oldMan(), reward = HALE.choice.reward;
   const finish = B.islesBossChoiceV1(R, state, 'finish');
   assert.equal(finish.state.status, 'resolved');
-  assert.deepEqual([finish.effects.honor, finish.effects.reputation, finish.effects.fault, finish.effects.badBlood], [-100, -3, true, true]);
+  assert.deepEqual([finish.effects.honor, finish.effects.reputation, finish.effects.fault, finish.effects.badBlood], [-100, -3, true, false]);
+  // Bible, « Les infractions » : une proie sans défense mène au jugement du conseil, pas à l'exil immédiat.
+  assert.ok(finish.effects.flags.includes('tribunal'));
   assert.ok(finish.effects.codex.includes(reward.codex[0]) && finish.effects.trophies.some(item => item.kind === 'hale-mask'));
   const cold = B.islesBossChoiceV1(R, state, 'cold');
   assert.deepEqual([cold.effects.honor, cold.effects.reputation, cold.effects.fault, cold.effects.badBlood], [0, 0, false, false]);
