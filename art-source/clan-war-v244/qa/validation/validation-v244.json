@@ -1,0 +1,64 @@
+{
+  "inherited-v243": {
+    "command": [
+      "node",
+      "scripts/verify-clan-war-v243.mjs",
+      "--out=outputs/clan-war-v244-final/inherited-v243"
+    ],
+    "exitCode": 0,
+    "durationMs": 179657,
+    "log": "validation-inherited-v243.txt"
+  },
+  "v244-tests": {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/clan-war-art-directions-v244.test.mjs",
+      "tests/clan-war-art-weapons-v244.test.mjs",
+      "tests/clan-war-directional-motion-v244.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 3946,
+    "log": "validation-v244-tests.txt",
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "files": 3
+  },
+  "total": {
+    "tests": 491,
+    "pass": 491,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "files": 60
+  },
+  "v244-lint": {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "app/game/systems/clanWarDirectionalArtV236.ts",
+      "app/game/systems/clanWarCombatPresentationV237.ts",
+      "scripts/verify-clan-war-v244.mjs",
+      "tests/clan-war-art-directions-v244.test.mjs",
+      "tests/clan-war-art-weapons-v244.test.mjs",
+      "tests/clan-war-directional-motion-v244.test.mjs",
+      "art-source/clan-war-v244/build-contact-sheet.mjs",
+      "art-source/clan-war-v244/build-preview.mjs",
+      "art-source/clan-war-v244/build-runtime-inventory.mjs",
+      "art-source/clan-war-v244/extract-art.mjs",
+      "art-source/clan-war-v244/render-runtime-review.mjs",
+      "art-source/clan-war-v244/qa/renderer-independent-review.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 1826,
+    "log": "validation-v244-lint.txt"
+  }
+}

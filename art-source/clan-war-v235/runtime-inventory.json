@@ -1,0 +1,1007 @@
+{
+  "schema": "yautja.clan-war-runtime-inventory.v235",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "runtimePngCount": 230,
+  "newlyGeneratedImages": 108,
+  "existingSourceExtractions": 122,
+  "unitFrames": 156,
+  "effectFrames": 32,
+  "environmentAndStructures": 38,
+  "groundMaterials": 4,
+  "sourcePngCount": 16,
+  "sourceAndRuntimeBytes": 106181728,
+  "roles": [
+    {
+      "unitId": "W3-U01",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U02",
+      "facings": {
+        "left": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": true
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": true
+          }
+        ],
+        "right": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": true
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": true
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U03",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U04",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U05",
+      "facings": {
+        "left": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": true
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": true
+          }
+        ],
+        "right": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": true
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": true
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U06",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U07",
+      "facings": {
+        "left": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": false
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": false
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U08",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U09",
+      "facings": {
+        "left": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": true
+          },
+          {
+            "motion": "attack",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": true
+          }
+        ],
+        "right": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": true
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": true
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U10",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U11",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U12",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U13",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U14",
+      "facings": {
+        "left": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": false
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": false
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U15",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U16",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U17",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U18",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U19",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U20",
+      "facings": {
+        "left": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": true
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": true
+          }
+        ],
+        "right": [
+          {
+            "motion": "walk",
+            "frames": 4,
+            "fps": 8,
+            "newThisWave": true
+          },
+          {
+            "motion": "idle",
+            "frames": 4,
+            "fps": 4,
+            "newThisWave": true
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U21",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U22",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U23",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U24",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U25",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U26",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U27",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U28",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U29",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    },
+    {
+      "unitId": "W3-U30",
+      "facings": {
+        "left": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ],
+        "right": [
+          {
+            "motion": "idle",
+            "frames": 1,
+            "fps": 1,
+            "newThisWave": false
+          }
+        ]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "id": "plasma-shot",
+      "frames": 4,
+      "fps": 20,
+      "loop": false
+    },
+    {
+      "id": "plasma-muzzle",
+      "frames": 4,
+      "fps": 20,
+      "loop": false
+    },
+    {
+      "id": "plasma-impact",
+      "frames": 4,
+      "fps": 14,
+      "loop": false
+    },
+    {
+      "id": "dust-step",
+      "frames": 4,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "id": "sparks-impact",
+      "frames": 4,
+      "fps": 18,
+      "loop": false
+    },
+    {
+      "id": "heal-pulse",
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    {
+      "id": "shield-hit",
+      "frames": 4,
+      "fps": 14,
+      "loop": false
+    },
+    {
+      "id": "extraction-ring",
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    }
+  ],
+  "runtimeFiles": [
+    "/game/clan-war/v235/effects/dust-step-01.png",
+    "/game/clan-war/v235/effects/dust-step-02.png",
+    "/game/clan-war/v235/effects/dust-step-03.png",
+    "/game/clan-war/v235/effects/dust-step-04.png",
+    "/game/clan-war/v235/effects/extraction-ring-01.png",
+    "/game/clan-war/v235/effects/extraction-ring-02.png",
+    "/game/clan-war/v235/effects/extraction-ring-03.png",
+    "/game/clan-war/v235/effects/extraction-ring-04.png",
+    "/game/clan-war/v235/effects/heal-pulse-01.png",
+    "/game/clan-war/v235/effects/heal-pulse-02.png",
+    "/game/clan-war/v235/effects/heal-pulse-03.png",
+    "/game/clan-war/v235/effects/heal-pulse-04.png",
+    "/game/clan-war/v235/effects/plasma-impact-01.png",
+    "/game/clan-war/v235/effects/plasma-impact-02.png",
+    "/game/clan-war/v235/effects/plasma-impact-03.png",
+    "/game/clan-war/v235/effects/plasma-impact-04.png",
+    "/game/clan-war/v235/effects/plasma-muzzle-01.png",
+    "/game/clan-war/v235/effects/plasma-muzzle-02.png",
+    "/game/clan-war/v235/effects/plasma-muzzle-03.png",
+    "/game/clan-war/v235/effects/plasma-muzzle-04.png",
+    "/game/clan-war/v235/effects/plasma-shot-01.png",
+    "/game/clan-war/v235/effects/plasma-shot-02.png",
+    "/game/clan-war/v235/effects/plasma-shot-03.png",
+    "/game/clan-war/v235/effects/plasma-shot-04.png",
+    "/game/clan-war/v235/effects/shield-hit-01.png",
+    "/game/clan-war/v235/effects/shield-hit-02.png",
+    "/game/clan-war/v235/effects/shield-hit-03.png",
+    "/game/clan-war/v235/effects/shield-hit-04.png",
+    "/game/clan-war/v235/effects/sparks-impact-01.png",
+    "/game/clan-war/v235/effects/sparks-impact-02.png",
+    "/game/clan-war/v235/effects/sparks-impact-03.png",
+    "/game/clan-war/v235/effects/sparks-impact-04.png",
+    "/game/clan-war/v235/ground/ice.png",
+    "/game/clan-war/v235/ground/ridge.png",
+    "/game/clan-war/v235/ground/vessel.png",
+    "/game/clan-war/v235/ground/volcanic.png",
+    "/game/clan-war/v235/terrain/barrier-damaged.png",
+    "/game/clan-war/v235/terrain/barrier-intact.png",
+    "/game/clan-war/v235/terrain/beacon-active.png",
+    "/game/clan-war/v235/terrain/beacon-disabled.png",
+    "/game/clan-war/v235/terrain/core-active.png",
+    "/game/clan-war/v235/terrain/core-disabled.png",
+    "/game/clan-war/v235/terrain/fern-dense.png",
+    "/game/clan-war/v235/terrain/glow-mushrooms.png",
+    "/game/clan-war/v235/terrain/ice-rock.png",
+    "/game/clan-war/v235/terrain/jungle-tree.png",
+    "/game/clan-war/v235/terrain/lava-fissure.png",
+    "/game/clan-war/v235/terrain/medical-empty.png",
+    "/game/clan-war/v235/terrain/medical-stocked.png",
+    "/game/clan-war/v235/terrain/relay-active.png",
+    "/game/clan-war/v235/terrain/relay-disabled.png",
+    "/game/clan-war/v235/terrain/ruined-arch.png",
+    "/game/clan-war/v235/terrain/supply-open.png",
+    "/game/clan-war/v235/terrain/supply-sealed.png",
+    "/game/clan-war/v235/terrain/volcanic-rock.png",
+    "/game/clan-war/v235/terrain/w3-s01.png",
+    "/game/clan-war/v235/terrain/w3-s02.png",
+    "/game/clan-war/v235/terrain/w3-s03.png",
+    "/game/clan-war/v235/terrain/w3-s04.png",
+    "/game/clan-war/v235/terrain/w3-s05.png",
+    "/game/clan-war/v235/terrain/w3-s06.png",
+    "/game/clan-war/v235/terrain/w3-s07.png",
+    "/game/clan-war/v235/terrain/w3-s08.png",
+    "/game/clan-war/v235/terrain/w3-s09.png",
+    "/game/clan-war/v235/terrain/w3-s10.png",
+    "/game/clan-war/v235/terrain/w3-s11.png",
+    "/game/clan-war/v235/terrain/w3-s12.png",
+    "/game/clan-war/v235/terrain/w3-s13.png",
+    "/game/clan-war/v235/terrain/w3-s14.png",
+    "/game/clan-war/v235/terrain/w3-s15.png",
+    "/game/clan-war/v235/terrain/w3-s16.png",
+    "/game/clan-war/v235/terrain/w3-s17.png",
+    "/game/clan-war/v235/terrain/w3-s18.png",
+    "/game/clan-war/v235/terrain/water-pool.png",
+    "/game/clan-war/v235/units/u02/left/idle-00.png",
+    "/game/clan-war/v235/units/u02/left/idle-01.png",
+    "/game/clan-war/v235/units/u02/left/idle-02.png",
+    "/game/clan-war/v235/units/u02/left/idle-03.png",
+    "/game/clan-war/v235/units/u02/left/walk-00.png",
+    "/game/clan-war/v235/units/u02/left/walk-01.png",
+    "/game/clan-war/v235/units/u02/left/walk-02.png",
+    "/game/clan-war/v235/units/u02/left/walk-03.png",
+    "/game/clan-war/v235/units/u02/right/idle-00.png",
+    "/game/clan-war/v235/units/u02/right/idle-01.png",
+    "/game/clan-war/v235/units/u02/right/idle-02.png",
+    "/game/clan-war/v235/units/u02/right/idle-03.png",
+    "/game/clan-war/v235/units/u02/right/walk-00.png",
+    "/game/clan-war/v235/units/u02/right/walk-01.png",
+    "/game/clan-war/v235/units/u02/right/walk-02.png",
+    "/game/clan-war/v235/units/u02/right/walk-03.png",
+    "/game/clan-war/v235/units/u05/left/idle-00.png",
+    "/game/clan-war/v235/units/u05/left/idle-01.png",
+    "/game/clan-war/v235/units/u05/left/idle-02.png",
+    "/game/clan-war/v235/units/u05/left/idle-03.png",
+    "/game/clan-war/v235/units/u05/left/walk-00.png",
+    "/game/clan-war/v235/units/u05/left/walk-01.png",
+    "/game/clan-war/v235/units/u05/left/walk-02.png",
+    "/game/clan-war/v235/units/u05/left/walk-03.png",
+    "/game/clan-war/v235/units/u05/right/idle-00.png",
+    "/game/clan-war/v235/units/u05/right/idle-01.png",
+    "/game/clan-war/v235/units/u05/right/idle-02.png",
+    "/game/clan-war/v235/units/u05/right/idle-03.png",
+    "/game/clan-war/v235/units/u05/right/walk-00.png",
+    "/game/clan-war/v235/units/u05/right/walk-01.png",
+    "/game/clan-war/v235/units/u05/right/walk-02.png",
+    "/game/clan-war/v235/units/u05/right/walk-03.png",
+    "/game/clan-war/v235/units/u09/left/attack-00.png",
+    "/game/clan-war/v235/units/u09/left/attack-01.png",
+    "/game/clan-war/v235/units/u09/left/attack-02.png",
+    "/game/clan-war/v235/units/u09/left/attack-03.png",
+    "/game/clan-war/v235/units/u09/left/walk-00.png",
+    "/game/clan-war/v235/units/u09/left/walk-01.png",
+    "/game/clan-war/v235/units/u09/left/walk-02.png",
+    "/game/clan-war/v235/units/u09/left/walk-03.png",
+    "/game/clan-war/v235/units/u09/right/idle-00.png",
+    "/game/clan-war/v235/units/u09/right/idle-01.png",
+    "/game/clan-war/v235/units/u09/right/idle-02.png",
+    "/game/clan-war/v235/units/u09/right/idle-03.png",
+    "/game/clan-war/v235/units/u09/right/walk-00.png",
+    "/game/clan-war/v235/units/u09/right/walk-01.png",
+    "/game/clan-war/v235/units/u09/right/walk-02.png",
+    "/game/clan-war/v235/units/u09/right/walk-03.png",
+    "/game/clan-war/v235/units/u20/left/idle-00.png",
+    "/game/clan-war/v235/units/u20/left/idle-01.png",
+    "/game/clan-war/v235/units/u20/left/idle-02.png",
+    "/game/clan-war/v235/units/u20/left/idle-03.png",
+    "/game/clan-war/v235/units/u20/left/walk-00.png",
+    "/game/clan-war/v235/units/u20/left/walk-01.png",
+    "/game/clan-war/v235/units/u20/left/walk-02.png",
+    "/game/clan-war/v235/units/u20/left/walk-03.png",
+    "/game/clan-war/v235/units/u20/right/idle-00.png",
+    "/game/clan-war/v235/units/u20/right/idle-01.png",
+    "/game/clan-war/v235/units/u20/right/idle-02.png",
+    "/game/clan-war/v235/units/u20/right/idle-03.png",
+    "/game/clan-war/v235/units/u20/right/walk-00.png",
+    "/game/clan-war/v235/units/u20/right/walk-01.png",
+    "/game/clan-war/v235/units/u20/right/walk-02.png",
+    "/game/clan-war/v235/units/u20/right/walk-03.png",
+    "/game/clan-war/v235/units/w3-u01-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u01-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u02-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u02-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u03-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u03-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u04-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u04-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u05-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u05-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u06-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u06-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u07-left-idle-01-v234.png",
+    "/game/clan-war/v235/units/w3-u07-left-idle-02-v234.png",
+    "/game/clan-war/v235/units/w3-u07-left-idle-03-v234.png",
+    "/game/clan-war/v235/units/w3-u07-left-idle-04-v234.png",
+    "/game/clan-war/v235/units/w3-u07-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u07-left-walk-01-v234.png",
+    "/game/clan-war/v235/units/w3-u07-left-walk-02-v234.png",
+    "/game/clan-war/v235/units/w3-u07-left-walk-03-v234.png",
+    "/game/clan-war/v235/units/w3-u07-left-walk-04-v234.png",
+    "/game/clan-war/v235/units/w3-u07-right-idle-01-v234.png",
+    "/game/clan-war/v235/units/w3-u07-right-idle-02-v234.png",
+    "/game/clan-war/v235/units/w3-u07-right-idle-03-v234.png",
+    "/game/clan-war/v235/units/w3-u07-right-idle-04-v234.png",
+    "/game/clan-war/v235/units/w3-u07-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u07-right-walk-01-v234.png",
+    "/game/clan-war/v235/units/w3-u07-right-walk-02-v234.png",
+    "/game/clan-war/v235/units/w3-u07-right-walk-03-v234.png",
+    "/game/clan-war/v235/units/w3-u07-right-walk-04-v234.png",
+    "/game/clan-war/v235/units/w3-u08-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u08-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u09-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u09-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u10-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u10-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u11-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u11-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u12-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u12-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u13-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u13-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u14-left-idle-01-v234.png",
+    "/game/clan-war/v235/units/w3-u14-left-idle-02-v234.png",
+    "/game/clan-war/v235/units/w3-u14-left-idle-03-v234.png",
+    "/game/clan-war/v235/units/w3-u14-left-idle-04-v234.png",
+    "/game/clan-war/v235/units/w3-u14-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u14-left-walk-01-v234.png",
+    "/game/clan-war/v235/units/w3-u14-left-walk-02-v234.png",
+    "/game/clan-war/v235/units/w3-u14-left-walk-03-v234.png",
+    "/game/clan-war/v235/units/w3-u14-left-walk-04-v234.png",
+    "/game/clan-war/v235/units/w3-u14-right-idle-01-v234.png",
+    "/game/clan-war/v235/units/w3-u14-right-idle-02-v234.png",
+    "/game/clan-war/v235/units/w3-u14-right-idle-03-v234.png",
+    "/game/clan-war/v235/units/w3-u14-right-idle-04-v234.png",
+    "/game/clan-war/v235/units/w3-u14-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u14-right-walk-01-v234.png",
+    "/game/clan-war/v235/units/w3-u14-right-walk-02-v234.png",
+    "/game/clan-war/v235/units/w3-u14-right-walk-03-v234.png",
+    "/game/clan-war/v235/units/w3-u14-right-walk-04-v234.png",
+    "/game/clan-war/v235/units/w3-u15-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u15-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u16-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u16-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u17-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u17-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u18-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u18-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u19-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u19-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u20-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u20-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u21-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u21-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u22-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u22-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u23-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u23-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u24-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u24-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u25-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u25-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u26-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u26-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u27-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u27-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u28-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u28-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u29-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u29-right-static-native.png",
+    "/game/clan-war/v235/units/w3-u30-left-static-native.png",
+    "/game/clan-war/v235/units/w3-u30-right-static-native.png"
+  ],
+  "limitations": [
+    "Six roles have short animation sequences; twenty-four roles remain static.",
+    "Only the left-facing W3-U09 throw is an authored attack sequence in this wave.",
+    "The two side views do not provide eight-direction RTS animation.",
+    "Independent cropping preserves exact source pixels; this is not a 1:1 canon certification.",
+    "Ground materials are opaque; seamless repetition has not been certified."
+  ]
+}

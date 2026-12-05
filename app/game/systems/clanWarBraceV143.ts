@@ -1,5 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
 
 /**
  * V143 original-game shield line: a physically deployed group near the
@@ -13,6 +14,8 @@ export function commandWarAssaultBraceV143(
  const fail=(message:string):WarOperationsUpdateV115=>({state,accepted:false,message});
  if(mission?.mode!=="assault"||!arena||state.sourceSha!==rules.metadata.sha256)
   return fail("Aucun front latéral compatible V6 n'est actif.");
+ if(warAssaultSupportBlocksCombatV237(arena,teamId))
+  return fail("Un groupe occupé par le soutien ou le repli général ne peut prendre une nouvelle posture défensive.");
  if(!mission.teamIds.includes(teamId)||!arena.launched.includes(teamId)||
     (arena.extractedIds??[]).includes(teamId))
   return fail("L'ordre défensif exige une vraie formation encore déployée.");

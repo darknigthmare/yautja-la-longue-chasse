@@ -1,0 +1,80 @@
+{
+  "schema": "clan-war-ssr.v243",
+  "cases": [
+    {
+      "name": "rts17-native-briefing",
+      "bytes": 12174,
+      "sha256": "4f85dc0a3e330b61cf8c803b885d017eab79d88e345ec1740d2f00e0dc137592"
+    },
+    {
+      "name": "rts17-native-panel",
+      "bytes": 10208,
+      "sha256": "b850f2514b712a387f22b053dbc903ad37df1856460388bc40065e14c44c7392"
+    },
+    {
+      "name": "rts17-fixed-roster-logistics",
+      "bytes": 1442,
+      "sha256": "1a4d4bf34a30310342daa0afdd3773b752293462a96eb4b071aa6a0590f966e0"
+    },
+    {
+      "name": "rts11-native-briefing",
+      "bytes": 11916,
+      "sha256": "ef5e55c79e098ae1aa391969584b7038571fab36be0ed3194afb34e9a862fbab"
+    },
+    {
+      "name": "rts11-native-panel",
+      "bytes": 10353,
+      "sha256": "f8f04ea98b5595b977be268c2db18b1ecc7d2fa340200ddf2a36b2bed3dee3f0"
+    },
+    {
+      "name": "rts15-native-briefing",
+      "bytes": 12158,
+      "sha256": "3250404be85e65c9d62550af7742848e5e547f62f5bdc90da89f99e414744873"
+    },
+    {
+      "name": "rts15-native-panel",
+      "bytes": 8801,
+      "sha256": "0a1a53e681af94da66544a2a0769848024c98fd825a325d38f55d2634138c552"
+    },
+    {
+      "name": "rts14-native-panel",
+      "bytes": 11823,
+      "sha256": "313412a9c6ac35126aae9b9f6afd4b307c1bdfaaf24a6b039d2402e40d20566d"
+    },
+    {
+      "name": "registered-art-gallery",
+      "bytes": 99045,
+      "sha256": "00f2c915e5837f3b7b1f7f718463a75c3d7a7a5951f7da38c5ae330d66a57d8c"
+    },
+    {
+      "name": "operations-initial-hydration-gate",
+      "bytes": 79,
+      "sha256": "605f3bdf835e3cec18bbdd07e917493e98aac8bf4ea96febcdd57f5dd0bee9c9"
+    },
+    {
+      "name": "rts11-dated-observations-after-native-return",
+      "bytes": 11385,
+      "sha256": "19cc2b74076278b52d1afa66e2eec24d40fb9cc4286a599a4eee87e95e6219fd"
+    },
+    {
+      "name": "rts17-source-patient-carried",
+      "bytes": 12582,
+      "sha256": "150e6df9a9c7641ba600d02e35401830e6331ae482e50cdc3d0c6d891ddaf569"
+    },
+    {
+      "name": "rts17-same-sled-in-traction",
+      "bytes": 12744,
+      "sha256": "13926c4af672dbe6074cf8a5528146fc7a2f88afde0f85ac2ec98a1a25316bc1"
+    },
+    {
+      "name": "rts17-physical-return",
+      "bytes": 11360,
+      "sha256": "3ced67081f863186ea96d463bd8ffccb52bc21c23f9664773db610044fd927a1"
+    }
+  ],
+  "warnings": [],
+  "cssStubbed": true,
+  "browserEffectsExecuted": false,
+  "canvasRendered": false,
+  "scope": "Server rendering of actual RTS briefing, mission panels and gallery. Operations renders only its initial hydration gate. Not browser, interaction, layout or FPS validation."
+}

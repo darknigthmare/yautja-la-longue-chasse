@@ -1,0 +1,142 @@
+[
+  {
+    "id": "u15-idle-right",
+    "unit": "u15",
+    "facing": "right",
+    "action": "idle",
+    "semantic": "hunter-idle",
+    "identityFamily": "generated-v236",
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "frameOrder": "row-major"
+    },
+    "referencePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/public/game/clan-war/v236/units/u15/right/walk-00.png",
+    "tool": "image_gen.imagegen",
+    "prompt": "Use case: identity-preserve. Asset type: one four-frame IDLE breathing sprite sheet for the existing U15 unmasked Yautja net hunter in ClanWars LateralWave. Image 1 is the exact reference for identity, anatomy, outfit, palette, materials and view direction. Preserve its ochre spotted alien skin, nonhuman FOUR mandibled face without human nose or human lips, thick black dreadlocks with bronze rings, dark bronze armor with slender bronze edging, leather strips and original proportions. Preserve anatomical equipment: compact net launcher only in the anatomical LEFT hand, orange wrist computer only on anatomical RIGHT forearm, rope coil hanging at anatomical RIGHT hip. Do not reverse this asymmetry. Create an in-place quiet hunter's READY IDLE, not walking and not attacking. The LEFT hand holds the net launcher LOW, muzzle angled toward the ground ahead, never aimed forward at a target. RIGHT hand rests relaxed near the right hip or loosely beside the body, away from the gun controls. Feet remain in EXACTLY the same grounded positions in all four frames, knees slightly bent, weight balanced. Four nearly identical frames form one subtle breathing loop: 1 baseline guard; 2 gently inhale, chest and shoulders rise only slightly; 3 gently exhale and shoulders lower; 4 settle back toward baseline. Tiny natural secondary motion in dreadlocks and mandibular tension only. No firing, aiming, rearming, slashing, running, walking, human salute, gesturing, waving or dramatic pose change. Keep the same character size, same bone lengths, same scale, same direction, same camera and same local foot baseline in every frame. Square transparent PNG, exact 2x2 grid of four equal cells, reading order top left, top right, bottom left, bottom right. Each cell has ONE separate COMPLETE full-body sprite with broad empty alpha space all around. Maintain a generous central vertical alpha gutter and horizontal alpha gutter, each at least 10 percent of canvas; outer alpha margin 7 percent. Center each figure in its own cell. Every toe, dreadlock, fingertip and equipment part must fit with room. Real transparent background alpha 0 including openings; no ground, no shadows, no checkerboard, no gradient, no scenery, no labels, no letters, no watermark, no frame border. Match the reference's hand-painted high-detail 2D game rendering and fine dark contour exactly. No extra people, no projectiles or VFX. All four frames face SCREEN RIGHT in the same lateral view as the supplied reference. Maintain the near/far arm assignment of this actual side; do not make a horizontal mirror or turn toward the viewer.",
+    "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-54d676a7-aafb-4c6f-a132-22e549f7a132.png",
+    "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-54d676a7-aafb-4c6f-a132-22e549f7a132.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generatedPath": "/workspace/scratch/f5152268a65c/generated_images/exec-54d676a7-aafb-4c6f-a132-22e549f7a132.png",
+    "targetRelativePath": "art-source/clan-war-v244/sources/u15-idle-right.png",
+    "status": "generated_pending_parent_review",
+    "visualQA": "Four complete facing-consistent quiet idle poses, fixed stance with subtle breathing variation. Net launcher held low; no aiming, firing, rearming, projectile, salute or human gesture. Equipment asymmetry preserved.",
+    "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u15-idle-right.png",
+    "sourceSha256": "82e4866b630e50504a6f58c76a640c72fef62f22a05279c7dda9bfc65efd23c5",
+    "referenceSha256": "bdd48c054f05438f9c90c41e488e41eab5fb510e0967bed7abe230f6756fd6a5",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparentFraction": 0.7541888286033338,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "u15-idle-left",
+    "unit": "u15",
+    "facing": "left",
+    "action": "idle",
+    "semantic": "hunter-idle",
+    "identityFamily": "generated-v236",
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "frameOrder": "row-major"
+    },
+    "referencePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/public/game/clan-war/v236/units/u15/left/walk-00.png",
+    "tool": "image_gen.imagegen",
+    "prompt": "Use case: identity-preserve. Asset type: one four-frame IDLE breathing sprite sheet for the existing U15 unmasked Yautja net hunter in ClanWars LateralWave. Image 1 is the exact reference for identity, anatomy, outfit, palette, materials and view direction. Preserve its ochre spotted alien skin, nonhuman FOUR mandibled face without human nose or human lips, thick black dreadlocks with bronze rings, dark bronze armor with slender bronze edging, leather strips and original proportions. Preserve anatomical equipment: compact net launcher only in the anatomical LEFT hand, orange wrist computer only on anatomical RIGHT forearm, rope coil hanging at anatomical RIGHT hip. Do not reverse this asymmetry. Create an in-place quiet hunter's READY IDLE, not walking and not attacking. The LEFT hand holds the net launcher LOW, muzzle angled toward the ground ahead, never aimed forward at a target. RIGHT hand rests relaxed near the right hip or loosely beside the body, away from the gun controls. Feet remain in EXACTLY the same grounded positions in all four frames, knees slightly bent, weight balanced. Four nearly identical frames form one subtle breathing loop: 1 baseline guard; 2 gently inhale, chest and shoulders rise only slightly; 3 gently exhale and shoulders lower; 4 settle back toward baseline. Tiny natural secondary motion in dreadlocks and mandibular tension only. No firing, aiming, rearming, slashing, running, walking, human salute, gesturing, waving or dramatic pose change. Keep the same character size, same bone lengths, same scale, same direction, same camera and same local foot baseline in every frame. Square transparent PNG, exact 2x2 grid of four equal cells, reading order top left, top right, bottom left, bottom right. Each cell has ONE separate COMPLETE full-body sprite with broad empty alpha space all around. Maintain a generous central vertical alpha gutter and horizontal alpha gutter, each at least 10 percent of canvas; outer alpha margin 7 percent. Center each figure in its own cell. Every toe, dreadlock, fingertip and equipment part must fit with room. Real transparent background alpha 0 including openings; no ground, no shadows, no checkerboard, no gradient, no scenery, no labels, no letters, no watermark, no frame border. Match the reference's hand-painted high-detail 2D game rendering and fine dark contour exactly. No extra people, no projectiles or VFX. All four frames face SCREEN LEFT in the same lateral view as the supplied reference. Maintain the near/far arm assignment of this actual side; do not make a horizontal mirror or turn toward the viewer.",
+    "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-998f4482-18d1-45eb-83e6-8f094e2fbecb.png",
+    "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-998f4482-18d1-45eb-83e6-8f094e2fbecb.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generatedPath": "/workspace/scratch/f5152268a65c/generated_images/exec-998f4482-18d1-45eb-83e6-8f094e2fbecb.png",
+    "targetRelativePath": "art-source/clan-war-v244/sources/u15-idle-left.png",
+    "status": "generated_pending_parent_review",
+    "visualQA": "Four complete facing-consistent quiet idle poses, fixed stance with subtle breathing variation. Net launcher held low; no aiming, firing, rearming, projectile, salute or human gesture. Equipment asymmetry preserved.",
+    "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u15-idle-left.png",
+    "sourceSha256": "835817053f2f335176dc0c58dbabbcef7248a3cac074449a3763dd9793843acd",
+    "referenceSha256": "44ce5186510e8ac661841e88149f6b89b1190075ae6cc0e5f2a3f7e6894a87ee",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparentFraction": 0.676855434221337,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "u26-idle-right",
+    "unit": "u26",
+    "facing": "right",
+    "action": "idle",
+    "semantic": "hunter-idle",
+    "identityFamily": "generated-v236",
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "frameOrder": "row-major"
+    },
+    "referencePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/public/game/clan-war/v236/units/u26/right/walk-00.png",
+    "tool": "image_gen.imagegen",
+    "prompt": "Use case: identity-preserve. Asset type: one four-frame IDLE breathing sprite sheet for the existing U26 masked Yautja dual-wrist-blade warrior in ClanWars LateralWave. Image 1 is the exact reference for identity, anatomy, outfit, biomask, palette, materials and view direction. Preserve its ochre spotted reptilian skin, thick black dreadlocks with bronze rings, dark bronze overlapping segmented armor with slender bronze edging, the SAME angular enclosed biomask, original proportions and alien clawed feet. BOTH forearms must have their mechanical wrist-blade housings and matching paired solid tapered silver blades; the reference's visible wrist-blade shape defines both pairs. The blades are restrained forearm-length steel, not swords, not claws grown from the fingers and never energy. Create a quiet balanced hunter's READY IDLE in place, not walking and not attacking. Slightly bend both knees; forearms hang in a loose low guard, blade tips angled DOWN and away from the torso; both pairs remain visible. Neither arm punches, slashes, points or crosses the chest. Feet and toes remain in EXACTLY the same grounded positions in all four frames, hips at the same local anchor. Four nearly identical frames form one subtle breathing loop: 1 baseline guard; 2 gently inhale, chest and shoulders rise only slightly; 3 gently exhale and shoulders lower; 4 settle back toward baseline. Tiny natural secondary motion in dreadlocks only. No swinging, aiming, attacking, firing, running, walking, human salute, gesturing, waving or dramatic pose change. Keep the same character size, same bone lengths, same scale, same direction, same camera, same armor asymmetry and same local foot baseline in every frame. Square transparent PNG, exact 2x2 grid of four equal cells, reading order top left, top right, bottom left, bottom right. Each cell has ONE separate COMPLETE full-body sprite with broad empty alpha space all around. Maintain a generous central vertical alpha gutter and horizontal alpha gutter, each at least 10 percent of canvas; outer alpha margin 7 percent. Center each figure in its own cell. Every toe, dreadlock, fingertip and blade tip must fit with room. Real transparent background alpha 0 including openings; no ground, no shadows, no checkerboard, no gradient, no scenery, no labels, no letters, no watermark, no frame border. Match the reference's hand-painted high-detail 2D game rendering and fine dark contour exactly. No extra people, no projectiles or VFX. All four frames face SCREEN RIGHT in the same lateral view as the supplied reference. Maintain the near/far arm assignment of this actual side; do not make a horizontal mirror or turn toward the viewer.",
+    "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-add5078d-6b14-4117-81a6-65f2848444e4.png",
+    "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-add5078d-6b14-4117-81a6-65f2848444e4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generatedPath": "/workspace/scratch/f5152268a65c/generated_images/exec-add5078d-6b14-4117-81a6-65f2848444e4.png",
+    "targetRelativePath": "art-source/clan-war-v244/sources/u26-idle-right.png",
+    "status": "generated_pending_parent_review",
+    "visualQA": "Four complete facing-consistent quiet idle poses, fixed stance with subtle breathing variation. Both wrist pairs of blades point down in low guard; no slash, aim, attack, salute or human gesture. Biomask, armor and dreadlocks match the reference family.",
+    "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u26-idle-right.png",
+    "sourceSha256": "555522596dededd378000d9a4207570379984f48ad5261485f06a9a5b84d3747",
+    "referenceSha256": "69e0a6a2ff2705e2310dfb122e6a4a281fdb115a59c921c4c3ad8b696c7052da",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparentFraction": 0.7366284349412026,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "id": "u26-idle-left",
+    "unit": "u26",
+    "facing": "left",
+    "action": "idle",
+    "semantic": "hunter-idle",
+    "identityFamily": "generated-v236",
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "frameOrder": "row-major"
+    },
+    "referencePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/public/game/clan-war/v236/units/u26/left/walk-00.png",
+    "tool": "image_gen.imagegen",
+    "prompt": "Use case: identity-preserve. Asset type: one four-frame IDLE breathing sprite sheet for the existing U26 masked Yautja dual-wrist-blade warrior in ClanWars LateralWave. Image 1 is the exact reference for identity, anatomy, outfit, biomask, palette, materials and view direction. Preserve its ochre spotted reptilian skin, thick black dreadlocks with bronze rings, dark bronze overlapping segmented armor with slender bronze edging, the SAME angular enclosed biomask, original proportions and alien clawed feet. BOTH forearms must have their mechanical wrist-blade housings and matching paired solid tapered silver blades; the reference's visible wrist-blade shape defines both pairs. The blades are restrained forearm-length steel, not swords, not claws grown from the fingers and never energy. Create a quiet balanced hunter's READY IDLE in place, not walking and not attacking. Slightly bend both knees; forearms hang in a loose low guard, blade tips angled DOWN and away from the torso; both pairs remain visible. Neither arm punches, slashes, points or crosses the chest. Feet and toes remain in EXACTLY the same grounded positions in all four frames, hips at the same local anchor. Four nearly identical frames form one subtle breathing loop: 1 baseline guard; 2 gently inhale, chest and shoulders rise only slightly; 3 gently exhale and shoulders lower; 4 settle back toward baseline. Tiny natural secondary motion in dreadlocks only. No swinging, aiming, attacking, firing, running, walking, human salute, gesturing, waving or dramatic pose change. Keep the same character size, same bone lengths, same scale, same direction, same camera, same armor asymmetry and same local foot baseline in every frame. Square transparent PNG, exact 2x2 grid of four equal cells, reading order top left, top right, bottom left, bottom right. Each cell has ONE separate COMPLETE full-body sprite with broad empty alpha space all around. Maintain a generous central vertical alpha gutter and horizontal alpha gutter, each at least 10 percent of canvas; outer alpha margin 7 percent. Center each figure in its own cell. Every toe, dreadlock, fingertip and blade tip must fit with room. Real transparent background alpha 0 including openings; no ground, no shadows, no checkerboard, no gradient, no scenery, no labels, no letters, no watermark, no frame border. Match the reference's hand-painted high-detail 2D game rendering and fine dark contour exactly. No extra people, no projectiles or VFX. All four frames face SCREEN LEFT in the same lateral view as the supplied reference. Maintain the near/far arm assignment of this actual side; do not make a horizontal mirror or turn toward the viewer.",
+    "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-a31c01e2-5dea-4add-b30b-8cd0d77280e1.png",
+    "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-a31c01e2-5dea-4add-b30b-8cd0d77280e1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generatedPath": "/workspace/scratch/f5152268a65c/generated_images/exec-a31c01e2-5dea-4add-b30b-8cd0d77280e1.png",
+    "targetRelativePath": "art-source/clan-war-v244/sources/u26-idle-left.png",
+    "status": "generated_pending_parent_review",
+    "visualQA": "Four complete facing-consistent quiet idle poses, fixed stance with subtle breathing variation. Both wrist pairs of blades point down in low guard; no slash, aim, attack, salute or human gesture. Biomask, armor and dreadlocks match the reference family.",
+    "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u26-idle-left.png",
+    "sourceSha256": "13b7945d7e6903a0694bf76ef58b559939ccb92ba7c0887a77081c672665b1d0",
+    "referenceSha256": "ae41efc4b75212514c539de787a2d567f801bfebcc984b3d4ca8fcaf05791360",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "transparentFraction": 0.7535242884651094,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  }
+]

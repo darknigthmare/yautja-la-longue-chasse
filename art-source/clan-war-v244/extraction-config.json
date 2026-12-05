@@ -1,0 +1,578 @@
+{
+  "schema": "yautja.clan-war-unit-art.v244",
+  "sourceCommit": "70b4e090de362eb6f095ec24734d670243bc932e",
+  "classification": "reference-derived-original-project-weapon-actions",
+  "meaningfulAlphaThreshold": 16,
+  "cropPadding": 8,
+  "outputManifest": "app/game/data/clanWarUnitArtV244.json",
+  "sources": [
+    {
+      "id": "u11-attack-right",
+      "source": "art-source/clan-war-v244/sources/u11-attack-right.png",
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "identityFamily": "generated-v236",
+      "fps": 8,
+      "referenceBodyHeight": 500,
+      "sourcePivots": [
+        [
+          270,
+          519
+        ],
+        [
+          806,
+          519
+        ],
+        [
+          283,
+          1172
+        ],
+        [
+          876,
+          1168
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u11/right",
+      "sourceSha256": "2f5c59f173a24d82af7cb7ff5740ae4832ccf93195493b7f0639f3cf6e954314",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-f195bc1d-b663-4c9f-988c-fb3eb15ee69d.png",
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-generation-receipts.json",
+      "scaleMethod": "Inspected standing-equivalent head-to-sole height; grounded stance-centre pivots retain the spear lunge without changing character size.",
+      "visualReview": "One intact double-ended combistick per figure, readable thrust and recovery. Adaptive transparent gutter separates the long lunge; no painted pixel removed or mirrored."
+    },
+    {
+      "id": "u11-attack-left",
+      "source": "art-source/clan-war-v244/sources/u11-attack-left.png",
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "identityFamily": "generated-v236",
+      "fps": 8,
+      "referenceBodyHeight": 500,
+      "sourcePivots": [
+        [
+          425,
+          477
+        ],
+        [
+          1192,
+          473
+        ],
+        [
+          427,
+          996
+        ],
+        [
+          1137,
+          998
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u11/left",
+      "sourceSha256": "5ee18796ad614737feeff252ba6680993e7e3a8ba5f3578996fe92f54f7effe9",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-a0bed639-788f-4a43-86f5-2d9df57cb82a.png",
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-generation-receipts.json",
+      "scaleMethod": "Inspected standing-equivalent head-to-sole height; grounded stance-centre pivots retain the spear lunge without changing character size.",
+      "visualReview": "One intact double-ended combistick per figure, readable thrust and recovery. Adaptive transparent gutter separates the long lunge; no painted pixel removed or mirrored."
+    },
+    {
+      "id": "u13-attack-right",
+      "source": "art-source/clan-war-v244/sources/u13-attack-right.png",
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "identityFamily": "generated-v236",
+      "fps": 8,
+      "referenceBodyHeight": 480,
+      "sourcePivots": [
+        [
+          351,
+          478
+        ],
+        [
+          1094,
+          478
+        ],
+        [
+          351,
+          997
+        ],
+        [
+          1094,
+          996
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u13/right",
+      "sourceSha256": "2fbf2467bfa76325edad568363622e2447af01a2dd57d704539606ffa39f29db",
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-generation-receipts.json",
+      "scaleMethod": "Inspected adult head-to-sole reference with crouched weapon stance kept slightly below walking height.",
+      "visualReview": "Four distinct isolated full-body attack poses, complete equipment and both hand connections; meaningful alpha clears boundaries; red fringes have alpha at most2/255.",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-0f490c0e-ff43-42ca-9be7-a9d4b982b885.png"
+    },
+    {
+      "id": "u13-attack-left",
+      "source": "art-source/clan-war-v244/sources/u13-attack-left.png",
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "identityFamily": "generated-v236",
+      "fps": 8,
+      "referenceBodyHeight": 480,
+      "sourcePivots": [
+        [
+          453,
+          472
+        ],
+        [
+          1156,
+          472
+        ],
+        [
+          452,
+          996
+        ],
+        [
+          1167,
+          996
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u13/left",
+      "sourceSha256": "e0e4ebce7597b75a5605505a7540d07219344fd2ab418c555255d8bdfb09409c",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-95a41e34-d8bd-4edb-a532-2968eb7624d3.png",
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-generation-receipts.json",
+      "scaleMethod": "Inspected head-to-sole adult height and planted stance-centre pivots, independent of speargun extension.",
+      "visualReview": "Four complete aiming, firing and recovery keyframes. Rear trigger grip stays on the anatomical right, forward support on left; no baked projectile or mirror."
+    },
+    {
+      "id": "u15-attack-right",
+      "source": "art-source/clan-war-v244/sources/u15-attack-right.png",
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "identityFamily": "generated-v236",
+      "fps": 8,
+      "referenceBodyHeight": 525,
+      "sourcePivots": [
+        [
+          291,
+          529
+        ],
+        [
+          919,
+          529
+        ],
+        [
+          291,
+          1165
+        ],
+        [
+          919,
+          1165
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u15/right",
+      "sourceSha256": "5706d1dc75f0215298648d8f9f2bbffd1e6bfe525df3d77985c39724a9301457",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-95480e60-5ece-4954-8991-0f81e2299de4.png",
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-generation-receipts.json",
+      "scaleMethod": "Inspected anatomical adult height from head to sole, excluding the projected launcher; same 525px reference for both sides.",
+      "visualReview": "Four separated source poses; net launcher stays left, computer and weighted cord stay right; no net or second object baked into firing pose. Red fringe alpha maximum2/255."
+    },
+    {
+      "id": "u15-attack-left",
+      "source": "art-source/clan-war-v244/sources/u15-attack-left.png",
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "identityFamily": "generated-v236",
+      "fps": 8,
+      "referenceBodyHeight": 525,
+      "sourcePivots": [
+        [
+          337,
+          531
+        ],
+        [
+          940,
+          530
+        ],
+        [
+          337,
+          1180
+        ],
+        [
+          940,
+          1180
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u15/left",
+      "sourceSha256": "5a0055ab3f6c2d9f3b9191836c8facd6ce80b45925771f762139203802a1fcad",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-34b5863f-fbfb-4f24-8e89-b508026eb0ff.png",
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-generation-receipts.json",
+      "scaleMethod": "Inspected anatomical adult height from head to sole, excluding the projected launcher; same 525px reference for both sides.",
+      "visualReview": "Four separated source poses; net launcher stays left, computer and weighted cord stay right; no net or second object baked into firing pose. Red fringe alpha maximum2/255."
+    },
+    {
+      "id": "u26-attack-right",
+      "source": "art-source/clan-war-v244/sources/u26-attack-right.png",
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "identityFamily": "generated-v236",
+      "fps": 8,
+      "referenceBodyHeight": 530,
+      "sourcePivots": [
+        [
+          300,
+          552
+        ],
+        [
+          912,
+          553
+        ],
+        [
+          300,
+          1183
+        ],
+        [
+          925,
+          1184
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u26/right",
+      "sourceSha256": "2659a3049fa972b9186cf9cf0f74012d5ee3c404e4a1b452ec8dce60c419b06a",
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-generation-receipts.json",
+      "scaleMethod": "Inspected adult head-to-sole reference with crouched weapon stance kept slightly below walking height.",
+      "visualReview": "Four distinct isolated full-body attack poses, complete equipment and both hand connections; meaningful alpha clears boundaries; red fringes have alpha at most2/255.",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-1fb4672f-540e-4c49-b8de-3d452957769e.png"
+    },
+    {
+      "id": "u26-attack-left",
+      "source": "art-source/clan-war-v244/sources/u26-attack-left.png",
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "identityFamily": "generated-v236",
+      "fps": 8,
+      "referenceBodyHeight": 510,
+      "sourcePivots": [
+        [
+          332,
+          545
+        ],
+        [
+          952,
+          547
+        ],
+        [
+          341,
+          1173
+        ],
+        [
+          970,
+          1173
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u26/left",
+      "sourceSha256": "0f56d9bfd3bfee08dfcc9a4f41984742b68bc97719fbd7b328bc01aec0830c94",
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-generation-receipts.json",
+      "scaleMethod": "Inspected adult head-to-sole reference with crouched weapon stance kept slightly below walking height.",
+      "visualReview": "Four distinct isolated full-body attack poses, complete equipment and both hand connections; meaningful alpha clears boundaries; red fringes have alpha at most2/255.",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-be12ee8e-d086-4b7a-8b94-1457997712b7.png"
+    },
+    {
+      "id": "u11-idle-right",
+      "source": "art-source/clan-war-v244/sources/u11-idle-right.png",
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "right",
+      "motion": "idle",
+      "identityFamily": "generated-v236",
+      "fps": 5,
+      "referenceBodyHeight": 460,
+      "sourcePivots": [
+        [
+          395,
+          465
+        ],
+        [
+          1164,
+          465
+        ],
+        [
+          395,
+          976
+        ],
+        [
+          1164,
+          976
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u11/right",
+      "sourceSha256": "2f403d5d8752a0018f83fd240b66f0fc6d25a51c4f8c821f8175ef5d476efc46",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-25f84c65-f48c-47b5-a21b-1389237d7194.png",
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-idle-generation-receipts.json",
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Combistick upright in the anatomical right hand, fixed stance and subtle breathing; complete independent facing, no mirrored copy."
+    },
+    {
+      "id": "u11-idle-left",
+      "source": "art-source/clan-war-v244/sources/u11-idle-left.png",
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "left",
+      "motion": "idle",
+      "identityFamily": "generated-v236",
+      "fps": 5,
+      "referenceBodyHeight": 470,
+      "sourcePivots": [
+        [
+          394,
+          473
+        ],
+        [
+          1162,
+          473
+        ],
+        [
+          394,
+          985
+        ],
+        [
+          1162,
+          984
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u11/left",
+      "sourceSha256": "2f8529e9195ad9069a509b3768e49426a282ab7e8f624bb784ed1d757d504151",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-0836a6aa-d874-4e9e-8570-0105f358c629.png",
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-idle-generation-receipts.json",
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Combistick upright in the anatomical right hand, fixed stance and subtle breathing; complete independent facing, no mirrored copy."
+    },
+    {
+      "id": "u13-idle-right",
+      "source": "art-source/clan-war-v244/sources/u13-idle-right.png",
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "right",
+      "motion": "idle",
+      "identityFamily": "generated-v236",
+      "fps": 5,
+      "referenceBodyHeight": 480,
+      "sourcePivots": [
+        [
+          395,
+          479
+        ],
+        [
+          1148,
+          479
+        ],
+        [
+          395,
+          991
+        ],
+        [
+          1148,
+          991
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u13/right",
+      "sourceSha256": "05d8e4323b8c71f7a91344e2caa335fef9a22603a4fc4a28c7b6f99cc14fa74e",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-94a26441-15de-411a-b19c-bd85ed61b49f.png",
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-idle-generation-receipts.json",
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Speargun held in a neutral low-ready stance, right trigger grip and left support; feet remain planted through subtle breathing."
+    },
+    {
+      "id": "u13-idle-left",
+      "source": "art-source/clan-war-v244/sources/u13-idle-left.png",
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "left",
+      "motion": "idle",
+      "identityFamily": "generated-v236",
+      "fps": 5,
+      "referenceBodyHeight": 485,
+      "sourcePivots": [
+        [
+          408,
+          483
+        ],
+        [
+          1155,
+          483
+        ],
+        [
+          408,
+          994
+        ],
+        [
+          1155,
+          995
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u13/left",
+      "sourceSha256": "264b2bfee35ccd49df5b9be5006ff1d01f74851248e88057319115cf0b67cf9e",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-728e1645-ee28-419c-9272-697fcdbc67c6.png",
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-idle-generation-receipts.json",
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Speargun held in a neutral low-ready stance, right trigger grip and left support; feet remain planted through subtle breathing."
+    },
+    {
+      "id": "u15-idle-right",
+      "source": "art-source/clan-war-v244/sources/u15-idle-right.png",
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "right",
+      "motion": "idle",
+      "identityFamily": "generated-v236",
+      "fps": 5,
+      "referenceBodyHeight": 540,
+      "sourcePivots": [
+        [
+          311,
+          554
+        ],
+        [
+          938,
+          554
+        ],
+        [
+          311,
+          1181
+        ],
+        [
+          938,
+          1181
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u15/right",
+      "sourceSha256": "82e4866b630e50504a6f58c76a640c72fef62f22a05279c7dda9bfc65efd23c5",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-54d676a7-aafb-4c6f-a132-22e549f7a132.png",
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-idle-generation-receipts.json",
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Neutral low-held net launcher, restrained breathing, planted stance, same independently generated facing and anatomical equipment; no mirror."
+    },
+    {
+      "id": "u15-idle-left",
+      "source": "art-source/clan-war-v244/sources/u15-idle-left.png",
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "left",
+      "motion": "idle",
+      "identityFamily": "generated-v236",
+      "fps": 5,
+      "referenceBodyHeight": 570,
+      "sourcePivots": [
+        [
+          310,
+          582
+        ],
+        [
+          937,
+          582
+        ],
+        [
+          310,
+          1209
+        ],
+        [
+          937,
+          1209
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u15/left",
+      "sourceSha256": "835817053f2f335176dc0c58dbabbcef7248a3cac074449a3763dd9793843acd",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-998f4482-18d1-45eb-83e6-8f094e2fbecb.png",
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-idle-generation-receipts.json",
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Neutral low-held net launcher, restrained breathing, planted stance, same independently generated facing and anatomical equipment; no mirror."
+    },
+    {
+      "id": "u26-idle-right",
+      "source": "art-source/clan-war-v244/sources/u26-idle-right.png",
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "right",
+      "motion": "idle",
+      "identityFamily": "generated-v236",
+      "fps": 5,
+      "referenceBodyHeight": 540,
+      "sourcePivots": [
+        [
+          318,
+          550
+        ],
+        [
+          945,
+          550
+        ],
+        [
+          318,
+          1177
+        ],
+        [
+          945,
+          1177
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u26/right",
+      "sourceSha256": "555522596dededd378000d9a4207570379984f48ad5261485f06a9a5b84d3747",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-add5078d-6b14-4117-81a6-65f2848444e4.png",
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-idle-generation-receipts.json",
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for all four breathing poses.",
+      "visualReview": "Complete heavy armored biomask identity and paired blades at both wrists; planted stance and subtle breathing, no attack or mirrored copy."
+    },
+    {
+      "id": "u26-idle-left",
+      "source": "art-source/clan-war-v244/sources/u26-idle-left.png",
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "left",
+      "motion": "idle",
+      "identityFamily": "generated-v236",
+      "fps": 5,
+      "referenceBodyHeight": 525,
+      "sourcePivots": [
+        [
+          300,
+          548
+        ],
+        [
+          927,
+          548
+        ],
+        [
+          300,
+          1175
+        ],
+        [
+          927,
+          1175
+        ]
+      ],
+      "outputDirectory": "public/game/clan-war/v244/units/u26/left",
+      "sourceSha256": "13b7945d7e6903a0694bf76ef58b559939ccb92ba7c0887a77081c672665b1d0",
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-a31c01e2-5dea-4add-b30b-8cd0d77280e1.png",
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-idle-generation-receipts.json",
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for all four breathing poses.",
+      "visualReview": "Complete heavy armored biomask identity and paired blades at both wrists; planted stance and subtle breathing, no attack or mirrored copy."
+    }
+  ]
+}

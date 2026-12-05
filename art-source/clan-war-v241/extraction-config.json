@@ -1,0 +1,209 @@
+{
+  "schema": "yautja.clan-war-extraction-config.v241",
+  "sourceCommit": "41812772155fceaf19361b7bde4d9d44cf45b472",
+  "meaningfulAlphaThreshold": 16,
+  "cropPadding": 8,
+  "sources": [
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "u20-work-right",
+      "kind": "unit",
+      "rows": 2,
+      "columns": 2,
+      "fps": 8,
+      "loop": true,
+      "visualReview": {
+        "identity": "Masked V235 artisan identity, tools/apron/armour retained.",
+        "view": "right lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "u20-work-left",
+      "kind": "unit",
+      "rows": 2,
+      "columns": 2,
+      "fps": 8,
+      "loop": true,
+      "visualReview": {
+        "identity": "Masked V235 artisan identity, tools/apron/armour retained.",
+        "view": "left lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "u19-carry-right",
+      "kind": "unit",
+      "rows": 2,
+      "columns": 2,
+      "fps": 8,
+      "loop": true,
+      "visualReview": {
+        "identity": "Unmasked V236 cargo retriever, backpack/bedroll/harness retained.",
+        "view": "right lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "u19-carry-left",
+      "kind": "unit",
+      "rows": 2,
+      "columns": 2,
+      "fps": 8,
+      "loop": true,
+      "visualReview": {
+        "identity": "Unmasked V236 cargo retriever, backpack/bedroll/harness retained.",
+        "view": "left lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "u19-work-right",
+      "kind": "unit",
+      "rows": 2,
+      "columns": 2,
+      "fps": 8,
+      "loop": true,
+      "visualReview": {
+        "identity": "Unmasked V236 cargo retriever, backpack/bedroll/harness retained.",
+        "view": "right lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "u19-work-left",
+      "kind": "unit",
+      "rows": 2,
+      "columns": 2,
+      "fps": 8,
+      "loop": true,
+      "visualReview": {
+        "identity": "Unmasked V236 cargo retriever, backpack/bedroll/harness retained.",
+        "view": "left lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "beacon-tower-active",
+      "kind": "prop",
+      "rows": 1,
+      "columns": 1,
+      "scaleFamily": "beacon-tower",
+      "referenceJobId": "beacon-tower-active",
+      "objects": [
+        {
+          "id": "mission-beacon-tower-active",
+          "label": "Tour au faux signal actif"
+        }
+      ],
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "beacon-tower-off",
+      "kind": "prop",
+      "rows": 1,
+      "columns": 1,
+      "scaleFamily": "beacon-tower",
+      "referenceJobId": "beacon-tower-active",
+      "objects": [
+        {
+          "id": "mission-beacon-tower-off",
+          "label": "Tour éteinte, optique intacte"
+        }
+      ],
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "beacon-tower-damaged",
+      "kind": "prop",
+      "rows": 1,
+      "columns": 1,
+      "scaleFamily": "beacon-tower",
+      "referenceJobId": "beacon-tower-active",
+      "objects": [
+        {
+          "id": "mission-beacon-tower-damaged",
+          "label": "Tour à l’optique endommagée"
+        }
+      ],
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "beacon-tower-empty",
+      "kind": "prop",
+      "rows": 1,
+      "columns": 1,
+      "scaleFamily": "beacon-tower",
+      "referenceJobId": "beacon-tower-active",
+      "objects": [
+        {
+          "id": "mission-beacon-tower-empty",
+          "label": "Tour privée de son optique"
+        }
+      ],
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "jobFile": "generation-prompts.json",
+      "jobId": "beacon-lens",
+      "kind": "prop",
+      "rows": 1,
+      "columns": 1,
+      "scaleFamily": "beacon-lens",
+      "objects": [
+        {
+          "id": "mission-beacon-lens",
+          "label": "Lentille amovible du faux phare"
+        }
+      ],
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    }
+  ],
+  "limits": [
+    "Generated original project roles/props; no named film character or 1:1 canon certification.",
+    "No human art approval implied.",
+    "U01 grip transition and other attack/injury/fall cycles are not supplied by this pack.",
+    "Technical extraction does not establish browser visibility or performance."
+  ]
+}

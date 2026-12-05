@@ -1,0 +1,11 @@
+{
+  "scope": "Static composition of extracted assets; not browser, animation, collision or human artistic validation.",
+  "rows": 12,
+  "unitBodyHeight": 88,
+  "travelerBodyHeight": 72,
+  "carriedTrapHeightAtBody68": 10,
+  "exactRuntimePixelsPreserved": true,
+  "resizingOnlyInReviewComposition": true,
+  "humanArtValidated": false,
+  "canonCertified": false
+}

@@ -1,0 +1,1187 @@
+{
+  "schema": "yautja.clan-war-unit-art.v244",
+  "sourceCommit": "70b4e090de362eb6f095ec24734d670243bc932e",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "mirrored": false,
+  "pixelProcessing": "geometric-crops-only",
+  "classification": "reference-derived-original-project-weapon-actions",
+  "entries": [
+    {
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "right",
+      "motion": "attack",
+      "fps": 8,
+      "loop": false,
+      "referenceBodyHeight": 500,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "actionSemantic": "spear-thrust",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u11/right/attack-00.png",
+          "width": 461,
+          "height": 427,
+          "rect": [
+            0,
+            0,
+            461,
+            427
+          ],
+          "pivot": [
+            217,
+            417
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/right/attack-01.png",
+          "width": 649,
+          "height": 423,
+          "rect": [
+            0,
+            0,
+            649,
+            423
+          ],
+          "pivot": [
+            219,
+            413
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/right/attack-02.png",
+          "width": 500,
+          "height": 469,
+          "rect": [
+            0,
+            0,
+            500,
+            469
+          ],
+          "pivot": [
+            218,
+            459
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/right/attack-03.png",
+          "width": 478,
+          "height": 485,
+          "rect": [
+            0,
+            0,
+            478,
+            485
+          ],
+          "pivot": [
+            192,
+            475
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "left",
+      "motion": "attack",
+      "fps": 8,
+      "loop": false,
+      "referenceBodyHeight": 500,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "actionSemantic": "spear-thrust",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u11/left/attack-00.png",
+          "width": 488,
+          "height": 473,
+          "rect": [
+            0,
+            0,
+            488,
+            473
+          ],
+          "pivot": [
+            281,
+            463
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/left/attack-01.png",
+          "width": 772,
+          "height": 449,
+          "rect": [
+            0,
+            0,
+            772,
+            449
+          ],
+          "pivot": [
+            490,
+            439
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/left/attack-02.png",
+          "width": 521,
+          "height": 483,
+          "rect": [
+            0,
+            0,
+            521,
+            483
+          ],
+          "pivot": [
+            310,
+            473
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/left/attack-03.png",
+          "width": 520,
+          "height": 487,
+          "rect": [
+            0,
+            0,
+            520,
+            487
+          ],
+          "pivot": [
+            313,
+            477
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "right",
+      "motion": "attack",
+      "fps": 8,
+      "loop": false,
+      "referenceBodyHeight": 480,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "actionSemantic": "ranged-shot",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u13/right/attack-00.png",
+          "width": 430,
+          "height": 488,
+          "rect": [
+            0,
+            0,
+            430,
+            488
+          ],
+          "pivot": [
+            178,
+            478
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/right/attack-01.png",
+          "width": 430,
+          "height": 476,
+          "rect": [
+            0,
+            0,
+            430,
+            476
+          ],
+          "pivot": [
+            180,
+            467
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/right/attack-02.png",
+          "width": 454,
+          "height": 491,
+          "rect": [
+            0,
+            0,
+            454,
+            491
+          ],
+          "pivot": [
+            177,
+            481
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/right/attack-03.png",
+          "width": 400,
+          "height": 492,
+          "rect": [
+            0,
+            0,
+            400,
+            492
+          ],
+          "pivot": [
+            180,
+            482
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "left",
+      "motion": "attack",
+      "fps": 8,
+      "loop": false,
+      "referenceBodyHeight": 480,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "actionSemantic": "ranged-shot",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u13/left/attack-00.png",
+          "width": 465,
+          "height": 470,
+          "rect": [
+            0,
+            0,
+            465,
+            470
+          ],
+          "pivot": [
+            276,
+            460
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/left/attack-01.png",
+          "width": 431,
+          "height": 476,
+          "rect": [
+            0,
+            0,
+            431,
+            476
+          ],
+          "pivot": [
+            226,
+            466
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/left/attack-02.png",
+          "width": 492,
+          "height": 485,
+          "rect": [
+            0,
+            0,
+            492,
+            485
+          ],
+          "pivot": [
+            303,
+            475
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/left/attack-03.png",
+          "width": 431,
+          "height": 485,
+          "rect": [
+            0,
+            0,
+            431,
+            485
+          ],
+          "pivot": [
+            240,
+            475
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "right",
+      "motion": "attack",
+      "fps": 8,
+      "loop": false,
+      "referenceBodyHeight": 525,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "actionSemantic": "net-launch",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u15/right/attack-00.png",
+          "width": 436,
+          "height": 533,
+          "rect": [
+            0,
+            0,
+            436,
+            533
+          ],
+          "pivot": [
+            190,
+            523
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/right/attack-01.png",
+          "width": 383,
+          "height": 527,
+          "rect": [
+            0,
+            0,
+            383,
+            527
+          ],
+          "pivot": [
+            190,
+            517
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/right/attack-02.png",
+          "width": 384,
+          "height": 535,
+          "rect": [
+            0,
+            0,
+            384,
+            535
+          ],
+          "pivot": [
+            190,
+            526
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/right/attack-03.png",
+          "width": 383,
+          "height": 533,
+          "rect": [
+            0,
+            0,
+            383,
+            533
+          ],
+          "pivot": [
+            190,
+            524
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "left",
+      "motion": "attack",
+      "fps": 8,
+      "loop": false,
+      "referenceBodyHeight": 525,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "actionSemantic": "net-launch",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u15/left/attack-00.png",
+          "width": 407,
+          "height": 520,
+          "rect": [
+            0,
+            0,
+            407,
+            520
+          ],
+          "pivot": [
+            211,
+            510
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/left/attack-01.png",
+          "width": 387,
+          "height": 523,
+          "rect": [
+            0,
+            0,
+            387,
+            523
+          ],
+          "pivot": [
+            196,
+            513
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/left/attack-02.png",
+          "width": 394,
+          "height": 535,
+          "rect": [
+            0,
+            0,
+            394,
+            535
+          ],
+          "pivot": [
+            198,
+            525
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/left/attack-03.png",
+          "width": 396,
+          "height": 533,
+          "rect": [
+            0,
+            0,
+            396,
+            533
+          ],
+          "pivot": [
+            198,
+            523
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "right",
+      "motion": "attack",
+      "fps": 8,
+      "loop": false,
+      "referenceBodyHeight": 530,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "actionSemantic": "wrist-slash",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u26/right/attack-00.png",
+          "width": 444,
+          "height": 523,
+          "rect": [
+            0,
+            0,
+            444,
+            523
+          ],
+          "pivot": [
+            224,
+            514
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/right/attack-01.png",
+          "width": 575,
+          "height": 514,
+          "rect": [
+            0,
+            0,
+            575,
+            514
+          ],
+          "pivot": [
+            239,
+            505
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/right/attack-02.png",
+          "width": 430,
+          "height": 524,
+          "rect": [
+            0,
+            0,
+            430,
+            524
+          ],
+          "pivot": [
+            212,
+            514
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/right/attack-03.png",
+          "width": 435,
+          "height": 512,
+          "rect": [
+            0,
+            0,
+            435,
+            512
+          ],
+          "pivot": [
+            219,
+            502
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "left",
+      "motion": "attack",
+      "fps": 8,
+      "loop": false,
+      "referenceBodyHeight": 510,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "actionSemantic": "wrist-slash",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u26/left/attack-00.png",
+          "width": 455,
+          "height": 500,
+          "rect": [
+            0,
+            0,
+            455,
+            500
+          ],
+          "pivot": [
+            235,
+            490
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/left/attack-01.png",
+          "width": 581,
+          "height": 501,
+          "rect": [
+            0,
+            0,
+            581,
+            501
+          ],
+          "pivot": [
+            316,
+            491
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/left/attack-02.png",
+          "width": 468,
+          "height": 499,
+          "rect": [
+            0,
+            0,
+            468,
+            499
+          ],
+          "pivot": [
+            232,
+            489
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/left/attack-03.png",
+          "width": 428,
+          "height": 500,
+          "rect": [
+            0,
+            0,
+            428,
+            500
+          ],
+          "pivot": [
+            215,
+            490
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "right",
+      "motion": "idle",
+      "fps": 5,
+      "loop": true,
+      "referenceBodyHeight": 460,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u11/right/idle-00.png",
+          "width": 299,
+          "height": 473,
+          "rect": [
+            0,
+            0,
+            299,
+            473
+          ],
+          "pivot": [
+            150,
+            463
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/right/idle-01.png",
+          "width": 298,
+          "height": 475,
+          "rect": [
+            0,
+            0,
+            298,
+            475
+          ],
+          "pivot": [
+            150,
+            465
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/right/idle-02.png",
+          "width": 297,
+          "height": 475,
+          "rect": [
+            0,
+            0,
+            297,
+            475
+          ],
+          "pivot": [
+            149,
+            465
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/right/idle-03.png",
+          "width": 298,
+          "height": 471,
+          "rect": [
+            0,
+            0,
+            298,
+            471
+          ],
+          "pivot": [
+            150,
+            461
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "left",
+      "motion": "idle",
+      "fps": 5,
+      "loop": true,
+      "referenceBodyHeight": 470,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u11/left/idle-00.png",
+          "width": 313,
+          "height": 483,
+          "rect": [
+            0,
+            0,
+            313,
+            483
+          ],
+          "pivot": [
+            158,
+            473
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/left/idle-01.png",
+          "width": 313,
+          "height": 483,
+          "rect": [
+            0,
+            0,
+            313,
+            483
+          ],
+          "pivot": [
+            158,
+            473
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/left/idle-02.png",
+          "width": 313,
+          "height": 484,
+          "rect": [
+            0,
+            0,
+            313,
+            484
+          ],
+          "pivot": [
+            158,
+            474
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u11/left/idle-03.png",
+          "width": 313,
+          "height": 482,
+          "rect": [
+            0,
+            0,
+            313,
+            482
+          ],
+          "pivot": [
+            158,
+            472
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "right",
+      "motion": "idle",
+      "fps": 5,
+      "loop": true,
+      "referenceBodyHeight": 480,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u13/right/idle-00.png",
+          "width": 283,
+          "height": 489,
+          "rect": [
+            0,
+            0,
+            283,
+            489
+          ],
+          "pivot": [
+            116,
+            479
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/right/idle-01.png",
+          "width": 278,
+          "height": 489,
+          "rect": [
+            0,
+            0,
+            278,
+            489
+          ],
+          "pivot": [
+            116,
+            479
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/right/idle-02.png",
+          "width": 279,
+          "height": 492,
+          "rect": [
+            0,
+            0,
+            279,
+            492
+          ],
+          "pivot": [
+            116,
+            482
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/right/idle-03.png",
+          "width": 283,
+          "height": 489,
+          "rect": [
+            0,
+            0,
+            283,
+            489
+          ],
+          "pivot": [
+            115,
+            479
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "left",
+      "motion": "idle",
+      "fps": 5,
+      "loop": true,
+      "referenceBodyHeight": 485,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u13/left/idle-00.png",
+          "width": 370,
+          "height": 493,
+          "rect": [
+            0,
+            0,
+            370,
+            493
+          ],
+          "pivot": [
+            191,
+            483
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/left/idle-01.png",
+          "width": 372,
+          "height": 493,
+          "rect": [
+            0,
+            0,
+            372,
+            493
+          ],
+          "pivot": [
+            193,
+            483
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/left/idle-02.png",
+          "width": 374,
+          "height": 496,
+          "rect": [
+            0,
+            0,
+            374,
+            496
+          ],
+          "pivot": [
+            195,
+            486
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u13/left/idle-03.png",
+          "width": 370,
+          "height": 492,
+          "rect": [
+            0,
+            0,
+            370,
+            492
+          ],
+          "pivot": [
+            191,
+            482
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "right",
+      "motion": "idle",
+      "fps": 5,
+      "loop": true,
+      "referenceBodyHeight": 540,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u15/right/idle-00.png",
+          "width": 356,
+          "height": 549,
+          "rect": [
+            0,
+            0,
+            356,
+            549
+          ],
+          "pivot": [
+            176,
+            539
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/right/idle-01.png",
+          "width": 355,
+          "height": 552,
+          "rect": [
+            0,
+            0,
+            355,
+            552
+          ],
+          "pivot": [
+            175,
+            542
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/right/idle-02.png",
+          "width": 356,
+          "height": 546,
+          "rect": [
+            0,
+            0,
+            356,
+            546
+          ],
+          "pivot": [
+            176,
+            536
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/right/idle-03.png",
+          "width": 356,
+          "height": 547,
+          "rect": [
+            0,
+            0,
+            356,
+            547
+          ],
+          "pivot": [
+            176,
+            537
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "left",
+      "motion": "idle",
+      "fps": 5,
+      "loop": true,
+      "referenceBodyHeight": 570,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u15/left/idle-00.png",
+          "width": 394,
+          "height": 582,
+          "rect": [
+            0,
+            0,
+            394,
+            582
+          ],
+          "pivot": [
+            196,
+            572
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/left/idle-01.png",
+          "width": 394,
+          "height": 587,
+          "rect": [
+            0,
+            0,
+            394,
+            587
+          ],
+          "pivot": [
+            196,
+            577
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/left/idle-02.png",
+          "width": 394,
+          "height": 579,
+          "rect": [
+            0,
+            0,
+            394,
+            579
+          ],
+          "pivot": [
+            196,
+            569
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u15/left/idle-03.png",
+          "width": 394,
+          "height": 578,
+          "rect": [
+            0,
+            0,
+            394,
+            578
+          ],
+          "pivot": [
+            196,
+            568
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "right",
+      "motion": "idle",
+      "fps": 5,
+      "loop": true,
+      "referenceBodyHeight": 540,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u26/right/idle-00.png",
+          "width": 368,
+          "height": 551,
+          "rect": [
+            0,
+            0,
+            368,
+            551
+          ],
+          "pivot": [
+            183,
+            541
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/right/idle-01.png",
+          "width": 368,
+          "height": 555,
+          "rect": [
+            0,
+            0,
+            368,
+            555
+          ],
+          "pivot": [
+            183,
+            545
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/right/idle-02.png",
+          "width": 368,
+          "height": 548,
+          "rect": [
+            0,
+            0,
+            368,
+            548
+          ],
+          "pivot": [
+            183,
+            538
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/right/idle-03.png",
+          "width": 368,
+          "height": 548,
+          "rect": [
+            0,
+            0,
+            368,
+            548
+          ],
+          "pivot": [
+            183,
+            538
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "left",
+      "motion": "idle",
+      "fps": 5,
+      "loop": true,
+      "referenceBodyHeight": 525,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v244",
+      "frames": [
+        {
+          "src": "/game/clan-war/v244/units/u26/left/idle-00.png",
+          "width": 334,
+          "height": 532,
+          "rect": [
+            0,
+            0,
+            334,
+            532
+          ],
+          "pivot": [
+            166,
+            522
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/left/idle-01.png",
+          "width": 334,
+          "height": 538,
+          "rect": [
+            0,
+            0,
+            334,
+            538
+          ],
+          "pivot": [
+            166,
+            528
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/left/idle-02.png",
+          "width": 334,
+          "height": 529,
+          "rect": [
+            0,
+            0,
+            334,
+            529
+          ],
+          "pivot": [
+            166,
+            519
+          ]
+        },
+        {
+          "src": "/game/clan-war/v244/units/u26/left/idle-03.png",
+          "width": 334,
+          "height": 530,
+          "rect": [
+            0,
+            0,
+            334,
+            530
+          ],
+          "pivot": [
+            166,
+            520
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
+import {warAssaultAtExitV238} from "./clanWarAssaultMapsV238";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
 import type {
   WarOperationsStateV115, WarOperationsUpdateV115, OuterFocusV115,
 } from "./clanWarOperationsV115";
@@ -28,7 +30,7 @@ export function reinforceWarAssaultLineV135(
  if((arena.fortifiedIds??[]).includes(teamId))
   return reject(state,"Cette équipe a déjà renforcé la ligne pendant ce mandat.");
  const actor=arena.actors.find(a=>a.teamId===teamId&&a.side==="ally"&&a.hp>0);
- if(!actor||actor.x>18)return reject(state,"Renfort refusé : l'équipe doit être présente près du bastion allié.");
+ if(!actor||!warAssaultAtExitV238(arena,actor)||warAssaultSupportBlocksCombatV237(arena,teamId))return reject(state,"Renfort refusé : l'équipe doit être libre et présente près du bastion allié.");
  const unit=rules.units.find(u=>u.id===actor.unitId);
  if(!unit)return reject(state,"Source d'unité absente des règles V6.");
  if(arena.ap<18)return reject(state,"La protection de ligne demande 18 AP de simulation.");

@@ -1,0 +1,62 @@
+{
+  "id": "u07-walk-w-v3",
+  "unitId": "W3-U07",
+  "direction": "W",
+  "motion": "walk",
+  "frames": 4,
+  "status": "accepted_after_independent_visual_review",
+  "independentReview": {
+    "reviewer": "/root/clanwars_archive_audit",
+    "decision": "accepted",
+    "finding": "True opposition of thighs, oval knee plates and support legs; original identity and spear equipment retained. Root and integrator informed by reviewer.",
+    "scope": "Visual gait and identity review, not human certification or pixel-identity certification."
+  },
+  "startedAt": "2026-12-05T08:26:34.535Z",
+  "completedAt": "2026-12-05T08:28:00.473Z",
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "ref": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u07-walk-w.png",
+  "referenced_image_paths": [
+    "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u07-walk-w.png",
+    "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u14-walk-w.png"
+  ],
+  "referenceRoles": [
+    "U07 exact identity, equipment, camera and placement",
+    "U14 lower-row leg articulation only; no transfer of plasma cannon or identity"
+  ],
+  "referenceSha256": [
+    "79acc1649922cef988752b1ba25543ddc2dcd3db0311954ae47ff106db74d07d",
+    "ba6600d1834f884c37065cdce12c22276c9062b7ed0f20034d6ea4aeb047a814"
+  ],
+  "replaces": "u07-walk-w-v2",
+  "generatedPath": "/workspace/scratch/f5152268a65c/generated_images/exec-3462d09e-07c7-4af9-85ed-28fceeab5cd8.png",
+  "source": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u07-walk-w-v3.png",
+  "sourceSha256": "d5cb636ec97f04ebba30e0982088ac6c8be831ee3a51d498f3471889c1b0feac",
+  "prompt": "Edit the FIRST image, the transparent four-frame U07 spear-carrier sprite sheet. The SECOND image is ONLY a leg-pose reference; do not copy any of its head, armor identity, arms, or shoulder weapon.\n\nPreserve the FIRST image's two TOP ROW sprites as they are, and preserve the original face mask, dreadlocks, bronze armor, skin pattern, hands, spear, scale, camera angle, lighting, and cell positions throughout. The character faces screen LEFT in every cell. The upright bronze spear stays in the anatomical RIGHT hand on the FAR side; the near LEFT hand is empty. There is NO shoulder cannon on this character.\n\nChange the LOWER ROW LEG POSES so that the two lower frames are the opposite leg phases from their counterparts directly above. Use the LOWER ROW leg articulation of the SECOND image as a mechanical reference only:\nBOTTOM-LEFT: the FAR anatomical RIGHT leg strides FORWARD toward screen LEFT and contacts the ground; the NEAR anatomical LEFT leg strides BACK toward screen RIGHT with raised heel. The near left leg is identified by its large oval knee plate seen broad-on; that large oval plate must be on the REAR leg at screen RIGHT, as in the second image's bottom-left pose. The visible thigh from the near hip must run DOWN-RIGHT, not down-left. Keep the pelvis anatomically connected and trace both separate legs from their respective hips.\nBOTTOM-RIGHT: the NEAR anatomical LEFT leg, with the broad oval knee plate, is the straight PLANTED SUPPORT LEG extending down from the near hip to a flat clawed foot. The FAR anatomical RIGHT leg is LIFTED in a passing pose, knee bent forward toward screen LEFT, its foot clearly above the ground. This is the opposite of the top-right frame, where the near left leg is bent and lifted. Refer to the second image's bottom-right knee/foot configuration, but render the FIRST image's exact greaves and skin.\n\nFour connected complete figures, exactly two legs per figure. Do not duplicate the upper poses in the lower row. Keep the first image's heads and upper bodies, upright spear, same right-hand grip and free left hand. Keep each complete silhouette and both spear tips fully inside its existing quadrant, with generous actually transparent gutters. RGBA alpha transparency, no background, floor, shadow, writing, borders, extra objects, floating pieces, motion blur, mirroring, or added weapons.",
+  "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-3462d09e-07c7-4af9-85ed-28fceeab5cd8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "requestedCorrection": "Oppose lower-row leg poses to upper-row: 02 far right forward/near left rear; 03 near left planted/far right lifted. Previous v2 prompt mistakenly requested same support leg as 01.",
+  "visualSelfReview": "Bottom-left broad near-left knee plate is now on rear leg at screen right. Bottom-right broad near-left knee plate is on planted vertical support leg; far-right knee/foot lifted forward at screen left. Upright spear, far right hand grip, free near left hand and absence of shoulder cannon preserved. Independent review requested; exact untouched pixel identity outside correction is not asserted.",
+  "metrics": {
+    "size": [
+      1261,
+      1247
+    ],
+    "mode": "RGBA",
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "significantBBoxAlphaGt16": [
+      142,
+      12,
+      1066,
+      1208
+    ],
+    "borderMaxAlpha": 1,
+    "centerColumnMaxAlpha": 1,
+    "centerRowMaxAlpha": 0,
+    "redDetection": "R>180,G<80,B<80",
+    "redPixelCount": 956,
+    "redMaxAlpha": 4,
+    "redAlphaGreaterThan3Count": 22
+  },
+  "preservation": "Original source, v2 and generated tool output retained. Source copied byte-for-byte; no raster retouch, resampling, mirroring or cleanup."
+}

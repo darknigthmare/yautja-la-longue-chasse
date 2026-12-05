@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "v244-renderer-independent-review",
+  "reviewer": "/root/clanwars_visual_refs",
+  "startedAt": "2026-12-05T08:40:56.711Z",
+  "completedAt": "2026-12-05T08:40:57.206Z",
+  "status": "passed_no_blocking_regression_identified_in_reviewed_scope",
+  "repository": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites",
+  "inspectedFiles": [
+    {
+      "path": "app/game/clanWarRts25dRendererV234.ts",
+      "sha256": "800668c2f015d049f5e1d32d719a31146fa23f5b937b6b13a77d85416ad368da",
+      "bytes": 102900
+    },
+    {
+      "path": "app/game/systems/clanWarDirectionalArtV236.ts",
+      "sha256": "8f81e4d57a91767f35bd165f8633e3aba8f9c7d46f9d4d6fd726d2486fbc89e6",
+      "bytes": 4190
+    },
+    {
+      "path": "app/game/systems/clanWarCombatArtV235.ts",
+      "sha256": "092cae5f77aa395085b0c65b6c6eb551902cd57c460f6089fa7fb557312fd0a8",
+      "bytes": 11449
+    },
+    {
+      "path": "app/game/systems/clanWarCombatPresentationV237.ts",
+      "sha256": "9b58daaa54874cac3a97ca7eee7fd2f428f40e8f2e2b3d7337e95362b5984726",
+      "bytes": 2704
+    },
+    {
+      "path": "app/game/ClanWarArtGalleryV235.tsx",
+      "sha256": "2ab25105be585488b611ff1d81ef90073bd7291ad36eec9192c6a72142267735",
+      "bytes": 24898
+    },
+    {
+      "path": "app/game/systems/clanWarArtGalleryPresentationV239.ts",
+      "sha256": "5a8de15b54871b805cdb9e2bba4d9c82288ba926f06811073a676fdcba7ff94a",
+      "bytes": 1732
+    },
+    {
+      "path": "app/game/ClanWarRts25dV234.tsx",
+      "sha256": "2b13441f1fcc0a07cb15690d0286a9bcad3e918644fb2220ccb1d27ae79aef81",
+      "bytes": 76631
+    },
+    {
+      "path": "app/game/ClanWarArtGalleryV235.module.css",
+      "sha256": "05f809a3e410ab23d13b56f6568c0e63daa3d6519e9b7c6ee866f00fc3c95da9",
+      "bytes": 5520
+    },
+    {
+      "path": "app/game/systems/clanWarRtsTraversalPresentationV239.ts",
+      "sha256": "8048c6f67b0582e67de45a8b4126fcd068b44d6f4b932bd5765687b017534be4",
+      "bytes": 1408
+    },
+    {
+      "path": "app/game/systems/clanWarRtsIceMissionsV243.ts",
+      "sha256": "c079cc743fc94f24cf05db831139781cfb2939c583324edcb135d7a4e2633482",
+      "bytes": 81644
+    },
+    {
+      "path": "app/game/systems/clanWarRtsPassageMissionsV242.ts",
+      "sha256": "bedee7bed8e8d95f11a6620804b95172cf25e1670df15a5ad8c5480ab4a057c3",
+      "bytes": 69991
+    },
+    {
+      "path": "app/game/systems/clanWarRtsTraversalMissionsV239.ts",
+      "sha256": "6cbc7b89f070e384c14c93e424e82ab57a76c59b0dee7ec030c32b36ac75a8e5",
+      "bytes": 98721
+    },
+    {
+      "path": "app/game/data/clanWarDirectionalMotionV244.json",
+      "sha256": "533a702b39205960d6ea6934bbffb01a3a49dacfaae9150a214b2bbea512a9b1",
+      "bytes": 25030
+    },
+    {
+      "path": "app/game/data/clanWarUnitArtV244.json",
+      "sha256": "e2d00df6b022431d9e50edf0bdbd8274db0988c29ab5aa97ab6a6185f8f8e677",
+      "bytes": 24705
+    },
+    {
+      "path": "tests/clan-war-directional-motion-v244.test.mjs",
+      "sha256": "fca469fb152082284157ae53bb6875245857b749aefcfaa6849b194ee8af3fea",
+      "bytes": 3907
+    },
+    {
+      "path": "tests/clan-war-art-weapons-v244.test.mjs",
+      "sha256": "2e0dd020bed50c32e472a64b4ec1acf1872dbe77cd08ae2f8a3e6a0bddfb3555",
+      "bytes": 5971
+    }
+  ],
+  "filesChangedDuringRun": [],
+  "reproduction": {
+    "commandFromRepositoryRoot": "node art-source/clan-war-v244/qa/renderer-independent-review.mjs --write",
+    "script": "art-source/clan-war-v244/qa/renderer-independent-review.mjs",
+    "scriptSha256": "4b0dc12cad2d0d51c67cc4862db2a516ddbd7bb4198c65d2e79f0570ead897d3",
+    "report": "art-source/clan-war-v244/qa/renderer-independent-review.json",
+    "withoutWriteFlag": "Prints the same complete JSON report to stdout."
+  },
+  "method": {
+    "execution": "Node.js; esbuild bundles the actual TypeScript modules without writing a bundle.",
+    "instrumentation": "An esbuild onLoad hook appends audit-only exports for the real drawActor function and directionalTravel WeakMap in memory. Repository source files are not changed.",
+    "fixture": "Real createWarRts25dV243(W3-RTS02, DEFAULT_WAR_RULES_V6) initial state; first allied U07; facing projects to E; zoom 1.",
+    "stimulus": "Controlled x/y, time, path, pause, reduced-motion and attack inputs. Position samples are test inputs, not a stepped gameplay simulation. The level-transition case supplies level 1 directly to updateDirectionalTravelV244.",
+    "observation": "A fake Canvas Proxy captures drawImage source strings and numeric arguments. Other drawing calls are no-ops. Fake Image reports synchronous completion without PNG fetching or decoding.",
+    "stateCheck": "Compares full serialized fixture state before and after each drawActor call; checks the distance-cache input is not mutated.",
+    "staticReview": "Read renderer priority branches, session-reset call sites, warRtsUnitLevelV243 use, gallery pivot/reference-height handling, identity-family resolution, new manifests and existing targeted tests.",
+    "browserUsed": false,
+    "nativeCanvasUsed": false,
+    "rasterPixelsProduced": false,
+    "visualRenderValidated": false
+  },
+  "cases": [
+    {
+      "id": "initial-stationary",
+      "input": {
+        "position": {
+          "time": 0,
+          "x": 240,
+          "y": 1260,
+          "level": 0
+        }
+      },
+      "expectedSource": "/game/clan-war/v236/directions/u07/e.png",
+      "actual": {
+        "time": 0,
+        "distance": 0,
+        "moving": false,
+        "level": 0,
+        "preservedTravelObject": false,
+        "sources": [
+          "/game/clan-war/v236/directions/u07/e.png"
+        ],
+        "unitDrawCalls": [
+          {
+            "src": "/game/clan-war/v236/directions/u07/e.png",
+            "args": [
+              0,
+              0,
+              443,
+              430,
+              -38.184615384615384,
+              -73.05641025641026,
+              77.24102564102564,
+              74.97435897435896
+            ]
+          }
+        ],
+        "validDrawDimensions": true,
+        "cacheInputUnchanged": true,
+        "simulationUnchangedByDraw": true
+      },
+      "passed": true
+    },
+    {
+      "id": "real-position-change",
+      "input": {
+        "dt": 0.2,
+        "distance": 10,
+        "path": true,
+        "position": {
+          "time": 0.2,
+          "x": 247.07106781186548,
+          "y": 1252.9289321881345,
+          "level": 0
+        }
+      },
+      "expectedSource": "/game/clan-war/v244/directions/u07/e/walk-01.png",
+      "actual": {
+        "time": 0.2,
+        "distance": 10.00000000000004,
+        "moving": true,
+        "level": 0,
+        "preservedTravelObject": false,
+        "sources": [
+          "/game/clan-war/v244/directions/u07/e/walk-01.png"
+        ],
+        "unitDrawCalls": [
+          {
+            "src": "/game/clan-war/v244/directions/u07/e/walk-01.png",
+            "args": [
+              0,
+              0,
+              217,
+              574,
+              -14.247619047619047,
+              -73.05142857142856,
+              28.106666666666666,
+              74.34666666666666
+            ]
+          }
+        ],
+        "validDrawDimensions": true,
+        "cacheInputUnchanged": true,
+        "simulationUnchangedByDraw": true
+      },
+      "passed": true
+    },
+    {
+      "id": "paused-redraw",
+      "input": {
+        "path": true,
+        "paused": true,
+        "position": {
+          "time": 0.2,
+          "x": 247.07106781186548,
+          "y": 1252.9289321881345,
+          "level": 0
+        }
+      },
+      "expectedSource": "/game/clan-war/v244/directions/u07/e/walk-01.png",
+      "actual": {
+        "time": 0.2,
+        "distance": 10.00000000000004,
+        "moving": true,
+        "level": 0,
+        "preservedTravelObject": true,
+        "sources": [
+          "/game/clan-war/v244/directions/u07/e/walk-01.png"
+        ],
+        "unitDrawCalls": [
+          {
+            "src": "/game/clan-war/v244/directions/u07/e/walk-01.png",
+            "args": [
+              0,
+              0,
+              217,
+              574,
+              -14.247619047619047,
+              -73.05142857142856,
+              28.106666666666666,
+              74.34666666666666
+            ]
+          }
+        ],
+        "validDrawDimensions": true,
+        "cacheInputUnchanged": true,
+        "simulationUnchangedByDraw": true
+      },
+      "passed": true
+    },
+    {
+      "id": "blocked-path",
+      "input": {
+        "dt": 0.2,
+        "path": true,
+        "position": {
+          "time": 0.4,
+          "x": 247.07106781186548,
+          "y": 1252.9289321881345,
+          "level": 0
+        }
+      },
+      "expectedSource": "/game/clan-war/v236/directions/u07/e.png",
+      "actual": {
+        "time": 0.4,
+        "distance": 10.00000000000004,
+        "moving": false,
+        "level": 0,
+        "preservedTravelObject": false,
+        "sources": [
+          "/game/clan-war/v236/directions/u07/e.png"
+        ],
+        "unitDrawCalls": [
+          {
+            "src": "/game/clan-war/v236/directions/u07/e.png",
+            "args": [
+              0,
+              0,
+              443,
+              430,
+              -38.184615384615384,
+              -73.05641025641026,
+              77.24102564102564,
+              74.97435897435896
+            ]
+          }
+        ],
+        "validDrawDimensions": true,
+        "cacheInputUnchanged": true,
+        "simulationUnchangedByDraw": true
+      },
+      "passed": true
+    },
+    {
+      "id": "resumed-position-change",
+      "input": {
+        "dt": 0.2,
+        "distance": 10,
+        "path": true,
+        "position": {
+          "time": 0.6000000000000001,
+          "x": 254.14213562373095,
+          "y": 1245.857864376269,
+          "level": 0
+        }
+      },
+      "expectedSource": "/game/clan-war/v244/directions/u07/e/walk-02.png",
+      "actual": {
+        "time": 0.6000000000000001,
+        "distance": 20.00000000000008,
+        "moving": true,
+        "level": 0,
+        "preservedTravelObject": false,
+        "sources": [
+          "/game/clan-war/v244/directions/u07/e/walk-02.png"
+        ],
+        "unitDrawCalls": [
+          {
+            "src": "/game/clan-war/v244/directions/u07/e/walk-02.png",
+            "args": [
+              0,
+              0,
+              350,
+              569,
+              -22.537142857142854,
+              -72.53333333333333,
+              45.33333333333333,
+              73.69904761904762
+            ]
+          }
+        ],
+        "validDrawDimensions": true,
+        "cacheInputUnchanged": true,
+        "simulationUnchangedByDraw": true
+      },
+      "passed": true
+    },
+    {
+      "id": "attack-priority",
+      "input": {
+        "dt": 0.02,
+        "distance": 1,
+        "path": true,
+        "attack": true,
+        "position": {
+          "time": 0.6200000000000001,
+          "x": 254.8492424049175,
+          "y": 1245.1507575950825,
+          "level": 0
+        }
+      },
+      "expectedSource": "/game/clan-war/v237/units/u07/right/attack-00.png",
+      "actual": {
+        "time": 0.6200000000000001,
+        "distance": 21.00000000000001,
+        "moving": true,
+        "level": 0,
+        "preservedTravelObject": false,
+        "sources": [
+          "/game/clan-war/v237/units/u07/right/attack-00.png"
+        ],
+        "unitDrawCalls": [
+          {
+            "src": "/game/clan-war/v237/units/u07/right/attack-00.png",
+            "args": [
+              0,
+              0,
+              238,
+              271,
+              -26.549800796812747,
+              -70.70916334661354,
+              64.47808764940238,
+              73.41832669322709
+            ]
+          }
+        ],
+        "validDrawDimensions": true,
+        "cacheInputUnchanged": true,
+        "simulationUnchangedByDraw": true
+      },
+      "passed": true
+    },
+    {
+      "id": "reduced-motion",
+      "input": {
+        "dt": 0.2,
+        "distance": 10,
+        "path": true,
+        "reduced": true,
+        "position": {
+          "time": 0.8200000000000001,
+          "x": 261.920310216783,
+          "y": 1238.079689783217,
+          "level": 0
+        }
+      },
+      "expectedSource": "/game/clan-war/v244/directions/u07/e/walk-00.png",
+      "actual": {
+        "time": 0.8200000000000001,
+        "distance": 31.00000000000005,
+        "moving": true,
+        "level": 0,
+        "preservedTravelObject": false,
+        "sources": [
+          "/game/clan-war/v244/directions/u07/e/walk-00.png"
+        ],
+        "unitDrawCalls": [
+          {
+            "src": "/game/clan-war/v244/directions/u07/e/walk-00.png",
+            "args": [
+              0,
+              0,
+              355,
+              581,
+              -22.796190476190475,
+              -74.08761904761904,
+              45.980952380952374,
+              75.25333333333333
+            ]
+          }
+        ],
+        "validDrawDimensions": true,
+        "cacheInputUnchanged": true,
+        "simulationUnchangedByDraw": true
+      },
+      "passed": true
+    },
+    {
+      "id": "synthetic-level-transition",
+      "input": {
+        "dt": 0.1,
+        "distance": 5,
+        "path": true,
+        "level": 1,
+        "position": {
+          "time": 0.92,
+          "x": 265.4558441227157,
+          "y": 1234.5441558772843,
+          "level": 1
+        }
+      },
+      "expectedSource": "/game/clan-war/v236/directions/u07/e.png",
+      "actual": {
+        "time": 0.92,
+        "distance": 0,
+        "moving": false,
+        "level": 1,
+        "preservedTravelObject": false,
+        "sources": [
+          "/game/clan-war/v236/directions/u07/e.png"
+        ],
+        "unitDrawCalls": [
+          {
+            "src": "/game/clan-war/v236/directions/u07/e.png",
+            "args": [
+              0,
+              0,
+              443,
+              430,
+              -38.184615384615384,
+              -73.05641025641026,
+              77.24102564102564,
+              74.97435897435896
+            ]
+          }
+        ],
+        "validDrawDimensions": true,
+        "cacheInputUnchanged": true,
+        "simulationUnchangedByDraw": true
+      },
+      "passed": true
+    },
+    {
+      "id": "presentation-reset",
+      "expected": {
+        "cachePresentBeforeReset": true,
+        "cachePresentAfterReset": false
+      },
+      "actual": {
+        "cachePresentBeforeReset": true,
+        "cachePresentAfterReset": false
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "cases": 9,
+    "passedCases": 9,
+    "failedCases": [],
+    "blockingFindings": []
+  },
+  "staticFindings": [
+    "Attack, stabilization, work, cargo and patient poses retain priority over directional walks.",
+    "The renderer passes warRtsUnitLevelV243 into the distance cache; session reset deletes that cache.",
+    "The gallery helper computes each frame placement from its pivot and local reference height before fitting the full sequence.",
+    "V244 lateral entries specify the existing identity family, so their V236 walking entries remain eligible."
+  ],
+  "limits": [
+    "This is not a browser test and not a native Canvas render. It proves recorded draw-call selection and arguments for the listed inputs only.",
+    "Fake Image does not verify network requests, PNG existence, decoding, alpha compositing, texture memory, GPU upload, or asynchronous loading failures.",
+    "No pixels are rendered; anatomy, visual alignment, occlusion, clipping, color, animation quality and perceptual fidelity are not certified by this report.",
+    "Behavioral capture uses U07 facing E at zoom 1. Other roles, headings, zoom levels, complete scene rendering and native Canvas performance are outside this capture.",
+    "The synthetic level case tests the cache reset contract. A real level traversal through the mission engine is not simulated.",
+    "The whole drawRts25dV234 scene, requestAnimationFrame loop and React gallery are inspected statically where listed; they are not executed by this harness.",
+    "Care/work/cargo priorities and gallery placement are static review findings, not dedicated dynamic cases in this script.",
+    "Separate native Canvas render evidence belongs to the independently produced runtime-render-review.json and is not claimed here."
+  ]
+}

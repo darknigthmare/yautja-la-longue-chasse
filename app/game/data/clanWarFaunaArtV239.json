@@ -1,0 +1,157 @@
+{
+  "schema": "yautja.clan-war-fauna-art.v239",
+  "sourceCommit": "a4c2465094c94d9a7f627a4132e1e8fd25a2a6cb",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "pixelProcessing": "geometric-crops-only",
+  "classification": "original-unspecified-understory-prey",
+  "mirrored": false,
+  "entries": [
+    {
+      "id": "understory-prey",
+      "label": "Proie de sous-bois — création originale",
+      "facing": "right",
+      "motion": "walk",
+      "provenance": "generated-v239-original-fauna",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 302,
+      "frames": [
+        {
+          "src": "/game/clan-war/v239/fauna/understory-prey/right/walk-00.png",
+          "width": 553,
+          "height": 309,
+          "rect": [
+            0,
+            0,
+            553,
+            309
+          ],
+          "pivot": [
+            274.5,
+            299
+          ]
+        },
+        {
+          "src": "/game/clan-war/v239/fauna/understory-prey/right/walk-01.png",
+          "width": 557,
+          "height": 327,
+          "rect": [
+            0,
+            0,
+            557,
+            327
+          ],
+          "pivot": [
+            281.5,
+            307
+          ]
+        },
+        {
+          "src": "/game/clan-war/v239/fauna/understory-prey/right/walk-02.png",
+          "width": 555,
+          "height": 329,
+          "rect": [
+            0,
+            0,
+            555,
+            329
+          ],
+          "pivot": [
+            275.5,
+            320
+          ]
+        },
+        {
+          "src": "/game/clan-war/v239/fauna/understory-prey/right/walk-03.png",
+          "width": 557,
+          "height": 328,
+          "rect": [
+            0,
+            0,
+            557,
+            328
+          ],
+          "pivot": [
+            276.5,
+            319
+          ]
+        }
+      ],
+      "semantic": "ground-crossing"
+    },
+    {
+      "id": "understory-prey",
+      "label": "Proie de sous-bois — création originale",
+      "facing": "left",
+      "motion": "walk",
+      "provenance": "generated-v239-original-fauna",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 298,
+      "frames": [
+        {
+          "src": "/game/clan-war/v239/fauna/understory-prey/left/walk-00.png",
+          "width": 546,
+          "height": 311,
+          "rect": [
+            0,
+            0,
+            546,
+            311
+          ],
+          "pivot": [
+            259.5,
+            301
+          ]
+        },
+        {
+          "src": "/game/clan-war/v239/fauna/understory-prey/left/walk-01.png",
+          "width": 552,
+          "height": 322,
+          "rect": [
+            0,
+            0,
+            552,
+            322
+          ],
+          "pivot": [
+            302.5,
+            302
+          ]
+        },
+        {
+          "src": "/game/clan-war/v239/fauna/understory-prey/left/walk-02.png",
+          "width": 550,
+          "height": 328,
+          "rect": [
+            0,
+            0,
+            550,
+            328
+          ],
+          "pivot": [
+            260.5,
+            319
+          ]
+        },
+        {
+          "src": "/game/clan-war/v239/fauna/understory-prey/left/walk-03.png",
+          "width": 562,
+          "height": 325,
+          "rect": [
+            0,
+            0,
+            562,
+            325
+          ],
+          "pivot": [
+            301.5,
+            316
+          ]
+        }
+      ],
+      "semantic": "ground-crossing"
+    }
+  ]
+}

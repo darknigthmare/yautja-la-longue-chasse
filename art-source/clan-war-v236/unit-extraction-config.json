@@ -1,0 +1,207 @@
+[
+  {
+    "unitId": "W3-U03",
+    "label": "Veilleurs de marais",
+    "source": "u03-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u03-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Adult native unmasked identity, moss armour, right-hand spear and left forearm computer retained. Four distinguishable locomotion poses per direction; short loop timing and stride continuity still require in-game/human review."
+  },
+  {
+    "unitId": "W3-U04",
+    "label": "Traqueurs d’odeurs",
+    "source": "u04-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u04-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Native unmasked adult tracker, right shoulder armour and left orange wrist computer, free hands. Distinct bent-knee passing/contact poses; no attack claim."
+  },
+  {
+    "unitId": "W3-U06",
+    "label": "Marqueurs de route",
+    "source": "u06-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u06-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Single marker lamp retained in anatomical left hand; illuminated pouch on right hip, right pauldron. Near/far sides and alternating plate-bearing leg visibly change across the gait."
+  },
+  {
+    "unitId": "W3-U08",
+    "label": "Duelliste des braises",
+    "source": "u08-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u08-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Two native silver wrist blades remain on anatomical right arm, visible near-side to the right and behind the left-facing body. Left hand remains empty. Contact and raised-knee poses are distinct."
+  },
+  {
+    "unitId": "W3-U10",
+    "label": "Portes-boucliers de forge",
+    "source": "u10-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u10-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Single shield on anatomical left forearm; inner straps visible from the right, exterior occludes near-side torso from the left. Both feet and head remain present, right arm unarmed."
+  },
+  {
+    "unitId": "W3-U11",
+    "label": "Chasseurs au combistick",
+    "source": "u11-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u11-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Single bronze double-ended combistick in anatomical right hand, both tips present, far-side grip on opposite view. Empty left hand, no thrust action."
+  },
+  {
+    "unitId": "W3-U12",
+    "label": "Grimpeurs de piliers",
+    "source": "u12-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u12-right-static-native.png",
+    "status": "retained",
+    "visualReview": "One rope coil on right hip and a single grapple in left hand. Rope and hand ownership remain coherent between opposing views. Distinct grounded steps, no climb or jump claim."
+  },
+  {
+    "unitId": "W3-U13",
+    "label": "Tireurs au speargun",
+    "source": "u13-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u13-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Native long speargun carried by both hands: right rear grip, left fore-end support, opposite-side visibility preserved. Full muzzle and feet fit individual cells; no firing or attack claim."
+  },
+  {
+    "unitId": "W3-U15",
+    "label": "Poseurs de filets",
+    "source": "u15-walk-left-correction-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u15-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Corrected opposite-side view: plain near left forearm carries the launcher in all four poses; far right arm retains orange wrist computer and weighted cord. First source rejected for ambiguous lower-row arm ownership.",
+    "supersededSources": [
+      {
+        "source": "u15-walk-original.png",
+        "reason": "Lower-row poses 2–4 had ambiguous near/far arm ownership; replaced by targeted correction."
+      }
+    ]
+  },
+  {
+    "unitId": "W3-U16",
+    "label": "Piégeurs de passage",
+    "source": "u16-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u16-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Trap in anatomical left hand, round cable spool on right hip, empty right hand. Far/near visibility changes coherently; distinct bent-knee steps."
+  },
+  {
+    "unitId": "W3-U17",
+    "label": "Équipe d’extraction",
+    "source": "u17-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u17-right-static-native.png",
+    "status": "retained",
+    "visualReview": "One folded green-canvas stretcher in anatomical left hand, harness attached, empty right hand. Left-facing near grip is continuous with the left forearm."
+  },
+  {
+    "unitId": "W3-U18",
+    "label": "Soigneur de terrain",
+    "source": "u18-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u18-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Injector in left hand, orange computer on right forearm, medical vial pouch on right hip; near/far occlusion preserved. No injection or attack action."
+  },
+  {
+    "unitId": "W3-U19",
+    "label": "Récupérateurs de charges",
+    "source": "u19-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u19-right-static-native.png",
+    "status": "retained",
+    "visualReview": "One backpack and horizontal bedroll fixed behind shoulders, both hands empty; ornate right bracer versus wrapped left bracer preserved."
+  },
+  {
+    "unitId": "W3-U21",
+    "label": "Guides de monture",
+    "source": "u21-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u21-right-static-native.png",
+    "status": "retained",
+    "visualReview": "Single saddle held against left chest by left hand, single lead-rope coil in lowered right hand. Loaded arm posture remains steady while legs alternate."
+  },
+  {
+    "unitId": "W3-U22",
+    "label": "Conduite de hound",
+    "source": "u22-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u22-right-static-native.png",
+    "status": "retained",
+    "provenance": "assault-extra-unit-prompts.json",
+    "visualReview": "Eight separate full-body poses. Chain in anatomical right hand and illuminated computer on anatomical left forearm remain distinct in opposite view. No added animal or mask. Independently inspected by visual_references before adaptive extraction."
+  },
+  {
+    "unitId": "W3-U23",
+    "label": "Gardiens de réserve",
+    "source": "u23-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u23-right-static-native.png",
+    "status": "retained",
+    "provenance": "assault-extra-unit-prompts.json",
+    "visualReview": "Eight separate full-body poses. Right-hand staff and left-hand observation scope retain distinct near/far occlusion in opposite views. Green layered armour and native uncovered face retained. Independently inspected by visual_references before adaptive extraction."
+  },
+  {
+    "unitId": "W3-U24",
+    "label": "Chasseurs du givre",
+    "source": "u24-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u24-right-static-native.png",
+    "status": "retained",
+    "provenance": "assault-extra-unit-prompts.json",
+    "visualReview": "Eight separate full-body poses. Left-hand spear and right-hip heater pouch keep their side; heater recedes behind body in left-facing row. Cream fur mantle and matching native trims preserved. Independently inspected by visual_references before adaptive extraction."
+  },
+  {
+    "unitId": "W3-U25",
+    "label": "Nageurs du rivage",
+    "source": "u25-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u25-right-static-native.png",
+    "status": "retained",
+    "provenance": "assault-extra-unit-prompts.json",
+    "visualReview": "Eight separate full-body poses. Mouth regulator and hose retained; right-hip canister is near-side facing right and far-side facing left. Both hands remain empty. No added weapon or aquatic scene. Independently inspected by visual_references before adaptive extraction."
+  },
+  {
+    "unitId": "W3-U26",
+    "label": "Briseurs de blocus",
+    "source": "u26-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u26-right-static-native.png",
+    "status": "retained",
+    "provenance": "rts-extra-unit-prompts.json",
+    "visualReview": "Eight separate full-body figures, four right-facing on top and four left-facing below. Closed mask, bronze-edged heavy armour, clawed feet and both wrist-blade gauntlets preserved. Right-hip pouches visible on right-side views and occluded on left-side views. Walking variation and independent opposite silhouettes observed; not human/canon-certified. Independently inspected by visual_references before adaptive extraction."
+  },
+  {
+    "unitId": "W3-U27",
+    "label": "Sentinelles de quarantaine",
+    "source": "u27-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u27-right-static-native.png",
+    "status": "retained",
+    "provenance": "rts-extra-unit-prompts.json",
+    "visualReview": "Eight separate full-body figures with four right-facing and four independently drawn left-facing walking poses. Mask and teal-bronze palette preserved. Handheld amber lantern remains in anatomical left hand, while right-forearm amber instrument and right-hip pair of vials reverse near/far occlusion naturally. No human/canon certification. Independently inspected by visual_references before adaptive extraction."
+  },
+  {
+    "unitId": "W3-U28",
+    "label": "Messagers de coalition",
+    "source": "u28-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u28-right-static-native.png",
+    "status": "retained",
+    "provenance": "rts-extra-unit-prompts.json",
+    "visualReview": "Eight separate full-body figures with four right-facing and four independently drawn left-facing walking poses. Bare face/mandibles and courier silhouette retained. Leather satchel remains anatomical right hip; amber communicator remains anatomical left forearm. Bag is near-side on top row and far-side/mostly occluded below; communicator is near-side below. No human/canon certification. Independently inspected by visual_references before adaptive extraction."
+  },
+  {
+    "unitId": "W3-U29",
+    "label": "Gardiens de témoins",
+    "source": "u29-walk-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u29-right-static-native.png",
+    "status": "retained",
+    "provenance": "rts-extra-unit-prompts.json",
+    "visualReview": "Eight separate full-body figures with four right-facing and four independently drawn left-facing walking poses. Bare face/mandibles and dark-bronze guardian armour retained. Upright baton remains anatomical left hand; broad angular gauntlet and pouches remain anatomical right side. Near/far visibility reverses between rows without mirroring. No human/canon certification. Independently inspected by visual_references before adaptive extraction."
+  },
+  {
+    "unitId": "W3-U30",
+    "label": "Ancien coordinateur",
+    "source": "u30-walk-scar-correction-original.png",
+    "reference": "public/game/clan-war/v235/units/w3-u30-right-static-native.png",
+    "status": "retained",
+    "provenance": "rts-extra-unit-prompts.json",
+    "visualReview": "Selected corrected sheet: eight separate full-body figures, four right-facing and four independently drawn left-facing. Bare elder face, forehead scars, grey dreadlocks, tooth trophies and dark-bronze palette retained. Staff remains anatomical left hand, communicator anatomical right forearm. The first generation duplicated conspicuous right-arm scars onto the left-arm views; a reference-conditioned image_gen correction removed those duplicated near-side marks from the lower row. Actual image edit is not asserted pixel-identical outside the corrected region. No human/canon certification. Independently inspected by visual_references before adaptive extraction.",
+    "supersededSources": [
+      {
+        "source": "u30-walk-initial-original.png",
+        "reason": "Prominent healed scars from anatomical right upper arm were duplicated on visible left arm; replaced by targeted scar correction."
+      }
+    ]
+  }
+]

@@ -1,0 +1,1063 @@
+{
+  "schema": "yautja.clan-war-independent-art-review.v244",
+  "reviewedOn": "2026-12-05",
+  "reviewer": "/root/clanwars_archive_audit",
+  "reviewType": "independent-model-visual-review",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "status": "visual-review-complete-selected-for-integration",
+  "scope": "Independent visual comparison of all16 U07/U14 directional source sheets against exact V236 PNG directions, plus8 U11/U13 lateral sheets. U15/U26 and north correction generation creator QA are explicitly separate.",
+  "method": [
+    "Actual reference and source images opened with view_image, generally two per call.",
+    "Anatomical gait assessed by thigh attachment, occlusion and knee-plate cues rather than only screen-space foot location.",
+    "Alpha measurements use original RGBA: meaningful threshold >16; saturated red defined as R>200 G<80 B<80. RGB at alpha <=3 does not cause rejection.",
+    "No raster or shared code changes made."
+  ],
+  "runtimeVisualWitnesses": [
+    "public/game/clan-war/v244/directions/u07/se/walk-00.png",
+    "public/game/clan-war/v244/directions/u07/se/walk-02.png",
+    "public/game/clan-war/v244/directions/u14/s/walk-03.png"
+  ],
+  "runtimeNotes": [
+    "Original U07-SE runtime crops were inspected and confirmed the repeated-contact source defect; only frame02 is now replaced by a separately generated original with its own scale metadata.",
+    "Extraction audit files are the authoritative current counts and hashes. Rectangular geometric crops preserve RGBA exactly; an extraction success is not a gait or artistic-fidelity certification."
+  ],
+  "codeReadReview": {
+    "files": [
+      "app/game/systems/clanWarDirectionalArtV236.ts",
+      "app/game/clanWarRts25dRendererV234.ts",
+      "app/game/systems/clanWarCombatArtV235.ts",
+      "app/game/systems/clanWarCombatPresentationV237.ts",
+      "app/game/ClanWarAssaultStageV234.tsx",
+      "app/game/ClanWarArtGalleryV235.tsx",
+      "art-source/clan-war-v244/extract-art.mjs",
+      "app/game/systems/clanWarArtGalleryPresentationV239.ts"
+    ],
+    "observations": [
+      "RTS directional selection projects world heading before choosing the view; generated walk is gated on measured travel.moving, and frame selection uses accumulated travel distance.",
+      "U15 net-launch is selected in LateralWave only for committed net terrain events; generic RTS ranged-shot resolves to idle instead of playing a net launch.",
+      "U15 generic Attack coverage remains missing by design while explicit net-launch appears in Gestes des armes; report separate semantic coverage, not an ordinary ranged attack.",
+      "Per-sheet referenceBodyHeight values calibrate source size; frame pivots are in cropped coordinates derived from source pivots.",
+      "Extractor finds alpha gutters adaptively, retains unchanged rectangular RGBA pixels, verifies source/tool-output and runtime hashes, and requires explicit previous-source SHA before replacing an audited crop.",
+      "Read updated override integration: frame02 source has referenceBodyHeight1200; RTS uses chosen.referenceBodyHeight before sequence height, and gallery also prioritizes per-frame height. No raster resize is used for the standalone replacement."
+    ]
+  },
+  "pendingSources": [],
+  "additionalLateralReview": [
+    {
+      "id": "u11-attack-left",
+      "source": "art-source/clan-war-v244/sources/u11-attack-left.png",
+      "sourceSha256": "5ee18796ad614737feeff252ba6680993e7e3a8ba5f3578996fe92f54f7effe9",
+      "reference": "public/game/clan-war/v236/units/u11/left/walk-00.png",
+      "referenceSha256": "abf4fa057538e90ddcde13e839038703f26a0ac90e7aff640c4de99dbc656340",
+      "inspected": true,
+      "status": "reviewed-no-material-defect-observed",
+      "observations": "Four readable spear preparation/thrust/recovery/guard poses; both grips meet one continuous double-ended combistick; native facial mandibles and equipment retained.",
+      "risks": [
+        "A few saturated warm pixels lie on bronze spear ornamentation; they are not background fringe."
+      ],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 252,
+        "redPixelsAbove3": 7,
+        "transparentPercent": 72.3
+      },
+      "corrections": []
+    },
+    {
+      "id": "u11-attack-right",
+      "source": "art-source/clan-war-v244/sources/u11-attack-right.png",
+      "sourceSha256": "2f5c59f173a24d82af7cb7ff5740ae4832ccf93195493b7f0639f3cf6e954314",
+      "reference": "public/game/clan-war/v236/units/u11/right/walk-00.png",
+      "referenceSha256": "d664d21fdfc4f9de7c841f4f8ab87ffafec490c1044343c15433929857d8e7e3",
+      "inspected": true,
+      "status": "reviewed-no-material-defect-observed",
+      "observations": "Four readable spear preparation/thrust/recovery/guard poses; both grips meet one continuous double-ended combistick; native facial mandibles and equipment retained.",
+      "risks": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "transparentPercent": 67.1
+      },
+      "corrections": []
+    },
+    {
+      "id": "u11-idle-left",
+      "source": "art-source/clan-war-v244/sources/u11-idle-left.png",
+      "sourceSha256": "2f8529e9195ad9069a509b3768e49426a282ab7e8f624bb784ed1d757d504151",
+      "reference": "public/game/clan-war/v236/units/u11/left/walk-00.png",
+      "referenceSha256": "abf4fa057538e90ddcde13e839038703f26a0ac90e7aff640c4de99dbc656340",
+      "inspected": true,
+      "status": "reviewed-no-material-defect-observed",
+      "observations": "Four restrained breathing poses in a fixed staggered stance; rear heel is raised as in the source stance, without a gait cycle or automatic attack.",
+      "risks": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 0,
+        "redPixelsAbove3": 0,
+        "transparentPercent": 82.7
+      },
+      "corrections": []
+    },
+    {
+      "id": "u11-idle-right",
+      "source": "art-source/clan-war-v244/sources/u11-idle-right.png",
+      "sourceSha256": "2f403d5d8752a0018f83fd240b66f0fc6d25a51c4f8c821f8175ef5d476efc46",
+      "reference": "public/game/clan-war/v236/units/u11/right/walk-00.png",
+      "referenceSha256": "d664d21fdfc4f9de7c841f4f8ab87ffafec490c1044343c15433929857d8e7e3",
+      "inspected": true,
+      "status": "reviewed-no-material-defect-observed",
+      "observations": "Four restrained breathing poses in a fixed staggered stance; rear heel is raised as in the source stance, without a gait cycle or automatic attack.",
+      "risks": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 254,
+        "redPixelsAbove3": 1,
+        "transparentPercent": 72.9
+      },
+      "corrections": []
+    },
+    {
+      "id": "u13-attack-left",
+      "source": "art-source/clan-war-v244/sources/u13-attack-left.png",
+      "sourceSha256": "e0e4ebce7597b75a5605505a7540d07219344fd2ab418c555255d8bdfb09409c",
+      "reference": "public/game/clan-war/v236/units/u13/left/walk-00.png",
+      "referenceSha256": "29fbd618c4a3d1ee11cdd79487d1e8213c1242bf1e3ec3799463d2cf26ed002a",
+      "inspected": true,
+      "status": "reviewed-no-material-defect-observed",
+      "observations": "Four readable aim/recoil/recovery/low-ready poses; rifle stock/barrel/support hand remain connected; no projectile or flash painted into action.",
+      "risks": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 0,
+        "redPixelsAbove3": 0,
+        "transparentPercent": 69.2
+      },
+      "corrections": []
+    },
+    {
+      "id": "u13-attack-right",
+      "source": "art-source/clan-war-v244/sources/u13-attack-right.png",
+      "sourceSha256": "2fbf2467bfa76325edad568363622e2447af01a2dd57d704539606ffa39f29db",
+      "reference": "public/game/clan-war/v236/units/u13/right/walk-00.png",
+      "referenceSha256": "532828e999eed732d62d7f743cc4ae5890c41223ba896c745c7c0284f678dad1",
+      "inspected": true,
+      "status": "reviewed-no-material-defect-observed",
+      "observations": "Four readable aim/recoil/recovery/low-ready poses; rifle stock/barrel/support hand remain connected; no projectile or flash painted into action.",
+      "risks": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 0,
+        "redPixelsAbove3": 0,
+        "transparentPercent": 79.1
+      },
+      "corrections": []
+    },
+    {
+      "id": "u13-idle-left",
+      "source": "art-source/clan-war-v244/sources/u13-idle-left.png",
+      "sourceSha256": "264b2bfee35ccd49df5b9be5006ff1d01f74851248e88057319115cf0b67cf9e",
+      "reference": "public/game/clan-war/v236/units/u13/left/walk-00.png",
+      "referenceSha256": "29fbd618c4a3d1ee11cdd79487d1e8213c1242bf1e3ec3799463d2cf26ed002a",
+      "inspected": true,
+      "status": "reviewed-no-material-defect-observed",
+      "observations": "Low-ready rifle held in both hands; small breathing changes with feet fixed and native-facing equipment preserved.",
+      "risks": [],
+      "alpha": {
+        "borderMax": 4,
+        "redMax": 0,
+        "redPixelsAbove3": 0,
+        "transparentPercent": 77.6
+      },
+      "corrections": []
+    },
+    {
+      "id": "u13-idle-right",
+      "source": "art-source/clan-war-v244/sources/u13-idle-right.png",
+      "sourceSha256": "05d8e4323b8c71f7a91344e2caa335fef9a22603a4fc4a28c7b6f99cc14fa74e",
+      "reference": "public/game/clan-war/v236/units/u13/right/walk-00.png",
+      "referenceSha256": "532828e999eed732d62d7f743cc4ae5890c41223ba896c745c7c0284f678dad1",
+      "inspected": true,
+      "status": "reviewed-no-material-defect-observed",
+      "observations": "Low-ready rifle held in both hands; small breathing changes with feet fixed and native-facing equipment preserved.",
+      "risks": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 0,
+        "redPixelsAbove3": 0,
+        "transparentPercent": 82.5
+      },
+      "corrections": []
+    }
+  ],
+  "correctionCandidates": [
+    {
+      "id": "u07-walk-s",
+      "candidatePath": "art-source/clan-war-v244/sources/u07-walk-s-v2.png",
+      "sourceSha256": "70b7987b54e5148d3254818fbf4aa54020ba6eb0d34f9e160bc58cf0c6a6b9e1",
+      "inspected": true,
+      "status": "requested-correction-visually-resolved",
+      "observations": "Frame03 now supports on anatomical left foot and lifts right; frame01 is opposite. All equipment retained. Runtime extraction must use this source revision.",
+      "alpha": {
+        "redMax": 2,
+        "borderMax": 1
+      },
+      "humanArtValidated": false
+    },
+    {
+      "id": "u14-walk-nw",
+      "candidatePath": "art-source/clan-war-v244/sources/u14-walk-nw-v2.png",
+      "sourceSha256": "7070a61185bb6b1592b57b9363070f84f8356352b59c207bd402cc1a778293a0",
+      "inspected": true,
+      "status": "requested-correction-visually-resolved",
+      "observations": "Frame03 now supports on far right leg and lifts near left leg with oval lateral knee plate. Opposite support to01; identity, caster and other phases remain visually coherent.",
+      "alpha": {
+        "redMax": 5,
+        "borderMax": 1,
+        "meaningfulOuterMargins": [
+          143,
+          13,
+          214,
+          70
+        ]
+      },
+      "humanArtValidated": false
+    },
+    {
+      "id": "u07-walk-ne",
+      "candidatePath": "art-source/clan-war-v244/sources/u07-walk-ne-v2.png",
+      "sourceSha256": "8d772ea31ca66b41e06e594f697fc616182947a407fef90a9bee5905a765ac13",
+      "inspected": true,
+      "status": "requested-correction-visually-resolved",
+      "observations": "Frame02 now leads with anatomical near right leg and trails with far left leg, opposite to00. Right-hand spear and NE view retained.",
+      "alpha": {
+        "redMax": 2,
+        "borderMax": 3,
+        "meaningfulOuterMargins": [
+          179,
+          1,
+          202,
+          75
+        ]
+      },
+      "humanArtValidated": false
+    },
+    {
+      "id": "u07-walk-se",
+      "candidatePath": "art-source/clan-war-v244/sources/u07-walk-se-v2.png",
+      "sourceSha256": "193f1b04b232a15b62a9d80e1e598bc7c367c9e1f19e02acd85c77a88bed7f7d",
+      "inspected": true,
+      "humanArtValidated": false,
+      "alpha": {
+        "redMax": 2,
+        "borderMax": 253,
+        "meaningfulOuterMargins": [
+          176,
+          0,
+          198,
+          38
+        ]
+      },
+      "status": "rejected-correction-unsuccessful",
+      "observations": "Contact02 still repeats00; passing03 now repeats01 (regression). New genuinely opaque white patch in upper-left cell, alpha254 and border253. Do not select.",
+      "opaqueArtifact": {
+        "region": [
+          140,
+          0,
+          400,
+          160
+        ],
+        "whitePixelsAboveAlpha16": 7376,
+        "maxAlpha": 254
+      }
+    },
+    {
+      "id": "u07-walk-w",
+      "candidatePath": "art-source/clan-war-v244/sources/u07-walk-w-v2.png",
+      "sourceSha256": "1d63af80161005eb000372efff2c049cb8a2622c00d6938853cf34e6b48a1daa",
+      "inspected": true,
+      "humanArtValidated": false,
+      "alpha": {
+        "redMax": 2,
+        "borderMax": 1,
+        "meaningfulOuterMargins": [
+          131,
+          12,
+          204,
+          62
+        ]
+      },
+      "status": "rejected-correction-unsuccessful",
+      "observations": "Contact02 still repeats00 with near-left leg forward; passing03 still lifts same near-left leg as01. Do not select."
+    },
+    {
+      "id": "u07-walk-nw",
+      "candidatePath": "art-source/clan-war-v244/sources/u07-walk-nw-v2.png",
+      "sourceSha256": "e27d032af0218c088c11a108b7190a8b0f69aa129fc5bd3f58279a1118aa7781",
+      "inspected": true,
+      "humanArtValidated": false,
+      "alpha": {
+        "redMax": 5,
+        "borderMax": 1,
+        "meaningfulOuterMargins": [
+          150,
+          12,
+          249,
+          70
+        ]
+      },
+      "status": "requested-correction-visually-resolved",
+      "observations": "Full-height combistick restored, lower tip reaches near foot baseline, sometimes naturally occluded by leg. Right-hand grip and gait preserved."
+    },
+    {
+      "id": "u07-walk-n",
+      "candidatePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u07-walk-n-v2.png",
+      "sourceSha256": "4e0b987e18adc6a86fdd74bcdf80782b27b1f847b79ae0347fb47224c0b05385",
+      "inspected": true,
+      "reviewType": "creator-qa-and-parent-independent-review",
+      "status": "requested-correction-visually-resolved",
+      "observations": "Frame03 visibly supports on screen-left foot and lifts screen-right; full staff restored nearly to ground in all cells.",
+      "alpha": {
+        "borderMax": 3,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "transparentPercent": 77.15,
+        "meaningfulOuterMargins": [
+          210,
+          3,
+          229,
+          33
+        ]
+      },
+      "humanArtValidated": false,
+      "independentReviewer": "/root",
+      "independentReviewEvidence": "Parent reported positive visual counter-review on2026-12-05 and notified integrator."
+    },
+    {
+      "id": "u14-walk-n",
+      "candidatePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u14-walk-n-v2.png",
+      "sourceSha256": "46fe8a3cf8ae539e8925a5b57af5f6d885aaaac077234c228d52d497470f4da1",
+      "inspected": true,
+      "reviewType": "creator-qa-and-parent-independent-review",
+      "status": "requested-correction-visually-resolved",
+      "observations": "Frame02 visibly trails with screen-left leg and leads with screen-right, opposite contact00; equipment retained.",
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "transparentPercent": 73.69,
+        "meaningfulOuterMargins": [
+          192,
+          10,
+          224,
+          73
+        ]
+      },
+      "humanArtValidated": false,
+      "independentReviewer": "/root",
+      "independentReviewEvidence": "Parent reported positive visual counter-review on2026-12-05 and notified integrator."
+    },
+    {
+      "id": "u07-walk-w",
+      "candidatePath": "art-source/clan-war-v244/sources/u07-walk-w-v3.png",
+      "sourceSha256": "d5cb636ec97f04ebba30e0982088ac6c8be831ee3a51d498f3471889c1b0feac",
+      "dimensions": [
+        1261,
+        1247
+      ],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          142,
+          12,
+          195,
+          39
+        ]
+      },
+      "inspected": true,
+      "status": "requested-correction-visually-resolved",
+      "reviewType": "independent-model-visual-review",
+      "humanArtValidated": false,
+      "observations": "Contact02 now advances the far right leg and trails the near left leg with large oval side plate;03 plants near left and lifts far right, opposite01. Correct grip and identity retained."
+    },
+    {
+      "id": "u07-walk-se",
+      "candidatePath": "art-source/clan-war-v244/sources/u07-walk-se-frame02-v3.png",
+      "sourceSha256": "b8b6fcf45635854f3697b30fe2b1228c456bbf518425504c82c0a5fdd343c2b3",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          186,
+          13,
+          206,
+          159
+        ]
+      },
+      "inspected": true,
+      "status": "requested-correction-visually-resolved",
+      "reviewType": "independent-model-visual-review",
+      "humanArtValidated": false,
+      "observations": "Single replacement frame02 now shows near thigh leading, rounded front knee plate and elongated plate on rear leg. Keep00/01/03 from original sheet. Confidence moderate from anatomical attachment and occlusion; this does not certify canonical fidelity.",
+      "frameOverride": 2,
+      "requiresPerFrameScale": true
+    },
+    {
+      "id": "u14-walk-ne",
+      "candidatePath": "art-source/clan-war-v244/sources/u14-walk-ne-v2.png",
+      "sourceSha256": "cb41f0a5f68f3e4e25c61cbce2ea8976a7576db25ffec86ee5f90ab90787e56e",
+      "inspected": true,
+      "reviewType": "creator-qa-and-parent-independent-review",
+      "status": "requested-correction-visually-resolved",
+      "observations": "Bottom-right now lifts the near anatomical right leg with oval lateral knee plate and visible sole, while the far left leg is planted. Other phases and shoulder caster remain visually consistent.",
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "transparentPercent": 70.79,
+        "meaningfulOuterMargins": [
+          154,
+          15,
+          131,
+          64
+        ]
+      },
+      "independentReviewer": "/root",
+      "independentReviewEvidence": "Parent reported positive visual counter-review on2026-12-05: near right lifted with sole visible, far left supporting, caster coherent.",
+      "humanArtValidated": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "u07-walk-e",
+      "source": "art-source/clan-war-v244/sources/u07-walk-e.png",
+      "inspected": true,
+      "sourceSha256": "3651783bcc819993aee9444cb4c0a46bc6871d231c7fc324658557a476b64cf0",
+      "reference": "public/game/clan-war/v236/directions/u07/e.png",
+      "referenceSha256": "9ef149cbed6b0f80cb8cb9dbe6ba693c2a12e93955c11bf506290f755848fba2",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "reviewed-no-material-defect-observed",
+      "gait": "Opposed contact and passing poses visible; identity and right-hand grip retained.",
+      "risks": [
+        "Lower silver spear point is more explicit than the rounded lower end in the exact static reference; retain as an explicit design difference, not certified 1:1."
+      ],
+      "corrections": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          147,
+          12,
+          237,
+          82
+        ]
+      }
+    },
+    {
+      "id": "u07-walk-ne",
+      "source": "art-source/clan-war-v244/sources/u07-walk-ne.png",
+      "inspected": true,
+      "sourceSha256": "b04f3ea5cdc24a3bc560922ac7caeb7a5c404a69ac1937ec5be43c87b6eaf5cf",
+      "reference": "public/game/clan-war/v236/directions/u07/ne.png",
+      "referenceSha256": "e72c262b98fd8d0628185510be22604570721697f77473a0e66e40e1f0b38489",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "superseded-by-reviewed-correction",
+      "gait": "Contacts 00/02 both place anatomical near right leg rearward and far left leg forward; 02 changes heel angle only. Passing poses alternate.",
+      "risks": [
+        "Repeated contact phase.",
+        "One red RGB pixel has alpha 5/255; no consequential red fringe was observed."
+      ],
+      "corrections": [
+        "Regenerate contact 02 with anatomical right leg forward and left leg back."
+      ],
+      "alpha": {
+        "borderMax": 4,
+        "redMax": 5,
+        "redPixelsAbove3": 1,
+        "meaningfulOuterMargins": [
+          180,
+          2,
+          209,
+          59
+        ]
+      },
+      "originalReviewStatus": "correction-requested",
+      "selectedReplacement": "art-source/clan-war-v244/sources/u07-walk-ne-v2.png"
+    },
+    {
+      "id": "u07-walk-nw",
+      "source": "art-source/clan-war-v244/sources/u07-walk-nw.png",
+      "inspected": true,
+      "sourceSha256": "eb74892d4774cc0d92ec3c18f0488baeff3e97c6fd34f92f46b3a61db5c36f84",
+      "reference": "public/game/clan-war/v236/directions/u07/nw.png",
+      "referenceSha256": "27c962881d5abe032e46b51ef5bcc6c0d925de1e7a2e62f4e6d96751337759ef",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "superseded-by-reviewed-correction",
+      "gait": "Opposing contacts and passing supports appear legible from thigh attachment and knee-plate cues.",
+      "risks": [
+        "Spear bottom ends at thigh/knee; exact NW reference extends shaft down behind body toward ground. Weapon is materially shorter."
+      ],
+      "corrections": [
+        "Restore full-height combistick shaft; keep two tips inside sheet, same right-hand grip and NW angle."
+      ],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 3,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          149,
+          12,
+          251,
+          70
+        ]
+      },
+      "originalReviewStatus": "correction-requested",
+      "selectedReplacement": "art-source/clan-war-v244/sources/u07-walk-nw-v2.png"
+    },
+    {
+      "id": "u07-walk-s",
+      "source": "art-source/clan-war-v244/sources/u07-walk-s.png",
+      "inspected": true,
+      "sourceSha256": "ba98d5e1572b6e0495b765993e35f0b44932025573f0fca2f2299107fec383dd",
+      "reference": "public/game/clan-war/v236/directions/u07/s.png",
+      "referenceSha256": "dc2303e6b39c5f196817249f5526c61d1faae893f70a08aeccb0830bb4750736",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "superseded-by-reviewed-correction",
+      "gait": "Contacts oppose correctly, but passing frames 01 and 03 both plant anatomical right foot (screen-left) and lift left.",
+      "risks": [
+        "Repeated support phase."
+      ],
+      "corrections": [
+        "Regenerate 03 with left foot planted and right foot lifted; keep anatomical right-hand spear."
+      ],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          215,
+          9,
+          227,
+          47
+        ]
+      },
+      "originalReviewStatus": "correction-requested",
+      "selectedReplacement": "art-source/clan-war-v244/sources/u07-walk-s-v2.png"
+    },
+    {
+      "id": "u07-walk-se",
+      "source": "art-source/clan-war-v244/sources/u07-walk-se.png",
+      "inspected": true,
+      "sourceSha256": "09846ccb62311c66b38ded21c12360c5e5eb190970bf6fd6bbf746f0e790ef5c",
+      "reference": "public/game/clan-war/v236/directions/u07/se.png",
+      "referenceSha256": "cf725f444559fa634c182f1aff9cf8044a82c25dc29de1309df86e9614f6c405",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "partially-superseded-by-reviewed-frame",
+      "gait": "Contact frames 00 and 02 repeat left leg forward (screen-right). Passing poses alternate.",
+      "risks": [
+        "Four distinct paintings do not form four correct opposing gait phases."
+      ],
+      "corrections": [
+        "Regenerate contact 02 with anatomical right leg forward; keep right-hand spear and SE view."
+      ],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          219,
+          13,
+          198,
+          36
+        ]
+      },
+      "originalReviewStatus": "correction-requested",
+      "selectedReplacement": "art-source/clan-war-v244/sources/u07-walk-se-frame02-v3.png"
+    },
+    {
+      "id": "u07-walk-sw",
+      "source": "art-source/clan-war-v244/sources/u07-walk-sw.png",
+      "inspected": true,
+      "sourceSha256": "a7863d44f1c416b167ee09a34338055ae07f4a34b80a5463bdf82c8713c6f6af",
+      "reference": "public/game/clan-war/v236/directions/u07/sw.png",
+      "referenceSha256": "2553153a9d48491b4bf782dbd02dee4512d9e7e7ba9e0af40e1fc3d453ab798c",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "reviewed-no-material-defect-observed",
+      "gait": "Contacts change near/far leading leg; passing poses use opposing supports.",
+      "risks": [
+        "Top spear tips are close to source edge but meaningful alpha remains clear.",
+        "Adaptive extraction must use actual gutters, not exact image halves."
+      ],
+      "corrections": [],
+      "alpha": {
+        "borderMax": 2,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          202,
+          6,
+          207,
+          59
+        ]
+      }
+    },
+    {
+      "id": "u07-walk-w",
+      "source": "art-source/clan-war-v244/sources/u07-walk-w.png",
+      "inspected": true,
+      "sourceSha256": "79acc1649922cef988752b1ba25543ddc2dcd3db0311954ae47ff106db74d07d",
+      "reference": "public/game/clan-war/v236/directions/u07/w.png",
+      "referenceSha256": "618f0c8770a45f51ab4f078cf29257c394e2531a214052e58d12d8675ac1afba",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "superseded-by-reviewed-correction",
+      "gait": "Contacts 00/02 both lead with near anatomical left leg; passing 01/03 both lift that leg while right supports.",
+      "risks": [
+        "Distinct drawings repeat same anatomical phases."
+      ],
+      "corrections": [
+        "Regenerate bottom two poses as opposite contact and opposite support, preserving right far-hand spear."
+      ],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          169,
+          14,
+          184,
+          50
+        ]
+      },
+      "originalReviewStatus": "correction-requested",
+      "selectedReplacement": "art-source/clan-war-v244/sources/u07-walk-w-v3.png"
+    },
+    {
+      "id": "u14-walk-e",
+      "source": "art-source/clan-war-v244/sources/u14-walk-e.png",
+      "inspected": true,
+      "sourceSha256": "829cc39535f07a13b84f50f8c8a115d9af108901e53fc20e41d19f9ffa297713",
+      "reference": "public/game/clan-war/v236/directions/u14/e.png",
+      "referenceSha256": "23aa694be49e3dbf0c30b22b9f424a16d57d66a9a4aafe2355c85eb7c2dd4d46",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "reviewed-no-material-defect-observed",
+      "gait": "Opposing near/far leg phases and arm counter-swing are readable; far left shoulder caster remains attached.",
+      "risks": [
+        "Profile leg overlap makes anatomical phase less obvious than front/back views; assess motion playback before final art sign-off."
+      ],
+      "corrections": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          157,
+          25,
+          203,
+          56
+        ]
+      }
+    },
+    {
+      "id": "u14-walk-nw",
+      "source": "art-source/clan-war-v244/sources/u14-walk-nw.png",
+      "inspected": true,
+      "sourceSha256": "b8ad095b1d1bb8eb3f18fe25b70469b909957deddabd73ca014264a2fce52b56",
+      "reference": "public/game/clan-war/v236/directions/u14/nw.png",
+      "referenceSha256": "9bdda48e93043a922496112a42a9e98202e41693571f1ae8d4858015a9f51307",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "superseded-by-reviewed-correction",
+      "gait": "Contacts appear opposed, but 01/03 both plant near anatomical left leg with visible oval lateral knee plate and lift far right leg.",
+      "risks": [
+        "Repeated support phase; screen-space foot positions alone would hide this defect."
+      ],
+      "corrections": [
+        "Regenerate one passing frame, preferably 03, with right foot supporting and near left leg lifted."
+      ],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          166,
+          17,
+          194,
+          61
+        ]
+      },
+      "originalReviewStatus": "correction-requested",
+      "selectedReplacement": "art-source/clan-war-v244/sources/u14-walk-nw-v2.png"
+    },
+    {
+      "id": "u14-walk-s",
+      "source": "art-source/clan-war-v244/sources/u14-walk-s.png",
+      "inspected": true,
+      "sourceSha256": "580d0b403f37c8f3ab966a2f909d064cbde950982768c56d3aa3ca0e147bd9bc",
+      "reference": "public/game/clan-war/v236/directions/u14/s.png",
+      "referenceSha256": "316fe24708448c0a0a06cbaa9bae7834ec89a37cca5e95bc589bc7f406521bdd",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "reviewed-no-material-defect-observed",
+      "gait": "Clearly opposed left/right contacts and supports; shoulder caster stays anatomical left.",
+      "risks": [],
+      "corrections": [],
+      "alpha": {
+        "borderMax": 0,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          206,
+          15,
+          219,
+          49
+        ]
+      }
+    },
+    {
+      "id": "u14-walk-se",
+      "source": "art-source/clan-war-v244/sources/u14-walk-se.png",
+      "inspected": true,
+      "sourceSha256": "4fdadfbaa16cb3b07bf3fe1ce69aaf8d041c5dd65f7f80bc2d97253069cd027f",
+      "reference": "public/game/clan-war/v236/directions/u14/se.png",
+      "referenceSha256": "fdf37db86413d185dc39b5b108ed29d93c6bd7e1167fa52b8f40b39b5c548666",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "reviewed-no-material-defect-observed",
+      "gait": "Contacts use alternating thigh attachments/leading legs; passing poses differ and counter-swing preserved.",
+      "risks": [],
+      "corrections": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          168,
+          16,
+          181,
+          78
+        ]
+      }
+    },
+    {
+      "id": "u14-walk-sw",
+      "source": "art-source/clan-war-v244/sources/u14-walk-sw.png",
+      "inspected": true,
+      "sourceSha256": "67d17456d329d6c6473286519250445603175314d25001738aa2b59e47b74f5a",
+      "reference": "public/game/clan-war/v236/directions/u14/sw.png",
+      "referenceSha256": "6ab2ca098890fad8377d9817ad601253d958895b2ca479a06f559c8b99d41035",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "reviewed-no-material-defect-observed",
+      "gait": "Near/far leading leg and support alternate; caster and empty hands match reference.",
+      "risks": [],
+      "corrections": [],
+      "alpha": {
+        "borderMax": 3,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          171,
+          9,
+          184,
+          72
+        ]
+      }
+    },
+    {
+      "id": "u14-walk-w",
+      "source": "art-source/clan-war-v244/sources/u14-walk-w.png",
+      "inspected": true,
+      "sourceSha256": "ba6600d1834f884c37065cdce12c22276c9062b7ed0f20034d6ea4aeb047a814",
+      "reference": "public/game/clan-war/v236/directions/u14/w.png",
+      "referenceSha256": "2477276d3e4845d167203b4d187faffa8ec6f113dcb4730c126f012c669714a0",
+      "allFourDrawingsVisuallyDistinct": true,
+      "status": "reviewed-no-material-defect-observed",
+      "gait": "Near left lead in 00 and rear in 02; raised/supporting legs alternate in 01/03.",
+      "risks": [],
+      "corrections": [],
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          152,
+          14,
+          190,
+          37
+        ]
+      }
+    },
+    {
+      "id": "u07-walk-n",
+      "source": "art-source/clan-war-v244/sources/u07-walk-n.png",
+      "sourceSha256": "0e60e2223823a7e824abdc99a3c8b1c06d18c88d2a67462a93a86a07ddcb61a5",
+      "reference": "public/game/clan-war/v236/directions/u07/n.png",
+      "referenceSha256": "28172d96d45eeaa8a772a2261eae3063b6699af9d304c1eb77f5869ac7d10703",
+      "alpha": {
+        "borderMax": 2,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          210,
+          4,
+          229,
+          29
+        ]
+      },
+      "inspected": true,
+      "status": "superseded-by-reviewed-correction",
+      "allFourDrawingsVisuallyDistinct": true,
+      "gait": "Contacts oppose, but 01/03 both plant screen-right foot and lift screen-left.",
+      "risks": [
+        "Repeated support phase.",
+        "Staff lower point ends near knee/upper shin instead of near reference foot level."
+      ],
+      "corrections": [
+        "Regenerate03 with left supporting/right lifted; extend shaft to nearly planted-foot baseline in all four poses."
+      ],
+      "originalReviewStatus": "correction-requested",
+      "selectedReplacement": "art-source/clan-war-v244/sources/u07-walk-n-v2.png"
+    },
+    {
+      "id": "u14-walk-n",
+      "source": "art-source/clan-war-v244/sources/u14-walk-n.png",
+      "sourceSha256": "803346181c16e728d6d5cc88a3d936040a8ed85688ff3f2ef2901a4505911a70",
+      "reference": "public/game/clan-war/v236/directions/u14/n.png",
+      "referenceSha256": "c928f9cb7a9fa5ba3bf6d8e9ae18b7ca5292575a80b3edd2915b92cf713af223",
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 2,
+        "redPixelsAbove3": 0,
+        "meaningfulOuterMargins": [
+          213,
+          13,
+          217,
+          91
+        ]
+      },
+      "inspected": true,
+      "status": "superseded-by-reviewed-correction",
+      "allFourDrawingsVisuallyDistinct": true,
+      "gait": "Passing phases oppose, but contacts00/02 both trail with screen-right leg and lead with screen-left;02 only raises the right sole.",
+      "risks": [
+        "Repeated contact phase."
+      ],
+      "corrections": [
+        "Regenerate02 with screen-right leg forward/up and screen-left leg trailing/down, preserving left-shoulder caster."
+      ],
+      "originalReviewStatus": "correction-requested",
+      "selectedReplacement": "art-source/clan-war-v244/sources/u14-walk-n-v2.png"
+    },
+    {
+      "id": "u14-walk-ne",
+      "source": "art-source/clan-war-v244/sources/u14-walk-ne.png",
+      "sourceSha256": "fc5a515f0ceff01b7b6123c4cb8fec5ba8dab2ead56429e68468ca8b51c26ce6",
+      "reference": "public/game/clan-war/v236/directions/u14/ne.png",
+      "referenceSha256": "d5c8d9f43a79444097e712afe342229b6dafe7709784d9dd2fea8befa292f34c",
+      "alpha": {
+        "borderMax": 1,
+        "redMax": 5,
+        "redPixelsAbove3": 1,
+        "meaningfulOuterMargins": [
+          154,
+          17,
+          142,
+          58
+        ]
+      },
+      "inspected": true,
+      "status": "superseded-by-reviewed-correction",
+      "allFourDrawingsVisuallyDistinct": true,
+      "gait": "Contacts oppose via visible near-right oval knee plate (rear00/front02); passing01/03 both support on near-right leg and lift far-left.",
+      "risks": [
+        "Repeated support phase."
+      ],
+      "corrections": [
+        "Regenerate03 supporting on far-left and lifting near-right leg with oval lateral knee plate."
+      ],
+      "originalReviewStatus": "correction-requested",
+      "selectedReplacement": "art-source/clan-war-v244/sources/u14-walk-ne-v2.png"
+    }
+  ],
+  "limits": [
+    "This is model visual review, not human acceptance or canonical 1:1 certification.",
+    "Findings apply to the recorded source SHA-256. Replacement sources need reinspection; do not treat an unchanged filename as reviewed.",
+    "A still-sheet inspection does not fully establish playback smoothness or foot sliding under runtime scale."
+  ],
+  "runtimeCreatorQaWitnesses": [
+    "public/game/clan-war/v244/units/u15/right/attack-00.png",
+    "public/game/clan-war/v244/units/u26/left/attack-01.png",
+    "public/game/clan-war/v244/units/u15/left/idle-00.png",
+    "public/game/clan-war/v244/units/u26/right/idle-00.png"
+  ],
+  "runtimeCreatorQa": "Viewed actual runtime crops: full body/equipment retained, including extended wrist blades and launcher. Creator QA only, not independent review.",
+  "pendingCorrections": [],
+  "pendingParentIndependentReviews": [],
+  "selectedRtsCorrections": [
+    {
+      "id": "u07-walk-se",
+      "selectedSource": "art-source/clan-war-v244/sources/u07-walk-se-frame02-v3.png",
+      "sourceSha256": "b8b6fcf45635854f3697b30fe2b1228c456bbf518425504c82c0a5fdd343c2b3",
+      "status": "selected-after-model-visual-review",
+      "replacementMode": "frame02-only",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "baseSource": "art-source/clan-war-v244/sources/u07-walk-se.png",
+      "preservedOriginalFrames": [
+        0,
+        1,
+        3
+      ],
+      "overrideFrame": 2,
+      "referenceBodyHeight": 1200,
+      "scaleNote": "Standalone frame retains original pixels; own referenceBodyHeight and sourcePivot are used by RTS renderer and gallery."
+    },
+    {
+      "id": "u07-walk-s",
+      "selectedSource": "art-source/clan-war-v244/sources/u07-walk-s-v2.png",
+      "sourceSha256": "70b7987b54e5148d3254818fbf4aa54020ba6eb0d34f9e160bc58cf0c6a6b9e1",
+      "status": "selected-after-model-visual-review",
+      "replacementMode": "four-frame-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false
+    },
+    {
+      "id": "u07-walk-w",
+      "selectedSource": "art-source/clan-war-v244/sources/u07-walk-w-v3.png",
+      "sourceSha256": "d5cb636ec97f04ebba30e0982088ac6c8be831ee3a51d498f3471889c1b0feac",
+      "status": "selected-after-model-visual-review",
+      "replacementMode": "four-frame-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false
+    },
+    {
+      "id": "u07-walk-nw",
+      "selectedSource": "art-source/clan-war-v244/sources/u07-walk-nw-v2.png",
+      "sourceSha256": "e27d032af0218c088c11a108b7190a8b0f69aa129fc5bd3f58279a1118aa7781",
+      "status": "selected-after-model-visual-review",
+      "replacementMode": "four-frame-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false
+    },
+    {
+      "id": "u07-walk-n",
+      "selectedSource": "art-source/clan-war-v244/sources/u07-walk-n-v2.png",
+      "sourceSha256": "4e0b987e18adc6a86fdd74bcdf80782b27b1f847b79ae0347fb47224c0b05385",
+      "status": "selected-after-model-visual-review",
+      "replacementMode": "four-frame-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false
+    },
+    {
+      "id": "u07-walk-ne",
+      "selectedSource": "art-source/clan-war-v244/sources/u07-walk-ne-v2.png",
+      "sourceSha256": "8d772ea31ca66b41e06e594f697fc616182947a407fef90a9bee5905a765ac13",
+      "status": "selected-after-model-visual-review",
+      "replacementMode": "four-frame-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false
+    },
+    {
+      "id": "u14-walk-nw",
+      "selectedSource": "art-source/clan-war-v244/sources/u14-walk-nw-v2.png",
+      "sourceSha256": "7070a61185bb6b1592b57b9363070f84f8356352b59c207bd402cc1a778293a0",
+      "status": "selected-after-model-visual-review",
+      "replacementMode": "four-frame-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false
+    },
+    {
+      "id": "u14-walk-n",
+      "selectedSource": "art-source/clan-war-v244/sources/u14-walk-n-v2.png",
+      "sourceSha256": "46fe8a3cf8ae539e8925a5b57af5f6d885aaaac077234c228d52d497470f4da1",
+      "status": "selected-after-model-visual-review",
+      "replacementMode": "four-frame-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false
+    },
+    {
+      "id": "u14-walk-ne",
+      "selectedSource": "art-source/clan-war-v244/sources/u14-walk-ne-v2.png",
+      "sourceSha256": "cb41f0a5f68f3e4e25c61cbce2ea8976a7576db25ffec86ee5f90ab90787e56e",
+      "status": "selected-after-model-visual-review",
+      "replacementMode": "four-frame-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false
+    }
+  ],
+  "rejectedCorrectionVersions": [
+    {
+      "source": "art-source/clan-war-v244/sources/u07-walk-se-v2.png",
+      "sourceSha256": "193f1b04b232a15b62a9d80e1e598bc7c367c9e1f19e02acd85c77a88bed7f7d",
+      "reason": "Contact02 still repeats00; passing03 now repeats01 (regression). New genuinely opaque white patch in upper-left cell, alpha254 and border253. Do not select.",
+      "alpha": {
+        "redMax": 2,
+        "borderMax": 253,
+        "meaningfulOuterMargins": [
+          176,
+          0,
+          198,
+          38
+        ]
+      }
+    },
+    {
+      "source": "art-source/clan-war-v244/sources/u07-walk-w-v2.png",
+      "sourceSha256": "1d63af80161005eb000372efff2c049cb8a2622c00d6938853cf34e6b48a1daa",
+      "reason": "Contact02 still repeats00 with near-left leg forward; passing03 still lifts same near-left leg as01. Do not select.",
+      "alpha": {
+        "redMax": 2,
+        "borderMax": 1,
+        "meaningfulOuterMargins": [
+          131,
+          12,
+          204,
+          62
+        ]
+      }
+    }
+  ],
+  "nativeCanvasEvidence": {
+    "report": "art-source/clan-war-v244/qa/runtime-render-review.json",
+    "runtime": "@napi-rs/canvas",
+    "browserUsed": false,
+    "domEventsTested": false,
+    "scope": "Actual RTS mission, command handlers, simulation and Canvas renderer. No browser interaction or full production build is asserted.",
+    "observedRole": "W3-U07",
+    "observedDirection": "E",
+    "usedWalkFrames": [
+      "/game/clan-war/v244/directions/u07/e/walk-00.png",
+      "/game/clan-war/v244/directions/u07/e/walk-01.png",
+      "/game/clan-war/v244/directions/u07/e/walk-02.png",
+      "/game/clan-war/v244/directions/u07/e/walk-03.png"
+    ],
+    "stoppedFramesCount": 0,
+    "interpretation": "Actual engine/simulation/Canvas rendering verification without browser. This sampled U07 E walk uses all four frames; it is not browser/DOM or complete-direction animation acceptance.",
+    "imageFailureCountAtReview": 1
+  },
+  "plannedFinalPackage": {
+    "runtimePngTotal": 128,
+    "lateralPng": 64,
+    "rtsPng": 64,
+    "lateralCycles": 16,
+    "rtsDirectionalCycles": 16,
+    "status": "Final extraction and packaging performed by parent/integrator; this art review does not itself produce the final package."
+  },
+  "reviewSummary": {
+    "originalRtsSheetsInspected": 16,
+    "independentLateralSheetsInspected": 8,
+    "correctedRtsCyclesSelected": 9,
+    "rejectedCorrectionVersions": 2,
+    "seCorrectionIsSingleFrameOverride": true,
+    "unresolvedMaterialArtDefectsObserved": 0,
+    "remainingArtLimits": [
+      "No human validation or canon1:1 certification.",
+      "Still-sheet gait inspection and sampled native Canvas playback do not prove perfectly smooth foot contact under every gameplay condition."
+    ]
+  }
+}

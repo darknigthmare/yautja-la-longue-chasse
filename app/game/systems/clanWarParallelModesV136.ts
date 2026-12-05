@@ -1,5 +1,6 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
 
 /**
  * V136 — original game-prototype tactics, not declarations about the canon.
@@ -23,6 +24,8 @@ export function orderWarAssaultHoldV136(
  const mission=state.active,arena=mission?.assault;
  if(mission?.mode!=="assault"||!arena||state.sourceSha!==rules.metadata.sha256)
   return reject(state,"Assaut V6 incompatible ou inexistant.");
+ if(warAssaultSupportBlocksCombatV237(arena,teamId))
+  return reject(state,"Le soutien ou le repli général doit être terminé avant une nouvelle tenue de ligne.");
  if(!mission.teamIds.includes(teamId)||!arena.launched.includes(teamId))
   return reject(state,"Seule une équipe réellement déployée peut protéger la ligne.");
  const actor=arena.actors.find(unit=>unit.teamId===teamId&&unit.side==="ally"&&unit.hp>0);

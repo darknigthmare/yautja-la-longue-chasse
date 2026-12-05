@@ -1,0 +1,15 @@
+{
+  "id": "u07-walk-e",
+  "unitId": "W3-U07",
+  "direction": "E",
+  "ref": "/workspace/scratch/53960599b34b/yautja/public/game/clan-war/v236/directions/u07/e.png",
+  "specific": "The same double-pointed bronze combistick remains held upright in the anatomical RIGHT hand, on the near side in this view. The arm flexes subtly with the walk; keep both spear tips fully visible.",
+  "prompt": "Use case: identity-preserve. Asset type: production 2.5D RTS walking sprite animation of ONE exact existing game unit, four frames. The supplied reference is W3-U07, viewed toward screen EAST (right); preserve this exact identity, biomask silhouette, armor, spotted reptilian skin, black ringed tendrils, loin panels, clawed feet, proportions, warm weathered bronze and steel palette, painted detailed game-art finish. Camera: fixed orthographic RTS camera approximately 30 degrees above ground, same azimuth as reference, facing screen RIGHT in all four frames; never rotate toward the viewer during the gait. Draw a spacious 2 by 2 sheet containing FOUR separate newly drawn sequential walk poses of this ONE identical unit at constant scale and identical orientation: upper-left right-leg forward contact; upper-right right-leg supporting with left leg passing; lower-left left-leg forward opposite contact; lower-right left-leg supporting with right leg passing. Real alternating knees, heels and weight transfer; clear and modest motion suited to purposeful Yautja hunting locomotion, not a human parade march. The same double-pointed bronze combistick remains held upright in the anatomical RIGHT hand, on the near side in this view. The arm flexes subtly with the walk; keep both spear tips fully visible. Keep head size, armor geometry, anatomical sides and camera constant. Full silhouette in every cell, feet and all equipment safely inset; very generous truly transparent margins and clean horizontal/vertical gutters, no overlap between cells. Neutral upper-left light. Actual RGBA transparent background with clean alpha edges; remove tiny red edge contamination from the source. No floor, shadow, scenery, text, label, grid line, UI, border, motion blur, floating weapon, extra character, red edging, opaque shirt or sweater. High detail, 2048-pixel-class sheet if possible. This is a cycle, not four identical stills or mirrored copies.",
+  "startedAt": "2026-12-05T08:01:01.411Z",
+  "outputHint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-1a6b9c5e-e9a9-48fa-8606-5d1d1d51655a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "keys": [
+    "image_url",
+    "output_hint"
+  ],
+  "status": "generated"
+}
