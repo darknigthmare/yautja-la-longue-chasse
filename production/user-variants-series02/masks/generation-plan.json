@@ -1,0 +1,116 @@
+{
+  "tool": "image_gen",
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "series02-mask-gryphon",
+      "key": "gryphon",
+      "name": "Gryphon",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY upper-left cluster labeled The GRYPHON, specifically middle straight-on view (about x220 y105). Long narrow skull-shaped helmet with three rising irregular crown spikes on each side, layered jagged brow, deep angular black eye openings, tapered pointed cheek bones and skeletal lower breathing grille with separated thin vertical teeth/ribs. Preserve its uneven tapered silhouette and split center ridge.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-2d0e2df2-78a0-4cee-8584-b0410a9866de.png"
+    },
+    {
+      "id": "series02-mask-abductor",
+      "key": "abductor",
+      "name": "Abductor",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY upper-middle cluster labeled THE ABDUCTOR, specifically its middle straight-on view (x680 y175). Tall rounded squared forehead with shallow symmetrical branching relief at top, inward pinched temples, very narrow horizontal dark mesh eyes, severe downward-pointing brow, simple long triangular central nose/face plate and forked lower jaw edges. Smooth pale silver surface. No horns, no skull teeth.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-59340999-5c59-413d-ade5-c9a3d9dea911.png"
+    },
+    {
+      "id": "series02-mask-guyver-i",
+      "key": "guyver-i",
+      "name": "Predator-Guyver I",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY leftmost of the three middle-left helmets, directly labeled GUYVER I (x80 y350). Organic pale silver bio-mechanical helmet, tall narrow central forehead horn/ridge, two circular side control discs, fluted symmetrical temple grooves, round turquoise forehead orb with diamond surround, intensely slanted BLUE eye lenses. Angular closed lower mask with small central chin. Match silhouette, plates and small openings exactly.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-6d246bdb-6dc5-4401-9c8e-9b767ed3f640.png"
+    },
+    {
+      "id": "series02-mask-guyver-ii",
+      "key": "guyver-ii",
+      "name": "Predator-Guyver II",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY middle of the three middle-left helmets, directly labeled GUYVER II (x220 y350). Organic pale silver bio-mechanical helmet, tall central forehead horn/ridge, two circular side control discs, fluted symmetrical temple grooves, round turquoise forehead orb with diamond surround, intensely slanted YELLOW eye lenses. Match the specifically pictured closed lower face and sharp cheek/chin structures; do not borrow jaw geometry from adjacent I or III.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-abb5508b-ffbc-4f0a-a0de-0eb7acf0a035.png"
+    },
+    {
+      "id": "series02-mask-guyver-iii",
+      "key": "guyver-iii",
+      "name": "Predator-Guyver III",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY rightmost of the three middle-left helmets, directly labeled GUYVER III (x355 y350). Organic pale silver bio-mechanical helmet, tall central forehead horn/ridge, two circular side control discs, fluted symmetrical temple grooves, round turquoise forehead orb with diamond surround, intensely slanted RED eye lenses. Organic skeletal lower face with intricate angular cheek vents and narrow toothed vertical central chin. Match the specifically pictured lower face, do not borrow I or II.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-a615b435-276f-4f7d-a267-5c93be7eb8c0.png"
+    },
+    {
+      "id": "series02-mask-guyver-jaw-a",
+      "key": "guyver-jaw-a",
+      "name": "Predator-Guyver — mâchoire A",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY bottom-left helmet directly labeled A (x80 y650) below heading Predator-Guyver Bio Helmet JAW VARIATION. Pale silver organic biomechanical mask, central tall blade-like crown, paired circular temple discs, grooved forehead ribs and pale turquoise forehead orb, RED slanted lenses. Lower face has long single tapered pointed central chin descending, cheek mandible housings curving inward and little pointed vent. Keep the distinctive lower jaw A.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-af126df2-1c29-43a3-9051-4e66d01e5bca.png"
+    },
+    {
+      "id": "series02-mask-guyver-jaw-b",
+      "key": "guyver-jaw-b",
+      "name": "Predator-Guyver — mâchoire B",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY lower-left middle helmet directly labeled B (x220 y650) below heading Predator-Guyver Bio Helmet JAW VARIATION. Pale silver organic biomechanical mask, central tall blade-like crown, paired circular temple discs, grooved forehead ribs and pale turquoise forehead orb, RED slanted lenses. Lower face has broad flat-bottomed angular central chin plate with forked diagonal ribs and more closed squared jaw, unlike pointed A or spread C. Keep jaw B geometry.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-d590beba-b3c9-45f4-a61d-ed52a8da8f5b.png"
+    },
+    {
+      "id": "series02-mask-guyver-jaw-c",
+      "key": "guyver-jaw-c",
+      "name": "Predator-Guyver — mâchoire C",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY lower-left rightmost helmet directly labeled C (x355 y650) below heading Predator-Guyver Bio Helmet JAW VARIATION. Pale silver organic biomechanical mask, central tall blade-like crown, paired circular temple discs, grooved forehead ribs and pale turquoise forehead orb, RED slanted lenses. Lower face has extended split spread cheek/mandible blades and multi-pointed jagged chin, unlike A and B. Keep jaw C geometry.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-bb06d54f-3678-4de0-a903-e647ed180945.png"
+    },
+    {
+      "id": "series02-mask-falmer-covered",
+      "key": "falmer-covered",
+      "name": "Falmer — fermé",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY middle cluster row marked Cover under FALMER BIO HELMET, specifically straight-on middle view x655 y438. Dark graphite/silver organic faceplate with high pointed upswept lateral horns, upper crown swept into petal-like ridges, long narrow pointed center beak, curling intertwined ribs and tiny recessed eyes. Lower face is CLOSED with overlapping central plates forming an enclosed tapered pointed mask. It is not the Open lower row.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-c8221b10-7ce9-4685-8a53-e56cceb7f569.png"
+    },
+    {
+      "id": "series02-mask-falmer-open",
+      "key": "falmer-open",
+      "name": "Falmer — ouvert",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY bottom middle cluster row marked Open under FALMER BIO HELMET, specifically straight-on middle view x655 y655. Dark graphite/silver organic faceplate with high pointed upswept lateral horns, upper crown swept into petal-like ridges, long narrow center beak, curling intertwined ribs and tiny recessed eyes. Lower face is OPEN with two sweeping tapering mandible blades separated by a large transparent central gap; no creature face under it, empty wearable shell. Preserve same upper helmet as Cover version. Input image 3 is the matching generated covered-shell mask: preserve its upper half, shading and scale as closely as possible while making the lower plates open into the two long separated mandible hooks visible in the selected Open source.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-f552e12e-ff83-4855-9503-a0013cf0d4a2.png"
+    },
+    {
+      "id": "series02-mask-predator-skull",
+      "key": "predator-skull",
+      "name": "Predator Skull",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY top-right drawing labeled PREDATOR SKULL. Skull-like sculptural wearable Yautja mask, high tall cranial plate mass of overlapping irregular layered bony scales, central raised ridge, broad crown narrowing to deep low eye sockets, many little side spikes, extremely deep tapered jaw with many long vertical tooth-like ribs and protruding hooked mandibular bones. Convert the drawn three-quarter to straight-on symmetrically while preserving plate silhouette. Neutral dark bone-gray reference, no skin or dreads.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "status": "blocked",
+      "error": "image generation output rejected by safety system: moderation_blocked, category other",
+      "requestId": "1e2e5873-e27a-46b4-89be-1d58aa73b959"
+    },
+    {
+      "id": "series02-mask-cetanu-bio",
+      "key": "cetanu-bio",
+      "name": "Cetanu Bio",
+      "prompt": "Use case: identity-preserve / game equipment sprite. Input image 1 is the design sheet; input image 2 is ONLY the existing game's detailed realistic hand-painted 2D finish, NOT its helmet design. Create ONE isolated wearable Yautja biomask component for modular character customisation. FRONT ORTHOGRAPHIC, upright, centered, no camera tilt, entire helmet including every spike/tip, 12% empty alpha gutter on every side. Faithfully preserve the selected reference's geometry, silhouette, ornament layout and distinguishing features. Translate grayscale portions to restrained neutral aged silver/graphite with subtle material shading, no new ornament. No head, flesh, eyes behind lenses, hair, dreadlocks, neck, shoulders, body, pedestal, floor, shadow, scene, text, labels or signature. Genuine transparent alpha background, no solid/gradient color or checkerboard painted behind it. Crisp silhouette and upper-left studio shading compatible with the game. Design selection: ONLY bottom-right drawing labeled CETANU BIO. Elongated mask covered entirely in overlapping angular rock/bone armor scales, fan of many triangular swept-back spikes along both sides and top, unusually concealed narrow eyes under scale plates, pointed projecting center face plate and tiny lower cheek protrusions. NO exposed teeth, no skeletal jaw, no eye glow; broad spiked segmented crown tapering to narrow rounded pointed chin. Convert three-quarter reference to front while conserving exact plate style.",
+      "reference": "dd6936f95427a772e81e2cb3eb96824e.webp",
+      "artStatus": "generated-unvalidated",
+      "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-334bfd9f-ef05-404e-97ed-9d22840c35ec.png"
+    }
+  ]
+}

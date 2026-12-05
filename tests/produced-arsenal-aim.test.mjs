@@ -178,7 +178,7 @@ test("native aim compensates real articulated hand rotation while preserving gri
 
 test("the actual DOM and Canvas agree on native firing axes and exact grips on both sides", t => {
   const entries = nativeEntriesFor(["rifle", "energy-rifle", "spear-gun", "grappling-hook", "yautja-bow"],
-    [...HISTORICAL_FIREARMS, "lasershot-grappling-hook-neca", "yautja-bow-phg"]);
+    [...HISTORICAL_FIREARMS, "lasershot-grappling-hook-neca", "yautja-bow-phg", "handheld-plasma-caster-phg"]);
   t.diagnostic(`${entries.length} installed native models, including every historical firearm and grapple`);
   for (const entry of entries) for (const facing of [-1, 1]) for (const localAim of [-0.5, 0, 0.5]) {
     const aimAngle = facing > 0 ? localAim : Math.PI - localAim;

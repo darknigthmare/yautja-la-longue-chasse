@@ -27,7 +27,9 @@ const fixture = { schemaVersion: 1, variants: [], parts: [] };
 for (const variantId of ["ref-a", "ref-b"]) {
   const parts = [...anatomy, ["mask", "head", 70], ["chest", "torso", 35], ["dreads", "head", 10],
     ["gauntlet-back", "armBackLower", 30.5], ["knee-back", "legBackLower", 44], ["knee-front", "legFrontLower", 46],
-    ["backpack", "torso", 8], ["loincloth", "pelvis", 54], ["glove-back", "handBack", 55],
+    ["backpack", "torso", 8], ["loincloth", "pelvis", 54], ["cape", "torso", 5], ["neck-wrap", "torso", 66],
+    ["chest-accent", "torso", 45], ["cables", "torso", 45], ["glove-back", "handBack", 55],
+    ["upper-arm-armor-back", "armBackUpper", 43], ["upper-arm-armor-front", "armFrontUpper", 43],
     ["glove-front", "handFront", 56], ["hip-clothing", "pelvis", 28],
     ["thigh-clothing-back", "legBackUpper", 25], ["thigh-clothing-front", "legFrontUpper", 31],
     ["shin-clothing-back", "legBackLower", 28], ["shin-clothing-front", "legFrontLower", 33]].map(([slot, bone, z]) => ({ id: `${variantId}-${slot}`, variantId,
@@ -39,6 +41,14 @@ for (const variantId of ["ref-a", "ref-b"]) {
     artStatus: "generated-unvalidated", fidelityNote: "Fixture sans validation artistique", bindPoints,
     defaultPartIds: parts.map(part => part.id), weaponEntryIds: [] });
 }
+fixture.accessoryCollections = [{ id: "mask-sheet", name: "Planche de biomasks", referenceId: "mask-source",
+  referenceSrc: "/assets/user-variants/mask-sheet/reference.webp", artStatus: "generated-unvalidated",
+  fidelityNote: "Pièces provenant d’une planche, sans corps attribué." }];
+fixture.parts.push({ id: "sheet-mask", variantId: "mask-sheet", slot: "mask", bone: "head", z: 70,
+  name: "Biomask autonome", src: "/assets/user-variants/mask-sheet/biomask.png",
+  placement: { x: 98, y: 29, width: 65, height: 75 }, removable: true });
+fixture.variants[0].mountStudy = { name: "Monture de référence", src: "/assets/user-variants/ref-a/mount.png",
+  fidelityNote: "Étude statique du sujet associé." };
 const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/userHunterVariants.ts";
@@ -76,6 +86,77 @@ test("incomplete anatomy, duplicate identities and wrong bone attachments cannot
   const wrongBone = clone(fixture);
   wrongBone.parts.find(part => part.id === "ref-a-head").bone = "handFront";
   assert.deepEqual(m.compileUserHunterVariants(wrongBone).variants.map(v => v.id), ["ref-b"]);
+});
+
+test("an accessory collection adds equipment without becoming a selectable body or admitting anatomy", () => {
+  const compiled = m.compileUserHunterVariants(fixture);
+  assert.deepEqual(compiled.variants.map(item => item.id), ["ref-a", "ref-b"]);
+  assert.equal(compiled.accessoryCollections[0].id, "mask-sheet");
+  assert.equal(compiled.parts.find(part => part.id === "sheet-mask").slot, "mask");
+  assert.strictEqual(m.selectUserHunterVariant(chosen(), "mask-sheet").userVariant.variantId, "ref-a");
+  const injected = clone(fixture);
+  injected.parts.push({ ...injected.parts[0], id: "sheet-head", variantId: "mask-sheet" });
+  assert.ok(!m.compileUserHunterVariants(injected).parts.some(part => part.id === "sheet-head"));
+  const locked = clone(fixture);
+  locked.parts.find(part => part.id === "sheet-mask").removable = false;
+  assert.equal(m.compileUserHunterVariants(locked).accessoryCollections.length, 0);
+  const duplicate = clone(fixture);
+  duplicate.accessoryCollections.push(duplicate.accessoryCollections[0]);
+  assert.ok(!m.compileUserHunterVariants(duplicate).parts.some(part => part.id === "sheet-mask"));
+  const unsafe = clone(fixture);
+  unsafe.accessoryCollections[0].referenceSrc = "https://invalid.example/mask.png";
+  assert.equal(m.compileUserHunterVariants(unsafe).accessoryCollections.length, 0);
+});
+
+test("an independent mask survives the real campaign writer and removes only its equipment layer", () => {
+  const save = legacy();
+  save.appearance = m.selectUserHunterPart(chosen(), "mask", "sheet-mask");
+  assert.equal(m.userHunterVariantParts(save.appearance).find(part => part.slot === "mask").id, "sheet-mask");
+  const map = new Map(), storage = { getItem: key => map.get(key) ?? null,
+    setItem: (key, value) => map.set(key, value), removeItem: key => map.delete(key) };
+  assert.equal(m.writeSaveWithStatus(save, storage, "independent-mask").persisted, true);
+  const loaded = m.loadSave(storage, "independent-mask");
+  assert.deepEqual(loaded.appearance.userVariant, save.appearance.userVariant);
+  assert.equal(m.userHunterVariantParts(loaded.appearance, false).some(part => part.slot === "mask"), false);
+  assert.equal(m.userHunterVariantParts(loaded.appearance, false).filter(part => anatomy.some(([slot]) => slot === part.slot)).length, 15);
+  const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: loaded.appearance, onChange() {} }));
+  assert.match(markup, /Biomask autonome · Planche de biomasks/);
+  assert.match(markup, /data-user-accessory-references/);
+  assert.match(markup, /\/assets\/user-variants\/mask-sheet\/reference.webp/);
+  const invalidOverride = m.normalizeUserHunterVariant({ variantId: "ref-a", partOverrides: { torso: "sheet-mask" } });
+  assert.deepEqual(invalidOverride.partOverrides, {});
+});
+
+test("mount study metadata is available to inspect without entering the biped layers", () => {
+  const variant = m.userHunterVariantById("ref-a");
+  assert.equal(variant.mountStudy.name, "Monture de référence");
+  assert.ok(!m.userHunterVariantParts(chosen()).some(part => part.src === variant.mountStudy.src));
+  const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: chosen(), onChange() {} }));
+  assert.match(markup, /Étude de monture/);
+  assert.doesNotMatch(markup, /src="\/assets\/user-variants\/ref-a\/mount.png"/);
+  const unsafe = clone(fixture);
+  unsafe.variants[0].mountStudy.src = "/assets/user-variants/../../private.png";
+  assert.deepEqual(m.compileUserHunterVariants(unsafe).variants.map(item => item.id), ["ref-b"]);
+});
+
+test("extra torso pieces and upper-arm armour detach and persist without replacing the other equipment", () => {
+  for (const [slot, bone, z] of [["neck-wrap", "torso", 66], ["chest-accent", "torso", 45], ["cables", "torso", 45],
+    ["upper-arm-armor-back", "armBackUpper", 43], ["upper-arm-armor-front", "armFrontUpper", 43]]) {
+    const selected = m.selectUserHunterPart(chosen(), slot, `ref-b-${slot}`);
+    const extra = m.userHunterVariantParts(selected).find(part => part.slot === slot);
+    assert.equal(extra.bone, bone);
+    assert.equal(extra.z, z);
+    const removed = m.selectUserHunterPart(selected, slot, null);
+    assert.equal(m.userHunterVariantParts(removed).some(part => part.slot === slot), false);
+    assert.deepEqual(m.userHunterVariantParts(removed), m.userHunterVariantParts(selected).filter(part => part.slot !== slot));
+    const save = legacy(); save.appearance = removed;
+    const map = new Map(), storage = { getItem: key => map.get(key) ?? null,
+      setItem: (key, value) => map.set(key, value), removeItem: key => map.delete(key) };
+    assert.equal(m.writeSaveWithStatus(save, storage, "torso-accessory").persisted, true);
+    assert.equal(m.loadSave(storage, "torso-accessory").appearance.userVariant.partOverrides[slot], null);
+    assert.equal(m.userHunterVariantParts(removed).find(part => part.slot === "chest").id, "ref-a-chest");
+    assert.equal(m.userHunterVariantParts(removed).find(part => part.slot === "cape").id, "ref-a-cape");
+  }
 });
 
 test("whole-character selection preserves existing identity controls and weapon choices", () => {
@@ -172,7 +253,7 @@ test("source bind pose reconstructs exactly; retargeted weapon grip moves with t
 });
 
 test("DOM and Canvas use identical parts, order, affine matrices and native placements through six poses", () => {
-  const appearance = m.selectUserHunterPart(chosen(), "chest", "ref-b-chest");
+  const appearance = m.selectUserHunterPart(m.selectUserHunterPart(chosen(), "chest", "ref-b-chest"), "mask", "sheet-mask");
   for (const pose of ["idle", "run", "jump", "fall", "climb", "extract"]) for (const facing of [-1, 1]) {
     const frame = m.solveHunterRig({ pose, facing, phase: .34, speed: 240, verticalVelocity: 0, extractionProgress: 0, recoil: 0 });
     const layers = m.userHunterVariantLayers(appearance, frame, true);

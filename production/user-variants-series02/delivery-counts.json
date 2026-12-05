@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "characters": 16,
+  "anatomy": 240,
+  "gear": 224,
+  "weapons": 16,
+  "standaloneMaskAppearances": 11,
+  "standaloneMaskModels": 10,
+  "staticMountStudies": 2,
+  "playableMountsAdded": 0,
+  "catalogue": {
+    "variants": 45,
+    "parts": 1314,
+    "arsenalAssets": 129,
+    "arsenalEntries": 110
+  },
+  "preservation": {
+    "variants": {
+      "preserved": 29,
+      "status": "PASS"
+    },
+    "parts": {
+      "preserved": 839,
+      "status": "PASS"
+    },
+    "accessoryCollections": {
+      "preserved": 0,
+      "status": "PASS"
+    },
+    "arsenalAssets": {
+      "preserved": 113,
+      "status": "PASS"
+    },
+    "arsenalEntries": {
+      "preserved": 94,
+      "status": "PASS"
+    }
+  },
+  "browser": {
+    "status": "PASS",
+    "scenarios": 12,
+    "poseDirectionCombinations": 192,
+    "reviewedNewCharacters": 16,
+    "javascriptErrors": 0,
+    "unexpectedMissingAssets": 0
+  },
+  "artStatus": "generated-unvalidated",
+  "certifiedOneToOne": false,
+  "missingOutputs": [
+    "series02-red-marked-blades",
+    "series02-radiant-dreads",
+    "series02-mask-predator-skull"
+  ],
+  "limitationsFile": "docs/USER_REFERENCE_VARIANTS_SERIES02.md"
+}

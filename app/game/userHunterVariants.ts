@@ -8,8 +8,9 @@ export const USER_HUNTER_BODY_SLOTS = ["head", "torso", "pelvis", "upper-arm-bac
   "forearm-back", "forearm-front", "hand-back", "hand-front", "thigh-back", "thigh-front",
   "shin-back", "shin-front", "foot-back", "foot-front"] as const;
 export const USER_HUNTER_EQUIPMENT_SLOTS = ["mask", "dreads", "chest", "shoulder-back", "shoulder-front",
+  "upper-arm-armor-back", "upper-arm-armor-front",
   "gauntlet-back", "gauntlet-front", "glove-back", "glove-front", "belt", "loincloth", "hip-clothing", "thigh-clothing-back", "thigh-clothing-front", "shin-clothing-back", "shin-clothing-front", "thigh-armor-back", "thigh-armor-front", "knee-back", "knee-front", "greave-back",
-  "greave-front", "foot-armor-back", "foot-armor-front", "backpack", "cape", "trophies"] as const;
+  "greave-front", "foot-armor-back", "foot-armor-front", "backpack", "cape", "neck-wrap", "chest-accent", "cables", "trophies"] as const;
 export const USER_HUNTER_SLOTS = [...USER_HUNTER_BODY_SLOTS, ...USER_HUNTER_EQUIPMENT_SLOTS] as const;
 export type UserHunterSlot = typeof USER_HUNTER_SLOTS[number];
 export interface UserHunterVariantSelection {
@@ -34,6 +35,8 @@ export interface UserHunterVariant {
   readonly description: string;
   readonly fullBodySrc: string;
   readonly referenceSrc?: string;
+  /** Associated art is inspected separately; it never replaces the biped's rig or collision shape. */
+  readonly mountStudy?: { readonly name: string; readonly src: string; readonly fidelityNote: string };
   /** Measured source joints in rig pixels; absent means the historical rig registration. */
   readonly bindPoints?: Readonly<Partial<Record<HunterRigBoneId, { readonly x: number; readonly y: number }>>>;
   readonly artStatus: "generated-unvalidated";
@@ -41,9 +44,19 @@ export interface UserHunterVariant {
   readonly defaultPartIds: readonly string[];
   readonly weaponEntryIds: readonly string[];
 }
+/** A mask sheet can supply equipment without inventing a complete character for each mask. */
+export interface UserHunterAccessoryCollection {
+  readonly id: string;
+  readonly name: string;
+  readonly referenceId: string;
+  readonly referenceSrc?: string;
+  readonly artStatus: "generated-unvalidated";
+  readonly fidelityNote: string;
+}
 export interface UserHunterCatalogue {
   readonly variants: readonly UserHunterVariant[];
   readonly parts: readonly UserHunterPart[];
+  readonly accessoryCollections: readonly UserHunterAccessoryCollection[];
 }
 
 export const USER_HUNTER_SLOT_LABELS: Readonly<Record<UserHunterSlot, string>> = {
@@ -53,6 +66,7 @@ export const USER_HUNTER_SLOT_LABELS: Readonly<Record<UserHunterSlot, string>> =
   "thigh-front": "Cuisse avant", "shin-back": "Jambe arrière", "shin-front": "Jambe avant",
   "foot-back": "Pied arrière", "foot-front": "Pied avant", mask: "Biomask", dreads: "Dreadlocks",
   chest: "Plastron", "shoulder-back": "Épaulière arrière", "shoulder-front": "Épaulière avant",
+  "upper-arm-armor-back": "Armure de bras arrière", "upper-arm-armor-front": "Armure de bras avant",
   "gauntlet-back": "Gantelet arrière", "gauntlet-front": "Gantelet avant", belt: "Ceinture", loincloth: "Pagne",
   "glove-back": "Gant arrière", "glove-front": "Gant avant",
   "hip-clothing": "Vêtement du bassin", "thigh-clothing-back": "Vêtement de cuisse arrière",
@@ -61,7 +75,8 @@ export const USER_HUNTER_SLOT_LABELS: Readonly<Record<UserHunterSlot, string>> =
   "thigh-armor-back": "Armure de cuisse arrière", "thigh-armor-front": "Armure de cuisse avant",
   "knee-back": "Genouillère arrière", "knee-front": "Genouillère avant", backpack: "Support dorsal",
   "greave-back": "Grève arrière", "greave-front": "Grève avant", "foot-armor-back": "Armure de pied arrière",
-  "foot-armor-front": "Armure de pied avant", cape: "Cape", trophies: "Trophées",
+  "foot-armor-front": "Armure de pied avant", cape: "Cape", "neck-wrap": "Étoffe d’épaule",
+  "chest-accent": "Plaque pectorale", cables: "Faisceau de câbles", trophies: "Trophées",
 };
 const SLOT_BONES: Readonly<Record<UserHunterSlot, HunterRigBoneId>> = {
   head: "head", torso: "torso", pelvis: "pelvis", "upper-arm-back": "armBackUpper", "upper-arm-front": "armFrontUpper",
@@ -69,13 +84,14 @@ const SLOT_BONES: Readonly<Record<UserHunterSlot, HunterRigBoneId>> = {
   "thigh-back": "legBackUpper", "thigh-front": "legFrontUpper", "shin-back": "legBackLower", "shin-front": "legFrontLower",
   "foot-back": "footBack", "foot-front": "footFront", mask: "head", dreads: "head", chest: "torso",
   "shoulder-back": "armBackUpper", "shoulder-front": "armFrontUpper", "gauntlet-back": "armBackLower",
+  "upper-arm-armor-back": "armBackUpper", "upper-arm-armor-front": "armFrontUpper",
   "gauntlet-front": "armFrontLower", belt: "pelvis", loincloth: "pelvis", "thigh-armor-back": "legBackUpper", "thigh-armor-front": "legFrontUpper",
   "glove-back": "handBack", "glove-front": "handFront",
   "hip-clothing": "pelvis", "thigh-clothing-back": "legBackUpper", "thigh-clothing-front": "legFrontUpper",
   "shin-clothing-back": "legBackLower", "shin-clothing-front": "legFrontLower",
   "knee-back": "legBackLower", "knee-front": "legFrontLower", backpack: "torso",
   "greave-back": "legBackLower", "greave-front": "legFrontLower", "foot-armor-back": "footBack", "foot-armor-front": "footFront",
-  cape: "torso", trophies: "pelvis",
+  cape: "torso", "neck-wrap": "torso", "chest-accent": "torso", cables: "torso", trophies: "pelvis",
 };
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
 const id = (value: unknown): value is string => typeof value === "string" && /^[a-z0-9][a-z0-9-]*$/.test(value);
@@ -93,9 +109,10 @@ const uniqueIds = (values: readonly unknown[]): Set<string> => {
 /** Invalid records never borrow a different character's anatomy or create selectable broken presets. */
 export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
   if (!object(raw) || raw.schemaVersion !== 1 || !Array.isArray(raw.variants) || !Array.isArray(raw.parts)) {
-    return { variants: [], parts: [] };
+    return { variants: [], parts: [], accessoryCollections: [] };
   }
-  const uniqueParts = uniqueIds(raw.parts), uniqueVariants = uniqueIds(raw.variants);
+  const rawCollections = Array.isArray(raw.accessoryCollections) ? raw.accessoryCollections : [];
+  const uniqueParts = uniqueIds(raw.parts), uniqueOwners = uniqueIds([...raw.variants, ...rawCollections]);
   const parts: UserHunterPart[] = [];
   for (const value of raw.parts) {
     if (!object(value) || !id(value.id) || !uniqueParts.has(value.id) || !id(value.variantId) || !slot(value.slot)
@@ -110,12 +127,14 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
   const partById = new Map(parts.map(part => [part.id, part]));
   const variants: UserHunterVariant[] = [];
   for (const value of raw.variants) {
-    if (!object(value) || !id(value.id) || !uniqueVariants.has(value.id) || !text(value.name) || !text(value.referenceId)
+    if (!object(value) || !id(value.id) || !uniqueOwners.has(value.id) || !text(value.name) || !text(value.referenceId)
       || !text(value.description) || !asset(value.fullBodySrc) || (value.referenceSrc !== undefined && !asset(value.referenceSrc))
       || value.artStatus !== "generated-unvalidated" || !text(value.fidelityNote) || !Array.isArray(value.defaultPartIds)
       || !value.defaultPartIds.every(id) || new Set(value.defaultPartIds).size !== value.defaultPartIds.length
       || !Array.isArray(value.weaponEntryIds) || !value.weaponEntryIds.every(id)
       || new Set(value.weaponEntryIds).size !== value.weaponEntryIds.length) continue;
+    if (value.mountStudy !== undefined && (!object(value.mountStudy) || !text(value.mountStudy.name)
+      || !asset(value.mountStudy.src) || !text(value.mountStudy.fidelityNote))) continue;
     if (value.bindPoints !== undefined && (!object(value.bindPoints) || Object.entries(value.bindPoints).some(([bone, point]) =>
       !Object.hasOwn(HUNTER_RIG_BIND_POINTS, bone) || !object(point) || !finite(point.x) || !finite(point.y)
       || point.x < -256 || point.x > 512 || point.y < -384 || point.y > 768))) continue;
@@ -124,18 +143,38 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
       || new Set(defaults.map(part => part!.slot)).size !== defaults.length
       || !USER_HUNTER_BODY_SLOTS.every(key => defaults.some(part => part!.slot === key))) continue;
     variants.push(Object.freeze({ ...value, defaultPartIds: Object.freeze([...value.defaultPartIds]),
-      weaponEntryIds: Object.freeze([...value.weaponEntryIds]) }) as unknown as UserHunterVariant);
+      weaponEntryIds: Object.freeze([...value.weaponEntryIds]),
+      ...(value.mountStudy ? { mountStudy: Object.freeze({ ...value.mountStudy }) } : {}) }) as unknown as UserHunterVariant);
   }
   const admitted = new Set(variants.map(variant => variant.id));
-  return Object.freeze({ variants: Object.freeze(variants), parts: Object.freeze(parts.filter(part => admitted.has(part.variantId))) });
+  const accessoryCollections: UserHunterAccessoryCollection[] = [];
+  for (const value of rawCollections) {
+    if (!object(value) || !id(value.id) || !uniqueOwners.has(value.id) || !text(value.name) || !text(value.referenceId)
+      || (value.referenceSrc !== undefined && !asset(value.referenceSrc))
+      || value.artStatus !== "generated-unvalidated" || !text(value.fidelityNote)
+      || !parts.some(part => part.variantId === value.id && !bodySlot(part.slot) && part.removable)) continue;
+    accessoryCollections.push(Object.freeze({ ...value }) as unknown as UserHunterAccessoryCollection);
+  }
+  const accessories = new Set(accessoryCollections.map(collection => collection.id));
+  return Object.freeze({ variants: Object.freeze(variants), accessoryCollections: Object.freeze(accessoryCollections),
+    parts: Object.freeze(parts.filter(part => admitted.has(part.variantId)
+      || accessories.has(part.variantId) && !bodySlot(part.slot) && part.removable)) });
 }
 
 export const USER_HUNTER_CATALOGUE = compileUserHunterVariants(manifest);
 export const USER_HUNTER_VARIANTS = USER_HUNTER_CATALOGUE.variants;
 export const USER_HUNTER_PARTS = USER_HUNTER_CATALOGUE.parts;
+export const USER_HUNTER_ACCESSORY_COLLECTIONS = USER_HUNTER_CATALOGUE.accessoryCollections;
 
 export function userHunterVariantById(value: unknown, catalogue = USER_HUNTER_CATALOGUE): UserHunterVariant | null {
   return typeof value === "string" ? catalogue.variants.find(variant => variant.id === value) ?? null : null;
+}
+export function userHunterAccessoryCollectionById(value: unknown, catalogue = USER_HUNTER_CATALOGUE): UserHunterAccessoryCollection | null {
+  return typeof value === "string" ? catalogue.accessoryCollections.find(collection => collection.id === value) ?? null : null;
+}
+export function userHunterPartOwnerName(part: UserHunterPart, catalogue = USER_HUNTER_CATALOGUE): string {
+  return userHunterVariantById(part.variantId, catalogue)?.name
+    ?? userHunterAccessoryCollectionById(part.variantId, catalogue)?.name ?? part.variantId;
 }
 export function normalizeUserHunterVariant(raw: unknown, catalogue = USER_HUNTER_CATALOGUE): UserHunterVariantSelection | undefined {
   if (!object(raw) || !userHunterVariantById(raw.variantId, catalogue)) return undefined;

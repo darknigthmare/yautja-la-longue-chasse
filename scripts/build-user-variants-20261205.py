@@ -232,7 +232,10 @@ def build_one(subject, reference, layout):
     bodies.sort(key=lambda c:c['crop'][0])
     if len(bodies)<2 and not ('full' in layout and 'body' in layout):
         raise ValueError(f'{vid}: expected two full-size bodies')
-    fullrect=layout.get('full',bodies[0]['crop']); bodyrect=layout.get('body',bodies[1]['crop'])
+    # Explicit reviewed rectangles also work when touching silhouettes form one
+    # component. Do not evaluate an unavailable detected-body fallback eagerly.
+    fullrect=layout['full'] if 'full' in layout else bodies[0]['crop']
+    bodyrect=layout['body'] if 'body' in layout else bodies[1]['crop']
     full,_=crop(image,fullrect,polygon=layout.get('fullPolygon')); base,_=crop(image,bodyrect,polygon=layout.get('bodyPolygon'))
     if layout.get('bodyFile'):
         override=clean(Image.open(PROD/layout['bodyFile']))

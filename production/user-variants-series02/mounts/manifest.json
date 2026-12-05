@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "tool": "image_gen",
+  "artStatus": "generated-unvalidated",
+  "nativePixelsUnmodified": true,
+  "playableMountedRig": false,
+  "assets": [
+    {
+      "id": "series02-rhino-rider",
+      "name": "Rhinocéros blindé et cavalier",
+      "path": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+      "sourceFilename": "123b10ea60fe83ad955102ff72bdc8fa.webp",
+      "sourceSha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+      "bytes": 2573177,
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "fullyTransparentPixels": 855612,
+      "lowAlphaPixels1to15": 56362,
+      "visiblePixels": 655653,
+      "boundsThreshold": "alpha>64",
+      "bounds": [
+        16,
+        29,
+        1518,
+        982
+      ],
+      "edgeVisiblePixels": 0,
+      "regions": [
+        {
+          "role": "mounted-study",
+          "rect": [
+            4,
+            18,
+            577,
+            945
+          ]
+        },
+        {
+          "role": "mount-without-rider",
+          "rect": [
+            585,
+            311,
+            520,
+            655
+          ]
+        },
+        {
+          "role": "forehead-barding",
+          "rect": [
+            1198,
+            24,
+            269,
+            266
+          ]
+        },
+        {
+          "role": "flank-barding-back",
+          "rect": [
+            1132,
+            292,
+            210,
+            217
+          ]
+        },
+        {
+          "role": "flank-barding-front",
+          "rect": [
+            1337,
+            288,
+            195,
+            223
+          ]
+        },
+        {
+          "role": "saddle",
+          "rect": [
+            1145,
+            506,
+            361,
+            250
+          ]
+        },
+        {
+          "role": "harness",
+          "rect": [
+            1148,
+            729,
+            380,
+            273
+          ]
+        }
+      ],
+      "regionsStatus": "manually-proposed-rectangles-not-exported-or-runtime-validated",
+      "notes": [
+        "Le cavalier et le rhino conservent la palette monochrome, les plaques blanches marquées et la longue corne. La vue latérale, le côté opposé et l’arrière sont reconstruits depuis une référence frontale.",
+        "Une correction localisée via imagegen retire l’anneau métallique du corps seul ; la première sortie et son empreinte restent conservées en v1. Le nouvel output reste natif, sans retouche logicielle des pixels.",
+        "Le corps monté et le corps seul ont une pose globalement proche, mais ne constituent pas une superposition rigoureusement identique.",
+        "La correction conserve la composition mais peut recomposer des microdétails hors de la zone demandée ; elle ne constitue pas un patch pixel-identique."
+      ],
+      "artStatus": "generated-unvalidated",
+      "supersededOriginal": {
+        "path": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit-v1.png",
+        "sha256": "c87a1ba3ab36314be1fd1db3dcef207fbf50a174a53f3357562bc283f1121ec5",
+        "bytes": 2627866
+      }
+    },
+    {
+      "id": "series02-biomech-rider",
+      "name": "Monture biomécanique à tête allongée et cavalier",
+      "path": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+      "sourceFilename": "97326b26b90e0ace3653e8ff3de516f7.webp",
+      "sourceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "bytes": 2542688,
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "fullyTransparentPixels": 872859,
+      "lowAlphaPixels1to15": 116602,
+      "visiblePixels": 572935,
+      "boundsThreshold": "alpha>64",
+      "bounds": [
+        18,
+        12,
+        1523,
+        1002
+      ],
+      "edgeVisiblePixels": 0,
+      "regions": [
+        {
+          "role": "muzzle-barding",
+          "rect": [
+            1230,
+            79,
+            207,
+            104
+          ]
+        },
+        {
+          "role": "chest-barding-back",
+          "rect": [
+            1130,
+            202,
+            186,
+            215
+          ]
+        },
+        {
+          "role": "chest-barding-front",
+          "rect": [
+            1341,
+            196,
+            184,
+            217
+          ]
+        },
+        {
+          "role": "flank-barding",
+          "rect": [
+            1084,
+            433,
+            192,
+            282
+          ]
+        },
+        {
+          "role": "saddle",
+          "rect": [
+            1245,
+            415,
+            286,
+            295
+          ]
+        },
+        {
+          "role": "harness",
+          "rect": [
+            1085,
+            714,
+            424,
+            276
+          ]
+        }
+      ],
+      "regionsStatus": "manually-proposed-rectangles-not-exported-or-runtime-validated",
+      "notes": [
+        "La monture conserve la tête allongée, le long cou, la peau biomécanique sombre et le bardage bronze. Le revers et les parties cachées sont reconstruits.",
+        "Le cavalier, le corps seul et les plaques sont distingués ; cette étude fixe ne fournit aucune animation de monture.",
+        "L’angle et certaines pièces de sellerie sont interprétés à partir de la sculpture, qui ne montre pas tout son équipement.",
+        "Les emprises rectangulaires du museau monté et de la queue du corps seul se chevauchent dans la planche, malgré des silhouettes séparées. Pas de rectangle d’extraction simple fourni pour ces deux figures ; une isolation polygonale reste nécessaire."
+      ],
+      "artStatus": "generated-unvalidated"
+    }
+  ]
+}
