@@ -1,8 +1,8 @@
 import type { SaveGame } from '../types';
 import type { ClanShipRoomId } from './clanShipDocking';
 import { CLAN_SHIP_INTERIOR_METRICS, CLAN_SHIP_INTERIOR_ROOMS, isClanShipInteriorWalkable } from './clanShipInterior';
-import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, evaluateClanShipRecruit, inspectClanShipOperations, type ClanShipContractId, type ClanShipNpcId } from './clanShipOperations';
-import { availableClanResidenceCrew, type CompanionCampaign } from './companionResidence';
+import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, type ClanShipContractId, type ClanShipNpcId } from './clanShipOperations';
+import type { CompanionCampaign } from './companionResidence';
 import { CLAN_SHIP_TROPHY_CASE, clanShipTrophyConclusion, emptyClanShipTrophyCase,
   type ClanShipTrophyCaseView, type ClanShipTrophyConclusion } from './clanShipTrophyCase';
 import { CLAN_SHIP_TROPHY_HEARING_TARGET, clanShipTrophyHearingPresence, clanShipTrophyHearingView, clanShipTrophyWitnessPost,
@@ -56,7 +56,9 @@ export interface ClanShipIncidentEvent {
   revision: number; type: ClanShipIncidentOperation; observation: ClanShipIncidentObservation;
   branch?: ClanShipIncidentBranch;
   conclusion?: ClanShipTrophyConclusion;
-  interlocutor?: 'cold-trace' | 'ash-scar';
+  /** Older maintenance acceptances have no named speaker and keep their
+   * original object location. New meetings record the actual officer. */
+  interlocutor?: 'cold-trace' | 'ash-scar' | 'threshold-guard' | 'iron-claw';
 }
 export interface ClanShipIncidentRun { id: ClanShipIncidentId; events: ClanShipIncidentEvent[] }
 export interface ClanShipIncidentsState {
@@ -110,8 +112,8 @@ const emptyView = (id: ClanShipIncidentId): ClanShipIncidentView => ({ id, accep
 
 /** Dialogues follow the real resident after a refit. Historical events keep the
  * room of the meeting; a later reassignment never rewrites a recorded witness. */
-export function clanShipIncidentInterlocutor(id: ClanShipIncidentId, type: ClanShipIncidentOperation): 'cold-trace' | 'ash-scar' | null {
-  if (id !== 'contested-trophy') return null;
+export function clanShipIncidentInterlocutor(id: ClanShipIncidentId, type: ClanShipIncidentOperation): NonNullable<ClanShipIncidentEvent['interlocutor']> | null {
+  if (id !== 'contested-trophy') return type === 'accept' ? id === 'sealed-lot' ? 'threshold-guard' : 'iron-claw' : null;
   return type === 'accept' || type === 'conclude-provenance' ? 'cold-trace'
     : type === 'hear-veteran' || type === 'acknowledge-provenance' ? 'ash-scar' : null;
 }
@@ -138,7 +140,7 @@ export function evaluateClanShipIncidentPresence(save: ClanShipIncidentCampaign,
   const operations = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
   const missing = npc.requiredContractIds.filter(contractId => !operations?.completedContracts.some(receipt => receipt.contractId === contractId));
   return { allowed: false, reason: missing.length ? `${npc.name} attend encore ces dossiers : ${missing.join(', ')}.`
-    : `${npc.name} doit être présent et disponible au Clan Ship pour cet entretien. Sa réserve, son affectation ailleurs ou ses soins ne valent pas un témoignage.` };
+    : `${npc.name} doit être présent et disponible au Clan Ship pour cet entretien. Consulte son affectation avant de le rejoindre.` };
 }
 export function clanShipIncidentTarget(id: ClanShipIncidentId, type: ClanShipIncidentOperation, save?: ClanShipIncidentCampaign): ClanShipIncidentTarget | null {
   if (id === 'contested-trophy') {
@@ -155,7 +157,13 @@ export function clanShipIncidentTarget(id: ClanShipIncidentId, type: ClanShipInc
   const key = id === 'sealed-lot'
     ? ({ accept: 'hangar-briefing', 'inspect-witness': 'seal-controls', 'read-reference': 'lot-archive', isolate: 'seal-controls', 'check-pressure': 'medical-pressure', 'close-lot': 'hangar-briefing' } as Partial<Record<ClanShipIncidentOperation, ClanShipIncidentTargetId>>)[type]
     : ({ accept: 'armory-briefing', 'inspect-witness': 'relay-controls', 'read-reference': 'relay-archive', isolate: 'relay-controls', 'collect-component': 'relay-component', 'install-component': 'relay-controls', 'restore-circuit': 'relay-controls', 'verify-signal': 'council-signal' } as Partial<Record<ClanShipIncidentOperation, ClanShipIncidentTargetId>>)[type];
-  return key ? CLAN_SHIP_INCIDENT_TARGETS[key] : null;
+  if (!key) return null;
+  const target = CLAN_SHIP_INCIDENT_TARGETS[key], npcId = clanShipIncidentInterlocutor(id, type);
+  const roomId = save && npcId ? clanShipIncidentNpcRoom(save, npcId) : null;
+  // Only the conversation follows its speaker. The lot and relay remain at
+  // their physical controls even if that officer later moves or leaves.
+  return roomId ? conversationTarget(target, roomId) : type === 'close-lot'
+    ? { ...target, label: 'Fermeture du lot scellé' } : target;
 }
 export function clanShipIncidentInReach(observation: ClanShipIncidentObservation | null, target: ClanShipIncidentTarget): boolean {
   return !!observation && observation.roomId === target.roomId && Number.isFinite(observation.x) && Number.isFinite(observation.y) &&
@@ -324,12 +332,16 @@ export function inspectClanShipIncidents(raw: unknown, ownerCreatedAt: string): 
     const events: ClanShipIncidentEvent[] = [];
     for (const event of entry.events) {
       if (!plain(event)) return invalid;
-      const interlocutor = clanShipIncidentInterlocutor(id, event.type as ClanShipIncidentOperation);
+      const expectedInterlocutor = clanShipIncidentInterlocutor(id, event.type as ClanShipIncidentOperation);
+      // V1/V2 maintenance archives predate named meetings. Keep their exact
+      // bytes and static positions; never infer a witness from today's berth.
+      const interlocutor = id === 'contested-trophy' || Object.hasOwn(event, 'interlocutor') ? expectedInterlocutor : null;
       if (!exact(event, ['revision', 'type', 'observation', ...(branching(event.type) ? ['branch'] : []),
           ...(event.type === 'conclude-provenance' ? ['conclusion'] : []), ...(interlocutor ? ['interlocutor'] : [])]) ||
           !integer(event.revision) || event.revision < 1 || event.revision > raw.revision || event.revision <= previousRevision ||
           !operations.includes(event.type as ClanShipIncidentOperation) || branching(event.type) && !branch(event.branch) ||
           event.type === 'conclude-provenance' && !clanShipTrophyConclusion(event.conclusion) || interlocutor && event.interlocutor !== interlocutor ||
+          raw.version === 1 && Object.hasOwn(event, 'interlocutor') ||
           !plain(event.observation) || !exact(event.observation, ['roomId', 'x', 'y'])) return invalid;
       const baseTarget = clanShipIncidentTarget(id, event.type as ClanShipIncidentOperation);
       const target = baseTarget && interlocutor ? conversationTarget(baseTarget, event.observation.roomId) : baseTarget;
@@ -360,11 +372,7 @@ export function evaluateClanShipIncidentOffer(save: ClanShipIncidentCampaign, id
   const operations = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
   if (!operations?.completedContracts.some(receipt => receipt.contractId === definition.prerequisite))
     return { allowed: false, reason: `Accomplis d’abord le dossier ${definition.prerequisite}.` };
-  if (id === 'contested-trophy') return evaluateClanShipIncidentPresence(save, id, 'accept');
-  const interlocutor = operations.recruitedNpcIds.includes(definition.npcId) ? availableClanResidenceCrew(save).includes(definition.npcId)
-    : evaluateClanShipRecruit(operations, definition.npcId).allowed;
-  return interlocutor ? { allowed: true, reason: 'L’interlocuteur et le dossier sont disponibles au poste indiqué.' }
-    : { allowed: false, reason: 'Cet interlocuteur est affecté ailleurs ou indisponible. Reviens lorsqu’il sera présent au Clan Ship.' };
+  return evaluateClanShipIncidentPresence(save, id, 'accept');
 }
 function validAction(action: unknown): action is ClanShipIncidentAction {
   if (!plain(action) || !identity(action.ownerCreatedAt) || !integer(action.expectedRevision) || !clanShipIncidentDefinition(action.incidentId) ||

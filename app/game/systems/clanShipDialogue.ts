@@ -1,8 +1,9 @@
 import type { SaveGame } from '../types';
-import type { ClanShipRoomId } from './clanShipDocking';
-import { CLAN_SHIP_COLLECTIVE_ID, CLAN_SHIP_RECRUITS, clanShipContract, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
+import { inspectClanShipDocking, type ClanShipRoomId } from './clanShipDocking';
+import { CLAN_SHIP_COLLECTIVE_ID, CLAN_SHIP_RECRUITS, clanShipContract, evaluateClanShipAccess,
+  evaluateClanShipOperationsCampaign, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
 import { CLAN_SHIP_SPACE_SCENARIOS } from './clanShipSpaceEncounter';
-import { inspectCompanionResidence, type CompanionCampaign } from './companionResidence';
+import { evaluateCompanionResidenceCampaign, inspectCompanionResidence, type CompanionCampaign } from './companionResidence';
 import { inspectExpeditionRoster, EXPEDITION_MEMBERS } from './planetInsertion';
 import { clanShipTrophyWitnessPost, inspectClanShipTrophyHearing, isClanShipTrophyWitnessGathered } from './clanShipTrophyHearing';
 
@@ -103,12 +104,15 @@ export function clanShipDialogue(save: DialogueSave, npcId: ClanShipNpcId, roomI
   if (!active) return silent('Entretien en pause.');
   const state = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
   if (!state) return silent('Le dossier de campagne doit être récupéré avant cet entretien.');
+  if (!evaluateClanShipAccess(save).allowed || !evaluateClanShipOperationsCampaign(state, save).allowed)
+    return silent('Les accords et les chasses rapportées doivent correspondre à cette campagne avant cet entretien.');
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
   const hearing = inspectClanShipTrophyHearing(save.clanShipTrophyHearing, save.createdAt);
-  if (!['valid', 'absent'].includes(residence.status) || !['valid', 'absent'].includes(hearing.status))
+  if (!['valid', 'absent'].includes(residence.status) || !['valid', 'absent'].includes(hearing.status) ||
+      residence.state && !evaluateCompanionResidenceCampaign(residence.state, save).allowed)
     return silent('La présence à bord ne peut pas être établie avec ces données.');
-  const docking = save.clanShipDocking;
-  if (docking?.ownerCreatedAt !== save.createdAt || docking.status !== 'aboard' || docking.roomId !== roomId)
+  const docking = inspectClanShipDocking(save.clanShipDocking, save.createdAt).state;
+  if (docking?.status !== 'aboard' || docking.roomId !== roomId)
     return silent('Rejoins physiquement le pont du clan pour cet entretien.');
   const gathered = isClanShipTrophyWitnessGathered(save, npcId);
   const post = clanShipTrophyWitnessPost(save, npcId);

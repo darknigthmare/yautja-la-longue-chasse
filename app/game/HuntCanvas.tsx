@@ -9845,6 +9845,29 @@ function regularEnemyAttackRequest(
   };
 }
 
+/** A nearby object is a ranged threat only while its visible flight approaches this body. */
+function perceivesIncomingProjectileV19(
+  state: GameState,
+  enemy: EnemyState,
+  covers: WorldBlueprint["covers"],
+): boolean {
+  const self = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+  return state.projectiles.some((projectile) => {
+    if (projectile.hostile || projectile.spentPickup || projectile.damage <= 0 || projectile.life <= 0) return false;
+    const range = distance(self, projectile);
+    if (range > 260 || ((projectile.x - self.x) * enemy.facing < 0 && range > 145) ||
+        calculateLineOfSightOcclusion(self, projectile, covers) >= .9 ||
+        huntStructuralBarrierV94(self, projectile, state.world.platforms)) return false;
+    const horizon = Math.min(.5, projectile.life);
+    // The existing swept hitbox also rejects shots passing above or away from
+    // the observer. The small margin allows a reaction to a visible near miss.
+    return sweptProjectileImpactTime(projectile, {
+      x: projectile.x + projectile.velocityX * horizon,
+      y: projectile.y + projectile.velocityY * horizon,
+    }, projectile.radius + 20, enemy) !== null;
+  });
+}
+
 function updateRegularEnemy(
   state: GameState,
   enemy: EnemyState,
@@ -9981,7 +10004,7 @@ function updateRegularEnemy(
   const visualContact =
     clamp(1 - targetDistance / visionRange, 0, 1) *
     cloakVisibility *
-    (player.cloaked ? 1 : state.camouflageV146 ?? 1) *
+    (targetCompanion || player.cloaked ? 1 : state.camouflageV146 ?? 1) *
     facingVisibility *
     (1 - coverOcclusion * 0.9) * (targetOccluded ? 0 : 1);
   const vacuumSignal = mission.id === ACHERON_VACUUM_MISSION && !targetCompanion
@@ -10125,11 +10148,7 @@ function updateRegularEnemy(
     trackPosition: track.newest
       ? { x: track.newest.x, y: track.newest.y }
       : null,
-    underRangedThreat: state.projectiles.some(
-      (projectile) =>
-        !projectile.hostile &&
-        Math.abs(projectile.x - selfPosition.x) < 260,
-    ),
+    underRangedThreat: perceivesIncomingProjectileV19(state, enemy, intactCovers),
     alliesInRange,
     alliesEngaged: alliesInRange.filter(
       (allyId) => state.aiBrains[allyId]?.mode === "engage",
@@ -10551,6 +10570,58 @@ function heardBossAudioDecoys(state: GameState, position: { x: number; y: number
   });
 }
 
+/** The Pariah retains his authored combat phases, but needs an actual sensor or sound cue. */
+function pariahHunterContactV19(state: GameState, delta: number) {
+  const boss = state.boss, player = state.player;
+  const self = { x: boss.x + boss.width / 2, y: boss.y + boss.height / 2 };
+  const target = { x: player.x + player.width / 2, y: player.y + player.height / 2 };
+  const range = distance(self, target);
+  const detection = DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
+  const visionRange = 680 * detection;
+  const covers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
+  const occlusion = calculateLineOfSightOcclusion(self, target, covers);
+  const blocked = occlusion >= .9 || huntStructuralBarrierV94(self, target, state.world.platforms);
+  const inFront = (target.x - self.x) * boss.facing >= 0;
+  const cloakVisibility = player.cloaked
+    ? clamp(.04 + state.mud.cloakShimmer + Math.abs(player.velocityX) / 1350, .04, .68)
+    : 1;
+  const visualContact = blocked ? 0 : clamp(1 - range / visionRange, 0, 1) * cloakVisibility *
+    (player.cloaked ? 1 : state.camouflageV146 ?? 1) * (inFront ? 1 : range <= 145 ? .52 : .18) *
+    (1 - occlusion * .9);
+  const thermalContact = blocked ? 0 : clamp(1 - range / (visionRange * 1.15), 0, 1) *
+    state.mud.thermalVisibility * (inFront ? 1 : .42) * (1 - occlusion * .66);
+  let heardNoise: ReturnType<typeof perceivedNoise> = null;
+  const wind = sampleWind(state.world.wind, state.elapsed, self.x);
+  for (const noise of state.noiseEvents) {
+    if (noise.sourceId !== "hunter") continue;
+    const heard = perceivedNoise(noise, { position: self, elapsedSeconds: state.elapsed,
+      hearingMultiplier: 1.15 * detection, wind,
+      occlusion: Math.max(calculateLineOfSightOcclusion(self, noise, covers),
+        huntStructuralBarrierV94(self, noise, state.world.platforms) ? 1 : 0) });
+    if (heard && (!heardNoise || heard.strength > heardNoise.strength)) heardNoise = heard;
+  }
+  const contact = stepAiBrain(state.aiBrains[boss.id] ?? createAiBrain(boss.id, "yautja"), {
+    deltaSeconds: delta, elapsedSeconds: state.elapsed, self, target,
+    healthRatio: boss.health / boss.maxHealth, visualContact, thermalContact, heardNoise,
+    scentStrength: 0, scentDirection: 0, trackStrength: 0, trackPosition: null,
+    underRangedThreat: false, alliesInRange: [], alliesEngaged: 0, nearbyCovers: [],
+  }, { ...DEFAULT_AI_CONFIG.yautja, fleeHealthRatio: 0 });
+  // This existing checkpoint-owned record keeps the last observation on resume.
+  // His low-health duel/purge commitment remains the local encounter's decision.
+  state.aiBrains[boss.id] = contact.brain;
+  return contact;
+}
+
+function movePariahOnGroundV19(state: GameState, desiredX: number): void {
+  const boss = state.boss;
+  const moved = resolvePlatformMotion({ ...boss, velocityY: 0 }, {
+    x: clamp(desiredX, boss.patrolLeft, boss.patrolRight), y: boss.y,
+  }, state.world.platforms, state.world.floorY);
+  boss.x = moved.x;
+  boss.velocityX = moved.velocityX;
+  emitEnemyFootprint(state, boss);
+}
+
 function updateBoss(
   state: GameState,
   mission: MissionDefinition,
@@ -10619,7 +10690,11 @@ function updateBoss(
     x: player.x + player.width / 2,
     y: player.y + player.height / 2,
   };
-  const dx = playerCenter.x - bossCenter.x;
+  const pariahContact = state.bossMechanics.missionId === "volcano-bad-blood" && boss.alive
+    ? pariahHunterContactV19(state, delta) : null;
+  const pariahContactLost = pariahContact !== null && !pariahContact.hasDirectContact;
+  const knownTarget = pariahContact ? pariahContact.brain.lastKnownTarget : playerCenter;
+  const dx = knownTarget ? knownTarget.x - bossCenter.x : 0;
   const bossCoverOcclusion = calculateLineOfSightOcclusion(
     bossCenter,
     playerCenter,
@@ -10638,8 +10713,8 @@ function updateBoss(
     deltaSeconds: delta,
     elapsedSeconds: state.elapsed,
     healthRatio: boss.health / boss.maxHealth,
-    distanceToPlayer: distance(bossCenter, playerCenter),
-    lineOfSight:
+    distanceToPlayer: knownTarget ? distance(bossCenter, knownTarget) : Infinity,
+    lineOfSight: pariahContact ? pariahContact.hasDirectContact :
       !guardianContactLost &&
       Math.abs(dx) < 900 &&
       bossCoverOcclusion < 0.72 &&
@@ -10666,7 +10741,12 @@ function updateBoss(
         ),
         sequence: bossMechanicsBeforeStep.sequence,
       } as BossMechanicState)
-    : mechanicStep.state;
+    : pariahContactLost
+      ? ({ ...mechanicStep.state,
+          attackCooldownSeconds: Math.max(0, bossMechanicsBeforeStep.attackCooldownSeconds - delta),
+          sequence: bossMechanicsBeforeStep.sequence,
+        } as BossMechanicState)
+      : mechanicStep.state;
   state.bossVulnerabilityMultiplier =
     mechanicStep.decision.vulnerabilityMultiplier;
   state.bossThermalVisibility = mechanicStep.decision.thermalVisibility;
@@ -10942,6 +11022,17 @@ function updateBoss(
     emitEnemyFootprint(state, boss);
     return;
   }
+  if (pariahContactLost) {
+    boss.pendingAttackId = null;
+    boss.telegraph = 0;
+    const targetX = knownTarget ? knownTarget.x - boss.width / 2 : boss.x;
+    const offset = targetX - boss.x;
+    const movement = clamp(offset, -boss.moveSpeed * .58 * delta, boss.moveSpeed * .58 * delta);
+    if (Math.abs(offset) > 1) boss.facing = offset > 0 ? 1 : -1;
+    boss.velocityX = delta > 0 ? movement / delta : 0;
+    movePariahOnGroundV19(state, boss.x + movement);
+    return;
+  }
   if (guardianContactLost && boss.pendingAttackId) {
     boss.pendingAttackId = null;
     boss.telegraph = 0;
@@ -11035,12 +11126,12 @@ function updateBoss(
     }
   }
 
-  boss.x = clamp(
-    boss.x + boss.velocityX * delta,
-    boss.patrolLeft,
-    boss.patrolRight,
-  );
-  emitEnemyFootprint(state, boss);
+  if (pariahContact) {
+    movePariahOnGroundV19(state, boss.x + boss.velocityX * delta);
+  } else {
+    boss.x = clamp(boss.x + boss.velocityX * delta, boss.patrolLeft, boss.patrolRight);
+    emitEnemyFootprint(state, boss);
+  }
   if (
     mission.id === "ice-cryostalker" &&
     Math.abs(boss.velocityX) > 500

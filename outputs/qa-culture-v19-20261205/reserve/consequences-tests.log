@@ -1,0 +1,26 @@
+✔ an arena escape removes exactly the engaged captive occurrence, without merit or unrelated losses (3.349281ms)
+✔ the hunter's arena defeat does not invent an escape or consume the captive (0.403376ms)
+✔ a lost defence removes one regular captive before touching the native reserve (0.612761ms)
+✔ a reserve containing only native captures loses exactly one occurrence on defeat (14.908123ms)
+✔ an old ongoing defence with an empty reserve neither invents an escape nor creates native captures (2.591372ms)
+✔ a resumed arena escape survives real export/import and cannot consume another occurrence twice (5.066445ms)
+✔ Un civil sans arme peut repartir dès la rencontre ; sa capture n’est pas jouée comme un duel (2.908752ms)
+✔ Dans l’arène, tuer un captif sans défense n’ajoute aucune victoire reconnue (0.938935ms)
+✔ Laisser repartir le civil retire ce captif de l’arène sans faute ni mérite fabriqués (0.221744ms)
+✔ La scène rend le filet vivant, les choix applicables et le civil sans arme (120.886738ms)
+✔ Une ancienne confrontation active du civil reprend sans combat inventé ni effacement des blessures (0.481806ms)
+✔ V221 : une chasse réussie ouvre une capture jouée, sans créer un animal à bord (19.519459ms)
+✔ V221 : échec ou libération ne fabrique ni captif, ni trophée, ni réussite de capture (0.340892ms)
+✔ V221 : archives historiques conservées et piste nouvelle liée à sa vraie espèce (0.323586ms)
+✔ V221 : un retour ne peut consommer la piste d’une autre campagne ou une réussite absente (0.17978ms)
+✔ V218 : la réserve ne reçoit que des proies de mondes réellement chassés (1.815384ms)
+✔ V213 : capture vivante, relâche, intrusions repoussées, Warlord et arène (2.518813ms)
+✔ V213 : cinq ruches, Reine Mère en trois phases (Adjudicator), puis Philosopher (13.79408ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6339.352578

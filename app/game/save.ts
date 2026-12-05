@@ -114,6 +114,7 @@ import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipA
 import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
 import { normalizeClanLeaderV212 } from "./systems/clanLeaderV212";
 import { normalizeEndgameV213 } from "./systems/endgameV213";
+import { endgameArenaInfractionV213, keepsEndgameConductV213 } from "./systems/endgameCampaignV213";
 import { normalizeWildsV229 } from "./systems/homeworldWildsV229";
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
@@ -2484,6 +2485,9 @@ function persistCampaign(
       if (!keepsTribunalDossierV147(previous.tribunalV147, requested.tribunalV147)) {
         return failed("save-conflict", previous);
       }
+      if (!keepsEndgameConductV213(previous.endgameV213, requested.endgameV213)) {
+        return failed("save-conflict", previous);
+      }
       if (JSON.stringify(previousEarth ?? null) !== JSON.stringify(requestedEarth ?? null)) {
         const hull = shipReceiptV161(previous).receipt;
         const access = hull && earthOkavangoAccessV171(previous, hull.shipId);
@@ -2575,8 +2579,8 @@ function persistCampaign(
 
   let snapshot = requested;
   if (!replaceExisting) {
-    const infraction = earthHuntInfractionV171(previous, snapshot);
-    if (infraction) {
+    for (const infraction of [earthHuntInfractionV171(previous, snapshot), endgameArenaInfractionV213(previous, snapshot)]) {
+      if (!infraction) continue;
       const recorded = recordInfractionV147(snapshot.tribunalV147, infraction);
       // The action and its mask record must persist together, including retries.
       if (!recorded) return failed("save-conflict", previous ?? requested);

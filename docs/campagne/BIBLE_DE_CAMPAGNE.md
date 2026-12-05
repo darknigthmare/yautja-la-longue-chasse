@@ -1165,6 +1165,8 @@ Un procès bien mené (preuve d'une contrainte, témoin qui confirme) peut faire
 
 **Précision de la passe suivante :** les bonus facultatifs du briefing restent distincts des consignes assorties d'une pénalité. Le soin d'urgence consomme le médicomp prévu et peut faire perdre un bonus d'endurance ; il n'entraîne plus une faute générale ni, à lui seul, l'échec de la réparation. La même passe conserve les prises des compagnons, impose une capture vivante accomplie pour la réserve et ne compte plus un civil désarmé comme une victoire de chasse. [Prises, soin, réserve et vérifications](culture-yautja/CORRECTIONS_DU_JEU_20261205_CHASSE_ET_RESERVE.md).
 
+**Raccord de l'arène au tribunal :** la mise à mort d'un civil sans arme, réellement accomplie avec un biomasque porté, ajoute son enregistrement au dossier lors de la sauvegarde confirmée. Aucun témoin ni verdict n'est ajouté d'office. Une écriture refusée conserve l'état précédent ; l'import d'une ancienne campagne ne crée pas d'accusation rétroactive. L'épargne ne donne pas de prestige de chasse. [Perception, interlocuteurs et conséquences vérifiées](culture-yautja/CORRECTIONS_DU_JEU_20261205_PERCEPTION_ET_RETOURS.md).
+
 ### Langue yautja
 
 Le français s’affiche dès l’ouverture des dialogues. Une annotation en caractères latins peut accompagner le texte quand une forme documentée correspond à la notion ou à la réplique.

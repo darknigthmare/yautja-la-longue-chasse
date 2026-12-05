@@ -52,7 +52,7 @@ export const INTRUDERS_V213 = Object.freeze([
   live("Braconniers humains", "Des intrus armés chassent dans ta réserve.", ["Un tir de fusil part du couvert.", "Ils tiennent la clairière.", "Ils fuient vers leur navette."]),
   live("Bad Blood", "Un renégat armé attaque les gardiens de ta réserve.", ["Le Bad Blood charge, lames sorties.", "Il se camoufle derrière les rochers.", "Il décroche dans le brouillard."], 4),
   live("Clan rival", "Un clan rival conteste ta réserve.", ["Le champion rival charge au combistick.", "Il garde sa ligne derrière ses fidèles.", "Il rappelle les siens vers leur navire."], 4),
-].map(h => ({ ...h, captureMethod: undefined, duel: { yield: h.target + " cède. Épargne-le ou conclus.", spare: h.target + " repart vaincu.", defeat: h.target + " te repousse : un captif s’échappe." } })));
+].map(h => ({ ...h, captureMethod: undefined, duel: { yield: h.target + " cède. Épargne-le ou conclus.", spare: h.target + " repart vaincu.", defeat: "La défense de la réserve cède." } })));
 
 /** Adjudicator : deux ruches écrites de plus (5 au total avec les trois du Clan Leader) puis la Reine Mère. */
 export const ADJUDICATOR_HIVES_V213 = Object.freeze([
@@ -222,7 +222,13 @@ export function actEndgameV213(raw: EndgameV213 | null | undefined, cmd: Endgame
       if (!s.intrusion) return no("Aucune intrusion en cours.");
       const v = advanceEarthHunt(INTRUDERS_V213[s.intrusion.index], s.intrusion.view, cmd.action);
       if (!v) return no("Geste impossible.");
-      if (v.phase === "defeated" || v.phase === "escaped") return ok({ ...s, intrusion: null, reserve: s.reserve.slice(1) }, v.lastEvent + " Un captif s’échappe de la réserve.");
+      if (v.phase === "defeated" || v.phase === "escaped") {
+        const lostCaptive = s.reserve.length > 0;
+        const lostNative = !lostCaptive && (s.wildReserve?.length ?? 0) > 0;
+        return ok({ ...s, intrusion: null, reserve: lostCaptive ? s.reserve.slice(1) : s.reserve,
+          ...(lostNative ? { wildReserve: s.wildReserve!.slice(1) } : {}) },
+          v.lastEvent + (lostCaptive || lostNative ? " Un captif s’échappe de la réserve." : ""));
+      }
       if (!ended(v) && v.phase !== "decision") return ok({ ...s, intrusion: { ...s.intrusion, view: v } }, v.lastEvent);
       if (v.phase === "decision") return ok({ ...s, intrusion: { ...s.intrusion, view: v } }, v.lastEvent);
       const held = { ...s.held, [s.intrusion.territory]: (s.held[s.intrusion.territory] ?? 0) + 1 };
@@ -245,10 +251,10 @@ export function actEndgameV213(raw: EndgameV213 | null | undefined, cmd: Endgame
       if (!v) return no("Geste impossible.");
       if (!ended(v) && v.phase !== "defeated") return ok({ ...s, arena: { ...s.arena, view: v } }, v.lastEvent);
       const killed = v.phase === "down" || v.phase === "identified" || v.phase === "secured";
-      const freed = v.phase === "honored", worthy = RESERVE_CAPTIVES_V213[s.arena.captive].worthy;
+      const freed = v.phase === "honored", escaped = v.phase === "escaped", worthy = RESERVE_CAPTIVES_V213[s.arena.captive].worthy;
       const i = s.reserve.indexOf(s.arena.captive);
-      return ok({ ...s, arena: null, arenaHunts: s.arenaHunts + Number(killed && worthy), reserve: killed || freed ? s.reserve.filter((_, j) => j !== i) : s.reserve,
-        dishonor: s.dishonor + Number(killed && !worthy) }, v.lastEvent);
+      return ok({ ...s, arena: null, arenaHunts: s.arenaHunts + Number(killed && worthy), reserve: killed || freed || escaped ? s.reserve.filter((_, j) => j !== i) : s.reserve,
+        dishonor: s.dishonor + Number(killed && !worthy) }, escaped ? h.target + " s’échappe de la réserve. Repli sans prise." : v.lastEvent);
     }
     case "hive": {
       if (!s.warlord) return no("Les ruches d’Adjudicator viennent après le titre de Warlord (proposé).");

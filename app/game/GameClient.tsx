@@ -141,6 +141,7 @@ import { mainMenuModeAccessV81, mainMenuBrowserShipContextV81 } from './systems/
 import { reserveSurveyAccess, runReserveSurvey, type ReserveSurveyCommand, type ReserveSurveyResponse } from "./systems/reserveSurvey";
 import { actClanLeaderV212, type ClanLeaderCommandV212 } from "./systems/clanLeaderV212";
 import { actEndgameV213, type EndgameCommandV213 } from "./systems/endgameV213";
+import { endgameContextFromSaveV213 as endgameContextV213 } from "./systems/endgameCampaignV213";
 import { abandonQueenHuntContractV163, emptyQueenHuntV163, evaluateQueenHuntAccessV163, normalizeQueenHuntV163,
   playQueenDescentV163, QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
 import type { QueenDescentAction } from './systems/queenDescent';
@@ -2353,11 +2354,6 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       ? { ok: true, message: outcome.message } : { ok: false, message: "Le geste attend la confirmation de sauvegarde." };
   }, [elderRiteAvailable, persistSocialProgress]);
 
-  const endgameContextV213 = (current: SaveGame) => ({ owner: current.createdAt, clanLeader: !!current.clanLeaderV212?.leads,
-    reserveCeded: !!current.clanLeaderV212?.reserveCeded, longMemory: !!current.clanShipOperations?.longMemory, successor: !!current.clanShipOperations?.successorTrial,
-    // V218 : mondes réellement chassés (missions terminées) ; la Terre après l'arrivée Okavango.
-    huntCompletions: Object.fromEntries(MISSIONS.map(m => [m.id, current.missionProgress[m.id]?.completions ?? 0])),
-    huntedOrigins: [...MISSIONS.filter(m => (current.missionProgress[m.id]?.completions ?? 0) > 0).map(m => m.planetName), ...(current.earthV171 ? ["Terre"] : [])] });
   const onEndgameCommandV213 = useCallback((command: EndgameCommandV213) => {
     if (!elderRiteAvailable()) return { ok: false, message: "Rouvre le dossier depuis la campagne active." };
     const current = saveRef.current;

@@ -11,7 +11,7 @@ import styles from "./ClanLeaderPanelV212.module.css";
 
 /** V213 — fin de jeu : réserve, Warlord, Adjudicator, Philosopher. */
 export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
-  state: EndgameV213 | null | undefined; ctx: EndgameContextV213; disabled: boolean;
+  state: EndgameV213 | null | undefined; ctx: EndgameContextV213 & { hasBiomask?: boolean }; disabled: boolean;
   onCommand: (c: EndgameCommandV213) => { ok: boolean; message: string };
 }) {
   const [message, setMessage] = useState("");
@@ -28,10 +28,16 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
       <p role="status">{view.phase === "duel" ? earthHuntCue(hunt, view) : view.lastEvent}</p>
       <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={view.phase} target={hunt.target} opening={view.opening}
         actions={actions} blocked={disabled} captureMethod={hunt.captureMethod}
+        hasBiomask={ctx.hasBiomask === true}
         unarmedAtDecision={!!unarmed} defenselessAtDecision={hunt.duel?.defenselessAtDecision}
         spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}
         cue={view.phase === "duel" && !view.opening ? earthHuntCueKindV208(hunt, view) : null}
         onAction={a => send({ type, action: a as EarthHuntAction } as EndgameCommandV213)} />
+      {type === "arena" && unarmed && view.phase === "decision" && <p data-reserve-conduct-v19>
+        {ctx.hasBiomask === true
+          ? "Ton masque conserve la scène. Si tu portes le coup mortel, le relevé rejoindra les actes à présenter au tribunal du clan."
+          : "Tu ne portes pas de biomasque : aucun enregistrement du masque ne sera ajouté. Le code du clan reste le même."}
+      </p>}
       <div className={styles.paths}>{actions.map(action => <button key={action} type="button" disabled={disabled}
         onClick={() => send({ type, action } as EndgameCommandV213)}>{earthHuntActionLabel(hunt, action)}</button>)}
         {type === "capture" && view.phase === "decision" && <button type="button" disabled={disabled}
@@ -45,7 +51,7 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
   return <section className={styles.panel} data-endgame-v213={titles.join(",") || "reserve"} aria-labelledby="endgame-title">
     <h3 id="endgame-title">{titles.length ? titles.join(" · ") : "Réserve du clan"}</h3>
     {ctx.reserveCeded && <>
-      <p>Réserve : {s?.reserve.length ?? 0} captif(s) lâché(s) · à bord : {s?.hold.length ?? 0}{s?.dishonor ? ` · actes contre des proies sans défense : ${s.dishonor}` : ""}</p>
+      <p>Réserve : {s?.reserve.length ?? 0} captif(s) lâché(s) · {s?.wildReserve?.length ?? 0} bête(s) du monde natal · à bord : {s?.hold.length ?? 0}{s?.dishonor ? ` · actes contre des proies sans défense : ${s.dishonor}` : ""}</p>
       {!s?.capture && !s?.intrusion && !s?.arena && <div className={styles.paths}>
         {(Object.keys(RESERVE_CAPTIVES_V213) as CaptiveIdV213[]).map(id => <button key={id} type="button" disabled={disabled || !captiveAvailableV218(id, ctx)} title={captiveAvailableV218(id, ctx) ? undefined : "Chasse d’abord sur " + RESERVE_CAPTIVES_V213[id].origin} onClick={() => send({ type: "capture-start", captive: id })}>
           <strong>Capturer · {RESERVE_CAPTIVES_V213[id].hunt.target}</strong><small>{RESERVE_CAPTIVES_V213[id].origin}</small><span>{RESERVE_CAPTIVES_V213[id].hunt.rule}</span></button>)}
@@ -59,7 +65,7 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
       {s?.capture && duel(RESERVE_CAPTIVES_V213[s.capture.captive].hunt, s.capture.view, "capture")}
       {!!s?.hold.length && <div className={styles.foundation}>{s.hold.map((id, i) => <button key={id + i} type="button" disabled={disabled}
         onClick={() => send({ type: "release", captive: id })}>Lâcher {RESERVE_CAPTIVES_V213[id].hunt.target} dans la réserve</button>)}</div>}
-      {!!s?.reserve.length && !s.capture && !s.intrusion && !s.arena && <div className={styles.foundation}>
+      {!!s && s.reserve.length + (s.wildReserve?.length ?? 0) > 0 && !s.capture && !s.intrusion && !s.arena && <div className={styles.foundation}>
         <p>Territoires tenus (trois intrusions repoussées chacun) :</p>
         {RESERVE_TERRITORIES_V213.map(t => <button key={t.id} type="button" disabled={disabled} onClick={() => send({ type: "defend-start", territory: t.id })}>
           Défendre {t.name} · {Math.min(s.held[t.id] ?? 0, TERRITORY_HOLD_V213)}/{TERRITORY_HOLD_V213}</button>)}
