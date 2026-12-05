@@ -1,3 +1,4 @@
+import { selectionBefore20261205 } from './helpers/source-selection-before-20261205.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -58,7 +59,7 @@ test('LOT09 preserves every earlier manifest and adds each source only once to t
       const current = library.recentSpriteByIdV85(asset.id);
       assert.equal(current?.sha256, asset.sha256, asset.id);
       assert.equal(current.src, asset.src, asset.id);
-      assert.equal(current.preferredVersion, asset.preferredVersion, asset.id);
+      assert.equal(selectionBefore20261205(current).preferredVersion, asset.preferredVersion, asset.id);
     }
   }
   assert.equal(library.RECENT_SPRITE_LIBRARY_V85.nativeArchiveCustomisationFiles20261204, 88);
@@ -123,11 +124,11 @@ test('the additional Git receipt keeps all five refusals without claiming images
 });
 
 test('the library exposes a separate LOT09 shortcut alongside the original LOT07 and LOT08 selections', () => {
-  assert.equal(library.RECENT_SPRITE_PREFERRED_V85.filter(asset => asset.packId === packId).length, 8);
+  assert.equal(library.RECENT_SPRITE_PREFERRED_V85.filter(asset => asset.packId === packId).length, 3);
   const html = qa.render('app/game/RecentSpriteLibraryV85.tsx', { onClose() {} });
   assert(html.includes('data-recovered-pack="customisation-pr257-lot09"'));
-  assert(html.includes('Customisation · LOT09 · 8 sources'));
-  assert(html.includes('Customisation · LOT08 · 5 sources'));
+  assert(html.includes('Customisation · LOT09 · 3 sources courantes'));
+  assert(html.includes('Customisation · LOT08 · 4 sources courantes'));
   assert(html.includes('Customisation · 88 sélections'));
   assert(html.includes('value="' + packId + '"'));
 });

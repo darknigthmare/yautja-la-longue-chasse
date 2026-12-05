@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "feat/latest-dlc-archive-integration-20261204",
+  "pullRequest": 256,
+  "baselineCommit": "aa40d5039fa6d96a8cece63963ddfe8d84945886",
+  "result": "PASS",
+  "finalCounts": {
+    "records": 3086,
+    "packs": 75,
+    "preferredRecords": 2712,
+    "recoveredNativePngs": 109,
+    "selectedNewReconstructionPngs": 1,
+    "existingRecordsMovedToHistory": 14
+  },
+  "sourceHeads": {
+    "customisation": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+    "clanwars": "b82968a2bee16dd816a36ef13bf99f0d8d8fe4ab",
+    "homeworldComparedWithoutNewGraphics": "8c17e18d6163161177bd68afeecbd65bb13ea7cb"
+  },
+  "checks": {
+    "currentTests": 18,
+    "historicalSelectionTests": 10,
+    "typescriptRootFiles": 1562,
+    "typescriptDiagnostics": 0,
+    "typescriptConfigurationChanged": false,
+    "lintFiles": 15,
+    "lintExitCode": 0,
+    "diffCheckExitCode": 0,
+    "browserChecks": 177,
+    "newPngsDecodedInBrowser": 110,
+    "browserHistoricalExclusionChecks": 14,
+    "browserReferenceComparisons": 81,
+    "browserHttpErrors": 0,
+    "browserPageErrors": 0,
+    "browserScreenshotsInspected": 8,
+    "archivesSelectedEntriesRechecked": 584
+  },
+  "limits": {
+    "fullCampaignPlaythrough": false,
+    "fullNextProductionBuild": false,
+    "productionDeployment": false,
+    "humanArtValidated": false,
+    "canonicalOneToOneCertified": false,
+    "newUpgradeCorrectionProduced": false
+  },
+  "receipts": [
+    {
+      "path": "production/dlc-recovery-20261205/tests.json",
+      "bytes": 5605,
+      "sha256": "c0fc40715a49e58cba538deaba4b546172ee94ce4fcd75aef4a16ea9605eefcf"
+    },
+    {
+      "path": "production/dlc-recovery-20261205/typecheck.json",
+      "bytes": 1845,
+      "sha256": "c6c8d26647a320124d0023b3ace8b44b2564fc9410d4b87ee5e5d77bea467428"
+    },
+    {
+      "path": "production/dlc-recovery-20261205/browser/result.json",
+      "bytes": 123155,
+      "sha256": "f157b801ba3b408197ced67fa3272d07bfb309b0f1bdbadc6757e08a396200e4"
+    },
+    {
+      "path": "production/dlc-recovery-20261205/independent-review.json",
+      "bytes": 65411,
+      "sha256": "6f2c7128ab0272be237173e54cb1c72827974b04350e4bec0421617233a0ea17"
+    },
+    {
+      "path": "production/dlc-recovery-20261205/archive-recheck.json",
+      "bytes": 1807,
+      "sha256": "9f76f871772263675607344127fa42b8efc44867233a721d28857448b8d97f60"
+    },
+    {
+      "path": "production/customisation-lot12-recovery-20261205/manifest.json",
+      "bytes": 28852,
+      "sha256": "207a098754c246523d9bdf31162a27daff83bb392276047d41d01acfc35ce87a"
+    },
+    {
+      "path": "production/rts-v239-v241-recovery-20261205/manifest.json",
+      "bytes": 261804,
+      "sha256": "910b4f68cb2c0171122731e8653df6735dcd6984e68dec0c99bcdd48222225cf"
+    },
+    {
+      "path": "dlc/the-predator-2018/production/art/recovery-20261205/qa.json",
+      "bytes": 4621,
+      "sha256": "2dbc4f600a42c6132c15c325e646f33f91b80d600edfc4f55764586af609193f"
+    }
+  ]
+}

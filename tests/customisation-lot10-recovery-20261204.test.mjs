@@ -1,3 +1,4 @@
+import { recordsBefore20261205, packsBefore20261205 } from './helpers/source-selection-before-20261205.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -100,16 +101,16 @@ test('two equipment models and eight static body references never become NPC, ri
   }
 });
 
-test('all 2794 baseline records and 66 packs retain their full ordered values', () => {
-  const previous = library.RECENT_SPRITE_ASSETS_V85.filter(asset => asset.packId !== pack && !laterHomeworldPacks.has(asset.packId));
-  const oldPacks = library.RECENT_SPRITE_LIBRARY_V85.packs.filter(item => item.id !== pack && !laterHomeworldPacks.has(item.id));
+test('the historical 2794-record baseline and 66 packs retain their full ordered values', () => {
+  const previous = recordsBefore20261205(library.RECENT_SPRITE_ASSETS_V85).filter(asset => asset.packId !== pack && !laterHomeworldPacks.has(asset.packId));
+  const oldPacks = packsBefore20261205(library.RECENT_SPRITE_LIBRARY_V85.packs).filter(item => item.id !== pack && !laterHomeworldPacks.has(item.id));
   assert.equal(previous.length, 2794);
   assert.equal(oldPacks.length, 66);
   assert.equal(digest(JSON.stringify(previous)), baseline.fullOrderedRecordsSha256);
   assert.equal(baseline.fullOrderedRecordsSha256, '914d3f53e927d6c2e62b2cbbb890f166220a6905b0fdaaf37a6081a908875b10');
   assert.equal(digest(JSON.stringify(oldPacks)), baseline.fullOrderedPacksSha256);
   assert.equal(baseline.fullOrderedPacksSha256, '2b521d0e06e1cd71af83674960930d86035e506c186bbb61c72ba9103a900757');
-  assert.equal(library.RECENT_SPRITE_ASSETS_V85.filter(asset => !laterHomeworldPacks.has(asset.packId)).length, 2804);
+  assert.equal(recordsBefore20261205(library.RECENT_SPRITE_ASSETS_V85).filter(asset => !laterHomeworldPacks.has(asset.packId)).length, 2804);
   const counts = library.RECENT_SPRITE_LIBRARY_V85;
   assert.equal(counts.nativeArchiveCustomisationFiles20261204, 88);
   assert.equal(counts.nativeCustomisationPr257Sources, 5);

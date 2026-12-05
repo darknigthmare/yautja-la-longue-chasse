@@ -117,10 +117,10 @@ test('anatomical parts, weapon studies and clothed body references remain outsid
 test('the source panel offers a distinct LOT08 filter without changing the existing LOT07 shortcut', () => {
   assert.equal(library.RECENT_SPRITE_LIBRARY_V85.nativeArchiveCustomisationFiles20261204, 88);
   assert.equal(library.RECENT_SPRITE_LIBRARY_V85.nativeCustomisationPr257Sources, 5);
-  assert.equal(library.RECENT_SPRITE_PREFERRED_V85.filter(asset => asset.packId === packId).length, 5);
+  assert.equal(library.RECENT_SPRITE_PREFERRED_V85.filter(asset => asset.packId === packId).length, 4);
   const html = qa.render('app/game/RecentSpriteLibraryV85.tsx', { onClose() {} });
   assert(html.includes('data-recovered-pack="customisation-pr257"'));
-  assert(html.includes('Customisation · LOT08 · 5 sources'));
+  assert(html.includes('Customisation · LOT08 · 4 sources courantes'));
   assert(html.includes('Customisation · 88 sélections'));
   assert(html.includes('value="' + packId + '"'));
 });

@@ -1,3 +1,4 @@
+import { recordsBefore20261205, packsBefore20261205, codexBefore20261205 } from './helpers/source-selection-before-20261205.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -145,10 +146,10 @@ test('all 29 static sources are selectable, format counts are honest and no NPC/
   }
 });
 
-test('all 2804 baseline records, 67 packs and full codex constraints preserve values and order beside V241, MMK and current V236', () => {
-  const previous = library.RECENT_SPRITE_ASSETS_V85.filter(asset => !recoveryPacks.has(asset.packId));
-  const oldPacks = library.RECENT_SPRITE_LIBRARY_V85.packs.filter(item => !recoveryPacks.has(item.id));
-  const oldCodex = codex.RECENT_SPRITE_CODEX_V85.filter(item => !recoveryPacks.has(item.source.packId));
+test('the historical 2804-record baseline, 67 packs and full codex constraints preserve values and order beside V241, MMK and current V236', () => {
+  const previous = recordsBefore20261205(library.RECENT_SPRITE_ASSETS_V85).filter(asset => !recoveryPacks.has(asset.packId));
+  const oldPacks = packsBefore20261205(library.RECENT_SPRITE_LIBRARY_V85.packs).filter(item => !recoveryPacks.has(item.id));
+  const oldCodex = codexBefore20261205(codex.RECENT_SPRITE_CODEX_V85).filter(item => !recoveryPacks.has(item.source.packId));
   assert.equal(previous.length, 2804);
   assert.equal(oldPacks.length, 67);
   assert.equal(digest(JSON.stringify(previous)), baseline.fullOrderedRecordsSha256);
@@ -157,8 +158,8 @@ test('all 2804 baseline records, 67 packs and full codex constraints preserve va
   assert.equal(baseline.fullOrderedPacksSha256, '94d2dd293a3c323b7a6af490ddae3b73f4073f569c2af4c0fa7a74fd9fb10fb4');
   assert.equal(digest(JSON.stringify(oldCodex)), baseline.fullOrderedCodexSha256);
   assert.equal(baseline.fullOrderedCodexSha256, '161cb7aa44522156ba2a166de286c53c6611f537becbabb44b6b46406905b871');
-  assert.equal(library.RECENT_SPRITE_ASSETS_V85.length, 2976);
-  assert.equal(library.RECENT_SPRITE_LIBRARY_V85.packs.length, 70);
+  assert.equal(recordsBefore20261205(library.RECENT_SPRITE_ASSETS_V85).length, 2976);
+  assert.equal(packsBefore20261205(library.RECENT_SPRITE_LIBRARY_V85.packs).length, 70);
   assert.equal(library.RECENT_SPRITE_ASSETS_V85.filter(asset => asset.packId === mmkPack).length, 83);
   assert.equal(library.RECENT_SPRITE_LIBRARY_V85.nativeArchiveHomeworldFiles20261204, 150);
 });

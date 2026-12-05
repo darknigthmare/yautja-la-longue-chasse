@@ -1,3 +1,4 @@
+import { recordsBefore20261205, packsBefore20261205 } from './helpers/source-selection-before-20261205.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -164,15 +165,15 @@ test('83 selectable decor records gain source access without becoming character 
   }
 });
 
-test('all 2804 baseline records and 67 packs retain complete values and order', () => {
+test('the historical 2804-record baseline and 67 packs retain complete values and order', () => {
   const library = homeworldSceneSsrV78().load('app/game/systems/recentSpriteLibraryV85.ts');
   const additions = new Set([
     pack,
     'homeworld-v241-pr255-sources-20261204',
     'homeworld-v236-pr255-sources-20261204',
   ]);
-  const records = library.RECENT_SPRITE_ASSETS_V85.filter(asset => !additions.has(asset.packId));
-  const packs = library.RECENT_SPRITE_LIBRARY_V85.packs.filter(entry => !additions.has(entry.id));
+  const records = recordsBefore20261205(library.RECENT_SPRITE_ASSETS_V85).filter(asset => !additions.has(asset.packId));
+  const packs = packsBefore20261205(library.RECENT_SPRITE_LIBRARY_V85.packs).filter(entry => !additions.has(entry.id));
   assert.equal(records.length, 2804);
   assert.equal(packs.length, 67);
   assert.equal(digest(JSON.stringify(records)), 'e83423646d348c7a5d8168053503221835156ecb1e3b0282c41c6b0293afd1eb');

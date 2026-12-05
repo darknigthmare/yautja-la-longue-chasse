@@ -1,3 +1,4 @@
+import { recordsBefore20261205 } from './helpers/source-selection-before-20261205.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -76,9 +77,9 @@ test('32 independently selectable source records never become NPC bodies or supe
   assert.equal(manifest.summary.externalGameplayImported, false);
 });
 
-test('all 2760 earlier records keep their identities, hashes, preferred selections and consumer kinds', () => {
+test('the historical 2760-record baseline retains identities, hashes and selection evidence behind the LOT12 decisions', () => {
   const continuationPacks = new Set([pack, 'badlands-lighting-studies-20261204', 'customisation-lot10-pr257-sources', 'homeworld-v241-pr255-sources-20261204', 'homeworld-mmk-pass7-source-access-20261204', 'homeworld-v236-pr255-sources-20261204']);
-  const previous = library.RECENT_SPRITE_ASSETS_V85.filter(x => !continuationPacks.has(x.packId))
+  const previous = recordsBefore20261205(library.RECENT_SPRITE_ASSETS_V85).filter(x => !continuationPacks.has(x.packId))
     .map(x => ({ id: x.id, identityId: x.identityId, sha256: x.sha256, preferredVersion: x.preferredVersion,
       kind: x.kind, packId: x.packId, groupId: x.groupId, runtimeUse: x.runtimeUse ?? null, src: x.src }))
     .sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);

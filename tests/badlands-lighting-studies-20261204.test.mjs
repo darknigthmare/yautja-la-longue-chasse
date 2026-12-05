@@ -1,3 +1,4 @@
+import { recordsBefore20261205 } from './helpers/source-selection-before-20261205.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -85,12 +86,12 @@ test('lighting sources are selectable decors without body, rig, animation or rep
   }
 });
 
-test('the 2760 earlier full records keep their complete values and order beside RTS32 and lighting2', () => {
+test('the historical 2760-record baseline retains complete values and order beside RTS32 and lighting2', () => {
   const newPacks = new Set([pack, 'rts-v238-pr254-sources-20261204', 'customisation-lot10-pr257-sources', 'homeworld-v241-pr255-sources-20261204', 'homeworld-mmk-pass7-source-access-20261204', 'homeworld-v236-pr255-sources-20261204']);
-  const previous = library.RECENT_SPRITE_ASSETS_V85.filter(asset => !newPacks.has(asset.packId));
+  const previous = recordsBefore20261205(library.RECENT_SPRITE_ASSETS_V85).filter(asset => !newPacks.has(asset.packId));
   assert.equal(previous.length, 2760);
   assert.equal(digest(JSON.stringify(previous)), '64f70501ece814d04662ce168b1c8fedcc9a5366e879259081f241207e285094');
-  assert.equal(library.RECENT_SPRITE_ASSETS_V85.filter(asset => !['customisation-lot10-pr257-sources', 'homeworld-v241-pr255-sources-20261204', 'homeworld-mmk-pass7-source-access-20261204', 'homeworld-v236-pr255-sources-20261204'].includes(asset.packId)).length, 2794);
+  assert.equal(recordsBefore20261205(library.RECENT_SPRITE_ASSETS_V85).filter(asset => !['customisation-lot10-pr257-sources', 'homeworld-v241-pr255-sources-20261204', 'homeworld-mmk-pass7-source-access-20261204', 'homeworld-v236-pr255-sources-20261204'].includes(asset.packId)).length, 2794);
   assert.equal(library.RECENT_SPRITE_ASSETS_V85.filter(asset => asset.packId === 'rts-v238-pr254-sources-20261204').length, 32);
   for (const filename of ['badlandsSourceRecovery20261204.json', 'badlandsNativeV15Sources20261204.json']) {
     for (const asset of read('app/game/data/' + filename).assets) {
