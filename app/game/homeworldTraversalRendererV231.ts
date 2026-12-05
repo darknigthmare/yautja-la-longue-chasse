@@ -42,6 +42,7 @@ import { createEliteProjectionV242, drawEliteWorldV242, enqueueEliteEntrancesV24
 import { eliteZoneV242 } from './systems/homeworldEliteZonesV242';
 import { eliteAccessV242 } from './systems/homeworldHuntsV242';
 import { paintQuestWorldMarkersV244, paintQuestMapMarkersV244 } from './homeworldQuestRendererV244';
+import { paintQuestWorldMarkersV245, paintQuestMapMarkersV245 } from './homeworldQuestRendererV245';
 import { enqueueHuntsV242, type HuntRenderStatsV242 } from './homeworldHuntRendererV242';
 export { traversalInstanceWaypointAtMapV241, type TraversalInstanceViewV241, type TraversalInstanceWaypointV241 } from './homeworldInstanceRendererV241';
 
@@ -829,6 +830,9 @@ function mapBase(version: 225 | 231, roadMode?: OpenWorldStateV225['mode'], comp
 export function drawTraversalMapV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, waypoint?: TraversalWaypointV231 | null, compact = false, knownDiscoveries: readonly string[] = [], route: readonly Vec[] = [], transferV239?: TraversalTransferV239 | null, explorationV240?: TraversalExplorationViewV240 | null, instancesV241?: TraversalInstanceViewV241 | null) {
   const g = canvas?.getContext('2d'); if (!g || !canvas) return;
   const zone = activeInstanceZoneV241(s);
+  if (zone?.kind !== 'clan-hall') {
+    delete canvas.dataset.questContactsVisibleV245; delete canvas.dataset.questContactsRenderedV245; delete canvas.dataset.questContactSourcesV245;
+  }
   if (zone) {
     const bounds = { x: 0, y: 0, width: canvas.width, height: canvas.height };
     if (zone.kind === 'elite-wilds') paintEliteMapV242(g, bounds, s, eliteZoneV242(zone.id)!, compact, instancesV241);
@@ -868,6 +872,7 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
   if (exploration) drawSurveyedDistrictsV240(g, b, s, exploration, compact, point);
   drawLandmarkMapV241(g, s, point, compact, exploration?.focusRegion);
   paintQuestMapMarkersV244(g, s, point, compact);
+  paintQuestMapMarkersV245(g, s, point, compact);
   if (s.huntsVersion === 242 && instancesEnabledV241(s)) for (const entrance of instanceEntrancesV241(s)) {
     if (entrance.kind !== 'elite-wilds' || !entrance.region) continue;
     if (exploration?.focusRegion && exploration.focusRegion !== entrance.region) continue;
@@ -1314,6 +1319,8 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   }
   if (s.questVersion === 244) canvas.dataset.questVisibleV244 = String(paintQuestWorldMarkersV244(g, s, point => project(point, z(point)), zoom, { width: cw, height: ch }));
   else delete canvas.dataset.questVisibleV244;
+  if (s.questVersion === 245) canvas.dataset.questVisibleV245 = String(paintQuestWorldMarkersV245(g, s, point => project(point, z(point)), zoom, { width: cw, height: ch }));
+  else delete canvas.dataset.questVisibleV245;
   const atmosphere = drawTraversalAtmosphereV232(g, here?.id ?? null, s.tick,
     { reducedMotion: options.reducedMotion, hazardous: hazardActiveV225(here, s.tick) });
   const vignette = g.createRadialGradient(cw * .5, ch * .5, ch * .2, cw * .5, ch * .5, cw * .72);

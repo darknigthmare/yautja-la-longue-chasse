@@ -12,6 +12,7 @@ import { huntsSetupFromSaveV242, huntReturnSecuredV242 } from './homeworldHuntCa
 import { huntContentSetupFromSaveV243 } from './homeworldHuntContentCampaignV243';
 import { settleHuntContentV243 } from './homeworldHuntDiscoveryV243';
 import { questSetupFromSaveV244, settleQuestsV244 } from './homeworldQuestsV244';
+import { questSetupFromSaveV245, settleQuestsV245 } from './homeworldQuestsV245';
 import { cloneTraversalNavigationIntentV239, validTraversalNavigationIntentV239,
   type TraversalNavigationIntentV239 } from './homeworldTraversalNavigationIntentV239';
 import { cloneInstanceNavigationIntentV241, type InstanceNavigationIntentV241 } from './homeworldInstanceNavigationV241';
@@ -88,10 +89,10 @@ export function traversalCompanionsV236(save: SaveGame): OpenCompanionV225[] {
 }
 
 /** Capture only inputs that affect this simulation; unrelated campaign writes do not invalidate it.
- * V242 remains the compatibility default; the Garage explicitly enables V243.
+ * V242 remains the compatibility default; the Garage opts into later content.
  * Rebuilding a previous departure supplies its exact optional revisions. */
 export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236,
-  content: { roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 } = { roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
+  content: { roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 | 245 } = { roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
   const { modelId, isMount } = selection;
   const foot = modelId === OPEN_FOOT_ID_V227;
   const vehicle = save.mobilityV1?.owned.find(item => item.id === modelId);
@@ -100,7 +101,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
   if (content.instancesVersion === 241 && (content.roadNetworkVersion !== 237 || content.traversalMobilityVersion !== 238)) return null;
   if (content.huntsVersion === 242 && content.instancesVersion !== 241) return null;
   if (content.huntContentVersion === 243 && content.huntsVersion !== 242) return null;
-  if (content.questVersion === 244 && content.huntsVersion !== 242) return null;
+  if ((content.questVersion === 244 || content.questVersion === 245) && content.huntsVersion !== 242) return null;
   if (content.traversalMobilityVersion === 238 && content.roadNetworkVersion !== 237) return null;
   if (save.mobilityV1?.active || save.mountRidesV156?.active || (foot && isMount)) return null;
   if (!foot && (!mobilityDefinition(modelId) || (isMount
@@ -121,6 +122,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
       ...(content.huntsVersion === 242 ? { huntsVersion: 242 as const, huntsSetupV242: huntsSetupFromSaveV242(save) } : {}),
       ...(content.huntContentVersion === 243 ? { huntContentVersion: 243 as const, huntContentSetupV243: huntContentSetupFromSaveV243(save) } : {}),
       ...(content.questVersion === 244 ? { questVersion: 244 as const, questSetupV244: questSetupFromSaveV244(save) } : {}),
+      ...(content.questVersion === 245 ? { questVersion: 245 as const, questSetupV245: questSetupFromSaveV245(save) } : {}),
       companions: clone(traversalCompanionsV236(save)), convoy: selection.convoy ?? null,
       expeditions: HOMEWORLD_REGION_IDS_V68.filter(id => !!expeditions[id]).sort(),
       net: save.inventory.unlockedGearIds.includes('netgun' as never), mountBond: isMount ? mount!.bond : 0,
@@ -250,7 +252,7 @@ export function resumeTraversalCheckpointV236(checkpoint: TraversalCheckpointV23
     ...(localIntent && state.instancesV241?.activeZoneId === localIntent.zoneId ? { navigationV241: localIntent } : {}), state };
 }
 
-export type TraversalSettlementUpdateV236 = Partial<Pick<SaveGame, 'homeworldWildsV229' | 'homeworldHuntsV242' | 'homeworldHuntContentV243' | 'homeworldQuestsV244' | 'profile' | 'houndsV147' | 'endgameV213' | 'mobilityV1' | 'mountsV153'>>;
+export type TraversalSettlementUpdateV236 = Partial<Pick<SaveGame, 'homeworldWildsV229' | 'homeworldHuntsV242' | 'homeworldHuntContentV243' | 'homeworldQuestsV244' | 'homeworldQuestsV245' | 'profile' | 'houndsV147' | 'endgameV213' | 'mobilityV1' | 'mountsV153'>>;
 export interface TraversalSettlementPlanV236 extends TraversalReceiptV236 { update: TraversalSettlementUpdateV236 | null }
 
 /** Pure settlement preparation. The caller commits this entire update in one campaign transaction. */
@@ -308,6 +310,12 @@ export function planTraversalReturnV236(save: SaveGame, checkpoint: TraversalChe
       { health: end.health, returned: huntReturnSecuredV242(end) });
     if (!quests) return refuse('Les actes des récits régionaux ne peuvent pas être confirmés.');
     update.homeworldQuestsV244 = quests.state; update.profile.clanMarks += quests.marksDelta; lines.push(...quests.lines);
+  }
+  if (end.questVersion === 245 && end.questsV245) {
+    const quests = settleQuestsV245(save.homeworldQuestsV245, save.createdAt, checkpoint.runId, end.questsV245,
+      { health: end.health, returned: huntReturnSecuredV242(end), legacyCompleted: questSetupFromSaveV244(save).completed });
+    if (!quests) return refuse('Les chasses et conversations régionales ne peuvent pas être confirmées.');
+    update.homeworldQuestsV245 = quests.state; update.profile.clanMarks += quests.marksDelta; lines.push(...quests.lines);
   }
   let hounds = save.houndsV147 ?? undefined;
   const active = activeHoundV147(hounds);

@@ -4,8 +4,9 @@ import type { InstanceZoneV241 } from './homeworldInstancesV241';
 import { instanceCollisionV241 } from './homeworldInstancesV241';
 import { planInstanceRouteV241 } from './homeworldInstanceNavigationV241';
 import { eliteZoneV242, eliteCollisionV242, eliteTerrainAtV242, eliteRouteAccessV242, eliteEncounterSitesV242 } from './homeworldEliteZonesV242';
-import { stepHuntsV242, huntBodyCollisionV242, withQuestEnemiesV244, type HuntEnemySpawnV242, type HuntSceneV242 } from './homeworldHuntsV242';
+import { stepHuntsV242, huntBodyCollisionV242, withQuestEnemiesV244, withQuestEnemiesV245, type HuntEnemySpawnV242, type HuntSceneV242 } from './homeworldHuntsV242';
 import { activeQuestEnemyIdsV244, questEnemySpawnsForWorldV244 } from './homeworldQuestsV244';
+import { activeQuestEnemyIdsV245, questEnemySpawnsForWorldV245 } from './homeworldQuestsV245';
 import { mobilityStats, type MobilityLevels } from './mobility/catalogue';
 import { parkedTransportCollisionV238 } from './homeworldTraversalParkingV238';
 
@@ -144,6 +145,7 @@ export function stepHuntCombatV242(state: OpenWorldStateV225, input: OpenTravelI
     navigate: (from, target, radius) => planInstanceRouteV241(zone.id, from, { ...target, label: 'Poursuite' }, radius, 'fauna').points,
   };
   if (state.questVersion === 244) state.huntsV242 = withQuestEnemiesV244(state.huntsV242, scene, questEnemySpawnsForWorldV244(state), activeQuestEnemyIdsV244(state), state.tick);
+  if (state.questVersion === 245) state.huntsV242 = withQuestEnemiesV245(state.huntsV242, scene, questEnemySpawnsForWorldV245(state), activeQuestEnemyIdsV245(state), state.tick);
   const result = stepHuntsV242(state.huntsV242, { x: state.x, y: state.y, heading: state.heading,
     health: foot ? state.health : state.condition, energy: foot ? state.energy : state.mobilityV238?.footEnergy ?? 100 }, scene, foot ? input : {}, state.tick);
   state.huntsV242 = result.hunts;

@@ -142,6 +142,9 @@ function pool(regionId: HomeworldRegionIdV68, zoneId: string | null): readonly P
   if (points.length < 20) throw new Error('V244: fewer than twenty supported quest points in ' + key + ' (' + points.length + ')');
   pointPools.set(key, Object.freeze(points)); return points;
 }
+/** Geometry only: later content revisions share these proven walkable anchors.
+ * No historical catalogue, command or stage rule is changed by this export. */
+export { pool as questPointPoolV244 };
 export function questStageSiteV244(quest: RegionalQuestDefinitionV244, progress?: RegionalQuestProgressV244): RegionalQuestSiteV244 | null {
   const index = progress?.stage ?? 0, stage = effectiveQuestStageV244(quest, progress); if (!stage) return null;
   const zoneId = stage.location === 'surface' ? null : stage.location === 'upper' ? `cave-${quest.regionId}-upper`

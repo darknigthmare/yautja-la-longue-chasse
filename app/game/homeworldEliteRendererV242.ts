@@ -1,4 +1,5 @@
 import { paintQuestWorldMarkersV244, paintQuestMapMarkersV244 } from './homeworldQuestRendererV244';
+import { paintQuestWorldMarkersV245, paintQuestMapMarkersV245 } from './homeworldQuestRendererV245';
 /** V242 · Outdoor extensions: bounded visible cells, existing regional art and
  * the same ground coordinates as movement, collision and encounter telegraphs. */
 import type { OpenWorldStateV225, Vec } from './systems/homeworldOpenWorldV225';
@@ -80,6 +81,7 @@ export function paintEliteMapV242(g: CanvasRenderingContext2D, bounds: Bounds, s
   if (view?.route && view.route.length > 1) { path(g, view.route.filter(finite), project); g.strokeStyle = '#fff0b0'; g.lineWidth = compact ? 1.7 : 3; g.stroke(); }
   if (view?.waypoint) { const p = project(view.waypoint); g.strokeStyle = '#ffe4a0'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, compact ? 4 : 9, 0, Math.PI * 2); g.stroke(); }
   paintQuestMapMarkersV244(g, state, project, compact);
+  paintQuestMapMarkersV245(g, state, project, compact);
   if (state.huntsVersion === 242 && state.huntsV242) paintHuntMapMarkersV242(g, { hunts: state.huntsV242, zoneId: zone.id, project }, compact);
   if (state.huntContentVersion === 243 && state.huntContentV243) paintHuntDiscoveryMapMarkersV243(g, { content: state.huntContentV243, zoneId: zone.id, project }, compact);
   const parked = state.mode === 'foot' && state.instancesV241?.returnPoint?.transportEntered ? state.mobilityV238?.parked : null;
@@ -159,6 +161,8 @@ export function drawEliteWorldV242(canvas: HTMLCanvasElement, state: OpenWorldSt
     g.strokeStyle = '#f2d89d'; g.lineWidth = 2; g.beginPath(); g.arc(at.x, at.y, 9, 0, Math.PI * 2); g.stroke(); label(g, `${Math.round(Math.hypot(view.waypoint.x - state.x, view.waypoint.y - state.y))} u`, { x: at.x, y: at.y - 20 }, 13); }
   if (state.questVersion === 244) canvas.dataset.questVisibleV244 = String(paintQuestWorldMarkersV244(g, state, project, zoom, { width: cw, height: ch }));
   else delete canvas.dataset.questVisibleV244;
+  if (state.questVersion === 245) canvas.dataset.questVisibleV245 = String(paintQuestWorldMarkersV245(g, state, project, zoom, { width: cw, height: ch }));
+  else delete canvas.dataset.questVisibleV245;
   const district = zone.districts.find(d => Math.hypot(d.x - state.x, d.y - state.y) < d.radius);
   if (district) label(g, district.label, { x: cw / 2, y: 112 }, 16, zone.palette.accent);
   const mapWidth = Math.min(220, cw * .23), mapHeight = mapWidth * zone.height / zone.width + 14;

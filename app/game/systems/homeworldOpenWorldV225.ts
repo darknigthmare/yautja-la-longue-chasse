@@ -32,6 +32,7 @@ import { eliteMobilityActionV242 } from './homeworldHuntIntegrationV242';
 import { createHuntContentV243, validHuntContentSetupV243, type HuntContentSetupV243, type HuntContentStateV243 } from './homeworldHuntDiscoveryV243';
 import { stepHuntContentForWorldV243 } from './homeworldHuntContentIntegrationV243';
 import { createQuestsV244, validQuestSetupV244, stepQuestsForWorldV244, type RegionalQuestSetupV244, type RegionalQuestsStateV244 } from './homeworldQuestsV244';
+import { createQuestsV245, validQuestSetupV245, stepQuestsForWorldV245, type RegionalQuestSetupV245, type RegionalQuestsStateV245 } from './homeworldQuestsV245';
 export type { OpenWorldVersionV231 } from "./homeworldTerrainV231";
 export type WorldContextV231 = OpenWorldVersionV231 | { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; mode?: "foot" | "mount" | "vehicle" } | undefined;
 /** Absent means the immutable historical V225 simulation, including persisted input replays. */
@@ -251,8 +252,9 @@ export interface OpenWorldStateV225 {
   huntContentVersion?: 243;
   huntContentV243?: HuntContentStateV243;
   /** Narrative progression is separately opted in; old command streams stay immutable. */
-  questVersion?: 244;
+  questVersion?: 244 | 245;
   questsV244?: RegionalQuestsStateV244;
+  questsV245?: RegionalQuestsStateV245;
   /** Current physical access refusal, reconstructed from recorded inputs rather than persisted separately. */
   roadAccessBlock?: string;
   exploration?: ExplorationStateV232;
@@ -295,7 +297,7 @@ export type OpenEventV225 =
   | { type: "mobility"; text: string; accepted: boolean } | { type: "down" }
   | { type: 'hunt'; action: 'attack' | 'damage' | 'defeat' | 'phase' | 'dodge' | 'awakened'; text: string; enemyId?: string }
   | { type: 'discovery'; action: 'examining' | 'interrupted' | 'recorded' | 'refused' | 'recalled' | 'objective'; siteId?: string; text: string }
-  | { type: 'quest'; action: 'discovered' | 'examining' | 'interrupted' | 'act' | 'choice' | 'complete'; questId: string; text: string }
+  | { type: 'quest'; action: 'discovered' | 'examining' | 'interrupted' | 'act' | 'choice' | 'complete' | 'dialogue' | 'take'; questId: string; text: string }
   | { type: "instance"; action: "entered" | "exited" | "level" | "recorded" | "refused"; zoneId: string | null; text: string };
 
 export const OPEN_FOOT_ID_V227 = "foot";
@@ -352,7 +354,7 @@ export function travellerPositionV227(id: string, tick: number, context?: WorldC
   return { x: c.x + (g.x - c.x) * (.15 + .7 * k) + 40, y: c.y + (g.y - c.y) * (.15 + .7 * k) };
 }
 const FOOT_STATS = { speed: 130, acceleration: 420, turn: 4.2, collisionResistance: 0, capacity: 30, cooling: 12, energyUse: .05 };
-export function createOpenWorldV225(modelId: string, opts: { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244; questSetupV244?: RegionalQuestSetupV244; isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number } = {}): OpenWorldStateV225 {
+export function createOpenWorldV225(modelId: string, opts: { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number } = {}): OpenWorldStateV225 {
   const start = capitalPlacesForV231(opts).forges;
   const companions = (opts.companions ?? []).slice(0, 3).map((c, i) => {
     const point = { x: start.x - 60 - 50 * i, y: start.y + 40 };
@@ -372,6 +374,9 @@ export function createOpenWorldV225(modelId: string, opts: { worldVersion?: Open
     ...(instancesEnabledV241(opts) && opts.huntsVersion === 242 && validHuntsSetupV242(opts.huntsSetupV242)
       && opts.questVersion === 244 && validQuestSetupV244(opts.questSetupV244)
       ? { questVersion: 244 as const, questsV244: createQuestsV244(opts.questSetupV244!) } : {}),
+    ...(instancesEnabledV241(opts) && opts.huntsVersion === 242 && validHuntsSetupV242(opts.huntsSetupV242)
+      && opts.questVersion === 245 && validQuestSetupV245(opts.questSetupV245)
+      ? { questVersion: 245 as const, questsV245: createQuestsV245(opts.questSetupV245!) } : {}),
     elevation: 0, modelId, isMount: !!opts.isMount, x: start.x, y: start.y + 120, heading: Math.PI / 2, speed: 0, tick: 0,
     energy: opts.energy ?? 100, heat: 0, condition: opts.condition ?? 100, distance: 0, impacts: 0, hitCooldown: 0, overheated: false,
     convoy: opts.convoy ? { id: opts.convoy, loaded: false, delivered: false } : null, visited: [], companions,
@@ -630,7 +635,8 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInp
   stepLifeV227(s, input, stats.collisionResistance, events);
   // Surface traversal clears a local examination before any new portal can take E.
   if (s.huntContentVersion === 243) stepHuntContentForWorldV243(s, { ...input, interact: false }, events);
-  const questConsumed = s.questVersion === 244 && stepQuestsForWorldV244(s, input, events);
+  const questConsumed = s.questVersion === 245 ? stepQuestsForWorldV245(s, input, events)
+    : s.questVersion === 244 && stepQuestsForWorldV244(s, input, events);
   // Interaction : portes, capitale, convois (la frappe à pied prime, voir stepLifeV227).
   if (!questConsumed && input.interact && Math.abs(s.speed) < 8 && !events.some(e => e.type === "hit" || e.type === "enemy-down")) {
     const gate = openRegionsForV231(s).find(r => dist(s, r.gate) < 180);
@@ -794,11 +800,11 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
 }
 
 // ——— V227 · Sauvegarde de la traversée : ordres compressés, rejoués par le registre ———
-export interface OpenTravelSetupV227 { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244; questSetupV244?: RegionalQuestSetupV244; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number }
+export interface OpenTravelSetupV227 { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number }
 /** [throttle, steer, flags (1 frein, 2 poussée, 4 agir; bits 3–5 ordre chien), nombre de pas].
  * Existing 0–7 flags are unchanged. Codes 1–4 in bits 3–5 mean recall/track/drive/attack.
  * Bit 6 (64) is the V238 mobility action; bits 7–9 hold V242 combat commands.
- * V244 uses codes 1–2 in bits 10–11 for the local story decision. Each revision
+ * V244/V245 use codes 1–2 in bits 10–11 for the local story decision. Each revision
  * accepts only the command bits enabled in its departure snapshot. */
 export type OpenTravelSegmentV227 = [number, number, number, number];
 const TRAVEL_HOUND_ORDERS_V232 = [undefined, 'recall', 'track', 'drive', 'attack'] as const;
@@ -831,8 +837,8 @@ export function validTravelSegmentsV227(v: unknown, setup?: OpenTravelSetupV227)
   let total = 0;
   for (const seg of v) {
     if (!Array.isArray(seg) || seg.length !== 4 || ![-1, 0, 1].includes(seg[0]) || ![-1, 0, 1].includes(seg[1]) ||
-      !Number.isInteger(seg[2]) || seg[2] < 0 || seg[2] > (setup?.questVersion === 244 ? 3047 : setup?.huntsVersion === 242 ? 999 : traversalMobilityEnabledV238(setup) ? 103 : 39) ||
-      (seg[2] & ~(64 | (setup?.huntsVersion === 242 ? 896 : 0) | (setup?.questVersion === 244 ? 3072 : 0))) > 39
+      !Number.isInteger(seg[2]) || seg[2] < 0 || seg[2] > ((setup?.questVersion === 244 || setup?.questVersion === 245) ? 3047 : setup?.huntsVersion === 242 ? 999 : traversalMobilityEnabledV238(setup) ? 103 : 39) ||
+      (seg[2] & ~(64 | (setup?.huntsVersion === 242 ? 896 : 0) | ((setup?.questVersion === 244 || setup?.questVersion === 245) ? 3072 : 0))) > 39
       || (seg[2] >>> 10) > 2 || !Number.isInteger(seg[3]) || seg[3] < 1) return false;
     total += seg[3];
   }
@@ -841,14 +847,14 @@ export function validTravelSegmentsV227(v: unknown, setup?: OpenTravelSetupV227)
 /** Rejoue une traversée depuis son départ : seule source de l'usure, de l'énergie et de la distance inscrites. */
 export function replayOpenTravelV227(modelId: string, start: { isMount?: boolean; energy: number; condition: number }, setup: OpenTravelSetupV227,
   segments: OpenTravelSegmentV227[], levels?: MobilityLevels): OpenWorldStateV225 {
-  let s = createOpenWorldV225(modelId, { worldVersion: worldVersionV231(setup), explorationVersion: setup.explorationVersion, roadNetworkVersion: setup.roadNetworkVersion, traversalMobilityVersion: setup.traversalMobilityVersion, instancesVersion: setup.instancesVersion, huntsVersion: setup.huntsVersion, huntsSetupV242: setup.huntsSetupV242, huntContentVersion: setup.huntContentVersion, huntContentSetupV243: setup.huntContentSetupV243, questVersion: setup.questVersion, questSetupV244: setup.questSetupV244, isMount: start.isMount, energy: start.energy, condition: start.condition, companions: setup.companions,
+  let s = createOpenWorldV225(modelId, { worldVersion: worldVersionV231(setup), explorationVersion: setup.explorationVersion, roadNetworkVersion: setup.roadNetworkVersion, traversalMobilityVersion: setup.traversalMobilityVersion, instancesVersion: setup.instancesVersion, huntsVersion: setup.huntsVersion, huntsSetupV242: setup.huntsSetupV242, huntContentVersion: setup.huntContentVersion, huntContentSetupV243: setup.huntContentSetupV243, questVersion: setup.questVersion, questSetupV244: setup.questSetupV244, questSetupV245: setup.questSetupV245, isMount: start.isMount, energy: start.energy, condition: start.condition, companions: setup.companions,
     convoy: setup.convoy ?? undefined, expeditions: Object.fromEntries(setup.expeditions.map(k => [k, true])), net: !!setup.net, mountBond: setup.mountBond ?? 0 });
   for (const [throttle, steer, flags, n] of segments) for (let i = 0; i < n; i++)
     s = stepOpenWorldV225(s, { throttle: throttle as -1 | 0 | 1, steer: steer as -1 | 0 | 1, brake: !!(flags & 1), boost: !!(flags & 2), interact: !!(flags & 4),
       ...(flags > 7 ? { houndOrder: TRAVEL_HOUND_ORDERS_V232[(flags >>> 3) & 7] } : {}),
       ...(traversalMobilityEnabledV238(setup) ? { toggleMobility: !!(flags & 64) } : {}),
       ...(setup.huntsVersion === 242 ? { melee: !!(flags & 128), ranged: !!(flags & 256), dodge: !!(flags & 512) } : {}),
-      ...(setup.questVersion === 244 && (flags >>> 10) ? { questChoice: (flags >>> 10) as 1 | 2 } : {}) }, levels).state;
+      ...((setup.questVersion === 244 || setup.questVersion === 245) && (flags >>> 10) ? { questChoice: (flags >>> 10) as 1 | 2 } : {}) }, levels).state;
   return s;
 }
 export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
@@ -861,7 +867,9 @@ export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
     (o.instancesVersion === undefined || (o.instancesVersion === 241 && instancesEnabledV241(o))) &&
     (o.huntsVersion === undefined ? o.huntsSetupV242 === undefined : o.huntsVersion === 242 && instancesEnabledV241(o) && validHuntsSetupV242(o.huntsSetupV242)) &&
     (o.huntContentVersion === undefined ? o.huntContentSetupV243 === undefined : o.huntContentVersion === 243 && o.huntsVersion === 242 && validHuntContentSetupV243(o.huntContentSetupV243)) &&
-    (o.questVersion === undefined ? o.questSetupV244 === undefined : o.questVersion === 244 && o.huntsVersion === 242 && validQuestSetupV244(o.questSetupV244)) &&
+    (o.questVersion === undefined ? o.questSetupV244 === undefined && o.questSetupV245 === undefined
+      : o.huntsVersion === 242 && (o.questVersion === 244 ? o.questSetupV245 === undefined && validQuestSetupV244(o.questSetupV244)
+        : o.questVersion === 245 && o.questSetupV244 === undefined && validQuestSetupV245(o.questSetupV245))) &&
     Array.isArray(o.companions) && o.companions.length <= 3 && o.companions.every(c => c && (c.kind === "hound" || c.kind === "recruit") &&
     typeof c.id === "string" && typeof c.name === "string" && Number.isInteger(c.bond) && c.bond >= 0 && c.bond <= 100) &&
     (o.convoy === null || OPEN_CONVOYS_V225.some(c => c.id === o.convoy)) && Array.isArray(o.expeditions) && o.expeditions.every(e => typeof e === "string") && o.expeditions.length <= 10 &&

@@ -11,7 +11,7 @@ import MobilityDrivingYard from './MobilityDrivingYard';
 import HomeworldOpenWorldV225, { type OpenWorldExitV225 } from './HomeworldOpenWorldV225';
 import { huntsSetupFromSaveV242 } from './systems/homeworldHuntCampaignV242';
 import { huntContentSetupFromSaveV243 } from './systems/homeworldHuntContentCampaignV243';
-import { questSetupFromSaveV244 } from './systems/homeworldQuestsV244';
+import { questSetupFromSaveV245 } from './systems/homeworldQuestsV245';
 import type { HomeworldWildsV229 } from './systems/homeworldWildsV229';
 import { OPEN_CONVOYS_V225, OPEN_FOOT_ID_V227, type OpenCompanionV225, type OpenConvoyIdV225 } from './systems/homeworldOpenWorldV225';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
@@ -111,7 +111,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   if(!openWorld?.onTraversalReturnV236){setTravel(selection);return;}
   const existing=readTraversalCheckpointV236();setPendingTraversal(existing);
   if(existing.observed!==null||existing.failure){setMessage('Reprends ou abandonne explicitement le relevé existant avant de partir.');return;}
-  const baseline=createTraversalBaselineV236(save,selection,{roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:244});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
+  const baseline=createTraversalBaselineV236(save,selection,{roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:245});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
   const checkpoint=newTraversalCheckpointV236(baseline,crypto.randomUUID(),crypto.randomUUID());
   const result=writeTraversalCheckpointV236(checkpoint,null);if(!result.persisted){setMessage('Le départ n’a pas pu être enregistré. Aucun relevé existant n’a été remplacé.');refreshCheckpoint();return;}
   checkpointRef.current=checkpoint;setTravel({...selection,resume:resumeTraversalCheckpointV236(checkpoint)});setMessage('Traversée enregistrée.');
@@ -158,7 +158,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
      immersive knownDiscoveries={openWorld.wilds?.discovered} runId={travel.resume?.runId} resume={travel.resume}
      huntsSetupV242={huntsSetupFromSaveV242(save)}
      huntContentSetupV243={huntContentSetupFromSaveV243(save)}
-     questSetupV244={questSetupFromSaveV244(save)}
+     questSetupV245={questSetupFromSaveV245(save)}
      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}
      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}

@@ -2,7 +2,21 @@
 
 Nov 5, 2026 · @darknigthmare
 
-## Monde natal — aventures régionales du 5 décembre 2026
+## Monde natal — reprise orientée action V245
+
+La [bible V245](quetes-regionales-v245/README.md) réécrit les mêmes 200 aventures
+pour un jeu d’action incarnant un chasseur Yautja. Chaque région conserve vingt
+quêtes, dont au moins seize chasses avec plusieurs affrontements garantis.
+Les PNJ sont présents dans les halls, leurs répliques se jouent une à une et
+les réactions personnelles accompagnent les moments vécus en solitaire.
+La [note de livraison](../homeworld-quests-v245.md) et la
+[conception](quetes-regionales-v245/conception.md) distinguent les mécaniques
+jouées, les récits originaux et la mise en scène restant à produire.
+
+Les anciennes sorties conservent leurs données V244. Les chiffres ci-dessous
+restent ceux de cet historique, et ne désignent pas deux cents autres quêtes.
+
+## Historique V244 — aventures régionales du 5 décembre 2026
 
 La [bible régionale V244](quetes-regionales-v244/README.md) ajoute **200 quêtes
 distinctes** aux dix régions du monde natal et à leurs profondeurs. Chaque

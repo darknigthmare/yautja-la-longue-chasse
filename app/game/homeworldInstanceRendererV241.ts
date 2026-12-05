@@ -1,4 +1,5 @@
 import { paintQuestWorldMarkersV244, paintQuestMapMarkersV244 } from './homeworldQuestRendererV244';
+import { paintQuestWorldMarkersV245, paintQuestMapMarkersV245, enqueueQuestContactsV245 } from './homeworldQuestRendererV245';
 /** V241 · Local maps and cutaway rooms use the simulation's floor union and obstacles. */
 import type { OpenWorldStateV225, Vec } from './systems/homeworldOpenWorldV225';
 import {
@@ -141,6 +142,7 @@ export function paintInstanceMapV241(g: CanvasRenderingContext2D, bounds: Bounds
     const p = project(view.waypoint); g.strokeStyle = '#f1d59a'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, compact ? 6 : 11, 0, Math.PI * 2); g.stroke();
   }
   paintQuestMapMarkersV244(g, s, project, compact);
+  paintQuestMapMarkersV245(g, s, project, compact);
   if (s.huntsVersion === 242 && s.huntsV242) paintHuntMapMarkersV242(g, { hunts: s.huntsV242, zoneId: zone.id, project }, compact);
   const player = project(s); g.translate(player.x, player.y); g.rotate(s.heading); g.fillStyle = '#f6e8bb';
   g.beginPath(); g.moveTo(compact ? 6 : 10, 0); g.lineTo(compact ? -4 : -7, compact ? 3 : 6); g.lineTo(compact ? -4 : -7, compact ? -3 : -6); g.closePath(); g.fill(); g.restore();
@@ -241,7 +243,11 @@ export function drawInstanceWorldV241(canvas: HTMLCanvasElement, s: OpenWorldSta
     hunts: s.huntsV242, zoneId: zone.id, region: zone.region, project, zoom,
     viewport: { width: cw, height: ch }, reducedMotion: options.reducedMotion,
   }, queue) : null;
+  const contacts = enqueueQuestContactsV245(g, s, project, zoom, { width: cw, height: ch }, queue);
   queue.sort((a, b) => a.depth - b.depth); for (const item of queue) item.draw();
+  canvas.dataset.questContactsVisibleV245 = String(contacts.visible);
+  canvas.dataset.questContactsRenderedV245 = String(contacts.rendered);
+  canvas.dataset.questContactSourcesV245 = contacts.sources.join(',');
   if (interaction && (interaction.portal || interaction.feature)) {
     const at = interaction.portal ?? interaction.feature!, p = project(at);
     if (inside(at, bounds, 100)) {
@@ -263,6 +269,8 @@ export function drawInstanceWorldV241(canvas: HTMLCanvasElement, s: OpenWorldSta
   }
   if (s.questVersion === 244) canvas.dataset.questVisibleV244 = String(paintQuestWorldMarkersV244(g, s, point => project(point), zoom, { width: cw, height: ch }));
   else delete canvas.dataset.questVisibleV244;
+  if (s.questVersion === 245) canvas.dataset.questVisibleV245 = String(paintQuestWorldMarkersV245(g, s, point => project(point), zoom, { width: cw, height: ch }));
+  else delete canvas.dataset.questVisibleV245;
   const dark = g.createRadialGradient(cw * .5, ch * .56, ch * .18, cw * .5, ch * .56, cw * .72);
   dark.addColorStop(0, '#00000000'); dark.addColorStop(1, '#020a08bd'); g.fillStyle = dark; g.fillRect(0, 0, cw, ch);
   const mw = Math.min(220, Math.max(130, cw * .19)), mh = mw * .65;

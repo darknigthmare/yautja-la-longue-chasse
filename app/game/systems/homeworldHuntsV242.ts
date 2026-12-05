@@ -163,6 +163,26 @@ export function withQuestEnemiesV244(previous: HuntsStateV242, scene: HuntSceneV
   const added = missing.length ? createZone({ ...scene, enemySpawns: missing }, tick).enemies : [];
   return { ...previous, zones: { ...previous.zones, [scene.zoneId]: { ...zone, enemies: [...keep, ...added] } } };
 }
+/** V245 rosters use native guard bodies and damage. Placement also reserves
+ * space around existing fauna and earlier members of this same encounter.
+ * Historical V242/V244 callers never enter this adapter. */
+export function withQuestEnemiesV245(previous: HuntsStateV242, scene: HuntSceneV242, spawns: readonly HuntEnemySpawnV242[], activeIds: readonly string[], tick: number): HuntsStateV242 {
+  if (!spawns.length && !previous.zones[scene.zoneId]?.enemies.some(enemy => enemy.id.includes('-quest-v245-') && enemy.hp === 0)) return previous;
+  const zone = previous.zones[scene.zoneId] ?? createZone(scene, tick);
+  const keep = zone.enemies.filter(enemy => !enemy.id.includes('-quest-v245-') || enemy.hp > 0 || activeIds.includes(enemy.id));
+  const missing = spawns.filter(source => !keep.some(enemy => enemy.id === source.id) && !previous.kills.includes(source.id));
+  if (missing.length > 3 || new Set(missing.map(source => source.id)).size !== missing.length
+    || missing.some(source => !source.id.includes('-quest-v245-') || source.role !== 'guard')) throw new TypeError('V245: invalid quest roster');
+  const enemies = [...keep];
+  for (const source of missing) {
+    const occupied = enemies.filter(enemy => enemy.hp > 0);
+    const sceneWithBodies = { ...scene, enemySpawns: [source],
+      collision: (p: HuntPointV242, radius: number, from?: HuntPointV242) => scene.collision(p, radius, from)
+        || occupied.some(enemy => distance(enemy, p) < enemy.radius + radius + 16) };
+    enemies.push(...createZone(sceneWithBodies, tick).enemies);
+  }
+  return { ...previous, zones: { ...previous.zones, [scene.zoneId]: { ...zone, enemies } } };
+}
 function cloneActive(previous: HuntsStateV242, scene: HuntSceneV242, tick: number): HuntsStateV242 {
   const previousZone = previous.zones[scene.zoneId];
   const continuous = previous.activeZoneId === scene.zoneId && tick === previous.tick + 1;

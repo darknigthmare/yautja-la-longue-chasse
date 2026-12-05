@@ -1,6 +1,19 @@
 # Bible de campagne
 
-## Monde natal — les 200 quêtes régionales V244
+## Monde natal — reprise des aventures V245
+
+La [bible V245 des dix régions](quetes-regionales-v245/README.md) reprend les mêmes
+200 identifiants autour de la chasse et du combat : au moins seize chasses sur
+vingt par région, plusieurs affrontements par chasse, interlocuteurs visibles
+dans les halls, dialogues jouables et réactions personnelles du chasseur.
+Les [principes de conception](quetes-regionales-v245/conception.md) et la
+[livraison V245](../homeworld-quests-v245.md) précisent le changement demandé,
+les références, la sauvegarde et les limites de mise en scène.
+
+La V244 reste le catalogue historique des sorties déjà commencées ; les deux
+versions ne sont pas additionnées comme quatre cents quêtes.
+
+## Historique — les 200 quêtes régionales V244
 
 Le [catalogue des dix régions](quetes-regionales-v244/README.md) réunit vingt
 aventures par région : huit amorces de surface, huit histoires souterraines et
