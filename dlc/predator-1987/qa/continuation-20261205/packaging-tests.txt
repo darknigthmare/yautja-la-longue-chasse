@@ -1,0 +1,13 @@
+✔ the folder build retains native PNGs and declares exact local WebP bytes without base64 payloads (24.383267ms)
+✔ Mausoleum preparation copies only receipted local images and records sizes and hashes (17.514824ms)
+✔ changed runtime image bytes cannot replace a working installed reader (22.442114ms)
+✔ stale player receipts and escaping dependency paths fail before packaging (12.027517ms)
+✔ both the offline folder and the installed reader decode local images through file URLs (1363.472146ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1589.040702
