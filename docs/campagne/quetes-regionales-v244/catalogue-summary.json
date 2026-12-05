@@ -1,0 +1,95 @@
+{
+  "version": 244,
+  "baseline": "8c17e18d6163161177bd68afeecbd65bb13ea7cb",
+  "quests": 200,
+  "stages": 1140,
+  "decisions": 200,
+  "alternatives": 400,
+  "arcs": 40,
+  "standaloneQuests": 80,
+  "regions": [
+    {
+      "id": "ash-marches",
+      "name": "Marches de Cendre",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    },
+    {
+      "id": "glass-desert",
+      "name": "Désert de Verre",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    },
+    {
+      "id": "pillar-jungle",
+      "name": "Jungle des Piliers",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    },
+    {
+      "id": "luminous-marshes",
+      "name": "Marais Luminescents",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    },
+    {
+      "id": "storm-chain",
+      "name": "Chaîne des Orages",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    },
+    {
+      "id": "leviathan-coast",
+      "name": "Côte des Léviathans",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    },
+    {
+      "id": "thermal-caves",
+      "name": "Grottes Thermiques",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    },
+    {
+      "id": "cold-crown",
+      "name": "Couronne Froide",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    },
+    {
+      "id": "first-city-ruins",
+      "name": "Ruines de la Première Cité",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    },
+    {
+      "id": "forbidden-reserve",
+      "name": "Réserve Interdite",
+      "quests": 20,
+      "surface": 8,
+      "depths": 8,
+      "elite": 4
+    }
+  ],
+  "durationStatus": "design-estimates-not-measured",
+  "loreStatus": "original-stories-reviewed-against-project-and-licensed-sources",
+  "validation": "identities, counts, prerequisites, acyclic chains, branch activities, combat locations, source IDs, generated documentation"
+}

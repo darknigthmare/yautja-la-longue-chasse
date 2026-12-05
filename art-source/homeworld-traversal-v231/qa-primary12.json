@@ -1,0 +1,354 @@
+{
+  "assets": [
+    {
+      "id": "ice-crevasse",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.726011,
+      "nonzero_alpha_ratio": 0.273989,
+      "alpha_bounds_gt24": [
+        24,
+        37,
+        1230,
+        1225
+      ],
+      "alpha_bounds_gt192": [
+        26,
+        38,
+        1229,
+        1223
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "storm-basalt-ridge",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.559991,
+      "nonzero_alpha_ratio": 0.440009,
+      "alpha_bounds_gt24": [
+        21,
+        33,
+        1238,
+        1224
+      ],
+      "alpha_bounds_gt192": [
+        22,
+        34,
+        1237,
+        1223
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "coast-tidal-rock",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "transparent_ratio": 0.358814,
+      "nonzero_alpha_ratio": 0.641186,
+      "alpha_bounds_gt24": [
+        27,
+        12,
+        1516,
+        1012
+      ],
+      "alpha_bounds_gt192": [
+        28,
+        12,
+        1515,
+        1011
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "reserve-stone-arch",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.482033,
+      "nonzero_alpha_ratio": 0.517967,
+      "alpha_bounds_gt24": [
+        27,
+        110,
+        1227,
+        1160
+      ],
+      "alpha_bounds_gt192": [
+        28,
+        111,
+        1226,
+        1159
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "marsh-root-island",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.499351,
+      "nonzero_alpha_ratio": 0.500649,
+      "alpha_bounds_gt24": [
+        11,
+        66,
+        1765,
+        843
+      ],
+      "alpha_bounds_gt192": [
+        11,
+        67,
+        1764,
+        842
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "jungle-pillar-tree",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.646291,
+      "nonzero_alpha_ratio": 0.353709,
+      "alpha_bounds_gt24": [
+        242,
+        4,
+        933,
+        1306
+      ],
+      "alpha_bounds_gt192": [
+        246,
+        7,
+        928,
+        1301
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "glass-spire-cluster",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.607119,
+      "nonzero_alpha_ratio": 0.392881,
+      "alpha_bounds_gt24": [
+        30,
+        5,
+        1281,
+        1191
+      ],
+      "alpha_bounds_gt192": [
+        31,
+        6,
+        1280,
+        1191
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "thermal-vent",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "transparent_ratio": 0.529938,
+      "nonzero_alpha_ratio": 0.470062,
+      "alpha_bounds_gt24": [
+        22,
+        18,
+        1515,
+        1020
+      ],
+      "alpha_bounds_gt192": [
+        23,
+        27,
+        1514,
+        1019
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "ash-lava-fissure",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.706337,
+      "nonzero_alpha_ratio": 0.293663,
+      "alpha_bounds_gt24": [
+        56,
+        59,
+        2126,
+        680
+      ],
+      "alpha_bounds_gt192": [
+        58,
+        61,
+        2125,
+        679
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "ancient-hunt-obelisk",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.643487,
+      "nonzero_alpha_ratio": 0.356513,
+      "alpha_bounds_gt24": [
+        192,
+        7,
+        1064,
+        1247
+      ],
+      "alpha_bounds_gt192": [
+        193,
+        8,
+        1063,
+        1246
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "basalt-bridge",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.595593,
+      "nonzero_alpha_ratio": 0.404407,
+      "alpha_bounds_gt24": [
+        290,
+        19,
+        897,
+        1275
+      ],
+      "alpha_bounds_gt192": [
+        292,
+        20,
+        894,
+        1274
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    },
+    {
+      "id": "mountain-ramp",
+      "dimensions": [
+        1047,
+        1503
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.37693,
+      "nonzero_alpha_ratio": 0.62307,
+      "alpha_bounds_gt24": [
+        107,
+        23,
+        919,
+        1485
+      ],
+      "alpha_bounds_gt192": [
+        109,
+        25,
+        918,
+        1484
+      ],
+      "edge_pixels_alpha_gt192": 0,
+      "technical_status": "pass",
+      "visual_review": "checkerboard-preview-inspected; in-game review handled by scene integration"
+    }
+  ],
+  "pass": 12,
+  "count": 12
+}

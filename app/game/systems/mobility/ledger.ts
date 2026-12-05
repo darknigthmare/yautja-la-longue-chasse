@@ -2,7 +2,7 @@ import { mobilityDefinition, mobilityRankIndex, MOBILITY_MODULES, SAND_SKIMMER_M
 import { createMobilityCourse, isMobilityRoute, validMobilityCourse, validMobilityInput, stepMobilityCourse, mobilityCoursePassed, parkedAtDepot, type MobilityCourseState, type MobilityInput, type MobilityRoute } from './course.ts';
 import type { SaveGame } from '../../types';
 import { evaluateClanShipAccess } from '../clanShipOperations';
-import { replayOpenTravelV227, validTravelSegmentsV227, validTravelSetupV227, type OpenTravelSegmentV227, type OpenTravelSetupV227 } from '../homeworldOpenWorldV225';
+import { replayOpenTravelV227, traversalTransportResourcesV238, validTravelSegmentsV227, validTravelSetupV227, type OpenTravelSegmentV227, type OpenTravelSetupV227 } from '../homeworldOpenWorldV225';
 export interface OwnedMobility {
   id: string; acquiredBy: 'purchase'|'quest'; condition: number; energy: number; bond: number;
   upgrades: MobilityLevels; distance: number;
@@ -264,10 +264,11 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     const owned=state.owned.find(v=>v.id===command.modelId);
     if(!owned||!mobilityDefinition(command.modelId))return refuse('Engin non possédé.');
     if(owned.condition<25||owned.energy<10)return refuse('Répare et recharge cet engin avant de repartir.');
-    if(!validTravelSetupV227(command.setup)||!validTravelSegmentsV227(command.segments))return refuse('Relevé de traversée invalide.');
+    if(!validTravelSetupV227(command.setup)||!validTravelSegmentsV227(command.segments,command.setup))return refuse('Relevé de traversée invalide.');
     const end=replayOpenTravelV227(command.modelId,{energy:owned.energy,condition:owned.condition},command.setup,command.segments,owned.upgrades);
-    owned.condition=Math.max(0,Math.min(100,end.condition));owned.energy=Math.max(0,Math.min(100,end.energy));owned.distance+=end.distance;
-    message='Traversée consignée : '+Math.round(end.distance)+' u, état '+Math.round(owned.condition)+' %, réserve '+Math.round(owned.energy)+' %.';
+    const transport=traversalTransportResourcesV238(end);
+    owned.condition=Math.max(0,Math.min(100,transport.condition));owned.energy=Math.max(0,Math.min(100,transport.energy));owned.distance+=transport.distance;
+    message='Traversée consignée : '+Math.round(transport.distance)+' u, état '+Math.round(owned.condition)+' %, réserve '+Math.round(owned.energy)+' %.';
   }else if(command.type==='drive'){
     if(!state.active||state.active.id!==command.runId||!Array.isArray(command.inputs)||command.inputs.length<1||command.inputs.length>60||!command.inputs.every(validMobilityInput))return refuse('Séquence de conduite invalide ou périmée.');
     const owned=state.owned.find(v=>v.id===state.active!.modelId);

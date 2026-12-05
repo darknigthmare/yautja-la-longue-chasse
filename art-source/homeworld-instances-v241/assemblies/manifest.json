@@ -1,0 +1,258 @@
+{
+  "version": 241,
+  "purpose": "deterministic-production-piece-composition-reference",
+  "generator": "tools/compose-homeworld-landmarks-v241.mjs",
+  "renderer": "app/game/homeworldTraversalRendererV231.ts#drawLandmarkPieceV241",
+  "constraints": {
+    "originalPixelsRetained": true,
+    "newImageGeneration": false,
+    "wholeVillageRuntimeSprite": false,
+    "sourceProjectionAndPivots": true,
+    "pieceDepthOrder": "ground first; other pieces stable physical y order",
+    "actorOcclusion": "No actor in reference; all pieces at opacity 1.",
+    "background": "#0e1512",
+    "rasterization": "Sharp cubic resize; final image positions and dimensions rounded to nearest pixel.",
+    "screenshot": false,
+    "canonOneToOneValidated": false,
+    "humanArtisticValidation": false
+  },
+  "sources": [
+    {
+      "file": "app/game/systems/homeworldLandmarkAssembliesV241.ts",
+      "sha256": "76794b97061f1ef07240c5b3fe87293740c6f3f0e69c7506190ff6f4c6001b3b"
+    },
+    {
+      "file": "app/game/systems/homeworldLandmarkLayoutV241.ts",
+      "sha256": "aeb2ff5bbae7693e79c7ebbf44aea02e8a7cae90d0996643d991c17048c55e33"
+    },
+    {
+      "file": "app/game/systems/homeworldInstancesV241.ts",
+      "sha256": "67d7682eb623867197e0da4a8a3042ecf0ca694643fceec17fd8b054817de2d6"
+    },
+    {
+      "file": "app/game/data/homeworldInstanceArtV241.json",
+      "sha256": "e8ca54c9a4c44df19ff3b7405fe397c8c901234761762d6cb736f3b25001e7a8"
+    }
+  ],
+  "references": [
+    {
+      "id": "grotte-couronne-froide",
+      "label": "Grottes du Dernier Givre · assemblage extérieur",
+      "image": "art-source/homeworld-instances-v241/assemblies/grotte-couronne-froide.png",
+      "sha256": "b7ee7b6fe21c3dc4696c03a901ca97f991c23a249e39723232460172ba6fe768",
+      "width": 1513,
+      "height": 1228,
+      "zoom": 1,
+      "margin": 64,
+      "anchor": {
+        "x": 22989.00134071196,
+        "y": 4135.075812424751
+      },
+      "altitude": 0,
+      "projection": {
+        "groundY": 0.8,
+        "elevationY": 0.6
+      },
+      "cropAtZoomOne": {
+        "left": -733.6333412327435,
+        "top": -822.219658285388,
+        "right": 650.7614213197969,
+        "bottom": 276.7969543147208
+      },
+      "assemblies": [
+        {
+          "id": "assembly-cave-cold-crown",
+          "entranceId": "cave-cold-crown",
+          "label": "Grottes du Dernier Givre",
+          "clan": "Maisons du Givre",
+          "region": "cold-crown",
+          "sourceId": "cold-crown-district-5",
+          "entrance": {
+            "x": 22989.00134071196,
+            "y": 4135.075812424751
+          },
+          "approach": {
+            "x": 22826.44192144946,
+            "y": 3599.1892244147148
+          },
+          "bounds": {
+            "x": 22255.367999479215,
+            "y": 3191.8951481974577,
+            "width": 1384.3947625525398,
+            "height": 1252.9776185420146
+          }
+        }
+      ],
+      "pieceCount": 13,
+      "positions": "grotte-couronne-froide.json"
+    },
+    {
+      "id": "clan-citernes",
+      "label": "Village des Citernes · assemblage extérieur",
+      "image": "art-source/homeworld-instances-v241/assemblies/clan-citernes.png",
+      "sha256": "7aa734e55440f5790f0d8581aec1c7d08dacc92e4edde764580a6772dabe28d5",
+      "width": 1426,
+      "height": 1134,
+      "zoom": 1,
+      "margin": 64,
+      "anchor": {
+        "x": 68318.27276931761,
+        "y": 51262.29776649739
+      },
+      "altitude": 0,
+      "projection": {
+        "groundY": 0.8,
+        "elevationY": 0.6
+      },
+      "cropAtZoomOne": {
+        "left": -677.4864864864865,
+        "top": -714.1818181818182,
+        "right": 620.35,
+        "bottom": 290.9519230769231
+      },
+      "assemblies": [
+        {
+          "id": "assembly-clan-verre-citernes",
+          "entranceId": "clan-verre-citernes",
+          "label": "Village des Citernes",
+          "clan": "Peuple des Citernes",
+          "region": "glass-desert",
+          "sourceId": "verre-citernes",
+          "entrance": {
+            "x": 68318.27276931761,
+            "y": 51262.29776649739
+          },
+          "approach": {
+            "x": 68318.27276931761,
+            "y": 51262.29776649739
+          },
+          "bounds": {
+            "x": 67640.78628283113,
+            "y": 50386.11594831557,
+            "width": 1297.8364864864852,
+            "height": 1201.1337412587382
+          }
+        }
+      ],
+      "pieceCount": 17,
+      "positions": "clan-citernes.json"
+    },
+    {
+      "id": "capitale-clan-et-services",
+      "label": "Capitale · maison du clan, forges, trophées et chenil",
+      "image": "art-source/homeworld-instances-v241/assemblies/capitale-clan-et-services.png",
+      "sha256": "e74e4cc8ddd519ff305d8b998dac5594029468fe4d5ceea75097d0a8fb578505",
+      "width": 2128,
+      "height": 1647,
+      "zoom": 0.7282425822003223,
+      "margin": 64,
+      "anchor": {
+        "x": 48008.26151998776,
+        "y": 30779.73983909525
+      },
+      "altitude": 0,
+      "projection": {
+        "groundY": 0.8,
+        "elevationY": 0.6
+      },
+      "cropAtZoomOne": {
+        "left": -1719.947079483232,
+        "top": -984.8581081081081,
+        "right": 1026.3905405405405,
+        "bottom": 1100.4036549408047
+      },
+      "assemblies": [
+        {
+          "id": "assembly-capital-clan-heart",
+          "entranceId": "capital-clan-heart",
+          "label": "Maison du clan · Capitale",
+          "clan": "Clan du chasseur",
+          "region": null,
+          "sourceId": "capital",
+          "entrance": {
+            "x": 48008.26151998776,
+            "y": 30779.73983909525
+          },
+          "approach": {
+            "x": 47650,
+            "y": 31450
+          },
+          "bounds": {
+            "x": 46976.1520605283,
+            "y": 29610.681730987144,
+            "width": 2058.5,
+            "height": 1542.7528196465682
+          }
+        },
+        {
+          "id": "assembly-capital-service-forges",
+          "entranceId": null,
+          "label": "Forges (sortie des convois)",
+          "clan": "Clans alliés",
+          "region": null,
+          "sourceId": "forges",
+          "entrance": {
+            "x": 47650,
+            "y": 31550
+          },
+          "approach": {
+            "x": 47650,
+            "y": 31550
+          },
+          "bounds": {
+            "x": 46288.31444050453,
+            "y": 30535.14351752553,
+            "width": 2321.8124630487655,
+            "height": 1616.9758902457288
+          }
+        },
+        {
+          "id": "assembly-capital-service-trophies",
+          "entranceId": null,
+          "label": "Salle des trophées",
+          "clan": "Clans alliés",
+          "region": null,
+          "sourceId": "trophies",
+          "entrance": {
+            "x": 48350,
+            "y": 30850
+          },
+          "approach": {
+            "x": 48350,
+            "y": 30850
+          },
+          "bounds": {
+            "x": 47884.83784516211,
+            "y": 30082.231602007672,
+            "width": 809.174176571265,
+            "height": 910.2683979923277
+          }
+        },
+        {
+          "id": "assembly-capital-service-kennel",
+          "entranceId": null,
+          "label": "Chenil des Pisteurs (CITY-28)",
+          "clan": "Clans alliés",
+          "region": null,
+          "sourceId": "kennel",
+          "entrance": {
+            "x": 47700,
+            "y": 30850
+          },
+          "approach": {
+            "x": 47700,
+            "y": 30850
+          },
+          "bounds": {
+            "x": 47080.7975,
+            "y": 29747.18674698795,
+            "width": 1072.304413874037,
+            "height": 1279.754761924909
+          }
+        }
+      ],
+      "pieceCount": 45,
+      "positions": "capitale-clan-et-services.json"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "baselineCommit": "dda446905c7b2fda925297ea2337a0b218e4bbc9",
+  "date": "2026-12-04",
+  "regression": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-traversal-v231.test.mjs tests/homeworld-exploration-v232.test.mjs tests/homeworld-ramp-projection-v232.test.mjs tests/homeworld-checkpoint-v236.test.mjs tests/homeworld-navigation-v236.test.mjs tests/homeworld-wilds-v229.test.mjs tests/homeworld-open-world-v225.test.mjs tests/open-world-life-v227.test.mjs tests/homeworld-road-network-v237.test.mjs tests/homeworld-navigation-v237.test.mjs tests/homeworld-road-network-compat-v237.test.mjs tests/homeworld-road-render-v237.test.mjs tests/homeworld-mixed-travel-v238.test.mjs tests/homeworld-transport-guidance-v238.test.mjs tests/homeworld-transport-render-v238.test.mjs tests/mobility-core.test.mjs tests/mounts-v153.test.mjs",
+    "passed": 193,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 72542.90761,
+    "log": "regression-final.log",
+    "newV238Cases": 23
+  },
+  "typescript": {
+    "strict": true,
+    "targets": 13,
+    "resolvedDependencySourceFiles": 2304,
+    "diagnostics": 0,
+    "result": "typecheck-final.json",
+    "scope": "Bodies of the 13 changed targets including the real GameClient; dependency declarations are resolved, not all dependency bodies are checked."
+  },
+  "eslint": {
+    "exitCode": 1,
+    "existingErrors": 16,
+    "newErrors": 0,
+    "comparison": "lint-baseline.json",
+    "scope": "12 changed source targets; inherited diagnostics in scene and Garage match baseline exactly."
+  },
+  "fixture": {
+    "command": "node scripts/qa-homeworld-traversal-v236.mjs /mnt/data/qa-v236",
+    "exitCode": 0
+  },
+  "sourceHashes": "source-hashes.json",
+  "sourceHashesVerifiedAfterChecks": true,
+  "browser": {
+    "observations": "mixed-v238-browser-observations.json",
+    "captures": [
+      "mixed-v238-atlas.jpg",
+      "mixed-v238-mount-parked.jpg",
+      "mixed-v238-mount-refusal.jpg",
+      "mixed-v238-save-recovery.jpg",
+      "mixed-v238-skimmer-parked.jpg"
+    ],
+    "scope": "Native game scene in isolated browser campaign; gallery mount/skimmer do not persist checkpoints. Final cargo-refusal event and off-network explanation are covered by source checks and tests, not a new browser cargo scenario."
+  },
+  "limits": [
+    "Full local Next build and whole-project TypeScript are not validated.",
+    "No physical mobile-device or FPS measurement.",
+    "No new transport artwork, boarding animation or parked transport AI."
+  ]
+}

@@ -1,0 +1,3067 @@
+{
+  "description": "All production spawn points: clear player body, physical line of sight, actual melee damage. Dormant world bosses awakened using prerequisite defeat scenario before probing; no runtime source modification.",
+  "count": 340,
+  "failures": [],
+  "records": [
+    {
+      "id": "cave-ash-marches-upper-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-ash-marches-upper-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-ash-marches-upper-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-ash-marches-lower-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-ash-marches-lower-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-ash-marches-lower-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-ash-marches-lower-guardian",
+      "region": "ash-marches",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-ash-marches-encounter-1-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-encounter-1-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-encounter-1-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-encounter-2",
+      "region": "ash-marches",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 14516.44,
+      "y": 4976.639999999999,
+      "damage": 29
+    },
+    {
+      "id": "elite-ash-marches-encounter-3-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28769.88,
+      "y": 4700.160000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-encounter-3-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28884.88,
+      "y": 4790.160000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-encounter-3-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28999.88,
+      "y": 4700.160000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-encounter-4",
+      "region": "ash-marches",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 29722.64,
+      "y": 14653.44,
+      "damage": 29
+    },
+    {
+      "id": "elite-ash-marches-encounter-5-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 14751.32,
+      "y": 17971.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-encounter-5-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 14866.32,
+      "y": 18061.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-encounter-5-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 14981.32,
+      "y": 17971.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-encounter-6",
+      "region": "ash-marches",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 31283.16,
+      "y": 23777.28,
+      "damage": 29
+    },
+    {
+      "id": "elite-ash-marches-patrol-1-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 8423.720000000001,
+      "y": 3888.3199999999997,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-1-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 8538.720000000001,
+      "y": 3978.3199999999997,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-1-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 8653.720000000001,
+      "y": 3888.3199999999997,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-2-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 21571.16,
+      "y": 4488.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-2-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 21686.16,
+      "y": 4578.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-2-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 21801.16,
+      "y": 4488.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-3-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22139.48,
+      "y": 15962.32,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-3-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22254.48,
+      "y": 16052.32,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-3-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22369.48,
+      "y": 15962.32,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-4-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22897.239999999998,
+      "y": 20524.239999999998,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-4-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23012.239999999998,
+      "y": 20614.239999999998,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-patrol-4-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23127.239999999998,
+      "y": 20524.239999999998,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-approach-patrol-guard-1",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-approach-patrol-guard-2",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-ash-marches-approach-patrol-guard-3",
+      "region": "ash-marches",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "cave-glass-desert-upper-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-glass-desert-upper-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-glass-desert-upper-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-glass-desert-lower-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-glass-desert-lower-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-glass-desert-lower-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-glass-desert-lower-guardian",
+      "region": "glass-desert",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-glass-desert-encounter-1-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-encounter-1-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-encounter-1-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-encounter-2",
+      "region": "glass-desert",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 15683.8,
+      "y": 5529.599999999999,
+      "damage": 29
+    },
+    {
+      "id": "elite-glass-desert-encounter-3-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31104.6,
+      "y": 5222.400000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-encounter-3-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31219.6,
+      "y": 5312.400000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-encounter-3-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31334.6,
+      "y": 5222.400000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-encounter-4",
+      "region": "glass-desert",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 32118.800000000003,
+      "y": 16281.6,
+      "damage": 29
+    },
+    {
+      "id": "elite-glass-desert-encounter-5-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 15949.400000000001,
+      "y": 19968,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-encounter-5-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 16064.400000000001,
+      "y": 20058,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-encounter-5-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 16179.400000000001,
+      "y": 19968,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-encounter-6",
+      "region": "glass-desert",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 33802.2,
+      "y": 26419.2,
+      "damage": 29
+    },
+    {
+      "id": "elite-glass-desert-patrol-1-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 9007.4,
+      "y": 4164.799999999999,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-1-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 9122.4,
+      "y": 4254.799999999999,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-1-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 9237.4,
+      "y": 4164.799999999999,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-2-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23322.199999999997,
+      "y": 5026,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-2-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23437.199999999997,
+      "y": 5116,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-2-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23552.199999999997,
+      "y": 5026,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-3-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23936.600000000002,
+      "y": 17774.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-3-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24051.600000000002,
+      "y": 17864.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-3-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24166.600000000002,
+      "y": 17774.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-4-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24755.8,
+      "y": 22843.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-4-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24870.8,
+      "y": 22933.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-patrol-4-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24985.8,
+      "y": 22843.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-approach-patrol-guard-1",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-approach-patrol-guard-2",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-glass-desert-approach-patrol-guard-3",
+      "region": "glass-desert",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "cave-pillar-jungle-upper-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-pillar-jungle-upper-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-pillar-jungle-upper-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-pillar-jungle-lower-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-pillar-jungle-lower-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-pillar-jungle-lower-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-pillar-jungle-lower-guardian",
+      "region": "pillar-jungle",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-1-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-1-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-1-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-2",
+      "region": "pillar-jungle",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 14516.44,
+      "y": 5160.96,
+      "damage": 29
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-3-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28769.88,
+      "y": 4874.240000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-3-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28884.88,
+      "y": 4964.240000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-3-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28999.88,
+      "y": 4874.240000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-4",
+      "region": "pillar-jungle",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 29722.64,
+      "y": 15196.16,
+      "damage": 29
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-5-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 14751.32,
+      "y": 18636.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-5-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 14866.32,
+      "y": 18726.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-5-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 14981.32,
+      "y": 18636.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-encounter-6",
+      "region": "pillar-jungle",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 31283.16,
+      "y": 24657.92,
+      "damage": 29
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-1-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 8423.720000000001,
+      "y": 3980.48,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-1-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 8538.720000000001,
+      "y": 4070.48,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-1-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 8653.720000000001,
+      "y": 3980.48,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-2-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 21571.16,
+      "y": 4667.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-2-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 21686.16,
+      "y": 4757.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-2-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 21801.16,
+      "y": 4667.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-3-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22139.48,
+      "y": 16566.48,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-3-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22254.48,
+      "y": 16656.48,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-3-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22369.48,
+      "y": 16566.48,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-4-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22897.239999999998,
+      "y": 21297.36,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-4-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23012.239999999998,
+      "y": 21387.36,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-patrol-4-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23127.239999999998,
+      "y": 21297.36,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-approach-patrol-guard-1",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-approach-patrol-guard-2",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-pillar-jungle-approach-patrol-guard-3",
+      "region": "pillar-jungle",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "cave-luminous-marshes-upper-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-luminous-marshes-upper-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-luminous-marshes-upper-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-luminous-marshes-lower-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-luminous-marshes-lower-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-luminous-marshes-lower-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-luminous-marshes-lower-guardian",
+      "region": "luminous-marshes",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-1-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-1-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-1-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-2",
+      "region": "luminous-marshes",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 14516.44,
+      "y": 4976.639999999999,
+      "damage": 29
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-3-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28769.88,
+      "y": 4700.160000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-3-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28884.88,
+      "y": 4790.160000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-3-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28999.88,
+      "y": 4700.160000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-4",
+      "region": "luminous-marshes",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 29722.64,
+      "y": 14653.44,
+      "damage": 29
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-5-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 14751.32,
+      "y": 17971.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-5-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 14866.32,
+      "y": 18061.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-5-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 14981.32,
+      "y": 17971.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-encounter-6",
+      "region": "luminous-marshes",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 31283.16,
+      "y": 23777.28,
+      "damage": 29
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-1-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 8423.720000000001,
+      "y": 3888.3199999999997,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-1-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 8538.720000000001,
+      "y": 3978.3199999999997,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-1-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 8653.720000000001,
+      "y": 3888.3199999999997,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-2-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 21571.16,
+      "y": 4488.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-2-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 21686.16,
+      "y": 4578.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-2-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 21801.16,
+      "y": 4488.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-3-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22139.48,
+      "y": 15962.32,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-3-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22254.48,
+      "y": 16052.32,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-3-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22369.48,
+      "y": 15962.32,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-4-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22897.239999999998,
+      "y": 20524.239999999998,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-4-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23012.239999999998,
+      "y": 20614.239999999998,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-patrol-4-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23127.239999999998,
+      "y": 20524.239999999998,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-approach-patrol-guard-1",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-approach-patrol-guard-2",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-luminous-marshes-approach-patrol-guard-3",
+      "region": "luminous-marshes",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "cave-storm-chain-upper-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-storm-chain-upper-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-storm-chain-upper-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-storm-chain-lower-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-storm-chain-lower-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-storm-chain-lower-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-storm-chain-lower-guardian",
+      "region": "storm-chain",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-storm-chain-encounter-1-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-encounter-1-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-encounter-1-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-encounter-2",
+      "region": "storm-chain",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 19575,
+      "y": 6819.84,
+      "damage": 29
+    },
+    {
+      "id": "elite-storm-chain-encounter-3-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 38887,
+      "y": 6440.96,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-encounter-3-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 39002,
+      "y": 6530.96,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-encounter-3-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 39117,
+      "y": 6440.96,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-encounter-4",
+      "region": "storm-chain",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 40106,
+      "y": 20080.64,
+      "damage": 29
+    },
+    {
+      "id": "elite-storm-chain-encounter-5-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 19943,
+      "y": 24627.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-encounter-5-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 20058,
+      "y": 24717.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-encounter-5-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 20173,
+      "y": 24627.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-encounter-6",
+      "region": "storm-chain",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 42199,
+      "y": 32583.68,
+      "damage": 29
+    },
+    {
+      "id": "elite-storm-chain-patrol-1-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 10953,
+      "y": 4809.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-1-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 11068,
+      "y": 4899.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-1-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 11183,
+      "y": 4809.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-2-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29159,
+      "y": 6280.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-2-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29274,
+      "y": 6370.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-2-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29389,
+      "y": 6280.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-3-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29927,
+      "y": 22003.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-3-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 30042,
+      "y": 22093.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-3-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 30157,
+      "y": 22003.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-4-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 30951,
+      "y": 28255.440000000002,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-4-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31066,
+      "y": 28345.440000000002,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-patrol-4-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31181,
+      "y": 28255.440000000002,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-approach-patrol-guard-1",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-approach-patrol-guard-2",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-storm-chain-approach-patrol-guard-3",
+      "region": "storm-chain",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "cave-leviathan-coast-upper-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-leviathan-coast-upper-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-leviathan-coast-upper-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-leviathan-coast-lower-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-leviathan-coast-lower-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-leviathan-coast-lower-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-leviathan-coast-lower-guardian",
+      "region": "leviathan-coast",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-1-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-1-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-1-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-2",
+      "region": "leviathan-coast",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 15683.8,
+      "y": 5529.599999999999,
+      "damage": 29
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-3-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31104.6,
+      "y": 5222.400000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-3-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31219.6,
+      "y": 5312.400000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-3-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31334.6,
+      "y": 5222.400000000001,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-4",
+      "region": "leviathan-coast",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 32118.800000000003,
+      "y": 16281.6,
+      "damage": 29
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-5-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 15949.400000000001,
+      "y": 19968,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-5-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 16064.400000000001,
+      "y": 20058,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-5-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 16179.400000000001,
+      "y": 19968,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-encounter-6",
+      "region": "leviathan-coast",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 33802.2,
+      "y": 26419.2,
+      "damage": 29
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-1-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 9007.4,
+      "y": 4164.799999999999,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-1-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 9122.4,
+      "y": 4254.799999999999,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-1-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 9237.4,
+      "y": 4164.799999999999,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-2-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23322.199999999997,
+      "y": 5026,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-2-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23437.199999999997,
+      "y": 5116,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-2-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23552.199999999997,
+      "y": 5026,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-3-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 23936.600000000002,
+      "y": 17774.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-3-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24051.600000000002,
+      "y": 17864.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-3-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24166.600000000002,
+      "y": 17774.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-4-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24755.8,
+      "y": 22843.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-4-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24870.8,
+      "y": 22933.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-patrol-4-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 24985.8,
+      "y": 22843.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-approach-patrol-guard-1",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-approach-patrol-guard-2",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-leviathan-coast-approach-patrol-guard-3",
+      "region": "leviathan-coast",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "cave-thermal-caves-upper-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-thermal-caves-upper-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-thermal-caves-upper-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-thermal-caves-lower-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-thermal-caves-lower-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-thermal-caves-lower-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-thermal-caves-lower-guardian",
+      "region": "thermal-caves",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-thermal-caves-encounter-1-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-encounter-1-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-encounter-1-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-encounter-2",
+      "region": "thermal-caves",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 11403.48,
+      "y": 4055.04,
+      "damage": 29
+    },
+    {
+      "id": "elite-thermal-caves-encounter-3-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22543.96,
+      "y": 3829.76,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-encounter-3-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22658.96,
+      "y": 3919.76,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-encounter-3-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 22773.96,
+      "y": 3829.76,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-encounter-4",
+      "region": "thermal-caves",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 23332.88,
+      "y": 11939.84,
+      "damage": 29
+    },
+    {
+      "id": "elite-thermal-caves-encounter-5-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 11556.44,
+      "y": 14643.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-encounter-5-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 11671.44,
+      "y": 14733.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-encounter-5-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 11786.44,
+      "y": 14643.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-encounter-6",
+      "region": "thermal-caves",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 24565.719999999998,
+      "y": 19374.079999999998,
+      "damage": 29
+    },
+    {
+      "id": "elite-thermal-caves-patrol-1-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 6867.24,
+      "y": 3427.52,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-1-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 6982.24,
+      "y": 3517.52,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-1-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 7097.24,
+      "y": 3427.52,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-2-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 16901.72,
+      "y": 3592.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-2-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 17016.72,
+      "y": 3682.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-2-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 17131.72,
+      "y": 3592.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-3-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 17347.16,
+      "y": 12941.52,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-3-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 17462.16,
+      "y": 13031.52,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-3-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 17577.16,
+      "y": 12941.52,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-4-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 17941.079999999998,
+      "y": 16658.64,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-4-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 18056.079999999998,
+      "y": 16748.64,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-patrol-4-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 18171.079999999998,
+      "y": 16658.64,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-approach-patrol-guard-1",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-approach-patrol-guard-2",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-thermal-caves-approach-patrol-guard-3",
+      "region": "thermal-caves",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "cave-cold-crown-upper-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-cold-crown-upper-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-cold-crown-upper-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-cold-crown-lower-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-cold-crown-lower-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-cold-crown-lower-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-cold-crown-lower-guardian",
+      "region": "cold-crown",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-cold-crown-encounter-1-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-encounter-1-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-encounter-1-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-encounter-2",
+      "region": "cold-crown",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 19575,
+      "y": 6819.84,
+      "damage": 29
+    },
+    {
+      "id": "elite-cold-crown-encounter-3-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 38887,
+      "y": 6440.96,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-encounter-3-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 39002,
+      "y": 6530.96,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-encounter-3-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 39117,
+      "y": 6440.96,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-encounter-4",
+      "region": "cold-crown",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 40106,
+      "y": 20080.64,
+      "damage": 29
+    },
+    {
+      "id": "elite-cold-crown-encounter-5-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 19943,
+      "y": 24627.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-encounter-5-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 20058,
+      "y": 24717.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-encounter-5-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 20173,
+      "y": 24627.2,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-encounter-6",
+      "region": "cold-crown",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 42199,
+      "y": 32583.68,
+      "damage": 29
+    },
+    {
+      "id": "elite-cold-crown-patrol-1-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 10953,
+      "y": 4809.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-1-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 11068,
+      "y": 4899.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-1-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 11183,
+      "y": 4809.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-2-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29159,
+      "y": 6280.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-2-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29274,
+      "y": 6370.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-2-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29389,
+      "y": 6280.4,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-3-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29927,
+      "y": 22003.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-3-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 30042,
+      "y": 22093.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-3-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 30157,
+      "y": 22003.92,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-4-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 30951,
+      "y": 28255.440000000002,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-4-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31066,
+      "y": 28345.440000000002,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-patrol-4-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 31181,
+      "y": 28255.440000000002,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-approach-patrol-guard-1",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-approach-patrol-guard-2",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-cold-crown-approach-patrol-guard-3",
+      "region": "cold-crown",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "cave-first-city-ruins-upper-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-first-city-ruins-upper-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-first-city-ruins-upper-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-first-city-ruins-lower-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-first-city-ruins-lower-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-first-city-ruins-lower-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-first-city-ruins-lower-guardian",
+      "region": "first-city-ruins",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-1-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-1-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-1-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-2",
+      "region": "first-city-ruins",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 18407.64,
+      "y": 6451.2,
+      "damage": 29
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-3-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 36552.28,
+      "y": 6092.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-3-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 36667.28,
+      "y": 6182.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-3-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 36782.28,
+      "y": 6092.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-4",
+      "region": "first-city-ruins",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 37709.840000000004,
+      "y": 18995.2,
+      "damage": 29
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-5-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 18744.920000000002,
+      "y": 23296,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-5-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 18859.920000000002,
+      "y": 23386,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-5-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 18974.920000000002,
+      "y": 23296,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-encounter-6",
+      "region": "first-city-ruins",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 39679.96,
+      "y": 30822.399999999998,
+      "damage": 29
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-1-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 10369.32,
+      "y": 4625.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-1-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 10484.32,
+      "y": 4715.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-1-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 10599.32,
+      "y": 4625.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-2-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 27407.96,
+      "y": 5922,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-2-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 27522.96,
+      "y": 6012,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-2-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 27637.96,
+      "y": 5922,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-3-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28129.880000000005,
+      "y": 20795.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-3-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28244.880000000005,
+      "y": 20885.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-3-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 28359.880000000005,
+      "y": 20795.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-4-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29092.440000000002,
+      "y": 26709.199999999997,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-4-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29207.440000000002,
+      "y": 26799.199999999997,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-patrol-4-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 29322.440000000002,
+      "y": 26709.199999999997,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-approach-patrol-guard-1",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-approach-patrol-guard-2",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-first-city-ruins-approach-patrol-guard-3",
+      "region": "first-city-ruins",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "cave-forbidden-reserve-upper-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-forbidden-reserve-upper-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-forbidden-reserve-upper-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-forbidden-reserve-lower-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1220,
+      "y": 2050,
+      "damage": 46
+    },
+    {
+      "id": "cave-forbidden-reserve-lower-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1140,
+      "y": 1770,
+      "damage": 46
+    },
+    {
+      "id": "cave-forbidden-reserve-lower-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 4000,
+      "y": 580,
+      "damage": 46
+    },
+    {
+      "id": "cave-forbidden-reserve-lower-guardian",
+      "region": "forbidden-reserve",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 4269,
+      "y": 1010,
+      "damage": 29
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-1-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2475,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-1-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2590,
+      "y": 2190,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-1-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2705,
+      "y": 2100,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-2",
+      "region": "forbidden-reserve",
+      "role": "boss",
+      "reachableHit": true,
+      "x": 17240.28,
+      "y": 6082.5599999999995,
+      "damage": 29
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-3-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 34217.56,
+      "y": 5744.64,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-3-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 34332.56,
+      "y": 5834.64,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-3-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 34447.56,
+      "y": 5744.64,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-4",
+      "region": "forbidden-reserve",
+      "role": "giant",
+      "reachableHit": true,
+      "x": 35313.68,
+      "y": 17909.760000000002,
+      "damage": 29
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-5-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 17546.84,
+      "y": 21964.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-5-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 17661.84,
+      "y": 22054.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-5-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 17776.84,
+      "y": 21964.8,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-encounter-6",
+      "region": "forbidden-reserve",
+      "role": "world-boss",
+      "reachableHit": true,
+      "x": 37160.92,
+      "y": 29061.12,
+      "damage": 29
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-1-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 9785.64,
+      "y": 4441.28,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-1-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 9900.64,
+      "y": 4531.28,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-1-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 10015.64,
+      "y": 4441.28,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-2-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 25656.92,
+      "y": 5563.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-2-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 25771.92,
+      "y": 5653.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-2-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 25886.92,
+      "y": 5563.6,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-3-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 26332.760000000002,
+      "y": 19587.28,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-3-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 26447.760000000002,
+      "y": 19677.28,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-3-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 26562.760000000002,
+      "y": 19587.28,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-4-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 27233.879999999997,
+      "y": 25162.96,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-4-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 27348.879999999997,
+      "y": 25252.96,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-patrol-4-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 27463.879999999997,
+      "y": 25162.96,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-approach-patrol-guard-1",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1775,
+      "y": 1600,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-approach-patrol-guard-2",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 1890,
+      "y": 1690,
+      "damage": 46
+    },
+    {
+      "id": "elite-forbidden-reserve-approach-patrol-guard-3",
+      "region": "forbidden-reserve",
+      "role": "guard",
+      "reachableHit": true,
+      "x": 2005,
+      "y": 1600,
+      "damage": 46
+    }
+  ]
+}

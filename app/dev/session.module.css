@@ -1,6 +1,8 @@
 .session { min-width: 0; width: 100%; }
 .notice { margin: 0; padding: 10px 20px; background: #101b19; color: #a4bbb3; border-block: 1px solid #253731; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .viewport { position: relative; width: 100%; height: max(640px, calc(100svh - 205px)); min-width: 0; overflow: hidden; transform: translateZ(0); isolation: isolate; background: #070d0b; }
+/* Expanded traversal owns the viewport, including when native fullscreen is unavailable. */
+.viewport:has([data-traversal-expanded='true']) { transform: none; isolation: auto; overflow: visible; }
 .scene { position: absolute; inset: 0; overflow: auto; }
 .scene[hidden] { display: none; }
 .scene :global(.ship-level-deck) { height: 100%; min-height: 550px; }

@@ -1,0 +1,45 @@
+✔ V232 : 60 sites distincts, six par région, avec une approche praticable dans les deux sens (126.260799ms)
+✔ V232 : chaque site est utilisable avec E, sans répétition des récompenses sur touche maintenue (798.499047ms)
+✔ V232 : les interactions exigent portée, arrêt et activation explicite de la nouvelle exploration (68.351555ms)
+✔ V232 : la halte soigne une seule fois, refuse une menace proche et ne répare/recharge aucun véhicule (119.224984ms)
+✔ V232 : le prompt cède E à une frappe prête, et laisse les sites disponibles hors de cette priorité (47.741377ms)
+✔ V232 : cache, mémoire et découvertes restent uniques après règlement et rechargement du registre (35.535352ms)
+✔ V232 : ordres du chien compressés puis rejoués identiques, droits de lien toujours respectés (43.741143ms)
+✔ V232 : les drapeaux historiques 0–7 et les versions de terrain rejouent sans activer les nouveaux sites (243.772568ms)
+✔ V225 : dix régions placées par climat, routes depuis la capitale, sentiers ouverts par expédition (9.791548ms)
+✔ V225 : on roule de la capitale jusqu'à la porte du Désert de Verre et on y entre (1042.175328ms)
+✔ V225 : convoi des Forges chargé puis livré aux Grottes Thermiques (1214.691341ms)
+✔ V225 : chien — ordres selon le lien, pister puis attaquer une harde (7017.59922ms)
+✔ V225 : aisance de terrain lue dans le catalogue (1.099697ms)
+✔ V232: crossed-road ramps follow physical heights, preserving the other 57 ramps and the terrain (64.449433ms)
+✔ V232: bounded mesh covers the complete native image, including its margins (0.494297ms)
+✔ V232: corrected ramp textures compose once, then reuse one bounded raster in subsequent frames (1205.613343ms)
+✔ V231 : chaque région conserve son identité dans un monde de surface multipliée par 64 (2.072298ms)
+✔ V231 : routes, frontières, lieux et 60 approches restent praticables dans les deux sens (179.191119ms)
+✔ V231 : les 60 rampes permettent une montée puis une descente continues (109.550806ms)
+✔ V231 : les falaises bloquent un accès latéral, les ravins bloquent le joueur et les ponts franchissent les chenaux (9.941193ms)
+✔ V231 : lave localisée dangereuse, chaussée sûre et retour de sécurité après épuisement de la santé (12.723276ms)
+✔ V231 : décor par cellule reproductible après éviction, requête locale indépendante de la surface totale (6.795646ms)
+✔ V231 : un relevé ancien sans version rejoue exactement la référence V225 du commit 15c78e7 (611.037362ms)
+✔ V231 : version du monde persistée, simulation et relevé compressé donnent le même état (211.996366ms)
+✔ V231 : garage — une porte refusée ne règle rien, une entrée acceptée règle une seule fois après acceptation (14.306714ms)
+✔ V231 : garage — fatigue et blessures de monture identiques au départ visible et au rejeu (45.839299ms)
+✔ V231 : à 30 minutes la dernière commande reste valide et la suivante ne détruit pas le relevé (0.534817ms)
+✔ V231 : 20 000 segments restent fusionnables mais une nouvelle commande déclenche le retour avant dépassement (17.32253ms)
+✔ V229 : densité de monde partagé — bestiaire régional, camps nombreux mais tous sur leur territoire (3.635348ms)
+✔ V229 : code d'honneur — trophée au tueur, rien pour la prise d'une recrue, Bad Blood = Enforcer, plafond par espèce (2.333112ms)
+✔ V229 : filet sur une bête blessée qui fuit ; réapparition du camp ; charge montée au lien 75 (14.590252ms)
+✔ V229 : la prise est attribuée (joueur) et enregistrée dans la traversée (17.029069ms)
+✔ V227 : peu d'ennemis par région, chacun à sa place (désert : 3 fouisseurs, aucun ailleurs) (1.646563ms)
+✔ V227 : le fouisseur reste caché, prévient (tremblement), puis jaillit (67.459732ms)
+✔ V227 : à pied, on frappe une bête (E) ; village = repos ; lieux découverts (90.651071ms)
+✔ V227 : convoi attaqué par des pillards, les recrues le défendent (1644.885861ms)
+✔ V227 : la traversée est rejouée par le registre (usure et énergie inscrites) (1605.628253ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27904.803027

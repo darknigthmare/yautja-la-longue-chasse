@@ -1,0 +1,36 @@
+{
+  "strict": true,
+  "checkedTargets": [
+    "app/game/HomeworldOpenWorldV225.tsx",
+    "app/game/homeworldTraversalRendererV231.ts",
+    "app/game/homeworldTraversalRampProjectionV232.ts",
+    "app/game/systems/homeworldRoadNetworkV237.ts",
+    "app/game/systems/homeworldTraversalNavigationV237.ts",
+    "app/game/MobilityGarage.tsx",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts",
+    "app/game/systems/homeworldExplorationV232.ts",
+    "app/game/systems/homeworldOpenWorldV225.ts",
+    "app/dev/campaign-exercise.tsx",
+    "app/dev/updates.ts",
+    "tests/browser/homeworld-traversal-v236.fixture.tsx"
+  ],
+  "sourceSha256": {
+    "app/game/HomeworldOpenWorldV225.tsx": "e4783f6120d0eda44601251ef2a4e3ffe5abd23f6bd846b32d80c8c5af8418f6",
+    "app/game/homeworldTraversalRendererV231.ts": "6a16c40c4cc97f36df696f126d08f93d4386819711413a463fc17b256e4a064e",
+    "app/game/homeworldTraversalRampProjectionV232.ts": "45a29dbdcd21b1febb80882f1538ac89a27857bbf9e27065b755e88ffc3f07d0",
+    "app/game/systems/homeworldRoadNetworkV237.ts": "61ab5edc55261ad1f91c248c85d73d37b731bfcdc00f4317f9847a8a62c44989",
+    "app/game/systems/homeworldTraversalNavigationV237.ts": "015ecd0222681d54520c49802e36ac3744e163e387a6a9d55e67add5a45d35ae",
+    "app/game/MobilityGarage.tsx": "afd0c51248ae40cdedadd45e03217f17cbb46ddb2e92dd66b1ffad8be3571619",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts": "ff57e14ee6a15d685ef349517290b0cf572e30f40e789ec290f550f50afa0c77",
+    "app/game/systems/homeworldExplorationV232.ts": "05530c4cf7ee4774761f151adabcb87070e6a6ef71e021054ad4d7185608aeba",
+    "app/game/systems/homeworldOpenWorldV225.ts": "fc7e9a5b4c21499d4156201243775f5535966e5af239a678ed432aafc76958a7",
+    "app/dev/campaign-exercise.tsx": "b393026059daf2fa46ee4f89c6726ac8645c9facb900b1714c24eee894ee0352",
+    "app/dev/updates.ts": "11b1841f3ecfdb6c2b56a227c6a3deadc2f3eb13ded5e9843ebab1332f27c963",
+    "tests/browser/homeworld-traversal-v236.fixture.tsx": "389049308401a906837d5886cd3539212c8e46e57b2757e709ad8afc5611235a"
+  },
+  "dependencySourceFiles": 735,
+  "diagnostics": [],
+  "limitation": "Syntactic and semantic diagnostics for listed changed targets only; dependencies resolved with their real declarations but their implementation bodies are not checked globally. GameClient.tsx and full application build are excluded.",
+  "exitCode": 0,
+  "reportedElapsedSeconds": 4.93
+}

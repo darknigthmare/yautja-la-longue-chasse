@@ -1,0 +1,169 @@
+{
+  "files": [
+    {
+      "src": "/game/sprites/v8/ecology/nivalis-k/snow-prowler-sheet.png",
+      "sha256": "d43293825f352979a08a05e0595d3107322128aee2b17560a03911a8b8619718",
+      "gitBlob": "f919e5eabbee226d8ac1b032fa9b2725d4a40a80",
+      "bytes": 276736
+    },
+    {
+      "src": "/game/sprites/v8/ecology/nivalis-k/rime-claw-sheet.png",
+      "sha256": "9422abd3a146b38aa26e926ea74762449b8d97b49d582c9809ec48defa19d02b",
+      "gitBlob": "63d02dbfbd1ed30c7524da2fd4b8196ed6ebb67d",
+      "bytes": 276552
+    },
+    {
+      "src": "/game/sprites/v8/ecology/nivalis-k/glacier-ram-sheet.png",
+      "sha256": "4ed4479e28bedd111e55256540af1b82f5e0f4c95f419de18e19f6605d2d15bc",
+      "gitBlob": "4d66077ce49ad3ea0060afccd79a74b7a82caafa",
+      "bytes": 379304
+    },
+    {
+      "src": "/game/sprites/v8/ecology/cinder-12/smoke-wyvern-sheet.png",
+      "sha256": "33d435cf6529fb564b05ab4d5a5defcead301f19c6c81e7cfd32060e1395050a",
+      "gitBlob": "9ba6c3ec2154d0010b373d6e065c014c71e2948c",
+      "bytes": 279107
+    },
+    {
+      "src": "/game/sprites/v8/ecology/pelagos-m/shellback-sheet.png",
+      "sha256": "24437d2c0d3f3e59fe386e6f6db9edd823d8bf9aa0c586f7f88e6607ba3b1514",
+      "gitBlob": "55aa74853b475ef62c40b314965b48d000e01cf9",
+      "bytes": 288263
+    },
+    {
+      "src": "/game/sprites/v8/ecology/pelagos-m/armor-crab-sheet.png",
+      "sha256": "27852d9491ec7ebf13aae595c197fd3e938fcd530b7d3c5ad1e547a0235dce5b",
+      "gitBlob": "18a265e41d270193e62b8f50c5b69ff7ac30bfb4",
+      "bytes": 259586
+    },
+    {
+      "src": "/game/sprites/v8/ecology/pelagos-m/leviathan-spawn-sheet.png",
+      "sha256": "3e47e2ef84db9a98f88d2c333a09c2b0a8099c398248dcd215b6642a0d75004f",
+      "gitBlob": "a8791717ec3f27c7884e2d06261e9c261886095b",
+      "bytes": 280278
+    },
+    {
+      "src": "/game/sprites/v8/ecology/mycora-v/spore-hound-sheet.png",
+      "sha256": "7d97dc04f86036310e27222fa662940aa953605e804047aefdaa9eecfbe93e98",
+      "gitBlob": "961424a8015d4ae2027bc2acfbcd91668fdc5df9",
+      "bytes": 275353
+    },
+    {
+      "src": "/game/sprites/v8/ecology/naraka-delta/iron-croc-sheet.png",
+      "sha256": "9f96a2800d59712c9f5709342783ebf6cdab1b63fbdf2da4d51097bbdc0e339e",
+      "gitBlob": "8e93c92a6f987ca3933d78dcdef70bf7742b9981",
+      "bytes": 280649
+    },
+    {
+      "src": "/game/sprites/v8/ecology/cinder-12/river-ghost-brute-sheet.png",
+      "sha256": "2a21dc03d5dc8f5dab9905254b9ebdfc428481c369e09f88fe865efbb15cf700",
+      "gitBlob": "53a30ab5b415debdc37bb99b347e64a31ba1810f",
+      "bytes": 218342
+    },
+    {
+      "src": "/game/sprites/v8/ecology/naraka-delta/mire-shell-sheet.png",
+      "sha256": "16b643cd0a3f6fd5768429007905c3911d2a2c1f98180201781f9cf0ed8aa1f3",
+      "gitBlob": "0d15b00173cbd704c8da36db67cf269f18b2eaa3",
+      "bytes": 287379
+    },
+    {
+      "src": "/game/sprites/v8/ecology/naraka-delta/mud-crusher-crab-sheet.png",
+      "sha256": "e338bb7988afebce9aba6513a3b2164b6b20f134ca92874580c7a4a87f02f9da",
+      "gitBlob": "6ff04897a99dcdf347a0576a69b68aefb264386d",
+      "bytes": 270714
+    },
+    {
+      "src": "/game/sprites/v8/ecology/naraka-delta/delta-hydra-juvenile-sheet.png",
+      "sha256": "b35921298332e0773271726cc2c0f765ef1b0119ca1ade77cb3e7161ed8ca31e",
+      "gitBlob": "1b6d234376c878a8e3103c531a7949c1a66b7d9e",
+      "bytes": 286566
+    },
+    {
+      "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+      "sha256": "00cf74a8f400635a6a0d845746f41b298033e23fc2476c7546a5a790885875a9",
+      "gitBlob": "fe13bebed710719302523588fd83dcf4540d4be8",
+      "bytes": 190698
+    },
+    {
+      "src": "/game/sprites/v8/ecology/oseris-iv/mist-pouncer-sheet.png",
+      "sha256": "6b1f19f460262e832020eff85ed87e0a8ce37da3865dd5434619558398a43ab9",
+      "gitBlob": "4fd3f2685049767f40ff45d719c83be85d145db0",
+      "bytes": 213571
+    },
+    {
+      "src": "/game/sprites/v8/ecology/oseris-iv/walking-mangrove-sheet.png",
+      "sha256": "cc56463adbb96422deef82a529976a4c2354a29adc4c9ed5bfdb6cf49da58aab",
+      "gitBlob": "847d8a441f2f0851301da013df13a9b5f10070b8",
+      "bytes": 270758
+    },
+    {
+      "src": "/game/sprites/v8/ecology/serekh-9/burrow-snake-sheet.png",
+      "sha256": "8722c4ac7839a21b97d1d13118a38eb480cab3b648afb424db8770093ec79534",
+      "gitBlob": "39caf5fb3baaeb2dda63ed46e00d6b330e7a2a81",
+      "bytes": 236496
+    },
+    {
+      "src": "/game/sprites/v8/ecology/serekh-9/glass-scorpion-sheet.png",
+      "sha256": "936ac4ad133a34026c3525e3a03acfce045d0aa531f502a4f7d57c8c971a849c",
+      "gitBlob": "cc3fcf59a41c1c6976d4cd93214e5e887578d334",
+      "bytes": 257564
+    },
+    {
+      "src": "/game/sprites/v8/ecology/serekh-9/boneback-carrier-sheet.png",
+      "sha256": "66524fa5c0760ea9196b55c3f58989ab23482997cff952bc5a125cde3a5f72a6",
+      "gitBlob": "6a6ad5a0bdfb5430033636d4b858ebbeb8d49139",
+      "bytes": 361725
+    },
+    {
+      "src": "/game/sprites/v8/ecology/cinder-12/ember-crawler-sheet.png",
+      "sha256": "cf0963ad05afd20d0163aa4eff44d7522d65b616422dfdc296eb641855a707b6",
+      "gitBlob": "c059eb836b2152f84d624324d194888fcead370f",
+      "bytes": 220251
+    },
+    {
+      "src": "/game/sprites/v8/ecology/cinder-12/slag-beetle-sheet.png",
+      "sha256": "d2ea3e43e7f455df166e49a6f5d6e7f24e56f58f82c9075ea51445dca9ddba9e",
+      "gitBlob": "51fdcc8192191f200c032a101dc07bdc5e6717b2",
+      "bytes": 265067
+    },
+    {
+      "src": "/game/sprites/v8/ecology/cinder-12/volcanic-ashmaw-sheet.png",
+      "sha256": "f12bfb4bb9adef9f0d180d045a2c5d88e9b626ccc475e2b0eda4ba71461051d8",
+      "gitBlob": "5bf9e95dff5636037c58e863660fd95d1ddc8105",
+      "bytes": 265447
+    },
+    {
+      "src": "/game/sprites/v8/ecology/cinder-12/hell-hound-stalker-sheet.png",
+      "sha256": "e613a88a517ca90fbcb56e9501875b34fac6b6b59d34deb5d2ade7375785821b",
+      "gitBlob": "df97fa5a41cf3bb0ed803f18e4a409bdbd40ada5",
+      "bytes": 199283
+    },
+    {
+      "src": "/game/sprites/v8/ecology/cinder-12/basalt-ram-sheet.png",
+      "sha256": "77f48cd0e3faa93efc9b046a94b91fe95299b801c28323c83f90c886ef7d823f",
+      "gitBlob": "680b037cb8e65f2c6bd62338ad2d22444305e305",
+      "bytes": 251110
+    },
+    {
+      "src": "/game/sprites/v8/ecology/acheron-sigma/stone-crawler-sheet.png",
+      "sha256": "c64e825c7899b5b5048b8cd6b8d738e7d1501ed58c47145757a5a0d402212b0c",
+      "gitBlob": "8c5fd0a220817f6102bfc708d1b9b292a03de22f",
+      "bytes": 292858
+    },
+    {
+      "src": "/game/sprites/v8/ecology/acheron-sigma/glyph-serpent-sheet.png",
+      "sha256": "445796639a6766d17615d2380220a535074120b51eb61b3ca54d7869c5b57e7b",
+      "gitBlob": "ca3c7c52e74dd5280300d01b0490fe543881dc48",
+      "bytes": 278807
+    },
+    {
+      "src": "/game/sprites/v8/ecology/acheron-sigma/ancient-guardian-sheet.png",
+      "sha256": "f385aa168d246f08c5bab3bf215940ac922beb9075a0dee890430604dea7e64c",
+      "gitBlob": "aff0920a1586b535212525d2efd03e4b02f4b451",
+      "bytes": 265641
+    }
+  ],
+  "count": 27,
+  "bytes": 7228105,
+  "newSheets": 0
+}
