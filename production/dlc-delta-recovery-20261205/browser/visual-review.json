@@ -1,0 +1,316 @@
+{
+  "schema": "yautja.dlc-delta-browser-visual-review.20261205.v1",
+  "date": "2026-12-05",
+  "reviewer": "pending_art independent agent",
+  "scope": "Visual inspection of supplied isolated-harness screenshots: selected viewer image, visible caption and provenance/original-image controls at desktop and mobile widths 320/390. No complete campaign validation or production deployment verification.",
+  "status": "PASS",
+  "statusQualifier": "For the explicitly observed viewer scope only.",
+  "screenshotsInspected": 13,
+  "horizontalOverflowObserved": false,
+  "blockingProductDefectConfirmed": false,
+  "reportedHarnessOutcome": {
+    "source": "report.json",
+    "sha256": "3a9f5d5724f8ea775bbd30736a5a75bd4afa3d42e30dba0c1c346c7076e34e43",
+    "status": "PASS",
+    "checks": 102,
+    "decodedImages": 72,
+    "screenshots": 13,
+    "pageErrors": 0,
+    "httpErrors": 0
+  },
+  "screenshots": [
+    {
+      "file": "desktop-rts-v242-pr254-original-u16-carry-left-corrected.png",
+      "sha256": "7c109b6257ca69fd6e1342915f7920a8c61f8d6126802eb2ece6a9e713c54f4e",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureDimensions": {
+        "width": 1214,
+        "height": 539
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Previously inspected first-pass capture; rerun decoded pixels verified identical.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Source présentée intégralement dans la surface de comparaison.",
+        "Titre, légende et statut lisibles ; retour à la ligne dans les captures mobiles.",
+        "Aucun chevauchement ni débordement horizontal visible."
+      ]
+    },
+    {
+      "file": "desktop-archive-20261205-lot13-classic-balanced-alpha-equipped-front-lot13.png",
+      "sha256": "9a8b3d4276a108120b7a3d25fb3ea3e02a8ccecb73224216ef064c7bfb506080",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureDimensions": {
+        "width": 1214,
+        "height": 539
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Previously inspected first-pass capture; rerun decoded pixels verified identical.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Source présentée intégralement dans la surface de comparaison.",
+        "Titre, légende et statut lisibles ; retour à la ligne dans les captures mobiles.",
+        "Aucun chevauchement ni débordement horizontal visible."
+      ]
+    },
+    {
+      "file": "desktop-archive-20261205-lot13-viking-battle-axe-phg.png",
+      "sha256": "73bb075c00f7f6a4068ee657990662e833ab1a6d505b4a3ae6d534389dc587a6",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureDimensions": {
+        "width": 1214,
+        "height": 539
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Previously inspected first-pass capture; rerun decoded pixels verified identical.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Source présentée intégralement dans la surface de comparaison.",
+        "Titre, légende et statut lisibles ; retour à la ligne dans les captures mobiles.",
+        "Aucun chevauchement ni débordement horizontal visible."
+      ]
+    },
+    {
+      "file": "desktop-archive-20261205-lot13-valkyrie-norse-hammer-phg.png",
+      "sha256": "9c4b9a6a4e20b38ddc44b2039c2582658743e30b48773a23b91c7093a5cca151",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureDimensions": {
+        "width": 1214,
+        "height": 539
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Previously inspected first-pass capture; rerun decoded pixels verified identical.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Source présentée intégralement dans la surface de comparaison.",
+        "Titre, légende et statut lisibles ; retour à la ligne dans les captures mobiles.",
+        "Aucun chevauchement ni débordement horizontal visible."
+      ]
+    },
+    {
+      "file": "desktop-kok-ursa-recovery-20261205-portrait-three-quarter.png",
+      "sha256": "7e59b9859be452eb6fbc309f734a85c16856e99348779a31fdd22d1257e81da5",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureDimensions": {
+        "width": 1214,
+        "height": 532
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Previously inspected first-pass capture; rerun decoded pixels verified identical.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Portrait, tête, cheveux et épaules visibles en entier dans la surface de comparaison.",
+        "Titre, texte de statut et description lisibles ; retour à la ligne sans dépassement horizontal visible.",
+        "Contrôles Identité et provenance, Bases natives de comparaison et Image originale visibles."
+      ]
+    },
+    {
+      "file": "mobile-390-rts-v242-sources.png",
+      "sha256": "10e275e0cfd88a6d83b97e4e15b8b289d950628e860bf0e0df19517d886bac70",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "captureDimensions": {
+        "width": 342,
+        "height": 785
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Previously inspected first-pass capture; rerun decoded pixels verified identical.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Source présentée intégralement dans la surface de comparaison.",
+        "Titre, légende et statut lisibles ; retour à la ligne dans les captures mobiles.",
+        "Aucun chevauchement ni débordement horizontal visible."
+      ]
+    },
+    {
+      "file": "mobile-390-customisation-pr257-lot13-image.png",
+      "sha256": "a6b658dd60595813d7fde111e555040975d83dbd234791b2b7f8c275e27b2bea",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "captureDimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Current rerun capture directly viewed.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Alpha, tête, arme et pieds entièrement visibles dans la surface de comparaison.",
+        "Image contenue dans la largeur de la fiche aux deux formats mobiles ; aucun débordement horizontal visible.",
+        "Titre et métadonnées visibles au début de la légende ; le reste de la fiche est couvert par la capture details correspondante."
+      ]
+    },
+    {
+      "file": "mobile-390-customisation-pr257-lot13-details.png",
+      "sha256": "52abdce350eb2a87339d739f292d390e92e2d19dbc34660c1244ac674c545b75",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "captureDimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Current rerun capture directly viewed.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Texte inférieur lisible, puis contrôles Identité et provenance, Bases natives de comparaison et Image originale visibles.",
+        "Retour à la ligne correct et bord droit de la fiche contenu dans le viewport.",
+        "Capture de la partie inférieure après défilement ; elle ne prétend pas montrer le haut de la fiche simultanément.",
+        "Les vignettes secondaires hache/marteau montrent encore le damier dans cette capture ; leur chargement à cet instant n’est pas validé visuellement. Les sources sélectionnées correspondantes sont visibles dans les captures desktop et les 72 images sélectionnées sont décodées par le rapport automatisé."
+      ]
+    },
+    {
+      "file": "mobile-390-kok-ursa-portrait-sources.png",
+      "sha256": "cb1767063eaea42dd57f144b50dd61bba63ce897de0b98d207b35ea97b15b3f4",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "captureDimensions": {
+        "width": 342,
+        "height": 848
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Current rerun capture directly viewed.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Portrait, tête, cheveux et épaules visibles en entier dans la surface de comparaison.",
+        "Titre, texte de statut et description lisibles ; retour à la ligne sans dépassement horizontal visible.",
+        "Contrôles Identité et provenance, Bases natives de comparaison et Image originale visibles."
+      ]
+    },
+    {
+      "file": "mobile-320-rts-v242-sources.png",
+      "sha256": "b1216cc2cdf4a6d14e8e04aaff9fd492a24f2c5d581ef0ad457a69bfc960c72c",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "captureDimensions": {
+        "width": 272,
+        "height": 807
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Current rerun capture directly viewed.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Source présentée intégralement dans la surface de comparaison.",
+        "Titre, légende et statut lisibles ; retour à la ligne dans les captures mobiles.",
+        "Aucun chevauchement ni débordement horizontal visible."
+      ]
+    },
+    {
+      "file": "mobile-320-customisation-pr257-lot13-image.png",
+      "sha256": "79d72fae33aff7da1aa5fa3997286f8e28475792251ea23c372e66a1b876b358",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "captureDimensions": {
+        "width": 320,
+        "height": 844
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Current rerun capture directly viewed.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Alpha, tête, arme et pieds entièrement visibles dans la surface de comparaison.",
+        "Image contenue dans la largeur de la fiche aux deux formats mobiles ; aucun débordement horizontal visible.",
+        "Titre et métadonnées visibles au début de la légende ; le reste de la fiche est couvert par la capture details correspondante."
+      ]
+    },
+    {
+      "file": "mobile-320-customisation-pr257-lot13-details.png",
+      "sha256": "e5d42a120882345db7ffe089c8dc60ddb51b8592b1b53521ab8c967f8bfdb699",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "captureDimensions": {
+        "width": 320,
+        "height": 844
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Current rerun capture directly viewed.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Texte inférieur lisible, puis contrôles Identité et provenance, Bases natives de comparaison et Image originale visibles.",
+        "Retour à la ligne correct et bord droit de la fiche contenu dans le viewport.",
+        "Capture de la partie inférieure après défilement ; elle ne prétend pas montrer le haut de la fiche simultanément."
+      ]
+    },
+    {
+      "file": "mobile-320-kok-ursa-portrait-sources.png",
+      "sha256": "13f8a19b5721c103ea779887c32346866a4ada1d4f0b05d598ff6d6c99ea365c",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "captureDimensions": {
+        "width": 272,
+        "height": 870
+      },
+      "visuallyInspected": true,
+      "reviewMethod": "Current rerun capture directly viewed.",
+      "status": "PASS_FOR_OBSERVED_VIEWER_SCOPE",
+      "findings": [
+        "Portrait, tête, cheveux et épaules visibles en entier dans la surface de comparaison.",
+        "Titre, texte de statut et description lisibles ; retour à la ligne sans dépassement horizontal visible.",
+        "Contrôles Identité et provenance, Bases natives de comparaison et Image originale visibles."
+      ]
+    }
+  ],
+  "previousCaptureReservation": {
+    "previousStatus": "PARTIAL_CAPTURE_COVERAGE",
+    "firstPassScreenshots": 11,
+    "affectedCaptures": [
+      {
+        "file": "mobile-390-customisation-pr257-lot13.png",
+        "sha256": "3f09fb2e5ebac808a8103c08b6a9bd39dbd81a6a51d28b49283c18ac47438328"
+      },
+      {
+        "file": "mobile-320-customisation-pr257-lot13.png",
+        "sha256": "5b0e39da1f99d97d3a7fb693fa6c64c8918c0014a24f73f5b19334c3b824576f"
+      }
+    ],
+    "observed": "LOT13 mobile first-pass element screenshots had black clipped regions masking the top of Alpha and lower controls. Those two captures were insufficient evidence for complete vertical viewer coverage.",
+    "status": "RESOLVED",
+    "correction": "Harness-only evidence correction: viewport screenshots after scrolling to the image, then to the original-image link. The image bounding box is asserted entirely within the viewport. No application or source pixels were changed for this correction.",
+    "resolutionEvidence": [
+      "mobile-390-customisation-pr257-lot13-image.png",
+      "mobile-390-customisation-pr257-lot13-details.png",
+      "mobile-320-customisation-pr257-lot13-image.png",
+      "mobile-320-customisation-pr257-lot13-details.png"
+    ],
+    "confirmed": "Both mobile image captures show complete head, weapon and feet; both lower captures show readable lower text and all three requested controls. The previous missing regions were a capture-coverage issue.",
+    "historyPreserved": "First-pass captures and partial review retained separately; their hashes are recorded here."
+  },
+  "remainingScopeLimits": [
+    "The 390px LOT13 details screenshot captures some secondary thumbnails as checkerboard placeholders, consistent with lazy loading timing. Their visibility at that exact instant is not certified by this review. Their selected source images are visible in desktop captures and all 72 selected images are decoded in the automated report.",
+    "Two viewport captures cover the oversized LOT13 mobile viewer. A complete tall figure is not expected to fit in one mobile viewport.",
+    "Closed provenance/reference disclosure controls are visible; this screenshot review does not independently replay their interaction.",
+    "This is agent visual QA, not human artistic validation or canonical 1:1 approval."
+  ],
+  "appOrAssetsModified": false
+}
