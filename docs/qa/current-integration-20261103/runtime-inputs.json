@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3083,
-  "bytes": 1350427215,
+  "files": 3109,
+  "bytes": 1350703104,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -30,8 +30,8 @@
     },
     {
       "path": ".vercelignore",
-      "bytes": 1259,
-      "sha256": "060dba5a2edebc9f110346dc0a9df580cb40e2d9218a0324f0523febeeeaa214"
+      "bytes": 1303,
+      "sha256": "520d64d6a38dadce01e57e49ed2d623e542ff30dee1b5374b103fd197038cc82"
     },
     {
       "path": "app/chatgpt-auth.ts",
@@ -200,8 +200,8 @@
     },
     {
       "path": "app/game/BuriedCradleReturnPanel.tsx",
-      "bytes": 10360,
-      "sha256": "e0a40f97b920c360306f174d685a0c761f402d22358e39dff595ea9ab401b0a5"
+      "bytes": 10330,
+      "sha256": "a49aaeed84205951789761c4858dc1b99afb1c57c45e4f529ce54b75af3cdf73"
     },
     {
       "path": "app/game/BuriedCradleScene.module.css",
@@ -210,8 +210,8 @@
     },
     {
       "path": "app/game/BuriedCradleScene.tsx",
-      "bytes": 31293,
-      "sha256": "644d0e974394b46c7145bdbbc48fcbc679b90798fbf8582a82bd048fb01c003f"
+      "bytes": 31283,
+      "sha256": "7b45f9e8abd53f7b44812f2f2664a86f058010bf3d46dd22018d4a42756baa01"
     },
     {
       "path": "app/game/CampaignCoopExercisePanel.tsx",
@@ -260,8 +260,8 @@
     },
     {
       "path": "app/game/ClanChroniclePanel.tsx",
-      "bytes": 26251,
-      "sha256": "df3b0c4b56d4be2fe1e67fdea4b534d38e7e5c16b732ea9d732965e9262f76e5"
+      "bytes": 26241,
+      "sha256": "bdbe28836f7f7a1a961c54b228fb6cb4dc203740efde7b19d0726952e0becd40"
     },
     {
       "path": "app/game/ClanHullExteriorV172.module.css",
@@ -390,13 +390,13 @@
     },
     {
       "path": "app/game/ClanWarAssaultV106.module.css",
-      "bytes": 1707,
-      "sha256": "2bf2dfa3b22936df47212d203436d71d04fc47435cf2e98d7c58dfde0985b3c8"
+      "bytes": 5599,
+      "sha256": "a9840f92d46e73292cdd0532d2ecdc238ce3fef3327ce07ee979017671597e4a"
     },
     {
       "path": "app/game/ClanWarAssaultV106.tsx",
-      "bytes": 5175,
-      "sha256": "9063d2883b6879e1b0f81674e86ce58d06dac353a72f71381b55532e33672ccd"
+      "bytes": 6526,
+      "sha256": "ad316d21f0dab283839348dfe6054eb8bcbda1d48f303d47eeb5a7a172c65a4e"
     },
     {
       "path": "app/game/ClanWarAtlasV95.module.css",
@@ -410,8 +410,8 @@
     },
     {
       "path": "app/game/ClanWarBibleV6Panel.tsx",
-      "bytes": 25076,
-      "sha256": "e41feb3e5004d482a7fe4ee54265dfcabf0dfda206f0d3b6252a64b2c9ca19a1"
+      "bytes": 27582,
+      "sha256": "044ce84505e176fc5fb696b47393cb0cd06f43f2fccb7d795ed2a0a114073c95"
     },
     {
       "path": "app/game/ClanWarCanyonM037.module.css",
@@ -425,13 +425,13 @@
     },
     {
       "path": "app/game/ClanWarCommandOverlay.module.css",
-      "bytes": 2271,
-      "sha256": "7115541b23bec445c3e3a946255dd3a5bb0f08353e303b3fb4281e4fe5fff22e"
+      "bytes": 2848,
+      "sha256": "8d4a63876c3f7c0941fdba0a44b38d221f6866e2112d496d5a5561f50734f67d"
     },
     {
       "path": "app/game/ClanWarCommandOverlay.tsx",
-      "bytes": 2433,
-      "sha256": "63c97a4f1f77a10219be5e5e18836859d65a6a1463d4b50f6f786d3f83631cd4"
+      "bytes": 4364,
+      "sha256": "4955f98ea5ed13fcc9fa0ddca346908e91f7d178fa4aa0572aac960ee2f31757"
     },
     {
       "path": "app/game/ClanWarCommandV98.module.css",
@@ -444,6 +444,16 @@
       "sha256": "c41424bf16bcc8f5bd52d835f00f5ee1a1dc475c09916f5df63f5675d4085c2f"
     },
     {
+      "path": "app/game/ClanWarConsoleArt.module.css",
+      "bytes": 373,
+      "sha256": "12211ea0b976f40d5e1d3f85ee8925d988ad01baea3849805687c510f7590f60"
+    },
+    {
+      "path": "app/game/ClanWarConsoleArt.tsx",
+      "bytes": 1166,
+      "sha256": "7f4d9caca54acf37bf80d71bba0578c37a0085d3dc79058b296de603390ed7c6"
+    },
+    {
       "path": "app/game/ClanWarConvoyRouteV105.module.css",
       "bytes": 3179,
       "sha256": "0367dc5967bff95d14be4c5f969e07a858ca244af6cb1d7626b8f00e28e42254"
@@ -452,6 +462,11 @@
       "path": "app/game/ClanWarConvoyRouteV105.tsx",
       "bytes": 11557,
       "sha256": "8f487cb1a3336a02b62a5926555788559b101c185706f417c2c0c6f71b80c74b"
+    },
+    {
+      "path": "app/game/ClanWarCouncilV153.module.css",
+      "bytes": 1317,
+      "sha256": "8ea7d6591b6f4062a26cbd97bcf825db0b8e0d60a1b3a52f40641261736cadf4"
     },
     {
       "path": "app/game/ClanWarEvacuationV100.module.css",
@@ -475,8 +490,8 @@
     },
     {
       "path": "app/game/ClanWarFieldSprite.tsx",
-      "bytes": 1035,
-      "sha256": "f901fa7846b5255e6d4c9e77ee03fa8e6f392948e21c44f8f699c2b5c5d15077"
+      "bytes": 1268,
+      "sha256": "c0ce841fe68fd6fd100021e2baeed5be58e96fa5de4d37f3eb0494e9d3b8ae93"
     },
     {
       "path": "app/game/ClanWarGarrisonV99.module.css",
@@ -519,6 +534,16 @@
       "sha256": "9955c7fd6e10db12822830b61f35451524d1ead83569222aa9830528990c5225"
     },
     {
+      "path": "app/game/ClanWarHeroActionV116.module.css",
+      "bytes": 6028,
+      "sha256": "ebd73ebb6d987c034be16395c604b111c5d2864565c08b93b5db89b1ad758cb1"
+    },
+    {
+      "path": "app/game/ClanWarHeroActionV116.tsx",
+      "bytes": 17381,
+      "sha256": "d64fb12969247eeaf7b1ab6f5a1e9aa6fff85b530c6b9895005f304e83f3cb75"
+    },
+    {
       "path": "app/game/ClanWarMedicalV92.tsx",
       "bytes": 4585,
       "sha256": "8664f014afa20d69301ca3ba0e3083e31d9df09c617d7facc64e88d9f5f66da8"
@@ -555,23 +580,33 @@
     },
     {
       "path": "app/game/ClanWarOperationsV115.module.css",
-      "bytes": 20666,
-      "sha256": "676937355704a0a16e8ec3d95401b6d9c074deb0e7dfc74bd6782b1b8b4089de"
+      "bytes": 31233,
+      "sha256": "ead0d04d9abd74133a5090a78a356d25f9500209fc0bb961ef5cfc1bbb5a93ae"
     },
     {
       "path": "app/game/ClanWarOperationsV115.tsx",
-      "bytes": 107229,
-      "sha256": "df7d48eb5c7921d0e426f290b289e59bff9d75db5fe6eef48c52cff7c4253384"
+      "bytes": 123206,
+      "sha256": "f2365fc0198f4f82077d100c2b998c834f4844f2577bbd8e4507a8fbdfae9fbc"
+    },
+    {
+      "path": "app/game/ClanWarOuterBriefingV115.module.css",
+      "bytes": 2890,
+      "sha256": "6764f5359d0115355ccd0f9c9f9e2003bd49ada586230f7d27eebbd8cec0db91"
+    },
+    {
+      "path": "app/game/ClanWarOuterBriefingV115.tsx",
+      "bytes": 4693,
+      "sha256": "bbb1a6c2fef1e89a8849ba4b80c179dc4f89888c583bc80d85a34f17909bf796"
     },
     {
       "path": "app/game/ClanWarPanelV85.module.css",
-      "bytes": 28443,
-      "sha256": "eda99ae678c862d335343b799e6fc86db6903bcea76420645328b68ac3aacc9d"
+      "bytes": 42275,
+      "sha256": "2f1ca2389b30a44edf5a38250f693f71728e6554f817e621d2b93a0bb61756d2"
     },
     {
       "path": "app/game/ClanWarPanelV85.tsx",
-      "bytes": 84857,
-      "sha256": "f0673cbc9a6d4380cce4fea23db4825d8ccb5b07cf5bea20e95d6e6976ff6543"
+      "bytes": 93382,
+      "sha256": "8b27b013c6be6b7c57669cdf3dadebbc297a5e3d694c26667f0c639130ebd5c0"
     },
     {
       "path": "app/game/ClanWarPlanetsV96.module.css",
@@ -592,6 +627,16 @@
       "path": "app/game/ClanWarReturnR2M047Panel.tsx",
       "bytes": 2885,
       "sha256": "c17deeceb12fd80617c5a4108f83e39b79b1cf5f0e43ce4c8309df6c5dba239a"
+    },
+    {
+      "path": "app/game/ClanWarRtsGroupOrders.module.css",
+      "bytes": 5187,
+      "sha256": "5580ba7f1e04a583a9bc38bfdee41357e15457f503d84f95a3a50e8ef8e882e8"
+    },
+    {
+      "path": "app/game/ClanWarRtsGroupOrders.tsx",
+      "bytes": 11240,
+      "sha256": "c3f390e1100d7c9d3ce5370f941789f1349245bd3bacf075e331a688b5c66671"
     },
     {
       "path": "app/game/ClanWarRtsMissionStudyV129.module.css",
@@ -634,6 +679,16 @@
       "sha256": "b732a6279c683e9129e1868d949cc9489635f4630fcce2e1f6413bdad1622b61"
     },
     {
+      "path": "app/game/ClanWarStructureSprite.tsx",
+      "bytes": 906,
+      "sha256": "9c23b50067cd1faf9cbf8538cba2905ae55075d0b10bc1d8a09eabb4fdf774e5"
+    },
+    {
+      "path": "app/game/ClanWarUnitSprite.tsx",
+      "bytes": 1829,
+      "sha256": "f7f709ded5ca36803365e2a98c56bc5262334b777c4614b625ec64d5b9f18921"
+    },
+    {
       "path": "app/game/ClanWarVariantAtlasV120.module.css",
       "bytes": 4628,
       "sha256": "508e28042e4e25d84d4b11e1c87e74f8d99e9d02b9533b4261a097939eb9836f"
@@ -650,8 +705,8 @@
     },
     {
       "path": "app/game/ClanWarWorksV6.tsx",
-      "bytes": 60569,
-      "sha256": "dabde22332726086ea7051e1fbda64ddfeead09c103ca622290410f880472932"
+      "bytes": 60817,
+      "sha256": "4135f28178263ba2c8cf193aaaaff7c56d2f6a7209cb0fbf49380494b05616bd"
     },
     {
       "path": "app/game/CloudAccountV71.module.css",
@@ -960,8 +1015,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 495040,
-      "sha256": "5e0436e3ac65d486ceba798f0e715340cacc006139f6b9a22cd1159c5cd59fd7"
+      "bytes": 497269,
+      "sha256": "3e8dd27514bdeb4ea4eff49c3fcd06a0ba861a00ea78cd439b1cc39401f67c98"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1725,8 +1780,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 545262,
-      "sha256": "68164ecacbc95de6afa822e88e9f8421d0b1e0f2ea2beb91c322f7119825b9ff"
+      "bytes": 546617,
+      "sha256": "aaa8d923bb1215f2246f46bda3b44c196c9d16d73a3b47672186499627e9b99c"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -1840,8 +1895,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 110882,
-      "sha256": "eb42b28c123ebfdb2ddcfaa27dc7dc8e3266516694797230343f47a620b20643"
+      "bytes": 110906,
+      "sha256": "c88153c601774416ba83aa6e8aef0f1bba996153bb54df77eac37d6e606c0413"
     },
     {
       "path": "app/game/JungleHunterLayeredV134.module.css",
@@ -1930,13 +1985,18 @@
     },
     {
       "path": "app/game/MobilityGarage.tsx",
-      "bytes": 16397,
-      "sha256": "7c59684cad0642fbd34cd076de1e46564df5749616572b18fb3a13c4a28ffbc4"
+      "bytes": 16143,
+      "sha256": "e384f0c93ad0a0e9c12923b03d6cd590032f8e8d795d38a5463ebe0a7414c6f9"
     },
     {
       "path": "app/game/MobilityMountsV153.tsx",
       "bytes": 13964,
       "sha256": "95c2c366f2b2335e4bb1a80a2f71b01c5dd73184c1cf8e168943ece04fa0344c"
+    },
+    {
+      "path": "app/game/MobilitySourcePreview.tsx",
+      "bytes": 2188,
+      "sha256": "5ee257d1bc9d14564007e1f2bd31ff625e5c48a736e1e4c4b65ceabb2cd80974"
     },
     {
       "path": "app/game/MountExpeditionV153.module.css",
@@ -2430,8 +2490,8 @@
     },
     {
       "path": "app/game/ShipHub.tsx",
-      "bytes": 61164,
-      "sha256": "9d86150d13cdd88e3750d237b7d5a0ce420af8992f8ce18e570593aee68af3a2"
+      "bytes": 61154,
+      "sha256": "020f1b0f329f67a2480d27a30959843cbf9742ddd10cef21cdcac2a20802c889"
     },
     {
       "path": "app/game/ShipHullImage.tsx",
@@ -2445,8 +2505,8 @@
     },
     {
       "path": "app/game/ShipInterior25D.tsx",
-      "bytes": 42111,
-      "sha256": "566c74848a113aeed395ad90143ac89362cf43927bf1a5b09250adc8dc6158ad"
+      "bytes": 42101,
+      "sha256": "e5939ebdd0fc30456001bfce9ad75f012dba22c1e14a8dd9669e4eaa69ee1ce0"
     },
     {
       "path": "app/game/ShipLevelScene.tsx",
@@ -2855,8 +2915,8 @@
     },
     {
       "path": "app/game/data.ts",
-      "bytes": 57592,
-      "sha256": "5c3a0d9da46f5839b59c375e9de0261af4213b430ef351ccc80bce7d7d3a9fb9"
+      "bytes": 57597,
+      "sha256": "4d182c5e24cc0c693eae3b64d5e765f4c9829349f54ea748b97519717818530e"
     },
     {
       "path": "app/game/data/badlandsLatestSpritesV85.json",
@@ -2894,6 +2954,16 @@
       "sha256": "3c61283b69c98d71be9515ae96862f816f4130b3bee630a5fe3ac4857a206e00"
     },
     {
+      "path": "app/game/data/clanWarConsoleArt.json",
+      "bytes": 6185,
+      "sha256": "73340434114d9249fe13279906e8066bee249a53b4c9b7923b5866371104dc1c"
+    },
+    {
+      "path": "app/game/data/clanWarFieldArt.json",
+      "bytes": 20284,
+      "sha256": "207ddb70d6bba3fc64f57eaa2427f902aea493216c6b8b5b71d5abc0268960cc"
+    },
+    {
       "path": "app/game/data/clanWarGauntletCatalogV132.json",
       "bytes": 29320,
       "sha256": "575a678a1d3f9e954b976638922d9b29b40036a029c04bc767113b2d1ffcfcd6"
@@ -2927,6 +2997,11 @@
       "path": "app/game/data/clanWarOriginalPlacesV120.json",
       "bytes": 2514,
       "sha256": "a29dbb2566a1660263ae3408b32a74d0accf41882b3ccd6b113bbaa9e54b5233"
+    },
+    {
+      "path": "app/game/data/clanWarUnitSprites.json",
+      "bytes": 34515,
+      "sha256": "0d1a0da9c5415f4dbb7c67eb66f9f170838a1d88c5519acf1e6c731023c302c2"
     },
     {
       "path": "app/game/data/cloudAccountConfigV71.json",
@@ -3800,13 +3875,13 @@
     },
     {
       "path": "app/game/ecologyV8.ts",
-      "bytes": 45583,
-      "sha256": "010b4a5bf56c688689f7e70f1ddb8cd5b91f0ad16069d4fa87f09291fcc24ebf"
+      "bytes": 45638,
+      "sha256": "b5af8bbe06d6be49890d22275c371aef6b3a8755a2c40b96439e196e21bda286"
     },
     {
       "path": "app/game/enemyRosterV7.ts",
-      "bytes": 20961,
-      "sha256": "44de9574e73e2c11fd84ffe286e01434ffbe0e4eede1c77512b1fdf8d6cedffa"
+      "bytes": 21002,
+      "sha256": "b509bc974c6c8087c5c3aa9a310d461e26ead5121c1d2923866fa6b0a82eeafe"
     },
     {
       "path": "app/game/enemyTrophyGameplayV18.ts",
@@ -4095,8 +4170,8 @@
     },
     {
       "path": "app/game/isles/islesBossSpoilsV1.ts",
-      "bytes": 3738,
-      "sha256": "3beabf1ce6819dc94204f7194d5172a46d23e10a0a2602d4633768419f745f55"
+      "bytes": 3914,
+      "sha256": "99ae2ecc02fe83f193da7e7cab67a198c82bd6ffbba510e48a9aab731f5a16f7"
     },
     {
       "path": "app/game/isles/islesBossV1.ts",
@@ -4120,8 +4195,8 @@
     },
     {
       "path": "app/game/isles/islesFreeHuntV1.ts",
-      "bytes": 50190,
-      "sha256": "b296ed08208aecef615eb1835954f8bec3c19a2b27eafd07104e0cbc6020d925"
+      "bytes": 50234,
+      "sha256": "fa0cb6fbfa6c7f678aaefd3e8f367f67603d9a264115c0b87fc39a8160198d9b"
     },
     {
       "path": "app/game/isles/islesMapV1.ts",
@@ -4190,8 +4265,8 @@
     },
     {
       "path": "app/game/isles/islesTrophyV1.ts",
-      "bytes": 6290,
-      "sha256": "30af59cfa3f6a49c955d39bdec3250730128818b0b41bf967843c8ebd7e2e9e0"
+      "bytes": 6840,
+      "sha256": "4ab8c7d3e3e3e31c601bb7759efc40aa5a81f6a95de297dee796cf16b100fea5"
     },
     {
       "path": "app/game/isles/islesUndergroundCavesV1.ts",
@@ -4775,8 +4850,8 @@
     },
     {
       "path": "app/game/systems/buriedCradle.ts",
-      "bytes": 34331,
-      "sha256": "a96e52be10e1d8502b7cc527e00163c43fbb4a2805cd229db02d1a3bd48c067d"
+      "bytes": 34321,
+      "sha256": "28b33f24e94f601a86ce65afcc2a56fefbbbd447ba8556ef127bb042d17cc0ab"
     },
     {
       "path": "app/game/systems/buriedCradleApproach.ts",
@@ -5010,8 +5085,8 @@
     },
     {
       "path": "app/game/systems/clanWarAssaultContactV141.ts",
-      "bytes": 6647,
-      "sha256": "7677236467329d40e9f3c02df628d644744bf1c1919decbfd172335dd0a1f64b"
+      "bytes": 8033,
+      "sha256": "31a1c99834b90eb1172797ac98ea9564e70592dda4ffe7043ac22f421706a1e0"
     },
     {
       "path": "app/game/systems/clanWarAssaultRegroupV144.ts",
@@ -5022,6 +5097,11 @@
       "path": "app/game/systems/clanWarAssaultV106.ts",
       "bytes": 7192,
       "sha256": "3c804d01178e8dadaad8dedfdb6e1e624c3d27e203d8adebb0273c2adfd4107c"
+    },
+    {
+      "path": "app/game/systems/clanWarAssaultWaveQueueV115.ts",
+      "bytes": 1303,
+      "sha256": "a6decaef8270e9fba6175a363127b4834440d8a248a7560174964c92a9d2f193"
     },
     {
       "path": "app/game/systems/clanWarAtlasV95.ts",
@@ -5072,6 +5152,11 @@
       "path": "app/game/systems/clanWarCommandV98.ts",
       "bytes": 7845,
       "sha256": "6621fae8c70f7b8d4b5639faf508f72106ed500446d06fa9e125600dfd6148ea"
+    },
+    {
+      "path": "app/game/systems/clanWarConsoleArt.ts",
+      "bytes": 1188,
+      "sha256": "0014b0d7287dea0fc4a52a02042639955212f4aea60d1eefdebab238946c7b4a"
     },
     {
       "path": "app/game/systems/clanWarConvoyRouteV105.ts",
@@ -5144,6 +5229,11 @@
       "sha256": "959724666965ddb46b4a0ce28973145d365d35b7af67d0331590b1fbcf9a6092"
     },
     {
+      "path": "app/game/systems/clanWarFieldArt.ts",
+      "bytes": 973,
+      "sha256": "108d640b299c153cdbc1186cb1afe3b7d4cf2a181a3a40924592b80429c9d786"
+    },
+    {
       "path": "app/game/systems/clanWarFieldControls.ts",
       "bytes": 3450,
       "sha256": "d2385c2603f88a5daa0c18fc9ee854e3e037c7d2de0d8932f2b98e08c46b93e7"
@@ -5167,6 +5257,16 @@
       "path": "app/game/systems/clanWarGeneratedCatalogV103.ts",
       "bytes": 4531,
       "sha256": "692f8daf1b723597e2103195a26e8f3309d9cbff0ba35563901205f8b54ac4ce"
+    },
+    {
+      "path": "app/game/systems/clanWarHeroActionV116.ts",
+      "bytes": 12183,
+      "sha256": "9bfeb754b723523c5a9248e659e0d56c6bb94319633c8e12cb649ea482c3c05f"
+    },
+    {
+      "path": "app/game/systems/clanWarHeroContractV116.ts",
+      "bytes": 13284,
+      "sha256": "8be591c8c89336549796676d80fe45f8b3fdd410e79c5bd6094cf37e492a85ac"
     },
     {
       "path": "app/game/systems/clanWarInterposeV145.ts",
@@ -5220,8 +5320,13 @@
     },
     {
       "path": "app/game/systems/clanWarOperationsV115.ts",
-      "bytes": 106797,
-      "sha256": "0cb8eb153c13379b36d329e9d0b1e87aaaf4a4ed660f5f11717c69c63c391664"
+      "bytes": 107712,
+      "sha256": "2ce426a0face4695c2ee578c3ca63da02b7ce310802d2a6b9a48544e2f7d0ef4"
+    },
+    {
+      "path": "app/game/systems/clanWarOuterBriefingV115.ts",
+      "bytes": 5332,
+      "sha256": "653b194432677c1010dead886326da1df2d66ff7cc065d24e16f8a6ae67ca646"
     },
     {
       "path": "app/game/systems/clanWarOuterChoicesV142.ts",
@@ -5230,8 +5335,8 @@
     },
     {
       "path": "app/game/systems/clanWarOuterIncidentV143.ts",
-      "bytes": 3622,
-      "sha256": "bebf471fa164dd7f3810d543a5229ade50acfb2d084cf3e085fe3aaa502aed19"
+      "bytes": 3759,
+      "sha256": "9fe06c5ab0f612a825362cb7a916bff43581a843ffb19968a4524835a225687f"
     },
     {
       "path": "app/game/systems/clanWarOuterInspectionV144.ts",
@@ -5250,13 +5355,18 @@
     },
     {
       "path": "app/game/systems/clanWarOuterRouteProgressV140.ts",
-      "bytes": 3986,
-      "sha256": "8fcb1b0a8986825e1c7060f1bec0e7f8046e7585038bdc2c0d31df035e5fd4c2"
+      "bytes": 3468,
+      "sha256": "48eded1acd09e6193fcf7d4bb420138bbe28126a4c5fd85e57e481cbc27b54d3"
+    },
+    {
+      "path": "app/game/systems/clanWarOuterTimelineV115.ts",
+      "bytes": 4341,
+      "sha256": "b6a9f5343b8913c60c265d370843425783e363eee1093a61ad73569301bea29c"
     },
     {
       "path": "app/game/systems/clanWarOuterWeightedProgressV141.ts",
-      "bytes": 4174,
-      "sha256": "f515d116839e1619147458e70ee185ff2d748e62f4412f77c1afa32938dcfb34"
+      "bytes": 4270,
+      "sha256": "a92160ed4a519b552634d3bbcbe57e3d90d531bb13e3b9101fd9a2a17464cc3f"
     },
     {
       "path": "app/game/systems/clanWarParallelModesV135.ts",
@@ -5270,13 +5380,13 @@
     },
     {
       "path": "app/game/systems/clanWarParallelModesV137.ts",
-      "bytes": 3886,
-      "sha256": "31a2c082abdd5423867b3b88de283d9429e9e063a92be62866a0b20fa75e1d25"
+      "bytes": 4115,
+      "sha256": "a84545e7ecc1b0af48eb6351590fbfde9c106e8c5afadde3d56a0f3d64ca76e9"
     },
     {
       "path": "app/game/systems/clanWarParallelModesV138.ts",
-      "bytes": 6389,
-      "sha256": "d6315b92bf40ad11c9097e0015d78dd6b3c473527cb9e3c608e1c3bbdd69dc22"
+      "bytes": 6369,
+      "sha256": "b22838472577e4953d0a0813ffc80b365e075501e6623aa6e060dc2e2e24f3ea"
     },
     {
       "path": "app/game/systems/clanWarParallelModesV139.ts",
@@ -5419,6 +5529,11 @@
       "sha256": "f5096d1df4a0e2398205a15a03dcef75bceaddf1f9b0871abc01fdb13189d4ff"
     },
     {
+      "path": "app/game/systems/clanWarRtsGroupOrders.ts",
+      "bytes": 8918,
+      "sha256": "48d990fb28601698275e6487501097f7c529f432b409f291ee50712256e089ba"
+    },
+    {
       "path": "app/game/systems/clanWarRtsMarchV143.ts",
       "bytes": 2225,
       "sha256": "d9eb35ba5e1512af7d6a5a129c0721aeea0369aa99e58d208a857899f071bf85"
@@ -5530,13 +5645,18 @@
     },
     {
       "path": "app/game/systems/clanWarTravelLedgerV145.ts",
-      "bytes": 1608,
-      "sha256": "218d1007d6c17743fd5be8cd7e82068f89473d9c8e7e7e1e304d4a7c37b39e4b"
+      "bytes": 1393,
+      "sha256": "4171054ad679388bf0b618c8fef0fdf05862cdf66b3ff941173520f3e65bb231"
     },
     {
       "path": "app/game/systems/clanWarTurnGateV143.ts",
       "bytes": 1849,
       "sha256": "915c020fa24769530a0cf25433454e86983a6b1661b18806aa7cd942ff3a968b"
+    },
+    {
+      "path": "app/game/systems/clanWarUnitSprites.ts",
+      "bytes": 2040,
+      "sha256": "226e3fcc2452c2edbf7e316cf79bd85d2e8220451b659c99b358fe420ef8fb9f"
     },
     {
       "path": "app/game/systems/clanWarV85.ts",
@@ -6960,8 +7080,8 @@
     },
     {
       "path": "app/game/systems/honorSourcesV169.ts",
-      "bytes": 11451,
-      "sha256": "3f43e27d2694f7198cf88fa33a25e13de5306ea872d10d3507d11f335c265565"
+      "bytes": 11446,
+      "sha256": "f180cfcc5a5815609f8255981f38848a4777e77562da8816d57d7f4d599c0c76"
     },
     {
       "path": "app/game/systems/honorTribunalV147.ts",
@@ -7060,8 +7180,8 @@
     },
     {
       "path": "app/game/systems/hunterCustomizationV146.ts",
-      "bytes": 24103,
-      "sha256": "de83ba70ee304e5ec229cf7fcf8984974b131a2e26b476546aef419c29e5c916"
+      "bytes": 24126,
+      "sha256": "009d014b5a95d588463a216259106d9e93265fa18f21ffcfa14ff426ade4cd1e"
     },
     {
       "path": "app/game/systems/hunterModeAppearanceV147.ts",
@@ -7175,8 +7295,8 @@
     },
     {
       "path": "app/game/systems/mobility/catalogue.ts",
-      "bytes": 4913,
-      "sha256": "93b69cb38215879c36b54262ec637603d3a03131ed4572f359fb155cd5e337cf"
+      "bytes": 4897,
+      "sha256": "a1771d8d332b278e780292454188aba8609b37b9cdc8f9ac9ae5e557017a7e36"
     },
     {
       "path": "app/game/systems/mobility/controller.ts",
@@ -7227,6 +7347,16 @@
       "path": "app/game/systems/mobility/mountsV153.ts",
       "bytes": 35683,
       "sha256": "95f6509c09ded44e54b04921047a9a98c88376ccf0cb5406b508dfc4ccd4ffa5"
+    },
+    {
+      "path": "app/game/systems/mobility/source-art-20261202.json",
+      "bytes": 34585,
+      "sha256": "21926c93698eef8a4e3fbe7c7a3c4c3a99ea3ac2ecf27f74887db8819f9281bb"
+    },
+    {
+      "path": "app/game/systems/mobility/sourceArt.ts",
+      "bytes": 1345,
+      "sha256": "3abf516ce66acb6b744a9c0c4d8b478391b123dcb62ef3d74f01c4867adcda39"
     },
     {
       "path": "app/game/systems/mobility/workshop.ts",
@@ -7875,8 +8005,8 @@
     },
     {
       "path": "app/game/systems/planetLoreSettingsV148.ts",
-      "bytes": 4978,
-      "sha256": "a88fca25bc50ec01cc04b59db0965496f3550c0a0813e6dab85dc73caddc8e96"
+      "bytes": 5036,
+      "sha256": "c5f30ca6058dbb4e110237f6493ba2491ff25646a238318dcf7406cb4c3535da"
     },
     {
       "path": "app/game/systems/planetMaterialProfilesV103.ts",
@@ -13525,8 +13655,8 @@
     },
     {
       "path": "scripts/build-production-v94.mjs",
-      "bytes": 2236,
-      "sha256": "b42d2a555db036b3c3eb3492a836a57525623e2d5dbe4d7d4e11bded4f8ee654"
+      "bytes": 2317,
+      "sha256": "9748a36af696b81648c8fb49abf685c6ffa470789c22a3df6b62d498537ee493"
     },
     {
       "path": "scripts/build-runtime-public-inputs-v112.mjs",
@@ -13835,8 +13965,8 @@
     },
     {
       "path": "scripts/qa-clan-war-four-modes-v147.mjs",
-      "bytes": 8712,
-      "sha256": "e410e755baf9727f07ac5ba7150236a1e40236b1d074344304187216798e7145"
+      "bytes": 11909,
+      "sha256": "1140f164bfeb6dfe0f4778fff10941e298905776a5d87f9d652e51ee4c2c7fb4"
     },
     {
       "path": "scripts/qa-clan-war-operations-archive-20261109.mjs",
@@ -13845,8 +13975,8 @@
     },
     {
       "path": "scripts/qa-clan-war-rts-two-tabs-v152.mjs",
-      "bytes": 9803,
-      "sha256": "c07c956718caba2d74457df212ded41b2988d2478ac3bac0c68c614623fde4d2"
+      "bytes": 12980,
+      "sha256": "979e9209dd1abe14bd10684abf8fd3dc19cb6c2eeb7c73f9ef93bad77464210a"
     },
     {
       "path": "scripts/qa-clan-war-v115-multitab-v148.mjs",
@@ -13855,8 +13985,8 @@
     },
     {
       "path": "scripts/qa-clan-war-v115-multitab-v151.mjs",
-      "bytes": 21476,
-      "sha256": "121fab77bb7e07ea2361ad3daef6a43faeecfc66c1ee8c27fae8c7104025d148"
+      "bytes": 23305,
+      "sha256": "7cc35e02655de5edf5cb0144712fe64424b23280adebea3ba10282a426e823ea"
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
@@ -15420,8 +15550,8 @@
     },
     {
       "path": "vercel.json",
-      "bytes": 217,
-      "sha256": "083d70b5bb265f61e0fe6ed13948283313a650f0b0b696db86a542ff245015b3"
+      "bytes": 250,
+      "sha256": "7ae7f3c2be3923179d75748d481668c55b6b66ef1e6fa99737f3b529a1dfc832"
     }
   ]
 }

@@ -5941,13 +5941,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === 'buried-cradle-briefing' && <section className="screen panel-screen">
         <div className="screen-safe">
           <PanelHeader eyebrow="Xeno Prime · Après les huit chasses" title="Le Berceau enfoui"
-            subtitle="Depuis la lèvre de la ruche, descends vers le bassin de la Matriarche. La reine vaincue et la crête rapportée sont deux preuves distinctes."
+            subtitle="Depuis la lèvre de la ruche, descends vers le bassin de la reine. La reine vaincue et la crête rapportée sont deux preuves distinctes."
             id="buried-cradle-heading" onBack={() => go('deck')} />
           <div className="briefing-layout"><article className="panel" style={{ padding: 24 }}>
             <h3>Préparer l’expédition</h3>
             <p>Douze lieux reliés, deux détours facultatifs, trois raccourcis et une arène à plusieurs hauteurs. Les balises de repli restent accessibles à pied.</p>
             <p>Deux reprises intermédiaires en Young Blood, une en Hunter, aucune en Élite ou Elder. La balise d’entrée reste le point de départ.</p>
-            {save.buriedCradle?.status === 'suspended' && <p role="status">L’expédition est suspendue sur Xeno Prime. Reprends l’exploration et rejoins une balise de repli pour rentrer à bord. {save.buriedCradle.snapshot ? 'La position, la santé et le combat enregistrés sont conservés.' : 'Sans relevé de position, la reprise se fait à la balise et la Matriarche vivante retrouve ses défenses.'}</p>}
+            {save.buriedCradle?.status === 'suspended' && <p role="status">L’expédition est suspendue sur Xeno Prime. Reprends l’exploration et rejoins une balise de repli pour rentrer à bord. {save.buriedCradle.snapshot ? 'La position, la santé et le combat enregistrés sont conservés.' : 'Sans relevé de position, la reprise se fait à la balise et la reine vivante retrouve ses défenses.'}</p>}
             {(() => {
               const fleet = hydrated ? loadShipProgression(save) : { selectedShipId, unlockedShipIds: [] };
               const access = evaluateBuriedCradleAccess(save, fleet.selectedShipId, fleet.unlockedShipIds);
@@ -5977,7 +5977,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             <p>Lieux découverts : {save.buriedCradle?.progress.visitedRoomIds.length ?? 0}/12</p>
             <p>Raccourcis ouverts : {save.buriedCradle?.progress.shortcutIds.length ?? 0}/3</p>
             <p>Réservoir : {save.buriedCradle?.progress.drainageOpened ? 'drainé' : 'non drainé'}</p>
-            <p>Matriarche : {save.buriedCradle?.progress.bossDefeated ? 'neutralisée' : 'chasse non résolue'}</p>
+            <p>Reine : {save.buriedCradle?.progress.bossDefeated ? 'neutralisée' : 'chasse non résolue'}</p>
             {(() => {
               const state = save.buriedCradle;
               const condition = state ? getCradleCrownCondition(state.progress) : 'unclaimed';
@@ -5985,7 +5985,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               const status = condition === 'lost' ? 'détruite par l’acide' : condition === 'marked' ? 'marquée par l’acide' :
                 state?.crownDelivered ? 'présentée au débrief' : condition === 'intact' ? 'prélevée' : 'non prélevée';
               return <><p>Crête : {status}</p>{state?.crownDelivered && <img src={source.src}
-                alt={condition === 'marked' ? 'Crête de la Matriarche marquée par l’acide' : 'Crête de la Matriarche rapportée'}
+                alt={condition === 'marked' ? 'Crête de la reine marquée par l’acide' : 'Crête de la reine rapportée'}
                 style={{ width: '100%', maxHeight: 270, objectFit: 'contain' }} />}</>;
             })()}
           </article></div>
