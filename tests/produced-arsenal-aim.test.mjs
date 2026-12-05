@@ -11,13 +11,18 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
+const rawCatalogue = JSON.parse(await readFile(root + "app/game/data/producedArsenal.json", "utf8"));
+const HISTORICAL_FIREARMS = ["ahab-engineer-gun", "broken-tusk-rifle-neca", "emissary-neca-rifle",
+  "feral-spear-gun-neca", "fugitive-lab-rifle-neca", "scarface-spear-gun", "handheld-plasma-caster-phg"];
 const bundle = await build({
   stdin: { contents: `
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { defaultSave } from "./app/game/save.ts";
     export { WEAPONS, WEAPON_BY_ID } from "./app/game/data.ts";
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
+    export { stepHuntPlasmaLock } from "./app/game/systems/huntPlasmaTargeting.ts";
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterRig.ts";
     export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, hunterWeaponChargeRatio, resolveHunterWeaponAttack } from "./app/game/systems/huntSystems.ts";
     export { PILOT_MISSION_ID, OSERIS_VERTICAL_BOUNDS } from "./app/game/systems/metroidvaniaPilot.ts";
@@ -28,12 +33,21 @@ const bundle = await build({
 const loaded = { exports: {} };
 new Function("require", "module", "exports", bundle.outputFiles[0].text)(require, loaded, loaded.exports);
 const m = loaded.exports;
+function nativeEntriesFor(families, requiredIds) {
+  const entries = m.PRODUCED_ARSENAL.filter(entry => entry.binding.kind === "weapon" && families.includes(entry.binding.id));
+  const ids = entries.map(entry => entry.id).sort();
+  for (const id of requiredIds) assert.ok(ids.includes(id), `Historical model ${id} must remain covered`);
+  const installed = rawCatalogue.entries.filter(entry => entry.binding.kind === "weapon" && families.includes(entry.binding.id))
+    .map(entry => entry.id).sort();
+  assert.deepEqual(ids, installed, "Every installed native model must enter the real rendering and firing tests");
+  return entries;
+}
 const bind = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "clamp", "selectedHandWeapon", "equippedWeapon",
   "applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer", "drawHunterHandWeapon", "drawHunterWristCannon",
-  "hunterWeaponProjectileOrigin", "solveProducedRifleAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
+  "drawUserHunterInHunt", "hunterInitialMaskState", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -46,10 +60,13 @@ const runtime = runInNewContext(`${code}\n({${names.join(",")}})`, {
   ...m,
   // Cosmetic processing and field work are inactive for these uncolored weapon
   // layers; the real pose solver, bone matrices and Canvas transforms all run.
-  pieceZoneColorsV148: () => null, currentHuntFieldWorkV112: () => null,
+  pieceZoneColorsV148: () => null, casterZoneColorsV188: () => null,
+  currentHuntFieldWorkV112: () => null,
+  drawUserHunterVariantLayer(context, image) { context.drawUserVariant?.(image); }, drawHunterBeltLoadout() {},
   isHeld: (input, action) => input.held.has(action),
   forceDecloak() {}, announce() {}, queueSound() {}, emitNoise() {},
   ACHERON_VACUUM_MISSION: "other-mission",
+  huntStructuralBarrierV94: () => false, sweptProjectileImpactTime: () => null,
 });
 const identity = () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
 const determinant = q => q.a * q.d - q.b * q.c;
@@ -78,7 +95,7 @@ function rotationAround(pivot, angle) {
 /** Record the matrix actually active when Canvas draws the native image. */
 function canvasRecorder() {
   let matrix = identity();
-  const stack = [], draws = [];
+  const stack = [], draws = [], events = [];
   const context = {
     globalAlpha: 1,
     save() { stack.push({ matrix: { ...matrix }, alpha: this.globalAlpha }); },
@@ -87,13 +104,15 @@ function canvasRecorder() {
     translate(x, y) { this.transform(1, 0, 0, 1, x, y); },
     rotate(angle) { const cos = Math.cos(angle), sin = Math.sin(angle); this.transform(cos, sin, -sin, cos, 0, 0); },
     scale(x, y) { this.transform(x, 0, 0, y, 0, 0); },
+    drawUserVariant(image) { events.push({ kind: "body", image }); },
     drawImage(image, x, y, width, height) {
+      events.push({ kind: "image", image });
       draws.push({ image, matrix: m.multiplyAffine(matrix, {
         a: width / image.naturalWidth, b: 0, c: 0, d: height / image.naturalHeight, e: x, f: y,
       }) });
     },
   };
-  return { context, draws };
+  return { context, draws, events };
 }
 
 function fixture(weaponId, modelId, aiming = true, facing = 1, angle = 0) {
@@ -157,10 +176,10 @@ test("native aim compensates real articulated hand rotation while preserving gri
   }
 });
 
-test("the actual DOM and Canvas agree on native firing axes and exact grips on both sides", () => {
-  const entries = m.PRODUCED_ARSENAL.filter(entry =>
-    ["rifle", "energy-rifle", "spear-gun", "grappling-hook", "yautja-bow"].includes(entry.binding.id));
-  assert.equal(entries.length, 9);
+test("the actual DOM and Canvas agree on native firing axes and exact grips on both sides", t => {
+  const entries = nativeEntriesFor(["rifle", "energy-rifle", "spear-gun", "grappling-hook", "yautja-bow"],
+    [...HISTORICAL_FIREARMS, "lasershot-grappling-hook-neca", "yautja-bow-phg"]);
+  t.diagnostic(`${entries.length} installed native models, including every historical firearm and grapple`);
   for (const entry of entries) for (const facing of [-1, 1]) for (const localAim of [-0.5, 0, 0.5]) {
     const aimAngle = facing > 0 ? localAim : Math.PI - localAim;
     const f = fixture(entry.binding.id, entry.id, true, facing, aimAngle);
@@ -171,7 +190,10 @@ test("the actual DOM and Canvas agree on native firing axes and exact grips on b
     const actual = canvas.draws[0].matrix;
     const dom = domSourceMatrix(previewMarkup(f, input), `produced-weapon-${entry.binding.id}`, f.visual);
     const registered = m.producedArsenalRigPlacement(f.visual);
-    const sourceForward = vector(m.invertAffine(registered.sourceToRig), { x: 1, y: 0 });
+    // This native pistol visibly points left; verify that its declared flip
+    // really brings that source axis forward instead of trusting registration.
+    const sourceForward = f.visual.id === "user-ref06-polearm-partner-weapon-2"
+      ? { x: -1, y: 0 } : vector(m.invertAffine(registered.sourceToRig), { x: 1, y: 0 });
     directionClose(vector(actual, sourceForward), aimAngle);
     directionClose(vector(dom, sourceForward), aimAngle, 2e-6);
     pointClose(point(actual, f.visual.pivot), frame.anchors.handGrip);
@@ -180,9 +202,9 @@ test("the actual DOM and Canvas agree on native firing axes and exact grips on b
   }
 });
 
-test("each produced rifle fires from its visible native launch point across aim, facing and body scale", () => {
-  const entries = m.PRODUCED_ARSENAL.filter(entry => ["rifle", "energy-rifle", "spear-gun"].includes(entry.binding.id));
-  assert.equal(entries.length, 7);
+test("each produced rifle fires from its visible native launch point across aim, facing and body scale", t => {
+  const entries = nativeEntriesFor(["rifle", "energy-rifle", "spear-gun"], HISTORICAL_FIREARMS);
+  t.diagnostic(`${entries.length} installed firearms tested across aim, facing and body scale`);
   for (const entry of entries) {
     for (const aiming of [false, true]) for (const facing of [-1, 1])
       for (const localAim of [-0.65, 0, 0.65]) for (const height of [96, 153.6]) {
@@ -202,6 +224,131 @@ test("each produced rifle fires from its visible native launch point across aim,
       directionClose({ x: f.state.projectiles[0].velocityX, y: f.state.projectiles[0].velocityY }, aimAngle);
     }
   }
+});
+
+test("each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon", t => {
+  const entries = nativeEntriesFor(["plasma-caster"], []).filter(entry =>
+    m.producedArsenalVisualFor({ producedArsenalSelections: { "plasma-caster": entry.id } }, "plasma-caster")?.muzzle);
+  assert.ok(entries.length > 0);
+  t.diagnostic(`${entries.length} native shoulder cannons with authored muzzles`);
+  for (const entry of entries) for (const facing of [-1, 1]) for (const localAim of [-.6, 0, .6]) {
+    const angle = facing > 0 ? localAim : Math.PI - localAim;
+    const f = fixture("plasma-caster", entry.id, true, facing, angle);
+    runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+    const frame = runtime.solvePlayerRigFrame(f.state);
+    const canvas = canvasRecorder();
+    runtime.drawProducedArsenalLayer(canvas.context, f.assets, f.visual, frame, "casterCannon");
+    const nativeMuzzle = point(canvas.draws[0].matrix, f.visual.muzzle);
+    assert.equal(f.state.projectiles.length, 1);
+    pointClose(f.state.projectiles[0], nativeMuzzle, 1e-8, `${entry.id}:${facing}:${localAim}`);
+    directionClose({x:f.state.projectiles[0].velocityX,y:f.state.projectiles[0].velocityY}, angle);
+  }
+  const legacy = fixture("plasma-caster", undefined);
+  const frame = runtime.solvePlayerRigFrame(legacy.state);
+  pointClose(runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", 0, legacy.appearance), frame.anchors.muzzle);
+});
+
+test("complete user-reference cannons keep their rendered native base on the firing-side shoulder through poses and aiming", t => {
+  const entries = nativeEntriesFor(["plasma-caster"], []).filter(entry => entry.id.startsWith("user-ref"));
+  assert.ok(entries.length > 0);
+  t.diagnostic(`${entries.length} complete native cannon assemblies, six poses, both facings and three aim angles`);
+  for (const entry of entries) for (const pose of ["idle", "run", "jump", "fall", "climb", "extract"])
+    for (const facing of [-1, 1]) for (const localAim of [-.6, 0, .6]) {
+    const angle = facing > 0 ? localAim : Math.PI - localAim;
+    const f = fixture("plasma-caster", entry.id, true, facing, angle);
+    const variant = m.USER_HUNTER_VARIANTS.find(item => item.weaponEntryIds.includes(entry.id));
+    assert.ok(variant, entry.id);
+    f.appearance = m.selectUserHunterVariant(f.appearance, variant.id);
+    const input = { pose, phase: .34, facing, aimAngle: angle, aiming: true, speed: 240,
+      verticalVelocity: pose === "fall" ? 280 : pose === "jump" ? -180 : 0,
+      extractionProgress: pose === "extract" ? .5 : 0 };
+    const frame = m.retargetUserHunterRigFrame(f.appearance, m.solveHunterRig(input));
+    const canvas = canvasRecorder();
+    runtime.drawProducedArsenalLayer(canvas.context, f.assets, f.visual, frame, "casterCannon");
+    const actual = canvas.draws[0].matrix;
+    const markup = previewMarkup(f, input);
+    const dom = domSourceMatrix(markup, "produced-caster", f.visual);
+    const socket = { x: frame.bones.armFrontUpper.e, y: frame.bones.armFrontUpper.f };
+    pointClose(point(actual, f.visual.pivot), socket, 1e-8, `${entry.id}:${pose}:Canvas base`);
+    pointClose(point(dom, f.visual.pivot), socket, .0005, `${entry.id}:${pose}:DOM base`);
+    matrixClose(actual, dom, .0005, `${entry.id}:${pose}:same native image transform`);
+    pointClose(runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", angle, f.appearance),
+      point(actual, f.visual.muzzle), 1e-8, `${entry.id}:${pose}:rendered muzzle`);
+    assert.doesNotMatch(markup, /data-rig-slot="caster-(?:mount|upper-arm|lower-arm|yoke)"/);
+  }
+});
+
+test("the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports", () => {
+  const entries = nativeEntriesFor(["plasma-caster"], []).filter(entry => entry.id.startsWith("user-ref"));
+  for (const entry of entries) {
+    const f = fixture("plasma-caster", entry.id);
+    const variant = m.USER_HUNTER_VARIANTS.find(item => item.weaponEntryIds.includes(entry.id));
+    f.appearance = m.selectUserHunterVariant(f.appearance, variant.id);
+    f.loadout.weaponIds = ["plasma-caster"];
+    f.state.player.activeWeaponSlot = 0;
+    f.assets.hunterUserVariants = Object.fromEntries(m.userHunterVariantParts(f.appearance).map(part => [part.id, { id: part.id }]));
+    f.assets.hunterPlasma = Object.fromEntries(["mount", "upperArm", "lowerArm", "yoke", "cannon", "barrel", "muzzle"]
+      .map(id => [id, { id: `historical-${id}`, naturalWidth: 256, naturalHeight: 384 }]));
+    const canvas = canvasRecorder(), frame = runtime.solvePlayerRigFrame(f.state);
+    assert.equal(runtime.drawUserHunterInHunt(canvas.context, f.state, f.loadout, f.appearance, f.assets, frame, 1, false), true);
+    assert.deepEqual(canvas.draws.map(draw => draw.image.id), [entry.id], entry.id);
+    const cannonIndex = canvas.events.findIndex(event => event.image.id === entry.id);
+    for (const slot of ["torso", "head"]) {
+      const part = m.userHunterVariantParts(f.appearance).find(item => item.slot === slot);
+      assert.ok(cannonIndex < canvas.events.findIndex(event => event.image.id === part.id), `${entry.id}: behind ${slot}`);
+    }
+    const renderedMuzzle = point(canvas.draws[0].matrix, f.visual.muzzle);
+    pointClose(runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", f.state.player.aimAngle, f.appearance), renderedMuzzle);
+  }
+});
+
+test("native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig", () => {
+  const entries = nativeEntriesFor(["plasma-caster"], []).filter(entry =>
+    m.producedArsenalVisualFor({ producedArsenalSelections: { "plasma-caster": entry.id } }, "plasma-caster")?.muzzle);
+  for (const entry of entries) for (const initialFacing of [-1, 1]) for (const targetSide of [-1, 1]) {
+    const f = fixture("plasma-caster", entry.id, true, initialFacing, initialFacing > 0 ? .4 : Math.PI - .4);
+    const custom = m.USER_HUNTER_VARIANTS.find(variant => variant.id === "ref02-heavy-twin-cannon");
+    if (custom) f.appearance = m.selectUserHunterVariant(f.appearance, custom.id);
+    // No target lock here: the geometry of the free pointer is the subject.
+    f.state.player.maskOn = false;
+    Object.assign(f.state, { enemies: [], boss: { active: false }, cameraX: 0, cameraY: 0,
+      world: { missionId: "ordinary", width: 2000, floorY: 700 } });
+    f.state.player.aimPoint = { x: 0, y: 0 };
+    const target = { x: f.state.player.x + f.state.player.width / 2 + targetSide * 200,
+      y: f.state.player.y + f.state.player.height * .45 - 30 };
+    runtime.updateAimState(f.state, { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: target },
+      f.loadout, 1/60, f.inventory, f.appearance);
+    const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, undefined, f.appearance);
+    const muzzle = runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", f.state.player.aimAngle, f.appearance);
+    directionClose({ x: target.x - muzzle.x, y: target.y - muzzle.y }, f.state.player.aimAngle, 1e-5);
+    runtime.playerWeapon(f.state, {id:"ordinary",honorRules:[]}, f.loadout, f.inventory, f.appearance);
+    const shot = f.state.projectiles[0];
+    const delta = {x:target.x-shot.x,y:target.y-shot.y};
+    const speed = Math.hypot(shot.velocityX,shot.velocityY);
+    const miss = Math.abs(delta.x*shot.velocityY-delta.y*shot.velocityX)/speed;
+    assert.ok(miss < .01, `${entry.id}: post-recoil shot must still reach pointer (${miss}px)`);
+  }
+});
+
+test("a worn custom biomask acquires the real caster lock even if the historical mask was absent", () => {
+  const variant = m.USER_HUNTER_VARIANTS.find(item =>
+    m.userHunterVariantParts({userVariant:{variantId:item.id,partOverrides:{}}}).some(part => part.slot === "mask"));
+  assert.ok(variant);
+  const entry = m.PRODUCED_ARSENAL.find(item => item.binding.id === "plasma-caster");
+  assert.ok(entry);
+  const f = fixture("plasma-caster", entry.id, true);
+  f.appearance = m.selectUserHunterVariant({...f.appearance,biomaskId:null}, variant.id);
+  const target = {id:"target",x:570,y:365,width:40,height:72,active:true,alive:true};
+  Object.assign(f.state, { enemies:[target], boss:{active:false}, cameraX:0, cameraY:0,
+    bossThermalVisibility:1, world:{missionId:"ordinary",width:2000,floorY:700,platforms:[],covers:[]} });
+  f.state.player.aimPoint = {x:0,y:0};
+  const input={held:new Set(["aim"]),gamepadHeld:new Set(),pointerScreen:{x:590,y:395}};
+  runtime.updateAimState(f.state,input,f.loadout,.4,f.inventory,f.appearance);
+  assert.equal(f.state.plasmaLock?.targetId,"target");
+  assert.equal(f.state.plasmaLock?.progress,1);
+  f.appearance=m.selectUserHunterPart({...f.appearance,biomaskId:"jungle"},"mask",null);
+  runtime.updateAimState(f.state,input,f.loadout,.4,f.inventory,f.appearance);
+  assert.equal(f.state.plasmaLock,null,"an old historical mask cannot restore the removed custom mask's lock");
 });
 
 test("the grappling hook still launches from the rendered hand", () => {

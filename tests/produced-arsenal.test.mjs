@@ -123,7 +123,14 @@ test("bad asset identity, duplicate models and invalid family bindings are not c
 
 test("a firearm without its native launch point is not exposed as an equipable model", () => {
   const firearms = raw.entries.filter(entry => ["rifle", "energy-rifle", "spear-gun", "wrist-cannon"].includes(entry.binding.id));
-  assert.equal(firearms.length, 8);
+  const installed = new Set(firearms.map(entry => entry.id));
+  for (const id of ["ahab-engineer-gun", "broken-tusk-rifle-neca", "emissary-neca-rifle",
+    "feral-spear-gun-neca", "fugitive-lab-rifle-neca", "scarface-spear-gun", "assassin-wrist-cannon-neca", "handheld-plasma-caster-phg"]) {
+    assert.ok(installed.has(id), `Historical firearm ${id} remains covered`);
+  }
+  assert.deepEqual(m.PRODUCED_ARSENAL.filter(entry =>
+    ["rifle", "energy-rifle", "spear-gun", "wrist-cannon"].includes(entry.binding.id)).map(entry => entry.id),
+  firearms.map(entry => entry.id), "Every installed firearm is admitted before its muzzle is removed");
   for (const entry of firearms) {
     const bad = structuredClone(raw);
     delete bad.assets.find(asset => asset.id === entry.defaultAssetId).muzzle;

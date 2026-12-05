@@ -1,0 +1,181 @@
+{
+  "id": "ref08-silver-bone-trophies",
+  "full": [
+    34,
+    1,
+    449,
+    913
+  ],
+  "body": [
+    496,
+    29,
+    445,
+    883
+  ],
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomask argenté bombé",
+      "crop": [
+        984,
+        13,
+        167,
+        183
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noires à bagues argentées",
+      "crop": [
+        1194,
+        10,
+        241,
+        210
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière rivetée gauche image",
+      "crop": [
+        961,
+        202,
+        137,
+        153
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Résille et rangée de trophées",
+      "crop": [
+        1101,
+        220,
+        213,
+        226
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière rivetée droite image",
+      "crop": [
+        1331,
+        209,
+        153,
+        156
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet argenté gauche image",
+      "crop": [
+        972,
+        381,
+        100,
+        155
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet argenté droite image",
+      "crop": [
+        1349,
+        378,
+        101,
+        159
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture, crâne et pagne",
+      "crop": [
+        1077,
+        450,
+        247,
+        265
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard argenté gauche image",
+      "crop": [
+        998,
+        557,
+        87,
+        138
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard argenté droite image",
+      "crop": [
+        1278,
+        556,
+        85,
+        139
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève argentée gauche image",
+      "crop": [
+        1028,
+        696,
+        93,
+        199
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève argentée droite image",
+      "crop": [
+        1237,
+        696,
+        94,
+        199
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Lance barbelée argentée",
+      "type": "combistick",
+      "crop": [
+        220,
+        930,
+        1153,
+        70
+      ],
+      "pivot": [
+        0.56,
+        0.5
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 190
+    },
+    {
+      "name": "Canon compact argenté",
+      "type": "plasma-caster",
+      "crop": [
+        1367,
+        663,
+        144,
+        173
+      ],
+      "pivot": [
+        0.47,
+        0.86
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 76,
+      "muzzle": [
+        0.95,
+        0.21
+      ],
+      "flipX": false
+    }
+  ],
+  "notes": [
+    "Les trophées sont solidaires du plastron et de la ceinture dans ce kit, pas de crânes entièrement séparés.",
+    "Le personnage équipé conserve une portion de lance rangée dans le dos ; arme entière indépendante fournie.",
+    "Bas des jambes reconstruits depuis le cadrage partiel."
+  ]
+}

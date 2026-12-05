@@ -151,6 +151,22 @@ test("a source containing the complete Boar caster arm does not duplicate the le
   }
 });
 
+test("user-reference shoulder assemblies contain their own support while historical caster models stay unchanged", () => {
+  const entries = m.PRODUCED_ARSENAL.filter(entry => entry.binding.id === "plasma-caster");
+  assert.ok(entries.some(entry => entry.id.startsWith("user-ref")));
+  for (const entry of entries) {
+    const markup = preview(select(entry.id));
+    const complete = entry.id.startsWith("user-ref") || entry.id === "boar-removable-shoulder-cannon-neca";
+    for (const slot of ["caster-mount", "caster-upper-arm", "caster-lower-arm", "caster-yoke"]) {
+      assert.equal(markup.includes(`data-rig-slot="${slot}"`), !complete, `${entry.id}:${slot}`);
+    }
+    assert.match(markup, /data-rig-slot="produced-caster"/);
+    const wrapper = markup.match(/<span\b[^>]*data-rig-placement="produced-caster"[^>]*>/)?.[0];
+    assert.ok(wrapper);
+    assert.match(wrapper, entry.id.startsWith("user-ref") ? /z-index:24(?:;|")/ : /z-index:60(?:;|")/);
+  }
+});
+
 test("the actual field HUD resolves all sixteen weapon families to existing artwork sources", () => {
   assert.equal(m.WEAPONS.length, 16);
   for (const weapon of m.WEAPONS) {

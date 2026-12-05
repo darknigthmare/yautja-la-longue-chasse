@@ -1,0 +1,370 @@
+{
+  "id": "ref09-black-harness-hunter",
+  "full": [
+    50,
+    12,
+    422,
+    870
+  ],
+  "body": [
+    503,
+    16,
+    402,
+    860
+  ],
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Demi-casque ouvert noir",
+      "crop": [
+        1013,
+        22,
+        112,
+        140
+      ],
+      "target": [
+        0.37,
+        0.005,
+        0.26,
+        0.135
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noires longues",
+      "crop": [
+        1218,
+        8,
+        183,
+        219
+      ],
+      "target": [
+        0.26,
+        0.015,
+        0.48,
+        0.325
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière noire gauche image",
+      "crop": [
+        968,
+        198,
+        101,
+        118
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Harnais noir croisé",
+      "crop": [
+        1088,
+        196,
+        170,
+        198
+      ],
+      "target": [
+        0.28,
+        0.17,
+        0.44,
+        0.255
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière noire droite image",
+      "crop": [
+        1286,
+        203,
+        86,
+        109
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet noir gauche image",
+      "crop": [
+        978,
+        336,
+        76,
+        145
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet noir droite image",
+      "crop": [
+        1304,
+        334,
+        78,
+        147
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Pagne noir et accessoires",
+      "crop": [
+        1078,
+        407,
+        201,
+        267
+      ],
+      "target": [
+        0.27,
+        0.405,
+        0.46,
+        0.27
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Plaque de cuisse gauche image",
+      "crop": [
+        1001,
+        501,
+        55,
+        123
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Plaque de cuisse droite image",
+      "crop": [
+        1286,
+        500,
+        57,
+        123
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière noire gauche image",
+      "crop": [
+        1054,
+        627,
+        79,
+        173
+      ],
+      "target": [
+        0.18,
+        0.74,
+        0.24,
+        0.2
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière noire droite image",
+      "crop": [
+        1217,
+        625,
+        82,
+        173
+      ],
+      "target": [
+        0.58,
+        0.74,
+        0.24,
+        0.2
+      ]
+    },
+    {
+      "slot": "foot-armor-back",
+      "name": "Pied équipé gauche image",
+      "crop": [
+        1041,
+        803,
+        88,
+        78
+      ]
+    },
+    {
+      "slot": "foot-armor-front",
+      "name": "Pied équipé droite image",
+      "crop": [
+        1227,
+        803,
+        90,
+        76
+      ]
+    },
+    {
+      "slot": "hip-clothing",
+      "name": "Pantalon noir — bassin",
+      "sourceFile": "generated/ref09-black-trousers-v2.png",
+      "crop": [
+        199,
+        55,
+        624,
+        335
+      ],
+      "target": [
+        0.21313725490196078,
+        0.395,
+        0.5709803921568627,
+        0.13047368421052633
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true,
+      "z": 33
+    },
+    {
+      "slot": "thigh-clothing-back",
+      "name": "Pantalon noir — cuisse arrière",
+      "sourceFile": "generated/ref09-black-trousers-v2.png",
+      "crop": [
+        177,
+        330,
+        335,
+        525
+      ],
+      "target": [
+        0.19300653594771242,
+        0.5021052631578947,
+        0.36832026143790847,
+        0.20447368421052634
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true,
+      "z": 33
+    },
+    {
+      "slot": "thigh-clothing-front",
+      "name": "Pantalon noir — cuisse avant",
+      "sourceFile": "generated/ref09-black-trousers-v2.png",
+      "crop": [
+        512,
+        330,
+        338,
+        525
+      ],
+      "target": [
+        0.46242875816993456,
+        0.5021052631578947,
+        0.34639477124183005,
+        0.20447368421052634
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true,
+      "z": 33
+    },
+    {
+      "slot": "shin-clothing-back",
+      "name": "Pantalon noir — jambe arrière",
+      "sourceFile": "generated/ref09-black-trousers-v2.png",
+      "crop": [
+        130,
+        795,
+        253,
+        685
+      ],
+      "target": [
+        0.15,
+        0.6832105263157895,
+        0.28428366013071893,
+        0.2667894736842105
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true,
+      "z": 33
+    },
+    {
+      "slot": "shin-clothing-front",
+      "name": "Pantalon noir — jambe avant",
+      "sourceFile": "generated/ref09-black-trousers-v2.png",
+      "crop": [
+        640,
+        795,
+        255,
+        685
+      ],
+      "target": [
+        0.5886666666666666,
+        0.6832105263157895,
+        0.2613333333333333,
+        0.2667894736842105
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true,
+      "z": 33
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Longue lance noire",
+      "type": "polearm",
+      "crop": [
+        136,
+        899,
+        1267,
+        115
+      ],
+      "pivot": [
+        0.6,
+        0.43
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 190
+    },
+    {
+      "name": "Canon compact noir",
+      "type": "plasma-caster",
+      "crop": [
+        1376,
+        496,
+        131,
+        184
+      ],
+      "pivot": [
+        0.44,
+        0.8
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 76,
+      "muzzle": [
+        0.94,
+        0.27
+      ],
+      "flipX": false
+    },
+    {
+      "name": "Lame longue de poignet gauche",
+      "type": "wristblades",
+      "crop": [
+        1389,
+        690,
+        31,
+        174
+      ],
+      "pivot": [
+        0.5,
+        0.86
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 95
+    },
+    {
+      "name": "Lame longue de poignet droite",
+      "type": "wristblades",
+      "crop": [
+        1425,
+        689,
+        31,
+        175
+      ],
+      "pivot": [
+        0.5,
+        0.86
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 95
+    }
+  ],
+  "notes": [
+    "Silhouette fine et tête issues du modèle utilisateur.",
+    "Les bandes de bras restent présentes sur la sous-couche.",
+    "Modules de pieds comportant orteils : pas de coques entièrement vides.",
+    "Pantalon noir ajouté à partir des états habillés de la référence, séparé en bassin, deux cuisses et deux jambes; ceinture, pagne et plaques restent amovibles séparément. Faces cachées du vêtement reconstituées. Source imagegen v2 conservée et liée."
+  ]
+}

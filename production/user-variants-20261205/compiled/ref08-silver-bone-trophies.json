@@ -1,0 +1,1159 @@
+{
+  "variant": {
+    "id": "ref08-silver-bone-trophies",
+    "name": "Armure argentée et trophées osseux",
+    "referenceId": "ref-08",
+    "description": "Biomask argenté bombé à fentes et encoche; Épaulières rondes rivetées; Dreadlocks noires.",
+    "fullBodySrc": "/assets/user-variants/ref08-silver-bone-trophies/full.png",
+    "referenceSrc": "/assets/user-variants/ref-08.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 90.08177,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 71.12265,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 55.61065,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 165.91823,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 184.87735,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 200.38935,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 107.31733,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 93.52888,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 86.63465,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 148.68267,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 162.47112,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 169.36535,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 552 × 774 : buste et équipement lisibles ; premier plan et cadrage masquent le bas. Parties cachées/reconstituées : Pieds et bas des jambes hors champ, Main et arme éventuelle recouvertes par l’herbe, Dos et dispositifs arrière partiellement visibles. Les trophées sont solidaires du plastron et de la ceinture dans ce kit, pas de crânes entièrement séparés.; Le personnage équipé conserve une portion de lance rangée dans le dos ; arme entière indépendante fournie.; Bas des jambes reconstruits depuis le cadrage partiel.",
+    "defaultPartIds": [
+      "ref08-silver-bone-trophies-head",
+      "ref08-silver-bone-trophies-torso",
+      "ref08-silver-bone-trophies-pelvis",
+      "ref08-silver-bone-trophies-upper-arm-back",
+      "ref08-silver-bone-trophies-upper-arm-front",
+      "ref08-silver-bone-trophies-forearm-back",
+      "ref08-silver-bone-trophies-forearm-front",
+      "ref08-silver-bone-trophies-hand-back",
+      "ref08-silver-bone-trophies-hand-front",
+      "ref08-silver-bone-trophies-thigh-back",
+      "ref08-silver-bone-trophies-thigh-front",
+      "ref08-silver-bone-trophies-shin-back",
+      "ref08-silver-bone-trophies-shin-front",
+      "ref08-silver-bone-trophies-foot-back",
+      "ref08-silver-bone-trophies-foot-front",
+      "ref08-silver-bone-trophies-mask",
+      "ref08-silver-bone-trophies-dreads",
+      "ref08-silver-bone-trophies-shoulder-back",
+      "ref08-silver-bone-trophies-chest",
+      "ref08-silver-bone-trophies-shoulder-front",
+      "ref08-silver-bone-trophies-gauntlet-back",
+      "ref08-silver-bone-trophies-gauntlet-front",
+      "ref08-silver-bone-trophies-belt",
+      "ref08-silver-bone-trophies-thigh-armor-back",
+      "ref08-silver-bone-trophies-thigh-armor-front",
+      "ref08-silver-bone-trophies-greave-back",
+      "ref08-silver-bone-trophies-greave-front"
+    ],
+    "weaponEntryIds": [
+      "user-ref08-silver-bone-trophies-weapon-1",
+      "user-ref08-silver-bone-trophies-weapon-2"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref08-silver-bone-trophies-head",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 84.03964,
+        "y": 24.77463,
+        "width": 88.69536,
+        "height": 77.46319
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-torso",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 77.45527,
+        "y": 76.28766,
+        "width": 101.47678,
+        "height": 118.51869
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-pelvis",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 91.01133,
+        "y": 155.68743,
+        "width": 74.75198,
+        "height": 112.32163
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-upper-arm-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 59.25142,
+        "y": 89.06908,
+        "width": 43.7667,
+        "height": 71.26614
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-upper-arm-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 153.3692,
+        "y": 89.06908,
+        "width": 43.7667,
+        "height": 71.26614
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-forearm-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 46.46999,
+        "y": 137.87089,
+        "width": 37.95696,
+        "height": 65.06908
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-forearm-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 172.73499,
+        "y": 137.87089,
+        "width": 36.79502,
+        "height": 65.06908
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-hand-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 42.59683,
+        "y": 187.44734,
+        "width": 28.66138,
+        "height": 44.54134
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-hand-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 184.74179,
+        "y": 187.44734,
+        "width": 28.66138,
+        "height": 44.54134
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-thigh-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 81.32843,
+        "y": 178.92639,
+        "width": 32.92186,
+        "height": 98.37826
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-thigh-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 141.74972,
+        "y": 178.92639,
+        "width": 33.30917,
+        "height": 98.37826
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-shin-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 69.70895,
+        "y": 249.80521,
+        "width": 37.95696,
+        "height": 101.8641
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-shin-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 147.94677,
+        "y": 249.80521,
+        "width": 37.56965,
+        "height": 101.8641
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-foot-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 54.21631,
+        "y": 332.69083,
+        "width": 38.7316,
+        "height": 32.53454
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-foot-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 160.7282,
+        "y": 332.69083,
+        "width": 40.66818,
+        "height": 32.14723
+      },
+      "removable": false
+    },
+    {
+      "id": "ref08-silver-bone-trophies-mask",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "mask",
+      "name": "Biomask argenté bombé",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 100.4231,
+        "y": 28.104,
+        "width": 55.15379,
+        "height": 61.56
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-dreads",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "dreads",
+      "name": "Dreadlocks noires à bagues argentées",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 82.32576,
+        "y": 25.71,
+        "width": 91.34847,
+        "height": 102.6
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-shoulder-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "shoulder-back",
+      "name": "Épaulière rivetée gauche image",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 62.50487,
+        "y": 88.98,
+        "width": 43.0889,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-chest",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "chest",
+      "name": "Résille et rangée de trophées",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 90.08177,
+        "y": 90.69,
+        "width": 75.83647,
+        "height": 87.21
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-shoulder-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "shoulder-front",
+      "name": "Épaulière rivetée droite image",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 150.40623,
+        "y": 88.98,
+        "width": 43.0889,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-gauntlet-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "gauntlet-back",
+      "name": "Gantelet argenté gauche image",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 38.38547,
+        "y": 145.02007,
+        "width": 48.23879,
+        "height": 58.91987
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-gauntlet-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "gauntlet-front",
+      "name": "Gantelet argenté droite image",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 169.37573,
+        "y": 145.02007,
+        "width": 48.23879,
+        "height": 58.91987
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-belt",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "belt",
+      "name": "Ceinture, crâne et pagne",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 84.9111,
+        "y": 171.06,
+        "width": 86.1778,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-thigh-armor-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard argenté gauche image",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 76.29332,
+        "y": 191.58,
+        "width": 36.19468,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-thigh-armor-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard argenté droite image",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 143.512,
+        "y": 191.58,
+        "width": 36.19468,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-greave-back",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "greave-back",
+      "name": "Grève argentée gauche image",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 69.24923,
+        "y": 279.91885,
+        "width": 48.55929,
+        "height": 66.14231
+      },
+      "removable": true
+    },
+    {
+      "id": "ref08-silver-bone-trophies-greave-front",
+      "variantId": "ref08-silver-bone-trophies",
+      "slot": "greave-front",
+      "name": "Grève argentée droite image",
+      "src": "/assets/user-variants/ref08-silver-bone-trophies/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 138.19148,
+        "y": 279.91885,
+        "width": 48.55929,
+        "height": 66.14231
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-1",
+      "label": "Lance barbelée argentée · Armure argentée et trophées osseux",
+      "family": "combistick",
+      "character": "Armure argentée et trophées osseux",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "ref-08"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref08-silver-bone-trophies-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref08-silver-bone-trophies-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 855213a12497c10b9e542c3096884a1f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-2",
+      "label": "Canon compact argenté · Armure argentée et trophées osseux",
+      "family": "plasma-caster",
+      "character": "Armure argentée et trophées osseux",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-08"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref08-silver-bone-trophies-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref08-silver-bone-trophies-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 855213a12497c10b9e542c3096884a1f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-1.png",
+      "width": 1150,
+      "height": 66,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 1147,
+        "height": 64
+      },
+      "pivot": {
+        "x": 644.0000000000001,
+        "y": 33.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 190,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "99de7abfb5d42af26d41454402995526802f28dfffd76574738876dce44300e4",
+      "bytes": 97510,
+      "referenceIds": [
+        "ref-08"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-2.png",
+      "width": 140,
+      "height": 168,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 138,
+        "height": 168
+      },
+      "pivot": {
+        "x": 65.8,
+        "y": 144.48
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 76,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": false
+      },
+      "sha256": "94a6b263b7302e10b0ec232c6dafa2f53a183f810ea01465445dd58d438c12a1",
+      "bytes": 36703,
+      "referenceIds": [
+        "ref-08"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 133.0,
+        "y": 35.28
+      }
+    }
+  ],
+  "verification": {
+    "id": "ref08-silver-bone-trophies",
+    "sourceKitSha256": "407f9dc01bc31fef091400e463b9bde9b60d34f6a8860b8a193fd2a08f43c5ef",
+    "equipmentSources": {},
+    "fullCrop": [
+      34,
+      1,
+      449,
+      913
+    ],
+    "bodyCrop": [
+      496,
+      29,
+      445,
+      883
+    ],
+    "sourceBodySize": [
+      445,
+      883
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 12,
+    "weaponCount": 2,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/head.png",
+        "width": 229,
+        "height": 200,
+        "sha256": "ed2148003709ee382a54bbea7c029f6df515d10b06689804579006482e60799f",
+        "bytes": 58702,
+        "visiblePixels": 19089,
+        "transparentPixels": 26711,
+        "bounds": [
+          0,
+          0,
+          229,
+          200
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/torso.png",
+        "width": 262,
+        "height": 306,
+        "sha256": "2ca7621d48bd2936431319333d8e213a0fea184d3f6e047b1e27758e315c70ce",
+        "bytes": 131405,
+        "visiblePixels": 46145,
+        "transparentPixels": 34027,
+        "bounds": [
+          0,
+          0,
+          262,
+          306
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/pelvis.png",
+        "width": 193,
+        "height": 290,
+        "sha256": "d3f4dc6a2df12f1b04937f99da7f5baefae3ed6d0ebab7fa587a12dab29a2f05",
+        "bytes": 75522,
+        "visiblePixels": 27326,
+        "transparentPixels": 28644,
+        "bounds": [
+          0,
+          0,
+          193,
+          290
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/upper-arm-back.png",
+        "width": 113,
+        "height": 184,
+        "sha256": "8baa84b7c911e706446d7a4be95047eee5e579d683c77271294e3633b9ed69c0",
+        "bytes": 29059,
+        "visiblePixels": 9466,
+        "transparentPixels": 11326,
+        "bounds": [
+          0,
+          0,
+          113,
+          184
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/upper-arm-front.png",
+        "width": 113,
+        "height": 184,
+        "sha256": "7df3ee146cf5a0bc4db587c97b5de20cc23384f0cea501e5e96717c8c4ed2ecb",
+        "bytes": 30354,
+        "visiblePixels": 9769,
+        "transparentPixels": 11023,
+        "bounds": [
+          0,
+          0,
+          113,
+          184
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/forearm-back.png",
+        "width": 98,
+        "height": 168,
+        "sha256": "3c0c6054cfdfeb4355f165e425a6dbeacb471a424fa14d9ca6327e93f81206e5",
+        "bytes": 25029,
+        "visiblePixels": 7934,
+        "transparentPixels": 8530,
+        "bounds": [
+          0,
+          0,
+          98,
+          168
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/forearm-front.png",
+        "width": 95,
+        "height": 168,
+        "sha256": "7c3a3e1e5088875b4cfd9ea5d1bce0be044f418091a0f2ce1f7e4c3320743d67",
+        "bytes": 25044,
+        "visiblePixels": 7924,
+        "transparentPixels": 8036,
+        "bounds": [
+          0,
+          0,
+          95,
+          168
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/hand-back.png",
+        "width": 74,
+        "height": 115,
+        "sha256": "f346bb6913f67f3f3c6fdf6ab377b949cf06fd4e3619e08966d7825d30aef956",
+        "bytes": 14514,
+        "visiblePixels": 4284,
+        "transparentPixels": 4226,
+        "bounds": [
+          0,
+          0,
+          74,
+          115
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/hand-front.png",
+        "width": 74,
+        "height": 115,
+        "sha256": "39ef1907f61858623848ffaec3508a5d3fd428b8f8988700be515010848e48fe",
+        "bytes": 14226,
+        "visiblePixels": 4257,
+        "transparentPixels": 4253,
+        "bounds": [
+          0,
+          0,
+          74,
+          115
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/thigh-back.png",
+        "width": 85,
+        "height": 254,
+        "sha256": "707036b7c3f8462361dab1365454d58ba0fb9c50c8aeaf232cee94f16ae258c3",
+        "bytes": 48132,
+        "visiblePixels": 16743,
+        "transparentPixels": 4847,
+        "bounds": [
+          0,
+          0,
+          85,
+          254
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/thigh-front.png",
+        "width": 86,
+        "height": 254,
+        "sha256": "7bf21b7a21ce8fc8bb2d1065eec83d613196664eaf8e91bc5422251c81105a56",
+        "bytes": 49083,
+        "visiblePixels": 16995,
+        "transparentPixels": 4849,
+        "bounds": [
+          0,
+          0,
+          86,
+          254
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/shin-back.png",
+        "width": 98,
+        "height": 263,
+        "sha256": "6008bbd4a7ef84a906d4dea0aa8257b9245e183830ebff0ea759451e120b3bf3",
+        "bytes": 44149,
+        "visiblePixels": 14806,
+        "transparentPixels": 10968,
+        "bounds": [
+          0,
+          0,
+          98,
+          263
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/shin-front.png",
+        "width": 97,
+        "height": 263,
+        "sha256": "e70abc9fc31859f51941800beff4be7bdce398b96b660aa43fe575affcaf233c",
+        "bytes": 45469,
+        "visiblePixels": 15201,
+        "transparentPixels": 10310,
+        "bounds": [
+          0,
+          0,
+          97,
+          263
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/foot-back.png",
+        "width": 100,
+        "height": 84,
+        "sha256": "ff3599f0059852afdb9e15fd624f99ef4eccfe720de86351293ef38595baded1",
+        "bytes": 16070,
+        "visiblePixels": 5061,
+        "transparentPixels": 3339,
+        "bounds": [
+          0,
+          0,
+          100,
+          84
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/foot-front.png",
+        "width": 105,
+        "height": 83,
+        "sha256": "81343fae38de6c13482d8de60cfc34d95be32fb597915087ff67a636099aa3e0",
+        "bytes": 17027,
+        "visiblePixels": 5278,
+        "transparentPixels": 3437,
+        "bounds": [
+          0,
+          0,
+          105,
+          83
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/mask.png",
+        "width": 163,
+        "height": 179,
+        "sha256": "53c98b81e8f04bd171846dc111cbdd7d3b756718cae7ed468ab3cccfd88ad4eb",
+        "bytes": 60490,
+        "visiblePixels": 21093,
+        "transparentPixels": 8084,
+        "bounds": [
+          0,
+          0,
+          163,
+          179
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/dreads.png",
+        "width": 237,
+        "height": 207,
+        "sha256": "28611969c1769f7be340c7e6e38b6f3486690a563be98b31c632f372846db53f",
+        "bytes": 82693,
+        "visiblePixels": 30597,
+        "transparentPixels": 18462,
+        "bounds": [
+          0,
+          0,
+          237,
+          207
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/shoulder-back.png",
+        "width": 132,
+        "height": 149,
+        "sha256": "e375227875ea31a84cc17f80cb3ad85c01bf772f555a3684cb8daa4d5846fa7c",
+        "bytes": 38830,
+        "visiblePixels": 13079,
+        "transparentPixels": 6589,
+        "bounds": [
+          0,
+          0,
+          132,
+          149
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/chest.png",
+        "width": 209,
+        "height": 222,
+        "sha256": "2f18818c361a01c0600a5634af9659c2ac5f4b160f1c24e104cb7de17b1e6781",
+        "bytes": 112955,
+        "visiblePixels": 38335,
+        "transparentPixels": 8063,
+        "bounds": [
+          0,
+          0,
+          209,
+          222
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/shoulder-front.png",
+        "width": 149,
+        "height": 153,
+        "sha256": "05f430deb4665500f142865ddbb1c6a4bbc84cc0492cc11664b335e0cdc2cc45",
+        "bytes": 43197,
+        "visiblePixels": 14600,
+        "transparentPixels": 8197,
+        "bounds": [
+          0,
+          0,
+          149,
+          153
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/gauntlet-back.png",
+        "width": 132,
+        "height": 170,
+        "sha256": "d264fb601db2358009bf128857b5d9a167ac4ef7f67767fd613fbc05917e7374",
+        "bytes": 34709,
+        "visiblePixels": 10511,
+        "transparentPixels": 11929,
+        "bounds": [
+          8,
+          13,
+          127,
+          157
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/gauntlet-front.png",
+        "width": 135,
+        "height": 175,
+        "sha256": "8dd890ab3fb1b4f00a640f63c52d74612f1fe4d6155517eaddd9891d812b4340",
+        "bytes": 37344,
+        "visiblePixels": 11395,
+        "transparentPixels": 12230,
+        "bounds": [
+          6,
+          11,
+          127,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/belt.png",
+        "width": 243,
+        "height": 262,
+        "sha256": "195ecad34472e9c0fc69491e47883cbd3344818fdf88d50d743596903c2ad27f",
+        "bytes": 99920,
+        "visiblePixels": 35387,
+        "transparentPixels": 28279,
+        "bounds": [
+          0,
+          0,
+          243,
+          262
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/thigh-armor-back.png",
+        "width": 84,
+        "height": 134,
+        "sha256": "8d157803046751ec15197940cc34fb93ed273157020d755b20296909720d9180",
+        "bytes": 23155,
+        "visiblePixels": 7658,
+        "transparentPixels": 3598,
+        "bounds": [
+          0,
+          0,
+          84,
+          134
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/thigh-armor-front.png",
+        "width": 81,
+        "height": 135,
+        "sha256": "dc2d290a2200df3ff559bbbcbd07488ddf7b2aaf381881cfa4eeca1d2ca0b9d5",
+        "bytes": 23351,
+        "visiblePixels": 7570,
+        "transparentPixels": 3365,
+        "bounds": [
+          0,
+          0,
+          81,
+          135
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/greave-back.png",
+        "width": 113,
+        "height": 206,
+        "sha256": "af75081db152ecf8b66c54d4690b810202365db000ff523e129b1413d8de5002",
+        "bytes": 38232,
+        "visiblePixels": 13147,
+        "transparentPixels": 10131,
+        "bounds": [
+          16,
+          2,
+          110,
+          202
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/greave-front.png",
+        "width": 113,
+        "height": 206,
+        "sha256": "4f5aeee70099d802143166305246425ea7bd2a1a648e5b909fbf210efcf8b1b5",
+        "bytes": 38690,
+        "visiblePixels": 13417,
+        "transparentPixels": 9861,
+        "bounds": [
+          3,
+          2,
+          97,
+          202
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref08-silver-bone-trophies/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "e3f133e28618dfa3118a1fae351dac8a68eaa49ea3f5511fda88710eecbb7573",
+        "bytes": 1337354,
+        "visiblePixels": 515322,
+        "transparentPixels": 1057542,
+        "bounds": [
+          164,
+          99,
+          861,
+          1461
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-1.png",
+        "width": 1150,
+        "height": 66,
+        "sha256": "99de7abfb5d42af26d41454402995526802f28dfffd76574738876dce44300e4",
+        "bytes": 97510,
+        "visiblePixels": 34714,
+        "transparentPixels": 41186,
+        "bounds": [
+          0,
+          0,
+          1150,
+          66
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-2.png",
+        "width": 140,
+        "height": 168,
+        "sha256": "94a6b263b7302e10b0ec232c6dafa2f53a183f810ea01465445dd58d438c12a1",
+        "bytes": 36703,
+        "visiblePixels": 11827,
+        "transparentPixels": 11693,
+        "bounds": [
+          0,
+          0,
+          140,
+          168
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

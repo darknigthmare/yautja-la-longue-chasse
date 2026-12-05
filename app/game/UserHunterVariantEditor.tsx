@@ -1,0 +1,115 @@
+"use client";
+
+/* eslint-disable @next/next/no-img-element */
+import { useId, useState } from "react";
+import { HunterRigPreview } from "./HunterRigPreview";
+import { USER_HUNTER_BODY_SLOTS, USER_HUNTER_EQUIPMENT_SLOTS, USER_HUNTER_PARTS, USER_HUNTER_SLOT_LABELS,
+  USER_HUNTER_VARIANTS, normalizeUserHunterVariant, selectUserHunterPart, selectUserHunterVariant,
+  userHunterVariantById, userHunterVariantParts, type UserHunterSlot } from "./userHunterVariants";
+import { producedArsenalById } from "./producedArsenal";
+import type { HunterAppearance } from "./types";
+import styles from "./UserHunterVariantEditor.module.css";
+
+interface Props {
+  appearance: HunterAppearance;
+  onChange: (appearance: HunterAppearance) => void;
+  disabled?: boolean;
+}
+
+/** Uses the same callback and durable campaign owner as the rest of the workbench. */
+export default function UserHunterVariants({ appearance, onChange, disabled = false }: Props) {
+  const heading = useId();
+  const selected = normalizeUserHunterVariant(appearance.userVariant);
+  const active = userHunterVariantById(selected?.variantId);
+  const [inspectId, setInspectId] = useState(USER_HUNTER_VARIANTS[0]?.id ?? "");
+  const inspected = active ?? userHunterVariantById(inspectId) ?? USER_HUNTER_VARIANTS[0];
+  const [view, setView] = useState<"rig" | "complete" | "reference">("rig");
+  const [group, setGroup] = useState<"equipment" | "body">("equipment");
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const parts = userHunterVariantParts(appearance);
+  const source = inspected && view !== "rig" ? view === "reference" ? inspected.referenceSrc : inspected.fullBodySrc : null;
+  const matches = USER_HUNTER_VARIANTS.filter(item => `${item.name} ${item.referenceId}`.toLocaleLowerCase("fr").includes(query.toLocaleLowerCase("fr")));
+  if (!inspected) return <p className={styles.empty}>Aucune variante modulaire installée.</p>;
+  const choose = (id: string) => {
+    setInspectId(id);
+    if (!disabled) onChange(selectUserHunterVariant(appearance, id));
+  };
+  const slots = group === "equipment" ? USER_HUNTER_EQUIPMENT_SLOTS : USER_HUNTER_BODY_SLOTS;
+  const choices = (key: UserHunterSlot) => USER_HUNTER_PARTS.filter(part => part.slot === key);
+  const previewAppearance = active ? appearance : selectUserHunterVariant(appearance, inspected.id);
+  return <section className={styles.collection} aria-labelledby={heading} data-user-hunter-variants>
+    <h3 id={heading}>Variantes de votre collection</h3>
+    <label className={styles.control}>Trouver une variante
+      <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Nom ou référence" />
+    </label>
+    <label className={styles.control}>Personnage complet
+      <select value={active?.id ?? ""} disabled={disabled} data-user-variant-select onChange={event => {
+        if (event.target.value) choose(event.target.value);
+        else onChange(selectUserHunterVariant(appearance, null));
+      }}>
+        <option value="">Réglages habituels du chasseur</option>
+        {matches.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+        {active && !matches.includes(active) && <option value={active.id}>{active.name}</option>}
+      </select>
+    </label>
+    <div className={styles.actions}>
+      <button type="button" disabled={disabled || !active} onClick={() => onChange(selectUserHunterVariant(appearance, active!.id))}
+        data-user-variant-reset>Rétablir l’ensemble complet</button>
+      <button type="button" disabled={disabled || !active} onClick={() => onChange(selectUserHunterVariant(appearance, null))}
+        data-user-variant-clear>Revenir aux réglages habituels</button>
+    </div>
+    <div className={styles.views} role="group" aria-label="Comparer la variante">
+      <button type="button" aria-pressed={view === "rig"} onClick={() => setView("rig")}>Pièces assemblées</button>
+      <button type="button" aria-pressed={view === "complete"} onClick={() => setView("complete")}>Personnage entier</button>
+      {inspected.referenceSrc && <button type="button" aria-pressed={view === "reference"} onClick={() => setView("reference")}>Référence d’origine</button>}
+    </div>
+    <figure className={styles.figure}>
+      <div className={styles.stage} data-user-variant-comparison={view}>
+        {view === "rig" ? <HunterRigPreview appearance={previewAppearance} armorId="hunter" weaponIds={[]} gearIds={[]} size="min(100%, 20rem)"
+          label={`${inspected.name} — pièces assemblées, création d’après votre référence`} />
+          : source && failedSrc !== source ? <img key={source} src={source} alt={view === "reference" ? `Référence d’origine — ${inspected.name}` : `Personnage complet — ${inspected.name}`}
+            onError={() => setFailedSrc(source)} />
+            : <p role="status">Cette image n’a pas pu être chargée. Les réglages du personnage sont conservés.
+              <button type="button" onClick={() => setFailedSrc(null)}>Réessayer</button></p>}
+      </div>
+      <figcaption>{inspected.name} · création d’après votre référence</figcaption>
+    </figure>
+    <p className={styles.description}>{inspected.description}</p>
+    {active && <>
+      <div className={styles.views} role="group" aria-label="Catégorie de pièces">
+        <button type="button" aria-pressed={group === "equipment"} onClick={() => setGroup("equipment")}>Équipement</button>
+        <button type="button" aria-pressed={group === "body"} onClick={() => setGroup("body")}>Anatomie</button>
+      </div>
+      <div className={styles.parts} data-user-variant-parts={group}>
+        {slots.filter(key => choices(key).length > 0).map(key => {
+          const current = parts.find(part => part.slot === key);
+          const options = choices(key);
+          const override = selected!.partOverrides[key];
+          return <label className={styles.part} key={key}>
+            <span>{USER_HUNTER_SLOT_LABELS[key]}</span>
+            {current ? <img src={current.src} alt="" loading="lazy" /> : <span className={styles.absent}>Retiré</span>}
+            <select aria-label={USER_HUNTER_SLOT_LABELS[key]} disabled={disabled} value={override === undefined ? "default" : override ?? "none"}
+              data-user-part-slot={key} onChange={event => onChange(selectUserHunterPart(appearance, key,
+                event.target.value === "default" ? undefined : event.target.value === "none" ? null : event.target.value))}>
+              <option value="default">Pièce d’origine</option>
+              {group === "equipment" && <option value="none">Retirer</option>}
+              {options.map(part => <option key={part.id} value={part.id}>{part.name} · {userHunterVariantById(part.variantId)?.name}</option>)}
+            </select>
+          </label>;
+        })}
+      </div>
+    </>}
+    {!!inspected.weaponEntryIds.length && <div className={styles.weapons}>
+      <h4>Armes associées dans l’arsenal</h4>
+      <ul>{inspected.weaponEntryIds.flatMap(id => {
+        const weapon = producedArsenalById(id);
+        return weapon ? [<li key={id}>{weapon.label}</li>] : [];
+      })}</ul>
+    </div>}
+    <details className={styles.details}><summary>Référence et fidélité</summary>
+      <p>{inspected.fidelityNote}</p>
+      <p>Les parties non visibles dans la référence sont des reconstructions. La validation artistique 1:1 reste ouverte.</p>
+    </details>
+  </section>;
+}

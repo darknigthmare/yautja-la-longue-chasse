@@ -145,6 +145,7 @@ import { normalizeAssembliesV188 } from "./hunterAssembliesV188";
 import { normalizeHunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
 import { normalizeProducedArsenalSelections } from "./producedArsenal";
+import { normalizeUserHunterVariant } from "./userHunterVariants";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
   normalizePieceColorsV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { SKIN_PATTERN_IDS_V146, applyHeavyWearV146, earnedCosmeticsV146,
@@ -789,6 +790,8 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if (officialSelectionsV181) appearance.officialSelectionsV181 = officialSelectionsV181;
   const producedArsenalSelections = normalizeProducedArsenalSelections(source.producedArsenalSelections);
   if (producedArsenalSelections) appearance.producedArsenalSelections = producedArsenalSelections;
+  const userVariant = normalizeUserHunterVariant(source.userVariant);
+  if (userVariant) { appearance.userVariant = userVariant; appearance.presetId = "custom"; }
   // V188: structural normalisation only; unlock conditions are checked by the forge.
   const assembliesV188 = normalizeAssembliesV188(source.assembliesV188);
   if (assembliesV188) appearance.assembliesV188 = assembliesV188;

@@ -5,6 +5,7 @@ import { selectHunterBodyV178 } from "./hunterAppearanceControlsV178";
 import { applyHunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 
 export type HunterLookField =
+  | "userVariant"
   | "bodyMorphId"
   | "headStyleId"
   | "morphologyProfileIdV185"
