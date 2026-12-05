@@ -24,7 +24,9 @@ export const RECENT_SPRITE_CODEX_V85:readonly RecentSpriteCodexRecordV85[]=RECEN
   ...(asset.canonicalSubject?[`Sujet déclaré par le producteur : ${asset.canonicalSubject}${asset.canonicalState?' ; état '+asset.canonicalState:''}. Cette désignation conserve sa portée documentaire, sans certification 1:1.`]:[]),
   ...(asset.supersedesIdentityId?[`Correction documentaire de ${asset.supersedesIdentityId} ; le fichier précédent reste conservé.`]:[]),
   ...(asset.supersededByIdentityId?[`Version conservée, corrigée par ${asset.supersededByIdentityId}.`]:[]),
-  asset.nativeNature==='published-lossless-webp-component'
+  asset.selectionPolicy==='historical-draft-review-only'
+   ?'Fichier du brouillon historique conservé octet pour octet. Le détourage et les dérivations datent de la production initiale ; cette consultation ne réactive ni la sélection courante ni un usage en jeu.'
+   :asset.nativeNature==='published-lossless-webp-component'
    ?'WebP publié conservé sans modification. Ce composant provient du découpage de sa planche PNG ; les deux formats gardent leur provenance distincte.'
    :asset.nativeNature==='published-lossy-webp-derivative'
    ?'WebP publié conservé sans modification. Ce dérivé de diffusion reprend le même objet que son PNG natif, avec réduction et encodage de qualité 90 réalisés par le producteur.'
