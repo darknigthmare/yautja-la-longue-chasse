@@ -56,6 +56,35 @@ test("a reduced catalogue retains explicit choices and falls back within the cor
   assert.equal(m.selectedProducedArsenal({}, "wristblades", reduced), null, "original families keep their legacy art");
 });
 
+test("LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload", () => {
+  const legacy = m.defaultSave("2026-12-05T06:00:00.000Z");
+  legacy.inventory.unlockedWeaponIds = m.WEAPONS.map(weapon => weapon.id);
+  assert.equal(m.selectedProducedArsenal(legacy.appearance, "sword").id, "golden-angel-sword");
+  assert.equal(m.selectedProducedArsenal(legacy.appearance, "polearm").id, "ahab-spear");
+  const swords = m.producedArsenalForEquipment("sword").map(entry => entry.id);
+  assert.ok(swords.indexOf("bad-blood-deluxe-sword-neca") < swords.indexOf("golden-angel-sword"));
+
+  const first = m.equipProducedArsenal(legacy, "bad-blood-deluxe-sword-neca");
+  assert.equal(first.ok, true);
+  const second = m.equipProducedArsenal(first.save, "bad-blood-ultimate-spear-neca");
+  assert.equal(second.ok, true);
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
+  assert.equal(m.writeSaveWithStatus(second.save, storage, "lot14-bad-blood").persisted, true);
+  const restored = m.loadSave(storage, "lot14-bad-blood");
+  assert.equal(restored.appearance.producedArsenalSelections.sword, "bad-blood-deluxe-sword-neca");
+  assert.equal(restored.appearance.producedArsenalSelections.polearm, "bad-blood-ultimate-spear-neca");
+  assert.ok(restored.loadout.weaponIds.includes("polearm"));
+  assert.equal(m.producedArsenalVisualFor(restored.appearance, "sword").id, "bad-blood-deluxe-sword-neca");
+  assert.equal(m.producedArsenalVisualFor(restored.appearance, "polearm").id, "bad-blood-ultimate-spear-neca");
+  const reselected = m.equipProducedArsenal(restored, "bad-blood-deluxe-sword-neca");
+  assert.equal(reselected.ok, true);
+  assert.ok(reselected.save.loadout.weaponIds.includes("sword"));
+  assert.equal(reselected.save.appearance.producedArsenalSelections.polearm, "bad-blood-ultimate-spear-neca");
+  assert.equal(legacy.appearance.producedArsenalSelections, undefined);
+});
+
 test("every model selection survives the real campaign serializer and reload", () => {
   for (const entry of m.PRODUCED_ARSENAL) {
     let save = m.defaultSave("2026-12-04T10:00:00.000Z");

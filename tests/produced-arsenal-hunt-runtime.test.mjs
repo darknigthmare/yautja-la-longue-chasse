@@ -150,6 +150,8 @@ test("produced melee models load from their selected family and enter the actual
     ["assassin-wristblade-neca", "wristblades"],
     ["viking-battle-axe-phg", "heavy-melee"],
     ["valkyrie-norse-hammer-phg", "heavy-melee"],
+    ["bad-blood-deluxe-sword-neca", "sword"],
+    ["bad-blood-ultimate-spear-neca", "polearm"],
   ]) {
     const runtime = nativeRuntime(), f = fixture("combistick");
     const equipped = m.equipProducedArsenal({

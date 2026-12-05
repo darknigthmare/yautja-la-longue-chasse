@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: LOT14 caster layers share their DOM and Canvas pigments while retaining authored detail zones
+ok 1 - LOT14 caster layers share their DOM and Canvas pigments while retaining authored detail zones
+  ---
+  duration_ms: 3.794439
+  type: 'test'
+  ...
+# Subtest: LOT14 assembly pigment preserves a finish even when the inherited piece had no colour
+ok 2 - LOT14 assembly pigment preserves a finish even when the inherited piece had no colour
+  ---
+  duration_ms: 0.229005
+  type: 'test'
+  ...
+# Subtest: LOT14 missing, invalid and unsupported caster pigments fall back to existing piece colours
+ok 3 - LOT14 missing, invalid and unsupported caster pigments fall back to existing piece colours
+  ---
+  duration_ms: 0.799245
+  type: 'test'
+  ...
+# Subtest: LOT14 the real DOM preview supplies the three pigments to its seven native caster layers
+ok 4 - LOT14 the real DOM preview supplies the three pigments to its seven native caster layers
+  ---
+  duration_ms: 29.674706
+  type: 'test'
+  ...
+# Subtest: LOT14 the DOM renderer keeps produced monobloc PNGs outside caster recolouring
+ok 5 - LOT14 the DOM renderer keeps produced monobloc PNGs outside caster recolouring
+  ---
+  duration_ms: 10.012952
+  type: 'test'
+  ...
+# Subtest: LOT14 the actual Canvas layer painter consumes caster pigments without changing bone transforms
+ok 6 - LOT14 the actual Canvas layer painter consumes caster pigments without changing bone transforms
+  ---
+  duration_ms: 16.909336
+  type: 'test'
+  ...
+# Subtest: LOT14 the Canvas painter falls back normally and never recolours produced monoblocs
+ok 7 - LOT14 the Canvas painter falls back normally and never recolours produced monoblocs
+  ---
+  duration_ms: 1.887465
+  type: 'test'
+  ...
+# Subtest: V148 zones split a plate into dark, middle and bright shares
+ok 8 - V148 zones split a plate into dark, middle and bright shares
+  ---
+  duration_ms: 41.837588
+  type: 'test'
+  ...
+# Subtest: V148 each zone takes its own colour; a pale colour shows on a dark zone
+ok 9 - V148 each zone takes its own colour; a pale colour shows on a dark zone
+  ---
+  duration_ms: 0.966177
+  type: 'test'
+  ...
+# Subtest: V148 untouched zones keep the plate's pixels; overlay mode leaves them transparent
+ok 10 - V148 untouched zones keep the plate's pixels; overlay mode leaves them transparent
+  ---
+  duration_ms: 0.872435
+  type: 'test'
+  ...
+# Subtest: V148 piece colours are read from the appearance
+ok 11 - V148 piece colours are read from the appearance
+  ---
+  duration_ms: 0.546965
+  type: 'test'
+  ...
+# Subtest: V148 renderers use zones on every layer, including gauntlet, blades, caster and weapons
+ok 12 - V148 renderers use zones on every layer, including gauntlet, blades, caster and weapons
+  ---
+  duration_ms: 2.322611
+  type: 'test'
+  ...
+# Subtest: V148 finishes change the shading; bone and gold bring their own colours and must be earned
+ok 13 - V148 finishes change the shading; bone and gold bring their own colours and must be earned
+  ---
+  duration_ms: 1.216163
+  type: 'test'
+  ...
+# Subtest: the actual arsenal section exposes every logical model once with its native default image
+ok 14 - the actual arsenal section exposes every logical model once with its native default image
+  ---
+  duration_ms: 24.136692
+  type: 'test'
+  ...
+# Subtest: Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+ok 15 - Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+  ---
+  duration_ms: 10.60168
+  type: 'test'
+  ...
+# Subtest: the Assassin blade equips the existing wrist housing and follows its deployment state
+ok 16 - the Assassin blade equips the existing wrist housing and follows its deployment state
+  ---
+  duration_ms: 13.604266
+  type: 'test'
+  ...
+# Subtest: each equipped model is present in the real hunter DOM, including paired blades and gear
+ok 17 - each equipped model is present in the real hunter DOM, including paired blades and gear
+  ---
+  duration_ms: 214.017647
+  type: 'test'
+  ...
+# Subtest: stored models follow the real climbing/extraction pose state without adding inventory items
+ok 18 - stored models follow the real climbing/extraction pose state without adding inventory items
+  ---
+  duration_ms: 15.239922
+  type: 'test'
+  ...
+# Subtest: legacy art stays visible until selected and inactive saved models stay off the rig
+ok 19 - legacy art stays visible until selected and inactive saved models stay off the rig
+  ---
+  duration_ms: 3.562029
+  type: 'test'
+  ...
+# Subtest: a source containing the complete Boar caster arm does not duplicate the legacy articulation
+ok 20 - a source containing the complete Boar caster arm does not duplicate the legacy articulation
+  ---
+  duration_ms: 1.7449
+  type: 'test'
+  ...
+# Subtest: the actual field HUD resolves all sixteen weapon families to existing artwork sources
+ok 21 - the actual field HUD resolves all sixteen weapon families to existing artwork sources
+  ---
+  duration_ms: 0.632453
+  type: 'test'
+  ...
+# Subtest: the field HUD uses each explicitly selected weapon model and retains the shot lock state
+ok 22 - the field HUD uses each explicitly selected weapon model and retains the shot lock state
+  ---
+  duration_ms: 1.621294
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3640.739441

@@ -10,6 +10,7 @@ import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 import HunterArmorWearLayerV172 from "./HunterArmorWearLayerV172";
 import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
 import { pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { casterZoneColorsV188 } from "./hunterCasterColorsV188";
 import type { HunterPieceIdV146 } from "./hunterPiecesV146";
 import ChromaticSurfaceV113 from "./ChromaticSurfaceV113";
 import { hunterFarGreaveColorPieceV178, pieceForArmorSlotV146 } from "./hunterPiecesV146";
@@ -367,7 +368,8 @@ export function HunterRigPreview({
       : slot === "blade-housing" || slot === "wristblades" ? "wristblades"
       : slot.startsWith("weapon-") ? "weapons"
       : slot.startsWith("trophy-") && !trophyCarried ? "trophies" : null;
-    const colors = piece ? pieceZoneColorsV148(appearance, piece) : null;
+    const colors = piece === "caster" ? casterZoneColorsV188(appearance, slot)
+      : piece ? pieceZoneColorsV148(appearance, piece) : null;
     if (!colors) return base;
     return <PieceZoneLayerV148 src={path} key={slot} colors={colors} placement={placement}
       piece={piece ?? undefined} base={base} baseFilter={filter} slot={slot}

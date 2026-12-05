@@ -1,0 +1,305 @@
+TAP version 13
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 1 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 3.181446
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 2 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 202.140161
+  type: 'test'
+  ...
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 3 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 9.989079
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 4 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 0.414845
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 5 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 3.823264
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle shot reaches the pointer after a nearby angle or facing change
+ok 6 - a newly aimed rifle shot reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 20.393776
+  type: 'test'
+  ...
+# 96 final trajectories; maximum pointer-ray error 0.00024430475092231064 px (broken-tusk-rifle-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 7 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 18.264936
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 8 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 44.665917
+  type: 'test'
+  ...
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 9 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 1.467342
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 10 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 12.020332
+  type: 'test'
+  ...
+# Subtest: the runtime loads only equipped native models, their states and pairs
+ok 11 - the runtime loads only equipped native models, their states and pairs
+  ---
+  duration_ms: 5.042361
+  type: 'test'
+  ...
+# Subtest: produced melee models load from their selected family and enter the actual melee runtime
+ok 12 - produced melee models load from their selected family and enter the actual melee runtime
+  ---
+  duration_ms: 10.646951
+  type: 'test'
+  ...
+# Subtest: native hand sprites share placement and aim transforms, select compact states and preserve colors
+ok 13 - native hand sprites share placement and aim transforms, select compact states and preserve colors
+  ---
+  duration_ms: 1.663658
+  type: 'test'
+  ...
+# Subtest: new melee families enter the real melee runtime and the whip restrains only after contact
+ok 14 - new melee families enter the real melee runtime and the whip restrains only after contact
+  ---
+  duration_ms: 7.196129
+  type: 'test'
+  ...
+# Subtest: the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+ok 15 - the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+  ---
+  duration_ms: 3.379064
+  type: 'test'
+  ...
+# Subtest: the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+ok 16 - the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+  ---
+  duration_ms: 2.225655
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+ok 17 - the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+  ---
+  duration_ms: 1.444688
+  type: 'test'
+  ...
+# Subtest: wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+ok 18 - wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+  ---
+  duration_ms: 6.780201
+  type: 'test'
+  ...
+# Subtest: a wall stops the grapple before its control effect and manual recall preserves ammunition
+ok 19 - a wall stops the grapple before its control effect and manual recall preserves ammunition
+  ---
+  duration_ms: 1.311076
+  type: 'test'
+  ...
+# Subtest: spear and shuriken become physical pickups while rifle rounds are consumed
+ok 20 - spear and shuriken become physical pickups while rifle rounds are consumed
+  ---
+  duration_ms: 3.008686
+  type: 'test'
+  ...
+# Subtest: charged energy-rifle splash uses the real cover-aware collision path
+ok 21 - charged energy-rifle splash uses the real cover-aware collision path
+  ---
+  duration_ms: 2.132034
+  type: 'test'
+  ...
+# Subtest: native thrown sprites and selected caster effects render without borrowing rifle art
+ok 22 - native thrown sprites and selected caster effects render without borrowing rifle art
+  ---
+  duration_ms: 1.390036
+  type: 'test'
+  ...
+# Subtest: the actual arsenal section exposes every logical model once with its native default image
+ok 23 - the actual arsenal section exposes every logical model once with its native default image
+  ---
+  duration_ms: 26.018815
+  type: 'test'
+  ...
+# Subtest: Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+ok 24 - Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+  ---
+  duration_ms: 11.516251
+  type: 'test'
+  ...
+# Subtest: the Assassin blade equips the existing wrist housing and follows its deployment state
+ok 25 - the Assassin blade equips the existing wrist housing and follows its deployment state
+  ---
+  duration_ms: 8.653205
+  type: 'test'
+  ...
+# Subtest: each equipped model is present in the real hunter DOM, including paired blades and gear
+ok 26 - each equipped model is present in the real hunter DOM, including paired blades and gear
+  ---
+  duration_ms: 274.335577
+  type: 'test'
+  ...
+# Subtest: stored models follow the real climbing/extraction pose state without adding inventory items
+ok 27 - stored models follow the real climbing/extraction pose state without adding inventory items
+  ---
+  duration_ms: 16.294755
+  type: 'test'
+  ...
+# Subtest: legacy art stays visible until selected and inactive saved models stay off the rig
+ok 28 - legacy art stays visible until selected and inactive saved models stay off the rig
+  ---
+  duration_ms: 5.403606
+  type: 'test'
+  ...
+# Subtest: a source containing the complete Boar caster arm does not duplicate the legacy articulation
+ok 29 - a source containing the complete Boar caster arm does not duplicate the legacy articulation
+  ---
+  duration_ms: 1.666002
+  type: 'test'
+  ...
+# Subtest: the actual field HUD resolves all sixteen weapon families to existing artwork sources
+ok 30 - the actual field HUD resolves all sixteen weapon families to existing artwork sources
+  ---
+  duration_ms: 0.796501
+  type: 'test'
+  ...
+# Subtest: the field HUD uses each explicitly selected weapon model and retains the shot lock state
+ok 31 - the field HUD uses each explicitly selected weapon model and retains the shot lock state
+  ---
+  duration_ms: 1.828055
+  type: 'test'
+  ...
+# Subtest: legacy appearances stay additive and malformed produced references disappear
+ok 32 - legacy appearances stay additive and malformed produced references disappear
+  ---
+  duration_ms: 10.229501
+  type: 'test'
+  ...
+# Subtest: an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+ok 33 - an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+  ---
+  duration_ms: 1.314832
+  type: 'test'
+  ...
+# Subtest: a reduced catalogue retains explicit choices and falls back within the correct family
+ok 34 - a reduced catalogue retains explicit choices and falls back within the correct family
+  ---
+  duration_ms: 0.208795
+  type: 'test'
+  ...
+# Subtest: LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+ok 35 - LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+  ---
+  duration_ms: 8.261074
+  type: 'test'
+  ...
+# Subtest: every model selection survives the real campaign serializer and reload
+ok 36 - every model selection survives the real campaign serializer and reload
+  ---
+  duration_ms: 34.561374
+  type: 'test'
+  ...
+# Subtest: existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+ok 37 - existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+  ---
+  duration_ms: 0.848699
+  type: 'test'
+  ...
+# Subtest: failed durable writes report failure even when a selection reducer succeeded
+ok 38 - failed durable writes report failure even when a selection reducer succeeded
+  ---
+  duration_ms: 0.51093
+  type: 'test'
+  ...
+# Subtest: the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+ok 39 - the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+  ---
+  duration_ms: 0.643561
+  type: 'test'
+  ...
+# Subtest: every declared produced model and preferred image is admitted once, with native PNG bytes
+ok 40 - every declared produced model and preferred image is admitted once, with native PNG bytes
+  ---
+  duration_ms: 154.928746
+  type: 'test'
+  ...
+# Subtest: states, paired components and Emissary views do not create extra inventory weapons
+ok 41 - states, paired components and Emissary views do not create extra inventory weapons
+  ---
+  duration_ms: 0.732525
+  type: 'test'
+  ...
+# Subtest: all models equip their own functional family without granting or mutating inventory
+ok 42 - all models equip their own functional family without granting or mutating inventory
+  ---
+  duration_ms: 0.91506
+  type: 'test'
+  ...
+# Subtest: locked families and malformed selection IDs fail closed
+ok 43 - locked families and malformed selection IDs fail closed
+  ---
+  duration_ms: 0.818414
+  type: 'test'
+  ...
+# Subtest: bad asset identity, duplicate models and invalid family bindings are not compiled
+ok 44 - bad asset identity, duplicate models and invalid family bindings are not compiled
+  ---
+  duration_ms: 2.250122
+  type: 'test'
+  ...
+# Subtest: a firearm without its native launch point is not exposed as an equipable model
+ok 45 - a firearm without its native launch point is not exposed as an equipable model
+  ---
+  duration_ms: 5.122663
+  type: 'test'
+  ...
+# Subtest: native grip maps exactly to the same rig pivot under scale and rotation
+ok 46 - native grip maps exactly to the same rig pivot under scale and rotation
+  ---
+  duration_ms: 0.455076
+  type: 'test'
+  ...
+# Subtest: inspected left-facing firearm profiles point along rig +X without inverting their grip
+ok 47 - inspected left-facing firearm profiles point along rig +X without inverting their grip
+  ---
+  duration_ms: 0.332571
+  type: 'test'
+  ...
+# Subtest: new ranged profiles have distinct resources, firing behavior and recovery
+ok 48 - new ranged profiles have distinct resources, firing behavior and recovery
+  ---
+  duration_ms: 0.596349
+  type: 'test'
+  ...
+# Subtest: each new melee family drives real combo state with its own reach and cadence
+ok 49 - each new melee family drives real combo state with its own reach and cadence
+  ---
+  duration_ms: 0.92887
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5671.367984

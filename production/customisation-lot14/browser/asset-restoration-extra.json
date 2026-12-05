@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baseCommit": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+  "scope": "Thirteen existing LOT14 browser dependencies absent from sparse worktree; exact public HTTPS bytes only",
+  "startedAtUtc": "2026-12-05T06:52:03.690580+00:00",
+  "completedAtUtc": "2026-12-05T06:52:21.365887+00:00",
+  "sourceDiscovery": "production/customisation-lot14/browser/asset-discovery.json",
+  "sourceDiscoverySha256": "d486fe4faa1c4fd106cf4d1e57cc2fb244d5a3674fa0227bf1f6b735753eaceb",
+  "expectedCount": 13,
+  "verifiedCount": 13,
+  "totalBytes": 397559,
+  "files": [
+    {
+      "path": "public/game/assets/v181/draft/berserker-f-3q-unmasked.png",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v181/draft/berserker-f-3q-unmasked.png",
+      "bytes": 124710,
+      "sha256": "33f52042f1e2f8bfe2e176377fc152e3c3984985a485ca18010fc6ed48746844",
+      "baseGitBlobSha": "94cc8f98372285f3c591765d648f65b7832c5f12",
+      "downloadedBytesGitBlobSha": "94cc8f98372285f3c591765d648f65b7832c5f12",
+      "localGitHashObject": "94cc8f98372285f3c591765d648f65b7832c5f12",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v182/draft/jotun-shock-gauntlet-3q.png",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v182/draft/jotun-shock-gauntlet-3q.png",
+      "bytes": 157413,
+      "sha256": "f09b24dcdb3b76dbc0122afc6088b37e3f2118778fe793c1f237ecdb967df1b7",
+      "baseGitBlobSha": "056c687914e8f0c3ff3c006e41a5aec4770783f6",
+      "downloadedBytesGitBlobSha": "056c687914e8f0c3ff3c006e41a5aec4770783f6",
+      "localGitHashObject": "056c687914e8f0c3ff3c006e41a5aec4770783f6",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v187/actors/yautja/hunter/assemblies/caster-articulation/turnaround.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v187/actors/yautja/hunter/assemblies/caster-articulation/turnaround.webp",
+      "bytes": 17536,
+      "sha256": "0330301be81b4aab7f21f4f22c119d8d79786140ca4229cf449f529a48e9e698",
+      "baseGitBlobSha": "ce1f33167ea2e738198c003980c2c643aa00d57e",
+      "downloadedBytesGitBlobSha": "ce1f33167ea2e738198c003980c2c643aa00d57e",
+      "localGitHashObject": "ce1f33167ea2e738198c003980c2c643aa00d57e",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v187/actors/yautja/hunter/assemblies/caster-base/turnaround.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v187/actors/yautja/hunter/assemblies/caster-base/turnaround.webp",
+      "bytes": 28360,
+      "sha256": "6ad86edc329b68db2b1d6dba121d3eeff132681d0fcd542756ebb828703044ec",
+      "baseGitBlobSha": "96889ddf1b5961ba1fb39b5e3f2101439b45b9af",
+      "downloadedBytesGitBlobSha": "96889ddf1b5961ba1fb39b5e3f2101439b45b9af",
+      "localGitHashObject": "96889ddf1b5961ba1fb39b5e3f2101439b45b9af",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v187/actors/yautja/hunter/assemblies/caster-segment-barrel/turnaround.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v187/actors/yautja/hunter/assemblies/caster-segment-barrel/turnaround.webp",
+      "bytes": 29020,
+      "sha256": "657e207d3679b06110cd71c0fd20a39e374ce09895f0f7a20e5f3fb254cc862f",
+      "baseGitBlobSha": "6be2899d27004f09b0a73ea69ac1bd842985f0df",
+      "downloadedBytesGitBlobSha": "6be2899d27004f09b0a73ea69ac1bd842985f0df",
+      "localGitHashObject": "6be2899d27004f09b0a73ea69ac1bd842985f0df",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v187/actors/yautja/hunter/assemblies/caster-segment-muzzle/turnaround.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v187/actors/yautja/hunter/assemblies/caster-segment-muzzle/turnaround.webp",
+      "bytes": 26132,
+      "sha256": "a37ac422639b26c819ef396c78d6868eefc06ede03dda8d9ac61aea98f1d345d",
+      "baseGitBlobSha": "f060bf6d976e8e97dc73594507805ca2373cd7fd",
+      "downloadedBytesGitBlobSha": "f060bf6d976e8e97dc73594507805ca2373cd7fd",
+      "localGitHashObject": "f060bf6d976e8e97dc73594507805ca2373cd7fd",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+      "bytes": 1054,
+      "sha256": "b00cac1318d1981884126c968ffebd00b37075999255a4dfd236609b85c8398d",
+      "baseGitBlobSha": "e6fc72e9e100fa40b6b51c323e6ed8f5744067b5",
+      "downloadedBytesGitBlobSha": "e6fc72e9e100fa40b6b51c323e6ed8f5744067b5",
+      "localGitHashObject": "e6fc72e9e100fa40b6b51c323e6ed8f5744067b5",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp",
+      "bytes": 2846,
+      "sha256": "bbd022057d1f716172b353acdc12b99dd8d1ebc465a1998cfc99e70214a62d6d",
+      "baseGitBlobSha": "dc6e00c4d0437ace05d6af25700a7d8166c0a575",
+      "downloadedBytesGitBlobSha": "dc6e00c4d0437ace05d6af25700a7d8166c0a575",
+      "localGitHashObject": "dc6e00c4d0437ace05d6af25700a7d8166c0a575",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp",
+      "bytes": 1782,
+      "sha256": "a31c45e5b40910966d8da8cc965f782da85c3501a614b14af9e0ffbf1575aa5d",
+      "baseGitBlobSha": "386fd80414345b1b307e93f95c46b8fc4953ac4e",
+      "downloadedBytesGitBlobSha": "386fd80414345b1b307e93f95c46b8fc4953ac4e",
+      "localGitHashObject": "386fd80414345b1b307e93f95c46b8fc4953ac4e",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp",
+      "bytes": 2262,
+      "sha256": "7c17b9e9d00a6debee2dcafa8dd8abea6625c7ccf0f61db3d406ef45c57c814a",
+      "baseGitBlobSha": "efb96a5764930c85190487be13ccd11fe42803eb",
+      "downloadedBytesGitBlobSha": "efb96a5764930c85190487be13ccd11fe42803eb",
+      "localGitHashObject": "efb96a5764930c85190487be13ccd11fe42803eb",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp",
+      "bytes": 3678,
+      "sha256": "efa88bea3c3c4137405092c2502122b5019462e02c61d04cc46ffbcce3670ca5",
+      "baseGitBlobSha": "ded7cb19b67afc8824f2d3bc4ae1f9c17bb4ab4d",
+      "downloadedBytesGitBlobSha": "ded7cb19b67afc8824f2d3bc4ae1f9c17bb4ab4d",
+      "localGitHashObject": "ded7cb19b67afc8824f2d3bc4ae1f9c17bb4ab4d",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+      "bytes": 766,
+      "sha256": "1f62632d42d613cb6e5b22bc508422bd08382ebd1c2912cc29fd0463549ee567",
+      "baseGitBlobSha": "dd60b751a9b3ee364908844de78f2db3327f849e",
+      "downloadedBytesGitBlobSha": "dd60b751a9b3ee364908844de78f2db3327f849e",
+      "localGitHashObject": "dd60b751a9b3ee364908844de78f2db3327f849e",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp",
+      "url": "https://raw.githubusercontent.com/darknigthmare/yautja-la-longue-chasse/f00bf1bae2ece08ede1d08aafee3474b5228ea6b/public/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp",
+      "bytes": 2000,
+      "sha256": "ac4016fbd50e6c09fd222cbef2f8d8b40fd2deb8a6be5c3609f50943507eafe4",
+      "baseGitBlobSha": "14ec15b9f67daca0351f428bcd2c0a3427bf6043",
+      "downloadedBytesGitBlobSha": "14ec15b9f67daca0351f428bcd2c0a3427bf6043",
+      "localGitHashObject": "14ec15b9f67daca0351f428bcd2c0a3427bf6043",
+      "verified": true,
+      "disposition": "restored-exact-base-bytes"
+    }
+  ],
+  "before": {
+    "head": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+    "indexSha256": "365e0bb983791ad6be4fd7dc64d6a243695e7b084129fa3c2bdf13ebb3759de2",
+    "sparsePatternsSha256": "e847c5ed61ddb981f4873c2c73045728c8b81a16a7413346735cb94226fab1b6"
+  },
+  "after": {
+    "head": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+    "indexSha256": "365e0bb983791ad6be4fd7dc64d6a243695e7b084129fa3c2bdf13ebb3759de2",
+    "sparsePatternsSha256": "e847c5ed61ddb981f4873c2c73045728c8b81a16a7413346735cb94226fab1b6"
+  },
+  "indexUnchanged": true,
+  "sparsePatternsUnchanged": true,
+  "headUnchanged": true,
+  "sourceOrArsenalFilesChanged": false,
+  "testsRun": false,
+  "refMutations": false,
+  "passed": true
+}

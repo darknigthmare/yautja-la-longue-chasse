@@ -350,6 +350,7 @@ import {
 import { BRECHE_HOUND_ID_V147, FIELD_HOUND_SPRITE_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
 import { renderAnimalAppearance } from "./animalAppearanceCanvas";
 import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { casterZoneColorsV188 } from "./hunterCasterColorsV188";
 import { HuntWristcomp } from "./HuntWristcomp";
 import {
   EMPTY_WRISTCOMP, WRISTCOMP_SCAN, changeWristcompPin, isWristcompState, recordWristcompReading,
@@ -4054,9 +4055,11 @@ function drawRegisteredLayer(
     : undefined;
   // V148: when the piece has zone colours, the plate is recoloured by zones
   // (primary, secondary, accent) instead of the single V113 pigment.
+  const colorAppearance = options.chromatics?.appearance ?? options.pieceTint?.appearance;
+  const colorPiece = options.chromatics?.piece ?? options.pieceTint?.piece;
   const zoneColors = biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null)
-    : pieceZoneColorsV148(options.chromatics?.appearance ?? options.pieceTint?.appearance,
-      options.chromatics?.piece ?? options.pieceTint?.piece);
+    : colorPiece === "caster" ? casterZoneColorsV188(colorAppearance, boneId)
+    : pieceZoneColorsV148(colorAppearance, colorPiece);
   const zoned = !biomask && zoneColors && image instanceof HTMLImageElement
     ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter, {
         dreadBase: options.chromatics?.channel === "dreads"

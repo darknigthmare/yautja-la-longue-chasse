@@ -174,6 +174,76 @@ export interface HunterAssembliesV188 {
   readonly dreadColors?: DreadColorsV188;
 }
 
+function removeAssemblyV188(
+  assemblies: HunterAssembliesV188 | undefined,
+  key: "caster" | "backpack",
+): HunterAssembliesV188 | undefined {
+  if (!assemblies?.[key]) return assemblies;
+  const next = { ...assemblies };
+  delete next[key];
+  return Object.values(next).some(value => value !== undefined && (!Array.isArray(value) || value.length > 0))
+    ? next : undefined;
+}
+
+/** Changing shoulders moves the existing caster; only a new mount receives default parts. */
+export function setCasterMountV188(
+  assemblies: HunterAssembliesV188 | undefined,
+  side: CasterAssemblyV188["mountSide"] | "",
+): HunterAssembliesV188 | undefined {
+  if (side === "") return removeAssemblyV188(assemblies, "caster");
+  if (side !== "left" && side !== "right") return assemblies;
+  const current = assemblies?.caster;
+  if (current?.mountSide === side) return assemblies;
+  return { ...assemblies, caster: current ? { ...current, mountSide: side } : {
+    baseId: "caster-base", articulationIds: ["caster-articulation-1"],
+    cannonSegmentIds: ["caster-cannon-1"], mountSide: side,
+  } };
+}
+
+/** Resize one caster chain while retaining its authored prefix and all other settings. */
+export function setCasterPartCountV188(
+  assemblies: HunterAssembliesV188 | undefined,
+  part: "articulationIds" | "cannonSegmentIds",
+  count: number,
+): HunterAssembliesV188 | undefined {
+  const current = assemblies?.caster;
+  if (!current || (part !== "articulationIds" && part !== "cannonSegmentIds")) return assemblies;
+  const limits = part === "articulationIds" ? CASTER_LIMITS_V188.articulations : CASTER_LIMITS_V188.cannonSegments;
+  if (!Number.isInteger(count) || count < limits.min || count > limits.max || current[part].length === count) return assemblies;
+  const ids = current[part].slice(0, count);
+  const prefix = part === "articulationIds" ? "caster-articulation" : "caster-cannon";
+  while (ids.length < count) {
+    let slot = ids.length + 1;
+    while (ids.includes(`${prefix}-${slot}`)) slot++;
+    ids.push(`${prefix}-${slot}`);
+  }
+  return { ...assemblies, caster: { ...current, [part]: ids } };
+}
+
+/**
+ * Change the visual backpack model using its existing compartment rules.
+ * Retain compatible contents in the same compartment, never transfer items
+ * between compartments or change the campaign inventory.
+ */
+export function setBackpackModelV188(
+  assemblies: HunterAssembliesV188 | undefined,
+  modelId: string,
+): HunterAssembliesV188 | undefined {
+  const model = BACKPACK_MODELS_V188.find(item => item.id === modelId);
+  if (!model) return assemblies;
+  if (modelId === "none") return removeAssemblyV188(assemblies, "backpack");
+  const current = assemblies?.backpack;
+  if (current?.modelId === modelId) return assemblies;
+  const contents: Record<string, readonly { itemId: string; kind: string }[]> = {};
+  for (const compartment of model.compartments) {
+    const items = current?.contents[compartment.id];
+    if (items) contents[compartment.id] = items.filter(item => compartment.accepts.includes(item.kind)).slice(0, compartment.capacity);
+  }
+  return { ...assemblies, backpack: {
+    ...current, modelId, state: model.openable && current?.state === "open" ? "open" : "closed", contents,
+  } };
+}
+
 /** Resize one wrist mount without replacing its authored parts or the other assemblies. */
 export function setWristbladeCountV188(
   assemblies: HunterAssembliesV188 | undefined,

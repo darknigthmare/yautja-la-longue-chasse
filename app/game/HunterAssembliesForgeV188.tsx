@@ -9,7 +9,8 @@
 import { useState } from "react";
 import {
   BACKPACK_MODELS_V188, BELT_COMPAT_V188, BELT_ITEM_KINDS_V188, MASK_ATTACHMENTS_V188, MASK_ATTACHMENT_MAX_V188,
-  TRI_LASER_DEFAULT_V188, isUnlockedV188, setWristbladeCountV188, unlockHintV199, validateAssembliesV188,
+  TRI_LASER_DEFAULT_V188, isUnlockedV188, setBackpackModelV188, setCasterMountV188, setCasterPartCountV188,
+  setWristbladeCountV188, unlockHintV199, validateAssembliesV188,
   type BeltMountV188, type BeltItemKindV188, type HunterAssembliesV188, type MaskSocketV188, type PlayerProgressV188, type HexColorV188,
 } from "./hunterAssembliesV188";
 import styles from "./HunterLookBasics.module.css";
@@ -105,18 +106,16 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
 
     {section === "caster" && <fieldset className={styles.group} disabled={disabled}>
       <legend>Plasmacaster en sous-pièces</legend>
-      <label className={styles.control}>Montage <select value={caster ? caster.mountSide : ""} onChange={e => set({ caster: e.target.value
-        ? { baseId: "caster-base", articulationIds: caster?.articulationIds ?? ["caster-articulation-1"],
-            cannonSegmentIds: caster?.cannonSegmentIds ?? ["caster-cannon-1"], mountSide: e.target.value as "left" | "right", colors: caster?.colors }
-        : undefined })}>
+      <label className={styles.control}>Montage <select value={caster ? caster.mountSide : ""}
+        onChange={e => onChange(setCasterMountV188(assemblies, e.target.value as "left" | "right" | ""))}>
         <option value="">Canon par défaut</option><option value="left">Épaule gauche</option><option value="right">Épaule droite</option>
       </select></label>
       {caster && <>
         <label className={styles.control}>Articulations <select value={caster.articulationIds.length}
-          onChange={e => set({ caster: { ...caster, articulationIds: range(Number(e.target.value)).map(i => `caster-articulation-${i}`) } })}>
+          onChange={e => onChange(setCasterPartCountV188(assemblies, "articulationIds", Number(e.target.value)))}>
           {range(3).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
         <label className={styles.control}>Segments de canon <select value={caster.cannonSegmentIds.length}
-          onChange={e => set({ caster: { ...caster, cannonSegmentIds: range(Number(e.target.value)).map(i => `caster-cannon-${i}`) } })}>
+          onChange={e => onChange(setCasterPartCountV188(assemblies, "cannonSegmentIds", Number(e.target.value)))}>
           {range(4).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
         {(["base", "articulation", "cannon", "energy"] as const).map(k => <label className={styles.control} key={k}>Couleur {k === "base" ? "du socle" : k === "articulation" ? "des articulations" : k === "cannon" ? "du canon" : "de l'énergie"}
           <input type="color" value={caster.colors?.[k] ?? "#7a7f73"}
@@ -136,9 +135,11 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
 
     {section === "pack" && <fieldset className={styles.group} disabled={disabled}>
       <legend>Backpack</legend>
-      <label className={styles.control}>Modèle <select value={pack?.modelId ?? "none"} onChange={e => set({ backpack: e.target.value === "none" ? undefined
-        : { modelId: e.target.value, state: "closed", contents: {} } })}>
+      <label className={styles.control}>Modèle <select value={pack?.modelId ?? "none"}
+        onChange={e => onChange(setBackpackModelV188(assemblies, e.target.value))}>
         {BACKPACK_MODELS_V188.map(m => <option key={m.id} value={m.id}>{m.id}</option>)}</select></label>
+      <p>La finition et le contenu compatible sont conservés. Les compartiments absents, les objets incompatibles
+        et le surplus ne sont pas repris dans l’aperçu du nouveau sac.</p>
       {pack && packModel?.openable && <label className={styles.toggle}><input type="checkbox" checked={pack.state === "open"}
         onChange={e => set({ backpack: { ...pack, state: e.target.checked ? "open" : "closed" } })} /> Ouvert (matériel visible)</label>}
     </fieldset>}

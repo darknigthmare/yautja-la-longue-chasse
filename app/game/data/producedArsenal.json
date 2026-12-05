@@ -402,6 +402,82 @@
       "canonicalFidelity": "not-certified-1-to-1"
     },
     {
+      "id": "bad-blood-deluxe-sword-neca",
+      "src": "/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 288,
+        "y": 37,
+        "width": 156,
+        "height": 2110
+      },
+      "pivot": {
+        "x": 361,
+        "y": 490
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 150,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "edb0dcda7910b086415b8a6845e2b980a95d2fe6f9be978ccf5ea240b7c04c6f",
+      "bytes": 693703,
+      "referenceIds": [
+        "lot14-neca-bad-blood-deluxe-2014-sword"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-bad-blood-deluxe-7-scale-action-figure"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "bad-blood-ultimate-spear-neca",
+      "src": "/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 276,
+        "y": 26,
+        "width": 173,
+        "height": 2120
+      },
+      "pivot": {
+        "x": 362,
+        "y": 1270
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 210,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "8b6f8b6710eb55f9a636e173fbc6e729a217443501a91623c99887bed44f3e05",
+      "bytes": 426874,
+      "referenceIds": [
+        "lot14-neca-bad-blood-ultimate-2018-spear"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2018/02/predator-7-scale-action-figures-ultimate-bad-blood-vs-enforcer-2-pack/"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
       "id": "boar-removable-shoulder-cannon-neca",
       "src": "/assets/produced-arsenal/boar-removable-shoulder-cannon-neca.png",
       "width": 1536,
@@ -2578,6 +2654,64 @@
       ],
       "grouping": "single-component",
       "note": "Lame de poignet amovible Assassin NECA, équipée dans le boîtier de lames existant du chasseur. Le PNG représente la lame fonctionnelle, pas un nouveau gauntlet ; attache cachée et revers non validés.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "bad-blood-deluxe-sword-neca",
+      "label": "Bad Blood — épée Deluxe NECA",
+      "family": "sword",
+      "character": "Bad Blood",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "lot14-neca-bad-blood-deluxe-2014-sword"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-bad-blood-deluxe-7-scale-action-figure"
+      ],
+      "defaultAssetId": "bad-blood-deluxe-sword-neca",
+      "visuals": [
+        {
+          "assetId": "bad-blood-deluxe-sword-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Épée de la figurine Bad Blood Deluxe NECA 2014, issue de sa photo fabricant isolée. Utilise le profil d’épée de La Longue Chasse. Textures et détails recomposés ; prise de travail, fidélité 1:1 non certifiée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "bad-blood-ultimate-spear-neca",
+      "label": "Bad Blood — lance Ultimate NECA",
+      "family": "polearm",
+      "character": "Bad Blood",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "lot14-neca-bad-blood-ultimate-2018-spear"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2018/02/predator-7-scale-action-figures-ultimate-bad-blood-vs-enforcer-2-pack/"
+      ],
+      "defaultAssetId": "bad-blood-ultimate-spear-neca",
+      "visuals": [
+        {
+          "assetId": "bad-blood-ultimate-spear-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Lance de la figurine Bad Blood Ultimate NECA 2018, accessoire entier tout à gauche du packout fabricant, distinct du combistick Enforcer. Utilise le profil d’arme d’hast de La Longue Chasse. Textures et détails recomposés ; prise de travail, fidélité 1:1 non certifiée.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

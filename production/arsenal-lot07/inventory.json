@@ -417,6 +417,20 @@
       "preferred_png": {
         "revision_of": null
       }
+    },
+    {
+      "id": "bad-blood-deluxe-sword-neca",
+      "family_label_fr": "Bad Blood",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "bad-blood-ultimate-spear-neca",
+      "family_label_fr": "Bad Blood",
+      "preferred_png": {
+        "revision_of": null
+      }
     }
   ],
   "catalogue_groups": [
@@ -1214,8 +1228,42 @@
       "preferred_asset_ids": [
         "valkyrie-norse-hammer-phg"
       ]
+    },
+    {
+      "id": "bad-blood-deluxe-sword-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Bad Blood — épée Deluxe NECA",
+      "basis_fr": "Épée de la figurine Bad Blood Deluxe NECA 2014, issue de sa photo fabricant isolée. Utilise le profil d’épée de La Longue Chasse. Textures et détails recomposés ; prise de travail, fidélité 1:1 non certifiée.",
+      "main_component_or_view_ids": [
+        "bad-blood-deluxe-sword-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "lot14-neca-bad-blood-deluxe-2014-sword"
+      ],
+      "preferred_asset_ids": [
+        "bad-blood-deluxe-sword-neca"
+      ]
+    },
+    {
+      "id": "bad-blood-ultimate-spear-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Bad Blood — lance Ultimate NECA",
+      "basis_fr": "Lance de la figurine Bad Blood Ultimate NECA 2018, accessoire entier tout à gauche du packout fabricant, distinct du combistick Enforcer. Utilise le profil d’arme d’hast de La Longue Chasse. Textures et détails recomposés ; prise de travail, fidélité 1:1 non certifiée.",
+      "main_component_or_view_ids": [
+        "bad-blood-ultimate-spear-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "lot14-neca-bad-blood-ultimate-2018-spear"
+      ],
+      "preferred_asset_ids": [
+        "bad-blood-ultimate-spear-neca"
+      ]
     }
   ],
   "productionDate": "2026-12-05",
-  "continuation": "LOT08–LOT13 : groupes et rôles explicites pour chaque PNG, sans changement des identités du LOT07. Les images des revues retenues sont rapprochées du catalogue. LOT13 ajoute les deux armes nordiques PHG documentées par des rendus de production complets."
+  "continuation": "LOT08–LOT13 : groupes et rôles explicites pour chaque PNG, sans changement des identités du LOT07. Les images des revues retenues sont rapprochées du catalogue. LOT13 ajoute les deux armes nordiques PHG documentées par des rendus de production complets. LOT14 ajoute l’épée Deluxe 2014 et la lance Ultimate 2018 de Bad Blood sur références fabricant complètes ; leurs états de production restent non certifiés."
 }

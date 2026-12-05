@@ -591,6 +591,54 @@
       "note": "Étude frontale d’Alpha démasqué depuis la photographie entière NECA 100th Edition. Peau claire exposée, carapace insectoïde portée, gantelet droit et arme osseuse tenue à gauche ; aucun pull. Tête et cuirasse légèrement amplifiées, pose redressée ; textures, ornements et contours de l’arme recomposés. Pieds, doigts et arme entiers malgré une marge basse courte ; résidus alpha 1 natifs aux bords conservés. Référence individuelle limitée au profil alpha-neca-founder et au gabarit classic-balanced ; aucune équivalence à tous les Classiques, vue latérale ou arrière, animation ou fidélité 1:1 validée.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "huntress-balanced-valkyrie-equipped-three-quarter-lot14",
+      "studyId": "valkyrie-phg-equipped-lot14",
+      "label": "Valkyrie · étude équipée PHG",
+      "bodyMorphId": "huntress",
+      "buildId": "balanced",
+      "profileIds": [],
+      "phgReferenceIds": [
+        "valkyrie"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "equipped-study",
+      "view": "three-quarter",
+      "src": "/assets/produced-bodies/huntress-balanced-valkyrie-equipped-three-quarter-lot14.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "9bffd2c7475baee1f56a1f7292a0794e068fac05ffd09d30a61f0de0493c3e4e",
+      "sourceUrls": [
+        "https://headhoppersstudios.artstation.com/projects/L3Wxev"
+      ],
+      "note": "Étude équipée de Valkyrie guidée par la figure gauche du rendu final Game-res Head Hoppers/IllFonic. Vue trois-quarts proche face ; masque ailé, dreadlocks, maille de poitrine et panneaux de hanches documentés, gantelets asymétriques, pieds et marteau entiers. Casque et ornements latéraux amplifiés ; maille épaissie/régularisée, genouillères, gravures et microtextures recomposées. Marge supérieure courte ; RGB sous alpha nul et résidus alpha 1 natifs conservés. Référence limitée à PHG valkyrie et huntress-balanced, sans association générique ni profil film/NECA. Aucune animation, vue opposée ou fidélité 1:1 validée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "feral-balanced-prey-equipped-front-lot14",
+      "studyId": "feral-neca-equipped-lot14",
+      "label": "Feral · étude équipée masquée",
+      "bodyMorphId": "feral",
+      "buildId": "balanced",
+      "profileIds": [
+        "feral-prey-screen"
+      ],
+      "phgReferenceIds": [],
+      "matchWithoutProfile": false,
+      "bodyRole": "equipped-study",
+      "view": "front",
+      "src": "/assets/produced-bodies/feral-balanced-prey-equipped-front-lot14.png",
+      "width": 1121,
+      "height": 1403,
+      "sha256": "d18eacdc59917f4b1dbe97a0a0df574f7ee2ba601711551e6ea0f96c1395de96",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+      ],
+      "note": "Étude frontale équipée de Feral masqué depuis la photographie complète NECA Ultimate Feral Predator. Masque osseux, fines dreadlocks, torse exposé, gantelet droit et deux lames, bouclier radial gauche, protection segmentée de bassin et pieds entiers. Saturation et microtextures recomposées, contours du masque et gravures simplifiés ; lignes d’articulation de la figurine encore visibles. Marges haute et basse courtes ; résidus alpha 1 natifs conservés. Référence individuelle limitée à feral-prey-screen et feral-balanced, sans équivalence au modèle PHG ou à tous les Feral. Aucune animation, vue latérale/arrière ou fidélité 1:1 validée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ]
 }
