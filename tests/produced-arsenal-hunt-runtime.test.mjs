@@ -27,7 +27,7 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const names = [
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer",
-  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "hunterWeaponProjectileOrigin", "solveProducedRifleAim",
+  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "hunterInitialMaskState", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim",
   "selectWeaponSlot", "wristCannonActionBlocked", "wristCannonAimAngle",
   "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",

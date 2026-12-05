@@ -1,7 +1,7 @@
 import manifest from "./data/producedArsenal.json";
 import { ARMOR_BY_ID, GEAR_BY_ID, PRODUCED_WEAPON_FAMILY_IDS, WEAPON_BY_ID } from "./data";
 import type { GearId, HunterAppearance, Loadout, SaveGame, WeaponId } from "./types";
-import { multiplyAffine, transformPoint, type AffineMatrix } from "./hunterRig";
+import { HUNTER_RIG_BIND_POINTS, invertAffine, multiplyAffine, transformPoint, type AffineMatrix } from "./hunterRig";
 import { GAUNTLET_FRONT_ARM_V145 } from "./systems/gauntletRigSpritesV139";
 
 /** A model is durable identity; its source images, views and revisions are not inventory items. */
@@ -275,6 +275,40 @@ export function producedArsenalAimRegistration(
   return { a: cos, b: sin, c: -sin, d: cos,
     e: rigPivot.x - cos * rigPivot.x + sin * rigPivot.y,
     f: rigPivot.y - sin * rigPivot.x - cos * rigPivot.y };
+}
+
+/** Complete user-reference assemblies sit behind the body on its firing-side shoulder. */
+export function producedArsenalCasterDrawsBehindBody(visual: ProducedArsenalAsset | null | undefined): boolean {
+  return !!visual && visual.registration.anchor === "shoulder-cannon" && visual.id.startsWith("user-ref");
+}
+
+/** These source images already contain their complete shoulder support. */
+export function producedArsenalCasterIncludesMount(visual: ProducedArsenalAsset | null | undefined): boolean {
+  return visual?.id === "boar-removable-shoulder-cannon-neca"
+    || producedArsenalCasterDrawsBehindBody(visual);
+}
+
+/**
+ * User-reference cannon assemblies turn with the cannon, but their native base
+ * stays attached to the firing-side shoulder: the armFrontUpper joint origin,
+ * not the historical casterShoulderMount behind the opposite side of the head.
+ * The joint origin stays on the torso while the arm rotates. Recenter before
+ * native registration so drawing and muzzle projection share this attachment.
+ * Existing historical models retain their authored cannon/yoke registration.
+ */
+export function producedArsenalCasterRegistration(
+  visual: ProducedArsenalAsset,
+  cannonMatrix: AffineMatrix,
+  frontShoulderMatrix: AffineMatrix,
+): AffineMatrix {
+  if (!producedArsenalCasterDrawsBehindBody(visual)) {
+    return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+  }
+  const shoulder = transformPoint(frontShoulderMatrix, HUNTER_RIG_BIND_POINTS.armFrontUpper);
+  const inCannon = transformPoint(invertAffine(cannonMatrix), shoulder);
+  return { a: 1, b: 0, c: 0, d: 1,
+    e: inCannon.x - visual.registration.rigPivot.x,
+    f: inCannon.y - visual.registration.rigPivot.y };
 }
 
 /**

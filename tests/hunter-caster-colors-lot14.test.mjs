@@ -116,7 +116,7 @@ test("LOT14 the DOM renderer keeps produced monobloc PNGs outside caster recolou
     const visual = api.producedArsenalEntryVisual(entry);
     assert.ok(result.markup.includes(`src="${visual.src}"`), entry.id);
     assert.ok(!result.parts.some(part => part.src === visual.src), entry.id);
-    assert.deepEqual(result.parts.map(part => part.slot), entry.id === "boar-removable-shoulder-cannon-neca"
+    assert.deepEqual(result.parts.map(part => part.slot), entry.id === "boar-removable-shoulder-cannon-neca" || entry.id.startsWith("user-ref")
       ? [] : layers.slice(0, 4).map(([slot]) => slot));
   }
 });

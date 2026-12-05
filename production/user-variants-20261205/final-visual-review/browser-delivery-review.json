@@ -1,0 +1,122 @@
+{
+  "scope": "Revue visuelle ciblée de captures navigateur après reconstruction finale, sans modification de catalogue ni génération d’image.",
+  "date": "2026-12-05",
+  "status": "targeted-corrections-observed-with-limitations",
+  "examinedImageCount": 18,
+  "blockingDefectInRequestedCorrectionScope": null,
+  "observedCorrections": [
+    "Ref09: pantalon noir continu en idle/run/jump dans les deux orientations examinées.",
+    "Ref19 Elite/Unblooded/Ancient: visage et crâne restent dégagés sur les poses examinées.",
+    "Ref19 Clan Leader: quatre trophées visibles en idle et jump examinés."
+  ],
+  "limitations": [
+    {
+      "severity": "minor-visual-artifact",
+      "detail": "Fins éclats détachés sous les avant-bras dans les captures jump-left Elite et Ancient. Ils sont visibles dans ces captures et ne sont pas dus au recouvrement des nouveaux dreads. Signalés au parent."
+    },
+    {
+      "severity": "preview-framing",
+      "detail": "Le cadre de capture 384 px tronque certaines mains et le pied latéral des sauts. La capture DOM ref09 reproduit ce cadrage. Cela limite la preuve de silhouette entière en mouvement."
+    },
+    {
+      "severity": "evidence-gap",
+      "detail": "Aucune capture de canon équipé ref02/ref10/ref12 disponible dans browser-delivery au moment de la revue. Les trois idle consultés ne montrent pas leurs canons; placement, dimensions et muzzle non validés visuellement ici."
+    },
+    {
+      "severity": "scope",
+      "detail": "Cette revue ciblée ne certifie pas une fidélité 1:1 globale aux références ni toutes les combinaisons modulaires ou toute la durée des animations."
+    }
+  ],
+  "images": [
+    {
+      "image": "browser-delivery/ref09-black-harness-hunter-idle-right-canvas.png",
+      "sha256": "c98d799a8d8768378aae90429475b40c37c0dc860973c634afb2a370c7432805",
+      "observation": "Pantalon noir continu sur cuisses, genoux et mollets; pas de filet de peau visible aux jonctions. "
+    },
+    {
+      "image": "browser-delivery/ref09-black-harness-hunter-idle-left-canvas.png",
+      "sha256": "14fd882b26e1fa8dea30a79e741fad2eac5abb9487a64c9ad31337d91528b75b",
+      "observation": "Pantalon noir continu sur cuisses, genoux et mollets; pas de filet de peau visible aux jonctions. "
+    },
+    {
+      "image": "browser-delivery/ref09-black-harness-hunter-run-right-canvas.png",
+      "sha256": "b049cb8392d873e096339afa063daada39540588f467e5c121680f925564616b",
+      "observation": "Pantalon noir continu sur cuisses, genoux et mollets; pas de filet de peau visible aux jonctions. "
+    },
+    {
+      "image": "browser-delivery/ref09-black-harness-hunter-run-left-canvas.png",
+      "sha256": "efd971e877d7d8108cd61c590bed60a40596ff8cc87b9fa60e86191392e4cf2d",
+      "observation": "Pantalon noir continu sur cuisses, genoux et mollets; pas de filet de peau visible aux jonctions. "
+    },
+    {
+      "image": "browser-delivery/ref09-black-harness-hunter-jump-right-canvas.png",
+      "sha256": "06ddd625807b4e788c84d94226c43324af5d377c03bec8e5e21a6a4c06a3e3c7",
+      "observation": "Pantalon noir continu sur cuisses, genoux et mollets; pas de filet de peau visible aux jonctions. Extrémités des mains et pied latéral tronqués par les limites de la capture."
+    },
+    {
+      "image": "browser-delivery/ref09-black-harness-hunter-jump-left-canvas.png",
+      "sha256": "44c7da1fa6df69abf4c86eba60853686b7b57d3ef9848da9f21a792ad26afd9e",
+      "observation": "Pantalon noir continu sur cuisses, genoux et mollets; pas de filet de peau visible aux jonctions. Extrémités des mains et pied latéral tronqués par les limites de la capture."
+    },
+    {
+      "image": "browser-delivery/ref09-black-harness-hunter-jump-right-dom.png",
+      "sha256": "318eb075fb92e0e68b57362903be48fc8df37b46cee07d4613117712b5c38f4c",
+      "observation": "La capture DOM confirme le même cadrage latéral tronqué que le canvas; elle ne documente pas toute la silhouette en saut."
+    },
+    {
+      "image": "browser-delivery/ref19-elite-idle-right-canvas.png",
+      "sha256": "ac409df2b0f0b59e62525108d0e98042302f30d56a9124673bf3550e22269d81",
+      "observation": "Visage/crâne dégagés; les nouveaux dreads restent de part et d’autre du visage sans coupure horizontale au cou."
+    },
+    {
+      "image": "browser-delivery/ref19-unblooded-idle-right-canvas.png",
+      "sha256": "d20a4ae1b39bf80cd8d900b15b4be6bc969855b49f391795350e82daa96455f8",
+      "observation": "Visage/crâne dégagés; les nouveaux dreads restent de part et d’autre du visage sans coupure horizontale au cou."
+    },
+    {
+      "image": "browser-delivery/ref19-ancient-idle-right-canvas.png",
+      "sha256": "774e359024fa77b66904d86d64b3887e33030f97645f76004467c0bd25fa3329",
+      "observation": "Visage/crâne dégagés; les nouveaux dreads restent de part et d’autre du visage sans coupure horizontale au cou."
+    },
+    {
+      "image": "browser-delivery/ref19-clan-leader-idle-right-canvas.png",
+      "sha256": "fa07e28330c8d75cbd9265c4e2f45ed18e27773f0a0548f70012e1476494f468",
+      "observation": "Quatre crânes distincts sur leurs supports, visibles dans le cadre avec marge supérieure."
+    },
+    {
+      "image": "browser-delivery/ref19-elite-jump-left-canvas.png",
+      "sha256": "081ae712890f25b1a58e24b76c4f57d553459ae2ffb145da8240fbd8bf324eb1",
+      "observation": "Visage/crâne dégagés. Fins éclats couleur peau détachés sous les avant-bras près des bords gauche et droit; extrémités latérales du personnage tronquées par le cadre."
+    },
+    {
+      "image": "browser-delivery/ref19-unblooded-run-left-canvas.png",
+      "sha256": "cd9d7ec4df9ded15282a274fb49ee92c5d09b6605e03c9bcd6c428fd65d13722",
+      "observation": "Visage/crâne dégagés en course; aucun recouvrement facial par les dreads observé."
+    },
+    {
+      "image": "browser-delivery/ref19-ancient-jump-left-canvas.png",
+      "sha256": "085eebd9c9f7c7d4ac06eb1f0707c9f4a0c694a53abbfd569fe20abd657dc477",
+      "observation": "Visage/crâne dégagés. Fin éclat couleur peau détaché sous l’avant-bras gauche de l’image; extrémités latérales tronquées par le cadre."
+    },
+    {
+      "image": "browser-delivery/ref19-clan-leader-jump-left-canvas.png",
+      "sha256": "f2b0ebd3ba7f90b0d9faff4b1556248888ce6bd2b35837b07c03075d7b4bd9b1",
+      "observation": "Les quatre crânes restent distincts en saut; extrémités latérales du personnage tronquées et trophée supérieur très proche du bord haut."
+    },
+    {
+      "image": "browser-delivery/ref02-heavy-twin-cannon-idle-right-canvas.png",
+      "sha256": "67500631e2956d6b576730dfa55f459fbdff88f8d21ff51e603c86d2fa5b3c79",
+      "observation": "Capture de personnage sans canon équipé. Elle ne permet pas de valider le placement ou la bouche du canon; le support dorsal de ref12 reste visible le cas échéant."
+    },
+    {
+      "image": "browser-delivery/ref10-heavy-cannon-statue-idle-right-canvas.png",
+      "sha256": "e4b86c83f1ec02efe3b39c715f940adf410c4871c61fa13b8042b003a3333ce2",
+      "observation": "Capture de personnage sans canon équipé. Elle ne permet pas de valider le placement ou la bouche du canon; le support dorsal de ref12 reste visible le cas échéant."
+    },
+    {
+      "image": "browser-delivery/ref12-crowned-cyber-hunter-idle-right-canvas.png",
+      "sha256": "a6c3aa97c8dd63e261b2fac08a962eae6e6327d0ea56751327008c9b4a5c1794",
+      "observation": "Capture de personnage sans canon équipé. Elle ne permet pas de valider le placement ou la bouche du canon; le support dorsal de ref12 reste visible le cas échéant."
+    }
+  ]
+}

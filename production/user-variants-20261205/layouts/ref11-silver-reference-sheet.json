@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "id": "ref11-silver-reference-sheet",
+  "full": [
+    16,
+    0,
+    443,
+    944
+  ],
+  "body": [
+    468,
+    12,
+    422,
+    930
+  ],
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomask argent à cornes",
+      "crop": [
+        987,
+        0,
+        168,
+        181
+      ],
+      "target": [
+        0.340295,
+        -0.018764,
+        0.31941,
+        0.195364
+      ],
+      "nativePlacementRect": [
+        177,
+        12,
+        130,
+        177
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noirs",
+      "crop": [
+        1178,
+        0,
+        237,
+        218
+      ],
+      "target": [
+        0.264128,
+        0.018764,
+        0.476658,
+        0.248344
+      ],
+      "nativePlacementRect": [
+        146,
+        46,
+        194,
+        225
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière argent gauche image",
+      "crop": [
+        949,
+        197,
+        135,
+        125
+      ],
+      "target": [
+        0.15602,
+        0.160044,
+        0.22113,
+        0.102649
+      ],
+      "nativePlacementRect": [
+        102,
+        174,
+        90,
+        93
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière argent droite image",
+      "crop": [
+        1275,
+        198,
+        144,
+        122
+      ],
+      "target": [
+        0.615479,
+        0.15894,
+        0.228501,
+        0.103753
+      ],
+      "nativePlacementRect": [
+        289,
+        173,
+        93,
+        94
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Harnais argent et panneau résille",
+      "crop": [
+        1080,
+        198,
+        197,
+        243
+      ],
+      "target": [
+        0.313268,
+        0.181015,
+        0.346437,
+        0.192053
+      ],
+      "nativePlacementRect": [
+        166,
+        193,
+        141,
+        174
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche image et lames",
+      "crop": [
+        942,
+        329,
+        120,
+        201
+      ],
+      "target": [
+        0.036824,
+        0.344281,
+        0.127827,
+        0.182299
+      ],
+      "nativePlacementRect": [
+        33,
+        337,
+        93,
+        173
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit image et lames",
+      "crop": [
+        1293,
+        331,
+        122,
+        198
+      ],
+      "target": [
+        0.800552,
+        0.345473,
+        0.148282,
+        0.182122
+      ],
+      "nativePlacementRect": [
+        344,
+        337,
+        101,
+        175
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture et pagne noir",
+      "crop": [
+        1068,
+        435,
+        219,
+        149
+      ],
+      "polygon": [
+        [
+          1078,
+          435
+        ],
+        [
+          1279,
+          435
+        ],
+        [
+          1279,
+          529
+        ],
+        [
+          1220,
+          548
+        ],
+        [
+          1194,
+          579
+        ],
+        [
+          1155,
+          579
+        ],
+        [
+          1135,
+          548
+        ],
+        [
+          1070,
+          529
+        ]
+      ],
+      "target": [
+        0.30344,
+        0.377483,
+        0.405405,
+        0.163355
+      ],
+      "nativePlacementRect": [
+        162,
+        371,
+        165,
+        148
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard gauche image",
+      "crop": [
+        1019,
+        505,
+        124,
+        170
+      ],
+      "target": [
+        0.219902,
+        0.448124,
+        0.243243,
+        0.190949
+      ],
+      "nativePlacementRect": [
+        128,
+        435,
+        99,
+        173
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard droit image",
+      "crop": [
+        1200,
+        505,
+        119,
+        170
+      ],
+      "target": [
+        0.529484,
+        0.44702,
+        0.253071,
+        0.187638
+      ],
+      "nativePlacementRect": [
+        254,
+        434,
+        103,
+        170
+      ]
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère gauche image",
+      "crop": [
+        1047,
+        653,
+        81,
+        75
+      ],
+      "target": [
+        0.239558,
+        0.65894,
+        0.176904,
+        0.086093
+      ],
+      "nativePlacementRect": [
+        136,
+        626,
+        72,
+        78
+      ]
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère droite image",
+      "crop": [
+        1196,
+        653,
+        78,
+        74
+      ],
+      "target": [
+        0.588452,
+        0.657837,
+        0.176904,
+        0.0883
+      ],
+      "nativePlacementRect": [
+        278,
+        625,
+        72,
+        80
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière gauche image",
+      "crop": [
+        1030,
+        717,
+        108,
+        210
+      ],
+      "target": [
+        0.242383,
+        0.716838,
+        0.131941,
+        0.24182
+      ],
+      "nativePlacementRect": [
+        124,
+        676,
+        80,
+        224
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière droite image",
+      "crop": [
+        1186,
+        717,
+        107,
+        210
+      ],
+      "target": [
+        0.620508,
+        0.717462,
+        0.154561,
+        0.240572
+      ],
+      "nativePlacementRect": [
+        278,
+        676,
+        89,
+        224
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Lames de poignet argent",
+      "type": "wristblades",
+      "crop": [
+        1314,
+        615,
+        222,
+        90
+      ],
+      "pivot": [
+        0.83,
+        0.55
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "name": "Lame à poignée courbe",
+      "type": "sword",
+      "crop": [
+        1318,
+        731,
+        212,
+        137
+      ],
+      "pivot": [
+        0.72,
+        0.77
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "name": "Lance à deux pointes",
+      "type": "combistick",
+      "crop": [
+        587,
+        940,
+        945,
+        70
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "notes": [
+    "Face, proportions et armure visibles reprises de la référence; anatomie cachée reconstruite.",
+    "Panneau résille thoracique avec fond textile opaque, non une maille alpha entièrement ajourée.",
+    "Lames également intégrées aux gantelets; pas de double superposition des armes équipées.",
+    "Armure de pieds de la figure entière non isolée séparément.",
+    "Ceinture et cuissards sont serrés: filtrer les fragments voisins dans les crops."
+  ],
+  "sourceSheet": "generated/ref11-silver-reference-sheet-kit.png",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "cropCoordinateSystem": "absolute sheet pixels; polygon vertices also absolute",
+  "targetCoordinateSystem": "normalized to underlying body content bounds",
+  "reviewed": true,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "placementReview": "2026-12-05: bounded to observed equipped native positions; source artwork unchanged."
+}

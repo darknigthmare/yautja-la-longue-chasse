@@ -89,6 +89,7 @@ import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
+import { hunterAppearanceHasMask } from "./userHunterVariants";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
   DREAD_TINT_OPTIONS, MASK_OPTIONS,
@@ -4937,7 +4938,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }), biomaskId === null ? "Biomask retiré." : "Biomask équipé.");
     if (!committed) return;
     setSelectedCatalogueEntryId(null);
-    setPreviewMaskWorn(saveRef.current.appearance.biomaskId !== null);
+    setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
   }, [commitCustomizationV146]);
 
   const confirmHunterLook = useCallback((appearance: HunterAppearance, field: HunterLookField) => {
@@ -4950,6 +4951,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       appearance: applyHunterLookChoice(current.appearance, field, appearance[field]),
     }), "Apparence enregistrée.")) {
       setSelectedCatalogueEntryId(null);
+      if (field === "userVariant") setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
     }
   }, [commitCustomizationV146, equipBiomask, updateAppearance]);
 
@@ -5023,7 +5025,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     (loadout: Loadout, appearance: HunterAppearance) => {
       setSelectedCatalogueEntryId(null);
       const persisted = persist({ ...save, loadout, appearance });
-      setPreviewMaskWorn(persisted.appearance.biomaskId !== null);
+      setPreviewMaskWorn(hunterAppearanceHasMask(persisted.appearance));
       setToast(
         persisted.appearance.presetId === appearance.presetId
           ? "Configuration de chasse chargée."
@@ -5047,7 +5049,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         appearance,
         loadout,
       });
-      setPreviewMaskWorn(appearance.biomaskId !== null);
+      setPreviewMaskWorn(hunterAppearanceHasMask(appearance));
       const exactKit =
         persisted.loadout.armorId === loadout.armorId &&
         loadout.weaponIds.every((id) =>
@@ -5092,7 +5094,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         appearance,
         loadout: referenceLoadout,
       });
-      setPreviewMaskWorn(appearance.biomaskId !== null);
+      setPreviewMaskWorn(hunterAppearanceHasMask(appearance));
       const exactKit =
         persisted.loadout.armorId === referenceLoadout.armorId &&
         referenceLoadout.weaponIds.every((id) =>
@@ -6794,7 +6796,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     size="100%"
                     facing={previewFacing}
                     maskWorn={
-                      previewMaskWorn && save.appearance.biomaskId !== null
+                      previewMaskWorn && hunterAppearanceHasMask(save.appearance)
                     }
                     gauntletOpen={previewGauntletOpen}
                     gauntletVariantId={hunterGauntlet.equippedId}
@@ -6806,7 +6808,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   maskWorn={previewMaskWorn}
                   facing={previewFacing}
                   onFacing={togglePreviewFacing}
-                  maskAvailable={save.appearance.biomaskId !== null}
+                  maskAvailable={hunterAppearanceHasMask(save.appearance)}
                   gauntletOpen={previewGauntletOpen}
                   bladesExtended={previewBladesExtended}
                   aiming={previewAiming}
@@ -7075,7 +7077,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 if (!applied) return;
                 setSelectedCatalogueEntryId(null);
                 if (variant.native?.field === "biomaskId") {
-                  setPreviewMaskWorn(saveRef.current.appearance.biomaskId !== null);
+                  setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
                   setPreviewViewV180("right");
                 }
               }}
@@ -7152,7 +7154,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     size="100%"
                     facing={previewFacing}
                     maskWorn={
-                      previewMaskWorn && (draftAppearanceV146 ?? save.appearance).biomaskId !== null
+                      previewMaskWorn && hunterAppearanceHasMask(draftAppearanceV146 ?? save.appearance)
                     }
                     gauntletOpen={previewGauntletOpen}
                     gauntletVariantId={hunterGauntlet.equippedId}
@@ -7164,7 +7166,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   maskWorn={previewMaskWorn}
                   facing={previewFacing}
                   onFacing={togglePreviewFacing}
-                  maskAvailable={(draftAppearanceV146 ?? save.appearance).biomaskId !== null}
+                  maskAvailable={hunterAppearanceHasMask(draftAppearanceV146 ?? save.appearance)}
                   gauntletOpen={previewGauntletOpen}
                   bladesExtended={previewBladesExtended}
                   aiming={previewAiming}

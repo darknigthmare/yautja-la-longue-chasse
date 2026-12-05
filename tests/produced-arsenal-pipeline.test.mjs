@@ -33,6 +33,63 @@ test("the repository sources regenerate the exact runtime catalogue and verify e
   assert.equal(report.checked, true);
 });
 
+test("a standard rebuild preserves compiled variant weapons and every historical entry exactly", () => {
+  python(`
+baseline = m.build(inventory, assets)
+result = m.include_user_variant_arsenal(baseline)
+installed = json.loads((root / 'app/game/data/producedArsenal.json').read_text())
+assert result == installed
+assert result['entries'][:len(baseline['entries'])] == baseline['entries']
+assert result['assets'][:len(baseline['assets'])] == baseline['assets']
+assert result == m.include_user_variant_arsenal(m.build(inventory, assets))
+assert all(not entry['id'].startswith('user-ref') for entry in baseline['entries'])
+compiled = [json.loads(path.read_text()) for path in sorted((root / 'production/user-variants-20261205/compiled').glob('*.json'))]
+assert compiled
+assert result['entries'][len(baseline['entries']):] == [entry for item in compiled for entry in item['weapons']]
+assert result['assets'][len(baseline['assets']):] == [asset for item in compiled for asset in item['weaponAssets']]
+`);
+});
+
+test("missing variant sources, orphan weapons and conflicting identities fail before a rebuild can erase them", () => {
+  python(`
+baseline = m.build(inventory, assets)
+source = json.loads((root / 'production/user-variants-20261205/compiled/ref06-polearm-partner.json').read_text())
+with tempfile.TemporaryDirectory() as temporary:
+    fixture = pathlib.Path(temporary)
+    assert m.include_user_variant_arsenal(baseline, fixture) is baseline
+    target = fixture / 'app/game/data/userHunterVariants.json'
+    target.parent.mkdir(parents=True)
+    target.write_text(json.dumps({'schemaVersion':1,'variants':[source['variant']]}))
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'Missing installed user-variant')
+    compiled = fixture / 'production/user-variants-20261205/compiled/ref06-polearm-partner.json'
+    compiled.parent.mkdir(parents=True)
+    compiled.write_text(json.dumps(source))
+    result = m.include_user_variant_arsenal(baseline, fixture)
+    assert result['entries'][-len(source['weapons']):] == source['weapons']
+    assert result['assets'][-len(source['weaponAssets']):] == source['weaponAssets']
+    bad = copy.deepcopy(source); bad['weapons'][0]['binding']['id'] = 'unimplemented-family'
+    compiled.write_text(json.dumps(bad))
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'Invalid user-variant weapon binding')
+    bad = copy.deepcopy(source); bad['weaponAssets'][-1].pop('muzzle')
+    compiled.write_text(json.dumps(bad))
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'source muzzle')
+    bad = copy.deepcopy(source); bad['weapons'].pop()
+    compiled.write_text(json.dumps(bad))
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'weapon links differ')
+    bad = copy.deepcopy(source); bad['weaponAssets'][0]['registration']['anchor'] = 'shoulder-cannon'
+    compiled.write_text(json.dumps(bad))
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'weapon anchor')
+    compiled.write_text(json.dumps(source))
+    collision = copy.deepcopy(baseline); collision['entries'].append(copy.deepcopy(source['weapons'][0]))
+    rejects(lambda: m.include_user_variant_arsenal(collision, fixture), 'Duplicate arsenal entry')
+    target.write_text(json.dumps({'schemaVersion':1,'variants':[source['variant'],{'id':'ref-missing'}]}))
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'Missing compiled user variants')
+    target.unlink(); compiled.unlink()
+    (fixture / 'app/game/data/producedArsenal.json').write_text(json.dumps(result))
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'refusing to discard existing weapons')
+`);
+});
+
 test("missing, duplicate and unassigned produced images stop the build instead of silently vanishing", () => {
   python(`
 bad = copy.deepcopy(assets); bad['assets'].append(copy.deepcopy(bad['assets'][0]))

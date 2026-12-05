@@ -1,0 +1,23 @@
+{
+  "id": "ref08-silver-bone-trophies",
+  "sourcePaths": [
+    "/workspace/scratch/4e0a7f156b79/references/Yautja The Long Hunt/855213a12497c10b9e542c3096884a1f.webp",
+    "/workspace/scratch/4e0a7f156b79/yautja/production/user-variants-20261205/generated/ref07-blue-dreads-polearm-kit.png"
+  ],
+  "prompt": "Use case: identity-preserve / game sprite production.\nCreate ONE wide 3:2 transparent-background modular sprite KIT for Yautja: The Long Hunt. Input image 1 is the sole CHARACTER IDENTITY and EQUIPMENT reference. Input image 2 is ONLY the game's rendering style and three-column layout reference; NEVER copy its mask, colors, weapons, ornaments, or other identifying details.\nLayout: LEFT THIRD one WHOLE fully equipped adult alien, head to toes, neutral straight-on relaxed A-pose, both arms 15 degrees away from torso, feet apart, empty open hands, no held weapon. MIDDLE THIRD the IDENTICAL same-size same-pose character's underlying organic body, completely BALD with no dreadlocks, no mask, no equipment, no armor or jewelry, wearing only an opaque modest loincloth. Reptilian spotted Yautja anatomy, FOUR mandibular lobes, never a human face. Keep the two bodies strictly equal scale with the same shoulder/elbow/wrist/hip/knee/ankle positions.\nRIGHT THIRD neatly separated standalone equipment, no touching or overlap: mask if present, intact dreadlocks as a separate rear-of-head unit, chest harness, TWO individual shoulder pieces, TWO individual gauntlets, belt/loincloth, TWO individual thigh plates, TWO individual greaves, foot armor if present, back/cape/cannon if shown. Include only items supported by identity reference. Keep each complete and easy to crop. Any handheld weapons appear FULL LENGTH SEPARATELY ALONG THE BOTTOM margin, never held on the full figure. All visible elements fully inside the canvas, spacious transparent gaps.\nStyle: rich realistic painterly UHD 2D game sprites, crisp silhouettes, detailed weathered metal/leather/skin, subdued natural material finish matching example; preserve source palette, shape and proportions. No text, captions, labels, borders, scenery, ground, fog, pedestal, or cast background shadows. Actual transparent PNG alpha around EVERY separate asset. For anatomy cropped in source, reconstruct only a restrained matching continuation; do not borrow details from the layout example.\nIdentity specifics: SILVER armored comic hunter with smooth domed silver biomask, a dark narrow visor and recessed vertical mouth panel, black dreadlocks with silver bands; curved layered rounded/riveted silver shoulder armor and gauntlets; tan reptilian skin under black net mesh; prominent rough BONE TROPHIES across chest and belt, including a large pale animal skull at waist. Preserve silhouette of the dome and asymmetric trophies. Long rear-mounted barbed SPEAR with broad pointed head visible above viewer-left shoulder: render full complete spear independently along bottom. A compact rear shoulder device visible at viewer-right with a small smoke source: keep as restrained independent shoulder-cannon module but NO smoke. Full figure no weapon in hands, neutral front A-pose. Source bottom legs cropped: reconstruct simple matching net-covered limbs and plain silver shin guards only, no added elaborate ornaments. Isolate trophies from chest/belt where possible; NO grass, comic speech balloon, or background. Middle body bald, only opaque modest knee-length tribal loincloth.",
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "generatedOriginal": "/workspace/scratch/4e0a7f156b79/generated_images/exec-74282238-0dea-4697-bfad-722edf55e617.png",
+  "kitPath": "/workspace/scratch/4e0a7f156b79/yautja/production/user-variants-20261205/generated/ref08-silver-bone-trophies-kit.png",
+  "status": "generated-candidate",
+  "review": {
+    "artwork": "Silver dome mask, black dreadlocks, rounded riveted armor, waist skull and bone chest trophies, isolated complete barbed spear and small shoulder cannon.",
+    "issues": [
+      "Trophies remain combined with chest/belt modules, not wholly separate.",
+      "Small shoulder device interpretation as cannon is inferred from comic.",
+      "Full figure retains a stored spear segment behind shoulder; free hand condition still satisfied.",
+      "Lower-leg armor reconstructed because absent from original.",
+      "Chest net module contains skin-colored fill."
+    ]
+  }
+}

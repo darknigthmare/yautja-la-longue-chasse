@@ -1,0 +1,146 @@
+{
+  "reviewDate": "2026-12-05",
+  "scope": "Visual review of 29 assembled static presets against 19 supplied references; targeted reinspection after four component corrections. Does not certify canonical 1:1 fidelity, full motion or game progression.",
+  "tool": "image_gen.imagegen",
+  "prompts": "production/user-variants-20261205/prompts/final-visual-corrections-20261205.json",
+  "outputProvenance": "production/user-variants-20261205/final-visual-correction-outputs.json",
+  "status": "targeted-corrections-inspected",
+  "corrections": [
+    {
+      "variantId": "ref19-elite",
+      "slot": "dreads",
+      "layoutTarget": [
+        0.17,
+        0.008,
+        0.66,
+        0.35
+      ],
+      "z": 62,
+      "sourceFile": "generated/ref19-elite-dreads-v2.png",
+      "moduleSha256": "36a19435aeea86aa60fbc96d3cda498694a32a2dcdf43bd5fd78040f4b7b1b1e",
+      "fullSha256": "abc8259e8b690a24b9f0008e74b58eeb802aab7e1c831544b6860ed12a44ea10",
+      "moduleSize": [
+        1484,
+        1010
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1484,
+        1010
+      ],
+      "transparentPixels": 978546,
+      "visiblePixels": 520294,
+      "viewedNativeFull": "public/assets/user-variants/ref19-elite/full.png",
+      "findings": [
+        "New side curtains have a broad face opening and preserved decorative material language.",
+        "The skull crown, eyes and four mandibles remain readable; front layering covers the previous horizontal hair/neck cutoff.",
+        "This is a generated adaptation of the component; no 1:1 validation status is assigned."
+      ]
+    },
+    {
+      "variantId": "ref19-unblooded",
+      "slot": "dreads",
+      "layoutTarget": [
+        0.18,
+        0.015,
+        0.64,
+        0.34
+      ],
+      "z": 62,
+      "sourceFile": "generated/ref19-unblooded-dreads-v2.png",
+      "moduleSha256": "3206313e281eef221b730c8bd845f1719e6dc62976c8ff18fe3418745290c8ec",
+      "fullSha256": "3d025c62a8c3c870fc55bbca6af223062919ad121953b693b38e46f06afef65a",
+      "moduleSize": [
+        1261,
+        1150
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1261,
+        1150
+      ],
+      "transparentPixels": 935848,
+      "visiblePixels": 514302,
+      "viewedNativeFull": "public/assets/user-variants/ref19-unblooded/full.png",
+      "findings": [
+        "New side curtains have a broad face opening and preserved decorative material language.",
+        "The skull crown, eyes and four mandibles remain readable; front layering covers the previous horizontal hair/neck cutoff.",
+        "This is a generated adaptation of the component; no 1:1 validation status is assigned."
+      ]
+    },
+    {
+      "variantId": "ref19-clan-leader",
+      "slot": "backpack",
+      "layoutTarget": [
+        0.01,
+        -0.05,
+        0.98,
+        0.35
+      ],
+      "z": 4,
+      "sourceFile": "generated/ref19-clan-leader-trophy-rack-v2.png",
+      "moduleSha256": "626735425ff683c38ec5aa8030e8fb37268b069c453172a1965751cfd7b7c0da",
+      "fullSha256": "e66c2ad65ad0a91133585f02344518577f0136186256633a87f2e6ed96688b73",
+      "moduleSize": [
+        1049,
+        999
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1049,
+        999
+      ],
+      "transparentPixels": 778837,
+      "visiblePixels": 269114,
+      "viewedNativeFull": "public/assets/user-variants/ref19-clan-leader/full.png",
+      "findings": [
+        "Four distinct trophies on four stakes, two on either shoulder, empty central head opening; replaces previous single central trophy.",
+        "Top horns and side skulls remain within the full export frame."
+      ]
+    },
+    {
+      "variantId": "ref19-ancient",
+      "slot": "dreads",
+      "layoutTarget": [
+        0.17,
+        0.012,
+        0.66,
+        0.35
+      ],
+      "z": 62,
+      "sourceFile": "generated/ref19-ancient-dreads-v2.png",
+      "prompt": "production/user-variants-20261205/prompts/ref19-ancient-dreads-v2.json",
+      "moduleSha256": "b82668cec306981450146a49e35032fbde6b80aeda0e2ed043f541c9be055ff6",
+      "fullSha256": "f93f917c4352b564263059bba81ca34a07b50ed1c9e5511ebbd4e4883f08f55d",
+      "moduleSize": [
+        1330,
+        1160
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1330,
+        1160
+      ],
+      "transparentPixels": 1060384,
+      "visiblePixels": 482416,
+      "viewedNativeFull": "public/assets/user-variants/ref19-ancient/full.png",
+      "findings": [
+        "Ivory-white dreadlocks, bronze rings and pendant details retained in a newly generated independent component.",
+        "Crown spines, eyes and mandibles remain readable with the broad face opening.",
+        "Front layering covers the previous horizontal haircut at shoulder junction.",
+        "Generated adaptation of the component; no 1:1 validation status is assigned."
+      ]
+    }
+  ],
+  "notes": [
+    "Ref09 open black half-helmet is visible in the lower-right view of the user reference; no evidence-based reason to remove it. Initial contact-sheet concern was resolved by inspecting the original at native resolution.",
+    "Ref07 pale area under the mask is neck anatomy; this inspection did not establish exposed mandibular clipping.",
+    "Old browser-final screenshots at 820 components are historical; they are not final visual evidence for this updated catalogue.",
+    "Surface detail on small or obscured user references is reconstructed, not a certified literal match.",
+    "The final runtime browser pass remains the responsibility of the parent after consolidation."
+  ]
+}
