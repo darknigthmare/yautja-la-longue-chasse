@@ -136,6 +136,20 @@ Contrôle documentaire du **5 décembre 2026**. Cette passe apporte des document
 
 L'aperçu officiel de *Homeworld* nº 1 examiné pendant cette recherche ne montre pas de conduite yautja permettant de compléter la vie de clan. Les nouvelles « First Hunt », « Proving Ground », « Bitter Hunt » et « Field Trip » restent des lectures ciblées : aucun nouveau passage primaire de leur prose n'a été obtenu. La [planche d'Annihilation](#aliens-vs-predator-annihilation--documents-de-production-épisodes-non-examinés) complète les références visuelles, avec son attribution et ses limites.
 
+## Approfondissement : négociation, réputation et versions d'un récit
+
+Contrôle documentaire du **5 décembre 2026**. Les ajouts conservent la différence entre les planches observées, les biographies sous licence et les explications de fabrication.
+
+| Document | Accès réellement obtenu | Dossier d'application |
+| --- | --- | --- |
+| *Aliens vs. Predator: Three World War* nº 3 et nº 4 | Quatre planches lettrées de l'aperçu officiel Dark Horse par numéro, fichiers `avp09_3p1` à `p4` et `avp09_4p1` à `p4`. Numéros complets non lus. | [Audience préparée par Machiko](COMICS_ET_PRESTIGE.md#20-three-world-war-nº-3--préparer-une-audience), [action commune](COMICS_ET_PRESTIGE.md#21-three-world-war-nº-4--combattre-aux-côtés-dun-autre-groupe). |
+| NECA, *Viper*, série 12 | Article officiel « Closer Look » du 2 septembre 2014, texte directement lu. | [Commandement d'un groupe mercenaire](JEUX_RECITS_ET_CLANS.md#viper--diriger-des-mercenaires-ne-définit-pas-un-mandat-de-justice). |
+| IllFonic, *Witch* et *Samurai* | Publication officielle du 24 avril 2025, premier message ; présentation de Jordan Mathewson du 30 juin 2020. Notices directement lues, pas de nouveau visionnage de parties. | [Tenue et reconnaissance](JEUX_ET_REGLES_DE_CHASSE.md#15-hunting-grounds--witch-apparence-choisie-et-reconnaissance-du-terrain), [retour et réputation](JEUX_ET_REGLES_DE_CHASSE.md#16-hunting-grounds--samurai-et-le-retour-attendu-dun-chasseur). |
+| Brian Steele, entretien du 2 août 2010 | Approfondissement d'une référence déjà utilisée : réponses indexées sur la lame du Fauconnier et les répétitions du combat entre chasseurs. | [Attache de l'arme et appuis](GESTES_ET_VOIX.md#les-armes-fixées-au-bras-dans-la-chorégraphie-de-predators). |
+| Lawrence Watt-Evans / Nathan Archer, *Concrete Jungle* et *Cold War* | Deux notices personnelles du romancier directement lues ; aucun chapitre de ces adaptations obtenu. | [Écarts entre comic et roman](ROMANS_ET_POINTS_DE_VUE.md#9-concrete-jungle-et-cold-war--vérifier-ladaptation-employée). |
+
+La transcription de la biographie de **Warrior** publiée dans une recension OAFE reste une piste : aucune photographie lisible de ce dos de boîte n'a été examinée dans cette passe. Les recherches sur *Turnabout*, *Flesh and Blood*, *Big Game* et *Stalking Shadows* n'ont pas fourni de passage social yautja supplémentaire. L'ouverture accessible de ce dernier est centrée sur des humains. Les scènes domestiques et les croyances déjà signalées restent à documenter.
+
 ## Questions encore ouvertes
 
 | Question utile au jeu | Document attendu pour la traiter | Ce que l'on peut déjà créer |

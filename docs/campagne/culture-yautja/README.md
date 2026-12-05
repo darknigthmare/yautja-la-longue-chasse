@@ -19,9 +19,9 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Séparer l'intention de jeu d'acteur, la réplique et ce que l'autre comprend | [Intériorité et parole](ROMANS_ET_POINTS_DE_VUE.md#une-pensée-écrite-et-une-parole-entendue) |
 | Choisir une forme d'adresse ou documenter une inscription | [Langue, graphies et quatre feuilles de Watkins](../LANGUE_YAUTJA.md#registre-imitation-et-documents-graphiques-de-badlands) |
 | Retrouver les documents effectivement consultés et les lectures encore ouvertes | [Corpus, animation et pistes de recherche](CORPUS_ET_PISTES.md) |
-| Dessiner un visage ou une pose, animer un déplacement, enregistrer une voix | [Gestes, mouvement, jeu masqué, mandibules et voix](GESTES_ET_VOIX.md) |
+| Dessiner un visage ou une pose, animer un déplacement, enregistrer une voix | [Gestes, mouvement, jeu masqué, mandibules et voix](GESTES_ET_VOIX.md), [armes fixées au bras et appuis](GESTES_ET_VOIX.md#les-armes-fixées-au-bras-dans-la-chorégraphie-de-predators) |
 | Faire réagir le chasseur au comportement propre de sa proie | [Approche, rupture et nouvel appui](GESTES_ET_VOIX.md#faire-bouger-le-chasseur-en-réponse-à-sa-proie) |
-| Donner une raison à un équipement inspiré d’une autre culture | [Emissary dans Hunting Grounds](JEUX_ET_REGLES_DE_CHASSE.md#13-hunting-grounds--pourquoi-emissary-reprend-des-formes-humaines) |
+| Donner une raison à un équipement inspiré d’une autre culture | [Emissary dans Hunting Grounds](JEUX_ET_REGLES_DE_CHASSE.md#13-hunting-grounds--pourquoi-emissary-reprend-des-formes-humaines), [Witch et ses moyens de reconnaissance](JEUX_ET_REGLES_DE_CHASSE.md#15-hunting-grounds--witch-apparence-choisie-et-reconnaissance-du-terrain) |
 | Donner au son un émetteur, au chant des pratiquants et à la musique une fonction | [Musique, chants et écoute](GESTES_ET_VOIX.md#chant-musique-et-sons-que-le-personnage-peut-entendre) |
 | Écrire la réaction d’un novice chargé d’une tâche ordinaire | [Proposition aux Citernes et critères de relecture](RELECTURE_DES_CREATIONS.md#une-récupération-aux-citernes--ce-que-le-novice-veut-prouver) |
 | Monter un rite à trois, faire revenir un corps, décider du sort d’un disparu | [Quatza-Rij, soins possibles, mémoire et croyances du clan](RITES_ET_MEMOIRE.md) |
@@ -39,7 +39,7 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Évoquer le Premier Chasseur dans les forges, la réserve ou The PIT | [Kaail, les Amengi et la mémoire de la révolte](ALPHA_ET_AMENGI.md) |
 | Déterminer ce qu’un chasseur a pu voir, entendre ou manquer | [Les modes du biomasque et les fausses pistes](PERCEPTION_ET_FAUSSES_PISTES.md), [la phrase imitée dans Hunters III](COMICS_ET_PRESTIGE.md#17-predator-hunters-iii-nº-1--repérer-la-source-dune-voix-imitée) |
 | Attribuer une prise, dater une relique ou écrire le geste de celui qui la donne | [Le parcours du pistolet Adolini et les droits sur un trophée](PROVENANCE_DES_TROPHEES.md) |
-| Négocier le passage d’un rival, une restitution ou une alliance avec des humains | [Les engagements de deux clans et le rôle de Machiko](CLANS_EN_CONFLIT.md) |
+| Négocier le passage d’un rival, une restitution ou une alliance avec des humains | [Les engagements de deux clans et le rôle de Machiko](CLANS_EN_CONFLIT.md), [faire reconnaître le mandat](CLANS_EN_CONFLIT.md#avant-le-passage-du-témoin--faire-reconnaître-le-mandat) |
 | Donner à trois chasseurs trois raisons de réagir au même imprévu | [Le captif, le Fauconnier et le rappel de la meute dans Predators](GROUPE_ET_RIVALITES.md) |
 | Dessiner un porteur et son compagnon de profil ou de dos, ou jouer une halte à deux | [Les appuis et les regards de Dek et Thia](PORTER_ET_SE_DEPLACER_ENSEMBLE.md) |
 | Écrire une dette, un service ambigu ou le moment où un guide redevient libre | [Ahab et Galgo dans Fire and Stone et Life and Death](DETTE_ET_RECIPROCITE.md) |

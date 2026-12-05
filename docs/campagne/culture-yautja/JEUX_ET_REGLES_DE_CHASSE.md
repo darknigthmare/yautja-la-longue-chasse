@@ -135,6 +135,22 @@ Le manuel distingue les dommages physiques et les pertes d'honneur, traités par
 
 **Accès primaire.** Upper Deck, *Legendary Encounters: A Predator Deck Building Game*, 2015, [manuel lié depuis le site de l'éditeur](https://theupperdeckco.wpenginepowered.com/wp-content/uploads/2024/05/Legendary_Encounters_Rules-Predator.pdf). Texte consulté ; [copie du revendeur](https://gamers-hq.de/media/pdf/a4/20/fd/PredatorRulebook_low.pdf) examinée visuellement aux pages imprimées **23, 24 et 26** — PDF **24, 25 et 27** — et aux crédits. Aucune partie jouée pour ce contrôle.
 
+## 15. Hunting Grounds : Witch, apparence choisie et reconnaissance du terrain
+
+La notice officielle de **Witch** décrit une chasseuse de type Scout qui repère des bandes guerrières celtes avec des drones. Elle prend leur violence pour un défi, puis remplace des éléments métalliques de son armure par de l'os et de la peau. La même publication présente le drone comme un dispositif technologique camouflé : son impulsion marque les proies dans un rayon et pour une durée limités.
+
+**Accès.** [IllFonic, publication de CommunityTeam du 24 avril 2025, premier message](https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352), rubriques « Witch Predator » et « Drone », directement lues. Les commentaires des joueurs ne servent pas à établir sa biographie. Le nom commercial et les matériaux ne prouvent ni magie, ni fonction religieuse, ni abandon de la technologie. La classe Scout de ce jeu reste distincte de l'individu [Scout chez NECA](JEUX_RECITS_ET_CLANS.md#scout--couvrir-le-groupe-avec-une-condition-explicite).
+
+**Consigne originale pour notre jeu.** Donner une raison située à chaque changement de tenue, puis conserver séparément les moyens de perception. Pour un équipement de reconnaissance créé pour la campagne, décider qui reçoit le relevé, quand il devient périmé et ce qui peut en interrompre la transmission. Un compagnon qui n'a reçu aucun signal ne doit pas viser une cible seulement connue du joueur. Un personnage humain peut attribuer un phénomène à une croyance ; la fiche technique et le récit doivent permettre de retrouver ce qui s'est effectivement produit.
+
+## 16. Hunting Grounds : Samurai et le retour attendu d'un chasseur
+
+Dans la présentation de **Samurai**, Jordan Mathewson d'IllFonic raconte des guerriers japonais reconnaissant le signe aérien de l'arrivée du chasseur et s'armant pour l'affronter. Le récit promotionnel fait de ces rencontres un retour annuel poursuivi pendant des siècles.
+
+Source : [PlayStation Blog, 30 juin 2020, présentation de Samurai](https://blog.playstation.com/2020/06/30/the-samurai-predator-arrives-in-predator-hunting-grounds/), texte directement consulté. Cette légende appartient à la fiction publicitaire du DLC ; elle n'est pas une attestation de folklore japonais réel. Elle ne fournit ni durée de vie moyenne de l'espèce ni calendrier commun à tous les clans.
+
+**Consigne originale pour une rencontre récurrente.** Séparer ce que les habitants ont conservé, ce que leur récit a changé et ce que le chasseur veut éprouver lors de son retour. Un même emblème peut être connu de plusieurs générations sans que chaque témoin ait rencontré son porteur. Établir l'indice qui permet cette fois de reconnaître l'individu. Si une ancienne pratique est interrompue, montrer ce qui a changé dans l'adversaire, le terrain ou le choix du Yautja avant de lui attribuer une offense. La réputation et l'obligation qu'il reconnaît sont deux éléments à écrire.
+
 ## Ce qui reste à confronter à l'œuvre
 
 Les bandes OWLF et les variantes des campagnes demandent leur enregistrement, leur version et leur locuteur avant une nouvelle affirmation. L'appellation **Prince** donnée au protagoniste d'AvP2 demande aussi une provenance précise ; elle n'est pas utilisée ici comme rang certain. Les classes, Predkour, Cleopatra, les soins par sanglier et les profils Bionic et Exiled ont déjà leurs repères dans [Jeux, récits et clans](JEUX_RECITS_ET_CLANS.md).

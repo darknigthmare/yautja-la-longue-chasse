@@ -114,10 +114,21 @@ Pour une scène vue depuis un abri, définir l'ouverture qui permet au témoin d
 
 **Accès au roman.** L'[aperçu commercial Everand](https://www.everand.com/book/641519851/The-Predator-Hunters-and-Hunted-Official-Movie-Prequel) donne le chapitre 1 et le début du chapitre 2, centrés sur les humains de Stargazer. Il s'arrête pendant le rappel du passé d'Elliott. Le combat avec l'alligator n'y figure pas ; son passage publié reste à lire.
 
+## 9. Concrete Jungle et Cold War : vérifier l'adaptation employée
+
+**Concrete Jungle.** Dans sa [notice d'auteur](https://www.watt-evans.com/concretejungle.shtml), Lawrence Watt-Evans, qui signe Nathan Archer, explique avoir remplacé l'attaque du métro du comic par une scène au stand de tir du NYPD, car le métro avait déjà été utilisé dans le second film. Il identifie également le chapitre 15 comme un ajout entièrement personnel.
+
+**Cold War.** Dans sa [notice sur cette adaptation](https://www.watt-evans.com/coldwar.shtml), le même auteur indique avoir conservé l'intrigue, mais corrigé certains détails : Ligachev devient Ligacheva ; des descriptions du froid et la localisation de la station de pompage changent aussi.
+
+**Accès et portée.** Ces deux notices de fabrication ont été lues directement. Aucun nouveau chapitre des romans n'a été consulté. Elles attestent des différences entre supports, sans établir une règle sociale yautja.
+
+**Règle originale pour la campagne.** Toute fiche inspirée d'une scène indique **titre, auteur, support et scène consultée**. Avant de reprendre un geste ou une réaction, vérifier sa présence dans cette version. Une correction littéraire des descriptions du froid ne suffit pas à établir une physiologie yautja, une température limite ou une préférence de chasse.
+
 ## Lectures à compléter avant d'affirmer davantage
 
 | Texte ou question | Ce qui manque encore | Usage actuel dans la campagne |
 | --- | --- | --- |
+| *Concrete Jungle* et *Cold War*, adaptations de Nathan Archer | Passages des romans correspondant aux changements décrits par l'auteur et scènes de conduite des chasseurs. | Notices de fabrication directement lues ; aucun nouveau chapitre consulté ni règle sociale ajoutée. |
 | *Aliens vs. Predator: Prey*, *War*, *Hunter's Planet* | Passages d'édition identifiables pour parenté, vie privée, deuil et descriptions de foyers. La [notice Titan de l'omnibus](https://titanbooks.com/8792-the-complete-aliens-vs-predator-omnibus/) confirme le corpus, sans apporter ces passages. | Garder les faits déjà sourcés sur Machiko dans les chapitres concernés ; ne pas compléter sa culture par une compilation sans provenance. |
 | Fonctions d'Adjutant dans *Hunter's Planet* ; interdiction des humains aux Unblooded attribuée au roman *Prey* | Passages primaires et locuteur. Les [résumés de hiérarchie](https://www.avpcentral.com/predator-ranks-titles-and-hierarchy) et de [Prey](https://www.avpcentral.com/aliens-vs-predator-prey) donnent des pistes secondaires. | Conserver les règles décidées pour notre clan avec leur statut de campagne ; ne pas présenter une citation romanesque non retrouvée. |
 | Antécédents de Ny'ytap comme Battlemaster | La [biographie secondaire](https://www.avpcentral.com/nyytap-predator) associe son titre à un conflit lié au trafic de technologie. Le passage primaire racontant cet événement n'a pas été obtenu ici. | La condition de notre titre reste originale ; le précédent fonctionnel directement consulté se trouve dans [Unleashed](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission). |

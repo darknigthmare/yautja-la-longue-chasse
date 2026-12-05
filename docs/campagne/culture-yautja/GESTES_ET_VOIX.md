@@ -44,6 +44,20 @@ Derek Thompson explique avoir exploité le pouce griffu du pied présent sur son
 
 **Pour la silhouette.** Choisir les objets que cet individu garde, remplace ou entretient, puis conserver leur emplacement entre les poses. Un équipement très orné ne prouve aucune faute. Une accusation exige les actes et les témoins prévus par la campagne.
 
+## Les armes fixées au bras dans la chorégraphie de Predators
+
+Brian Steele explique que la lame du Fauconnier, solidaire de l'avant-bras, change ses possibilités de jeu par rapport à une épée tenue en main. Pour l'affrontement entre chasseurs, les interprètes répètent avec les couches du costume ajoutées progressivement, jusqu'à mémoriser les appuis et les temps du combat. [Entretien du 2 août 2010, réponses sur le duel avec Hanzo et le combat entre Predators](https://www.avpgalaxy.net/website/interviews/brian-steele/), texte consulté dans l'index de recherche. Ce témoignage approfondit le [repère du Fauconnier](GROUPE_ET_RIVALITES.md#trois-décisions-à-revoir-dans-le-film) ; il ne mesure pas les limites articulaires de l'espèce.
+
+**Consignes originales pour nos animations.** Sur le modèle retenu, repérer le support de l'arme, ses parties mobiles et les articulations qui déplacent réellement sa pointe. Une lame fixée au gantelet conserve son lien avec l'avant-bras lorsque la main s'ouvre. Une arme tenue en main demande de suivre aussi la prise des doigts.
+
+| Moment de notre scène | Ce que le dessin doit conserver | Décision rendue visible |
+| --- | --- | --- |
+| Préparer un geste | Position du gantelet, longueur de lame et place du coude identiques entre les vues. | Le chasseur prend un appui qui laisse le passage nécessaire à son équipement. |
+| Rencontrer un obstacle | La paroi reste présente pendant la rotation du tronc et le déplacement du pied. | Il ajuste sa position ou choisit un autre moyen ; l'arme ne traverse pas le décor. |
+| Interrompre son action pour aider | La lame est rétractée ou son axe est écarté avant le contact avec le compagnon. | Le changement de priorité passe par une manipulation observable. |
+
+Pour une séquence d'apprentissage originale, le mentor peut montrer l'appui ou l'encombrement qui manque au novice. Le second essai doit comporter une modification visible, puis une réussite ou un nouvel échec qui en découle. Le partenaire conserve une réaction propre ; il n'est pas déplacé automatiquement pour faire fonctionner le geste. Ces indications restent des propositions d'animation, sans modification du combat implémenté.
+
 ## Construire une animation ou une série de sprites
 
 **Consignes de réalisation propres au jeu.** Partir de ce qui attire l’attention du personnage et de la décision qui suit. Relever les appuis, l’inclinaison du tronc, l’orientation du masque, les mains occupées et le poids de l’équipement sur la référence choisie. Vérifier ces mêmes éléments au changement de pose et à la taille réellement affichée dans le jeu.

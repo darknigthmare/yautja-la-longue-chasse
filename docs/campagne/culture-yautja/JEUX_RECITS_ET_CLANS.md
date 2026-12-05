@@ -57,6 +57,14 @@ Snake est présenté comme un assassin du Serpent Clan, où même son frère Vip
 
 Accès : *Ultimate Snake Predator*, nº 09, produit **51426**, [page officielle NECA](https://store.necaonline.com/products/predator-2-ultimate-snake-7-inch-action-figure), [photographie officielle du dos de boîte, fichier 51426_PKG_2](https://store.necaonline.com/cdn/shop/files/51426_PKG_2.jpg?v=1738167589&width=1500). Texte examiné visuellement. La notice ne détaille ni l'origine ni le montant de la dette ; elle n'établit pas une économie commune à tous les clans. Ses éloges absolus des attaques du personnage ne donnent pas une indétectabilité garantie à notre IA.
 
+## Viper : diriger des mercenaires ne définit pas un mandat de justice
+
+Dans sa notice du 2 septembre 2014, NECA présente Viper comme une création originale autorisée. Il dirige le Serpent Clan mercenaire, se spécialise dans la chasse aux Xénomorphes et poursuit parfois des Bad Blood. Il utilise souvent le Blade Fighter, dont il est aussi le pilote. Ces fonctions appartiennent à ce personnage dans la version NECA.
+
+Accès : [NECA, « Closer Look: Viper Predator Action Figure from Series 12! »](https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12), notice officielle directement lue en texte. Elle ne décrit ni jugement ni statut d'Enforcer, ni procédure de contrat. La qualification de mercenaire n'établit pas à elle seule une faute ; poursuivre un renégat ne donne pas automatiquement qualité pour le juger. La dette de Greyback relève de la biographie de Snake, déjà examinée plus haut.
+
+**Deux questions pour une création originale.** Qui mandate le chasseur, et son ordre l'autorise-t-il à capturer, à tuer ou seulement à retrouver la piste ? Quel résultat clôt son engagement : le retour du captif, la remise d'une preuve ou la protection d'un autre chasseur jusqu'à l'extraction ? La quête doit donner une réponse située ; ces modalités ne sont pas décrites par la notice.
+
 ## Scout et Guardian : les limites d'un rôle dans la chasse
 
 Ces deux biographies de la collection NECA *Ultimate Predator 2 — 30th Anniversary* ont été lues sur les photographies d'emballage le 5 décembre 2026. Elles développent des personnages du film dans une version sous licence. Leurs fonctions détaillées et leur parcours ne sont pas montrés dans le montage de *Predator 2*.
