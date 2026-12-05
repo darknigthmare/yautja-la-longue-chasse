@@ -447,7 +447,8 @@ export function killHonorV147(input: {
   if (input.boss) {
     return { id: "boss-honorable-kill", creditedTo: "player",
       label: input.source === "hound" ? `Victoire sur ${input.targetName} (par ton chien)` : `Victoire sur ${input.targetName}`,
-      value: close ? 18 : 10, kind: close ? "duel" : "honorable-kill" };
+      // The weapon used for a kill cannot establish an agreed duel.
+      value: close ? 18 : 10, kind: "honorable-kill" };
   }
   return { id: `kill-${input.enemyId}`, creditedTo: "player",
     label: close ? "Mise à mort rapprochée" : input.source === "hound" ? "Proie abattue par ton chien" : "Proie neutralisée",

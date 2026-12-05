@@ -5,6 +5,9 @@
 .hunter path:first-child { fill: #3d4a3a; stroke: #12180f; } .mask { fill: #a8957a; } .laser { fill: #e4472f; }
 .target path { fill: #5a4a3a; stroke: #1b1f17; }
 .body { transition: transform .2s; transform-origin: 0 0; }
+.surrendered circle, .target .surrendered path { fill: #b69b76; stroke: #1b1f17; }
+.target .surrendered .openHands { fill: none; stroke: #b69b76; stroke-width: 6; stroke-linecap: round; }
+.target .surrendered .droppedWeapon { fill: #a7b3b0; stroke: #3a4542; }
 .stage[data-earth-duel-v208="charge"] .body { transform: translateX(-30px) rotate(-12deg); filter: drop-shadow(0 0 6px #e4472f); }
 .stage[data-earth-duel-v208="escape"] .body { transform: translateX(40px) scaleX(-1); }
 .line { stroke: #e4472f; stroke-width: 2; stroke-dasharray: 8 6; }

@@ -29,13 +29,15 @@ export default function HomeworldCntlipV77({ state, context, onAction, onSit, on
   const safe = !!cntlipSafeSiteV77(context);
   return <section aria-label="C’ntlip · halte du clan" data-cntlip-site-v77={site?.id ?? 'unavailable'}>
     <h3>{site?.label ?? 'Rejoins un lieu de rencontre'}</h3>
-    <p>Écouter, partager ou repartir reste ton choix. Cette réception et son hôte sont des créations originales du jeu ; elles n’attribuent aucun rang, trophée ou gain de combat.</p>
+    <p>À cette table, les récits de chasse accompagnent la halte. Tu peux écouter, partager une coupe ou reprendre ta route.</p>
     {message && <p role="status" aria-live="polite">{message}</p>}
     <details>
       <summary>C’ntlip · données connues et usages du clan</summary>
       <ul>{CNTLIP_CODEX_V77.known.map(text => <li key={text}>{text}</li>)}</ul>
       <p>Inconnus : {CNTLIP_CODEX_V77.unknown.join(' ')}</p>
       <p>{CNTLIP_CODEX_V77.adaptation}</p>
+      <p>Ces rencontres et leurs hôtes sont des créations de La Longue Chasse. Partager un récit n’attribue ni rang, ni trophée, ni avantage au combat.</p>
+      <p>La halte se joue actuellement en texte. Les gestes de service et de boisson sont temporisés ; leurs animations dédiées restent à produire.</p>
     </details>
     <button type="button" disabled={!safe || !!state.pending} onClick={() => onAction({ type: 'learn' })}>Écouter les usages, sans boire</button>
     {!context.sceneActive&&canResumeScene&&onResumeScene&&<button type="button" onClick={onResumeScene}>Reprendre cette halte après la pause</button>}
@@ -56,7 +58,6 @@ export default function HomeworldCntlipV77({ state, context, onAction, onSit, on
       <button type="button" onClick={() => onAction({ type: 'cancel-serving' })}>Interrompre la préparation</button>
       {writePaused&&<button type="button" disabled={!safe} onClick={()=>onAction({type:'advance-serving',elapsedMs:1})}>Réessayer l’enregistrement et reprendre le geste</button>}
     </>}
-    <p>Les sprites natifs pour s’asseoir, servir et boire ne sont pas encore produits. Le geste est temporisé ; aucune fausse animation du corps ne remplace ces images.</p>
     <button type="button" onClick={onLeave}>Repartir sans autre coupe · préparation conservée en pause</button>
   </section>;
 }

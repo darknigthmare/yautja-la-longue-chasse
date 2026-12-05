@@ -120,6 +120,7 @@ import type { YautjaDecalZoneV133 } from "./yautjaDecalsV133.ts";
 import { maskChromaticsForAppearanceV131, type ChromaticChannelV113 } from "./hunterChromaticsV113";
 import {
   ageTracks,
+  DEFAULT_AI_CONFIG,
   GUARDIAN_ADAPTATION,
   advanceScentField,
   calculateLineOfSightOcclusion,
@@ -7479,14 +7480,19 @@ function updateHuntRitesV77(state:GameState,delta:number):void {
   if(state.riteMenuCorpseId&&!huntRiteMenuSnapshotV77(state.huntRites,context.actor,state.riteMenuCorpseId,true,riteRuntimeOptionsV112(state))?.open)state.riteMenuCorpseId=null;
   updateCorpseDiscoveryV112(state);
 }
+/** Radio is part of these campaign factions' equipment, not a species sense. */
+function enemyUsesContactRadio(enemy: EnemyState): boolean {
+  const group = enemyCoordinationGroup(enemy.archetype, enemy.kind);
+  return enemy.kind !== "beast" && (group === "human" || group === "bad-blood" || group === "automaton");
+}
+
 function discoveryActorsV112(enemies:readonly EnemyState[]):DiscoveryActorV112[] {
   return enemies.map(enemy=>{
     const definition=ecologyV8EnemyForId(enemy.archetype);
-    const group=enemyCoordinationGroup(enemy.archetype,enemy.kind);
     return {id:enemy.id,kind:enemy.kind,factionId:enemy.factionId,
       x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2,
       alive:enemy.alive,active:enemy.active,boss:enemy.boss,
-      radio:enemy.kind!=="beast"&&(group==="human"||group==="bad-blood"||group==="automaton"),
+      radio:enemyUsesContactRadio(enemy),
       animalResponse:animalCorpseResponseV112(definition?definition.role+" "+definition.name:enemy.archetype)};
   });
 }
@@ -7654,7 +7660,9 @@ function damageEnemy(
       "boss-honorable-kill",
       `Victoire sur ${mission.targetName}`,
       source === "melee" ? 18 : 10,
-      source === "melee" ? "duel" : "honorable-kill",
+      // A close kill is not proof of an agreed duel. Authored duel conditions
+      // are evaluated separately through the mission's honour rules.
+      "honorable-kill",
     );
     announce(
       state,
@@ -8116,7 +8124,7 @@ function updatePlayerMeleeCombat(
     player.aerialBoostUsed = false;
   }
   if (connected && attack.isExecution) {
-    announce(state, "Exécution accomplie : prise honorable confirmée.", 1.8);
+    announce(state, "Exécution accomplie : adversaire abattu.", 1.8);
   } else if (connected && attack.kind === "riposte") {
     announce(state, "Riposte des lames réussie.", 1.2, "routine");
   }
@@ -9925,6 +9933,15 @@ function updateRegularEnemy(
     y: player.y + player.height / 2,
   };
   const targetDistance = distance(selfPosition, targetPosition);
+  const rangedAttack = enemy.kind === "human" || ecologyProfile?.attackStyle === "ranged";
+  const meleeRange = enemy.width * 0.8 + player.width * 0.55 + 52;
+  const defaultAiConfig = DEFAULT_AI_CONFIG[enemy.kind];
+  const aiConfig = rangedAttack ? defaultAiConfig : {
+    ...defaultAiConfig,
+    // The approach stop must be inside the actual strike envelope. A melee
+    // hunter must not hold permanently beyond the reach of its own blades.
+    preferredRange: Math.min(defaultAiConfig.preferredRange, meleeRange / 1.2),
+  };
   const detectionMultiplier =
     DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
   const visionRange =
@@ -9939,14 +9956,16 @@ function updateRegularEnemy(
         0.68,
       )
     : 1;
+  const intactCovers = state.world.covers.filter(
+    (cover) => !state.brokenPillarIds.has(cover.id),
+  );
   const coverOcclusion = calculateLineOfSightOcclusion(
     selfPosition,
     targetPosition,
-    state.world.covers.filter(
-      (cover) => !state.brokenPillarIds.has(cover.id),
-    ),
+    intactCovers,
   );
   const structuralOcclusion = huntStructuralBarrierV94(selfPosition, targetPosition, state.world.platforms);
+  const targetOccluded = structuralOcclusion || coverOcclusion >= 0.9;
   const targetDirection =
     targetPosition.x >= selfPosition.x ? 1 : -1;
   const targetInFront = targetDirection === enemy.facing;
@@ -9960,7 +9979,7 @@ function updateRegularEnemy(
     cloakVisibility *
     (player.cloaked ? 1 : state.camouflageV146 ?? 1) *
     facingVisibility *
-    (1 - coverOcclusion * 0.9) * (structuralOcclusion ? 0 : 1);
+    (1 - coverOcclusion * 0.9) * (targetOccluded ? 0 : 1);
   const vacuumSignal = mission.id === ACHERON_VACUUM_MISSION && !targetCompanion
     ? detectAcheronHunter(state, enemy, structuralOcclusion || coverOcclusion >= 0.72)
     : null;
@@ -9970,7 +9989,7 @@ function updateRegularEnemy(
       : clamp(1 - targetDistance / (visionRange * 1.15), 0, 1) *
         (targetCompanion ? 1 : state.mud.thermalVisibility) *
         (targetInFront ? 1 : 0.42) *
-        (1 - coverOcclusion * 0.66) * (structuralOcclusion ? 0 : 1);
+        (1 - coverOcclusion * 0.66) * (targetOccluded ? 0 : 1);
 
   const wind = sampleWind(state.world.wind, state.elapsed, selfPosition.x);
   let heardNoise: ReturnType<typeof perceivedNoise> = null;
@@ -9986,8 +10005,9 @@ function updateRegularEnemy(
           : enemy.kind === "yautja"
             ? 1.15
             : 1) * detectionMultiplier,
-      occlusion: podNoise ? calculateLineOfSightOcclusion(selfPosition, noise,
-        state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id))) : coverOcclusion,
+      // The sound stays where it was emitted even after its owner moves.
+      occlusion: Math.max(calculateLineOfSightOcclusion(selfPosition, noise, intactCovers),
+        huntStructuralBarrierV94(selfPosition, noise, state.world.platforms) ? 1 : 0),
       wind,
     });
     if (
@@ -10004,6 +10024,18 @@ function updateRegularEnemy(
     enemy.kind === "beast" ? 280 : 190,
     state.elapsed,
   );
+  const senderUsesRadio = enemyUsesContactRadio(enemy);
+  const contactCall: NoiseEvent = {
+    id: `contact-call:${enemy.id}:${state.elapsed}`,
+    sourceId: enemy.id,
+    kind: "vocalization",
+    ...selfPosition,
+    loudness: 0.62,
+    radius: 520,
+    createdAtSeconds: state.elapsed,
+    durationSeconds: 0.8,
+    highFrequency: 0.5,
+  };
   const alliesInRange = state.enemies
     .filter(
       (ally) =>
@@ -10016,6 +10048,19 @@ function updateRegularEnemy(
           y: ally.y + ally.height / 2,
         }) <= 540,
     )
+    .filter((ally) => {
+      if (senderUsesRadio && enemyUsesContactRadio(ally)) return true;
+      if (state.world.missionId === ACHERON_VACUUM_MISSION) return false;
+      const position = { x: ally.x + ally.width / 2, y: ally.y + ally.height / 2 };
+      return perceivedNoise(contactCall, {
+        position,
+        elapsedSeconds: state.elapsed,
+        hearingMultiplier: (ally.kind === "beast" ? 1.28 : ally.kind === "yautja" ? 1.15 : 1) * detectionMultiplier,
+        occlusion: Math.max(calculateLineOfSightOcclusion(selfPosition, position, intactCovers),
+          huntStructuralBarrierV94(selfPosition, position, state.world.platforms) ? 1 : 0),
+        wind: sampleWind(state.world.wind, state.elapsed, position.x),
+      }) !== null;
+    })
     .map((ally) => ally.id);
   const nearbyCovers = state.world.covers
     .filter(
@@ -10086,10 +10131,10 @@ function updateRegularEnemy(
       (allyId) => state.aiBrains[allyId]?.mode === "engage",
     ).length,
     nearbyCovers,
-  });
+  }, aiConfig);
   state.aiBrains[enemy.id] = aiStep.brain;
 
-  if (aiStep.raisedAlert) {
+  if (aiStep.raisedAlert && aiStep.brain.lastKnownTarget) {
     queueSound(state, "enemy-alert");
     emitNoise(
       state,
@@ -10100,11 +10145,16 @@ function updateRegularEnemy(
       enemy.id,
     );
     for (const allyId of aiStep.brain.alertedAllyIds) {
-      const allyBrain = state.aiBrains[allyId];
-      if (!allyBrain) continue;
+      const ally = state.enemies.find((candidate) => candidate.id === allyId);
+      if (!ally) continue;
+      const allyBrain = state.aiBrains[allyId] ?? createAiBrain(allyId, ally.kind);
       state.aiBrains[allyId] = receiveAiAlert(
         allyBrain,
-        targetPosition,
+        // A radio report carries the sender's last observation. A local cry
+        // only draws an unequipped receiver toward the caller, not hidden prey.
+        senderUsesRadio && enemyUsesContactRadio(ally)
+          ? aiStep.brain.lastKnownTarget
+          : selfPosition,
         aiStep.brain.alertedAllyIds,
       );
     }
@@ -10139,10 +10189,7 @@ function updateRegularEnemy(
   enemy.velocityX =
     moveIntent * enemy.moveSpeed * (inspectingRite ? ecosystemReaction?.response==="avoid" ? .7 : .3 : aiStep.intent.speedMultiplier) *
     (1-localCorpseFear*.4);
-  const rangedAttack =
-    enemy.kind === "human" || ecologyProfile?.attackStyle === "ranged";
-  const meleeRange = enemy.width * 0.8 + player.width * 0.55 + 52;
-  const attackTargetVisible = !state.insertion?.companions.length || Math.max(visualContact, thermalContact * .82) >= .34;
+  const attackTargetVisible = aiStep.hasDirectContact;
   const wantsAttack = !inspectingRite && !investigatingInsertion && !lostCompanionTarget && attackTargetVisible && (
     aiStep.intent.action === "attack" ||
     aiStep.intent.action === "suppress");
@@ -10161,7 +10208,7 @@ function updateRegularEnemy(
     },
     {
       deltaSeconds: delta,
-      cancelled: inspectingRite || investigatingInsertion || lostCompanionTarget || Boolean(lockedTargetId && !attackTargetVisible),
+      cancelled: inspectingRite || investigatingInsertion || lostCompanionTarget || !attackTargetVisible || aiStep.intent.action === "retreat",
       request: requestedAttackId
         ? regularEnemyAttackRequest(enemy, requestedAttackId)
         : null,
@@ -10170,7 +10217,7 @@ function updateRegularEnemy(
   enemy.attackCooldown = attackStep.state.cooldownSeconds;
   enemy.telegraph = attackStep.state.telegraphSeconds;
   enemy.pendingAttackId = attackStep.state.pendingAttackId;
-  if (enemy.pendingAttackId && !wasPendingAttack && state.insertion?.companions.length)
+  if (enemy.pendingAttackId && !wasPendingAttack)
     enemy.pendingAttackTargetId = targetCompanion?.id ?? 'hunter';
   else if (!enemy.pendingAttackId) enemy.pendingAttackTargetId = undefined;
   if (attackStep.immobilized) {
@@ -10226,9 +10273,12 @@ function updateRegularEnemy(
   const nextX = clamp(enemy.x + enemy.velocityX * delta,
     investigatingInsertion ? Math.min(movementLeash.left, investigationPoint.x - enemy.width / 2) : movementLeash.left,
     investigatingInsertion ? Math.max(movementLeash.right, investigationPoint.x + enemy.width / 2) : movementLeash.right);
-  if (investigatingInsertion) {
+  if (investigatingInsertion || !ecologyProfile || ecologyProfile.mobility === "ground") {
     const moved = resolvePlatformMotion({ ...enemy, velocityY: 0 }, { x: nextX, y: enemy.y }, state.world.platforms, state.world.floorY);
     enemy.x = moved.x; enemy.velocityX = moved.velocityX;
+    if (moved.hitWall && aiStep.brain.mode === "patrol") {
+      state.aiBrains[enemy.id] = { ...state.aiBrains[enemy.id], searchDirection: moveIntent > 0 ? -1 : 1 };
+    }
   } else enemy.x = nextX;
   if (ecologyProfile?.mobility === "flying") {
     const flightPhase = state.elapsed * 2.1 + enemy.id.length * 0.47;

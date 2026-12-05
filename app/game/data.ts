@@ -1574,13 +1574,13 @@ export const CODEX_ENTRIES: readonly CodexEntryDefinition[] = [
     id: "yautja-honor",
     category: "tradition",
     title: "Valeur de la proie",
-    text: "Une proie observée, dangereuse et affrontée avec une force mesurée rapporte davantage d'honneur.",
+    text: "Notre clan apprécie le danger de la proie, l’observation et les moyens employés. Une chasse, un duel convenu et une récupération confiée n’engagent pas le chasseur de la même façon.",
   },
   {
     id: "biomask",
     category: "technology",
     title: "Biomask",
-    text: "Le masque analyse chaleur, activité bioélectrique et technologie. Ses modes partagent l'énergie du chasseur.",
+    text: "Le masque analyse chaleur, activité bioélectrique et technologie. Ses relevés aident à suivre une cible ; ils ne révèlent ni son intention ni un verdict du clan. Ses modes partagent l’énergie du chasseur.",
   },
   {
     id: "cloaking-device",
@@ -1622,7 +1622,7 @@ export const CODEX_ENTRIES: readonly CodexEntryDefinition[] = [
     id: "bad-blood",
     category: "prey",
     title: "Bad Blood",
-    text: "Un Paria qui vole trophées et technologie. Le combattre est un jugement du clan, pas une chasse ordinaire.",
+    text: "Le Paria de Cinder-12 détourne les trophées et la technologie de chasseurs disparus pour attirer de nouvelles victimes. Le clan t’envoie retrouver leurs marques et interrompre sa purge.",
   },
   {
     id: "naraka-swamp",

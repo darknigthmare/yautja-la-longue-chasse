@@ -97,6 +97,10 @@ Le monde natal jouable possède des métiers et des lieux conçus pour lui. Aux 
 
 **Restent ouverts d’un clan à l’autre** les usages du couple, l’éducation hors des rites montrés, les repas ordinaires, la répartition de l’autorité entre sexes, les croyances funéraires, les échanges entre mondes et le pouvoir politique au-dessus des clans. La présence d’une chasseuse jouable, d’un père autoritaire ou d’un ancien célébrant donne un personnage à écrire. Pour créer une matriarche, un foyer ou un atelier de *La Longue Chasse*, établir qui lui reconnaît son autorité, ce qu’elle sait faire et à quelle communauté appartient l’usage. [Chasseuse de Hunting Grounds présentée par IllFonic](https://blog.playstation.com/archive/2019/12/10/predator-hunting-grounds-launches-24th-april-2020-on-ps4) · [Continuités des récits sous licence](JEUX_RECITS_ET_CLANS.md)
 
+### Corrections appliquées au jeu
+
+La [passe du 5 décembre 2026](CORRECTIONS_DU_JEU_20261205.md) relie ces principes aux fonctions réellement exécutées : perte de contact et coordination des chasseurs, déplacements au sol, désarmement de Mira et Strand, dossier du tribunal avec source réelle, soins des compagnons, mémoire des retours et paroles de la cité. Le rapport donne les fichiers, les tests et les limites encore ouvertes. Pour une nouvelle création, vérifier le geste, son affichage, la sauvegarde et le souvenir du témoin ensemble.
+
 ### Mettre à jour ce chapitre
 
 Quand une nouvelle œuvre ou une scène contredit un exemple, consigner **l’œuvre, sa version, la scène, les individus concernés et ce qu’elle permet d’affirmer** dans le dossier correspondant. Puis relire les quêtes qui employaient l’ancienne formulation. Une traduction de fan ou une biographie de figurine peut mener à une piste précise. Sa portée et son origine restent visibles jusqu’au texte utilisé en jeu. [Langue des dialogues](../LANGUE_YAUTJA.md) · [Noms yautja déjà retenus](../NOMS_YAUTJA.md) · [Lexique de la campagne](../LEXIQUE_LORE_YAUTJA.md)

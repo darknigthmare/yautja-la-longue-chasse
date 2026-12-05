@@ -3,7 +3,7 @@ import type { ClanShipRoomId } from './clanShipDocking';
 import { CLAN_SHIP_COLLECTIVE_ID, CLAN_SHIP_RECRUITS, clanShipContract, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
 import { CLAN_SHIP_SPACE_SCENARIOS } from './clanShipSpaceEncounter';
 import { inspectCompanionResidence, type CompanionCampaign } from './companionResidence';
-import { inspectExpeditionRoster, TRIO_MEMBERS } from './planetInsertion';
+import { inspectExpeditionRoster, EXPEDITION_MEMBERS } from './planetInsertion';
 import { clanShipTrophyWitnessPost, inspectClanShipTrophyHearing, isClanShipTrophyWitnessGathered } from './clanShipTrophyHearing';
 
 /** Original voices for this clan, not a universal Yautja code or a new ledger.
@@ -13,7 +13,7 @@ export const CLAN_SHIP_DIALOGUE_TOPICS = [
   { id: 'greeting', label: 'Prendre des nouvelles' },
   { id: 'work', label: 'Parler de la prochaine sortie' },
   { id: 'agreement', label: 'Parler de notre accord' },
-  { id: 'return', label: 'Revenir sur le dernier affrontement' },
+  { id: 'return', label: 'Revenir sur un affrontement rapporté' },
 ] as const;
 export type ClanShipDialogueTopic = typeof CLAN_SHIP_DIALOGUE_TOPICS[number]['id'];
 export type ClanShipDialoguePhase = 'greeting' | 'work' | 'work-recovery' | 'invitation' | 'agreement' | 'no-report' |
@@ -126,7 +126,7 @@ export function clanShipDialogue(save: DialogueSave, npcId: ClanShipNpcId, roomI
     const detail = task ? `Demande en cours : ${task.name}.` : 'Aucune nouvelle demande du clan en cours.';
     if (npcId === 'black-suture') {
       const roster = inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state;
-      const recovering = TRIO_MEMBERS.filter(member => roster?.members.some(entry =>
+      const recovering = EXPEDITION_MEMBERS.filter(member => roster?.members.some(entry =>
         entry.id === member.id && entry.availability === 'recovering')).map(member => member.name);
       if (recovering.length) return say('work-recovery',
         'Je garde le poste de soins libre. Au prochain départ, vérifie qui a repris du service avant de choisir ta formation.',
@@ -136,19 +136,25 @@ export function clanShipDialogue(save: DialogueSave, npcId: ClanShipNpcId, roomI
   }
   if (topic === 'return') {
     const archived = [...state.completedContracts].reverse().find(receipt => receipt.proof.kind === 'space');
-    const encounter = state.spaceEncounter?.status !== 'active' && state.spaceEncounter
-      ? state.spaceEncounter : archived?.proof.kind === 'space' ? archived.proof.encounter : null;
+    const returned = state.spaceEncounter?.status !== 'active' ? state.spaceEncounter : null;
+    const encounter = returned ?? (archived?.proof.kind === 'space' ? archived.proof.encounter : null);
     if (!encounter || encounter.status === 'active') return say('no-report', voice.noReport);
+    // An older receipt remains discussable while another operation is active,
+    // but its victory cannot describe that unfinished encounter or a new return.
+    const archiveContext = returned ? '' : state.spaceEncounter?.status === 'active'
+      ? ' Ce récit précède l’engagement en cours ; son issue reste inconnue.'
+      : ' Ce récit vient du rapport conservé, pas nécessairement de ta dernière sortie.';
+    const reportLabel = returned ? 'Engagement spatial' : 'Engagement spatial archivé';
     const line = encounter.status === 'victory' ? voice.victory : encounter.status === 'defeat' ? voice.defeat : voice.withdrawn;
     if (encounter.status === 'victory' && archived?.contractId === CLAN_SHIP_COLLECTIVE_ID && archived.proof.kind === 'space') {
       const briefing = archived.proof.collective;
       if (briefing) {
         const role = briefing.role === 'field' ? 'conduite depuis le hangar' : 'coordination depuis le conseil';
         return say('return-victory', line,
-          `Veille Partagée · ${role} · ${briefing.checkedNpcIds.length} postes vérifiés · capacité enregistrée de ${briefing.capacity}.`);
+          `${reportLabel} : Veille Partagée · ${role} · ${briefing.checkedNpcIds.length} postes vérifiés · capacité enregistrée de ${briefing.capacity}.${archiveContext}`);
       }
     }
-    return say(`return-${encounter.status}`, line, `Engagement spatial : ${CLAN_SHIP_SPACE_SCENARIOS[encounter.kind].title}.`);
+    return say(`return-${encounter.status}`, line, `${reportLabel} : ${CLAN_SHIP_SPACE_SCENARIOS[encounter.kind].title}.${archiveContext}`);
   }
   return say('greeting', voice.greeting);
 }

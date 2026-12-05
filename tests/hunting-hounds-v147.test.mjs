@@ -120,7 +120,9 @@ test("V147 a hound's kill counts as the player's for the honour code (same event
   const boss = m.killHonorV147({ enemyId: "b", boss: true, targetName: "Reine", source: "hound" });
   assert.equal(boss.id, "boss-honorable-kill");
   assert.equal(boss.value, 10);
-  assert.equal(m.killHonorV147({ enemyId: "b", boss: true, targetName: "Reine", source: "melee" }).kind, "duel");
+  const closeBoss = m.killHonorV147({ enemyId: "b", boss: true, targetName: "Reine", source: "melee" });
+  assert.equal(closeBoss.value, 18);
+  assert.equal(closeBoss.kind, "honorable-kill", "a close victory does not itself establish a duel");
   // Values stay aligned with the hunt's own kill events.
   const hunt = read("app/game/HuntCanvas.tsx");
   assert.match(hunt, /"boss-honorable-kill",\s*`Victoire sur \$\{mission\.targetName\}`,\s*source === "melee" \? 18 : 10/);

@@ -49,7 +49,7 @@ function playTrial(m, t, infractionId, { present = [], call = [] } = {}, context
   return m.applyTribunalActionV147(r.tribunal, { type: "hear-verdict" }, context);
 }
 
-test("V147 the eight canon infractions carry the bible's gravity", async () => {
+test("V147 the eight local clan infractions carry the campaign bible's gravity", async () => {
   const m = await bundle;
   assert.equal(m.INFRACTIONS_V147.length, 8);
   const g = Object.fromEntries(m.INFRACTIONS_V147.map(d => [d.id, d.gravity]));

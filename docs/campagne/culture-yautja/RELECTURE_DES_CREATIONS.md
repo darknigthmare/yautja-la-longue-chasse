@@ -206,6 +206,8 @@ Si l'accord et le droit de céder la pièce sont confirmés, la remise libère l
 
 ## Décision de relecture
 
+**Vérifier le chemin joué.** Une position mémorisée ne doit pas suivre une cible cachée. Une radio, un cri ou un masque ne fournit une information que si le moyen est réellement présent et le signal reçu. La reddition, la blessure et le matériel porté doivent correspondre à l'image, aux commandes, à la transaction et aux paroles du retour. Rejouer aussi une ancienne sauvegarde et une écriture refusée : elles ne doivent ni inventer un témoignage, ni effacer un acte enregistré, ni prononcer une sanction rétroactive. [Corrections et cas de régression du jeu](CORRECTIONS_DU_JEU_20261205.md)
+
 **Garder** quand on peut retrouver le précédent ou l’invention locale, lire la perception du personnage et constater le coût ou la conséquence du choix. **Préciser** quand le résultat convient mais que le personnage sait quelque chose que la scène n’a jamais montré, ou que le clan qui impose l’usage reste indéterminé. **Réécrire** quand une espèce entière se résume à un stéréotype, qu’un rang remplace une motivation, ou que seule une réplique décorative distingue le Yautja d’un donneur de quête interchangeable.
 
 

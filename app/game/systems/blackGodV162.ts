@@ -269,7 +269,7 @@ export function recordBlackGodTrialV162(save: WriteSource & Pick<SaveGame, "trop
       const death = recordHardcoreDeathV155(save, BLACK_GOD_TRIAL_DEATH_V218, now);
       if (!death.ok) return { ok: false, reason: death.reason };
       return { ok: true, state: { ...state, failedAttempts: state.failedAttempts + 1 }, heritage: null, hardcore: death.hardcore,
-        message: "Le Black Warrior te réclame : mort définitive (Hardcore). La chronique attend sa clôture." };
+        message: "Mort définitive (Hardcore). Dans la tradition du clan, le Black Warrior te réclame. La chronique attend sa clôture." };
     }
     return { ok: true, state: { ...state, failedAttempts: state.failedAttempts + 1 }, heritage: null, message: "Retraite inscrite. L’épreuve reste ouverte." };
   }
@@ -304,6 +304,6 @@ export function sacrificeBlackGodV162(save: SacrificeSource, choice: { weaponId:
     heritage = sealed.state;
   }
   return { ok: true, state: { ...state, sacrifice: { sacrificedAt: now, gesture: choice.gesture } }, heritage,
-    message: heritage ? "Le Black Warrior a réclamé ce chasseur. Chronique close ; son masque et sa légende attendent la partie suivante au mausolée."
-      : "Le Black Warrior a réclamé ce chasseur. Chronique close ; le legs déjà scellé reste le seul legs de ce chasseur." };
+    message: heritage ? "Selon le récit du clan, le Black Warrior a réclamé ce chasseur. Chronique close ; son masque et sa légende attendent la partie suivante au mausolée."
+      : "Selon le récit du clan, le Black Warrior a réclamé ce chasseur. Chronique close ; le legs déjà scellé reste le seul legs de ce chasseur." };
 }

@@ -58,8 +58,9 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
       <div><dt>Rang</dt><dd>{CHRONICLE_RANK_LABELS[save.profile.rankId]}{status.frozen ? " · gelé" : ""}</dd></div>
       <div><dt>Seconde chance</dt><dd>{tribunal?.secondChanceUsed ? "Déjà donnée" : "Disponible"}</dd></div>
     </dl>
-    <p role="status" aria-live="polite" className={justiceStyles.message}>{message || (tribunal?.infractions.length
-      ? "Chaque affaire est jugée sur ce qui est montré au procès : pièces de l'accusation, tes preuves et tes témoins."
+    <p role="status" aria-live="polite" className={justiceStyles.message}>{message || (pending.length
+      ? "Les relevés conservés restent à présenter. Chaque affaire est jugée sur les pièces et les témoins entendus au procès ; aucun verdict n'est prononcé avant ta comparution."
+      : tribunal?.verdicts.length ? "Toutes les affaires enregistrées ont été jugées. Leurs pièces et leurs verdicts restent au dossier."
       : "Aucune infraction enregistrée. Le tribunal ne juge que des actes établis, avec leurs témoins et leurs traces.")}</p>
 
     {!trial && pending.length > 0 && <div className={justiceStyles.cards}>
@@ -124,6 +125,6 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
       {tribunal.verdicts.map(v => <li key={v.id}>{kindLabel(tribunal.infractions.find(i => i.id === v.infractionId)?.kind ?? "")} · {OUTCOME_LABELS[v.outcome]}{v.reduced ? " (peine descendue d'un cran)" : ""}{v.definitive ? " · définitif" : ""} · −{v.honorLost} honneur · {JUDGE_LABELS_V147[v.judge]}</li>)}
     </ul></details>}
 
-    <p className={justiceStyles.limit}>Restent à produire : l&apos;enregistrement des infractions par les chasses elles-mêmes (aucun système de jeu n&apos;en inscrit encore), les traques d&apos;Enforcers pendant les chasses de l&apos;exilé, le ralliement à la Rogue Space Tribe, et le rôle de juge du joueur au Level 8.</p>
+    <p className={justiceStyles.limit}>Un biomasque porté conserve le relevé des duels contre Mira et Strand. Un coup mortel après leur désarmement laisse alors une pièce à examiner au procès. Le tribunal juge cet acte selon le code du clan.</p>
   </section>;
 }

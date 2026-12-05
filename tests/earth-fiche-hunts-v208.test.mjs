@@ -57,7 +57,7 @@ test("Carver's surrender allows only mercy; crates enter the register after extr
   const ready = { ...createEarthFieldView(contract), ...contract.exits[0], stage: "ready", completed: ["trail", "engage"], hunt: state };
   assert.deepEqual(earthHuntActions(state, duel), ["spare"]);
   assert.equal(advanceEarthField(contract, ready, { kind: "hunt-act", action: "finish" }), null);
-  const panel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt: duel, state, blocked: false });
+  const panel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt: duel, state, hasBiomask: true, blocked: false });
   assert.match(panel, /href="\/game\/earth\/hunts\/T-CT-04A\/reddition\.webp"/);
   assert.match(panel, /aria-label="Carver désarmé, les mains levées"/);
   assert.match(panel, /Épargner Carver et emporter les caisses/);
@@ -75,13 +75,44 @@ test("Carver's surrender allows only mercy; crates enter the register after extr
   assert.doesNotMatch(report, /Honorée|Gage consigné/);
   const strand = earthFieldContract("T-CT-17A-chasse");
   assert.deepEqual(earthHuntActions(state, strand.hunt), ["spare", "finish"]);
-  const strandPanel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt: strand.hunt, state, blocked: false });
-  assert.match(strandPanel, /href="\/game\/earth\/hunts\/T-CT-17A\/idle\.webp"/);
+  const strandPanel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt: strand.hunt, state, hasBiomask: true, blocked: false });
+  assert.match(strandPanel, /data-earth-duel-surrendered="T-CT-17A"/);
+  assert.match(strandPanel, /Tuer après désarmement/);
+  assert.match(strandPanel, /data-earth-hunt-recording="biomask"/);
+  assert.match(strandPanel, /data-earth-duel-biomask="true"/);
+  assert.doesNotMatch(strandPanel, /T-CT-17A\/idle\.webp|Conclure le duel loyal/);
+  const unmaskedStrandPanel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt: strand.hunt, state, hasBiomask: false, blocked: false });
+  assert.match(unmaskedStrandPanel, /data-earth-hunt-recording="none"/);
+  assert.match(unmaskedStrandPanel, /aucun enregistrement de la scène n’est produit/);
+  assert.doesNotMatch(unmaskedStrandPanel, /Ton biomasque enregistre|masque conserve|masque consigne|data-earth-duel-biomask/);
   assert.deepEqual(earthFieldHuntTrophies({ [strand.id]: archived }), []);
   const slain = advanceEarthHunt(strand.hunt, state, "finish");
   const identified = advanceEarthHunt(strand.hunt, slain, "identify");
   const secured = advanceEarthHunt(strand.hunt, identified, "harvest");
-  assert.deepEqual(earthFieldHuntTrophies({ [strand.id]: { ...archived, hunt: secured } }).map(t => t.title), ["Crâne de Strand"]);
+  const strandTrophies = earthFieldHuntTrophies({ [strand.id]: { ...archived, hunt: secured } });
+  assert.deepEqual(strandTrophies.map(t => t.title), ["Crâne de Strand"]);
+  assert.equal(strandTrophies[0].contested, true);
+});
+
+test("An armed pupil's final exchange and a tigress's retreat retain their own meanings", () => {
+  const { earthHuntActionLabel, earthFieldHuntTrophies } = qa.load("app/game/systems/earthFieldHunts.ts");
+  const pupil = earthFieldContract("T-CT-17C-chasse");
+  let state = createEarthHunt(pupil.hunt);
+  for (const action of ["dodge", "strike", "feint", "strike", "parry", "strike"]) {
+    state = advanceEarthHunt(pupil.hunt, state, action);
+    assert.ok(state);
+  }
+  assert.equal(state.phase, "decision");
+  assert.match(state.lastEvent, /fusil encore en garde/);
+  const panel = qa.render("app/game/EarthFieldHuntPanel.tsx", { hunt: pupil.hunt, state, hasBiomask: true, blocked: false });
+  assert.doesNotMatch(panel, /data-earth-duel-surrendered|Tuer après désarmement/);
+  for (const action of ["finish", "identify", "harvest"]) state = advanceEarthHunt(pupil.hunt, state, action);
+  const trophies = earthFieldHuntTrophies({ [pupil.id]: { stage: "archived", hunt: state } });
+  assert.equal(trophies.length, 1);
+  assert.equal(trophies[0].contested, undefined);
+  const tigress = earthFieldContract("T-CT-02C-chasse").hunt;
+  assert.equal(earthHuntActionLabel(tigress, "spare"), "Laisser la tigresse regagner les racines");
+  assert.doesNotMatch(earthHuntActionLabel(tigress, "spare"), /cheffe|gage/);
 });
 
 test("An older Carver journal keeps its history while the next command must honor his surrender", () => {

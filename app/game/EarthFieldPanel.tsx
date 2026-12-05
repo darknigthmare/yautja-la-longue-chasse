@@ -39,6 +39,9 @@ export function EarthFieldArchive({ contract, view }: { contract: EarthFieldCont
     </p>}
     {contract.hunt && view.hunt?.phase === "secured" && <p data-earth-field-extracted-hunt={contract.hunt.sourceId}>
       {contract.hunt.trophy ?? "Duel de Thar-Kesh"} · {contract.region} · Extraction confirmée
+      {contract.hunt.duel?.defenselessAtDecision && <span data-earth-field-contested-trophy={contract.hunt.sourceId}>
+        {" · Mise à mort après désarmement"}
+      </span>}
     </p>}
     {mask && <LastLooksPanel sector="earth" site={mask.site} />}
     <p>Alerte de sortie {view.alert} / {earthFieldAlertLimit(contract)} · Transmissions {view.exposure}</p>
@@ -155,7 +158,7 @@ export default function EarthFieldPanel({ contract, view, appearance, loadout, b
     {nearMask && !blocked && !huntPending && <LastLooksPanel sector="earth" site={mask.site} />}
     {witness && <p role="status" className={styles.legend}>{witness.cue}</p>}
     {huntPending && contract.hunt && view.hunt
-      ? <EarthFieldHuntPanel hunt={contract.hunt} state={view.hunt} blocked={blocked}
+      ? <EarthFieldHuntPanel hunt={contract.hunt} state={view.hunt} hasBiomask={appearance.biomaskId !== null} blocked={blocked}
           onAction={action => send({ kind: "hunt-act", action })} onWithdraw={() => send({ kind: "withdraw" })} />
       : <>
         <div className={styles.actions}>

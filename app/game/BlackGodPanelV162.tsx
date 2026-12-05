@@ -15,7 +15,7 @@ import BlackGodEpilogueV222 from "./BlackGodEpilogueV222";
 export interface BlackGodSacrificeChoiceV162 { weaponId: WeaponId | null; maskId: BiomaskId | null; gesture: BlackGodGestureV162 }
 type Result = { ok: boolean; message: string };
 const date = (value: string) => new Date(value).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
-const OUT_OF_CANON = "Hors canon : le canon ne prévoit pas qu’un Yautja devienne le Black Warrior. Ce rang, cette épreuve et ce sacrifice sont des inventions du projet.";
+const OUT_OF_CANON = "Création de La Longue Chasse : le rang Black God, sa chasse mythique et le sacrifice final appartiennent à cette campagne.";
 
 /**
  * V162 · Black God (hors canon), au Mausolée des Chasseurs (proposé : la bible ouvre le mausolée et les
@@ -73,7 +73,7 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
     </div>}
     {!future && victory && state && <div data-black-god-sacrifice-step={step}>
       <p data-black-god-status>Statut quasi divin de Black God depuis le {date(state.victoryAt!)} (hors canon, annoncé comme tel). Les capacités de figure légendaire ne sont pas encore implémentées.</p>
-      <p>Le sacrifice ultime reste à ton choix : le Black Warrior réclame le chasseur, la chronique est close (lecture seule, aucune donnée effacée) et le legs passe à la partie suivante. Tu peux aussi ne pas te sacrifier et continuer la chronique.</p>
+      <p>Le sacrifice ultime reste à ton choix. Selon la tradition de ton clan, le Black Warrior réclame alors le chasseur. Ce choix clôt la chronique (lecture seule, aucune donnée effacée) et transmet le legs à la partie suivante. Tu peux aussi poursuivre ta vie de chasseur et remettre ou refuser le sacrifice.</p>
       {step === "idle" && <div className={styles.actions}><button type="button" data-black-god-prepare disabled={disabled} onClick={() => setStep("choose")}>Envisager le sacrifice…</button></div>}
       {step !== "idle" && <>
         {testament ? <p>Legs déjà scellé ({heritageMaskLabelV152(testament.maskId)}, {heritageWeaponLabelV152(testament.weaponId)}) : il reste le seul legs de ce chasseur.</p> : <>
@@ -123,6 +123,7 @@ export function BlackGodChronicleClosedV162({ save, busy, onMainMenu }: { save: 
     <div className="screen-safe">
       <p className="eyebrow">Black God · hors canon</p>
       <h1 id="black-god-closed-title">Réclamé par le Black Warrior</h1>
+      <p>Ainsi le clan nomme ton départ dans son récit. Le dernier geste et le legs de ce chasseur restent dans sa mémoire.</p>
       <p><strong>{save.profile.hunterName || "Chasseur sans nom"}</strong>{state?.sacrifice ? ` · sacrifice du ${date(state.sacrifice.sacrificedAt)}` : ""}. Dernier geste : {gesture}.</p>
       <dl>
         <dt>Légende</dt><dd>{save.profile.honor} d’honneur · {save.trophies.length} trophée(s) · {save.statistics.missionsCompleted} chasse(s) réussie(s)</dd>

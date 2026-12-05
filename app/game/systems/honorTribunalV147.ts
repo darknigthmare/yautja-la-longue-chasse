@@ -2,7 +2,7 @@
  * V147 — Tribunal et sanctions (bible de campagne : « Honneur, Bad Blood et
  * Enforcer » et « Tribunal et sanctions »).
  *
- * - Les infractions du code canon sont enregistrées avec leurs témoins et leurs
+ * - Les infractions du code du clan jouable sont enregistrées avec leurs témoins et leurs
  *   traces (JUST-19 : le statut dépend d'actes établis et d'un jugement, pas
  *   d'une jauge cachée). Ce module ne crée jamais d'infraction à partir de
  *   l'honneur, des échecs de chasse ou de THE PIT : un système de jeu doit
@@ -34,7 +34,7 @@ import { CHRONICLE_RANK_IDS, type ChronicleRankId } from "./clanChronicle";
 export const HONOR_TRIBUNAL_VERSION_V147 = 1 as const;
 
 // ---------------------------------------------------------------------------
-// Infractions (code canon) — tableau de la bible
+// Infractions du clan jouable — tableau de la bible, sans loi universelle
 // ---------------------------------------------------------------------------
 
 /** blâme < jugement < exil immédiat. */
@@ -56,6 +56,7 @@ export type InfractionKindV147 = (typeof INFRACTION_KINDS_V147)[number];
 export interface InfractionDefinitionV147 {
   readonly id: InfractionKindV147;
   readonly label: string;
+  /** Historical field name; records a precedent or a campaign choice, not a universal canon law. */
   readonly canonSource: string;
   /** Gravité proposée par la bible. `repeatGravity` : « blâme, puis jugement si répété ». */
   readonly gravity: TribunalGravityV147;
@@ -63,14 +64,14 @@ export interface InfractionDefinitionV147 {
 }
 
 export const INFRACTIONS_V147: readonly InfractionDefinitionV147[] = Object.freeze([
-  { id: "kill-pregnant-or-child", label: "Tuer une femme enceinte ou un enfant", canonSource: "code d'honneur", gravity: "exile" },
-  { id: "kill-yautja-outside-duel", label: "Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood", canonSource: "code d'honneur", gravity: "exile" },
-  { id: "forbidden-hybrid-or-tech", label: "Hybridation ou technologie interdite", canonSource: "code d'honneur ; Rogue Space Tribe (NECA)", gravity: "exile" },
-  { id: "unblooded-hunts-humans", label: "Unblooded qui chasse des humains", canonSource: "Prey : la viande molle est interdite aux unBlooded", gravity: "judgment" },
-  { id: "kill-defenseless-or-unworthy", label: "Tuer une proie sans défense ou indigne", canonSource: "code d'honneur", gravity: "judgment" },
-  { id: "leave-tech-or-fallen", label: "Laisser sa technologie ou un frère tombé à l'ennemi", canonSource: "code d'honneur", gravity: "blame", repeatGravity: "judgment" },
-  { id: "self-destruct-inhabited", label: "Autodestruction dans une zone habitée", canonSource: "exil de Scarface (100 ans)", gravity: "judgment" },
-  { id: "steal-merit-or-trophy", label: "Voler un mérite ou un trophée", canonSource: "Two-Stripes devient Bad Blood pour une prise qui n'était pas la sienne", gravity: "judgment" },
+  { id: "kill-pregnant-or-child", label: "Tuer une femme enceinte ou un enfant", canonSource: "Interdit et peine du clan jouable ; Leona et l'enfant au jouet dans Predator 2", gravity: "exile" },
+  { id: "kill-yautja-outside-duel", label: "Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood", canonSource: "Interdit du clan jouable ; d'autres autorités règlent les conflits de Predators et Badlands", gravity: "exile" },
+  { id: "forbidden-hybrid-or-tech", label: "Hybridation ou technologie interdite", canonSource: "Interdit du clan jouable ; augmentation dans The Predator, matériel volé des bios Rogue Space Tribe (NECA)", gravity: "exile" },
+  { id: "unblooded-hunts-humans", label: "Unblooded qui chasse des humains", canonSource: "Interdit des novices dans le roman Aliens vs. Predator: Prey (1994), repris par le clan jouable", gravity: "judgment" },
+  { id: "kill-defenseless-or-unworthy", label: "Tuer une proie sans défense ou indigne", canonSource: "Code du clan jouable ; interprétation de Dutch pour Anna (Predator), Naru captive laissée par Feral (Prey)", gravity: "judgment" },
+  { id: "leave-tech-or-fallen", label: "Laisser sa technologie ou un frère tombé à l'ennemi", canonSource: "Devoir du clan jouable ; technologie perdue dans Concrete Jungle, corps de Scar emporté dans AVP", gravity: "blame", repeatGravity: "judgment" },
+  { id: "self-destruct-inhabited", label: "Autodestruction dans une zone habitée", canonSource: "Interdit du clan jouable ; l'échec de Scarface dans Concrete Jungle expose la technologie aux humains", gravity: "judgment" },
+  { id: "steal-merit-or-trophy", label: "Voler un mérite ou un trophée", canonSource: "Interdit du clan jouable ; précédent de Two-Stripes conservé par la bible de campagne", gravity: "judgment" },
 ]);
 const INFRACTION_BY_ID = Object.fromEntries(INFRACTIONS_V147.map(d => [d.id, d])) as Record<InfractionKindV147, InfractionDefinitionV147>;
 
@@ -424,6 +425,22 @@ export interface RecordInfractionInputV147 {
   witnesses: readonly TribunalWitnessV147[]; traces: readonly TribunalTraceV147[];
   recordedAt: string;
 }
+
+/** Ordinary campaign writes cannot erase or rewrite already recorded acts or verdicts. */
+export function keepsTribunalDossierV147(
+  previous: HonorTribunalV147 | null | undefined, requested: HonorTribunalV147 | null | undefined,
+): boolean {
+  if (!previous) return true;
+  return previous.infractions.every(before => {
+    const after = requested?.infractions.find(item => item.id === before.id);
+    return !!after && (before.verdictId === null || after.verdictId === before.verdictId) &&
+      JSON.stringify({ ...before, verdictId: null }) === JSON.stringify({ ...after, verdictId: null });
+  }) && previous.verdicts.every(before => {
+    const after = requested?.verdicts.find(item => item.id === before.id);
+    return !!after && JSON.stringify(before) === JSON.stringify(after);
+  });
+}
+
 /** Enregistre un acte réellement commis. Retourne null si l'entrée est invalide ou le registre plein. */
 export function recordInfractionV147(value: HonorTribunalV147 | null | undefined, input: RecordInfractionInputV147):
     { tribunal: HonorTribunalV147; infractionId: string } | null {

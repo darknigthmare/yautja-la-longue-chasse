@@ -53,12 +53,12 @@ export default function useHomeworldCntlipV77(options:Options) {
     siteRef.current=id;setSiteId(id);
     const pending=normalizeCntlipLedgerV77(current.progressRef.current.cntlipV77)?.state.pending;
     seatedRef.current=pending?.siteId===id?id:null;setSeated(seatedRef.current===id);
-    writePausedRef.current=false;setWritePaused(false);setMessage(pending?.siteId===id?'La portion réservée reprend ici ; aucune nouvelle coupe n’est consommée.':'Cette réception et son hôte sont des créations originales du clan.');return true;
+    writePausedRef.current=false;setWritePaused(false);setMessage(pending?.siteId===id?'Ta coupe t’attend à cette table ; reprends le geste là où tu l’avais laissé.':'L’hôte te réserve une place près de la table. Les récits peuvent attendre que tu t’installes.');return true;
   },[]);
   const leave=useCallback(()=>{siteRef.current=null;setSiteId(null);seatedRef.current=null;setSeated(false);},[]);
   const install=useCallback(()=>{
     if(!context().safe||!context().sceneActive)return;
-    seatedRef.current=siteRef.current;setSeated(true);setMessage('Tu t’arrêtes auprès de la table. Les gestes natifs assis et de boisson ne sont pas encore produits.');
+    seatedRef.current=siteRef.current;setSeated(true);setMessage('Tu prends place auprès de la table, tes armes maintenues hors du passage.');
   },[context]);
   useEffect(()=>{
     let request=0,previous:number|null=null,accumulated=0;

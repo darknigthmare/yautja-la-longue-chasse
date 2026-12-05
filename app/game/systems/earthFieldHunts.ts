@@ -7,8 +7,8 @@ export const EARTH_HUNT_ACTIONS = {
   dodge: "Esquiver",
   feint: "Feinter la garde",
   pursue: "Couper la fuite",
-  spare: "Épargner la cheffe et offrir un gage",
-  finish: "Conclure le duel loyal",
+  spare: "Épargner et rompre l’affrontement",
+  finish: "Conclure l’affrontement",
   identify: "Identifier la prise",
   harvest: "Prélever et sceller",
 } as const;
@@ -24,7 +24,12 @@ export type EarthFieldHunt = {
   rule: string;
   vitality: number;
   cues: readonly Cue[];
-  duel?: { yield: string; spare: string; defeat: string; surrenderRequired?: boolean; spareLabel?: string };
+  duel?: {
+    yield: string; spare: string; defeat: string; surrenderRequired?: boolean; spareLabel?: string;
+    /** Authored scene state, not a save field: the opponent has abandoned their
+     * weapon before the player chooses the final act. Recording depends on equipment. */
+    defenselessAtDecision?: boolean;
+  };
 };
 export type EarthFieldHuntView = {
   phase: "duel" | "decision" | "down" | "identified" | "secured" | "honored" | "escaped" | "defeated";
@@ -41,7 +46,7 @@ const point = (x: number, lane: EarthFieldPoint["lane"]): EarthFieldPoint => ({ 
 
 export const NORILSK_DUEL_HUNT = {
   sourceId: "T-CT-19A", target: "Mira Varga-Echeverría", trophy: "Insigne de Mira Varga-Echeverría",
-  rule: "Combat loyal dans les tunnels. Brise sa garde pour décider de l’issue.",
+  rule: "Affrontement dans les tunnels. Brise sa garde pour décider de l’issue.",
   vitality: 3,
   cues: [
     cue("danger", "Le fusil multispectral balaie le tunnel. Attends son tir puis quitte sa ligne."),
@@ -49,8 +54,10 @@ export const NORILSK_DUEL_HUNT = {
     cue("charge", "Elle lâche le fusil et charge au couteau. Prépare la parade."),
   ],
   duel: {
-    yield: "Mira tombe à genoux et lâche son couteau. Tu peux lui offrir le salut ou conclure le duel.",
-    spare: "Mira repart vivante avec le gage. Ramène le rapport « Honorée » au dépôt.",
+    defenselessAtDecision: true,
+    spareLabel: "Épargner Mira et offrir le gage",
+    yield: "Mira tombe à genoux, lâche son couteau et ouvre les mains. Tu peux lui laisser le gage ; la frapper maintenant serait tuer une adversaire sans défense.",
+    spare: "Tu retires ta lame et poses le gage. Mira laisse son couteau au sol, prend le gage et repart vivante. Ramène le rapport « Honorée » au dépôt.",
     defeat: "Mira te désarme. L’équipe ARGOS t’emporte en cellule.",
   },
 } satisfies EarthFieldHunt;
@@ -249,11 +256,20 @@ export function earthHuntActions(state: EarthFieldHuntView, hunt?: EarthFieldHun
   }
 }
 
+export function earthHuntActionLabel(hunt: EarthFieldHunt, action: EarthHuntAction): string {
+  if (action === "spare" && hunt.duel?.spareLabel) return hunt.duel.spareLabel;
+  if (action === "finish" && hunt.duel?.defenselessAtDecision) return "Tuer après désarmement";
+  if (action === "harvest" && !hunt.trophy) return "Sceller la preuve du duel";
+  return EARTH_HUNT_ACTIONS[action];
+}
+
 export function advanceEarthHunt(hunt: EarthFieldHunt, state: EarthFieldHuntView, action: EarthHuntAction): EarthFieldHuntView | null {
   if (!earthHuntActions(state, hunt).includes(action)) return null;
   if (action === "spare") return hunt.duel ? { ...state, phase: "honored", lastEvent: hunt.duel.spare } : null;
-  if (action === "finish") return hunt.duel ? { ...state, phase: "down", lastEvent: hunt.target + " tombe en combat loyal." } : null;
-  if (action === "identify") return { ...state, phase: "identified", lastEvent: "Le biomask authentifie la provenance. " + hunt.target + " · " + hunt.sourceId + "." };
+  if (action === "finish") return hunt.duel ? { ...state, phase: "down", lastEvent: hunt.duel.defenselessAtDecision
+    ? "Tu frappes " + hunt.target + " après son désarmement. Son arme reste au sol."
+    : hunt.target + " tombe au terme de l’affrontement." } : null;
+  if (action === "identify") return { ...state, phase: "identified", lastEvent: "Tu compares la prise aux repères de l’affrontement. " + hunt.target + " · " + hunt.sourceId + "." };
   if (action === "harvest") return { ...state, phase: "secured", lastEvent: hunt.trophy
     ? hunt.trophy + " prélevé et placé en coffre. Rejoins un dépôt pour l’archiver."
     : "La preuve du duel est scellée. Rejoins le dépôt de l’arête." };
@@ -292,6 +308,7 @@ export function earthFieldHuntTrophies(archives: Readonly<Record<string, EarthFi
     const recovered = hunt.duel?.surrenderRequired ? "honored" : "secured";
     if (view.hunt?.phase !== recovered) return [];
     if (contract.id === NORILSK_DUEL_HUNT.sourceId && (!view.argosDuel || view.choices["issue-duel"] !== "conclure")) return [];
-    return [{ id: contract.id, sourceId: hunt.sourceId, region: contract.region, target: hunt.target, title: hunt.trophy }];
+    return [{ id: contract.id, sourceId: hunt.sourceId, region: contract.region, target: hunt.target, title: hunt.trophy,
+      ...(hunt.duel?.defenselessAtDecision && view.hunt.phase === "secured" ? { contested: true as const } : {}) }];
   });
 }

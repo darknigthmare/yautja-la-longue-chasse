@@ -14,9 +14,9 @@ const KEYS: Record<string, PrologueActionV219> = {
   ArrowRight: 'right', d: 'right', e: 'act', Enter: 'act', ' ': 'wait',
 };
 const CLOSING: Record<BlackGodGestureV162, string> = {
-  partir: 'Le chasseur franchit le seuil. Le Black Warrior le réclame ; la longue chasse demeure.',
-  accueillir: 'Le jeune chasseur entre au foyer. Le Black Warrior réclame l’ancien ; la longue chasse demeure.',
-  transmettre: 'L’arme change de mains. Le Black Warrior réclame celui qui l’a portée ; la longue chasse demeure.',
+  partir: 'Le chasseur franchit le seuil. Dans le récit que garde son clan, le Black Warrior le réclame ; la longue chasse demeure.',
+  accueillir: 'Le jeune chasseur entre au foyer. Le clan raconte que le Black Warrior réclame l’ancien ; la longue chasse demeure.',
+  transmettre: 'L’arme change de mains. Selon la tradition du clan, le Black Warrior réclame celui qui l’a portée ; la longue chasse demeure.',
 };
 
 /** V222 · Épilogue R2-M060 joué après le sacrifice (hors canon) : traverser son lieu, un dernier geste. Rien n’est écrit. */

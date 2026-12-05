@@ -54,7 +54,7 @@ import { isFutureRegionalLoopM014, isRegionalLoopSuccessorM014, regionalLoopMatc
 import { archiveTransferPending } from "./systems/archiveTransferGuard";
 import { defaultJusticeProgress, normalizeJusticeProgress } from "./systems/justice";
 import {
-  applyTribunalActionV147, effectiveRankV147, normalizeHonorTribunalV147, recordInfractionV147,
+  applyTribunalActionV147, effectiveRankV147, keepsTribunalDossierV147, normalizeHonorTribunalV147, recordInfractionV147,
   tribunalVersionStatusV147, type RecordInfractionInputV147, type TribunalActionResultV147, type TribunalActionV147,
 } from "./systems/honorTribunalV147";
 import { defaultHomeworldProgress, normalizeHomeworldProgress } from "./systems/homeworld";
@@ -86,6 +86,7 @@ import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
   inspectEarthOkavangoV171 } from "./systems/earthOkavangoV171";
+import { earthHuntInfractionV171 } from "./systems/earthHuntInfractionV171";
 import { shipReceiptV161 } from "./systems/shipReceiptV161";
 import { inspectClanShipDocking } from "./systems/clanShipDocking";
 import { evaluateClanShipAccess, evaluateClanShipOperationsCampaign, inspectClanShipOperations } from "./systems/clanShipOperations";
@@ -2476,6 +2477,9 @@ function persistCampaign(
       }
       const previousEarth = previous.earthV171;
       const requestedEarth = requested.earthV171;
+      if (!keepsTribunalDossierV147(previous.tribunalV147, requested.tribunalV147)) {
+        return failed("save-conflict", previous);
+      }
       if (JSON.stringify(previousEarth ?? null) !== JSON.stringify(requestedEarth ?? null)) {
         const hull = shipReceiptV161(previous).receipt;
         const access = hull && earthOkavangoAccessV171(previous, hull.shipId);
@@ -2567,6 +2571,13 @@ function persistCampaign(
 
   let snapshot = requested;
   if (!replaceExisting) {
+    const infraction = earthHuntInfractionV171(previous, snapshot);
+    if (infraction) {
+      const recorded = recordInfractionV147(snapshot.tribunalV147, infraction);
+      // The action and its mask record must persist together, including retries.
+      if (!recorded) return failed("save-conflict", previous ?? requested);
+      snapshot = { ...snapshot, tribunalV147: recorded.tribunal };
+    }
     const earth = requested.earthV171;
     const lastEarthOrder = earth?.orders.at(-1);
     if (previous && earth && lastEarthOrder?.kind === "field-argos" &&
