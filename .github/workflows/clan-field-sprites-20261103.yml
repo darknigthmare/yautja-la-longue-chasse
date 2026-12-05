@@ -52,6 +52,7 @@ jobs:
             /public/game/companions/actors-v1/manifest.json
             /public/game/assets/clan-field-20261103/
             /public/audio/manifest.json
+            /public/audio/sfx/
             /public/game/clan-ship/props/archive-terminal-v1.webp
             /public/game/clan-ship/props/armory-rack-v1.webp
             /public/game/clan-ship/props/council-table-v1.webp
