@@ -37,8 +37,8 @@ export const CNTLIP_MEMORIES_V77 = [
   { id: 'leader-weight-of-name', participantId: 'court-table-herald', siteId: 'council-gathering', minimumRank: 'elite', title: 'Le poids d’un nom', text: 'Le porte-parole décrit les obligations de la cour locale envers ses délégations. Il ne parle ni à la place du chef, ni au nom de tous les Yautja. Personnage et récit originaux du jeu.' },
 ] as const;
 export type CntlipMemoryIdV77 = typeof CNTLIP_MEMORIES_V77[number]['id'];
-export type CntlipRankV77 = 'youngling' | 'unblooded' | 'young-blood' | 'blooded' | 'elite' | 'elder' | 'ancient';
-const ranks: readonly CntlipRankV77[] = ['youngling', 'unblooded', 'young-blood', 'blooded', 'elite', 'elder', 'ancient'];
+export type CntlipRankV77 = 'youngling' | 'unblooded' | 'young-blood' | 'blooded' | 'adjutant' | 'elite' | 'elder' | 'ancient';
+const ranks: readonly CntlipRankV77[] = ['youngling', 'unblooded', 'young-blood', 'blooded', 'adjutant', 'elite', 'elder', 'ancient'];
 
 export const CNTLIP_QUEST_OUTLINES_V77 = [
   { id: 'empty-vessel', title: 'Le récipient vide', status: 'outline-not-playable', prerequisite: 'Real NPC invitation and an authored unfinished hunt, neither supplied by drinking.' },

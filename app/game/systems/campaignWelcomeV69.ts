@@ -1,9 +1,44 @@
 import type { SaveGame } from '../types';
 import { canVisitHomeworldVillagesV69 } from './homeworldAccessV69';
+import { chronicleUsesLegacyRiteOrder } from './clanChronicle';
 /** Wayfinding follows completed chapters; reading it grants no progress. */
 export function campaignWelcomeV69(save: SaveGame) {
   if(!save.prologue) return {title:'Chasseur indépendant — La cité du clan',intro:'Ton parcours antérieur reste conservé.',next:'Les villages, les commanditaires et les archives publiques gardent leurs propres conditions de progression.'};
   const villages=canVisitHomeworldVillagesV69(save);
+  // Bible order (BIBLE_DE_CAMPAGNE.md, « Campagne révisée lore 1:1 », decision of 5 December 2026):
+  // the cohort gives no rank; Young Blood comes from the Quatza-Rij in trio and the
+  // mask ceremony, before the Temple des Trois Ombres (pyramid, Blooded).
+  // Journeys on the legacy order (Young Blood by the unguided hunt) keep the texts below.
+  if(save.soloV68?.status==='completed'&&!chronicleUsesLegacyRiteOrder(save.prologue.chronicle)){
+    const masked=save.prologue.chronicle.rites.some(rite=>rite.id==='quatza-rij-mask-ceremony');
+    if(save.soloV70?.status==='completed') return {
+      title:'Young Blood — Temple des Trois Ombres, acte I',
+      intro:'Le premier acte du temple, ses salles et ses profondeurs sont rapportés au maître.',
+      next:'Le rite de la pyramide attend ta triade : chacun doit tuer son Xénomorphe avant la marque à l’acide. Aucun vaisseau personnel ni rang Blooded ne vient de cette ouverture.',
+    };
+    if(masked) return {
+      title:'Young Blood — La cérémonie du masque',
+      intro:'Les Anciens, portant le masque cérémoniel du Quatza-Rij, ont reçu le crâne et nommé la triade. Les trois cercles sont tracés sur ton armure.',
+      next:'Rejoins le maître à la Maison des Terrasses pour ouvrir le Temple des Trois Ombres. La pyramide décidera du rang Blooded et du vaisseau personnel.',
+    };
+    if(save.soloV90?.status==='completed') return {
+      title:'Unblooded — La préparation de triade rapportée',
+      intro:save.soloV90.checkpoint.result==='success'
+        ? 'La triade a observé les charges du drone, combattu ensemble puis rapporté son exercice au vétéran.'
+        : 'La triade a rapporté son exercice au vétéran. Ce retour est conservé sans victoire inventée.',
+      next:'Ouvre le dossier de campagne : chasse le Quatza-Rij à trois sur le monde natal, présente la peau, le crâne et tes deux partenaires aux témoins, puis rejoins la cérémonie du masque. Tu es encore Unblooded.',
+    };
+    if(save.soloV69?.status==='completed') return {
+      title:'Unblooded — Les seuils maîtrisés',
+      intro:'La préparation au Premier Sang est attestée : observation, progression discrète, sas et retour du jeune au refuge.',
+      next:'Rejoins Saar et Vek pour la préparation de triade : le Quatza-Rij se chasse à trois, avant le Temple. Les villages et leurs commanditaires restent accessibles.',
+    };
+    return {
+      title:'Unblooded — La cohorte reconnue',
+      intro:'Ta cohorte est revenue avec ses deux compagnons. Le clan la reconnaît, sans rang : Young Blood viendra du Quatza-Rij chassé en trio.',
+      next:'Rejoins le maître à la Maison des Terrasses pour préparer Les Seuils du Premier Sang. Tu peux aussi visiter les villages ordinaires à pied et prendre leurs commandes au marché. Le vaisseau personnel attend le rite Blooded.',
+    };
+  }
   if(save.soloV90?.status==='completed') return {
     title:'Young Blood — La préparation de triade rapportée',
     intro:save.soloV90.checkpoint.result==='success'

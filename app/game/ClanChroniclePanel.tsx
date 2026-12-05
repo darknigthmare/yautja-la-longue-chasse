@@ -36,6 +36,9 @@ import QuatzaRijScene from './QuatzaRijScene';
 import { canEnterQuatza, type QuatzaCommand } from './systems/quatzaRij';
 import { soloV70HuntAdmissionM017 } from './systems/campaignSoloV70';
 import { canEnterEliteMastery, type MasteryCommand, type MasteryResponse } from "./systems/eliteMasteryV170";
+import QuatzaMaskCeremonyL03 from "./QuatzaMaskCeremonyL03";
+import { quatzaMaskCeremonyHeldL03, quatzaMaskCeremonyReadyL03, type QuatzaMaskCeremonyGesture, type QuatzaMaskCeremonyResult } from "./systems/quatzaMaskCeremonyL03";
+import { chronicleUsesLegacyRiteOrder } from "./systems/clanChronicle";
 
 const regions = [
   ["Désert", "Unblooded", "Dunes, oueds, citerne tribale et canyons de chasse."],
@@ -68,7 +71,7 @@ function HomeworldRegionArt({ name }: { name: string }) {
 
 /** The dossier presents receipts and delegates each playable rite to its campaign owner. */
 export default function ClanChroniclePanel({
-  save, onClose, onGameReserveV66, reserveSurveyPanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand,
+  save, onClose, onGameReserveV66, reserveSurveyPanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand, onMaskCeremony,
 }: {
   save: SaveGame;
   onClose: () => void;
@@ -83,20 +86,24 @@ export default function ClanChroniclePanel({
   quatzaSuspended?: boolean;
   onBloodedTempleCommand?: (command: TempleCommandV174) => { ok: boolean; notice: string };
   onEliteRecognitionCommand?: (command: EliteRecognitionCommand) => EliteRecognitionResponse;
+  /** L-03: files the mask ceremony (Young Blood) once the full scene was played. */
+  onMaskCeremony?: (gestures: readonly QuatzaMaskCeremonyGesture[]) => QuatzaMaskCeremonyResult;
 }) {
   const [section, setSection] = useState<"journey" | "worlds" | "humans" | "companions">("journey");
   const [query, setQuery] = useState("");
-  const [activeRite, setCampaignRite] = useState<"mentoring" | "passage" | "assembly" | "mastery" | "quatza-triad" | "quatza-solo" | "blooded-temple" | "elite-recognition" | "elite-clan-rites" | null>(null);
+  const [activeRite, setCampaignRite] = useState<"mentoring" | "passage" | "assembly" | "mastery" | "quatza-triad" | "quatza-solo" | "mask-ceremony" | "blooded-temple" | "elite-recognition" | "elite-clan-rites" | null>(null);
   const proofs = elderAssemblyProofs(save);
   const triadAvailable = !!onQuatzaCommand && (!!save.quatzaRij?.expeditions.triad || canEnterQuatza(save, 'triad'));
   const soloAvailable = !!onQuatzaCommand && (!!save.quatzaRij?.expeditions.solo || canEnterQuatza(save, 'solo'));
   const templeAdmission = soloV70HuntAdmissionM017(save);
   const closeCampaignRite = () => setCampaignRite(null);
-  const toggleCampaignRite = (rite: "mentoring" | "passage" | "assembly" | "mastery" | "quatza-triad" | "quatza-solo" | "blooded-temple" | "elite-recognition" | "elite-clan-rites") =>
+  const maskCeremonyAvailable = !!onMaskCeremony && (quatzaMaskCeremonyReadyL03(save) || quatzaMaskCeremonyHeldL03(save));
+  const toggleCampaignRite = (rite: "mentoring" | "passage" | "assembly" | "mastery" | "quatza-triad" | "quatza-solo" | "mask-ceremony" | "blooded-temple" | "elite-recognition" | "elite-clan-rites") =>
     setCampaignRite(current => current === rite ? null : rite);
   const chronicle = useMemo(() => save.prologue?.chronicle ?? migrateV35ClanChronicle(save), [save]);
   const rankDossier = useMemo(() => rankRiteDossierV168(save), [save]);
   const narrativeRank = getChronicleRank(chronicle) ?? "youngling";
+  const legacyRiteOrder = chronicleUsesLegacyRiteOrder(chronicle);
   const results = useMemo(() => {
     const search = fold(query.trim());
     return concepts.entries.filter(entry => fold(`${entry.id} ${entry.profile} ${entry.weapon}`).includes(search));
@@ -116,7 +123,7 @@ export default function ClanChroniclePanel({
     {section === "journey" && <div>
       <aside className={styles.legacy} data-chronicle-legacy-rank={chronicle.legacyRecognition?.rankId ?? "none"}>
         <h3>{save.prologue ? "Chronique de jeunesse" : "Campagne existante préservée"}</h3>
-        <p>{save.profile.hunterName} · {save.prologue ? (narrativeRank === "young-blood" ? "Reconnaissance locale de la cohorte" : CHRONICLE_RANK_LABELS[narrativeRank]) : CHRONICLE_RANK_LABELS[save.profile.rankId]} · {save.profile.honor} honneur · {save.statistics.missionsCompleted} mission(s) terminée(s).</p>
+        <p>{save.profile.hunterName} · {save.prologue ? (narrativeRank === "young-blood" && legacyRiteOrder ? "Young Blood · reconnaissance de la cohorte (ordre antérieur)" : CHRONICLE_RANK_LABELS[narrativeRank]) : CHRONICLE_RANK_LABELS[save.profile.rankId]} · {save.profile.honor} honneur · {save.statistics.missionsCompleted} mission(s) terminée(s).</p>
         <p>{save.prologue ? "Le rang narratif vient du prologue et de ses rites réellement enregistrés. Aucun honneur adulte, biomask ou vaisseau n’est accordé par la nurserie." : "Cette reconnaissance historique ne valide pas rétroactivement les nouveaux rites. Le grade affiché appartient à la carrière adulte. Les actes du parcours du clan figurent dans le registre ci-dessous."}</p>
       </aside>
       <div className={styles.opening}><p className={styles.eyebrow}>OUVERTURE · YOUNGLING</p><h3>L’Arène de la nurserie</h3><p>Duel d’enfance sans HUD, vision rouge, orange et jaune. Maintien « Prêt », poings, prises, petites lames détachées et victoire au KO. La caméra révèle ensuite la nurserie bâtie autour du squelette sec et évidé d’un scolopendre géant, puis la lune rouge.</p><p>Le titre reste <strong>Yautja: The Long Hunt</strong>. Le passage Unblooded précède l’arrivée à la cité, le dojo, le premier biomask, les baraquements et le premier réveil.</p></div>
@@ -156,7 +163,11 @@ export default function ClanChroniclePanel({
             {triadAvailable ? <button type="button" data-quatza-open="triad" onClick={() => toggleCampaignRite("quatza-triad")}
               aria-controls="quatza-expedition-triad" aria-expanded={activeRite === "quatza-triad"}>
               {activeRite === "quatza-triad" ? "Replier la chasse en triade" : "Ouvrir la chasse en triade"}</button> :
-              <p>Le départ s’ouvre après la répétition du trio, au rang Young Blood.</p>}
+              <p>{legacyRiteOrder ? "Le départ s’ouvre après la répétition du trio, au rang Young Blood."
+                : "Le départ s’ouvre aux Unblooded après les Seuils du Premier Sang et la préparation de triade. Le Temple vient ensuite."}</p>}
+            {maskCeremonyAvailable && <button type="button" data-open-mask-ceremony
+              aria-expanded={activeRite === "mask-ceremony"} onClick={() => toggleCampaignRite("mask-ceremony")}>
+              {quatzaMaskCeremonyHeldL03(save) ? "Relire la cérémonie du masque" : "La cérémonie du masque"}</button>}
           </li>
           <li>
             <h4>Blooded · L-04</h4>
@@ -166,7 +177,8 @@ export default function ClanChroniclePanel({
                 aria-expanded={activeRite === "blooded-temple"} onClick={() => toggleCampaignRite("blooded-temple")}>
                 Le rite de la pyramide
               </button> :
-              <p>Le temple s’ouvre après la Vanne de Quarantaine et le compte rendu complet du trio.</p>}
+              <p>{legacyRiteOrder ? "Le temple s’ouvre après la Vanne de Quarantaine et le compte rendu complet du trio."
+                : "Le temple s’ouvre aux Young Blood, après la cérémonie du masque, puis le premier acte et ses profondeurs."}</p>}
             {activeRite !== "blooded-temple" && save.bloodedTempleV174 && <BloodedHuntReportM017 record={bloodedHuntRecordM017(save)} />}
           </li>
           {onMasteryCommand && (canEnterEliteMastery(save) || save.eliteMasteryV170) && <li>
@@ -236,6 +248,8 @@ export default function ClanChroniclePanel({
       {(activeRite === "quatza-triad" || activeRite === "quatza-solo") && onQuatzaCommand &&
         <QuatzaRijScene key={save.createdAt + ':' + activeRite} mode={activeRite === "quatza-triad" ? "triad" : "solo"}
           save={save} onCommand={onQuatzaCommand} suspended={quatzaSuspended} />}
+      {activeRite === "mask-ceremony" && onMaskCeremony && <QuatzaMaskCeremonyL03 key={save.createdAt}
+        save={save} onComplete={onMaskCeremony} onClose={closeCampaignRite} suspended={!!quatzaSuspended} />}
       {activeRite === "mastery" && onMasteryCommand && <EliteMastery key={save.createdAt}
         save={save} onCommand={onMasteryCommand} onClose={closeCampaignRite} />}
       {activeRite === "mentoring" && onMentoringCommand && <ElderMentoring key={save.createdAt}
@@ -246,13 +260,14 @@ export default function ClanChroniclePanel({
         save={save} onCommand={onAssemblyCommand} onClose={closeCampaignRite} />}
       <h3 className={styles.subheading}>Reconnaissances enregistrées dans la chronique</h3>
       <ol className={styles.rites}>
-        {CHRONICLE_RITES.filter(rite => rite.id === "nursery-recognition" || rite.id === "unguided-hunt-recognition" ||
+        {CHRONICLE_RITES.filter(rite => rite.id === "nursery-recognition" ||
+          (rite.id === (legacyRiteOrder ? "unguided-hunt-recognition" : "quatza-rij-mask-ceremony")) ||
           chronicle.rites.some(receipt => receipt.id === rite.id)).map(rite => {
           const evaluation = evaluateChroniclePromotion(chronicle, rite.id);
           return <li key={rite.id} data-chronicle-rite={rite.id}>
             <span className={styles.badge}>{chronicle.rites.some(receipt => receipt.id === rite.id) ? "Rite enregistré" : rite.id === "nursery-recognition" ? "Duel et titre à achever" : "Mission à produire"}</span>
-            <h4>{rite.id === "unguided-hunt-recognition" ? "Reconnaissance locale de la cohorte" :
-              rite.grantsRankId ? CHRONICLE_RANK_LABELS[rite.grantsRankId] : "Adjutant · fonction de second de chasse"}</h4>
+            <h4>{rite.id === "unguided-hunt-recognition" ? "Young Blood · reconnaissance de la cohorte (ordre antérieur)" :
+              rite.grantsRankId ? CHRONICLE_RANK_LABELS[rite.grantsRankId] : rite.label}</h4>
             <p>{rite.label}</p>
             <details><summary>Conditions du parcours narratif</summary><ul>{evaluation.missing.map(item => <li key={item.id}>{item.label}</li>)}</ul></details>
           </li>;
@@ -260,7 +275,7 @@ export default function ClanChroniclePanel({
       </ol>
       <div className={styles.cards}>
         <article tabIndex={0}><h3>Le premier vaisseau</h3><p>Remise après le rite Blooded. Avant cela, vie sur la planète mère et transports du clan. La triade retrouve ses armes à plasma dans la pyramide.</p></article>
-        <article tabIndex={0}><h3>Warp Universe</h3><p>Expérience sur plusieurs mondes, nomination Adjutant, quête et installation du module. Les seuils chiffrés proposés restent à équilibrer ; l’honneur seul n’ouvre pas le portail.</p></article>
+        <article tabIndex={0}><h3>Warp Universe</h3><p>Expérience sur plusieurs mondes, rang Adjutant (Level 4), quête et installation du module. Les seuils chiffrés proposés restent à équilibrer ; l’honneur seul n’ouvre pas le portail.</p></article>
         <article tabIndex={0}><h3>Compagnons</h3><p>Rencontrer, recruter puis affecter. Aucun occupant ni compartiment gratuit à bord. Une affectation demande un vaisseau réel et un réaménagement au port ; un allié déployé n’est pas présent simultanément dans sa cabine.</p></article>
       </div>
       <p className={styles.footnote}>Tradition originale du clan jouable, pas une hiérarchie universelle de la franchise. Elder et Ancient sont distincts ; leur reconnaissance dépend aussi du temps et de la transmission. « Premium » décrit le développement narratif des héros, sans achat.</p>

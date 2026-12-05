@@ -136,7 +136,8 @@ import { commitEarthOkavangoV171, earthOkavangoAccessV171, inspectEarthOkavangoV
 import { actShipAcquisitionV89, normalizeShipAcquisitionV89, shipAcquisitionEligibleV89, shipAcquisitionSceneFactsV89, type ShipAcquisitionContextV89, type ShipAcquisitionActionV89, type ShipAcquisitionResultV89 } from './systems/shipAcquisitionV89';
 import { withNurseryCheckpoint, withNurseryCompletion } from "./systems/nurseryCampaign";
 import type { NurseryState, NurseryCompletionReceipt } from "./systems/nurseryPrologue";
-import { getChronicleRank, CHRONICLE_RANK_LABELS, recordChronicleEvidence, CHRONICLE_EVIDENCE } from "./systems/clanChronicle";
+import { getChronicleRank, CHRONICLE_RANK_LABELS, recordChronicleEvidence, CHRONICLE_EVIDENCE, chronicleUsesLegacyRiteOrder } from "./systems/clanChronicle";
+import { completeQuatzaMaskCeremonyL03, quatzaMaskCeremonyReadyL03, type QuatzaMaskCeremonyGesture } from "./systems/quatzaMaskCeremonyL03";
 import campaignMenuStyles from "./CampaignMainMenu.module.css";
 import CampaignFrontEnd, { type CampaignSessionEntry } from "./CampaignFrontEnd";
 import { CampaignSavePanel } from "./CampaignMainMenu";
@@ -1249,7 +1250,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       else if (soloV66NeedsScene(loadedSave.soloV66)) { setScreen("solo-v66"); setNewGamePhase(null); setHubLocation("homeworld"); }
       else if (loadedSave.youthTraining && (youthCampaignNeedsScene(loadedSave.youthTraining) || entry.location === "youth-training")) { setScreen("youth-training"); setNewGamePhase(null); setHubLocation("homeworld"); }
       else if (loadedSave.prologue?.status === "completed" && (entry.location === "prologue" || entry.location === "youth-training" ||
-        !["blooded", "elite", "elder", "ancient"].includes(getChronicleRank(loadedSave.prologue.chronicle) ?? ""))) { setScreen("homeworld"); setHubLocation("homeworld"); }
+        !["blooded", "adjutant", "elite", "elder", "ancient"].includes(getChronicleRank(loadedSave.prologue.chronicle) ?? ""))) { setScreen("homeworld"); setHubLocation("homeworld"); }
       const worldResume = campaignWorldResumeV70(loadedSave, entry.location);
       if (worldResume) {
         if (worldResume === "homeworld-expedition" || worldResume === "glass-desert-expedition" || worldResume === "homeworld-passage-v67") expeditionOwnerRef.current = loadedSave.createdAt;
@@ -1259,7 +1260,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       // the departure deck. Active story/travel and suspended hunts retain priority.
       if ((!worldResume || worldResume === "homeworld") && entry.location !== "mission" && entry.location !== "new-game" &&
           (entry.location === "clan-ship" || loadedSave.clanShipDocking?.status === "aboard" || loadedSave.clanShipDocking?.status === "approach") &&
-          (!loadedSave.prologue || (loadedSave.prologue.status === "completed" && ["blooded", "elite", "elder", "ancient"].includes(getChronicleRank(loadedSave.prologue.chronicle) ?? ""))) &&
+          (!loadedSave.prologue || (loadedSave.prologue.status === "completed" && ["blooded", "adjutant", "elite", "elder", "ancient"].includes(getChronicleRank(loadedSave.prologue.chronicle) ?? ""))) &&
           !youthCampaignNeedsScene(loadedSave.youthTraining) && !soloV66NeedsScene(loadedSave.soloV66) && !soloV67NeedsScene(loadedSave.soloV67) &&
           !soloV68NeedsScene(loadedSave.soloV68) && !soloV69NeedsScene(loadedSave.soloV69) && !soloV70NeedsScene(loadedSave.soloV70) && !soloV90NeedsScene(loadedSave.soloV90)) {
         setHubLocation("clan-ship"); setNewGamePhase(null); setScreen("clan-ship");
@@ -1275,7 +1276,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if ((!worldResume || worldResume === 'homeworld') && entry.location !== 'mission' && entry.location !== 'new-game' &&
           loadedSave.wolfCastle && loadedSave.wolfCastle.status !== 'departed' &&
           (!loadedSave.prologue || (loadedSave.prologue.status === 'completed' &&
-            ['blooded', 'elite', 'elder', 'ancient'].includes(getChronicleRank(loadedSave.prologue.chronicle) ?? ''))) &&
+            ['blooded', 'adjutant', 'elite', 'elder', 'ancient'].includes(getChronicleRank(loadedSave.prologue.chronicle) ?? ''))) &&
           !youthCampaignNeedsScene(loadedSave.youthTraining) && !soloV90NeedsScene(loadedSave.soloV90) &&
           !soloV70NeedsScene(loadedSave.soloV70) && !soloV69NeedsScene(loadedSave.soloV69) &&
           !soloV68NeedsScene(loadedSave.soloV68) && !soloV67NeedsScene(loadedSave.soloV67) && !soloV66NeedsScene(loadedSave.soloV66)) {
@@ -2331,6 +2332,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       persistSocialProgress({ quatzaRij: result.state });
   }, [elderRiteAvailable, persistSocialProgress]);
 
+  // L-03: one durable write once the whole mask ceremony was played (Young Blood).
+  const onQuatzaMaskCeremony = useCallback((gestures: readonly QuatzaMaskCeremonyGesture[]) => {
+    if (!elderRiteAvailable()) return { ok: false as const, message: "Rouvre la salle depuis le dossier de la campagne active." };
+    const outcome = completeQuatzaMaskCeremonyL03(saveRef.current, gestures);
+    if (!outcome.ok) return outcome;
+    return persistSocialProgress({ prologue: outcome.prologue })
+      ? outcome : { ok: false as const, message: "La cérémonie attend la confirmation de sauvegarde. Réessaie le dernier geste." };
+  }, [elderRiteAvailable, persistSocialProgress]);
+
   const onElderPassageCommand = useCallback((command: PassageCommand): PassageResponse => {
     if (!elderRiteAvailable()) return { ok: false, message: "Rouvre le dossier lorsque la campagne sera disponible." };
     const result = commitElderPassageJudgment(saveRef.current, command);
@@ -3056,7 +3066,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
       const chronicle = saveRef.current.prologue?.chronicle;
       if (chronicle && ["deck", "ship", "clan-ship", "map", "mission", "briefing", "title", "armory", "customization", "training", "medbay", "pit", "pit-narrative", "game-reserve"].includes(next) &&
-          !["blooded", "elite", "elder", "ancient"].includes(getChronicleRank(chronicle) ?? "")) {
+          !["blooded", "adjutant", "elite", "elder", "ancient"].includes(getChronicleRank(chronicle) ?? "")) {
         setToast("Le vaisseau personnel et les chasses autonomes attendent le rite Blooded. Ton apprentissage se poursuit sur le Homeworld."); return;
       }
       void playSound("ui");
@@ -3079,7 +3089,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     if ((current.wolfCastle && current.wolfCastle.status !== 'departed') || current.planetArrival) return;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !gameFocusedV89 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || resumableHunt) return;
-    if (current.prologue && !["blooded", "elite", "elder", "ancient"].includes(getChronicleRank(current.prologue.chronicle) ?? "")) return;
+    if (current.prologue && !["blooded", "adjutant", "elite", "elder", "ancient"].includes(getChronicleRank(current.prologue.chronicle) ?? "")) return;
     const personalShipId = loadShipProgression(current).selectedShipId;
     const state = normalizeClanShipDocking(current.clanShipDocking, current.createdAt, personalShipId);
     if (!state) { setToast("L’escale ne peut pas être relue. Les données restent intactes."); return; }
@@ -3132,7 +3142,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !gameFocusedV89 || settingsOpen ||
         archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || resumableHunt || current.planetArrival ||
         (current.clanShipDocking && current.clanShipDocking.status !== 'free-flight')) return;
-    if (current.prologue && !['blooded', 'elite', 'elder', 'ancient'].includes(getChronicleRank(current.prologue.chronicle) ?? '')) return;
+    if (current.prologue && !['blooded', 'adjutant', 'elite', 'elder', 'ancient'].includes(getChronicleRank(current.prologue.chronicle) ?? '')) return;
     const personalShipId = loadShipProgression(current).selectedShipId;
     const existing = inspectWolfCastleVisit(current.wolfCastle, current.createdAt);
     if (existing.status === 'future-version' || existing.status === 'invalid-save') return;
@@ -3802,7 +3812,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!tribunalAccessV147(saveRef.current.tribunalV147).city) { setToast("La cité est fermée pendant l’exil."); return; }
     if (pendingTrophyCommitRef.current) { setToast("Confirmez le rite en attente avant d’utiliser un autre service."); return; }
     const youth = saveRef.current.prologue;
-    if (youth && !["blooded", "elite", "elder", "ancient"].includes(getChronicleRank(youth.chronicle) ?? "") &&
+    if (youth && !["blooded", "adjutant", "elite", "elder", "ancient"].includes(getChronicleRank(youth.chronicle) ?? "") &&
         ["armory", "customization", "training", "medbay", "pit", "mobility"].includes(service)) {
       const training = saveRef.current.youthTraining;
       setToast(training?.status === "completed"
@@ -5456,7 +5466,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <Suspense fallback={<DeferredGameScreen />}>
           <FirstHuntSoloV90 key={save.createdAt} checkpoint={save.soloV90.checkpoint} bindings={save.settings.controlBindings}
             reducedMotion={reducedMotionV90}
-            templeBeforeCombat={save.prologue?.templeTriadFirstM017 === true && save.soloV70?.status !== "completed"}
+            templeBeforeCombat={save.prologue?.templeTriadFirstM017 === true && chronicleUsesLegacyRiteOrder(save.prologue.chronicle) && save.soloV70?.status !== "completed"}
             onEnterTemple={enterSoloV70}
             soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
             masterVolume={save.settings.masterVolume} effectsVolume={save.settings.effectsVolume}
@@ -5470,7 +5480,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <Suspense fallback={<DeferredGameScreen />}>
           <FirstHuntSoloV70 key={save.createdAt} checkpoint={save.soloV70.checkpoint} bindings={save.settings.controlBindings}
             reducedMotion={reducedMotionV90}
-            continueTriad={save.prologue?.templeTriadFirstM017 === true && soloV90NeedsScene(save.soloV90)}
+            continueTriad={save.prologue?.templeTriadFirstM017 === true && chronicleUsesLegacyRiteOrder(save.prologue.chronicle) && soloV90NeedsScene(save.soloV90)}
             soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
             masterVolume={save.settings.masterVolume} effectsVolume={save.settings.effectsVolume}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} persistenceError={nurseryPersistenceError}
@@ -5644,7 +5654,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 reserveSurveyPanel={<ReserveSurveyPanel save={save} onOrder={orderReserveSurvey}
                   blocked={reserveSurveyAccess(save, mainMenuBrowserShipContextV81(save))}
                   disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt} />}
-                onQuatzaCommand={onQuatzaCommand} onBloodedTempleCommand={onBloodedTempleCommandV174} onEliteRecognitionCommand={onEliteRecognitionCommandV174}
+                onQuatzaCommand={onQuatzaCommand} onBloodedTempleCommand={onBloodedTempleCommandV174} onEliteRecognitionCommand={onEliteRecognitionCommandV174} onMaskCeremony={onQuatzaMaskCeremony}
                 quatzaSuspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || !gameFocusedV89}
                 onPassageCommand={onElderPassageCommand} onMentoringCommand={onElderMentoringCommand} onAssemblyCommand={onElderAssemblyCommand} onMasteryCommand={onEliteMasteryCommand}
                 onOpenCradle={campaignSaveBusy || archiveTransferBusy || archiveRecoveryIssue || resumableHunt
@@ -5746,7 +5756,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <button type="button" className="ghost-button" onClick={() => {
                   setJusticeJurisdiction("homeworld"); openStationScreen("justice", "homeworld");
                 }}>Dossier · {getJusticeStatus(save.justice).label}</button>
-                {(canEnterQuatza(save, "triad") || !!save.bloodedTempleV174 || templeAvailableV174(save)) && <button type="button" className="ghost-button" data-open-quatza-homeworld
+                {(canEnterQuatza(save, "triad") || quatzaMaskCeremonyReadyL03(save) || !!save.bloodedTempleV174 || templeAvailableV174(save)) && <button type="button" className="ghost-button" data-open-quatza-homeworld
                   disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt}
                   onClick={() => { setChronicleReturnScreen("homeworld"); go("clan-chronicle"); }}>
                   {save.bloodedTempleV174 ? "Dossier de campagne · rites" : "Dossier de campagne · Quatza-Rij"}

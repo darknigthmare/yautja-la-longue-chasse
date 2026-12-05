@@ -23,8 +23,11 @@ import { createPortal } from "react-dom";
 import {
   DIFFICULTY_BY_ID,
   GEAR_BY_ID,
+  HUNT_HONOR_CODE,
   WEAPON_BY_ID,
 } from "./data";
+import { cloakDisturbanceSecondsV1, cloakDisturbanceVisibilityV1, defenselessKillViolationV1,
+  isDefenselessHumanV1, stepCloakDisturbanceV1 } from "./systems/huntCodeV1";
 import { trophyHuntVisualForDefinitionId } from "./trophyVisualRegistry";
 import FieldPackV112 from "./FieldPackV112";
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
@@ -3118,10 +3121,27 @@ function queueSound(state: GameState, sound: GameSfxId): void {
 }
 
 function forceDecloak(state: GameState): boolean {
+  huntCloakDisturbance.delete(state);
   if (!state.player.cloaked) return false;
   state.player.cloaked = false;
   queueSound(state, "cloak-off");
   return true;
+}
+
+// Runtime-only flicker (never saved): the cloak holds through an attack, a blade
+// strike or a shoulder-cannon shot only makes it shimmer (HUNT_HONOR_CODE.cloakDisturbance).
+const huntCloakDisturbance = new WeakMap<GameState, number>();
+
+/** An attack no longer drops the cloak; melee and the listed ranged weapons make it flicker. */
+function disturbCloak(state: GameState, source: "melee" | WeaponId): void {
+  if (!state.player.cloaked) return;
+  const seconds = cloakDisturbanceSecondsV1(source, HUNT_HONOR_CODE);
+  if (seconds <= 0) return;
+  huntCloakDisturbance.set(state, Math.max(huntCloakDisturbance.get(state) ?? 0, seconds));
+}
+
+function cloakDisturbanceRemaining(state: GameState): number {
+  return state.player.cloaked ? huntCloakDisturbance.get(state) ?? 0 : 0;
 }
 
 function completeObjective(
@@ -3510,6 +3530,8 @@ function resolveMissionHonorRules(
     duelViolated: ruleEventWasViolation("duel-kept"),
     purgeStopped,
     secondWindUsed: state.secondWindUsed,
+    defenselessKills: state.honorEvents.filter((event) =>
+      event.id.startsWith(`infraction:${HUNT_HONOR_CODE.infractionKind}:`)).length,
   });
 
   for (const resolution of resolutions) {
@@ -6426,7 +6448,9 @@ function renderGame(
   drawHuntCompanions(context, state, assets);
   drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147);
   const hunterAlpha = state.player.cloaked
-    ? 0.24 + Math.sin(state.elapsed * 8) * 0.07
+    ? cloakDisturbanceRemaining(state) > 0
+      ? HUNT_HONOR_CODE.cloakDisturbance.flickerAlpha + Math.sin(state.elapsed * 47) * 0.12
+      : 0.24 + Math.sin(state.elapsed * 8) * 0.07
     : 1;
   const boardingVisual = state.dropShip
     ? dropShipVisual(state.dropShip, state.world.extraction.x)
@@ -7559,7 +7583,10 @@ function damageEnemy(
 
   enemy.health = 0;
   enemy.alive = false;
-  if(!enemy.boss){enemy.riteDefeatedAt=state.elapsed;enemy.riteFallVelocity=0;
+  // Hunt code: an unarmed, disarmed or surrendered human is no prey — no honour,
+  // no trophy (neither drop nor field rite), and a violation named for the tribunal.
+  const defenselessKill = isDefenselessHumanV1(enemy, HUNT_HONOR_CODE);
+  if(!enemy.boss&&!defenselessKill){enemy.riteDefeatedAt=state.elapsed;enemy.riteFallVelocity=0;
     const context=riteContextV77(state),proof=context.prey.find(p=>p.id===enemy.id);
     if(proof)state.huntRites=registerRitePreyV77(state.huntRites,proof,context).state;
   }
@@ -7590,6 +7617,10 @@ function damageEnemy(
       `${mission.targetName} est vaincu. Intégrité du trophée ${anatomyIntegrityV112(enemy.riteIntegrityLossV112)} %. Réclame le trophée avec [E].`,
       6,
     );
+  } else if (defenselessKill) {
+    const violation = defenselessKillViolationV1(enemy.id, HUNT_HONOR_CODE);
+    addHonor(state, violation.id, violation.label, violation.value, violation.kind);
+    announce(state, `${violation.label}. Ni honneur ni trophée ; l'acte sera jugé.`, 3);
   } else {
     const trophy = enemyTrophyGameplayForEnemyId(enemy.archetype);
     const enemyDefinition =
@@ -7712,7 +7743,7 @@ function playerMelee(
     : requestHuntMeleeAttack(player.melee, attackProfile, facing);
   if (!request.accepted) return;
 
-  forceDecloak(state);
+  disturbCloak(state, "melee");
   player.stamina = Math.max(0, player.stamina - staminaCost);
   if (riposteTarget) player.facing = facing;
   player.melee = request.state;
@@ -7838,7 +7869,7 @@ function playerMeleeTechnique(
   );
   if (!request.accepted) return;
 
-  forceDecloak(state);
+  disturbCloak(state, "melee");
   player.stamina = Math.max(0, player.stamina - staminaCost);
   player.melee = request.state;
   player.meleeCooldown = request.state.phaseRemainingSeconds;
@@ -8185,7 +8216,7 @@ function playerWeapon(
     return;
   }
 
-  forceDecloak(state);
+  disturbCloak(state, weaponDefinition.id);
   player.weaponCooldown = attack.cooldownSeconds;
   player.weaponChargeSeconds = 0;
   player.energy = Math.max(0, player.energy - attack.energyCost);
@@ -9681,6 +9712,12 @@ function updatePlayer(
     player.stamina +
       (player.climbing ? 0 : player.grounded ? 24 : 14) * delta,
   );
+  const cloakFlicker = huntCloakDisturbance.get(state);
+  if (cloakFlicker !== undefined) {
+    const remaining = stepCloakDisturbanceV1(cloakFlicker, delta);
+    if (remaining > 0 && player.cloaked) huntCloakDisturbance.set(state, remaining);
+    else huntCloakDisturbance.delete(state);
+  }
   if (player.cloaked) {
     player.energy -= 16 * delta;
     if (player.energy <= 0) {
@@ -9863,6 +9900,7 @@ function updateRegularEnemy(
     ? clamp(
         0.04 +
           state.mud.cloakShimmer +
+          cloakDisturbanceVisibilityV1(cloakDisturbanceRemaining(state), HUNT_HONOR_CODE) +
           Math.abs(player.velocityX) / 1_350,
         0.04,
         0.68,
