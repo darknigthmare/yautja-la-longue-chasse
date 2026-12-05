@@ -1,7 +1,7 @@
 import type { WarRtsStateV240 } from "./clanWarRtsCargoMissionsV240";
 import type { WarRtsStateV241 } from "./clanWarRtsBeaconMissionsV241";
 
-export type RtsWorkSemanticV241 = "artisan-work" | "cargo-haul";
+export type RtsWorkSemanticV241 = "artisan-work" | "cargo-haul" | "track-read" | "trap-work";
 export interface RtsWorkJobV241 {
   id: string;
   progress: number;

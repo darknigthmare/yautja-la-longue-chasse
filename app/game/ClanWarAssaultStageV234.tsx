@@ -16,6 +16,7 @@ import { warAssaultActorMaxHpV237 } from "./systems/clanWarAssaultReadinessV237"
 import { warAssaultPatientPositionV237, warAssaultPatientGraphPositionV238, warAssaultSupportIntentV237, warAssaultSupportStatusV237 } from "./systems/clanWarAssaultCareV237";
 import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultMapActorVisibleV238,warAssaultPointV238,warAssaultScenarioV238,warAssaultNodePositionV238, type WarAssaultPostV238,
   warAssaultScreenActiveV239,warAssaultEdgeBlockedV239,warAssaultTerrainStatusV239,warAssaultGalleryCollapsedV239} from "./systems/clanWarAssaultMapsV238";
+import {warAssaultLocalActorsV242,warAssaultLocalVisibleV242} from "./systems/clanWarAssaultLiaisonV242";
 import {warAssaultCarriedCargoV241} from "./systems/clanWarAssaultLogisticsV241";
 import {warAssaultRouteV238} from "./systems/clanWarAssaultNavigationV238";
 import { combatShotSemanticV237 } from "./systems/clanWarCombatPresentationV237";
@@ -23,6 +24,9 @@ import terrainArt from "./data/clanWarTerrainArtV234.json";
 import styles from "./ClanWarAssaultStageV234.module.css";
 
 function assaultPostArtV240(post: WarAssaultPostV238, done: boolean): string {
+  if (post.id === "restore-link" || post.id === "receive-link") return done ? "beacon-active" : "beacon-disabled";
+  if (post.id === "contact-guet") return "mission-relay-box-intact";
+  if (post.id === "open-window" || post.id === "open-maintenance-exit") return done ? "mission-lock-inactive" : "mission-lock-active";
   if (post.id === "main-gate" || post.id === "secondary-gate") return done ? "mission-lock-active" : "mission-lock-inactive";
   if (post.id === "manual-drive") return done ? "mission-dock-lever-held" : "mission-dock-lever-idle";
   if (post.id === "reserve-cell") return done ? "mission-circuit-destroyed" : "mission-circuit-intact";
@@ -131,7 +135,11 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
   const enabled = active && !paused && !hidden;
   const attackReceipt = lastStep?.field.id === missionId ? lastStep : null;
   const map=warAssaultLayoutV238(arena.mapV238?.layoutId),limit=map?.limit??WAR_ASSAULT_LIMIT_V235;
-  const unitArtKey = [...new Set(arena.actors.map(actor => actor.unitId))].sort().join(",");
+  const localVisibleV242=warAssaultLocalVisibleV242(arena,rules);
+  const presentedActorsV242=[...arena.actors,...(localVisibleV242?warAssaultLocalActorsV242(arena):[])];
+  const presentedDefeatedV242=attackReceipt?.defeated.filter(actor=>actor.id!==arena.mapV238?.liaisonV242?.garrisonId||localVisibleV242)??[];
+  const coastalV242=!!map?.liaisonV242, filterV242=!!map?.crossingV242, authoredV242=coastalV242||filterV242;
+  const unitArtKey = [...new Set(presentedActorsV242.map(actor => actor.unitId))].sort().join(",");
   const [presentation,setPresentation]=useState<{
     arena:WarAssaultV115|null;receipt:WarAssaultStepV115|null;enabled:boolean;reducedMotion:boolean;
     tracks:Map<string,Track>;receiptAt:number;extractedIds:Set<string>;extractions:{id:string;x:number;at:number}[];
@@ -173,9 +181,9 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       const previous = tracks.get(id);
       if (!presentation.extractedIds.has(id) && previous) extractions.push({ id, x: previous.to, at: stamp });
     }
-    const liveIds = new Set(arena.actors.map(actor => actor.id));
+    const liveIds = new Set(presentedActorsV242.map(actor => actor.id));
     for (const id of tracks.keys()) if (!liveIds.has(id)) tracks.delete(id);
-    for (const actor of arena.actors) {
+    for (const actor of presentedActorsV242) {
       const previous = tracks.get(actor.id);
       const hit = freshShot && attackReceipt.shots.some(shot => shot.targetId === actor.id);
       const attacking = freshShot && (attackReceipt.shots.some(shot => shot.attackerId === actor.id) ||
@@ -189,7 +197,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       const targetId = attacking ? net?.targetId??attackReceipt.shots.find(shot => shot.attackerId === actor.id)?.targetId : undefined;
       const postHit=attacking?attackReceipt.mapEventsV238?.find(event=>event.kind==="post-hit"&&event.actorId===actor.id):undefined;
       const postNode=postHit?map?.posts.find(post=>post.id===postHit.postId)?.nodeId:undefined;
-      const target = targetId ? arena.actors.find(unit => unit.id === targetId) ?? attackReceipt?.defeated.find(unit => unit.id === targetId) : map?.nodes.find(node=>node.id===postNode);
+      const target = targetId ? presentedActorsV242.find(unit => unit.id === targetId) ?? presentedDefeatedV242.find(unit => unit.id === targetId) : map?.nodes.find(node=>node.id===postNode);
       const nativeHp = warAssaultActorMaxHpV237(actor,rules);
       tracks.set(actor.id, {
         from: reducedMotion || !enabled ? actor.x : unchanged ? previous!.from : oldX, to: actor.x,
@@ -228,7 +236,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
     try { if (document.fullscreenElement === root.current) await document.exitFullscreen(); else await root.current?.requestFullscreen(); }
     catch { setImmersive(true); setFullscreenIssue("Vue agrandie dans la page · Échap pour revenir."); }
   }
-  const fighters = arena.actors.filter(actor => actor.hp > 0&&warAssaultMapActorVisibleV238(arena,actor,rules));
+  const fighters = presentedActorsV242.filter(actor => actor.hp > 0&&warAssaultMapActorVisibleV238(arena,actor,rules));
   const allies = fighters.filter(actor => actor.side === "ally");
   const front = allies.length ? Math.max(...allies.map(actor => actor.x)) : 5;
   const parallax = reducedMotion ? 0 : (front - 5) * .35;
@@ -282,7 +290,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
     }}>
     <svg className={styles.scene} viewBox="0 0 1600 680" role="group" aria-label="Front latéral, bastions et formations Yautja">
       <defs>
-        <linearGradient id={`${uid}-sky`} x2="0" y2="1"><stop stopColor="#384d3c"/><stop offset=".65" stopColor="#a19461"/><stop offset="1" stopColor="#586c45"/></linearGradient>
+        <linearGradient id={`${uid}-sky`} x2="0" y2="1"><stop stopColor={coastalV242?"#233f50":filterV242?"#253342":"#384d3c"}/><stop offset=".65" stopColor={authoredV242?"#80979d":"#a19461"}/><stop offset="1" stopColor={authoredV242?"#4c6873":"#586c45"}/></linearGradient>
         <linearGradient id={`${uid}-mist`} x2="0" y2="1"><stop stopColor="#f2d89a" stopOpacity="0"/><stop offset="1" stopColor="#d9c386" stopOpacity=".42"/></linearGradient>
         <linearGradient id={`${uid}-soil`} x2="0" y2="1"><stop stopColor="#41472b"/><stop offset=".22" stopColor="#25372a"/><stop offset="1" stopColor="#081711"/></linearGradient>
         <radialGradient id={`${uid}-sun`}><stop stopColor="#fff0c1" stopOpacity=".65"/><stop offset=".2" stopColor="#e5c27a" stopOpacity=".22"/><stop offset="1" stopColor="#e5c27a" stopOpacity="0"/></radialGradient>
@@ -297,23 +305,24 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         <path d="M-80 365 70 180 180 182 225 220 315 219 365 130 462 115 510 270 624 210 695 257 770 157 848 164 910 301 1040 265 1115 165 1185 158 1305 299 1408 207 1538 160 1700 310V500H-80Z"/>
         <path d="M-80 400 55 319 150 287 250 340 353 245 465 325 579 281 701 338 785 271 960 349 1101 314 1231 275 1400 341 1550 294 1700 365V510H-80Z" fill="#294d3f"/>
       </g>
-      <g transform={`translate(${-parallax * .7},0)`} fill="#203e30">
+      {!authoredV242&&<g transform={`translate(${-parallax * .7},0)`} fill="#203e30">
         {[25, 177, 370, 613, 833, 1002, 1285, 1475, 1640].map((x, index) => <g key={x} transform={`translate(${x},${90 + index % 3 * 28})`}>
           <path d="M-5 370 1 124 11 124 18 370Z" fill="#244332"/>
           <path d="M6 156C-58 168-79 112-66 89-38 130-16 120 6 137-3 96 24 65 51 66 40 95 35 123 9 141 56 105 93 125 105 146 68 139 40 164 8 159Z"/>
           <path d="M-13 218c-44-11-65 4-77 25 36-8 61-5 82-13m26-21c32-20 62-18 83 0-35 3-56 14-80 15" fill="#244b37"/>
         </g>)}
-      </g>
+      </g>}
       <rect y="270" width="1600" height="240" fill={`url(#${uid}-mist)`}/>
       <path d="M0 480Q170 460 340 476T710 478 1050 469 1330 478 1600 472V525H0Z" fill="#526747"/>
       <g transform={`translate(${-parallax * .85},0)`} data-assault-depth="rear" aria-hidden="true">
-        <TerrainDecoration id="jungle-tree" x={188} y={487} height={390} opacity={.88}/>
+        {!authoredV242&&<TerrainDecoration id="jungle-tree" x={188} y={487} height={390} opacity={.88}/>} 
         <TerrainDecoration id="ruined-arch" x={1100} y={485} height={280} opacity={.8}/>
         <TerrainDecoration id="spire" x={350} y={490} height={238} opacity={.88}/>
-        <TerrainDecoration id="fern" x={559} y={491} height={117}/>
+        {!authoredV242&&<TerrainDecoration id="fern" x={559} y={491} height={117}/>}
         <TerrainDecoration id="boulder" x={799} y={493} height={136}/>
-        <TerrainDecoration id="bioluminescent" x={1010} y={488} height={103}/>
-        <TerrainDecoration id="stump" x={1320} y={490} height={210} opacity={.92}/>
+        {!authoredV242&&<TerrainDecoration id="bioluminescent" x={1010} y={488} height={103}/>}
+        {!authoredV242&&<TerrainDecoration id="stump" x={1320} y={490} height={210} opacity={.92}/>}
+        {authoredV242&&<TerrainDecoration id="cliff" x={1320} y={490} height={270} opacity={.8}/>}
       </g>
       <path d="M0 499Q150 493 280 500T530 498 820 502 1120 498 1400 502 1600 500V680H0Z" fill={`url(#${uid}-soil)`}/>
       <path d="M0 510H1600V680H0Z" fill={`url(#${uid}-strata)`}/>
@@ -321,8 +330,8 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       {Array.from({ length: 28 }, (_, i) => <path key={i} d={`M${i * 61 - 8} ${512 + i % 4 * 3}l9-10 14 2 7 11Z`} fill={i % 2 ? "#596240" : "#3e5135"}/>)}
       {map&&<g data-assault-layout={map.id}>
         {map.screens.filter(screen=>warAssaultScreenActiveV239(arena.mapV238!,screen)).map(screen=><g key={screen.id} data-assault-screen={screen.id}><rect x={mapX(screen.x)} y={mapY(screen.height+screen.rise)} width={screen.width*14.6} height={screen.rise*8} rx="10" fill="#273329" stroke="#70816a" strokeWidth="3"/>
-          {!screen.disabledBy&&!screen.enabledByV241&&<TerrainDecoration id="mission-collapse-rubble" x={mapX(screen.x+screen.width/2)} y={mapY(screen.height)} height={screen.rise*8+23}/>}
-          <text x={mapX(screen.x+screen.width/2)} y={mapY(screen.height+screen.rise/2)} textAnchor="middle" className={styles.mapHint}>{screen.whenCollapsed?"ÉBOULEMENT":screen.enabledByV241?"PORTE FERMÉE":screen.disabledBy?"OUVRAGE OPAQUE":"RELIEF OPAQUE"}</text></g>)}
+          {!screen.disabledBy&&!screen.enabledByV241&&!screen.crossingGateV242&&<TerrainDecoration id={authoredV242?"boulder":"mission-collapse-rubble"} x={mapX(screen.x+screen.width/2)} y={mapY(screen.height)} height={screen.rise*8+23}/>}
+          <text x={mapX(screen.x+screen.width/2)} y={mapY(screen.height+screen.rise/2)} textAnchor="middle" className={styles.mapHint}>{screen.whenCollapsed?"ÉBOULEMENT":screen.enabledByV241||screen.crossingGateV242?"PORTE FERMÉE":screen.disabledBy?"OUVRAGE OPAQUE":"RELIEF OPAQUE"}</text></g>)}
         {map.edges.map(edge=>{const a=map.nodes.find(node=>node.id===edge.from)!,b=map.nodes.find(node=>node.id===edge.to)!,closed=warAssaultEdgeBlockedV239(arena.mapV238!,edge);
           return <g key={edge.id} data-assault-path={edge.id} data-closed={!!closed}>
             <path d={`M${mapX(a.x)} ${mapY(a.height)+5}L${mapX(b.x)} ${mapY(b.height)+5}`} stroke="#14281f" strokeWidth="25"/>
@@ -396,14 +405,14 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         const available = resolveCombatArtV235(actor.unitId, facing, motion, actionSemantic) ?? clanWarUnitSpriteSource(actor.unitId, facing, definition?.name);
         const hit = !!track && clock - track.hitAt < .3;
         const shot = attackReceipt?.shots.find(item => item.targetId === actor.id);
-        const attacker = shot ? arena.actors.find(unit => unit.id === shot.attackerId) ?? attackReceipt?.defeated.find(unit => unit.id === shot.attackerId) : undefined;
+        const attacker = shot ? presentedActorsV242.find(unit => unit.id === shot.attackerId) ?? presentedDefeatedV242.find(unit => unit.id === shot.attackerId) : undefined;
         const selectable = actor.side === "ally" && actor.teamId !== null;
         const cover = tactics ? warAssaultCoverV236(actor, tactics, rules) : null;
         const enemyIntent = actor.side === "rival" && tactics&&!map ? warAssaultEnemyIntentV236(actor, arena, rules) : null;
         const snared = (tactics?.snares[actor.id]?.until ?? 0) > tick;
         const locked = actor.teamId && (tactics?.lockedUntil[actor.teamId] ?? 0) > tick;
         const spriteClock=reducedMotion?0:(carried||cargo)&&!moving?Math.min(clock,(track?.lastMovementAt??0)+.64):clock;
-        const medicalTarget=medical?arena.actors.find(other=>other.teamId===medical.targetTeamId):undefined;
+        const medicalTarget=medical?presentedActorsV242.find(other=>other.teamId===medical.targetTeamId):undefined;
         const supportFacing=medicalTarget?medicalTarget.x<actor.x?"left":"right":facing;
         return <g key={actor.id} opacity={actor.assaultCloak?.active ? .36 : 1} transform={map?`translate(0,${-height*8})`:undefined}
           role={selectable ? "button" : undefined} tabIndex={selectable && active ? 0 : undefined}
@@ -424,6 +433,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
           {locked && <ellipse cx={x} cy={ground + 4} rx="56" ry="13" fill="#adbe7244" stroke="#d5d99c" strokeWidth="3"/>}
           {cover && <path d={`M${x - 42} ${ground - 17}l7 7 7-7v-12h-14Z`} fill="#b9ca8d" stroke="#20351e" strokeWidth="2"><title>{cover.name} · protection de terrain</title></path>}
           {enemyIntent && enemyIntent.kind !== "advance" && !snared && <text x={x} y={ground - 217} textAnchor="middle" className={styles.intentLabel}>{enemyIntent.label}</text>}
+          {arena.mapV238?.liaisonV242?.garrisonId===actor.id&&<text x={x} y={ground-212} textAnchor="middle" className={styles.careLabel}>GUET LOCAL · AUTONOME</text>}
           {actor.teamId&&arena.mapV238?.isolatedTeamIds.includes(actor.teamId)&&<text x={x} y={ground-212} textAnchor="middle" className={styles.careLabel}>GROUPE ISOLÉ</text>}
           {actor.teamId&&warAssaultSupportStatusV237(arena,actor.teamId)&&<text x={x} y={ground-235} textAnchor="middle" className={styles.careLabel}>
             {support?.medicalOrders[actor.teamId]?`STABILISATION ${support.medicalOrders[actor.teamId].progress}/2`:support?.patients.some(patient=>patient.carrierTeamId===actor.teamId)?"PATIENT TRANSPORTÉ":support?.rescueOrders[actor.teamId]?"VERS LE BLESSÉ":"RETOUR"}</text>}
@@ -462,15 +472,15 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
           <title>{patient.memberId} · {patient.id}</title>
         </g>;
       })}
-      {attackReceipt?.careEvents?.filter(event=>event.kind==="healed"&&event.amount).map((event,index)=>receiptAge>=0&&receiptAge<.65&&<g key={`care-${index}`} aria-hidden="true" transform={map?`translate(0,${-warAssaultActorPointV238(arena.actors.find(actor=>actor.id===event.targetId)??{x:event.x},map.id).height*8})`:undefined}>
+      {attackReceipt?.careEvents?.filter(event=>event.kind==="healed"&&event.amount).map((event,index)=>receiptAge>=0&&receiptAge<.65&&<g key={`care-${index}`} aria-hidden="true" transform={map?`translate(0,${-warAssaultActorPointV238(presentedActorsV242.find(actor=>actor.id===event.targetId)??{x:event.x},map.id).height*8})`:undefined}>
         {!reducedMotion&&<CombatEffect id="heal-pulse" age={receiptAge} x={mapX(event.x)} y={ground-40} height={145}/>}
         <text x={mapX(event.x)} y={ground-198-(reducedMotion?0:receiptAge*30)} textAnchor="middle" className={styles.careLabel}>+{event.amount} PV</text>
       </g>)}
       {!reducedMotion && attackReceipt?.shots.map((shot, i) => {
         const post=map?.posts.find(item=>item.id===shot.attackerId&&item.fire),position=post?warAssaultNodePositionV238(map!,post.nodeId):undefined;
-        const actor = arena.actors.find(unit => unit.id === shot.attackerId) ?? attackReceipt.defeated.find(unit => unit.id === shot.attackerId) ??
+        const actor = presentedActorsV242.find(unit => unit.id === shot.attackerId) ?? presentedDefeatedV242.find(unit => unit.id === shot.attackerId) ??
           (post&&position?{id:post.id,x:warAssaultPointV238(map!,position).x,unitId:post.fire!.unitId,assaultPositionV238:position}:undefined);
-        const target = arena.actors.find(unit => unit.id === shot.targetId) ?? attackReceipt.defeated.find(unit => unit.id === shot.targetId);
+        const target = presentedActorsV242.find(unit => unit.id === shot.targetId) ?? presentedDefeatedV242.find(unit => unit.id === shot.targetId);
         const track = presentation.tracks.get(shot.attackerId);
         const age = receiptAge;
         if (!actor || !target || age < 0 || age > .22) return null;
@@ -488,7 +498,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         </g>;
       })}
       {attackReceipt && receiptAge >= 0 && receiptAge < .65 && attackReceipt.shots.map((shot, index) => {
-        const target = arena.actors.find(actor => actor.id === shot.targetId) ?? attackReceipt.defeated.find(actor => actor.id === shot.targetId);
+        const target = presentedActorsV242.find(actor => actor.id === shot.targetId) ?? presentedDefeatedV242.find(actor => actor.id === shot.targetId);
         if (!target) return null;
         return <text key={`damage-${index}`} x={mapX(target.x)} y={mapY(warAssaultActorPointV238(target,map?.id).height) - 195 - (reducedMotion ? 0 : receiptAge * 45)} textAnchor="middle"
           className={styles.damage} opacity={Math.min(1, (1 - receiptAge / .65) * 2)} fill={target.side === "ally" ? "#ffc49a" : "#edf1b9"} aria-hidden="true">−{shot.damage}</text>;
@@ -504,8 +514,8 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       {map&&attackReceipt?.mapEventsV238?.map((event,index)=>{
         if(receiptAge<0||receiptAge>.65||event.kind==="post-shot")return null;const post=map.posts.find(item=>item.id===event.postId),edge=map.edges.find(item=>item.id===event.edgeId),node=map.nodes.find(item=>item.id===post?.nodeId);
         if(!node)return null;const a=edge?map.nodes.find(item=>item.id===edge.from)!:node,b=edge?map.nodes.find(item=>item.id===edge.to)!:node,x=mapX((a.x+b.x)/2),y=mapY((a.height+b.height)/2);
-        return <g key={`map-event-${index}`} aria-hidden="true">{(event.kind==="post-hit"||event.kind==="path-collapse")&&!reducedMotion&&<CombatEffect id={event.kind==="path-collapse"?"cover-break":"sparks-impact"} age={receiptAge} x={x+35} y={y-65} height={95}/>}
-          <text x={x} y={y-140-receiptAge*15} textAnchor="middle" className={styles.careLabel}>{event.kind==="post-hit"?`−${event.amount} PV`:event.kind==="path-collapse"?"GALERIE FERMÉE":event.kind==="path-restored"?"PASSAGE RÉTABLI":event.kind==="path-warning"?"ÉBOULEMENT IMMINENT":event.kind==="post-done"?"ÉTAPE RÉALISÉE":event.kind==="interrupted"?"INTERROMPU":"INTERVENTION"}</text></g>;
+        return <g key={`map-event-${index}`} aria-hidden="true">{(event.kind==="post-hit"||event.kind==="path-collapse"&&map.instability?.kindV242!=="ice")&&!reducedMotion&&<CombatEffect id={event.kind==="path-collapse"?"cover-break":"sparks-impact"} age={receiptAge} x={x+35} y={y-65} height={95}/>}
+          <text x={x} y={y-140-receiptAge*15} textAnchor="middle" className={styles.careLabel}>{event.kind==="post-hit"?`−${event.amount} PV`:event.kind==="path-collapse"?(map.instability?.kindV242==="ice"?"PASSERELLE GELÉE":"GALERIE FERMÉE"):event.kind==="path-restored"?"PASSAGE RÉTABLI":event.kind==="path-warning"?(map.instability?.kindV242==="ice"?"GEL IMMINENT":"ÉBOULEMENT IMMINENT"):event.kind==="link-emitted"?"MESSAGE ÉMIS":event.kind==="link-received"?"MESSAGE REÇU":event.kind==="garrison-contact"?"CONTACT CONFIRMÉ":event.kind==="crossing-opened"?"FENÊTRE OUVERTE":event.kind==="crossing-closed"?"FENÊTRE FERMÉE":event.kind==="post-done"?"ÉTAPE RÉALISÉE":event.kind==="interrupted"?"INTERROMPU":"INTERVENTION"}</text></g>;
       })}
       {!reducedMotion && receiptAge >= 0 && receiptAge < .6 && attackReceipt?.baseDamage && <>
         {attackReceipt.baseDamage.own > 0 && <CombatEffect id="sparks-impact" age={receiptAge} x={94} y={ground - 95} height={155}/>}

@@ -5,9 +5,9 @@ import type { WarAssaultV115, WarMissionActorV115 } from "./clanWarOperationsV11
 /** V120 specifies situations, not coordinates. The V238/V239 explicit graphs
  * are authored exercise balance, never 300 finished maps. Existing geometry
  * and the archive version stay stable when another source contract is added. */
-export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-001", "CW120-A-OR-002", "CW120-A-OR-018", "CW120-A-OR-004", "CW120-A-OR-005", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019", "CW120-A-OR-020"] as const;
+export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-009", "CW120-A-OR-015", "CW120-A-OR-001", "CW120-A-OR-002", "CW120-A-OR-018", "CW120-A-OR-004", "CW120-A-OR-005", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019", "CW120-A-OR-020"] as const;
 export type WarAssaultScenarioIdV238 = typeof WAR_ASSAULT_SCENARIOS_V238[number];
-export type WarAssaultLayoutIdV238 = "CW120-A-OR-001" | "CW120-A-OR-002" | "CW120-A-OR-018" | "CW120-A-OR-004" | "CW120-A-OR-005" | "CW120-A-OR-006" | "CW120-A-OR-010" | "CW120-A-OR-020";
+export type WarAssaultLayoutIdV238 = "CW120-A-OR-009" | "CW120-A-OR-015" | "CW120-A-OR-001" | "CW120-A-OR-002" | "CW120-A-OR-018" | "CW120-A-OR-004" | "CW120-A-OR-005" | "CW120-A-OR-006" | "CW120-A-OR-010" | "CW120-A-OR-020";
 export interface WarAssaultPositionV238 { edgeId: string; offset: number }
 export interface WarAssaultPointV238 { x: number; height: number }
 export interface WarAssaultNodeV238 extends WarAssaultPointV238 {
@@ -19,6 +19,7 @@ export interface WarAssaultEdgeV238 {
   kind: "ground" | "ramp" | "bridge" | "tunnel";
   speed: number; maxPc: number; blockedBy?: string;
   closedByV241?: string; opensAtV241?: number; exclusiveHeavyV241?: true;
+  crossingGateV242?: true;
 }
 export interface WarAssaultPostV238 {
   id: string; name: string; nodeId: string; kind: "lock" | "occupy" | "battery" | "barrier" | "repair";
@@ -30,14 +31,16 @@ export interface WarAssaultPostV238 {
 export interface WarAssaultLayoutV238 {
   id: WarAssaultLayoutIdV238; name: string; sourceLayout: string;
   nodes: WarAssaultNodeV238[]; edges: WarAssaultEdgeV238[];
-  screens: { id: string; x: number; height: number; width: number; rise: number; disabledBy?: string; whenCollapsed?: true; enabledByV241?: string }[];
+  screens: { id: string; x: number; height: number; width: number; rise: number; disabledBy?: string; whenCollapsed?: true; enabledByV241?: string; crossingGateV242?: true }[];
   posts: WarAssaultPostV238[]; limit: number;
   clockedV239?: true;
-  instability?: { edgeId: string; warningAt: number; collapseAt: number; securedBy: string };
+  instability?: { edgeId: string; warningAt: number; collapseAt: number; securedBy: string; kindV242?: "ice" };
   powerFailureAtV240?: number;
   signalV240?: { warningAt: number; deadlineAt: number; silencedBy: readonly string[] };
   cargoV241?: { proofNodeId: string; guardNodeId: string; sourceNodes: readonly string[] };
   interdictV241?: { opensAt: number; deadlineAt: number; gatePosts: readonly string[] };
+  liaisonV242?: { garrisonNodeId: string; contactPostId: string; emitPostId: string; receivePostId: string; signalDelay: number };
+  crossingV242?: { openPostId: string; maintenancePostId: string; duration: number };
   briefing?: string;
 }
 export interface WarAssaultCargoLotV241 {
@@ -51,6 +54,16 @@ export interface WarAssaultInterdictStateV241 {
   observed: { rivalId: string; observerTeamId: string; elapsed: number } | null;
   closedAtElapsed: number | null;
 }
+/** Original local guard, independently owned. Its members never enter the player roster. */
+export interface WarAssaultLiaisonStateV242 {
+  garrisonId: "or015-local-guet"; unitId: "W3-U05"; memberIds: string[]; hp: number;
+  contactedAtElapsed: number | null; contactedByTeamId: string | null;
+  emittedAtElapsed: number | null; receivedAtElapsed: number | null; receivedByTeamId: string | null;
+}
+export interface WarAssaultCrossingStateV242 {
+  openedAtElapsed: number | null; closedAtElapsed: number | null;
+  requiredTeamIds: string[]; musteredTeamIds: string[];
+}
 export interface WarAssaultStrandedFormationV238 {
   id: string; originMissionId: string; territoryId: string; layoutId: WarAssaultLayoutIdV238;
   actor: WarMissionActorV115; carriedPatientId: string | null;
@@ -63,6 +76,8 @@ export interface WarAssaultStrandedSiteV238 {
   signalV240?: { silencedAt: number | null };
   cargoV241?: WarAssaultCargoStateV241;
   interdictV241?: WarAssaultInterdictStateV241;
+  liaisonV242?: WarAssaultLiaisonStateV242;
+  crossingV242?: WarAssaultCrossingStateV242;
 }
 export interface WarAssaultMapStateV238 {
   version: 238; scenarioId: WarAssaultScenarioIdV238; layoutId: WarAssaultLayoutIdV238;
@@ -76,9 +91,11 @@ export interface WarAssaultMapStateV238 {
   signalV240?: { silencedAt: number | null };
   cargoV241?: WarAssaultCargoStateV241;
   interdictV241?: WarAssaultInterdictStateV241;
+  liaisonV242?: WarAssaultLiaisonStateV242;
+  crossingV242?: WarAssaultCrossingStateV242;
 }
 export interface WarAssaultMapEventV238 {
-  kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous" | "post-shot" | "path-warning" | "path-collapse" | "path-restored" | "cargo-picked" | "cargo-dropped" | "cargo-checked" | "cargo-work" | "cargo-lost" | "reserve-observed" | "secondary-opened" | "gates-closed";
+  kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous" | "post-shot" | "path-warning" | "path-collapse" | "path-restored" | "cargo-picked" | "cargo-dropped" | "cargo-checked" | "cargo-work" | "cargo-lost" | "reserve-observed" | "secondary-opened" | "gates-closed" | "garrison-contact" | "link-emitted" | "link-received" | "crossing-opened" | "crossing-closed";
   actorId?: string; postId?: string; targetTeamId?: string; amount?: number; edgeId?: string; cargoId?: string;
 }
 const node = (id: string, name: string, x: number, height: number, kind: WarAssaultNodeV238["kind"], integrity = 0): WarAssaultNodeV238 =>
@@ -87,6 +104,52 @@ const edge = (id: string, from: string, to: string, name: string, kind: WarAssau
   ({ id, from, to, name, kind, speed, maxPc, ...(blockedBy ? { blockedBy } : {}) });
 const source = (id: string) => CLAN_WAR_VARIANT_ATLAS_V120.find(item => item.id === id)!;
 const layouts: Record<WarAssaultLayoutIdV238, WarAssaultLayoutV238> = {
+  "CW120-A-OR-015": {
+    id: "CW120-A-OR-015", name: "Guet du cratère et liaison de retour", sourceLayout: source("CW120-A-OR-015").environment.layout,
+    limit: 230, clockedV239: true,
+    liaisonV242: { garrisonNodeId: "garrison", contactPostId: "contact-guet", emitPostId: "restore-link", receivePostId: "receive-link", signalDelay: 3 },
+    instability: { edgeId: "frost-bridge", warningAt: 30, collapseAt: 45, securedBy: "clear-frost", kindV242: "ice" },
+    briefing: "Le mandat local demande de joindre les guetteurs, remettre leur liaison en état puis en recevoir le message au relais occidental. La garnison défend son poste selon sa propre vue ; elle ne rejoint pas votre effectif. La passerelle gèle à l’échange 45 si elle n’est pas dégagée ; le tunnel annulaire reste praticable. Revenez avec votre détachement après la réception.",
+    nodes: [node("entry", "Poste extérieur de retour", 6, 0, "entry"), node("approach", "Abri occidental", 22, 0, "cover", 16),
+      node("receiver", "Relais de réception occidental", 24, 10, "post", 14), node("west-bank", "Appui de la passerelle", 37, 16, "post", 12),
+      node("guet", "Raccord du guet", 59, 16, "post", 16), node("garrison", "Guetteurs locaux autonomes", 62, 24, "post", 20),
+      node("guard", "Écran oriental du guet", 72, 10, "cover", 18), node("rear", "Sortie du cratère", 86, 0, "cover", 12),
+      node("rival", "Arrivée visible des réserves", 95, 0, "rival"), node("lower-west", "Bouche occidentale du tunnel", 32, -12, "cover", 14),
+      node("lower-middle", "Fond du tunnel annulaire", 52, -18, "cover", 12), node("lower-east", "Bouche orientale du tunnel", 71, -12, "passage", 12)],
+    edges: [edge("entry-road", "entry", "approach", "Approche du cratère"), edge("receiver-ramp", "approach", "receiver", "Accès au relais", "ramp", .9),
+      edge("west-ramp", "receiver", "west-bank", "Montée de la passerelle", "ramp", .85, 6), edge("frost-bridge", "west-bank", "guet", "Passerelle exposée au gel · 3 PC", "bridge", .9, 3),
+      edge("guet-spur", "guet", "garrison", "Accès aux guetteurs", "ramp", .9, 6), edge("guard-ramp", "guet", "guard", "Descente de couverture", "ramp", .9),
+      edge("rear-road", "guard", "rear", "Pente orientale", "ramp", .9), edge("rival-road", "rear", "rival", "Arrivée de la réserve"),
+      edge("tunnel-descent", "approach", "lower-west", "Descente au tunnel · 6 PC", "ramp", .9, 6), edge("tunnel-west", "lower-west", "lower-middle", "Arc occidental · 6 PC", "tunnel", .95, 6),
+      edge("tunnel-east", "lower-middle", "lower-east", "Arc oriental · 6 PC", "tunnel", .95, 6), edge("tunnel-ascent", "lower-east", "guet", "Remontée du guet · 6 PC", "ramp", .85, 6)],
+    screens: [{ id: "crater-core", x: 38, height: -8, width: 18, rise: 14 }, { id: "guet-baffle", x: 66, height: 18, width: 3, rise: 9 }],
+    posts: [{ id: "contact-guet", name: "Joindre les guetteurs sans les enrôler", nodeId: "garrison", kind: "occupy", work: 2, hp: 0, unitIdsV240: ["W3-U01", "W3-U05", "W3-U28"] },
+      { id: "restore-link", name: "Rétablir la liaison du guet", nodeId: "guet", kind: "repair", work: 3, hp: 0, requires: "contact-guet", unitIdsV240: ["W3-U20"] },
+      { id: "receive-link", name: "Recevoir et confirmer le message au relais", nodeId: "receiver", kind: "occupy", work: 2, hp: 0, requires: "restore-link" },
+      { id: "clear-frost", name: "Dégager et armer les appuis antigel", nodeId: "west-bank", kind: "repair", work: 3, hp: 0, optional: true, recoveryUsable: true, unitIdsV240: ["W3-U20"] }],
+  },
+  "CW120-A-OR-009": {
+    id: "CW120-A-OR-009", name: "Bassin des filtres et dernière fenêtre", sourceLayout: source("CW120-A-OR-009").environment.layout,
+    limit: 240, clockedV239: true, crossingV242: { openPostId: "open-window", maintenancePostId: "open-maintenance-exit", duration: 54 },
+    briefing: "Rejoignez le poste des filtres, puis ouvrez une seule fenêtre de retour de 54 échanges. Chaque formation affectée doit être passée au poste des survivants avant l’ouverture et revenir vivante avant la fermeture. La grille ne se réarme pas. Un secours ultérieur pourra ouvrir la maintenance manuelle sans réinitialiser cette fenêtre ni transformer l’ancien échec en victoire.",
+    nodes: [node("entry", "Poste extérieur de retour", 6, 0, "entry"), node("approach", "Sas du bassin", 22, 0, "cover", 16),
+      node("west-gate", "Grille de retour occidentale", 30, 0, "passage", 14), node("east-gate", "Grille de retour orientale", 44, 0, "passage", 14),
+      node("filters", "Commande de la fenêtre", 62, 0, "post", 20), node("survivors", "Point de regroupement des survivants", 62, 12, "passage", 20),
+      node("guard", "Couvert des filtres", 75, 0, "cover", 18), node("rear", "Passage oriental", 86, 0, "cover", 10), node("rival", "Arrivée des réserves", 95, 0, "rival"),
+      node("upper-west", "Arrivée supérieure", 30, 16, "cover", 12), node("upper-east", "Galerie d’accès", 47, 16, "cover", 14),
+      node("manual", "Commande manuelle de secours", 27, -12, "post", 14), node("lower-east", "Retour de maintenance", 51, -12, "cover", 14)],
+    edges: [edge("entry-road", "entry", "approach", "Approche du bassin"), edge("west-gate-road", "approach", "west-gate", "Approche de la grille"),
+      { ...edge("return-grid", "west-gate", "east-gate", "Grille de la fenêtre unique", "ground", 1), crossingGateV242: true },
+      edge("filter-road", "east-gate", "filters", "Route des filtres"), edge("survivor-ramp", "filters", "survivors", "Accès au point de regroupement", "ramp", .9),
+      edge("guard-road", "filters", "guard", "Ligne de couverture"), edge("rear-road", "guard", "rear", "Passage oriental"), edge("rival-road", "rear", "rival", "Réserves visibles"),
+      { ...edge("upper-ascent", "approach", "upper-west", "Accès supérieur avant ouverture", "ramp", .9, 6), closedByV241: "open-window" },
+      edge("upper-gallery", "upper-west", "upper-east", "Galerie initiale · 6 PC", "bridge", .95, 6), edge("upper-descent", "upper-east", "survivors", "Descente des survivants", "ramp", .9, 6),
+      edge("maintenance-descent", "approach", "manual", "Accès mécanique de secours", "ramp", .85),
+      edge("maintenance-exit", "manual", "lower-east", "Maintenance manuelle · 6 PC", "tunnel", .9, 6, "open-maintenance-exit"), edge("maintenance-ascent", "lower-east", "filters", "Remontée de secours", "ramp", .85, 6)],
+    screens: [{ id: "filter-mass", x: 39, height: 3, width: 13, rise: 7 }, { id: "return-grid-screen", x: 36, height: -2, width: 2, rise: 9, crossingGateV242: true }],
+    posts: [{ id: "open-window", name: "Ouvrir la dernière fenêtre de retour", nodeId: "filters", kind: "lock", work: 3, hp: 0 },
+      { id: "open-maintenance-exit", name: "Forcer la maintenance après fermeture", nodeId: "manual", kind: "repair", work: 4, hp: 0, optional: true, recoveryUsable: true, unitIdsV240: ["W3-U20"] }],
+  },
   "CW120-A-OR-002": {
     id: "CW120-A-OR-002", name: "Deux portes du rivage dentelé", sourceLayout: source("CW120-A-OR-002").environment.layout,
     limit: 200, clockedV239: true, interdictV241: { opensAt: 28, deadlineAt: 76, gatePosts: ["main-gate", "secondary-gate"] },
@@ -339,18 +402,41 @@ export function warAssaultEdgeOpenV238(mapState: WarAssaultMapStateV238, path: W
   return pc <= path.maxPc && !warAssaultEdgeBlockedV239(mapState, path);
 }
 export function warAssaultScreenActiveV239(field: WarAssaultMapStateV238, screen: WarAssaultLayoutV238["screens"][number]): boolean {
-  return (!screen.enabledByV241 || field.posts.some(post => post.id === screen.enabledByV241 && post.done)) && (!screen.disabledBy || !field.posts.some(post => post.id === screen.disabledBy && post.done)) && (!screen.whenCollapsed || warAssaultGalleryCollapsedV239(field));
+  return (!screen.crossingGateV242 || !warAssaultCrossingOpenV242(field)) && (!screen.enabledByV241 || field.posts.some(post => post.id === screen.enabledByV241 && post.done)) && (!screen.disabledBy || !field.posts.some(post => post.id === screen.disabledBy && post.done)) && (!screen.whenCollapsed || warAssaultGalleryCollapsedV239(field));
 }
 export function warAssaultGalleryCollapsedV239(field: WarAssaultMapStateV238): boolean {
   const hazard = warAssaultLayoutV238(field.layoutId)?.instability;
   return !!hazard && (field.elapsedV239 ?? 0) >= hazard.collapseAt && !field.posts.some(post => post.id === hazard.securedBy && post.done);
 }
 export function warAssaultEdgeBlockedV239(field: WarAssaultMapStateV238, path: WarAssaultEdgeV238): boolean {
-  return !!path.closedByV241 && field.posts.some(post => post.id === path.closedByV241 && post.done) || path.opensAtV241 !== undefined && (field.elapsedV239 ?? 0) < path.opensAtV241 || !!path.blockedBy && !field.posts.some(post => post.id === path.blockedBy && post.done) ||
+  return !!path.crossingGateV242 && !warAssaultCrossingOpenV242(field) || !!path.closedByV241 && field.posts.some(post => post.id === path.closedByV241 && post.done) || path.opensAtV241 !== undefined && (field.elapsedV239 ?? 0) < path.opensAtV241 || !!path.blockedBy && !field.posts.some(post => post.id === path.blockedBy && post.done) ||
     warAssaultLayoutV238(field.layoutId)?.instability?.edgeId === path.id && warAssaultGalleryCollapsedV239(field);
+}
+export function warAssaultCrossingOpenV242(field: WarAssaultMapStateV238): boolean {
+  const config = warAssaultLayoutV238(field.layoutId)?.crossingV242, window = field.crossingV242;
+  return !!config && !!window && window.openedAtElapsed !== null && window.closedAtElapsed === null &&
+    (field.elapsedV239 ?? 0) < window.openedAtElapsed + config.duration;
 }
 export function warAssaultTerrainStatusV239(field: WarAssaultMapStateV238): string | null {
   const map = warAssaultLayoutV238(field.layoutId), hazard = map?.instability;
+  if (map?.liaisonV242 && field.liaisonV242) {
+    const link = field.liaisonV242;
+    const frost = field.posts.some(post => post.id === "clear-frost" && post.done) ? "Appuis antigel armés. "
+      : warAssaultGalleryCollapsedV239(field) ? "Passerelle gelée : empruntez le tunnel annulaire ou dégagez ses appuis. "
+        : `Gel de la passerelle dans ${Math.max(0, 45 - (field.elapsedV239 ?? 0))} échange(s). `;
+    if (link.hp <= 0) return frost + "Guetteurs locaux hors de combat. Leur groupe n’est ni remplacé ni ajouté au détachement.";
+    if (link.receivedAtElapsed !== null) return frost + `Liaison reçue au relais à l’échange ${link.receivedAtElapsed}. La garnison reste autonome ; ramenez votre détachement.`;
+    if (link.emittedAtElapsed !== null) return frost + ((field.elapsedV239 ?? 0) < link.emittedAtElapsed + map.liaisonV242.signalDelay
+      ? `Message émis, propagation vers le relais : ${link.emittedAtElapsed + map.liaisonV242.signalDelay - (field.elapsedV239 ?? 0)} échange(s).`
+      : "Message disponible au relais occidental ; une formation doit le recevoir au contact pendant deux échanges.");
+    return frost + (link.contactedAtElapsed !== null ? "Contact local confirmé ; rétablissez le raccord avec l’artisan U20." : "Rejoignez physiquement les guetteurs avec un pisteur U01, un guetteur U05 ou un messager U28. Le silence du relais ne renseigne pas leur état actuel.");
+  }
+  if (map?.crossingV242 && field.crossingV242) {
+    const window = field.crossingV242;
+    if (window.closedAtElapsed !== null) return `Fenêtre fermée à l’échange ${window.closedAtElapsed}. La maintenance manuelle reste un accès de secours ; l’ancien compte à rebours ne redémarre pas.`;
+    if (window.openedAtElapsed === null) return `Regroupement confirmé : ${window.musteredTeamIds.length}/${window.requiredTeamIds.length} formations. La commande des filtres ouvre une fenêtre unique de ${map.crossingV242.duration} échanges.`;
+    return `FENÊTRE DE RETOUR : ${Math.max(0, window.openedAtElapsed + map.crossingV242.duration - (field.elapsedV239 ?? 0))} échange(s). La galerie initiale est fermée ; traversez la grille et extrayez chaque formation.`;
+  }
   if (map?.cargoV241 && field.cargoV241) {
     const lots = field.cargoV241.lots;
     return `Charges : ${lots.filter(lot => lot.phase === "returned").length}/${lots.length} revenues · ${lots.filter(lot => lot.checkedAtElapsed !== null).length}/${lots.length} contrôlées au palier. Le ponton admet un seul groupe chargé ; l’escorte doit tenir le poste avancé pendant le contrôle.`;

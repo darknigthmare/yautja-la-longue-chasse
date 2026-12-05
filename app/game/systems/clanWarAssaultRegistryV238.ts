@@ -1,3 +1,4 @@
+import { validWarAssaultLiaisonV242, warAssaultLiaisonRescueMonotoneV242, warAssaultPostIssueV242 } from "./clanWarAssaultLiaisonV242";
 import { validWarAssaultLogisticsV241, warAssaultCargoPendingV241, warAssaultLogisticsRescueMonotoneV241, warAssaultPostIssueV241 } from "./clanWarAssaultLogisticsV241";
 import { estimateWarTeamV6, warTeamExperienceV6, type WarRulesV6, type WarTeamStateV6 } from "./clanWarBibleV6";
 import type { WarMissionActorV115, WarOperationsStateV115, WarPlayableMissionV115 } from "./clanWarOperationsV115";
@@ -53,7 +54,7 @@ export function validWarStrandedAssaultV238(state: WarOperationsStateV115, rules
     const map = warAssaultLayoutV238(site?.layoutId);
     if (!map || !rules.territories.some(item => item.id === site.territoryId) || !id(site.originMissionId) || !validPosts(site.posts, map.id) ||
       (map.clockedV239 ? !Number.isSafeInteger(site.elapsedV239) || site.elapsedV239! < 0 : site.elapsedV239 !== undefined) ||
-      !validSignalV240(site.signalV240, map.id, site.elapsedV239, site.posts) || !validWarAssaultLogisticsV241(site, state, rules)) return false;
+      !validSignalV240(site.signalV240, map.id, site.elapsedV239, site.posts) || !validWarAssaultLogisticsV241(site, state, rules) || !validWarAssaultLiaisonV242(site, state, rules)) return false;
     const covers = map.nodes.filter(node => node.integrity > 0);
     return Array.isArray(site.covers) && site.covers.length === covers.length && new Set(site.covers.map(item => item?.id)).size === covers.length &&
       site.covers.every(cover => !!cover && covers.some(node => node.id === cover.id && Number.isInteger(cover.integrity) && cover.integrity >= 0 && cover.integrity <= node.integrity)) &&
@@ -94,7 +95,7 @@ export function validWarAssaultMapV238(value: unknown, state: WarOperationsState
   const field = value as unknown as WarAssaultMapStateV238;
   const savedSite = field.scenarioId === "CW120-A-OR-019" ? state.strandedAssaultSitesV238?.find(site => site.territoryId === mission.targetId && site.layoutId === map.id) : undefined;
   if (map.clockedV239 ? !Number.isSafeInteger(field.elapsedV239) || field.elapsedV239 !== (savedSite?.elapsedV239 ?? 0) + mission.tick : field.elapsedV239 !== undefined) return false;
-  if (!validWarAssaultLogisticsV241(field, state, rules, { ...arena, mapV238: field }) || !validSignalV240(field.signalV240, map.id, field.elapsedV239, field.posts) || warAssaultContractFailureV240({ ...arena, mapV238: field })) return false;
+  if (!validWarAssaultLiaisonV242(field, state, rules, { ...arena, mapV238: field }) || !validWarAssaultLogisticsV241(field, state, rules, { ...arena, mapV238: field }) || !validSignalV240(field.signalV240, map.id, field.elapsedV239, field.posts) || warAssaultContractFailureV240({ ...arena, mapV238: field })) return false;
   if (!Array.isArray(field.origins) || field.origins.length > 3 || new Set(field.origins.map(item => item?.id)).size !== field.origins.length ||
     field.origins.some(origin => !origin || !state.strandedFormationsV238?.some(record => same(record, origin)) ||
       origin.territoryId !== mission.targetId || origin.layoutId !== map.id || !mission.teamIds.includes(origin.actor.teamId!) || !arena.launched.includes(origin.actor.teamId!))) return false;
@@ -130,7 +131,7 @@ export function validWarAssaultMapV238(value: unknown, state: WarOperationsState
       !map.posts.some(post => post.id === order.postId && post.hp === 0 && (field.scenarioId !== "CW120-A-OR-019" || post.recoveryUsable) &&
         (!post.unitIdsV240 || arena.actors.some(actor => actor.teamId === teamId && post.unitIdsV240!.includes(actor.unitId))) && warAssaultPostPoweredV240(field, post)) ||
       field.posts.some(post => post.id === order.postId && post.done) ||
-      warAssaultPostIssueV241(field, String(order.postId)) !== null || !validWarAssaultPositionV238(map, order.position) || !Number.isInteger(order.startedAtTick) || Number(order.startedAtTick) < 0 || Number(order.startedAtTick) > mission.tick ||
+      warAssaultPostIssueV241(field, String(order.postId)) !== null || warAssaultPostIssueV242(field, String(order.postId), arena) !== null || !validWarAssaultPositionV238(map, order.position) || !Number.isInteger(order.startedAtTick) || Number(order.startedAtTick) < 0 || Number(order.startedAtTick) > mission.tick ||
       !!arena.supportV237!.medicalOrders[teamId] || !!arena.supportV237!.rescueOrders[teamId])) return false;
   if (!object(field.shotUntil) || Object.keys(field.shotUntil).length > 4 || Object.entries(field.shotUntil).some(([teamId, until]) =>
     !active(teamId) || !Number.isInteger(until) || Number(until) <= mission.tick || Number(until) > mission.tick + 1)) return false;
@@ -141,7 +142,7 @@ export function validWarAssaultMapV238(value: unknown, state: WarOperationsState
     // V238 sites stay frozen. V239 explicitly allows paid physical clearance
     // during rescue, with monotone work/destruction; neither restoration nor
     // another sortie may reset an obstruction or its field clock.
-    if (!site || !warAssaultLogisticsRescueMonotoneV241(field, site) || field.posts.some(post => {
+    if (!site || !warAssaultLiaisonRescueMonotoneV242(field, site) || !warAssaultLogisticsRescueMonotoneV241(field, site) || field.posts.some(post => {
       const old = site.posts.find(item => item.id === post.id)!, source = map.posts.find(item => item.id === post.id)!;
       return source.recoveryUsable ? post.hp > old.hp || post.progress < old.progress || old.done && !post.done : !same(post, old);
     }) || !map.posts.some(post => post.recoveryUsable) && (Object.keys(field.work).length || Object.keys(field.shotUntil).length) ||
@@ -173,7 +174,9 @@ export function settleWarAssaultRegistryV238(state: WarOperationsStateV115, miss
     ...(field.elapsedV239 !== undefined ? { elapsedV239: field.elapsedV239 } : {}),
     ...(field.signalV240 ? { signalV240: { ...field.signalV240 } } : {}),
     ...(field.cargoV241 ? { cargoV241: structuredClone(field.cargoV241) } : {}),
-    ...(field.interdictV241 ? { interdictV241: structuredClone(field.interdictV241) } : {}) };
+    ...(field.interdictV241 ? { interdictV241: structuredClone(field.interdictV241) } : {}),
+    ...(field.liaisonV242 ? { liaisonV242: structuredClone(field.liaisonV242) } : {}),
+    ...(field.crossingV242 ? { crossingV242: structuredClone(field.crossingV242) } : {}) };
   const outsideFormations=outside.some(record=>record.territoryId===mission.targetId&&record.layoutId===field.layoutId);
   return { formations: [...outside, ...survivors], sites: [...outsideSites, ...(survivors.length || pendingPatients||outsideFormations || warAssaultCargoPendingV241(field.cargoV241) ? [site] : [])], survivors };
 }

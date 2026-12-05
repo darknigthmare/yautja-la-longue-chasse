@@ -1,3 +1,4 @@
+import { warAssaultLocalActorsV242 } from "./clanWarAssaultLiaisonV242";
 import { warAssaultCarriedCargoV241, warAssaultReserveEntryV241 } from "./clanWarAssaultLogisticsV241";
 import {
   applyWarResultV6, createWarTeamV6, planWarRouteV6, DEFAULT_WAR_RULES_V6,
@@ -431,7 +432,7 @@ export function beginWarOperationV115(
     rivalRosterIds:warAssaultWaveProfileV140(targetId,rules).unitIds,wavesIssued:0,
     tacticsV236:createWarAssaultTacticsV236(targetId,rules),supportV237:createWarAssaultSupportV237(state,targetId) };
   if(mode==="assault"&&assaultScenarioId){
-    const mapV238=createWarAssaultMapV238(state,targetId,assaultScenarioId as WarAssaultScenarioIdV238,assaultRecoveryLayoutId,assaultRecoveryTeamIds);
+    const mapV238=createWarAssaultMapV238(state,targetId,assaultScenarioId as WarAssaultScenarioIdV238,assaultRecoveryLayoutId,assaultRecoveryTeamIds,rules,teamIds);
     const recoveredIds=mapV238.origins.map(origin=>origin.actor.teamId!);
     active.teamIds=[...teamIds,...recoveredIds];
     recoveredIds.forEach(teamId=>{reserved.assignments[teamId]=id;});
@@ -510,7 +511,7 @@ function recordOutcome(
   const weakenedIds = outcome==="victory" && (mode==="stealth") ? unique([...state.weakenedIds,targetId]) : state.weakenedIds;
   const escortedIds = outcome==="victory" && focus==="escort" ? unique([...state.escortedIds,targetId]) : state.escortedIds;
   const pressure={...state.pressure};
-  if(outcome==="victory" && (mode==="rts" || mode==="assault" || focus==="intercept")) pressure[targetId]=clamp((pressure[targetId]??0)+(mode==="rts"?2:1),0,20);
+  if(outcome==="victory" && !fieldMap?.liaisonV242 && !fieldMap?.crossingV242 && (mode==="rts" || mode==="assault" || focus==="intercept")) pressure[targetId]=clamp((pressure[targetId]??0)+(mode==="rts"?2:1),0,20);
   const report:WarMissionReportV115 = {
     id,mode,focus,targetId,outcome,clock:state.clock,
     teamIds:[...teamIds],woundedIds:casualties,
@@ -518,6 +519,7 @@ function recordOutcome(
       ...(support?["W3-R15","W3-R20","W3-U17","W3-U18","V237-EXERCISE"]:[]),
       ...(fieldMap?[fieldMap.scenarioId,fieldMap.layoutId,"W3-R06","W3-R09","V238-EXERCISE"]:[]),
       ...(fieldMap?.cargoV241||fieldMap?.interdictV241?["V241-EXERCISE"]:[]),
+      ...(fieldMap?.liaisonV242||fieldMap?.crossingV242?["V242-EXERCISE"]:[]),
       ...(mode==="rts"&&state.active?.rts?.scripted?[state.active.rts.scripted.scenarioId]:[])], summary, engagementLog,
   };
   if(support)report.engagementLog=[...engagementLog,
@@ -530,6 +532,10 @@ function recordOutcome(
     report.engagementLog=[...(report.engagementLog??[]),...registry.survivors.map(record=>
       `${record.actor.teamId} reste localisée sur ${record.layoutId}, ${record.actor.assaultPositionV238!.edgeId} à ${record.actor.assaultPositionV238!.offset.toFixed(1)} ; ${record.actor.hp} PV, retour non constaté.`)].slice(-100);
   }
+  if(fieldMap?.liaisonV242)report.engagementLog=[...(report.engagementLog??[]),
+    `Guet local ${fieldMap.liaisonV242.garrisonId} : groupe indépendant, aucun recrutement. Contact ${fieldMap.liaisonV242.contactedAtElapsed??"non confirmé"} ; émission ${fieldMap.liaisonV242.emittedAtElapsed??"absente"} ; réception ${fieldMap.liaisonV242.receivedAtElapsed??"non confirmée"}.`].slice(-100);
+  if(fieldMap?.crossingV242)report.engagementLog=[...(report.engagementLog??[]),
+    `Fenêtre unique : ouverture ${fieldMap.crossingV242.openedAtElapsed??"non réalisée"}, fermeture ${fieldMap.crossingV242.closedAtElapsed??"non atteinte"}. Retours attendus : ${fieldMap.crossingV242.requiredTeamIds.join(", ")}.`].slice(-100);
   if(fieldMap?.cargoV241)report.engagementLog=[...(report.engagementLog??[]),...fieldMap.cargoV241.lots.map(lot=>
     `${lot.id} : ${lot.phase==="returned"?`revenu avec ${lot.returnedByTeamId}`:lot.phase==="lost"?`perdu avec ${lot.lostWithTeamId}`:`conservé sur ${lot.position.edgeId} à ${lot.position.offset.toFixed(1)}${lot.carrierTeamId?`, porté par ${lot.carrierTeamId}`:""}`} ; ${lot.checkedAtElapsed===null?"palier non confirmé":`palier confirmé à l’échange ${lot.checkedAtElapsed}`}.`)].slice(-100);
   if(fieldMap?.interdictV241)report.engagementLog=[...(report.engagementLog??[]),
@@ -715,7 +721,9 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
     }
   }
   const tick=mission.tick+1;
-  const actors=arena.actors.map(actor=>({...actor}));
+  const localsV242=warAssaultLocalActorsV242(arena);
+  const localIdsV242=new Set(localsV242.map(actor=>actor.id));
+  const actors=[...arena.actors.map(actor=>({...actor})),...localsV242];
   const profile=warAssaultWaveProfileV140(mission.targetId,rules);
   const roster=profile.unitIds;
   let wavesIssued=arena.wavesIssued??0;
@@ -756,7 +764,7 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
   const wounds=unique([...arena.fallen,...exchange.actors
     .filter(actor=>actor.hp<=0&&actor.teamId).map(actor=>actor.teamId!)]);
   const hits = new Set(exchange.shots.map(shot => shot.targetId));
-  const survivors = exchange.actors.filter(actor => actor.hp > 0).map(actor => {
+  const survivors = exchange.actors.filter(actor => actor.hp > 0 && !localIdsV242.has(actor.id)).map(actor => {
     const cloak = actor.assaultCloak;
     if (!cloak) return actor;
     const struck = hits.has(actor.id);
@@ -767,6 +775,8 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
   const terrainResult=terrain?.finish(survivors);
   let nextArena:WarAssaultV115={...arena,ap:clamp(arena.ap+warAssaultApIncomeV235(arena),0,warAssaultApCapacityV235(arena)),ownBase:Math.max(0,ownBase),rivalBase:Math.max(0,rivalBase),
     actors:survivors,fallen:wounds,
+    ...(arena.mapV238?.liaisonV242 ? { mapV238: { ...arena.mapV238, liaisonV242: { ...arena.mapV238.liaisonV242,
+      hp: exchange.actors.find(actor=>actor.id===arena.mapV238!.liaisonV242!.garrisonId)?.hp ?? arena.mapV238.liaisonV242.hp } } } : {}),
     ...(terrainResult?{tacticsV236:terrainResult.tactics}:{}),
     rivalRosterIds:[...roster],wavesIssued,spawnedWaves,reinforcementsSinceTick,
     ...(arena.baseScreen?{baseScreen:screen&&absorbed===0&&screen.expiresAtTick>tick?screen:undefined}:{}),

@@ -20,18 +20,24 @@ export function warAssaultRouteV238(mapState: WarAssaultMapStateV238, actor: War
   if(!first||!last)return null;
   const firstLength=warAssaultEdgeLengthV238(map,first),lastLength=warAssaultEdgeLengthV238(map,last);
   const firstOpen=warAssaultEdgeOpenV238(mapState,first,actor,rules),lastOpen=warAssaultEdgeOpenV238(mapState,last,actor,rules);
-  const direct = first.id === last.id && (firstOpen||Math.abs(goal.offset-start.offset)<.00001)
+  // Closing a grid blocks crossing its centre, not withdrawing from a
+  // corridor already occupied on either side. Keep the actual position and
+  // permit approach/egress on that same side; the one window stays consumed.
+  const closedGridSide = (path: typeof first, offset: number) => path.crossingGateV242 && mapState.crossingV242?.closedAtElapsed != null
+    ? offset <= warAssaultEdgeLengthV238(map, path) / 2 ? path.from : path.to : null;
+  const firstSide = closedGridSide(first, start.offset), lastSide = closedGridSide(last, goal.offset);
+  const direct = first.id === last.id && (firstOpen||Math.abs(goal.offset-start.offset)<.00001||firstSide !== null && firstSide === lastSide)
     ? { legs: [{ edgeId: first.id, from: start.offset, to: goal.offset }], cost: Math.abs(goal.offset - start.offset) / first.speed } : null;
   const frontier = new Map<string, WarAssaultRouteV238>(), visited = new Set<string>();
   // An endpoint belongs to the junction, even if its canonical edge is gated
   // or too narrow. Reaching that same node via another edge crosses no gate.
-  if(firstOpen||start.offset<.00001)frontier.set(first.from, { legs: [{ edgeId: first.id, from: start.offset, to: 0 }], cost: start.offset / first.speed });
-  if(firstOpen||Math.abs(start.offset-firstLength)<.00001)frontier.set(first.to, { legs: [{ edgeId: first.id, from: start.offset, to: firstLength }], cost: (firstLength - start.offset) / first.speed });
+  if(firstOpen||start.offset<.00001||firstSide === first.from)frontier.set(first.from, { legs: [{ edgeId: first.id, from: start.offset, to: 0 }], cost: start.offset / first.speed });
+  if(firstOpen||Math.abs(start.offset-firstLength)<.00001||firstSide === first.to)frontier.set(first.to, { legs: [{ edgeId: first.id, from: start.offset, to: firstLength }], cost: (firstLength - start.offset) / first.speed });
   let best: WarAssaultRouteV238 | null = direct;
   while (frontier.size) {
     const [at, route] = [...frontier].sort((a, b) => a[1].cost - b[1].cost || a[0].localeCompare(b[0]))[0];
     frontier.delete(at); if (visited.has(at)) continue; visited.add(at);
-    if ((at === last.from || at === last.to)&&(lastOpen||Math.abs(goal.offset-(at===last.from?0:lastLength))<.00001)) {
+    if ((at === last.from || at === last.to)&&(lastOpen||Math.abs(goal.offset-(at===last.from?0:lastLength))<.00001||lastSide === at)) {
       const offset = at === last.from ? 0 : warAssaultEdgeLengthV238(map, last);
       const candidate = { legs: [...route.legs, { edgeId: last.id, from: offset, to: goal.offset }], cost: route.cost + Math.abs(goal.offset - offset) / last.speed };
       if (!best || candidate.cost < best.cost) best = candidate;
@@ -50,6 +56,8 @@ export function warAssaultRouteV238(mapState: WarAssaultMapStateV238, actor: War
 function goalFor(arena: WarAssaultV115, actor: WarMissionActorV115, rules: WarRulesV6) {
   const state = arena.mapV238!, map = warAssaultLayoutV238(state.layoutId)!, id = actor.teamId;
   const current = actor.assaultPositionV238!;
+  if (state.liaisonV242?.garrisonId === actor.id)
+    return { goal: current, shoot: true, speed: 0, label: "Guet local autonome · défense selon les contacts visibles" };
   if (actor.side === "ally" && id) {
     if (state.isolatedTeamIds.includes(id)) return { goal: current, shoot: !arena.supportV237?.rescueOrders[id], speed: 1, label: "Formation isolée · rendez-vous requis" };
     if (state.work[id]) return { goal: current, shoot: false, speed: 1, label: "Intervention sur le poste" };

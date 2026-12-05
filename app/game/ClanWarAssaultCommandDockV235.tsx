@@ -21,6 +21,7 @@ import { commandWarAssaultRescueV237, commandWarAssaultStabilizeV237, cancelWarA
 import { warAssaultReadinessV237, warAssaultActorMaxHpV237 } from "./systems/clanWarAssaultReadinessV237";
 import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultAtExitV238,warAssaultEdgeBlockedV239,warAssaultTerrainStatusV239} from "./systems/clanWarAssaultMapsV238";
 import {commandWarAssaultPostV238,cancelWarAssaultPostV238,commandWarAssaultRendezvousV238,commandWarAssaultNavigateV238,commandWarAssaultCargoApproachV241} from "./systems/clanWarAssaultMissionsV238";
+import {warAssaultLocalVisibleV242} from "./systems/clanWarAssaultLiaisonV242";
 import {commandWarAssaultCargoV241} from "./systems/clanWarAssaultLogisticsV241";
 import styles from "./ClanWarAssaultCommandDockV235.module.css";
 
@@ -129,6 +130,14 @@ export default function ClanWarAssaultCommandDockV235({ world, rules, active, se
         <span>{field.objectiveDone?"Objectif validé. Rejoignez la brèche puis extrayez les formations pour terminer le mandat.":field.scenarioId==="CW120-A-OR-019"?"Rendez-vous au contact, reprise du commandement, puis retour effectif des formations, patients et charges encore présents.":"Les postes exigent présence, ordre et temps réels. Une formation qui travaille ne tire pas ; un impact ou une contestation interrompt son intervention."}</span></div>
       {map.briefing&&<p className={styles.batchNote}>{map.briefing}</p>}
       {warAssaultTerrainStatusV239(field)&&<p className={styles.terrainWarning} role="status">Horloge du terrain : {field.elapsedV239} · {warAssaultTerrainStatusV239(field)}</p>}
+      {field.liaisonV242&&<p className={styles.batchNote} data-assault-local-garrison={field.liaisonV242.garrisonId}>
+        Guet local : {field.liaisonV242.memberIds.length} membre(s) prévus, aucun recrutement.
+        {warAssaultLocalVisibleV242(arena,rules)?` Observation actuelle : ${field.liaisonV242.hp} PV.`:" État actuel hors de votre vue."}
+        {field.liaisonV242.contactedAtElapsed!==null&&` Contact confirmé à ${field.liaisonV242.contactedAtElapsed}.`}
+        {field.liaisonV242.emittedAtElapsed!==null&&` Émission à ${field.liaisonV242.emittedAtElapsed}.`}
+        {field.liaisonV242.receivedAtElapsed!==null&&` Réception au relais à ${field.liaisonV242.receivedAtElapsed}.`}
+      </p>}
+      {field.crossingV242&&<p className={styles.batchNote} data-assault-crossing="v242">Retours attendus : {field.crossingV242.requiredTeamIds.map(id=>`${world.teams.find(team=>team.id===id)?.unitId??id} ${arena.extractedIds?.includes(id)?"revenu":field.crossingV242!.musteredTeamIds.includes(id)?"regroupé":"à regrouper"}`).join(" · ")}. Une formation en réserve ne vaut pas un survivant déjà présent.</p>}
       <div className={styles.missionActions}>{map.posts.filter(post=>field.scenarioId!=="CW120-A-OR-019"||post.recoveryUsable).map(post=>{
         const saved=field.posts.find(item=>item.id===post.id)!,preview=commandWarAssaultPostV238(world,selected,post.id,rules),travel=commandWarAssaultNavigateV238(world,selected,post.nodeId,rules),operator=Object.entries(field.work).find(([,order])=>order.postId===post.id)?.[0];
         return <article key={post.id} data-completed={saved.done}><strong>{post.name}</strong>
