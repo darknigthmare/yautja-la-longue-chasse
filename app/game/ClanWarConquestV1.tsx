@@ -25,12 +25,12 @@ import {
   CHIEF_DUEL_MODE_ID_V1, CONQUEST_CLANS_V1, CONQUEST_DATA_V1, applyConquestMissionResultV1, chiefDuelUnlockedV1,
   conquestClanV1, conquestHeldShareV1, conquestModeV1, conquestPlanetV1, conquestPointLaunchIssueV1, conquestRankLabelV1,
   createConquestCampaignV1, startConquestDispatchV1,
-  type ConquestCampaignV1, type ConquestClanV1, type ConquestOutcomeV1, type ConquestPointV1, type ConquestRegionV1,
+  type ConquestCampaignV1, type ConquestClanV1, type ConquestLauncherV1, type ConquestOutcomeV1, type ConquestPointV1, type ConquestRegionV1,
 } from "./systems/clanWarConquestV1";
 import { createConquestStoreV1, type ConquestLoadStatusV1, type ConquestStoreV1 } from "./systems/clanWarConquestStoreV1";
 import {
   advanceConquestTheatreV1, conquestAssaultDraftV1, conquestDispatchDurationV1, conquestEvacuationDraftV1,
-  conquestHuntMissionIdV1, conquestOutcomeFromHuntV1, conquestOutcomeFromPitV1, conquestOutcomeFromSiegeV1,
+  conquestHuntMissionIdV1, conquestOutcomeFromHuntV1, conquestOutcomeFromPitV1, conquestOutcomeFromSiegeV1, conquestOffersCommandV1, conquestOutcomeFromCommandV1,
   conquestOutcomeFromV114V1, conquestOutcomeFromV115V1, conquestPointSeedV1, conquestTheatreOutcomeV1,
   conquestTheatreSiteNameV1, conquestV114TemplateV1, createConquestTheatreV1, queueConquestEvacuationV1,
   resolveConquestDispatchV1, type ConquestTheatreKindV1, type ConquestTheatreV1,
@@ -46,6 +46,7 @@ import type { WarMissionModeV115 } from "./systems/clanWarOperationsV115";
 import type { PitNarrativeResultInput } from "./systems/pitNarrativeTrialsV57";
 import type { PitVersusFighterId } from "./systems/pitRosterExpansion";
 import type { PitArenaId } from "./systems/pitCombat";
+import { clanWarFieldActionKindForModeV1 } from "./systems/clanWarFieldActionV1";
 import type { MissionResult } from "./types";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
@@ -53,11 +54,16 @@ const PitCanvas = lazy(() => import("./PitCanvas"));
 const ClanWarOperationsV115 = lazy(() => import("./ClanWarOperationsV115"));
 // Siege contract (built separately): { seed, regionName, enemyClanName, onComplete({outcome}), onExit? }.
 const ClanWarSiegeV1 = lazy(() => import("./ClanWarSiegeV1").then(module => ({ default: module.ClanWarSiegeV1 })));
+// Real-time command contract: { seed, regionName, enemyClanName, onComplete({outcome, dishonour}), onExit? }.
+// Field action contract (hunt engine on a generated war level): { kind, seed, regionName, enemyClanName, biome?, save, encounterRun?, onComplete({outcome}), onExit? }.
+const ClanWarFieldActionV1 = lazy(() => import("./ClanWarFieldActionV1").then(module => ({ default: module.ClanWarFieldActionV1 })));
+const ClanWarCommandV1 = lazy(() => import("./ClanWarCommandV1").then(module => ({ default: module.ClanWarCommandV1 })));
 
 type SlotState = { status: ConquestLoadStatusV1 | "loading"; campaign: ConquestCampaignV1 | null; message: string };
 interface Run { pointId: string; outcome: ConquestOutcomeV1 | null }
 
 const OUTCOME_LABEL: Record<ConquestOutcomeV1, string> = { victory: "Victoire", defeat: "Défaite", retreat: "Repli" };
+const RTS_CHOICE_BUTTON: React.CSSProperties = { display: "grid", gap: 6, alignContent: "start", textAlign: "left", padding: "14px 16px" };
 const FAMILY_GLYPH: Record<string, string> = { operation: "◆", hunt: "✶", duel: "⚔", siege: "▣" };
 /** Wall clock read only from event handlers (campaign timestamps). */
 const wallClock = () => Date.now();
@@ -255,9 +261,18 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
   onRecord: (outcome: ConquestOutcomeV1, pointId?: string) => void; onPersist: (next: ConquestCampaignV1) => Promise<boolean>; onAbandon: () => void;
 }) {
   const mode = conquestModeV1(point.modeId)!;
-  const launcher = mode.launcher;
+  // RTS-type points: the war chief first chooses real time (new) or order cycles (existing version, unchanged).
+  const offersCommand = conquestOffersCommandV1(mode.id);
+  const [rtsChoice, setRtsChoice] = useState<"command" | "cycles" | null>(null);
+  // Assault, front and infiltration points: the hunter can lead the action in person (hunt engine) or command the original version.
+  const fieldKind = clanWarFieldActionKindForModeV1(mode.id);
+  const [fieldChoice, setFieldChoice] = useState<"field" | "command" | null>(null);
+  const choosingField = fieldKind !== null && fieldChoice === null && !outcome;
+  const choosing = (offersCommand && rtsChoice === null && !outcome) || choosingField;
+  const launcher: ConquestLauncherV1 = offersCommand && rtsChoice === "command" ? "command"
+    : fieldKind !== null && fieldChoice === "field" ? "field" : mode.launcher;
   const seed = conquestPointSeedV1(campaign.entropy, point);
-  const fullScreen = !outcome && (launcher === "hunt" || launcher === "pit");
+  const fullScreen = !outcome && !choosing && (launcher === "hunt" || launcher === "pit" || launcher === "field");
   const conclusion = <div className={styles.conclusion} data-conquest-outcome={outcome ?? "pending"}>
     {outcome ? <>
       <strong>Résultat : {OUTCOME_LABEL[outcome]}</strong>
@@ -268,7 +283,31 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
     </>}
   </div>;
   let body: React.ReactNode = null;
-  if (launcher === "v114") body = <V114Mission engine={mode.engine as "line" | "stealth" | "rts"} difficulty={point.difficulty} seed={seed} active={active && !outcome} onConclude={onConclude}/>;
+  if (choosingField) body = <div data-conquest-field-choice role="group" aria-label="Façon de mener cette mission" style={{ display: "grid", gap: 12 }}>
+    <p style={{ margin: 0 }}>Deux façons de mener cette mission. Le résultat compte de la même manière sur la table de guerre.</p>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
+      <button type="button" data-conquest-field="field" style={RTS_CHOICE_BUTTON} onClick={() => setFieldChoice("field")}><strong>Mener soi-même</strong>
+        <small>Votre chasseur sur le terrain : lames, plasma et camouflage, en temps réel.</small></button>
+      <button type="button" data-conquest-field="command" style={RTS_CHOICE_BUTTON} onClick={() => setFieldChoice("command")}><strong>Commander</strong>
+        <small>La version d’origine : ordres donnés depuis le poste, {mode.label}.</small></button>
+    </div>
+  </div>;
+  else if (launcher === "field" && fieldKind) body = <Suspense fallback={<p role="status">Insertion sur le terrain…</p>}>
+    <ClanWarFieldActionV1 kind={fieldKind} seed={seed} regionName={region.name} enemyClanName={clan.name} biome={biome} save={save}
+      encounterRun={point.attempts} onComplete={result => onConclude(result.outcome)} onExit={() => setFieldChoice(null)}/></Suspense>;
+  else if (choosing) body = <div data-conquest-rts-choice role="group" aria-label="Façon de commander cette bataille" style={{ display: "grid", gap: 12 }}>
+    <p style={{ margin: 0 }}>Deux façons de mener cette bataille. Le résultat compte de la même manière sur la table de guerre.</p>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
+      <button type="button" data-conquest-rts="command" style={RTS_CHOICE_BUTTON} onClick={() => setRtsChoice("command")}><strong>Commander en temps réel</strong>
+        <small>Carte du champ, escouades, brouillard de guerre : vous donnez les ordres pendant que la bataille se joue.</small></button>
+      <button type="button" data-conquest-rts="cycles" style={RTS_CHOICE_BUTTON} onClick={() => setRtsChoice("cycles")}><strong>Ordres par cycles</strong>
+        <small>La version d’origine : ordres donnés par cycles, {mode.label}.</small></button>
+    </div>
+  </div>;
+  else if (launcher === "command") body = <Suspense fallback={<p role="status">Ouverture du poste de commandement…</p>}>
+    <ClanWarCommandV1 seed={seed} regionName={region.name} enemyClanName={clan.name}
+      onComplete={result => onConclude(conquestOutcomeFromCommandV1(result))} onExit={() => setRtsChoice(null)}/></Suspense>;
+  else if (launcher === "v114") body = <V114Mission engine={mode.engine as "line" | "stealth" | "rts"} difficulty={point.difficulty} seed={seed} active={active && !outcome} onConclude={onConclude}/>;
   else if (launcher === "dispatch") body = <DispatchMission campaign={campaign} point={point} seed={seed} onConclude={onConclude} onPersist={onPersist}/>;
   else if (launcher === "v115") body = <Suspense fallback={<p role="status">Ouverture du poste d’opérations…</p>}>
     <ClanWarOperationsV115 rules={DEFAULT_WAR_RULES_V6} persist={false} active={active && !outcome} initialMode={mode.engine as WarMissionModeV115}
@@ -279,7 +318,7 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
       onComplete={result => onConclude(conquestOutcomeFromSiegeV1(result))} onExit={() => onConclude("retreat")}/></Suspense>;
   else if (launcher === "hunt") body = <HuntMission save={save} biome={biome} point={point} onConclude={onConclude}/>;
   else if (launcher === "pit") body = <ChiefDuel save={save} clan={clan} point={point} onConclude={onConclude}/>;
-  return <section className={styles.runner} data-conquest-run={point.id} data-conquest-launcher={launcher} aria-label={`Mission · ${mode.label}`}>
+  return <section className={styles.runner} data-conquest-run={point.id} data-conquest-launcher={choosing ? "choice" : launcher} aria-label={`Mission · ${mode.label}`}>
     <header className={styles.header}><div><p className={styles.kicker}>MISSION DE CAMPAGNE · {region.name.toUpperCase()}</p><h3>{mode.id === CHIEF_DUEL_MODE_ID_V1 ? `Duel des chefs · ${clan.chief.name}` : mode.label}</h3></div>
       <button type="button" className={styles.ghost} onClick={onAbandon} disabled={!outcome && launcher !== "dispatch"} title="Revenir sans consigner">↶ Table de guerre</button></header>
     {conclusion}

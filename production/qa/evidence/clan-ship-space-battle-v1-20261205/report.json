@@ -1,0 +1,329 @@
+{
+  "startedAt": "2026-12-05T19:55:02.452Z",
+  "shots": [
+    {
+      "file": "1440x900-01-briefing.png",
+      "what": "Briefing : rôle, code d’honneur, tableau des commandes, bouton « Prendre la barre »"
+    },
+    {
+      "file": "1440x900-02-pause.png",
+      "what": "Pause : bandeau de pause, simulation figée"
+    },
+    {
+      "file": "1440x900-07-end-retreat.png",
+      "what": "Fin « Contact rompu » : saut de repli tenu à la main (X / bouton Repli)"
+    },
+    {
+      "file": "1440x900-03-mid-battle.png",
+      "what": "Plein combat : tirs de plasma échangés, champ de débris, jauges des deux bâtiments, bande de portée"
+    },
+    {
+      "file": "1440x900-05-end-victory.png",
+      "what": "Fin « Victoire » : contact détruit ou désemparé puis laissé"
+    },
+    {
+      "file": "1440x900-04-grapple.png",
+      "what": "Grappin en prise : ligne de grappin, arc de progression sur la coque adverse, jauge « Grappin en prise »"
+    },
+    {
+      "file": "1440x900-06-end-boarding-attack.png",
+      "what": "Fin « À l’abordage » : bouton « Lancer l’abordage »"
+    },
+    {
+      "file": "1440x900-08-enemy-grapple.png",
+      "what": "Abordage adverse en cours : boucliers tombés, grappins ennemis, jauge d’alerte"
+    },
+    {
+      "file": "1440x900-09-end-boarding-defence.png",
+      "what": "Fin « Abordés ! » : bouton « Aux postes de défense »"
+    },
+    {
+      "file": "1440x900-10-end-defeat.png",
+      "what": "Fin « Défaite » : Lame de chasse détruite"
+    },
+    {
+      "file": "1440x900-11-table-both-modes.png",
+      "what": "Table d’ordres : « Piloter soi-même » et « Commander » côte à côte, ordres au tour par tour inchangés"
+    },
+    {
+      "file": "1440x900-12-table-piloting.png",
+      "what": "Combat piloté monté dans la table d’ordres (briefing)"
+    },
+    {
+      "file": "1440x900-13-table-resolved.png",
+      "what": "Table après le combat piloté : opération close (victory) par le journal d’ordres rejoué"
+    },
+    {
+      "file": "390x844-01-briefing.png",
+      "what": "Briefing : rôle, code d’honneur, tableau des commandes, bouton « Prendre la barre »"
+    },
+    {
+      "file": "390x844-02-pause.png",
+      "what": "Pause : bandeau de pause, simulation figée"
+    },
+    {
+      "file": "390x844-07-end-retreat.png",
+      "what": "Fin « Contact rompu » : saut de repli tenu à la main (X / bouton Repli)"
+    },
+    {
+      "file": "390x844-03-mid-battle.png",
+      "what": "Plein combat : tirs de plasma échangés, champ de débris, jauges des deux bâtiments, bande de portée"
+    },
+    {
+      "file": "390x844-05-end-victory.png",
+      "what": "Fin « Victoire » : contact détruit ou désemparé puis laissé"
+    },
+    {
+      "file": "390x844-04-grapple.png",
+      "what": "Grappin en prise : ligne de grappin, arc de progression sur la coque adverse, jauge « Grappin en prise »"
+    },
+    {
+      "file": "390x844-06-end-boarding-attack.png",
+      "what": "Fin « À l’abordage » : bouton « Lancer l’abordage »"
+    },
+    {
+      "file": "390x844-08-enemy-grapple.png",
+      "what": "Abordage adverse en cours : boucliers tombés, grappins ennemis, jauge d’alerte"
+    },
+    {
+      "file": "390x844-09-end-boarding-defence.png",
+      "what": "Fin « Abordés ! » : bouton « Aux postes de défense »"
+    },
+    {
+      "file": "390x844-10-end-defeat.png",
+      "what": "Fin « Défaite » : Lame de chasse détruite"
+    },
+    {
+      "file": "390x844-11-table-both-modes.png",
+      "what": "Table d’ordres : « Piloter soi-même » et « Commander » côte à côte, ordres au tour par tour inchangés"
+    },
+    {
+      "file": "390x844-12-table-piloting.png",
+      "what": "Combat piloté monté dans la table d’ordres (briefing)"
+    },
+    {
+      "file": "390x844-13-table-resolved.png",
+      "what": "Table après le combat piloté : opération close (victory) par le journal d’ordres rejoué"
+    }
+  ],
+  "checks": [
+    {
+      "viewport": "1440x900",
+      "name": "real input advances the battle",
+      "ok": true,
+      "detail": "orbit"
+    },
+    {
+      "viewport": "1440x900",
+      "name": "07-end-retreat result",
+      "ok": true,
+      "detail": "{\"outcome\":\"retreat\",\"dishonour\":0,\"hullLeft\":100}"
+    },
+    {
+      "viewport": "1440x900",
+      "name": "07-end-retreat finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "name": "05-end-victory result",
+      "ok": true,
+      "detail": "{\"outcome\":\"victory\",\"dishonour\":0,\"hullLeft\":100}"
+    },
+    {
+      "viewport": "1440x900",
+      "name": "05-end-victory finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "name": "06-end-boarding-attack result",
+      "ok": true,
+      "detail": "{\"hook\":true,\"outcome\":\"boarding-attack\",\"targetShipClassId\":\"fregate-braise\",\"seed\":1,\"dishonour\":0,\"hullLeft\":84}"
+    },
+    {
+      "viewport": "1440x900",
+      "name": "06-end-boarding-attack finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "name": "onBoarding hook receives the boarding result instead of onComplete",
+      "ok": true,
+      "detail": "{\"hook\":true,\"outcome\":\"boarding-attack\",\"targetShipClassId\":\"fregate-braise\",\"seed\":1,\"dishonour\":0,\"hullLeft\":84}"
+    },
+    {
+      "viewport": "1440x900",
+      "name": "09-end-boarding-defence result",
+      "ok": true,
+      "detail": "{\"outcome\":\"boarding-defence\",\"attackerShipClassId\":\"barge-ecorcheuse\",\"seed\":3,\"dishonour\":0,\"hullLeft\":85}"
+    },
+    {
+      "viewport": "1440x900",
+      "name": "09-end-boarding-defence finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "name": "boarding-defence without hook goes to onComplete",
+      "ok": true,
+      "detail": "{\"outcome\":\"boarding-defence\",\"attackerShipClassId\":\"barge-ecorcheuse\",\"seed\":3,\"dishonour\":0,\"hullLeft\":85}"
+    },
+    {
+      "viewport": "1440x900",
+      "name": "10-end-defeat result",
+      "ok": true,
+      "detail": "{\"outcome\":\"defeat\",\"dishonour\":0,\"hullLeft\":0}"
+    },
+    {
+      "viewport": "1440x900",
+      "name": "10-end-defeat finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "name": "Commander is the default mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "name": "piloting hides the order table and notifies the owner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "name": "piloted retreat → withdrawn through the withdraw order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "name": "table battle ends boarded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "name": "boarding placeholder resolves to victory or defeat with a replayed order journal",
+      "ok": true,
+      "detail": "victory: scan,manoeuvre,recharge,fire,recharge,fire,fire"
+    },
+    {
+      "viewport": "390x844",
+      "name": "real input advances the battle",
+      "ok": true,
+      "detail": "orbit"
+    },
+    {
+      "viewport": "390x844",
+      "name": "07-end-retreat result",
+      "ok": true,
+      "detail": "{\"outcome\":\"retreat\",\"dishonour\":0,\"hullLeft\":100}"
+    },
+    {
+      "viewport": "390x844",
+      "name": "07-end-retreat finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "name": "05-end-victory result",
+      "ok": true,
+      "detail": "{\"outcome\":\"victory\",\"dishonour\":0,\"hullLeft\":100}"
+    },
+    {
+      "viewport": "390x844",
+      "name": "05-end-victory finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "name": "06-end-boarding-attack result",
+      "ok": true,
+      "detail": "{\"hook\":true,\"outcome\":\"boarding-attack\",\"targetShipClassId\":\"fregate-braise\",\"seed\":1,\"dishonour\":0,\"hullLeft\":84}"
+    },
+    {
+      "viewport": "390x844",
+      "name": "06-end-boarding-attack finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "name": "onBoarding hook receives the boarding result instead of onComplete",
+      "ok": true,
+      "detail": "{\"hook\":true,\"outcome\":\"boarding-attack\",\"targetShipClassId\":\"fregate-braise\",\"seed\":1,\"dishonour\":0,\"hullLeft\":84}"
+    },
+    {
+      "viewport": "390x844",
+      "name": "09-end-boarding-defence result",
+      "ok": true,
+      "detail": "{\"outcome\":\"boarding-defence\",\"attackerShipClassId\":\"barge-ecorcheuse\",\"seed\":3,\"dishonour\":0,\"hullLeft\":85}"
+    },
+    {
+      "viewport": "390x844",
+      "name": "09-end-boarding-defence finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "name": "boarding-defence without hook goes to onComplete",
+      "ok": true,
+      "detail": "{\"outcome\":\"boarding-defence\",\"attackerShipClassId\":\"barge-ecorcheuse\",\"seed\":3,\"dishonour\":0,\"hullLeft\":85}"
+    },
+    {
+      "viewport": "390x844",
+      "name": "10-end-defeat result",
+      "ok": true,
+      "detail": "{\"outcome\":\"defeat\",\"dishonour\":0,\"hullLeft\":0}"
+    },
+    {
+      "viewport": "390x844",
+      "name": "10-end-defeat finish disabled after one call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "name": "Commander is the default mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "name": "piloting hides the order table and notifies the owner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "name": "piloted retreat → withdrawn through the withdraw order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "name": "table battle ends boarded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "name": "boarding placeholder resolves to victory or defeat with a replayed order journal",
+      "ok": true,
+      "detail": "victory: scan,manoeuvre,recharge,fire,recharge,fire,fire"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-05T20:00:42.580Z"
+}

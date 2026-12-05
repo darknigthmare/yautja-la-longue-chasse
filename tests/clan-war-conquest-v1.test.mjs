@@ -167,8 +167,18 @@ test("every mission mode maps to a launcher and each launcher maps its callback 
   }
   for(const clan of m.CONQUEST_CLANS_V1)for(const id of Object.keys(clan.modeWeights))assert.ok(m.conquestModeV1(id),id);
   const ui=read("app/game/ClanWarConquestV1.tsx");
-  for(const launcher of launchers)assert.match(ui,new RegExp(`launcher === "${launcher}"`),launcher);
+  for(const launcher of [...launchers,"command","field"])assert.match(ui,new RegExp(`launcher === "${launcher}"`),launcher);
   assert.match(ui,/import\("\.\/ClanWarSiegeV1"\)/);
+  // Real-time command is a launch-time choice for RTS-type modes, never a stored mode: saves stay compatible.
+  assert.match(ui,/import\("\.\/ClanWarCommandV1"\)/);
+  assert.match(ui,/Commander en temps réel/);assert.match(ui,/Ordres par cycles/);
+  assert.ok(m.CONQUEST_MODES_V1.every(mode=>mode.launcher!=="command"));
+  // Leading the action in person is likewise a launch-time choice, never a stored mode.
+  assert.ok(m.CONQUEST_MODES_V1.every(mode=>mode.launcher!=="field"));
+  assert.deepEqual(m.CONQUEST_MODES_V1.filter(mode=>m.conquestOffersCommandV1(mode.id)).map(mode=>mode.id),["v114-rts","v115-rts"]);
+  assert.equal(m.conquestOffersCommandV1("siege"),false);assert.equal(m.conquestOffersCommandV1("nope"),false);
+  assert.equal(m.conquestOutcomeFromCommandV1({outcome:"victory",dishonour:0}),"victory");
+  assert.equal(m.conquestOutcomeFromCommandV1({outcome:"retreat",dishonour:2}),"retreat");
   assert.match(ui,/narrativeEncounter=/);
   // Unified result mapping.
   assert.equal(m.conquestOutcomeFromHuntV1({outcome:"success"}),"victory");

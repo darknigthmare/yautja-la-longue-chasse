@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   clanShipRelayDiagnosticMatches, readClanShipRelayDiagnostic,
   type ClanShipMaintenanceCampaign,
@@ -20,6 +20,15 @@ import {
   type ClanShipSpaceOrder,
   type ClanShipSpaceOrderPreview,
 } from './systems/clanShipSpaceEncounter';
+import {
+  spaceBattleEncounterOrdersV1, spaceEncounterPilotableV1,
+  type SpaceBattleBoardingResultV1, type SpaceBattleResultV1, type SpaceEncounterTargetV1,
+} from './systems/clanShipSpaceBattleV1';
+import { ClanShipSpaceBattleV1 } from './ClanShipSpaceBattleV1';
+import type { ClanShipBoardingHunterV1 } from './ClanShipBoardingHandoffV1';
+
+// On-foot boarding (hunt engine on a ship-interior level), loaded only when a piloted battle ends in a boarding.
+const ClanShipBoardingHandoffV1 = lazy(() => import('./ClanShipBoardingHandoffV1'));
 import styles from './ClanShipSpaceEncounter.module.css';
 
 export interface ClanShipSpaceEncounterProps {
@@ -29,10 +38,28 @@ export interface ClanShipSpaceEncounterProps {
   suspended?: boolean;
   onClose?: () => void;
   campaign?: ClanShipMaintenanceCampaign;
+  /** Offers « Piloter soi-même » (real-time battle) next to the order table while the encounter is active. */
+  pilot?: { seed: number; encounterId: string; enemyName?: string };
+  /** Hook for the on-foot boarding level: when provided it receives the two boarding
+   * outcomes instead of the abstract `resolveBoardingPlaceholderV1` resolution, and the
+   * owner becomes responsible for recording the encounter's result. */
+  onBoarding?: (result: SpaceBattleBoardingResultV1) => void;
+  /** When provided (and `onBoarding` is not), a boarding outcome of the piloted battle is played on foot:
+   * boarding an enemy hull, or defending one's own ship. Absent: the abstract resolution applies. */
+  boardingHunter?: ClanShipBoardingHunterV1;
+  /** Tells the owner when the piloted battle holds the controls (menu gamepad must stand down). */
+  onPilotingChange?: (active: boolean) => void;
 }
 
 const STATUS_LABELS = { active: 'Liaison tactique', victory: 'Opération réussie', defeat: 'Opération interrompue', withdrawn: 'Contact rompu' } as const;
 const RANGE_LABELS = ['Contact distant', 'Couverture tactique', 'Formation rapprochée'] as const;
+const PILOT_CONTACTS = { interception: 'le bâtiment hostile', escort: 'l’assaillant du transport', recovery: 'le verrouilleur de la zone' } as const;
+const PILOT_REPORTS: Record<SpaceEncounterTargetV1, string> = {
+  victory: 'Combat piloté remporté. Le rapport est transmis à la table, ordre par ordre.',
+  defeat: 'Combat piloté perdu. Le rapport est transmis à la table, ordre par ordre.',
+  withdrawn: 'Contact rompu pendant le combat piloté. Le repli est transmis à la table.',
+};
+interface PilotReport { startTurn: number; orders: ClanShipSpaceOrder[]; target: SpaceEncounterTargetV1 }
 
 function forecastLabel(encounter: Encounter, preview: ClanShipSpaceOrderPreview): string {
   if (preview.outcome === 'victory') return 'Objectif sécurisé ; l’opération se termine sans nouvelle attaque.';
@@ -108,7 +135,7 @@ function TacticalProjection({ encounter }: { encounter: Encounter }) {
 }
 
 /** Controlled view only: the owning campaign confirms every accepted turn. */
-export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended = false, onClose, campaign, allowedOrders }: ClanShipSpaceEncounterProps) {
+export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended = false, onClose, campaign, allowedOrders, pilot, onBoarding, boardingHunter, onPilotingChange }: ClanShipSpaceEncounterProps) {
   const headingId = useId();
   const [failedCommand, setFailedCommand] = useState(false);
   const issuedSnapshot = useRef<Encounter | null>(null);
@@ -119,8 +146,46 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
   const active = encounter.status === 'active';
   const relay = useMemo(() => campaign ? readClanShipRelayDiagnostic(campaign) : null, [campaign]);
   const currentRelay = clanShipRelayDiagnosticMatches(relay, encounter) ? relay : null;
+  // --- « Piloter soi-même » : real-time battle offered next to the order table ---
+  const [pilotSeed, setPilotSeed] = useState<number | null>(null);
+  const [pilotReport, setPilotReport] = useState<PilotReport | null>(null);
+  const reportedTurn = useRef(-1);
+  const piloting = pilotSeed !== null && !!pilot && active;
+  const pilotable = useMemo(() => !!pilot && encounter.status === 'active' && spaceEncounterPilotableV1(encounter, allowedOrders), [pilot, encounter, allowedOrders]);
+  const leavePilot = () => { setPilotSeed(null); onPilotingChange?.(false); };
+  const enterPilot = () => {
+    if (suspended || !pilot || !pilotable || pilotReport) return;
+    setPilotSeed(pilot.seed); onPilotingChange?.(true);
+  };
+  const onBattleComplete = (result: SpaceBattleResultV1) => {
+    // The save validates an encounter by replaying its order journal, so the
+    // battle result is recorded as the legal order sequence planned here.
+    const plan = spaceBattleEncounterOrdersV1(encounter, result, { allowedOrders });
+    if (plan) { reportedTurn.current = -1; setPilotReport({ startTurn: encounter.turn, orders: plan.orders, target: plan.target }); }
+    leavePilot();
+  };
+  // --- On-foot boarding: the piloted battle hands over, the boarding's issue closes the encounter ---
+  const [boarding, setBoarding] = useState<SpaceBattleBoardingResultV1 | null>(null);
+  const concludeBoarding = (outcome: 'victory' | 'defeat' | 'retreat', dishonour: number) => {
+    if (!boarding) return;
+    const battle = boarding; setBoarding(null);
+    onBattleComplete({ outcome, dishonour: battle.dishonour + dishonour, hullLeft: battle.hullLeft });
+  };
+  // One order per confirmed turn: the owner validates each command against its
+  // current revision, so the sequence advances as `encounter.turn` comes back.
+  // Known limit (accepted 2026-12-05): if this view unmounts mid-sequence the
+  // encounter stays active at a partly advanced turn; an atomic operations
+  // action would be needed to close that gap.
+  useEffect(() => {
+    if (!pilotReport || suspended || encounter.status !== 'active') return;
+    const order = pilotReport.orders[encounter.turn - pilotReport.startTurn];
+    if (!order || reportedTurn.current === encounter.turn) return;
+    reportedTurn.current = encounter.turn;
+    if (!onCommand({ type: order, expectedTurn: encounter.turn })) queueMicrotask(() => { setFailedCommand(true); setPilotReport(null); });
+  }, [pilotReport, encounter, suspended, onCommand]);
+  useEffect(() => () => onPilotingChange?.(false), [onPilotingChange]);
   const issue = (order: ClanShipSpaceOrder) => {
-    if (suspended || !active || issuedSnapshot.current === encounter) return;
+    if (suspended || !active || pilotReport || issuedSnapshot.current === encounter) return;
     const accepted = onCommand({ type: order, expectedTurn: encounter.turn });
     setFailedCommand(!accepted);
     if (accepted) issuedSnapshot.current = encounter;
@@ -135,6 +200,23 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
       </div>
     </header>
     <p className={styles.briefing}>{scenario.briefing}</p>
+    {active && pilot && <div role="group" aria-label="Conduite de l’engagement" data-clan-space-mode={piloting ? 'pilot' : 'command'}
+      style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, margin: '0 0 16px' }}>
+      <button type="button" className={styles.back} aria-pressed={piloting} disabled={suspended || !pilotable || pilotReport !== null}
+        data-clan-space-mode-choice="pilot" onClick={enterPilot} style={piloting ? { borderColor: '#8fd3c0', color: '#e6fff6' } : undefined}>Piloter soi-même</button>
+      <button type="button" className={styles.back} aria-pressed={!piloting} disabled={suspended || pilotReport !== null}
+        data-clan-space-mode-choice="command" onClick={leavePilot} style={!piloting ? { borderColor: '#8fd3c0', color: '#e6fff6' } : undefined}>Commander</button>
+      <span className={styles.eyebrow} style={{ flex: '1 1 240px' }}>{!pilotable
+        ? 'Pilotage direct indisponible : aucune issue victorieuse ne reste dans cette fenêtre.'
+        : piloting ? 'Combat en temps réel aux commandes de l’escorteur.' : 'Table d’ordres au tour par tour, ou combat en temps réel aux commandes.'}</span>
+    </div>}
+    {piloting && pilot ? <><ClanShipSpaceBattleV1 seed={pilotSeed} encounterId={pilot.encounterId}
+      enemyName={pilot.enemyName ?? PILOT_CONTACTS[encounter.kind]} suspended={suspended}
+      onComplete={onBattleComplete} onExit={leavePilot}
+      onBoarding={onBoarding ? result => { leavePilot(); onBoarding(result); } : boardingHunter ? setBoarding : undefined} />
+      {boarding && boardingHunter && <Suspense fallback={<p role="status">Les grappins se tendent…</p>}>
+        <ClanShipBoardingHandoffV1 battle={boarding} hunter={boardingHunter} onConclude={concludeBoarding} />
+      </Suspense>}</> : <>
     <div className={styles.layout}>
       <div className={styles.situation}>
         <TacticalProjection encounter={encounter} />
@@ -162,7 +244,7 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
     </div>
     <div className={styles.liveReport} aria-live="polite" aria-atomic="true" data-clan-space-report>
       <span className={styles.reportMarker} aria-hidden="true" />
-      <p>{failedCommand ? 'Ordre non confirmé. La table conserve le dernier état confirmé ; vérifie la sauvegarde puis réessaie.' : suspended ? 'Liaison suspendue. Les ordres reprendront après fermeture de la pause.' : lastReport?.message ?? 'La formation attend ton premier ordre. Analyse le contact pour préparer l’opération.'}</p>
+      <p>{pilotReport && !failedCommand ? PILOT_REPORTS[pilotReport.target] : failedCommand ? 'Ordre non confirmé. La table conserve le dernier état confirmé ; vérifie la sauvegarde puis réessaie.' : suspended ? 'Liaison suspendue. Les ordres reprendront après fermeture de la pause.' : lastReport?.message ?? 'La formation attend ton premier ordre. Analyse le contact pour préparer l’opération.'}</p>
     </div>
     {currentRelay && <details className={styles.relayDiagnostic} open data-clan-relay-diagnostic
       data-relay-source-turn={currentRelay.sourceTurn} data-relay-completed-revision={currentRelay.completedIncidentRevision}>
@@ -180,7 +262,7 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
         </article>)}
       </div> : <p>Aucune suite de deux ordres sans interruption de l’opération n’est disponible. Consulte les ordres individuels et le repli.</p>}
     </details>}
-    {active ? <fieldset className={styles.commands} disabled={suspended}>
+    {active ? <fieldset className={styles.commands} disabled={suspended || pilotReport !== null}>
       <legend>Ordres tactiques</legend>
       {CLAN_SHIP_SPACE_ORDERS.filter(order => !allowedOrders || allowedOrders.includes(order)).map(order => {
         const availability = clanShipSpaceOrderAvailability(encounter, order);
@@ -207,6 +289,7 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
         : encounter.status === 'withdrawn' ? 'Le groupe est revenu après ton ordre de repli. Le contrat peut être retenté depuis la table.'
           : 'L’objectif n’a pas pu être sécurisé dans la fenêtre d’opération. Le contrat reste à réussir ; prépare une nouvelle tentative depuis la table.'}</p>
     </div>}
+    </>}
     {encounter.crewRoles.length > 0 && <details className={styles.crew}><summary>Équipage de l’opération <span>{encounter.crewRoles.length} postes actifs</span></summary>
       <ul>{encounter.crewRoles.map(role => <li key={role} data-clan-space-crew={role}><strong>{CLAN_SHIP_SPACE_CREW_EFFECTS[role].label}</strong><span>{CLAN_SHIP_SPACE_CREW_EFFECTS[role].effect}</span></li>)}</ul>
     </details>}

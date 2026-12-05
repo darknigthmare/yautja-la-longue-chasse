@@ -67,6 +67,9 @@ import { drawIceRegionBackdrop, drawIceRegionPlatform, drawIceRegionDevices, ICE
 import { ICE_MISSION_ID, iceExplorationHint } from "./systems/iceExplorationRegion";
 import { isExpansionExplorationMission } from "./systems/expansionExplorationRegions";
 import { applyExplorationWorld, discoverExplorationRooms, interactWithExplorationRegion, explorationRegionHint } from "./systems/explorationRegions";
+import { huntCustomLevelBindingV1, huntCustomLevelResumeIssueV1, resolveHuntWorldV1,
+  type HuntCustomLevelBindingV1, type HuntCustomLevelV1 } from "./systems/huntCustomLevelV1";
+import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
 import { defaultExplorationProgress, normalizeExplorationProgress, mergeExplorationProgress, explorationBonuses, isExplorationMission, explorationForMission } from "./systems/explorationProgress";
 import { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID, targetOserisCameraY } from "./systems/metroidvaniaPilot";
 import { resolvePlatformMotion, overlapsSolidPlatform, type PlatformMotionResult } from "./systems/platformCollision";
@@ -368,6 +371,12 @@ interface HuntCanvasProps {
   /** A host overlay freezes the same live simulation and persists it; release never auto-resumes. */
   externallyPaused?: boolean;
   mission: MissionDefinition;
+  /**
+   * Hosts authored terrain instead of the mission's campaign world. The mission
+   * stays the source of waves, boss, objectives and text. Frozen at mount;
+   * validate with validateHuntCustomLevelV1 before passing it.
+   */
+  customLevel?: HuntCustomLevelV1 | null;
   encounterRun: number;
   insertionPlan?: PlanetInsertionPlan;
   /** Session identity is renewed when ownership of a suspended hunt is claimed. */
@@ -641,6 +650,8 @@ interface GearSlotSnapshot {
 }
 
 interface MissionCheckpointPayload {
+  /** Written only on a hosted custom level; binds the archive to that terrain. */
+  customLevelV1?: HuntCustomLevelBindingV1;
   wristcomp?: WristcompState;
   /** V147: written only when a hound joined the hunt. */
   houndFieldV147?: HoundFieldSnapshotV147;
@@ -852,6 +863,8 @@ interface InputHub {
 }
 
 interface GameState {
+  /** Hosted custom terrain, or null on the mission's campaign world. Never serialized. */
+  customLevel: HuntCustomLevelV1 | null;
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
   houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
@@ -1551,9 +1564,11 @@ function makeGameState(
   insertionPlan: PlanetInsertionPlan = DEFAULT_PLAN,
   insertionRunId?: string,
   insertionShipId?: ShipId,
+  customLevel: HuntCustomLevelV1 | null = null,
 ): GameState {
   const exploration = normalizeExplorationProgress(explorationProgress);
-  const world = applyExplorationWorld(worldBlueprintFor(mission.id), exploration);
+  const world = customLevel ? resolveHuntWorldV1(mission.id, exploration, customLevel)
+    : applyExplorationWorld(worldBlueprintFor(mission.id), exploration);
   const armor = effectiveArmorStats(
     loadout.armorId,
     inventory.armorUpgrades[loadout.armorId] ?? 0,
@@ -1643,6 +1658,7 @@ function makeGameState(
     appearance, [mission.palette.ground, mission.palette.platform, mission.palette.haze], "solo");
   const harvest = harvestInventoryForV112(inventory);
   const state: GameState = {
+    customLevel,
     insertion: createHuntInsertion(insertionPlan, huntRitesRunIdV77(mission.id, ecologyRunSeed), world),
     insertionRunId: insertionRunId ?? huntRitesRunIdV77(mission.id, ecologyRunSeed),
     insertionShipId,
@@ -1831,7 +1847,7 @@ function makeGameState(
     trophyVictory: null,
     dropShip: null,
     scanPulse: 0,
-    message: usesV7Roster
+    message: customLevel ? "L'approche commence. Localise les signatures." : usesV7Roster
       ? "Écologie rare détectée : roster secondaire complet sur ce terrain."
       : "La chasse commence. Localise les signatures.",
     messageTimer: 4,
@@ -2197,6 +2213,7 @@ function captureCheckpoint(
     aiBrains: cloneAiBrains(state.aiBrains),
     scanNodes: state.scanNodes.map((node) => ({ ...node })),
     ...(state.wristcomp ? { wristcomp: state.wristcomp } : {}),
+    ...(state.customLevel ? { customLevelV1: huntCustomLevelBindingV1(state.customLevel) } : {}),
     recoveryNodes: state.recoveryNodes.map((node) => ({ ...node })),
     purgeConsoleNodes: state.purgeConsoleNodes.map((node) => ({ ...node })),
     regularTrophyDrops: state.regularTrophyDrops.map((drop) => ({
@@ -2405,6 +2422,7 @@ function isValidMedicompTreatment(value: unknown): value is MedicompTreatment {
 
 function deserializeActiveHuntCheckpoint(
   snapshot: JsonObject | null | undefined,
+  customLevel: HuntCustomLevelV1 | null = null,
 ): RestoredActiveHuntSnapshot | null {
   if (
     !snapshot ||
@@ -2422,6 +2440,10 @@ function deserializeActiveHuntCheckpoint(
   }
 
   const checkpoint = snapshot.checkpoint;
+  // An archive only restores on the terrain it was suspended on. Evaluated only
+  // when either side names a custom level, so campaign decoding is unchanged.
+  if ((checkpoint.customLevelV1 !== undefined || customLevel) &&
+    huntCustomLevelResumeIssueV1(checkpoint.customLevelV1, customLevel)) return null;
   if (
     typeof checkpoint.phase !== "string" ||
     !ACTIVE_HUNT_PHASES.has(checkpoint.phase as HuntPhase) ||
@@ -2583,7 +2605,7 @@ function deserializeActiveHuntCheckpoint(
   if (checkpoint.huntRites !== undefined) {
     const raw = checkpoint.huntRites;
     if (!isJsonObject(raw) || typeof raw.runId !== 'string' || typeof raw.missionId !== 'string' ||
-      !restoreRitesRuntimeV77(raw, raw.runId, raw.missionId, checkpoint.enemies as unknown as EnemyState[], checkpoint.elapsed as number, riteSourceLabelV77, {flayingToolOwned:true,...carcassGeometryV112(applyExplorationWorld(worldBlueprintFor(raw.missionId as MissionDefinition['id']),normalizeExplorationProgress(checkpoint.exploration)))})) return null;
+      !restoreRitesRuntimeV77(raw, raw.runId, raw.missionId, checkpoint.enemies as unknown as EnemyState[], checkpoint.elapsed as number, riteSourceLabelV77, {flayingToolOwned:true,...carcassGeometryV112(customLevel ? resolveHuntWorldV1(raw.missionId as MissionDefinition['id'], normalizeExplorationProgress(checkpoint.exploration), customLevel) : applyExplorationWorld(worldBlueprintFor(raw.missionId as MissionDefinition['id']),normalizeExplorationProgress(checkpoint.exploration)))})) return null;
     if(raw.operation!==null&&(!isFiniteJsonNumber(checkpoint.riteOperationDamageStart)||
       (checkpoint.riteOperationDamageStart as number)<0||(checkpoint.riteOperationDamageStart as number)>(checkpoint.damageTaken as number)))return null;
     if(raw.operation===null&&checkpoint.riteOperationDamageStart!==undefined&&checkpoint.riteOperationDamageStart!==null)return null;
@@ -2597,10 +2619,10 @@ function deserializeActiveHuntCheckpoint(
   if (checkpoint.insertion !== undefined) {
     if (!isJsonObject(checkpoint.huntRites) || typeof checkpoint.huntRites.runId !== 'string' ||
       typeof checkpoint.huntRites.missionId !== 'string' || !restoreHuntInsertion(checkpoint.insertion, checkpoint.huntRites.runId,
-        applyExplorationWorld(worldBlueprintFor(checkpoint.huntRites.missionId as MissionDefinition['id']), normalizeExplorationProgress(checkpoint.exploration)))) return null;
+        (customLevel ? resolveHuntWorldV1(checkpoint.huntRites.missionId as MissionDefinition['id'], normalizeExplorationProgress(checkpoint.exploration), customLevel) : applyExplorationWorld(worldBlueprintFor(checkpoint.huntRites.missionId as MissionDefinition['id']), normalizeExplorationProgress(checkpoint.exploration))))) return null;
     const insertion = checkpoint.insertion as unknown as HuntInsertionState;
     if (!insertionCheckpointConsistent(checkpoint as unknown as MissionCheckpointPayload, insertion,
-      applyExplorationWorld(worldBlueprintFor(checkpoint.huntRites.missionId as MissionDefinition['id']), normalizeExplorationProgress(checkpoint.exploration)))) return null;
+      (customLevel ? resolveHuntWorldV1(checkpoint.huntRites.missionId as MissionDefinition['id'], normalizeExplorationProgress(checkpoint.exploration), customLevel) : applyExplorationWorld(worldBlueprintFor(checkpoint.huntRites.missionId as MissionDefinition['id']), normalizeExplorationProgress(checkpoint.exploration))))) return null;
     const enemyIds = new Set((checkpoint.enemies as JsonObject[]).map(enemy => enemy.id));
     if (insertion.patrolIds.some(id => !enemyIds.has(id)) || insertion.alertedIds.some(id => !enemyIds.has(id))) return null;
   }
@@ -2622,9 +2644,10 @@ function deserializeActiveHuntCheckpoint(
 }
 
 /** Reuse the live decoder when validating a full archive before replacement. */
-export function isRestorableHuntArchive(snapshot: JsonObject, retryCheckpoint: JsonObject | null): boolean {
-  return deserializeActiveHuntCheckpoint(snapshot) !== null &&
-    (retryCheckpoint === null || deserializeActiveHuntCheckpoint(retryCheckpoint) !== null);
+export function isRestorableHuntArchive(snapshot: JsonObject, retryCheckpoint: JsonObject | null,
+  customLevel: HuntCustomLevelV1 | null = null): boolean {
+  return deserializeActiveHuntCheckpoint(snapshot, customLevel) !== null &&
+    (retryCheckpoint === null || deserializeActiveHuntCheckpoint(retryCheckpoint, customLevel) !== null);
 }
 
 function persistencePayloadFor(state: GameState): HuntPersistencePayload | null {
@@ -2653,7 +2676,11 @@ function restoreCheckpoint(
 ): GameState {
   const exploration = mergeExplorationProgress(state.exploration,
     explorationForMission(state.world.missionId, checkpoint.exploration));
-  const worldBeforeCollapse = applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
+  if ((checkpoint.customLevelV1 !== undefined || state.customLevel) &&
+    huntCustomLevelResumeIssueV1(checkpoint.customLevelV1, state.customLevel)) return { ...state, paused: true,
+    message: 'Le terrain ne correspond pas à cette rencontre ; reprise refusée.', messageTimer: 5 };
+  const worldBeforeCollapse = state.customLevel ? resolveHuntWorldV1(state.world.missionId, exploration, state.customLevel)
+    : applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
   const arenaSeconds = checkpoint.bossMechanics.missionId === "ruins-ancient-guardian"
     ? checkpoint.bossMechanics.guardianArenaSeconds : undefined;
   const restoredWorldV112 = arenaSeconds === undefined
@@ -3366,7 +3393,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
       : null;
   const fieldItems=carriedFieldSpecimensV112(state.huntRites);
   const actorAt={x:state.player.x+state.player.width/2,y:state.player.y+state.player.height/2};
-  const icePrompt = mission.id === ICE_MISSION_ID ? iceExplorationHint(state.exploration, state.player) : null;
+  const icePrompt = !state.customLevel && mission.id === ICE_MISSION_ID ? iceExplorationHint(state.exploration, state.player) : null;
   const arena = mission.id === "ruins-ancient-guardian" ? currentGuardianArena(state) : null;
   const disc = state.projectiles.find(projectile =>
     !projectile.hostile && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
@@ -3430,7 +3457,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     playerX: state.player.x + state.player.width / 2,
     playerY: state.player.y + state.player.height / 2,
     exploration: normalizeExplorationProgress(state.exploration),
-    pilotHint: mission.id === ICE_MISSION_ID
+    pilotHint: Boolean(state.customLevel) ? null : mission.id === ICE_MISSION_ID
       ? icePrompt?.text ?? null : explorationRegionHint(mission.id, state.exploration, state.player),
     pilotHintInteractive: mission.id !== ICE_MISSION_ID || icePrompt?.interaction === true,
     aerialBoostUsed: state.player.aerialBoostUsed,
@@ -5230,6 +5257,8 @@ function drawEnvironmentDecorPass(
   renderPass: EnvironmentDecorPropPlacement["renderPass"],
   cameraX: number,
 ): void {
+  // Authored decor is positioned for the campaign world only.
+  if (Boolean(state.customLevel)) return;
   const placements = cullEnvironmentDecorPlacements(
     environmentDecorPlacementsForMission(mission.id, renderPass),
     {
@@ -5526,7 +5555,12 @@ function renderGame(
   context.fillStyle = sky;
   context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
 
-  if (assets.background) {
+  const customBackdropV1 = state.customLevel?.backdrop ?? null;
+  if (customBackdropV1) {
+    drawHuntCustomBackdropV1(context, customBackdropV1, cameraX, state.elapsed, reducedMotion,
+      VIEW_WIDTH, VIEW_HEIGHT, state.world.floorY - cameraY);
+  }
+  if (assets.background && !customBackdropV1) {
     const image = assets.background;
     const activeSector = getWorldScreenAtX(
       mission.id,
@@ -5578,7 +5612,7 @@ function renderGame(
   }
   // Le panorama V4 contient déjà son lac en plans lointain, médian et proche.
   // L'ancien calque V2 reste un fallback, mais ne doit pas couper l'image V4.
-  if (!mission.presentation && mission.biome === "jungle" && assets.farLake && !assets.background) {
+  if (!mission.presentation && mission.biome === "jungle" && assets.farLake && !assets.background && !customBackdropV1) {
     const lake = assets.farLake;
     const lakeHeight = 560;
     const lakeWidth = lakeHeight * (lake.naturalWidth / lake.naturalHeight);
@@ -5598,8 +5632,8 @@ function renderGame(
   context.save();
   context.translate(-cameraX, -cameraY);
 
-  if (mission.id === PILOT_MISSION_ID) drawPilotBackdrop(context, cameraX);
-  if (mission.id === ICE_MISSION_ID) drawIceRegionBackdrop(context, cameraX, assets.iceRegionTextures);
+  if (!state.customLevel && mission.id === PILOT_MISSION_ID) drawPilotBackdrop(context, cameraX);
+  if (!state.customLevel && mission.id === ICE_MISSION_ID) drawIceRegionBackdrop(context, cameraX, assets.iceRegionTextures);
 
   // World geometry and mission markers.
   context.fillStyle = palette.ground;
@@ -5664,7 +5698,7 @@ function renderGame(
       context.restore();
     }
   }
-  drawAmbientFauna(
+  if (!state.customLevel) drawAmbientFauna(
     context,
     state,
     mission,
@@ -5772,13 +5806,13 @@ function renderGame(
       state.player.x < platform.x + platform.width && state.player.x + state.player.width > platform.x);
   }
 
-  if (mission.id === PILOT_MISSION_ID) {
+  if (!state.customLevel && mission.id === PILOT_MISSION_ID) {
     drawPilotDevices(context, state.exploration, { stone: assets.platformStone, module: assets.pilotModule });
   }
-  if (mission.id === ICE_MISSION_ID) {
+  if (!state.customLevel && mission.id === ICE_MISSION_ID) {
     drawIceRegionDevices(context, state.exploration, assets.iceRegionTextures);
   }
-  if (isExpansionExplorationMission(mission.id)) {
+  if (!state.customLevel && isExpansionExplorationMission(mission.id)) {
     drawExpansionRegionDevices(context, mission.id, state.exploration, assets.expansionDeviceTextures, state.player);
   }
   for (const cover of state.world.covers) {
@@ -5939,7 +5973,7 @@ function renderGame(
     }
   }
 
-  if (mission.id === "volcano-bad-blood" && CINDER_FALLEN_HUNTER_MARKER_V19) {
+  if (!state.customLevel && mission.id === "volcano-bad-blood" && CINDER_FALLEN_HUNTER_MARKER_V19) {
     const memorial = environmentPropImage(assets, CINDER_FALLEN_HUNTER_MARKER_V19);
     if (memorial) drawCinderFallenMarks(context, state, memorial, cameraX);
   }
@@ -6634,7 +6668,7 @@ function renderGame(
     worldScreenLayout,
     state.player.x + state.player.width / 2,
   );
-  drawWorldSectorOverlay(
+  if (!state.customLevel) drawWorldSectorOverlay(
     context,
     activeSector,
     worldScreenLayout.screens.findIndex(({ id }) => id === activeSector.id),
@@ -8652,7 +8686,7 @@ function interact(
   mission: MissionDefinition,
 ): void {
   syncSecondaryTrophyAnchorsV111(state);
-  if (isExplorationMission(mission.id) && !state.trophyExtracting) {
+  if (!state.customLevel && isExplorationMission(mission.id) && !state.trophyExtracting) {
     const interaction = interactWithExplorationRegion(mission.id, state.exploration, state.player);
     if (interaction) {
       if (interaction.changed) {
@@ -8975,7 +9009,7 @@ function updateAimState(
   const pointer = player.aiming && !usingGamepadAim ? input.pointerScreen : null;
   let aimPoint: Vec2 | null = null;
   if (pointer) {
-    const minimumAimY = state.world.missionId === PILOT_MISSION_ID
+    const minimumAimY = !state.customLevel && state.world.missionId === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.minY
       : 18;
     aimPoint = {
@@ -11266,10 +11300,10 @@ function updateProjectiles(
 
     if (consumed) continue;
 
-    const minimumProjectileY = mission.id === PILOT_MISSION_ID
+    const minimumProjectileY = !state.customLevel && mission.id === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.minY - 100
       : -100;
-    const maximumProjectileY = mission.id === PILOT_MISSION_ID
+    const maximumProjectileY = !state.customLevel && mission.id === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.maxY + 100
       : VIEW_HEIGHT + 100;
     const withinWorld =
@@ -11819,7 +11853,7 @@ function stepGame(
     state.visitedScreenIds = discoverWorldScreen(
       mission.id, state.visitedScreenIds, state.player.x + state.player.width / 2,
     );
-    announce(
+    if (!state.customLevel) announce(
       state,
       `${currentWorldScreen.label} — ${currentWorldScreen.objectiveCue}`,
       4.2,
@@ -11828,7 +11862,7 @@ function stepGame(
   }
 
   // Include a sector discovered on this frame in the same checkpoint.
-  if (isExplorationMission(mission.id)) {
+  if (!state.customLevel && isExplorationMission(mission.id)) {
     state.exploration = discoverExplorationRooms(mission.id, state.exploration, state.player);
   }
   updateMissionCheckpoint(state);
@@ -11839,7 +11873,7 @@ function stepGame(
   );
   state.cameraX +=
     (desiredCamera - state.cameraX) * Math.min(1, delta * 6);
-  const desiredCameraY = targetOserisCameraY(
+  const desiredCameraY = Boolean(state.customLevel) ? 0 : targetOserisCameraY(
     mission.id,
     state.player.y + state.player.height / 2,
     VIEW_HEIGHT,
@@ -11856,6 +11890,7 @@ export default function HuntCanvas({
   firstHuntGuideEnabled = false,
   externallyPaused = false,
   mission,
+  customLevel,
   encounterRun,
   insertionPlan,
   insertionRunId,
@@ -11893,6 +11928,7 @@ export default function HuntCanvas({
   // update must not restart the same simulation or replace assets mid-combat.
   const [gauntletVisualId]=useState(()=>gauntletVariantId ?? "jungle-hunter");
   const [frozenHeavyWear] = useState(() => ({ ...heavyWearV146 }));
+  const [frozenCustomLevel] = useState(() => customLevel ?? null);
   const [frozenInsertion] = useState(() => normalizePlanetInsertionPlan(insertionPlan) ?? { ...DEFAULT_PLAN });
   const [frozenHound] = useState(() => {
     if (!houndV147 || houndV147.condition !== "ready") return null;
@@ -12104,12 +12140,14 @@ export default function HuntCanvas({
       frozenInsertion,
       insertionRunId,
       frozenInsertionShipId,
+      frozenCustomLevel,
     );
     game.huntAccessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     if (frozenHound) attachHoundV147(game, frozenHound);
-    const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot);
+    const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot, frozenCustomLevel);
     const restoredRetry = deserializeActiveHuntCheckpoint(
       resumeRetryCheckpoint,
+      frozenCustomLevel,
     );
     const invalidResume =
       (resumeSnapshot != null && !restoredHunt) ||
@@ -12182,7 +12220,7 @@ export default function HuntCanvas({
     setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
     let lastExplorationKey = JSON.stringify(normalizeExplorationProgress(explorationProgress));
     const emitExploration = () => {
-      if (!isExplorationMission(mission.id)) return;
+      if (frozenCustomLevel || !isExplorationMission(mission.id)) return;
       const key = JSON.stringify(game.exploration);
       if (key === lastExplorationKey) return;
       lastExplorationKey = key;
@@ -12733,6 +12771,7 @@ export default function HuntCanvas({
             game.insertion.plan,
             game.insertionRunId,
             game.insertionShipId,
+            game.customLevel,
           );
       if(input.accessibility){
         game.huntAccessibility=input.accessibility;
@@ -13150,6 +13189,7 @@ export default function HuntCanvas({
     frozenInsertionShipId,
     frozenHound,
     frozenHeavyWear,
+    frozenCustomLevel,
     hardcoreHunt,
     insertionRunId,
     activeBindings,
@@ -13256,6 +13296,8 @@ export default function HuntCanvas({
   } as CSSProperties;
   const hasLocalMap = mission.id === PILOT_MISSION_ID || mission.id === ICE_MISSION_ID ||
     isExpansionExplorationMission(mission.id);
+  // Authored region graphs belong to campaign terrain, never to a hosted custom level.
+  const localMapAvailableV1 = hasLocalMap && !frozenCustomLevel;
   const dispatchCompanionCommand = useCallback((id: ExpeditionMemberId, command: HuntCompanionCommand) => {
     companionCommandRef.current(id, command);
   }, []);
@@ -13660,7 +13702,7 @@ export default function HuntCanvas({
                 expanded state={ui.wristcomp} elapsed={ui.elapsed} playerX={ui.playerX} playerY={ui.playerY}
                 onPin={id => wristcompPinRef.current(id)}
               />
-              {hasLocalMap && <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="local">
+              {localMapAvailableV1 && <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="local">
                 <strong>Plan local · salles, étages et passages</strong>
                 <p>Cette vue détaille les connexions et la hauteur des salles autour de toi. Plusieurs salles ou étages peuvent appartenir au même secteur de chasse.</p>
               </div>}
@@ -13681,7 +13723,7 @@ export default function HuntCanvas({
               <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="regional">
                 <strong>Vue régionale · secteurs du trajet</strong>
                 <p>Cette vue situe ton avancée d’ouest en est dans la zone de chasse. Elle regroupe les lieux par secteur sans représenter leurs étages.</p>
-                {hasLocalMap && <p>Les deux repères suivent la même position réelle : le nom précis d’une salle et celui de son secteur peuvent donc différer. Les « ? » désignent des lieux encore inexplorés ; aucune carte ne téléporte le chasseur.</p>}
+                {localMapAvailableV1 && <p>Les deux repères suivent la même position réelle : le nom précis d’une salle et celui de son secteur peuvent donc différer. Les « ? » désignent des lieux encore inexplorés ; aucune carte ne téléporte le chasseur.</p>}
               </div>
               <ExplorationMap
                 missionId={mission.id}

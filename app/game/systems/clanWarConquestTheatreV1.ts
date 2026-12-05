@@ -158,6 +158,15 @@ export function conquestOutcomeFromPitV1(result: PitNarrativeResultInput | null,
 export function conquestOutcomeFromSiegeV1(result: { outcome: ConquestOutcomeV1 }): ConquestOutcomeV1 {
   return result.outcome === "victory" || result.outcome === "defeat" ? result.outcome : "retreat";
 }
+/** True for the RTS-type mission modes: at launch the player chooses between the real-time
+ * command mode (ClanWarCommandV1) and the existing order-cycle version. The stored mode is unchanged. */
+export function conquestOffersCommandV1(modeId: string): boolean {
+  return conquestModeV1(modeId)?.engine === "rts";
+}
+/** Real-time command result → unified outcome. `dishonour` (squads left behind) is reported by the mode's own debrief. */
+export function conquestOutcomeFromCommandV1(result: { outcome: ConquestOutcomeV1; dishonour?: number }): ConquestOutcomeV1 {
+  return result.outcome === "victory" || result.outcome === "defeat" ? result.outcome : "retreat";
+}
 /** Hunt mission chosen for the world's biome (data table). */
 export function conquestHuntMissionIdV1(biome: string): string {
   return CONQUEST_DATA_V1.huntByBiome[biome] ?? CONQUEST_DATA_V1.huntByBiome.temperate;

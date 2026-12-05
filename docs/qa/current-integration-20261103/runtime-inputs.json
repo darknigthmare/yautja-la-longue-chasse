@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3130,
-  "bytes": 1351091277,
+  "files": 3149,
+  "bytes": 1351474875,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -289,6 +289,11 @@
       "sha256": "02e0b2fe45fb75eaf4bbf63ca999bc8f3b539a90febab5c6f11abf4d0da6d084"
     },
     {
+      "path": "app/game/ClanShipBoardingHandoffV1.tsx",
+      "bytes": 1535,
+      "sha256": "5b35d973f7279bf01c2d5ff5ca169bbcdc1149ed25560eee547e129bf40d5cbf"
+    },
+    {
       "path": "app/game/ClanShipCrewDialogue.tsx",
       "bytes": 2196,
       "sha256": "c1ed944a9cb6be7204fc6575ea7bea9219989b35043048a8e5201948cdc523b6"
@@ -345,8 +350,8 @@
     },
     {
       "path": "app/game/ClanShipOperationsPanel.tsx",
-      "bytes": 36800,
-      "sha256": "9c463a7f2810e330dc88c964bf813c728781b0e9b98d76d4d53d0f153797a267"
+      "bytes": 37827,
+      "sha256": "6f6a75830d6eea0a8915be3f0e0527cc2296101b0a1ac63ef3181ae423706053"
     },
     {
       "path": "app/game/ClanShipReturnEscortScene.module.css",
@@ -359,14 +364,24 @@
       "sha256": "1531c314f7ae61276e3269717e1b3a50e0907bf448605e5c27a11fca9753bbe9"
     },
     {
+      "path": "app/game/ClanShipSpaceBattleV1.module.css",
+      "bytes": 9484,
+      "sha256": "32f1c91001211b5f27eb4975c9e5ddc84560ba49bad28fbfcb72f7aa7d6f7f2c"
+    },
+    {
+      "path": "app/game/ClanShipSpaceBattleV1.tsx",
+      "bytes": 35706,
+      "sha256": "aa8b761e11011815a4472897306091428d12e2651473a386a68f550079ae9aa4"
+    },
+    {
       "path": "app/game/ClanShipSpaceEncounter.module.css",
       "bytes": 13678,
       "sha256": "85a54980581464dfb771dcadb157406b22367cd99f7d03cf585ef7ec93424cd0"
     },
     {
       "path": "app/game/ClanShipSpaceEncounter.tsx",
-      "bytes": 16941,
-      "sha256": "cf0543ee28fc053cfb991647564f62b83e930048244b155e749636d986947f53"
+      "bytes": 23538,
+      "sha256": "7bab7c2ff30184320d0e1ad126db1def3a68c2113d4d35186d85279251d053af"
     },
     {
       "path": "app/game/ClanShipTrophyTelemetry.module.css",
@@ -434,6 +449,16 @@
       "sha256": "4955f98ea5ed13fcc9fa0ddca346908e91f7d178fa4aa0572aac960ee2f31757"
     },
     {
+      "path": "app/game/ClanWarCommandV1.module.css",
+      "bytes": 6566,
+      "sha256": "f729fe7c275b37780b985e0056b4aa6cada2b1f02768a25c24c988be1a26fd4b"
+    },
+    {
+      "path": "app/game/ClanWarCommandV1.tsx",
+      "bytes": 45846,
+      "sha256": "bcfe36a05383e4324873de7d0129bf5670f0a0f9781ae35361d40b1d7618c541"
+    },
+    {
       "path": "app/game/ClanWarCommandV98.module.css",
       "bytes": 3374,
       "sha256": "8d7f6b93885f06784b37342a1a13127b76ccf27a9e2c390ab75b211936cd57f4"
@@ -450,8 +475,8 @@
     },
     {
       "path": "app/game/ClanWarConquestV1.tsx",
-      "bytes": 35417,
-      "sha256": "66150a84edc755eeae384ab78b62acea08606a7bb2909cd42245a008c461b288"
+      "bytes": 39773,
+      "sha256": "6f84abd8d3cbe5f8d017837f0ba4d308fadc83c3663be8018e9550a996ba3bd6"
     },
     {
       "path": "app/game/ClanWarConsoleArt.module.css",
@@ -492,6 +517,16 @@
       "path": "app/game/ClanWarExerciseV6.tsx",
       "bytes": 9667,
       "sha256": "8894d8f5a0f23aed598c75b6ee219d5f2a9922b511129f3cb26ae0d5bc38896d"
+    },
+    {
+      "path": "app/game/ClanWarFieldActionV1.module.css",
+      "bytes": 3718,
+      "sha256": "cc4cafc53e20ef17075909f35e6ffea610de7ebafb4c1e8aabae1b2727ec500f"
+    },
+    {
+      "path": "app/game/ClanWarFieldActionV1.tsx",
+      "bytes": 9561,
+      "sha256": "248955306e25aeb00d85097117bc000732badb359c32d9536e813d38bf51df4a"
     },
     {
       "path": "app/game/ClanWarFieldShortcuts.tsx",
@@ -1800,8 +1835,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 548877,
-      "sha256": "2909251d2b8f92801253844973094c197728d26cb18fa3aa1b3aa75656a0b1c2"
+      "bytes": 552447,
+      "sha256": "af90e1efb1a8aa62d66a330b3f9e765930fbf72d339210ba775f84d5b3f3f7cc"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -2519,6 +2554,16 @@
       "sha256": "749324a5f956fbc02e6c19fad7b648ad3fac30a90af8774a8814076ee7c4ecf5"
     },
     {
+      "path": "app/game/ShipBoardingV1.module.css",
+      "bytes": 3661,
+      "sha256": "192e87260442d233dc2d3499ea5309062a5f5f17bd29ad0d357b361cc9448190"
+    },
+    {
+      "path": "app/game/ShipBoardingV1.tsx",
+      "bytes": 9280,
+      "sha256": "e9a493aa97bd3b4657025af949dabdebacb09aac418a8cc9a484a13c25aeb038"
+    },
+    {
       "path": "app/game/ShipFlightDrillV87.module.css",
       "bytes": 2659,
       "sha256": "5a29980d46cd5b0f82f89e8512462ce865fb2c3605c61b3b395d45799495bcd3"
@@ -2994,6 +3039,16 @@
       "sha256": "3c61283b69c98d71be9515ae96862f816f4130b3bee630a5fe3ac4857a206e00"
     },
     {
+      "path": "app/game/data/clanShipSpaceBattleV1.json",
+      "bytes": 6486,
+      "sha256": "442510783ebf84a15bb9229c619d9f80deb90d14b5dde76f3e55bf33516079a4"
+    },
+    {
+      "path": "app/game/data/clanWarCommandV1.json",
+      "bytes": 8882,
+      "sha256": "98c32541b4a6b2f047f1e35564aa35509f968f04856e01ef92581b164ab4d558"
+    },
+    {
       "path": "app/game/data/clanWarConquestV1.json",
       "bytes": 14784,
       "sha256": "a5f85c2387027504304a1c857494a7dd72f6d38ef6fc68d19dd18bff91985363"
@@ -3002,6 +3057,11 @@
       "path": "app/game/data/clanWarConsoleArt.json",
       "bytes": 6185,
       "sha256": "73340434114d9249fe13279906e8066bee249a53b4c9b7923b5866371104dc1c"
+    },
+    {
+      "path": "app/game/data/clanWarFieldActionV1.json",
+      "bytes": 23838,
+      "sha256": "47db1a37b06b6f8327eda7802c5dbeb0303fc43dd74b7abafe4542eb1a38ca97"
     },
     {
       "path": "app/game/data/clanWarFieldArt.json",
@@ -3879,6 +3939,11 @@
       "sha256": "7db6ac73fdace045ed24b8dc9724db3e1104268bf0aab886e77f9f5c15c62fd8"
     },
     {
+      "path": "app/game/data/shipBoardingV1.json",
+      "bytes": 16698,
+      "sha256": "e1bcba501c52371e3701e13ee269870879ad072cfeec679d88ec557ddd2ea359"
+    },
+    {
       "path": "app/game/data/shipFlightSourceV87.json",
       "bytes": 12595,
       "sha256": "fa1623343d5693f54c9f84e73383dde2d79402fee5a975546d5be122a1019a10"
@@ -4082,6 +4147,11 @@
       "path": "app/game/huntAnnouncementQueueV78.ts",
       "bytes": 3033,
       "sha256": "82fd5e96fd9d2d2bdc1ac8ce209c632ae9cb2c91f8350ee0b7e4cb0eb68ae2ef"
+    },
+    {
+      "path": "app/game/huntCustomBackdropV1.ts",
+      "bytes": 3829,
+      "sha256": "5a193f8867939e0ac2233b8f0fda7dcd8fb62dd418edd34f9c14aaf32c4f316c"
     },
     {
       "path": "app/game/huntHeldControls.ts",
@@ -5114,6 +5184,11 @@
       "sha256": "26ea4acbeccff735ef848261e27252ca1d2cdbfbb15f53f5c70732c920e124ed"
     },
     {
+      "path": "app/game/systems/clanShipSpaceBattleV1.ts",
+      "bytes": 43026,
+      "sha256": "b3b8fd6beb402f683d183d58b4b70ea95e65ec9671a237005ddbc89aad907436"
+    },
+    {
       "path": "app/game/systems/clanShipSpaceEncounter.ts",
       "bytes": 22676,
       "sha256": "fc83b432bf63fb6ce006ae5b6460c67b389ec4ce113c72d527c9e749a6b0f3a0"
@@ -5204,6 +5279,11 @@
       "sha256": "5efa5417b7c7754f10d6d264d77bdb5f24288bfa688ecc900a45ab710749cd64"
     },
     {
+      "path": "app/game/systems/clanWarCommandV1.ts",
+      "bytes": 59797,
+      "sha256": "da22896d4dbfcb03da39777368225789e4bc55dff4f4c2376217f613852b0cf7"
+    },
+    {
       "path": "app/game/systems/clanWarCommandV98.ts",
       "bytes": 7845,
       "sha256": "6621fae8c70f7b8d4b5639faf508f72106ed500446d06fa9e125600dfd6148ea"
@@ -5220,13 +5300,13 @@
     },
     {
       "path": "app/game/systems/clanWarConquestTheatreV1.ts",
-      "bytes": 10653,
-      "sha256": "ec7426e99906a28818a95e6dc154b0f15aee0ff6fb7306078f0c4db6aa553203"
+      "bytes": 11323,
+      "sha256": "3285b893eb96d7c0d8eca7d1f73063f364841d53a226dcfdceff3efbe3aabfd7"
     },
     {
       "path": "app/game/systems/clanWarConquestV1.ts",
-      "bytes": 20503,
-      "sha256": "9a66da9559eab5766192d31de593dee6966d143020d03bbacca1e9c6ba871a5a"
+      "bytes": 20723,
+      "sha256": "76c7134ec958e32f5b322c924ef97b5adb8218d4fe0bc6eb677e4516c1756ddc"
     },
     {
       "path": "app/game/systems/clanWarConsoleArt.ts",
@@ -5302,6 +5382,11 @@
       "path": "app/game/systems/clanWarFenceV94.ts",
       "bytes": 6041,
       "sha256": "9ddf6dc52614d42d0f1059b807fa822ab0d556b91f3f18642738b230995efe53"
+    },
+    {
+      "path": "app/game/systems/clanWarFieldActionV1.ts",
+      "bytes": 34107,
+      "sha256": "64034d38f822c09acc60ca487617c38c0badd80b6b61ad53f3f58e9c41704bea"
     },
     {
       "path": "app/game/systems/clanWarFieldArt.ts",
@@ -7189,6 +7274,11 @@
       "sha256": "1d581e6652bbf899ae774102e88baa4371a75d56c019f429411b01eea9bbf6ad"
     },
     {
+      "path": "app/game/systems/huntCustomLevelV1.ts",
+      "bytes": 14154,
+      "sha256": "29dbfff281da6c399c776d04ca5bd775a18bf135accf2e0b8974cf324ec4dc8d"
+    },
+    {
       "path": "app/game/systems/huntExpansionLayoutsV157.ts",
       "bytes": 21597,
       "sha256": "701e9dc4cc200f6a612aa68642e66e4fb4f0d71bf70b17c416c5715a9f2ea46e"
@@ -8217,6 +8307,11 @@
       "path": "app/game/systems/shipAppearance.ts",
       "bytes": 3210,
       "sha256": "5860d08d3f59efa154054653e38b6b539247f8f65617ced13ee78418c99f5e09"
+    },
+    {
+      "path": "app/game/systems/shipBoardingV1.ts",
+      "bytes": 30984,
+      "sha256": "e8362656810daad3e614fc1c9b23474ef10ba40e5da2febfb261a0af08b83554"
     },
     {
       "path": "app/game/systems/shipCampaignOperationsV87.ts",

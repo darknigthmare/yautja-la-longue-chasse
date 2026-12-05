@@ -27,7 +27,9 @@ import {
 } from "./clanWarConquestPlanetV1";
 
 export type ConquestModeFamilyV1 = "operation" | "hunt" | "duel" | "siege";
-export type ConquestLauncherV1 = "v114" | "dispatch" | "v115" | "theatre" | "hunt" | "siege" | "pit";
+/** "command" is never stored in the mode catalogue or in a save: it is the real-time variant the player may pick
+ * at launch for any mode whose engine is "rts" (see `conquestOffersCommandV1`). */
+export type ConquestLauncherV1 = "v114" | "dispatch" | "v115" | "theatre" | "hunt" | "siege" | "pit" | "command" | "field";
 export interface ConquestModeV1 {
   id: string; family: ConquestModeFamilyV1; launcher: ConquestLauncherV1; engine: string;
   label: string; source: string; templates?: readonly string[]; drawn?: boolean;
