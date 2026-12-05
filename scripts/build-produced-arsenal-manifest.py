@@ -20,13 +20,13 @@ FAMILY_BINDINGS = {
     "hook-tool": "hook", "net-launcher": "netgun", "polearm": "polearm",
     "shoulder-cannon": "plasma-caster", "shuriken": "shuriken", "spear-gun": "spear-gun",
     "sword": "sword", "throwing-disc": "smart-disc", "wrist-blades": "wristblades", "whip": "whip",
-    "wrist-cannon": "wrist-cannon",
+    "wrist-cannon": "wrist-cannon", "bow": "yautja-bow",
 }
 LONG_SIDE = {
     "polearm": 210, "sword": 150, "heavy-melee": 155, "rifle": 130, "energy-rifle": 145,
     "spear-gun": 125, "shuriken": 70, "hook": 90, "grappling-hook": 125, "whip": 205,
     "wristblades": 95, "combistick": 205, "plasma-caster": 100, "smart-disc": 68, "netgun": 85,
-    "wrist-cannon": 95,
+    "wrist-cannon": 95, "yautja-bow": 205,
 }
 LABELS = {
     "alpha-wrist-blades": "Alpha — paire de lames osseuses",
@@ -41,12 +41,12 @@ LABELS = {
 # so the barrel points right without turning the grip/arm upside down.
 LEFT_FACING_PROFILES = {
     "fugitive-lab-rifle-neca", "jungle-plasmacaster-barrel", "boar-removable-shoulder-cannon-neca",
-    "assassin-wrist-cannon-neca",
+    "assassin-wrist-cannon-neca", "handheld-plasma-caster-phg",
 }
 
 
 def binding_for(group_id, functional_family):
-    equipment_id = "energy-rifle" if group_id == "ahab-engineer-gun" else FAMILY_BINDINGS[functional_family]
+    equipment_id = "energy-rifle" if group_id in {"ahab-engineer-gun", "handheld-plasma-caster-phg"} else FAMILY_BINDINGS[functional_family]
     return {"kind": "gear" if equipment_id == "netgun" else "weapon", "id": equipment_id}
 
 

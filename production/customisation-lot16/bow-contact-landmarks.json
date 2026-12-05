@@ -1,0 +1,90 @@
+{
+  "arrowPath": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/arrow.webp",
+  "arrowSha256": "6937c8dd8d5661506a3cbd8f65b281d096f3951828cfe24640b5c548dec5e16d",
+  "arrowHeel": {
+    "point": [
+      124,
+      229
+    ],
+    "rgba": [
+      53,
+      50,
+      40,
+      255
+    ]
+  },
+  "bowPath": "public/assets/produced-arsenal/yautja-bow-phg.png",
+  "bowSha256": "0a32fda2e5bc702afa4410ea7c4706ce525fc9bb3bc37879cfd369f92983db52",
+  "proposedBowStringPoint": {
+    "point": [
+      365,
+      775
+    ],
+    "rgba": [
+      55,
+      49,
+      49,
+      92
+    ]
+  },
+  "stringRow775": [
+    [
+      363,
+      5
+    ],
+    [
+      364,
+      2
+    ],
+    [
+      365,
+      92
+    ],
+    [
+      366,
+      227
+    ],
+    [
+      367,
+      235
+    ],
+    [
+      368,
+      237
+    ],
+    [
+      369,
+      235
+    ],
+    [
+      370,
+      238
+    ],
+    [
+      371,
+      140
+    ],
+    [
+      372,
+      8
+    ],
+    [
+      373,
+      3
+    ]
+  ],
+  "nearStringCentre": {
+    "point": [
+      368,
+      775
+    ],
+    "rgba": [
+      77,
+      64,
+      66,
+      237
+    ]
+  },
+  "observation": "The arrow heel is opaque. The proposed string point lies on its antialiased left edge (alpha 92); the core occupies x 366\u2013371 at y 775. The proposed point is on the visible string, not an empty or unrelated location. A centre-line convention could use x 368 instead, but the choice is a visual working anchor, not a certified mechanical nock or drawn-string pose.",
+  "pixelsModified": false
+}

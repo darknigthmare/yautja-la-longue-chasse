@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPreviewBounds,
   unionHunterPreviewBounds, type HunterPreviewBounds, type HunterPreviewViewport } from "./hunterRigPreviewFraming";
-import { producedArsenalAimRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
+import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalWristCannonRegistration, type ProducedArsenalVisual } from "./producedArsenal";
 import { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./systems/huntSystems";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
@@ -471,6 +471,9 @@ export function HunterRigPreview({
           ),
         )
       : handBoneMatrix;
+  const arrowMatrix = producedHand && carriedWeaponId === "yautja-bow"
+    ? multiplyAffine(handWeaponMatrix, producedArsenalNockedArrowRegistration(producedHand))
+    : handWeaponMatrix;
   const uprightCarryMatrix: AffineMatrix = {
     a: facing,
     b: 0,
@@ -923,9 +926,9 @@ export function HunterRigPreview({
           "weapon-smart-disc",
           "drop-shadow(0 3px 3px rgb(0 0 0 / .9))",
         )}
-      {!producedHand && carriedWeaponId === "yautja-bow" && (
+      {carriedWeaponId === "yautja-bow" && (
         <>
-          {registeredLayer(
+          {!producedHand && registeredLayer(
             HUNTER_WEAPONS_V3.yautjaBow,
             handWeaponMatrix,
             49,
@@ -935,7 +938,7 @@ export function HunterRigPreview({
           {aiming &&
             registeredLayer(
               HUNTER_WEAPONS_V3.arrow,
-              handWeaponMatrix,
+              arrowMatrix,
               49,
               "weapon-arrow",
             )}

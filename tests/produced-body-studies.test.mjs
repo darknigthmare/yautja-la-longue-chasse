@@ -281,7 +281,7 @@ test("an unavailable named reference displays an empty state without broken imag
   for (const appearance of [
     { bodyMorphId: "classic", bodyBuildIdV180: "balanced", morphologyProfileIdV185: "classic-jungle-screen" },
     { bodyMorphId: "huntress", bodyBuildIdV180: "powerful", phgBodyReferenceIdV177: "valkyrie" },
-    { bodyMorphId: "huntress", phgBodyReferenceIdV177: "cleopatra" },
+    { bodyMorphId: "classic", phgBodyReferenceIdV177: "samurai" },
     { bodyMorphId: "super", phgBodyReferenceIdV177: "berserker-m" },
   ]) {
     const markup = renderToStaticMarkup(createElement(m.ProducedBodyStudy, { appearance }));

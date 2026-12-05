@@ -252,6 +252,17 @@ export function producedArsenalRigPlacement(visual: ProducedArsenalAsset, calibr
 }
 
 /**
+ * Seat the existing registered arrow's nock on the inspected static PHG string.
+ * These visible source points are working art calibration, not canonical
+ * measurements or a drawn-string animation. Unknown models keep the old pose.
+ */
+export function producedArsenalNockedArrowRegistration(visual: ProducedArsenalAsset): AffineMatrix {
+  if (visual.id !== "yautja-bow-phg") return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+  const stringPoint = transformPoint(producedArsenalRigPlacement(visual).sourceToRig, { x: 368, y: 775 });
+  return { a: 1, b: 0, c: 0, d: 1, e: stringPoint.x - 124, f: stringPoint.y - 229 };
+}
+
+/**
  * Aim a native model whose registered forward axis is +X. The hand matrix
  * already contains the arm's rotation and facing reflection: express the world
  * direction in that matrix's local space before rotating around the exact grip.

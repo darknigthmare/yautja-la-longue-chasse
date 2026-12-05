@@ -132,6 +132,39 @@ test("LOT15 net models share one gear slot and preserve legacy appearance across
   assert.equal(m.producedArsenalById("war-club-phg"), null, "the blocked generation is not an inventory model");
 });
 
+test("LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload", () => {
+  const legacy = m.defaultSave("2026-12-05T16:00:00.000Z");
+  legacy.inventory.unlockedWeaponIds = ["wristblades", "combistick", "plasma-caster"];
+  assert.equal(m.producedArsenalVisualFor(legacy.appearance, "yautja-bow"), null,
+    "an old bow without a model selection keeps its authored legacy image");
+  assert.equal(m.selectedProducedArsenal(legacy.appearance, "energy-rifle").id, "ahab-engineer-gun");
+  for (const id of ["yautja-bow-phg", "handheld-plasma-caster-phg"])
+    assert.equal(m.equipProducedArsenal(legacy, id).failure, "locked", id);
+  legacy.inventory.unlockedWeaponIds = m.WEAPONS.map(weapon => weapon.id);
+  let save = m.normalizeSave(legacy);
+  const inventory = structuredClone(save.inventory), gear = [...save.loadout.gearIds];
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
+  for (const id of ["yautja-bow-phg", "handheld-plasma-caster-phg", "ahab-engineer-gun", "handheld-plasma-caster-phg", "yautja-bow-phg"]) {
+    const entry = m.producedArsenalById(id), selected = m.equipProducedArsenal(save, id);
+    assert.equal(selected.ok, true, id);
+    assert.deepEqual(selected.save.inventory, inventory, "selection never grants ammo, upgrades or unlocks");
+    assert.deepEqual(selected.save.loadout.gearIds, gear);
+    assert.equal(m.writeSaveWithStatus(selected.save, storage, "lot16-phg-models").persisted, true);
+    save = m.loadSave(storage, "lot16-phg-models");
+    assert.equal(save.appearance.producedArsenalSelections[entry.binding.id], id);
+    assert.equal(m.producedArsenalVisualFor(save.appearance, entry.binding.id).id, entry.defaultAssetId);
+    assert.equal(save.loadout.weaponIds.filter(weapon => weapon === entry.binding.id).length, 1);
+  }
+  assert.equal(save.appearance.producedArsenalSelections["yautja-bow"], "yautja-bow-phg");
+  assert.equal(save.appearance.producedArsenalSelections["energy-rifle"], "handheld-plasma-caster-phg");
+  assert.equal(legacy.appearance.producedArsenalSelections, undefined);
+  assert.deepEqual(m.normalizeHunterAppearanceV146({ ...save.appearance, producedArsenalSelections: {
+    "yautja-bow": "handheld-plasma-caster-phg", "energy-rifle": "yautja-bow-phg",
+  } }).producedArsenalSelections, undefined, "cross-family model references do not survive loading");
+});
+
 test("existing campaign evidence unlocks new families; a cosmetic choice grants nothing", () => {
   const legacy = m.defaultSave("2026-12-04T10:00:00.000Z");
   legacy.inventory.unlockedWeaponIds = ["wristblades", "combistick", "plasma-caster"];

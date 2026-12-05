@@ -7,6 +7,7 @@
  * Hunter/Scout/Berserker, DLC characters, cybernetics or NECA figures as species.
  */
 import type { HunterAppearance, HunterBodyMorphId } from "./types";
+import { hunterBuildAllowedV180 } from "./hunterCustomizationV180";
 
 const S = {
   base: "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
@@ -106,6 +107,10 @@ export function applyPhgBodyReferenceV177(appearance: HunterAppearance, id: stri
     bodyMorphId: reference.closestRuntimeMorph, phgBodyReferenceIdV177: reference.id };
   // The chosen PHG identity replaces a previously selected film / figure profile.
   delete next.morphologyProfileIdV185;
+  // Keep the draft and persisted appearance on the same supported anatomy.
+  if (next.bodyBuildIdV180 && !hunterBuildAllowedV180(next.bodyMorphId, next.bodyBuildIdV180)) {
+    delete next.bodyBuildIdV180;
+  }
   return next;
 }
 

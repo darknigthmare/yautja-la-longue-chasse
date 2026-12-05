@@ -1499,6 +1499,50 @@
       "canonicalFidelity": "not-certified-1-to-1"
     },
     {
+      "id": "handheld-plasma-caster-phg",
+      "src": "/assets/produced-arsenal/handheld-plasma-caster-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 64,
+        "y": 77,
+        "width": 898,
+        "height": 1390
+      },
+      "pivot": {
+        "x": 360,
+        "y": 1120
+      },
+      "pivotStatus": "model-assisted-candidate-visible-hand-grip",
+      "muzzle": {
+        "x": 800,
+        "y": 192
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 145,
+        "rotationDegrees": -270,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "be28be68edff0e5699d7e2a3ecd7df916b895c3bd8d46b127530df8433ad5948",
+      "bytes": 2369298,
+      "referenceIds": [
+        "lot16-phg-ophion-handheld-plasma-caster"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
       "id": "hornhead-back-sheath-neca",
       "src": "/assets/produced-arsenal/hornhead-back-sheath-neca.png",
       "width": 887,
@@ -2428,6 +2472,45 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "yautja-bow-phg",
+      "src": "/assets/produced-arsenal/yautja-bow-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 257,
+        "y": 26,
+        "width": 489,
+        "height": 1473
+      },
+      "pivot": {
+        "x": 465,
+        "y": 775
+      },
+      "pivotStatus": "model-assisted-candidate-visible-hand-grip",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 205,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "0a32fda2e5bc702afa4410ea7c4706ce525fc9bb3bc37879cfd369f92983db52",
+      "bytes": 1489658,
+      "referenceIds": [
+        "lot16-phg-ophion-yautja-bow"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ],
   "entries": [
@@ -3221,6 +3304,35 @@
       "balanceSource": "la-longue-chasse-game-design"
     },
     {
+      "id": "handheld-plasma-caster-phg",
+      "label": "PHG — Hand Held Plasma Caster",
+      "family": "firearm",
+      "character": "PHG",
+      "binding": {
+        "kind": "weapon",
+        "id": "energy-rifle"
+      },
+      "referenceIds": [
+        "lot16-phg-ophion-handheld-plasma-caster"
+      ],
+      "sourceUrls": [
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "defaultAssetId": "handheld-plasma-caster-phg",
+      "visuals": [
+        {
+          "assetId": "handheld-plasma-caster-phg",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Canon plasma tenu en main PHG de production Ophion Studios, géométrie distincte du fusil Engineer Gun d’Ahab. Réemploie le profil énergétique porté energy-rifle de La Longue Chasse, avec sa charge, son coût d’énergie et son impact de zone ; aucune reproduction des statistiques PHG n’est revendiquée. Le modèle implicite Ahab reste inchangé. Point de sortie et prise sont des calibrations de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
       "id": "hornhead-champion-sword-neca",
       "label": "Hornhead — épée de champion",
       "family": "sword",
@@ -3733,6 +3845,35 @@
       ],
       "grouping": "single-component",
       "note": "Fléau NECA Ultimate Warrior ; référence de figurine, pas une arme attestée à l’écran dans Predator 2. Vue et calibration de travail à valider artistiquement.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "yautja-bow-phg",
+      "label": "PHG — Yautja Bow",
+      "family": "bow",
+      "character": "PHG",
+      "binding": {
+        "kind": "weapon",
+        "id": "yautja-bow"
+      },
+      "referenceIds": [
+        "lot16-phg-ophion-yautja-bow"
+      ],
+      "sourceUrls": [
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "defaultAssetId": "yautja-bow-phg",
+      "visuals": [
+        {
+          "assetId": "yautja-bow-phg",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Arc Yautja PHG de production Ophion Studios, premier modèle natif explicite de la famille yautja-bow. Réemploie les flèches, la charge, les coûts et la récupération existants de La Longue Chasse. L’ancien arc implicite reste disponible sans sélection de modèle ; aucun nouveau profil ni statistique PHG ne sont revendiqués.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

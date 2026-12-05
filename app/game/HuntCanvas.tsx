@@ -1,7 +1,7 @@
 "use client";
 
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
-import { producedArsenalAimRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
+import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
@@ -4397,12 +4397,21 @@ function drawHunterHandWeapon(
       (state.player.weaponAmmo[state.player.activeWeaponSlot] <= 0 &&
         (weaponId === "combistick" || weaponId === "shuriken" || weaponId === "grappling-hook")));
     if (!thrownOut) {
+      const registration = hunterWeaponUsesHandAim(weaponId) && state.player.aiming
+        ? producedArsenalAimRegistration(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront"),
+            state.player.aimAngle, produced.registration.rigPivot)
+        : undefined;
       drawProducedArsenalLayer(context, assets, produced, frame, "handFront", {
-        registration: hunterWeaponUsesHandAim(weaponId) && state.player.aiming
-          ? producedArsenalAimRegistration(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront"),
-              state.player.aimAngle, produced.registration.rigPivot)
-          : undefined,
+        registration,
       });
+      // The native model replaces the bow body, not its existing nocked arrow.
+      if (weaponId === "yautja-bow" && !weaponProjectileInFlight &&
+        (state.player.aiming || state.player.weaponCooldown > 0.08)) {
+        const arrowRegistration = producedArsenalNockedArrowRegistration(produced);
+        drawRegisteredLayer(context, assets.hunterWeapons.arrow, frame, "handFront", {
+          registration: registration ? multiplyAffine(registration, arrowRegistration) : arrowRegistration,
+        });
+      }
     }
     return;
   }
@@ -12918,6 +12927,14 @@ export default function HuntCanvas({
     for (const slotIndex of [0, 1] as const) {
       const handWeaponId = selectedHandWeapon(loadout, slotIndex);
       if (!handWeaponId) continue;
+      if (handWeaponId === "yautja-bow") {
+        queueImage(
+          hunterRegisteredAssetPath("weapons", "arrow"),
+          (image) => {
+            assets.hunterWeapons.arrow = image;
+          },
+        );
+      }
       if (selectedProducedArsenal(appearance, handWeaponId)) continue;
       if (handWeaponId !== "combistick" && handWeaponId !== "smart-disc" && handWeaponId !== "yautja-bow") continue;
       queueImage(
@@ -12931,14 +12948,6 @@ export default function HuntCanvas({
           hunterRegisteredAssetPath("weapons", "combistick-folded"),
           (image) => {
             assets.hunterWeapons["combistick-folded"] = image;
-          },
-        );
-      }
-      if (handWeaponId === "yautja-bow") {
-        queueImage(
-          hunterRegisteredAssetPath("weapons", "arrow"),
-          (image) => {
-            assets.hunterWeapons.arrow = image;
           },
         );
       }

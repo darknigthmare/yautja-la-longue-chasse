@@ -639,6 +639,30 @@
       "note": "Étude frontale équipée de Feral masqué depuis la photographie complète NECA Ultimate Feral Predator. Masque osseux, fines dreadlocks, torse exposé, gantelet droit et deux lames, bouclier radial gauche, protection segmentée de bassin et pieds entiers. Saturation et microtextures recomposées, contours du masque et gravures simplifiés ; lignes d’articulation de la figurine encore visibles. Marges haute et basse courtes ; résidus alpha 1 natifs conservés. Référence individuelle limitée à feral-prey-screen et feral-balanced, sans équivalence au modèle PHG ou à tous les Feral. Aucune animation, vue latérale/arrière ou fidélité 1:1 validée.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "huntress-balanced-cleopatra-equipped-three-quarter-lot16",
+      "studyId": "cleopatra-phg-equipped-lot16",
+      "label": "Cleopatra · étude équipée PHG",
+      "bodyMorphId": "huntress",
+      "buildId": "balanced",
+      "profileIds": [],
+      "phgReferenceIds": [
+        "cleopatra"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "equipped-study",
+      "view": "three-quarter",
+      "src": "/assets/produced-bodies/huntress-balanced-cleopatra-equipped-three-quarter-lot16.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "64c7bbad220351996ce518ea8ba09d60ee673fb9bfe298ef1af7334e9134ae09",
+      "sourceUrls": [
+        "https://headhoppersstudios.artstation.com/projects/QrAl53"
+      ],
+      "note": "Étude équipée de Cleopatra guidée par la figure gauche du rendu final Game-res Head Hoppers/IllFonic. Vue trois-quarts, biomask or/noir à ornements égyptiens, plastron turquoise, plaques et tissus documentés, disque levé et pieds entiers. Or plus lumineux et contrasté ; gravures, panneau suspendu et tissage régularisés, disque légèrement plus frontal. Marges solides très courtes de 6 px en haut et 12 px à droite ; RGB sous alpha nul et résidus alpha 1 natifs conservés sans retouche. Référence limitée à PHG cleopatra et huntress-balanced, sans association générique ni profil film/NECA. Une étude fixe, aucune vue opposée, animation ou fidélité 1:1 validée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ]
 }

@@ -331,6 +331,79 @@ test("the energy rifle charges, fires beyond the hand, spends its real energy an
   assert.equal(kinetic.state.projectiles[0].recovery, "none");
 });
 
+test("LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime", () => {
+  for (const [id, weaponId] of [["yautja-bow-phg", "yautja-bow"], ["handheld-plasma-caster-phg", "energy-rifle"]]) {
+    for (const facing of [-1, 1]) {
+      const runtime = nativeRuntime(), f = fixture(weaponId);
+      const appearance = { producedArsenalSelections: { [weaponId]: id } };
+      const visual = m.producedArsenalVisualFor(appearance, weaponId);
+      const bank = { hunterProducedArsenal: {}, hunterWeapons: { arrow: null } }, requests = [];
+      runtime.queueProducedArsenalRuntime(appearance, f.loadout, bank, (path, assign) => requests.push({ path, assign }));
+      assert.deepEqual(requests.map(request => request.path), [visual.src]);
+      requests[0].assign({ src: visual.src, naturalWidth: visual.width, naturalHeight: visual.height });
+      f.state.player.facing = facing;
+      f.state.player.aimAngle = facing > 0 ? 0 : Math.PI;
+      const input = { held: new Set(["aim"]), gamepadHeld: new Set(),
+        pointerScreen: { x: f.state.player.x + facing * 400, y: f.state.player.y + 40 } };
+      runtime.updateAimState(f.state, input, f.loadout, 1.3, f.inventory, appearance);
+      assert.equal(f.state.player.weaponChargeSeconds, 1.3, id);
+      assert.equal(f.state.plasmaLock, null);
+      // Use a horizontal lane for the collision check; the separate real
+      // DOM/Canvas aim suite exercises arbitrary targets and native muzzles.
+      f.state.player.aimAngle = facing > 0 ? 0 : Math.PI;
+      const frame = m.solveHunterRig({ pose: "idle", phase: 0, facing,
+        handAimAngle: f.state.player.aimAngle, aimAngle: f.state.player.aimAngle });
+      runtime.drawHunterHandWeapon({}, f.state, f.loadout, bank, frame, appearance);
+      assert.ok(runtime.draws.some(draw => draw.image.src === visual.src), id);
+      const attack = m.resolveHunterWeaponAttack(weaponId, m.effectiveWeaponStats(weaponId, 0), 1.3);
+      const initialAmmo = f.state.player.weaponAmmo[1];
+      runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+      assert.equal(f.state.projectiles.length, 1, id);
+      const shot = f.state.projectiles[0];
+      assert.equal(shot.weaponId, weaponId);
+      assert.equal(shot.damage, attack.damage);
+      assert.equal(f.state.player.energy, 100 - attack.energyCost);
+      assert.equal(f.state.player.stamina, 100 - attack.staminaCost);
+      assert.equal(f.state.player.weaponAmmo[1], initialAmmo - attack.ammoCost);
+      assert.equal(f.state.player.weaponCooldown, attack.cooldownSeconds);
+      assert.equal(f.state.player.weaponChargeSeconds, 0);
+      runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+      assert.equal(f.state.projectiles.length, 1, "cooldown prevents a second free shot");
+      f.state.enemies = weaponId === "yautja-bow"
+        ? [prey("lot16-near", shot.x + facing * 45 - 5, shot.y - 10),
+          prey("lot16-far", shot.x + facing * 75 - 5, shot.y - 10)]
+        : [prey("lot16-target", shot.x + facing * 70 - 5, shot.y - 10)];
+      runtime.updateProjectiles(f.state, f.mission, .1);
+      assert.equal(runtime.hits.length, weaponId === "yautja-bow" ? 2 : 1, id);
+      for (const hit of runtime.hits) assert.equal(hit.damage, attack.damage);
+      if (weaponId === "yautja-bow") {
+        assert.equal(shot.hitEnemyIds.length, 2, "the existing fully charged arrow pierces two targets");
+        assert.equal(shot.spentPickup, true, "the real arrow becomes a recoverable pickup");
+        f.state.player.x = shot.x - f.state.player.width / 2;
+        f.state.player.y = shot.y - f.state.player.height / 2;
+        runtime.updateProjectiles(f.state, f.mission, 1 / 60);
+        assert.equal(f.state.player.weaponAmmo[1], initialAmmo);
+        assert.equal(f.state.projectiles.length, 0);
+        assert.ok(runtime.messages.includes("Flèche Yautja récupérée."));
+        runtime.updateProjectiles(f.state, f.mission, 1 / 60);
+        assert.equal(f.state.player.weaponAmmo[1], initialAmmo, "one arrow is restored only once");
+      } else {
+        assert.equal(shot.splashRadius, attack.splashRadius);
+        assert.equal(f.state.projectiles.length, 0, "an energy shot never becomes a weapon pickup");
+      }
+    }
+    const blocked = fixture(weaponId), runtime = nativeRuntime();
+    if (weaponId === "yautja-bow") blocked.state.player.weaponAmmo[1] = 0;
+    else blocked.state.energyWeaponsLocked = true;
+    runtime.playerWeapon(blocked.state, blocked.mission, blocked.loadout, blocked.inventory,
+      { producedArsenalSelections: { [weaponId]: id } });
+    assert.equal(blocked.state.projectiles.length, 0, id);
+    assert.equal(blocked.state.player.energy, 100);
+    assert.equal(blocked.state.player.stamina, 100);
+    assert.equal(blocked.state.player.weaponCooldown, 0);
+  }
+});
+
 test("the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge", () => {
   const runtime = nativeRuntime(), f = fixture("grappling-hook");
   Object.assign(f.state.player, { x: 300, y: 40, height: 40, aimAngle: Math.PI / 2, weaponAmmo: [-1, 0] });

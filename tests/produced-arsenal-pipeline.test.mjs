@@ -69,7 +69,7 @@ test("all rendered firearm models require a finite native launch point inside th
   python(`
 result = m.build(inventory, assets)
 ids = [entry['defaultAssetId'] for entry in result['entries'] if entry['binding']['id'] in ('rifle','energy-rifle','spear-gun','wrist-cannon')]
-assert len(ids) == 7
+assert len(ids) == 8
 for asset_id in ids:
     for value in [None, {'x':-1,'y':20}, {'x':248,'y':float('nan')}, {'x':248,'y':99999}]:
         bad = copy.deepcopy(assets)

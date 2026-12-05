@@ -2005,6 +2005,85 @@
         "Module entier placé par son centre sur l’ancrage gear-mount existant. Cette calibration de travail n’atteste aucun point de port canonique et ne modifie aucun pixel natif.",
         "Le classificateur historique de production utilise weapon pour les groupes d’arsenal ; le binding de net-launcher reste gear/netgun et ne crée pas une arme de combat."
       ]
+    },
+    {
+      "assetId": "yautja-bow-phg",
+      "root_id": "yautja-bow-phg",
+      "variant_id": "lot16-phg-ophion-yautja-bow",
+      "label_fr": "PHG — Yautja Bow",
+      "family": "phg",
+      "functional_family": "bow",
+      "category": "weapon",
+      "catalogue_group_id": "yautja-bow-phg",
+      "src": "/assets/produced-arsenal/yautja-bow-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 257,
+        "y": 26,
+        "width": 489,
+        "height": 1473
+      },
+      "sha256": "0a32fda2e5bc702afa4410ea7c4706ce525fc9bb3bc37879cfd369f92983db52",
+      "bytes": 1489658,
+      "reference_source": "https://ophionstudios.artstation.com/projects/ob43oB",
+      "declared_reference_source": "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
+      "sourcePivot": {
+        "x": 465,
+        "y": 775
+      },
+      "pivotStatus": "model-assisted-candidate-visible-hand-grip",
+      "suggestedRigLongSidePx": 205,
+      "suggestedRotationDegrees": 0,
+      "production_batch": "lot16",
+      "visualRole": "main",
+      "state": "default",
+      "registrationNotesFr": [
+        "Poignée centrale inspectée (465,775), ancrée à la main existante (218,229). Axe de tir +X après registration ; le PNG reste vertical avec corde à gauche. Échelle de travail 205 px sur le grand côté visible.",
+        "La corde est dans le PNG natif au repos ; aucune nouvelle animation de flexion n’est produite. La flèche encochée réemploie le sprite historique séparé."
+      ]
+    },
+    {
+      "assetId": "handheld-plasma-caster-phg",
+      "root_id": "handheld-plasma-caster-phg",
+      "variant_id": "lot16-phg-ophion-handheld-plasma-caster",
+      "label_fr": "PHG — Hand Held Plasma Caster",
+      "family": "phg",
+      "functional_family": "firearm",
+      "category": "weapon",
+      "catalogue_group_id": "handheld-plasma-caster-phg",
+      "src": "/assets/produced-arsenal/handheld-plasma-caster-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 64,
+        "y": 77,
+        "width": 898,
+        "height": 1390
+      },
+      "sha256": "be28be68edff0e5699d7e2a3ecd7df916b895c3bd8d46b127530df8433ad5948",
+      "bytes": 2369298,
+      "reference_source": "https://ophionstudios.artstation.com/projects/ob43oB",
+      "declared_reference_source": "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
+      "sourcePivot": {
+        "x": 360,
+        "y": 1120
+      },
+      "pivotStatus": "model-assisted-candidate-visible-hand-grip",
+      "suggestedRigLongSidePx": 145,
+      "suggestedRotationDegrees": 90,
+      "production_batch": "lot16",
+      "visualRole": "main",
+      "state": "default",
+      "registrationNotesFr": [
+        "Prise centrale du manche courbe inspectée (360,1120), ancrée à la main existante (218,229). Échelle de travail 145 px sur le grand côté visible.",
+        "Le profil latéral canon vers le haut et poignée à gauche est réfléchi uniquement au rendu puis tourné pour obtenir canon +X et poignée en bas. Le PNG natif n’est pas transformé.",
+        "Le point de sortie (800,192) est une estimation de projection du canal supérieur d’après les vues complètes ; la vue latérale ne résout pas intégralement l’ouverture de bouche. Cette calibration n’est ni une mesure physique ni une certification canonique."
+      ],
+      "sourceMuzzle": {
+        "x": 800,
+        "y": 192
+      }
     }
   ]
 }

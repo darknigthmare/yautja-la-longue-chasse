@@ -123,7 +123,7 @@ test("bad asset identity, duplicate models and invalid family bindings are not c
 
 test("a firearm without its native launch point is not exposed as an equipable model", () => {
   const firearms = raw.entries.filter(entry => ["rifle", "energy-rifle", "spear-gun", "wrist-cannon"].includes(entry.binding.id));
-  assert.equal(firearms.length, 7);
+  assert.equal(firearms.length, 8);
   for (const entry of firearms) {
     const bad = structuredClone(raw);
     delete bad.assets.find(asset => asset.id === entry.defaultAssetId).muzzle;

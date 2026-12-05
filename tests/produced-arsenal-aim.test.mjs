@@ -159,8 +159,8 @@ test("native aim compensates real articulated hand rotation while preserving gri
 
 test("the actual DOM and Canvas agree on native firing axes and exact grips on both sides", () => {
   const entries = m.PRODUCED_ARSENAL.filter(entry =>
-    ["rifle", "energy-rifle", "spear-gun", "grappling-hook"].includes(entry.binding.id));
-  assert.equal(entries.length, 7);
+    ["rifle", "energy-rifle", "spear-gun", "grappling-hook", "yautja-bow"].includes(entry.binding.id));
+  assert.equal(entries.length, 9);
   for (const entry of entries) for (const facing of [-1, 1]) for (const localAim of [-0.5, 0, 0.5]) {
     const aimAngle = facing > 0 ? localAim : Math.PI - localAim;
     const f = fixture(entry.binding.id, entry.id, true, facing, aimAngle);
@@ -182,7 +182,7 @@ test("the actual DOM and Canvas agree on native firing axes and exact grips on b
 
 test("each produced rifle fires from its visible native launch point across aim, facing and body scale", () => {
   const entries = m.PRODUCED_ARSENAL.filter(entry => ["rifle", "energy-rifle", "spear-gun"].includes(entry.binding.id));
-  assert.equal(entries.length, 6);
+  assert.equal(entries.length, 7);
   for (const entry of entries) {
     for (const aiming of [false, true]) for (const facing of [-1, 1])
       for (const localAim of [-0.65, 0, 0.65]) for (const height of [96, 153.6]) {
@@ -265,7 +265,7 @@ test("a newly aimed rifle shot reaches the pointer after a nearby angle or facin
     assert.ok(dx * shot.velocityX + dy * shot.velocityY > 0, `${label}: target lies ahead of the visible barrel`);
     if (error > worst.error) worst = { error, case: label };
   }
-  t.diagnostic(`96 final trajectories; maximum pointer-ray error ${worst.error} px (${worst.case})`);
+  t.diagnostic(`${entries.length * 16} final trajectories; maximum pointer-ray error ${worst.error} px (${worst.case})`);
   assert.ok(worst.error < 0.01, `Final projectile misses pointer by ${worst.error} px (${worst.case})`);
 });
 

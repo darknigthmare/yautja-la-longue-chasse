@@ -438,6 +438,20 @@
       "preferred_png": {
         "revision_of": null
       }
+    },
+    {
+      "id": "yautja-bow-phg",
+      "family_label_fr": "PHG",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "handheld-plasma-caster-phg",
+      "family_label_fr": "PHG",
+      "preferred_png": {
+        "revision_of": null
+      }
     }
   ],
   "catalogue_groups": [
@@ -1286,8 +1300,42 @@
       "preferred_asset_ids": [
         "net-gun-phg"
       ]
+    },
+    {
+      "id": "yautja-bow-phg",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "PHG — Yautja Bow",
+      "basis_fr": "Arc Yautja PHG de production Ophion Studios, premier modèle natif explicite de la famille yautja-bow. Réemploie les flèches, la charge, les coûts et la récupération existants de La Longue Chasse. L’ancien arc implicite reste disponible sans sélection de modèle ; aucun nouveau profil ni statistique PHG ne sont revendiqués.",
+      "main_component_or_view_ids": [
+        "yautja-bow-phg"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "lot16-phg-ophion-yautja-bow"
+      ],
+      "preferred_asset_ids": [
+        "yautja-bow-phg"
+      ]
+    },
+    {
+      "id": "handheld-plasma-caster-phg",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "PHG — Hand Held Plasma Caster",
+      "basis_fr": "Canon plasma tenu en main PHG de production Ophion Studios, géométrie distincte du fusil Engineer Gun d’Ahab. Réemploie le profil énergétique porté energy-rifle de La Longue Chasse, avec sa charge, son coût d’énergie et son impact de zone ; aucune reproduction des statistiques PHG n’est revendiquée. Le modèle implicite Ahab reste inchangé. Point de sortie et prise sont des calibrations de travail.",
+      "main_component_or_view_ids": [
+        "handheld-plasma-caster-phg"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "lot16-phg-ophion-handheld-plasma-caster"
+      ],
+      "preferred_asset_ids": [
+        "handheld-plasma-caster-phg"
+      ]
     }
   ],
   "productionDate": "2026-12-05",
-  "continuation": "LOT08–LOT13 : groupes et rôles explicites pour chaque PNG, sans changement des identités du LOT07. Les images des revues retenues sont rapprochées du catalogue. LOT13 ajoute les deux armes nordiques PHG documentées par des rendus de production complets. LOT14 ajoute l’épée Deluxe 2014 et la lance Ultimate 2018 de Bad Blood sur références fabricant complètes ; leurs états de production restent non certifiés. LOT15 ajoute le Net Gun PHG documenté par les rendus de production Ophion Studios ; son binding réel est gear/netgun. Le War Club PHG a été bloqué par l’outil et reste absent du runtime."
+  "continuation": "LOT08–LOT13 : groupes et rôles explicites pour chaque PNG, sans changement des identités du LOT07. Les images des revues retenues sont rapprochées du catalogue. LOT13 ajoute les deux armes nordiques PHG documentées par des rendus de production complets. LOT14 ajoute l’épée Deluxe 2014 et la lance Ultimate 2018 de Bad Blood sur références fabricant complètes ; leurs états de production restent non certifiés. LOT15 ajoute le Net Gun PHG documenté par les rendus de production Ophion Studios ; son binding réel est gear/netgun. Le War Club PHG a été bloqué par l’outil et reste absent du runtime. LOT16 ajoute Yautja Bow et Hand Held Plasma Caster PHG sur références de production Ophion Studios complètes ; familles gameplay existantes yautja-bow et energy-rifle, sans nouvelle statistique ni certification artistique."
 }
