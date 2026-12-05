@@ -53,6 +53,7 @@ import { pageActivitySnapshotV94, serverPageActivityV94, subscribePageActivityV9
 import ClanWarConvoyRouteV105 from "./ClanWarConvoyRouteV105";
 import ClanWarAssaultV106 from "./ClanWarAssaultV106";
 import ClanWarMissionsV114 from "./ClanWarMissionsV114";
+import ClanWarConquestV1 from "./ClanWarConquestV1";
 import { queuePreparedWarAssaultV106, type WarAssaultPlanV106 } from "./systems/clanWarAssaultV106";
 import ClanWarGauntletV131 from "./ClanWarGauntletV131";
 import gauntletStyles from "./ClanWarGauntletV131.module.css";
@@ -68,13 +69,13 @@ import {
   type ClanWarPresentationV131,
 } from "./systems/clanWarViewV131";
 
-type WarPanelTab = "bible" | "canyon" | "composition" | "korthas" | "operations" | "dossier" | "m035" | "m037";
+type WarPanelTab = "bible" | "canyon" | "composition" | "korthas" | "operations" | "dossier" | "m035" | "m037" | "conquest";
 type CommandLayer = "worlds" | "settings" | "archives" | "help" | "territory" | "orders" | "forces" | "convoy" | "journal" | "sources" | "stations";
 type CommandStation = "conduct" | "deployment" | "records";
 const WAR_COMMAND_POST_LABELS: Record<WarPanelTab, string> = {
   korthas: "Carte du front", bible: "Mandats du clan", operations: "Opérations",
   canyon: "Exercice du canyon", composition: "Formations", dossier: "Dossiers historiques",
-  m035: "L’éclaireur du canyon", m037: "Passage des Lames Plates",
+  m035: "L’éclaireur du canyon", m037: "Passage des Lames Plates", conquest: "Campagnes de bataille",
 };
 
 function CommandMark({ kind }: { kind: string }) {
@@ -546,6 +547,8 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
           onClick={() => navigateCommand("m035")}><CommandMark kind="korthas"/><span>L’éclaireur du canyon</span></button>}
         {onConquestCommand && <button type="button" aria-pressed={tab === "m037"} data-command-section="m037"
           onClick={() => navigateCommand("m037")}><CommandMark kind="korthas"/><span>Campagne · Passage des Lames Plates</span></button>}
+        <button type="button" aria-label="Campagnes de bataille · guerre contre un clan" aria-pressed={tab === "conquest"} data-command-section="conquest"
+          onClick={() => navigateCommand("conquest")}><CommandMark kind="bible"/><span><small>04</small>Campagnes de bataille</span></button>
         <div className={styles.railSecondary}>
           <button type="button" aria-expanded={commandLayer === "archives"} aria-pressed={["canyon", "composition", "dossier"].includes(tab)} data-command-open="archives" onClick={() => setCommandLayer("archives")}><CommandMark kind="archive"/><span>Archives du conseil<small>Exercices et anciennes fiches</small></span></button>
           <button type="button" aria-expanded={commandLayer === "settings"} data-command-open="settings" onClick={() => setCommandLayer("settings")}><span className={styles.railSettingIcon} aria-hidden="true">◈</span><span>Projection<small>Gauntlet et affichage</small></span></button>
@@ -577,6 +580,7 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
 
     {tab === "m035" && onNarrativeCommand && <WarNarrativePanelR2M035 save={save}
       disabled={suspended || !pageActive || commandLayer !== null} onCommand={onNarrativeCommand}/>}
+    {tab === "conquest" && <ClanWarConquestV1 save={save} active={!suspended && pageActive && commandLayer === null}/>}
     {tab === "m037" && onConquestCommand && <WarConquestR2M037Panel save={save}
       disabled={suspended || !pageActive || commandLayer !== null} onCommand={onConquestCommand}/>}
     {tab === "composition" && <div>

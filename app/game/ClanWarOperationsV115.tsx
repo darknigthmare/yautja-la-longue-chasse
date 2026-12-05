@@ -21,6 +21,7 @@ import {
   type WarMissionModeV115, type OuterFocusV115, type WarOperationsStateV115,
   type WarOperationsUpdateV115, type WarRtsV115,
 } from "./systems/clanWarOperationsV115";
+import type {WarMissionReportV115} from "./systems/clanWarOperationsV115";
 import {reinforceWarAssaultLineV135,redirectWarOuterOpsV135} from "./systems/clanWarParallelModesV135";
 import {orderWarAssaultHoldV136,supplyWarOuterMissionV136} from "./systems/clanWarParallelModesV136";
 import {withdrawWarAssaultSquadV137,orderWarOuterReconHaltV137} from "./systems/clanWarParallelModesV137";
@@ -86,7 +87,9 @@ const focusLabels: Record<OuterFocusV115, string> = {
   recon: "Reconnaissance", intercept: "Interception", escort: "Protection de passage",
 };
 const formatTime = (seconds:number) => String(Math.floor(seconds / 60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
-type Props={rules:WarRulesV6;active?:boolean;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void};
+type Props={rules:WarRulesV6;active?:boolean;
+  /** Battle campaigns (clanWarConquestV1): preselected mode and a callback for each new mission report. */
+  initialMode?:WarMissionModeV115;onOutcome?:(report:WarMissionReportV115)=>void;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void};
 
 const tacticalDirections = [
   { action: "up", label: "haut", dx: 0, dy: -1 },
@@ -116,7 +119,7 @@ function describeStealthNeighbors(
   }).join(", ");
 }
 
-export default function ClanWarOperationsV115({rules,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange}:Props) {
+export default function ClanWarOperationsV115({rules,initialMode,onOutcome,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange}:Props) {
   const sourcePilotSiteId=(initialScenarioId==="W3-RTS05"||initialScenarioId==="W3-RTS06")?"W3-K13":
     (initialScenarioId==="W3-RTS03"||initialScenarioId==="W3-RTS04")?"W3-K07":"W3-K02";
   const [world,setWorld]=useState<WarOperationsStateV115>(()=>createWarOperationsV115(rules));
@@ -150,7 +153,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     if(pending)onHeroExitReadyChange?.(false);
   }
   const [storageIssue,setStorageIssue]=useState(""),[message,setMessage]=useState("Choisissez votre théâtre, vos équipes, puis le type d'opération.");
-  const [mode,setMode]=useState<WarMissionModeV115>(initialScenarioId?"rts":"assault"),[focus,setFocus]=useState<OuterFocusV115>("recon");
+  const [mode,setMode]=useState<WarMissionModeV115>(initialMode??(initialScenarioId?"rts":"assault")),[focus,setFocus]=useState<OuterFocusV115>("recon");
   const [nativeAction,setNativeAction]=useState(false);
   const [targetId,setTargetId]=useState(initialScenarioId?
     rules.territories.find(item=>item.id===sourcePilotSiteId)?.id??rules.territories[1]?.id??"":
@@ -163,6 +166,18 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
   const [careMemberId,setCareMemberId]=useState("");
   const [careMedicTeamId,setCareMedicTeamId]=useState("");
   const [now,setNow]=useState(0);
+  // Battle campaigns: report each mission concluded after hydration, exactly once.
+  const reportedIdsRef=useRef<Set<string>|null>(null);
+  const onOutcomeRef=useRef(onOutcome);
+  useEffect(()=>{onOutcomeRef.current=onOutcome;},[onOutcome]);
+  useEffect(()=>{
+    if(!hydrated)return;
+    if(!reportedIdsRef.current){reportedIdsRef.current=new Set(world.reports.map(item=>item.id));return;}
+    for(const report of world.reports){
+      if(reportedIdsRef.current.has(report.id))continue;
+      reportedIdsRef.current.add(report.id);onOutcomeRef.current?.(report);
+    }
+  },[hydrated,world.reports]);
   const defaultSource=rules.metadata.sha256;
 
   useEffect(()=>{
@@ -202,7 +217,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       worldRef.current=current;setWorld(current);setBlocked(lock);setStorageIssue(issue);
       // Restore the actual persisted mission rather than defaulting to Assault.
       const resumedMode:WarMissionModeV115=current.active?.mode ??
-        (current.outer.length>0?"outer":initialScenarioId?"rts":"assault");
+        (current.outer.length>0?"outer":initialMode??(initialScenarioId?"rts":"assault"));
       setMode(resumedMode);
       setRtsSelectedId(current.active?.mode==="rts" ? current.active.teamIds[0]??"" : "");
       const activeTeams=current.teams.filter(team=>!current.assignments[team.id]&&team.members.some(member=>member.status==="fit"));
@@ -237,7 +252,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
       setHydrated(true);setNow(Date.now());
     },0);
     return ()=>{cancelled=true;window.clearTimeout(ticket);};
-  },[rules,persist,defaultSource,initialScenarioId,sourcePilotSiteId,archiveFence]);
+  },[rules,persist,defaultSource,initialScenarioId,initialMode,sourcePilotSiteId,archiveFence]);
 
   /** V148: a stale tab must never overwrite another tab's V115 archive,
    * including through reset, or after a dropped background storage event.

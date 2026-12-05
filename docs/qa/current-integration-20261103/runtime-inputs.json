@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3123,
-  "bytes": 1350992753,
+  "files": 3130,
+  "bytes": 1351091277,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -444,6 +444,16 @@
       "sha256": "c41424bf16bcc8f5bd52d835f00f5ee1a1dc475c09916f5df63f5675d4085c2f"
     },
     {
+      "path": "app/game/ClanWarConquestV1.module.css",
+      "bytes": 7457,
+      "sha256": "f686f20b6e48ac6134297c793e5c1ff7ef1b3900a274dd2900596b17ff949ba2"
+    },
+    {
+      "path": "app/game/ClanWarConquestV1.tsx",
+      "bytes": 35417,
+      "sha256": "66150a84edc755eeae384ab78b62acea08606a7bb2909cd42245a008c461b288"
+    },
+    {
       "path": "app/game/ClanWarConsoleArt.module.css",
       "bytes": 373,
       "sha256": "12211ea0b976f40d5e1d3f85ee8925d988ad01baea3849805687c510f7590f60"
@@ -585,8 +595,8 @@
     },
     {
       "path": "app/game/ClanWarOperationsV115.tsx",
-      "bytes": 123206,
-      "sha256": "f2365fc0198f4f82077d100c2b998c834f4844f2577bbd8e4507a8fbdfae9fbc"
+      "bytes": 124137,
+      "sha256": "8a725c0a2f52ed4d3034ad33dbbefb5e368e01fb778096b50d4a682f65680d15"
     },
     {
       "path": "app/game/ClanWarOuterBriefingV115.module.css",
@@ -605,8 +615,8 @@
     },
     {
       "path": "app/game/ClanWarPanelV85.tsx",
-      "bytes": 93675,
-      "sha256": "a4cba17c23081730e7283b94311fd44e34dd63b01a14ad3a8c905aaf0651a46e"
+      "bytes": 94194,
+      "sha256": "d9b6d5d22fb3f277384cdf6570f52d715ae1e4fa32aba33029f7f276958d66ab"
     },
     {
       "path": "app/game/ClanWarPlanetsV96.module.css",
@@ -2984,6 +2994,11 @@
       "sha256": "3c61283b69c98d71be9515ae96862f816f4130b3bee630a5fe3ac4857a206e00"
     },
     {
+      "path": "app/game/data/clanWarConquestV1.json",
+      "bytes": 14784,
+      "sha256": "a5f85c2387027504304a1c857494a7dd72f6d38ef6fc68d19dd18bff91985363"
+    },
+    {
       "path": "app/game/data/clanWarConsoleArt.json",
       "bytes": 6185,
       "sha256": "73340434114d9249fe13279906e8066bee249a53b4c9b7923b5866371104dc1c"
@@ -5194,6 +5209,26 @@
       "sha256": "6621fae8c70f7b8d4b5639faf508f72106ed500446d06fa9e125600dfd6148ea"
     },
     {
+      "path": "app/game/systems/clanWarConquestPlanetV1.ts",
+      "bytes": 2019,
+      "sha256": "3a765cbaf909b2e09f918beaea4556b0579829af9675b9d103449cae2df044b5"
+    },
+    {
+      "path": "app/game/systems/clanWarConquestStoreV1.ts",
+      "bytes": 6035,
+      "sha256": "23705aafef8453e6914ef0591a488e6e52733c8fa29f536a3cf04651c3d2ee80"
+    },
+    {
+      "path": "app/game/systems/clanWarConquestTheatreV1.ts",
+      "bytes": 10653,
+      "sha256": "ec7426e99906a28818a95e6dc154b0f15aee0ff6fb7306078f0c4db6aa553203"
+    },
+    {
+      "path": "app/game/systems/clanWarConquestV1.ts",
+      "bytes": 20503,
+      "sha256": "9a66da9559eab5766192d31de593dee6966d143020d03bbacca1e9c6ba871a5a"
+    },
+    {
       "path": "app/game/systems/clanWarConsoleArt.ts",
       "bytes": 1188,
       "sha256": "0014b0d7287dea0fc4a52a02042639955212f4aea60d1eefdebab238946c7b4a"
@@ -5265,8 +5300,8 @@
     },
     {
       "path": "app/game/systems/clanWarFenceV94.ts",
-      "bytes": 5835,
-      "sha256": "959724666965ddb46b4a0ce28973145d365d35b7af67d0331590b1fbcf9a6092"
+      "bytes": 6041,
+      "sha256": "9ddf6dc52614d42d0f1059b807fa822ab0d556b91f3f18642738b230995efe53"
     },
     {
       "path": "app/game/systems/clanWarFieldArt.ts",
