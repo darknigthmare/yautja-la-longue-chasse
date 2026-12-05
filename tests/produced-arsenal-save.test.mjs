@@ -104,6 +104,34 @@ test("every model selection survives the real campaign serializer and reload", (
   }
 });
 
+test("LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload", () => {
+  const legacy = m.defaultSave("2026-12-05T12:00:00.000Z");
+  legacy.inventory.unlockedGearIds = m.GEAR.map(gear => gear.id);
+  legacy.loadout.gearIds = ["netgun", "motion-sensor"];
+  const restoredLegacy = m.normalizeSave(JSON.parse(JSON.stringify(legacy)));
+  assert.equal(restoredLegacy.appearance.producedArsenalSelections, undefined);
+  assert.equal(m.producedArsenalVisualFor(restoredLegacy.appearance, "netgun"), null,
+    "an old unselected net retains its legacy artwork");
+  const weapons = [...restoredLegacy.loadout.weaponIds];
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
+  let save = restoredLegacy;
+  for (const id of ["city-net-launcher", "net-gun-phg", "city-net-launcher"]) {
+    const selected = m.equipProducedArsenal(save, id);
+    assert.equal(selected.ok, true, id);
+    assert.strictEqual(selected.save.inventory, save.inventory, id);
+    assert.equal(m.writeSaveWithStatus(selected.save, storage, "lot15-net-model").persisted, true);
+    save = m.loadSave(storage, "lot15-net-model");
+    assert.equal(save.appearance.producedArsenalSelections.netgun, id);
+    assert.deepEqual(save.loadout.gearIds, ["netgun", "motion-sensor"]);
+    assert.deepEqual(save.loadout.weaponIds, weapons);
+    assert.equal(m.selectedProducedArsenal(save.appearance, "netgun").id, id);
+  }
+  assert.equal(m.producedArsenalById("net-gun-phg").binding.kind, "gear");
+  assert.equal(m.producedArsenalById("war-club-phg"), null, "the blocked generation is not an inventory model");
+});
+
 test("existing campaign evidence unlocks new families; a cosmetic choice grants nothing", () => {
   const legacy = m.defaultSave("2026-12-04T10:00:00.000Z");
   legacy.inventory.unlockedWeaponIds = ["wristblades", "combistick", "plasma-caster"];

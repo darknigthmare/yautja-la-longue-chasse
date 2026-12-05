@@ -1924,6 +1924,45 @@
       "canonicalFidelity": "not-certified-1-to-1"
     },
     {
+      "id": "net-gun-phg",
+      "src": "/assets/produced-arsenal/net-gun-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 177,
+        "y": 27,
+        "width": 669,
+        "height": 1459
+      },
+      "pivot": {
+        "x": 512,
+        "y": 768
+      },
+      "pivotStatus": "model-assisted-candidate-module-centre",
+      "registration": {
+        "anchor": "gear-mount",
+        "rigPivot": {
+          "x": 130,
+          "y": 217
+        },
+        "longSideRigPx": 85,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "811b1de87eec14b3e34dc4a4f88e94499983bc6924a23e56abd7a97feeacf5f4",
+      "bytes": 2481756,
+      "referenceIds": [
+        "lot15-phg-ophion-net-gun"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
       "id": "samurai-katana-neca",
       "src": "/assets/produced-arsenal/samurai-katana-neca.png",
       "width": 724,
@@ -3317,6 +3356,35 @@
       ],
       "grouping": "single-component",
       "note": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "net-gun-phg",
+      "label": "PHG — Net Gun",
+      "family": "net-launcher",
+      "character": "Predator: Hunting Grounds",
+      "binding": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "referenceIds": [
+        "lot15-phg-ophion-net-gun"
+      ],
+      "sourceUrls": [
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "defaultAssetId": "net-gun-phg",
+      "visuals": [
+        {
+          "assetId": "net-gun-phg",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Modèle Net Gun PHG publié par Ophion Studios, distinct du lance-filet City Hunter NECA. Le regroupement de production utilise la catégorie historique weapon ; la famille net-launcher le raccorde réellement au slot gear/netgun, avec les charges, la recharge et l’immobilisation existantes de La Longue Chasse. Aucun nouveau profil de dégâts ni ancrage canonique n’est revendiqué.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

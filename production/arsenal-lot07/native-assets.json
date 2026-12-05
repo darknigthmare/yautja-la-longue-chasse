@@ -1968,6 +1968,43 @@
       "registrationNotesFr": [
         "Prise sur la poignée visible. Axe avant aligné vers +X par le calque, sans transformation des pixels natifs. Les dimensions et le pivot sont une calibration de travail."
       ]
+    },
+    {
+      "assetId": "net-gun-phg",
+      "root_id": "net-gun-phg",
+      "variant_id": "lot15-phg-ophion-net-gun",
+      "label_fr": "PHG — Net Gun",
+      "family": "phg",
+      "functional_family": "net-launcher",
+      "category": "weapon",
+      "catalogue_group_id": "net-gun-phg",
+      "src": "/assets/produced-arsenal/net-gun-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 177,
+        "y": 27,
+        "width": 669,
+        "height": 1459
+      },
+      "sha256": "811b1de87eec14b3e34dc4a4f88e94499983bc6924a23e56abd7a97feeacf5f4",
+      "bytes": 2481756,
+      "reference_source": "https://ophionstudios.artstation.com/projects/ob43oB",
+      "declared_reference_source": "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
+      "sourcePivot": {
+        "x": 512,
+        "y": 768
+      },
+      "pivotStatus": "model-assisted-candidate-module-centre",
+      "suggestedRigLongSidePx": 85,
+      "suggestedRotationDegrees": 0,
+      "production_batch": "lot15",
+      "visualRole": "main",
+      "state": "default",
+      "registrationNotesFr": [
+        "Module entier placé par son centre sur l’ancrage gear-mount existant. Cette calibration de travail n’atteste aucun point de port canonique et ne modifie aucun pixel natif.",
+        "Le classificateur historique de production utilise weapon pour les groupes d’arsenal ; le binding de net-launcher reste gear/netgun et ne crée pas une arme de combat."
+      ]
     }
   ]
 }

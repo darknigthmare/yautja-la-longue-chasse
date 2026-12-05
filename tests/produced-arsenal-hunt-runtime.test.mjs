@@ -10,8 +10,9 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/producedArsenal.ts";
-    export { WEAPONS, WEAPON_BY_ID } from "./app/game/data.ts";
-    export { effectiveWeaponStats, effectiveArmorStats } from "./app/game/systems/arsenal.ts";
+    export { WEAPONS, WEAPON_BY_ID, GEAR_BY_ID } from "./app/game/data.ts";
+    export { effectiveWeaponStats, effectiveArmorStats, effectiveGearStats, createArsenalRuntime,
+      useGearSlot as activateArsenalGearSlot, tickArsenalRuntime, removeGearEffect } from "./app/game/systems/arsenal.ts";
     export * from "./app/game/systems/huntSystems.ts";
     export * from "./app/game/systems/huntMeleeCombat.ts";
     export { multiplyAffine, relativeBoneMatrix, solveHunterRig, HUNTER_RIG_CANVAS } from "./app/game/hunterRig.ts";
@@ -30,6 +31,7 @@ const names = [
   "selectWeaponSlot", "wristCannonActionBlocked", "wristCannonAimAngle",
   "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",
+  "nearestActiveEnemy", "trapPositionForEffect", "revealWithinEffect", "activateGearSlot", "updateHuntTraps",
 ];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
@@ -141,6 +143,70 @@ test("the runtime loads only equipped native models, their states and pairs", ()
   const caster = runtime.producedArsenalRuntimeVisuals(appearance, fixture("plasma-caster").loadout);
   assert.ok(caster.some(visual => visual.role === "effect"));
   assert.ok(!caster.some(visual => visual.role === "support"), "an uncalibrated support is not fetched without a rendering use");
+});
+
+test("both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons", () => {
+  const outcomes = [];
+  for (const id of ["city-net-launcher", "net-gun-phg"]) {
+    const runtime = nativeRuntime();
+    const f = fixture("combistick");
+    const inventory = { ...f.inventory,
+      unlockedGearIds: ["motion-sensor", "audio-decoy", "netgun"],
+      gearUpgrades: { "motion-sensor": 0, "audio-decoy": 0, netgun: 0 },
+    };
+    const selected = m.equipProducedArsenal({ loadout: f.loadout, inventory, appearance: {} }, id);
+    assert.equal(selected.ok, true, id);
+    assert.deepEqual(selected.save.loadout.weaponIds, f.loadout.weaponIds, id);
+    assert.strictEqual(selected.save.inventory, inventory, id);
+    assert.equal(selected.save.loadout.gearIds.filter(gear => gear === "netgun").length, 1, id);
+    const requested = [];
+    runtime.queueProducedArsenalRuntime(selected.save.appearance, selected.save.loadout,
+      { hunterProducedArsenal: {} }, path => requested.push(path));
+    assert.deepEqual(requested, [m.producedArsenalVisualFor(selected.save.appearance, "netgun").src], id);
+
+    const state = f.state;
+    state.arsenal = m.createArsenalRuntime({ loadout: selected.save.loadout, inventory, difficultyId: "hunter" });
+    state.traps = []; state.noiseEvents = []; state.world.trapSockets = [];
+    const target = { ...prey("net-target", 460, 400), kind: "human", velocityX: 120 };
+    const other = { ...prey("outside-net", 1100, 400), kind: "human" };
+    state.enemies = [target, other];
+    state.player.aimPoint = { x: target.x + target.width / 2, y: target.y + target.height / 2 };
+    const slot = state.arsenal.slots.findIndex(item => item.gearId === "netgun");
+    const stats = m.effectiveGearStats("netgun", 0, "hunter");
+    const weaponAmmo = [...state.player.weaponAmmo];
+    const initialCharges = state.arsenal.slots[slot].charges;
+    runtime.activateGearSlot(state, slot);
+    assert.equal(state.arsenal.slots[slot].charges, initialCharges - 1, id);
+    assert.equal(state.arsenal.slots[slot].cooldownRemainingSeconds, stats.cooldownSeconds, id);
+    assert.equal(state.arsenal.activeEffects[0].kind, "restrain", id);
+    assert.equal(state.arsenal.activeEffects[0].targetId, target.id, id);
+    assert.equal(state.traps.length, 1, id);
+    assert.equal(state.traps[0].kind, "netgun", id);
+    runtime.activateGearSlot(state, slot);
+    assert.equal(state.arsenal.slots[slot].charges, initialCharges - 1, "cooldown prevents a second charge");
+    assert.equal(state.traps.length, 1, "cooldown prevents a second trap");
+    runtime.updateHuntTraps(state, 1 / 60);
+    assert.ok(target.restrainedUntil > state.elapsed, id);
+    assert.equal(target.velocityX, 0, id);
+    assert.equal(other.restrainedUntil, 0, id);
+    assert.equal(target.health, 1000, "this gear immobilizes through the existing trap runtime");
+    assert.equal(state.arsenal.activeEffects.length, 0, id);
+    assert.equal(state.traps.length, 0, id);
+    assert.deepEqual(state.player.weaponAmmo, weaponAmmo, id);
+    outcomes.push({ initialCharges, cooldown: stats.cooldownSeconds, restrainedUntil: target.restrainedUntil });
+
+    while (state.arsenal.slots[slot].charges > 0) {
+      state.arsenal = m.tickArsenalRuntime(state.arsenal, stats.cooldownSeconds);
+      runtime.activateGearSlot(state, slot);
+      runtime.updateHuntTraps(state, 1 / 60);
+    }
+    state.arsenal = m.tickArsenalRuntime(state.arsenal, stats.cooldownSeconds);
+    runtime.activateGearSlot(state, slot);
+    assert.equal(state.arsenal.slots[slot].charges, 0, id);
+    assert.equal(state.traps.length, 0, "an exhausted cosmetic model cannot create a free net");
+    assert.match(runtime.messages.at(-1), /charges épuisées/, id);
+  }
+  assert.deepEqual(outcomes[0], outcomes[1], "source model selection does not alter the game's net statistics");
 });
 
 test("produced melee models load from their selected family and enter the actual melee runtime", () => {

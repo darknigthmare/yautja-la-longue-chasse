@@ -6786,11 +6786,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <div className="loadout-rig-stage">
                   <HunterRigPreview
                     className="loadout-rig"
+                    framing="contain"
                     appearance={save.appearance}
                     armorId={save.loadout.armorId}
                     weaponIds={save.loadout.weaponIds}
                     gearIds={save.loadout.gearIds}
-                    size="min(78%, 390px)"
+                    size="100%"
                     facing={previewFacing}
                     maskWorn={
                       previewMaskWorn && save.appearance.biomaskId !== null
@@ -7139,6 +7140,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     size="min(88%, 440px)"
                   /> : <HunterRigPreview
                     className="customization-rig"
+                    framing="contain"
                     previewBodyBuildV186={previewBodyBuildV186}
                     heavyWearV146={save.customizationV146?.heavyWear}
                     appearance={draftChromaticsV114
@@ -7147,7 +7149,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     armorId={save.loadout.armorId}
                     weaponIds={save.loadout.weaponIds}
                     gearIds={save.loadout.gearIds}
-                    size="min(88%, 440px)"
+                    size="100%"
                     facing={previewFacing}
                     maskWorn={
                       previewMaskWorn && (draftAppearanceV146 ?? save.appearance).biomaskId !== null
