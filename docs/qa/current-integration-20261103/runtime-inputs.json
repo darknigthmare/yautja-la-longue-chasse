@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3123,
-  "bytes": 1350989009,
+  "bytes": 1350992753,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -335,8 +335,8 @@
     },
     {
       "path": "app/game/ClanShipInterior.tsx",
-      "bytes": 49200,
-      "sha256": "7423d293d63e1de85ea29234df591cc21632f9b9645ba2400b0f11b85d402b7f"
+      "bytes": 49252,
+      "sha256": "ffad6dd4e6077f1bd099829f12daf4a8b83b662d631d87962db27099d6a948c0"
     },
     {
       "path": "app/game/ClanShipOperationsPanel.module.css",
@@ -5075,8 +5075,8 @@
     },
     {
       "path": "app/game/systems/clanShipInterior.ts",
-      "bytes": 18978,
-      "sha256": "ba70ff9a5279b62b2cf3f67d753c1f9d664a13e5fda537bbf9ece774e0699165"
+      "bytes": 22670,
+      "sha256": "d1f607fe2d5a1706fc54c6948d94858d5fd4b55800d09ce4f2d5b566d6ce8142"
     },
     {
       "path": "app/game/systems/clanShipMaintenanceDiagnostics.ts",
