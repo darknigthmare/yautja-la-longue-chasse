@@ -213,7 +213,7 @@ const ENDEMIC_SEEDS = {
     seed("mining-exosuit", "Exosquelette minier autonome", "other", "Machine lourde", "Creuse en ligne droite, ignore les petites attaques et écrase les obstacles.", "Vérin industriel", 3),
   ],
   "cinder-12": [
-    seed("hell-hound-stalker", "Traqueur Hell-Hound de Cinder", "fauna", "Pisteur de meute", "Flaire les traces dans la cendre puis bondit en diagonale depuis une coulée refroidie.", "Crâne canin à crête", 2),
+    seed("hell-hound-stalker", "Traqueur Hell-Hound de Cinder", "fauna", "Pisteur de meute", "Chien de chasse yautja retourné à l’état sauvage. Flaire les traces dans la cendre puis bondit en diagonale depuis une coulée refroidie.", "Crâne canin à crête", 2),
     seed("river-ghost-brute", "Brute River Ghost des scories", "fauna", "Prédateur camouflé", "Reste invisible dans les particules chaudes avant une charge courte et brutale.", "Mandibule membraneuse", 3),
     seed("volcanic-ashmaw", "Gueule-cendre volcanique", "fauna", "Fouisseur ignifuge", "Émerge des retombées, mord puis disparaît sous une couche de cendre meuble.", "Crocs vitrifiés", 2),
     seed("ember-crawler", "Rampant des braises", "fauna", "Nuée incandescente", "S’agrège autour des sources d’énergie et explose lorsqu’il est menacé.", "Carapace calorique", 2),

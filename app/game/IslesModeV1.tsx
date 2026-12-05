@@ -1177,7 +1177,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       {f ? <><label>Santé<meter min={0} max={1} value={f.health} low={0.3} /></label>
         <label>Plasma{f.overheated ? " (surchauffe)" : ""}<meter min={0} max={1} value={f.heat} high={0.8} /></label></> : null}
       <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
-      <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m</p>
+      <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m</p>
       {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
       {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather} · altitude {Math.round(w.altitude)} m</p> : null}
       {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}

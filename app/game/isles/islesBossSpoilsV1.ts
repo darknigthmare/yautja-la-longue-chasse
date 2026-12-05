@@ -1,6 +1,6 @@
 import type {IslesBossesRulesV1, IslesBossPointV1} from "./islesBossV1";
 import type {IslesBossSpoilKindV1, IslesBossSpoilV1, IslesProfileV1, IslesTrophyV1} from "./islesSaveV1";
-import {recordIslesKillV1, type IslesTrophyStateV1} from "./islesTrophyV1.ts";
+import {recordIslesKillV1, recordIslesRelicV1, type IslesTrophyStateV1} from "./islesTrophyV1.ts";
 
 const prizes = {
   kost: {mission: "I-MP-07", boss: "kost", inside: "halcyon-manor", place: "Salle des trophées · Halcyon Cay"},
@@ -39,7 +39,8 @@ export function registerIslesBossSpoilKillsV1(
   for (const spoil of profile.bossSpoils ?? []) {
     const def = rules.bosses[prizes[spoil.kind].boss];
     const trophy = spoil.kind === "kost" ? def?.defeat?.trophy : def?.choice?.reward.trophies.find(item => item.kind === spoil.kind);
-    if (trophy) next = recordIslesKillV1(next, bodyId(spoil.kind), {...trophy, place: prizes[spoil.kind].place});
+    // Kost is a worthy kill; Hale's mask is a relic of the hunter's people taken back, kept without honour.
+    if (trophy) next = (spoil.kind === "kost" ? recordIslesKillV1 : recordIslesRelicV1)(next, bodyId(spoil.kind), {...trophy, place: prizes[spoil.kind].place});
   }
   return next;
 }

@@ -90,7 +90,7 @@ export const BURIED_CRADLE_ROOMS: readonly CradleRoom[] = [
   room("11", "La Lèvre silencieuse", 1280, point(6, 2), "underground", "Dernier refuge, puis franchissement volontaire du seuil.",
     [[288, 536, 240], [608, 472, 256], [128, 240, 240, "solid"], [912, 240, 240, "solid"]],
     [point(96), point(1184)]),
-  room("12", "Le Bassin de la Matriarche", 1920, point(7, 2), "basin", "Tête couchée, trois appuis bas, mâchoire accessible et sortie derrière la joue.",
+  room("12", "Le Bassin de la reine", 1920, point(7, 2), "basin", "Tête couchée, trois appuis bas, mâchoire accessible et sortie derrière la joue.",
     [[320, 552, 240], [840, 528, 240], [1360, 552, 240]], [point(96), point(1824)]),
 ];
 
@@ -496,7 +496,7 @@ export function getCradleEnvironmentHazards(run: BuriedCradleRun): CradleEnviron
     const drainedNursery = run.roomId === "09" && run.progress.drainageOpened;
     return [{ id: "autonomous-acid", x: 512, y: 602, width: 144, height: 22,
       warning: drainedNursery ? "Après le drainage, la remontée d’acide est annoncée avant la poussée."
-        : "Acide autonome ; ne disparaît pas avec la Matriarche.",
+        : "Acide autonome ; ne disparaît pas avec la reine.",
       stage: drainedNursery ? stage : "active" }];
   }
   return [];

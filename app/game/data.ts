@@ -1438,7 +1438,7 @@ export const MISSIONS: readonly MissionDefinition[] = [
     debriefFailureHint:
       "Cartographie les trois nœuds, romps les relais mobiles et isole les deux graines avant que le réseau ne referme ses routes.",
     debriefNextLead:
-      "Les graines-mémoires livrent la coordonnée finale : Acheron-Sigma, où une cité antérieure aux archives du clan attend une biomask.",
+      "Les graines-mémoires livrent la coordonnée finale : Acheron-Sigma, où une cité antérieure aux archives du clan attend un biomask.",
     threatLevel: 4,
     prerequisiteMissionId: "ocean-leviathan",
     recommendedArmorId: "hunter",
@@ -1499,9 +1499,9 @@ export const MISSIONS: readonly MissionDefinition[] = [
     biome: "ruins",
     targetName: "Gardien d'obsidienne",
     briefing:
-      "Une planète sans atmosphère abrite une cité prédatrice antérieure aux archives du clan. Ses sentinelles se réveillent au passage d'une biomask et adaptent leurs armes à chaque technologie observée.",
+      "Une planète sans atmosphère abrite une cité prédatrice antérieure aux archives du clan. Ses sentinelles se réveillent au passage d'un biomask et adaptent leurs armes à chaque technologie observée.",
     debriefSuccess:
-      "Le Gardien est tombé et la cité a cessé son protocole d'effacement. Les prismes reconnaissent l'achèvement de la Longue Chasse ; le clan ouvre désormais au vainqueur la voie du rite Elder.",
+      "Le Gardien est tombé et la cité a cessé son protocole d'effacement. Les prismes reconnaissent l'achèvement de la Longue Chasse ; le clan ouvre désormais au vainqueur le rite de difficulté Elder.",
     debriefFailureHint:
       "Déchiffre les trois stèles, neutralise les sentinelles et retire les deux prismes avant de défier le Gardien avec une force mesurée.",
     debriefNextLead: null,

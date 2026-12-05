@@ -90,7 +90,7 @@
   --command-gold:#e6b572;--command-line:#75604465;
   color:#e8d9b9;border-color:#786249;background:
     linear-gradient(90deg,#0d0c0af5,#0d0c0aed 65%,#17130ff2),
-    url("/game/clan-ship/interiors/conseil-v1.webp") center top/cover no-repeat;
+    var(--clan-war-council-art, none) center top/cover no-repeat;
   box-shadow:inset 0 0 0 4px #090807,0 25px 100px #0008;
 }
 .commandShell .commandHeader{position:relative;border-bottom-color:#8e67435c;background:linear-gradient(100deg,#4030215e,#17120f8f);padding:16px 22px;min-height:88px}

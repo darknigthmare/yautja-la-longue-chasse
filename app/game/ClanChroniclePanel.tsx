@@ -187,7 +187,7 @@ export default function ClanChroniclePanel({
               <li>{completedEliteClanRites(save.eliteRecognitionV174?.trials)
                 ? "Rites L‑06 consignés par le chef du clan."
                 : "Le vétéran ouvre les rites du clan après les huit retours de chasse."}</li>
-              <li>Crête de la Matriarche · {rankDossier.queen.label}.</li>
+              <li>Crête de la reine · {rankDossier.queen.label}.</li>
             </ul>
             {rankDossier.queen.canOpenExpedition && onOpenCradle && <button type="button" onClick={onOpenCradle}>Ouvrir le dossier du Berceau</button>}
             {onEliteRecognitionCommand && (canEnterEliteClanRites(save) || save.eliteRecognitionV174?.trials) &&
@@ -276,7 +276,7 @@ export default function ClanChroniclePanel({
       <h3 className={styles.subheading}>Quatre réserves jouables · dix propositions historiques</h3>
       <p>Les noms et géographies ci-dessous sont des créations proposées pour le jeu. Chaque proposition prévoit huit secteurs reliés et des voies d’évasion à préparer. Vharuun dispose de huit secteurs et quatre appareils ; Avar’Kesh est une seconde réserve originale, distincte des noms de ce catalogue. Khar-Duun et Iskhel disposent chacun d’une adaptation jouable de huit secteurs : routes hautes du chasseur et passage bas continu des équipes humaines. Ce ne sont pas les arènes de THE PIT ni un Battle Royale à 100 joueurs.</p>
       <div className={styles.cards}>{preserves.map(([name, biome, layout]) => <article key={name} tabIndex={0}><span className={styles.badge}>{name === "Vharuun" ? "3 secteurs · première sortie / 4 · Balises / 8 · traversée" : name === 'Khar-Duun' || name === 'Iskhel' ? '8 secteurs · adaptation jouable' : "Non jouable"}</span><h4>{name} · {biome}</h4><p>{layout}.</p></article>)}</div>
-      <div className={styles.opening}><h3>Xeno Prime · Le Berceau enfoui</h3><p>Interprétation originale, pas une déclaration de planète natale canonique des xénomorphes. Le secteur proposé relie douze tableaux et des raccourcis persistants jusqu’à la tête gigantesque de la Matriarche couchée au sol. Sa défaite ouvre des passages sans effacer toute l’infestation.</p></div>
+      <div className={styles.opening}><h3>Xeno Prime · Le Berceau enfoui</h3><p>Interprétation originale, pas une déclaration de planète natale canonique des xénomorphes. Le secteur proposé relie douze tableaux et des raccourcis persistants jusqu’à la tête gigantesque de la reine couchée au sol. Sa défaite ouvre des passages sans effacer toute l’infestation.</p></div>
     </div>}
 
     {section === "humans" && <div>
