@@ -42,6 +42,15 @@
   transition: transform 220ms ease-out;
   will-change: transform;
 }
+/* Walking actors: the layer lets its walker leave the box; the box-sized walker clips the sheet to one frame. */
+.layer[data-scene-path] { overflow: visible; }
+.walker {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
 /* Drifting and sheet layers keep their full box; drift may slide a little past it. */
 .layer[data-scene-animation="drift"] { overflow: visible; }
 

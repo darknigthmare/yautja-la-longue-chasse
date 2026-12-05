@@ -99,6 +99,38 @@ test("selection_is_stable_for_a_seed_and_spreads_across_seeds", () => {
   assert.ok(seen.size >= 2, [...seen].join());
 });
 
+test("actor_layers_follow_variant_visibility_sibling_night_art_and_path", () => {
+  const walk = { fromX: 52, toX: 70, s: 9, loop: "pingpong", pause: 3, dir: "right" };
+  const data = { version: 1, defaultId: "MMB-001", backgrounds: [{ id: "MMB-001", loc: "new-game", keys: ["new-game"], v: "dawn", layers: [
+    layer("l0-sky", { ns: "/game/main-menu/v1/mmb-002/l0-sky.webp" }),
+    layer("ac1-walker", { box: [52, 64, 3, 8], a: { t: "sheet", frames: 8, fps: 10, loop: "loop" }, path: walk }),
+    layer("ac2-bats", { vis: "night" }),
+    layer("ac3-parrots", { vis: "day", path: { ...walk, toX: 52 } }),
+  ] }] };
+  const byDay = p.selectMainMenuSceneV1(day(null, "new-game"), { data });
+  assert.deepEqual(byDay.layers.map(l => l.id), ["l0-sky", "ac1-walker", "ac3-parrots"]);
+  assert.equal(byDay.layers[0].nightSrc, null);
+  assert.deepEqual(byDay.layers[1].path, walk);
+  assert.equal(byDay.layers[2].path, null, "a path that goes nowhere is dropped");
+  const atNight = p.selectMainMenuSceneV1({ ...day(null, "new-game"), isNight: true }, { data });
+  assert.deepEqual(atNight.layers.map(l => l.id), ["l0-sky", "ac1-walker", "ac2-bats"]);
+  assert.equal(atNight.layers[0].nightSrc, "/game/main-menu/v1/mmb-002/l0-sky.webp");
+});
+
+test("actor_walk_keyframes_cover_pingpong_turns_and_wrap_pauses", () => {
+  const pingpong = p.actorWalkKeyframesV1({ fromX: 52, toX: 70, s: 9, loop: "pingpong", pause: 3, dir: "right" }, 3);
+  assert.equal(pingpong.durationMs, 24000);
+  assert.deepEqual(pingpong.keyframes.map(k => +k.offset.toFixed(3)), [0, 0.375, 0.5, 0.5, 0.875, 1]);
+  assert.equal(pingpong.keyframes[1].transform, "translateX(600.000%) scaleX(1)");
+  assert.equal(pingpong.keyframes[3].transform, "translateX(600.000%) scaleX(-1)");
+  assert.equal(pingpong.keyframes[5].transform, "translateX(0%) scaleX(-1)");
+  const wrap = p.actorWalkKeyframesV1({ fromX: 90, toX: -10, s: 20, loop: "wrap", pause: 5, dir: "left" }, 5);
+  assert.equal(wrap.durationMs, 25000);
+  assert.deepEqual(wrap.keyframes.map(k => [k.offset, k.opacity]), [[0, 1], [0.8, 1], [0.8, 0], [1, 0]]);
+  assert.equal(wrap.keyframes[1].transform, "translateX(-2000.000%) scaleX(-1)");
+  assert.equal(p.actorWalkKeyframesV1({ fromX: 0, toX: 10, s: 4, loop: "wrap", pause: 0, dir: "right" }, 2).keyframes.length, 2);
+});
+
 test("night_hour_uses_local_time_window", () => {
   assert.equal(p.isMenuNightV1(new Date(2026, 11, 5, 21, 0)), true);
   assert.equal(p.isMenuNightV1(new Date(2026, 11, 5, 5, 59)), true);

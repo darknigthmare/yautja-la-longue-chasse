@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import styles from "./MainMenuSceneryV1.module.css";
 import {
-  isMenuNightV1, selectMainMenuSceneV1, MAIN_MENU_PARALLAX_PX_V1, MAIN_MENU_SKY_SCALE_V1,
+  actorWalkKeyframesV1, isMenuNightV1, selectMainMenuSceneV1, MAIN_MENU_PARALLAX_PX_V1, MAIN_MENU_SKY_SCALE_V1,
   type MainMenuSceneLayerV1, type MainMenuSceneV1,
 } from "./systems/mainMenuSceneV1";
 
@@ -47,6 +47,20 @@ function SceneLayer({ layer, onStatus }: { layer: MainMenuSceneLayerV1; onStatus
   const [src, setSrc] = useState(layer.nightSrc ?? layer.src);
   const [failed, setFailed] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
+  const walkerRef = useRef<HTMLDivElement>(null);
+  const path = layer.path;
+  const boxWidth = layer.box[2];
+  // Actor walk: Web Animations on the box-sized walker, skipped under reduced motion (the actor stays at fromX).
+  useEffect(() => {
+    const walker = walkerRef.current;
+    if (!walker || !path || typeof walker.animate !== "function") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const { keyframes, durationMs } = actorWalkKeyframesV1(path, boxWidth);
+    // Start at a stable point of the cycle derived from the layer id, so several walkers don't march in step.
+    const animation = walker.animate(keyframes, { duration: durationMs, iterations: Infinity, easing: "linear" });
+    animation.currentTime = [...layer.id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 7 / 7 * durationMs;
+    return () => animation.cancel();
+  }, [path, boxWidth, layer.id]);
   const report = (ok: boolean) => {
     if (!ok && src !== layer.src) { setSrc(layer.src); return; } // missing night variant: retry the day file
     setFailed(!ok); onStatus(layer.id, ok ? "loaded" : "failed");
@@ -58,12 +72,15 @@ function SceneLayer({ layer, onStatus }: { layer: MainMenuSceneLayerV1; onStatus
   }, [layer.id, onStatus]);
   const animation = layer.animation.t;
   const sheet = animation === "sheet";
+  const image = <img ref={imageRef} className={sheet ? styles.sheet : styles.image} src={src} alt="" decoding="async" draggable={false}
+    onLoad={() => report(true)} onError={() => report(false)} />;
   return <div className={styles.layer} style={layerStyle(layer)} hidden={failed}
     data-scene-layer={layer.id} data-scene-animation={animation} data-scene-depth={layer.depth}
     data-scene-loop={sheet && layer.animation.t === "sheet" ? layer.animation.loop : undefined}
-    data-scene-axis={layer.animation.t === "drift" ? layer.animation.axis : undefined}>
-    <img ref={imageRef} className={sheet ? styles.sheet : styles.image} src={src} alt="" decoding="async" draggable={false}
-      onLoad={() => report(true)} onError={() => report(false)} />
+    data-scene-axis={layer.animation.t === "drift" ? layer.animation.axis : undefined}
+    data-scene-path={path ? path.loop : undefined}>
+    {path ? <div ref={walkerRef} className={styles.walker}
+      style={{ transform: `scaleX(${path.dir === "left" ? -1 : 1})` }}>{image}</div> : image}
   </div>;
 }
 

@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3118,
-  "bytes": 1350858919,
+  "bytes": 1350863778,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1950,13 +1950,13 @@
     },
     {
       "path": "app/game/MainMenuSceneryV1.module.css",
-      "bytes": 2762,
-      "sha256": "ddd88e1b16fdd6b78e96a760cdb510b1315fad84a57b986bff583acb5df6863b"
+      "bytes": 3025,
+      "sha256": "612380b230310f3a958808e96b9f801be074b2aab7cdfe95c662fef1839690aa"
     },
     {
       "path": "app/game/MainMenuSceneryV1.tsx",
-      "bytes": 6617,
-      "sha256": "f21af3f92e04ca69ecac4f9c69e8f231420fbb267aacfbae497c541575987ed6"
+      "bytes": 7779,
+      "sha256": "4e8ea010da133c86e00a1588a412f05de85511405a0a7c70e3d52e548c7df65a"
     },
     {
       "path": "app/game/Mausoleum.module.css",
@@ -7265,8 +7265,8 @@
     },
     {
       "path": "app/game/systems/mainMenuSceneV1.ts",
-      "bytes": 6222,
-      "sha256": "e5f137213d9bf8a940b3f7123e20acd5f3d8d0256e221ca43196f180e7832fc2"
+      "bytes": 9656,
+      "sha256": "1d43fea42b0817087fd84418bee303a473cdc451108cbfe504cadbc8817462bc"
     },
     {
       "path": "app/game/systems/mausoleum.ts",
