@@ -65,7 +65,7 @@ export interface WarRtsScenarioControlV234 {
   movementScale: Record<string, number>;
   /** Source-validated V238 geometry/gabarits, not serialized unit statistics. */
   unitTerrain?: Record<string, WarRtsTerrainV234>;
-  movementGates?: { id: string; x: number; y: number; width: number; height: number; capacity: number }[];
+  movementGates?: { id: string; x: number; y: number; width: number; height: number; capacity: number; sharedLevels?: boolean }[];
   nonCombatantIds?: string[];
   enemyPriorityUnitIds?: string[];
   /** Source-validated V239 planes and controlled physical transfers. */
@@ -78,6 +78,12 @@ export interface WarRtsScenarioControlV234 {
  * checks. Direct V234/235/236 loads retain their original strict checks. */
 export interface WarRtsRestorePolicyV234 {
   missionManaged: true; terrain?: WarRtsTerrainV234;
+  /** An explicit mission owner may replace this exact source tracked person
+   * with its own physical state. A save cannot opt itself into this policy. */
+  managedEscortId?: string;
+  /** Source-owned return location. The immutable depot identity and ledger
+   * remain V235's; a checkpoint cannot provide this policy value itself. */
+  missionDepotPoint?: WarRtsPointV234;
   evacuatedEnemyIds?: readonly string[]; downInDynamicSolids?: boolean;
   buriedDropAreas?: readonly { x: number; y: number; width: number; height: number }[];
   unitTerrain?: Record<string, WarRtsTerrainV234>;
@@ -457,7 +463,7 @@ function moveUnit(s: WarRtsStateV234, u: WarRtsUnitV234, dt: number) {
     const angle = base + turn, p = { x: u.x + Math.cos(angle) * amount, y: u.y + Math.sin(angle) * amount };
     const gateFull = s.scenarioControl?.movementGates?.some(g => {
       const within = (v: WarRtsPointV234, r = 0) => v.x >= g.x - r && v.x <= g.x + g.width + r && v.y >= g.y - r && v.y <= g.y + g.height + r;
-      return !within(u, u.radius) && within(p, u.radius) && s.units.filter(v => alive(v) && v.id !== u.id && collides(s, u, v) && within(v, v.radius)).length >= g.capacity;
+      return !within(u, u.radius) && within(p, u.radius) && s.units.filter(v => alive(v) && v.id !== u.id && (g.sharedLevels || collides(s, u, v)) && within(v, v.radius)).length >= g.capacity;
     });
     if (gateFull || !clearSegmentWarRts25dV234(terrain, u, p, u.radius, s.power) || others.some(o => distance(p, o) < u.radius + o.radius + .5)) continue;
     u.x = p.x; u.y = p.y; u.facing = angle;
@@ -676,6 +682,7 @@ export function restoreWarRts25dV234(raw: unknown, rules: Rules, reinforcementRo
         saved.completed && (incomplete || saved.progress !== objective.required) || incomplete && saved.progress !== 0) return null;
       objective.completed = saved.completed; objective.progress = saved.progress; if (!saved.completed) incomplete = true;
     }
+    if (s.escort && policy?.managedEscortId === s.escort.id && v.escort === null) s.escort = null;
     if (s.escort) {
       const e = v.escort;
       if (!record(e) || e.id !== s.escort.id || e.kind !== s.escort.kind || e.isNeutral !== s.escort.isNeutral || !finitePoint(e) ||

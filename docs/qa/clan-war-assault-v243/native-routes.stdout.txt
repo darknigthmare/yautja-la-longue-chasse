@@ -1,0 +1,1 @@
+{"routes":[{"scenario":"CW120-A-OR-003","exchanges":96,"outcome":"victory","replay":true},{"scenario":"CW120-A-OR-024","exchanges":74,"outcome":"victory","replay":true}],"recovery":{"firstExchanges":33,"rescueExchanges":83,"replays":true}}

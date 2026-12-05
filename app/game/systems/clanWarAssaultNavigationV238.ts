@@ -1,9 +1,10 @@
+import { warAssaultDiversionIntentV243 } from "./clanWarAssaultDiversionV243";
 import { warAssaultCarriedCargoV241 } from "./clanWarAssaultLogisticsV241";
 import type { WarRulesV6 } from "./clanWarBibleV6";
 import type { WarAssaultV115, WarMissionActorV115 } from "./clanWarOperationsV115";
 import type { WarAssaultContactPolicyV236 } from "./clanWarAssaultContactV141";
 import { warAssaultActorMaxHpV237 } from "./clanWarAssaultReadinessV237";
-import { warAssaultActorPointV238, warAssaultDistanceV238, warAssaultEdgeLengthV238, warAssaultEdgeOpenV238,
+import { warAssaultActorPointV238, warAssaultDistanceV238, warAssaultEdgeLengthV238, warAssaultEdgeOpenV238, warAssaultEdgeBlockedV239,
   warAssaultLayoutV238, warAssaultLineOfSightV238, warAssaultNodePositionV238, warAssaultPointV238, warAssaultTargetableV238, warAssaultVisibleV238,
   type WarAssaultLayoutV238, type WarAssaultMapStateV238, type WarAssaultPositionV238,
 } from "./clanWarAssaultMapsV238";
@@ -23,7 +24,9 @@ export function warAssaultRouteV238(mapState: WarAssaultMapStateV238, actor: War
   // Closing a grid blocks crossing its centre, not withdrawing from a
   // corridor already occupied on either side. Keep the actual position and
   // permit approach/egress on that same side; the one window stays consumed.
-  const closedGridSide = (path: typeof first, offset: number) => path.crossingGateV242 && mapState.crossingV242?.closedAtElapsed != null
+  // The flooded or rubble-filled centre of the salt channel uses the same
+  // rule, keeping stranded bodies reachable from their actual bank.
+  const closedGridSide = (path: typeof first, offset: number) => (path.crossingGateV242 && mapState.crossingV242?.closedAtElapsed != null || path.salinePassageV243 && warAssaultEdgeBlockedV239(mapState, path))
     ? offset <= warAssaultEdgeLengthV238(map, path) / 2 ? path.from : path.to : null;
   const firstSide = closedGridSide(first, start.offset), lastSide = closedGridSide(last, goal.offset);
   const direct = first.id === last.id && (firstOpen||Math.abs(goal.offset-start.offset)<.00001||firstSide !== null && firstSide === lastSide)
@@ -100,6 +103,7 @@ function goalFor(arena: WarAssaultV115, actor: WarMissionActorV115, rules: WarRu
     if (cover) return { goal: warAssaultNodePositionV238(map, cover.id), shoot: false, speed: .85, label: "Repli adverse vers un couvert réel" };
   }
   if (nearest) return { goal: nearest.assaultPositionV238!, shoot: true, speed: 1, label: "Réaction au contact visible" };
+  const diversion = warAssaultDiversionIntentV243(arena, actor); if (diversion) return diversion;
   const post = map.posts.find(item => !state.posts.find(saved => saved.id === item.id)?.done);
   const defend = post && Number(actor.id.replace(/\D/g, "")) % 2 === 0;
   return { goal: warAssaultNodePositionV238(map, defend ? post!.nodeId : "entry"), shoot: true, speed: 1,

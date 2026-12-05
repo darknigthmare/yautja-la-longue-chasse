@@ -157,7 +157,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
     {section === "w3maps" && <ClanWarSourceMapStudyV128 rules={rules}/>}
     {section === "rts24" && <ClanWarRtsMissionStudyV129 rules={rules}/>}
     {section === "rtsSquads" && <>
-      {!legacyRtsOpen && <ClanWarRts25dV234 key={rulesGeneration} rules={rules} active={active && !sourceOpen && !rulesOpen}/>}
+      {!legacyRtsOpen && <ClanWarRts25dV234 key={rulesGeneration} rules={rules} active={active && !sourceOpen && !rulesOpen} createSceneAudio={createSceneAudio}/>}
       <details onToggle={event=>setLegacyRtsOpen(event.currentTarget.open)}><summary>Archives du commandement par cases</summary>
         {legacyRtsOpen && <ClanWarRtsSquadsV133 key={rulesGeneration} rules={rules} active={active && !sourceOpen && !rulesOpen} huntAccessibility={huntAccessibility}/>}
       </details>

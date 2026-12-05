@@ -1,3 +1,4 @@
+import { fireWarAssaultArsenalV243, warAssaultArsenalReserveReadyV243 } from "./clanWarAssaultDiversionV243";
 import { warAssaultLocalActorsV242 } from "./clanWarAssaultLiaisonV242";
 import { warAssaultCarriedCargoV241, warAssaultReserveEntryV241 } from "./clanWarAssaultLogisticsV241";
 import {
@@ -511,7 +512,7 @@ function recordOutcome(
   const weakenedIds = outcome==="victory" && (mode==="stealth") ? unique([...state.weakenedIds,targetId]) : state.weakenedIds;
   const escortedIds = outcome==="victory" && focus==="escort" ? unique([...state.escortedIds,targetId]) : state.escortedIds;
   const pressure={...state.pressure};
-  if(outcome==="victory" && !fieldMap?.liaisonV242 && !fieldMap?.crossingV242 && (mode==="rts" || mode==="assault" || focus==="intercept")) pressure[targetId]=clamp((pressure[targetId]??0)+(mode==="rts"?2:1),0,20);
+  if(outcome==="victory" && !fieldMap?.liaisonV242 && !fieldMap?.crossingV242 && !fieldMap?.diversionV243 && !fieldMap?.arsenalV243 && (mode==="rts" || mode==="assault" || focus==="intercept")) pressure[targetId]=clamp((pressure[targetId]??0)+(mode==="rts"?2:1),0,20);
   const report:WarMissionReportV115 = {
     id,mode,focus,targetId,outcome,clock:state.clock,
     teamIds:[...teamIds],woundedIds:casualties,
@@ -520,6 +521,7 @@ function recordOutcome(
       ...(fieldMap?[fieldMap.scenarioId,fieldMap.layoutId,"W3-R06","W3-R09","V238-EXERCISE"]:[]),
       ...(fieldMap?.cargoV241||fieldMap?.interdictV241?["V241-EXERCISE"]:[]),
       ...(fieldMap?.liaisonV242||fieldMap?.crossingV242?["V242-EXERCISE"]:[]),
+      ...(fieldMap?.diversionV243||fieldMap?.arsenalV243?["V243-EXERCISE"]:[]),
       ...(mode==="rts"&&state.active?.rts?.scripted?[state.active.rts.scripted.scenarioId]:[])], summary, engagementLog,
   };
   if(support)report.engagementLog=[...engagementLog,
@@ -536,6 +538,10 @@ function recordOutcome(
     `Guet local ${fieldMap.liaisonV242.garrisonId} : groupe indépendant, aucun recrutement. Contact ${fieldMap.liaisonV242.contactedAtElapsed??"non confirmé"} ; émission ${fieldMap.liaisonV242.emittedAtElapsed??"absente"} ; réception ${fieldMap.liaisonV242.receivedAtElapsed??"non confirmée"}.`].slice(-100);
   if(fieldMap?.crossingV242)report.engagementLog=[...(report.engagementLog??[]),
     `Fenêtre unique : ouverture ${fieldMap.crossingV242.openedAtElapsed??"non réalisée"}, fermeture ${fieldMap.crossingV242.closedAtElapsed??"non atteinte"}. Retours attendus : ${fieldMap.crossingV242.requiredTeamIds.join(", ")}.`].slice(-100);
+  if(fieldMap?.diversionV243)report.engagementLog=[...(report.engagementLog??[]),
+    `Piste artificielle posée à ${fieldMap.diversionV243.placedAtElapsed??"non réalisée"} ; déplacement ${fieldMap.diversionV243.observedDisplacement?`vu par ${fieldMap.diversionV243.observedDisplacement.observerTeamId} à ${fieldMap.diversionV243.observedDisplacement.elapsed}`:"non constaté"}. Aucun éclaireur supplémentaire créé.`].slice(-100);
+  if(fieldMap?.arsenalV243)report.engagementLog=[...(report.engagementLog??[]),
+    `Dépôt : raccord inspecté à ${fieldMap.arsenalV243.inspectedAtElapsed??"non confirmé"} ; distribution coupée à ${fieldMap.arsenalV243.distributionStoppedAtElapsed??"non confirmé"} ; surveillance confirmée à ${fieldMap.arsenalV243.guardedAtElapsed??"non confirmé"}. Aucune arme prélevée ou créditée ; provenance et propriétaire non établis.`].slice(-100);
   if(fieldMap?.cargoV241)report.engagementLog=[...(report.engagementLog??[]),...fieldMap.cargoV241.lots.map(lot=>
     `${lot.id} : ${lot.phase==="returned"?`revenu avec ${lot.returnedByTeamId}`:lot.phase==="lost"?`perdu avec ${lot.lostWithTeamId}`:`conservé sur ${lot.position.edgeId} à ${lot.position.offset.toFixed(1)}${lot.carrierTeamId?`, porté par ${lot.carrierTeamId}`:""}`} ; ${lot.checkedAtElapsed===null?"palier non confirmé":`palier confirmé à l’échange ${lot.checkedAtElapsed}`}.`)].slice(-100);
   if(fieldMap?.interdictV241)report.engagementLog=[...(report.engagementLog??[]),
@@ -735,7 +741,7 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
   });
   const spawnedWaves=[...(arena.spawnedWaves??[])];
   const reserveEntryV241=warAssaultReserveEntryV241(arena);
-  if(reserveEntryV241&&wave&&wavesIssued<profile.maximumWaves&&
+  if(reserveEntryV241&&warAssaultArsenalReserveReadyV243(arena)&&wave&&wavesIssued<profile.maximumWaves&&
      actors.filter(actor=>actor.side==="rival"&&actor.hp>0).length<7&&
      !actors.some(actor=>actor.hp>0&&actor.x>=95)&&
      !spawnedWaves.some(w=>w.id===wave.id)){
@@ -755,6 +761,8 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
     arena.mapV238&&terrain?prepareWarAssaultNavigationV238({...arena,actors},rules,tick,terrain.policy):terrain?.policy);
   const battery=arena.mapV238&&terrain?fireWarAssaultPostsV239({...arena,actors},exchange.actors,tick,rules,terrain.policy.damageFor):undefined;
   if(battery){exchange.actors=battery.actors;exchange.shots.push(...battery.shots);}
+  const arsenalBlast=fireWarAssaultArsenalV243(arena,exchange.actors);
+  exchange.actors=arsenalBlast.actors;exchange.shots.push(...arsenalBlast.shots);
   const screen=arena.baseScreen&&arena.baseScreen.expiresAtTick>=tick&&
     actors.some(a=>a.side==="ally"&&a.teamId===arena.baseScreen?.teamId&&
       a.hp>0&&warAssaultAtExitV238(arena,a))?arena.baseScreen:undefined;

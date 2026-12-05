@@ -105,6 +105,12 @@ function attach(s: WarRtsStateV234, rules: Rules, partition: boolean): WarRtsSta
   state.pcCommitted = commandPoints(state); return state;
 }
 export function createWarRts25dV235(id: string, rules: Rules): WarRtsStateV235 { return attach(createWarRts25dV234(id, rules), rules, true); }
+/** A physical mission may place the same return depot at its source-owned
+ * refuge. This changes neither its identity nor any reserve or expenditure. */
+export function relocateWarRtsDepotV235(s: WarRtsStateV235, point: WarRtsPointV234) {
+  if (!Number.isFinite(point.x) || !Number.isFinite(point.y) || !canStandWarRts25dV234(s.terrain, point, 8, true)) throw new Error("Le refuge du dépôt n’a pas d’appui praticable.");
+  const post = depot(s); post.x = point.x; post.y = point.y;
+}
 export function warRtsPostContestedV235(s: WarRtsStateV235, postId: string): boolean {
   const p = s.logisticsV235.posts.find(p => p.id === postId); if (!p) return false;
   return s.units.some(u => u.side === "enemy" && alive(u) && !s.scenarioControl?.nonCombatantIds?.includes(u.id) && withinReach(s, u, p, p.radius));
@@ -439,6 +445,7 @@ export function restoreWarRts25dV235(raw: unknown, rules: Rules, checkedEngineer
     if (saved.version !== 235 || !record(saved.field) || !record(saved.logisticsV235) || saved.logisticsV235.version !== 235 ||
       typeof saved.field.missionId !== "string" || !number(saved.field.time, 0, 259200)) return null;
     const data = saved.logisticsV235, initial = createWarRts25dV235(saved.field.missionId, rules), original = initial.logisticsV235;
+    if (policy?.missionDepotPoint) { if (policy.terrain) initial.terrain = policy.terrain; relocateWarRtsDepotV235(initial, policy.missionDepotPoint); }
     if (!Array.isArray(data.reinforcements) || data.reinforcements.length > 128 || !integer(data.nextOrder, 1, 20000)) return null;
     const identifiers = new Set<string>(); let greatestId = 0;
     function validId(value: unknown, kind: string): value is string {
@@ -459,6 +466,7 @@ export function restoreWarRts25dV235(raw: unknown, rules: Rules, checkedEngineer
     const field = restoreWarRts25dV234(saved.field, rules, tickets.filter(r => r.status === "arrived"), policy);
     if (!field) return null;
     const s = attach(field, rules, false), l = s.logisticsV235;
+    if (policy?.missionDepotPoint) relocateWarRtsDepotV235(s, policy.missionDepotPoint);
     if (!number(checkedEngineeringSpent, 0, s.initialRav) || (data.engineeringSpent ?? 0) !== checkedEngineeringSpent) return null;
     if (data.engineeringSpent !== undefined) l.engineeringSpent = checkedEngineeringSpent;
     l.reinforcements = tickets; l.nextOrder = data.nextOrder;

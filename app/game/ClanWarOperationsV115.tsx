@@ -687,7 +687,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
     <button type="button" disabled={!active} onClick={()=>{void exportLegacyArchive();}}>Exporter les sources de récupération V115</button>
     <p role="status" aria-live="polite">{message}</p>
   </section>;
-  if(modernRtsOpen)return <ClanWarRts25dV234 rules={rules} active={active&&!blocked}
+  if(modernRtsOpen)return <ClanWarRts25dV234 rules={rules} active={active&&!blocked} createSceneAudio={createSceneAudio}
     onClose={()=>setModernRtsOpen(false)} initialMissionId={initialScenarioId??"W3-RTS01"}/>;
   return <section ref={fieldRoot} className={styles.root} data-testid="clan-operations-v115" data-war-campaign-write="none" data-war-operation-active={Boolean(current)} tabIndex={0}
     onKeyDown={event=>{
@@ -1451,7 +1451,7 @@ export default function ClanWarOperationsV115({rules,active=true,persist=false,i
           {assaultScenarioBrief&&<><strong>{assaultScenarioBrief.operation.missionType}</strong><p>{assaultScenarioBrief.operation.primaryObjective}</p>
             <p>{assaultScenario==="CW120-A-OR-019"?"Retrouvez les personnes et les charges à leur emplacement sauvegardé, reprenez contact avec les formations isolées, puis ramenez-les à la brèche. Le terrain et les couverts conservent leur état.":"Les destinations, pentes, gabarits PC et lignes de vue sont physiques. Intervenez sur les postes, puis revenez à la brèche ; un objectif accompli sans retour ne clôture pas le contrat."}</p>
             {warAssaultLayoutV238(assaultScenario)?.briefing&&<p>{warAssaultLayoutV238(assaultScenario)!.briefing}</p>}
-            <small>Dix terrains construits depuis les descriptions V120, onze contrats raccordés. Distances, durée, cadences et coûts AP sont l’équilibrage de cet exercice.</small></>}
+            <small>Douze terrains construits depuis les descriptions V120, treize contrats raccordés. Distances, durée, cadences et coûts AP sont l’équilibrage de cet exercice.</small></>}
           {assaultScenario==="CW120-A-OR-019"&&<label>Terrain enregistré
             <select value={recoveryLayout??""} onChange={event=>setAssaultRecoveryLayout(event.target.value)}><option value="" disabled>Aucun terrain V238 à récupérer</option>
               {(world.strandedAssaultSitesV238??[]).filter(site=>site.territoryId===targetId).map(site=><option key={site.layoutId} value={site.layoutId}>{warAssaultLayoutV238(site.layoutId)?.name}{site.cargoV241?.lots.some(lot=>lot.phase==="waiting"||lot.phase==="carried")?" · charges à récupérer":""}</option>)}

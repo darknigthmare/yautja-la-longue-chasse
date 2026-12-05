@@ -1,20 +1,21 @@
 import { createWarRts25dV234, elevationWarRts25dV234, visibleWarRts25dEnemiesV234, visionWarRts25dV234, WAR_RTS_FOG_SIZE_V234, warRtsEnvironmentalWindowV234 } from "./systems/clanWarRts25dV234";
 import { clanWarFieldArt } from "./systems/clanWarFieldArt";
-import { resolveCombatArtV235, combatFrameV235, getClanWarEffectV235, getClanWarTerrainV235, CLAN_WAR_COMBAT_ART_V235, resolveClanWarFaunaV239, clanWarFaunaFrameV239, resolveClanWarTravelerV242, clanWarTravelerFrameV242 } from "./systems/clanWarCombatArtV235";
+import { resolveCombatArtV235, combatFrameV235, getClanWarEffectV235, getClanWarTerrainV235, CLAN_WAR_COMBAT_ART_V235, resolveClanWarFaunaV239, clanWarFaunaFrameV239, resolveClanWarTravelerV242, clanWarTravelerFrameV242, resolveClanWarCasualtyArtV243 } from "./systems/clanWarCombatArtV235";
 import { rtsPlaneOpacityV239, rtsOccludingPropOpacityV239, rtsSpriteBoundsV239 } from "./systems/clanWarRtsTraversalPresentationV239";
 import { resolveDirectionalArtV236 } from "./systems/clanWarDirectionalArtV236";
 import { updateCombatPresentationV237, combatShotSemanticV237, combatEffectVisibleV237, type CombatPresentationV237, type CombatShotReceiptV237 } from "./systems/clanWarCombatPresentationV237";
 import { previewWarRtsBuildV236, warRtsStructureActiveV236, WAR_RTS_TACTICAL_BALANCE_V236, type WarRtsTacticsV236, type WarRtsStateV236 } from "./systems/clanWarRtsTacticsV236";
 import type { RtsPlanningV236 } from "./ClanWarRtsTacticsPanelV236";
 import type { WarRtsLogisticsV235 } from "./systems/clanWarRtsLogisticsV235";
-import { warRtsMissionContractV242, warRtsMissionTargetsV242, warRtsMissionExitV242, warRtsPointElevationV242, warRtsUnitLevelV242, warRtsUnitStateV242, warRtsUnitAvailableV242, warRtsVisiblePointV242, type WarRtsStateV242, type WarRtsMissionTargetV242, type WarRtsLevelIdV239 } from "./systems/clanWarRtsPassageMissionsV242";
+import { warRtsMissionContractV243, warRtsMissionTargetsV243, warRtsMissionExitV243, warRtsPointElevationV243, warRtsUnitLevelV243, warRtsUnitStateV243, warRtsUnitAvailableV243, warRtsVisiblePointV243, type WarRtsStateV243, type WarRtsMissionTargetV243, type WarRtsLevelIdV239 } from "./systems/clanWarRtsIceMissionsV243";
 import { updateWarRtsCarePresentationV238, type WarRtsCarePresentationV238, type WarRtsCareReceiptV238 } from "./systems/clanWarSupportPresentationV238";
 import terrainArt from "./data/clanWarTerrainArtV234.json";
 import { cargoWorkJobsV241, beaconWorkJobsV241, updateRtsWorkPresentationV241, type RtsWorkPresentationV241, type RtsWorkReceiptV241 } from "./systems/clanWarRtsWorkPresentationV241";
 import { passageWorkJobsV242, rtsTravelerPoseV242, rtsCarriedPropPlacementV242 } from "./systems/clanWarRtsPassagePresentationV242";
+import { iceWorkJobsV243, rtsIceTowLineV243, rtsIcePatientPlacementV243, rtsIcePatientPoseV243, RTS_ICE_SLED_HEIGHT_V243 } from "./systems/clanWarRtsIcePresentationV243";
 import type { CombatFrameV235 } from "./systems/clanWarCombatArtV235";
 
-export type RtsFieldV234 = ReturnType<typeof createWarRts25dV234> & { logisticsV235?: WarRtsLogisticsV235; tacticsV236?: WarRtsTacticsV236; missionV237?: WarRtsStateV242["missionV237"]; missionV238?: WarRtsStateV242["missionV238"]; missionV239?: WarRtsStateV242["missionV239"]; missionV240?: WarRtsStateV242["missionV240"]; missionV241?: WarRtsStateV242["missionV241"]; missionV242?: WarRtsStateV242["missionV242"] };
+export type RtsFieldV234 = ReturnType<typeof createWarRts25dV234> & { logisticsV235?: WarRtsLogisticsV235; tacticsV236?: WarRtsTacticsV236; missionV237?: WarRtsStateV243["missionV237"]; missionV238?: WarRtsStateV243["missionV238"]; missionV239?: WarRtsStateV243["missionV239"]; missionV240?: WarRtsStateV243["missionV240"]; missionV241?: WarRtsStateV243["missionV241"]; missionV242?: WarRtsStateV243["missionV242"]; missionV243?: WarRtsStateV243["missionV243"] };
 export type RtsActorV234 = RtsFieldV234["units"][number];
 export interface FieldPointV234 { x: number; y: number; id?: string; level?: number; elevation?: number; renderHeight?: number }
 export interface RtsCameraV234 extends FieldPointV234 { zoom: number; level?: WarRtsLevelIdV239 }
@@ -37,18 +38,18 @@ const medicalReceipts = new WeakMap<HTMLCanvasElement, { mission: string; time: 
 const combatReceipts = new WeakMap<HTMLCanvasElement, CombatPresentationV237>();
 const carePresentations = new WeakMap<HTMLCanvasElement, WarRtsCarePresentationV238>();
 const craftPresentations = new WeakMap<HTMLCanvasElement, RtsWorkPresentationV241>();
-const missionViews = new WeakMap<object, ReturnType<typeof warRtsMissionContractV242>>();
-const missionTargetViews = new WeakMap<object, WarRtsMissionTargetV242[]>();
+const missionViews = new WeakMap<object, ReturnType<typeof warRtsMissionContractV243>>();
+const missionTargetViews = new WeakMap<object, WarRtsMissionTargetV243[]>();
 function missionViewV239(state: RtsFieldV234) {
-  if (!state.missionV237 && !state.missionV239 && !state.missionV240 && !state.missionV241 && !state.missionV242) return null;
+  if (!state.missionV237 && !state.missionV239 && !state.missionV240 && !state.missionV241 && !state.missionV242 && !state.missionV243) return null;
   let view = missionViews.get(state);
-  if (!view) { view = warRtsMissionContractV242(state as WarRtsStateV242); missionViews.set(state, view); }
+  if (!view) { view = warRtsMissionContractV243(state as WarRtsStateV243); missionViews.set(state, view); }
   return view;
 }
 function missionTargetsV239(state: RtsFieldV234) {
-  if (!state.missionV237 && !state.missionV239 && !state.missionV240 && !state.missionV241 && !state.missionV242) return [];
+  if (!state.missionV237 && !state.missionV239 && !state.missionV240 && !state.missionV241 && !state.missionV242 && !state.missionV243) return [];
   let targets = missionTargetViews.get(state);
-  if (!targets) { targets = warRtsMissionTargetsV242(state as WarRtsStateV242).filter(target => target.known); missionTargetViews.set(state, targets); }
+  if (!targets) { targets = warRtsMissionTargetsV243(state as WarRtsStateV243).filter(target => target.known); missionTargetViews.set(state, targets); }
   return targets;
 }
 export function resetRtsPresentationV237(canvas: HTMLCanvasElement | null) {
@@ -67,10 +68,10 @@ function displayElevationV239(state: RtsFieldV234, point: FieldPointV234) {
   // Obstacle.elevation is its own height, not a world-space ground height.
   // The simulation is the sole source of plane and transition elevation.
   if (typeof point.renderHeight === "number" && Number.isFinite(point.renderHeight)) return point.renderHeight;
-  return warRtsPointElevationV242(state as WarRtsStateV242, point, { unitId: point.id, level: point.level });
+  return warRtsPointElevationV243(state as WarRtsStateV243, point, { unitId: point.id, level: point.level });
 }
 function visibleRtsPointV239(state: RtsFieldV234, point: { x: number; y: number; level?: number }) {
-  return warRtsVisiblePointV242(state as WarRtsStateV242, point, point.level ?? 0);
+  return warRtsVisiblePointV243(state as WarRtsStateV243, point, point.level ?? 0);
 }
 export function rtsWorldToScreenV234(point: FieldPointV234, state: RtsFieldV234, camera: RtsCameraV234, viewport: RtsViewportV234): FieldPointV234 {
   const p = projectRtsGroundV234(point, displayElevationV239(state, point));
@@ -83,10 +84,10 @@ export function rtsScreenToWorldV234(point: FieldPointV234, state: RtsFieldV234,
   const py = (point.y - viewport.height * .5) / camera.zoom + c.y;
   let result = { x: px / (2 * SX) + py / (2 * SY), y: py / (2 * SY) - px / (2 * SX) };
   for (let i = 0; i < 10; i++) {
-    const h = warRtsPointElevationV242(state as WarRtsStateV242, result, { level: camera.level ?? 0 });
+    const h = warRtsPointElevationV243(state as WarRtsStateV243, result, { level: camera.level ?? 0 });
     result = { x: px / (2 * SX) + (py + h) / (2 * SY), y: (py + h) / (2 * SY) - px / (2 * SX) };
   }
-  return (state.missionV239 || state.missionV240 || state.missionV241 || state.missionV242) ? { ...result, level: camera.level ?? 0 } : result;
+  return (state.missionV239 || state.missionV240 || state.missionV241 || state.missionV242 || state.missionV243) ? { ...result, level: camera.level ?? 0 } : result;
 }
 export function panRtsCameraV234(camera: RtsCameraV234, dx: number, dy: number, state: RtsFieldV234): RtsCameraV234 {
   return { ...camera, x: bound(camera.x + dx / (2 * SX) + dy / (2 * SY), 0, state.terrain.width), y: bound(camera.y + dy / (2 * SY) - dx / (2 * SX), 0, state.terrain.height) };
@@ -96,8 +97,8 @@ export function rtsHitUnitV234(point: FieldPointV234, state: RtsFieldV234, camer
   let found: RtsActorV234 | null = null, best = Infinity;
   for (const unit of state.units) {
     if (unit.side !== side || unit.status !== "active" || unit.hp <= 0 || (side === "enemy" && !visible.has(unit.id))) continue;
-    if (warRtsUnitStateV242(state as WarRtsStateV242, unit) === "boarded") continue;
-    if (side === "ally" && (!warRtsUnitAvailableV242(state as WarRtsStateV242, unit) || warRtsUnitLevelV242(state as WarRtsStateV242, unit) !== (camera.level ?? 0))) continue;
+    if (warRtsUnitStateV243(state as WarRtsStateV243, unit) === "boarded") continue;
+    if (side === "ally" && (!warRtsUnitAvailableV243(state as WarRtsStateV243, unit) || warRtsUnitLevelV243(state as WarRtsStateV243, unit) !== (camera.level ?? 0))) continue;
     const p = rtsWorldToScreenV234(unit, state, camera, viewport);
     const distance = Math.hypot((point.x - p.x) / .8, point.y - (p.y - 24 * camera.zoom));
     if (distance < Math.max(23, 38 * camera.zoom) && distance < best) { found = unit; best = distance; }
@@ -192,7 +193,7 @@ function terrainGround(state: RtsFieldV234) {
     ctx.beginPath(); ctx.ellipse(q.x, q.y, .6 + n * 3.2, .4 + n * 1.2, n * 3, 0, Math.PI * 2); ctx.fill();
   }
   // The paths trace the real authored openings and remain clear of the obstacle footprints.
-  for (const route of (state.missionV239 || state.missionV240 || state.missionV241 || state.missionV242) ? [] : state.map.mandatoryPaths) {
+  for (const route of (state.missionV239 || state.missionV240 || state.missionV241 || state.missionV242 || state.missionV243) ? [] : state.map.mandatoryPaths) {
     ctx.beginPath();
     route.forEach((point, i) => { const p = project({ x: (point.x + .5) * state.terrain.cellSize, y: (point.y + .5) * state.terrain.cellSize }); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
     ctx.strokeStyle = "rgba(180,157,101,.1)"; ctx.lineWidth = 31; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
@@ -242,7 +243,7 @@ function combatEffect(ctx: CanvasRenderingContext2D, id: string, age: number, x:
   ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
   ctx.drawImage(img, -frame.pivot[0] * scale, -frame.pivot[1] * scale, frame.width * scale, frame.height * scale); ctx.restore(); return true;
 }
-function missionPropV239(state: RtsFieldV234, target: WarRtsMissionTargetV242): string {
+function missionPropV239(state: RtsFieldV234, target: WarRtsMissionTargetV243): string {
   if (target.visualId) return target.visualId;
   const object = missionViewV239(state)?.objects.find(item => item.id === target.id);
   if (object) return object.kind === "regulator" ? "mission-regulator" : object.kind === "beacon" || object.kind === "decoy" ? "mission-portable-beacon" : "supply-sealed";
@@ -256,7 +257,10 @@ function missionPropV239(state: RtsFieldV234, target: WarRtsMissionTargetV242): 
   return "beacon-active";
 }
 function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: RtsFieldV234, p: FieldPointV234, zoom: number, selected: boolean, reduced: boolean, receipt?: CombatShotReceiptV237, care?: WarRtsCareReceiptV238, work?: RtsWorkReceiptV241) {
-  const ally = unit.side === "ally", moving = unit.path.length > 0;
+  const ice = missionViewV239(state)?.ice;
+  const icePatient = ice?.survivorVisible && ice.survivor?.phase === "carried" && ice.survivor.carrierId === unit.id ? ice.survivor : null;
+  const iceTow = ice?.sledVisible && ice.sled?.phase === "hauling" && ice.sled.operatorIds.includes(unit.id) ? ice.sled : null;
+  const ally = unit.side === "ally", moving = unit.path.length > 0 || !!icePatient?.moving || !!iceTow?.moving;
   const captive = state.missionV238?.relay?.operatorId === unit.id && state.missionV238.relay.phase === "captured";
   const color = captive ? "#d8cbb0" : ally ? "#b3d48b" : "#ef785d";
   ctx.save(); ctx.translate(p.x, p.y); ctx.scale(zoom, zoom);
@@ -266,23 +270,26 @@ function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: Rts
   const shotFacing = receipt && attackAge < 1.2 ? receipt.facing : unit.facing;
   const attackFacing = Math.cos(shotFacing) - Math.sin(shotFacing) < 0 ? "left" : "right";
   const attackArt = receipt && !reduced ? resolveCombatArtV235(unit.unitId, attackFacing, "attack", combatShotSemanticV237(unit.unitId)) : null;
-  const attacking = attackArt?.motion === "attack" && attackAge >= 0 && attackAge < attackArt.frames.length / attackArt.fps;
+  const attacking = !icePatient && !iceTow && attackArt?.motion === "attack" && attackAge >= 0 && attackAge < attackArt.frames.length / attackArt.fps;
   const facing = Math.cos(unit.facing) - Math.sin(unit.facing) < 0 ? "left" : "right";
   const patient = care ? state.units.find(other => other.id === care.patientId) : null;
   const careFacing = patient ? patient.x - unit.x - (patient.y - unit.y) < 0 ? "left" : "right" : facing;
   const careArt = care && unit.unitId === "W3-U18" ? resolveCombatArtV235(unit.unitId, careFacing, "stabilize", "field-stabilize") : null;
   const stabilizing = careArt?.motion === "stabilize" && !moving;
-  const missionCargo = missionViewV239(state)?.objects.find(object => object.status === "carried" && object.carrierId === unit.id);
-  const workFacing = work ? work.target.x - unit.x - (work.target.y - unit.y) < 0 ? "left" : "right" : facing;
-  const workArt = work && !moving ? resolveCombatArtV235(unit.unitId, workFacing, "work", work.semantic) : null;
+  const missionCargo = missionViewV239(state)?.objects.find(object => object.id !== ice?.sled?.id && object.status === "carried" && object.carrierId === unit.id);
+  const workTarget = work?.target ?? iceTow;
+  const workFacing = workTarget ? workTarget.x - unit.x - (workTarget.y - unit.y) < 0 ? "left" : "right" : facing;
+  const workArt = (work && (!moving || iceTow)) || iceTow ? resolveCombatArtV235(unit.unitId, workFacing, "work", work?.semantic ?? "cargo-haul") : null;
   const working = workArt?.motion === "work";
   const cargoArt = missionCargo && (unit.unitId === "W3-U19" || unit.unitId === "W3-U16" && !!state.missionV242) ? resolveCombatArtV235(unit.unitId, facing, "carry", unit.unitId === "W3-U16" ? "carry-trap" : "carry-cargo") : null;
   const carrying = cargoArt?.motion === "carry";
-  const motion = attacking ? attackArt : stabilizing ? careArt : working ? workArt : carrying ? cargoArt : resolveCombatArtV235(unit.unitId, facing, moving && !reduced ? "walk" : "idle");
+  const patientPose = icePatient ? rtsIcePatientPoseV243(icePatient, reduced) : null;
+  const patientCarrierArt = icePatient && unit.unitId === "W3-U17" ? resolveCombatArtV235(unit.unitId, patientPose!.facing, "carry", "carry-patient") : null;
+  const motion = patientCarrierArt?.actionSemantic === "carry-patient" ? patientCarrierArt : attacking ? attackArt : stabilizing ? careArt : working ? workArt : carrying ? cargoArt : resolveCombatArtV235(unit.unitId, facing, moving && !reduced ? "walk" : "idle");
   let drawn = false, carriedFrame: CombatFrameV235 | null = null;
   // The new angles are real stationary views. Keep true walk/attack cycles
   // while acting; a turnaround must never be sold as a moving animation.
-  const directional = !moving && !attacking && !stabilizing && !working && !carrying && !(state.missionV242 && unit.unitId === "W3-U16") ? resolveDirectionalArtV236(unit.unitId, unit.facing) : null;
+  const directional = !moving && !attacking && !stabilizing && !working && !carrying && !icePatient && unit.unitId !== "W3-U24" && !(state.missionV242 && unit.unitId === "W3-U16") ? resolveDirectionalArtV236(unit.unitId, unit.facing) : null;
   if (directional) {
     const frame = directional.frames[0], img = spriteImage(frame.src);
     if (img) { const scale = 68 / directional.referenceBodyHeight; ctx.drawImage(img, 0, 0, frame.width, frame.height, -frame.pivot[0] * scale, -frame.pivot[1] * scale, frame.width * scale, frame.height * scale); drawn = true; }
@@ -290,11 +297,28 @@ function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: Rts
   if (!drawn && motion && motion.frames.length) {
     // Prime the whole independent sequence once; never flash another identity while it loads.
     for (const candidate of motion.frames) spriteImage(candidate.src);
-    const frame = combatFrameV235(motion, reduced ? 0 : attacking ? attackAge : stabilizing ? care!.progress : working ? work!.progress : carrying && !moving ? 0 : state.time);
+    const frame = combatFrameV235(motion, reduced ? 0 : icePatient && motion === patientCarrierArt ? patientPose!.seconds : attacking ? attackAge : stabilizing ? care!.progress : working ? work?.progress ?? 0 : carrying && !moving ? 0 : state.time);
     const requested = spriteImage(frame.src), chosen = requested ? frame : motion.frames[0];
     const img = requested ?? spriteImage(chosen.src);
     if (img) {
       const [x, y, w, h] = chosen.rect, scale = 68 / motion.referenceBodyHeight;
+      if (icePatient && motion === patientCarrierArt) {
+        const casualty = resolveClanWarCasualtyArtV243(icePatient.visualRoleId, patientPose!.facing, "carried");
+        const placement = casualty ? rtsIcePatientPlacementV243(chosen, motion.referenceBodyHeight, casualty) : null;
+        const passenger = casualty ? spriteImage(casualty.frame.src) : null;
+        if (casualty && placement && passenger) {
+          const [sx, sy, sw, sh] = casualty.frame.rect;
+          ctx.drawImage(passenger, sx, sy, sw, sh, placement.x, placement.y, placement.width, placement.height);
+        }
+      }
+      if (iceTow && motion === workArt) {
+        const sledFacing = Math.cos(iceTow.facing) - Math.sin(iceTow.facing) < 0 ? "left" : "right";
+        const prop = getClanWarTerrainV235(`mission-convoy-sled-${sledFacing}`);
+        const sledGround = projectRtsGroundV234(iceTow, displayElevationV239(state, iceTow));
+        const actorGround = projectRtsGroundV234(unit, displayElevationV239(state, unit));
+        const line = prop ? rtsIceTowLineV243(chosen, motion.referenceBodyHeight, prop, { x: sledGround.x - actorGround.x, y: sledGround.y - actorGround.y }) : null;
+        if (line) { ctx.strokeStyle = "#d8c6a0"; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(line.from.x, line.from.y); ctx.lineTo(line.to.x, line.to.y); ctx.stroke(); }
+      }
       ctx.drawImage(img, x, y, w, h, -chosen.pivot[0] * scale, -chosen.pivot[1] * scale, w * scale, h * scale);
       drawn = true;
       if (motion === cargoArt && carrying) carriedFrame = chosen;
@@ -350,7 +374,7 @@ function drawFog(ctx: CanvasRenderingContext2D, state: RtsFieldV234, render: Rts
     fog.fillStyle = edge; fog.fillRect(-radius, -radius, radius * 2, radius * 2); fog.restore();
   }
   for (const unit of state.units.filter(u => u.side === "ally" && u.status === "active" && u.hp > 0)) {
-    const activity = warRtsUnitStateV242(state as WarRtsStateV242, unit);
+    const activity = warRtsUnitStateV243(state as WarRtsStateV243, unit);
     if (activity === "boarded" || activity === "transiting" || activity === "isolated") continue;
     const p = rtsWorldToScreenV234(unit, state, render.camera, render.viewport), r = visionWarRts25dV234(state, unit) * render.camera.zoom * .95;
     fog.save(); fog.translate(p.x, p.y); fog.scale(1, .53);
@@ -419,7 +443,7 @@ function drawTacticalOrders(ctx: CanvasRenderingContext2D, state: RtsFieldV234, 
   ctx.save();
   for (const order of tactics.orders) {
     if (!order.unitIds.some(id => render.selected.has(id))) continue;
-    const level = warRtsUnitLevelV242(state as WarRtsStateV242, order.unitIds[0]);
+    const level = warRtsUnitLevelV243(state as WarRtsStateV243, order.unitIds[0]);
     const orderProject = (point: FieldPointV234) => project({ ...point, level });
     const color = order.kind === "patrol" ? "#9ad2bd" : "#d2d794";
     if (order.kind === "patrol") {
@@ -477,13 +501,50 @@ function drawTacticalPlacement(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   ctx.restore();
 }
 interface RtsDrawableV239 { depth: number; level?: number; opacity?: number; aboveFog?: boolean; draw: () => void }
+function drawIceTerrainV243(ctx: CanvasRenderingContext2D, state: RtsFieldV234, render: RtsRenderV234, drawables: RtsDrawableV239[]) {
+  const ice = missionViewV239(state)?.ice; if (!ice) return;
+  const z = render.camera.zoom, project = (point: FieldPointV234) => rtsWorldToScreenV234(point, state, render.camera, render.viewport);
+  for (const plate of ice.plates.filter(item => item.known)) {
+    const points = [{ x: plate.x, y: plate.y }, { x: plate.x + plate.width, y: plate.y }, { x: plate.x + plate.width, y: plate.y + plate.height }, { x: plate.x, y: plate.y + plate.height }].map(project);
+    const center = project({ x: plate.x + plate.width / 2, y: plate.y + plate.height / 2 });
+    ctx.save(); polygon(ctx, points, plate.phase === "broken" ? "#152e3b" : "#8eacb4", "#c2d5d5"); ctx.clip();
+    const material = plate.phase === "broken" ? "mission-ice-broken" : plate.phase === "cracked" ? "mission-ice-cracked" : "mission-ice-sound";
+    const span = (plate.width + plate.height) * SY * z;
+    fieldProp(ctx, material, center.x, center.y + span / 2, span);
+    ctx.restore();
+  }
+  const known = new Set(missionTargetsV239(state).map(target => target.id));
+  if (known.has(ice.support.id)) {
+    const p = project(ice.support);
+    groundRing(ctx, project, ice.support, 31, "#c8d2ae", .05);
+    if (ice.support.phase === "ready" && visibleRtsPointV239(state, ice.support)) drawables.push({ depth: ice.support.x + ice.support.y, level: 0, draw: () => fieldProp(ctx, "mission-ice-support-braced", p.x, p.y, 37 * z) });
+  }
+  if (ice.sledVisible && ice.sled && !["returned", "lost"].includes(ice.sled.phase)) {
+    const sled = ice.sled, p = project(sled), facing = Math.cos(sled.facing) - Math.sin(sled.facing) < 0 ? "left" : "right";
+    drawables.push({ depth: sled.x + sled.y + 2, level: 0, draw: () => fieldProp(ctx, `mission-convoy-sled-${facing}`, p.x, p.y, RTS_ICE_SLED_HEIGHT_V243 * z) });
+  }
+  if (ice.survivorVisible && ice.survivor) {
+    const patient = ice.survivor, pose = rtsIcePatientPoseV243(patient, render.reducedMotion);
+    const art = pose.visibleGroundBody ? resolveClanWarCasualtyArtV243(patient.visualRoleId, pose.facing, "ground") : null;
+    const img = art ? spriteImage(art.frame.src) : null;
+    if (art && img) {
+      const p = project(patient), scale = 68 * z / art.referenceBodyHeight, frame = art.frame;
+      drawables.push({ depth: patient.x + patient.y + 4, level: 0, draw: () => {
+        const [sx, sy, sw, sh] = frame.rect;
+        ctx.drawImage(img, sx, sy, sw, sh, p.x - frame.pivot[0] * scale, p.y - frame.pivot[1] * scale, sw * scale, sh * scale);
+        ctx.strokeStyle = "#d8bf95"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(p.x, p.y, 22 * z, 9 * z, 0, 0, Math.PI * 2); ctx.stroke();
+      } });
+    }
+  }
+}
 function drawTraversalTerrainV239(ctx: CanvasRenderingContext2D, state: RtsFieldV234, render: RtsRenderV234, drawables: RtsDrawableV239[]) {
-  const contract = missionViewV239(state); if ((!state.missionV239 && !state.missionV240 && !state.missionV241 && !state.missionV242) || !contract) return;
+  const contract = missionViewV239(state); if ((!state.missionV239 && !state.missionV240 && !state.missionV241 && !state.missionV242 && !state.missionV243) || !contract) return;
   const z = render.camera.zoom, project = (point: FieldPointV234) => rtsWorldToScreenV234(point, state, render.camera, render.viewport);
   const corners = (rect: { x: number; y: number; width: number; height: number }, level: WarRtsLevelIdV239) => [
     { x: rect.x, y: rect.y, level }, { x: rect.x + rect.width, y: rect.y, level },
     { x: rect.x + rect.width, y: rect.y + rect.height, level }, { x: rect.x, y: rect.y + rect.height, level },
   ].map(project);
+  drawIceTerrainV243(ctx, state, render, drawables);
   if (contract.boarding) {
     // The complement of the authored land is water. Its rectangles are joined
     // without strokes; they are collision geometry, never visible game cells.
@@ -537,6 +598,22 @@ function drawTraversalTerrainV239(ctx: CanvasRenderingContext2D, state: RtsField
     drawables.push({ depth: -Infinity, level: plane.id, draw: () => {
       for (const rect of plane.walkableRects) {
         const deck = corners(rect, plane.id), drop = 11 * z;
+        if (contract.ice) {
+          // The two ramps and ledge use their actual collision/elevation
+          // coordinates. No wooden canopy or automatic ladder is invented.
+          for (const [fromY, toY] of [[rect.y, rect.y + 100], [rect.y + 100, rect.y + rect.height - 100], [rect.y + rect.height - 100, rect.y + rect.height]]) {
+            const segment = { x: rect.x, y: fromY, width: rect.width, height: toY - fromY };
+            const top = corners(segment, plane.id);
+            const base = [{ x: rect.x, y: fromY }, { x: rect.x + rect.width, y: fromY }, { x: rect.x + rect.width, y: toY }, { x: rect.x, y: toY }].map(point => project({ ...point, renderHeight: 0 }));
+            polygon(ctx, [top[1], top[2], base[2], base[1]], "#405f6a");
+            polygon(ctx, [top[2], top[3], base[3], base[2]], "#64828c");
+            polygon(ctx, top, "#9eb1b0", "#d4dfd8");
+            ctx.save(); ctx.clip();
+            const center = project({ x: rect.x + rect.width / 2, y: (fromY + toY) / 2, level: plane.id });
+            fieldProp(ctx, "ridge", center.x, center.y + 20 * z, 70 * z); ctx.restore();
+          }
+          continue;
+        }
         if (contract.beacon && rect.height > 100) {
           // A piton uses the collision footprint and the same elevation as its
           // occupants. It is not a canopy prop placed over an unrelated rock.
@@ -570,7 +647,7 @@ function drawTraversalTerrainV239(ctx: CanvasRenderingContext2D, state: RtsField
       }
     } });
   }
-  for (const volume of contract.beacon ? [] : state.scenarioControl?.sightVolumes?.filter(volume => volume.minHeight > 0) ?? []) {
+  for (const volume of contract.beacon || contract.ice ? [] : state.scenarioControl?.sightVolumes?.filter(volume => volume.minHeight > 0) ?? []) {
     const at = { x: volume.x + volume.width / 2, y: volume.y + volume.height / 2 };
     const p = project({ ...at, renderHeight: (volume.minHeight + volume.maxHeight) / 2 });
     drawables.push({ depth: at.x + at.y, level: volume.minHeight > 110 ? 2 : 1, draw: () => {
@@ -586,6 +663,7 @@ function drawTraversalTerrainV239(ctx: CanvasRenderingContext2D, state: RtsField
     drawables.push({ depth: at.x + at.y, level: 1, draw: () => fieldProp(ctx, "ruined-arch", p.x, p.y, 100 * z) });
   }
   for (const connection of contract.connections) {
+    if (contract.ice) { for (const endpoint of [connection.from, connection.to]) groundRing(ctx, project, endpoint, 14, "#d0ddd1", .04); continue; }
     const color = connection.phase === "cut" ? "#cb8669" : connection.phase === "secured" ? "#c8d597" : "#e0bd79";
     const lower = project(connection.from), upper = project(connection.to);
     drawables.push({ depth: connection.from.x + connection.from.y - 2, level: Math.min(connection.from.level, connection.to.level), draw: () => {
@@ -639,7 +717,7 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   const visibleEnemies = new Set(visibleWarRts25dEnemiesV234(state).map(u => u.id));
   const observedEffects = state.effects.filter(effect => {
     const target = effect.targetId ? state.units.find(unit => unit.id === effect.targetId) : null;
-    const point = { x: effect.x, y: effect.y, level: target ? warRtsUnitLevelV242(state as WarRtsStateV242, target) : effect.level ?? 0 };
+    const point = { x: effect.x, y: effect.y, level: target ? warRtsUnitLevelV243(state as WarRtsStateV243, target) : effect.level ?? 0 };
     return combatEffectVisibleV237(effect, visibleEnemies, effect.kind === "impact" || effect.side === "enemy" && effect.kind !== "shot" ? visibleRtsPointV239(state, point) : true);
   });
   const combatMemory = updateCombatPresentationV237(combatReceipts.get(ctx.canvas), { mission: state.mission, time: state.time, nextEffect: state.nextEffect, effects: observedEffects });
@@ -648,11 +726,11 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   const careMemory = updateWarRtsCarePresentationV238(carePresentations.get(ctx.canvas), { mission: state.mission, time: state.time, jobs: state.logisticsV235?.jobs ?? [] });
   carePresentations.set(ctx.canvas, careMemory);
   const craftMemory = updateRtsWorkPresentationV241(craftPresentations.get(ctx.canvas), {
-    missionId: state.mission.id, time: state.time, jobs: [...cargoWorkJobsV241({ units: state.units, missionV240: state.missionV240 ?? null }), ...beaconWorkJobsV241({ units: state.units, missionV241: state.missionV241 ?? null }), ...passageWorkJobsV242({ units: state.units, missionV242: state.missionV242 ?? null }, missionTargets)],
+    missionId: state.mission.id, time: state.time, jobs: [...cargoWorkJobsV241({ units: state.units, missionV240: state.missionV240 ?? null }), ...beaconWorkJobsV241({ units: state.units, missionV241: state.missionV241 ?? null }), ...passageWorkJobsV242({ units: state.units, missionV242: state.missionV242 ?? null }, missionTargets), ...iceWorkJobsV243({ units: state.units, missionV243: state.missionV243 ?? null })],
   });
   craftPresentations.set(ctx.canvas, craftMemory);
   const knownMissionIds = new Set(missionTargets.map(target => target.id));
-  const selectedBodies = state.units.filter(unit => selected.has(unit.id) && unit.hp > 0 && unit.status === "active" && warRtsUnitStateV242(state as WarRtsStateV242, unit) !== "boarded" && warRtsUnitLevelV242(state as WarRtsStateV242, unit) === 0).map(unit => {
+  const selectedBodies = state.units.filter(unit => selected.has(unit.id) && unit.hp > 0 && unit.status === "active" && warRtsUnitStateV243(state as WarRtsStateV243, unit) !== "boarded" && warRtsUnitLevelV243(state as WarRtsStateV243, unit) === 0).map(unit => {
     const p = project(unit); return { x: p.x - 19 * z, y: p.y - 72 * z, width: 38 * z, height: 65 * z, depth: unit.x + unit.y + 4 };
   });
   const representedObstacles = new Set([
@@ -661,6 +739,10 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   ]);
   for (const route of contract?.routes ?? []) {
     if (!knownMissionIds.has(route.id)) continue;
+    if (contract?.ice) {
+      if (route.id.endsWith("moraine")) groundRectangleV238(ctx, project, route, "#a4a797", .48);
+      continue;
+    }
     if (contract?.ford && route.kind === "ford") {
       groundRectangleV238(ctx, project, route, route.id.endsWith("deep-ford") ? "#316e75" : "#6eaaa4", .42);
       ctx.save(); ctx.strokeStyle = "#b3d2c075"; ctx.lineWidth = 1.1 * z;
@@ -704,6 +786,20 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
     if (obstacle.id.startsWith("W236-") || obstacle.id.includes("-plane-") || obstacle.id.includes("-swim-")) continue;
     if (state.missionV240 && obstacle.id.startsWith("W240-") && obstacle.kind === "water") continue;
     if (state.missionV241 && obstacle.id.startsWith("W241-") && obstacle.id.endsWith("-cliff")) continue;
+    if (contract?.ice && obstacle.kind === "water") {
+      // Broken plates are painted from the public observation above, never
+      // from hidden current collision state. Permanent crevasses are terrain.
+      if (!obstacle.id.includes("-chasm-")) continue;
+      const corners = [{ x: obstacle.x, y: obstacle.y }, { x: obstacle.x + obstacle.width, y: obstacle.y }, { x: obstacle.x + obstacle.width, y: obstacle.y + obstacle.height }, { x: obstacle.x, y: obstacle.y + obstacle.height }].map(project);
+      ctx.save(); polygon(ctx, corners, "#183442", "#a4c1c8"); ctx.clip();
+      polygon(ctx, [corners[0], corners[1], { x: corners[1].x, y: corners[1].y + 27 * z }, { x: corners[0].x, y: corners[0].y + 27 * z }], "#5c8596");
+      ctx.strokeStyle = "#7ca4b378"; ctx.lineWidth = 1.2 * z;
+      for (let x = obstacle.x + 23; x < obstacle.x + obstacle.width; x += 53) {
+        const a = project({ x, y: obstacle.y }), b = project({ x: x + 7, y: obstacle.y + 28 });
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y + 19 * z); ctx.stroke();
+      }
+      ctx.restore(); continue;
+    }
     // River banks use their actual collision footprint. An ellipse based on
     // the longest side would visually cover the bridge and ford openings.
     if (obstacle.shape === "rect" && (obstacle.kind === "water" || obstacle.kind === "lava")) {
@@ -750,7 +846,7 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   for (const cover of state.terrain.covers) {
     if (contract?.levels.length && !contract.levels[0].walkableRects.some(rect => cover.x >= rect.x && cover.x <= rect.x + rect.width && cover.y >= rect.y && cover.y <= rect.y + rect.height)) continue;
     const p = project(cover); if (p.x < -70 || p.x > width + 70 || p.y < -70 || p.y > height + 70) continue;
-    drawables.push({ depth: cover.x + cover.y, draw: () => { ctx.save(); ctx.translate(p.x, p.y); ctx.scale(z, z); if (!terrainSprite(ctx, state.map.worldStratum === "subsurface" ? "glow-mushrooms" : "fern-dense", 0, 0, 42)) drawCover(ctx, { x: 0, y: 0 }, cover.radius * .9, palette, cover.x + cover.y); ctx.restore(); } });
+    drawables.push({ depth: cover.x + cover.y, draw: () => { ctx.save(); ctx.translate(p.x, p.y); ctx.scale(z, z); if (!terrainSprite(ctx, contract?.ice ? "ice-rock" : state.map.worldStratum === "subsurface" ? "glow-mushrooms" : "fern-dense", 0, 0, 42)) drawCover(ctx, { x: 0, y: 0 }, cover.radius * .9, palette, cover.x + cover.y); ctx.restore(); } });
   }
   const environment = warRtsEnvironmentalWindowV234(state);
   for (const hazard of physicalMission ? [] : state.terrain.hazards) {
@@ -760,8 +856,8 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   }
   for (const unit of state.units) {
     if (unit.status !== "active" || unit.hp <= 0 || (unit.side === "enemy" && !visibleEnemies.has(unit.id))) continue;
-    if (warRtsUnitStateV242(state as WarRtsStateV242, unit) === "boarded") continue;
-    const unitLevel = warRtsUnitLevelV242(state as WarRtsStateV242, unit);
+    if (warRtsUnitStateV243(state as WarRtsStateV243, unit) === "boarded") continue;
+    const unitLevel = warRtsUnitLevelV243(state as WarRtsStateV243, unit);
     const p = project(unit); if (p.x < -90 || p.x > width + 90 || p.y < -100 || p.y > height + 90) continue;
     if (selected.has(unit.id) && unit.path.length) {
       ctx.beginPath(); ctx.moveTo(p.x, p.y); for (const point of unit.path) { const q = project({ ...point, level: unitLevel }); ctx.lineTo(q.x, q.y); }
@@ -785,7 +881,7 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   if (!render.reducedMotion) {
     if (physicalMission) {
       const requestedExits = new Map<string, FieldPointV234>();
-      for (const uid of contract!.extraction.requestedUnitIds) { const exit = warRtsMissionExitV242(state as WarRtsStateV242, uid); if (exit) requestedExits.set(`${exit.x},${exit.y}`, exit); }
+      for (const uid of contract!.extraction.requestedUnitIds) { const exit = warRtsMissionExitV243(state as WarRtsStateV243, uid); if (exit) requestedExits.set(`${exit.x},${exit.y}`, exit); }
       for (const exit of requestedExits.values()) { const p = project(exit); combatEffect(ctx, "extraction-ring", state.time, p.x, p.y + 15 * z, 128 * z); }
     } else if (state.extractionRequested) combatEffect(ctx, "extraction-ring", state.time, extraction.x, extraction.y + 15 * z, 128 * z);
   }
@@ -851,6 +947,7 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
     const object = missionViewV239(state)?.objects.find(item => item.id === target.id);
     if (object && ["extracted", "lost", "delivered", "destroyed"].includes(object.status)) continue;
     if (contract?.ford?.trap?.id === target.id && !contract.ford.trapVisible) continue;
+    if (contract?.ice && (target.id === contract.ice.sled?.id || target.id === contract.ice.support.id || contract.ice.plates.some(plate => plate.id === target.id))) continue;
     const towerBase = target.id === contract?.beacon?.tower.id ? state.missionV241?.planeTerrains[1].obstacles.find(item => item.id.endsWith("tower-base")) : undefined;
     const visualPoint = towerBase ? { x: towerBase.x + towerBase.width / 2, y: towerBase.y + towerBase.height / 2, level: 1 } : target;
     const p = project(visualPoint);
@@ -858,6 +955,7 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
     const device = missionViewV239(state)?.devices.find(item => item.id === target.id);
     const hostileBoat = contract?.cargo?.enemyBoat?.id === target.id ? contract.cargo.enemyBoat : null;
     const groundTrace = target.visualId === "mission-human-tracks" || target.visualId === "mission-prey-tracks";
+    if (contract?.ice && target.kind === "device") { groundRing(ctx, project, target, 32, "#bfcdc6", .05); continue; }
     if (contract?.ford && target.kind === "device" && !groundTrace) {
       // Guard lines and observation places are orders on known ground. They
       // do not conjure a beacon, tower or extra reusable device into the world.
@@ -916,8 +1014,8 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
   for (const effect of observedEffects) {
     const source = state.units.find(u => u.id === effect.sourceId), plasma = source?.unitId === "W3-U14";
     const target = state.units.find(u => u.id === effect.targetId);
-    const originLevel = effect.kind === "impact" ? target ? warRtsUnitLevelV242(state as WarRtsStateV242, target) : effect.level ?? 0 : source ? warRtsUnitLevelV242(state as WarRtsStateV242, source) : effect.level ?? 0;
-    const p = project({ ...effect, id: undefined, level: originLevel }), to = effect.toX === undefined ? p : project({ x: effect.toX, y: effect.toY ?? effect.y, level: target ? warRtsUnitLevelV242(state as WarRtsStateV242, target) : originLevel });
+    const originLevel = effect.kind === "impact" ? target ? warRtsUnitLevelV243(state as WarRtsStateV243, target) : effect.level ?? 0 : source ? warRtsUnitLevelV243(state as WarRtsStateV243, source) : effect.level ?? 0;
+    const p = project({ ...effect, id: undefined, level: originLevel }), to = effect.toX === undefined ? p : project({ x: effect.toX, y: effect.toY ?? effect.y, level: target ? warRtsUnitLevelV243(state as WarRtsStateV243, target) : originLevel });
     const age = Math.max(0, .22 - effect.life);
     ctx.save(); ctx.globalAlpha = Math.min(1, effect.life * 4);
     if (effect.kind === "shot") {
@@ -955,8 +1053,25 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
     ctx.fillStyle = "#afc9bf"; ctx.font = "11px system-ui"; ctx.textAlign = "center";
     ctx.fillText(`DERNIER CONTACT · ${Math.max(0, Math.floor(state.time - sighting.observedAt))} s`, p.x, p.y - 19 * z); ctx.restore();
   }
+  if (contract?.ice) {
+    const ice = contract.ice;
+    const lastContacts = [
+      !ice.survivorVisible && ice.survivor && ice.survivorObservedAt !== null ? { ...ice.survivor, at: ice.survivorObservedAt, label: "BLESSÉ · DERNIER CONTACT" } : null,
+      !ice.sledVisible && ice.sled && ice.sledObservedAt !== null ? { ...ice.sled, at: ice.sledObservedAt, label: "CHARGE · DERNIER CONSTAT" } : null,
+    ];
+    for (const contact of lastContacts) {
+      if (!contact) continue;
+      const p = project(contact);
+      if (p.x < 45 || p.x > width - 45 || p.y < 115 || p.y > height - 20) continue;
+      ctx.save(); ctx.strokeStyle = "#b3c9ce88"; ctx.lineWidth = 1.2; ctx.setLineDash([3, 5]);
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, 20 * z, 9 * z, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#b7cdcf"; ctx.font = "10px system-ui"; ctx.textAlign = "center";
+      ctx.fillText(`${contact.label} · ${Math.max(0, Math.floor(state.time - contact.at))} s`, p.x, p.y - 21 * z); ctx.restore();
+    }
+  }
   for (const target of missionTargets) {
     if (target.carrierId || target.kind === "unit") continue;
+    if (contract?.ice?.sled?.id === target.id && !contract.ice.sledVisible) continue;
     const object = missionViewV239(state)?.objects.find(item => item.id === target.id);
     if (object && ["extracted", "lost", "delivered"].includes(object.status)) continue;
     const connection = target.kind === "connection" ? contract?.connections.find(item => item.id === target.id) : null;
@@ -965,8 +1080,9 @@ export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV23
     const p = project(endpoint ?? target);
     if (p.x < 40 || p.x > width - 40 || p.y < 115 || p.y > height - 20) continue;
     ctx.fillStyle = target.kind === "extraction" ? "#b8d5c3" : "#ecdbab"; ctx.font = "600 11px system-ui"; ctx.textAlign = "center";
-    const targetLabel = contract?.ford?.trap?.id === target.id && !contract.ford.trapVisible ? "Piège · dernier constat" : target.label;
-    ctx.fillText(targetLabel, p.x, p.y - (contract?.ford && target.kind === "device" ? 32 : target.kind === "object" ? 45 : target.kind === "extraction" || target.kind === "route" || target.kind === "hazard" ? 34 : target.kind === "transport" ? 106 : 80) * z);
+    const plate = contract?.ice?.plates.find(item => item.id === target.id);
+    const targetLabel = plate && !plate.visible ? `${target.label} · ${plate.observedAt === null ? "à reconnaître" : "dernier constat"}` : contract?.ford?.trap?.id === target.id && !contract.ford.trapVisible ? "Piège · dernier constat" : target.label;
+    ctx.fillText(targetLabel, p.x, p.y - ((contract?.ford || contract?.ice) && target.kind === "device" ? 32 : target.kind === "object" ? 45 : target.kind === "extraction" || target.kind === "route" || target.kind === "hazard" ? 34 : target.kind === "transport" ? 106 : 80) * z);
     if (target.progress !== undefined && target.required && target.progress > 0 && target.progress < target.required) {
       ctx.fillStyle = "#192c20"; ctx.fillRect(p.x - 24 * z, p.y + 10 * z, 48 * z, 3 * z);
       ctx.fillStyle = "#d9c88c"; ctx.fillRect(p.x - 24 * z, p.y + 10 * z, 48 * z * target.progress / target.required, 3 * z);
@@ -1010,11 +1126,11 @@ export function drawRtsMinimapV234(ctx: CanvasRenderingContext2D, state: RtsFiel
   ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#101e18"; ctx.fillRect(0, 0, w, h);
   const explored = new Set(state.explored);
   const contract = missionViewV239(state);
-  if (state.missionV239 || state.missionV240 || state.missionV241 || state.missionV242) {
-    if (contract?.boarding || contract?.beacon || contract?.ford) { ctx.fillStyle = "#244e57"; ctx.fillRect(0, 0, w, h); }
+  if (state.missionV239 || state.missionV240 || state.missionV241 || state.missionV242 || state.missionV243) {
+    if (contract?.boarding || contract?.beacon || contract?.ford || contract?.ice) { ctx.fillStyle = contract.ice ? "#1c3442" : "#244e57"; ctx.fillRect(0, 0, w, h); }
     for (const plane of contract?.levels ?? []) for (const rect of plane.walkableRects) {
       ctx.save(); ctx.globalAlpha = rtsPlaneOpacityV239(plane.id, camera.level ?? 0);
-      ctx.fillStyle = plane.id === 0 ? "#33422e" : plane.id === 1 ? "#a69b64" : "#bfd08a";
+      ctx.fillStyle = contract?.ice ? plane.id === 0 ? "#708d96" : "#b1c4c6" : plane.id === 0 ? "#33422e" : plane.id === 1 ? "#a69b64" : "#bfd08a";
       ctx.fillRect(rect.x * sx, rect.y * sy, rect.width * sx, rect.height * sy); ctx.restore();
     }
     for (const connection of contract?.connections ?? []) {
@@ -1022,15 +1138,15 @@ export function drawRtsMinimapV234(ctx: CanvasRenderingContext2D, state: RtsFiel
       ctx.beginPath(); ctx.moveTo(connection.from.x * sx, connection.from.y * sy); ctx.lineTo(connection.to.x * sx, connection.to.y * sy); ctx.stroke();
     }
   }
-  for (const tile of (state.missionV239 || state.missionV240 || state.missionV241 || state.missionV242) ? [] : state.map.tiles) {
+  for (const tile of (state.missionV239 || state.missionV240 || state.missionV241 || state.missionV242 || state.missionV243) ? [] : state.map.tiles) {
     if (!explored.has(Math.floor((tile.x + .5) * state.terrain.cellSize / WAR_RTS_FOG_SIZE_V234) + "," + Math.floor((tile.y + .5) * state.terrain.cellSize / WAR_RTS_FOG_SIZE_V234))) continue;
     ctx.fillStyle = tile.kind === "water" ? "#356b68" : tile.kind === "lava" ? "#bb6533" : tile.solid ? "#56604c" : "#303f2d";
     ctx.fillRect(tile.x * state.terrain.cellSize * sx, tile.y * state.terrain.cellSize * sy, state.terrain.cellSize * sx + 1, state.terrain.cellSize * sy + 1);
   }
   for (const unit of [...state.units.filter(u => u.side === "ally"), ...visibleWarRts25dEnemiesV234(state)]) {
     if (unit.hp <= 0 || unit.status !== "active") continue;
-    if (warRtsUnitStateV242(state as WarRtsStateV242, unit) === "boarded") continue;
-    ctx.save(); ctx.globalAlpha = warRtsUnitLevelV242(state as WarRtsStateV242, unit) === (camera.level ?? 0) ? 1 : .35;
+    if (warRtsUnitStateV243(state as WarRtsStateV243, unit) === "boarded") continue;
+    ctx.save(); ctx.globalAlpha = warRtsUnitLevelV243(state as WarRtsStateV243, unit) === (camera.level ?? 0) ? 1 : .35;
     ctx.fillStyle = unit.side === "ally" ? "#cfdf91" : "#ff8b67"; ctx.fillRect(unit.x * sx - 1.5, unit.y * sy - 1.5, 3, 3); ctx.restore();
   }
   if (contract?.boarding) { const boat = contract.boarding; ctx.fillStyle = boat.phase === "destroyed" ? "#da8c6b" : "#a1e2dd"; ctx.fillRect(boat.x * sx - 4, boat.y * sy - 2, 8, 4); }
@@ -1042,6 +1158,15 @@ export function drawRtsMinimapV234(ctx: CanvasRenderingContext2D, state: RtsFiel
     if (sighting.phase === "arrived") continue;
     ctx.strokeStyle = "#9bbab280"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(sighting.x * sx, sighting.y * sy, 3.5, 0, Math.PI * 2); ctx.stroke();
   }
+  if (contract?.ice) {
+    const ice = contract.ice;
+    for (const plate of ice.plates.filter(item => item.known && item.phase === "broken")) { ctx.fillStyle = "#162a37"; ctx.fillRect(plate.x * sx, plate.y * sy, plate.width * sx, plate.height * sy); }
+    for (const [person, visible] of [[ice.survivor, ice.survivorVisible], [ice.sled, ice.sledVisible]] as const) {
+      if (!person || ["safe", "returned", "lost"].includes(person.phase)) continue;
+      ctx.save(); ctx.strokeStyle = visible ? "#e1cf9e" : "#c2cbb680"; ctx.fillStyle = "#e1cf9e"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(person.x * sx, person.y * sy, 3, 0, Math.PI * 2); if (visible) ctx.fill(); else ctx.stroke(); ctx.restore();
+    }
+  }
   const knownMissionIds = new Set(missionTargetsV239(state).map(target => target.id));
   for (const route of contract?.routes ?? []) if (knownMissionIds.has(route.id)) { ctx.strokeStyle = route.kind === "bridge" ? "#d6bd89" : "#8abfba"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(route.entry.x * sx, route.entry.y * sy); ctx.lineTo(route.exit.x * sx, route.exit.y * sy); ctx.stroke(); }
   for (const hazard of contract?.hazards ?? []) if (knownMissionIds.has(hazard.id) && hazard.phase !== "stable") { ctx.fillStyle = hazard.phase === "collapsed" ? "#a47b62" : "#e2b15d"; ctx.fillRect(hazard.x * sx, hazard.y * sy, Math.max(2, hazard.width * sx), Math.max(2, hazard.height * sy)); }
@@ -1049,7 +1174,7 @@ export function drawRtsMinimapV234(ctx: CanvasRenderingContext2D, state: RtsFiel
     ctx.strokeStyle = objective.completed ? "#77a183" : "#ebca72"; ctx.lineWidth = 1; ctx.strokeRect(objective.x * sx - 3, objective.y * sy - 3, 6, 6);
   }
   if (contract?.mode === "physical") for (const target of missionTargetsV239(state)) {
-    if (!target.known || target.kind === "unit") continue;
+    if (!target.known || target.kind === "unit" || target.id === contract.ice?.sled?.id) continue;
     ctx.strokeStyle = target.kind === "extraction" ? "#aed7c4" : "#e4cb87"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(target.x * sx, target.y * sy, target.kind === "extraction" ? 4 : 3, 0, Math.PI * 2); ctx.stroke();
   }

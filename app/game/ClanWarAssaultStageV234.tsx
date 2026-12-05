@@ -17,6 +17,7 @@ import { warAssaultPatientPositionV237, warAssaultPatientGraphPositionV238, warA
 import {warAssaultLayoutV238,warAssaultActorPointV238,warAssaultMapActorVisibleV238,warAssaultPointV238,warAssaultScenarioV238,warAssaultNodePositionV238, type WarAssaultPostV238,
   warAssaultScreenActiveV239,warAssaultEdgeBlockedV239,warAssaultTerrainStatusV239,warAssaultGalleryCollapsedV239} from "./systems/clanWarAssaultMapsV238";
 import {warAssaultLocalActorsV242,warAssaultLocalVisibleV242} from "./systems/clanWarAssaultLiaisonV242";
+import {warAssaultPostVisibleV243,warAssaultDistributionOpenV243} from "./systems/clanWarAssaultDiversionV243";
 import {warAssaultCarriedCargoV241} from "./systems/clanWarAssaultLogisticsV241";
 import {warAssaultRouteV238} from "./systems/clanWarAssaultNavigationV238";
 import { combatShotSemanticV237 } from "./systems/clanWarCombatPresentationV237";
@@ -24,6 +25,10 @@ import terrainArt from "./data/clanWarTerrainArtV234.json";
 import styles from "./ClanWarAssaultStageV234.module.css";
 
 function assaultPostArtV240(post: WarAssaultPostV238, done: boolean): string {
+  if (post.id === "lay-trail") return "mission-false-trail";
+  if (post.id === "depot-core") return done ? "mission-collapse-rubble" : "mission-arsenal-rack-closed";
+  if (post.id === "cut-distribution") return done ? "mission-arsenal-feed-closed" : "mission-arsenal-feed-open";
+  if (post.id === "silence-watch") return done ? "relay-disabled" : "relay-active";
   if (post.id === "restore-link" || post.id === "receive-link") return done ? "beacon-active" : "beacon-disabled";
   if (post.id === "contact-guet") return "mission-relay-box-intact";
   if (post.id === "open-window" || post.id === "open-maintenance-exit") return done ? "mission-lock-inactive" : "mission-lock-active";
@@ -138,7 +143,8 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
   const localVisibleV242=warAssaultLocalVisibleV242(arena,rules);
   const presentedActorsV242=[...arena.actors,...(localVisibleV242?warAssaultLocalActorsV242(arena):[])];
   const presentedDefeatedV242=attackReceipt?.defeated.filter(actor=>actor.id!==arena.mapV238?.liaisonV242?.garrisonId||localVisibleV242)??[];
-  const coastalV242=!!map?.liaisonV242, filterV242=!!map?.crossingV242, authoredV242=coastalV242||filterV242;
+  const cavernV243=!!map?.arsenalV243, fjordV243=!!map?.diversionV243;
+  const coastalV242=!!map?.liaisonV242, filterV242=!!map?.crossingV242, authoredV242=coastalV242||filterV242||!!map?.diversionV243||!!map?.arsenalV243;
   const unitArtKey = [...new Set(presentedActorsV242.map(actor => actor.unitId))].sort().join(",");
   const [presentation,setPresentation]=useState<{
     arena:WarAssaultV115|null;receipt:WarAssaultStepV115|null;enabled:boolean;reducedMotion:boolean;
@@ -279,7 +285,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       <div className={styles.countdown}><strong>{brief.exchangesRemaining}</strong><span>échanges restants</span><progress max={limit} value={brief.exchangesRemaining} aria-label="Échanges avant la fin du mandat"/></div>
       <div className={styles.waves}><span>RENFORTS ADVERSES <strong>{brief.waves.issued} / {brief.waves.total}</strong></span>
         <div className={styles.waveTrack} aria-hidden="true">{Array.from({ length: brief.waves.total }, (_, index) => <i key={index} data-arrived={index < brief.waves.issued}/>)}</div>
-        <small>{brief.waves.next ? brief.waves.waiting ? "Prochaine arrivée retenue à l’entrée du front"
+        <small>{!warAssaultDistributionOpenV243(arena) ? "Distribution coupée : aucune nouvelle sortie par ce dépôt" : map?.arsenalV243&&(arena.mapV238?.elapsedV239??0)<map.arsenalV243.distributionAt ? `Créneau de distribution annoncé : échange ${map.arsenalV243.distributionAt}` : brief.waves.next ? brief.waves.waiting ? "Prochaine arrivée retenue à l’entrée du front"
           : `${nextWaveUnit?.name ?? brief.waves.next.unitId} · dans ${brief.waves.untilNext} échange${brief.waves.untilNext === 1 ? "" : "s"}`
           : "Aucune autre arrivée prévue"}</small></div>
     </div>
@@ -290,7 +296,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
     }}>
     <svg className={styles.scene} viewBox="0 0 1600 680" role="group" aria-label="Front latéral, bastions et formations Yautja">
       <defs>
-        <linearGradient id={`${uid}-sky`} x2="0" y2="1"><stop stopColor={coastalV242?"#233f50":filterV242?"#253342":"#384d3c"}/><stop offset=".65" stopColor={authoredV242?"#80979d":"#a19461"}/><stop offset="1" stopColor={authoredV242?"#4c6873":"#586c45"}/></linearGradient>
+        <linearGradient id={`${uid}-sky`} x2="0" y2="1"><stop stopColor={cavernV243?"#152832":fjordV243?"#306177":coastalV242?"#233f50":filterV242?"#253342":"#384d3c"}/><stop offset=".65" stopColor={cavernV243?"#3b5361":authoredV242?"#80979d":"#a19461"}/><stop offset="1" stopColor={authoredV242?"#4c6873":"#586c45"}/></linearGradient>
         <linearGradient id={`${uid}-mist`} x2="0" y2="1"><stop stopColor="#f2d89a" stopOpacity="0"/><stop offset="1" stopColor="#d9c386" stopOpacity=".42"/></linearGradient>
         <linearGradient id={`${uid}-soil`} x2="0" y2="1"><stop stopColor="#41472b"/><stop offset=".22" stopColor="#25372a"/><stop offset="1" stopColor="#081711"/></linearGradient>
         <radialGradient id={`${uid}-sun`}><stop stopColor="#fff0c1" stopOpacity=".65"/><stop offset=".2" stopColor="#e5c27a" stopOpacity=".22"/><stop offset="1" stopColor="#e5c27a" stopOpacity="0"/></radialGradient>
@@ -299,8 +305,8 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         <marker id={`${uid}-order-arrow`} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#d5d99c"/></marker>
       </defs>
       <rect width="1600" height="680" fill={`url(#${uid}-sky)`}/>
-      <circle cx="1110" cy="100" r="310" fill={`url(#${uid}-sun)`}/>
-      <circle cx="1110" cy="100" r="46" fill="#dacb9b" opacity=".55"/>
+      {!cavernV243&&<><circle cx="1110" cy="100" r="310" fill={`url(#${uid}-sun)`}/><circle cx="1110" cy="100" r="46" fill="#dacb9b" opacity=".55"/></>}
+      {cavernV243&&<g data-assault-atmosphere="salt-cavern" aria-hidden="true"><path d="M0 0H1600V45L1460 82 1335 55 1210 112 1080 54 920 90 790 46 610 103 450 72 340 117 210 66 90 95 0 57Z" fill="#14242d"/>{Array.from({length:24},(_,i)=><circle key={i} cx={40+i*67} cy={38+i%5*11} r={i%3+1} fill="#9cc6c6" opacity=".5"/>)}</g>}
       <g transform={`translate(${-parallax * .3},0)`} fill="#385647" opacity=".6">
         <path d="M-80 365 70 180 180 182 225 220 315 219 365 130 462 115 510 270 624 210 695 257 770 157 848 164 910 301 1040 265 1115 165 1185 158 1305 299 1408 207 1538 160 1700 310V500H-80Z"/>
         <path d="M-80 400 55 319 150 287 250 340 353 245 465 325 579 281 701 338 785 271 960 349 1101 314 1231 275 1400 341 1550 294 1700 365V510H-80Z" fill="#294d3f"/>
@@ -331,7 +337,7 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       {map&&<g data-assault-layout={map.id}>
         {map.screens.filter(screen=>warAssaultScreenActiveV239(arena.mapV238!,screen)).map(screen=><g key={screen.id} data-assault-screen={screen.id}><rect x={mapX(screen.x)} y={mapY(screen.height+screen.rise)} width={screen.width*14.6} height={screen.rise*8} rx="10" fill="#273329" stroke="#70816a" strokeWidth="3"/>
           {!screen.disabledBy&&!screen.enabledByV241&&!screen.crossingGateV242&&<TerrainDecoration id={authoredV242?"boulder":"mission-collapse-rubble"} x={mapX(screen.x+screen.width/2)} y={mapY(screen.height)} height={screen.rise*8+23}/>}
-          <text x={mapX(screen.x+screen.width/2)} y={mapY(screen.height+screen.rise/2)} textAnchor="middle" className={styles.mapHint}>{screen.whenCollapsed?"ÉBOULEMENT":screen.enabledByV241||screen.crossingGateV242?"PORTE FERMÉE":screen.disabledBy?"OUVRAGE OPAQUE":"RELIEF OPAQUE"}</text></g>)}
+          <text x={mapX(screen.x+screen.width/2)} y={mapY(screen.height+screen.rise/2)} textAnchor="middle" className={styles.mapHint}>{screen.whenCollapsed?"ÉBOULEMENT":screen.id==="arsenal-rubble"?"CHENAL ENCOMBRÉ":screen.enabledByV241||screen.crossingGateV242?"PORTE FERMÉE":screen.disabledBy?"OUVRAGE OPAQUE":"RELIEF OPAQUE"}</text></g>)}
         {map.edges.map(edge=>{const a=map.nodes.find(node=>node.id===edge.from)!,b=map.nodes.find(node=>node.id===edge.to)!,closed=warAssaultEdgeBlockedV239(arena.mapV238!,edge);
           return <g key={edge.id} data-assault-path={edge.id} data-closed={!!closed}>
             <path d={`M${mapX(a.x)} ${mapY(a.height)+5}L${mapX(b.x)} ${mapY(b.height)+5}`} stroke="#14281f" strokeWidth="25"/>
@@ -339,12 +345,19 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
             {edge.kind==="bridge"&&<path d={`M${mapX(a.x)} ${mapY(a.height)+13}L${mapX(b.x)} ${mapY(b.height)+13}`} stroke="#766d4d" strokeWidth="4"/>}
             <title>{edge.name} · {edge.maxPc} PC max · vitesse ×{edge.speed}{closed?" · fermé":""}</title>
           </g>;})}
-        {map.posts.map(post=>{const node=map.nodes.find(item=>item.id===post.nodeId)!,saved=arena.mapV238!.posts.find(item=>item.id===post.id)!;return <g key={post.id} data-assault-map-post={post.id} data-completed={saved.done}>
-          <title>{post.name}</title>
-          <FieldObject id={assaultPostArtV240(post,saved.done)} x={mapX(node.x)+(post.kind==="barrier"?58:35)} y={mapY(node.height)} height={post.kind==="lock"||post.kind==="barrier"?110:95}/>
-          <text x={mapX(node.x)} y={mapY(node.height)-112} textAnchor="middle" className={styles.mapPost}>{saved.done?"✓ ":""}{post.hp>0?`${post.kind==="barrier"?"REMPART":post.fire?"BATTERIE":"RELAIS"} ${saved.hp} PV`:`${post.kind==="occupy"?"CRÊTE":post.kind==="repair"?"OUVRAGE": "VERROU"} ${saved.progress}/${post.work}`}</text>
-          {post.fire&&!saved.done&&<text x={mapX(node.x)} y={mapY(node.height)-93} textAnchor="middle" className={styles.mapHint}>TIR / {post.fire.every} ÉCHANGES</text>}
-        </g>;})}
+        {map.posts.map(post=>{
+          const node=map.nodes.find(item=>item.id===post.nodeId)!,saved=arena.mapV238!.posts.find(item=>item.id===post.id)!;
+          const contractV243=!!map.diversionV243||!!map.arsenalV243, visible=!contractV243||warAssaultPostVisibleV243(arena,post.nodeId,rules);
+          const groundWork=["lay-trail","brace-islet","inspect-rack","watch-arsenal","clear-life-ruins"].includes(post.id);
+          const showProp=(!contractV243||visible||saved.done)&&(!groundWork||post.id==="lay-trail"&&saved.done);
+          const label=post.id==="lay-trail"?"PISTE":post.id==="inspect-rack"?"INSPECTION":post.id==="cut-distribution"?"VANNE":post.id==="depot-core"?"DÉPÔT":post.id==="clear-life-ruins"?"DÉBLAIEMENT":post.id==="watch-arsenal"?"SURVEILLANCE":post.kind==="barrier"?"REMPART":post.fire?"BATTERIE":post.kind==="occupy"?"CRÊTE":post.kind==="repair"?"OUVRAGE":"VERROU";
+          return <g key={post.id} data-assault-map-post={post.id} data-completed={saved.done} data-currently-visible={visible}>
+            <title>{post.name}{!visible?" · emplacement indiqué au briefing, état présent hors de vue":""}</title>
+            {showProp&&<FieldObject id={assaultPostArtV240(post,saved.done)} x={mapX(node.x)+(post.id==="lay-trail"?0:post.kind==="barrier"?58:35)} y={mapY(node.height)} height={post.id==="lay-trail"?22:post.kind==="lock"||post.kind==="barrier"?110:95}/>}
+            {groundWork&&<ellipse cx={mapX(node.x)} cy={mapY(node.height)+3} rx="27" ry="6" fill="none" stroke={saved.done?"#a6c68b":"#b2baa1"} strokeDasharray={saved.done?undefined:"5 4"}/>}
+            <text x={mapX(node.x)} y={mapY(node.height)-(post.id==="inspect-rack"?140:post.id==="brace-islet"?47:post.id==="lay-trail"?25:112)} textAnchor="middle" className={styles.mapPost}>{saved.done?"✓ ":""}{!visible&&!saved.done&&post.hp>0?`${label} SIGNALÉ`:`${label} ${post.hp>0?`${saved.hp} PV`:`${saved.progress}/${post.work}`}`}</text>
+            {post.fire&&!saved.done&&<text x={mapX(node.x)} y={mapY(node.height)-93} textAnchor="middle" className={styles.mapHint}>TIR / {post.fire.every} ÉCHANGES</text>}
+          </g>;})}
       </g>}
       {positions.map(position => {
         const integrity = tactics!.covers.find(cover => cover.id === position.id)?.integrity ?? 0;
@@ -396,12 +409,12 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
         const stabilizing=!!medical&&medical.progress>0;
         const cargo=warAssaultCarriedCargoV241(arena,actor.teamId);
         const workReceipt=receiptAge>=0&&receiptAge<.8&&attackReceipt?.mapEventsV238?.some(event=>event.actorId===actor.id&&
-          ((actor.unitId==="W3-U20"&&(event.kind==="work"||event.kind==="post-done"))||(actor.unitId==="W3-U19"&&(event.kind==="cargo-work"||event.kind==="cargo-checked"))));
+          ((["W3-U01","W3-U05","W3-U20"].includes(actor.unitId)&&(event.kind==="work"||event.kind==="post-done"))||(actor.unitId==="W3-U19"&&(event.kind==="cargo-work"||event.kind==="cargo-checked"))));
         const motion: CombatMotionV235 = carried?"carry":stabilizing?"stabilize":workReceipt?"work":cargo?"carry":attacking ? "attack" : moving ? "walk" : "idle";
         const definition = rules.units.find(unit => unit.id === actor.unitId);
         const name = actor.teamId ? teamName(actor.teamId) : definition?.name ?? actor.unitId;
         const facing = track?.facing ?? (actor.side === "ally" ? "right" : "left");
-        const actionSemantic=carried?"carry-wounded":stabilizing?"field-stabilize":workReceipt?actor.unitId==="W3-U20"?"artisan-work":"cargo-haul":cargo?"carry-cargo":track?.attackSemantic??combatShotSemanticV237(actor.unitId);
+        const actionSemantic=carried?"carry-wounded":stabilizing?"field-stabilize":workReceipt?actor.unitId==="W3-U20"?"artisan-work":["W3-U01","W3-U05"].includes(actor.unitId)?"track-read":"cargo-haul":cargo?"carry-cargo":track?.attackSemantic??combatShotSemanticV237(actor.unitId);
         const available = resolveCombatArtV235(actor.unitId, facing, motion, actionSemantic) ?? clanWarUnitSpriteSource(actor.unitId, facing, definition?.name);
         const hit = !!track && clock - track.hitAt < .3;
         const shot = attackReceipt?.shots.find(item => item.targetId === actor.id);
@@ -514,8 +527,8 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       {map&&attackReceipt?.mapEventsV238?.map((event,index)=>{
         if(receiptAge<0||receiptAge>.65||event.kind==="post-shot")return null;const post=map.posts.find(item=>item.id===event.postId),edge=map.edges.find(item=>item.id===event.edgeId),node=map.nodes.find(item=>item.id===post?.nodeId);
         if(!node)return null;const a=edge?map.nodes.find(item=>item.id===edge.from)!:node,b=edge?map.nodes.find(item=>item.id===edge.to)!:node,x=mapX((a.x+b.x)/2),y=mapY((a.height+b.height)/2);
-        return <g key={`map-event-${index}`} aria-hidden="true">{(event.kind==="post-hit"||event.kind==="path-collapse"&&map.instability?.kindV242!=="ice")&&!reducedMotion&&<CombatEffect id={event.kind==="path-collapse"?"cover-break":"sparks-impact"} age={receiptAge} x={x+35} y={y-65} height={95}/>}
-          <text x={x} y={y-140-receiptAge*15} textAnchor="middle" className={styles.careLabel}>{event.kind==="post-hit"?`−${event.amount} PV`:event.kind==="path-collapse"?(map.instability?.kindV242==="ice"?"PASSERELLE GELÉE":"GALERIE FERMÉE"):event.kind==="path-restored"?"PASSAGE RÉTABLI":event.kind==="path-warning"?(map.instability?.kindV242==="ice"?"GEL IMMINENT":"ÉBOULEMENT IMMINENT"):event.kind==="link-emitted"?"MESSAGE ÉMIS":event.kind==="link-received"?"MESSAGE REÇU":event.kind==="garrison-contact"?"CONTACT CONFIRMÉ":event.kind==="crossing-opened"?"FENÊTRE OUVERTE":event.kind==="crossing-closed"?"FENÊTRE FERMÉE":event.kind==="post-done"?"ÉTAPE RÉALISÉE":event.kind==="interrupted"?"INTERROMPU":"INTERVENTION"}</text></g>;
+        return <g key={`map-event-${index}`} aria-hidden="true">{(event.kind==="post-hit"||event.kind==="arsenal-explosion"||event.kind==="path-collapse"&&map.instability?.kindV242!=="ice")&&!reducedMotion&&<CombatEffect id={event.kind==="path-collapse"||event.kind==="arsenal-explosion"?"cover-break":"sparks-impact"} age={receiptAge} x={x+35} y={y-65} height={95}/>}
+          <text x={x} y={y-140-receiptAge*15} textAnchor="middle" className={styles.careLabel}>{event.kind==="post-hit"?`−${event.amount} PV`:event.kind==="path-collapse"?(map.instability?.kindV242==="ice"?"PASSERELLE GELÉE":fjordV243?"PASSAGE SUBMERGÉ":"GALERIE FERMÉE"):event.kind==="path-restored"?"PASSAGE RÉTABLI":event.kind==="path-warning"?(map.instability?.kindV242==="ice"?"GEL IMMINENT":fjordV243?"CRUE IMMINENTE":"ÉBOULEMENT IMMINENT"):event.kind==="link-emitted"?"MESSAGE ÉMIS":event.kind==="link-received"?"MESSAGE REÇU":event.kind==="garrison-contact"?"CONTACT CONFIRMÉ":event.kind==="crossing-opened"?"FENÊTRE OUVERTE":event.kind==="crossing-closed"?"FENÊTRE FERMÉE":event.kind==="false-trail-laid"?"PISTE POSÉE":event.kind==="patrol-displacement-observed"?"DÉPLACEMENT CONSTATÉ":event.kind==="lure-exposed"?"POSE DÉCOUVERTE":event.kind==="arsenal-inspected"?"RACCORD INSPECTÉ":event.kind==="distribution-stopped"?"DISTRIBUTION COUPÉE":event.kind==="arsenal-guarded"?"SURVEILLANCE ÉTABLIE":event.kind==="arsenal-explosion"?"DÉPÔT DÉTRUIT · CHENAL FERMÉ":event.kind==="post-done"?"ÉTAPE RÉALISÉE":event.kind==="interrupted"?"INTERROMPU":"INTERVENTION"}</text></g>;
       })}
       {!reducedMotion && receiptAge >= 0 && receiptAge < .6 && attackReceipt?.baseDamage && <>
         {attackReceipt.baseDamage.own > 0 && <CombatEffect id="sparks-impact" age={receiptAge} x={94} y={ground - 95} height={155}/>}
@@ -524,10 +537,10 @@ export default function ClanWarAssaultStageV234({ arena, tick, missionId, title,
       {!reducedMotion && presentation.extractions.map(effect => clock - effect.at < .7 && <CombatEffect key={effect.id} id="extraction-ring"
         age={clock - effect.at} x={mapX(effect.x)} y={ground + 8} height={94} opacity={1 - (clock - effect.at) / .7}/>)}
       {!allies.length && <text x="800" y="350" textAnchor="middle" className={styles.empty}>{arena.launched.length ? "LA LIGNE ATTEND VOS RÉSERVES" : "DÉPLOYEZ VOTRE PREMIÈRE FORMATION"}</text>}
-      <g fill="#10271a" opacity=".9">{[10, 260, 435, 900, 1190, 1490].map(x => <path key={x} d={`M${x} 680q-55-93-42-126 31 16 47 69-3-88 22-111 12 55-2 112 31-63 63-65-15 54-57 121Z`}/>)}</g>
+      {!cavernV243&&!fjordV243&&<g fill="#10271a" opacity=".9">{[10, 260, 435, 900, 1190, 1490].map(x => <path key={x} d={`M${x} 680q-55-93-42-126 31 16 47 69-3-88 22-111 12 55-2 112 31-63 63-65-15 54-57 121Z`}/>)}</g>}
       <g data-assault-depth="foreground" aria-hidden="true">
-        <TerrainDecoration id="fern-dense" x={185} y={674} height={145}/>
-        <TerrainDecoration id="fallen-log" x={910} y={664} height={105}/>
+        {!cavernV243&&!fjordV243&&<TerrainDecoration id="fern-dense" x={185} y={674} height={145}/>}
+        <TerrainDecoration id={cavernV243||fjordV243?"boulder":"fallen-log"} x={910} y={664} height={105}/>
         <TerrainDecoration id="glow-mushrooms" x={1200} y={671} height={132}/>
         <TerrainDecoration id="boulder" x={1510} y={676} height={118}/>
       </g>

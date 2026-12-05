@@ -6,7 +6,7 @@ import {
 } from "./clanWarRts25dV234";
 import {
   createWarRts25dV235, commandWarRts25dV235, stepWarRts25dV235, copyWarRtsStateV235,
-  serializeWarRts25dV235, restoreWarRts25dV235, warRtsPostContestedV235, warRtsLogisticsBalanceV235, settleWarRtsLogisticsV235,
+  serializeWarRts25dV235, restoreWarRts25dV235, warRtsPostContestedV235, warRtsLogisticsBalanceV235, settleWarRtsLogisticsV235, relocateWarRtsDepotV235,
   type WarRtsStateV235, type WarRtsCommandV235,
 } from "./clanWarRtsLogisticsV235";
 
@@ -426,6 +426,7 @@ export function restoreWarRts25dV236(raw: unknown, rules: Rules, policy?: WarRts
       !record(saved.tacticsV236) || saved.tacticsV236.version !== 236 || typeof saved.field.field.missionId !== "string" || !num(saved.field.field.time, 0, 259200)) return null;
     const data = saved.tacticsV236, time = saved.field.field.time, original = createWarRts25dV236(saved.field.field.missionId, rules), template = original.tacticsV236;
     if (policy?.terrain) { template.baseTerrain = policy.terrain; original.terrain = policy.terrain; }
+    if (policy?.missionDepotPoint) relocateWarRtsDepotV235(original, policy.missionDepotPoint);
     if (!Array.isArray(data.structures) || data.structures.length > 64 || !integer(data.nextId, 1, 20000) || !num(data.nextAiAt, 0, time + 1)) return null;
     const ids = new Set<string>(); let greatest = 0;
     function identity(v: unknown, kind: string): v is string {

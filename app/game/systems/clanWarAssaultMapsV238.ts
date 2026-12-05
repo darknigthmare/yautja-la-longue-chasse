@@ -5,9 +5,9 @@ import type { WarAssaultV115, WarMissionActorV115 } from "./clanWarOperationsV11
 /** V120 specifies situations, not coordinates. The V238/V239 explicit graphs
  * are authored exercise balance, never 300 finished maps. Existing geometry
  * and the archive version stay stable when another source contract is added. */
-export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-009", "CW120-A-OR-015", "CW120-A-OR-001", "CW120-A-OR-002", "CW120-A-OR-018", "CW120-A-OR-004", "CW120-A-OR-005", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019", "CW120-A-OR-020"] as const;
+export const WAR_ASSAULT_SCENARIOS_V238 = ["CW120-A-OR-003", "CW120-A-OR-024", "CW120-A-OR-009", "CW120-A-OR-015", "CW120-A-OR-001", "CW120-A-OR-002", "CW120-A-OR-018", "CW120-A-OR-004", "CW120-A-OR-005", "CW120-A-OR-006", "CW120-A-OR-010", "CW120-A-OR-019", "CW120-A-OR-020"] as const;
 export type WarAssaultScenarioIdV238 = typeof WAR_ASSAULT_SCENARIOS_V238[number];
-export type WarAssaultLayoutIdV238 = "CW120-A-OR-009" | "CW120-A-OR-015" | "CW120-A-OR-001" | "CW120-A-OR-002" | "CW120-A-OR-018" | "CW120-A-OR-004" | "CW120-A-OR-005" | "CW120-A-OR-006" | "CW120-A-OR-010" | "CW120-A-OR-020";
+export type WarAssaultLayoutIdV238 = "CW120-A-OR-003" | "CW120-A-OR-024" | "CW120-A-OR-009" | "CW120-A-OR-015" | "CW120-A-OR-001" | "CW120-A-OR-002" | "CW120-A-OR-018" | "CW120-A-OR-004" | "CW120-A-OR-005" | "CW120-A-OR-006" | "CW120-A-OR-010" | "CW120-A-OR-020";
 export interface WarAssaultPositionV238 { edgeId: string; offset: number }
 export interface WarAssaultPointV238 { x: number; height: number }
 export interface WarAssaultNodeV238 extends WarAssaultPointV238 {
@@ -18,8 +18,8 @@ export interface WarAssaultEdgeV238 {
   id: string; from: string; to: string; name: string;
   kind: "ground" | "ramp" | "bridge" | "tunnel";
   speed: number; maxPc: number; blockedBy?: string;
-  closedByV241?: string; opensAtV241?: number; exclusiveHeavyV241?: true;
-  crossingGateV242?: true;
+  closedByV241?: string; clearedByV243?: string; opensAtV241?: number; exclusiveHeavyV241?: true;
+  crossingGateV242?: true; salinePassageV243?: true;
 }
 export interface WarAssaultPostV238 {
   id: string; name: string; nodeId: string; kind: "lock" | "occupy" | "battery" | "barrier" | "repair";
@@ -41,6 +41,9 @@ export interface WarAssaultLayoutV238 {
   interdictV241?: { opensAt: number; deadlineAt: number; gatePosts: readonly string[] };
   liaisonV242?: { garrisonNodeId: string; contactPostId: string; emitPostId: string; receivePostId: string; signalDelay: number };
   crossingV242?: { openPostId: string; maintenancePostId: string; duration: number };
+  diversionV243?: { lureNodeId: string; guardNodeId: string; lookoutNodeId: string; lurePostId: string; disablePostId: string; patrolLeavesAt: number };
+  salineRainV243?: { startsAt: number; endsAt: number };
+  arsenalV243?: { inspectPostId: string; cutPostId: string; depotPostId: string; guardPostId: string; distributionAt: number; blastRadius: number; blastDamage: number };
   briefing?: string;
 }
 export interface WarAssaultCargoLotV241 {
@@ -64,6 +67,20 @@ export interface WarAssaultCrossingStateV242 {
   openedAtElapsed: number | null; closedAtElapsed: number | null;
   requiredTeamIds: string[]; musteredTeamIds: string[];
 }
+export interface WarAssaultDiversionStateV243 {
+  patrolId: string | null; patrolUnitId: string | null;
+  placedAtElapsed: number | null; placedByTeamId: string | null;
+  noticedAtElapsed: number | null; noticedFrom: WarAssaultPositionV238 | null;
+  displacedAtElapsed: number | null;
+  observedDisplacement: { observerTeamId: string; rivalId: string; elapsed: number; position: WarAssaultPositionV238 } | null;
+  exposedAtElapsed: number | null;
+}
+export interface WarAssaultArsenalStateV243 {
+  inspectedAtElapsed: number | null; inspectedByTeamId: string | null;
+  distributionStoppedAtElapsed: number | null; cutByTeamId: string | null;
+  guardedAtElapsed: number | null; guardedByTeamId: string | null;
+  explodedAtElapsed: number | null;
+}
 export interface WarAssaultStrandedFormationV238 {
   id: string; originMissionId: string; territoryId: string; layoutId: WarAssaultLayoutIdV238;
   actor: WarMissionActorV115; carriedPatientId: string | null;
@@ -78,6 +95,8 @@ export interface WarAssaultStrandedSiteV238 {
   interdictV241?: WarAssaultInterdictStateV241;
   liaisonV242?: WarAssaultLiaisonStateV242;
   crossingV242?: WarAssaultCrossingStateV242;
+  diversionV243?: WarAssaultDiversionStateV243;
+  arsenalV243?: WarAssaultArsenalStateV243;
 }
 export interface WarAssaultMapStateV238 {
   version: 238; scenarioId: WarAssaultScenarioIdV238; layoutId: WarAssaultLayoutIdV238;
@@ -93,9 +112,11 @@ export interface WarAssaultMapStateV238 {
   interdictV241?: WarAssaultInterdictStateV241;
   liaisonV242?: WarAssaultLiaisonStateV242;
   crossingV242?: WarAssaultCrossingStateV242;
+  diversionV243?: WarAssaultDiversionStateV243;
+  arsenalV243?: WarAssaultArsenalStateV243;
 }
 export interface WarAssaultMapEventV238 {
-  kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous" | "post-shot" | "path-warning" | "path-collapse" | "path-restored" | "cargo-picked" | "cargo-dropped" | "cargo-checked" | "cargo-work" | "cargo-lost" | "reserve-observed" | "secondary-opened" | "gates-closed" | "garrison-contact" | "link-emitted" | "link-received" | "crossing-opened" | "crossing-closed";
+  kind: "work" | "interrupted" | "post-done" | "post-hit" | "rendezvous" | "post-shot" | "path-warning" | "path-collapse" | "path-restored" | "cargo-picked" | "cargo-dropped" | "cargo-checked" | "cargo-work" | "cargo-lost" | "reserve-observed" | "secondary-opened" | "gates-closed" | "garrison-contact" | "link-emitted" | "link-received" | "crossing-opened" | "crossing-closed" | "false-trail-laid" | "patrol-displacement-observed" | "lure-exposed" | "arsenal-inspected" | "distribution-stopped" | "arsenal-guarded" | "arsenal-explosion";
   actorId?: string; postId?: string; targetTeamId?: string; amount?: number; edgeId?: string; cargoId?: string;
 }
 const node = (id: string, name: string, x: number, height: number, kind: WarAssaultNodeV238["kind"], integrity = 0): WarAssaultNodeV238 =>
@@ -104,6 +125,50 @@ const edge = (id: string, from: string, to: string, name: string, kind: WarAssau
   ({ id, from, to, name, kind, speed, maxPc, ...(blockedBy ? { blockedBy } : {}) });
 const source = (id: string) => CLAN_WAR_VARIANT_ATLAS_V120.find(item => item.id === id)!;
 const layouts: Record<WarAssaultLayoutIdV238, WarAssaultLayoutV238> = {
+  "CW120-A-OR-003": {
+    id: "CW120-A-OR-003", name: "Îlots du faux passage et guet détourné", sourceLayout: source("CW120-A-OR-003").environment.layout,
+    limit: 240, clockedV239: true,
+    diversionV243: { lureNodeId: "decoy", guardNodeId: "watch", lookoutNodeId: "lookout", lurePostId: "lay-trail", disablePostId: "silence-watch", patrolLeavesAt: 38 },
+    instability: { edgeId: "flood-crossing", warningAt: 60, collapseAt: 76, securedBy: "brace-islet" },
+    briefing: "Ce détachement doit détourner les éclaireurs qui gardent le passage. U01 prépare une piste hors de leur vue ; un observateur doit constater leur déplacement avant la neutralisation du guet. Une équipe perdue compromet le mandat. La crue ferme le passage inférieur ; le haut des îlots conserve une autre route.",
+    nodes: [node("entry", "Retour du détachement", 6, 0, "entry"), node("approach", "Berge occidentale", 18, 0, "cover", 14),
+      node("observer", "Contrebas d’observation", 33, -13, "cover", 12), node("decoy", "Sol du faux passage", 49, -8, "post"),
+      node("upper-west", "Îlot occidental", 32, 18, "cover", 12), node("upper-east", "Îlot du guet", 63, 23, "cover", 10),
+      node("watch", "Poste de guet", 72, 12, "post"), node("lookout", "Ronde de la faille", 66, -1, "passage"),
+      node("rear", "Accès oriental", 84, 5, "cover", 10), node("rival", "Entrée de la patrouille", 95, 4, "rival")],
+    edges: [edge("entry-bank", "entry", "approach", "Berge du retour"), edge("bank-low", "approach", "observer", "Descente derrière l’îlot", "ramp"),
+      edge("false-trail-access", "observer", "decoy", "Approche basse du faux passage"), edge("flood-crossing", "decoy", "lookout", "Passage exposé à la crue", "bridge", .8, 4),
+      edge("bank-upper", "approach", "upper-west", "Montée occidentale", "ramp"), edge("islet-spine", "upper-west", "upper-east", "Crête des îlots", "bridge", .85, 6),
+      edge("watch-upper", "upper-east", "watch", "Descente au guet", "ramp"), edge("watch-round", "watch", "lookout", "Ronde entre le guet et la faille", "ramp"),
+      edge("watch-rear", "watch", "rear", "Rampe orientale", "ramp"), edge("rear-entry", "rear", "rival", "Entrée orientale")],
+    screens: [{ id: "islet-mass", x: 37, height: -1, width: 14, rise: 19 }],
+    posts: [{ id: "lay-trail", name: "Préparer une piste artificielle", nodeId: "decoy", kind: "repair", work: 3, hp: 0, unitIdsV240: ["W3-U01"] },
+      { id: "silence-watch", name: "Mettre le guet hors service après constat", nodeId: "watch", kind: "lock", work: 3, hp: 0, requires: "lay-trail", unitIdsV240: ["W3-U01", "W3-U05", "W3-U20"] },
+      { id: "brace-islet", name: "Caler le passage après la crue", nodeId: "decoy", kind: "repair", work: 4, hp: 0, optional: true, recoveryUsable: true, unitIdsV240: ["W3-U20"] }],
+  },
+  "CW120-A-OR-024": {
+    id: "CW120-A-OR-024", name: "Arsenal des îles de sel et chenal de vie", sourceLayout: source("CW120-A-OR-024").environment.layout,
+    limit: 260, clockedV239: true, salineRainV243: { startsAt: 34, endsAt: 58 },
+    arsenalV243: { inspectPostId: "inspect-rack", cutPostId: "cut-distribution", depotPostId: "depot-core", guardPostId: "watch-arsenal", distributionAt: 52, blastRadius: 12, blastDamage: 6 },
+    briefing: "Le clan demande de surveiller ce dépôt militaire et d’en couper la distribution. Les caisses ne deviennent pas du butin : provenance, propriétaire et armes restent non identifiés. U01 relève le raccord, U20 ferme la distribution au contact avant le créneau de sortie annoncé à l’échange 52. Cette sortie n’amène que la garnison déjà affectée au dépôt. La pluie salée submerge le chenal inférieur entre les échanges 34 et 58 ; la voie supérieure reste praticable. Détruire le dépôt condamnerait le chenal de vie et mettrait les personnes proches en danger.",
+    nodes: [node("entry", "Retour par le chenal", 6, 0, "entry"), node("approach", "Îlot d’approche", 18, 0, "cover", 14),
+      node("survey", "Épaulement d’inspection", 33, 10, "cover", 16), node("service", "Râtelier verrouillé", 50, 10, "post"),
+      node("distribution", "Commande de distribution", 66, 10, "post"), node("guard", "Surveillance du dépôt", 78, 4, "cover", 14),
+      node("life-west", "Chenal de vie occidental", 31, -10, "passage"), node("life-east", "Chenal de vie oriental", 70, -10, "passage"),
+      node("rear", "Entrée du dépôt", 86, 0, "cover", 8), node("rival", "Réserve militaire", 95, 0, "rival")],
+    edges: [edge("entry-bank", "entry", "approach", "Berge du retour"), edge("survey-ramp", "approach", "survey", "Accès d’inspection", "ramp"),
+      edge("rack-walk", "survey", "service", "Dalle du râtelier"), edge("feed-walk", "service", "distribution", "Passerelle de distribution", "bridge", .85, 6),
+      edge("guard-ramp", "distribution", "guard", "Rampe de surveillance", "ramp"), edge("guard-rear", "guard", "rear", "Accès des réserves", "ramp"), edge("rear-entry", "rear", "rival", "Entrée orientale"),
+      edge("life-descent", "approach", "life-west", "Descente au chenal de vie", "ramp"),
+      { ...edge("life-crossing", "life-west", "life-east", "Chenal de vie", "bridge", .8, 4), closedByV241: "depot-core", clearedByV243: "clear-life-ruins", salinePassageV243: true },
+      edge("life-return", "life-east", "rear", "Sortie du chenal", "ramp")],
+    screens: [{ id: "salt-mass", x: 38, height: -7, width: 10, rise: 11 }, { id: "arsenal-rubble", x: 48, height: -13, width: 5, rise: 8, enabledByV241: "depot-core", disabledBy: "clear-life-ruins" }],
+    posts: [{ id: "inspect-rack", name: "Examiner le raccord sans prélever d’arme", nodeId: "service", kind: "repair", work: 3, hp: 0, unitIdsV240: ["W3-U01", "W3-U05"] },
+      { id: "cut-distribution", name: "Couper la distribution mécanique", nodeId: "distribution", kind: "lock", work: 4, hp: 0, requires: "inspect-rack", unitIdsV240: ["W3-U20"] },
+      { id: "watch-arsenal", name: "Confirmer la surveillance du dépôt", nodeId: "guard", kind: "occupy", work: 4, hp: 0, requires: "cut-distribution" },
+      { id: "depot-core", name: "Dépôt sensible · destruction compromet le chenal", nodeId: "service", kind: "battery", work: 0, hp: 18, optional: true },
+      { id: "clear-life-ruins", name: "Dégager le chenal condamné pour les secours", nodeId: "life-west", kind: "repair", work: 5, hp: 0, optional: true, recoveryUsable: true, requires: "depot-core", unitIdsV240: ["W3-U20"] }],
+  },
   "CW120-A-OR-015": {
     id: "CW120-A-OR-015", name: "Guet du cratère et liaison de retour", sourceLayout: source("CW120-A-OR-015").environment.layout,
     limit: 230, clockedV239: true,
@@ -409,8 +474,12 @@ export function warAssaultGalleryCollapsedV239(field: WarAssaultMapStateV238): b
   return !!hazard && (field.elapsedV239 ?? 0) >= hazard.collapseAt && !field.posts.some(post => post.id === hazard.securedBy && post.done);
 }
 export function warAssaultEdgeBlockedV239(field: WarAssaultMapStateV238, path: WarAssaultEdgeV238): boolean {
-  return !!path.crossingGateV242 && !warAssaultCrossingOpenV242(field) || !!path.closedByV241 && field.posts.some(post => post.id === path.closedByV241 && post.done) || path.opensAtV241 !== undefined && (field.elapsedV239 ?? 0) < path.opensAtV241 || !!path.blockedBy && !field.posts.some(post => post.id === path.blockedBy && post.done) ||
+  return !!path.salinePassageV243 && warAssaultSalineRainV243(field) || !!path.crossingGateV242 && !warAssaultCrossingOpenV242(field) || !!path.closedByV241 && field.posts.some(post => post.id === path.closedByV241 && post.done) && !field.posts.some(post => post.id === path.clearedByV243 && post.done) || path.opensAtV241 !== undefined && (field.elapsedV239 ?? 0) < path.opensAtV241 || !!path.blockedBy && !field.posts.some(post => post.id === path.blockedBy && post.done) ||
     warAssaultLayoutV238(field.layoutId)?.instability?.edgeId === path.id && warAssaultGalleryCollapsedV239(field);
+}
+export function warAssaultSalineRainV243(field: WarAssaultMapStateV238): boolean {
+  const rain = warAssaultLayoutV238(field.layoutId)?.salineRainV243, elapsed = field.elapsedV239 ?? 0;
+  return !!rain && elapsed >= rain.startsAt && elapsed < rain.endsAt;
 }
 export function warAssaultCrossingOpenV242(field: WarAssaultMapStateV238): boolean {
   const config = warAssaultLayoutV238(field.layoutId)?.crossingV242, window = field.crossingV242;
@@ -419,6 +488,25 @@ export function warAssaultCrossingOpenV242(field: WarAssaultMapStateV238): boole
 }
 export function warAssaultTerrainStatusV239(field: WarAssaultMapStateV238): string | null {
   const map = warAssaultLayoutV238(field.layoutId), hazard = map?.instability;
+  if (map?.diversionV243 && field.diversionV243) {
+    const saved = field.diversionV243, observed = saved.observedDisplacement;
+    const flood = field.posts.some(post => post.id === "brace-islet" && post.done) ? "Appuis assurés. "
+      : warAssaultGalleryCollapsedV239(field) ? "Crue : passage bas fermé ; rejoignez le guet par les îlots supérieurs. " : "Le passage bas est exposé à la crue ; les îlots supérieurs offrent un autre accès. ";
+    if (observed) return flood + `Patrouille vue à l’écart à l’échange ${observed.elapsed} par ${observed.observerTeamId}. Ce constat daté ne donne pas sa position actuelle ; vous pouvez intervenir au guet.`;
+    return flood + (saved.placedAtElapsed !== null ? `Fausse piste posée à l’échange ${saved.placedAtElapsed}. Aucun déplacement adverse encore constaté par le détachement.`
+      : "Posez la fausse piste à couvert, puis observez la patrouille depuis un passage visible. Sa réaction hors de vue reste inconnue.");
+  }
+  if (map?.arsenalV243 && field.arsenalV243) {
+    const saved = field.arsenalV243;
+    if (warAssaultSalineRainV243(field) && saved.explodedAtElapsed === null) return "Pluie salée : le chenal inférieur est submergé jusqu’à l’échange 58. L’accès supérieur reste praticable ; une formation déjà engagée peut se replier de son côté.";
+    if (saved.explodedAtElapsed !== null) return field.posts.some(post => post.id === "clear-life-ruins" && post.done)
+      ? "Chenal dégagé pour les secours. Le dépôt demeure détruit et l’ancien mandat reste un échec."
+      : "Dépôt détruit, chenal de vie condamné. U20 peut déblayer ce passage lors du secours ; l’accès supérieur subsiste.";
+    if (saved.guardedAtElapsed !== null) return `Surveillance confirmée à l’échange ${saved.guardedAtElapsed}. La distribution est coupée ; ramenez le détachement. Aucune arme n’a été prélevée.`;
+    if (saved.distributionStoppedAtElapsed !== null) return `Distribution coupée au contact à l’échange ${saved.distributionStoppedAtElapsed}. Les adversaires déjà entrés restent présents. Confirmez la surveillance du dépôt.`;
+    return saved.inspectedAtElapsed !== null ? "Raccord de distribution inspecté. Les armes demeurent verrouillées, leur propriétaire et leur provenance inconnus ; U20 peut fermer la vanne."
+      : "Râtelier à examiner au contact. Ni les armes ni leur provenance ne sont identifiées ; elles ne sont pas utilisables.";
+  }
   if (map?.liaisonV242 && field.liaisonV242) {
     const link = field.liaisonV242;
     const frost = field.posts.some(post => post.id === "clear-frost" && post.done) ? "Appuis antigel armés. "

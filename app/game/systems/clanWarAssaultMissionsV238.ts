@@ -1,3 +1,4 @@
+import { createWarAssaultDiversionV243, createWarAssaultArsenalV243, warAssaultPostIssueV243, warAssaultObjectivesV243, warAssaultFailureV243, stepWarAssaultDiversionV243 } from "./clanWarAssaultDiversionV243";
 import { createWarAssaultLiaisonV242, warAssaultPostIssueV242, warAssaultFailureV242, warAssaultObjectivesV242, stepWarAssaultLiaisonV242 } from "./clanWarAssaultLiaisonV242";
 import { createWarAssaultCargoV241, warAssaultCargoPendingV241, warAssaultCarriedCargoV241, warAssaultPostIssueV241,
   warAssaultLogisticsFailureV241, stepWarAssaultLogisticsV241, extractWarAssaultCargoV241 } from "./clanWarAssaultLogisticsV241";
@@ -23,11 +24,15 @@ export function warAssaultScenarioIssueV238(state: WarOperationsStateV115, targe
   if (warAssaultLayoutV238(intendedLayout)?.liaisonV242 && !rules.units.some(unit => unit.id === "W3-U05"))
     return "Le rôle source U05 manque : le guet local ne peut pas être créé ni repris sans sa population et ses capacités source.";
   if (scenarioId !== "CW120-A-OR-019") {
+    if (warAssaultLayoutV238(scenarioId)?.diversionV243 && !teamIds.some(id => state.teams.some(team => team.id === id && team.unitId === "W3-U01")))
+      return "La piste artificielle exige un pisteur U01 réellement affecté. Aucun éclaireur supplémentaire n’est créé sur le terrain.";
+    if (warAssaultLayoutV238(scenarioId)?.arsenalV243 && !teamIds.some(id => state.teams.some(team => team.id === id && ["W3-U01", "W3-U05"].includes(team.unitId))))
+      return "L’inspection du raccord demande un pisteur U01 ou un guetteur U05 réellement affecté.";
     if (warAssaultLayoutV238(scenarioId)?.cargoV241 && teamIds.filter(id => state.teams.some(team => team.id === id && team.unitId === "W3-U19" && team.members.filter(member => member.status === "fit").length >= 2)).length < 2)
       return "Le portage exige deux formations U19 réelles, avec au moins deux membres aptes chacune. Prévoyez aussi une escorte pour tenir le palier.";
     if (warAssaultLayoutV238(scenarioId)?.liaisonV242 && !teamIds.some(id => state.teams.some(team => team.id === id && ["W3-U01", "W3-U05", "W3-U28"].includes(team.unitId))))
       return "La liaison demande un pisteur U01, un guetteur U05 ou un messager U28 réellement affecté pour joindre les guetteurs locaux.";
-    const needsArtisan = warAssaultLayoutV238(scenarioId)?.posts.some(post => !post.optional && post.unitIdsV240?.includes("W3-U20"));
+    const needsArtisan = warAssaultLayoutV238(scenarioId)?.posts.some(post => !post.optional && post.unitIdsV240?.length === 1 && post.unitIdsV240[0] === "W3-U20");
     if (needsArtisan && !teamIds.some(id => state.teams.some(team => team.id === id && team.unitId === "W3-U20" && team.members.some(member => member.status === "fit"))))
       return "Ce contrat exige une équipe réelle d’artisans U20 dans le détachement. Aucun opérateur n’apparaît sur place.";
     return state.strandedAssaultSitesV238?.some(site => site.territoryId === targetId && site.layoutId === scenarioId)
@@ -64,6 +69,8 @@ export function createWarAssaultMapV238(state: WarOperationsStateV115, targetId:
     ...(map.cargoV241 ? { cargoV241: site?.cargoV241 ? structuredClone(site.cargoV241) : createWarAssaultCargoV241(layoutId)! } : {}),
     ...(map.interdictV241 ? { interdictV241: site?.interdictV241 ? structuredClone(site.interdictV241) : { observed: null, closedAtElapsed: null } } : {}),
     ...(liaisonV242 ? { liaisonV242 } : {}),
+    ...(map.diversionV243 ? { diversionV243: site?.diversionV243 ? structuredClone(site.diversionV243) : createWarAssaultDiversionV243() } : {}),
+    ...(map.arsenalV243 ? { arsenalV243: site?.arsenalV243 ? structuredClone(site.arsenalV243) : createWarAssaultArsenalV243() } : {}),
     ...(map.crossingV242 ? { crossingV242: site?.crossingV242 ? structuredClone(site.crossingV242) : { openedAtElapsed: null, closedAtElapsed: null, requiredTeamIds: [...teamIds], musteredTeamIds: [] } } : {}) };
 }
 function commandIssue(arena: WarAssaultV115, teamId: string): string | null {
@@ -120,7 +127,7 @@ export function commandWarAssaultPostV238(state: WarOperationsStateV115, teamId:
   const actor = live(arena, teamId); if (!actor) return fail(state, "La formation doit être sur le terrain.");
   const issue = commandIssue(arena, teamId); if (issue) return fail(state, issue);
   if (warAssaultCarriedCargoV241(arena, teamId)) return fail(state, "Déposez la charge à sa position réelle avant d’intervenir sur une porte.");
-  const contractIssue = warAssaultPostIssueV241(field, postId) ?? warAssaultPostIssueV242(field, postId, arena); if (contractIssue) return fail(state, contractIssue);
+  const contractIssue = warAssaultPostIssueV241(field, postId) ?? warAssaultPostIssueV242(field, postId, arena) ?? warAssaultPostIssueV243(field, postId); if (contractIssue) return fail(state, contractIssue);
   const map = warAssaultLayoutV238(field.layoutId)!, post = map.posts.find(item => item.id === postId), saved = field.posts.find(item => item.id === postId);
   if (!post || !saved || saved.done) return fail(state, "Ce dispositif n’attend plus d’intervention.");
   if (post.unitIdsV240 && !post.unitIdsV240.includes(actor.unitId)) return fail(state, "Cette intervention exige l’un des rôles indiqués sur le poste, réellement affecté au détachement.");
@@ -179,6 +186,7 @@ export function warAssaultObjectivesDoneV238(arena: WarAssaultV115): boolean {
   if (field.scenarioId === "CW120-A-OR-019") return (arena.supportV237?.patients ?? []).every(patient => patient.phase === "evacuated") &&
     field.origins.every(origin => (arena.extractedIds ?? []).includes(origin.actor.teamId!)) && !warAssaultCargoPendingV241(field.cargoV241);
   if (warAssaultContractFailureV240(arena)) return false;
+  const objectiveV243 = warAssaultObjectivesV243(arena); if (objectiveV243 !== null) return objectiveV243;
   const objectiveV242 = warAssaultObjectivesV242(arena); if (objectiveV242 !== null) return objectiveV242;
   if (field.cargoV241) return field.cargoV241.lots.every(lot => lot.phase === "returned" && lot.checkedAtElapsed !== null);
   if (field.interdictV241 && (!field.interdictV241.observed || field.interdictV241.closedAtElapsed === null)) return false;
@@ -187,6 +195,7 @@ export function warAssaultObjectivesDoneV238(arena: WarAssaultV115): boolean {
 /** A transmitted signal is a real contract failure, separate from a base
  * loss or generic time limit. Rescue sorties do not restart the old mandate. */
 export function warAssaultContractFailureV240(arena: WarAssaultV115): string | null {
+  const diversionFailure = warAssaultFailureV243(arena); if (diversionFailure) return diversionFailure;
   const missionFailure = warAssaultFailureV242(arena); if (missionFailure) return missionFailure;
   const logisticsFailure = warAssaultLogisticsFailureV241(arena); if (logisticsFailure) return logisticsFailure;
   const field = arena.mapV238, signal = warAssaultLayoutV238(field?.layoutId)?.signalV240;
@@ -236,7 +245,7 @@ export function stepWarAssaultMissionV238(before: WarAssaultV115, after: WarAssa
     const here = actor && warAssaultActorPointV238(actor, map.id), previous = prior && warAssaultActorPointV238(prior, map.id);
     const contested = after.actors.some(enemy => enemy.side === "rival" && enemy.hp > 0 && Math.hypot(warAssaultActorPointV238(enemy, map.id).x - node.x, warAssaultActorPointV238(enemy, map.id).height - node.height) <= 3);
     const interrupted = !actor || !here || !previous || actor.assaultCloak?.active ||
-      !!warAssaultPostIssueV242(field, post.id, after) ||
+      !!warAssaultPostIssueV242(field, post.id, after) || !!warAssaultPostIssueV243(field, post.id) ||
       post.unitIdsV240 && !post.unitIdsV240.includes(actor.unitId) || !warAssaultPostPoweredV240(field, post, (field.elapsedV239 ?? 0) + 1) ||
       Math.hypot(here.x - start.x, here.height - start.height) > .001 || Math.hypot(previous.x - start.x, previous.height - start.height) > .001 ||
       Math.hypot(here.x - node.x, here.height - node.height) > 2 || contested || shots.some(shot => shot.targetId === actor.id && shot.damage > 0);
@@ -262,8 +271,9 @@ export function stepWarAssaultMissionV238(before: WarAssaultV115, after: WarAssa
   }
   const logistics = stepWarAssaultLogisticsV241(before, after, next, fallenActors, rules);
   const liaison = stepWarAssaultLiaisonV242(before, after, logistics.field, events);
-  liaison.field.objectiveDone = warAssaultObjectivesDoneV238({ ...after, mapV238: liaison.field });
-  return { map: liaison.field, events: [...events, ...logistics.events, ...liaison.events] };
+  const diversion = stepWarAssaultDiversionV243(before, after, liaison.field, events, rules, fallenActors);
+  diversion.field.objectiveDone = warAssaultObjectivesDoneV238({ ...after, mapV238: diversion.field });
+  return { map: diversion.field, events: [...events, ...logistics.events, ...liaison.events, ...diversion.events] };
 }
 export function extractWarAssaultMapV238(arena: WarAssaultV115, teamId: string): WarAssaultMapStateV238 | undefined {
   const field = arena.mapV238; if (!field) return undefined;
