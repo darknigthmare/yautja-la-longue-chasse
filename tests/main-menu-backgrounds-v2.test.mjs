@@ -457,3 +457,69 @@ test("canon_resolver_refuses_unknown_and_out_of_place_xenomorph_subjects", () =>
   assert.throws(() => canon.check(["unicorn"], "fixture", true), /unknown canon subject unicorn/);
   assert.throws(() => canonResolver({ ...CANON, plateRules: [{ subject: "unicorn", match: "x" }] }), /unknown subject unicorn/);
 });
+
+// ---- lore 1:1 closure: canon line per plate, registry fauna, safety-friendly actor wording ----------
+/** Words that get an image request refused by the API safety system (ac-hunter-walk was refused with them). */
+const RISKY_WORDS = /\b(blood(y|ied)?|gore|gory|kill(s|ed|ing|er)?|slaughter\w*|murder\w*|corpses?|carcass(es)?|severed|decapitat\w*|dismember\w*|mutilat\w*|skulls?|troph(y|ies)|serrated|lethal|deadly|weapons?|victims?)\b/i;
+const riskyRequests = (queue) => queue.filter((x) => /^(actors|shared)\//.test(x.id) && RISKY_WORDS.test(x.prompt)).map((x) => `${x.id}: ${x.prompt.match(RISKY_WORDS)[0]}`);
+const platesWithoutCanon = (m) => m.backgrounds.flatMap((b) => b.plates.filter((p) => p.template === "PLATE" && !(p.canon ?? []).length).map((p) => `${b.id}/plate@${p.variant}`));
+/** Earth places: backgrounds whose painted plate carries a human-era, Earth-hunt or The Isles subject. */
+const earthPlaces = (m) => new Set(m.backgrounds.filter((b) => b.plates.some((p) => (p.canon ?? []).some((id) => /^(era-|earth-|isles-)/.test(id)))).map((b) => b.id));
+/** Animal actors without a canon subject (real Earth animals) placed outside an Earth place. */
+const offWorldEarthAnimals = (m) => {
+  const plain = new Set(m.actorLibrary.filter((a) => a.kind === "animal" && a.generated && !(a.canon ?? []).length).map((a) => a.id));
+  const earth = earthPlaces(m);
+  return m.backgrounds.flatMap((b) => b.layers.filter((l) => l.role === "actor" && plain.has(l.actor) && !earth.has(b.id)).map((l) => `${b.id}/${l.actor}`));
+};
+
+test("every_painted_plate_carries_a_canon_line_and_the_check_catches_a_missing_one", () => {
+  // Arrange
+  const broken = clone(M);
+  delete broken.backgrounds.find((b) => b.id === "MMB-072").plates.find((p) => p.template === "PLATE").canon;
+  // Act
+  const real = platesWithoutCanon(M), fixture = platesWithoutCanon(broken);
+  // Assert
+  assert.deepEqual(real, []);
+  assert.deepEqual(fixture, ["MMB-072/plate@day"]);
+});
+
+test("actor_and_shared_prompts_avoid_words_refused_by_the_image_safety_system", () => {
+  // Arrange: the wording refused for ac-hunter-walk (HTTP 400, safety system)
+  const refused = { id: "actors/ac-hunter-walk", prompt: "Actor: hunter with twin serrated wrist blades and small trophy bones at the belt." };
+  // Act
+  const real = riskyRequests(Q), fixture = riskyRequests([refused]);
+  // Assert
+  assert.deepEqual(real, []);
+  assert.deepEqual(fixture, ["actors/ac-hunter-walk: serrated"]);
+  // the hunter keeps its canon gear, described neutrally
+  const hunter = Q.find((x) => x.id === "actors/ac-hunter-walk").prompt;
+  for (const term of [/bio-mask/, /mesh-net bodysuit/, /wrist blades retracted/, /plasmacaster folded/, /combistick collapsed/]) assert.match(hunter, term);
+});
+
+test("real_earth_animals_only_on_earth_places_and_fauna_actors_name_their_canon", () => {
+  // Arrange
+  const broken = clone(M);
+  const bg = broken.backgrounds.find((b) => b.id === "MMB-014");
+  bg.layers.find((l) => l.role === "actor" && l.actor === "ac-kharha-walk").actor = "ac-bat-flutter";
+  // Act
+  const real = offWorldEarthAnimals(M), fixture = offWorldEarthAnimals(broken);
+  // Assert
+  assert.deepEqual(real, []);
+  assert.deepEqual(fixture, ["MMB-014/ac-bat-flutter"]);
+  for (const id of ["ac-hauler-beast-walk", "ac-raptor-glide", "ac-grazer-herd", "ac-desert-lizard", "ac-marsh-wader", "ac-kharha-walk", "ac-sand-mauler-walk", "ac-ice-fang-walk"]) {
+    assert.ok(M.actorLibrary.find((a) => a.id === id).canon?.length, `${id} has no canon subject`);
+  }
+});
+
+test("canon_subjects_are_sourced_and_none_comes_from_an_unverified_bestiary_sheet", () => {
+  // Arrange
+  const bad = (subjects) => Object.entries(subjects)
+    .filter(([, v]) => !["film", "bible", "project"].includes(v.status) || !v.source || /unverified|bestiary-sheet/i.test(v.source))
+    .map(([k]) => k);
+  // Act
+  const real = bad(CANON.subjects);
+  const fixture = bad({ ...CANON.subjects, flier: { status: "project", source: "prime-bestiary-sheet-1.png (canonicalFidelity unverified)", text: "x" } });
+  // Assert
+  assert.deepEqual(real, []);
+  assert.deepEqual(fixture, ["flier"]);
+});

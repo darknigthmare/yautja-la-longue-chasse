@@ -1,6 +1,6 @@
 {
  "version": 1,
- "doc": "Prompt-ready visual canon of the main-menu backgrounds (Predator franchise + this game's Bible). Read by scripts/build-menu-backgrounds-v2.mjs: plate prompts (PLATE generations only) get the subjects whose plateRules match the background (rule text = rig + role-layer texts + group + place; scope roles = role-layer texts only); lore or Yautja/xenomorph extras and shared elements get the subjects whose layerRules match their prompt; each actor of actors-v2.json lists its subjects in `canon`. Night/mood edits and layer cuts never carry canon (they edit an existing painting). Subjects describe how things look, they never add objects to a composition. xeno subjects are refused outside xenoCanonBackgrounds. No real actor, no film character, no logo: canonical designs only. `source` = Bible section (docs/campagne/BIBLE_DE_CAMPAGNE.md) or film; `status` = film (seen on screen), bible (decided by the project from canon), project (project invention, not canon).",
+ "doc": "Prompt-ready visual canon of the main-menu backgrounds (Predator franchise + this game's Bible). Read by scripts/build-menu-backgrounds-v2.mjs: plate prompts (PLATE generations only) get the subjects whose plateRules match the background (rule text = rig + role-layer texts + group + place; scope roles = role-layer texts only); lore or Yautja/xenomorph extras and shared elements get the subjects whose layerRules match their prompt (rules with `anyLayer` also apply to any other layer that names the species); each actor of actors-v2.json lists its subjects in `canon`. Night/mood edits and layer cuts never carry canon (they edit an existing painting). Subjects describe how things look, they never add objects to a composition. xeno subjects are refused outside xenoCanonBackgrounds. No real actor, no film character, no logo: canonical designs only. `source` = Bible section (docs/campagne/BIBLE_DE_CAMPAGNE.md) or film; `status` = film (seen on screen), bible (decided by the project from canon), project (project invention, not canon). Fauna: only franchise fauna (films) or the project registry (Bible « Montures » mobility catalogue, app/game/ecologyV8.ts hunt-planet ecology, The Isles fauna docs); real Earth animals only on Earth places.",
  "preface": "Predator-franchise canon (match these established designs; original composition, never a film still, no actor likeness, no logo):",
  "subjects": {
   "yautja-body": {
@@ -16,22 +16,22 @@
   "jungle-hunter-kit": {
    "status": "film",
    "source": "Predator (1987); Bible « Époque, cités, Matriarches, races » (Jungle Hunter = default race), MK-01, AR-01, PC-01",
-   "text": "Classic Jungle Hunter kit: smooth dark steel bio-mask with a rounded brow ridge and two triangular eye lenses, black mesh-net bodysuit, minimal dark bronze armour plates on chest, shoulders and shins, loincloth, a wrist gauntlet on each forearm with twin serrated wrist blades on the right one, one plasmacaster on an articulated mount on the LEFT shoulder (far side, barrel above the shoulder line), small trophy bones at the belt."
+   "text": "Classic Jungle Hunter kit: smooth dark steel bio-mask with a rounded brow ridge and two triangular eye lenses, black mesh-net bodysuit, minimal dark bronze armour plates on chest, shoulders and shins, loincloth, a wrist gauntlet on each forearm, the right one holding twin wrist blades retracted flat along the forearm, one plasmacaster folded on an articulated mount on the LEFT shoulder (far side, barrel above the shoulder line), small carved bone charms at the belt."
   },
   "unblooded-kit": {
    "status": "bible",
    "source": "Bible « Échelle des rangs » Level 1 Unblooded (mask, small wrist blade, combistick; plasma caster only at Blooded) and MK-13 training mask",
-   "text": "Unblooded rank kit: slimmer adolescent Yautja, shorter dreads with few rings; plain training bio-mask of copper-toned metal without ornaments or trophies, black mesh net with only a few light plates, one small wrist blade, a training spear or collapsed combistick; NO shoulder plasmacaster (energy weapons come only at Blooded)."
+   "text": "Unblooded rank kit: slimmer adolescent Yautja, shorter dreads with few rings; plain training bio-mask of copper-toned metal without ornaments, black mesh net with only a few light plates, one small wrist blade, a training spear or collapsed combistick; NO shoulder plasmacaster (plasma casters are granted only at Blooded)."
   },
   "youngling": {
    "status": "bible",
-   "source": "Bible « Échelle des rangs » Level 0 Youngling, « Enfance (Youngling) »; no on-screen Yautja child in the films (project depiction)",
-   "text": "Youngling, a Yautja child of nursery age: same species anatomy at child scale, oversized ridged head, four small tusked mandibles, short stubby dread quills without rings, mottled tan skin; simple hide wrap; no mask, no weapons, no armour."
+   "source": "Bible « Échelle des rangs » Level 0 Youngling (mask, blade and combistick come only at Unblooded) and Acte I R2-M001 (wooden practice tool); age range in « Seuils d'honneur » (proposed); no Yautja child is shown in any film, so the look is kept minimal (project depiction, flagged)",
+   "text": "Youngling, a Yautja child: the same species anatomy at child scale (mottled tan skin, four small tusked mandibles, short dread quills without rings), a plain hide wrap; no mask, no armour, no gauntlet; at most a wooden practice tool."
   },
   "elder": {
    "status": "film",
-   "source": "Alien vs. Predator (2004) Elder; Bible DR-05 elder dreads, MK-15 elder mask, « Échelle des rangs » Level 6",
-   "text": "Elder: aged but still massive Yautja, slightly stooped, very long grey dreadlocks fading to white with engraved silver-bronze rings near the roots, weathered paler skin, unmasked ridged face with four tusked mandibles unless the request names a ceremonial mask, long ceremonial cape of hide, trophy necklace of small skulls and teeth, tall carved staff-spear."
+   "source": "Alien vs. Predator (2004) Elder, unmasked in the film's last scene; Bible DR-05 elder dreads, MK-15 elder mask, « Échelle des rangs » Level 6; Bible « Référentiel lore 1:1 » (ceremonial mask worn by the Elders only during the rite, L-03)",
+   "text": "Elder: aged but still massive Yautja, slightly stooped, very long grey dreadlocks fading to white with engraved silver-bronze rings near the roots, weathered paler skin, long ceremonial cape of hide, necklace of carved bone and teeth charms, tall carved staff-spear. Unmasked by default (ridged face with four tusked mandibles, as the AVP Elder); masked only when the request names the rite: then the ceremonial mask of the Quatza-Rij rite, made of the beast's skin and bone, three circles on the forehead, no laser sight."
   },
   "temple-guard": {
    "status": "bible",
@@ -40,18 +40,8 @@
   },
   "hellhound": {
    "status": "film",
-   "source": "Predators (2010) hunting hounds of the Super Predators; Bible « Époque, cités, Matriarches, races » (chiens: modèle chiens des Super Predators) and « Chiens de chasse : commandes »",
-   "text": "Yautja hunting hound in the design of the Super Predators' hounds: big lean quadruped the size of a large boar, deep chest and powerful shoulders, long narrow wedge-shaped head with protruding tusks and many teeth, a crest of long backward-sweeping quills on the head and a row of tall quills down the spine, coarse dark grey-brown mottled hide, clawed feet; it stands and moves like a hunting dog on four legs, never sits upright like a statue or gargoyle, no wings."
-  },
-  "heavy-mount": {
-   "status": "project",
-   "source": "Project bestiary public/game/homeworld/v77/fauna/mounts-bestiary-sheet-1.png (Vorga'nari, heavy transport mount; canonicalFidelity unverified); Bible « Montures »",
-   "text": "Heavy transport mount of Yautja Prime (project bestiary): massive four-legged reptilian beast, beaked armoured head bearing long forward-curving horns, thick brown plated and scaled hide, short powerful clawed legs, heavy tail, leather harness straps and a bronze cargo frame."
-  },
-  "canopy-flier": {
-   "status": "project",
-   "source": "Project bestiary public/game/homeworld/v77/fauna/prime-bestiary-sheet-1.png (Zirr'vex, canopy flier; canonicalFidelity unverified)",
-   "text": "Flying hunter of Yautja Prime (project bestiary): large insect-like predator with a dark spiny armoured segmented body, narrow fanged head with small glowing eyes, two pairs of long translucent veined wings tinted turquoise, long thin legs trailing under the body."
+   "source": "Predators (2010) hunting hounds of the Super Predators (the Tracker's pack); Bible « Époque, cités, Matriarches, races » (chiens: modèle chiens des Super Predators) and « Chiens de chasse : commandes »; project registry app/game/ecologyV8.ts hell-hound-stalker (feral Yautja hound of Cinder-12)",
+   "text": "Yautja hunting hound in the design of the Super Predators' hounds: big lean quadruped the size of a large boar, deep chest and powerful shoulders, long narrow wedge-shaped head with protruding tusks and many teeth, a crest of long backward-sweeping quills on the head and a row of tall quills down the spine, leathery near-hairless dark grey-brown mottled hide, clawed feet; it stands and moves like a hunting dog on four legs, never sits upright like a statue or gargoyle, no wings, no armour or collar."
   },
   "yautja-prime": {
    "status": "bible",
@@ -66,7 +56,7 @@
   "yautja-trophy": {
    "status": "film",
    "source": "Predator (1987), Predator 2 (1990) trophy hunting; Bible « Trophées : usages »",
-   "text": "Yautja trophies: cleaned, polished skulls and spines of hunted beasts mounted on bronze pylons, posts or in carved niches, ordered like a hunter's record; no fresh gore, no human remains on display."
+   "text": "Yautja trophies: cleaned, polished skulls of hunted beasts mounted on bronze pylons, posts or in carved niches, ordered like a hunter's record; dry and clean like museum pieces, only alien beasts on display."
   },
   "yautja-statue": {
    "status": "film",
@@ -76,7 +66,7 @@
   "yautja-gear": {
    "status": "film",
    "source": "Predator (1987), Predator 2 (1990), AVP (2004); Bible « Biomasques » MK-01, « Armures » AR-01, « Canons plasma » PC-01, « Armes et accessoires »",
-   "text": "Yautja equipment: smooth metal bio-mask with an angular brow ridge and two dark eye lenses, black mesh-net bodysuit, segmented dark bronze armour plates, wrist gauntlet with twin serrated wrist blades, shoulder plasmacaster on an articulated arm, telescopic combistick spear, bladed smart disc."
+   "text": "Yautja equipment: smooth metal bio-mask with an angular brow ridge and two dark eye lenses, black mesh-net bodysuit, segmented dark bronze armour plates, wrist gauntlet with twin wrist blades, shoulder plasmacaster on an articulated arm, telescopic combistick spear, round smart disc."
   },
   "yautja-glyphs": {
    "status": "film",
@@ -160,6 +150,96 @@
    "status": "bible",
    "source": "Bible « Époque, cités » (the player is born in the films' era, 1987-2025)",
    "text": "Present-day Earth (the era of the films): contemporary buildings, vehicles and equipment, no futuristic technology, no legible signs or brands."
+  },
+  "stoneback": {
+   "status": "project",
+   "source": "Bible « Montures » (MOUNT-01..16) and the project mobility catalogue docs/campagne/mobilite/catalogue #39 Stoneback (« bête de trait »; replaces the Vorga'nari of an art sheet that no registry lists); V6 MOUNT-02 « Marcheur de basalte » (Homeworld, plateaux de basalte); no Yautja mount appears in the films",
+   "text": "Stoneback, the Yautja Prime draught beast: gigantic quadruped like an alien rhinoceros, back covered in layered stratified rock, a flat ram-like horn on the brow, short thick legs; when worked, a ritual leather harness and a bronze cargo frame."
+  },
+  "razorwing": {
+   "status": "project",
+   "source": "Bible « Montures » (MOUNT-01..16) and the project mobility catalogue docs/campagne/mobilite/catalogue #46 Razorwing (canyon, canopy, mountain) and app/game/ecologyV8.ts canopy-razorwing; replaces the Zirr'vex of an art sheet that no registry lists; no Yautja Prime flier appears in the films",
+   "text": "Razorwing, wild flier of the Yautja worlds: predatory flier with four sickle-shaped wings, dark body, long tail and a narrow armoured head; no saddle, no rider."
+  },
+  "kha-rha": {
+   "status": "project",
+   "source": "Bible « Montures » (MOUNT-01..16) and the project mobility catalogue docs/campagne/mobilite/catalogue #35 Kha'Rha (jungle, savanna, rocky desert, forest; species living wild in its biomes)",
+   "text": "Kha'Rha, wild beast of Yautja Prime's jungles: feline-reptilian quadruped with high shoulders, a mane of filaments, a wide jaw and natural plates along the back; wild, no saddle."
+  },
+  "sand-mauler": {
+   "status": "project",
+   "source": "Bible « Montures » (MOUNT-01..16) and the project mobility catalogue docs/campagne/mobilite/catalogue #38 Sand Mauler (desert, ash sea, salt flats); V6 MOUNT-03 « Coureur sableux » (Homeworld, Désert de Verre)",
+   "text": "Sand Mauler, desert beast of Yautja Prime: six legs, low torso, shovel-shaped head and side sails that feel vibrations, dark ochre hide; wild, no saddle."
+  },
+  "ice-fang": {
+   "status": "project",
+   "source": "Bible « Montures » (MOUNT-01..16) and the project mobility catalogue docs/campagne/mobilite/catalogue #40 Ice Fang (glacier, tundra, ice caves)",
+   "text": "Ice Fang, polar beast of Yautja Prime's cold crown: white-blue predator with four main legs and two stabiliser limbs, long gripping claws and translucent fangs, breath vapour; wild, no saddle."
+  },
+  "ash-horn": {
+   "status": "project",
+   "source": "Bible « Montures » (MOUNT-01..16) and the project mobility catalogue docs/campagne/mobilite/catalogue #49 Ash Horn (volcano, ash sea, natural forge); V6 MOUNT-01 « Porte-corne des cendres » (Homeworld, Marches de Cendre)",
+   "text": "Ash Horn, volcanic beast of Yautja Prime: basalt-skinned quadruped with glowing red fissures, a hollow horn glowing like an ember, cloven hooves and plates breathing steam; wild, no saddle."
+  },
+  "swamp-strider": {
+   "status": "project",
+   "source": "Bible « Montures » (MOUNT-01..16) and the project mobility catalogue docs/campagne/mobilite/catalogue #41 Swamp Strider (marsh, mangrove, toxic delta)",
+   "text": "Swamp Strider, marsh beast of Yautja Prime: long wading legs, dark armoured body, short neck and breathing sacs on its flanks, the silhouette of a predatory wading bird; wild, no saddle."
+  },
+  "forest-stalker": {
+   "status": "project",
+   "source": "Bible « Montures » (MOUNT-01..16) and the project mobility catalogue docs/campagne/mobilite/catalogue #37 Forest Stalker (canopy, tropical forest, overgrown ruins)",
+   "text": "Forest Stalker, tree-dwelling beast of Yautja Prime: slim arboreal feline body with six limbs, long prehensile tail and curved claws, dark spotted skin; wild, no saddle."
+  },
+  "quatza-rij": {
+   "status": "bible",
+   "source": "Bible « Quatza-Rij, symbole de clan, ordre de production » (silhouette deduced from the Elders' ceremonial mask), « Référentiel lore 1:1 » (homeworld creature of the Sideshow ceremonial-mask lore), L-02",
+   "text": "Quatza-Rij, the great predator of Yautja Prime's humid jungle: a large quadruped predator whose skull, horns and rough mottled skin match the Elders' ceremonial mask, as if the mask were cut from its head."
+  },
+  "vineback-grazer": {
+   "status": "project",
+   "source": "Project registry app/game/ecologyV8.ts vineback-grazer (Oseris-IV, Bible Acte V « Oseris-IV »); also the herd imported into the game preserve (Bible « Ancrage du joueur et planète réserve »: the player releases captured prey there)",
+   "text": "Vineback grazer of Oseris-IV: territorial alien herbivore living in herds, long legs, shoulder blades overgrown with living vines and moss, mottled green-brown hide."
+  },
+  "razorback-grazer": {
+   "status": "project",
+   "source": "Project registry app/game/ecologyV8.ts razorback-grazer (Nivalis-K, Bible Acte V « Nivalis-K »)",
+   "text": "Razorback grazer of Nivalis-K: polar alien herbivore with a jagged ridge along its back and tusks it scrapes on the ice, thick pale grey-blue hide."
+  },
+  "hook-beak": {
+   "status": "project",
+   "source": "Project registry app/game/ecologyV8.ts hook-beak (Naraka-Delta, Bible Acte V « Naraka-Delta »)",
+   "text": "Hook-beak of Naraka-Delta: tall alien wading creature with long legs, a long neck and a hooked beak, dull olive-grey plumage-like skin."
+  },
+  "quill-lizard": {
+   "status": "project",
+   "source": "Project registry app/game/ecologyV8.ts quill-lizard (Serekh-9, Bible Acte V « Serekh-9 »)",
+   "text": "Quill lizard of Serekh-9: low alien desert lizard whose curved quill-scales rise along its back, red-ochre sand colours."
+  },
+  "wavefin": {
+   "status": "project",
+   "source": "Project registry app/game/ecologyV8.ts wavefin (Pelagos-M, Bible Acte V « Pelagos-M »)",
+   "text": "Wavefin of Pelagos-M: sleek alien sea creature with a tall bony dorsal fin, leaping through foam, blue-grey and silver."
+  },
+  "rot-grazer": {
+   "status": "project",
+   "source": "Project registry app/game/ecologyV8.ts rot-grazer (Mycora-V, Bible Acte V « Mycora-V »)",
+   "text": "Rot grazer of Mycora-V: calm alien herbivore of the fungal forests, antler-like growths of sporulating wood on its head, pale spotted hide with small fungal caps."
+  },
+  "earth-jungle-hunt": {
+   "status": "film",
+   "source": "Predator (1987) Central American rainforest hunt; Bible « Proies humaines » (armed, worthy humans, from Blooded) and « Époque, cités » (the player lives in the films' era)",
+   "text": "Earth rainforest of the films' era as in Predator (1987): dense Central American tropical jungle, giant buttressed trees, lianas, mist and rain; only Earth plants and animals; no futuristic technology."
+  },
+  "earth-camp-hunt": {
+   "status": "bible",
+   "source": "Bible « Proies humaines » (armed, worthy humans) and « Chasseurs humains » (armed human teams of the films' era: Predator 1987, Predator 2018); camp seen from the hunter's high ground",
+   "text": "Earth wilderness of the films' era: an armed human expedition camp of canvas tents and campfires in a remote forested valley, present-day gear, no legible signs; only Earth plants and animals."
+  },
+  "isles-verdant": {
+   "status": "bible",
+   "source": "Bible « Modes multijoueur dédiés » avenant The Isles (fictional present-day Earth archipelago, 2020s); docs/campagne/ISLES_VERDANT_CHASSE_LIBRE_20261128.md (jungle: wild boars, jaguars, crocodiles) and ISLES_ARCHIPEL_ZONES_20261128.md (canopy: monkeys, harpy eagle)",
+   "text": "Verdant, the jungle island of The Isles: a present-day tropical Earth rainforest with palms, lianas and a waterfall pool; Earth fauna only (wild boars, jaguars, crocodiles, monkeys, parrots)."
   }
  },
  "plateRules": [
@@ -263,10 +343,53 @@
   {
    "subject": "era-modern",
    "ids": [
+    "MMB-073",
     "MMB-095",
+    "MMB-096",
     "MMB-097",
     "MMB-098"
    ]
+  },
+  {
+   "subject": "earth-jungle-hunt",
+   "ids": [
+    "MMB-072"
+   ]
+  },
+  {
+   "subject": "earth-camp-hunt",
+   "ids": [
+    "MMB-073"
+   ]
+  },
+  {
+   "subject": "isles-verdant",
+   "ids": [
+    "MMB-096"
+   ]
+  },
+  {
+   "subject": "quatza-rij",
+   "ids": [
+    "MMB-015",
+    "MMB-016"
+   ]
+  },
+  {
+   "subject": "stoneback",
+   "match": "\\bStoneback\\b"
+  },
+  {
+   "subject": "forest-stalker",
+   "match": "\\bForest Stalker\\b"
+  },
+  {
+   "subject": "razorwing",
+   "match": "\\bRazorwing\\b"
+  },
+  {
+   "subject": "ice-fang",
+   "match": "\\bIce Fang\\b"
   }
  ],
  "layerRules": [
@@ -280,7 +403,7 @@
   },
   {
    "subject": "yautja-body",
-   "match": "^(?!.*\\b(ship|dropship|banner|xenomorph|younglings?)\\b).*\\b(Yautja|hunters?|elders?)\\b"
+   "match": "^(?!.*\\b(ship|dropship|banner|xenomorph|younglings?)\\b).*\\b(Yautja(?! Prime)|hunters?|elders?)\\b"
   },
   {
    "subject": "elder",
@@ -305,6 +428,36 @@
   {
    "subject": "yautja-glyphs",
    "match": "\\bbanner\\b"
+  },
+  {
+   "subject": "stoneback",
+   "match": "\\bStoneback\\b",
+   "anyLayer": true
+  },
+  {
+   "subject": "razorwing",
+   "match": "\\bRazorwing\\b",
+   "anyLayer": true
+  },
+  {
+   "subject": "forest-stalker",
+   "match": "\\bForest Stalker\\b",
+   "anyLayer": true
+  },
+  {
+   "subject": "ice-fang",
+   "match": "\\bIce Fang\\b",
+   "anyLayer": true
+  },
+  {
+   "subject": "sand-mauler",
+   "match": "\\bSand Mauler\\b",
+   "anyLayer": true
+  },
+  {
+   "subject": "quatza-rij",
+   "match": "\\bQuatza-Rij\\b",
+   "anyLayer": true
   }
  ]
 }

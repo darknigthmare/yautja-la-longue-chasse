@@ -131,8 +131,11 @@ export function canonResolver(canon) {
   return {
     /** Subjects of a background plate from its rig, role texts, group and place. */
     plate: (b, roleTexts, xenoOk) => pick(plateRules, `${b.rig} ${roleTexts.join(" ")} group:${b.group} place:${b.place?.resumeLocation ?? ""}:${b.place?.detail ?? ""}`, b.id, xenoOk, roleTexts.join(" ")),
-    /** Subjects of an extra, shared element or other isolated layer from its prompt. */
-    layer: (prompt, xenoOk) => pick(layerRules, String(prompt ?? ""), null, xenoOk),
+    /**
+     * Subjects of an extra, shared element or other isolated layer from its prompt. `full` (lore or Yautja/xenomorph
+     * layers) applies every layer rule; any other layer only gets the `anyLayer` rules (species named in the prompt).
+     */
+    layer: (prompt, xenoOk, full = true) => pick(full ? layerRules : layerRules.filter((r) => r.anyLayer), String(prompt ?? ""), null, xenoOk),
     /** Validates an explicit subject list (actors). */
     check: (ids, who, xenoOk) => {
       for (const id of ids) {
@@ -282,8 +285,8 @@ export function build() {
   const canonData = readJson(`${DIR}/canon-v2.json`);
   const canon = canonResolver(canonData);
   const withCanon = (prompt, ids) => (ids.length ? `${prompt}\n${canon.line(ids)}` : prompt);
-  /** Lore or Yautja/xenomorph extras and shared elements carry the canon of their subject. */
-  const layerCanon = (l, xenoOk) => (l.lore || /\b(yautja|xenomorph)/i.test(l.prompt ?? "") ? canon.layer(l.prompt, xenoOk) : []);
+  /** Lore or Yautja/xenomorph extras and shared elements carry the canon of their subject; others only a named species. */
+  const layerCanon = (l, xenoOk) => canon.layer(l.prompt, xenoOk, !!l.lore || /\b(yautja|xenomorph)/i.test(l.prompt ?? ""));
 
   const sceneVerify = (src) => {
     if (!src) return { verified: false, codeRef: null };
