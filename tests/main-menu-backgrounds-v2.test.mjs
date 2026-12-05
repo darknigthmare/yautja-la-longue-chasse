@@ -15,7 +15,7 @@ import {
 import {
   parseArgs, selectLines, requestFields, DEFAULT_MODEL, EDIT_IMAGE_FIELD, ledgerEntry, mergeLedger, needsExport, exportLine
 } from "../scripts/generate-menu-backgrounds-v2.mjs";
-import { build, stripLead } from "../scripts/build-menu-backgrounds-v2.mjs";
+import { build, stripLead, canonResolver } from "../scripts/build-menu-backgrounds-v2.mjs";
 
 const DIR = "art-source/main-menu-backgrounds-v1";
 const loadManifest = () => JSON.parse(fs.readFileSync(`${DIR}/manifest.v2.json`, "utf8"));
@@ -394,4 +394,66 @@ test("runtime_data_from_v2_manifest_has_full_frame_role_boxes_and_actor_paths", 
     assert.equal(walker.a.t, "sheet");
     assert.deepEqual(Object.keys(walker.path).sort(), ["dir", "fromX", "loop", "pause", "s", "toX"]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+// ---- franchise visual canon ---------------------------------------------------
+/** Real performers and franchise designers: no prompt may name them (likeness guard). */
+const REAL_NAMES = [
+  "Schwarzenegger", "Kevin Peter Hall", "Danny Glover", "Gary Busey", "Bill Paxton", "Adrien Brody", "Alice Braga", "Topher Grace",
+  "Laurence Fishburne", "Brian Steele", "Derek Mears", "Ian Whyte", "Sanaa Lathan", "Boyd Holbrook", "Amber Midthunder",
+  "Dane DiLiegro", "Elle Fanning", "Dimitrius Schuster", "Stan Winston", "Steve Wang", "Giger"
+];
+const realNameIn = (text) => REAL_NAMES.find((n) => text.toLowerCase().includes(n.toLowerCase())) ?? null;
+const CANON = JSON.parse(fs.readFileSync(`${DIR}/canon-v2.json`, "utf8"));
+
+test("homeworld_plate_and_hunter_actor_prompts_carry_the_franchise_canon", () => {
+  // Arrange
+  const plate = Q.find((x) => x.id === "MMB-001/plate@day");
+  const hunter = Q.find((x) => x.id === "actors/ac-hunter-walk");
+  const hound = Q.find((x) => x.id === "actors/ac-hound-idle");
+  // Assert
+  for (const p of [plate, hunter, hound]) assert.match(p.prompt, /\nPredator-franchise canon \(match these established designs; original composition, never a film still, no actor likeness, no logo\): /);
+  for (const term of [/Yautja Prime, the Yautja homeworld/, /dark basalt/, /glyph motifs of dots and angular strokes/]) assert.match(plate.prompt, term);
+  for (const term of [/dreadlock-like quills/, /mottled/, /bio-mask/, /mesh-net bodysuit/, /wrist blades/, /plasmacaster/]) assert.match(hunter.prompt, term);
+  assert.match(hound.prompt, /Super Predators' hounds/);
+  assert.match(hound.prompt, /never sits upright/);
+});
+
+test("no_prompt_or_canon_subject_names_a_real_actor_and_the_guard_catches_one", () => {
+  // Arrange
+  const texts = [...Q.map((x) => [x.id, x.prompt]), ...Object.entries(CANON.subjects).map(([k, v]) => [`canon/${k}`, v.text])];
+  // Act
+  const hits = texts.filter(([, t]) => realNameIn(t)).map(([id, t]) => `${id}: ${realNameIn(t)}`);
+  // Assert
+  assert.deepEqual(hits, []);
+  assert.equal(realNameIn("Actor: a hunter played by Kevin Peter Hall."), "Kevin Peter Hall");
+});
+
+test("canon_only_on_new_paintings_and_xenomorph_canon_only_on_canon_places", () => {
+  // Arrange
+  const xenoSubjects = Object.entries(CANON.subjects).filter(([, v]) => v.xeno).map(([k]) => k);
+  const canonLine = /\nPredator-franchise canon /;
+  // Assert: cuts and plate edits keep the "this exact painting" wording without canon
+  assert.ok(Q.filter((x) => x.endpoint === "edits").every((x) => !canonLine.test(x.prompt)));
+  assert.ok(Q.filter((x) => /^l[0-3]-/.test(x.layerId)).every((x) => /^Layer separation of this exact painting/.test(x.prompt)));
+  for (const b of M.backgrounds) for (const p of b.plates) {
+    if (p.template !== "PLATE") assert.equal(p.canon, undefined, `${b.id}/plate@${p.variant}`);
+    if (!M.xenoCanonBackgrounds.includes(b.id)) assert.ok(!(p.canon ?? []).some((id) => xenoSubjects.includes(id)), `${b.id}: xenomorph canon`);
+  }
+  assert.ok(M.actorLibrary.filter((a) => a.generated && a.canon?.some((id) => xenoSubjects.includes(id))).every((a) => a.xeno));
+});
+
+test("canon_resolver_refuses_unknown_and_out_of_place_xenomorph_subjects", () => {
+  // Arrange
+  const canon = canonResolver(CANON);
+  const b = { id: "MMB-999", rig: "Interior view of a xenomorph hive with resin walls", group: "Z", place: null };
+  // Act
+  const outside = canon.plate(b, ["resin", "eggs"], false);
+  const inside = canon.plate(b, ["resin", "eggs"], true);
+  // Assert
+  assert.ok(!outside.includes("xeno-hive"));
+  assert.ok(inside.includes("xeno-hive"));
+  assert.throws(() => canon.check(["xeno-body"], "fixture", false), /outside a xenomorph-canon place/);
+  assert.throws(() => canon.check(["unicorn"], "fixture", true), /unknown canon subject unicorn/);
+  assert.throws(() => canonResolver({ ...CANON, plateRules: [{ subject: "unicorn", match: "x" }] }), /unknown subject unicorn/);
 });

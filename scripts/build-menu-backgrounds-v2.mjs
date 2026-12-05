@@ -6,6 +6,7 @@
  *   art-source/main-menu-backgrounds-v1/manifest.v1.json   (never modified)
  *   art-source/main-menu-backgrounds-v1/v2-authoring.json  (scene keys, day/night counterparts, pilots)
  *   art-source/main-menu-backgrounds-v1/actors-v2.json     (living-actor library and per-background placements)
+ *   art-source/main-menu-backgrounds-v1/canon-v2.json      (franchise visual canon: subjects, plate and layer rules)
  * Method: plate-first. One opaque plate per background and variant, then l0-sky / l1-far / l2-mid / l3-near are
  * edits ("layer separation") of that plate, full frame. Extras, shared elements and actors are generated separately.
  *   app/game/**  (only to verify that each menuSceneKey source token exists)
@@ -41,7 +42,7 @@ export const TEMPLATES_V2 = {
   /** Day plate (or the authored-variant plate): the whole scene in one image; every role layer is cut from it. */
   PLATE: [
     "Painted key art for a video game main menu, 3:2 landscape, one single coherent scene. {RIG}",
-    "Composition from back to front: (1) {SKY}; (2) far: {FAR}; (3) middle: {MID}; (4) foreground: {NEAR}.",
+    "Composition from back to front: (1) {SKY}; (2) far: {FAR}; (3) middle: {MID}; (4) foreground: {NEAR}.{CANON}",
     "The left 40% of the frame stays calm and low-detail (menu text goes there). No characters, no text, no logos, no film frames."
   ].join("\n"),
   /** Night plate (edit of the day plate) or a derived mood (edit of another background's plate). */
@@ -102,7 +103,7 @@ export const TEMPLATES_V2 = {
     "Motion: {MOTION}",
     "View: strict side view facing right (the game mirrors it for leftward moves), full body visible, same size in every frame.",
     "Style/medium: polished hand-painted 2D game art, realistic forms, crisp silhouette readable at 5% of the screen height. {RIG}",
-    "Actor: {PROMPT}",
+    "Actor: {PROMPT}{CANON}",
     "Constraints: no text, letters, numbers, logos, UI, watermark."
   ].join("\n")
 };
@@ -111,6 +112,39 @@ const sizeStr = ([w, h]) => `${w}x${h}`;
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
 const splitList = (s) => (s ? s.split(",").map((x) => x.trim()).filter(Boolean) : []);
 const dedupe = (xs) => [...new Set(xs)];
+
+/**
+ * Franchise visual canon (canon-v2.json). Returns the subject ids a plate or a layer prompt needs and the
+ * prompt line that carries them. Xenomorph subjects are dropped outside xenomorph-canon places.
+ */
+export function canonResolver(canon) {
+  const subjects = canon.subjects;
+  const compile = (rules) => rules.map((r) => {
+    if (!subjects[r.subject]) throw new Error(`canon-v2.json: rule names unknown subject ${r.subject}`);
+    return { ...r, re: r.match ? new RegExp(r.match, "i") : null };
+  });
+  const plateRules = compile(canon.plateRules), layerRules = compile(canon.layerRules);
+  const allowed = (id, xenoOk) => xenoOk || !subjects[id].xeno;
+  const pick = (rules, text, bgId, xenoOk, roles = text) => dedupe(rules
+    .filter((r) => (r.ids?.includes(bgId) || (r.re && r.re.test(r.scope === "roles" ? roles : text))) && !r.notIds?.includes(bgId))
+    .map((r) => r.subject)).filter((id) => allowed(id, xenoOk));
+  return {
+    /** Subjects of a background plate from its rig, role texts, group and place. */
+    plate: (b, roleTexts, xenoOk) => pick(plateRules, `${b.rig} ${roleTexts.join(" ")} group:${b.group} place:${b.place?.resumeLocation ?? ""}:${b.place?.detail ?? ""}`, b.id, xenoOk, roleTexts.join(" ")),
+    /** Subjects of an extra, shared element or other isolated layer from its prompt. */
+    layer: (prompt, xenoOk) => pick(layerRules, String(prompt ?? ""), null, xenoOk),
+    /** Validates an explicit subject list (actors). */
+    check: (ids, who, xenoOk) => {
+      for (const id of ids) {
+        if (!subjects[id]) throw new Error(`${who}: unknown canon subject ${id}`);
+        if (!allowed(id, xenoOk)) throw new Error(`${who}: xenomorph canon subject ${id} outside a xenomorph-canon place`);
+      }
+      return ids;
+    },
+    /** One prompt line (no leading newline), empty when no subject applies. */
+    line: (ids) => (ids.length ? `${canon.preface} ${ids.map((id) => subjects[id].text).join(" ")}` : "")
+  };
+}
 
 /** Pick the native canvas + centred crop band that best holds a target aspect ratio (max kept pixels). */
 export function chooseBand([tw, th]) {
@@ -245,6 +279,11 @@ export function build() {
   for (const id of auth.pilots) { const p = auth.backgrounds[id]?.pair; if (p) pilotSet.add(p); }
   const dayOnly = new Set(auth.dayOnlyLayers), nightOnly = new Set(auth.nightOnlyLayers);
   const emissiveRe = new RegExp(auth.emissiveKeywords.join("|"), "i");
+  const canonData = readJson(`${DIR}/canon-v2.json`);
+  const canon = canonResolver(canonData);
+  const withCanon = (prompt, ids) => (ids.length ? `${prompt}\n${canon.line(ids)}` : prompt);
+  /** Lore or Yautja/xenomorph extras and shared elements carry the canon of their subject. */
+  const layerCanon = (l, xenoOk) => (l.lore || /\b(yautja|xenomorph)/i.test(l.prompt ?? "") ? canon.layer(l.prompt, xenoOk) : []);
 
   const sceneVerify = (src) => {
     if (!src) return { verified: false, codeRef: null };
@@ -262,10 +301,11 @@ export function build() {
     if (!s.template) return { ...s, generated: false, variant: "both" };
     const lay = layoutFor(s);
     const tplKey = lay.template ?? s.template;
-    const body = fill(TEMPLATES_V2[tplKey], { ...lay.vars, W: lay.gen[0], H: lay.gen[1], RIG: v1.sharedRig, PROMPT: s.prompt });
+    const canonIds = layerCanon(s, false);
+    const body = fill(TEMPLATES_V2[tplKey], { ...lay.vars, W: lay.gen[0], H: lay.gen[1], RIG: v1.sharedRig, PROMPT: withCanon(s.prompt, canonIds) });
     const avoid = avoidList([defNeg[s.template]], neg, { lore: !!s.lore, extra: s.negativePrompt, xeno: false });
     return {
-      ...s, generated: true, variant: "both",
+      ...s, generated: true, variant: "both", ...(canonIds.length ? { canon: canonIds } : {}),
       gpt: { endpoint: "generations", size: sizeStr(lay.gen), background: "transparent", quality: "high", output_format: "png" },
       fullPrompt: composePrompt(body, avoid, lay.gen, true),
       source: `${DIR}/shared/${s.id}.png`,
@@ -286,7 +326,9 @@ export function build() {
     }
     const pivot = x.pivot ?? ACTOR_PIVOT[x.motion] ?? "feet bottom centre";
     const lay = layoutFor({ template: "ACTOR", frames: x.frames, cell: x.cell, pivot });
-    const body = fill(TEMPLATES_V2.ACTOR, { ...lay.vars, W: lay.gen[0], H: lay.gen[1], MOTION: ACTOR_MOTION[x.motion], RIG: ACTOR_RIG, PROMPT: x.prompt });
+    const canonIds = canon.check(x.canon ?? [], `actors-v2.json: ${x.id}`, !!x.xeno);
+    const CANON = canonIds.length ? `\n${canon.line(canonIds)}` : "";
+    const body = fill(TEMPLATES_V2.ACTOR, { ...lay.vars, W: lay.gen[0], H: lay.gen[1], MOTION: ACTOR_MOTION[x.motion], RIG: ACTOR_RIG, PROMPT: x.prompt, CANON });
     const avoid = avoidList(["NEG-SHEET"], neg, { lore: !!x.lore, extra: "film character, recognisable person, scenery behind the actor, ground plane, several different actors", xeno: !x.xeno });
     return {
       ...x, pivot, loop: x.loop ?? "loop", generated: true, template: "ACTOR",
@@ -352,13 +394,16 @@ export function build() {
     // plates owned by this background
     const plates = [];
     const owned = a.pair ? [base] : ["day", "night"];
+    // canon of a newly painted plate (edits keep the painting, so they carry none)
+    const plateCanon = canon.plate(b, ROLE_IDS.map((r) => rootContent(b.id, r)), !xeno);
     const plateLine = (variant, template, t, label, input, derived) => {
-      const vars = { RIG: t.rig, LABEL: label, SKY: t.sky, FAR: t.far, MID: t.mid, NEAR: t.near };
+      const canonIds = template === "PLATE" ? plateCanon : [];
+      const vars = { RIG: t.rig, LABEL: label, SKY: t.sky, FAR: t.far, MID: t.mid, NEAR: t.near, CANON: canonIds.length ? `\n${canon.line(canonIds)}` : "" };
       // edits keep a leading "Relight:" word only through the RIG/LABEL; every depth text loses its prefix and final period
       for (const k of ["SKY", "FAR", "MID", "NEAR"]) vars[k] = stripLead(vars[k]);
       const isEdit = template === "PLATE-EDIT";
       return {
-        id: "plate", role: "plate", variant, generated: true, template, rig: t.rig, derivedFrom: derived ?? undefined,
+        id: "plate", role: "plate", variant, generated: true, template, rig: t.rig, derivedFrom: derived ?? undefined, ...(canonIds.length ? { canon: canonIds } : {}),
         gpt: { endpoint: isEdit ? "edits" : "generations", size: sizeStr(GEN), background: "opaque", quality: "high", output_format: "png", ...(input ? { inputImage: input } : {}) },
         fullPrompt: composePrompt(fill(TEMPLATES_V2[template], vars), plateAvoid(b, xeno), GEN, false, isEdit),
         source: plateSource(b.id, variant), export: null, file: null
@@ -443,12 +488,13 @@ export function build() {
     const transparent = template !== "PLATE";
     const lay = layoutFor(l);
     const tplKey = lay.template ?? template;
-    const body = fill(TEMPLATES_V2[tplKey], { ...lay.vars, W: lay.gen[0], H: lay.gen[1], RIG: rig, PROMPT: l.prompt });
+    const canonIds = layerCanon(l, !xeno);
+    const body = fill(TEMPLATES_V2[tplKey], { ...lay.vars, W: lay.gen[0], H: lay.gen[1], RIG: rig, PROMPT: withCanon(l.prompt, canonIds) });
     const avoid = avoidList([defNeg[template]], neg, { lore: !!l.lore, extra: l.negativePrompt, xeno });
     // GPT Image ignores the requested placement of an isolated element: trim it and fit it in its box (see exportLine).
     const exp = lay.export.kind === "frame" ? { ...lay.export, extract: boxPx(l.box), fit: "trim-contain" } : lay.export;
     return {
-      ...common, variant: "both", generated: true, template: tplKey, rig, prompt: l.prompt,
+      ...common, variant: "both", generated: true, template: tplKey, rig, prompt: l.prompt, ...(canonIds.length ? { canon: canonIds } : {}),
       gpt: { endpoint: "generations", size: sizeStr(lay.gen), background: transparent ? "transparent" : "opaque", quality: "high", output_format: "png" },
       fullPrompt: composePrompt(body, avoid, lay.gen, transparent),
       source: sourceFor(b.id, l.id, "day"), export: exp, file: l.file
@@ -538,7 +584,7 @@ export function build() {
     status: "prompt-only; nothing generated yet",
     derivedFrom: `${DIR}/manifest.v1.json (unchanged)`,
     doc: `${DIR}/PILOTES_GPT_IMAGE.md`,
-    builtBy: "scripts/build-menu-backgrounds-v2.mjs (do not hand-edit: change v2-authoring.json, actors-v2.json or manifest.v1.json and rebuild)",
+    builtBy: "scripts/build-menu-backgrounds-v2.mjs (do not hand-edit: change v2-authoring.json, actors-v2.json, canon-v2.json or manifest.v1.json and rebuild)",
     generator: {
       tool: "ChatGPT image generation / OpenAI Images API (GPT Image); repo convention image_gen.imagegen (art-source/clan-ship-v1/generation.json)",
       apiModelDefault: "gpt-image-2.6-flare (scripts/generate-menu-backgrounds-v2.mjs --model; gpt-image-2 rejects background=transparent)",
@@ -568,6 +614,7 @@ export function build() {
     templates: TEMPLATES_V2,
     negativeBases: { ...neg, "LORE-GUARD": LORE_GUARD, "XENO-GUARD": XENO_GUARD },
     xenoCanonBackgrounds: [...XENO_OK],
+    canon: { source: `${DIR}/canon-v2.json`, preface: canonData.preface, subjects: canonData.subjects },
     sharedRig: v1.sharedRig,
     pilots: auth.pilots,
     pilotSiblings: [...pilotSet].filter((x) => !auth.pilots.includes(x)),
@@ -610,7 +657,8 @@ function pilotDoc(manifest, lines) {
   out.push("2. **Plaque de nuit** : édition de la plaque de jour « Same scene, same framing, at night » (opaque). Les paires (MMB-002 = nuit de MMB-001, MMB-019 de MMB-018, MMB-063 de MMB-062) : la plaque de nuit appartient au fond de nuit et part de la plaque de jour du fond de jour.");
   out.push("3. **Découpes** de chaque plaque (`edits`, l'image jointe est la plaque) : `l0-sky` opaque (ciel et brume seuls, tout ce qui est sous l'horizon remplacé par le ciel : il bouche les trous laissés entre les plans), `l1-far`, `l2-mid`, `l3-near` transparents, alignés au pixel.");
   out.push("4. **Exporter** : bande centrale 16:9 (1536×864 à y = 80), agrandie en 2560×1440 (Lanczos), WebP qualité 90. Les calques de rôle restent **plein cadre** (boîte [0, 0, 100, 100]). Seuls les éléments propres générés à part sont rognés à leur contenu et ajustés dans leur boîte.");
-  out.push("5. **Éléments animés, bibliothèque partagée et acteurs** : générés à part, isolés sur fond transparent (planches de sprites).", "");
+  out.push("5. **Éléments animés, bibliothèque partagée et acteurs** : générés à part, isolés sur fond transparent (planches de sprites).");
+  out.push("6. **Canon visuel** (`canon-v2.json`) : les plaques peintes (`generations`), les acteurs et les éléments yautja ou xénomorphes reçoivent une ligne « Predator-franchise canon » (anatomie, équipement par rang, chiens, vaisseaux, architecture, époques humaines), sourcée dans la Bible ou les films ; les éditions (nuit, ambiances) et les découpes n'en portent pas. Les sujets xénomorphes restent limités aux lieux canon.", "");
   out.push("Modèle par défaut : `gpt-image-2.6-flare` (`gpt-image-2` refuse `background: transparent`). Édition : `POST /v1/images/edits` multipart avec `image[]`, sans `input_fidelity`.", "");
   out.push("Via l'API : `node scripts/generate-menu-backgrounds-v2.mjs --pilots --dry-run` (affiche), puis sans `--dry-run` avec `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt OPENAI_API_KEY=proxy-injected` derrière le proxy. Les PNG sources restent hors de git ; leurs empreintes vont dans `sources.sha256.json` (versionné).", "");
   out.push("## Acteurs vivants", "");

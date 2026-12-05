@@ -1,6 +1,6 @@
 {
  "version": 1,
- "doc": "Living actors of the main-menu backgrounds (characters, animals, vehicles). Read by scripts/build-menu-backgrounds-v2.mjs. Library entries are generated once as isolated transparent sprite sheets (template ACTOR) and reused across backgrounds; entries with `shared` reuse an existing shared-library sheet (no request). Placement: groundY = % of frame height where the sprite's anchor (feet, waterline, flight line) sits; x = left edge % of the frame at rest (path start); scale = sprite height in % of frame height; depth = parallax factor of the plane it stands on; path (optional) = horizontal move fromX -> toX (left edge %, frame %) in s seconds, loop pingpong|wrap, pause s at each end; visibleIn restricts to day or night (default both). Lore: docs/campagne/BIBLE_DE_CAMPAGNE.md (xenomorphs only on canon places, no film characters, Unblooded do not hunt humans).",
+ "doc": "Living actors of the main-menu backgrounds (characters, animals, vehicles). Read by scripts/build-menu-backgrounds-v2.mjs. Library entries are generated once as isolated transparent sprite sheets (template ACTOR) and reused across backgrounds; entries with `shared` reuse an existing shared-library sheet (no request). Placement: groundY = % of frame height where the sprite's anchor (feet, waterline, flight line) sits; x = left edge % of the frame at rest (path start); scale = sprite height in % of frame height; depth = parallax factor of the plane it stands on; path (optional) = horizontal move fromX -> toX (left edge %, frame %) in s seconds, loop pingpong|wrap, pause s at each end; visibleIn restricts to day or night (default both). Canon: `canon` lists the visual-canon subjects of art-source/main-menu-backgrounds-v1/canon-v2.json appended to the actor prompt. Lore: docs/campagne/BIBLE_DE_CAMPAGNE.md (xenomorphs only on canon places, no film characters, Unblooded do not hunt humans).",
  "library": [
   {
    "id": "ac-hunter-walk",
@@ -13,7 +13,11 @@
     512
    ],
    "lore": true,
-   "prompt": "Adult Yautja hunter walking calmly: bio-mask, long dreadlocks, mesh net under bronze-and-bone armour plates, wrist gauntlet, combistick carried folded at the hip; heavy deliberate gait."
+   "prompt": "Adult Yautja hunter (Blooded) walking calmly, masked: bio-mask, long dreadlocks, mesh net under bronze armour plates, wrist gauntlets, shoulder plasmacaster folded down, combistick carried collapsed at the hip; heavy deliberate gait.",
+   "canon": [
+    "yautja-body",
+    "jungle-hunter-kit"
+   ]
   },
   {
    "id": "ac-unblooded-walk",
@@ -26,7 +30,11 @@
     512
    ],
    "lore": true,
-   "prompt": "Young Unblooded Yautja (adolescent, slimmer than an adult hunter, shorter dreadlocks, no bio-mask, light leather and bone training harness) walking with a plain wooden training spear on the shoulder."
+   "prompt": "Young Unblooded Yautja (adolescent, slimmer than an adult hunter, shorter dreadlocks) in a plain training bio-mask and a light mesh-and-hide harness, walking with a training spear on the shoulder.",
+   "canon": [
+    "yautja-body",
+    "unblooded-kit"
+   ]
   },
   {
    "id": "ac-youngling-run",
@@ -39,7 +47,10 @@
     384
    ],
    "lore": true,
-   "prompt": "Yautja youngling (a child: small, big head, short stubby dreadlocks, simple hide tunic, no armour, no mask) running playfully."
+   "prompt": "Yautja youngling (a child: small, big head, short stubby dreadlocks, simple hide tunic, no armour, no mask) running playfully.",
+   "canon": [
+    "youngling"
+   ]
   },
   {
    "id": "ac-elder-walk",
@@ -52,7 +63,11 @@
     512
    ],
    "lore": true,
-   "prompt": "Elder Yautja with very long grey-white dreadlocks, heavy hide cloak and bone ornaments, walking slowly with a tall carved staff planted at every second step."
+   "prompt": "Elder Yautja with very long grey-white dreadlocks, unmasked, heavy hide cloak and bone ornaments, walking slowly with a tall carved staff-spear planted at every second step.",
+   "canon": [
+    "yautja-body",
+    "elder"
+   ]
   },
   {
    "id": "ac-guard-idle",
@@ -65,7 +80,11 @@
     512
    ],
    "lore": true,
-   "prompt": "Yautja clan guard standing at attention holding a long extended combistick upright, bio-mask, heavy shoulder armour, short hide cape stirring in the wind; breathing, slow head turn."
+   "prompt": "Yautja Temple Guard standing at attention holding a long extended combistick upright, bio-mask, heavy shoulder armour, short hide cape stirring in the wind; breathing, slow head turn.",
+   "canon": [
+    "yautja-body",
+    "temple-guard"
+   ]
   },
   {
    "id": "ac-smith-hammer",
@@ -78,7 +97,11 @@
     384
    ],
    "lore": true,
-   "prompt": "Yautja smith seen in profile at a small stone anvil, leather apron over bare arms, raising and striking a glowing bronze blade with a heavy hammer; anvil and blade included in every frame."
+   "prompt": "Yautja smith seen in profile at a small stone anvil, unmasked, leather apron over the mesh net, bare forearms, raising and striking a glowing bronze blade with a heavy hammer; anvil and blade included in every frame.",
+   "canon": [
+    "yautja-body",
+    "yautja-face"
+   ]
   },
   {
    "id": "ac-sparring-pair",
@@ -91,7 +114,11 @@
     384
    ],
    "lore": true,
-   "prompt": "Two young Yautja sparring with wooden staffs in a loop: thrust, parry, step back, circle; both full body, side view, close together."
+   "prompt": "Two Unblooded Yautja of the pack sparring with wooden staffs in a loop: thrust, parry, step back, circle; both full body, side view, close together.",
+   "canon": [
+    "yautja-body",
+    "unblooded-kit"
+   ]
   },
   {
    "id": "ac-xeno-drone-crawl",
@@ -105,7 +132,10 @@
    ],
    "lore": false,
    "xeno": true,
-   "prompt": "Black xenomorph drone crawling low on all fours, elongated smooth head, dorsal tubes, whip tail with blade tip, glossy chitin."
+   "prompt": "Xenomorph drone crawling low on all fours, glossy black chitin, smooth elongated head, dorsal tubes, whip tail with blade tip.",
+   "canon": [
+    "xeno-body"
+   ]
   },
   {
    "id": "ac-viking-guard",
@@ -118,7 +148,10 @@
     512
    ],
    "lore": false,
-   "prompt": "Ninth-century Norse warrior walking through snow: round wooden shield on the back, spear, fur cloak, iron helmet without horns; anonymous, no recognisable person."
+   "prompt": "Ninth-century Norse warrior walking through snow: round wooden shield on the back, spear, fur cloak, iron helmet without horns; anonymous, no recognisable person.",
+   "canon": [
+    "era-841-norse"
+   ]
   },
   {
    "id": "ac-samurai-patrol",
@@ -131,7 +164,10 @@
     512
    ],
    "lore": false,
-   "prompt": "Feudal Japanese castle guard of the early 17th century walking on a rampart at night, lacquered armour, yari spear, holding a glowing paper lantern; anonymous."
+   "prompt": "Feudal Japanese castle guard of the early 17th century walking on a rampart at night, lacquered armour, yari spear, holding a glowing paper lantern; anonymous.",
+   "canon": [
+    "era-1629-japan"
+   ]
   },
   {
    "id": "ac-sailor-1715",
@@ -144,7 +180,10 @@
     512
    ],
    "lore": false,
-   "prompt": "Early 18th-century harbour sailor walking and carrying a small barrel on the shoulder: tricorne-less knit cap, loose shirt, waistcoat, breeches; anonymous."
+   "prompt": "Early 18th-century harbour sailor walking and carrying a small barrel on the shoulder: knit cap (no tricorne), loose linen shirt, waistcoat, breeches, bare feet or buckled shoes; anonymous.",
+   "canon": [
+    "era-1715-harbour"
+   ]
   },
   {
    "id": "ac-soldier-1942",
@@ -157,7 +196,10 @@
     512
    ],
    "lore": false,
-   "prompt": "1942 North-African desert airfield mechanic soldier walking: khaki shirt and shorts, cap, carrying a toolbox; anonymous, no insignia legible."
+   "prompt": "1942 North-African desert airfield mechanic soldier walking: khaki shirt and shorts, cap, carrying a toolbox; anonymous, no insignia legible.",
+   "canon": [
+    "era-1942-desert"
+   ]
   },
   {
    "id": "ac-soldier-patrol",
@@ -170,7 +212,10 @@
     512
    ],
    "lore": false,
-   "prompt": "Modern island-base soldier on night patrol walking with a rifle held low, helmet, rain poncho; anonymous, no insignia legible."
+   "prompt": "Modern island-base soldier on night patrol walking with a rifle held low, helmet, rain poncho; anonymous, no insignia legible.",
+   "canon": [
+    "era-modern"
+   ]
   },
   {
    "id": "ac-hound-walk",
@@ -183,7 +228,10 @@
     256
    ],
    "lore": true,
-   "prompt": "Yautja hunting hound: lean armoured quadruped, long jaws, rows of bony spines along the back, mottled grey-ochre hide, trotting."
+   "prompt": "Yautja hunting hound trotting: lean armoured quadruped like a huge boar-dog, long tusked jaws, crest of long quills on the head and down the spine, mottled grey-brown hide.",
+   "canon": [
+    "hellhound"
+   ]
   },
   {
    "id": "ac-hound-idle",
@@ -196,7 +244,10 @@
     384
    ],
    "lore": true,
-   "prompt": "Yautja hunting hound sitting on its haunches, long jaws open panting, rows of bony spines along the back, ears twitching, head turning slowly."
+   "prompt": "Yautja hunting hound standing alert on all four legs (not sitting), head low and forward, tusked jaws slightly open panting, quills along the head and spine rising and settling, head turning slowly.",
+   "canon": [
+    "hellhound"
+   ]
   },
   {
    "id": "ac-hauler-beast-walk",
@@ -209,7 +260,10 @@
     256
    ],
    "lore": true,
-   "prompt": "Massive horned beast of burden of the Yautja homeworld: armoured grey-brown hide, low wide body, short thick legs, bronze cargo frame strapped on its back, slow heavy walk."
+   "prompt": "Heavy horned transport mount of the Yautja homeworld (beast of burden): armoured brown hide, low wide body, short thick legs, beaked horned head, bronze cargo frame strapped on its back, slow heavy walk.",
+   "canon": [
+    "heavy-mount"
+   ]
   },
   {
    "id": "ac-raptor-glide",
@@ -222,7 +276,10 @@
     256
    ],
    "lore": true,
-   "prompt": "Large alien flying predator with leathery membranous wings, long tail and narrow toothed head, soaring and giving a slow wing beat."
+   "prompt": "Large flying insect-like predator of the Yautja homeworld with two pairs of long translucent turquoise-veined wings and a spiny armoured body, cruising with rapid wing beats and short glides.",
+   "canon": [
+    "canopy-flier"
+   ]
   },
   {
    "id": "ac-grazer-herd",
@@ -365,7 +422,10 @@
     256
    ],
    "lore": false,
-   "prompt": "American bison walking slowly across grassland, huge shaggy shoulders, head low."
+   "prompt": "American bison walking slowly across grassland, huge shaggy shoulders, head low.",
+   "canon": [
+    "era-1719-plains"
+   ]
   },
   {
    "id": "ac-yautja-skiff",
@@ -378,7 +438,10 @@
     256
    ],
    "lore": true,
-   "prompt": "Small Yautja shuttle-skiff hovering: organic predatory hull of dark bronze like a marine creature, two turquoise engine glows pulsing, gentle up-down bob."
+   "prompt": "Small Yautja skiff (the clan's river and highland skiff) hovering: organic predatory hull of dark bronze like a marine creature, two turquoise engine glows pulsing, gentle up-down bob.",
+   "canon": [
+    "yautja-ship"
+   ]
   },
   {
    "id": "ac-fighter-flyby",
@@ -391,7 +454,10 @@
     192
    ],
    "lore": true,
-   "prompt": "Small Yautja attack ship in flight, side view heading right, curved predatory hull like a bird of prey, engine trail flickering."
+   "prompt": "Small Yautja attack ship in flight, side view heading right, curved predatory hull like a bird of prey, engine trail flickering.",
+   "canon": [
+    "yautja-ship"
+   ]
   },
   {
    "id": "ac-maint-drone",
@@ -404,7 +470,10 @@
     256
    ],
    "lore": true,
-   "prompt": "Small Yautja maintenance drone: bronze disc with three hanging bone-like probes and one blinking turquoise light, hovering and bobbing."
+   "prompt": "Small Yautja service drone (project design, not from the films): ribbed bronze disc with three hanging bone-like probes and one blinking turquoise light, hovering and bobbing.",
+   "canon": [
+    "yautja-tech"
+   ]
   },
   {
    "id": "ac-fishing-boat",
@@ -417,7 +486,10 @@
     384
    ],
    "lore": false,
-   "prompt": "Small wooden tropical fishing boat with a cabin and a short mast with a lamp, rocking gently on water; waterline at the bottom of each frame."
+   "prompt": "Small wooden tropical fishing boat with a cabin and a short mast with a lamp, rocking gently on water; waterline at the bottom of each frame.",
+   "canon": [
+    "era-modern"
+   ]
   },
   {
    "id": "ac-sailing-ship",
@@ -430,7 +502,10 @@
     384
    ],
    "lore": false,
-   "prompt": "Early 18th-century three-masted merchant sailing ship at anchor, sails furled, rocking gently; waterline at the bottom of each frame; no flags with readable symbols."
+   "prompt": "Early 18th-century three-masted merchant sailing ship at anchor, sails furled, rocking gently; waterline at the bottom of each frame; no flags with readable symbols.",
+   "canon": [
+    "era-1715-harbour"
+   ]
   },
   {
    "id": "ac-patrol-boat",
@@ -443,7 +518,10 @@
     192
    ],
    "lore": false,
-   "prompt": "Modern grey military patrol boat moving with a small white bow wake, searchlight on the roof; no legible markings."
+   "prompt": "Modern grey military patrol boat moving with a small white bow wake, searchlight on the roof; no legible markings.",
+   "canon": [
+    "era-modern"
+   ]
   },
   {
    "id": "ac-car-drive",
@@ -456,7 +534,10 @@
     192
    ],
    "lore": false,
-   "prompt": "Modern compact car driving, side view, headlights and tail lights on, wheels turning; no logos or plates."
+   "prompt": "Modern compact car driving, side view, headlights and tail lights on, wheels turning; no logos or plates.",
+   "canon": [
+    "era-modern"
+   ]
   },
   {
    "id": "ac-plane-1942",
@@ -469,7 +550,10 @@
     192
    ],
    "lore": false,
-   "prompt": "1942 single-engine propeller fighter plane in flight, side view heading right, propeller blur, desert camouflage; no legible insignia."
+   "prompt": "1942 single-engine propeller fighter plane in flight, side view heading right, propeller blur, desert camouflage; no legible insignia.",
+   "canon": [
+    "era-1942-desert"
+   ]
   },
   {
    "id": "ac-hunter-watch",
