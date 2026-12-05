@@ -76,7 +76,7 @@ test('every existing source, preference, pack and codex record keeps its complet
  const ids=new Set(baseline.assets.ids),packs=new Set(baseline.packs.ids);
  const projections={
   assets:library.RECENT_SPRITE_ASSETS_V85.filter(asset=>ids.has(asset.id)),
-  preferred:library.RECENT_SPRITE_PREFERRED_V85,
+  preferred:library.RECENT_SPRITE_PREFERRED_V85.filter(asset=>ids.has(asset.id)),
   packs:library.RECENT_SPRITE_LIBRARY_V85.packs.filter(pack=>packs.has(pack.id)),
   codex:codex.RECENT_SPRITE_CODEX_V85.filter(record=>ids.has(record.source.id)),
  };
@@ -88,11 +88,17 @@ test('every existing source, preference, pack and codex record keeps its complet
  assert.equal(baseline.assets.count,3158);
  assert.equal(baseline.preferred.count,2784);
  assert.equal(baseline.packs.count,78);
- const added=library.RECENT_SPRITE_ASSETS_V85.filter(asset=>!ids.has(asset.id));
+ // Project the immutable baseline in current order; unrelated later packs may
+ // be added without changing any existing record or the exact V182 selection.
+ const packIds=new Set(manifest.packs.map(pack=>pack.id));
+ const added=library.RECENT_SPRITE_ASSETS_V85.filter(asset=>packIds.has(asset.packId));
  assert.deepEqual(added,assets);
- assert.equal(library.RECENT_SPRITE_ASSETS_V85.length,3168);
- assert.equal(library.RECENT_SPRITE_LIBRARY_V85.packs.length,79);
- assert.equal(new Set(library.RECENT_SPRITE_ASSETS_V85.map(asset=>asset.id)).size,3168);
+ assert.deepEqual(codex.RECENT_SPRITE_CODEX_V85.filter(record=>packIds.has(record.source.packId)).map(record=>record.source),assets);
+ assert.deepEqual(library.RECENT_SPRITE_LIBRARY_V85.packs.filter(pack=>packIds.has(pack.id)),manifest.packs);
+ assert.equal(new Set(library.RECENT_SPRITE_ASSETS_V85.map(asset=>asset.id)).size,library.RECENT_SPRITE_ASSETS_V85.length);
+ assert.equal(new Set(library.RECENT_SPRITE_LIBRARY_V85.packs.map(pack=>pack.id)).size,library.RECENT_SPRITE_LIBRARY_V85.packs.length);
+ assert(assets.every(asset=>!ids.has(asset.id)));
+ assert(manifest.packs.every(pack=>!packs.has(pack.id)));
  assert.equal(new Set(assets.map(asset=>asset.identityId)).size,10);
  assert(assets.every(asset=>!projections.assets.some(previous=>previous.identityId===asset.identityId)));
 });

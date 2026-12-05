@@ -7,7 +7,7 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 import { APP_ORIGIN, documentPolicy } from "../desktop/protocol.mjs";
 import { prepareArchiveDlcRuntime } from "./prepare-archive-dlc-runtime.mjs";
-import { FILM_STATIC_PORTRAITS_20261204 } from "./lib/archive-film-visuals-20261204.mjs";
+import { FILM_READER_PORTRAITS } from "./lib/archive-film-visuals-20261204.mjs";
 
 const output = process.env.FILM_VISUAL_QA_OUTPUT || "outputs/qa-film-static-portraits-20261204";
 const ids = ["predator-2-1990", "killer-of-killers", "avp-2004-predator"];
@@ -23,11 +23,11 @@ async function pinTree(dir, displayDir) { for (const entry of await readdir(dir,
   const file = path.join(dir, entry.name), displayPath = path.join(displayDir, entry.name);
   if (entry.isDirectory()) await pinTree(file, displayPath); else if (entry.isFile()) await pin(file, displayPath, "prepared-runtime");
 } }
-for (const file of ["scripts/qa-film-visuals-20261204.mjs", "scripts/prepare-archive-dlc-runtime.mjs", "scripts/lib/archive-film-visuals-20261204.mjs", "scripts/lib/avp-film-visuals-20261204.mjs", "app/game/data/archiveDlcCatalogue.json", "desktop/protocol.mjs", "dlc/predator-2-1990/recovered-art-v0.2.0/provenance.json", "dlc/killer-of-killers/recovered-art-through-v0.4.0/provenance.json", "dlc/killer-of-killers/recovered-art-through-v0.4.0/semantic-selection.json", "production/lost-assets-recovery-20261204/campaign-films/portrait-reuse.json", ...new Set(FILM_STATIC_PORTRAITS_20261204.map(portrait => portrait.provenancePath)), ...FILM_STATIC_PORTRAITS_20261204.map(portrait => "public" + portrait.src)]) await pin(file);
+for (const file of ["scripts/qa-film-visuals-20261204.mjs", "scripts/prepare-archive-dlc-runtime.mjs", "scripts/lib/archive-film-visuals-20261204.mjs", "scripts/lib/kok-ursa-profile-20261205.mjs", "scripts/lib/predator2-harrigan-portrait-20261205.mjs", "scripts/lib/avp-film-visuals-20261204.mjs", "app/game/data/archiveDlcCatalogue.json", "desktop/protocol.mjs", "dlc/predator-2-1990/recovered-art-v0.2.0/provenance.json", "dlc/killer-of-killers/recovered-art-through-v0.4.0/provenance.json", "dlc/killer-of-killers/recovered-art-through-v0.4.0/semantic-selection.json", "production/lost-assets-recovery-20261204/campaign-films/portrait-reuse.json", ...new Set(FILM_READER_PORTRAITS.map(portrait => portrait.provenancePath)), ...FILM_READER_PORTRAITS.map(portrait => "public" + portrait.src), ...FILM_READER_PORTRAITS.flatMap(portrait => (portrait.sourceReferences || []).map(reference => "public" + reference.src))]) await pin(file);
 for (const id of ids) await pinTree(path.join(runtimeRoot, id), "public/game/dlc/" + id);
 const report = { schema: "yautja.film-visual-recovery.browser.v1", status: "FAIL", inputs, checks, errors, httpErrors,
   preparedInputPaths: "Prepared-reader inputs use their public route as logical path, including when a temporary runtime root is supplied.",
-  scope: "Real prepared Predator 2 V0.3, Killer of Killers V0.5 and AVP V0.5 players under desktop CSP. Three existing static portraits loaded from their original public paths with response hashes verified. Real start/codex/buttons and movement; native drawImage calls observed. Later chapters/rooms use existing QA state access, not a campaign playthrough. Bridge owner storage/pause checked. Does not certify completed campaigns, film fidelity, or new artistic animation quality." };
+  scope: "Real prepared Predator 2 V0.3, Killer of Killers V0.5 and AVP V0.5 players under desktop CSP. Three historical static portraits and the Ursa/Harrigan candidates loaded from their original public paths with response hashes verified. Real start/codex/buttons and movement; native drawImage calls observed. Later chapters/rooms use existing QA state access, not a campaign playthrough. Bridge owner storage/pause checked. Does not certify completed campaigns, film fidelity, or new artistic animation quality." };
 let origin;
 const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml" };
 const server = createServer(async (req, res) => {
@@ -70,7 +70,7 @@ async function drawn(suffix) { await page.waitForFunction(path => window.__filmD
 async function clearDraws() { await page.evaluate(() => { window.__filmDraws.length = 0; }); }
 async function screenshot(name) { await page.screenshot({ path: path.join(output, name + ".png"), fullPage: false }); }
 async function fixedPortraits(packId) {
-  const selected = FILM_STATIC_PORTRAITS_20261204.filter(portrait => portrait.packId === packId);
+  const selected = FILM_READER_PORTRAITS.filter(portrait => portrait.packId === packId);
   const section = page.locator("[data-archive-film-portraits]"); assert.equal(await section.count(), 1);
   assert.equal(await section.locator("[data-archive-film-portrait]").count(), selected.length);
   for (const portrait of selected) {
@@ -138,7 +138,8 @@ try {
   await page.locator('[data-archive-action="menu"]').click(); await page.locator('[data-archive-action="codex"]').click();
   assert.equal(await page.locator('[data-archive-film-portrait="city-hunter"]').count(), 1);
   assert.match(await page.locator('[data-archive-film-portrait="city-hunter"]').innerText(), /adaptation NECA/);
-  mark("predator2-codex-reopens-one-neca-portrait-with-source-provenance");
+  assert.equal(await page.locator('[data-archive-film-portrait="harrigan"]').count(), 1);
+  mark("predator2-codex-reopens-neca-and-harrigan-portraits-with-source-provenance");
   await page.locator("[data-predator2-recovered-art] summary").click();
   const recovered = page.locator("[data-predator2-recovered-art] img"); assert.equal(await recovered.count(), 46);
   for (const image of await recovered.all()) await image.scrollIntoViewIfNeeded();
@@ -175,8 +176,9 @@ try {
   await page.locator("#galleryClose").click(); await page.locator("#galleryBtn").click();
   assert.equal(await page.locator('[data-archive-film-portrait="oni"]').count(), 1);
   assert.equal(await page.locator('[data-archive-film-portrait="warlord"]').count(), 1);
+  assert.equal(await page.locator('[data-archive-film-portrait="ursa"]').count(), 1);
   assert.equal(await page.evaluate(() => JSON.stringify(window.__KOK_TEST__.state.gallery)), rewards);
-  mark("kok-gallery-reopens-two-fixed-portraits-without-adding-rewards");
+  mark("kok-gallery-reopens-three-fixed-portraits-without-adding-rewards");
   await page.locator("[data-kok-recovered-art] summary").click();
   const kokSources = page.locator("[data-kok-recovered-art] img"); assert.equal(await kokSources.count(), 56);
   for (const image of await kokSources.all()) await image.scrollIntoViewIfNeeded();

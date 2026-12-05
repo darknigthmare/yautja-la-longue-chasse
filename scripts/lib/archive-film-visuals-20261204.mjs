@@ -1,4 +1,7 @@
 /** Runtime-only connections for delivered art. The recovered players and source images stay byte-identical. */
+import { createKokUrsaProfile, KOK_URSA_READER_PORTRAIT_20261205 } from "./kok-ursa-profile-20261205.mjs";
+import { PREDATOR2_HARRIGAN_READER_PORTRAIT_20261205 } from "./predator2-harrigan-portrait-20261205.mjs";
+
 export const FILM_STATIC_PORTRAITS_20261204 = Object.freeze([
   Object.freeze({
     id: "city-hunter", packId: "predator-2-1990", label: "City Hunter masqué · adaptation NECA",
@@ -30,6 +33,8 @@ export const FILM_STATIC_PORTRAITS_20261204 = Object.freeze([
   }),
 ]);
 
+export const FILM_READER_PORTRAITS = Object.freeze([...FILM_STATIC_PORTRAITS_20261204, KOK_URSA_READER_PORTRAIT_20261205, PREDATOR2_HARRIGAN_READER_PORTRAIT_20261205]);
+
 /** A DOM-only consultation panel. These stills never enter the combat image banks. */
 export function appendFilmStaticPortraits(container, portraits) {
   if (!container || !portraits.length || container.querySelector("[data-archive-film-portraits]")) return;
@@ -53,13 +58,24 @@ export function appendFilmStaticPortraits(container, portraits) {
     links.style.cssText = "display:flex;flex-wrap:wrap;gap:12px";
     for (const [text, href] of [
       ["Image source", portrait.src],
-      ["Provenance", "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/55814456bd4751b6a36c6f98aca3b09566f3b978/" + portrait.provenancePath],
+      ...(portrait.provenanceCommit === null ? [] : [["Provenance", "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/" + (portrait.provenanceCommit || "55814456bd4751b6a36c6f98aca3b09566f3b978") + "/" + portrait.provenancePath]]),
       [portrait.referenceLabel, portrait.referenceUrl],
+      ...(portrait.sourceReferences || []).map(reference => [reference.label, reference.src]),
     ]) {
       const link = document.createElement("a"); link.textContent = text; link.href = href;
       link.target = "_blank"; link.rel = "noopener noreferrer"; link.style.color = "#b3df8b"; links.append(link);
     }
-    caption.append(label, description, links); figure.append(image, caption); grid.append(figure);
+    caption.append(label, description, links);
+    if (portrait.provenanceCommit === null) {
+      const source = document.createElement("p"), details = document.createElement("details"), summary = document.createElement("summary");
+      source.textContent = "Portrait candidat · nouvelle génération";
+      details.dataset.provenanceStatus = "source-fingerprint"; details.style.cssText = "font-size:11px;overflow-wrap:anywhere";
+      summary.textContent = "Identité et provenance";
+      const fingerprint = document.createElement("p"), sourcePath = document.createElement("p");
+      fingerprint.textContent = "SHA-256 : " + portrait.sha256; sourcePath.textContent = "Dossier source : " + portrait.provenancePath;
+      details.append(summary, fingerprint, sourcePath); caption.append(source, details);
+    }
+    figure.append(image, caption); grid.append(figure);
   }
   section.append(title, note, grid);
   const before = [...container.children].find(child => child.tagName === "H2" || child.classList.contains("galleryitem"));
@@ -558,7 +574,7 @@ export function createKokVisuals({ state, ctx, assets, images, animImages, suppo
 }
 
 export function adaptFilmVisuals(source, id) {
-  const portraits = FILM_STATIC_PORTRAITS_20261204.filter(portrait => portrait.packId === id);
+  const portraits = FILM_READER_PORTRAITS.filter(portrait => portrait.packId === id);
   if (id === "predator-2-1990" && source.includes("window.__predator2={state,DATA}")) {
     if (!source.includes("function draw()") || !source.includes("window.openCodex=()=>")) throw new Error("Predator 2 visual source changed");
     return source + `\n// Delivered art connected without changing the V0.3 simulation or save schema.\nconst archiveP2Visuals = (${createPredator2Visuals.toString()})({state,ctx,playerWeapon,portraits:${JSON.stringify(portraits)},appendPortraits:(${appendFilmStaticPortraits.toString()})});
@@ -566,11 +582,13 @@ const archiveP2Draw = draw; draw = () => {archiveP2Draw();archiveP2Visuals.drawE
 const archiveP2Codex = window.openCodex; window.openCodex = () => {archiveP2Codex();archiveP2Visuals.illustrateCodex()};\n`;
   }
   if (id === "killer-of-killers" && source.includes("const CONTENT=") && source.includes("function drawEnemies()")) {
-    if (!source.includes("function drawCryo(W,H)") || !source.includes("const ASSET=window.KOK_ASSET_DATA")) throw new Error("Killer of Killers visual source changed");
+    if (!source.includes("function drawCryo(W,H)") || !source.includes("const ASSET=window.KOK_ASSET_DATA") || !source.includes("function renderIntel()") || !source.includes("function actorSlug()")) throw new Error("Killer of Killers visual source changed");
     return source + `\n// Existing V0.5 actor/support art; no replacements for generic enemies or aircraft.\nconst archiveKokVisuals = (${createKokVisuals.toString()})({state,ctx,assets:ASSET,images,animImages,supportImages,bgImages,imgLoad,getRoom:room,portraits:${JSON.stringify(portraits)},appendPortraits:(${appendFilmStaticPortraits.toString()})});
 drawEnemies = archiveKokVisuals.drawEnemies; drawCompanions = archiveKokVisuals.drawCompanions; drawCryo = archiveKokVisuals.drawCryo;
 const archiveKokBackground = backgroundForTheme; backgroundForTheme = theme => archiveKokVisuals.background(theme,archiveKokBackground);
-const archiveKokGallery = buildGallery; buildGallery = () => {archiveKokGallery();archiveKokVisuals.illustrateGallery(${JSON.stringify(KOK_RECOVERED_VISUALS)})};\n`;
+const archiveKokGallery = buildGallery; buildGallery = () => {archiveKokGallery();archiveKokVisuals.illustrateGallery(${JSON.stringify(KOK_RECOVERED_VISUALS)})};
+const archiveKokUrsaProfile = (${createKokUrsaProfile.toString()})({portrait:${JSON.stringify(KOK_URSA_READER_PORTRAIT_20261205)},getActorSlug:actorSlug,getNativeSrc:()=>images[actorSlug()]?.src||""});
+const archiveKokIntel = renderIntel; renderIntel = () => {archiveKokIntel();archiveKokUrsaProfile.refresh()}; archiveKokUrsaProfile.refresh();\n`;
   }
   return source;
 }
