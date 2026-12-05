@@ -820,6 +820,7 @@ export interface SaveGame {
   homeworldWildsV229?: import("./systems/homeworldWildsV229").HomeworldWildsV229;
   homeworldHuntsV242?: import("./systems/homeworldHuntsV242").HuntsCampaignStateV242;
   homeworldHuntContentV243?: import("./systems/homeworldHuntDiscoveryV243").HuntContentCampaignV243;
+  homeworldQuestsV244?: import("./systems/homeworldQuestsV244").RegionalQuestCampaignV244;
   /** V134: versioned cosmetic gauntlet, research claims and owner binding; older saves may omit. */
   gauntletV134?: import("./systems/gauntletCampaignV134").GauntletCampaignV134 | null;
   /** V146: outfits, mode outfits, clan palette, earned cosmetics, heavy wear. */

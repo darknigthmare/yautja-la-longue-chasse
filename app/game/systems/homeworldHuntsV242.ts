@@ -152,6 +152,17 @@ function createZone(scene: HuntSceneV242, tick: number): HuntZoneStateV242 {
     return enemy;
   }) };
 }
+/** V244 adds distinct quest fauna through the same construction, collisions,
+ * combat and art as ordinary quarry. Historical callers never use this path. */
+export function withQuestEnemiesV244(previous: HuntsStateV242, scene: HuntSceneV242, spawns: readonly HuntEnemySpawnV242[], activeIds: readonly string[], tick: number): HuntsStateV242 {
+  if (!spawns.length && !previous.zones[scene.zoneId]?.enemies.some(enemy => enemy.id.includes('-quest-') && enemy.hp === 0)) return previous;
+  const zone = previous.zones[scene.zoneId] ?? createZone(scene, tick);
+  const keep = zone.enemies.filter(enemy => !enemy.id.includes('-quest-') || enemy.hp > 0 || activeIds.includes(enemy.id));
+  const missing = spawns.filter(source => !keep.some(enemy => enemy.id === source.id) && !previous.kills.includes(source.id));
+  if (missing.length > 20 || missing.some(source => !source.id.includes('-quest-') || source.role !== 'guard')) throw new TypeError('V244: invalid quest quarry');
+  const added = missing.length ? createZone({ ...scene, enemySpawns: missing }, tick).enemies : [];
+  return { ...previous, zones: { ...previous.zones, [scene.zoneId]: { ...zone, enemies: [...keep, ...added] } } };
+}
 function cloneActive(previous: HuntsStateV242, scene: HuntSceneV242, tick: number): HuntsStateV242 {
   const previousZone = previous.zones[scene.zoneId];
   const continuous = previous.activeZoneId === scene.zoneId && tick === previous.tick + 1;
@@ -416,7 +427,7 @@ export function stepHuntsV242(previous: HuntsStateV242, currentPlayer: HuntPlaye
 }
 
 function defeatCount(hunts: HuntsStateV242, zoneId: string, role: HuntRoleV242): number {
-  return hunts.zones[zoneId]?.enemies.filter(enemy => enemy.role === role && enemy.hp === 0 && hunts.kills.includes(enemy.id)).length ?? 0;
+  return hunts.zones[zoneId]?.enemies.filter(enemy => !enemy.id.includes('-quest-') && enemy.role === role && enemy.hp === 0 && hunts.kills.includes(enemy.id)).length ?? 0;
 }
 export function huntContractViewsV242(hunts: HuntsStateV242, region?: HomeworldRegionIdV68): HuntContractViewV242[] {
   return (region ? [region] : HOMEWORLD_REGION_IDS_V68).flatMap(id => {
@@ -468,7 +479,7 @@ export function settleHuntsV242(previous: HuntsCampaignStateV242 | null | undefi
   }
   const ordinaryPerRegion: Partial<Record<HomeworldRegionIdV68, number>> = {};
   for (const zone of Object.values(hunts.zones)) for (const enemy of zone.enemies) {
-    if (enemy.hp !== 0 || enemy.phase !== 'down' || !hunts.kills.includes(enemy.id) || !validRegion(enemy.region)) continue;
+    if (enemy.id.includes('-quest-') || enemy.hp !== 0 || enemy.phase !== 'down' || !hunts.kills.includes(enemy.id) || !validRegion(enemy.region)) continue;
     const quarry = HUNT_REGIONAL_QUARRY_V242[enemy.region];
     if (enemy.role === 'guard') {
       const n = ordinaryPerRegion[enemy.region] ?? 0;

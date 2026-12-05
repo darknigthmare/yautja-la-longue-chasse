@@ -14,6 +14,8 @@ import { HOMEWORLD_REGIONS_V68, type HomeworldRegionIdV68 } from "../game/system
 import { activeInstanceZoneV241, instanceCollisionV241, instanceEntrancesV241 } from "../game/systems/homeworldInstancesV241";
 import { sampleRoadTerrainV237 } from "../game/systems/homeworldRoadNetworkV237";
 import { huntDiscoverySitesV243 } from "../game/systems/homeworldHuntDiscoveryV243";
+import { regionalQuestByIdV244 } from "../game/systems/homeworldQuestCatalogueV244";
+import { questStageSiteV244 } from "../game/systems/homeworldQuestsV244";
 import type { HuntRoleV242, HuntsSetupV242 } from "../game/systems/homeworldHuntsV242";
 import { MOBILITY_CATALOGUE, SAND_SKIMMER_MODEL } from "../game/systems/mobility/catalogue";
 import type { SaveGame } from "../game/types";
@@ -30,9 +32,10 @@ const MODELS = [
   { id: SAND_SKIMMER_MODEL, label: "Skimmer des dunes · engin d’essai" },
   ...(mount ? [{ id: mount.id, label: mount.name + " · monture d’essai" }] : []),
 ];
-type OpenWorldSceneV243 = "surface" | "cave-entry" | "cave-upper" | "cave-lower" | "elite-entry" | "elite-boss" | "elite-giant" | "elite-world-boss" | "elite-discovery";
+type OpenWorldSceneV243 = "surface" | "quest-discovery" | "cave-entry" | "cave-upper" | "cave-lower" | "elite-entry" | "elite-boss" | "elite-giant" | "elite-world-boss" | "elite-discovery";
 const OPEN_WORLD_SCENES_V243: readonly { id: OpenWorldSceneV243; label: string; note: string }[] = [
   { id: "surface", label: "Parcours libre · départ extérieur", note: "Le trajet et les accès se jouent avec les commandes natives depuis le départ choisi." },
+  { id: "quest-discovery", label: "Scène isolée · début d’une histoire régionale", note: "Le chasseur commence à pied près de la première piste de la région. Aucune découverte ni décision n’est acquise. Maintiens E, puis ouvre J pour poursuivre les actes, les choix et le retour au clan." },
   { id: "cave-entry", label: "Seuil de grotte · entrée à jouer", note: "Le chasseur est placé devant la grotte régionale. À pied, E franchit le seuil ; les deux niveaux et leur sortie restent à parcourir." },
   { id: "cave-upper", label: "Scène isolée · galerie haute", note: "L’entrée de grotte est préparée à pied. Les trois prédateurs, le relevé et le trajet jusqu’à l’escalier restent à jouer." },
   { id: "cave-lower", label: "Scène isolée · dominant souterrain", note: "L’entrée et l’escalier sont préparés à pied, puis le chasseur est placé près du dominant. Aucun adversaire n’est déjà vaincu." },
@@ -47,6 +50,14 @@ const IDLE_TRAVERSAL_V243 = { throttle: 0, steer: 0, brake: false, boost: false,
 /** These positions exist only in the temporary /dev exercise. They are never a campaign baseline. */
 function prepareHuntExerciseV243(state: OpenWorldStateV225, scene: OpenWorldSceneV243, region: HomeworldRegionIdV68): OpenWorldStateV225 {
   if (scene === "surface") return state;
+  if (scene === "quest-discovery") {
+    const quest = regionalQuestByIdV244(region + "-q01")!, site = questStageSiteV244(quest)!;
+    const dx = site.x - state.x, dy = site.y - state.y;
+    Object.assign(state, { x: site.x, y: site.y, elevation: sampleRoadTerrainV237(site).elevation, speed: 0 });
+    state.companions = state.companions.map(companion => ({ ...companion, x: companion.x + dx, y: companion.y + dy }));
+    state.log = "Scène isolée · une histoire encore inconnue. Le voyage jusqu’à la piste est préparé ; tous ses actes restent à jouer.";
+    return state;
+  }
   const entrance = instanceEntrancesV241(state).find(item => item.id === (scene.startsWith("elite-") ? "elite-" : "cave-") + region)!;
   const dx = entrance.x - state.x, dy = entrance.y - state.y;
   Object.assign(state, { x: entrance.x, y: entrance.y, elevation: sampleRoadTerrainV237(entrance).elevation, speed: 0 });
@@ -146,7 +157,8 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   const preparedEliteFight = scene === "elite-boss" || scene === "elite-giant" || scene === "elite-world-boss" || scene === "elite-discovery";
   const effectivePrerequisites = preparedEliteFight ? "prepared" : prerequisites;
   const preparedCave = scene === "cave-upper" || scene === "cave-lower";
-  const effectiveModelId = preparedCave ? OPEN_FOOT_ID_V227 : modelId;
+  const preparedFoot = preparedCave || scene === "quest-discovery";
+  const effectiveModelId = preparedFoot ? OPEN_FOOT_ID_V227 : modelId;
   const isMount = MOBILITY_CATALOGUE.find(item => item.id === effectiveModelId)?.kind === "mount";
   const huntsSetupV242 = useMemo<HuntsSetupV242>(() => ({
     rankId: effectivePrerequisites === "blooded" ? "blooded" : "elite",
@@ -156,7 +168,9 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
   const expeditions = useMemo<Readonly<Record<string, unknown>>>(() => Object.fromEntries(huntsSetupV242.expeditions.map(id => [id, { reported: true }])), [huntsSetupV242]);
   const initialState = useMemo(() => {
     const state = createOpenWorldV225(effectiveModelId, { worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
-      huntsVersion: 242, huntsSetupV242, huntContentVersion: 243, huntContentSetupV243: { owner: "2026-12-04T22:00:00.000Z", completedStages: [], completedContracts: [] }, isMount, energy: 100, condition: 100, companions, expeditions, mountBond: isMount ? 80 : 0 });
+      huntsVersion: 242, huntsSetupV242, huntContentVersion: 243, huntContentSetupV243: { owner: "2026-12-05T12:00:00.000Z", completedStages: [], completedContracts: [] },
+      questVersion: 244, questSetupV244: { owner: "2026-12-05T12:00:00.000Z", progress: {}, completed: [] },
+      isMount, energy: 100, condition: 100, companions, expeditions, mountBond: isMount ? 80 : 0 });
     if (scene !== "surface") return prepareHuntExerciseV243(state, scene, selectedRegion);
     if (startRegion !== "capital") {
       const district = regionDistrictsV231(startRegion).find(item => item.id === startDistrict);
@@ -169,21 +183,23 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
     return state;
   }, [effectiveModelId, isMount, startRegion, startDistrict, companions, scene, selectedRegion, huntsSetupV242, expeditions]);
   const reset = () => { setReceipt(null); setRegionId(null); setRevision(value => value + 1); };
-  return <section className={styles.campaignLab} data-dev-homeworld-open data-dev-hunts-version="242" data-dev-hunt-content-version="243" data-dev-hunts-scene={scene}>
-    <p>V243 · Cet essai utilise la traversée, les combats et les cartes du jeu dans un registre temporaire. Énergie et état commencent à 100 ; une monture d’essai a un lien à 80. Le parcours libre permet de jouer les trajets depuis les Forges ou un départ régional. Les scènes isolées préparent uniquement les accès et positions annoncés ci-dessous. Rien n’est attribué à une campagne.</p>
+  return <section className={styles.campaignLab} data-dev-homeworld-open data-dev-hunts-version="242" data-dev-hunt-content-version="243" data-dev-quest-version="244" data-dev-hunts-scene={scene}>
+    <p>V244 · Cet essai utilise la traversée, les combats, les histoires régionales et les cartes du jeu dans un registre temporaire. Énergie et état commencent à 100 ; une monture d’essai a un lien à 80. Le parcours libre permet de jouer les trajets depuis les Forges ou un départ régional. Les scènes isolées préparent uniquement les accès et positions annoncés ci-dessous. Rien n’est attribué à une campagne.</p>
     <p>Les voies larges, sentiers piétons, passages de monture et traversées sans trace gardent leurs accès propres. M ouvre la carte, J le carnet ; F permet de descendre ou remonter à l’arrêt. Une destination piétonne propose une dépose puis la marche. Les vigies révèlent les secteurs, les haltes offrent un repos par sortie et les lieux de clan disposent de vrais seuils.</p>
     <p>Les dix grottes ont deux niveaux reliés par un escalier, des prédateurs, un dominant et deux contrats régionaux. Entre à pied avec E ; transport et compagnons restent dehors. Combats à pied avec X pour les lames, C pour le plasma et V pour l’esquive. Oriente le chasseur vers sa cible, évite les tracés orange et attaque pendant la récupération. Le carnet suit les objectifs et les récompenses à rapporter au clan.</p>
     <p>Chacune des dix régions possède aussi un territoire élite extérieur avec des voies locales, des rencontres, un dominant, un géant et un boss mondial. L’accès exige le rang Élite, le rapport d’expédition régional et le contrat du dominant souterrain déjà remis. Le boss mondial s’éveille après la chute du dominant et du géant dans la même sortie. Les transports autorisés franchissent ces passages ; descends pour combattre.</p>
     <p>Les dix biomes disposent de tactiques de combat propres : braises, nappes, seconde onde, charge prolongée ou garde frontale. Trente indices et dix contrats de piste complètent les grandes chasses. Maintiens E pendant 1,5 seconde à pied et immobile pour examiner un point ; une menace, un déplacement ou une autre action interrompt l’examen. Les étapes déjà rapportées au clan sont conservées entre les sorties de campagne.</p>
+    <p>Deux cents histoires se découvrent dans les dix régions : vingt par région, dont huit histoires souterraines et quatre prolongements Élite. Chaque aventure compte cinq à huit actes et une décision qui change l’action suivante. Quarante séries comportent trois chapitres. Examine les repères avec E ; J conserve ce que tu as établi et guide vers l’acte courant. Sur un repère de décision, choisis avec les boutons ou les touches 1 et 2. Un retour vivant consigne les actes et les choix en campagne.</p>
     <label>Parcours ou scène<select data-dev-open-world-scene value={scene} disabled={suspended} onChange={event => {
       const selected = OPEN_WORLD_SCENES_V243.find(item => item.id === event.target.value);
       if (selected) { setScene(selected.id); if (selected.id !== "surface" && startRegion === "capital") setStartRegion("cold-crown"); setStartDistrict(""); reset(); }
     }}>{OPEN_WORLD_SCENES_V243.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
     <p data-dev-open-world-preparation>{OPEN_WORLD_SCENES_V243.find(item => item.id === scene)!.note}</p>
-    <label>Mode de traversée<select data-dev-open-world-model value={modelId} disabled={suspended || preparedCave} onChange={event => {
+    <label>Mode de traversée<select data-dev-open-world-model value={modelId} disabled={suspended || preparedFoot} onChange={event => {
       if (MODELS.some(item => item.id === event.target.value)) { setModelId(event.target.value); reset(); }
     }}>{MODELS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
     {preparedCave && <p>Cette scène intérieure commence à pied. Le mode choisi reste disponible pour le parcours extérieur et les seuils à franchir.</p>}
+    {scene === "quest-discovery" && <p>Cette amorce commence à pied pour examiner la piste. Le mode choisi reste disponible dans le parcours libre.</p>}
     <label>Compagnon d’essai<select data-dev-open-world-companion value={withHound ? "hound" : "none"} disabled={suspended} onChange={event => {
       setWithHound(event.target.value === "hound"); reset();
     }}><option value="none">Sans compagnon</option><option value="hound">Chien de chasse · lien d’essai à 100</option></select></label>

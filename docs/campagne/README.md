@@ -1,5 +1,18 @@
 # Bible de campagne
 
+## Monde natal — les 200 quêtes régionales V244
+
+Le [catalogue des dix régions](quetes-regionales-v244/README.md) réunit vingt
+aventures par région : huit amorces de surface, huit histoires souterraines et
+quatre prolongements Élite. Quarante séries comportent trois chapitres ;
+quatre-vingts quêtes sont autonomes. Les fiches proviennent des mêmes données
+que le moteur : actes physiques, décisions, préalables et retours au clan.
+
+La [note de conception](quetes-regionales-v244/conception.md) expose l’étude
+de Fallout et SWTOR et le contrôle culturel. La [livraison V244](../homeworld-quests-v244.md)
+distingue les mécanismes raccordés, leurs vérifications, les intentions de mise
+en scène et les durées restant à mesurer avec des joueurs.
+
 ## Compléments de conception du 3 décembre 2026
 
 Le [complément transversal](complements-20261203/README.md) développe 36 domaines

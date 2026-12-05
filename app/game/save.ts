@@ -116,6 +116,7 @@ import { normalizeEndgameV213 } from "./systems/endgameV213";
 import { normalizeWildsV229 } from "./systems/homeworldWildsV229";
 import { normalizeHuntsCampaignV242 } from "./systems/homeworldHuntsV242";
 import { normalizeHuntContentCampaignV243 } from "./systems/homeworldHuntDiscoveryV243";
+import { normalizeQuestCampaignV244 } from "./systems/homeworldQuestsV244";
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
@@ -1510,6 +1511,7 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldWildsV229: normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntsV242: normalizeHuntsCampaignV242(source.homeworldHuntsV242, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldHuntContentV243: normalizeHuntContentCampaignV243(source.homeworldHuntContentV243, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldQuestsV244: normalizeQuestCampaignV244(source.homeworldQuestsV244, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) ? { endgameV213: normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     ...(normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) ? { clanLeaderV212: normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     codex: { unlockedEntryIds, scanCounts, discoveredEnemyIds },

@@ -41,6 +41,7 @@ import { drawInstanceWorldV241, paintInstanceMapV241, type TraversalInstanceView
 import { createEliteProjectionV242, drawEliteWorldV242, enqueueEliteEntrancesV242, paintEliteMapV242 } from './homeworldEliteRendererV242';
 import { eliteZoneV242 } from './systems/homeworldEliteZonesV242';
 import { eliteAccessV242 } from './systems/homeworldHuntsV242';
+import { paintQuestWorldMarkersV244, paintQuestMapMarkersV244 } from './homeworldQuestRendererV244';
 import { enqueueHuntsV242, type HuntRenderStatsV242 } from './homeworldHuntRendererV242';
 export { traversalInstanceWaypointAtMapV241, type TraversalInstanceViewV241, type TraversalInstanceWaypointV241 } from './homeworldInstanceRendererV241';
 
@@ -866,6 +867,7 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
   if (!roadNetwork) for (const trail of s.openTrails) { trace(g, openTrailV225(trail, version), point, false); g.setLineDash([3, 3]); g.strokeStyle = '#c9bf8e88'; g.stroke(); } g.setLineDash([]);
   if (exploration) drawSurveyedDistrictsV240(g, b, s, exploration, compact, point);
   drawLandmarkMapV241(g, s, point, compact, exploration?.focusRegion);
+  paintQuestMapMarkersV244(g, s, point, compact);
   if (s.huntsVersion === 242 && instancesEnabledV241(s)) for (const entrance of instanceEntrancesV241(s)) {
     if (entrance.kind !== 'elite-wilds' || !entrance.region) continue;
     if (exploration?.focusRegion && exploration.focusRegion !== entrance.region) continue;
@@ -1310,6 +1312,8 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     const target = s.convoy.loaded ? convoy.to : convoy.from;
     if (inBounds(target, bounds)) { const p = project(target, z(target)); g.strokeStyle = '#ffd792'; g.lineWidth = 3 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 70 * zoom, 40 * zoom, 0, 0, Math.PI * 2); g.stroke(); label(g, 'E · ' + (s.convoy.loaded ? 'Livrer' : 'Charger'), { x: p.x, y: p.y + 60 * zoom }, 16 * zoom); }
   }
+  if (s.questVersion === 244) canvas.dataset.questVisibleV244 = String(paintQuestWorldMarkersV244(g, s, point => project(point, z(point)), zoom, { width: cw, height: ch }));
+  else delete canvas.dataset.questVisibleV244;
   const atmosphere = drawTraversalAtmosphereV232(g, here?.id ?? null, s.tick,
     { reducedMotion: options.reducedMotion, hazardous: hazardActiveV225(here, s.tick) });
   const vignette = g.createRadialGradient(cw * .5, ch * .5, ch * .2, cw * .5, ch * .5, cw * .72);

@@ -1,0 +1,2270 @@
+[
+  {
+    "id": "first-city-ruins-q01",
+    "regionId": "first-city-ruins",
+    "number": 1,
+    "title": "Les noms déplacés",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-a",
+      "title": "Les noms déplacés",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Une stèle porte une plaque dont les fixations récentes recouvrent des attaches plus anciennes."
+    },
+    "premise": "Osh’ren veut savoir si une réparation a déplacé le nom ou si deux récits ont été assemblés sans le dire.",
+    "giver": {
+      "name": "Osh’ren",
+      "role": "Pisteur du clan",
+      "motive": "Il conduit des chasseurs qui prennent ces marques pour des repères sûrs.",
+      "limitedKnowledge": "Il connaît le monument actuel, pas l’ordre de ses restaurations."
+    },
+    "estimatedMinutes": [
+      25,
+      40
+    ],
+    "stages": [
+      {
+        "title": "Les attaches superposées",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner les fixations de la plaque sans lire sa place comme une preuve d’origine.",
+        "revelation": "La plaque n’occupe pas ses premiers trous.",
+        "id": "s1"
+      },
+      {
+        "title": "Le fragment de socle",
+        "location": "surface",
+        "activity": "recover",
+        "objective": "Relever le fragment libre tombé au pied de la stèle.",
+        "revelation": "Un bord gravé se poursuit sous la fixation récente.",
+        "id": "s2"
+      },
+      {
+        "title": "La première comparaison",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir ce que le dossier doit établir avant de nommer une falsification.",
+        "revelation": "Une réparation peut déplacer une plaque sans chercher à changer son récit.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les attaches",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’écart entre les fixations anciennes et récentes.",
+            "consequence": "Le carnet conserve un déplacement matériel certain.",
+            "flag": "first-city-ruins-q01:a"
+          },
+          {
+            "id": "b",
+            "label": "Comparer les angles",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la stèle depuis l’axe ancien de la voie.",
+            "consequence": "Le carnet conserve une nouvelle lecture du monument selon l’approche.",
+            "flag": "first-city-ruins-q01:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Le déplacement vérifié",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner l’écart entre les fixations anciennes et récentes.",
+        "revelation": "Le nom pourrait désigner un autre côté du socle.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Osh’ren le déplacement et les intentions encore inconnues.",
+        "revelation": "La série peut rechercher la place d’origine sans accuser un clan.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le chapitre suivant distinguera déplacement de pierre et déplacement de mérite.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. La dernière comparaison reste à reprendre si la sortie n’a pas été consignée.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Osh’ren reconnaît une lecture attentive des restaurations."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs distinguent restauration, copie et attribution dans leurs récits.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il montre les trous vides avant de suivre les lettres.",
+      "line": "Le nom est lisible. Sa place ne l’est plus.",
+      "environmentalCue": "Deux jeux d’attaches entourent une seule plaque."
+    }
+  },
+  {
+    "id": "first-city-ruins-q02",
+    "regionId": "first-city-ruins",
+    "number": 2,
+    "title": "La plaque du porteur",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-a",
+      "title": "Les noms déplacés",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q01"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Akh’tan reconnaît le type d’attache utilisé pour déplacer les plaques pendant des travaux anciens."
+    },
+    "premise": "Le porteur veut vérifier si le nom déplacé honorait une chasse ou le transport d’un monument.",
+    "giver": {
+      "name": "Akh’tan",
+      "role": "Porteur",
+      "motive": "Il veut que le travail de déplacement soit reconnu sans remplacer l’histoire de la pierre.",
+      "limitedKnowledge": "Il connaît les techniques de portage, pas le contenu complet de l’inscription."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "title": "Les prises de levage",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner les creux latéraux qui servaient à porter la plaque.",
+        "revelation": "Les fixations récentes peuvent correspondre à un transport, pas à une nouvelle prise.",
+        "id": "s1"
+      },
+      {
+        "title": "Le relevé d’atelier",
+        "location": "upper",
+        "activity": "recover",
+        "objective": "Relever la plaquette détachée de l’ancien poste de restauration.",
+        "revelation": "Elle décrit une pièce déplacée mais ne reproduit pas tout le texte.",
+        "id": "s2"
+      },
+      {
+        "title": "L’axe de sortie",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer le trajet entre le poste et la voie des stèles.",
+        "revelation": "La plaque aurait été tournée pendant son retour.",
+        "id": "s3"
+      },
+      {
+        "title": "Ce que le nom désigne",
+        "location": "upper",
+        "activity": "choose",
+        "objective": "Choisir la vérification qui peut préciser sa fonction.",
+        "revelation": "Porter un récit et en être le héros restent deux choses différentes.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire l’appui ancien",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le socle correspondant au relevé de restauration.",
+            "consequence": "Le dossier privilégie une attribution au transport.",
+            "flag": "first-city-ruins-q02:a"
+          },
+          {
+            "id": "b",
+            "label": "Préserver le relevé",
+            "nextActivity": "recover",
+            "nextObjective": "Relever le fragment libre qui complète la plaquette d’atelier.",
+            "consequence": "Le dossier conserve une restauration documentée mais encore incomplète.",
+            "flag": "first-city-ruins-q02:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "title": "La fonction vérifiée",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner le socle correspondant au relevé de restauration.",
+        "revelation": "Le nom récent peut témoigner d’un service rendu à la mémoire.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Akh’tan la fonction probable de l’inscription déplacée.",
+        "revelation": "Aucun trophée ancien n’est réattribué par simple proximité d’un nom.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le dernier chapitre conservera séparément le récit ancien et son transport.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Reprendre le contrôle du socle s’il n’a pas été consigné au retour sûr.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Akh’tan reconnaît une distinction entre portage et prise."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : le nom d’un restaurateur peut accompagner une œuvre sans remplacer ses protagonistes.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il mime la rotation d’une plaque à deux mains.",
+      "line": "Celui qui l’a portée n’a pas nécessairement vécu ce qu’elle raconte.",
+      "environmentalCue": "L’ancien appui impose un quart de tour à la sortie."
+    }
+  },
+  {
+    "id": "first-city-ruins-q03",
+    "regionId": "first-city-ruins",
+    "number": 3,
+    "title": "Deux noms pour deux actes",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-a",
+      "title": "Les noms déplacés",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q02"
+    ],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Sha’rak confronte le texte de la stèle au relevé de restauration retrouvé."
+    },
+    "premise": "La gardienne veut conserver les deux actes possibles sans transformer l’histoire de la cité en propriété d’un seul nom.",
+    "giver": {
+      "name": "Sha’rak",
+      "role": "Gardienne des récits",
+      "motive": "Elle répond de la version que les visiteurs liront dans le carnet.",
+      "limitedKnowledge": "Elle connaît les fragments retrouvés, pas toutes les portions détruites du texte."
+    },
+    "estimatedMinutes": [
+      35,
+      60
+    ],
+    "stages": [
+      {
+        "title": "Les textes séparés",
+        "location": "hall",
+        "activity": "inspect",
+        "objective": "Comparer la plaque principale et le relevé de restauration sans combler leurs lacunes.",
+        "revelation": "Leurs formulations ne décrivent pas le même type d’action.",
+        "id": "s1"
+      },
+      {
+        "title": "La lecture du visiteur",
+        "location": "surface",
+        "activity": "observe",
+        "objective": "Observer l’alignement qui fait paraître les deux noms équivalents.",
+        "revelation": "La disposition actuelle suffit à créer une fausse attribution.",
+        "id": "s2"
+      },
+      {
+        "title": "L’ancien assemblage",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner l’appui qui séparait autrefois plaque et registre de transport.",
+        "revelation": "La distinction était matérielle avant d’être perdue.",
+        "id": "s3"
+      },
+      {
+        "title": "Une version à transmettre",
+        "location": "upper",
+        "activity": "choose",
+        "objective": "Choisir la dernière vérification de la nouvelle lecture.",
+        "revelation": "Le dossier peut reconnaître deux fonctions sans inventer les mots manquants.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Distinguer les actes",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les deux types de fixation sur le relevé d’assemblage.",
+            "consequence": "Le carnet sépare histoire racontée et restauration.",
+            "flag": "first-city-ruins-q03:a"
+          },
+          {
+            "id": "b",
+            "label": "Conserver l’ambiguïté",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’angle depuis lequel les plaques restent difficiles à distinguer.",
+            "consequence": "Le carnet conserve deux lectures et leur limite actuelle.",
+            "flag": "first-city-ruins-q03:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "title": "La vérification finale",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner les deux types de fixation sur le relevé d’assemblage.",
+        "revelation": "La lecture proposée reste présentée comme celle du dossier.",
+        "id": "s5"
+      },
+      {
+        "title": "Le témoin de séparation",
+        "location": "surface",
+        "activity": "recover",
+        "objective": "Relever le fragment libre de l’ancien intercalaire.",
+        "revelation": "La pièce soutient la distinction sans donner les mots disparus.",
+        "id": "s6"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Sha’rak une lecture et les lacunes qu’elle conserve.",
+        "revelation": "La série se clôt sans réécrire physiquement la stèle ni consacrer un nouveau canon.",
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Le carnet garde la version choisie et sa provenance de relecture actuelle.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. La conclusion attend un retour sûr ; les chapitres précédents restent acquis.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Sha’rak reconnaît une mémoire qui distingue ses auteurs et ses gardiens."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs attribuent aussi les restaurations sans effacer les récits conservés.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle pose deux doigts séparés sur deux lignes du relevé.",
+      "line": "Deux gestes. Deux places. La pierre les avait rapprochés.",
+      "environmentalCue": "Un ancien intercalaire porte l’usure des deux plaques."
+    }
+  },
+  {
+    "id": "first-city-ruins-q04",
+    "regionId": "first-city-ruins",
+    "number": 4,
+    "title": "La victoire sans auteur",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-c",
+      "title": "La victoire sans auteur",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Vhal’kesh a vu son nom associé à une scène de victoire qu’il reconnaît comme beaucoup plus ancienne."
+    },
+    "premise": "Le chasseur veut comprendre comment un hommage récent a été lu comme le récit d’une prise personnelle.",
+    "giver": {
+      "name": "Vhal’kesh",
+      "role": "Chasseur de retour",
+      "motive": "Il refuse de se faire connaître par un affrontement qu’il n’a pas mené.",
+      "limitedKnowledge": "Il connaît son geste lors de la visite, pas l’auteur de la nouvelle annotation."
+    },
+    "estimatedMinutes": [
+      25,
+      40
+    ],
+    "stages": [
+      {
+        "title": "La scène et la marge",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner la gravure ancienne et les marques récentes autour du nom.",
+        "revelation": "Le nom n’a pas le même vieillissement que la scène.",
+        "id": "s1"
+      },
+      {
+        "title": "Le geste mal lu",
+        "location": "surface",
+        "activity": "observe",
+        "objective": "Observer le monument depuis la position des témoins de la visite.",
+        "revelation": "Un salut adressé à la scène peut sembler une revendication depuis cet angle.",
+        "id": "s2"
+      },
+      {
+        "title": "Refuser une prise empruntée",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir ce qui permettra de corriger la lecture sans inventer un faussaire.",
+        "revelation": "Le chasseur peut refuser l’attribution avant de connaître l’auteur de l’erreur.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les couches",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’ordre des marques au relevé du monument.",
+            "consequence": "Le carnet retient une attribution récente distincte de la scène.",
+            "flag": "first-city-ruins-q04:a"
+          },
+          {
+            "id": "b",
+            "label": "Préserver le fragment",
+            "nextActivity": "recover",
+            "nextObjective": "Relever le fragment libre de l’annotation récente.",
+            "consequence": "Le carnet conserve l’origine matérielle du nom ajouté.",
+            "flag": "first-city-ruins-q04:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "L’attribution bornée",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner l’ordre des marques au relevé du monument.",
+        "revelation": "Le véritable auteur de la victoire reste à rechercher.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Vhal’kesh la séparation entre son salut et la scène ancienne.",
+        "revelation": "La chaîne poursuit la mémoire sans lui attribuer une chasse inexistante.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve le refus explicite d’une prise empruntée.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. L’attribution n’est pas validée tant que la comparaison n’a pas été consignée.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Vhal’kesh reconnaît une parole qui ne grossit pas son récit."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : un salut à une mémoire n’est pas une revendication de son acte.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il replie sa lame devant la figure gravée.",
+      "line": "Je me suis arrêté devant lui. Je n’étais pas à sa place.",
+      "environmentalCue": "La marge claire coupe une scène plus sombre."
+    }
+  },
+  {
+    "id": "first-city-ruins-q05",
+    "regionId": "first-city-ruins",
+    "number": 5,
+    "title": "Les plans superposés",
+    "tier": "surface",
+    "arc": {
+      "id": "first-city-ruins-arc-d",
+      "title": "Les plans superposés",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un câble récent traverse un plan de la Première Cité sans respecter ses limites gravées."
+    },
+    "premise": "Or’va veut identifier ce qui appartient au camp actuel pour que ses ouvrages ne soient pas lus comme une découverte antique.",
+    "giver": {
+      "name": "Or’va",
+      "role": "Artisane des balises",
+      "motive": "Elle doit distinguer ses réparations des mécanismes anciens.",
+      "limitedKnowledge": "Elle connaît le câble qu’elle a posé, pas la destination de la conduite plus ancienne."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "title": "Le câble et la gravure",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner leurs passages distincts sur le premier relevé.",
+        "revelation": "Le câble suit une facilité moderne, pas la structure représentée.",
+        "id": "s1"
+      },
+      {
+        "title": "Le témoin de chantier",
+        "location": "surface",
+        "activity": "recover",
+        "objective": "Relever la plaquette détachée du poste de maintenance récent.",
+        "revelation": "La plaquette date une intervention du camp.",
+        "id": "s2"
+      },
+      {
+        "title": "Séparer les époques",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir comment poursuivre la conduite sans confondre les deux plans.",
+        "revelation": "Une réparation récente peut masquer un ouvrage ancien sans lui appartenir.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Suivre l’ouvrage ancien",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les joints de la conduite sous le passage du câble.",
+            "consequence": "Le carnet privilégie la continuité de la maçonnerie.",
+            "flag": "first-city-ruins-q05:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer le service récent",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le cycle du poste alimenté par le câble.",
+            "consequence": "Le carnet privilégie la fonction du camp actuel.",
+            "flag": "first-city-ruins-q05:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La séparation choisie",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner les joints de la conduite sous le passage du câble.",
+        "revelation": "Une section distincte se poursuit en galerie.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Or’va un plan où les deux époques restent séparées.",
+        "revelation": "La série peut descendre sans annoncer une salle antique déjà identifiée.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le dossier conserve l’origine récente du câble au fil de l’exploration.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après interruption, reprendre les joints non consignés, sans recopier une hypothèse comme fait.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Or’va reconnaît une attribution correcte de son chantier."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs datent aussi leurs propres interventions.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle suit son câble jusqu’au point où il quitte le joint ancien.",
+      "line": "Ceci est mon détour. La pierre allait ailleurs.",
+      "environmentalCue": "Un collier neuf enserre une rainure ancienne."
+    }
+  },
+  {
+    "id": "first-city-ruins-q06",
+    "regionId": "first-city-ruins",
+    "number": 6,
+    "title": "Le camp et les sépultures",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Nhal’ra demande pourquoi le trajet des charges contourne un terrain qui paraît vide."
+    },
+    "premise": "La convoyeuse veut comprendre une limite des Conservateurs avant de recommander un raccourci qu’elle ne peut pas justifier.",
+    "giver": {
+      "name": "Nhal’ra",
+      "role": "Convoyeuse",
+      "motive": "Elle cherche un passage utilisable sans empiéter sur les lieux que le camp laisse intacts.",
+      "limitedKnowledge": "Elle connaît ses charges, pas la fonction du terrain sans bâtiment."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "title": "Le vide marqué",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner les marques de bordure sans entrer dans une tombe supposée.",
+        "revelation": "Le vide est délibérément séparé du camp.",
+        "id": "s1"
+      },
+      {
+        "title": "Le passage existant",
+        "location": "surface",
+        "activity": "observe",
+        "objective": "Observer le détour depuis la voie des stèles.",
+        "revelation": "Le trajet large existe à côté, même s’il est plus long.",
+        "id": "s2"
+      },
+      {
+        "title": "Une recommandation de route",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir ce que le dossier doit préciser sur la limite.",
+        "revelation": "La sortie ne construit ni raccourci ni nouvelle fondation.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire la bordure",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la continuité des marques qui séparent le terrain.",
+            "consequence": "Le carnet conserve une limite de conservation attribuée au camp.",
+            "flag": "first-city-ruins-q06:a"
+          },
+          {
+            "id": "b",
+            "label": "Décrire le détour",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les dégagements de la route déjà utilisée.",
+            "consequence": "Le carnet conserve un passage praticable sans modifier la limite.",
+            "flag": "first-city-ruins-q06:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Le conseil situé",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner la continuité des marques qui séparent le terrain.",
+        "revelation": "La coutume est celle des Conservateurs, pas une loi de tous les Yautja.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Nhal’ra la limite et le trajet observés.",
+        "revelation": "Le récit explique une pratique locale sans sanctuaire nouvellement découvert.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve la raison locale du détour.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les bordures non consignées restent à examiner après une sortie perdue.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Nhal’ra reconnaît une route comprise avant d’être recommandée."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs ne bâtissent pas sur les tombes et distinguent leurs limites du camp.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle décale son regard de l’espace vide vers les marques au sol.",
+      "line": "Il n’y a pas de mur. Il y a tout de même une limite.",
+      "environmentalCue": "Les socles du camp restent séparés de la bordure ancienne."
+    }
+  },
+  {
+    "id": "first-city-ruins-q07",
+    "regionId": "first-city-ruins",
+    "number": 7,
+    "title": "Le gardien tourné vers le coffre",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Khe’kesh remarque qu’une sentinelle balaie un coffre déplacé plutôt que le seuil ancien."
+    },
+    "premise": "Le veilleur veut comprendre ce que le mécanisme détecte avant d’y lire un jugement sur ceux qui approchent.",
+    "giver": {
+      "name": "Khe’kesh",
+      "role": "Veilleur",
+      "motive": "Il doit expliquer un danger qui a changé de direction.",
+      "limitedKnowledge": "Il connaît l’ancien balayage, pas la logique interne de la sentinelle."
+    },
+    "estimatedMinutes": [
+      25,
+      40
+    ],
+    "stages": [
+      {
+        "title": "Le balayage déplacé",
+        "location": "surface",
+        "activity": "observe",
+        "objective": "Observer le cycle de sentinelle depuis le poste protégé.",
+        "revelation": "Le balayage suit la zone occupée par le coffre récent.",
+        "id": "s1"
+      },
+      {
+        "title": "Le socle étranger",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner le relevé du coffre et son emplacement antérieur.",
+        "revelation": "L’objet ne faisait pas partie de la composition ancienne.",
+        "id": "s2"
+      },
+      {
+        "title": "Un mécanisme sans intention",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir une comparaison avant de parler de refus du gardien.",
+        "revelation": "Une réponse automatique ne prouve pas qu’il connaît le contenu du coffre.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les positions",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les deux marques de pose du coffre.",
+            "consequence": "Le carnet conserve un déclenchement lié à la position.",
+            "flag": "first-city-ruins-q07:a"
+          },
+          {
+            "id": "b",
+            "label": "Comparer les cycles",
+            "nextActivity": "observe",
+            "nextObjective": "Observer un second balayage depuis l’autre angle sûr.",
+            "consequence": "Le carnet conserve une réponse répétée du mécanisme.",
+            "flag": "first-city-ruins-q07:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La cause possible",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner les deux marques de pose du coffre.",
+        "revelation": "La portée du capteur reste une hypothèse, pas une pensée de la sentinelle.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter au veilleur la réponse observée du dispositif.",
+        "revelation": "Aucun piratage, désarmement ni déplacement de coffre n’est annoncé.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve une interprétation mécanique bornée.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Reprendre le cycle interrompu sans déclarer la sentinelle neutralisée.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Khe’kesh reconnaît une observation qui n’humanise pas le mécanisme."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs décrivent d’abord une réponse avant d’en proposer le sens.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Le veilleur suit le balayage avec sa visière, sans s’incliner devant lui.",
+      "line": "Il regarde cet endroit. Pas ce que nous y avons mis.",
+      "environmentalCue": "Un coffret neuf repose devant des joints anciens."
+    }
+  },
+  {
+    "id": "first-city-ruins-q08",
+    "regionId": "first-city-ruins",
+    "number": 8,
+    "title": "La copie du novice",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Osh’tan montre une copie où une silhouette paraît tenir une arme différente selon l’angle de lumière."
+    },
+    "premise": "L’apprenti veut apprendre à copier ce qu’il voit sans compléter une figure abîmée avec l’équipement qu’il connaît.",
+    "giver": {
+      "name": "Osh’tan",
+      "role": "Apprenti accompagné",
+      "motive": "Il souhaite que sa copie serve aux récits du camp.",
+      "limitedKnowledge": "Il voit un relief incomplet, pas l’objet entier tenu par la figure."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "title": "Le trait ajouté",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Comparer la copie et le bord visible du relief.",
+        "revelation": "Une ligne continue sur la copie n’existe plus sur la pierre.",
+        "id": "s1"
+      },
+      {
+        "title": "La seconde lumière",
+        "location": "surface",
+        "activity": "observe",
+        "objective": "Observer la figure depuis un angle où l’ombre change.",
+        "revelation": "Le relief et la fracture se distinguent mieux.",
+        "id": "s2"
+      },
+      {
+        "title": "Copier le manque",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir la vérification finale avant de conserver la copie.",
+        "revelation": "Un dessin lisible peut rester incomplet sans devenir moins utile.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Préciser la fracture",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la limite entre sculpture et cassure.",
+            "consequence": "Le carnet conserve la lacune visible.",
+            "flag": "first-city-ruins-q08:a"
+          },
+          {
+            "id": "b",
+            "label": "Comparer l’autre angle",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le relief depuis le second repère de lumière.",
+            "consequence": "Le carnet conserve deux lectures possibles de la forme.",
+            "flag": "first-city-ruins-q08:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La copie vérifiée",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner la limite entre sculpture et cassure.",
+        "revelation": "Le novice peut nommer ce qu’il n’a pas dessiné.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter la copie corrigée dans le récit, avec ses zones non établies.",
+        "revelation": "Aucune arme antique nouvelle n’est créée à partir d’une ombre.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le carnet reconnaît la copie comme travail du novice et non image complète du passé.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les angles non consignés restent à observer avant de conserver une lecture.",
+    "reward": {
+      "marks": 25,
+      "recognition": "Osh’tan reçoit une reconnaissance pour une copie précise jusque dans ses manques."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs préfèrent une lacune visible à une forme inventée.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il arrête son doigt avant de rejoindre les deux bouts du trait.",
+      "line": "Je sais comment une lame continue. Pas comment celle-ci continuait.",
+      "environmentalCue": "L’ombre du bord cassé ressemble à une hampe."
+    }
+  },
+  {
+    "id": "first-city-ruins-q09",
+    "regionId": "first-city-ruins",
+    "number": 9,
+    "title": "Le seuil des gardiens",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-b",
+      "title": "Le seuil des gardiens",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Une série de balayages ferme visuellement une galerie que les anciens relevés décrivent ouverte."
+    },
+    "premise": "Osh’ren veut savoir si les capteurs ont changé ou si un nouvel objet occupe leur axe.",
+    "giver": {
+      "name": "Osh’ren",
+      "role": "Pisteur du clan",
+      "motive": "Il doit donner une lecture actuelle du seuil avant une nouvelle approche.",
+      "limitedKnowledge": "Il connaît le plan ancien, pas tous les objets déplacés depuis."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "title": "Le balayage supérieur",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer le cycle du premier poste depuis son retrait sûr.",
+        "revelation": "Le début du balayage coïncide avec une zone récemment occupée.",
+        "id": "s1"
+      },
+      {
+        "title": "Le reflet neuf",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner le relevé du dépôt installé devant l’ancien axe.",
+        "revelation": "Une surface récente peut modifier le retour du capteur.",
+        "id": "s2"
+      },
+      {
+        "title": "Éprouver la cause",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir une vérification qui n’exige pas de modifier le dispositif.",
+        "revelation": "Le dossier peut expliquer une réponse sans ouvrir le seuil.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les surfaces",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les zones mates et réfléchissantes du dépôt.",
+            "consequence": "Le carnet privilégie une perturbation du retour du capteur.",
+            "flag": "first-city-ruins-q09:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer les reprises",
+            "nextActivity": "observe",
+            "nextObjective": "Observer plusieurs balayages depuis le poste profond.",
+            "consequence": "Le carnet privilégie une réponse cyclique actuelle.",
+            "flag": "first-city-ruins-q09:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Le contrôle optique",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les zones mates et réfléchissantes du dépôt.",
+        "revelation": "Le lien reste fonctionnel, sans intention attribuée à la machine.",
+        "id": "s4"
+      },
+      {
+        "title": "Le témoin de déplacement",
+        "location": "upper",
+        "activity": "recover",
+        "objective": "Relever la plaquette libre du dépôt récent.",
+        "revelation": "Elle date l’arrivée d’un objet dans un axe plus ancien.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Osh’ren le changement d’environnement du capteur.",
+        "revelation": "Le premier chapitre prépare une lecture des autres seuils sans les désactiver.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La série conserve la cause probable et le fait que le dispositif reste actif.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après mort ou secours, reprendre les observations non consignées ; aucun seuil n’est ouvert par défaut.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Osh’ren reconnaît une approche qui lit le dispositif dans son environnement."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs consignent un mécanisme avant d’en recommander l’intervention.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il écarte sa main du faisceau et désigne le dépôt.",
+      "line": "Quelque chose a changé devant lui. Commençons là.",
+      "environmentalCue": "Une plaque neuve reflète le balayage ancien."
+    }
+  },
+  {
+    "id": "first-city-ruins-q10",
+    "regionId": "first-city-ruins",
+    "number": 10,
+    "title": "Ce qui passe sous le regard",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-b",
+      "title": "Le seuil des gardiens",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q09"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une trace animale traverse une zone que le gardien balaie sans poursuivre sa source."
+    },
+    "premise": "Taal’kar cherche à comprendre pourquoi une présence passe là où un objet fixe déclenche une réponse.",
+    "giver": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "motive": "Elle veut préparer sa chasse sans croire le capteur capable de tout reconnaître.",
+      "limitedKnowledge": "Elle connaît la trace et le balayage, pas les critères internes du dispositif."
+    },
+    "estimatedMinutes": [
+      35,
+      60
+    ],
+    "stages": [
+      {
+        "title": "La trace traversante",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner les appuis qui coupent l’axe du gardien.",
+        "revelation": "Une créature a franchi cette portion du seuil.",
+        "id": "s1"
+      },
+      {
+        "title": "Les deux rythmes",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer le passage et le cycle depuis le poste profond.",
+        "revelation": "La fenêtre de balayage ne couvre pas tous les instants.",
+        "id": "s2"
+      },
+      {
+        "title": "La présence actuelle",
+        "location": "deep",
+        "activity": "hunt",
+        "objective": "Vaincre la créature de la chambre profonde présente au-delà du relevé.",
+        "revelation": "Le combat établit une présence actuelle, pas la trajectoire de chaque ancienne trace.",
+        "id": "s3"
+      },
+      {
+        "title": "Le critère encore inconnu",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir la vérification qui borne le mieux l’interprétation du gardien.",
+        "revelation": "Une traversée possible ne prouve pas que le dispositif reconnaît un allié.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les intervalles",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la fenêtre laissée entre deux balayages.",
+            "consequence": "Le carnet retient une limite temporelle probable.",
+            "flag": "first-city-ruins-q10:a"
+          },
+          {
+            "id": "b",
+            "label": "Comparer les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la position des traces par rapport à l’axe du capteur.",
+            "consequence": "Le carnet retient une limite géométrique probable.",
+            "flag": "first-city-ruins-q10:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "title": "La limite éprouvée",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer la fenêtre laissée entre deux balayages.",
+        "revelation": "Le dossier ne transforme pas une limite de détection en permission.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Taal’kar la chasse et la lecture séparée du dispositif.",
+        "revelation": "La série conserve un gardien actif dont les limites sont mieux comprises.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le dernier chapitre distinguera circulation constatée et accès autorisé.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. L’affrontement et la mesure non consignés restent à reprendre après perte de sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Taal’kar reconnaît une chasse menée sans prêter un jugement à la sentinelle."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs ne traduisent pas une absence de réaction par une approbation.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle suit d’abord la trace, puis attend le balayage suivant.",
+      "line": "Il est passé. Cela ne veut pas dire qu’on l’a laissé passer.",
+      "environmentalCue": "Les appuis coupent le bord du faisceau, pas son centre."
+    }
+  },
+  {
+    "id": "first-city-ruins-q11",
+    "regionId": "first-city-ruins",
+    "number": 11,
+    "title": "Le gardien n’a pas répondu",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-b",
+      "title": "Le seuil des gardiens",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q10"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Or’kar reçoit une demande de traversée fondée sur le fait que la sentinelle est restée silencieuse."
+    },
+    "premise": "La veilleuse veut formuler une recommandation qui n’imite pas une autorisation venue du passé.",
+    "giver": {
+      "name": "Or’kar",
+      "role": "Veilleuse",
+      "motive": "Elle répond des indications données aux chasseurs du camp.",
+      "limitedKnowledge": "Elle connaît les limites observées, pas la fonction originelle complète du système."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "title": "Relire les deux dossiers",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Comparer le dépôt réfléchissant et les traces qui coupent le balayage.",
+        "revelation": "La réponse dépend au moins de la position et du moment.",
+        "id": "s1"
+      },
+      {
+        "title": "Le silence mesuré",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer un cycle où le site reste sans réaction visible.",
+        "revelation": "L’absence de réaction ne révèle pas ce que le dispositif a mesuré.",
+        "id": "s2"
+      },
+      {
+        "title": "Le conseil du camp",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir ce que la dernière vérification doit appuyer.",
+        "revelation": "L’autorité du conseil appartient aux Conservateurs actuels, pas à une machine devinée.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Nommer les limites",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’axe et les zones non couvertes au relevé profond.",
+            "consequence": "Le carnet formule une réserve technique de passage.",
+            "flag": "first-city-ruins-q11:a"
+          },
+          {
+            "id": "b",
+            "label": "Nommer la fenêtre",
+            "nextActivity": "observe",
+            "nextObjective": "Observer une nouvelle séquence depuis le poste profond.",
+            "consequence": "Le carnet formule une fenêtre observée, sans permission absolue.",
+            "flag": "first-city-ruins-q11:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Une recommandation située",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner l’axe et les zones non couvertes au relevé profond.",
+        "revelation": "Le conseil peut rester prudent sans déclarer le seuil maudit.",
+        "id": "s4"
+      },
+      {
+        "title": "Le relevé à transmettre",
+        "location": "upper",
+        "activity": "recover",
+        "objective": "Relever la plaquette libre du poste supérieur.",
+        "revelation": "Le rapport conserve son origine dans la sortie du joueur.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Or’kar la recommandation et son domaine de validité.",
+        "revelation": "La chaîne se clôt sans porte ouverte, code découvert ou gardien désactivé.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve qui recommande le passage et sur quelles observations.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après interruption, reprendre la dernière vérification non consignée ; le silence ne vaut jamais succès automatique.",
+    "reward": {
+      "marks": 60,
+      "recognition": "Or’kar reconnaît un conseil qui assume sa propre origine."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs parlent en leur nom lorsqu’ils conseillent un passage.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle laisse son masque tourné vers le joueur, pas vers la sentinelle.",
+      "line": "Ce conseil est le nôtre. La pierre ne nous l’a pas dit.",
+      "environmentalCue": "Le faisceau continue son cycle pendant le compte rendu."
+    }
+  },
+  {
+    "id": "first-city-ruins-q12",
+    "regionId": "first-city-ruins",
+    "number": 12,
+    "title": "Le vainqueur et le dernier porteur",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-c",
+      "title": "La victoire sans auteur",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q04"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "La scène de victoire ancienne se prolonge sur une plaque brisée conservée en profondeur."
+    },
+    "premise": "Sha’rak veut distinguer le combattant représenté de la figure qui ramène la prise, avant de chercher un seul auteur pour toute la scène.",
+    "giver": {
+      "name": "Sha’rak",
+      "role": "Gardienne des récits",
+      "motive": "Elle veut rendre au récit sa succession d’actes.",
+      "limitedKnowledge": "Elle possède deux fragments, pas la plaque complète ni leurs noms tous lisibles."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "title": "La figure qui suit",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner le fragment décrivant le retour après l’affrontement.",
+        "revelation": "La posture et la charge diffèrent de celles du combattant.",
+        "id": "s1"
+      },
+      {
+        "title": "Le raccord libre",
+        "location": "deep",
+        "activity": "recover",
+        "objective": "Relever le fragment détaché au site profond.",
+        "revelation": "Un raccord peut établir l’ordre des deux scènes.",
+        "id": "s2"
+      },
+      {
+        "title": "Le relief à deux angles",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer les silhouettes depuis les points où l’ombre les sépare.",
+        "revelation": "Deux figures ne sont pas forcément deux représentations du même individu.",
+        "id": "s3"
+      },
+      {
+        "title": "Une attribution incomplète",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir la vérification qui empêchera une identité trop vite fixée.",
+        "revelation": "Le nom de Vhal’kesh n’appartient à aucune de ces couches anciennes.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les parures",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les détails distincts encore lisibles sur les figures.",
+            "consequence": "Le carnet conserve deux acteurs possibles du récit.",
+            "flag": "first-city-ruins-q12:a"
+          },
+          {
+            "id": "b",
+            "label": "Comparer les séquences",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’ordre des reliefs depuis l’axe de lecture.",
+            "consequence": "Le carnet conserve deux actes successifs sans identifier tous leurs auteurs.",
+            "flag": "first-city-ruins-q12:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "title": "La distinction finale",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les détails distincts encore lisibles sur les figures.",
+        "revelation": "Le mérite d’une prise et celui de son retour peuvent être séparés.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Sha’rak la succession retrouvée et les identités encore incertaines.",
+        "revelation": "La série prépare un engagement présent pour Vhal’kesh, sans lui céder une victoire ancienne.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve la distinction entre combattant, porteur et lecteur actuel.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les reliefs non consignés doivent être relus ; aucun nom n’est complété après une sortie perdue.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Sha’rak reconnaît un récit rendu à plusieurs actes."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs ne fondent pas plusieurs acteurs en un seul pour simplifier la mémoire.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle sépare deux silhouettes avec le bord de son poinçon fermé.",
+      "line": "L’un frappe. L’autre porte. Regardons avant de les confondre.",
+      "environmentalCue": "Une parure gravée diffère entre la chasse et le retour."
+    }
+  },
+  {
+    "id": "first-city-ruins-q13",
+    "regionId": "first-city-ruins",
+    "number": 13,
+    "title": "L’atelier dans la conduite",
+    "tier": "depths",
+    "arc": {
+      "id": "first-city-ruins-arc-d",
+      "title": "Les plans superposés",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q05"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le plan ancien mène à une section où les traces d’entretien sont beaucoup plus récentes que les murs."
+    },
+    "premise": "Or’va veut comprendre comment un atelier du camp a réutilisé la conduite sans annoncer une technologie antique nouvellement découverte.",
+    "giver": {
+      "name": "Or’va",
+      "role": "Artisane des balises",
+      "motive": "Elle tient à attribuer les interventions récentes à leurs véritables auteurs.",
+      "limitedKnowledge": "Elle connaît son câble, pas les travaux réalisés avant son arrivée au camp."
+    },
+    "estimatedMinutes": [
+      30,
+      55
+    ],
+    "stages": [
+      {
+        "title": "Les joints repris",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner la séparation entre maçonnerie ancienne et appuis récents.",
+        "revelation": "Des outils du camp ont utilisé un volume déjà présent.",
+        "id": "s1"
+      },
+      {
+        "title": "Le témoin d’entretien",
+        "location": "deep",
+        "activity": "recover",
+        "objective": "Relever la plaquette libre d’un ancien poste de maintenance du camp.",
+        "revelation": "La fonction récente est documentée, pas la destination originelle de la conduite.",
+        "id": "s2"
+      },
+      {
+        "title": "Deux questions différentes",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir ce que la vérification suivante doit éclairer.",
+        "revelation": "Comprendre l’atelier ne suffit pas à dater toute la galerie.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire l’usage récent",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les traces d’outils sur les appuis modernes.",
+            "consequence": "Le carnet conserve une réutilisation récente certaine.",
+            "flag": "first-city-ruins-q13:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer l’ouvrage ancien",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’axe continu de la conduite derrière les appuis.",
+            "consequence": "Le carnet conserve une structure ancienne encore partiellement inconnue.",
+            "flag": "first-city-ruins-q13:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "L’usage retenu",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les traces d’outils sur les appuis modernes.",
+        "revelation": "L’atelier et la conduite gardent des histoires distinctes.",
+        "id": "s4"
+      },
+      {
+        "title": "Le raccord aux plans",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Comparer le trajet récent au plan de surface déjà relevé.",
+        "revelation": "Le câble explique le détour moderne sans révéler tout l’ouvrage ancien.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Or’va une attribution des deux usages.",
+        "revelation": "Aucune salle cachée ni machine nouvelle n’est déclarée ouverte.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La suite élite cherchera l’étendue de l’ouvrage sans effacer son réemploi.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les deux plans restent séparés lors de la reprise à la dernière consignation sûre.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Or’va reconnaît une découverte qui date ses interventions."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs n’utilisent pas l’ancienneté des murs pour vieillir leurs propres outils.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle pose un outil récent contre le dessin de son appui, pas contre toute la conduite.",
+      "line": "Nous nous sommes servis de cette place. Nous ne l’avons pas toute créée.",
+      "environmentalCue": "Des griffures fraîches coupent une surface très usée."
+    }
+  },
+  {
+    "id": "first-city-ruins-q14",
+    "regionId": "first-city-ruins",
+    "number": 14,
+    "title": "Le transport trop près du seuil",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Nhal’ra signale une charge qui a frôlé un ancien mécanisme pendant un retour."
+    },
+    "premise": "La convoyeuse veut comprendre la marge disponible avant que les prochains porteurs ne prennent un trajet de chasseur pour un passage de chargement.",
+    "giver": {
+      "name": "Nhal’ra",
+      "role": "Convoyeuse",
+      "motive": "Elle répond du chemin qu’elle transmet aux porteurs.",
+      "limitedKnowledge": "Elle connaît le frôlement, pas la portée du mécanisme derrière la paroi."
+    },
+    "estimatedMinutes": [
+      30,
+      45
+    ],
+    "stages": [
+      {
+        "title": "Le contact récent",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner la marque de frottement à côté de l’ancien seuil.",
+        "revelation": "La charge dépassait le corps du porteur.",
+        "id": "s1"
+      },
+      {
+        "title": "La portée visible",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer le cycle du mécanisme depuis le point profond sûr.",
+        "revelation": "Le mouvement occupe une zone que le passage piéton évite.",
+        "id": "s2"
+      },
+      {
+        "title": "Ce que le trajet doit préciser",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir la comparaison utile au prochain retour.",
+        "revelation": "La sortie décrit les marges, sans déplacer de charge ni modifier le mécanisme.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Mesurer les contacts",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques de passage et de charge au relevé profond.",
+            "consequence": "Le carnet conserve une limite de largeur.",
+            "flag": "first-city-ruins-q14:a"
+          },
+          {
+            "id": "b",
+            "label": "Éprouver l’occupation",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre la créature de la chambre profonde sur le trajet déjà praticable.",
+            "consequence": "Le carnet distingue présence animale et marge mécanique.",
+            "flag": "first-city-ruins-q14:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La limite utile",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les marques de passage et de charge au relevé profond.",
+        "revelation": "Un passage praticable reste différent d’un trajet conseillé pour tout chargement.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Nhal’ra la marge réellement observée.",
+        "revelation": "La reconnaissance ne vaut pas certification d’une escorte non jouée.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le carnet garde une réserve de largeur pour ce trajet.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les contacts non consignés sont à examiner de nouveau après perte de sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Nhal’ra reconnaît une lecture adaptée à sa charge."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs gardent dégagés les usages autour des mécanismes.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle montre de ses bras la largeur qui dépassait son masque.",
+      "line": "Moi, je suis passée. Le bord de ce que je portais a touché.",
+      "environmentalCue": "Une rayure récente court à côté de la zone de mouvement."
+    }
+  },
+  {
+    "id": "first-city-ruins-q15",
+    "regionId": "first-city-ruins",
+    "number": 15,
+    "title": "La bête entre les statues",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Taal’kar suit une créature dont les pauses se confondent avec les socles d’une galerie."
+    },
+    "premise": "La chasseuse veut préparer une approche qui distingue immobilité et absence, sans tirer sur chaque silhouette ancienne.",
+    "giver": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "motive": "Elle recherche une proie présente en préservant la lecture du terrain.",
+      "limitedKnowledge": "Elle a vu un mouvement entre deux socles, pas tous les abris de la chambre."
+    },
+    "estimatedMinutes": [
+      30,
+      55
+    ],
+    "stages": [
+      {
+        "title": "Le premier mouvement",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer l’intervalle entre deux socles depuis le poste supérieur.",
+        "revelation": "La créature disparaît par immobilité avant de changer d’abri.",
+        "id": "s1"
+      },
+      {
+        "title": "Les appuis vivants",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les traces fraîches au pied des éléments anciens.",
+        "revelation": "La poussière déplacée distingue un passage de la pierre fixe.",
+        "id": "s2"
+      },
+      {
+        "title": "Choisir l’approche",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Décider si la sortie doit éprouver la confrontation ou compléter la lecture.",
+        "revelation": "Les statues ne deviennent pas des cibles par leur ressemblance.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Mener la chasse",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre la créature de la chambre profonde située dans la chambre observée.",
+            "consequence": "Le carnet consigne une chasse préparée par les traces.",
+            "flag": "first-city-ruins-q15:a"
+          },
+          {
+            "id": "b",
+            "label": "Compléter les pauses",
+            "nextActivity": "observe",
+            "nextObjective": "Observer une nouvelle pause de la créature depuis l’autre angle.",
+            "consequence": "Le carnet consigne un comportement sans prise revendiquée.",
+            "flag": "first-city-ruins-q15:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "L’engagement pris",
+        "location": "deep",
+        "activity": "hunt",
+        "objective": "Vaincre la créature de la chambre profonde située dans la chambre observée.",
+        "revelation": "Le résultat reste associé à la présence vivante identifiée.",
+        "id": "s4"
+      },
+      {
+        "title": "Relire le passage",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner la trace qui rejoint la galerie supérieure.",
+        "revelation": "Le camouflage par immobilité ne supprime pas les appuis laissés.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Taal’kar l’action accomplie et la méthode utilisée.",
+        "revelation": "Le récit n’ajoute aucune sentinelle vivante à la faune.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve la distinction entre chasse et observation selon le choix.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Une défaite laisse la confrontation à reprendre ; les statues ne sont jamais comptées comme adversaires.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Taal’kar reconnaît une sélection de cible précise."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs séparent la proie de ce qui conserve les récits autour d’elle.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle garde sa pointe basse jusqu’au déplacement de poussière.",
+      "line": "Attends le sol. La silhouette peut mentir.",
+      "environmentalCue": "Une poussière claire bouge au pied d’un socle sombre."
+    }
+  },
+  {
+    "id": "first-city-ruins-q16",
+    "regionId": "first-city-ruins",
+    "number": 16,
+    "title": "Le sceau transporté",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Un sceau de surface apparaît sur un coffret profond qui ne porte pas les mêmes dépôts."
+    },
+    "premise": "Sha’rak veut savoir si le sceau identifie le contenu ou seulement un transfert récent.",
+    "giver": {
+      "name": "Sha’rak",
+      "role": "Gardienne des récits",
+      "motive": "Elle veut éviter qu’un objet soit présenté comme archive scellée depuis l’origine.",
+      "limitedKnowledge": "Elle reconnaît la forme du sceau, pas ce que contient le coffret."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "title": "La marque extérieure",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner le relevé du sceau et ses points de fixation.",
+        "revelation": "Le sceau a pu être rapporté sur un support plus récent.",
+        "id": "s1"
+      },
+      {
+        "title": "Le coffre et le lieu",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer l’emplacement du coffret par rapport aux anciennes niches.",
+        "revelation": "Il a été posé devant les niches, pas construit avec elles.",
+        "id": "s2"
+      },
+      {
+        "title": "Une provenance sans ouverture",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir la vérification qui précisera le transfert.",
+        "revelation": "Aucune option n’ouvre le coffret ni ne révèle son contenu.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les dépôts",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les couches sur le support et le sceau.",
+            "consequence": "Le carnet conserve une association récente probable.",
+            "flag": "first-city-ruins-q16:a"
+          },
+          {
+            "id": "b",
+            "label": "Préserver le témoin",
+            "nextActivity": "recover",
+            "nextObjective": "Relever le fragment libre de ligature au site profond.",
+            "consequence": "Le carnet conserve un lien de transport à dater.",
+            "flag": "first-city-ruins-q16:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Le transfert vérifié",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les couches sur le support et le sceau.",
+        "revelation": "L’autorité du sceau ne suffit pas à dater le contenu.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Sha’rak une provenance limitée à l’extérieur du coffret.",
+        "revelation": "La quête ne fabrique ni relique découverte ni pouvoir ancien déverrouillé.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le carnet maintient le contenu comme inconnu et le transfert comme sujet documenté.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Le sceau reste fermé dans le récit après une sortie perdue ; reprendre le contrôle non consigné.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Sha’rak reconnaît une limite de provenance correctement tenue."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs ne font pas parler un sceau au-delà de son usage attesté.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle tourne le dessin du sceau vers sa fixation plutôt que son motif.",
+      "line": "Il peut nommer le porteur du coffre. Pas ce qui dort dedans.",
+      "environmentalCue": "Une ligature neuve passe sous une marque très usée."
+    }
+  },
+  {
+    "id": "first-city-ruins-q17",
+    "regionId": "first-city-ruins",
+    "number": 17,
+    "title": "Une victoire au présent",
+    "tier": "elite",
+    "arc": {
+      "id": "first-city-ruins-arc-c",
+      "title": "La victoire sans auteur",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q12"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Vhal’kesh propose d’étudier une chasse élite après avoir refusé la victoire antique qu’on lui prêtait."
+    },
+    "premise": "Il veut que le joueur rapporte son propre engagement et laisse aux figures anciennes leurs actes et leurs inconnues.",
+    "giver": {
+      "name": "Vhal’kesh",
+      "role": "Chasseur de retour",
+      "motive": "Il défend une réputation fondée sur les sorties réellement menées.",
+      "limitedKnowledge": "Il connaît le territoire par ses relevés, pas le résultat de la sortie du joueur."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "title": "Le terrain d’aujourd’hui",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer la créature présente et ses appuis dans le secteur élite.",
+        "revelation": "La rencontre actuelle peut être décrite sans copier la scène gravée.",
+        "id": "s1"
+      },
+      {
+        "title": "L’approche distincte",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner les traces récentes autour du site de confrontation.",
+        "revelation": "La géométrie actuelle n’est pas celle du monument ancien.",
+        "id": "s2"
+      },
+      {
+        "title": "Choisir sa propre preuve",
+        "location": "elite",
+        "activity": "choose",
+        "objective": "Définir l’engagement dont le joueur répondra au retour.",
+        "revelation": "L’hommage à l’ancien récit ne décide pas de la méthode actuelle.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Mener la confrontation",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre la créature élite du secteur étudié.",
+            "consequence": "Le carnet reconnaît une chasse présente avec son auteur actuel.",
+            "flag": "first-city-ruins-q17:a"
+          },
+          {
+            "id": "b",
+            "label": "Compléter la lecture",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le second angle de la rencontre élite.",
+            "consequence": "Le carnet reconnaît un relevé complet sans victoire revendiquée.",
+            "flag": "first-city-ruins-q17:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "L’acte du joueur",
+        "location": "elite",
+        "activity": "hunt",
+        "objective": "Vaincre la créature élite du secteur étudié.",
+        "revelation": "Le résultat ne cède aucune prise ancienne au joueur ou à Vhal’kesh.",
+        "id": "s4"
+      },
+      {
+        "title": "Un témoin actuel",
+        "location": "elite",
+        "activity": "recover",
+        "objective": "Relever le fragment libre dont la provenance appartient à cette sortie.",
+        "revelation": "La pièce reste séparée des vestiges de la scène gravée.",
+        "id": "s5"
+      },
+      {
+        "title": "Deux récits séparés",
+        "location": "hall",
+        "activity": "inspect",
+        "objective": "Comparer le rapport actuel à l’attribution ancienne refusée.",
+        "revelation": "Un engagement nouveau peut répondre au besoin de reconnaissance sans usurpation.",
+        "id": "s6"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre le résultat à Vhal’kesh en nommant l’action réellement accomplie.",
+        "revelation": "La série clôt la fausse attribution par une reconnaissance présente.",
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve le refus de la victoire ancienne et l’engagement actuel distinct.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après mort ou secours, l’épreuve élite non consignée doit être reprise.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Vhal’kesh reconnaît un récit que son auteur peut réellement soutenir."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs laissent chaque époque à ses témoins.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il tourne le dos au relief pour écouter le rapport du joueur.",
+      "line": "Cette fois, raconte-moi ce que tes propres yeux ont vu.",
+      "environmentalCue": "Les traces fraîches passent à distance des pierres gravées."
+    }
+  },
+  {
+    "id": "first-city-ruins-q18",
+    "regionId": "first-city-ruins",
+    "number": 18,
+    "title": "L’étendue sans couronne",
+    "tier": "elite",
+    "arc": {
+      "id": "first-city-ruins-arc-d",
+      "title": "Les plans superposés",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "first-city-ruins-q13"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "La conduite ancienne se prolonge vers le territoire élite au-delà des plans utilisés par le camp."
+    },
+    "premise": "Osh’ren veut mesurer ce qui subsiste sans annoncer que toute la région appartenait à un royaume ou à un souverain inconnu.",
+    "giver": {
+      "name": "Osh’ren",
+      "role": "Pisteur du clan",
+      "motive": "Il veut donner une échelle utile aux explorations suivantes.",
+      "limitedKnowledge": "Il connaît une continuité de maçonnerie, pas l’organisation complète de la cité ancienne."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "title": "Les joints persistants",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner la continuité de l’ouvrage au premier site élite.",
+        "revelation": "Une même technique ne prouve pas un seul chantier ni une seule époque.",
+        "id": "s1"
+      },
+      {
+        "title": "Le relief traversé",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer l’axe ancien depuis le point haut.",
+        "revelation": "L’ouvrage rejoint plusieurs volumes, dont la fonction n’est pas visible.",
+        "id": "s2"
+      },
+      {
+        "title": "Mesurer sans proclamer",
+        "location": "elite",
+        "activity": "choose",
+        "objective": "Choisir le contrôle qui donnera une extension honnête du plan.",
+        "revelation": "Une vaste structure ne révèle pas automatiquement sa hiérarchie politique.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les maçonneries",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les joints du second site élite.",
+            "consequence": "Le carnet conserve une continuité matérielle avec réserves de datation.",
+            "flag": "first-city-ruins-q18:a"
+          },
+          {
+            "id": "b",
+            "label": "Éprouver le passage",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre la créature élite présente sur l’axe accessible.",
+            "consequence": "Le carnet consigne une exploration combattue sans prétendre ouvrir tous les volumes.",
+            "flag": "first-city-ruins-q18:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "L’extension éprouvée",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner les joints du second site élite.",
+        "revelation": "Le dossier peut cartographier des restes sans raconter leurs souverains.",
+        "id": "s4"
+      },
+      {
+        "title": "Le témoin récent",
+        "location": "elite",
+        "activity": "recover",
+        "objective": "Relever la plaquette libre du dernier passage du camp.",
+        "revelation": "Le réemploi moderne reste visible même au bout du trajet.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Osh’ren l’extension du plan et les fonctions inconnues.",
+        "revelation": "La série distingue ouvrage ancien, usages récents et exploration actuelle.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet garde les trois époques sans les réduire à un récit unique.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Reprendre les sites élites non consignés ; aucune zone inaccessible n’est déclarée explorée.",
+    "reward": {
+      "marks": 80,
+      "recognition": "Osh’ren reconnaît une exploration qui respecte ses inconnues."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs ne déduisent pas une couronne de la grandeur d’un mur.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il pose sa main à plat sur le plan, sans dessiner de centre.",
+      "line": "Nous savons jusqu’où va cette ligne. Pas qui commandait à son bout.",
+      "environmentalCue": "Des réparations différentes interrompent la même maçonnerie."
+    }
+  },
+  {
+    "id": "first-city-ruins-q19",
+    "regionId": "first-city-ruins",
+    "number": 19,
+    "title": "Le champion derrière les colonnes",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Une créature élite utilise les colonnes pour rompre le contact puis reprendre sa charge."
+    },
+    "premise": "Taal’kar veut préparer un engagement où perdre la cible demande de relire le terrain, pas de la suivre à travers les murs.",
+    "giver": {
+      "name": "Taal’kar",
+      "role": "Chasseuse",
+      "motive": "Elle recherche une approche qui préserve la ligne de vue et les sorties.",
+      "limitedKnowledge": "Elle connaît une première charge, pas toutes les reprises de l’animal."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "title": "La rupture de contact",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer la disparition de la créature derrière les colonnes.",
+        "revelation": "Le dernier point visible reste distinct de sa position cachée.",
+        "id": "s1"
+      },
+      {
+        "title": "Les deux reprises",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner les traces récentes aux deux côtés de l’obstacle.",
+        "revelation": "Plusieurs sorties restent possibles.",
+        "id": "s2"
+      },
+      {
+        "title": "Choisir la préparation",
+        "location": "elite",
+        "activity": "choose",
+        "objective": "Déterminer si la sortie doit éprouver la chasse ou préciser les reprises.",
+        "revelation": "Le carnet ne donne pas une position invisible comme certaine.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Affronter la créature de rencontre",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre la créature élite dans le secteur des colonnes.",
+            "consequence": "Le carnet reconnaît une confrontation menée avec les lignes de vue réelles.",
+            "flag": "first-city-ruins-q19:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer une reprise",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la réapparition depuis le point offrant deux sorties visibles.",
+            "consequence": "Le carnet reconnaît un comportement situé sans victoire.",
+            "flag": "first-city-ruins-q19:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "L’engagement tenu",
+        "location": "elite",
+        "activity": "hunt",
+        "objective": "Vaincre la créature élite dans le secteur des colonnes.",
+        "revelation": "Le résultat reste lié à la rencontre actuelle.",
+        "id": "s4"
+      },
+      {
+        "title": "Le retour hors de l’axe",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner l’appui de sortie qui évite la ligne de charge.",
+        "revelation": "La préparation comprend aussi le trajet de retour après l’engagement choisi.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Taal’kar les ruptures de contact et l’action accomplie.",
+        "revelation": "Aucun pouvoir de perception nouvelle n’est accordé au masque.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve l’approche choisie et les sorties observées.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. La confrontation non consignée doit être reprise après perte de sortie.",
+    "reward": {
+      "marks": 75,
+      "recognition": "Taal’kar reconnaît une poursuite limitée à ce qui est perçu."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs gardent la différence entre piste, supposition et contact.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle immobilise sa visière au dernier angle visible avant de chercher l’autre sortie.",
+      "line": "Il a quitté mes yeux. Pas forcément ce côté de la pierre.",
+      "environmentalCue": "Deux traînées de poussière contournent la colonne."
+    }
+  },
+  {
+    "id": "first-city-ruins-q20",
+    "regionId": "first-city-ruins",
+    "number": 20,
+    "title": "La pierre que l’on n’emporte pas",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Isha’ra découvre un grand fragment gravé au territoire élite, trop lié au mur pour être traité comme une pièce libre."
+    },
+    "premise": "L’apprentie veut rapporter sa découverte sans que le désir de reconnaissance la pousse à revendiquer l’arrachement d’un monument.",
+    "giver": {
+      "name": "Isha’ra",
+      "role": "Apprentie accompagnée",
+      "motive": "Elle veut que son observation soit conservée avec son lieu.",
+      "limitedKnowledge": "Elle connaît la face visible, pas la partie prise dans la maçonnerie."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "title": "Le fragment lié",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner les joints qui attachent la gravure au mur.",
+        "revelation": "La pièce visible n’est pas un objet déjà détaché.",
+        "id": "s1"
+      },
+      {
+        "title": "La lecture depuis le passage",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer le relief depuis les deux angles accessibles.",
+        "revelation": "La face peut être décrite sans prétendre voir l’arrière.",
+        "id": "s2"
+      },
+      {
+        "title": "Ce que l’on rapporte",
+        "location": "elite",
+        "activity": "choose",
+        "objective": "Choisir une preuve qui conserve la relation de la gravure à son mur.",
+        "revelation": "La quête ne permet pas de détacher la grande pierre.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire les joints",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les raccords du relief avec les blocs voisins.",
+            "consequence": "Le carnet reconnaît une découverte architecturale située.",
+            "flag": "first-city-ruins-q20:a"
+          },
+          {
+            "id": "b",
+            "label": "Préserver un témoin libre",
+            "nextActivity": "recover",
+            "nextObjective": "Relever le petit fragment déjà détaché au pied du site.",
+            "consequence": "Le carnet reconnaît un témoin de provenance, distinct de la grande gravure.",
+            "flag": "first-city-ruins-q20:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La découverte préservée",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner les raccords du relief avec les blocs voisins.",
+        "revelation": "La valeur du relevé dépend aussi de ce qu’il laisse en place.",
+        "id": "s4"
+      },
+      {
+        "title": "Le dernier angle",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer la figure sans compléter sa partie masquée.",
+        "revelation": "L’apprentie peut rapporter une découverte dont elle nomme les limites.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter au camp le lieu et la lecture d’Isha’ra.",
+        "revelation": "La reconnaissance ne transforme pas la pierre en objet gagné dans l’inventaire.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve le mérite de découverte et la provenance du témoin choisi.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après mort ou secours, reprendre les angles non consignés ; la pierre reste en place dans le récit.",
+    "reward": {
+      "marks": 70,
+      "recognition": "Isha’ra est reconnue pour avoir trouvé et situé la gravure."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Conservateurs des Anciennes Pierres : les Conservateurs distinguent relever une mémoire et la déplacer.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle retire sa main du joint et montre l’ensemble du mur.",
+      "line": "Si je ne rapporte que ce morceau, je perds ce qu’il relie.",
+      "environmentalCue": "La gravure se poursuit sur deux blocs voisins."
+    }
+  }
+]

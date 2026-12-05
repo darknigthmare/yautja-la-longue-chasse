@@ -2,6 +2,22 @@
 
 Nov 5, 2026 · @darknigthmare
 
+## Monde natal — aventures régionales du 5 décembre 2026
+
+La [bible régionale V244](quetes-regionales-v244/README.md) ajoute **200 quêtes
+distinctes** aux dix régions du monde natal et à leurs profondeurs. Chaque
+région possède vingt aventures, avec quatre séries de trois chapitres et huit
+histoires autonomes. Les premiers actes se découvrent sur le terrain ; les
+choix modifient une action ultérieure, les chapitres attendent leurs préalables
+et les retours vivants consignent la progression. Les quarante contrats
+V242/V243 restent comptés séparément.
+
+Les fiches complètes, les références Fallout/SWTOR et les usages culturels
+attribués aux clans sont liés dans ce catalogue. La [note de livraison](../homeworld-quests-v244.md)
+décrit le périmètre joué par le moteur et celui de la vérification ; les
+créations originales et les budgets de durée ne deviennent pas des événements
+canoniques ni des mesures de temps de jeu.
+
 ## Le Serment des Trois Cendres
 
 [La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes de Sa’ren, les trois enquêtes et les neuf contrats facultatifs des maisons. Les 27 terrains annexes s’ouvrent dans le journal et prolongent le récit sur Orun-Kel, Néméthis et Varkhess. Les planches des personnages, des armes et des pièces à conviction figurent dans la [bible illustrée](trois-cendres/Bible-illustree.pdf). Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.

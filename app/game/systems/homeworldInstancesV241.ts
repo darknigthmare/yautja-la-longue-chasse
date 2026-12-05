@@ -15,6 +15,7 @@ import { eliteCollisionV242, eliteEntrancesV242, eliteZoneV242, eliteZonesV242 }
 import { eliteAccessV242, hasHuntThreatV242, recordHuntFeatureV242, huntBodyCollisionV242 } from './homeworldHuntsV242';
 import { stepHuntCombatV242, stepEliteMovementV242 } from './homeworldHuntIntegrationV242';
 import { stepHuntContentForWorldV243 } from './homeworldHuntContentIntegrationV243';
+import { stepQuestsForWorldV244 } from './homeworldQuestsV244';
 import { regionalHazardAtV243 } from './homeworldRegionalCombatV243';
 import { parkedTransportCollisionV238 } from './homeworldTraversalParkingV238';
 import { emptyMobilityLevels, type MobilityLevels } from './mobility/catalogue';
@@ -309,7 +310,9 @@ export function stepActiveInstanceV241(previous: OpenWorldStateV225, input: Open
   state.hitCooldown = Math.max(0, state.hitCooldown - dt); state.hitCooldownLife = Math.max(0, state.hitCooldownLife - dt);
   }
   if (state.huntsVersion === 242) stepHuntCombatV242(state, input, zone, events);
-  if (state.huntContentVersion === 243 && stepHuntContentForWorldV243(state, input, events)) pressed = false;
+  const questConsumed = state.questVersion === 244 && stepQuestsForWorldV244(state, input, events);
+  if (questConsumed) pressed = false;
+  if (state.huntContentVersion === 243 && stepHuntContentForWorldV243(state, questConsumed ? { ...input, interact: false } : input, events)) pressed = false;
   if (state.health <= 0 || state.mode !== 'foot' && state.condition <= 0) {
     state.speed = 0; state.tick++; events.push({ type: 'down' }); return { state, events };
   }
