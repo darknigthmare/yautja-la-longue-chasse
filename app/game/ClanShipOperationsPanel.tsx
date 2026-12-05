@@ -19,6 +19,7 @@ import { availableClanResidenceCrew, clanResidenceCrewPostRooms, companionHostLa
 import { selectClanShipCrewDialogue, type ClanShipCrewDialogueContext } from './systems/clanShipCrewDialogue';
 import { clanShipDialogue } from './systems/clanShipDialogue';
 import { useMenuGamepad } from './useMenuGamepad';
+import ClanShipCharterV209 from './ClanShipCharterV209';
 import ClanHullProjectPanel from './ClanHullProjectPanel';
 import ClanWarReturnR2M047Panel from './ClanWarReturnR2M047Panel';
 import { warReturnView } from './systems/warReturnR2M047';
@@ -172,6 +173,15 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
       <h4>Équipage et postes</h4>
       <p data-collective-capacity={collective.capacity}>{availableCrew.length + 1} disponibles sur {collective.capacity}, joueur compris.
         {collective.capacity > 7 && ` ${collective.capacity - 7} places supplémentaires sans spécialiste affecté à cette escorte.`}</p>
+      <div className={styles.occupancy} role="group" aria-label="Occupation des postes">
+        {Array.from({ length: collective.capacity }, (_, index) => {
+          const member = index > 0 ? CLAN_SHIP_RECRUITS[index - 1] : undefined;
+          const occupied = index === 0 ? !!collective.role : !!(member && collectivePosts?.[member.id]);
+          const label = index === 0 ? 'Ton poste' : member?.name ?? `Poste ${index + 1}`;
+          return <img key={index} width={24} height={22} src={`/game/interface/postes/${occupied ? 'occupe' : 'vide'}.webp`}
+            alt={`${label} · ${occupied ? 'occupé' : 'vide'}`} title={`${label} · ${occupied ? 'occupé' : 'vide'}`} />;
+        })}
+      </div>
       {collective.role ? <p>Ton poste : {collective.role === 'field' ? 'terrain, au hangar' : 'coordination, au conseil'}.</p>
         : atCouncil ? <div className={styles.missionSteps} role="group" aria-label="Ton rôle pour l’escorte">
           <button type="button" disabled={suspended} className={styles.secondary} data-collective-role="field"
@@ -192,7 +202,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
         </li>;
       })}</ul>
       {collective.role && collective.checkedNpcIds.length === CLAN_SHIP_RECRUITS.length && availableCrew.length === CLAN_SHIP_RECRUITS.length &&
-        (roomId === 'hangar' ? <button type="button" className={styles.primary} data-collective-launch disabled={suspended}
+        (roomId === 'hangar' ? <button type="button" className={styles.primary} data-collective-launch data-launch-lights="ready" disabled={suspended}
           onClick={() => act({ type: 'collective-launch', expectedRevision: state.revision })}>Donner le départ de l’escorte</button>
           : routeButton('hangar', 'Gagner le hangar pour le départ'))}
     </section>}
@@ -238,6 +248,11 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
           data-clan-operations-tab={entry.id} onClick={() => { setTab(entry.id); setFeedback(''); }}>{entry.label}</button>)}
       </nav>
       <div className={styles.content}>
+        {state.mandateAccepted && ((atCouncil && tab === 'contracts') ||
+          ((roomId === 'hangar' || roomId === 'soins') && tab === 'post')) &&
+          <ClanShipCharterV209 state={state} room={roomId} available={availableCrew} suspended={suspended}
+            navigate={route} act={act} />}
+
         {tab === 'war-command-intro' && warCommandIntroAvailable && (atCouncil ? <WarCommandIntroR2M036Panel
           record={state.warCommandIntro} disabled={suspended || activeContract !== null}
           onOrder={order => { act({ type: 'war-command-intro', order, expectedRevision: state.revision }); }} /> :

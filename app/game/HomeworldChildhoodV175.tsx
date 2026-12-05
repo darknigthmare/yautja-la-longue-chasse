@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type KeyboardEvent } from "react";
+import { fieldGlyphsV208 } from "./fieldGlyphsV208";
 import HomeworldCivilianV72 from "./HomeworldCivilianV72";
 import { NURSERY_ART_MANIFEST } from "./nurseryArtManifest";
 import {
@@ -80,18 +81,31 @@ function CohortMember({ view, index }: { view: ChildhoodViewV175; index: number 
   </span>;
 }
 
+type TrainingDrill = keyof typeof CHILDHOOD_DRILLS_V175;
+const isTrainingDrill = (trial: string | null): trial is TrainingDrill => trial === "ring" || trial === "beam" || trial === "spring";
+const drillBanner = (drill: TrainingDrill) => `/game/interface/gestes/banniere-${drill}.webp`;
+
 function TrainingSpace({ view }: { view: ChildhoodViewV175 }) {
-  const length = childhoodLengthV175(view);
+  const completed = !view.trial && !view.report && view.finished[view.finished.length - 1];
+  const trial = view.trial || completed || null;
+  const length = childhoodLengthV175(trial === view.trial ? view : { ...view, trial });
   if (!length) return null;
   const ring = childhoodRingPositionV175(view.beat);
   const springOpen = childhoodSpringOpenV175(view.beat);
   const returnPath = view.track?.phase === "returning";
-  return <div className={styles.space} data-trial={view.trial} data-lower={returnPath}
+  return <div className={styles.space} data-trial={trial} data-lower={returnPath} data-drill-result={completed || undefined}
     style={{ gridTemplateColumns: "repeat(" + length + ", minmax(0, 1fr))" }} aria-hidden="true">
     <span className={styles.floor} style={{ gridColumn: "1 / " + (length + 1) }} />
-    {view.trial === "ring" && <span className={styles.ring} style={{ gridColumn: ring + 1 }} />}
-    {view.trial === "beam" && <span className={styles.beam} data-drift={view.drift} style={{ gridColumn: "3 / 8" }} />}
-    {view.trial === "spring" && <>
+    {isTrainingDrill(trial) && <>
+      <img className={styles.stationBanner} src={drillBanner(trial)} alt="" />
+      <img className={styles.restartMark} src="/game/interface/gestes/reprise.webp" alt="" data-childhood-restart={0} />
+    </>}
+    {completed && <img className={styles.successRing} src="/game/interface/gestes/reussite.webp" alt=""
+      style={{ gridColumn: completed === "beam" ? 8 : view.position + 1 }} data-childhood-success={completed} />}
+    {completed === "spring" && <img className={styles.targetGlint} src="/game/interface/gestes/eclat-cible.webp" alt="" />}
+    {trial === "ring" && <span className={styles.ring} style={{ gridColumn: ring + 1 }} />}
+    {trial === "beam" && <span className={styles.beam} data-drift={view.drift} style={{ gridColumn: "3 / 8" }} />}
+    {trial === "spring" && <>
       <span className={styles.line} style={{ gridColumn: 6 }} />
       <span className={styles.spring} data-open={springOpen} style={{ gridColumn: 7 }} />
     </>}
@@ -99,6 +113,9 @@ function TrainingSpace({ view }: { view: ChildhoodViewV175 }) {
       <span className={styles.path} style={{ gridColumn: "1 / 12" }} />
       {CHILDHOOD_TRAIL_SIGNS_V175.map((sign, index) =>
         <span key={sign.name} className={styles.sign} data-confirmed={(view.track?.signs ?? 0) > index} style={{ gridColumn: sign.x + 1 }} />)}
+      {view.track && view.track.signs > 0 && <img src={fieldGlyphsV208.lastSign} width={26} height={26}
+        alt="Dernier indice confirmé" style={{ gridRow: 2, justifySelf: "center", alignSelf: "end",
+          gridColumn: CHILDHOOD_TRAIL_SIGNS_V175[view.track.signs - 1].x + 1 }} />}
       <span className={styles.perch} style={{ gridColumn: 10 }} />
       <span className={styles.boundary} style={{ gridColumn: 11 }} />
       {view.track?.phase === "perched" && <span className={styles.prey} style={{ gridColumn: 11 }} />}
@@ -117,7 +134,7 @@ function TrainingSpace({ view }: { view: ChildhoodViewV175 }) {
       <span className={styles.chest} data-ready={view.stowed} style={{ gridColumn: 5 }} />
       <span className={styles.gate} data-ready={view.stowed} data-ceremony={view.ceremony} style={{ gridColumn: 8 }} />
     </>}
-    <span className={styles.actor} style={{ gridColumn: view.position + 1 }} data-perched={view.track?.phase === "perched"} />
+    <span className={styles.actor} style={{ gridColumn: completed === "beam" ? 8 : view.position + 1 }} data-perched={view.track?.phase === "perched"} />
   </div>;
 }
 
@@ -187,7 +204,7 @@ export default function HomeworldChildhoodV175({ view, message, paused, mayEnter
           : action === "handoff" && pendingExercise ? view.trial ? "Reprendre avec Saar" : "Demander la passation"
           : undefined;
         return <button type="button" key={action} data-childhood-action={action} disabled={paused}
-          onClick={() => onAction(action)}>{choiceLabel ?? (action === "use" ? interactionLabel(view) : labels[action])}</button>;
+          onClick={() => onAction(action)}>{isTrainingDrill(action) && <img className={styles.drillChoice} src={drillBanner(action)} width={19} height={24} alt="" />}{choiceLabel ?? (action === "use" ? interactionLabel(view) : labels[action])}</button>;
       })}
       {view.passed && mayEnter && (view.firstWorkshop || trainingStarted) && <button type="button" data-childhood-enter-dojo disabled={paused}
         onClick={onEnter}>Rejoindre le dojo des Unblooded</button>}

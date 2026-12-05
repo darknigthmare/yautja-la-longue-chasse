@@ -1,0 +1,190 @@
+[
+  {
+    "width": 390,
+    "openedWithKeyboard": true,
+    "closedWithKeyboard": true,
+    "noOverflow": true,
+    "hiddenForBlooded": true,
+    "interactiveCommands": 0,
+    "images": [
+      {
+        "src": "/game/interface/v211/terre-protocoles/suivre.webp",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/suivre.webp",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/attendre.webp",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/attendre.webp",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/encercler.webp",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/encercler.webp",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/cacher.webp",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/cacher.webp",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/cocon.webp",
+        "size": [
+          320,
+          572
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/reine.webp",
+        "size": [
+          320,
+          572
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/propagation.webp",
+        "size": [
+          320,
+          572
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/jauge-remplissage.webp",
+        "size": [
+          256,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "openedWithKeyboard": true,
+    "closedWithKeyboard": true,
+    "noOverflow": true,
+    "hiddenForBlooded": true,
+    "interactiveCommands": 0,
+    "images": [
+      {
+        "src": "/game/interface/v211/terre-protocoles/suivre.webp",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/suivre.webp",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/attendre.webp",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/attendre.webp",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/encercler.webp",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/encercler.webp",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/cacher.webp",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/cacher.webp",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/cocon.webp",
+        "size": [
+          320,
+          572
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/reine.webp",
+        "size": [
+          320,
+          572
+        ]
+      },
+      {
+        "src": "/game/interface/v211/terre-protocoles/propagation.webp",
+        "size": [
+          320,
+          572
+        ]
+      },
+      {
+        "src": "/game/interface/v210/earth-interface/jauge-remplissage.webp",
+        "size": [
+          256,
+          32
+        ]
+      }
+    ]
+  }
+]

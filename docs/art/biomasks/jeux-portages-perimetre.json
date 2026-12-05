@@ -25,25 +25,39 @@
       "label": "Predator (antagoniste)",
       "inventory": "V191",
       "status": "paire_livree",
-      "note": "Cyan et indigo sur le casque de Jungle Hunter. Le portrait de l’écran-titre est vu en trois-quarts vers la gauche et change de palette ; sa face est reconstituée à partir de la figurine NECA de 2014. L’édition porte sur le port NES. La fiche commune mentionne également MSX, dont la palette reste à documenter séparément.",
-      "modelId": "legacy-game-1989-nes-jungle-hunter",
+      "note": "NES : le portrait d’époque éclaire la silhouette et la palette cyan au trois-quarts. MSX2 : l’écran japonais présente un casque lavande distinct à côté de Dutch. Les deux faces portées sont des reconstitutions propres à chaque port.",
       "references": [
-        "https://archive.org/details/predator-1-nintendo-nes-pal-60-gameplay-full-game-longplay-recorded-by-archive"
-      ]
+        "https://archive.org/details/predator-1-nintendo-nes-pal-60-gameplay-full-game-longplay-recorded-by-archive",
+        "https://images.generation-msx.nl/software_loading/9cf56695.png",
+        "https://generation-msx.nl/software/pack-in-video/predator/release/1204"
+      ],
+      "platformModels": {
+        "NES": "legacy-game-1989-nes-jungle-hunter",
+        "MSX2": "legacy-game-1988-msx2-jungle-hunter"
+      }
     },
     {
       "id": "game-1990-predator2-pc",
       "label": "City Hunter (antagoniste)",
       "inventory": "V191",
-      "status": "personnage_de_film",
-      "note": "Adaptation du chasseur du film correspondant. Les palettes et rendus peuvent changer selon le port. Aucune nouvelle coque identifiée dans cette fiche."
+      "status": "paire_livree",
+      "note": "Les images du métro sur Amiga et Atari ST montrent la même illustration du City Hunter. Une paire reprend ces deux versions 16 bits. L’entrée de la bible regroupe aussi le DOS, dont les images consultées ne documentent pas le même gros plan.",
+      "platformModels": {
+        "Amiga": "legacy-game-1991-predator2-amiga-st",
+        "Atari ST": "legacy-game-1991-predator2-amiga-st"
+      },
+      "references": [
+        "https://www.mobygames.com/game/6174/predator-2/screenshots/amiga/143310/",
+        "https://www.mobygames.com/game/6174/predator-2/screenshots/atari-st/318343/",
+        "https://spa2.speccy.org/Instructions/p/Predator2%28MCM%29.pdf"
+      ]
     },
     {
       "id": "game-1992-predator2-sega-ch",
       "label": "City Hunter (boss)",
       "inventory": "V191",
       "status": "paire_livree",
-      "note": "Le plan du chasseur devant l’horloge apparaît à l’écran d’échec. La figurine hommage NECA de 2015 documente en face la large calotte anthracite-violette cerclée d’ocre, les lentilles noires et le museau de cuivre. L’édition porte sur le port NES. La fiche commune mentionne également MSX, dont la palette reste à documenter séparément.",
+      "note": "Le plan du chasseur devant l’horloge apparaît à l’écran d’échec. La figurine hommage NECA de 2015 documente en face la large calotte anthracite-violette cerclée d’ocre, les lentilles noires et le museau de cuivre.",
       "modelId": "legacy-game-1992-genesis-city-hunter",
       "references": [
         "https://www.mobygames.com/game/27176/predator-2/screenshots/genesis/216883/"
@@ -111,12 +125,14 @@
       "label": "Predator jouable",
       "inventory": "V191",
       "status": "source_insuffisante",
-      "note": "Le manuel Jaguar documente le HUD et les modes de vision. La galerie consultée et le petit visuel de presse ne permettent pas de rattacher une nouvelle forme de coque extérieure au personnage jouable.",
+      "note": "L’écran de sélection Predator et le chargement montrent le joueur à visage découvert. Le manuel documente ses modes de vision. Les vues de chasseurs adverses ne donnent pas de coque extérieure attribuable au joueur.",
       "references": [
         "https://atariage.com/manual_html_page.php?SoftwareLabelID=1060",
         "https://atariage.com/screenshot_page.php?SoftwareLabelID=1060",
         "https://www.arcadeattack.co.uk/james-hampton/",
-        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/06/1994-atarientertainmentmag-avp-jaguar.pdf"
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/06/1994-atarientertainmentmag-avp-jaguar.pdf",
+        "https://www.youtube.com/watch?v=2tO0HULd4eQ&t=1475s",
+        "https://www.vizzed.com/vizzedboard/retro/user_screenshots/saves0/1/JAGUAR--Alien%20vs%20Predator_Jul3%2011_35_01.png"
       ]
     },
     {
@@ -337,15 +353,27 @@
       "id": "game-2004-predator-mobile",
       "label": "Predator (mobile)",
       "inventory": "V194",
-      "status": "source_insuffisante",
-      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+      "status": "paire_livree",
+      "note": "L’icône de lancement icon.png de Predator 1.1.6 (29 × 29 pixels) documente la livrée et l’angle du masque du jeu Indiagames. L’édition Hommage conserve les pixels détourés ; la seconde interprète le métal dans la DA du jeu.",
+      "modelId": "legacy-game-2004-predator-mobile",
+      "references": [
+        "https://avpunknown.com/games/2000/predator2004",
+        "https://avpunknown.com/games/classic/predator_2004_jar.zip",
+        "https://avpunknown.com/games/img/predator2004_1.png"
+      ]
     },
     {
       "id": "game-2004-avp-elite-mobile",
       "label": "Predator (mobile)",
       "inventory": "V194",
-      "status": "source_insuffisante",
-      "note": "Rôle, titre ou plate-forme répertoriés. Aucune référence spécifique attribuant une nouvelle géométrie extérieure de masque à un personnage nommé dans les éléments consultés."
+      "status": "paire_livree",
+      "note": "La vignette Cazador et l’icône de combat montrent le casque argent et bleu pervenche du combattant Elite Systems. L’angle de sélection est conservé dans la forge. La face et le métal vu de près sont reconstruits.",
+      "modelId": "legacy-game-2004-avp-elite-mobile",
+      "references": [
+        "https://avpunknown.com/games/2000/avpgame2004",
+        "https://avpunknown.com/games/img/avpgame2004_2.png",
+        "https://avpunknown.com/games/img/avpgame2004_3.png"
+      ]
     },
     {
       "id": "game-2005-avp-3d-mobile",

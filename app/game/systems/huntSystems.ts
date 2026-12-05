@@ -479,6 +479,7 @@ export interface BossMechanicInput {
   distanceToPlayer: number;
   lineOfSight: boolean;
   guardianHasSignal?: boolean;
+  disabledHydraAttacks?: readonly string[];
   playerCloaked: boolean;
   playerOnHighGround: boolean;
   playerUsedRangedWeapon: boolean;
@@ -2289,13 +2290,16 @@ function stepExpansionBoss(
     input.guardianHasSignal !== false;
 
   if (attackCooldownSeconds <= 0 && !pursuingDecoy && mayAcquireAttack) {
-    const selected =
-      input.distanceToPlayer <= attacks.melee.rangePx * 1.2
-        ? attacks.melee
-        : attacks.ranged[sequence % attacks.ranged.length];
-    attackId = selected.id;
-    attackCooldownSeconds = selected.cooldownSeconds;
-    sequence += 1;
+    const disabled = previous.missionId === "swamp-hydra" ? input.disabledHydraAttacks : undefined;
+    const ranged = disabled?.length ? attacks.ranged.filter(attack => !disabled.includes(attack.id)) : attacks.ranged;
+    const meleeAvailable = !disabled?.includes(attacks.melee.id);
+    const selected = meleeAvailable && input.distanceToPlayer <= attacks.melee.rangePx * 1.2
+      ? attacks.melee : ranged.length ? ranged[sequence % ranged.length] : undefined;
+    if (selected) {
+      attackId = selected.id;
+      attackCooldownSeconds = selected.cooldownSeconds;
+      sequence += 1;
+    }
   }
 
   const guardianStep = previous.missionId === "ruins-ancient-guardian"

@@ -6,10 +6,15 @@ import {
   type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction,
 } from "./systems/earthFieldHunts";
 import type { EarthFieldJournal } from "./systems/earthFieldJournal";
+import { EARTH_GIFT_IDS, EARTH_WARRIOR_GIFTS, earthWarriorGiftStatus, type EarthWarriorGiftId } from "./systems/earthWarriorGifts";
+import EarthGiftIndexV211 from "./EarthGiftIndexV211";
+import { EarthSign } from "./EarthInstrumentsV210";
 import styles from "./EarthFieldPanel.module.css";
 import EarthDuelSceneV208 from "./EarthDuelSceneV208";
 
-export default function EarthFieldHuntPanel({ hunt, state, hasBiomask, blocked, onAction, onWithdraw }: {
+export default function EarthFieldHuntPanel({ hunt, state, hasBiomask, blocked, onAction, onWithdraw, journal, onGive }: {
+  journal?: EarthFieldJournal;
+  onGive?(id: EarthWarriorGiftId): boolean;
   hunt: EarthFieldHunt;
   state: EarthFieldHuntView;
   hasBiomask: boolean;
@@ -45,9 +50,12 @@ export default function EarthFieldHuntPanel({ hunt, state, hasBiomask, blocked, 
     <p role="status" data-earth-hunt-cue>
       {state.lastEvent} {state.phase === "duel" ? earthHuntCue(hunt, state) : ""}
     </p>
+    {hunt.sourceId === "T-CT-19A" && actions.includes("spare") && <EarthGiftIndexV211 journal={journal} blocked={blocked} onGive={onGive} />}
     <div className={styles.actions}>
       {actions.map(action => <button type="button" key={action} className="alien-button"
         disabled={blocked} data-earth-hunt-action={action} onClick={() => onAction(action)}>
+        {action === "spare" && <EarthSign id="epargner" />}
+        {action === "finish" && <EarthSign id="achever" />}
         {earthHuntActionLabel(hunt, action)}
       </button>)}
       <button type="button" className="ghost-button" data-earth-field-withdraw disabled={blocked}
@@ -59,10 +67,20 @@ export default function EarthFieldHuntPanel({ hunt, state, hasBiomask, blocked, 
 export function EarthFieldTrophyCollection({ journal }: { journal: EarthFieldJournal }) {
   const id = useId();
   const trophies = earthFieldHuntTrophies(journal.archives);
-  if (trophies.length === 0) return null;
+  const gifts = EARTH_GIFT_IDS.filter(id => earthWarriorGiftStatus(journal, id) !== "absent");
+  if (!trophies.length && !gifts.length) return null;
   return <section className={styles.archive} aria-labelledby={id} data-earth-field-trophy-collection>
     <h2 id={id}>Prises du Registre terrestre</h2>
     <ul>
+      {gifts.map(giftId => {
+        const gift = EARTH_WARRIOR_GIFTS[giftId];
+        const status = earthWarriorGiftStatus(journal, giftId);
+        return <li key={giftId} data-earth-gift-provenance={giftId} data-earth-dray-provenance={giftId === "dray-plates" ? status : undefined}>
+          <img src={"/game/interface/v211/terre/gage-" + gift.sign + ".webp"} width={40} height={40} alt="" />
+          <strong>{gift.name}</strong> · {gift.region} · {gift.location} · {gift.source} · {journal.archives[gift.source].departureEra ?? "Époque non consignée"} ·
+          {status === "given" ? " Don à Mira Varga-Echeverría, Norilsk · E4" : " Dans la salle"}
+        </li>;
+      })}
       {trophies.map(trophy => <li key={trophy.id} data-earth-field-trophy={trophy.sourceId}>
         <strong>{trophy.title}</strong> · {trophy.region} · {trophy.sourceId} · Extraction confirmée
         {trophy.contested && <span data-earth-field-contested-trophy={trophy.sourceId}> · Mise à mort après désarmement</span>}

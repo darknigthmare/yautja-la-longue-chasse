@@ -23,7 +23,7 @@ test("nine requested DLC have distinct authored records, visible representations
   }
   const records = Object.fromEntries(museum.MAUSOLEUM_CHRONICLES.map(item => [item.id, item]));
   assert.deepEqual(records.avp.masks.map(item => item.id), ["celtic", "scar", "chopper"]);
-  assert.equal(records.predators.masks.find(item => item.id === "tracker").src, null);
+  assert.equal(records.predators.masks.find(item => item.id === "tracker").src, "/game/interface/v213/mausolee/tracker.webp");
   assert.equal(records["jim-hopper"].masks[0].src, null);
   for (const path of ["/game/homeworld/v56/mausoleum-hall.png", "/game/homeworld/v56/mask-pedestal.png"]) assert(existsSync("public" + path));
 });

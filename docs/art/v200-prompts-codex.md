@@ -68,3 +68,7 @@ Même gabarit que A, fichiers public/game/portraits/v200/crew-<id>.webp : crew-a
 Cinq portraits conservent les illustrations de la livraison initiale. Les huit autres habitants de la cité et cinq membres du navire ont été redessinés à partir de leurs premiers bustes de dialogue. Le tableau de [provenance des portraits](../../art-source/v200/portraits/README.md) décrit les dessins d’origine et les costumes V200/V202 visibles dans les dialogues. La caméra de descente utilise la coque du vaisseau sélectionné et le biome de destination. Les vues des six coques reprennent les visuels du dépôt. La certification de fidélité aux médias de référence reste ouverte.
 
 Les huit actions disposent chacune de leur glyphe. Le jeu les affiche sur les commandes correspondantes du monde natal, du navire, de la salle des trophées et de The PIT. La roue du monde natal conserve ses quatre commandes contextuelles.
+
+## Reprise des costumes et des interfaces
+
+Les treize interlocuteurs issus du recadrage d’acteurs disposent désormais d’une illustration dédiée à leur fiche de costume. La [planche des dix-huit portraits](v200/portraits.jpg) montre les fichiers utilisés dans les dialogues. Le lot des [interfaces de chasse et de campagne](hud-v208/README.md) complète les dix-huit ressources V200/V202.

@@ -1,3 +1,4 @@
+import { CONGO_VOICE_CHOICES } from "./earthCongoVoice.ts";
 import type {
   EarthFieldContract, EarthFieldGoal, EarthFieldLane, EarthFieldPoint, EarthFieldWindow,
 } from "./earthFieldContracts";
@@ -5,7 +6,7 @@ import type {
 const p = (x: number, lane: EarthFieldLane): EarthFieldPoint => ({ x, lane });
 const goal = (
   id: string, label: string, at: EarthFieldPoint, action: string, report: string,
-  condition: Pick<EarthFieldGoal, "mode" | "crouched" | "window" | "beforeTurn" | "choices"> = {},
+  condition: Pick<EarthFieldGoal, "mode" | "legacyMode" | "allowLegacyInteract" | "crouched" | "window" | "beforeTurn" | "choices" | "contact"> = {},
 ): EarthFieldGoal => ({ id, label, at, action, report, ...condition });
 const cycle = (label: string, period: number, ...open: number[]): EarthFieldWindow => ({ label, period, open });
 
@@ -49,6 +50,7 @@ const tibesti = {
 export const ADJUTANT_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
   {
     ...congo, id: "T-CT-07A", title: "Deux milices",
+    visorModes: ["normal", "thermal", "movement", "analysis", "em"],
     briefing: "Écoute les deux fréquences. Observe l’affrontement depuis la canopée et poursuis Dray au village sans viser les porteurs.",
     gates: [{ at: p(10, 1), after: "clairiere" }, { at: p(11, 1), after: "emplacement" }],
     hazards: [
@@ -56,14 +58,15 @@ export const ADJUTANT_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
       { label: "Feu croisé sur la rive", cells: [p(8, 1), p(9, 1)], period: 4, active: [0, 1], alert: 2, cover: true, until: "clairiere" },
     ],
     goals: [
-      goal("radios-a", "Forêt marécageuse", p(2, 2), "Écouter la fréquence A", "La première fréquence est identifiée.", { mode: "movement" }),
-      goal("radios-b", "Second écho de la rive", p(5, 2), "Écouter la fréquence B", "Les deux groupes sont identifiés.", { mode: "movement", crouched: true }),
-      goal("imitation", "Camp A", p(6, 0), "Imiter la voix du guetteur", "La patrouille armée a quitté le camp vers la clairière.", { crouched: true }),
-      goal("clairiere", "Cime de la clairière aux éléphants", p(8, 0), "Observer depuis les branches", "Les porteurs ont quitté la ligne de confrontation.", { mode: "movement", crouched: true }),
+      goal("radios-a", "Forêt marécageuse", p(2, 2), "Écouter la fréquence A", "La première fréquence est identifiée.", { mode: "em", legacyMode: "movement" }),
+      goal("radios-b", "Second écho de la rive", p(5, 2), "Écouter la fréquence B", "Les deux groupes sont identifiés.", { mode: "em", legacyMode: "movement", crouched: true }),
+      goal("imitation", "Camp A", p(6, 0), "Rejouer la voix enregistrée", "La patrouille armée a quitté le camp vers la clairière.", { contact: { name: "Patrouille armée du camp A", mark: "armed" }, choices: CONGO_VOICE_CHOICES, allowLegacyInteract: true, crouched: true }),
+      goal("clairiere", "Cime de la clairière aux éléphants", p(8, 0), "Observer depuis les branches", "Les porteurs ont quitté la ligne de confrontation.", { contact: { name: "Porteurs de la clairière", mark: "civilian" }, mode: "movement", crouched: true }),
       goal("emplacement", "Poste avancé de Dray", p(10, 1), "Franchir la fenêtre de garde", "L’emplacement est contourné et la poursuite gagne le village.",
         { window: cycle("Attends la relève au poste.", 5, 1, 3) }),
       goal("pieges", "Entrée du village", p(11, 1), "Lire les pièges du village", "Le chemin de l’entrée est franchi.", { mode: "thermal" }),
       goal("duel", "Cour abandonnée", p(11, 2), "Répondre au défi de Dray", "Le duel est consigné.", {
+        contact: { name: "Dray", mark: "principal" },
         window: cycle("Attends l’ouverture du duel.", 4, 0, 2),
         choices: [
           { id: "honore", label: "Terminer le duel et honorer Dray", report: "Dray est épargné après le duel. Les porteurs sont indemnes." },
@@ -79,7 +82,7 @@ export const ADJUTANT_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     hazards: [{ label: "Bond du léopard sur la branche", cells: [p(6, 0), p(8, 0), p(10, 0)], period: 4, active: [2], alert: 2, cover: true, until: "lame" }],
     goals: [
       goal("griffes", "Écorce griffée", p(3, 0), "Lire les griffures", "La griffe récente mène vers la branche haute.", { mode: "thermal" }),
-      goal("bond", "Branche de l’affût", p(7, 0), "Observer la trajectoire du bond", "Le bond du félin est repéré.", { mode: "movement", crouched: true }),
+      goal("bond", "Branche de l’affût", p(7, 0), "Observer la trajectoire du bond", "Le bond du félin est repéré.", { contact: { name: "Léopard du Congo", mark: "apex" }, mode: "movement", crouched: true }),
       goal("lame", "Dernière branche", p(10, 0), "Contrer le bond à la lame", "La chasse se termine en hauteur et sans tir.",
         { mode: "normal", window: cycle("Le félin reste hors d’atteinte.", 4, 0, 1) }),
     ],
@@ -90,7 +93,7 @@ export const ADJUTANT_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     briefing: "Entre dans l’exploitation, intercepte la transmission et atteins la tour de sécurité. Les robots restent en service.",
     alertLimit: 1,
     gates: [{ at: p(10, 0), after: "relais" }, { at: p(11, 0), after: "relais" }],
-    hazards: [{ label: "Caméra de la mine en transmission", cells: [p(3, 1), p(7, 1), p(9, 0)], period: 4, active: [1, 2], alert: 1, cover: true, until: "relais", discretionEvidence: true }],
+    hazards: [{ label: "Caméra de la mine en transmission", device: "Caméra de la mine", cells: [p(3, 1), p(7, 1), p(9, 0)], period: 4, active: [1, 2], alert: 1, cover: true, until: "relais", discretionEvidence: true }],
     goals: [
       goal("robots", "Passerelle d’entretien", p(3, 0), "Lire le cycle des machines", "La ronde des machines laisse une voie de service.", { mode: "movement" }),
       goal("relais", "Relais vidéo", p(7, 0), "Bloquer l’émission d’images", "Le relais ne transmet plus vers l’extérieur.", { mode: "thermal", crouched: true }),
@@ -105,7 +108,7 @@ export const ADJUTANT_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     hazards: [{ label: "Chute de tronc dans la canopée", cells: [p(4, 1), p(5, 1), p(6, 1)], period: 5, active: [2, 3], alert: 2, cover: true, until: "abattage" }],
     goals: [
       goal("arbres", "Couronne fendue", p(3, 0), "Relever la voie haute", "Les chutes ferment un passage et dégagent une passerelle de branches.", { mode: "movement" }),
-      goal("exploitation", "Au-dessus de l’exploitation", p(6, 1), "Identifier les abatteurs armés", "Les machines et les porteurs sont distingués.", { mode: "thermal", crouched: true }),
+      goal("exploitation", "Au-dessus de l’exploitation", p(6, 1), "Identifier les abatteurs armés", "Les machines et les porteurs sont distingués.", { contact: { name: "Abatteurs armés", mark: "armed" }, mode: "thermal", crouched: true }),
       goal("abattage", "Bifurcation du dernier géant", p(9, 0), "Interrompre la coupe", "L’abattage est interrompu. Le dernier arbre tient encore.",
         { beforeTurn: 37, window: cycle("La couronne bascule. Attends qu’elle revienne.", 5, 0, 1, 4) }),
       goal("harnais", "Branche de l’ascension", p(10, 0), "Repérer le harnais de Vos", "Vos a rejoint la couronne par sa corde.", { mode: "movement" }),
@@ -253,7 +256,7 @@ export const ADJUTANT_FIELD_CONTRACTS: readonly EarthFieldContract[] = [
     ...namib, id: "T-CT-11C", title: "Les épaves nouvelles", era: "E3", prerequisite: "T-CT-11A",
     lanes: ["Pont du cargo", "Plage et accès d’entretien", "Cales sans équipage"],
     briefing: "Le cargo automatisé n’a aucun équipage. Distingue les pillards de ses signaux de service et reviens par la plage.",
-    hazards: [{ label: "Le cargo diffuse une image de maintenance", cells: [p(6, 1), p(8, 1), p(9, 0)], period: 5, active: [1, 2, 3], alert: 1, cover: true, until: "maintenance", discretionEvidence: true }],
+    hazards: [{ label: "Le cargo diffuse une image de maintenance", device: "Réseau de caméras du cargo", cells: [p(6, 1), p(8, 1), p(9, 0)], period: 5, active: [1, 2, 3], alert: 1, cover: true, until: "maintenance", discretionEvidence: true }],
     goals: [
       goal("coque", "Panneau de coque", p(5, 0), "Identifier l’origine automatique des signaux", "La télémétrie de coque est distinguée des pillards armés.", { mode: "movement" }),
       goal("maintenance", "Fosse de maintenance", p(7, 2), "Isoler les systèmes d’entretien", "Les caméras de maintenance cessent d’émettre.", { mode: "thermal", crouched: true }),

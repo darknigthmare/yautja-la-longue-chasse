@@ -90,6 +90,12 @@ Les six finitions de la planche IllFonic gardent chacune leur motif et deux rend
 
 [Table des 115 identifiants](archives-115.json) · [Contrôle des calques et des vues](archives-115-qa.json) · [Écrans des trois portraits PHG](../../docs/art/biomasks/portraits-phg-2019.jpg) · [Écrans NES et Mega Drive](../../docs/art/biomasks/consoles-nes-mega-drive.jpg)
 
+## Hommages et éditions du jeu
+
+[Comparer les 15 modèles et les six finitions](../../docs/art/biomasks/biomasks-hommage-et-jeu.jpg) · [Voir six essayages en mission](../../docs/art/biomasks/biomasks-essayage-en-mission.jpg)
+
+Les portages NES et MSX2 ont chacun leur paire. L’édition MSX2 conserve aussi le trois-quarts visible à l’écran-titre. Pour *Predator: Cold War*, le chasseur turquoise à mentonnière plate et optiques rouges possède sa propre paire, à côté du chasseur de la scène du blizzard. Les deux études du prototype Kenner Night Recon sont consultables à l’angle des photographies de l’accessoire.
+
 ## Archives illustrées
 
 [Le catalogue d’archives](../../public/game/customisation/biomasks/archives.json) relie 115 fiches par support à trois représentations chacune. Les entrées comptent des études de support, un même personnage pouvant apparaître dans plusieurs œuvres ou éditions.
@@ -153,18 +159,22 @@ Le contrôle des 46 profils BD V197 repère 39 profils avec une ou plusieurs pai
 
 - [Trois figurines rapprochées de leurs photos de référence](../../docs/art/biomasks/comparaison-figurines-sources.jpg)
 
+- [Émissaires et masque endommagé du Fugitif](../../docs/art/biomasks/neca-emissaires-et-fugitif.jpg)
+
+- [Atomic Drive-In et les planches de Golden Angel](../../docs/art/biomasks/atomic-drive-in-et-golden-angel.jpg)
+
 ## Éditions disponibles dans la forge
 
 | Support | Modèles | Éditions | Vues de la fiche |
 |---|---:|---:|---:|
-| Hunting Grounds | 23 | 23 | 106 |
-| Bandes dessinées | 74 | 148 | 148 |
-| Autres jeux vidéo | 36 | 72 | 192 |
+| Hunting Grounds | 23 | 23 | 109 |
+| Bandes dessinées | 77 | 154 | 154 |
+| Autres jeux vidéo | 42 | 84 | 208 |
 | Films et animation | 7 | 8 | 26 |
-| Figurines | 17 | 32 | 68 |
+| Figurines | 24 | 46 | 82 |
 
-Les 104 éditions issues des archives disposent également de calques portés. [Registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).
+Les 130 éditions issues des archives disposent également de calques portés. [Registre des archives équipables](../../app/game/data/biomaskEditionsArchives.json).
 
-Les 125 paires OldSchool et jeu partagent les dimensions, la transparence et l’attache du calque porté. Les masters HD conservent le dessin propre à chaque édition. [Empreintes des calques](calques-portes.json).
+Les 140 paires OldSchool et jeu partagent les dimensions, la transparence et l’attache du calque porté. Les masters HD conservent le dessin propre à chaque édition. [Empreintes des calques](calques-portes.json).
 
 [Cadrages avant et après, méthode d’essayage et contrôles dans le moteur](essayage.md).

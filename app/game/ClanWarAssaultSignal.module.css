@@ -1,0 +1,5 @@
+.readout { display:flex; align-items:center; gap:.55rem; border-left:2px solid #b77350; padding:.3rem .5rem; margin:.25rem 0; background:linear-gradient(90deg,#282320,#171716); color:#eedbc5; font-size:.8rem; }
+.signal { flex:none; width:34px; height:34px; background:center / contain no-repeat; }
+.readout small,.readout strong { display:block; }
+.readout small { color:#c8b6a6; }
+.target { margin-left:auto; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }

@@ -35,7 +35,7 @@
 .crown,
 .ledge,
 .vine,
-.archive,
+.survey,
 .marker,
 .hunter {
   position: absolute;
@@ -75,9 +75,9 @@
   transform-origin: top;
 }
 
-.archive {
-  border-top: 3px dashed #ffdd89;
-}
+.survey { inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; }
+.archive { stroke: #ffdd89; stroke-width: 3; stroke-dasharray: 7 5; }
+.actions button[aria-pressed="true"] { border-color: #ffdd89; }
 
 .marker {
   width: 0.22rem;

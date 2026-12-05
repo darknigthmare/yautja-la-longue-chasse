@@ -1,5 +1,6 @@
 import { NURSERY_OPENING, nurseryOpeningNetX, nurseryOpeningWindow } from "./systems/nurseryOpening";
 import { getNurseryPresentation, NURSERY_ARENA, type NurseryActorId, type NurseryPresentation, type NurseryState } from "./systems/nurseryPrologue";
+import { drawFieldGlyphV208 } from "./fieldGlyphsV208";
 import { FIRST_SHOCK_HAREK_O6, firstShockCourtO6, type FirstShockRecordO6 } from "./systems/originFirstShockO6";
 import { COHORT_COURSE_O6, COHORT_RALLY_X_O6 } from "./systems/cohortRaceCourseO6";
 import { COHORT_CHOICE_POSTS_O6, cohortRaceViewO6, type CohortRaceRecordO6 } from "./systems/originCohortRaceO6";
@@ -299,6 +300,9 @@ function drawNurseryCohort(ctx: CanvasRenderingContext2D, presentation: NurseryP
   for (const [index, stop] of NURSERY_COHORT_STOPS.entries()) {
     const optional = index === 2 || index === 3;
     const available = index === cohort.steps || cohort.steps === 6 && !cohort.choice && optional;
+    if (available && index >= 2 && index <= 5) {
+      drawFieldGlyphV208(ctx, "speak", stop.x, floor - (index === 5 ? 140 : 113), 29);
+    }
     const nearby = available && Math.abs(stop.x - cohort.x) <= NURSERY_COHORT_RADIUS;
     ctx.fillStyle = nearby ? "#fff3c5" : available ? "#ffd08a" : "#b8a088";
     ctx.beginPath(); ctx.arc(stop.x, floor + 12, nearby ? 6 : 3.5, 0, Math.PI * 2); ctx.fill();

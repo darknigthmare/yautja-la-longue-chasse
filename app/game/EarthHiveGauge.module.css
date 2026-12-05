@@ -1,0 +1,8 @@
+.instrument { display: flex; align-items: stretch; gap: .8rem; color: #eee2c8; background: #171e1b; border: 1px solid #74644f; border-radius: .4rem; padding: .6rem; }
+.scene { display: block; width: clamp(3.3rem, 9vw, 4.7rem); height: auto; max-height: 6.5rem; object-fit: cover; object-position: center 40%; border-radius: .2rem; }
+.instrument > div { display: grid; align-content: center; gap: .25rem; min-width: 0; }
+.instrument h4, .instrument p { margin: 0; }
+.measure { display: flex; align-items: center; gap: .5rem; }
+.meter { position: relative; display: block; width: clamp(6rem, 26vw, 13rem); aspect-ratio: 8; background: url("/game/interface/v210/earth-interface/jauge-cadre.webp") center / 100% 100% no-repeat; }
+.meter > span { position: absolute; inset: 0; background: url("/game/interface/v210/earth-interface/jauge-remplissage.webp") center / 100% 100% no-repeat; }
+@media (forced-colors: active) { .meter { border: 1px solid CanvasText; } .meter > span { background: Highlight; forced-color-adjust: none; } }

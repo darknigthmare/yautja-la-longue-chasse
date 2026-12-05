@@ -126,3 +126,6 @@
 .conversation { padding: .9rem 1rem; border-inline-start: 0; border-top: 2px solid #b69251; background: linear-gradient(180deg, #0b1519f0, #050b0ef5); clip-path: polygon(0 14px, 14px 0, 100% 0, 100% 100%, 0 100%); }
 .conversationTopics button { border-radius: 0; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); padding-inline: 1rem; background: #11191c; border-color: #6d5a3a; }
 .conversationTopics button[aria-pressed="true"] { background: #3b1a12; border-color: #e4472f; box-shadow: 0 0 12px #e4472f44; }
+
+.occupancy { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.primary[data-launch-lights="ready"]::before { content: ""; display: inline-block; width: 1.3em; height: .35em; margin-inline-end: .5em; background: repeating-linear-gradient(90deg, #c9e4a4 0 22%, transparent 22% 33%); }

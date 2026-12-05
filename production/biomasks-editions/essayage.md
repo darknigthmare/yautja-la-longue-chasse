@@ -1,16 +1,16 @@
 # Essayage des biomasks sur les chasseurs jouables
 
-Le menu propose 457 options équipables, comprenant les 33 masques antérieurs et les éditions documentées dans les deux registres. La face frontale de Kwei et la vue oblique au photogramme rouge restent dans la même fiche. La vue rouge sert à l’inspection.
+Le menu propose 461 options équipables, comprenant les 33 masques antérieurs et les éditions documentées dans les deux registres. La face frontale de Kwei et la vue oblique au photogramme rouge restent dans la même fiche. La vue rouge sert à l’inspection.
 
 | Contrôle | Résultat |
 |---|---:|
 | Morphologies jouables | 6 |
 | Styles de tête par morphologie | 2 |
 | Images de tête distinctes | 10 |
-| Assemblages masque / morphologie / style | 5484 |
-| Vérifications de calques dans la forge et la cité | 10968 |
-| Paires OldSchool et jeu à transparence portée identique | 131 |
-| Montages équipés contrôlés dans le Canvas de mission | 5484 |
+| Assemblages masque / morphologie / style | 5532 |
+| Vérifications de calques dans la forge et la cité | 11064 |
+| Paires OldSchool et jeu à transparence portée identique | 133 |
+| Montages équipés contrôlés dans le Canvas de mission | 5532 |
 | Contrôles du retrait dans le Canvas | 12 |
 | Rendus Canvas comparés pixel par pixel | 20 |
 | Paires de rendus d’archive et de finitions à transparence portée identique | 65 |
@@ -25,4 +25,4 @@ Le contrôle Chromium monte les deux composants de production, alterne le sens e
 
 ![Comparaison des rendus de mission](../../docs/art/biomasks/essayage-canvas.jpg)
 
-[Repères relevés sur chaque modèle](reperes-mesures.json) · [Dimensions et empreintes des paires équipées](calques-portes.json) · [Test des deux familles de têtes](../../tests/biomask-socket-fit.test.mjs)
+[Six essayages de cette passe en mission](../../docs/art/biomasks/biomasks-essayage-en-mission.jpg) · [Repères relevés sur chaque modèle](reperes-mesures.json) · [Dimensions et empreintes des paires équipées](calques-portes.json) · [Test des deux familles de têtes](../../tests/biomask-socket-fit.test.mjs)
