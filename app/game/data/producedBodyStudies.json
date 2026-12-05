@@ -568,6 +568,29 @@
       "note": "Tenue équipée identifiable sans pull, mais tête, mandibules et thorax amplifiés ; plaques et coiffure réinterprétées. La lame paraît sortir du poing et son implantation ne correspond pas clairement à la source. Conservation documentaire après revue indépendante root, avec politique archived-reference-mismatch ; cette tentative ne devient pas une nouvelle référence active. Source de groupe limitée à667×500 pixels. Marges verticales courtes et résidus alpha faibles aux bords. Aucune fidélité1:1 ni validation humaine acquise.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "classic-balanced-alpha-equipped-front-lot13",
+      "studyId": "alpha-neca-equipped-lot13",
+      "label": "Alpha · étude équipée démasquée",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "profileIds": [
+        "alpha-neca-founder"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "equipped-study",
+      "view": "front",
+      "src": "/assets/produced-bodies/classic-balanced-alpha-equipped-front-lot13.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "e620d169ecc70f2ef4c51294d2fd2b6b669c08f3391bc1b035d138063487fb3a",
+      "sourceUrls": [
+        "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/"
+      ],
+      "note": "Étude frontale d’Alpha démasqué depuis la photographie entière NECA 100th Edition. Peau claire exposée, carapace insectoïde portée, gantelet droit et arme osseuse tenue à gauche ; aucun pull. Tête et cuirasse légèrement amplifiées, pose redressée ; textures, ornements et contours de l’arme recomposés. Pieds, doigts et arme entiers malgré une marge basse courte ; résidus alpha 1 natifs aux bords conservés. Référence individuelle limitée au profil alpha-neca-founder et au gabarit classic-balanced ; aucune équivalence à tous les Classiques, vue latérale ou arrière, animation ou fidélité 1:1 validée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ]
 }

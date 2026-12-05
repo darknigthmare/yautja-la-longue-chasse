@@ -143,11 +143,13 @@ test("the runtime loads only equipped native models, their states and pairs", ()
   assert.ok(!caster.some(visual => visual.role === "support"), "an uncalibrated support is not fetched without a rendering use");
 });
 
-test("LOT09 models load from their selected family and enter the actual melee runtime", () => {
+test("produced melee models load from their selected family and enter the actual melee runtime", () => {
   for (const [id, family] of [
     ["sinestro-corps-sword-neca", "sword"],
     ["sinestro-corps-spear-neca", "polearm"],
     ["assassin-wristblade-neca", "wristblades"],
+    ["viking-battle-axe-phg", "heavy-melee"],
+    ["valkyrie-norse-hammer-phg", "heavy-melee"],
   ]) {
     const runtime = nativeRuntime(), f = fixture("combistick");
     const equipped = m.equipProducedArsenal({

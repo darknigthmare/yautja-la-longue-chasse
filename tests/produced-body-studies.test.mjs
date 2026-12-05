@@ -160,6 +160,39 @@ test("named Greyback selection persists without absorbing an unrelated PHG ident
   }
 });
 
+test("LOT13 Alpha is a dedicated front study and never substitutes another profile, build or PHG class", () => {
+  const alpha = m.PRODUCED_BODY_STUDIES.find(asset => asset.id === "classic-balanced-alpha-equipped-front-lot13");
+  assert.equal(alpha?.disposition, "active");
+  assert.equal(alpha.bodyRole, "equipped-study");
+  assert.deepEqual(alpha.profileIds, ["alpha-neca-founder"]);
+  assert.deepEqual(alpha.phgReferenceIds, []);
+  assert.equal(alpha.matchWithoutProfile, false);
+  assert.equal(alpha.view, "front");
+  const base = { ...m.defaultSave().appearance, producedArsenalSelections: { rifle: "emissary-neca-rifle" } };
+  const phg = m.applyPhgBodyReferenceV177(base, "hunter-m");
+  const chosen = m.applyHunterLookChoice(phg, "morphologyProfileIdV185", "alpha-neca-founder");
+  const restored = m.normalizeHunterAppearanceV146(JSON.parse(JSON.stringify(chosen)));
+  assert.equal(restored.phgBodyReferenceIdV177, undefined);
+  assert.equal(restored.bodyMorphId, "classic");
+  assert.equal(restored.morphologyProfileIdV185, "alpha-neca-founder");
+  assert.deepEqual(restored.producedArsenalSelections, base.producedArsenalSelections);
+  assert.deepEqual(m.producedBodyStudiesFor(restored).map(study => study.id), ["alpha-neca-equipped-lot13"]);
+  const markup = renderToStaticMarkup(createElement(m.ProducedBodyStudy, { appearance: restored }));
+  assert.ok(markup.includes(`data-produced-body-asset="${alpha.id}"`));
+  assert.ok(markup.includes(`width="1024" height="1536"`));
+  assert.match(markup, /Étude visuelle fixe/);
+  assert.match(markup, /fidélité 1:1 à vérifier/);
+  assert.equal([...markup.matchAll(/aria-pressed=/g)].length, 1, "only the real front view exists");
+  for (const appearance of [
+    { ...restored, bodyBuildIdV180: "lean" }, { ...restored, bodyBuildIdV180: "powerful" },
+    { ...restored, bodyMorphId: "super" }, { ...restored, morphologyProfileIdV185: "classic-jungle-screen" },
+    { ...restored, morphologyProfileIdV185: undefined }, { ...restored, phgBodyReferenceIdV177: "hunter-m" },
+  ]) {
+    assert.ok(!m.producedBodyStudiesFor(appearance).some(study => study.id === alpha.studyId));
+    assert.ok(!renderToStaticMarkup(createElement(m.ProducedBodyStudy, { appearance })).includes(alpha.src));
+  }
+});
+
 test("views retain their true angle and missing views do not become reflected profiles or a synthetic rear", () => {
   const catalogue = compile([fixture("study-front", { studyId: "study" }),
     fixture("study-three-quarter", { studyId: "study", view: "three-quarter" })]);
@@ -246,7 +279,7 @@ test("the actual rendered study uses native art dimensions and keeps its fixed-r
 
 test("an unavailable named reference displays an empty state without broken images or active view buttons", () => {
   for (const appearance of [
-    { bodyMorphId: "classic", bodyBuildIdV180: "balanced", morphologyProfileIdV185: "alpha-neca-founder" },
+    { bodyMorphId: "classic", bodyBuildIdV180: "balanced", morphologyProfileIdV185: "classic-jungle-screen" },
     { bodyMorphId: "huntress", bodyBuildIdV180: "powerful", phgBodyReferenceIdV177: "valkyrie" },
     { bodyMorphId: "huntress", phgBodyReferenceIdV177: "cleopatra" },
     { bodyMorphId: "super", phgBodyReferenceIdV177: "berserker-m" },

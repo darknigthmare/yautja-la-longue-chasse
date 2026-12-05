@@ -1824,6 +1824,78 @@
         "Profil natif orienté vers la gauche : réflexion horizontale du calque au rendu pour obtenir un axe +X, sans inversion verticale ni réécriture des pixels.",
         "Bouche native [248,272] projetée par le même montage que le calque visible. Pivot, échelle et point de bouche sont des calibrations de travail non certifiées."
       ]
+    },
+    {
+      "assetId": "viking-battle-axe-phg",
+      "root_id": "viking-battle-axe-phg",
+      "variant_id": "v182-illfonic-arme-viking-battle-axe",
+      "label_fr": "Viking — Battle Axe PHG",
+      "family": "viking",
+      "functional_family": "axe",
+      "category": "weapon",
+      "catalogue_group_id": "viking-battle-axe-phg",
+      "src": "/assets/produced-arsenal/viking-battle-axe-phg.png",
+      "width": 1025,
+      "height": 1535,
+      "bounds": {
+        "x": 268,
+        "y": 63,
+        "width": 475,
+        "height": 1437
+      },
+      "sha256": "1fa144ae51363f4071764bfcbd76daa43bdb00e5f15974ab15a2c4835d275778",
+      "bytes": 684910,
+      "reference_source": "https://hexarstudio.artstation.com/projects/WXwkzQ",
+      "declared_reference_source": "https://blog.playstation.com/2020/10/27/october-free-update-and-new-paid-dlc-arrive-in-predator-hunting-grounds/",
+      "sourcePivot": {
+        "x": 482,
+        "y": 1030
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "suggestedRigLongSidePx": 155,
+      "suggestedRotationDegrees": 90,
+      "production_batch": "lot13",
+      "visualRole": "main",
+      "state": "default",
+      "registrationNotesFr": [
+        "Prise candidate au centre du manche visible. La tête est en haut du PNG : rotation du calque de 90 degrés pour diriger son axe vers +X au rendu. Pixels natifs intacts ; placement de travail, sans dimension physique canonique."
+      ]
+    },
+    {
+      "assetId": "valkyrie-norse-hammer-phg",
+      "root_id": "valkyrie-norse-hammer-phg",
+      "variant_id": "v182-illfonic-arme-valkyrie-norse-hammer",
+      "label_fr": "Valkyrie — Norse Hammer PHG",
+      "family": "valkyrie",
+      "functional_family": "hammer",
+      "category": "weapon",
+      "catalogue_group_id": "valkyrie-norse-hammer-phg",
+      "src": "/assets/produced-arsenal/valkyrie-norse-hammer-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 250,
+        "y": 36,
+        "width": 519,
+        "height": 1470
+      },
+      "sha256": "84aecfb905002b10fb653b8107f0b928b9d523e2b338973f3d1b7ef22ce64941",
+      "bytes": 1496020,
+      "reference_source": "https://hexarstudio.artstation.com/projects/WXwkzQ",
+      "declared_reference_source": "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/",
+      "sourcePivot": {
+        "x": 514,
+        "y": 1105
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "suggestedRigLongSidePx": 155,
+      "suggestedRotationDegrees": 90,
+      "production_batch": "lot13",
+      "visualRole": "main",
+      "state": "default",
+      "registrationNotesFr": [
+        "Prise candidate au centre du manche visible. La tête est en haut du PNG : rotation du calque de 90 degrés pour diriger son axe vers +X au rendu. Pixels natifs intacts ; placement de travail, sans dimension physique canonique."
+      ]
     }
   ]
 }

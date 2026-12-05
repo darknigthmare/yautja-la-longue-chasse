@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_DIRECTORY = ROOT / "production/arsenal-lot07"
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 FAMILY_BINDINGS = {
-    "axe": "heavy-melee", "maul": "heavy-melee", "scythe": "heavy-melee", "flail": "heavy-melee",
+    "axe": "heavy-melee", "hammer": "heavy-melee", "maul": "heavy-melee", "scythe": "heavy-melee", "flail": "heavy-melee",
     "combistick": "combistick", "firearm": "rifle", "grappling-hook": "grappling-hook",
     "hook-tool": "hook", "net-launcher": "netgun", "polearm": "polearm",
     "shoulder-cannon": "plasma-caster", "shuriken": "shuriken", "spear-gun": "spear-gun",

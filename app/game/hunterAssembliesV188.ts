@@ -174,6 +174,40 @@ export interface HunterAssembliesV188 {
   readonly dreadColors?: DreadColorsV188;
 }
 
+/** Resize one wrist mount without replacing its authored parts or the other assemblies. */
+export function setWristbladeCountV188(
+  assemblies: HunterAssembliesV188 | undefined,
+  side: WristbladesAssemblyV188["side"],
+  count: number,
+): HunterAssembliesV188 | undefined {
+  if ((side !== "left" && side !== "right") || !Number.isInteger(count)
+    || count < 0 || count > WRISTBLADE_LIMITS_V188.blades.max) return assemblies;
+  const mounts = assemblies?.wristblades ?? [];
+  const current = mounts.find(mount => mount.side === side);
+  if (current?.bladeIds.length === count || (!current && count === 0)) return assemblies;
+  if (count === 0) {
+    const remaining = mounts.filter(mount => mount.side !== side);
+    const next = { ...assemblies };
+    if (remaining.length) next.wristblades = remaining;
+    else delete next.wristblades;
+    return Object.values(next).some(value => value !== undefined && (!Array.isArray(value) || value.length > 0))
+      ? next : undefined;
+  }
+  const bladeIds = current?.bladeIds.slice(0, count) ?? [];
+  while (bladeIds.length < count) {
+    let slot = bladeIds.length + 1;
+    while (bladeIds.includes(`blade-${side}-${slot}`)) slot++;
+    bladeIds.push(`blade-${side}-${slot}`);
+  }
+  const changed: WristbladesAssemblyV188 = {
+    ...current, side, housingId: current?.housingId ?? `housing-${side}`, bladeIds,
+    // Added slots have no extra delay; recorded delays stay intact.
+    ...(current?.bladeStaggerMs ? { bladeStaggerMs: bladeIds.map((_, index) => current.bladeStaggerMs?.[index] ?? 0) } : {}),
+  };
+  return { ...assemblies, wristblades: current
+    ? mounts.map(mount => mount.side === side ? changed : mount) : [...mounts, changed] };
+}
+
 export interface PlayerProgressV188 {
   readonly trophies?: Readonly<Record<string, number>>;
   readonly rank?: number;

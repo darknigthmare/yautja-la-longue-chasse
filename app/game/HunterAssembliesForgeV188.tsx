@@ -9,7 +9,7 @@
 import { useState } from "react";
 import {
   BACKPACK_MODELS_V188, BELT_COMPAT_V188, BELT_ITEM_KINDS_V188, MASK_ATTACHMENTS_V188, MASK_ATTACHMENT_MAX_V188,
-  TRI_LASER_DEFAULT_V188, isUnlockedV188, unlockHintV199, validateAssembliesV188,
+  TRI_LASER_DEFAULT_V188, isUnlockedV188, setWristbladeCountV188, unlockHintV199, validateAssembliesV188,
   type BeltMountV188, type BeltItemKindV188, type HunterAssembliesV188, type MaskSocketV188, type PlayerProgressV188, type HexColorV188,
 } from "./hunterAssembliesV188";
 import styles from "./HunterLookBasics.module.css";
@@ -71,11 +71,7 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
   const laser = a.triLaser ?? TRI_LASER_DEFAULT_V188;
   const caster = a.caster;
   const blades = (side: "left" | "right") => a.wristblades?.find(w => w.side === side);
-  const setBlades = (side: "left" | "right", count: number) => {
-    const others = (a.wristblades ?? []).filter(w => w.side !== side);
-    const next = count === 0 ? others : [...others, { side, housingId: `housing-${side}`, bladeIds: range(count).map(i => `blade-${side}-${i}`) }];
-    set({ wristblades: next });
-  };
+  const setBlades = (side: "left" | "right", count: number) => onChange(setWristbladeCountV188(assemblies, side, count));
   const pack = a.backpack;
   const packModel = BACKPACK_MODELS_V188.find(m => m.id === pack?.modelId);
   const attachments = a.maskAttachments ?? [];
