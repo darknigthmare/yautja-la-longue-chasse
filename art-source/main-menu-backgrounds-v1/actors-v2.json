@@ -13,7 +13,7 @@
     512
    ],
    "lore": true,
-   "prompt": "Adult Yautja hunter (Blooded rank) walking calmly, masked: smooth bio-mask, long dreadlocks, mesh net under bronze armour plates, a wrist gauntlet on each forearm, shoulder plasmacaster folded down, telescopic combistick collapsed and clipped at the hip; heavy, deliberate, unhurried gait.",
+   "prompt": "Adult Yautja hunter (Blooded rank) walking calmly, helmed: carved bone-and-bronze hunting helm with a single visor slit, backswept quill crest, scale-hide armour with bronze lamellar plates, a broad bracer on each forearm with its blade folded flat, short bolt-thrower slung across the back; heavy, deliberate, unhurried gait.",
    "canon": [
     "yautja-body",
     "jungle-hunter-kit"
@@ -30,7 +30,7 @@
     512
    ],
    "lore": true,
-   "prompt": "Young Unblooded Yautja (adolescent, slimmer than an adult hunter, shorter dreadlocks) in a plain training bio-mask and a light mesh-and-hide harness, walking with a training spear on the shoulder.",
+   "prompt": "Young Unblooded Yautja (adolescent, slimmer than an adult hunter, shorter quill crest) in a plain bone half-helm and a light harness of hide straps, walking with a training spear on the shoulder.",
    "canon": [
     "yautja-body",
     "unblooded-kit"
@@ -47,7 +47,7 @@
     384
    ],
    "lore": true,
-   "prompt": "Yautja youngling (a child of the species at small scale: short dreadlocks without rings, plain hide wrap, no armour, no mask, empty hands) running playfully.",
+   "prompt": "Yautja youngling (a child of the species at small scale: short soft quill crest without cords, plain hide wrap, no armour, no helm, empty hands) running playfully.",
    "canon": [
     "youngling"
    ]
@@ -63,7 +63,7 @@
     512
    ],
    "lore": true,
-   "prompt": "Elder Yautja with very long grey-white dreadlocks, unmasked, heavy hide cloak and carved bone charms, walking slowly with a tall carved staff-spear planted at every second step.",
+   "prompt": "Elder Yautja with a tall crest of long grey-white quills, unmasked, heavy hide cloak and carved bone charms, walking slowly with a tall carved staff-spear planted at every second step.",
    "canon": [
     "yautja-body",
     "elder"
@@ -80,7 +80,7 @@
     512
    ],
    "lore": true,
-   "prompt": "Yautja Temple Guard standing at attention holding a long extended combistick upright, bio-mask, heavy shoulder armour, short hide cape stirring in the wind; breathing, slow head turn.",
+   "prompt": "Yautja Temple Guard standing at attention holding a long bronze-bladed glaive-spear upright, crested bronze helm with a visor slit, heavy lamellar shoulder armour, short hide cape stirring in the wind; breathing, slow head turn.",
    "canon": [
     "yautja-body",
     "temple-guard"
@@ -97,7 +97,7 @@
     384
    ],
    "lore": true,
-   "prompt": "Yautja smith seen in profile at a small stone anvil, unmasked, leather apron over the mesh net, bare forearms, raising and striking a glowing bronze blade with a heavy hammer; anvil and blade included in every frame.",
+   "prompt": "Yautja smith seen in profile at a small stone anvil, unmasked, leather apron over scale-hide, bare scaled forearms, raising and striking a glowing bronze blade with a heavy hammer; anvil and blade included in every frame.",
    "canon": [
     "yautja-body",
     "yautja-face"
@@ -132,7 +132,7 @@
    ],
    "lore": false,
    "xeno": true,
-   "prompt": "Xenomorph drone crawling low on all fours, glossy black chitin, smooth elongated head, dorsal tubes, whip tail with blade tip.",
+   "prompt": "Kainde Amedha hive creature crawling low on its six limbs: short wedge-shaped head armoured by bone plates, a cluster of small pale eyes, matte umber and bruised-violet chitin, short spikes along the spine, long tail ending in a barbed fan.",
    "canon": [
     "xeno-body"
    ]
@@ -228,7 +228,7 @@
     256
    ],
    "lore": true,
-   "prompt": "Yautja hunting hound trotting on four legs: lean quadruped the size of a large boar, long tusked jaws, crest of long quills on the head and down the spine, near-hairless mottled grey-brown hide.",
+   "prompt": "Yautja hunting hound trotting on four legs: low-slung reptilian quadruped the size of a large boar, broad flat head under a shovel-shaped bony plate, two curved lower tusks, short mane of stiff quills on the neck, banded slate-and-rust scaled hide, long thin tail.",
    "canon": [
     "hellhound"
    ]
@@ -244,7 +244,7 @@
     384
    ],
    "lore": true,
-   "prompt": "Yautja hunting hound standing alert on all four legs (not sitting), head low and forward, tusked jaws slightly open panting, quills along the head and spine rising and settling, head turning slowly.",
+   "prompt": "Yautja hunting hound standing alert on all four legs (not sitting), head low and forward, tusked jaws slightly open panting, the short neck quills rising and settling, head turning slowly.",
    "canon": [
     "hellhound"
    ]

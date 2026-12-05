@@ -10,7 +10,7 @@
   ],
   "pilotPlaces": {
     "MMB-001": "Yautja Prime homeworld - clan nursery village (night = sibling MMB-002)",
-    "MMB-055": "Clan ship AVP - colossal hangar (night = ship night cycle)",
+    "MMB-055": "Clan mothership - colossal hangar (night = ship night cycle)",
     "MMB-072": "Hunting jungle - cloaked hunter on a rainforest branch",
     "MMB-095": "Human city - Calder metropolis, The Isles (v1 art is night; day counterpart authored)",
     "MMB-098": "The Isles - Ember volcano and old port"
@@ -237,7 +237,7 @@
       "rig": "Same framing as the ice-roofed chamber at night; floor line at 70%; key light: amber glyph channels glowing stronger; secondary: faint violet starlight through the ice ceiling cracks; palette #04060a, #141a24, #ffb050 glyphs, #5a5a90.",
       "sky": "Night version: the far wall in near-total darkness, only the amber glyph channels glowing; the ice cracks above dark violet.",
       "far": "Relight to night: ice ceiling dark violet, light beams reduced to faint starlight threads.",
-      "mid": "Relight to night: sarcophagus lit only by amber glyph channels, plasma casters catching warm glints.",
+      "mid": "Relight to night: sarcophagus lit only by amber glyph channels, bronze bolt-throwers catching warm glints.",
       "near": "Relight to night: pillars and slab fully black."
     },
     "MMB-018": {
@@ -648,7 +648,7 @@
       "rig": "Same framing as the personal armory during ship night cycle; floor line at 72%; key light: one dimmed amber spotlight; secondary: turquoise standby glints; palette #030304, #1a140e, #d08a40, #3ab0a8.",
       "sky": "Night version: back wall darker, a single dim amber pool of light.",
       "far": "Relight to ship night: weapons on racks in near darkness, edge glints only.",
-      "mid": "Relight to ship night: bio-mask on its stand under one dim amber spot.",
+      "mid": "Relight to ship night: hunting helm on its stand under one dim amber spot.",
       "near": "Relight to ship night: rib black."
     },
     "MMB-050": {
@@ -723,7 +723,7 @@
         "'hangar'"
       ],
       "base": "day",
-      "rig": "Interior view of the hangar of an AVP-inspired Yautja clan mothership during the ship's night cycle, floor seam at 62%; main amber overhead lights dimmed to faint embers; key light: cold blue-white starlight from the starfield bay at the right rear; secondary: turquoise guide strips on the deck and a few red standby lights on the gantries; palette #030406, #16120e, #4ad0c8, #b02a1c.",
+      "rig": "Interior view of the hangar of a Yautja clan mothership during the ship's night cycle, floor seam at 62%; main amber overhead lights dimmed to faint embers; key light: cold blue-white starlight from the starfield bay at the right rear; secondary: turquoise guide strips on the deck and a few red standby lights on the gantries; palette #030406, #16120e, #4ad0c8, #b02a1c.",
       "sky": "Ship night-cycle version: the starfield bay at the rear is darker and deeper, fewer bright stars, the faint nebula cooler; gantry silhouettes framing it almost black, with two or three tiny red standby lights.",
       "far": "Relight to ship night cycle: the ribbed arch vaults sink into darkness, the high amber edge lights reduced to faint ember dots, cold starlight rim along the right edges of the ribs, a few tiny red standby lights on the docking gantries; the bay opening at the right stays fully transparent.",
       "mid": "Relight to ship night cycle: the two docked dropships in deep shadow, their hulls outlined by cold starlight rims, small turquoise interior lights at their hatches, turquoise guide strips on the deck glowing brighter against the dark.",
@@ -961,7 +961,7 @@
       "rig": "Same framing as the Xeno Prime plain at night; horizon at 50%; key light: none from the sky; dim yellow-green glow of the haze; secondary: the hunter's ship landing lights at upper left far away; palette #040604, #141a10, #8a9a50, #2a2a20.",
       "sky": "Night version: dark yellow-green haze with no sun, a dim glow at the horizon.",
       "far": "Relight to night: spires black.",
-      "mid": "Relight to night: resin cliff glossy black with sickly green highlights, cave mouth pitch black.",
+      "mid": "Relight to night: hive-coated cliff near-black with a damp sheen and sickly green highlights, cave mouth pitch black.",
       "near": "Relight to night: rocks and dead plants black."
     },
     "MMB-075": {
@@ -974,7 +974,7 @@
       "rig": "Same framing as the petrified forest at night; horizon at 50%; key light: dim sickly green sky glow; no moon; palette #030404, #121410, #6a7a4a, #1a1a14.",
       "sky": "Night version: black-green sky with heavy dark clouds.",
       "far": "Relight to night: spire-trees black silhouettes in haze.",
-      "mid": "Relight to night: resin cocoons glossy with green glints, drone silhouettes barely visible.",
+      "mid": "Relight to night: hive cocoons damp with green glints, hive creature silhouettes barely visible.",
       "near": "Relight to night: black."
     },
     "MMB-076": {

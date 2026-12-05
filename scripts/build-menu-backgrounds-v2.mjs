@@ -6,7 +6,7 @@
  *   art-source/main-menu-backgrounds-v1/manifest.v1.json   (never modified)
  *   art-source/main-menu-backgrounds-v1/v2-authoring.json  (scene keys, day/night counterparts, pilots)
  *   art-source/main-menu-backgrounds-v1/actors-v2.json     (living-actor library and per-background placements)
- *   art-source/main-menu-backgrounds-v1/canon-v2.json      (franchise visual canon: subjects, plate and layer rules)
+ *   art-source/main-menu-backgrounds-v1/canon-v2.json      (house visual canon, original designs: subjects, plate and layer rules)
  * Method: plate-first. One opaque plate per background and variant, then l0-sky / l1-far / l2-mid / l3-near are
  * edits ("layer separation") of that plate, full frame. Extras, shared elements and actors are generated separately.
  *   app/game/**  (only to verify that each menuSceneKey source token exists)
@@ -33,7 +33,7 @@ export const NATIVE_SIZES = [[1536, 1024], [1024, 1536], [1024, 1024]];
 const ROLE = /^l[0-3]-/;
 /** Backgrounds where xenomorph imagery is canon for the place (training world, Kainde Amedha pyramid, trophy rooms, Xeno Prime). */
 const XENO_OK = new Set(["MMB-011", "MMB-017", "MMB-050", "MMB-058", "MMB-074", "MMB-075", "MMB-076", "MMB-077", "MMB-078"]);
-const LORE_GUARD = "reproduction of a specific film frame, actor likeness, franchise logo";
+const LORE_GUARD = "reproduction of a specific film frame, actor likeness, franchise logo, copy of a film creature design, film costume, franchise character";
 const XENO_GUARD = "xenomorph creatures, alien hive resin";
 const EMISSIVE_SHARED = new Set(["sh-06-brazier-flame", "sh-07-torch-flame", "sh-11-holo-scan", "sh-16-lightning"]);
 
@@ -58,7 +58,7 @@ export const TEMPLATES_V2 = {
   "CUT-SKY": "Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze ({WHAT}) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.",
   ALPHA: [
     "Use case: stylized-concept",
-    "Asset type: ONE isolated, independent layer of a layered, animated main-menu background for the 2D game Yautja: The Long Hunt (Predator universe). The other layers are generated separately and stacked; this image contains only the subject requested.",
+    "Asset type: ONE isolated, independent layer of a layered, animated main-menu background for the 2D game Yautja: The Long Hunt (original designs). The other layers are generated separately and stacked; this image contains only the subject requested.",
     "Format: PNG with a transparent background, landscape {W}x{H}; the final frame is the central 16:9 band (80 px cropped at top and bottom). The background is fully transparent everywhere outside the subject: no sky, no backdrop, no ground fill, no vignette, no cast shadow on empty canvas, no glow bleeding to the edges. Clean anti-aliased edges, no white or coloured fringe. Paint the subject exactly where described in the full 16:9 frame so it composites without repositioning.",
     "Style/medium: polished high-detail hand-painted 2D videogame environment painting, realistic forms but NOT photography; atmospheric perspective (the farther the layer, the lower its contrast and the more it is tinted by the sky colour).",
     "Menu composition: the left 40% of the frame stays dark and quiet; the focal area is the right half; the bottom-right corner stays calm.",
@@ -68,7 +68,7 @@ export const TEMPLATES_V2 = {
   ].join("\n"),
   "ALPHA-BAND": [
     "Use case: stylized-concept",
-    "Asset type: ONE isolated element (or element atlas) for a layered, animated main-menu background of the 2D game Yautja: The Long Hunt (Predator universe).",
+    "Asset type: ONE isolated element (or element atlas) for a layered, animated main-menu background of the 2D game Yautja: The Long Hunt (original designs).",
     "Format: PNG with a transparent background, canvas {W}x{H}. Paint only inside the central band of {BW}x{BH} px ({BANDPOS}); everything outside the band and around the subject stays fully transparent. {GRID}Clean anti-aliased edges, no white or coloured fringe, no backdrop.",
     "Style/medium: polished hand-painted 2D game art, realistic forms, crisp silhouette, readable at 25% size.",
     "Scene rig: {RIG}",
@@ -77,7 +77,7 @@ export const TEMPLATES_V2 = {
   ].join("\n"),
   SHEET: [
     "Use case: stylized-concept",
-    "Asset type: sprite sheet of ONE animated element for a layered main-menu background of the 2D game Yautja: The Long Hunt (Predator universe).",
+    "Asset type: sprite sheet of ONE animated element for a layered main-menu background of the 2D game Yautja: The Long Hunt (original designs).",
     "Format: PNG with a transparent background, canvas {W}x{H}.",
     "Layout: {FRAMES} animation frames arranged in a grid of {COLS} columns x {ROWS} rows of equal cells of {GW}x{GH} px, read left to right then top to bottom{EMPTY}; identical scale, registration and anchor point ({PIVOT}) in every cell; each frame stays fully inside its cell with a small transparent margin; the motion loops seamlessly (the last frame flows into the first). Camera locked, only the element moves. No grid lines, no frame numbers, no ground, no shadow outside the subject.",
     "Style/medium: polished hand-painted 2D game art, realistic forms, crisp silhouette, readable at 25% size.",
@@ -97,7 +97,7 @@ export const TEMPLATES_V2 = {
   /** Living actor (character, animal, vehicle) as an isolated in-place sprite sheet; the renderer places and moves it. */
   ACTOR: [
     "Use case: stylized-concept",
-    "Asset type: sprite sheet of ONE living actor (character, animal or vehicle) for a layered, animated main-menu background of the 2D game Yautja: The Long Hunt (Predator universe). It is composited later over a painted scene, so it is isolated on full transparency.",
+    "Asset type: sprite sheet of ONE living actor (character, animal or vehicle) for a layered, animated main-menu background of the 2D game Yautja: The Long Hunt (original designs). It is composited later over a painted scene, so it is isolated on full transparency.",
     "Format: PNG with a transparent background, canvas {W}x{H}.",
     "Layout: {FRAMES} animation frames arranged in a grid of {COLS} columns x {ROWS} rows of equal cells of {GW}x{GH} px, read left to right then top to bottom{EMPTY}; identical scale, registration and anchor point ({PIVOT}) in every cell; each frame stays fully inside its cell with a small transparent margin; the motion loops seamlessly (the last frame flows into the first). No grid lines, no frame numbers, no ground, no cast shadow outside the subject.",
     "Motion: {MOTION}",
@@ -661,7 +661,7 @@ function pilotDoc(manifest, lines) {
   out.push("3. **Découpes** de chaque plaque (`edits`, l'image jointe est la plaque) : `l0-sky` opaque (ciel et brume seuls, tout ce qui est sous l'horizon remplacé par le ciel : il bouche les trous laissés entre les plans), `l1-far`, `l2-mid`, `l3-near` transparents, alignés au pixel.");
   out.push("4. **Exporter** : bande centrale 16:9 (1536×864 à y = 80), agrandie en 2560×1440 (Lanczos), WebP qualité 90. Les calques de rôle restent **plein cadre** (boîte [0, 0, 100, 100]). Seuls les éléments propres générés à part sont rognés à leur contenu et ajustés dans leur boîte.");
   out.push("5. **Éléments animés, bibliothèque partagée et acteurs** : générés à part, isolés sur fond transparent (planches de sprites).");
-  out.push("6. **Canon visuel** (`canon-v2.json`) : les plaques peintes (`generations`), les acteurs et les éléments yautja ou xénomorphes reçoivent une ligne « Predator-franchise canon » (anatomie, équipement par rang, chiens, vaisseaux, architecture, époques humaines), sourcée dans la Bible ou les films ; les éditions (nuit, ambiances) et les découpes n'en portent pas. Les sujets xénomorphes restent limités aux lieux canon.", "");
+  out.push("6. **Canon visuel** (`canon-v2.json`) : les plaques peintes (`generations`), les acteurs et les éléments yautja ou xénomorphes reçoivent une ligne « House design of Yautja: The Long Hunt » (designs originaux créés pour ce jeu, jamais copiés d’un film : anatomie, équipement par rang, chiens, vaisseaux, architecture, créatures Kainde Amedha, époques humaines), sourcée dans la Bible (les films ne servent que de provenance lore) ; les éditions (nuit, ambiances) et les découpes n'en portent pas. Les sujets xénomorphes restent limités aux lieux canon.", "");
   out.push("Modèle par défaut : `gpt-image-2.6-flare` (`gpt-image-2` refuse `background: transparent`). Édition : `POST /v1/images/edits` multipart avec `image[]`, sans `input_fidelity`.", "");
   out.push("Via l'API : `node scripts/generate-menu-backgrounds-v2.mjs --pilots --dry-run` (affiche), puis sans `--dry-run` avec `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt OPENAI_API_KEY=proxy-injected` derrière le proxy. Les PNG sources restent hors de git ; leurs empreintes vont dans `sources.sha256.json` (versionné).", "");
   out.push("## Acteurs vivants", "");

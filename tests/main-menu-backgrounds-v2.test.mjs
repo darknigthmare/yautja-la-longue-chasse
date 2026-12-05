@@ -406,17 +406,32 @@ const REAL_NAMES = [
 const realNameIn = (text) => REAL_NAMES.find((n) => text.toLowerCase().includes(n.toLowerCase())) ?? null;
 const CANON = JSON.parse(fs.readFileSync(`${DIR}/canon-v2.json`, "utf8"));
 
-test("homeworld_plate_and_hunter_actor_prompts_carry_the_franchise_canon", () => {
+test("homeworld_plate_and_hunter_actor_prompts_carry_the_house_design_canon", () => {
   // Arrange
   const plate = Q.find((x) => x.id === "MMB-001/plate@day");
   const hunter = Q.find((x) => x.id === "actors/ac-hunter-walk");
   const hound = Q.find((x) => x.id === "actors/ac-hound-idle");
   // Assert
-  for (const p of [plate, hunter, hound]) assert.match(p.prompt, /\nPredator-franchise canon \(match these established designs; original composition, never a film still, no actor likeness, no logo\): /);
+  for (const p of [plate, hunter, hound]) assert.match(p.prompt, /\nHouse design of Yautja: The Long Hunt \(original designs made for this game; never copy a film or franchise character, creature, costume, mask, gear or prop design; original composition, no actor likeness, no logo\): /);
   for (const term of [/Yautja Prime, the Yautja homeworld/, /dark basalt/, /glyph motifs of dots and angular strokes/]) assert.match(plate.prompt, term);
-  for (const term of [/dreadlock-like quills/, /mottled/, /bio-mask/, /mesh-net bodysuit/, /wrist blades/, /plasmacaster/]) assert.match(hunter.prompt, term);
-  assert.match(hound.prompt, /Super Predators' hounds/);
+  for (const term of [/backswept keratin quills/, /slate grey-green/, /hunting helm/, /narrow horizontal visor slit/, /lamellar/, /folding blade/, /bolt-thrower/]) assert.match(hunter.prompt, term);
+  assert.match(hound.prompt, /house design of this game/);
   assert.match(hound.prompt, /never sits upright/);
+});
+
+/** Phrases that asked the image model to copy film/franchise character, creature or prop designs. */
+const FRANCHISE_COPY = /match these established designs|triangular eye lenses|Jungle Hunter|Super Predators|as in AVP|dorsal tubes|plasmacaster/i;
+const franchiseCopies = (queue) => queue.filter((x) => FRANCHISE_COPY.test(x.prompt)).map((x) => `${x.id}: ${x.prompt.match(FRANCHISE_COPY)[0]}`);
+
+test("no_queue_prompt_asks_to_copy_a_film_or_franchise_design_and_the_guard_catches_one", () => {
+  // Arrange: the former canon wording of the hunter actor
+  const old = { id: "actors/ac-hunter-walk", prompt: "Predator-franchise canon (match these established designs): Classic Jungle Hunter kit, two triangular eye lenses, plasmacaster." };
+  // Act
+  const real = franchiseCopies(Q), fixture = franchiseCopies([old]);
+  // Assert
+  assert.deepEqual(real, []);
+  assert.deepEqual(fixture, ["actors/ac-hunter-walk: match these established designs"]);
+  assert.deepEqual(Object.entries(CANON.subjects).filter(([, v]) => FRANCHISE_COPY.test(v.text)).map(([k]) => k), []);
 });
 
 test("no_prompt_or_canon_subject_names_a_real_actor_and_the_guard_catches_one", () => {
@@ -432,7 +447,7 @@ test("no_prompt_or_canon_subject_names_a_real_actor_and_the_guard_catches_one", 
 test("canon_only_on_new_paintings_and_xenomorph_canon_only_on_canon_places", () => {
   // Arrange
   const xenoSubjects = Object.entries(CANON.subjects).filter(([, v]) => v.xeno).map(([k]) => k);
-  const canonLine = /\nPredator-franchise canon /;
+  const canonLine = /\nHouse design of Yautja: The Long Hunt /;
   // Assert: cuts and plate edits keep the "this exact painting" wording without canon
   assert.ok(Q.filter((x) => x.endpoint === "edits").every((x) => !canonLine.test(x.prompt)));
   assert.ok(Q.filter((x) => /^l[0-3]-/.test(x.layerId)).every((x) => /^Layer separation of this exact painting/.test(x.prompt)));
@@ -491,9 +506,9 @@ test("actor_and_shared_prompts_avoid_words_refused_by_the_image_safety_system", 
   // Assert
   assert.deepEqual(real, []);
   assert.deepEqual(fixture, ["actors/ac-hunter-walk: serrated"]);
-  // the hunter keeps its canon gear, described neutrally
+  // the hunter keeps its house-design gear, described neutrally
   const hunter = Q.find((x) => x.id === "actors/ac-hunter-walk").prompt;
-  for (const term of [/bio-mask/, /mesh-net bodysuit/, /wrist blades retracted/, /plasmacaster folded/, /combistick collapsed/]) assert.match(hunter, term);
+  for (const term of [/hunting helm/, /scale-hide armour/, /blade folded flat/, /bolt-thrower slung across the back/]) assert.match(hunter, term);
 });
 
 test("real_earth_animals_only_on_earth_places_and_fauna_actors_name_their_canon", () => {
