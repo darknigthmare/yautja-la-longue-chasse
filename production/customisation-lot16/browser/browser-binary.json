@@ -1,0 +1,9 @@
+{
+  "resolvedExecutable": "/tmp/chromium",
+  "reportedExecutableVersion": "Chromium 153.0.8010.0",
+  "executableSha256": "53a15d6c3a3d27dfb54c4ba60278b1683136f70cf1e67e989da7dfbd3d451ef0",
+  "externalProviderPackage": "@sparticuz/chromium@141.0.0",
+  "packageMatchesBrowserVersion": false,
+  "note": "The provider resolves a pre-existing executable at this path. Actual observed browser.version() is recorded independently. Reproduce with LOT16_CHROMIUM_PATH pointing to this Chromium build; no project dependencies changed.",
+  "verificationScope": "LOT16 browser pass; resolved executable bytes reverified before final run."
+}

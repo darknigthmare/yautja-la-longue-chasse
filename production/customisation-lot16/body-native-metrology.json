@@ -1,0 +1,135 @@
+{
+  "id": "huntress-balanced-cleopatra-equipped-three-quarter-lot16",
+  "studyId": "cleopatra-phg-equipped-lot16",
+  "originalPath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-cc7274c0-3922-4f42-a308-8f963b084807.png",
+  "assetPath": "public/assets/produced-bodies/huntress-balanced-cleopatra-equipped-three-quarter-lot16.png",
+  "width": 1024,
+  "height": 1536,
+  "mode": "RGBA",
+  "bytes": 2330960,
+  "sha256": "64c7bbad220351996ce518ea8ba09d60ee673fb9bfe298ef1af7334e9134ae09",
+  "gitBlobSha": "3c1e0ac9aeed916d912b0b51dbed39a8ebf8ae12",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "alphaZeroPixels": 986008,
+  "alphaOnePixels": 21778,
+  "alphaNonzeroPixels": 586856,
+  "alphaCorePixels": 539453,
+  "borderAlphaMax": 0,
+  "boundsAtAlphaThreshold": {
+    "1": [
+      17,
+      1,
+      1016,
+      1518
+    ],
+    "8": [
+      70,
+      6,
+      1012,
+      1515
+    ],
+    "128": [
+      71,
+      7,
+      1011,
+      1514
+    ],
+    "250": [
+      79,
+      15,
+      1004,
+      1504
+    ]
+  },
+  "nativePixelsModified": false,
+  "originalBytesEqual": true,
+  "rgbaProbes": [
+    {
+      "point": [
+        0,
+        0
+      ],
+      "rgba": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "point": [
+        512,
+        0
+      ],
+      "rgba": [
+        84,
+        55,
+        23,
+        0
+      ]
+    },
+    {
+      "point": [
+        30,
+        768
+      ],
+      "rgba": [
+        3,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "point": [
+        994,
+        768
+      ],
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "point": [
+        512,
+        1526
+      ],
+      "rgba": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "point": [
+        100,
+        500
+      ],
+      "rgba": [
+        4,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "point": [
+        940,
+        1200
+      ],
+      "rgba": [
+        5,
+        2,
+        1,
+        0
+      ]
+    }
+  ]
+}

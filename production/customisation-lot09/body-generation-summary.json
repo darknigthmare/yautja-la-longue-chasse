@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "tool": "image_gen.imagegen",
+  "newBodyRequests": 10,
+  "generatedBodies": 5,
+  "blockedBodies": 5,
+  "bodyImageEdits": 0,
+  "historicalBlockedRequestsRetried": 0,
+  "retainedBodyIds": [
+    "huntress-balanced-training-front-lot09",
+    "huntress-lean-training-front-lot09",
+    "elder-balanced-training-front-lot09",
+    "elder-powerful-training-front-lot09",
+    "young-lean-training-front-lot09"
+  ],
+  "blockedBodyIds": [
+    "huntress-powerful-training-front-lot09",
+    "super-colossal-training-front-lot09",
+    "feral-lean-training-front-lot09",
+    "feral-powerful-training-front-lot09",
+    "young-balanced-training-front-lot09"
+  ],
+  "reports": [
+    "body-generation-a.json",
+    "body-generation-b.json",
+    "body-generation-c.json"
+  ],
+  "referenceReceipts": "body-reference-receipts.json",
+  "nativeBytesPreserved": true,
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1"
+}

@@ -61,7 +61,18 @@ export type WeaponId =
   | "combistick"
   | "plasma-caster"
   | "smart-disc"
-  | "yautja-bow";
+  | "yautja-bow"
+  | "polearm"
+  | "sword"
+  | "heavy-melee"
+  | "rifle"
+  | "energy-rifle"
+  | "wrist-cannon"
+  | "spear-gun"
+  | "shuriken"
+  | "hook"
+  | "grappling-hook"
+  | "whip";
 
 /** Permanent field tools are carried independently of the two charged gear slots. */
 export type FieldToolId = "flaying-tool";
@@ -151,6 +162,7 @@ export type HunterOfficialSelectionsV181 = Partial<Record<HunterOfficialSlotV181
 /** V185: sourced morphological individuals/families, never 17 proven biological species. */
 export type HunterMorphologyProfileIdV185 =
   | "classic-jungle-screen" | "super-berserker-screen" | "feral-prey-screen"
+  | "elder-greyback-screen"
   | "alpha-neca-founder" | "spiked-tail-kenner" | "hornhead-life-and-death"
   | "stalker-kenner-glow" | "ghost-kenner-series16" | "nightstorm-kenner"
   | "clan-leader-kenner" | "viper-serpent-clan" | "bionic-phg"
@@ -324,6 +336,8 @@ export interface HunterAppearance {
   armorStyleId: HunterArmorStyleId;
   /** V181: franchise reference ids per slot, saved separately from real rendered parts. */
   officialSelectionsV181?: HunterOfficialSelectionsV181;
+  /** Stable produced model IDs, independent of image revisions and gameplay unlocks. */
+  producedArsenalSelections?: Partial<Record<WeaponId | GearId, string>>;
   /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */
   /** V185 source profile for existing rig; not a claim of a new Yautja race or 1:1 sprite. */
   morphologyProfileIdV185?: HunterMorphologyProfileIdV185;

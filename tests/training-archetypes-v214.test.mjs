@@ -34,10 +34,10 @@ test("Each selectable forge pairing addresses six distinct stage and facing asse
   assert.equal(paths.size, 102);
 });
 
-test("The 53 presets, 19 morphological references and 34 PHG appearances keep their actual saved body", () => {
+test("The 53 presets, all morphological references and 34 PHG appearances keep their actual saved body", () => {
   const original = appearanceForPreset("jungle-hunter");
   assert.equal(HUNTER_PRESETS.length, 53);
-  assert.equal(HUNTER_MORPHOLOGY_PROFILES_V185.length, 19);
+  assert.ok(HUNTER_MORPHOLOGY_PROFILES_V185.length >= 19, "the original profiles survive later named additions");
   assert.equal(PHG_BODY_REFERENCES_V177.length, 34);
   for (const preset of HUNTER_PRESETS) assert.equal(resolve(appearanceForPreset(preset.id)).bodyMorphId, preset.bodyMorphId, preset.name);
   for (const ref of HUNTER_MORPHOLOGY_PROFILES_V185) {

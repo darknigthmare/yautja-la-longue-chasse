@@ -7,9 +7,9 @@ import sharp from 'sharp';
 const bundle = await build({ entryPoints: ['app/game/hunterOfficialPartArtV215.ts'], bundle: true, write: false, format: 'esm', platform: 'node', target: 'es2022' });
 const api = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 const studies = api.HUNTER_OFFICIAL_PART_ART_STUDIES_V215;
-test('five exact official references own separate read-only studies; no fallback is invented', async () => {
-  assert.equal(studies.length, 5);
-  assert.equal(new Set(studies.map(entry => entry.referenceId)).size, 5);
+test('six exact official references own separate read-only studies; no fallback is invented', async () => {
+  assert.equal(studies.length, 6);
+  assert.equal(new Set(studies.map(entry => entry.referenceId)).size, 6);
   const inventory = await readFile('docs/customisation-yautja-v181-source-inventory.csv', 'utf8');
   for (const study of studies) {
     assert.ok(inventory.includes('"' + study.referenceId + '","' + study.slot + '"'), study.referenceId + ' must retain its authored slot');
@@ -19,7 +19,7 @@ test('five exact official references own separate read-only studies; no fallback
   }
   assert.equal(api.hunterOfficialPartArtStudyV215('unillustrated-official-reference'), null);
 });
-test('native study pixels, dimensions, real alpha and five nonoverlapping crops remain intact', async () => {
+test('native study pixels, dimensions, real alpha and nonoverlapping crops remain intact', async () => {
   const sources = [...new Set(studies.map(entry => entry.src))];
   for (const src of sources) {
     const matching = studies.filter(entry => entry.src === src), file = await readFile('public' + src);

@@ -1,0 +1,49 @@
+name: Produced arsenal asset coverage
+
+on:
+  pull_request:
+    paths:
+      - 'app/game/data/producedArsenal.json'
+      - 'production/arsenal-lot07/**'
+      - 'production/produced-arsenal/lot*-generated-review.json'
+      - 'public/assets/produced-arsenal/**'
+      - 'scripts/build-produced-arsenal-manifest.py'
+      - '.github/workflows/produced-arsenal-assets.yml'
+  push:
+    branches:
+      - 'feat/customisation-arsenal-lot08'
+    paths:
+      - 'app/game/data/producedArsenal.json'
+      - 'production/arsenal-lot07/**'
+      - 'production/produced-arsenal/lot*-generated-review.json'
+      - 'public/assets/produced-arsenal/**'
+      - 'scripts/build-produced-arsenal-manifest.py'
+      - '.github/workflows/produced-arsenal-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produced-arsenal-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  asset-coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the catalogue and its native assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/game/data/producedArsenal.json
+            /production/arsenal-lot07/
+            /production/produced-arsenal/lot*-generated-review.json
+            /public/assets/produced-arsenal/
+            /scripts/build-produced-arsenal-manifest.py
+      - name: Verify coverage, PNG integrity and catalogue freshness
+        run: python3 scripts/build-produced-arsenal-manifest.py --check

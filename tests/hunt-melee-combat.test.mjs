@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
+import { hunterMeleeWeaponFor } from "../app/game/systems/huntSystems.ts";
 
 async function importTypeScriptModule(relativePath) {
   const source = await readFile(new URL(relativePath, import.meta.url), "utf8");
@@ -401,6 +402,7 @@ test("an accepted locked technique leaves its target untouched until the active 
     module: compiled,
     exports: compiled.exports,
     equippedWeapon: () => ({ id: "wristblades" }),
+    hunterMeleeWeaponFor,
     effectiveWeaponStats: () => ({}),
     resolveHunterWeaponAttack: () => ({
       staminaCost: 8,
@@ -678,6 +680,7 @@ test("the native hunt routes a successful parry through normal melee collision a
     exports: compiled.exports,
     ACHERON_VACUUM_MISSION: "special",
     equippedWeapon: () => ({ id: "wristblades" }),
+    hunterMeleeWeaponFor,
     effectiveWeaponStats: () => ({}),
     effectiveArmorStats: () => ({ meleeDamageMultiplier: 1 }),
     resolveHunterWeaponAttack: () => ({ ...profile, meleeReachPx: profile.reachPx, staminaCost: 8 }),

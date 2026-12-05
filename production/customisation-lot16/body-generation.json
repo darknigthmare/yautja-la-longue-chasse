@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "lot": "customisation-lot16",
+  "baseline": "45845eb08af6ce519908d1ceaf51d68af15e278c",
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "requests": 2,
+  "nativeImagesReceived": 1,
+  "blockedRequests": 1,
+  "retries": 0,
+  "replacements": 0,
+  "softwarePixelEdits": 0,
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "assets": [
+    {
+      "referenceId": "cleopatra",
+      "studyId": "cleopatra-phg-equipped-lot16",
+      "id": "huntress-balanced-cleopatra-equipped-three-quarter-lot16",
+      "result": "native-image-received",
+      "originalPath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-cc7274c0-3922-4f42-a308-8f963b084807.png",
+      "assetPath": "public/assets/produced-bodies/huntress-balanced-cleopatra-equipped-three-quarter-lot16.png",
+      "prompt": "Use case: identity-preserve.\nAsset type: one individual full-body equipped character study for a game reference panel, on genuine transparent alpha.\nInput image 1 is the complete final Game-res Cleopatra Predator plate published by Head Hoppers Studios for Predator: Hunting Grounds. Use ONLY THE FIGURE ON THE LEFT as the design, proportions, pose and camera reference. The right figure is a different view and must not appear or be composited into the output.\nPrimary request: recreate one complete equipped Cleopatra Predator in that same left-hand figure's three-quarter stance, facing toward image left, holding the large circular gold-and-dark-metal spiked disc raised at image right. Preserve the visible hand gripping the disc's horizontal handle, the extended arm, every visible limb overlap, the source's waist, shoulders, leg lengths and spread of the clawed feet. Keep the obscured limb portions obscured; do not invent a clearer alternate pose.\nPreserve the complete black-and-gold Egyptian-styled biomask with its tall curved side ornaments and circular forehead crest, dark ornamented predlocks, wide gold collar and asymmetric shoulder armor, turquoise chest panels crossed by the source's net/strap pattern, gold scale armor, narrow dark waist wraps, long decorated central hanging panel, striped side fabric panels, gold thigh plate with red inset, turquoise knee stones, engraved greaves and strapped clawed feet. Match the exact source's material colors, proportions, costume pieces and wear. Preserve the raised disc's outer teeth, circular open center and the gaps around the hand.\nComposition: a single centered portrait-format figure, complete from the highest helmet/disc point to both toe tips, with transparent breathing room around every extremity. Keep the same view and equipped identity; do not crop, rotate into a different angle, stretch or add a stand.\nBackground: genuine RGBA transparency outside the full silhouette and through all visible gaps. Keep the original material lighting without an added halo. Exclude the studio background, floor shadow, text, logos and the other character.\nConstraints: no extra character, duplicate view, invented handheld weapon, added armor, human sweater or unrelated outfit, extra limbs, scenery, lettering or frame. This is a fixed source-guided art study, not a new rig, animation or turnaround.",
+      "sourceReference": "/tmp/lot16-body-sources/hex-hoppers-studios-predatorcleopatra-tex-1.jpg",
+      "transparentBackground": true,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "nativeMetrology": "production/customisation-lot16/body-native-metrology.json",
+      "nativePixelsModified": false
+    }
+  ],
+  "blocked": [
+    {
+      "referenceId": "samurai",
+      "studyId": "samurai-phg-equipped-lot16",
+      "result": "moderation-blocked",
+      "requestId": "5399877b-cb83-42fe-89e7-d0d4b2d7958a",
+      "moderationStage": "output",
+      "categories": [
+        "other"
+      ],
+      "rawToolError": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 5399877b-cb83-42fe-89e7-d0d4b2d7958a.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "prompt": "Use case: identity-preserve.\nAsset type: one individual full-body equipped character study for a game reference panel, on genuine transparent alpha.\nInput image 1 is the complete technical Samurai Predator plate published by Ophion Studios for Predator: Hunting Grounds. It contains four views. Use ONLY THE SECOND FIGURE FROM THE LEFT, the straight-on front view, as the exact design, pose, proportions and camera reference. Exclude all three other figures.\nPrimary request: recreate exactly one complete equipped PHG Samurai Predator in that front-view stance. Keep the original head-to-body proportions, shoulder width, exposed textured green-gray alien abdomen, arm lengths, relaxed clawed hands lowered outward, leg spacing and feet. Preserve the visible asymmetry of the shoulder armor, forearm gauntlets and wrist blades rather than mirroring either side.\nKeep the red lacquered and worn black-metal samurai-inspired biomask with its gold trim and upward gold ornaments, the tied dark predlock topknot with the full spiky crest, red chest armor, layered red-and-black shoulder plates, brown crossed abdominal straps, broad light-gray rope belt with its original knot and hanging ends, segmented dark hip/skirt armor with red lower plates, red knee and shin guards, black ankle bindings and clawed feet. Keep only the wrist equipment and blades actually visible in this second figure; no handheld katana or new weapon is present. Match the exact source's silhouette, shapes, red/black/gold palette, surface wear and cloth/metal/skin materials.\nComposition: one centered portrait-format sprite with the entire topknot, helmet ornaments, both shoulders, hands, blade tips, rope ends and both feet fully inside the canvas. Leave clear transparent breathing room on every side. Maintain the source's frontal view without rotating, widening, shortening or redesigning the body.\nBackground: genuine RGBA transparency outside the figure and through all visible gaps. Exclude the gray studio background, floor shadow, captions, logos and other views. Keep source material lighting with no added glow or halo.\nConstraints: one head, two arms, two legs; no duplicate character, mirrored alternate view, new armor, human sweater or unrelated clothing, scenic base, lettering or frame. Preserve this exact PHG Samurai edition. This is a fixed equipped study, not an animation or a newly invented turnaround.",
+      "sourceReference": "/tmp/lot16-body-sources/ophion-studios-predator-hg-predator-samurai-technical-01.webp",
+      "transparentBackground": true,
+      "nativeImageReceived": false,
+      "retryAttempted": false,
+      "relabelledOrAlternateSourceAttempted": false,
+      "catalogueEntryAdded": false
+    }
+  ],
+  "scopeLimits": [
+    "No success or human art validation is inferred from a failed image call.",
+    "Samurai has no native output and remains absent from the produced body catalogue.",
+    "Cleopatra is a single fixed three-quarter equipped study; no other angle or animated rig was produced."
+  ]
+}

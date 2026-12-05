@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "baseCommit": "51e5bed1471a7146a91556999534c06c7056f65e",
+  "scope": "LOT12 body reference catalogue, archive policy, exact identity resolver, UI and existing save selectors",
+  "frozenSourceInputs": [
+    {
+      "file": "app/game/ProducedBodyStudy.tsx",
+      "sha256": "2e3902dab07c4c9b32964f84ba03de829e41524e7f974d1b25412f0c426c8612"
+    },
+    {
+      "file": "app/game/data/producedBodyStudies.json",
+      "sha256": "e9585296c9c5ef2ca952d64b01455fa8f58ae8aa0a483292428c57e4039fd8ec"
+    },
+    {
+      "file": "app/game/hunterMorphologyProfilesV185.ts",
+      "sha256": "9d96318601b3638b7f992cf04ac71ab4be9eea24d0f7a0c3fd24610777712e61"
+    },
+    {
+      "file": "app/game/phgCustomizationReferencesV177.ts",
+      "sha256": "a4452b71dc1c2b3d0463c98cb0a010a968e2ad5a46a1cb1bf914e6fd8c00c993"
+    },
+    {
+      "file": "app/game/producedBodyStudies.ts",
+      "sha256": "d16d2024f21e67ee394551e11d028f52d3488321df2418508aa1b563a51e4b96"
+    },
+    {
+      "file": "app/game/types.ts",
+      "sha256": "e30bef7302d7136cbd6210eb79b0e5ab0b81384033a333e97d50413beebf599c"
+    },
+    {
+      "file": "scripts/audit-produced-body-studies.mjs",
+      "sha256": "7627a03b539a09dd6a8603b54497e568649ba23f123b76057ce355617760404f"
+    },
+    {
+      "file": "tests/produced-body-studies.test.mjs",
+      "sha256": "254a5a08c69c4d287ec9555e9ff44b67be164db9fae673814bc08cd31601075f"
+    },
+    {
+      "file": "tests/hunter-morphology-v185.test.mjs",
+      "sha256": "b9a1b208d7c1fe9c8223e10872825f7390ba8334474be942c219d463c2067815"
+    },
+    {
+      "file": "tests/hunter-morphology-v186.test.mjs",
+      "sha256": "47de8525fee864a6f58638f09806e6169992d5a77fd8ba078a3ea8972031ac0e"
+    },
+    {
+      "file": "tests/training-archetypes-v214.test.mjs",
+      "sha256": "c19ad62cb106318514b58fc7ca5f0dbee120f0e408742e73ff549c12c748e307"
+    }
+  ],
+  "runtimeTests": [
+    {
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/produced-body-studies.test.mjs",
+        "tests/hunter-look-basics.test.mjs"
+      ],
+      "report": "production/customisation-lot12/body-runtime-tests.tap",
+      "pass": 17,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/hunter-morphology-v185.test.mjs",
+        "tests/hunter-morphology-v186.test.mjs"
+      ],
+      "report": "production/customisation-lot12/body-morphology-tests.tap",
+      "pass": 14,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=The 53 presets",
+        "tests/training-archetypes-v214.test.mjs"
+      ],
+      "report": "production/customisation-lot12/body-training-identity-tests.tap",
+      "pass": 1,
+      "fail": 0,
+      "exitCode": 0
+    }
+  ],
+  "typescript": {
+    "report": "production/customisation-lot12/body-typescript-scope.json",
+    "diagnostics": 0,
+    "scope": "selected roots and reachable dependencies, not full project build"
+  },
+  "eslint": {
+    "report": "production/customisation-lot12/body-runtime-eslint.log",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0,
+    "scope": [
+      "app/game/ProducedBodyStudy.tsx",
+      "app/game/hunterMorphologyProfilesV185.ts",
+      "app/game/phgCustomizationReferencesV177.ts",
+      "app/game/producedBodyStudies.ts",
+      "app/game/types.ts",
+      "scripts/audit-produced-body-studies.mjs",
+      "tests/produced-body-studies.test.mjs",
+      "tests/hunter-morphology-v185.test.mjs",
+      "tests/hunter-morphology-v186.test.mjs",
+      "tests/training-archetypes-v214.test.mjs"
+    ]
+  },
+  "diffCheck": {
+    "exitCode": 0,
+    "scope": [
+      "app/game/ProducedBodyStudy.tsx",
+      "app/game/data/producedBodyStudies.json",
+      "app/game/hunterMorphologyProfilesV185.ts",
+      "app/game/phgCustomizationReferencesV177.ts",
+      "app/game/producedBodyStudies.ts",
+      "app/game/types.ts",
+      "scripts/audit-produced-body-studies.mjs",
+      "tests/produced-body-studies.test.mjs",
+      "tests/hunter-morphology-v185.test.mjs",
+      "tests/hunter-morphology-v186.test.mjs",
+      "tests/training-archetypes-v214.test.mjs"
+    ]
+  },
+  "coverage": {
+    "report": "production/customisation-lot12/body-runtime-coverage.json",
+    "assets": 25,
+    "studies": 11,
+    "declaredArchetypes": 17,
+    "activeAssets": 4,
+    "activeStudies": 4,
+    "archivedAssets": 21,
+    "archivedStudies": 7,
+    "archetypesWithAnyStudy": 7,
+    "archetypesWithActiveStudy": 3,
+    "archetypesWithGenericReference": 3,
+    "archetypesWithWorkingTemplate": 6,
+    "archetypesWithActiveWorkingTemplate": 0,
+    "completeWorkingTemplateStudies": 3,
+    "completeActiveStudies": 0,
+    "archiveBreakdown": [
+      {
+        "disposition": "archived-noncanonical-clothing",
+        "assets": 20,
+        "studies": 6
+      },
+      {
+        "disposition": "archived-reference-mismatch",
+        "assets": 1,
+        "studies": 1
+      }
+    ],
+    "namedMorphologyReferencesWithStudy": 2,
+    "phgReferencesWithStudy": 0,
+    "missingArchetypes": [
+      "classic-lean",
+      "classic-powerful",
+      "elder-lean",
+      "super-powerful",
+      "super-colossal",
+      "feral-lean",
+      "feral-balanced",
+      "feral-powerful",
+      "huntress-powerful",
+      "young-balanced"
+    ],
+    "archetypesWithoutActiveStudy": [
+      "classic-lean",
+      "classic-powerful",
+      "elder-lean",
+      "elder-powerful",
+      "super-powerful",
+      "super-colossal",
+      "feral-lean",
+      "feral-balanced",
+      "feral-powerful",
+      "huntress-lean",
+      "huntress-balanced",
+      "huntress-powerful",
+      "young-lean",
+      "young-balanced"
+    ]
+  },
+  "preservation": {
+    "report": "production/customisation-lot12/body-native-preservation.json",
+    "historicalManifestRowsUnchanged": 23,
+    "historicalNativePngsByteIdentical": 23,
+    "historicalProductionReportsByteIdentical": 71,
+    "nativePixelEdits": 0
+  },
+  "browser": {
+    "status": "not-run",
+    "reason": "Parent verified /usr/bin/chromium wrapper exit127: real /usr/lib/chromium/chromium missing. Static React rendering is not a browser interaction test."
+  },
+  "art": {
+    "humanArtValidated": false,
+    "canonicalFidelity": "not-certified-1-to-1",
+    "greyback": "retained-study, active only for explicit Greyback profile and elder-balanced",
+    "newBerserker": "retained-archive-not-active, archived-reference-mismatch",
+    "scar": "blocked-no-output, no runtime asset or new profile",
+    "valkyrie": "deferred-no-full-source, no generation or runtime asset"
+  },
+  "commitCreated": false,
+  "publicationPerformed": false
+}

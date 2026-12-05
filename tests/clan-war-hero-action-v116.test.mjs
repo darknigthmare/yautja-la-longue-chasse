@@ -25,6 +25,14 @@ function begin(f=fixture()){
   const response=api.beginWarHeroActionV116(f.state,rules,f.targetId,[f.teamId],f.hunter,stamp);
   assert(response.accepted,response.message);return {...f,world:response.state};
 }
+const historicalWeaponIds=["wristblades","combistick","plasma-caster","smart-disc","yautja-bow"];
+const producedWeaponIds=["polearm","sword","heavy-melee","rifle","energy-rifle","spear-gun","shuriken","hook","grappling-hook","whip"];
+function historicalHunter(hunter){
+  const legacy=structuredClone(hunter);
+  legacy.inventory.unlockedWeaponIds=legacy.inventory.unlockedWeaponIds.filter(id=>historicalWeaponIds.includes(id));
+  legacy.inventory.weaponUpgrades=Object.fromEntries(historicalWeaponIds.map((id,index)=>[id,index%3]));
+  return legacy;
+}
 const identity=world=>({operationId:world.active.id,runId:world.active.hero.runId,expectedSequence:world.active.hero.sequence});
 function syntacticCheckpointFixture(world,elapsed=2){
   // Deliberately only an envelope fixture. It is not a HuntCanvas gameplay or artistic proof.
@@ -100,6 +108,65 @@ test("a bounded source-bound checkpoint suspends and reloads the same operation"
   assert(resumed.accepted,resumed.message);assert.equal(resumed.state.active.hero.suspended,false);
   assert.equal(resumed.state.rav,world.rav);assert.equal(resumed.state.active.id,world.active.id);
   assert.equal(resumed.state.active.hero.runId,world.active.hero.runId);
+});
+test("a historical V116 hunter snapshot reloads and resumes with its five upgrade keys unchanged",()=>{
+  const {world}=begin();
+  const update=api.commandWarHeroActionV116(world,{...identity(world),type:"checkpoint",
+    payload:syntacticCheckpointFixture(world),now:stamp+2000,suspended:true},rules);
+  assert(update.accepted,update.message);
+  const legacy=structuredClone(update.state);
+  legacy.active.hero.hunter=historicalHunter(legacy.active.hero.hunter);
+  const before=JSON.stringify(legacy),hunterBefore=JSON.stringify(legacy.active.hero.hunter);
+  const native=api.readWarHeroRunV116(legacy.active.hero,{operationId:legacy.active.id,
+    targetId:legacy.active.targetId,sourceSha:rules.metadata.sha256,teamIds:legacy.active.teamIds});
+  assert.deepEqual(native,legacy.active.hero,"The native run envelope remains exact as well");
+  const restored=api.readWarOperationsV115(before,rules);
+  assert(restored,"The real archive reader must keep historical native hero runs readable");
+  assert.equal(JSON.stringify(legacy),before,"Reading must not mutate the supplied historical snapshot");
+  assert.equal(JSON.stringify(restored.active.hero.hunter),hunterBefore,"No new upgrade keys or unlocks are synthesized inside a frozen hunter");
+  assert.deepEqual(restored.active.hero.checkpoint,legacy.active.hero.checkpoint);
+  const resumed=api.commandWarHeroActionV116(restored,{...identity(restored),type:"resume"},rules);
+  assert(resumed.accepted,resumed.message);
+  assert.equal(JSON.stringify(resumed.state.active.hero.hunter),hunterBefore);
+  assert.equal(resumed.state.active.hero.runId,legacy.active.hero.runId);
+});
+test("V116 accepts validated optional produced upgrades without requiring or filling them",()=>{
+  const legacy=historicalHunter(fixture().hunter);
+  for(const ids of [[],["rifle"],["sword","whip","energy-rifle"],producedWeaponIds]){
+    const candidate=structuredClone(legacy);
+    ids.forEach((id,index)=>{candidate.inventory.weaponUpgrades[id]=index%3;});
+    const before=JSON.stringify(candidate),normalized=api.normalizeWarHeroHunterV116(candidate);
+    assert(normalized,`Optional subset: ${ids.join(",")||"none"}`);
+    assert.equal(JSON.stringify(normalized),before);
+    assert.equal(JSON.stringify(candidate),before);
+  }
+});
+test("V116 still rejects missing historical upgrades and invalid or unknown present keys",()=>{
+  const {world}=begin(),legacy=historicalHunter(world.active.hero.hunter);
+  const rejected=[];
+  for(const id of historicalWeaponIds){
+    const candidate=structuredClone(legacy);delete candidate.inventory.weaponUpgrades[id];rejected.push(candidate);
+  }
+  for(const id of ["wristblades","rifle"]){
+    for(const value of [-1,3,1.5,"1",null,true,undefined,NaN,Infinity]){
+      const candidate=structuredClone(legacy);candidate.inventory.weaponUpgrades[id]=value;rejected.push(candidate);
+    }
+  }
+  const unknown=structuredClone(legacy);unknown.inventory.weaponUpgrades["invented-weapon"]=0;rejected.push(unknown);
+  for(const field of ["gearUpgrades","armorUpgrades"]){
+    const candidate=structuredClone(legacy);
+    delete candidate.inventory[field][Object.keys(candidate.inventory[field])[0]];
+    rejected.push(candidate);
+  }
+  for(const candidate of rejected)assert.equal(api.normalizeWarHeroHunterV116(candidate),null);
+  for(const mutate of [
+    hunter=>{hunter.inventory.weaponUpgrades.rifle=3;},
+    hunter=>{hunter.inventory.weaponUpgrades["invented-weapon"]=0;},
+    hunter=>{delete hunter.inventory.weaponUpgrades.combistick;},
+  ]){
+    const archive=structuredClone(world);archive.active.hero.hunter=structuredClone(legacy);mutate(archive.active.hero.hunter);
+    assert.equal(api.readWarOperationsV115(JSON.stringify(archive),rules),null);
+  }
 });
 test("a present falsy native-run marker cannot downgrade an action raid into the tactical grid",()=>{
   const {world}=begin();

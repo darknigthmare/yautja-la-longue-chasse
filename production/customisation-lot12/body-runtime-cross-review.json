@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "reviewer": "canonical_bodies_lot12",
+  "producer": "customisation_lot12_runtime",
+  "mode": "read-only-independent-source-review",
+  "baselineCommit": "51e5bed1471a7146a91556999534c06c7056f65e",
+  "verdict": "no-blocking-finding",
+  "blockingFindings": [],
+  "filesReviewed": [
+    "app/game/producedBodyStudies.ts",
+    "app/game/ProducedBodyStudy.tsx",
+    "app/game/data/producedBodyStudies.json",
+    "app/game/hunterMorphologyProfilesV185.ts",
+    "app/game/phgCustomizationReferencesV177.ts",
+    "app/game/types.ts",
+    "scripts/audit-produced-body-studies.mjs",
+    "tests/produced-body-studies.test.mjs",
+    "tests/hunter-morphology-v185.test.mjs",
+    "tests/hunter-morphology-v186.test.mjs",
+    "tests/training-archetypes-v214.test.mjs"
+  ],
+  "checkedByReviewer": [
+    "Le résolveur filtre disposition=active avant de composer les vues ; les 20 PNG en tenue anthracite et la tentative Berserker écartée ne sont pas proposés.",
+    "La nouvelle étude Greyback exige son profil elder-greyback-screen et la combinaison elder-balanced ; elle ne remplit pas automatiquement une vue d’un autre Ancien ni une référence PHG.",
+    "Les identités PHG dédiées sont résolues par ID explicite et combinaison morph/build ; le support testé par fixture ne crée aucun asset Valkyrie réel.",
+    "Le choix d’un profil nommé efface une ancienne identité PHG, et le choix PHG efface l’ancien profil nommé. Les sélections d’équipement ne sont pas effacées par ces modifications.",
+    "Les angles proposés proviennent uniquement des images réelles du catalogue ; aucun profil ou dos synthétique n’est déclaré.",
+    "Le composant conserve les dimensions natives et affiche un état vide lorsqu’aucune étude correspondante n’existe. Il décrit explicitement l’image comme étude fixe avec fidélité à vérifier.",
+    "Les politiques sont déclarées au niveau étude et rejetées en cas de doublon, identité inexistante, disposition inconnue ou motif vide.",
+    "Comparaison directe au manifeste HEAD : les 23 lignes historiques sont identiques ; seules 2 lignes PNG nouvelles et 7 politiques d’archivage sont ajoutées.",
+    "Les 3 études équipées historiques gardent leurs associations précédentes, conformément au périmètre décidé par root."
+  ],
+  "manifestCheck": {
+    "path": "app/game/data/producedBodyStudies.json",
+    "sha256AtReview": "e9585296c9c5ef2ca952d64b01455fa8f58ae8aa0a483292428c57e4039fd8ec",
+    "historicalAssetRows": 23,
+    "historicalAssetRowsChanged": [],
+    "currentAssetRows": 25,
+    "activeAssetRows": 4,
+    "archivedAssetRows": 21,
+    "newAssetIds": [
+      "elder-balanced-greyback-equipped-front-lot12",
+      "berserker-neca-equipped-front-lot12"
+    ]
+  },
+  "producerTestLogsRead": [
+    {
+      "path": "production/customisation-lot12/body-runtime-tests.tap",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0
+    },
+    {
+      "path": "production/customisation-lot12/body-morphology-tests.tap",
+      "tests": 14,
+      "pass": 14,
+      "fail": 0
+    },
+    {
+      "path": "production/customisation-lot12/body-training-identity-tests.tap",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    }
+  ],
+  "validationLimits": [
+    "Le reviewer a lu les sources et journaux mais n’a pas répété les tests déjà exécutés par le producteur.",
+    "Aucun parcours navigateur ni vérification d’animation n’a été réalisé dans cette revue.",
+    "Les contrôles de sélection et conservation ne constituent pas une validation artistique humaine ni une certification de fidélité 1:1."
+  ],
+  "runtimeFilesModifiedByReviewer": false,
+  "humanArtValidated": false
+}

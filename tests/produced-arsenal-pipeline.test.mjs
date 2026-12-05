@@ -1,0 +1,156 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const setup = `
+import copy, hashlib, importlib.util, json, pathlib, struct, tempfile, zlib
+root = pathlib.Path.cwd()
+spec = importlib.util.spec_from_file_location('builder', root / 'scripts/build-produced-arsenal-manifest.py')
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+inventory = json.loads((root / 'production/arsenal-lot07/inventory.json').read_text())
+assets = json.loads((root / 'production/arsenal-lot07/native-assets.json').read_text())
+def rejects(action, fragment):
+    try: action()
+    except ValueError as error:
+        assert fragment in str(error), str(error)
+    else: raise AssertionError('Expected validation failure: ' + fragment)
+`;
+function python(script) {
+  const result = spawnSync("python3", ["-c", setup + script], { cwd: root, encoding: "utf8", timeout: 60000 });
+  assert.equal(result.status, 0, `${result.error ?? ""}\n${result.stdout}\n${result.stderr}`);
+}
+
+test("the repository sources regenerate the exact runtime catalogue and verify every native PNG", () => {
+  const result = spawnSync("python3", ["scripts/build-produced-arsenal-manifest.py", "--check"], {
+    cwd: root, encoding: "utf8", timeout: 60000,
+  });
+  assert.equal(result.status, 0, `${result.error ?? ""}\n${result.stdout}\n${result.stderr}`);
+  const report = JSON.parse(result.stdout);
+  assert.equal(report.assets, report.verifiedPngFiles);
+  assert.equal(report.assets, report.boundVisuals + report.auxiliaryAssets);
+  assert.equal(report.checked, true);
+});
+
+test("missing, duplicate and unassigned produced images stop the build instead of silently vanishing", () => {
+  python(`
+bad = copy.deepcopy(assets); bad['assets'].append(copy.deepcopy(bad['assets'][0]))
+rejects(lambda: m.build(inventory, bad), 'Duplicate asset id')
+bad = copy.deepcopy(inventory); bad['catalogue_groups'][0]['preferred_asset_ids'].append('missing-native-image')
+rejects(lambda: m.build(bad, assets), 'Missing preferred asset')
+bad = copy.deepcopy(inventory); bad['catalogue_groups'].append(copy.deepcopy(bad['catalogue_groups'][0]))
+rejects(lambda: m.build(bad, assets), 'Duplicate catalogue group')
+bad = copy.deepcopy(inventory)
+group = next(group for group in bad['catalogue_groups'] if group['id'] == 'warrior-flail-neca')
+bad['catalogue_groups'].remove(group)
+rejects(lambda: m.build(bad, assets), 'exactly one production group')
+`);
+});
+
+test("an unmapped gameplay family or an image relabelled as an auxiliary cannot hide a weapon", () => {
+  python(`
+bad = copy.deepcopy(assets)
+weapon = next(asset for asset in bad['assets'] if asset['assetId'] == 'warrior-flail-neca-r2')
+weapon['functional_family'] = 'unimplemented-family'
+rejects(lambda: m.build(inventory, bad), 'No gameplay family')
+bad = copy.deepcopy(inventory)
+group = next(group for group in bad['catalogue_groups'] if group['id'] == 'warrior-flail-neca')
+group['classification'] = 'reference-only'
+rejects(lambda: m.build(bad, assets), 'cannot be hidden')
+bad = copy.deepcopy(assets)
+weapon = next(asset for asset in bad['assets'] if asset['assetId'] == 'warrior-flail-neca-r2')
+weapon['src'] = '../../outside.png'
+rejects(lambda: m.build(inventory, bad), 'Invalid asset path')
+`);
+});
+
+test("all rendered firearm models require a finite native launch point inside their source image", () => {
+  python(`
+result = m.build(inventory, assets)
+ids = [entry['defaultAssetId'] for entry in result['entries'] if entry['binding']['id'] in ('rifle','energy-rifle','spear-gun','wrist-cannon')]
+assert len(ids) == 8
+for asset_id in ids:
+    for value in [None, {'x':-1,'y':20}, {'x':248,'y':float('nan')}, {'x':248,'y':99999}]:
+        bad = copy.deepcopy(assets)
+        asset = next(asset for asset in bad['assets'] if asset['assetId'] == asset_id)
+        asset['sourceMuzzle'] = value
+        rejects(lambda: m.build(inventory, bad), 'source muzzle')
+cannon = next(asset for asset in result['assets'] if asset['id'] == 'assassin-wrist-cannon-neca')
+assert cannon['registration']['anchor'] == 'wrist-cannon'
+assert cannon['muzzle'] == {'x':248,'y':272}
+`);
+});
+
+test("PNG alpha is decoded for all five scanline filters and opaque or empty cutouts are rejected", () => {
+  python(`
+def chunk(kind, payload):
+    return struct.pack('>I', len(payload)) + kind + payload + struct.pack('>I', zlib.crc32(kind + payload) & 0xFFFFFFFF)
+def make_png(rows, filter_kind):
+    width = len(rows[0]) // 4; previous = bytes(width * 4); compressed = bytearray()
+    for row in rows:
+        encoded = bytearray(); compressed.append(filter_kind)
+        for x, value in enumerate(row):
+            a, b, c = (row[x - 4] if x >= 4 else 0), previous[x], (previous[x - 4] if x >= 4 else 0)
+            if filter_kind == 0: predictor = 0
+            elif filter_kind == 1: predictor = a
+            elif filter_kind == 2: predictor = b
+            elif filter_kind == 3: predictor = (a + b) // 2
+            else:
+                p = a + b - c; pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                predictor = a if pa <= pb and pa <= pc else b if pb <= pc else c
+            encoded.append((value - predictor) & 255)
+        compressed.extend(encoded); previous = row
+    return b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, len(rows), 8, 6, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(compressed)) + chunk(b'IEND', b'')
+rows = [bytes([4,8,12,0, 15,21,30,128, 99,23,41,255, 54,40,67,0]), bytes([43,22,32,0, 98,75,43,64, 87,92,12,255, 3,42,10,0])]
+for filter_kind in range(5):
+    summary = m.png_alpha_summary(make_png(rows, filter_kind))
+    assert summary == {'width':4,'height':2,'alpha128Pixels':3,'bounds':{'x':1,'y':0,'width':2,'height':2}}, summary
+rejects(lambda: m.png_alpha_summary(make_png([bytes([0,0,0,255]*2)], 0)), 'transparent background')
+rejects(lambda: m.png_alpha_summary(make_png([bytes([0,0,0,0]*2)], 0)), 'visible pixels')
+`);
+});
+
+test("an extra PNG, altered bytes or a symlink is rejected before publication", () => {
+  python(`
+result = m.build(inventory, assets); asset = copy.deepcopy(result['assets'][0])
+native = (root / 'public' / asset['src'].lstrip('/')).read_bytes()
+with tempfile.TemporaryDirectory() as temporary:
+    fixture = pathlib.Path(temporary); directory = fixture / 'public/assets/produced-arsenal'; directory.mkdir(parents=True)
+    filename = directory / (asset['id'] + '.png'); filename.write_bytes(native)
+    single = {'assets':[asset]}
+    unexpected = directory / 'forgotten-produced-model.png'; unexpected.write_bytes(native)
+    rejects(lambda: m.verify_native_files(single, fixture), 'unregistered=')
+    unexpected.unlink(); filename.write_bytes(native + b'changed')
+    rejects(lambda: m.verify_native_files(single, fixture), 'byte integrity')
+    filename.unlink(); filename.symlink_to(root / 'public' / asset['src'].lstrip('/'))
+    rejects(lambda: m.verify_native_files(single, fixture), 'not a symlink')
+`);
+});
+
+test("retained generation handoffs cannot omit an equipment binding or promote an incomplete component", () => {
+  python(`
+result = m.build(inventory, assets)
+asset = next(asset for asset in result['assets'] if asset['id'] == 'warrior-flail-neca-r2')
+handoff = {'id':asset['id'], 'targetEntryId':'warrior-flail-neca',
+    'assetPath':'public' + asset['src'], 'sha256':asset['sha256'], 'bytes':asset['bytes'],
+    'dimensions':[asset['width'],asset['height']]}
+with tempfile.TemporaryDirectory() as temporary:
+    fixture = pathlib.Path(temporary); directory = fixture / 'production/produced-arsenal'; directory.mkdir(parents=True)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'Missing retained generation handoffs')
+    path = directory / 'lot-test-generated-review.json'
+    def write(image): path.write_text(json.dumps({'schemaVersion':1,'images':[image]}))
+    write(handoff)
+    assert m.verify_generation_handoffs(result, fixture) == {'generationReviewFiles':1,'retainedGenerationImagesVerified':1}
+    bad = copy.deepcopy(handoff); bad['targetEntryId'] = 'unregistered-weapon'; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'absent from arsenal')
+    bad = copy.deepcopy(handoff); bad['sha256'] = '0' * 64; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'metadata differs')
+    bad = copy.deepcopy(handoff); bad['targetEntryId'] = 'feral-combistick'; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'not linked to its equipment')
+    bad = copy.deepcopy(handoff); bad['runtimeRecommendation'] = {'useAsDefaultCompleteWeapon':False}; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'Incomplete component')
+    bad = copy.deepcopy(handoff); bad['runtimeRecommendation'] = None; write(bad)
+    rejects(lambda: m.verify_generation_handoffs(result, fixture), 'Invalid runtime recommendation')
+`);
+});

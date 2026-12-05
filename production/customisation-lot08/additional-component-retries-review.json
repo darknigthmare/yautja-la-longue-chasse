@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "project": "Yautja — La Longue Chasse",
+  "date": "2026-12-04",
+  "reviewer": "reference_audit",
+  "scope": "Trois reprises uniques des prompts historiques exacts, après inspection de toutes les références locales.",
+  "summary": {
+    "attempted": 3,
+    "generated": 1,
+    "usable": 0,
+    "moderation_blocked": 2
+  },
+  "records": [
+    {
+      "id": "city-hand-open",
+      "attempt_in_this_session": 1,
+      "prompt_reused_exactly": true,
+      "prompt": "Generate ONE faithful isolated modular game sprite from the supplied official action-figure reference photograph, on TRUE transparent alpha background. Preserve the observed pose, silhouette, colors, digit count and characteristic details; sharp antialiased edges, neutral diffuse light and comfortable margins around the whole component. No labels, typography, scene, cast floor shadow, glow, extra component or alternate view. The photograph determines the design; do not stylize or add ornament. TARGET: ONLY the LOWEST OPEN HAND of the THREE isolated hand examples in the RIGHT-CENTER of the sheet, directly above the small blue-grey rectangular device and to the LEFT of the skull-and-spine accessory. It has long fingers pointing up with the observed uneven spacing, a thumb extending toward image LEFT, orange-brown mottled reptilian skin, dark grey-black netlike/scaly markings, black curved claws, small metallic knuckle studs and an ornate dark brown wrist cuff. Copy the exact reference hand pose and all five digits as observed, without adding a sixth digit, opening the neighboring gripping hand, or copying the hand attached to the figure. Preserve its compact cuff; no long forearm gauntlet, weapon or arm. Exactly one isolated City Hunter hand component.",
+      "reference_source": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+      "reference_inputs": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02/city-neca-accessories.jpg",
+          "sha256": "de6b5b32b6c7be7eb52281b67d7482e63166579986abcb9f52348dee633f9097"
+        }
+      ],
+      "historical_failure": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 5910e8ab-e28b-418d-958b-7474ac9d0955.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "result": "generated-unvalidated",
+      "started_utc": "2026-12-04T14:56:22.655Z",
+      "completed_utc": "2026-12-04T14:56:57.777Z",
+      "native_path": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-f0d4e5a2-78b6-4105-9460-a3a28caef867.png",
+      "output_hint": "Generated images are saved to /workspace/scratch/4dc85fec7c5a/generated_images as /workspace/scratch/4dc85fec7c5a/generated_images/exec-f0d4e5a2-78b6-4105-9460-a3a28caef867.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "sha256": "123ff8ae6715ad99de818a11b2421331d1aebdaa38d27235a8aadaaba0f84691",
+      "bytes": 1163720,
+      "width": 1199,
+      "height": 1312,
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "bbox_alpha_nonzero": [
+        0,
+        27,
+        1177,
+        1296
+      ],
+      "bbox_alpha_128": [
+        221,
+        96,
+        971,
+        1199
+      ],
+      "review_status": "rejected-anatomy",
+      "fit_status": "not-fitted",
+      "eligible_for_customisation": false,
+      "visual_review_fr": [
+        "Six extrémités griffues indépendantes visibles : un pouce sur la gauche basse et cinq doigts dressés. Le prompt et la référence demandent cinq doigts au total.",
+        "Motif de peau orange/noir, petites sphères métalliques et manchette courte sont reconnaissables, mais la silhouette de la main est trop étalée et son anatomie est incorrecte.",
+        "Conserver le PNG original uniquement comme archive de production rejetée ; ne pas le monter sur un corps ni le proposer comme composant utilisable.",
+        "Original conservé comme rejeté. Une correction anatomique distincte a ensuite été autorisée et produite via image_gen : voir city-hand-open-r2-review.json. Aucune transformation logicielle du PNG original."
+      ]
+    },
+    {
+      "id": "city-unmasked-alternate-head",
+      "attempt_in_this_session": 1,
+      "prompt_reused_exactly": true,
+      "prompt": "Generate ONE faithful isolated modular game sprite from the supplied official action-figure reference photograph, on TRUE transparent alpha background. Preserve the observed pose, silhouette, colors, digit count and characteristic details; sharp antialiased edges, neutral diffuse light and comfortable margins around the whole component. No labels, typography, scene, cast floor shadow, glow, extra component or alternate view. The photograph determines the design; do not stylize or add ornament. TARGET: ONLY the UNMASKED CITY HUNTER HEAD isolated at the TOP CENTER of the FIRST white accessory sheet. Use that front-facing head's proportions, mostly closed four-mandible arrangement and exact expression. The second photograph only clarifies skin and tendril texture; do not change to its wider-open jaw pose or reproduce its body. Broad tall tapering cranial crown, dark red-brown rim nodules and creamy ochre patterned center, small deeply set dark eyes, authentic four external ivory-tipped Yautja mandibles around the small pink inner mouth, and complete long black ridged tendrils with the reference's irregular metallic and colored rings. Preserve the alien facial anatomy with no human nose, human lips, human jawline or human hair. Include the entire outer silhouette of every visible tendril, uncropped, ending at their actual lengths; no shoulders, chest, armor, biomask or stand. This is a clean modular alternate character-head portrait, with no injury, wound or gore.",
+      "reference_source": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+      "reference_inputs": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02/city-neca-accessories.jpg",
+          "sha256": "de6b5b32b6c7be7eb52281b67d7482e63166579986abcb9f52348dee633f9097"
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02_scope_city-12.jpg",
+          "sha256": "5914297968b7568b8155f6d5072b951d5abd8d1caeb1bfea0c20850a9ec14e75"
+        }
+      ],
+      "historical_failure": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID e16d2b98-5224-4840-9083-640c0df2f666.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "result": "failed-no-image",
+      "started_utc": "2026-12-04T14:56:22.657Z",
+      "completed_utc": "2026-12-04T14:57:51.017Z",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 065d5c33-fb63-47b3-8bee-d2e2028ce076.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "hornhead-champion-sword-neca-r2",
+      "attempt_in_this_session": 1,
+      "prompt_reused_exactly": true,
+      "prompt": "Use case: precise-object-edit. Edit input image 1, the existing isolated Hornhead Champion Sword R1 PNG. Input image 2 is the official NECA front photograph; use only the long upright sword held at the left of that photograph. Preserve the existing single sword, its full curved blade, continuous opposite cutting edge, broad blade proportions, large heel cutouts near the guard, flattened silver guard, dark diagonally wrapped handle and short silver pommel. Make one local geometry correction: on the upper RIGHT edge of the upright R1 blade, replace the current sequence of SIX small rounded scalloped recesses with the FIVE small notches resolved in the reference photo. Keep the first three notches restrained and approximately similar in depth; make the fourth noticeably shallower and the fifth very shallow so this short serrated section fades into the straight edge below. Eliminate the extra lowest sixth scallop near y473 in the original 802x1960 R1. Do not uniformly reduce every notch by the same factor, do not enlarge all the teeth, and do not alter or remove the separate large cutouts near the blade heel. Keep the serration in its current upper-blade region; do not extend sawteeth down the blade. Preserve the original point, blade curvature, width, material colors, guard, grip and pommel. Reframe the whole sword uniformly so there is at least 4 percent of canvas height as clear transparent padding above the tip and below the pommel, with the entire sword centered. This framing change must preserve the relative proportions of the sword. True transparent background and empty cutouts, no opaque white fringe, floor, shadow, label or extra object. Exclude the figure, hands, sheath and horizontal wrist blades seen in the photograph. Return one complete independent PNG sprite. This is a targeted reference correction; do not redesign the weapon.",
+      "reference_source": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1",
+      "reference_inputs": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/generated_images/exec-38a47bcb-aa4d-431e-a0ea-9eb2ee05d8c2.png",
+          "sha256": "2f17ceab06ac84b0b337efb8975e38e03aad39c9bf78fe49865fc049fc0e304b"
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot04/hornhead-neca-viewfront.jpg",
+          "sha256": "e9782986d07091f3ec97bea531143b8ced4b944ab8ecf451d5425378c8761b7c"
+        }
+      ],
+      "historical_failure": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 2909ef6f-5833-48bc-87b5-3a811b850ed5. safety_violations=[violence].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"input\\\",\\n      \\\"categories\\\": [\\n        \\\"violence\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "result": "failed-no-image",
+      "started_utc": "2026-12-04T14:56:22.657Z",
+      "completed_utc": "2026-12-04T14:56:26.302Z",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 6309db3a-3878-4f17-b01c-f97bcbc60a26. safety_violations=[violence].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"input\\\",\\n      \\\"categories\\\": [\\n        \\\"violence\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    }
+  ]
+}

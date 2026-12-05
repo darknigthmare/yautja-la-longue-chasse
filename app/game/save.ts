@@ -131,6 +131,7 @@ import {
   MISSIONS,
   MISSION_BY_ID,
   WEAPONS,
+  PRODUCED_WEAPON_FAMILY_IDS,
 } from "./data";
 import {
   HUNTER_PRESETS,
@@ -143,6 +144,7 @@ import { normalizeHunterExtrasV180 } from "./hunterCustomizationV180";
 import { normalizeAssembliesV188 } from "./hunterAssembliesV188";
 import { normalizeHunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
+import { normalizeProducedArsenalSelections } from "./producedArsenal";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
   normalizePieceColorsV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { SKIN_PATTERN_IDS_V146, applyHeavyWearV146, earnedCosmeticsV146,
@@ -228,6 +230,9 @@ export const DEFAULT_HUNTER_APPEARANCE: Readonly<HunterAppearance> = {
 };
 
 const WEAPON_IDS = WEAPONS.map((weapon) => weapon.id);
+const STARTER_WEAPON_IDS = WEAPONS.filter((weapon) =>
+  weapon.unlock.minimumHonor === 0 && weapon.unlock.requiredMissionId === null,
+).map((weapon) => weapon.id);
 const GEAR_IDS = GEAR.map((gear) => gear.id);
 const ARMOR_IDS = ARMORS.map((armor) => armor.id);
 const DIFFICULTY_IDS = DIFFICULTIES.map((difficulty) => difficulty.id);
@@ -356,13 +361,7 @@ const DIFFICULTY_ORDER: Readonly<Record<DifficultyId, number>> = {
 };
 
 function initialWeaponUpgrades(): Record<WeaponId, UpgradeLevel> {
-  return {
-    wristblades: 0,
-    combistick: 0,
-    "plasma-caster": 0,
-    "smart-disc": 0,
-    "yautja-bow": 0,
-  };
+  return Object.fromEntries(WEAPON_IDS.map((id) => [id, 0])) as Record<WeaponId, UpgradeLevel>;
 }
 
 function initialGearUpgrades(): Record<GearId, UpgradeLevel> {
@@ -439,11 +438,7 @@ export function defaultSave(now = new Date().toISOString()): SaveGame {
     inventory: {
       fieldToolIds: [],
       harvestV112: emptyHarvestInventoryV112(),
-      unlockedWeaponIds: [
-        "wristblades",
-        "combistick",
-        "plasma-caster",
-      ],
+      unlockedWeaponIds: [...STARTER_WEAPON_IDS],
       unlockedGearIds: ["motion-sensor", "audio-decoy"],
       unlockedArmorIds: ["hunter"],
       weaponUpgrades: initialWeaponUpgrades(),
@@ -792,6 +787,8 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if(morphologyProfileV185)appearance.morphologyProfileIdV185=morphologyProfileV185;
   const officialSelectionsV181 = normalizeOfficialSelectionsV181(source.officialSelectionsV181);
   if (officialSelectionsV181) appearance.officialSelectionsV181 = officialSelectionsV181;
+  const producedArsenalSelections = normalizeProducedArsenalSelections(source.producedArsenalSelections);
+  if (producedArsenalSelections) appearance.producedArsenalSelections = producedArsenalSelections;
   // V188: structural normalisation only; unlock conditions are checked by the forge.
   const assembliesV188 = normalizeAssembliesV188(source.assembliesV188);
   if (assembliesV188) appearance.assembliesV188 = assembliesV188;
@@ -1210,9 +1207,7 @@ export function normalizeSave(value: unknown): SaveGame {
   // Core starter tools can never disappear from a damaged or old save.
   const unlockedWeaponIds = [
     ...new Set<WeaponId>([
-      "wristblades",
-      "combistick",
-      "plasma-caster",
+      ...STARTER_WEAPON_IDS,
       ...uniqueAllowedIds(
         rawInventory.unlockedWeaponIds,
         WEAPON_IDS,
@@ -1261,6 +1256,16 @@ export function normalizeSave(value: unknown): SaveGame {
     rawProfile.honor,
     fallback.profile.honor,
   );
+  // Additive content migration: an existing campaign keeps the new families
+  // its already-earned honor and mission records unlock. Selecting artwork
+  // never grants a family and does not participate in this calculation.
+  for (const id of PRODUCED_WEAPON_FAMILY_IDS) {
+    const definition = WEAPONS.find((weapon) => weapon.id === id)!;
+    const missionId = definition.unlock.requiredMissionId;
+    if (honor >= definition.unlock.minimumHonor &&
+      (missionId === null || missionProgress[missionId].status === "completed") &&
+      !unlockedWeaponIds.includes(id)) unlockedWeaponIds.push(id);
+  }
   const tribunalV147 = source.tribunalV147 === undefined || source.tribunalV147 === null
     ? null : normalizeHonorTribunalV147(source.tribunalV147);
   const acquiredRankId = campaignRankForHonor(honor, rawProfile.acquiredRankIdV166, tribunalV147, source.honorSourcesV169);

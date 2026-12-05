@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "checkedAtUtc": "2026-12-04T19:59:42.795574+00:00",
+  "scope": "LOT11 isolated body component browser QA environment probe only",
+  "status": "blocked-before-browser-launch",
+  "launcher": {
+    "path": "/usr/bin/chromium",
+    "exists": true,
+    "executablePermission": true,
+    "kind": "shell launcher"
+  },
+  "requiredRuntimeBinary": {
+    "path": "/usr/lib/chromium/chromium",
+    "exists": false,
+    "lexists": false
+  },
+  "versionProbe": {
+    "argv": [
+      "/usr/bin/chromium",
+      "--version"
+    ],
+    "exitCode": 127,
+    "stdout": "",
+    "stderr": "/usr/bin/chromium: 9: [: 5225701376: unexpected operator\n/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\n"
+  },
+  "finding": "The Chromium shell launcher is present and executable by permission, but its runtime binary is missing. The version command exits 127 before any browser can start.",
+  "browserInteractions": 0,
+  "screenshots": [],
+  "newHarnessCreated": false,
+  "rebundled": false,
+  "downloadsOrInstalls": false,
+  "productCodeModified": false,
+  "catalogueModified": false,
+  "testsRerun": false,
+  "verificationLimit": "No browser rendering, PNG loading, view-button interaction, PHG filtering in a browser, game session or complete application journey was observed in this probe."
+}

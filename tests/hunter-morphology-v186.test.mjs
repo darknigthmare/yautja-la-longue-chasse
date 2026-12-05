@@ -21,7 +21,7 @@ const api = await import("data:text/javascript;base64," + Buffer.from(outputFile
 
 test("V186 adds Wasp and armored Lost as character or gear variants, never as hereditary species", () => {
   assert.equal(api.HUNTER_MORPHOLOGY_PROFILES_V186.length, 2);
-  assert.equal(api.HUNTER_MORPHOLOGY_PROFILES_V185.length, 19);
+  assert.ok(api.HUNTER_MORPHOLOGY_PROFILES_V185.length >= 19, "the original 19 profiles survive later named additions");
   const wasp = api.HUNTER_MORPHOLOGY_PROFILES_V186.find(p => p.id === "wasp-neca-dead-end");
   const lost = api.HUNTER_MORPHOLOGY_PROFILES_V186.find(p => p.id === "armored-lost-neca-variant");
   assert(wasp && lost);
