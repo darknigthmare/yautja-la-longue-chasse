@@ -57,6 +57,26 @@ Snake est présenté comme un assassin du Serpent Clan, où même son frère Vip
 
 Accès : *Ultimate Snake Predator*, nº 09, produit **51426**, [page officielle NECA](https://store.necaonline.com/products/predator-2-ultimate-snake-7-inch-action-figure), [photographie officielle du dos de boîte, fichier 51426_PKG_2](https://store.necaonline.com/cdn/shop/files/51426_PKG_2.jpg?v=1738167589&width=1500). Texte examiné visuellement. La notice ne détaille ni l'origine ni le montant de la dette ; elle n'établit pas une économie commune à tous les clans. Ses éloges absolus des attaques du personnage ne donnent pas une indétectabilité garantie à notre IA.
 
+## Scout et Guardian : les limites d'un rôle dans la chasse
+
+Ces deux biographies de la collection NECA *Ultimate Predator 2 — 30th Anniversary* ont été lues sur les photographies d'emballage le 5 décembre 2026. Elles développent des personnages du film dans une version sous licence. Leurs fonctions détaillées et leur parcours ne sont pas montrés dans le montage de *Predator 2*.
+
+### Scout : couvrir le groupe avec une condition explicite
+
+La notice rattache Scout à une île isolée et à une rare sous-espèce. Elle lui attribue reconnaissance, observation et protection du groupe. Il élimine à distance les cibles secondaires avec des fusils à plasma qu'il conçoit et construit. Le texte présente les armes à longue portée comme habituellement déshonorantes, puis justifie son admission à ce rôle par ses propres armes et l'interdiction de tuer la cible principale. Ce jugement et cette exception appartiennent à cette biographie.
+
+**Consignes originales pour le jeu.** Définir l'objectif du tireur, sa ligne de vue, la cible qu'il doit préserver et l'événement qui pourrait modifier son mandat. Une occasion de tirer peut se terminer par une retenue volontaire ou un déplacement. Rendre ce choix visible au joueur. La contribution d'un partenaire peut porter sur le danger écarté et le temps gagné. La restriction de Scout ne modifie pas automatiquement le règlement de nos armes ni le barème d'honneur de la campagne.
+
+Accès : *Ultimate Scout Predator*, nº 02 ; [galerie Toyark de Joe Moore, 9 décembre 2020](https://www.toyark.com/2020/12/09/predator-2-scout-predator-ultimate-figure-by-neca-toyark-photo-shoot-412683), [dos de boîte, photographie 003](https://www.toyark.com/wp-content/uploads/2020/12/NECA-Ultimate-Scout-Predator-Figure-003.jpg). Il s'agit de cet individu dans l'édition NECA, distinct de la classe Scout d'*Hunting Grounds*. La mention de sous-espèce ne suffit pas à attribuer son métier à tous les individus de même apparence.
+
+### Guardian : un savoir de protection réemployé pour chasser
+
+La notice présente Guardian comme un ancien garde de temple ayant protégé le chef de clan. Greyback le choisit pour son expérience des armes lourdes et des explosifs. Il ouvre des passages et élimine des menaces ; les cibles principales lui sont rarement confiées, afin de préserver les trophées. Les limites de ce rôle le conduisent ensuite à chasser seul et à obtenir le statut d'Elite. Ce parcours est celui de la version NECA.
+
+**Consignes originales pour le jeu.** Pour un spécialiste, séparer sa compétence, la tâche du jour et ce qu'il espère accomplir personnellement. La puissance de son arme doit avoir une conséquence sur le terrain et sur ce qu'il veut préserver. S'il conteste son rôle, donner une raison à sa demande et une réponse du groupe ; sa frustration ne détermine pas automatiquement une trahison ou une désignation de Bad Blood.
+
+Accès : *Ultimate Guardian Predator*, nº 04 ; [photographies d'emballage diffusées par NECA et reprises par Toyark, 13 janvier 2021](https://www.toyark.com/2021/01/13/final-packaging-photos-of-the-predator-2-guardian-predator-ultimate-figure-by-neca-415361), [dos de boîte, photographie 004](https://www.toyark.com/wp-content/uploads/2021/01/NECA-Guardian-Predator-Packaging-004.jpg). La couverture illustrée conserve son statut d'illustration ; elle ne permet pas à elle seule de reconstituer une chasse entière. Cette biographie n'impose pas une progression commune de garde de temple à Elite.
+
 ## Honneur, faute et réparation
 
 | Précédent | Motif et preuve dans l’œuvre | Décision jouable proposée |

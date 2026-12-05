@@ -4,7 +4,7 @@
 
 **Attribuer une pensée à celui qui la pense.** Un personnage peut exposer ses préjugés comme des évidences ; un humain peut interpréter un geste sans en connaître le motif. Pour écrire une réaction yautja, conserver cette différence entre l'action, la conviction du personnage et ce que le récit permet effectivement d'établir.
 
-Cette recherche comprend des passages de fiction de *Rift War* et du début de « The Titans », puis des entretiens et des notices. Elle ne constitue pas une lecture intégrale des romans. Les aperçus commerciaux d'Everand ont été rendus par l'index de recherche ; l'ouverture directe des pages signalait une indisponibilité territoriale au moment du contrôle.
+Les passages de fiction effectivement consultés sont identifiés ci-dessous : *Rift War*, le début de « The Titans », l'ouverture de *South China Sea* en traduction roumaine et un extrait promotionnel de *Forever Midnight*. Ils ne constituent pas une lecture intégrale des romans. Les aperçus commerciaux d'Everand ont été rendus par l'index de recherche ; l'ouverture directe des pages signalait une indisponibilité territoriale au moment du contrôle.
 
 ## 1. Rift War : le travail de préparation et le conflit de loyauté
 
@@ -42,6 +42,16 @@ Jeff VanderMeer décrit le centre de son roman comme un chasseur expérimenté r
 
 [Jeff VanderMeer, entretien du 9 novembre 2008](https://www.avpgalaxy.net/website/interviews/jeff-vandermeer/), questions sur l'histoire, les autres romans et l'accès à l'esprit du chasseur.
 
+### Le prologue en traduction roumaine : une armure réparée qui garde son histoire
+
+Dans l'ouverture du prologue, le narrateur décrit un chasseur parcourant un cargo. Son armure porte des traces de nombreux affrontements. Réparée au fil de ses combats, elle reste la même et associe souvenirs, conquêtes et intimidation. Cette description concerne ce vétéran ; le passage ne donne pas de scène d'atelier ni de dialogue sur l'entretien.
+
+Source : [extrait commercial de LibrariaOnline](https://www.librariaonline.ro/recenzie-carte/predator_teroare_in_jungla-meer_jeff_vander-millennium_press-p10016828), rubrique « Descriere », début du « Prolog » de *Predator. Teroare in jungla*, traduction roumaine par **Stefan Pana**, Millennium Press, juin 2009 selon la notice. Édition anglaise et roman entier non lus.
+
+**Portée.** Le lien entre l'équipement et le passé concerne cet individu. Aucune règle générale de grade, de conservation des dommages ou de physiologie n'en découle.
+
+**Pour une création originale.** Dans une scène d'atelier, décider quelle pièce le vétéran conserve, quel défaut il fait réparer et ce qu'il accepte de remplacer. Une trace peut faire l'objet d'un récit choisi ou rester sans explication. La valeur de souvenir d'une pièce doit rester distincte de son efficacité. Cette proposition donne une activité concrète entre deux sorties ; elle n'est pas implémentée.
+
 ## 4. Forever Midnight : garder visible la divergence entre auteurs
 
 John Shirley explique avoir travaillé à partir des films et du document fourni par son éditeur, sans connaître alors le terme Yautja. Il défend sa liberté d'inventer une culture et reconnaît des écarts avec les récits antérieurs. Cette déclaration explique la fabrication de sa version des **Hish**.
@@ -49,6 +59,16 @@ John Shirley explique avoir travaillé à partir des films et du document fourni
 **Conséquence pour la bible.** Conserver les caractéristiques de *Forever Midnight* avec ce titre et sa provenance. Ces différences ne prouvent pas à elles seules que Hish et Yautja forment deux espèces, deux castes ou deux régions officiellement conciliées. Une solution de raccord inventée pour notre campagne doit porter ce statut.
 
 [John Shirley, entretien de janvier 2007](https://www.avpgalaxy.net/website/interviews/john-shirley-2/), réponses sur Hish/Yautja et ses recherches. La comparaison avec [VanderMeer](https://www.avpgalaxy.net/website/interviews/jeff-vandermeer/) montre deux démarches d'auteur ; elle ne résout pas la taxonomie fictive.
+
+### Le prélèvement d'un trophée vu par Ness
+
+Dans le bref extrait fourni par Shirley, le Predator se baisse pour passer dans le corridor. Ness se sent vexé par son apparente indifférence à sa présence et à celle de Georgie. Le chasseur fléchit ensuite les genoux et saisit de la main gauche la tête de Brackett par les cheveux. La focalisation humaine permet de suivre le sentiment de Ness ; elle n'expose pas la pensée du chasseur.
+
+Source : [entretien avec John Shirley, 5 février 2006](https://www.avpgalaxy.net/website/interviews/john-shirley/), dernière réponse. Extrait promotionnel retrouvé dans l'index de recherche ; ouverture directe indisponible. Aucun folio indiqué ; comparaison au roman publié non réalisée.
+
+**Portée.** Passage de la version **Hish de Shirley** : l'attitude de cet individu ne s'étend pas à l'espèce. Le sentiment d'offense ne prouve aucune intention d'humilier.
+
+**Pour une création originale.** Dans une scène de retour de chasse, choisir d'abord la tâche en cours — examiner une prise, la déplacer, ranger un outil — puis l'interruption qui mérite une réponse. Diriger les appuis, la main occupée et le regard. Un interlocuteur peut prendre cette concentration pour une offense ; écrire la suite selon ce qu'il a réellement vu et ce que le chasseur choisit de lui montrer. Cette scène proposée n'est pas implémentée.
 
 ## 5. Les Perry : quelques termes ne donnent pas un dictionnaire complet
 

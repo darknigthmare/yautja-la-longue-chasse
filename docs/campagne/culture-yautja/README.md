@@ -12,7 +12,7 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Écrire un apprenti, une chasseuse, un vétéran, un renégat ou un Enforcer | [Jeux, romans, comics et figurines sous licence](JEUX_RECITS_ET_CLANS.md) |
 | Comparer les règles d'équipement, les objectifs de clan et les comportements des jeux | [Jeux, manuels et entretiens](JEUX_ET_REGLES_DE_CHASSE.md) |
 | Écrire une revendication collective, une réputation ou une prise décevante | [Comics, préquel de Badlands et niveaux d’accès](COMICS_ET_PRESTIGE.md) |
-| Distinguer une pensée yautja, un préjugé et une interprétation humaine | [Romans, nouvelles et points de vue](ROMANS_ET_POINTS_DE_VUE.md) |
+| Distinguer une pensée yautja, un préjugé et une interprétation humaine | [Romans, nouvelles et points de vue](ROMANS_ET_POINTS_DE_VUE.md), [le geste observé par Ness](ROMANS_ET_POINTS_DE_VUE.md#le-prélèvement-dun-trophée-vu-par-ness) |
 | Écrire la présence d'un visiteur, une dette entre groupes ou un observateur en formation | [Biographies NECA de Stalker et Snake](JEUX_RECITS_ET_CLANS.md#deux-biographies-neca--accueil-et-engagements-entre-groupes), [scène de la pièce promise](RELECTURE_DES_CREATIONS.md#la-pièce-promise--présence-dette-et-mérite) |
 | Faire coopérer deux personnages sans leur prêter un accord compris | [Bloodshed nº 3](COMICS_ET_PRESTIGE.md#15-predator-bloodshed-nº-3--une-coopération-sans-accord-vérifié) |
 | Séparer l'intention de jeu d'acteur, la réplique et ce que l'autre comprend | [Intériorité et parole](ROMANS_ET_POINTS_DE_VUE.md#une-pensée-écrite-et-une-parole-entendue) |
@@ -24,14 +24,16 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Monter un rite à trois, faire revenir un corps, décider du sort d’un disparu | [Quatza-Rij, soins possibles, mémoire et croyances du clan](RITES_ET_MEMOIRE.md) |
 | Écrire un ordre, un mandat ou une succession | [Autorité exercée et règles propres à la campagne](JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée) |
 | Faire réagir deux partenaires à un indice partagé | [Réception du signal et départ coordonné](GROUPE_ET_RIVALITES.md#recevoir-un-signal-avant-de-partir-ensemble) |
+| Donner une décision propre au tireur, au guide ou au spécialiste du groupe | [Scout et Guardian chez NECA](JEUX_RECITS_ET_CLANS.md#scout-et-guardian--les-limites-dun-rôle-dans-la-chasse), [rôles en mouvement](GROUPE_ET_RIVALITES.md#tenir-son-rôle-lorsque-la-chasse-change) |
+| Jouer ce qu’un chasseur cherche à retenir et reconnaître sa voix | [Réaction de Dek et direction originale](GESTES_ET_VOIX.md#montrer-ce-que-le-chasseur-cherche-à-retenir), [voix individuelles](GESTES_ET_VOIX.md#distinguer-les-voix-de-plusieurs-chasseurs) |
 | Concevoir une épreuve où deux instructeurs ne valorisent pas la même aptitude | [Ca'toll, T'U'Sa et Ny'ytap dans Rift War](ROMANS_ET_POINTS_DE_VUE.md#trois-instructeurs-et-une-méthode-discutée) |
 | Distinguer une formule rituelle, une décision individuelle et le jugement du groupe | [Le chant de clan de Bloodwood](COMICS_ET_PRESTIGE.md#12-bloodwood-partie-2--entendre-lidéal-dun-clan), [proposition de rite](RITES_ET_MEMOIRE.md#le-rite-et-la-décision-du-chasseur) |
 | Faire progresser une coopération avant la maîtrise de la langue ou l'admission au clan | [Bloodwood, partie 3](COMICS_ET_PRESTIGE.md#14-bloodwood-partie-3--apprendre-avant-de-tout-comprendre) |
 | Mettre en conflit le but d'une intervention et le trophée désiré | [Moyens et objectifs d'Unleashed](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission), [proposition de rencontre](RELECTURE_DES_CREATIONS.md#la-prise-encore-vivante--quand-lintervention-change-de-but) |
 | Écrire une formation, une filiation ou l’admission d’un étranger | [Parenté, transmission et signes de famille](PARENTE_ET_TRANSMISSION.md) |
-| Rendre crédibles un dispensaire, une halte, un chenil ou une réserve de vivres | [Corps, soins, repos et compagnons](CORPS_SOINS_ET_COMPAGNONS.md) |
+| Rendre crédibles un dispensaire, une halte, un atelier, un chenil ou une réserve de vivres | [Corps, soins, repos et compagnons](CORPS_SOINS_ET_COMPAGNONS.md), [armure conservée dans South China Sea](ROMANS_ET_POINTS_DE_VUE.md#le-prologue-en-traduction-roumaine--une-armure-réparée-qui-garde-son-histoire) |
 | Évoquer le Premier Chasseur dans les forges, la réserve ou The PIT | [Kaail, les Amengi et la mémoire de la révolte](ALPHA_ET_AMENGI.md) |
-| Déterminer ce qu’un chasseur a pu voir, entendre ou manquer | [Les modes du biomasque et les fausses pistes](PERCEPTION_ET_FAUSSES_PISTES.md) |
+| Déterminer ce qu’un chasseur a pu voir, entendre ou manquer | [Les modes du biomasque et les fausses pistes](PERCEPTION_ET_FAUSSES_PISTES.md), [la phrase imitée dans Hunters III](COMICS_ET_PRESTIGE.md#17-predator-hunters-iii-nº-1--repérer-la-source-dune-voix-imitée) |
 | Attribuer une prise, dater une relique ou écrire le geste de celui qui la donne | [Le parcours du pistolet Adolini et les droits sur un trophée](PROVENANCE_DES_TROPHEES.md) |
 | Négocier le passage d’un rival, une restitution ou une alliance avec des humains | [Les engagements de deux clans et le rôle de Machiko](CLANS_EN_CONFLIT.md) |
 | Donner à trois chasseurs trois raisons de réagir au même imprévu | [Le captif, le Fauconnier et le rappel de la meute dans Predators](GROUPE_ET_RIVALITES.md) |

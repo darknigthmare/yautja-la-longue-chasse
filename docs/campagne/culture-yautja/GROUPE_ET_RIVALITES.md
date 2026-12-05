@@ -22,6 +22,21 @@ Si une cloison coupe leur vue, décider comment l’indication passe : déplacem
 
 **À vérifier en animation.** Cacher alternativement chacun des personnages. L’action restante montre-t-elle une cause accessible au personnage visible ? Une synchronisation technique des animations ne suffit pas à lui donner connaissance d’un indice. Le signal choisi appartient à cette scène de campagne et peut être enseigné par ces partenaires.
 
+## Tenir son rôle lorsque la chasse change
+
+Les notices situées de [Scout](JEUX_RECITS_ET_CLANS.md#scout--couvrir-le-groupe-avec-une-condition-explicite) et de [Guardian](JEUX_RECITS_ET_CLANS.md#guardian--un-savoir-de-protection-réemployé-pour-chasser) donnent des précédents de tâches spécialisées. Les faits et les liens vers leurs photographies restent dans le dossier lié. Les indications suivantes sont une **proposition originale de direction pour le clan jouable**, sans changement du comportement implémenté.
+
+| Rôle de la rencontre | Décision à rendre visible | Réaction lorsque la situation change |
+| --- | --- | --- |
+| Observer et couvrir | Le masque suit une menace secondaire, puis revient vers le compagnon dont le passage doit rester ouvert. | Si l'obstacle coupe la vue, déplacer le tireur ou lui faire demander un nouveau repère ; la cible ne reste pas connue par transparence. |
+| Conduire la prise | Le chasseur distingue la proie qu'il poursuit de ce que son partenaire a déjà écarté. | Un signal effectivement reçu peut modifier son trajet ; une menace qu'il ignore conserve son effet de surprise. |
+| Ouvrir un passage | Le spécialiste choisit un angle qui permet l'action attendue et laisse lisible ce qu'il veut préserver. | Un compagnon ou la prise entre dans cet axe : il retient le tir, déplace l'arme ou change de moyen. Le choix dépend du mandat de cette rencontre. |
+| Préserver le retour | Un partenaire garde un accès praticable pendant que les autres s'engagent. | Une blessure ou un effondrement l'oblige à comparer l'objectif de chasse et la possibilité de revenir ensemble. La priorité doit être fixée pour ce groupe. |
+
+**Exercice de mise en scène.** Pendant une chasse collective originale du clan jouable, le tireur rejoint un appui en hauteur, déploie son arme et attend que son compagnon dégage l'axe. Une branche cède ; il perd le point visé et déplace son appui avant de viser de nouveau. Au même moment, le porteur de l'arme lourde remarque que la proie est passée derrière l'arche qu'il devait ouvrir. Il baisse le canon, indique l'autre accès et attend la réponse. Chaque attente a ainsi une cause accessible au personnage. L'absence de tir peut exprimer une décision compétente.
+
+À l'issue de la scène, le dernier coup, la protection du groupe et la préparation du passage doivent rester attribuables à leurs auteurs. Les animations, les voix et la caméra peuvent rendre ces contributions reconnaissables avant le compte rendu. Pour l'identité sonore, voir les [voix individuelles](GESTES_ET_VOIX.md#distinguer-les-voix-de-plusieurs-chasseurs).
+
 ## Proposition pour la réserve · Le retour de la bête
 
 Une bête de la meute revient dans la clairière avec la collerette d’un rival emmêlée dans ses cornes. Le rival la suit, épuisé. Le maître de meute laisse approcher l’animal jusque contre ses jambières, dégage la collerette et la dépose entre le joueur et le rival. La jeune chasseuse se découvre devant l’inconnu qui tient encore debout. Le chef, déjà tourné vers le départ, rappelle les siens. Aucun des trois n’imite le premier geste de son voisin.

@@ -2,7 +2,7 @@
 
 [Référentiel culturel](README.md) · [Clans en conflit](CLANS_EN_CONFLIT.md) · Recherche du 5 décembre 2026
 
-**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales, quatre planches lettrées du préquel de *Badlands*, les aperçus des nº 1 de *Predator vs. Black Panther* et *Predator vs. Wolverine*, ainsi que des extraits des nº 2 et 3 de *Black, White & Blood* et des nº 3 et 4 de *Bloodshed*. Les limites de lecture de chaque entrée restent indiquées.
+**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales, quatre planches lettrées du préquel de *Badlands*, les aperçus des nº 1 de *Predator vs. Black Panther* et *Predator vs. Wolverine*, ainsi que des extraits de *Black, White & Blood* nº 2–3, de *Bloodshed* nº 3–4 et de *Hunters III* nº 1. Les limites de lecture de chaque entrée restent indiquées.
 
 ## 1. Aliens vs. Predator: Fire and Stone nº 1 — contester la revendication d'un compagnon
 
@@ -141,6 +141,14 @@ Benjamin Percy présente **Skinner** comme un Yautja sans code et sans clan, con
 **Pour un antagoniste original.** Définir les actes que le personnage choisit, la pratique qu’il refuse et ceux qui peuvent le juger. L’existence d’un chasseur explicitement exceptionnel ne permet pas d’attribuer sa conduite à tous les membres de l’espèce. Dans notre campagne, la désignation de renégat doit conserver sa preuve et son autorité de jugement.
 
 Accès : [déclaration de Percy dans la communication Marvel reprise par ComicsBeat le 11 mars 2025](https://www.comicsbeat.com/preview-predator-vs-spider-man/). Témoignage d’auteur ; série complète non lue. Dans l’[aperçu du nº 1](https://aiptcomics.com/2025/04/18/marvel-preview-predator-vs-spider-man-1/), l’intervenant en combinaison de protection sur la scène de crime est Peter Parker infiltré. Cette séquence humaine ne documente aucune pratique de déguisement yautja.
+
+## 17. Predator: Hunters III nº 1 — repérer la source d’une voix imitée
+
+Un homme assure à un adversaire qui a jeté son arme qu’il a raison de se rendre, puis le décapite. La même formule revient hors champ tandis qu’une vision thermique cadre le groupe armé. Après l’attaque, un Yautja visible la répète au-dessus d’un homme empalé. Le premier locuteur et la reprise sont identifiables dans l’extrait. Cette reprise ne suffit pas à établir une promesse de clémence du chasseur. Les planches ne donnent pas sa compréhension de la phrase ni un motif de vengeance pour le prisonnier.
+
+**Pour une rencontre originale.** Faire entendre le fragment à sa source avant sa réutilisation et décider qui a pu l’entendre. Une parole reconnaissable peut attirer l’attention sans fournir une information fiable sur celui qui parle. Si notre scène propose réellement un cessez-le-feu, lui donner un geste et une réponse observables. L’intonation familière, seule, ne doit pas décider du résultat de la rencontre.
+
+Accès : Chris Warner, Brian Thies et Wes Dzioba, Dark Horse, 2020 ; [aperçu officiel diffusé par ComicsBeat le 3 février 2020](https://www.comicsbeat.com/predator-hunters-iii-1-exclusive-preview/). Quatre planches lettrées examinées : [fichier `PRHTRS3_i1_16`, reddition et parole humaine](https://www.comicsbeat.com/wp-content/uploads/2020/02/PRHTRS3_i1_16.jpg), [17, exécution et première reprise](https://www.comicsbeat.com/wp-content/uploads/2020/02/PRHTRS3_i1_17.jpg), [18, attaque du groupe](https://www.comicsbeat.com/wp-content/uploads/2020/02/PRHTRS3_i1_18.jpg) et [19, parole du chasseur visible](https://www.comicsbeat.com/wp-content/uploads/2020/02/PRHTRS3_i1_19.jpg). Les nombres appartiennent aux noms des fichiers fournis pour l’aperçu ; aucun folio imprimé n’est lisible. Numéro et série complets non lus ; aucun rite de deuil ni traitement d’un compagnon n’est documenté par cette scène.
 
 ## Choisir une scène de référence sans perdre sa portée
 

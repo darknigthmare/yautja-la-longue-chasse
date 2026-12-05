@@ -32,6 +32,8 @@ Au feu de camp de *Badlands*, Bud imite Dek. Dan Trachtenberg décrit cet échan
 
 **Proposition pour les forges.** Le porteur rapporte une plaque déformée dont dépend la fermeture correcte de son armure. L’artisan lui montre le défaut en la présentant sur le corps. Le joueur choisit de conserver l’ancienne marque ou de remplacer la plaque. Au retour en personnalisation, le côté de la réparation doit correspondre aux scènes, y compris de dos. Les motifs de cuivre, d’os et de filigrane publiés par Wētā pour *Badlands* fournissent une palette pour cette famille d’objets. Le métier, le geste d’atelier et le choix proposé relèvent ici du jeu. [Wētā Workshop, matériaux et inscriptions des accessoires](https://wetaworkshopdesignstudio.artstation.com/projects/rlxRPa)
 
+Pour relier cette activité à une histoire individuelle, consulter aussi le [passage de *South China Sea* sur l’armure conservée](ROMANS_ET_POINTS_DE_VUE.md#le-prologue-en-traduction-roumaine--une-armure-réparée-qui-garde-son-histoire). Dans notre proposition d’atelier, demander au porteur ce qu’il veut conserver et vérifier que l’artisan peut rendre l’ensemble utilisable. Le choix et la réparation doivent rester visibles dans la tenue des scènes suivantes.
+
 ## Un animal de meute, un éclaireur mécanique et un compagnon choisi
 
 | Rencontre | Rapport observé | Mise en scène proposée |

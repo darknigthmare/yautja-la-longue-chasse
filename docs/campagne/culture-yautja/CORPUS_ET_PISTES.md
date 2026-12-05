@@ -104,6 +104,22 @@ Contrôle documentaire du **5 décembre 2026**. Les dossiers liés portent les r
 
 Les recherches complémentaires dans les aperçus romanesques n'ont pas établi de nouveau passage sur la vie des foyers ou les croyances funéraires. La dette située d'une notice ne suffit pas à définir le commerce de tous les clans. Les questions ci-dessous restent ouvertes ; elles peuvent donner lieu à des usages originaux explicitement attribués à la campagne.
 
+## Approfondissement : rôles, réactions et gestes ordinaires
+
+Contrôle documentaire du **5 décembre 2026**. Les résumés des sources restent dans les dossiers indiqués ; les applications au clan jouable sont distinguées des comportements attestés.
+
+| Document | Accès réellement obtenu | Dossier d’application |
+| --- | --- | --- |
+| NECA, *Ultimate Scout* et *Ultimate Guardian*, collection *Predator 2 — 30th Anniversary* | Deux biographies imprimées lues sur les photographies d’emballage publiées par Toyark. Récits sous licence distincts des scènes du film. | [Tâches et limites des deux individus](JEUX_RECITS_ET_CLANS.md#scout-et-guardian--les-limites-dun-rôle-dans-la-chasse), [direction originale d’une chasse collective](GROUPE_ET_RIVALITES.md#tenir-son-rôle-lorsque-la-chasse-change). |
+| Jeff VanderMeer, *South China Sea* | Début du prologue en traduction roumaine, *Predator. Teroare in jungla*, extrait commercial de LibrariaOnline. Ni le roman entier ni l’édition anglaise n’ont été lus dans cette passe. | [Équipement conservé et histoire individuelle](ROMANS_ET_POINTS_DE_VUE.md#le-prologue-en-traduction-roumaine--une-armure-réparée-qui-garde-son-histoire). |
+| John Shirley, *Forever Midnight* | Court extrait promotionnel fourni dans le premier entretien AvPGalaxy de l’auteur, retrouvé par l’index de recherche. Sans pagination ni comparaison à l’édition publiée. | [Geste observé et interprétation de Ness](ROMANS_ET_POINTS_DE_VUE.md#le-prélèvement-dun-trophée-vu-par-ness). |
+| *Predator: Hunters III* nº 1 | Quatre planches lettrées de l’aperçu officiel publié par ComicsBeat ; fichiers `PRHTRS3_i1_16` à `19`, sans folio imprimé lisible. Numéro complet non lu. | [Origine et reprise d’une formule humaine](COMICS_ET_PRESTIGE.md#17-predator-hunters-iii-nº-1--repérer-la-source-dune-voix-imitée). |
+| Dane DiLiegro, entretien Bloody Disgusting du 15 août 2022 | Texte directement consulté sur sa préparation physique et une poursuite prévue en prévisualisation. | [Repère Feral corrigé](GESTES_ET_VOIX.md#choisir-son-modèle-de-mouvement) : la poursuite évoquée avait été abandonnée avant le tournage. |
+| Dimitrius Schuster-Koloamatangi, entretien AvPGalaxy du 3 mars 2026 | Sections de la transcription publique sur le travail du visage et la vulnérabilité de Dek. Témoignage d’interprétation et de fabrication. | [Émotion retenue et réaction à l’échec](GESTES_ET_VOIX.md#montrer-ce-que-le-chasseur-cherche-à-retenir), [proposition pour le retour d’un survivant](RITES_ET_MEMOIRE.md#ce-que-le-survivant-retient-pendant-son-retour). |
+| Paula Fairfield et Carla Murray, entretien Designing Sound du 30 juillet 2010 | Réponse sur la fabrication des voix individuelles dans *Predators*. Texte directement consulté. | [Reconnaître les voix des compagnons](GESTES_ET_VOIX.md#distinguer-les-voix-de-plusieurs-chasseurs). |
+
+**Pistes qui ne deviennent pas des règles.** Les recadrages accessibles de *Captive* et de *Primal* ne fournissent pas assez de contexte pour établir le motif complet du captif ou l’enchaînement d’une défaite et d’une autodestruction. Ils ne sont pas ajoutés comme preuves de ces conduites. Les notices et aperçus supplémentaires des anthologies et de *Rage War* n’ont pas apporté de nouveau passage sur la vie des foyers ou les croyances funéraires. Les images d’emballage et les planches examinées ne sont pas redistribuées dans le dépôt.
+
 ## Questions encore ouvertes
 
 | Question utile au jeu | Document attendu pour la traiter | Ce que l'on peut déjà créer |
