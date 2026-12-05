@@ -55,6 +55,7 @@ export default function HuntRitesMenuV77({menu,onOpen,onClose,onAction,onNextCor
     <small>Manette : Bas + {HUNT_GAMEPAD_LABELS_V112[gamepadButtons.interact]} pour examiner. Haut/Bas pour choisir, {HUNT_GAMEPAD_LABELS_V112[gamepadButtons.jump]} pour activer, {HUNT_GAMEPAD_LABELS_V112[gamepadButtons.interact]} pour fermer. La chasse continue.</small>
     {!menu.open?<button type="button" onClick={onOpen}>Examiner la proie vaincue</button>:<>
       <header><strong>{menu.label}</strong><button type="button" onClick={onClose} aria-label="Fermer le menu rituel">×</button></header>
+      {menu.claimLockedReason&&<p className={styles.warning} id={descriptionId+'-claim'} data-rite-claim-v18>{menu.claimLockedReason} L’analyse reste possible.</p>}
       {menu.nextCorpseId&&onNextCorpse&&<button type="button" data-rite-next-corpse-v112 onClick={onNextCorpse}>Proie suivante</button>}
       <p className={styles.warning}>La chasse continue. Dégâts, action ou éloignement interrompent le geste. Intégrité : {menu.integrity}/100. Analyse avant le premier prélèvement pour éviter une perte de qualité de 12 points. Chaque partie est unique.</p>
       {menu.worksiteLockedReason&&<p className={styles.warning} data-rite-worksite-v112>{menu.worksiteLockedReason}</p>}
@@ -84,9 +85,9 @@ export default function HuntRitesMenuV77({menu,onOpen,onClose,onAction,onNextCor
         <button type="button" data-rite-action-v112="interrupt" onClick={onClose}>Interrompre le geste</button>
       </div>:<div className={styles.actions}>
         <button type="button" disabled={!menu.canAnalyze} aria-describedby={analysisReason?descriptionId+'-analysis':undefined} data-rite-action-v112="analyze" onClick={()=>onAction('analyze')}>Analyser · 1,4 s{menu.analyzed?' · fait':''}</button>
-        <button type="button" disabled={menu.marked} data-rite-action-v112="mark" onClick={()=>onAction('mark')}>Marquer · 1 s{menu.marked?' · fait':''}</button>
+        <button type="button" disabled={menu.marked||!!menu.claimLockedReason} aria-describedby={menu.claimLockedReason?descriptionId+'-claim':undefined} data-rite-action-v112="mark" onClick={()=>onAction('mark')}>Marquer · 1 s{menu.marked?' · fait':''}</button>
         <button type="button" data-rite-action-v112="leave" onClick={()=>onAction('leave')}>Laisser sur place</button>
-        <button type="button" data-rite-action-v112="erase" onClick={()=>onAction('erase')}>Effacer la trace · 1,8 s</button>
+        <button type="button" disabled={!!menu.claimLockedReason} aria-describedby={menu.claimLockedReason?descriptionId+'-claim':undefined} data-rite-action-v112="erase" onClick={()=>onAction('erase')}>Effacer la trace · 1,8 s</button>
         <div className={styles.action}>
           <button type="button" disabled={!menu.canFlay} aria-describedby={descriptionId+'-flay'+(menu.tool?' '+descriptionId+'-tool':'')} title={menu.flayLockedReason??"La chasse continue pendant le dépeçage."} data-rite-action-v112="flay" onClick={()=>onAction('flay')}>Dépecer · {(menu.flaySeconds??3.2).toFixed(1).replace(".",",")} s{menu.flayed?' · fait':''}</button>
           <small id={descriptionId+'-flay'} data-rite-flay-reason-v112>{menu.flayLockedReason??'Prépare la peau ; prélever la partie reste un geste distinct.'}</small>

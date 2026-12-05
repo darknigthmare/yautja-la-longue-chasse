@@ -9,6 +9,7 @@ export * from "./app/game/systems/tribunalReparationHuntV147.ts";
 export * from "./app/game/systems/honorTribunalV147.ts";
 export * from "./app/game/save.ts";
 export { MISSION_BY_ID } from "./app/game/data.ts";
+export { evaluateMissionHonorRules } from "./app/game/honorRules.ts";
 `, loader: "ts", resolveDir: root }, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent" });
 const api = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
 const CREATED = "2026-12-01T10:00:00.000Z";
@@ -17,8 +18,8 @@ const DEPARTED = "2026-12-05T11:00:00.000Z";
 const RETURNED = "2026-12-05T12:00:00.000Z";
 const mission = api.MISSION_BY_ID["jungle-vey"];
 
-function sentence(kind = "kill-defenseless-or-unworthy") {
-  let save = api.defaultSave(CREATED);
+function sentence(kind = "kill-defenseless-or-unworthy", initialSave = api.defaultSave(CREATED)) {
+  let save = initialSave;
   const recorded = api.recordInfractionOnSaveV147(save, { kind, jurisdiction: "internal", recordedAt: SENTENCED,
     witnesses: [], traces: [{ id: "played-act", kind: "mask-recording", label: "Acte enregistré dans la scène de test", shows: "act" }] });
   save = { ...save, tribunalV147: recorded.tribunalV147 };
@@ -31,13 +32,15 @@ function sentence(kind = "kill-defenseless-or-unworthy") {
   return save;
 }
 function departure(save = sentence(), overrides = {}) {
-  const session = { ownerSaveCreatedAt: save.createdAt, missionId: mission.id,
-    encounterRun: save.missionProgress[mission.id].attempts, missionCompletions: save.missionProgress[mission.id].completions,
+  const missionId = overrides.missionId ?? mission.id;
+  const session = { ownerSaveCreatedAt: save.createdAt, missionId,
+    encounterRun: save.missionProgress[missionId].attempts, missionCompletions: save.missionProgress[missionId].completions,
     startedAt: DEPARTED, runId: "departure-lease", ...overrides };
   const before = { ...save, tribunalV147: api.bindTribunalReparationHuntV147(save.tribunalV147, session) };
   return { before, session };
 }
 function result(session, overrides = {}) {
+  const mission = api.MISSION_BY_ID[session.missionId];
   return { missionId: session.missionId, difficultyId: "hunter", outcome: "success", score: 80, elapsedSeconds: 300,
     completedObjectiveIds: mission.objectives.map(objective => objective.id),
     honorEvents: mission.honorRules.map(rule => ({ id: `honor-rule:${rule.id}`, label: rule.label, value: rule.bonus,
@@ -96,7 +99,8 @@ test("owner, mission, encounter and stable departure time must all match the set
 
 test("missing, contradicted or duplicated conduct events keep the sentence even after a victory", () => {
   const fixture = departure(), complete = result(fixture.session).honorEvents;
-  const cases = [[], complete.slice(1), [...complete, complete[0]],
+  const requiredId = `honor-rule:${mission.honorRules.find(rule => rule.violationPenalty > 0).id}`;
+  const cases = [[], complete.filter(event => event.id !== requiredId), [...complete, complete[0]],
     complete.map((event, index) => index ? event : { ...event, value: event.value + 1 }),
     [...complete, { id: "actual-breach", label: "Consigne rompue", value: -10, kind: "violation" }]];
   for (const honorEvents of cases) {
@@ -107,6 +111,98 @@ test("missing, contradicted or duplicated conduct events keep the sentence even 
     const retry = departure(save, { startedAt: "2026-12-05T13:00:00.000Z" });
     assert.equal(retry.before.tribunalV147.reparation.hunt.encounterRun, 1);
     assert.equal(retry.before.tribunalV147.reparation.hunt.completionsAtDeparture, 1);
+  }
+});
+
+test("an optional pre-strike scan bonus may be absent or missed without invalidating the return", () => {
+  const fixture = departure(), complete = result(fixture.session).honorEvents;
+  const bonus = mission.honorRules.find(rule => rule.condition === "target-scanned-before-strike");
+  assert.equal(bonus.violationPenalty, 0);
+  const required = complete.filter(event => event.id !== `honor-rule:${bonus.id}`);
+  for (const honorEvents of [required,
+    [...required, { id: `honor-rule:${bonus.id}`, label: bonus.label, value: -bonus.violationPenalty, kind: "violation" }]]) {
+    const { save } = returned(fixture, { honorEvents });
+    assert.equal(save.tribunalV147.reparation.hunt.outcome, "success");
+    assert.deepEqual(save.tribunalV147.reparation.hunt.honoredRuleIds,
+      mission.honorRules.filter(rule => rule.violationPenalty > 0).map(rule => rule.id));
+    const imported = api.parseSaveImport(api.exportSave(save));
+    assert.equal(imported.failure, null);
+    assert.ok(present(imported.save).result.ok);
+  }
+});
+
+test("ice Second Wind forfeits its optional bonus but keeps a presentable return across export and import", () => {
+  const ice = api.MISSION_BY_ID["ice-cryostalker"];
+  const priorHunt = api.applyMissionResult(api.defaultSave(CREATED), result({ missionId: mission.id, encounterRun: 0 },
+    { completedAt: "2026-12-05T09:00:00.000Z" }));
+  const sentenced = sentence(undefined, priorHunt);
+  assert.equal(sentenced.missionProgress[ice.id].status, "available");
+  const fixture = departure(sentenced, { missionId: ice.id });
+  const report = result(fixture.session, { secondWindUsed: true });
+  const resolutions = api.evaluateMissionHonorRules(ice, {
+    completedObjectiveIds: new Set(report.completedObjectiveIds), targetScannedBeforeStrike: true,
+    plasmaUsedOnRegularPrey: false, environmentalArmorBreaks: 1, duelViolated: false,
+    purgeStopped: false, secondWindUsed: true,
+  });
+  const honorEvents = resolutions.map(resolution => ({ id: `honor-rule:${resolution.ruleId}`, label: resolution.label,
+    value: resolution.value, kind: resolution.honored ? "objective" : "violation" }));
+  const endurance = honorEvents.find(event => event.id === "honor-rule:no-second-wind-ice");
+  assert.equal(endurance.kind, "violation");
+  assert.ok(endurance.value === 0, "the authored missed bonus can emit negative zero");
+  honorEvents.push({ id: "second-wind", label: "Soin d’urgence : medicomp consommé", value: 0, kind: "objective" });
+  const { save } = returned(fixture, { honorEvents, secondWindUsed: true });
+  assert.equal(save.missionProgress[ice.id].completions, 1);
+  assert.equal(save.tribunalV147.reparation.hunt.outcome, "success");
+  assert.deepEqual(save.tribunalV147.reparation.hunt.honoredRuleIds, ["study-alpha", "break-armor-cleanly"]);
+  assert.ok(save.tribunalV147.freeze, "the hunter must still present the actual return");
+  const imported = api.parseSaveImport(api.exportSave(save));
+  assert.equal(imported.failure, null);
+  assert.deepEqual(imported.save.tribunalV147.reparation.hunt, save.tribunalV147.reparation.hunt);
+  assert.ok(present(imported.save).result.ok);
+});
+
+test("the zero-penalty exception rejects negative, malformed, unknown and contradictory events", () => {
+  const fixture = departure(), report = result(fixture.session);
+  const progressed = api.applyMissionResult(fixture.before, report);
+  const bonus = report.honorEvents.find(event => event.id === "honor-rule:study-vey");
+  const required = report.honorEvents.filter(event => event.id !== bonus.id);
+  const missed = { ...bonus, value: 0, kind: "violation" };
+  const invalidCases = [
+    ["negative optional violation", [...required, { ...missed, value: -1 }]],
+    ["negative non-violation", [...required, missed, { id: "actual-loss", label: "Faute", value: -1, kind: "objective" }]],
+    ["string zero", [...required, { ...missed, value: "0" }]],
+    ["non-finite value", [...required, { ...missed, value: NaN }]],
+    ["wrong optional kind", [...required, { ...missed, kind: "objective" }]],
+    ["unknown kind", [...required, { ...missed, kind: "missed-bonus" }]],
+    ["duplicate missed bonus", [...required, missed, missed]],
+    ["earned and missed together", [...required, bonus, missed]],
+    ["unknown zero violation", [...required, missed, { id: "unknown-breach", label: "Faute", value: 0, kind: "violation" }]],
+    ["another mission's optional rule", [...required, missed, { id: "honor-rule:no-second-wind-ice", label: "Bonus", value: 0, kind: "violation" }]],
+    ["missing violation id", [...required, missed, { value: 0, kind: "violation" }]],
+    ["malformed entry", [...required, missed, null]],
+    ["wrong required kind", required.map(event => ({ ...event, kind: "honorable-kill" }))],
+  ];
+  for (const [label, honorEvents] of invalidCases) {
+    const save = api.settleTribunalReparationHuntV147(fixture.before, progressed, { ...report, honorEvents }, fixture.session);
+    assert.equal(save.tribunalV147.reparation.hunt.outcome, "conduct-breached", label);
+    assert.equal(present(save).result.ok, false, label);
+  }
+});
+
+test("breaking the local plasma obligation still blocks reparation when an optional bonus is missed", () => {
+  const fixture = departure(), complete = result(fixture.session).honorEvents;
+  const plasma = mission.honorRules.find(rule => rule.condition === "no-plasma-on-regular-prey");
+  assert.ok(plasma.violationPenalty > 0);
+  for (const value of [-plasma.violationPenalty, 0]) {
+    const honorEvents = complete.map(event => event.id === "honor-rule:study-vey"
+      ? { ...event, value: 0, kind: "violation" }
+      : event.id === `honor-rule:${plasma.id}` ? { ...event, value, kind: "violation" } : event);
+    const { save } = returned(fixture, { honorEvents });
+    assert.equal(save.missionProgress[mission.id].completions, 1);
+    assert.equal(save.tribunalV147.reparation.hunt.outcome, "conduct-breached");
+    const imported = api.parseSaveImport(api.exportSave(save));
+    assert.equal(imported.failure, null);
+    assert.equal(present(imported.save).result.ok, false);
   }
 });
 
@@ -196,6 +292,9 @@ test("v2 imports refuse impossible receipts and damaged sentences instead of era
     s => s.tribunalV147.reparation.hunt.ownerCreatedAt = SENTENCED,
     s => s.tribunalV147.reparation.hunt.completionsAtDeparture = 1,
     s => s.tribunalV147.reparation.hunt.honoredRuleIds = [],
+    s => s.tribunalV147.reparation.hunt.honoredRuleIds = ["study-vey"],
+    s => s.tribunalV147.reparation.hunt.honoredRuleIds.push("study-vey"),
+    s => s.tribunalV147.reparation.hunt.honoredRuleIds.push("unknown-rule"),
     s => s.tribunalV147.reparation.hunt.startedAt = SENTENCED.replace("10:", "09:"),
     s => s.missionProgress[mission.id].completions = 0]) {
     const damaged = structuredClone(save); mutate(damaged);

@@ -23,12 +23,16 @@ export type EarthFieldHunt = {
   trophy?: string;
   rule: string;
   vitality: number;
+  /** Non-lethal reserve encounter: targetHealth measures remaining resistance to the net. */
+  captureMethod?: "net";
   cues: readonly Cue[];
   duel?: {
     yield: string; spare: string; defeat: string; surrenderRequired?: boolean; spareLabel?: string;
     /** Authored scene state, not a save field: the opponent has abandoned their
      * weapon before the player chooses the final act. Recording depends on equipment. */
     defenselessAtDecision?: boolean;
+    /** The target never carried a weapon; do not narrate a disarmament or an armed duel. */
+    unarmedAtDecision?: boolean;
   };
 };
 export type EarthFieldHuntView = {
@@ -224,7 +228,8 @@ export function createEarthHunt(hunt: EarthFieldHunt): EarthFieldHuntView {
 }
 
 export function earthHuntCue(hunt: EarthFieldHunt, state: EarthFieldHuntView): string {
-  if (state.opening) return "L’ouverture est brève. La cible est à portée de lame.";
+  if (state.opening) return hunt.captureMethod === "net" ? "La cible est à portée du filet. Tends ses mailles avant qu’elle se dégage."
+    : "L’ouverture est brève. La cible est à portée de lame.";
   return currentHuntCue(hunt, state).line;
 }
 
@@ -249,7 +254,7 @@ const success: Record<CueKind, string> = {
 export function earthHuntActions(state: EarthFieldHuntView, hunt?: EarthFieldHunt): readonly EarthHuntAction[] {
   switch (state.phase) {
     case "duel": return ["strike", "parry", "dodge", "feint", "pursue"];
-    case "decision": return hunt?.duel?.surrenderRequired ? ["spare"] : ["spare", "finish"];
+    case "decision": return hunt?.captureMethod === "net" || hunt?.duel?.surrenderRequired ? ["spare"] : ["spare", "finish"];
     case "down": return ["identify"];
     case "identified": return ["harvest"];
     default: return [];
@@ -257,6 +262,9 @@ export function earthHuntActions(state: EarthFieldHuntView, hunt?: EarthFieldHun
 }
 
 export function earthHuntActionLabel(hunt: EarthFieldHunt, action: EarthHuntAction): string {
+  if (action === "parry" && hunt.captureMethod === "net") return "Détourner la charge";
+  if (action === "strike" && hunt.captureMethod === "net") return "Lancer et tendre le filet";
+  if (action === "finish" && hunt.duel?.unarmedAtDecision) return "Tuer une personne sans défense";
   if (action === "spare" && hunt.duel?.spareLabel) return hunt.duel.spareLabel;
   if (action === "finish" && hunt.duel?.defenselessAtDecision) return "Tuer après désarmement";
   if (action === "harvest" && !hunt.trophy) return "Sceller la preuve du duel";
@@ -266,7 +274,9 @@ export function earthHuntActionLabel(hunt: EarthFieldHunt, action: EarthHuntActi
 export function advanceEarthHunt(hunt: EarthFieldHunt, state: EarthFieldHuntView, action: EarthHuntAction): EarthFieldHuntView | null {
   if (!earthHuntActions(state, hunt).includes(action)) return null;
   if (action === "spare") return hunt.duel ? { ...state, phase: "honored", lastEvent: hunt.duel.spare } : null;
-  if (action === "finish") return hunt.duel ? { ...state, phase: "down", lastEvent: hunt.duel.defenselessAtDecision
+  if (action === "finish") return hunt.duel ? { ...state, phase: "down", lastEvent: hunt.duel.unarmedAtDecision
+    ? "Tu tues " + hunt.target + ", qui ne porte aucune arme. Aucune victoire de chasse n’est reconnue."
+    : hunt.duel.defenselessAtDecision
     ? "Tu frappes " + hunt.target + " après son désarmement. Son arme reste au sol."
     : hunt.target + " tombe au terme de l’affrontement." } : null;
   if (action === "identify") return { ...state, phase: "identified", lastEvent: "Tu compares la prise aux repères de l’affrontement. " + hunt.target + " · " + hunt.sourceId + "." };
@@ -274,9 +284,11 @@ export function advanceEarthHunt(hunt: EarthFieldHunt, state: EarthFieldHuntView
     ? hunt.trophy + " prélevé et placé en coffre. Rejoins un dépôt pour l’archiver."
     : "La preuve du duel est scellée. Rejoins le dépôt de l’arête." };
   if (state.opening) {
-    if (action !== "strike") return { ...state, opening: false, lastEvent: "La fenêtre se referme avant le coup." };
+    if (action !== "strike") return { ...state, opening: false, lastEvent: hunt.captureMethod === "net"
+      ? "La cible échappe aux mailles. Reprends ton placement." : "La fenêtre se referme avant le coup." };
     const targetHealth = state.targetHealth - 1;
-    if (targetHealth) return { ...state, targetHealth, opening: false, lastEvent: "La lame touche. La cible se ressaisit." };
+    if (targetHealth) return { ...state, targetHealth, opening: false, lastEvent: hunt.captureMethod === "net"
+      ? "Les mailles accrochent. La proie tire encore sur le filet ; garde-la dans ta ligne." : "La lame touche. La cible se ressaisit." };
     if (hunt.duel) return { ...state, targetHealth, opening: false, phase: "decision", lastEvent: hunt.duel.yield };
     return { ...state, targetHealth, opening: false, phase: hunt.trophy ? "down" : "identified",
       lastEvent: hunt.target + " tombe. La zone est dégagée." };

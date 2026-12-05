@@ -443,7 +443,7 @@ function expansionMission(spec: ExpansionMissionSpec): MissionDefinition {
         id: `${spec.id}-restraint`,
         label: "Force mesurée",
         description:
-          "N'emploie pas de tir plasma contre la petite faune endémique.",
+          "Pour cette sortie, le clan réserve le plasma à la proie dominante. Affronte la petite faune avec tes autres armes.",
         kind: "weapon-restraint",
         condition: "no-plasma-on-regular-prey",
         bonus: 20,
@@ -451,8 +451,8 @@ function expansionMission(spec: ExpansionMissionSpec): MissionDefinition {
       },
       {
         id: `${spec.id}-survive`,
-        label: "Chasseur inébranlable",
-        description: "Termine la chasse sans déclencher le Second Wind.",
+        label: "Maîtrise de l’endurance",
+        description: "Le clan accorde ce bonus si tu termines sans déclencher le Second Wind. Les soins ordinaires restent permis.",
         kind: "no-second-wind",
         condition: "no-second-wind",
         bonus: 20,
@@ -628,7 +628,7 @@ export const MISSIONS: readonly MissionDefinition[] = [
         id: "restrained-caster",
         label: "Puissance mesurée",
         description:
-          "N'utilise pas de tir plasma contre les soldats ordinaires.",
+          "Consigne de cette chasse : réserve le plasma à Vey et combats les soldats ordinaires avec tes autres armes.",
         kind: "weapon-restraint",
         condition: "no-plasma-on-regular-prey",
         bonus: 15,
@@ -737,8 +737,8 @@ export const MISSIONS: readonly MissionDefinition[] = [
           label: "Guerrière acculée",
           startsAtHealthRatio: 0.3,
           behavior:
-            "À court de munitions, Vey accepte le combat rapproché et expose ses défenses après chaque charge.",
-          hazard: "Rompre le duel avec un tir lourd réduit l'honneur.",
+            "À court de munitions, Vey se rapproche avec son couteau et expose ses défenses après chaque attaque.",
+          hazard: "Son couteau reste dangereux ; exploite l’ouverture qui suit son attaque.",
           speedMultiplier: 1.18,
           damageMultiplier: 1.2,
         },
@@ -858,8 +858,8 @@ export const MISSIONS: readonly MissionDefinition[] = [
       },
       {
         id: "no-second-wind-ice",
-        label: "Chasseur inébranlable",
-        description: "Termine sans déclencher le Second Wind.",
+        label: "Maîtrise de l’endurance",
+        description: "Bonus de cette épreuve si tu termines sans déclencher le Second Wind. Les soins ordinaires restent permis.",
         kind: "no-second-wind",
         condition: "no-second-wind",
         bonus: 15,

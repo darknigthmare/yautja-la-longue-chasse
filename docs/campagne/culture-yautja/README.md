@@ -103,6 +103,8 @@ La [passe du 5 décembre 2026](CORRECTIONS_DU_JEU_20261205.md) relie ces princip
 
 La [suite de cette passe](CORRECTIONS_DU_JEU_20261205_SUITE.md) corrige l'observation du novice, la consigne conservée après un soin, la capture vivante, l'auteur du coup fatal, les ordres du chien au retour et l'arrêt des actions après effondrement. Le tribunal distingue désormais l'accusation du précédent jugé ; sa réparation dépend d'une chasse liée à la peine et de son retour conforme. Le rapport précise les migrations, les contrôles réellement joués et les limites de cette épreuve sur les missions existantes.
 
+La [passe sur les prises, la réserve et les paroles du clan](CORRECTIONS_DU_JEU_20261205_CHASSE_ET_RESERVE.md) conserve les corps et le mérite des compagnons, limite le chien aux informations accessibles et exige une capture au filet réellement accomplie. Elle retire le faux combat du civil désarmé et la sanction générale du soin d'urgence, distingue les bonus des consignes obligatoires pour la réparation, et reprend les voix de huit chapitres existants. Les preuves jointes indiquent les composants vérifiés et les limites de la traversée et de la production artistique.
+
 ### Mettre à jour ce chapitre
 
 Quand une nouvelle œuvre ou une scène contredit un exemple, consigner **l’œuvre, sa version, la scène, les individus concernés et ce qu’elle permet d’affirmer** dans le dossier correspondant. Puis relire les quêtes qui employaient l’ancienne formulation. Une traduction de fan ou une biographie de figurine peut mener à une piste précise. Sa portée et son origine restent visibles jusqu’au texte utilisé en jeu. [Langue des dialogues](../LANGUE_YAUTJA.md) · [Noms yautja déjà retenus](../NOMS_YAUTJA.md) · [Lexique de la campagne](../LEXIQUE_LORE_YAUTJA.md)

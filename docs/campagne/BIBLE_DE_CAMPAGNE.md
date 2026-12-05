@@ -1163,6 +1163,8 @@ Un procès bien mené (preuve d'une contrainte, témoin qui confirme) peut faire
 
 **Application dans le jeu, 5 décembre 2026 :** une accusation encore en attente ou un acquittement n'établit pas une récidive. Pour la réparation et l'épreuve imposée après reddition, le clan lie le prochain départ à une chasse existante : objectifs, extraction et consignes du briefing doivent être accomplis, puis le retour présenté au tribunal. Un échec ou un repli laisse l'épreuve ouverte sans ajouter de faute. Le seul compteur des chasses ne suffit plus. Ce choix de campagne ne crée ni loi universelle yautja ni nouvelle mission dédiée ; les anciennes réparations déjà terminées restent acquises. [Raccords jouables, sauvegardes et limites](culture-yautja/CORRECTIONS_DU_JEU_20261205_SUITE.md#8-réparer-demande-un-départ-et-un-retour-reconnaissables).
 
+**Précision de la passe suivante :** les bonus facultatifs du briefing restent distincts des consignes assorties d'une pénalité. Le soin d'urgence consomme le médicomp prévu et peut faire perdre un bonus d'endurance ; il n'entraîne plus une faute générale ni, à lui seul, l'échec de la réparation. La même passe conserve les prises des compagnons, impose une capture vivante accomplie pour la réserve et ne compte plus un civil désarmé comme une victoire de chasse. [Prises, soin, réserve et vérifications](culture-yautja/CORRECTIONS_DU_JEU_20261205_CHASSE_ET_RESERVE.md).
+
 ### Langue yautja
 
 Le français s’affiche dès l’ouverture des dialogues. Une annotation en caractères latins peut accompagner le texte quand une forme documentée correspond à la notion ou à la réplique.

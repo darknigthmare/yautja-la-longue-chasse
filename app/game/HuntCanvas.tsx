@@ -328,9 +328,9 @@ import { markColorV146, markLayerV146, markStrokesV146 } from "./hunterMarksArtV
 import { HUNTER_SKIN_FILTERS_V114 } from "./hunterPaletteFiltersV114";
 import { SKIN_PATTERN_OPACITY, SKIN_PATTERN_TILE_SIZE, skinPatternPaint, type SkinPatternColors } from "./hunterSkinPatterns";
 import {
-  HOUND_MARK_SECONDS_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
+  HOUND_MARK_SECONDS_V147, HOUND_TARGET_RANGE_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
   houndOrderModeV147, houndOrdersV147, issueHoundOrderV147, houndStickOrderV147, nextHoundOrderV147,
-  pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147, snapshotHoundFieldV147,
+  killHonorV147, pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147, snapshotHoundFieldV147,
   stepHoundFieldV147, type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
   type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
 } from "./systems/huntingHoundsV147";
@@ -556,6 +556,8 @@ interface EnemyState extends Vec2 {
   waveActivationAt: number | null;
   /** Only actual new deaths receive this proof; legacy corpses are never invented. */
   riteDefeatedAt?: number;
+  /** Physical corpse retained for its companion author; no transfer is inferred. */
+  riteClaimantV18?: ExpeditionMemberId;
   riteIntegrityLossV112?: number;
   riteFallVelocity?: number;
   riteInvestigate?: { x:number; y:number; until:number };
@@ -2022,7 +2024,7 @@ function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinit
   for (const strike of strikes) {
     const enemy = state.enemies.find(target => target.id === strike.enemyId && target.active && target.alive && !target.boss);
     if (!enemy) continue;
-    damageEnemy(state, mission, enemy, strike.damage, 'melee');
+    damageEnemy(state, mission, enemy, strike.damage, 'melee', strike.memberId);
     const member = state.insertion.companions.find(entry => entry.id === strike.memberId)!;
     emitNoise(state, 'melee', .46, 250, { x: member.x + member.width / 2, y: member.y + member.height / 2 }, member.id);
   }
@@ -2578,6 +2580,8 @@ function deserializeActiveHuntCheckpoint(
     !(checkpoint.enemies as JsonObject[]).every(enemy =>
       typeof enemy.id === "string" && typeof enemy.alive === "boolean" &&
       typeof enemy.active === "boolean" && isValidSerializedHuntActor(enemy) &&
+      (enemy.riteClaimantV18 === undefined || !enemy.alive && enemy.health === 0 && !enemy.boss &&
+        !!expeditionMember(enemy.riteClaimantV18) && isFiniteJsonNumber(enemy.riteDefeatedAt)) &&
       (enemy.pendingAttackTargetId === undefined || enemy.pendingAttackTargetId === 'hunter' || !!expeditionMember(enemy.pendingAttackTargetId))) ||
     !(checkpoint.projectiles as JsonObject[]).every(isValidSerializedHuntProjectile)
   ) return null;
@@ -7308,9 +7312,9 @@ function hurtPlayer(
     addHonor(
       state,
       "second-wind",
-      "Second Wind déclenché",
-      -10,
-      "violation",
+      "Soin d’urgence au médicomp",
+      0,
+      "objective",
     );
     announce(state, "SECOND WIND — le Medicomp te maintient dans la chasse.", 4);
     return;
@@ -7607,6 +7611,7 @@ function damageEnemy(
   enemy: EnemyState,
   amount: number,
   source: "melee" | "weapon",
+  attacker: "player" | "hound" | ExpeditionMemberId = "player",
 ): void {
   if (!enemy.alive || !enemy.active) return;
   const appliedAmount =
@@ -7636,7 +7641,9 @@ function damageEnemy(
 
   enemy.health = 0;
   enemy.alive = false;
+  const companion = expeditionMember(attacker);
   if(!enemy.boss){enemy.riteDefeatedAt=state.elapsed;enemy.riteFallVelocity=0;
+    if(companion)enemy.riteClaimantV18=companion.id;
     const context=riteContextV77(state),proof=context.prey.find(p=>p.id===enemy.id);
     if(proof)state.huntRites=registerRitePreyV77(state.huntRites,proof,context).state;
   }
@@ -7645,7 +7652,18 @@ function damageEnemy(
       ? 0.85
       : 0;
   spawnGore(state, enemy, "kill");
+  if (companion && !enemy.boss) {
+    // The party cleared this threat, but the hunter did not make this kill.
+    // Keep a factual report through the existing checkpoint/result journal;
+    // no personal trophy, rite or kill statistic is inferred from that support.
+    state.supportKills += 1;
+    addHonor(state, `companion-kill-${enemy.id}`,
+      `${companion.name} a abattu ${riteSourceLabelV77(enemy.archetype)}.`, 0, "objective");
+    return;
+  }
   state.kills += 1;
+  const killHonor = killHonorV147({ enemyId: enemy.id, boss: enemy.boss,
+    targetName: mission.targetName, source: attacker === "hound" ? "hound" : source });
   if (enemy.boss) {
     state.energyWeaponsLocked = false;
     state.bossDefeatedAt = state.elapsed;
@@ -7655,15 +7673,7 @@ function damageEnemy(
       mission,
       objectiveByKind(mission, "boss")?.id,
     );
-    addHonor(
-      state,
-      "boss-honorable-kill",
-      `Victoire sur ${mission.targetName}`,
-      source === "melee" ? 18 : 10,
-      // A close kill is not proof of an agreed duel. Authored duel conditions
-      // are evaluated separately through the mission's honour rules.
-      "honorable-kill",
-    );
+    addHonor(state, killHonor.id, killHonor.label, killHonor.value, killHonor.kind);
     announce(
       state,
       `${mission.targetName} est vaincu. Intégrité du trophée ${anatomyIntegrityV112(enemy.riteIntegrityLossV112)} %. Réclame le trophée avec [E].`,
@@ -7716,13 +7726,7 @@ function damageEnemy(
       });
     }
     state.supportKills += 1;
-    addHonor(
-      state,
-      `kill-${enemy.id}`,
-      source === "melee" ? "Mise à mort rapprochée" : "Proie neutralisée",
-      source === "melee" ? 3 : 1,
-      "honorable-kill",
-    );
+    addHonor(state, killHonor.id, killHonor.label, killHonor.value, killHonor.kind);
   }
 }
 
@@ -11626,22 +11630,54 @@ function restoredHoundFieldV147(state: GameState, checkpoint: MissionCheckpointP
 
 /** Height above the floor a hound can still reach with a bite or a push (proposé). */
 const HOUND_REACH_ABOVE_FLOOR_V147 = 60;
+/** Ground body beneath the existing 54 px silhouette; this controller cannot climb. */
+const HOUND_GROUND_BODY_V147 = { width: 60, height: 54 };
+
+function houndSightV147(state: GameState, target: { x: number; y: number },
+  from = state.houndFieldV147 && { x: state.houndFieldV147.x, y: state.houndFieldV147.y - 27 }): boolean {
+  return !!from && distance(from, target) <= HOUND_TARGET_RANGE_V147 &&
+    huntInsertionLineOfSight(from, target, state.world,
+      state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)));
+}
+
+function resolveHoundMotionV147(state: GameState, from: { x: number; y: number },
+  desired: { x: number; y: number }): { x: number; y: number } {
+  const { width, height } = HOUND_GROUND_BODY_V147;
+  const body = { x: from.x - width / 2, y: from.y - height, width, height,
+    velocityX: desired.x - from.x, velocityY: 0 };
+  const motion = resolvePlatformMotion(body,
+    { x: clamp(desired.x, width / 2, state.world.width - width / 2) - width / 2,
+      y: state.world.floorY - height }, state.world.platforms, state.world.floorY);
+  return { x: motion.x + width / 2, y: motion.y + height };
+}
 
 /**
  * Prey the hound may work on. The hound stays on the ground: every position
- * is projected onto the floor, and only prey standing near the floor can be
- * driven or bitten (tracking follows the scent below any prey). The mission's
- * target (boss) can be tracked but never driven or attacked: the duel belongs
- * to the hunter (proposé).
+ * is projected onto the floor, and only observed prey standing near the floor
+ * can be driven or bitten. Tracking may follow a real surviving footprint;
+ * that clue never reveals the hidden animal's present position. The mission's
+ * target remains reserved for the hunter by this campaign's support rules.
  */
 function houndPreyV147(state: GameState, tracking: boolean, attackTargetId: string | null = null): FieldPreyV147[] {
   const floor = state.world.floorY;
-  return state.enemies
-    .filter(enemy => enemy.id === attackTargetId && !enemy.alive ||
-      enemy.active && enemy.alive && (tracking ||
-        !enemy.boss && floor - (enemy.y + enemy.height) <= HOUND_REACH_ABOVE_FLOOR_V147))
-    .map(enemy => ({ id: enemy.id, x: enemy.x + enemy.width / 2, y: floor, alive: enemy.alive,
-      trailAge: Math.max(0, state.elapsed - enemy.lastTrackAt) }));
+  return state.enemies.flatMap((enemy): FieldPreyV147[] => {
+    if (!enemy.active || !enemy.alive && enemy.id !== attackTargetId) return [];
+    const center = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+    const visible = houndSightV147(state, center);
+    if (visible && (tracking || !enemy.boss &&
+        Math.abs(floor - (enemy.y + enemy.height)) <= HOUND_REACH_ABOVE_FLOOR_V147)) {
+      return [{ id: enemy.id, x: center.x, y: floor, alive: enemy.alive, trailAge: 0 }];
+    }
+    if (!tracking || !enemy.alive) return [];
+    const trace = state.tracks.filter(track => track.sourceId === enemy.id &&
+      state.elapsed >= track.createdAtSeconds && state.elapsed - track.createdAtSeconds < track.lifetimeSeconds &&
+      Math.abs(floor - track.y) <= HOUND_REACH_ABOVE_FLOOR_V147 &&
+      !state.houndFieldV147?.markedIds.includes(`trail:${track.id}`) &&
+      houndSightV147(state, { x: track.x, y: track.y - 12 }))
+      .sort((a, b) => b.createdAtSeconds - a.createdAtSeconds)[0];
+    return trace ? [{ id: enemy.id, x: trace.x, y: floor, alive: true,
+      trailAge: state.elapsed - trace.createdAtSeconds, trailId: `trail:${trace.id}` }] : [];
+  });
 }
 
 const houndOrderDefinitionV147 = (order: HoundOrderIdV147, aptitude?: HoundAptitudeV147) =>
@@ -11654,12 +11690,19 @@ function updateHoundV147(
 ): void {
   let field = state.houndFieldV147;
   const hound = state.houndV147;
-  if (!field || !hound) { input.pressed.delete("houndOrder"); return; }
+  if (!field || !hound || state.paused || state.player.health <= 0 || state.phase === "dead" || state.phase === "finished") {
+    input.pressed.delete("houndOrder"); return;
+  }
   const player = { x: state.player.x + state.player.width / 2, y: state.world.floorY };
   const cycled = consume(input, "houndOrder");
   if (cycled || directOrder) {
     const target = pickHoundTargetV147(
-      { x: player.x, y: player.y, facing: state.player.facing }, houndPreyV147(state, false));
+      { x: player.x, y: player.y, facing: state.player.facing }, houndPreyV147(state, false)
+        .filter(prey => {
+          const enemy = state.enemies.find(entry => entry.id === prey.id)!;
+          return houndSightV147(state, { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 },
+            { x: player.x, y: state.player.y + state.player.height / 2 });
+        }));
     const next = directOrder ?? nextHoundOrderV147(field.order, hound.bond, !!target, field.aptitude);
     const definition = houndOrderDefinitionV147(next, field.aptitude);
     const needsPrey = houndOrderModeV147(next, field.aptitude) === "attack";
@@ -11679,14 +11722,18 @@ function updateHoundV147(
   const wasWounded = field.wounded, wasDead = field.dead, fromX = field.x;
   const mode = houndOrderModeV147(field.order, field.aptitude);
   const prey = houndPreyV147(state, mode === "track", mode === "attack" ? field.targetId : null);
-  const step = stepHoundFieldV147(field, { dt: delta, player, prey });
+  const step = stepHoundFieldV147(field, { dt: delta, player, prey,
+    resolveMotion: (from, desired) => resolveHoundMotionV147(state, from, desired) });
   field = step.field;
   for (const event of step.events) {
     const enemy = "preyId" in event ? state.enemies.find(entry => entry.id === event.preyId) : undefined;
     if (event.type === "push" && enemy && enemy.alive) {
-      enemy.x = clamp(enemy.x + event.dx, 0, state.world.width - enemy.width);
+      const motion = resolvePlatformMotion({ ...enemy, velocityY: 0 },
+        { x: clamp(enemy.x + event.dx, 0, state.world.width - enemy.width), y: enemy.y },
+        state.world.platforms, state.world.floorY);
+      enemy.x = motion.x;
     } else if (event.type === "bite" && enemy && enemy.alive && enemy.active) {
-      damageEnemy(state, mission, enemy, event.damage, "weapon");
+      damageEnemy(state, mission, enemy, event.damage, "weapon", "hound");
       // The prey fights back while it stands (provisional value, proposé).
       if (enemy.alive) field = damageHoundFieldV147(field, Math.max(1, enemy.damage * 0.35));
     } else if (event.type === "marked" && enemy) {
@@ -11695,6 +11742,8 @@ function updateHoundV147(
         until: state.elapsed + (event.visibleSeconds ?? HOUND_MARK_SECONDS_V147),
       };
       announce(state, `${hound.name} marque une proie.`, 1.6);
+    } else if (event.type === "trail-found") {
+      announce(state, `${hound.name} a retrouvé une trace. La proie reste hors de vue.`, 2.4);
     } else if (event.type === "driven") {
       announce(state, `${hound.name} a rabattu la proie vers toi.`, 1.6);
     } else if (event.type === "returned") {
@@ -11708,7 +11757,12 @@ function updateHoundV147(
   if (field.dead && !wasDead) announce(state, `${hound.name} est mort. Il ne reviendra pas.`, 4);
   else if (field.wounded && !wasWounded) announce(state, `${hound.name} est blessé et revient au pied.`, 3);
   if (Math.abs(field.x - fromX) > 0.5) state.houndFacingV147 = field.x > fromX ? 1 : -1;
-  if (state.houndMarkV147 && (field.dead || state.houndMarkV147.until <= state.elapsed)) state.houndMarkV147 = null;
+  if (state.houndMarkV147) {
+    const marked = state.enemies.find(enemy => enemy.id === state.houndMarkV147?.preyId && enemy.active && enemy.alive);
+    if (field.dead || state.houndMarkV147.until <= state.elapsed || !marked ||
+        !houndSightV147(state, { x: marked.x + marked.width / 2, y: marked.y + marked.height / 2 },
+          { x: field.x, y: field.y - 27 })) state.houndMarkV147 = null;
+  }
   state.houndFieldV147 = field;
 }
 
@@ -11729,7 +11783,7 @@ function drawHoundV147(
   const mark = state.houndMarkV147;
   if (mark) {
     const prey = state.enemies.find(entry => entry.id === mark.preyId && entry.alive);
-    if (prey) {
+    if (prey && houndSightV147(state, { x: prey.x + prey.width / 2, y: prey.y + prey.height / 2 })) {
       const x = prey.x + prey.width / 2, y = prey.y - 18;
       context.save();
       context.strokeStyle = "#ffb347"; context.lineWidth = 2;

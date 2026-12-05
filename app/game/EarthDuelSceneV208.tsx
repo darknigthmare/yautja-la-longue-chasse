@@ -14,15 +14,16 @@ export const EARTH_DUEL_KEYS_V208: Readonly<Record<string, string>> = Object.fre
 });
 const E_ORDER = ["finish", "identify", "harvest"] as const;
 
-export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSprite, opening, actions, blocked, onAction, spareLabel, finishLabel, defenselessAtDecision, hasBiomask = true }: {
+export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSprite, opening, actions, blocked, onAction, spareLabel, finishLabel, defenselessAtDecision, unarmedAtDecision, captureMethod, hasBiomask = true }: {
   sourceId?: string; cueSprite?: EarthCueSprite; phase?: EarthFieldHuntView["phase"];
   target: string; cue: "charge" | "guard" | "danger" | "escape" | null; opening: boolean;
   actions: readonly string[]; blocked: boolean; onAction: (action: string) => void; spareLabel?: string;
-  finishLabel?: string; defenselessAtDecision?: boolean; hasBiomask?: boolean;
+  finishLabel?: string; defenselessAtDecision?: boolean; unarmedAtDecision?: boolean; captureMethod?: "net"; hasBiomask?: boolean;
 }) {
   const onGround = phase === "down" || phase === "identified" || phase === "secured";
   const carverSurrenders = sourceId === "T-CT-04A" && phase === "decision";
-  const recordedSurrender = defenselessAtDecision && phase === "decision";
+  const recordedSurrender = (defenselessAtDecision || unarmedAtDecision) && phase === "decision";
+  const heldInNet = captureMethod === "net" && phase === "decision" && !unarmedAtDecision;
   const kneeling = sourceId === "T-CT-19A";
   const pose = carverSurrenders ? "reddition" : onGround ? "a-terre" : phase === "escaped" ? "fuite" : cueSprite ?? (cue === "guard" ? "garde" : cue === "escape" ? "fuite" : cue ?? "idle");
   const hasSprite = sourceId && EARTH_TARGET_SPRITES.has(sourceId);
@@ -41,6 +42,8 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
   }, []);
   return <div className={styles.stage} data-earth-duel-v208={cue ?? "none"} data-opening={opening}>
     <svg viewBox="0 0 600 180" role="img" aria-label={carverSurrenders ? "Carver désarmé, les mains levées"
+      : heldInNet ? "Filet de capture autour de " + target + ", toujours en vie"
+      : unarmedAtDecision && phase === "decision" ? target + " ne porte aucune arme ; aucun combat n’a eu lieu"
       : recordedSurrender ? target + " a abandonné son arme ; les mains sont ouvertes" : "Affrontement avec " + target}>
       <rect width="600" height="180" className={styles.bg} /><path d="M0 150 L600 150 L600 180 L0 180 Z" className={styles.ground} />
       <g transform="translate(170 150)" className={styles.hunter}><path d="M-11 0 L-8 -44 L-15 -78 Q0 -94 15 -78 L8 -44 L11 0 Z" />
@@ -55,17 +58,21 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
               : "M-9 -72 L9 -72 L12 -31 L15 0 L5 0 L0 -28 L-5 0 L-15 0 L-12 -31 Z"} />
             <path className={styles.openHands} d={kneeling ? "M-9 -38 L-25 -29 L-31 -40 M9 -38 L25 -29 L31 -40"
               : "M-9 -66 L-25 -52 L-31 -63 M9 -66 L25 -52 L31 -63"} />
-            <path className={styles.droppedWeapon} d={kneeling ? "M37 -4 L58 -4 L70 -7 L58 -10 L37 -10 Z"
-              : "M36 -5 L81 -5 L81 -9 L59 -9 L59 -12 L46 -12 L46 -9 L36 -9 Z"} />
+            {!unarmedAtDecision && <path className={styles.droppedWeapon} d={kneeling ? "M37 -4 L58 -4 L70 -7 L58 -10 L37 -10 Z"
+              : "M36 -5 L81 -5 L81 -9 L59 -9 L59 -12 L46 -12 L46 -9 L36 -9 Z"} />}
           </g> : hasSprite
           ? <image href={`/game/earth/hunts/${sourceId}/${pose}.webp`} x="-89" y="-116" width="178" height="120" preserveAspectRatio="xMidYMax meet" />
           : <g className={styles.body}><path d="M-20 0 L-16 -60 Q0 -80 16 -60 L20 0 Z" /></g>}
+        {heldInNet && <g data-earth-duel-net fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path style={{ fill: "none", stroke: "#d2b988" }} d="M-36 0 L-42 -86 L38 -86 L34 0 Z M-40 -70 L34 0 M-41 -86 L35 -16 M-20 -86 L37 -33 M0 -86 L38 -51 M21 -86 L38 -70 M-36 0 L38 -70 M-38 -18 L38 -86 M-39 -37 L17 -86 M-40 -57 L-3 -86" />
+        </g>}
         {cue === "danger" && <path d="M-20 -50 L-260 -50" className={styles.line} />}
         {cue === "guard" && <rect x="-30" y="-70" width="10" height="60" className={styles.shield} />}</g>
       {opening && <circle cx="420" cy="110" r="40" className={styles.opening} />}
     </svg>
     <p className={styles.keys} aria-hidden="true">{phase === "decision"
       ? (actions.includes("finish") ? "E " + (finishLabel ?? "conclure") + " · " : "") + "X " + (spareLabel ?? "épargner")
+      : captureMethod === "net" ? "F filet · G détourner · Espace esquiver · R feinter · T couper la fuite"
       : "F frapper · G parer · Espace esquiver · R feinter · T couper la fuite · E conclure/prélever · X épargner"}</p>
   </div>;
 }

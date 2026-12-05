@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-05",
+  "scope": "Culture continuation: actual game systems and prepared component scenarios, not a full campaign or art certification.",
+  "baseCommit": "28a9230fd552076ea8c163e5cddd101fc51d84e2",
+  "recoveredCommit": "e5ddcc5a3aa0607215e1c3ceb5c0b5f58f04f7e7",
+  "recoveredTree": "2b7a22e429ef22abdb30c6b4477c6d54cf1bbfea",
+  "testGroups": [
+    {
+      "name": "Recovered pass17 snapshot",
+      "passed": 265,
+      "failed": 0,
+      "log": "recovered-pass17-tests.log"
+    },
+    {
+      "name": "Contracts and narratives",
+      "passed": 23,
+      "failed": 0,
+      "log": "contracts-tests.log"
+    },
+    {
+      "name": "Endgame, Earth encounters and mission honor",
+      "passed": 32,
+      "failed": 0,
+      "log": "endgame-and-honor-tests.log"
+    },
+    {
+      "name": "Hunt, hounds, bodies, insertion and emergency care",
+      "passed": 124,
+      "failed": 0,
+      "log": "../../qa-culture-hunt-group-20261205/tests-final.log"
+    },
+    {
+      "name": "Tribunal and cross-system rules",
+      "passed": 45,
+      "failed": 0,
+      "log": "tribunal-tests.log"
+    },
+    {
+      "name": "GameClient tribunal consumers",
+      "passed": 3,
+      "failed": 0,
+      "log": "tribunal-consumers.log"
+    }
+  ],
+  "testCountCaveat": "Groups overlap. Do not sum them as unique tests. The 265-test recovery group preceded the continuation changes.",
+  "browser": {
+    "widths": [
+      1100,
+      390
+    ],
+    "endgameChecks": 16,
+    "ritesChecks": 14,
+    "voiceChecks": 12,
+    "errors": 0,
+    "missingAssets": 0,
+    "horizontalOverflow": false,
+    "scope": "Real production components/reducers/writer where specified. Prerequisite/position fixtures declared in each report."
+  },
+  "typecheck": {
+    "earlierGlobal": "Passed before final companion ownership additions",
+    "lastGlobal": "Exit 137 without diagnostics; not a passed final global check",
+    "huntTargeted": {
+      "diagnostics": 0,
+      "roots": 5,
+      "declarations": 2,
+      "transitiveSources": 1192
+    },
+    "tribunalModule": {
+      "diagnostics": 0,
+      "scope": "Syntactic and semantic diagnostics for module using repository tsconfig"
+    }
+  },
+  "lint": {
+    "result": "pass",
+    "scope": "Changed production sources, test files and browser QA scripts; Babel file-size note is informational."
+  },
+  "sourceSha256": {
+    "app/game/EarthDuelSceneV208.tsx": "e15bd038329864e3fb2fe354b29c420f700f689d0f1619ff950d5dffb353152c",
+    "app/game/EndgamePanelV213.tsx": "88d5987684e794e6fd5c1c243b1a35efcab93b48d2759ed3483f0e279260e774",
+    "app/game/HomeworldContractsV68.tsx": "9fceab4ac9ffbe79703e26e4d9c34f2b7eb1d06f6fb205c9326f029c6d0180df",
+    "app/game/HuntCanvas.tsx": "99b96763e447c241f6394b33a9c961d9f4799e5bcadc1ae2e9c2c7235a60b5b5",
+    "app/game/HuntRitesMenuV77.tsx": "184a4e4ac7322546a2be2f19d7dd094c4e4df8539b09f6937290a499a8829278",
+    "app/game/data.ts": "e7a3851b040a6b8b11ff90c7e73ba35b79e8ecd8f7d61b555891dfa22a69ac4b",
+    "app/game/systems/earthFieldHunts.ts": "568dddce930e4b84973dea3fd7a0e6577349afb6d06adcfd033eef19c7d9eb28",
+    "app/game/systems/endgameV213.ts": "b609b247472f6f7d1eb526f978fb7022545b07fa65725f7a516d4a138940c7ea",
+    "app/game/systems/homeworldContractNarrativeV70.ts": "124f8b78b8bad54f8e2c124c9e32cb8b955fd32d5605b59fb223278e5b9794b0",
+    "app/game/systems/huntRitesRuntimeV77.ts": "8bc81a1c8759b5edef6441a5f4eeda7eef90778b0c6f21d3870d1342e6116fc8",
+    "app/game/systems/huntingHoundsV147.ts": "f721aa8ad49390b9243b11912e396dbbdf71b7c1f52ddafff4e72b0833b65dab",
+    "app/game/systems/ritesOfHuntV77.ts": "cf8d41fec3cc50d9f0718815e4c40a2b1f0fac80dbeadb2f9506f62160905bac",
+    "app/game/systems/tribunalReparationHuntV147.ts": "af34a979753a02268ee21455279643db70f93cf84128ad59ed9240b61821d303",
+    "tests/endgame-hunt-captures-v221.test.mjs": "68bb5bcddf6c81a9ad439b3bc6f51a432c41f1d6144a74b19db1743f5c9b6f0d",
+    "tests/endgame-v213.test.mjs": "afc61d50bbd5007ef35a593e596f1c140f4b681fc988a6e868bed374bad82b18",
+    "tests/homeworld-contract-narrative-v70.test.mjs": "1be9141c8ae99060c8b24207a1e5fce8b0dbd78d9700d6be7022169a595b86c4",
+    "tests/hunting-hounds-v147.test.mjs": "b9d5b787952fac28b3c7481128ad0d1ebc7722ca988e49b93bd9b4aa5eaf73fa",
+    "tests/tribunal-reparation-hunt-v147.test.mjs": "ab16bbbb63aef89280ab6ef799b8cf6cd7b17efcf354fea7e80378355a4541a5",
+    "scripts/qa-culture-endgame-20261205.mjs": "059a62e4ed967ca5ce110a67f3e5ad4976a4e268103849d90bc4120b90741571",
+    "scripts/qa-culture-rites-20261205.mjs": "46a84d725ae32bb3340f30478754aa0c9d3da4606a14bb4b8c53778ca16969ec",
+    "scripts/qa-culture-voices-20261205.mjs": "7a84f151ea869d87eb934ddfa7443e2ddfbcf90e5e2bb646cc776f1bbd6613c4",
+    "tests/endgame-culture-v18.test.mjs": "246feb3ad4c428b2d170a8bfdfa3cf8e4d08f6e173c25d6ce6608c1e2f2859af",
+    "tests/hunt-group-culture-v18.test.mjs": "e90d740e0108230e3ab0ed0947080712d9db89217ba19ec7675dd70f71258d80"
+  },
+  "limitations": [
+    "No full final production build or complete campaign traversal.",
+    "No new physical reserve tracking or transport mission.",
+    "No played companion trophy-sharing scene.",
+    "No artistic 1:1 validation.",
+    "No main merge or public deployment."
+  ]
+}

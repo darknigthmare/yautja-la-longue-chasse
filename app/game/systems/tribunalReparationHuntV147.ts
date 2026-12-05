@@ -42,15 +42,17 @@ export function parseTribunalReparationHuntV147(value: unknown): TribunalReparat
       (value.completionsAtDeparture as number) > (value.encounterRun as number) ||
       !["active", "success", "failed", "abandoned", "conduct-breached"].includes(String(value.outcome)) ||
       !Array.isArray(value.honoredRuleIds) || value.honoredRuleIds.length > 32) return null;
-  const required = MISSION_BY_ID[value.missionId].honorRules.map(rule => rule.id);
+  const rules = MISSION_BY_ID[value.missionId].honorRules;
+  const allowed = rules.map(rule => rule.id);
+  const required = rules.filter(rule => rule.violationPenalty > 0).map(rule => rule.id);
   const honoredRuleIds = value.honoredRuleIds;
   if (new Set(honoredRuleIds).size !== honoredRuleIds.length ||
-      honoredRuleIds.some(id => typeof id !== "string" || !required.includes(id))) return null;
+      honoredRuleIds.some(id => typeof id !== "string" || !allowed.includes(id))) return null;
   if (value.outcome === "active") {
     if (value.completedAt !== null || value.settledRunId !== null || value.honoredRuleIds.length) return null;
   } else {
     if (!iso(value.completedAt) || Date.parse(value.completedAt) < Date.parse(value.startedAt) || !identifier(value.settledRunId)) return null;
-    if (value.outcome === "success" && (!required.length || required.some(id => !honoredRuleIds.includes(id)))) return null;
+    if (value.outcome === "success" && required.some(id => !honoredRuleIds.includes(id))) return null;
   }
   return {
     ownerCreatedAt: value.ownerCreatedAt, missionId: value.missionId, encounterRun: value.encounterRun as number,
@@ -100,16 +102,29 @@ export function settleTribunalReparationHuntV147(
       next.completions !== previous.completions + (result.outcome === "success" ? 1 : 0)) return progressed;
   const mission = MISSION_BY_ID[hunt.missionId];
   const events = Array.isArray(result.honorEvents) ? result.honorEvents : [];
-  const honoredRuleIds = mission.honorRules.filter(rule => {
-    const matches = events.filter(event => event.id === `honor-rule:${rule.id}`);
+  const missedOptionalBonus = (event: MissionResult["honorEvents"][number]): boolean =>
+    event.kind === "violation" && event.value === 0 && mission.honorRules.some(rule =>
+      rule.violationPenalty === 0 && event.id === `honor-rule:${rule.id}`);
+  const resolvedRules = mission.honorRules.map(rule => {
+    const matches = events.filter(event => record(event) && event.id === `honor-rule:${rule.id}`);
     // Scanning a boss emits its rule as "scan" before the final resolution;
     // other fulfilled rules emit "objective". Use the authored id and value.
-    return matches.length === 1 && matches[0].kind !== "violation" && matches[0].value === rule.bonus && rule.bonus > 0;
-  }).map(rule => rule.id);
+    const honored = matches.length === 1 && ["scan", "objective"].includes(matches[0].kind) &&
+      matches[0].value === rule.bonus && rule.bonus > 0;
+    // A missed bonus is optional; a duplicated or contradictory authored
+    // event is still invalid, even when the rule carries no penalty.
+    const valid = honored || (matches.length === 0 && rule.violationPenalty === 0) ||
+      (matches.length === 1 && missedOptionalBonus(matches[0]));
+    return { id: rule.id, honored, valid };
+  });
+  const honoredRuleIds = resolvedRules.filter(rule => rule.honored).map(rule => rule.id);
   const completeObjectives = mission.objectives.every(objective =>
     (!objective.required && objective.kind !== "extract") || result.completedObjectiveIds.includes(objective.id));
-  const conductKept = mission.honorRules.length > 0 && honoredRuleIds.length === mission.honorRules.length &&
-    !events.some(event => event.kind === "violation" || event.value < 0);
+  const conductKept = resolvedRules.every(rule => rule.valid) && events.every(event =>
+    record(event) && typeof event.id === "string" && event.id.length > 0 &&
+    typeof event.value === "number" && Number.isFinite(event.value) && event.value >= 0 &&
+    ["honorable-kill", "scan", "objective", "violation", "duel"].includes(event.kind) &&
+    (event.kind !== "violation" || missedOptionalBonus(event)));
   const outcome = result.outcome === "success"
     ? completeObjectives && conductKept ? "success" : "conduct-breached"
     : result.outcome;

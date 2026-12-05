@@ -39,10 +39,11 @@ test("V213 : capture vivante, relâche, intrusions repoussées, Warlord et arèn
   s = duel(s, "capture", x => eg.RESERVE_CAPTIVES_V213[x.capture.captive].hunt, x => x.capture?.view);
   assert.deepEqual(s.hold, ["mercenary"]);
   s = act(s, { type: "release", captive: "mercenary" });
-  s = act(act(s, { type: "capture-start", captive: "civilian" }), { type: "capture", action: "parry" });
+  s = act(s, { type: "capture-start", captive: "civilian" });
+  assert.equal(s.capture.view.phase, "decision", "un civil sans arme ne simule pas un combattant");
   s = duel(s, "capture", x => eg.RESERVE_CAPTIVES_V213[x.capture.captive].hunt, x => x.capture?.view);
   s = act(s, { type: "release", captive: "civilian" });
-  assert.equal(s.dishonor, 1, "proie indigne jugée par les Anciens");
+  assert.equal(s.dishonor, 1, "acte envers une proie sans défense consigné sans nouveau verdict");
   for (const t of eg.RESERVE_TERRITORIES_V213) for (let i = 0; i < eg.TERRITORY_HOLD_V213; i++) {
     s = act(s, { type: "defend-start", territory: t.id });
     s = duel(s, "defend", x => eg.INTRUDERS_V213[x.intrusion.index], x => x.intrusion?.view);

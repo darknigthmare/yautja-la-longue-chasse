@@ -110,7 +110,7 @@ test('the inherited ward copy is corrected in presentation to match the real red
 });
 test('rendered cards show chapter voice and inspectable evidence; gratitude appears only after delivery',()=>{
  const render=value=>renderToStaticMarkup(React.createElement(api.Panel,{value,npcId:'market-artisan',eligible:true,disabled:false,reducedMotion:true,onAction(){}}));
- const initial=render(undefined);assert.match(initial,/data-contract-narrative-v70="briefing"/);assert.match(initial,/Motif et preuves du dossier/);assert.doesNotMatch(initial,/data-contract-narrative-v70="thanks"/);
+ const initial=render(undefined);assert.match(initial,/data-contract-narrative-v70="briefing"/);assert.match(initial,/Sa demande et les gestes attendus/);assert.doesNotMatch(initial,/data-contract-narrative-v70="thanks"/);
  const done=act(ready(act(undefined,'v69-return-1').state,'v69-return-1'),'v69-return-1','deliver').state;
  const completed=render(done);assert.match(completed,/data-contract-narrative-v70="thanks"/);assert.match(completed,/Rapports confirmés/);assert.match(completed,/La Soigneuse|la Soigneuse/);
 });

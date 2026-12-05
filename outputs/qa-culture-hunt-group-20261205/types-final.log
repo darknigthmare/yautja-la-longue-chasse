@@ -1,0 +1,29 @@
+{
+  "kind": "targeted-semantic-typecheck",
+  "roots": 5,
+  "declarations": 2,
+  "programSources": 1192,
+  "diagnostics": 0,
+  "files": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "99b96763e447c241f6394b33a9c961d9f4799e5bcadc1ae2e9c2c7235a60b5b5"
+    },
+    {
+      "path": "app/game/HuntRitesMenuV77.tsx",
+      "sha256": "184a4e4ac7322546a2be2f19d7dd094c4e4df8539b09f6937290a499a8829278"
+    },
+    {
+      "path": "app/game/systems/huntingHoundsV147.ts",
+      "sha256": "f721aa8ad49390b9243b11912e396dbbdf71b7c1f52ddafff4e72b0833b65dab"
+    },
+    {
+      "path": "app/game/systems/huntRitesRuntimeV77.ts",
+      "sha256": "8bc81a1c8759b5edef6441a5f4eeda7eef90778b0c6f21d3870d1342e6116fc8"
+    },
+    {
+      "path": "app/game/systems/ritesOfHuntV77.ts",
+      "sha256": "cf8d41fec3cc50d9f0718815e4c40a2b1f0fac80dbeadb2f9506f62160905bac"
+    }
+  ]
+}

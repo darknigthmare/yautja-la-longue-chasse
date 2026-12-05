@@ -123,10 +123,8 @@ test("V147 a hound's kill counts as the player's for the honour code (same event
   const closeBoss = m.killHonorV147({ enemyId: "b", boss: true, targetName: "Reine", source: "melee" });
   assert.equal(closeBoss.value, 18);
   assert.equal(closeBoss.kind, "honorable-kill", "a close victory does not itself establish a duel");
-  // Values stay aligned with the hunt's own kill events.
-  const hunt = read("app/game/HuntCanvas.tsx");
-  assert.match(hunt, /"boss-honorable-kill",\s*`Victoire sur \$\{mission\.targetName\}`,\s*source === "melee" \? 18 : 10/);
-  assert.match(hunt, /source === "melee" \? "Mise à mort rapprochée" : "Proie neutralisée",\s*source === "melee" \? 3 : 1/);
+  // The actual Canvas consumer and saved attribution are exercised in
+  // hunt-group-culture-v18.test.mjs; the runtime now calls this shared rule.
 });
 
 test("V147 historical field orders work without a registered aptitude", async () => {
@@ -169,6 +167,19 @@ test("V147 historical field orders work without a registered aptitude", async ()
   hurt = m.damageHoundFieldV147(hurt, 100);
   assert.equal(hurt.dead, true);
   assert.deepEqual(m.houndHuntReportFromFieldV147(hurt), { houndId: "breche", ordersCompleted: hurt.ordersCompleted, wounded: true, died: true });
+});
+
+test("recognised tracks never overflow the saved hound's retained clue history", async () => {
+  const m = await bundle;
+  const hound = { ...recruited(m, 100).hounds[0], catalogueId: null };
+  const field = m.issueHoundOrderV147(m.createHoundFieldV147(hound, { x: 0, y: 0 }), "track", 100).field;
+  field.markedIds = Array.from({ length: 512 }, (_, index) => `trail:seen-${index}`);
+  const step = m.stepHoundFieldV147(field, { dt: .1, player: { x: 0, y: 0 },
+    prey: [{ id: "hidden-prey", x: 10, y: 0, alive: true, trailId: "trail:new" }] });
+  assert.equal(step.events.length, 0);
+  assert.equal(step.field.ordersCompleted, 0);
+  assert.deepEqual(step.field.markedIds, field.markedIds);
+  assert.ok(m.restoreHoundFieldV147(m.snapshotHoundFieldV147(step.field)));
 });
 
 test("V147 save: field written only when present, future version refused, mission result applied once", async () => {

@@ -1,0 +1,11 @@
+✔ tribunal reparation follows real departure, arrival, accepted result and durable presentation (2845.612744ms)
+✔ tribunal reparation departure and return remain atomic across refused writes and retry (1526.328747ms)
+✔ tribunal reparation consumer preserves retreat and conduct failures without releasing the sentence (3821.434495ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9912.290569
