@@ -1,0 +1,34 @@
+{
+  "id": "H048",
+  "name": "Taviri des Coques",
+  "full_body": "Image photographique individuelle de casting pour un jeu de chasse de science-fiction. Photoréalisme cinématographique sobre, personnage humain original, anatomie naturelle, peau et matières détaillées, vêtements pratiques historiquement crédibles usés, palette naturelle. Fond studio uni sombre gris olive, lumière latérale douce illuminant clairement le visage, léger contour lumineux, pas de décor narratif. Personnage adulte unique, aucun sosie de célébrité. Aucun texte, logo, cadre, collage, planche, gore, trophée humain ou accessoire futuriste. Une seule image par appel. EN PIED vertical2:3 tête et pieds entièrement visibles avec marge. Taviri des Coques,homme polynésien îles de la Société1570,36ans,charpentier de pirogues. Grand homme très large et massif à ventre naturel,épaules puissantes,peau brun chaud,visage large carré,nez aplati,yeux sombres réfléchis,cheveux noirs ondulés mi-longs réunis en nœud bas,barbe noire courte. Vêtement de travail tapa brun clair noué à taille tombant jusqu'aux genoux,ample cape légère de fibres d'écorce sur une épaule torse partiellement couvert,pieds nus. Herminette pierre polie et manche bois en main vers sol,seconde herminette gainée,cordages de fibres et quelques coins bois dans sac tressé à ceinture. Marques d'usage,outils pré-européens artisanaux,aucun métal,aucun tatouage moderne fantaisie. Posture solide légèrement fatiguée,regard calme.",
+  "portrait": "Use case identity-preserve. Nouvelle photo PORTRAIT CARRÉ1:1 tête et épaules de Taviri des Coques36ans,exactement même charpentier polynésien que référence en pied. Préserver visage large carré,nez aplati,peau brun chaud,barbe noire courte,cheveux ondulés réunis bas,corpulence puissante,cape fibre d'écorce sur épaule. Grand visage net,tête entière avec marge,regard caméra calme réfléchi. Même fond studio gris olive sombre,lumière latérale douce,photographie naturelle cinématographique,aucun texte/logo/cadre.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Massue de guerre en bois dur",
+    "edits": [
+      {
+        "id": "H048",
+        "status": "complete",
+        "generation_mode": "builtin_image_gen",
+        "prompt": "Use case: precise-object-edit; identity-preserve. Image 1 is the full-body edit target Taviri des Coques, fictional adult Polynesian canoe builder and veteran warrior, age 36, Society Islands around 1570. Image 2 is his unchanged portrait identity reference. Keep exactly his face, hair tied back, beard, stocky powerful body, tan skin, woven fibre shoulder cloak and existing fastenings, beige waist wrap, bare feet, belt tools, small tool basket, background in dark olive-grey and soft photographic lighting. Change only the object in his lowered hand on viewer's left: replace the small stone carpentry adze with one authentic-looking solid hardwood WAR CLUB, clearly a single continuous piece of dark wood from grip to broad flattened striking head, about 65cm long, restrained Polynesian form and wear, no metal, no stone head, no separate lashed head. Held down at his side in a natural hand grip, entire club visible. Place the displaced carpentry adze in the tool basket if space allows. Preserve existing stone blade and all other clothing. No new body straps, tattoos, jewelry or fantasy ornament. Full head and both feet visible with margins, no blood, text, collage or extra person. Produce one edited full-body photograph.",
+        "source_output": "/workspace/scratch/6ac184d37189/generated_images/exec-ddc7163c-1a4f-4398-978a-b3dcd382bae1.png",
+        "references": [
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H048_full_body.png",
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H048_portrait.png"
+        ],
+        "output": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H048_full_body.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "8fd5afb1e99c7b7ea8cdba0a58a7a15d6132133565f01b3d69585b7dde59bad3",
+        "bytes": 2024987,
+        "visual_check": "Massue monobloc de bois dur entièrement visible, ni pierre ni tête rapportée; herminette rangée dans le panier. Visage, barbe, cape en fibres et tenue préservés, cadrage tête-pieds entier. Identité cohérente avec le portrait.",
+        "portrait_action": "preserved original; face and upper clothing remain consistent"
+      }
+    ],
+    "full_body_current": "full_body/H048_full_body.png",
+    "portrait_current": "portraits/H048_portrait.png"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "yautja.recovery-continuation.gallery-tests.20261204.v1",
+  "status": "PASS",
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/rts-v238-source-recovery-20261204.test.mjs tests/badlands-lighting-studies-20261204.test.mjs",
+  "exitCode": 0,
+  "tests": 9,
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "durationMs": 1318.059686,
+  "testFiles": [
+    {
+      "path": "tests/rts-v238-source-recovery-20261204.test.mjs",
+      "bytes": 6294,
+      "sha256": "ac605b897024754ce73938c2536d589ae48c213f984209e636e271f44b657bb6"
+    },
+    {
+      "path": "tests/badlands-lighting-studies-20261204.test.mjs",
+      "bytes": 5694,
+      "sha256": "35bf6c22d4b9686c164174103facc40c9ca0878e97b68822d0627d626bd193fc"
+    }
+  ],
+  "coverage": {
+    "rtsTests": 5,
+    "lightingTests": 4,
+    "rtsNativeImages": 32,
+    "newLightingStudies": 2,
+    "nativeReferencePhotos": 2,
+    "oldCompleteRegistryRecordsPreserved": 2760,
+    "oldCompleteRegistryJsonSha256": "64f70501ece814d04662ce168b1c8fedcc9a5366e879259081f241207e285094"
+  }
+}

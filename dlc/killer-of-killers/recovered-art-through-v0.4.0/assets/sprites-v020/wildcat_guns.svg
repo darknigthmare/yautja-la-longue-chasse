@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+    <rect width="512" height="256" fill="none"/>
+    <path d="M70 140 C150 80 350 80 442 135" fill="none" stroke="#77848a" stroke-width="26" stroke-linecap="round"/>
+    <path d="M100 155 C180 115 330 110 410 150" fill="none" stroke="#c5c9c9" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="80" cy="140" r="28" fill="#77848a"/><circle cx="432" cy="136" r="24" fill="#c5c9c9"/>
+    <text x="256" y="230" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="700" fill="#dce5df">Mitrailleuses Wildcat</text>
+    </svg>

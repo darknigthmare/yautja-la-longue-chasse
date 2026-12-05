@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "enclos",
+    "name": "Enclos de Ryushi",
+    "setting": "Colonie de Ryushi ; aire d’élevage recomposée et désertée.",
+    "visualTheme": "Poussière ocre, barrières agricoles, hangar colonial utilitaire et soleil sec ; aucun animal dans la zone du duel.",
+    "landmarks": [
+      "Barrières de chargement",
+      "Abreuvoir vide reculé",
+      "Hangar de tôle claire",
+      "Passage large vers le quai"
+    ],
+    "canonicalStatus": "Lieu de l’œuvre adapté ; enclos et mesures originaux.",
+    "palette": {
+      "sky": "#795b3c",
+      "ground": "#806648",
+      "accent": "#d3b67d"
+    },
+    "id": "arena-dlc-machiko-noguchi-01",
+    "sector": 0
+  },
+  {
+    "slug": "quai",
+    "name": "Quai colonial",
+    "setting": "Quai de transfert voisin des installations agricoles.",
+    "visualTheme": "Plateforme logistique, conteneurs, conduites et structures d’atterrissage ; même poussière et même lumière que l’enclos.",
+    "landmarks": [
+      "Petite grue de fret arrêtée",
+      "Conteneurs agricoles",
+      "Passerelle vers le hangar",
+      "Conduites reliant les installations"
+    ],
+    "canonicalStatus": "Quai original cohérent avec la colonie ; non reproduction case par case.",
+    "palette": {
+      "sky": "#6c5846",
+      "ground": "#72664f",
+      "accent": "#b7c1b2"
+    },
+    "id": "arena-dlc-machiko-noguchi-02",
+    "sector": 1
+  }
+]

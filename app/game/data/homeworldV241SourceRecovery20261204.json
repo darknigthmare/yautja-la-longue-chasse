@@ -1,0 +1,3730 @@
+{
+  "schema": "yautja.homeworld-v241.source-recovery.20261204.v1",
+  "sourceDelivery": {
+    "kind": "git-commit",
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+    "pullRequest": 255,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+  },
+  "summary": {
+    "selectedImages": 29,
+    "selectedPngs": 5,
+    "selectedWebps": 24,
+    "componentSheets": 2,
+    "modularComponents": 24,
+    "compositionReferences": 3,
+    "uniqueNativeBytes": 10137399,
+    "pngBytes": 7751805,
+    "webpBytes": 2385594,
+    "publicNativeCopies": 5,
+    "newGenerationsRequested": 0,
+    "pixelEdits": 0,
+    "externalGameplayImported": false,
+    "sourceImagesReplaced": 0,
+    "humanArtValidated": false,
+    "canonCertified": false,
+    "preservedPreviousRecords": 2804
+  },
+  "packs": [
+    {
+      "id": "homeworld-v241-pr255-sources-20261204",
+      "label": "Homeworld V241 · 29 sources",
+      "version": "V241",
+      "priority": 261,
+      "archive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sha256": "",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "pngEntriesImported": 5,
+      "webpEntriesImported": 24,
+      "imageEntriesImported": 29,
+      "recordEntries": 29,
+      "status": "source-library-review"
+    }
+  ],
+  "assets": [
+    {
+      "id": "homeworld-v241-pr255:sheet:clan-components",
+      "identityId": "homeworld-v241-pr255:sheet:clan-components",
+      "label": "Architecture de clan · planche originale de 12 composants",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "reference",
+      "groupId": "homeworld-v241-sheets",
+      "groupLabel": "Homeworld V241 · deux planches PNG",
+      "role": "",
+      "roleLabel": "Planche de composants · PNG",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1859848,
+      "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+      "sourceGitBlob": "7646fc480193c4564687367acd9777738e1005a6",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+      "installedSourcePath": "public/game/homeworld/instances-v241/source-sheets/clan-components.png",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Planche de 12 objets fixes",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "Planche PNG originale publiée, conservée à l’octet. Ses douze composants séparés sont consultables en WebP ; cette planche ne constitue ni une animation ni un lieu jouable.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-component-sheet-png",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/public/game/homeworld/traversal-v232/first-city-ruins-waystation.png",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/public/game/homeworld/traversal-v231/ancient-hunt-obelisk.png"
+      ],
+      "sourceReferenceBasis": "Références antérieures de style et de matériau documentées par le producteur. Liens figés au commit source ; ces deux images ne sont pas incluses dans ce lot.",
+      "sourceImageRole": "component-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "PNG",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 825262,
+        "visiblePixels": 747266,
+        "opaquePixels": 967,
+        "visibleBoundingBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "edgeMaximum": 9
+      },
+      "sourceAssetId": "clan-components"
+    },
+    {
+      "id": "homeworld-v241-pr255:sheet:cave-components",
+      "identityId": "homeworld-v241-pr255:sheet:cave-components",
+      "label": "Grottes · planche originale de 12 composants",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "reference",
+      "groupId": "homeworld-v241-sheets",
+      "groupLabel": "Homeworld V241 · deux planches PNG",
+      "role": "",
+      "roleLabel": "Planche de composants · PNG",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1927997,
+      "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+      "sourceGitBlob": "51583bae263c5adad3d76122386bca7c84c65381",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+      "installedSourcePath": "public/game/homeworld/instances-v241/source-sheets/cave-components.png",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Planche de 12 objets fixes",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "Planche PNG originale publiée, conservée à l’octet. Ses douze composants séparés sont consultables en WebP ; cette planche ne constitue ni une animation ni un lieu jouable.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-component-sheet-png",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/public/game/homeworld/traversal-v232/first-city-ruins-waystation.png",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/public/game/homeworld/traversal-v231/ancient-hunt-obelisk.png"
+      ],
+      "sourceReferenceBasis": "Références antérieures de style et de matériau documentées par le producteur. Liens figés au commit source ; ces deux images ne sont pas incluses dans ce lot.",
+      "sourceImageRole": "component-sheet",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "PNG",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 710225,
+        "visiblePixels": 862303,
+        "opaquePixels": 1486,
+        "visibleBoundingBox": [
+          0,
+          7,
+          1448,
+          1086
+        ],
+        "edgeMaximum": 1
+      },
+      "sourceAssetId": "cave-components"
+    },
+    {
+      "id": "homeworld-v241-pr255:component:basalt-plinth",
+      "identityId": "homeworld-v241-pr255:component:basalt-plinth",
+      "label": "Socle basaltique · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/basalt-plinth.webp",
+      "width": 416,
+      "height": 401,
+      "bytes": 151368,
+      "sha256": "8751a4dd8402f66b2cc8cdcf399a413387f9d04f160c266b4f0c4b6783ed097a",
+      "sourceGitBlob": "2e063effed07d2024732210dfd63ff9b42e5b3b9",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/basalt-plinth.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/basalt-plinth.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 70809,
+        "visiblePixels": 96007,
+        "opaquePixels": 46,
+        "visibleBoundingBox": [
+          16,
+          25,
+          400,
+          385
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "basalt-plinth",
+      "producerAssetRecord": {
+        "id": "basalt-plinth",
+        "src": "/game/homeworld/instances-v241/basalt-plinth.webp",
+        "sourceWidth": 416,
+        "sourceHeight": 401,
+        "pivotX": 0.4963942307692308,
+        "pivotY": 0.6346633416458853,
+        "drawWidthWorld": 400,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 384,
+          "height": 369
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 72566,
+          "transparentPixels": 70809,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 26,
+            "top": 132,
+            "right": 387,
+            "bottom": 377
+          }
+        },
+        "bytes": 151368,
+        "sha256": "8751a4dd8402f66b2cc8cdcf399a413387f9d04f160c266b4f0c4b6783ed097a"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:rear-wall",
+      "identityId": "homeworld-v241-pr255:component:rear-wall",
+      "label": "Mur arrière de clan · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/rear-wall.webp",
+      "width": 438,
+      "height": 401,
+      "bytes": 147966,
+      "sha256": "302c161753d0103e405daa606abf61cf4c8306cf0ee1ff0d9a144564dddfa086",
+      "sourceGitBlob": "5a325e0b15993822588b37449c2862c4f2830262",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/rear-wall.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/rear-wall.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 82505,
+        "visiblePixels": 93133,
+        "opaquePixels": 75,
+        "visibleBoundingBox": [
+          16,
+          31,
+          422,
+          385
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "rear-wall",
+      "producerAssetRecord": {
+        "id": "rear-wall",
+        "src": "/game/homeworld/instances-v241/rear-wall.webp",
+        "sourceWidth": 438,
+        "sourceHeight": 401,
+        "pivotX": 0.4885844748858447,
+        "pivotY": 0.8877805486284289,
+        "drawWidthWorld": 360,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 384,
+          "top": 0,
+          "width": 406,
+          "height": 369
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 74013,
+          "transparentPixels": 82505,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 25,
+            "top": 120,
+            "right": 403,
+            "bottom": 356
+          }
+        },
+        "bytes": 147966,
+        "sha256": "302c161753d0103e405daa606abf61cf4c8306cf0ee1ff0d9a144564dddfa086"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:gate-left",
+      "identityId": "homeworld-v241-pr255:component:gate-left",
+      "label": "Montant gauche de portail · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/gate-left.webp",
+      "width": 332,
+      "height": 401,
+      "bytes": 71756,
+      "sha256": "2d6b57989714c98e902025b22b0a69e28fb6794a4326a9b7c361da7986db7154",
+      "sourceGitBlob": "ec55c61e3e50cf07571b463264ff3c18c79e686d",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/gate-left.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/gate-left.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 88798,
+        "visiblePixels": 44334,
+        "opaquePixels": 111,
+        "visibleBoundingBox": [
+          16,
+          19,
+          316,
+          385
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "gate-left",
+      "producerAssetRecord": {
+        "id": "gate-left",
+        "src": "/game/homeworld/instances-v241/gate-left.webp",
+        "sourceWidth": 332,
+        "sourceHeight": 401,
+        "pivotX": 0.42771084337349397,
+        "pivotY": 0.9276807980049875,
+        "drawWidthWorld": 150,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 790,
+          "top": 0,
+          "width": 300,
+          "height": 369
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 32455,
+          "transparentPixels": 88798,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 54,
+            "top": 31,
+            "right": 230,
+            "bottom": 372
+          }
+        },
+        "bytes": 71756,
+        "sha256": "2d6b57989714c98e902025b22b0a69e28fb6794a4326a9b7c361da7986db7154"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:gate-right",
+      "identityId": "homeworld-v241-pr255:component:gate-right",
+      "label": "Montant droit de portail · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/gate-right.webp",
+      "width": 390,
+      "height": 401,
+      "bytes": 73714,
+      "sha256": "e20712e50cdbc2d150f0458d540ef7fd40131800e40ceb992b40fd60fe58f3e2",
+      "sourceGitBlob": "baccf75f5951aa023e314b6826c2382171268977",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/gate-right.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/gate-right.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 111116,
+        "visiblePixels": 45274,
+        "opaquePixels": 108,
+        "visibleBoundingBox": [
+          16,
+          16,
+          364,
+          385
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "gate-right",
+      "producerAssetRecord": {
+        "id": "gate-right",
+        "src": "/game/homeworld/instances-v241/gate-right.webp",
+        "sourceWidth": 390,
+        "sourceHeight": 401,
+        "pivotX": 0.6217948717948718,
+        "pivotY": 0.9276807980049875,
+        "drawWidthWorld": 150,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 1090,
+          "top": 0,
+          "width": 358,
+          "height": 369
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 33241,
+          "transparentPixels": 111116,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 151,
+            "top": 31,
+            "right": 334,
+            "bottom": 372
+          }
+        },
+        "bytes": 73714,
+        "sha256": "e20712e50cdbc2d150f0458d540ef7fd40131800e40ceb992b40fd60fe58f3e2"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:gate-lintel",
+      "identityId": "homeworld-v241-pr255:component:gate-lintel",
+      "label": "Linteau de portail · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/gate-lintel.webp",
+      "width": 434,
+      "height": 375,
+      "bytes": 63936,
+      "sha256": "a02a602cb7d2c410eaa1d38b70822d53c2a1464dfc815be6c396a2511f1254d5",
+      "sourceGitBlob": "21639b00f620e3755e503be109709dcdc21b89c8",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/gate-lintel.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/gate-lintel.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 115187,
+        "visiblePixels": 47563,
+        "opaquePixels": 47,
+        "visibleBoundingBox": [
+          16,
+          16,
+          418,
+          359
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "gate-lintel",
+      "producerAssetRecord": {
+        "id": "gate-lintel",
+        "src": "/game/homeworld/instances-v241/gate-lintel.webp",
+        "sourceWidth": 434,
+        "sourceHeight": 375,
+        "pivotX": 0.5011520737327189,
+        "pivotY": 0.6506666666666666,
+        "drawWidthWorld": 420,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 0,
+          "top": 369,
+          "width": 402,
+          "height": 343
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 26338,
+          "transparentPixels": 115187,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 43,
+            "top": 116,
+            "right": 392,
+            "bottom": 244
+          }
+        },
+        "bytes": 63936,
+        "sha256": "a02a602cb7d2c410eaa1d38b70822d53c2a1464dfc815be6c396a2511f1254d5"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:watchtower",
+      "identityId": "homeworld-v241-pr255:component:watchtower",
+      "label": "Tour de guet · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/watchtower.webp",
+      "width": 370,
+      "height": 375,
+      "bytes": 88392,
+      "sha256": "13834aaf99b05201301eb224f67dd8e81b5f58c44229539ea90f7ac2e5ee1737",
+      "sourceGitBlob": "908f7e191aa0c85b5a3f51f28028fcb724a8e6ec",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/watchtower.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/watchtower.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 87897,
+        "visiblePixels": 50853,
+        "opaquePixels": 71,
+        "visibleBoundingBox": [
+          16,
+          16,
+          354,
+          359
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "watchtower",
+      "producerAssetRecord": {
+        "id": "watchtower",
+        "src": "/game/homeworld/instances-v241/watchtower.webp",
+        "sourceWidth": 370,
+        "sourceHeight": 375,
+        "pivotX": 0.5108108108108108,
+        "pivotY": 0.9253333333333333,
+        "drawWidthWorld": 230,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 402,
+          "top": 369,
+          "width": 338,
+          "height": 343
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 40381,
+          "transparentPixels": 87897,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 89,
+            "top": 23,
+            "right": 289,
+            "bottom": 347
+          }
+        },
+        "bytes": 88392,
+        "sha256": "13834aaf99b05201301eb224f67dd8e81b5f58c44229539ea90f7ac2e5ee1737"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:side-wall",
+      "identityId": "homeworld-v241-pr255:component:side-wall",
+      "label": "Mur latéral de clan · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/side-wall.webp",
+      "width": 332,
+      "height": 375,
+      "bytes": 67640,
+      "sha256": "dcd35573506accbe522242831bbddb1419e920fbb13d0c0b637fd45bcf6d2b27",
+      "sourceGitBlob": "7a8eb1ae7ab63d93cb7ed365120b9a95744d6e77",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/side-wall.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/side-wall.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 85000,
+        "visiblePixels": 39500,
+        "opaquePixels": 64,
+        "visibleBoundingBox": [
+          16,
+          16,
+          316,
+          359
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "side-wall",
+      "producerAssetRecord": {
+        "id": "side-wall",
+        "src": "/game/homeworld/instances-v241/side-wall.webp",
+        "sourceWidth": 332,
+        "sourceHeight": 375,
+        "pivotX": 0.5391566265060241,
+        "pivotY": 0.936,
+        "drawWidthWorld": 220,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 740,
+          "top": 369,
+          "width": 300,
+          "height": 343
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 29201,
+          "transparentPixels": 85000,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 106,
+            "top": 23,
+            "right": 252,
+            "bottom": 351
+          }
+        },
+        "bytes": 67640,
+        "sha256": "dcd35573506accbe522242831bbddb1419e920fbb13d0c0b637fd45bcf6d2b27"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:roof-canopy",
+      "identityId": "homeworld-v241-pr255:component:roof-canopy",
+      "label": "Auvent de bronze · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/roof-canopy.webp",
+      "width": 440,
+      "height": 375,
+      "bytes": 88180,
+      "sha256": "c9735ab0a8fd3bbd727a02f0e3c8f2adaedd7e2abc1854623d7c2fa26c4b8b1b",
+      "sourceGitBlob": "925f973511a357221254967c45f57667a03f199a",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/roof-canopy.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/roof-canopy.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 109243,
+        "visiblePixels": 55757,
+        "opaquePixels": 52,
+        "visibleBoundingBox": [
+          16,
+          16,
+          424,
+          359
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "roof-canopy",
+      "producerAssetRecord": {
+        "id": "roof-canopy",
+        "src": "/game/homeworld/instances-v241/roof-canopy.webp",
+        "sourceWidth": 440,
+        "sourceHeight": 375,
+        "pivotX": 0.5397727272727273,
+        "pivotY": 0.736,
+        "drawWidthWorld": 400,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 1040,
+          "top": 369,
+          "width": 408,
+          "height": 343
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 40056,
+          "transparentPixels": 109243,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 55,
+            "top": 95,
+            "right": 420,
+            "bottom": 276
+          }
+        },
+        "bytes": 88180,
+        "sha256": "c9735ab0a8fd3bbd727a02f0e3c8f2adaedd7e2abc1854623d7c2fa26c4b8b1b"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:brazier",
+      "identityId": "homeworld-v241-pr255:component:brazier",
+      "label": "Brasero rituel · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/brazier.webp",
+      "width": 392,
+      "height": 406,
+      "bytes": 100142,
+      "sha256": "f38335d467454a928d19035e74672b80d268c1670f249e5597ecbb07c1879461",
+      "sourceGitBlob": "c9a8c092fee7ab4f24206ceb307412cc7c85c500",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/brazier.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/brazier.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 95620,
+        "visiblePixels": 63532,
+        "opaquePixels": 79,
+        "visibleBoundingBox": [
+          16,
+          16,
+          376,
+          390
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "brazier",
+      "producerAssetRecord": {
+        "id": "brazier",
+        "src": "/game/homeworld/instances-v241/brazier.webp",
+        "sourceWidth": 392,
+        "sourceHeight": 406,
+        "pivotX": 0.5216836734693877,
+        "pivotY": 0.8275862068965517,
+        "drawWidthWorld": 70,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 0,
+          "top": 712,
+          "width": 360,
+          "height": 374
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 39076,
+          "transparentPixels": 95620,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 79,
+            "top": 59,
+            "right": 330,
+            "bottom": 336
+          }
+        },
+        "bytes": 100142,
+        "sha256": "f38335d467454a928d19035e74672b80d268c1670f249e5597ecbb07c1879461"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:cistern",
+      "identityId": "homeworld-v241-pr255:component:cistern",
+      "label": "Citerne de clan · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/cistern.webp",
+      "width": 400,
+      "height": 406,
+      "bytes": 131458,
+      "sha256": "77b77a7b4987a208ddc9295ae9b4b539ef9e56edc4b630ebfa35f4fd98a4a992",
+      "sourceGitBlob": "7b3d0f4f90c1cf6729b989c84dd90b59e867b7ac",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/cistern.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/cistern.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 84673,
+        "visiblePixels": 77727,
+        "opaquePixels": 94,
+        "visibleBoundingBox": [
+          16,
+          16,
+          384,
+          390
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "cistern",
+      "producerAssetRecord": {
+        "id": "cistern",
+        "src": "/game/homeworld/instances-v241/cistern.webp",
+        "sourceWidth": 400,
+        "sourceHeight": 406,
+        "pivotX": 0.4975,
+        "pivotY": 0.8694581280788177,
+        "drawWidthWorld": 140,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 360,
+          "top": 712,
+          "width": 368,
+          "height": 374
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 65581,
+          "transparentPixels": 84673,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 45,
+            "top": 57,
+            "right": 353,
+            "bottom": 353
+          }
+        },
+        "bytes": 131458,
+        "sha256": "77b77a7b4987a208ddc9295ae9b4b539ef9e56edc4b630ebfa35f4fd98a4a992"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:workbench",
+      "identityId": "homeworld-v241-pr255:component:workbench",
+      "label": "Établi de chasse · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/workbench.webp",
+      "width": 394,
+      "height": 406,
+      "bytes": 105080,
+      "sha256": "bbcbd00c707f91033591bc726323521f83b6ec0bc163ccee6d0f82238f75570d",
+      "sourceGitBlob": "0c606b75731fa2057ccb393197074ad8e341cca1",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/workbench.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/workbench.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 87320,
+        "visiblePixels": 72644,
+        "opaquePixels": 97,
+        "visibleBoundingBox": [
+          16,
+          16,
+          378,
+          390
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "workbench",
+      "producerAssetRecord": {
+        "id": "workbench",
+        "src": "/game/homeworld/instances-v241/workbench.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 406,
+        "pivotX": 0.48350253807106597,
+        "pivotY": 0.7807881773399015,
+        "drawWidthWorld": 120,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 728,
+          "top": 712,
+          "width": 362,
+          "height": 374
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 53016,
+          "transparentPixels": 87320,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 29,
+            "top": 106,
+            "right": 352,
+            "bottom": 317
+          }
+        },
+        "bytes": 105080,
+        "sha256": "bbcbd00c707f91033591bc726323521f83b6ec0bc163ccee6d0f82238f75570d"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:memory-stele",
+      "identityId": "homeworld-v241-pr255:component:memory-stele",
+      "label": "Stèle de mémoire · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-clan-components",
+      "groupLabel": "Homeworld V241 · 12 composants de clan",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/memory-stele.webp",
+      "width": 390,
+      "height": 406,
+      "bytes": 103754,
+      "sha256": "3a6b73e267f589cb4d07942ac3029825650074167cb63e37b842acf5e44d385c",
+      "sourceGitBlob": "b1b7d8830bb64e095dabe13df2346506daf026e6",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/memory-stele.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/memory-stele.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 97398,
+        "visiblePixels": 60942,
+        "opaquePixels": 123,
+        "visibleBoundingBox": [
+          16,
+          16,
+          373,
+          390
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "memory-stele",
+      "producerAssetRecord": {
+        "id": "memory-stele",
+        "src": "/game/homeworld/instances-v241/memory-stele.webp",
+        "sourceWidth": 390,
+        "sourceHeight": 406,
+        "pivotX": 0.4782051282051282,
+        "pivotY": 0.8866995073891626,
+        "drawWidthWorld": 95,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "clan-components.png",
+        "crop": {
+          "left": 1090,
+          "top": 712,
+          "width": 358,
+          "height": 374
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 47688,
+          "transparentPixels": 97398,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 58,
+            "top": 20,
+            "right": 315,
+            "bottom": 360
+          }
+        },
+        "bytes": 103754,
+        "sha256": "3a6b73e267f589cb4d07942ac3029825650074167cb63e37b842acf5e44d385c"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:cavern-floor",
+      "identityId": "homeworld-v241-pr255:component:cavern-floor",
+      "label": "Dalle de caverne · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/cavern-floor.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 89186,
+      "sha256": "6e98ba66b7718cb4570f8a4e2c390863e3232386aa106d1032cb2754ae3bd5f6",
+      "sourceGitBlob": "de971d8517106931069173b46a10f810f1485739",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/cavern-floor.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/cavern-floor.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 90671,
+        "visiblePixels": 64565,
+        "opaquePixels": 106,
+        "visibleBoundingBox": [
+          16,
+          35,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "cavern-floor",
+      "producerAssetRecord": {
+        "id": "cavern-floor",
+        "src": "/game/homeworld/instances-v241/cavern-floor.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.49111675126903553,
+        "pivotY": 0.5862944162436549,
+        "drawWidthWorld": 500,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 38605,
+          "transparentPixels": 90671,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 34,
+            "top": 147,
+            "right": 353,
+            "bottom": 315
+          }
+        },
+        "bytes": 89186,
+        "sha256": "6e98ba66b7718cb4570f8a4e2c390863e3232386aa106d1032cb2754ae3bd5f6"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:cavern-wall",
+      "identityId": "homeworld-v241-pr255:component:cavern-wall",
+      "label": "Mur de caverne · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/cavern-wall.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 110644,
+      "sha256": "e57ea842c80b3f1922a6bbd2b46fa3ab90a9978049c58cf25d3a946fe7fad470",
+      "sourceGitBlob": "af2a094e7d98587e4a900ccaa134e2a43cfa873c",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/cavern-wall.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/cavern-wall.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 78987,
+        "visiblePixels": 76249,
+        "opaquePixels": 178,
+        "visibleBoundingBox": [
+          16,
+          23,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "cavern-wall",
+      "producerAssetRecord": {
+        "id": "cavern-wall",
+        "src": "/game/homeworld/instances-v241/cavern-wall.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.49238578680203043,
+        "pivotY": 0.7690355329949239,
+        "drawWidthWorld": 440,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 362,
+          "top": 0,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 52478,
+          "transparentPixels": 78987,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 29,
+            "top": 112,
+            "right": 359,
+            "bottom": 303
+          }
+        },
+        "bytes": 110644,
+        "sha256": "e57ea842c80b3f1922a6bbd2b46fa3ab90a9978049c58cf25d3a946fe7fad470"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:cavern-corner",
+      "identityId": "homeworld-v241-pr255:component:cavern-corner",
+      "label": "Angle de caverne · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/cavern-corner.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 126760,
+      "sha256": "1d16e455d86ff253f3bcc672a2c995092952c2ba5fd095541b02a6c38662ddb2",
+      "sourceGitBlob": "3169c913fa6f3f3762f1f08f89f6fb4ba72a451a",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/cavern-corner.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/cavern-corner.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 73681,
+        "visiblePixels": 81555,
+        "opaquePixels": 89,
+        "visibleBoundingBox": [
+          16,
+          29,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "cavern-corner",
+      "producerAssetRecord": {
+        "id": "cavern-corner",
+        "src": "/game/homeworld/instances-v241/cavern-corner.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.49111675126903553,
+        "pivotY": 0.868020304568528,
+        "drawWidthWorld": 300,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 724,
+          "top": 0,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 64320,
+          "transparentPixels": 73681,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 32,
+            "top": 73,
+            "right": 355,
+            "bottom": 342
+          }
+        },
+        "bytes": 126760,
+        "sha256": "1d16e455d86ff253f3bcc672a2c995092952c2ba5fd095541b02a6c38662ddb2"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:entrance-left",
+      "identityId": "homeworld-v241-pr255:component:entrance-left",
+      "label": "Pilier gauche de grotte · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/entrance-left.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 85230,
+      "sha256": "deb3fa19eea11f99c46d66385258645906a7af797d2b6a7d671e05202367fb00",
+      "sourceGitBlob": "cd1675984613f58a4a87c9d450de829e3028c241",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/entrance-left.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/entrance-left.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 103555,
+        "visiblePixels": 51681,
+        "opaquePixels": 145,
+        "visibleBoundingBox": [
+          16,
+          30,
+          364,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "entrance-left",
+      "producerAssetRecord": {
+        "id": "entrance-left",
+        "src": "/game/homeworld/instances-v241/entrance-left.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.4213197969543147,
+        "pivotY": 0.9035532994923858,
+        "drawWidthWorld": 240,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 1086,
+          "top": 0,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 37046,
+          "transparentPixels": 103555,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 51,
+            "top": 38,
+            "right": 281,
+            "bottom": 356
+          }
+        },
+        "bytes": 85230,
+        "sha256": "deb3fa19eea11f99c46d66385258645906a7af797d2b6a7d671e05202367fb00"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:entrance-right",
+      "identityId": "homeworld-v241-pr255:component:entrance-right",
+      "label": "Pilier droit de grotte · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/entrance-right.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 92224,
+      "sha256": "02e2eecae0f78dbb30a0e85a7630d4a58b02d9a730708e562108ab1ab6af4a3b",
+      "sourceGitBlob": "33e3b2e73a9ec38e773efc2184cdef267df2c71a",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/entrance-right.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/entrance-right.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 89448,
+        "visiblePixels": 65788,
+        "opaquePixels": 94,
+        "visibleBoundingBox": [
+          16,
+          16,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "entrance-right",
+      "producerAssetRecord": {
+        "id": "entrance-right",
+        "src": "/game/homeworld/instances-v241/entrance-right.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.5697969543147208,
+        "pivotY": 0.8883248730964467,
+        "drawWidthWorld": 240,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 0,
+          "top": 362,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 40041,
+          "transparentPixels": 89448,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 103,
+            "top": 29,
+            "right": 346,
+            "bottom": 350
+          }
+        },
+        "bytes": 92224,
+        "sha256": "02e2eecae0f78dbb30a0e85a7630d4a58b02d9a730708e562108ab1ab6af4a3b"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:entrance-lintel",
+      "identityId": "homeworld-v241-pr255:component:entrance-lintel",
+      "label": "Linteau rocheux de grotte · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/entrance-lintel.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 63524,
+      "sha256": "e9dd42a130e59a54890498bb63ca5cff116ec700d537105f555f973f9bd652ba",
+      "sourceGitBlob": "05299e555c2f69e4c9de3df5b8854b32aa529a2c",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/entrance-lintel.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/entrance-lintel.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 85699,
+        "visiblePixels": 69537,
+        "opaquePixels": 80,
+        "visibleBoundingBox": [
+          16,
+          16,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "entrance-lintel",
+      "producerAssetRecord": {
+        "id": "entrance-lintel",
+        "src": "/game/homeworld/instances-v241/entrance-lintel.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.5,
+        "pivotY": 0.6395939086294417,
+        "drawWidthWorld": 560,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 362,
+          "top": 362,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 21678,
+          "transparentPixels": 85699,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 30,
+            "top": 99,
+            "right": 364,
+            "bottom": 252
+          }
+        },
+        "bytes": 63524,
+        "sha256": "e9dd42a130e59a54890498bb63ca5cff116ec700d537105f555f973f9bd652ba"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:stone-stair",
+      "identityId": "homeworld-v241-pr255:component:stone-stair",
+      "label": "Escalier de pierre · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/stone-stair.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 139344,
+      "sha256": "aeb58857394631536e8831038ea6bb0d64f00395cde82db46345f2a03a1ff0b8",
+      "sourceGitBlob": "49e1cdf3aca0c1c9be7d1d26d6a510924902d78e",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/stone-stair.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/stone-stair.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 65478,
+        "visiblePixels": 89758,
+        "opaquePixels": 118,
+        "visibleBoundingBox": [
+          16,
+          16,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "stone-stair",
+      "producerAssetRecord": {
+        "id": "stone-stair",
+        "src": "/game/homeworld/instances-v241/stone-stair.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.4936548223350254,
+        "pivotY": 0.8401015228426396,
+        "drawWidthWorld": 240,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 724,
+          "top": 362,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 69872,
+          "transparentPixels": 65478,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 32,
+            "top": 62,
+            "right": 357,
+            "bottom": 331
+          }
+        },
+        "bytes": 139344,
+        "sha256": "aeb58857394631536e8831038ea6bb0d64f00395cde82db46345f2a03a1ff0b8"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:stone-bridge",
+      "identityId": "homeworld-v241-pr255:component:stone-bridge",
+      "label": "Passerelle de pierre · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/stone-bridge.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 53860,
+      "sha256": "0f9f0957ca93216f62651fb4c0c8f75f3cf9d55a778fb992f0326122d8794b67",
+      "sourceGitBlob": "7c34f1602ef5fe11bc6142eb6d1bd2b6782bf337",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/stone-bridge.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/stone-bridge.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 111940,
+        "visiblePixels": 43296,
+        "opaquePixels": 167,
+        "visibleBoundingBox": [
+          16,
+          16,
+          365,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "stone-bridge",
+      "producerAssetRecord": {
+        "id": "stone-bridge",
+        "src": "/game/homeworld/instances-v241/stone-bridge.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.48984771573604063,
+        "pivotY": 0.5939086294416244,
+        "drawWidthWorld": 320,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 1086,
+          "top": 362,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 19912,
+          "transparentPixels": 111940,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 29,
+            "top": 156,
+            "right": 357,
+            "bottom": 234
+          }
+        },
+        "bytes": 53860,
+        "sha256": "0f9f0957ca93216f62651fb4c0c8f75f3cf9d55a778fb992f0326122d8794b67"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:stalagmites",
+      "identityId": "homeworld-v241-pr255:component:stalagmites",
+      "label": "Groupe de stalagmites · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/stalagmites.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 81336,
+      "sha256": "4fdea02b16555bfd9664874a10ba75ba1d551908ba39925adcc0256ad03c995f",
+      "sourceGitBlob": "07e900df22dcd7a399d3c0834512c29291d23cb7",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/stalagmites.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/stalagmites.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 88635,
+        "visiblePixels": 66601,
+        "opaquePixels": 177,
+        "visibleBoundingBox": [
+          16,
+          16,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "stalagmites",
+      "producerAssetRecord": {
+        "id": "stalagmites",
+        "src": "/game/homeworld/instances-v241/stalagmites.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.4936548223350254,
+        "pivotY": 0.8527918781725888,
+        "drawWidthWorld": 120,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 0,
+          "top": 724,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 32296,
+          "transparentPixels": 88635,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 52,
+            "top": 62,
+            "right": 337,
+            "bottom": 336
+          }
+        },
+        "bytes": 81336,
+        "sha256": "4fdea02b16555bfd9664874a10ba75ba1d551908ba39925adcc0256ad03c995f"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:crystal-cluster",
+      "identityId": "homeworld-v241-pr255:component:crystal-cluster",
+      "label": "Groupe de cristaux · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/crystal-cluster.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 90288,
+      "sha256": "beb02f61dac672f89bf24675e810c6f1e13cd86cc7b6ab317882e15f91bc1f60",
+      "sourceGitBlob": "d2cad38c59225f9ad26b8013b2a641c1fa436f7d",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/crystal-cluster.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/crystal-cluster.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 85896,
+        "visiblePixels": 69340,
+        "opaquePixels": 94,
+        "visibleBoundingBox": [
+          16,
+          16,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "crystal-cluster",
+      "producerAssetRecord": {
+        "id": "crystal-cluster",
+        "src": "/game/homeworld/instances-v241/crystal-cluster.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.4860406091370558,
+        "pivotY": 0.7969543147208121,
+        "drawWidthWorld": 80,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 362,
+          "top": 724,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 36960,
+          "transparentPixels": 85896,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 39,
+            "top": 113,
+            "right": 344,
+            "bottom": 314
+          }
+        },
+        "bytes": 90288,
+        "sha256": "beb02f61dac672f89bf24675e810c6f1e13cd86cc7b6ab317882e15f91bc1f60"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:thermal-vent",
+      "identityId": "homeworld-v241-pr255:component:thermal-vent",
+      "label": "Évent thermal · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/thermal-vent.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 105052,
+      "sha256": "897a8a92e160c38e8b1362c2c7a21d92749564ad6fa9811066648116d3511ed5",
+      "sourceGitBlob": "f98fe57d8ea00b3da261225d77881e4b1bc19fd2",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/thermal-vent.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/thermal-vent.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 69106,
+        "visiblePixels": 86130,
+        "opaquePixels": 67,
+        "visibleBoundingBox": [
+          16,
+          16,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "thermal-vent",
+      "producerAssetRecord": {
+        "id": "thermal-vent",
+        "src": "/game/homeworld/instances-v241/thermal-vent.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.4987309644670051,
+        "pivotY": 0.8223350253807107,
+        "drawWidthWorld": 100,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 724,
+          "top": 724,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 38877,
+          "transparentPixels": 69106,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 36,
+            "top": 54,
+            "right": 357,
+            "bottom": 324
+          }
+        },
+        "bytes": 105052,
+        "sha256": "897a8a92e160c38e8b1362c2c7a21d92749564ad6fa9811066648116d3511ed5"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:component:ancient-door",
+      "identityId": "homeworld-v241-pr255:component:ancient-door",
+      "label": "Porte ancienne · composant WebP",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "decor",
+      "groupId": "homeworld-v241-cave-components",
+      "groupLabel": "Homeworld V241 · 12 composants de grotte",
+      "role": "",
+      "roleLabel": "Composant fixe · WebP sans perte",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/ancient-door.webp",
+      "width": 394,
+      "height": 394,
+      "bytes": 154760,
+      "sha256": "f29f3384345092691c038c7898420a0c3e68bbad0255fe1a8d33f2ecfcbec39b",
+      "sourceGitBlob": "9cd639eb19b7aa8f66a14e52f692b31c07022931",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "public/game/homeworld/instances-v241/ancient-door.webp",
+      "installedSourcePath": "public/game/homeworld/instances-v241/ancient-door.webp",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "generated-awaiting-human-review",
+      "pose": "Composant modulaire fixe",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "WebP sans perte publié, conservé à l’octet. Le producteur l’a découpé dans sa planche PNG avec 16 pixels transparents de marge. Cette récupération ne redécoupe, ne convertit et ne recolore pas l’image.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Les dimensions, pivots et échelles déclarés dans le catalogue producteur restent documentaires ; aucun raccord physique n’est activé dans cette galerie.",
+        "Les faibles franges colorées et pixels d’alpha résiduel des sources publiées sont conservés sans nettoyage ; la revue d’affichage reste distincte d’une validation artistique humaine."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-lossless-webp-component",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Planche PNG native du même lot ; le rectangle de découpe et les 16 pixels de marge restent documentés dans le catalogue source.",
+      "sourceImageRole": "component",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "WEBP",
+      "sourceAlpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 57433,
+        "visiblePixels": 97803,
+        "opaquePixels": 171,
+        "visibleBoundingBox": [
+          16,
+          16,
+          378,
+          378
+        ],
+        "edgeMaximum": 0
+      },
+      "sourceAssetId": "ancient-door",
+      "producerAssetRecord": {
+        "id": "ancient-door",
+        "src": "/game/homeworld/instances-v241/ancient-door.webp",
+        "sourceWidth": 394,
+        "sourceHeight": 394,
+        "pivotX": 0.49619289340101524,
+        "pivotY": 0.8730964467005076,
+        "drawWidthWorld": 220,
+        "artisticStatus": "generated-awaiting-human-review",
+        "sheet": "cave-components.png",
+        "crop": {
+          "left": 1086,
+          "top": 724,
+          "width": 362,
+          "height": 362
+        },
+        "padding": 16,
+        "alpha": {
+          "visibleAbove200": 75810,
+          "transparentPixels": 57433,
+          "opaqueEdgePixels": 0,
+          "boundsAbove32": {
+            "left": 27,
+            "top": 31,
+            "right": 364,
+            "bottom": 344
+          }
+        },
+        "bytes": 154760,
+        "sha256": "f29f3384345092691c038c7898420a0c3e68bbad0255fe1a8d33f2ecfcbec39b"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:composition:grotte-couronne-froide",
+      "identityId": "homeworld-v241-pr255:composition:grotte-couronne-froide",
+      "label": "Grottes du Dernier Givre · assemblage extérieur · composition PNG",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "reference",
+      "groupId": "homeworld-v241-compositions",
+      "groupLabel": "Homeworld V241 · trois compositions PNG",
+      "role": "",
+      "roleLabel": "Composition de référence · 13 pièces",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/source-compositions/grotte-couronne-froide.png",
+      "width": 1513,
+      "height": 1228,
+      "bytes": 1232719,
+      "sha256": "b7ee7b6fe21c3dc4696c03a901ca97f991c23a249e39723232460172ba6fe768",
+      "sourceGitBlob": "edf529705e7fbc1fb5a52c3b88ab9bd22f395c40",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "art-source/homeworld-instances-v241/assemblies/grotte-couronne-froide.png",
+      "installedSourcePath": "public/game/homeworld/instances-v241/source-compositions/grotte-couronne-froide.png",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "deterministic-composition-awaiting-human-review",
+      "pose": "Composition fixe de 13 pièces",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "Composition PNG publiée, conservée à l’octet : assemblage déterministe de 13 pièces déjà issues des deux planches. Son fond sombre opaque est volontaire ; ce n’est ni une capture du jeu ni un nouvel ensemble de sprites indépendants.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Le producteur a composé cette image avec redimensionnement cubique et positions arrondies. La conservation actuelle à l’octet ne rend pas les pixels composés identiques à ceux des planches originales.",
+        "Le fond #0e1512 est opaque par conception. Aucune transparence globale ni validation de navigation, de profondeur avec acteurs ou d’occlusion en jeu n’est annoncée."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-composition-reference-png",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        },
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Deux planches natives utilisées par la composition. Les placements et le nombre de pièces sont conservés comme preuve de production, sans import de leur moteur.",
+      "sourceImageRole": "composition-reference",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "PNG",
+      "sourceAlpha": {
+        "range": [
+          255,
+          255
+        ],
+        "transparentPixels": 0,
+        "visiblePixels": 1857964,
+        "opaquePixels": 1857964,
+        "visibleBoundingBox": [
+          0,
+          0,
+          1513,
+          1228
+        ],
+        "edgeMaximum": 255
+      },
+      "sourceAssetId": "grotte-couronne-froide",
+      "compositionPieceCount": 13,
+      "producerCompositionRecord": {
+        "id": "grotte-couronne-froide",
+        "label": "Grottes du Dernier Givre · assemblage extérieur",
+        "image": "art-source/homeworld-instances-v241/assemblies/grotte-couronne-froide.png",
+        "sha256": "b7ee7b6fe21c3dc4696c03a901ca97f991c23a249e39723232460172ba6fe768",
+        "width": 1513,
+        "height": 1228,
+        "zoom": 1,
+        "margin": 64,
+        "anchor": {
+          "x": 22989.00134071196,
+          "y": 4135.075812424751
+        },
+        "altitude": 0,
+        "projection": {
+          "groundY": 0.8,
+          "elevationY": 0.6
+        },
+        "cropAtZoomOne": {
+          "left": -733.6333412327435,
+          "top": -822.219658285388,
+          "right": 650.7614213197969,
+          "bottom": 276.7969543147208
+        },
+        "assemblies": [
+          {
+            "id": "assembly-cave-cold-crown",
+            "entranceId": "cave-cold-crown",
+            "label": "Grottes du Dernier Givre",
+            "clan": "Maisons du Givre",
+            "region": "cold-crown",
+            "sourceId": "cold-crown-district-5",
+            "entrance": {
+              "x": 22989.00134071196,
+              "y": 4135.075812424751
+            },
+            "approach": {
+              "x": 22826.44192144946,
+              "y": 3599.1892244147148
+            },
+            "bounds": {
+              "x": 22255.367999479215,
+              "y": 3191.8951481974577,
+              "width": 1384.3947625525398,
+              "height": 1252.9776185420146
+            }
+          }
+        ],
+        "pieceCount": 13,
+        "positions": "grotte-couronne-froide.json"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:composition:clan-citernes",
+      "identityId": "homeworld-v241-pr255:composition:clan-citernes",
+      "label": "Village des Citernes · assemblage extérieur · composition PNG",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "reference",
+      "groupId": "homeworld-v241-compositions",
+      "groupLabel": "Homeworld V241 · trois compositions PNG",
+      "role": "",
+      "roleLabel": "Composition de référence · 17 pièces",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/source-compositions/clan-citernes.png",
+      "width": 1426,
+      "height": 1134,
+      "bytes": 1421906,
+      "sha256": "7aa734e55440f5790f0d8581aec1c7d08dacc92e4edde764580a6772dabe28d5",
+      "sourceGitBlob": "37c6ae3b814913eb9ff9dba2c304bc397b3f5557",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "art-source/homeworld-instances-v241/assemblies/clan-citernes.png",
+      "installedSourcePath": "public/game/homeworld/instances-v241/source-compositions/clan-citernes.png",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "deterministic-composition-awaiting-human-review",
+      "pose": "Composition fixe de 17 pièces",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "Composition PNG publiée, conservée à l’octet : assemblage déterministe de 17 pièces déjà issues des deux planches. Son fond sombre opaque est volontaire ; ce n’est ni une capture du jeu ni un nouvel ensemble de sprites indépendants.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Le producteur a composé cette image avec redimensionnement cubique et positions arrondies. La conservation actuelle à l’octet ne rend pas les pixels composés identiques à ceux des planches originales.",
+        "Le fond #0e1512 est opaque par conception. Aucune transparence globale ni validation de navigation, de profondeur avec acteurs ou d’occlusion en jeu n’est annoncée."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-composition-reference-png",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        },
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Deux planches natives utilisées par la composition. Les placements et le nombre de pièces sont conservés comme preuve de production, sans import de leur moteur.",
+      "sourceImageRole": "composition-reference",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "PNG",
+      "sourceAlpha": {
+        "range": [
+          255,
+          255
+        ],
+        "transparentPixels": 0,
+        "visiblePixels": 1617084,
+        "opaquePixels": 1617084,
+        "visibleBoundingBox": [
+          0,
+          0,
+          1426,
+          1134
+        ],
+        "edgeMaximum": 255
+      },
+      "sourceAssetId": "clan-citernes",
+      "compositionPieceCount": 17,
+      "producerCompositionRecord": {
+        "id": "clan-citernes",
+        "label": "Village des Citernes · assemblage extérieur",
+        "image": "art-source/homeworld-instances-v241/assemblies/clan-citernes.png",
+        "sha256": "7aa734e55440f5790f0d8581aec1c7d08dacc92e4edde764580a6772dabe28d5",
+        "width": 1426,
+        "height": 1134,
+        "zoom": 1,
+        "margin": 64,
+        "anchor": {
+          "x": 68318.27276931761,
+          "y": 51262.29776649739
+        },
+        "altitude": 0,
+        "projection": {
+          "groundY": 0.8,
+          "elevationY": 0.6
+        },
+        "cropAtZoomOne": {
+          "left": -677.4864864864865,
+          "top": -714.1818181818182,
+          "right": 620.35,
+          "bottom": 290.9519230769231
+        },
+        "assemblies": [
+          {
+            "id": "assembly-clan-verre-citernes",
+            "entranceId": "clan-verre-citernes",
+            "label": "Village des Citernes",
+            "clan": "Peuple des Citernes",
+            "region": "glass-desert",
+            "sourceId": "verre-citernes",
+            "entrance": {
+              "x": 68318.27276931761,
+              "y": 51262.29776649739
+            },
+            "approach": {
+              "x": 68318.27276931761,
+              "y": 51262.29776649739
+            },
+            "bounds": {
+              "x": 67640.78628283113,
+              "y": 50386.11594831557,
+              "width": 1297.8364864864852,
+              "height": 1201.1337412587382
+            }
+          }
+        ],
+        "pieceCount": 17,
+        "positions": "clan-citernes.json"
+      }
+    },
+    {
+      "id": "homeworld-v241-pr255:composition:capitale-clan-et-services",
+      "identityId": "homeworld-v241-pr255:composition:capitale-clan-et-services",
+      "label": "Capitale · maison du clan, forges, trophées et chenil · composition PNG",
+      "packId": "homeworld-v241-pr255-sources-20261204",
+      "packLabel": "Homeworld V241 · 29 sources",
+      "version": "V241 · PR255 · 375c8ae",
+      "priority": 261,
+      "preferredVersion": true,
+      "kind": "reference",
+      "groupId": "homeworld-v241-compositions",
+      "groupLabel": "Homeworld V241 · trois compositions PNG",
+      "role": "",
+      "roleLabel": "Composition de référence · 45 pièces",
+      "lifeStage": "",
+      "regionId": "",
+      "morphotypeId": "",
+      "masked": "",
+      "src": "/game/homeworld/instances-v241/source-compositions/capitale-clan-et-services.png",
+      "width": 2128,
+      "height": 1647,
+      "bytes": 1309335,
+      "sha256": "e74e4cc8ddd519ff305d8b998dac5594029468fe4d5ceea75097d0a8fb578505",
+      "sourceGitBlob": "176e563ef0a6692f7dcc9ba1a269c387f82acb0f",
+      "sourceArchive": "Livraison Git PR #255 · V241",
+      "insideArchive": null,
+      "sourcePath": "art-source/homeworld-instances-v241/assemblies/capitale-clan-et-services.png",
+      "installedSourcePath": "public/game/homeworld/instances-v241/source-compositions/capitale-clan-et-services.png",
+      "sourceStatus": "published-native-source-newly-connected",
+      "producerStatus": "deterministic-composition-awaiting-human-review",
+      "pose": "Composition fixe de 45 pièces",
+      "motionStatus": "single-pose-static",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourceNote": "Composition PNG publiée, conservée à l’octet : assemblage déterministe de 45 pièces déjà issues des deux planches. Son fond sombre opaque est volontaire ; ce n’est ni une capture du jeu ni un nouvel ensemble de sprites indépendants.",
+      "sourceLimits": [
+        "Création du projet inspirée de ses propres références architecturales ; aucune reconstitution d’un décor de film ni certification canonique 1:1.",
+        "Consultation statique uniquement : aucun placement, passage, collision, intérieur visitable, comportement ni sauvegarde de la branche PR255 n’est importé.",
+        "Statut producteur conservé : aucune validation artistique humaine déduite des empreintes ou du décodage.",
+        "Le producteur a composé cette image avec redimensionnement cubique et positions arrondies. La conservation actuelle à l’octet ne rend pas les pixels composés identiques à ceux des planches originales.",
+        "Le fond #0e1512 est opaque par conception. Aucune transparence globale ni validation de navigation, de profondeur avec acteurs ou d’occlusion en jeu n’est annoncée."
+      ],
+      "supersedesIdentityId": "",
+      "supersededByIdentityId": "",
+      "bodyComposition": "reference-image",
+      "fullBody": null,
+      "nativeNature": "published-composition-reference-png",
+      "runtimeUse": "source-library-review",
+      "selectionPolicy": "latest-selected-only",
+      "sourceDelivery": {
+        "kind": "git-commit",
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+        "pullRequest": 255,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+      },
+      "sourceReferences": [
+        {
+          "id": "homeworld-v241-pr255:sheet:clan-components",
+          "label": "Architecture de clan · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/clan-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+          "sha256": "6f0766c6116a1634c72e34ed6b70c4a88470330f075bab89a7d12fd418b80973",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/clan-components.png",
+          "publicationLabel": "Planche native V241"
+        },
+        {
+          "id": "homeworld-v241-pr255:sheet:cave-components",
+          "label": "Grottes · planche originale de 12 composants",
+          "src": "/game/homeworld/instances-v241/source-sheets/cave-components.png",
+          "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+          "sha256": "5fc255c74e23ed50c8c5bf9c5e352e4b565d6ea499e7a71ac5890109d052653a",
+          "width": 1448,
+          "height": 1086,
+          "publicationUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/art-source/homeworld-instances-v241/cave-components.png",
+          "publicationLabel": "Planche native V241"
+        }
+      ],
+      "sourceReferenceBasis": "Deux planches natives utilisées par la composition. Les placements et le nombre de pièces sont conservés comme preuve de production, sans import de leur moteur.",
+      "sourceImageRole": "composition-reference",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "sourceFormat": "PNG",
+      "sourceAlpha": {
+        "range": [
+          255,
+          255
+        ],
+        "transparentPixels": 0,
+        "visiblePixels": 3504816,
+        "opaquePixels": 3504816,
+        "visibleBoundingBox": [
+          0,
+          0,
+          2128,
+          1647
+        ],
+        "edgeMaximum": 255
+      },
+      "sourceAssetId": "capitale-clan-et-services",
+      "compositionPieceCount": 45,
+      "producerCompositionRecord": {
+        "id": "capitale-clan-et-services",
+        "label": "Capitale · maison du clan, forges, trophées et chenil",
+        "image": "art-source/homeworld-instances-v241/assemblies/capitale-clan-et-services.png",
+        "sha256": "e74e4cc8ddd519ff305d8b998dac5594029468fe4d5ceea75097d0a8fb578505",
+        "width": 2128,
+        "height": 1647,
+        "zoom": 0.7282425822003223,
+        "margin": 64,
+        "anchor": {
+          "x": 48008.26151998776,
+          "y": 30779.73983909525
+        },
+        "altitude": 0,
+        "projection": {
+          "groundY": 0.8,
+          "elevationY": 0.6
+        },
+        "cropAtZoomOne": {
+          "left": -1719.947079483232,
+          "top": -984.8581081081081,
+          "right": 1026.3905405405405,
+          "bottom": 1100.4036549408047
+        },
+        "assemblies": [
+          {
+            "id": "assembly-capital-clan-heart",
+            "entranceId": "capital-clan-heart",
+            "label": "Maison du clan · Capitale",
+            "clan": "Clan du chasseur",
+            "region": null,
+            "sourceId": "capital",
+            "entrance": {
+              "x": 48008.26151998776,
+              "y": 30779.73983909525
+            },
+            "approach": {
+              "x": 47650,
+              "y": 31450
+            },
+            "bounds": {
+              "x": 46976.1520605283,
+              "y": 29610.681730987144,
+              "width": 2058.5,
+              "height": 1542.7528196465682
+            }
+          },
+          {
+            "id": "assembly-capital-service-forges",
+            "entranceId": null,
+            "label": "Forges (sortie des convois)",
+            "clan": "Clans alliés",
+            "region": null,
+            "sourceId": "forges",
+            "entrance": {
+              "x": 47650,
+              "y": 31550
+            },
+            "approach": {
+              "x": 47650,
+              "y": 31550
+            },
+            "bounds": {
+              "x": 46288.31444050453,
+              "y": 30535.14351752553,
+              "width": 2321.8124630487655,
+              "height": 1616.9758902457288
+            }
+          },
+          {
+            "id": "assembly-capital-service-trophies",
+            "entranceId": null,
+            "label": "Salle des trophées",
+            "clan": "Clans alliés",
+            "region": null,
+            "sourceId": "trophies",
+            "entrance": {
+              "x": 48350,
+              "y": 30850
+            },
+            "approach": {
+              "x": 48350,
+              "y": 30850
+            },
+            "bounds": {
+              "x": 47884.83784516211,
+              "y": 30082.231602007672,
+              "width": 809.174176571265,
+              "height": 910.2683979923277
+            }
+          },
+          {
+            "id": "assembly-capital-service-kennel",
+            "entranceId": null,
+            "label": "Chenil des Pisteurs (CITY-28)",
+            "clan": "Clans alliés",
+            "region": null,
+            "sourceId": "kennel",
+            "entrance": {
+              "x": 47700,
+              "y": 30850
+            },
+            "approach": {
+              "x": 47700,
+              "y": 30850
+            },
+            "bounds": {
+              "x": 47080.7975,
+              "y": 29747.18674698795,
+              "width": 1072.304413874037,
+              "height": 1279.754761924909
+            }
+          }
+        ],
+        "pieceCount": 45,
+        "positions": "capitale-clan-et-services.json"
+      }
+    }
+  ]
+}

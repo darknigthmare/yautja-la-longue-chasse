@@ -1,0 +1,26 @@
+{
+  "id": "H059",
+  "status": "complete",
+  "mode": "built-in image_gen",
+  "prompt": "Use case: identity-preserve; precise-object-edit. Asset type: individual full-body realistic character casting photograph for a fictional science-fiction hunting reserve game. Input image 1 is the full-body EDIT TARGET. Input image 2 is the SAME PERSON'S portrait, an identity reference only. Subject: Qiao Wen, a 45-year-old Chinese inspector and militia veteran, Jiangsu circa 1737. Primary request: Keep the measuring staff in the hand on the left side of the image. Place the notebook safely into the existing satchel and add a plain historically credible Chinese single-edged curved dao saber held in the other lowered hand, blade pointing diagonally downward beside the lower leg. Simple iron guard, dark wood grip, practical worn steel, not fantasy. The saber must clearly read as a real weapon. Invariants: preserve rigorously the exact recognizable face, facial proportions, age, skin tone, hair, facial hair, eye direction, build, height, clothing colors, upper torso garments, worn textures, footwear, stance and quiet dark olive-grey studio backdrop from the edit target. The second image confirms the identical face and upper clothing; do not turn this into a portrait. Change only the necessary lowered hand position and weapon/tool placement described above, concentrated below the waist; preserve the existing upper composition. Full body from top of hair or hat through both complete feet visible with margins, a single person centered, vertical 2:3 composition. Same photorealistic cinematic studio light. Normal human anatomy, exactly two arms and two hands. No other characters, no collage, no labels, no captions, no text, no logo, no border, no blood, no action scene. The visible weapon establishes a credible armed warrior while preserving this person's existing identity.",
+  "referenced_image_paths": [
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H059_full_body.png",
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H059_portrait.png"
+  ],
+  "portrait_preserved": true,
+  "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-056ffab2-b2b5-4895-9bb6-d336efba2e0c.png",
+  "output_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H059_full_body.png",
+  "output_relative_path": "full_body/H059_full_body.png",
+  "width": 1024,
+  "height": 1536,
+  "bytes": 2017429,
+  "sha256": "ee24c31ebf60188cbe709c0f2fe69d01d6436ae970f355ecd2221b1c94c3985b",
+  "visual_review": {
+    "passed": true,
+    "note": "Visage, natte, tunique grise et fond identiques; dao visible tenu bas, perche conservée, carnet rangé, deux mains et pieds complets. Portrait original cohérent.",
+    "identity_checked_against_original_portrait": true,
+    "weapon_visible": true,
+    "full_body_uncropped": true
+  },
+  "completed_at": "2026-09-16T20:07:48.589862+00:00"
+}

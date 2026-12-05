@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { hasPreyCampaigns, preyAdapter, preyCompleted, preySaveKey } from "../app/game/systems/preyMausoleum.ts";
-import { documentPolicy, CSP, APP_ORIGIN } from "../desktop/protocol.mjs";
+import { documentPolicy, CSP, APP_ORIGIN, FRAMED_CAMPAIGN_DOCUMENTS } from "../desktop/protocol.mjs";
 
 const ticket = { ownerCreatedAt: "2026-11-06T11:22:33.000Z", galleryId: "first", actorX: 180, chronicleId: "prey", source: "homeworld" };
 const manifest = { id: "prey-1719", version: "0.6.0", entry: "index.html", saveSchema: 6 };
@@ -36,7 +36,8 @@ test("completion requires every human and Feral chapter in this V6 slot", () => 
 test("only the bundled PC game shell frames the PREY document", () => {
   const pack = APP_ORIGIN + "/game/dlc/prey-1719/index.html";
   const framePolicy = documentPolicy(APP_ORIGIN + "/").split("; ").find(rule => rule.startsWith("frame-src "));
-  assert.deepEqual(framePolicy.split(" ").slice(1), [pack, APP_ORIGIN + "/game/dlc/predator-badlands/index.html"]);
+  assert.deepEqual(framePolicy.split(" ").slice(1), FRAMED_CAMPAIGN_DOCUMENTS.map(path => APP_ORIGIN + path));
+  assert.ok(FRAMED_CAMPAIGN_DOCUMENTS.includes("/game/dlc/prey-1719/index.html"));
   assert.ok(documentPolicy(pack).includes("frame-ancestors 'self';"));
   for (const page of ["https://example.com/", APP_ORIGIN + "/pit-lab", APP_ORIGIN + "/game/another.html"]) {
     assert.equal(documentPolicy(page), CSP);

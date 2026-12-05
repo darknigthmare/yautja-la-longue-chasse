@@ -16,10 +16,11 @@ import { BURIED_CRADLE_DOORS, BURIED_CRADLE_ROOMS, CRADLE_BOSS_HEAD, buriedCradl
   getCradleWeakPoint, stepBuriedCradle, type BuriedCradleProgress, type BuriedCradleRun, type CradleInput,
   type CradleEvent } from './systems/buriedCradle';
 import art from './data/buriedCradleArt.json';
+import { BURIED_CRADLE_RECOVERED_ART_20261204, getBuriedCradleSceneryArtState20261204 } from './systems/buriedCradleRecoveredStates20261204';
 import styles from './BuriedCradleScene.module.css';
 
-interface SpriteDefinition { src: string; width: number; height: number; bounds: number[]; name: string }
-const assets: Record<string, SpriteDefinition> = art.assets;
+interface SpriteDefinition { src: string; width: number; height: number; bounds: number[]; name: string; canvasFrame?: number[] }
+const assets: Record<string, SpriteDefinition> = { ...art.assets, ...BURIED_CRADLE_RECOVERED_ART_20261204 };
 const attackLabels = { puncture: 'Perforation', sweep: 'Balayage bas', capture: 'Capture', salvo: 'Salve acide',
   breath: 'Souffle acide', bite: 'Morsure', pulse: 'Onde au sol', whips: 'Fouets diagonaux' };
 const drainageLabels = { idle: 'Drainage · passage à sec', telegraph: 'Drainage · remontée imminente', active: 'Drainage · poussée acide' };
@@ -44,7 +45,7 @@ function Sprite({ id, x, y, width, height, opacity = 1, flip = false, raw = fals
 }) {
   const asset = assets[id];
   if (!asset) return null;
-  const [left, top, right, bottom] = raw ? [0, 0, asset.width, asset.height] : asset.bounds;
+  const [left, top, right, bottom] = raw ? [0, 0, ...(asset.canvasFrame ?? [asset.width, asset.height])] : asset.bounds;
   return <g opacity={opacity} transform={flip ? `translate(${x * 2 + width} 0) scale(-1 1)` : undefined}>
     <svg x={x} y={y} width={width} height={height} viewBox={`${left} ${top} ${right - left} ${bottom - top}`} preserveAspectRatio="none" overflow="hidden">
       <image href={asset.src} width={asset.width} height={asset.height} />
@@ -300,7 +301,7 @@ export default function BuriedCradleScene(props: BuriedCradleSceneProps) {
         {sourceScene.scenery.map((item, i) => {
           const changed = frame.roomId === '09' && item.id === '029'
             ? frame.progress.drainageOpened : frame.progress.bossDefeated;
-          const id = changed ? item.after : item.id;
+          const id = getBuriedCradleSceneryArtState20261204(item.id, item.after, changed);
           if (!id) return null;
           return <Sprite key={i} id={id} x={item.x / sourceScene.width * room.width} y={item.y / sourceScene.height * 624}
             width={item.width / sourceScene.height * 624} height={item.height / sourceScene.height * 624}

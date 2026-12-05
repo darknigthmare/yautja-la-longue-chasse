@@ -1,0 +1,28 @@
+{
+  "schema": "yautja.masks-broken.catalogue-preservation.20261205.v1",
+  "status": "PASS",
+  "baselineCommit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+  "baseline": {
+    "path": "production/dlc-reader-continuation-20261205/catalogue/union-verification.json",
+    "sha256": "f86188f35d1cf070856b0017e25a37d77225446521e6211e1f689a0978ae2125"
+  },
+  "method": "Load the current production TypeScript catalogue and codex through the existing SSR helper. Compare counts and full ordered object JSON hashes to the published parent receipt.",
+  "current": {
+    "assets": {
+      "count": 3169,
+      "sha256": "40c5e9c6617a059cdddaa9a846ab29509c8ae033d71523f608cf29aba1412adf"
+    },
+    "preferred": {
+      "count": 2785,
+      "sha256": "6682741830c529ba82c76c466eb2ab00a2277fa5b4e3b93e08b4fc8356d35e84"
+    },
+    "packs": {
+      "count": 80,
+      "sha256": "0d330953c5597288a85d984f27099af75b4ff0b007570d9e4787ee0b21807b5c"
+    },
+    "codex": {
+      "count": 3169,
+      "sha256": "a6a2dfb7dfabe60e4454cb9430dccd4ac6040304b08d079eb4ef2d96ee75c429"
+    }
+  }
+}

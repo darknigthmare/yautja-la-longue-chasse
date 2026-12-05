@@ -25,6 +25,10 @@ import {
   type MausoleumChronicle, type MausoleumProgress, type MausoleumRitualPhase,
 } from "./systems/mausoleum";
 import { PREY_ROOT, hasPreyCampaigns, preyAdapter, preyCompleted, preySaveKey } from "./systems/preyMausoleum";
+import {
+  ARCHIVE_DLC_PACKS, ARCHIVE_DLC_ERROR_MESSAGE, ARCHIVE_DLC_RETURN_MESSAGE,
+  archiveDlcAdapter, archiveDlcForChronicle, inspectArchiveDlcInstallation, isArchiveDlcMessage,
+} from "./systems/archiveDlcMausoleum";
 import styles from "./Mausoleum.module.css";
 import { createHeldDirectionV94 } from "./systems/heldDirectionV94";
 import { createPhaseClockV94 } from "./systems/phaseClockV94";
@@ -121,6 +125,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
   const [cinemaMaskHeld, setCinemaMaskHeld] = useState(false), [cinemaOpen, setCinemaOpen] = useState(false);
   const [playerUrl, setPlayerUrl] = useState<string | null>(null);
   const [preyInstalled, setPreyInstalled] = useState(false), [preyFinished, setPreyFinished] = useState(false);
+  const [archiveInstalled, setArchiveInstalled] = useState<readonly string[]>([]);
   const [playerError, setPlayerError] = useState(false);
   const playerFrame = useRef<HTMLIFrameElement>(null), playerDialog = useRef<HTMLDialogElement>(null);
   const playerReturn = useRef<HTMLButtonElement>(null);
@@ -176,9 +181,21 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
     });
     return () => cancelAnimationFrame(frame);
   }, [owner, playerUrl]);
-  const adapters = useMemo(() => preyInstalled
-    ? [...MAUSOLEUM_INSTALLED_CAMPAIGNS, preyAdapter(preyFinished)]
-    : MAUSOLEUM_INSTALLED_CAMPAIGNS, [preyFinished, preyInstalled]);
+  useEffect(() => {
+    // The local/PC packages use the same distribution boundary as PREY.
+    if (window.location.protocol !== "yautja:" && !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname) &&
+        process.env.NODE_ENV !== "development") return;
+    const abort = new AbortController();
+    void Promise.all(ARCHIVE_DLC_PACKS.map(async pack =>
+      await inspectArchiveDlcInstallation(pack, abort.signal) ? pack.id : null,
+    )).then(ids => { if (!abort.signal.aborted) setArchiveInstalled(ids.filter((id): id is string => id !== null)); });
+    return () => abort.abort();
+  }, []);
+  const adapters = useMemo(() => [
+    ...MAUSOLEUM_INSTALLED_CAMPAIGNS,
+    ...ARCHIVE_DLC_PACKS.filter(pack => archiveInstalled.includes(pack.id)).map(pack => archiveDlcAdapter(pack)),
+    ...(preyInstalled ? [preyAdapter(preyFinished)] : []),
+  ], [archiveInstalled, preyFinished, preyInstalled]);
   const [wallOpen, setWallOpen] = useState(false);
   const [lineageOpen, setLineageOpen] = useState(false);
   const activeDialog = !!selected || cabinetOpen || cinemaOpen || wallOpen || lineageOpen;
@@ -253,14 +270,21 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
     if (!playerUrl) return;
     const leave = (event: MessageEvent) => {
       if (selected?.id === "prey" && event.source === playerFrame.current?.contentWindow && event.data === "prey-1719:return") leavePlayer();
+      const pack = selected && archiveDlcForChronicle(selected.id);
+      if (!pack || event.source !== playerFrame.current?.contentWindow) return;
+      if (isArchiveDlcMessage(event.data, ARCHIVE_DLC_RETURN_MESSAGE, pack, owner)) leavePlayer();
+      if (isArchiveDlcMessage(event.data, ARCHIVE_DLC_ERROR_MESSAGE, pack, owner)) setPlayerError(true);
     };
     window.addEventListener("message", leave);
     return () => window.removeEventListener("message", leave);
-  }, [playerUrl, leavePlayer, selected?.id]);
+  }, [playerUrl, leavePlayer, selected, owner]);
   const syncPlayerPause = useCallback(() => {
     const child = playerFrame.current?.contentWindow;
     if (selected?.id === "prey") {
       child?.dispatchEvent(new CustomEvent("prey-1719:pause", { detail: paused }));
+    } else if (selected && archiveDlcForChronicle(selected.id)) {
+      const bridge = (child as (Window & { YautjaArchiveHost?: { setPaused(value: boolean): void } }) | null)?.YautjaArchiveHost;
+      bridge?.setPaused(paused);
     } else if (paused && selected) {
       child?.postMessage(`yautja:${selected.id}:suspend`, window.location.origin);
     }
@@ -581,6 +605,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
         focusPlayerBoundary(event.shiftKey);
       }}>
       <div className={styles.playerBar}><strong>{selected.title} · {selected.era}</strong>{selected.id === "prey" && <small>LT / L2 · rappeler le tomahawk · RT / R2 · Sarii ou bouclier · Vue / Select · retour</small>}
+        {archiveDlcForChronicle(selected.id) && <small>Prototype récupéré · Alt + Échap pour revenir</small>}
         <button ref={playerReturn} type="button" onClick={leavePlayer}>Revenir au piédestal</button></div>
       {playerError && <p role="alert">La chronique {selected.title} n’a pas pu démarrer. Tu peux revenir au piédestal.</p>}
       <iframe ref={playerFrame} title={selected.id === "prey" ? "Campagnes de PREY 1719" : selected.title} src={playerUrl}
@@ -589,6 +614,13 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
           const frame = playerFrame.current;
           if (!frame || (selected.id === "prey" && (!frame.contentDocument?.querySelector("#game") ||
               !(frame.contentWindow as (Window & { __PREY_QA__?: unknown }) | null)?.__PREY_QA__))) { setPlayerError(true); return; }
+          const archive = archiveDlcForChronicle(selected.id);
+          if (archive) {
+            const doc = localPlayerDocument(frame);
+            const bridge = (doc?.defaultView as (Window & { YautjaArchiveHost?: { id: string; version: string; owner: string; ready: boolean } }) | null)?.YautjaArchiveHost;
+            if (!bridge?.ready || bridge.id !== archive.id || bridge.version !== archive.version || bridge.owner !== owner ||
+                doc?.documentElement.dataset.archiveState !== "ready") { setPlayerError(true); return; }
+          }
           installPlayerFocus();
           syncPlayerPause();
           frame.focus();

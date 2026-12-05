@@ -1,0 +1,48 @@
+[
+  {
+    "ref": "046b49129b560ee80f338a2bd0260ffa62345ad6",
+    "prefix": "dlc/prey-2022",
+    "remoteFiles": 173,
+    "currentFiles": 173,
+    "missing": [],
+    "changed": [
+      "dlc/prey-2022/README.md"
+    ],
+    "currentAdded": 0
+  },
+  {
+    "ref": "86d1dd705f67b244aa743e35f3fafa0947e4d242",
+    "prefix": "dlc/predator-2-1990",
+    "remoteFiles": 4,
+    "currentFiles": 32,
+    "missing": [
+      "dlc/predator-2-1990/archives/PREDATOR_2_JUNGLE_URBAINE_DLC_v0.1.0.zip",
+      "dlc/predator-2-1990/archives/PREDATOR_2_JUNGLE_URBAINE_DLC_v0.2.0.zip",
+      "dlc/predator-2-1990/archives/PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "dlc/predator-2-1990/qa/import.json"
+    ],
+    "changed": [],
+    "currentAdded": 32
+  },
+  {
+    "ref": "03046b6866dbb6ee0c80bc61e87d85ea529525c2",
+    "prefix": "dlc/killer-of-killers",
+    "remoteFiles": 11,
+    "currentFiles": 414,
+    "missing": [
+      "dlc/killer-of-killers/archives/JOUER_PREDATOR_KILLER_OF_KILLERS_V0_2_0_STANDALONE(1).html",
+      "dlc/killer-of-killers/archives/PREDATOR_KILLER_OF_KILLERS_DLC_V0_1_0.zip",
+      "dlc/killer-of-killers/archives/PREDATOR_KILLER_OF_KILLERS_DLC_V0_2_0.zip",
+      "dlc/killer-of-killers/archives/PREDATOR_KILLER_OF_KILLERS_DLC_V0_3_0.zip.001",
+      "dlc/killer-of-killers/archives/PREDATOR_KILLER_OF_KILLERS_DLC_V0_3_0.zip.002",
+      "dlc/killer-of-killers/archives/PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0.zip.001",
+      "dlc/killer-of-killers/archives/PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0.zip.002",
+      "dlc/killer-of-killers/archives/PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip.001",
+      "dlc/killer-of-killers/archives/PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip.002",
+      "dlc/killer-of-killers/archives/RECONSTRUIRE.py",
+      "dlc/killer-of-killers/archives/archives.json"
+    ],
+    "changed": [],
+    "currentAdded": 414
+  }
+]

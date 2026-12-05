@@ -1,0 +1,23 @@
+{
+  "id": "H016",
+  "version": "2.0",
+  "generation_tool": "image_gen built-in",
+  "status": "complete",
+  "full_body": {
+    "path": "full_body/H016_full_body.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 2227864,
+    "sha256": "74d83d6dc29b1ed0950b7bff3652ad0c9c3e6516ea75daeda80120c7c8e82b87"
+  },
+  "portrait": {
+    "path": "portraits/H016_portrait.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2471611,
+    "sha256": "53526ffe6d8077fc2dc4f07af8aae1c1f6a29a37fe4a4acb6a40bd956e4f4cbb"
+  },
+  "revision_files": [
+    "warrior_edits/H016.json"
+  ]
+}

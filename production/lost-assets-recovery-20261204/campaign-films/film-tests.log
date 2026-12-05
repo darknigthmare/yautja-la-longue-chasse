@@ -1,0 +1,31 @@
+✔ discovery accepts only the expected runtime version and bridge descriptor (1.053339ms)
+✔ launch rechecks installation and scopes the existing engine to this hunter (0.621003ms)
+✔ return/error payloads must match the selected pack and hunter (0.259712ms)
+✔ each hunter's legacy migration, writes and clear stay inside that hunter's DLC namespace (5.331603ms)
+✔ host pause and hidden tabs freeze animation time, delayed actions and interval time without a resume jump (2.523271ms)
+✔ pause and hidden tabs release held keys once for both document and window listeners before freezing input (4.169212ms)
+✔ frame cancellation applies within a frame and a paused frame is retained for resume (1.561186ms)
+✔ missing owners and failed persistence cannot advertise a ready or running game (3.119478ms)
+✔ return messages identify the pack and hunter and runtime errors stop further callbacks (1.477594ms)
+✔ all seven latest source players prepare with local scripts, no inline handlers and matching receipts (340.608546ms)
+✔ preparation rejects unsupported event code, path traversal and symlink resources (5.169404ms)
+✔ Predator 2 restores all 28 omitted images byte-for-byte, overlays no old engine and retains all 18 V0.3 props (40.729229ms)
+✔ image overlays cannot replace current art, introduce scripts, or follow a symlink (8.080005ms)
+✔ KOK recovers only the 56 selected sources and leaves newer creature, event and UI art authoritative (120.431875ms)
+✔ Predator 2 shows recovered equipment as inventory cards without changing actors or simulation (1.42046ms)
+✔ KOK draws only named enemies with existing art, retaining generic enemies and one shared canonical opponent (1.04059ms)
+✔ KOK uses native six-frame and four-frame bounds, action states, and reduced-motion stills (0.719158ms)
+✔ KOK uses still portraits in cryostasis and resolves the actual delivered room backgrounds (0.460237ms)
+✔ the Back Biter's delivered side view faces its actual opponent on either side (0.284168ms)
+✔ the desktop shell permits only the nine exact bundled campaign documents (1.827248ms)
+✔ Badlands original inline scripts match every allowed SHA256 without a global inline grant (45.830412ms)
+✔ local PREY recipes remain stamped and the preparation orchestrator respects hosted exclusions (3.95653ms)
+✔ desktop provenance stamps all current film roots, image overlays and every DLC preparation recipe (0.681763ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 972.860019

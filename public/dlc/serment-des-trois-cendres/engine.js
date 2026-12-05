@@ -8,8 +8,8 @@
   const saveKey='yautja.trois-cendres.v1.'+(validOwner?owner:'libre');
   const archives=params.get('archives')==='1'&&parent===window;
   const worldArt=['orun-kel','nemethis','varkhess'];
-  const whoArt={chasseur:'hunter','sa’ren':'saren',vharak:'vharak',keshra:'keshra',pilote:'actors/pilote',passeuse:'actors/passeuse',er:'actors/er',enforcer:'actors/enforcer',enforcers:'actors/enforcer'};
-  const fresh=()=>({v:1,q:0,s:0,phase:'intro',ending:null,elapsed:0,field:null,log:[],rewards:[],echoes:[],codex:[],contracts:{records:{}}});
+  const whoArt={biomask:'field/pilot-mask',chasseur:'hunter','sa’ren':'portraits/saren',vharak:'portraits/vharak',keshra:'portraits/keshra',pilote:'actors/pilote',passeuse:'actors/passeuse',er:'actors/er',enforcer:'actors/enforcer',enforcers:'actors/enforcer'};
+  const fresh=()=>({v:1,q:0,s:0,phase:'intro',ending:null,elapsed:0,field:null,log:[],rewards:[],echoes:[],codex:[],gestures:{},contracts:{records:{}}});
   let data=fresh(),opts={assist:false,mute:true,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches};
   let storageOK=true;
   try{
@@ -20,6 +20,14 @@
       data={...fresh(),...d};if(!Array.isArray(data.log))data.log=[];
     }
   }catch{storageOK=false;}
+
+  // Accept chapter checkpoints from the first release without assigning fictional choices.
+  const recorded={};
+  for(const [role,spec] of Object.entries(window.CINDER_GESTURES)){
+    const saved=data.gestures?.[role];
+    if(spec.choices.some(choice=>choice.id===saved))recorded[role]=saved;
+  }
+  data.gestures=recorded;
 
   if(validOwner){
     const hostChapter=params.get('chapitre'),hostVerdict=params.get('verdict');
@@ -77,8 +85,8 @@
   function capture(){
     if(!stage||!map)return null;
     const {x,y,hp,energy,face}=stage.player;
-    return {player:{x,y,hp,energy,face},nodes:map.nodes.map(n=>({done:n.done,prepared:!!n.prepared,delivered:!!n.delivered,x:n.x,y:n.y})),
-      echoCollected:!!map.echo?.collected,enemies:map.enemies.map(e=>({id:e.id,x:e.x,y:e.y,hp:e.hp})),caches:map.caches.map(c=>c.used),clanUsed:[...stage.clanUsed],shroud:stage.shroud,clock:stage.clock,bossPhase:stage.bossPhase,wardTriggered:stage.wardTriggered};
+    return {player:{x,y,hp,energy,face},nodes:map.nodes.map(n=>({done:n.done,prepared:!!n.prepared,delivered:!!n.delivered,maskView:n.maskView,x:n.x,y:n.y})),
+      echoCollected:!!map.echo?.collected,enemies:map.enemies.map(e=>({id:e.id,x:e.x,y:e.y,hp:e.hp,cool:e.cool})),caches:map.caches.map(c=>c.used),clanUsed:[...stage.clanUsed],shroud:stage.shroud,guard:stage.guard,scan:stage.scan,clock:stage.clock,bossPhase:stage.bossPhase,wardTriggered:stage.wardTriggered,sealWitness:stage.sealWitness};
   }
   function persist(){
     if(snapshotting)return;
@@ -104,14 +112,20 @@
   }
   function build(resume=false){
     const s=sector();map=terrain.build(data.q,data.s,s,mission().world);
-    stage={player:{...map.start,hp:100,energy:100,face:0},kind:s.kind,tracking:s.kind==='track',mentor:[0,8].includes(data.q)&&s.kind==='talk',unlocked:false,clock:0,scan:0,guard:0,immune:0,strike:0,shot:0,roll:0,hazard:0,quiet:6,fx:[],bullets:[],clanUsed:[],shroud:0,bossPhase:1,wardTriggered:false};
+    if(data.q===4&&data.s===1){
+      const net=map.nodes[0];
+      map.erShelter={x:net.finalX??net.x,y:net.finalY??net.y};
+    }
+    stage={player:{...map.start,hp:100,energy:100,face:0},kind:s.kind,tracking:s.kind==='track',mentor:[0,8].includes(data.q)&&s.kind==='talk',unlocked:false,clock:0,scan:0,guard:0,immune:0,strike:0,shot:0,roll:0,hazard:0,quiet:6,fx:[],bullets:[],clanUsed:[],shroud:0,bossPhase:1,wardTriggered:false,sealWitness:null};
     if(resume&&data.field){
       const f=data.field,p=f.player;
       if(p&&terrain.floor(map,p.x,p.y))Object.assign(stage.player,{x:p.x,y:p.y,hp:clamp(Number(p.hp)||1,1,100),energy:clamp(Number(p.energy)||0,0,100),face:Number(p.face)||0});
-      if(Array.isArray(f.nodes))f.nodes.forEach((a,i)=>{const n=map.nodes[i];if(!n||!a)return;n.done=!!a.done;n.prepared=!!a.prepared;n.delivered=n.done&&!!a.delivered;if(terrain.floor(map,a.x,a.y)){n.x=a.x;n.y=a.y;}});
-      if(Array.isArray(f.enemies))f.enemies.forEach((a,i)=>{const e=map.enemies[i];if(!e||!a)return;e.hp=Number.isFinite(a.hp)?clamp(a.hp,0,e.max):e.max;if(terrain.floor(map,a.x,a.y)){e.x=a.x;e.y=a.y;}});
+      if(Array.isArray(f.nodes))f.nodes.forEach((a,i)=>{const n=map.nodes[i];if(!n||!a)return;n.done=!!a.done;n.prepared=!!a.prepared;if(data.q===0&&data.s===0)n.maskView=[1,2].includes(a.maskView)?a.maskView:0;n.delivered=n.done&&!!a.delivered;if(terrain.floor(map,a.x,a.y)){n.x=a.x;n.y=a.y;}});
+      if(Array.isArray(f.enemies))f.enemies.forEach((a,i)=>{const e=map.enemies[i];if(!e||!a)return;e.hp=Number.isFinite(a.hp)?clamp(a.hp,0,e.max):e.max;if(Number.isFinite(a.cool))e.cool=clamp(a.cool,0,4);if(terrain.floor(map,a.x,a.y)){e.x=a.x;e.y=a.y;}});
       if(Array.isArray(f.caches))f.caches.forEach((v,i)=>{if(map.caches[i])map.caches[i].used=!!v;});
       stage.clanUsed=Array.isArray(f.clanUsed)?f.clanUsed:[];stage.shroud=clamp(Number(f.shroud)||0,0,8);
+      stage.guard=clamp(Number(f.guard)||0,0,8);stage.scan=clamp(Number(f.scan)||0,0,14);
+      stage.sealWitness=f.sealWitness===0||f.sealWitness===1?f.sealWitness:null;
       stage.clock=Number(f.clock)||0;stage.wardTriggered=!!f.wardTriggered;stage.bossPhase=clamp(Number(f.bossPhase)||1,1,3);
     }
     if(map.echo){map.echo.solved=data.echoes.includes(map.echo.i);map.echo.collected=map.echo.solved||(resume&&!!data.field?.echoCollected);}
@@ -180,6 +194,8 @@
   function choose(){
     const box=open('VARKHESS · LA SENTENCE','Keshra tend la poignée de son sabre.');
     box.append(photo('keshra','worldCover','Keshra'),elt('p','Sa’ren attend ta décision. La pilote et les familles du convoi sont présentes.'));
+    if(data.gestures.keshra==='broadcast')box.append(elt('p','La pilote confirme la réception de l’empreinte dans chaque maison. Chacune pourra désormais interroger Keshra sur sa signature.'));
+    if(data.gestures.keshra==='seal')box.append(elt('p','Tu ouvres le scellé devant la pilote. Elle confronte la signature de Keshra au registre, puis contresigne la pièce pour le quai.'));
     for(const [value,label] of [['mercy','Épargner Keshra'],['custody','La livrer aux Enforcers']])box.append(button(label,()=>{
       data.ending=value;data.rewards=['Anneau des trois cendres',value==='mercy'?'Déposition de Keshra':'Sceau de comparution'];
       phase('ending');postVerdict();ending(true);
@@ -258,6 +274,7 @@
     const n=nearest(map.nodes.filter(n=>!n.done),1.8);
     if(n&&stage.kind==='duel')return ['ward',stage.scan>0?'Neutraliser le projecteur':'Scanner le projecteur',n];
     if(n&&n.finalX!==undefined&&!n.prepared)return ['prepare',window.HuntProcedures[data.q+'.'+data.s][1],n];
+    if(n&&data.q===0&&data.s===0&&!snapshotting)return ['mask','Examiner le biomask de la pilote',n];
     if(n)return ['node',({talk:'Établir le contact',track:stage.scan>0?'Relever la trace':'Scanner la trace',relay:'Accorder le relais',rescue:'Délier le groupe',recover:'Extraire l’enregistrement',forge:'Purger le conduit'})[stage.kind],n];
     const clan=nearest(map.clanMarks||[],1.3);
     if(clan)return ['clan',clan.offer?'Entendre la maison':clan.outcome.use,clan];
@@ -316,7 +333,72 @@
     }
     box.append(button('Revenir au terrain',close));
   }
+  function inspectMask(n){
+    const view=n.maskView||0;
+    const box=open('ORUN-KEL · LA TENTE SOUS LA QUILLE',['Le biomask dans la paume','L’envers du masque','Une jugulaire fermée'][view]);
+    const views=[
+      ['field/pilot-mask','Face du biomask de la pilote'],
+      ['inspect/pilot-mask-reverse','Revers du biomask, la sangle traverse la coque sous la mentonnière'],
+      ['inspect/pilot-mask-clasp','Gros plan de la broche engagée dans le cuir']
+    ];
+    const [art,description]=views[view];box.append(photo(art,'maskInspection',description));
+    if(view===0){
+      box.append(elt('p','Le biomask repose de face dans ta paume. Le haut-parleur vibre sous tes doigts. Sa’ren attend que l’appel ait fini de tourner.'),
+        elt('p','Biomask · voix de la pilote — '+window.SCENES.Q01.intro[1].text,'rewards'));
+    }else{
+      if(view===1)box.append(elt('p','La mentonnière est tournée vers toi. Les deux bouts de cuir se rejoignent sous la coque. Le sel cache la broche.'));
+      else{
+        box.append(elt('p','Sous le sel, la broche traverse encore le cuir. La sangle a gardé son réglage.'));
+        for(const line of window.CINDER_MASK){
+          const entry=elt('p');entry.append(elt('strong',line.who+' — '),document.createTextNode(line.text));box.append(entry);
+        }
+      }
+    }
+    if(view<2)box.append(button(view===0?'Retourner le biomask':'Examiner la jugulaire',()=>{
+      n.maskView=view+1;persist();inspectMask(n);
+    },true));
+    else box.append(button('Inscrire le témoignage',()=>{
+      log('Orun-Kel · La voix vient du biomask. Sa jugulaire est bouclée. La personne qui l’a déposé demeure inconnue.');
+      close();finishClaim(n);
+    },true));
+    box.append(button('Revenir au terrain',close));
+  }
+  function fieldGesture(role,finish){
+    const entry=window.CINDER_GESTURES[role],box=open(entry.place,entry.title);
+    window.CinderSceneArt?.gesture?.(box,entry.item);
+    for(const [speaker,line] of entry.lines){
+      const p=elt('p');p.append(elt('strong',speaker+' — '),document.createTextNode(line));box.append(p);
+    }
+    box.append(elt('p',entry.action));
+    for(const choice of entry.choices){
+      const detail=elt('span',choice.hint),action=button(choice.label,()=>{
+        data.gestures[role]=choice.id;
+        close();finish(choice.id);
+      });
+      detail.id='gesture-'+choice.id;action.setAttribute('aria-describedby',detail.id);
+      const row=elt('p');row.append(action,document.createTextNode(' '),detail);box.append(row);
+    }
+  }
   function claim(n){
+    if(!snapshotting&&data.q===4&&data.s===1&&!data.gestures.saren){
+      fieldGesture('saren',choice=>{
+        if(choice==='brace')stage.guard=8;
+        else{stage.shroud=8;for(const e of map.enemies){e.alert=0;e.wind=0;}}
+        finishClaim(n);
+        notice(choice==='brace'?'Er mène le groupe. Sous le filet, ta garde couvre ses premiers pas.':'Er suit la sangle. Les roseaux couvrent votre sortie.',5);
+      });
+      return;
+    }
+    if(!snapshotting&&data.q===7&&data.s===4&&!data.gestures.vharak){
+      fieldGesture('vharak',choice=>{
+        finishClaim(n);
+        notice(choice==='silence'?'La bobine se tait. La piste de retour quitte son logement.':'Accusé de réception de la patrouille. Tu arrêtes la bobine.',5);
+      });
+      return;
+    }
+    finishClaim(n);
+  }
+  function finishClaim(n){
     n.done=true;sound(630,.1);
     if(stage.kind==='rescue')notice('Le groupe te suit. Reconduis-le au cercle violet d’insertion.',5);
     else notice(sector().clue||'Relevé enregistré · '+n.mark,3);
@@ -326,8 +408,17 @@
     const action=contextAction();if(!action){notice('Approche un repère doré. La carte affiche les passages praticables.');return;}
     const [type,,n]=action;
     if(type==='ward'){
-      if(stage.scan<=0){scan();return;}n.done=true;sound(450);panel();persist();
-      notice(map.nodes.every(n=>n.done)?'Leurs signatures sont nettes. Les deux porteurs redeviennent vulnérables.':'Premier projecteur neutralisé. Rejoins l’autre côté de la halle.',4);return;
+      if(stage.scan<=0){scan();return;}
+      const finalProjector=map.nodes.filter(projector=>!projector.done).length===1;
+      const disable=()=>{
+        n.done=true;sound(450);panel();persist();
+        notice(finalProjector?'Leurs signatures sont nettes. Les deux porteurs redeviennent vulnérables.':'Premier projecteur neutralisé. Rejoins l’autre côté de la halle.',4);
+      };
+      if(finalProjector&&!snapshotting&&!data.gestures.keshra){
+        fieldGesture('keshra',()=>{stage.sealWitness=n.id;disable();});
+      }
+      else disable();
+      return;
     }
     if(type==='clan'){
       if(n.offer){contracts(close,n.contract.id);return;}
@@ -344,6 +435,7 @@
       },true));
       box.append(button('Repartir',close));return;
     }
+    if(type==='mask'){inspectMask(n);return;}
     if(type==='echo'){readEcho();return;}
     if(type==='prepare'){prepare(n);return;}
     if(type==='exit'){if(excursion){returnFromVisit();return;}if(snapshotting){restoreOriginal();return;}finishSector();return;}
@@ -380,7 +472,14 @@
     if(map.boss&&!stage.wardTriggered&&map.enemies.reduce((sum,e)=>sum+e.hp/e.max,0)<=1.35){
       stage.wardTriggered=true;
       for(const n of map.nodes)n.done=false;
-      notice('Deux leurres thermiques divisent chaque silhouette. Les projecteurs sont fixés aux bords de la halle. Scanner puis interagir pour les couper.',8);
+      let effect='';
+      if(data.gestures.vharak==='silence'){
+        const master=map.enemies.find(enemy=>enemy.type==='vharak');
+        master.wind=0;master.cool=4;effect=' La bobine muette retarde la prochaine attaque de Vharak.';
+      }else if(data.gestures.vharak==='witness'){
+        stage.scan=14;effect=' La patrouille t’envoie la fréquence. Ton spectre thermique est déjà ouvert.';
+      }
+      notice('Deux projecteurs brouillent les porteurs. Scanne puis interagis aux deux bords de la halle.'+effect,8);
       panel();persist();
     }
     if(e.hp===0){e.wind=0;sound(170,.12);if(map.boss)notice(e.type==='vharak'?'Vharak est désarmé.':'Keshra laisse tomber sa lame.',3);unlock();panel();persist();}
@@ -545,7 +644,7 @@
       const rec=data.contracts?.records?.[q.id],ending=Number.isInteger(rec?.ending)?q.endings[rec.ending]:null;
       const a=points[i];const x=map.start.x+a[0],y=map.start.y+a[1];
       if(!terrain.floor(map,x,y))return;
-      map.clanMarks.push({x,y,label:ending?.mark||q.giver,actorType:ending?null:q.actor,objectType:ending?window.CinderFieldArt?.contract(q.id,rec.ending):null,contract:q,outcome:ending,offer:!ending});
+      map.clanMarks.push({x,y,label:ending?.mark||q.giver,actorType:ending?null:q.actor,objectType:ending?window.CinderFieldArt?.outcome(q.id,rec.ending):null,contract:q,outcome:ending,offer:!ending});
     });
   }
   function contracts(back=close,offered){
@@ -559,6 +658,12 @@
   function journal(back=close){
     const box=open('ARCHIVES DU BRASSARD','Journal de l’expédition',back!==close);
     box.append(elt('p',terrain.names[mission().world]+' · '+mission().title+' · '+sector().name,'rewards'));
+    for(const [role,entry] of Object.entries(window.CINDER_GESTURES)){
+      const choice=entry.choices.find(choice=>choice.id===data.gestures[role]);
+      if(!choice)continue;
+      const details=elt('details');details.append(elt('summary',entry.place+' · '+entry.title));
+      window.CinderSceneArt?.gesture?.(details,entry.item);details.append(elt('p',choice.result));box.append(details);
+    }
     if(data.log.length){const list=elt('ol');for(const line of data.log.slice().reverse())list.append(elt('li',line));box.append(list);}
     else box.append(elt('p','Tes objectifs accomplis et tes découvertes seront consignés ici.'));
     if(data.echoes?.length)box.append(elt('p','Enquêtes annexes · '+window.HuntEchoes.titles.map((title,i)=>title+' '+data.echoes.filter(n=>Math.floor(n/5)===i).length+'/5').join(' · ')));

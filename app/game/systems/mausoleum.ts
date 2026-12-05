@@ -3,6 +3,7 @@ import { referenceBiomaskPathV62 } from "../biomaskCatalogueV62";
 import type { BiomaskId, SaveGame } from "../types";
 import { getChronicleFunctions, getChronicleRank, type ChronicleRankId } from "./clanChronicle";
 import { CINEMA_GALLERY_M058, canEnterCinemaM058 } from "./mausoleumCinemaM058";
+import { archiveDlcForChronicle } from "./archiveDlcMausoleum";
 
 export const MAUSOLEUM_SOURCE = "6abc3138-4254-83eb-aff2-19352afcb596";
 const mask = (id: string) => referenceBiomaskPathV62(id as BiomaskId);
@@ -13,17 +14,22 @@ export interface MausoleumChronicle {
   production: "not-produced" | "prototype" | "standalone"; unavailableReason: string;
 }
 const m = (id: string, name: string, src: string | null = mask(id)): MausoleumMask => ({ id, name, src, note: src ? "Bitmap du projet ; fidélité intégrale non certifiée." : "Représentation propre à produire ; aucun autre masque ne lui est substitué." });
-const entry = (value: Omit<MausoleumChronicle, "production" | "unavailableReason">): MausoleumChronicle => ({ ...value, production: "not-produced", unavailableReason: "Campagne DLC non produite et non installée. Les arènes THE PIT ne constituent pas cette campagne." });
+const entry = (value: Omit<MausoleumChronicle, "production" | "unavailableReason">): MausoleumChronicle => {
+  const pack = archiveDlcForChronicle(value.id);
+  return { ...value, production: pack ? "prototype" : "not-produced", unavailableReason: pack
+    ? `Le prototype ${pack.version} est conservé. Son lecteur doit être installé dans l’édition locale ou PC avant lancement.`
+    : "Campagne DLC non produite et non installée. Les arènes THE PIT ne constituent pas cette campagne." };
+};
 export const MAUSOLEUM_CHRONICLES: readonly MausoleumChronicle[] = [
   { id: "prey", title: "Prey", gallery: "first", era: "Grandes Plaines · 1719", production: "prototype",
     summary: "Retrouve Naru, Taabe et Sarii dans les Grandes Plaines, puis revis la chasse du point de vue du Feral Predator.",
     masks: [m("feral", "Feral Predator")], archive: ["Biomask osseux", "Naru et Taabe · 22 chapitres", "Feral Predator · 15 chapitres"],
     unavailableReason: "Le pack PREY 1719 V0.6 est disponible dans les éditions locale et PC du jeu." },
-  entry({ id: "predator", title: "Predator", gallery: "first", era: "1987 · jungle", summary: "La chasse de Jungle Hunter et le groupe de Dutch. Le lieu précis et les faits de la campagne devront être documentés lors de sa production.", masks: [m("jungle", "Jungle Hunter")], archive: ["Dutch et son groupe", "Données du biomask", "Traces environnementales à reconstituer"] }),
-  entry({ id: "predator-2", title: "Predator 2", gallery: "first", era: "Chasse urbaine", summary: "Le dossier de City Hunter et de Harrigan, séparé de la collection des trophées réellement acquis par ton chasseur.", masks: [m("city", "City Hunter")], archive: ["Harrigan", "Équipement de City Hunter", "Archives du vaisseau à produire"] }),
+  entry({ id: "predator", title: "Predator", gallery: "first", era: "1987 · jungle", summary: "Les deux parcours du prototype suivent le groupe de Dutch et la chasse de Jungle Hunter. Les raccords de terrain restent des adaptations 2D.", masks: [m("jungle", "Jungle Hunter")], archive: ["Dutch et son groupe", "Données du biomask", "Campagnes humaine et Yautja · prototype V0.3"] }),
+  entry({ id: "predator-2", title: "Predator 2", gallery: "first", era: "Chasse urbaine", summary: "Le dossier de City Hunter et de Harrigan, séparé de la collection des trophées réellement acquis par ton chasseur.", masks: [m("city", "City Hunter")], archive: ["Harrigan", "Équipement de City Hunter", "Chasse urbaine · prototype V0.3"] }),
   entry({ id: "avp", title: "Alien vs. Predator", gallery: "great", era: "Rite antarctique", summary: "Trois niches pour Scar, Celtic et Chopper autour de la même chronique ; aucun des trois n’est réduit à une variante de l’autre.", masks: [m("celtic", "Celtic"), m("scar", "Scar"), m("chopper", "Chopper")], archive: ["Lex", "Épreuve du temple", "Les trois chasseurs"] }),
-  entry({ id: "avp-requiem", title: "AVP Requiem", gallery: "great", era: "Intervention de Wolf", summary: "Le dossier de Wolf distingue les traces récupérées d’une reconstitution humaine. Aucun trophée n’est accordé par cette consultation.", masks: [m("wolf", "Wolf")], archive: ["Équipement de nettoyage", "Données du biomask", "Reconstitution de l’incident à produire"] }),
-  entry({ id: "the-predator", title: "The Predator", gallery: "great", era: "Fugitive et Upgrade", summary: "Le masque de Fugitive accompagne un dossier séparé sur l’Upgrade Predator. Aucun biomask inconnu n’est inventé pour ce dernier.", masks: [m("fugitive", "Fugitive Predator"), m("upgrade", "Upgrade Predator · dossier sans masque", null)], archive: ["Fugitive Predator", "Upgrade Predator", "Pièces du laboratoire à documenter"] }),
+  entry({ id: "avp-requiem", title: "AVP Requiem", gallery: "great", era: "Intervention de Wolf", summary: "Le dossier de Wolf distingue les traces récupérées d’une reconstitution humaine. Aucun trophée n’est accordé par cette consultation.", masks: [m("wolf", "Wolf")], archive: ["Équipement de nettoyage", "Données du biomask", "Le Nettoyeur · prototype V0.7"] }),
+  entry({ id: "the-predator", title: "The Predator", gallery: "great", era: "Fugitive et Upgrade", summary: "Le masque de Fugitive accompagne un dossier séparé sur l’Upgrade Predator. Aucun biomask inconnu n’est inventé pour ce dernier.", masks: [m("fugitive", "Fugitive Predator"), m("upgrade", "Upgrade Predator · dossier sans masque", null)], archive: ["Fugitive Predator", "Upgrade Predator", "Chasse croisée · prototype V0.5"] }),
   entry({ id: "predators", title: "Predators", gallery: "forbidden", era: "Réserve des Super Predators", summary: "Une galerie séparée conserve les traces des Super Predators ; elle ne les présente pas comme des héros honorés du clan.", masks: [m("berserker", "Berserker"), m("falconer", "Falconer"), m("tracker", "Tracker", "/game/interface/v213/mausolee/tracker.webp")], archive: ["Royce et les captifs", "Berserker, Falconer, Tracker", "Réserve de chasse à produire"] }),
   {
     id: "badlands", title: "Badlands", gallery: "great", era: "Chronique de Dek",
@@ -31,7 +37,10 @@ export const MAUSOLEUM_CHRONICLES: readonly MausoleumChronicle[] = [
     masks: [m("dek", "Dek")], archive: ["Weyland-Yutani · point de vue synthétique", "Dek · point de vue Yautja"],
     production: "standalone", unavailableReason: "Le lecteur Badlands est indisponible.",
   },
-  entry({ id: "jim-hopper", title: "Jim Hopper", gallery: "first", era: "Expédition antérieure", summary: "Projet de reconstitution de l’expédition de Hopper. Le responsable précis et le masque doivent être établis avant une illustration ou un lancement.", masks: [m("hopper-hunter", "Chasseur de l’expédition · attribution à vérifier", null)], archive: ["Jim Hopper et son expédition", "Reconstitution cérémonielle à documenter", "Aucun masque attribué par supposition"] }),
+  entry({ id: "jim-hopper", title: "Jim Hopper", gallery: "first", era: "Expédition antérieure", summary: "Le prototype raconte une reconstitution originale de l’expédition de Hopper et une campagne Yautja parallèle. Les scènes hors champ du film restent des inventions du projet.", masks: [m("hopper-hunter", "Chasseur de l’expédition · attribution à vérifier", null)], archive: ["Jim Hopper et son expédition", "Deux campagnes · prototype V0.5", "Aucun masque attribué par supposition"] }),
+  entry({ id: "killer-of-killers", title: "Predator · Killer of Killers", gallery: "great", era: "Trois époques et une arène",
+    summary: "Le prototype réunit les campagnes d’Ursa, Kenji et Torres ainsi que les parcours Yautja. Sa progression reste propre à cette chronique.",
+    masks: [], archive: ["Le Bouclier · Ursa", "Le Sabre · Kenji", "La Balle · Torres", "L’arène du Warlord"] }),
 ];
 export const MAUSOLEUM_GALLERIES = [
   { id: "first", name: "Premières galeries", requiredRank: "unblooded", description: "Consultation des premiers dossiers ; le rang Young Blood ouvre l’étude rituelle." },

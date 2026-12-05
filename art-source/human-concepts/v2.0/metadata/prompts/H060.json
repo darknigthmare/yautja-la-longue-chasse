@@ -1,0 +1,40 @@
+{
+  "id": "H060",
+  "mode": "built-in image_gen",
+  "full_body": "Use case: historical-scene. ONE individual vertical2:3 full-body cinematic casting photograph of Eleni Saridou, original 38-year-old Greek itinerant healer from Thessaloniki in Ottoman lands circa1752. Short sturdy woman, light olive complexion, soft broad face, expressive hazel eyes, strong nose, dark brown wavy hair mostly under a modest plain cream kerchief, gentle but unyielding tired expression, no makeup glamour. Plausible working woman's eighteenth-century clothing: long faded terracotta overdress, modest long-sleeved cream chemise, dark wool apron, shawl, worn leather shoes completely visible. Canvas medical satchel, rolled clean linen bandages visible, simple period iron scissors in a closed leather sleeve, tiny wooden needle box. One hand holding bag strap and other relaxed, neutral three-quarter standing pose. Entire head and both feet visible, generous margin above and below and all gear in frame. Realistic skin pores, wrinkles, period cloth textures. Simple dark olive-gray studio backdrop, soft readable lateral light, subtle ground shadow. No modern medical logos, no modern devices, no fantasy costume, no celebrity, no text, logo, watermark, border, collage, other person or gore.",
+  "portrait": "Use case: identity-preserve. ONE square1:1 individual head-and-shoulders portrait of the same Eleni Saridou, aged38, Greek itinerant healer circa1752. Preserve exact broad face, strong nose, light olive skin, hazel-brown eyes, wavy dark hair and cream head kerchief, terracotta dress with cream neckline and dark wool shawl. Gentle but unyielding tired expression, natural pores, authentic mature lines, no cosmetic glamour. Eye-level slightly three-quarter portrait, head and entire scarf inside frame with margin, upper chest crop, shoulders readable. Same dark olive-gray plain studio background and soft lateral lighting, cinematic photographic realism. Do not alter age or identity, no other person, no text/logo/watermark/collage/border, no modern medical insignia.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Pistolet à silex",
+    "edits": [
+      {
+        "id": "H060",
+        "status": "complete",
+        "mode": "built-in image_gen",
+        "prompt": "Use case: identity-preserve; precise-object-edit. Asset type: individual full-body realistic character casting photograph for a fictional science-fiction hunting reserve game. Input image 1 is the full-body EDIT TARGET. Input image 2 is the SAME PERSON'S portrait, an identity reference only. Subject: Eleni Saridou, a 38-year-old itinerant healer and armed caravan defender, Thessaloniki circa 1752. Primary request: Add a plain eighteenth-century Ottoman flintlock pistol held low in her currently empty lowered hand, muzzle safely pointing at the floor outside her dress silhouette, finger visibly outside the trigger guard. Historically credible wood and metal, curved wooden grip, one barrel, no cartridge or modern component. Keep all medical supplies and the other hand holding the shoulder strap. Invariants: preserve rigorously the exact recognizable face, facial proportions, age, skin tone, hair, facial hair, eye direction, build, height, clothing colors, upper torso garments, worn textures, footwear, stance and quiet dark olive-grey studio backdrop from the edit target. The second image confirms the identical face and upper clothing; do not turn this into a portrait. Change only the necessary lowered hand position and weapon/tool placement described above, concentrated below the waist; preserve the existing upper composition. Full body from top of hair or hat through both complete feet visible with margins, a single person centered, vertical 2:3 composition. Same photorealistic cinematic studio light. Normal human anatomy, exactly two arms and two hands. No other characters, no collage, no labels, no captions, no text, no logo, no border, no blood, no action scene. The visible weapon establishes a credible armed warrior while preserving this person's existing identity.",
+        "referenced_image_paths": [
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H060_full_body.png",
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H060_portrait.png"
+        ],
+        "portrait_preserved": true,
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-9d6b5f9a-2fc0-4005-af9d-b2db1664419f.png",
+        "output_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H060_full_body.png",
+        "output_relative_path": "full_body/H060_full_body.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 2034142,
+        "sha256": "b439756675dea84e9ec25e8b175533f5a7370da052d6adc56ef790ce7be71189",
+        "visual_review": {
+          "passed": true,
+          "note": "Visage, foulard, châle, tablier et sac médical conservés; pistolet à silex visible tenu bas dans la main libre, pas de sangle nouvelle, cadrage pieds et tête complets. Portrait original cohérent.",
+          "identity_checked_against_original_portrait": true,
+          "weapon_visible": true,
+          "full_body_uncropped": true
+        },
+        "completed_at": "2026-09-16T20:09:48.747085+00:00"
+      }
+    ],
+    "full_body_current": "full_body/H060_full_body.png",
+    "portrait_current": "portraits/H060_portrait.png"
+  }
+}

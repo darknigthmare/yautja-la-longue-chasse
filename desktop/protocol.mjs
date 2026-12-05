@@ -25,8 +25,18 @@ export const CSP = [
   "form-action 'none'",
 ].join("; ");
 
-/** Only the game shell may frame these two bundled campaign documents. */
-const FRAMED_CAMPAIGN_DOCUMENTS = ["/game/dlc/prey-1719/index.html", "/game/dlc/predator-badlands/index.html"];
+/** Only the game shell may frame these bundled campaign entry points. */
+export const FRAMED_CAMPAIGN_DOCUMENTS = [
+  "/game/dlc/prey-1719/index.html",
+  "/game/dlc/predator-badlands/index.html",
+  "/game/dlc/predator-1987/index.html",
+  "/game/dlc/avp-2004-predator/index.html",
+  "/game/dlc/avpr-wolf/index.html",
+  "/game/dlc/the-predator-2018/index.html",
+  "/game/dlc/jim-hopper/index.html",
+  "/game/dlc/predator-2-1990/index.html",
+  "/game/dlc/killer-of-killers/index.html",
+];
 // Exact inline-script bytes of the original Badlands player; no global inline-script permission.
 const BADLANDS_SCRIPT_HASHES = [
   "'sha256-VllLUyEvq1l4mn78hyvAsZ1qv6SIzvxV0FvN3CrOSjI='",
@@ -37,10 +47,11 @@ const BADLANDS_SCRIPT_HASHES = [
 export function documentPolicy(value) {
   if (!isAppUrl(value)) return CSP;
   const page = new URL(value).pathname;
-  if (page === FRAMED_CAMPAIGN_DOCUMENTS[0]) return CSP.replace("frame-ancestors 'none'", "frame-ancestors 'self'");
   if (page === FRAMED_CAMPAIGN_DOCUMENTS[1]) return CSP
     .replace("frame-ancestors 'none'", "frame-ancestors 'self'")
     .replace("script-src 'self'", "script-src 'self' " + BADLANDS_SCRIPT_HASHES.join(" "));
+  // Recovered players externalize their inline scripts during preparation.
+  if (FRAMED_CAMPAIGN_DOCUMENTS.includes(page)) return CSP.replace("frame-ancestors 'none'", "frame-ancestors 'self'");
   if (page === "/") return CSP.replace("frame-src 'none'", "frame-src " + FRAMED_CAMPAIGN_DOCUMENTS.map(path => APP_ORIGIN + path).join(" "));
   return CSP;
 }

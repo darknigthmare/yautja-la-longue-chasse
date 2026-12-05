@@ -1,0 +1,227 @@
+{
+  "schema": "yautja.recovery-continuation.gallery-verification.20261204.v1",
+  "date": "2026-12-04",
+  "status": "PASS",
+  "frozen": true,
+  "baselineCommit": "55814456bd4751b6a36c6f98aca3b09566f3b978",
+  "scope": "Final V85 source-library integration for 32 published RTS V238 images and two new Badlands lighting studies. No external gameplay import, body mapping or animation was added.",
+  "summary": {
+    "newSourceRecords": 34,
+    "rtsPublishedImages": 32,
+    "rtsOriginalSources": 7,
+    "rtsPublishedCrops": 25,
+    "newBadlandsLightingStudies": 2,
+    "historicalLightingOriginalsRecovered": 0,
+    "nativeLightingReferencePhotos": 2,
+    "newReferencePhotosStored": 1,
+    "existingReferencePhotosReused": 1,
+    "totalRegistryRecords": 2794,
+    "previousCompleteRecordsPreserved": 2760,
+    "humanArtValidated": false,
+    "oneToOneCertified": false
+  },
+  "tests": {
+    "report": "production/recovery-continuation-20261204/qa/gallery/tests.json",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "report": "production/recovery-continuation-20261204/qa/gallery/result.json",
+    "passed": 52,
+    "failed": 0,
+    "nativeImagesDecoded": 34,
+    "executedInputHashesVerified": 32,
+    "executedInputHashMismatches": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "alphaCompositions": 27
+  },
+  "lint": {
+    "command": "./node_modules/.bin/eslint app/game/RecentSpriteLibraryV85.tsx app/game/systems/recentSpriteLibraryV85.ts scripts/qa-rts-v238-source-gallery-20261204.mjs tests/rts-v238-source-recovery-20261204.test.mjs tests/badlands-lighting-studies-20261204.test.mjs",
+    "exitCode": 0
+  },
+  "diffCheck": {
+    "command": "git diff --check",
+    "exitCode": 0
+  },
+  "preservedSelections": {
+    "completeRecordsAndOrderSha256": "64f70501ece814d04662ce168b1c8fedcc9a5366e879259081f241207e285094",
+    "completeRecords": 2760,
+    "customisationLot07": 88,
+    "customisationLot08": 5,
+    "customisationLot09": 8,
+    "xenoRecoveredStates": 8,
+    "badlandsEarlierReconstructions": 5,
+    "badlandsNativeV15": 2,
+    "earlierBadlandsAndV15ObjectsComparedInFull": true
+  },
+  "visualReview": {
+    "reviewerType": "assistant",
+    "humanApproval": false,
+    "canonicalFidelity": "not-certified-1-to-1",
+    "screenshotsReviewed": [
+      "rts-and-lighting-alpha-three-backgrounds.png",
+      "interior-seven-cell-indicator-source-comparison.png",
+      "trophy-room-amber-ceiling-lamp-source-comparison.png",
+      "badlands-lighting-gallery.png"
+    ],
+    "findings": [
+      "Seven RTS originals and two new lighting studies remain clearly isolated on white, dark and magenta backgrounds; no broad opaque surround was visible at the inspected capture scale.",
+      "The seven red cells are distinct in a 2–3–2 arrangement, with the whole module and its native set photograph visible in one comparison.",
+      "The revised amber ceiling lamp is fully visible with margins, a dark segmented housing and an amber diffuser, alongside the retained trophy-room photograph.",
+      "Both entries visibly state that they are new studies with no recovered historical original and with reconstruction limits."
+    ],
+    "limits": [
+      "Photographic details, metal lighting, patina and fine proportions remain reconstructed and are not certified pixel for pixel.",
+      "The hidden top, back and fasteners of the lamp are not documented by this source.",
+      "These checks concern static source consultation; no gameplay, rigging or animation approval is implied."
+    ],
+    "independentLampReviewReceived": true,
+    "independentLampReviewBlockingFindings": []
+  },
+  "sourceProvenance": "art-source/predator-badlands/lighting-studies-20261204/provenance.json",
+  "rtsKnownTree": "production/rts-v238-source-recovery-20261204/known-tree.json",
+  "publication": {
+    "destinationPullRequest": 256,
+    "commitCreatedByThisTask": false,
+    "remoteRefChangedByThisTask": false
+  },
+  "artifacts": [
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "bytes": 15525,
+      "sha256": "4802178f24ba8f8b3f2d840d918d1a7a32a6a07f4e5658935b2fc00c88657046"
+    },
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "bytes": 20671,
+      "sha256": "fc994085d427b0ecf4b664ec28d35f7df46471d25dd7fff35204e79b2d100836"
+    },
+    {
+      "path": "app/game/data/rtsV238SourceRecovery20261204.json",
+      "bytes": 124248,
+      "sha256": "984959533eccb1d1e8f0eefd8f10b0eae0875d5da20aa4e3829f7f8ad85af237"
+    },
+    {
+      "path": "app/game/data/badlandsLightingStudies20261204.json",
+      "bytes": 8691,
+      "sha256": "6e1bcb06288418cfcbf4f4f6834cb2879725c920998ab927a63ae9a576babc53"
+    },
+    {
+      "path": "art-source/predator-badlands/lighting-studies-20261204/provenance.json",
+      "bytes": 18494,
+      "sha256": "f6f7f0b97adbba05a3cf83775458f422d5c9e056c1e1f6c32bc525b4b903e838"
+    },
+    {
+      "path": "scripts/qa-rts-v238-source-gallery-20261204.mjs",
+      "bytes": 16438,
+      "sha256": "32ced087e7299a17a329a2ec98a92a27ccf1f7a654720506df5888cb934c82c0"
+    },
+    {
+      "path": "production/rts-v238-source-recovery-20261204/manifest.json",
+      "bytes": 78428,
+      "sha256": "8332a6173d15810cb82b2ec14523dd589a866193f62c207e0dbbff1c9acf1ce2"
+    },
+    {
+      "path": "production/rts-v238-source-recovery-20261204/known-tree.json",
+      "bytes": 10518,
+      "sha256": "7bd674eb6b0646ef8930af35688a11a6fe765f495c2afb4cf2e7919643045509"
+    },
+    {
+      "path": "production/rts-v238-source-recovery-20261204/README.md",
+      "bytes": 7330,
+      "sha256": "09776e854de45aa06075ffb0f9e0487385ece52091a30698b92b937036346fdd"
+    },
+    {
+      "path": "tests/rts-v238-source-recovery-20261204.test.mjs",
+      "bytes": 6294,
+      "sha256": "ac605b897024754ce73938c2536d589ae48c213f984209e636e271f44b657bb6"
+    },
+    {
+      "path": "tests/badlands-lighting-studies-20261204.test.mjs",
+      "bytes": 5694,
+      "sha256": "35bf6c22d4b9686c164174103facc40c9ca0878e97b68822d0627d626bd193fc"
+    },
+    {
+      "path": "public/game/assets/badlands/lighting-studies-20261204/interior-seven-cell-indicator.png",
+      "bytes": 1347650,
+      "sha256": "040a2fd74b6470e6768373f47234c6e0a09580b3c472188f0fcf35cc4ff5f516"
+    },
+    {
+      "path": "art-source/predator-badlands/lighting-studies-20261204/references/interior-3-native.jpeg",
+      "bytes": 860197,
+      "sha256": "a6b28049a0e47c4fc7146d24b3cdc7954b74b41f849e181b036b00ef9e28a974"
+    },
+    {
+      "path": "public/game/assets/badlands/lighting-studies-20261204/references/interior-3-native.jpeg",
+      "bytes": 860197,
+      "sha256": "a6b28049a0e47c4fc7146d24b3cdc7954b74b41f849e181b036b00ef9e28a974"
+    },
+    {
+      "path": "public/game/assets/badlands/lighting-studies-20261204/trophy-room-amber-ceiling-lamp.png",
+      "bytes": 1842084,
+      "sha256": "cc467655c5466e8f2c6cebaee4fce65c6a799d17148d68caff65cd6f150e784e"
+    },
+    {
+      "path": "art-source/predator-badlands/recovery-20261204/references/trophy-room.png",
+      "bytes": 4419787,
+      "sha256": "d41f6140a78336a384c8984c8952010215eaabf73be61afe70d4c0cb0d021931"
+    },
+    {
+      "path": "public/game/assets/badlands/recovery-20261204/references/trophy-room.png",
+      "bytes": 4419787,
+      "sha256": "d41f6140a78336a384c8984c8952010215eaabf73be61afe70d4c0cb0d021931"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/README.md",
+      "bytes": 2920,
+      "sha256": "7f79c5936a2bc1a3ddb1fdb2c9e913500f0f88ebeb3cd546148285ef408b6943"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/badlands-lighting-gallery.png",
+      "bytes": 435901,
+      "sha256": "febccaf10257772c65f7d570ec85af08b48655906a296f6a5c3ebfca15f9e76b"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/interior-seven-cell-indicator-source-comparison.png",
+      "bytes": 516338,
+      "sha256": "06e5559ef602f6c8c28fcb38d0af5c0b1d0dc9192499d83257df2a415f4a1148"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/relay-panel-source-comparison.png",
+      "bytes": 403908,
+      "sha256": "b9aeaa05179206e4741610e72131395e811a393d88da756c31ef791fae5a24d0"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/result.json",
+      "bytes": 16697,
+      "sha256": "151189727fdb83986fd82fa97be3fe1380c36cf6579e7e8d21b17111a7acff41"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/rts-and-lighting-alpha-three-backgrounds.png",
+      "bytes": 1379210,
+      "sha256": "8f5048eba4d518e2a05756a246914f22f8001e6ba24872ceaa708700ae1cd650"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/rts-v238-source-gallery.png",
+      "bytes": 598775,
+      "sha256": "28c15cdb59d7c98cbd6ead6d083d0e47133d5c387927b0b9b4c56b7871e611fd"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/tests.json",
+      "bytes": 1085,
+      "sha256": "01f6b39b2c7854cec133e8a6930e297885a6cd8958400b43ef0ea3f30fc7f604"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/trophy-room-amber-ceiling-lamp-source-comparison.png",
+      "bytes": 497043,
+      "sha256": "ff83e2d5753e321b6fbba4a21f3d1320e443446fd2b2c9ebbbc975d641dec75e"
+    },
+    {
+      "path": "production/recovery-continuation-20261204/qa/gallery/u17-carry-source-comparison.png",
+      "bytes": 418042,
+      "sha256": "bf69c95cf2764593786c3a642b94c26a76a5e5740196bf5266f87af28ffc18d8"
+    }
+  ]
+}

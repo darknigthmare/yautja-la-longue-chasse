@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 // Actual React selection and event formatter. SSR never proves sprite decoding,
 // native artwork admission, hydration, controller use or browser gameplay.
 const bundle = await build({ stdin: { contents: [
-  "export { FighterCard, eventLabel, cpuInput } from './app/game/PitCanvas';",
+  "export { FighterCard, eventLabel, cpuInput, resolveTrackerTechniqueSelection } from './app/game/PitCanvas';",
   "export * from './app/game/systems/pitCombat';",
   "export * from './app/game/systems/pitAuthoredMovesetsV92';",
   "export * from './app/game/systems/pitReplay';",
@@ -18,7 +18,7 @@ const bundle = await build({ stdin: { contents: [
   external: ['react', 'react/jsx-runtime', 'react-dom/server', 'next/link'], logLevel: 'silent',
   plugins: [{ name: 'inspect-real-private-consumers', setup(builder) {
     builder.onLoad({ filter: /[\\/]app[\\/]game[\\/]PitCanvas\.tsx$/ }, args => ({
-      contents: fs.readFileSync(args.path, 'utf8') + '\nexport { eventLabel, cpuInput };\n', loader: 'tsx',
+      contents: fs.readFileSync(args.path, 'utf8') + '\nexport { eventLabel, cpuInput, resolveTrackerTechniqueSelection };\n', loader: 'tsx',
     }));
   } }] });
 const evaluated = { exports: {} };
@@ -49,6 +49,33 @@ test('actual event announcements use owned current actions, while imported engin
   const imported = p.createPitReplayCombatState(file.replay);
   assert.equal(p.eventLabel(event, imported, 10), 'RIPOSTE DE DUEL · ADAPTATION');
   assert.equal(imported.fighters[0].movesetId, undefined);
+});
+
+test('actual Tracker cards and attack announcements distinguish the chosen gauntlet from the default hound on either side', () => {
+  const trackerTechnique = 'gauntlet-counter-v43';
+  const selected = p.renderToStaticMarkup(p.createElement(p.FighterCard, { fighterId: 'tracker', side: 'DROITE', trackerTechnique }));
+  assert.match(selected, /TECHNIQUE · Contre au gantelet/);
+  assert.doesNotMatch(card('tracker'), /TECHNIQUE · Contre au gantelet/);
+  const event = { type: 'attack-start', frame: 1, fighterId: 'tracker', attack: 'technique' };
+  for (const pair of [['tracker', 'berserker'], ['berserker', 'tracker']]) {
+    const state = p.createPitCombatState(...pair, { trackerTechnique });
+    assert.equal(p.eventLabel(event, state), 'CONTRE AU GANTELET');
+    assert.equal(p.eventLabel(event, p.createPitCombatState(...pair), 6), 'CONTRE AU GANTELET · REPLAY HISTORIQUE');
+    assert.notEqual(p.eventLabel(event, p.createPitCombatState(...pair)), 'CONTRE AU GANTELET');
+  }
+});
+
+test('the actual launch selection admits either Tracker slot only in free duels, preserving imposed and narrative encounters', () => {
+  const recipe = 'gauntlet-counter-v43';
+  for (const pair of [['tracker', 'berserker'], ['berserker', 'tracker']]) {
+    for (const mode of ['cpu', 'local', 'training']) {
+      assert.equal(p.resolveTrackerTechniqueSelection(recipe, pair, mode, false), recipe);
+      assert.equal(p.resolveTrackerTechniqueSelection(recipe, pair, mode, true), undefined);
+      assert.equal(p.resolveTrackerTechniqueSelection(undefined, pair, mode, false), undefined);
+    }
+    for (const mode of ['arcade', 'circuit', 'descent']) assert.equal(p.resolveTrackerTechniqueSelection(recipe, pair, mode, false), undefined);
+  }
+  assert.equal(p.resolveTrackerTechniqueSelection(recipe, ['scar', 'berserker'], 'cpu', false), undefined);
 });
 
 test('CPU contests long-range spear neutral by owned reach and visible positions instead of entering fist range first', () => {

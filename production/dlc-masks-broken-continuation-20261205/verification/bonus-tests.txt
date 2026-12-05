@@ -1,0 +1,19 @@
+✔ bonus preparation preserves identity and source state, clears combat objects and freezes until explicit ready start (5.79255ms)
+✔ four genuine low blocks and normal counters finish a bonus without rounds, victories or rewards (31.222726ms)
+✔ the twelve historical fighters use real compatible attacks, including a distinct dummy for City Hunter (58.801001ms)
+✔ high guard, preemptive attacks and a guard held through the opening cannot counterfeit success (15.755214ms)
+✔ technical moves and throws do not replace the required normal riposte; assistance changes limits and rank explicitly (26.080686ms)
+✔ frame ownership, terminal states and replaying the same actual input stream are deterministic (8.276333ms)
+✔ pause/blur transport discards wall time and stale steps, and resumes the same combat and objective tick (1.994596ms)
+✔ the terminal time boundary never ticks beyond the authored duration (0.346121ms)
+✔ a personal record is written only on explicit success opt-in, roundtrips and does not duplicate (19.304715ms)
+✔ corrupt, future or foreign records are preserved; failed writes, absent owner and archive transfer cannot claim persistence (8.835536ms)
+✔ an accepted archive near the size bound is preserved byte for byte if the new best would exceed the readable limit (9.682914ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 894.551447

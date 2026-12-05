@@ -1,0 +1,23 @@
+{
+  "id": "H082",
+  "version": "2.0",
+  "generation_tool": "image_gen built-in",
+  "status": "complete",
+  "full_body": {
+    "path": "full_body/H082_full_body.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1854063,
+    "sha256": "199401b61f951c1b0c12346d5bcc0ab3e20e32f510fd6c39135c1b7d7431464d"
+  },
+  "portrait": {
+    "path": "portraits/H082_portrait.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2063329,
+    "sha256": "35c1512cf7319ae11edf0b94307b038eed346c9890b3ea05d8794d638fcc14dc"
+  },
+  "revision_files": [
+    "warrior_edits/H082.json"
+  ]
+}

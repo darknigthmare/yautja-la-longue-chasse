@@ -1,0 +1,21 @@
+{
+  "id": "H068",
+  "version": "2.0",
+  "generation_tool": "image_gen built-in",
+  "status": "complete",
+  "full_body": {
+    "path": "full_body/H068_full_body.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 2105574,
+    "sha256": "88b69164a2bebf28771e45e3801d32a74c084414f1389458240251a03eda2d69"
+  },
+  "portrait": {
+    "path": "portraits/H068_portrait.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2138981,
+    "sha256": "ceafc74bfe06742eeaf6f24e7534c047139e80645589ba9dd4dc8cf0ee23a4df"
+  },
+  "revision_files": []
+}

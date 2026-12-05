@@ -1,0 +1,10 @@
+{
+  "schema": "yautja.typescript-materialization.v1",
+  "compilerVersion": "5.9.3",
+  "project": "tsconfig.json",
+  "rootFileCount": 1562,
+  "trackedTypeScriptFiles": 1575,
+  "missingTrackedTypeScriptFiles": [],
+  "configErrors": 0,
+  "configUnchanged": true
+}

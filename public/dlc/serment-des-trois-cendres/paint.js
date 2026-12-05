@@ -194,6 +194,14 @@ window.HuntPaint = (() => {
     if(stage.kind==='rescue'){
       const x=X(m.start.x),y=Y(m.start.y);ring(g,x,y,20,'#c3b2f4',2);ring(g,x,y,15,'#c3b2f470');
     }
+    if(m.erShelter&&onscreen(m.erShelter)&&!m.nodes[0].delivered){
+      const net=m.nodes[0],x=X(m.erShelter.x),y=Y(m.erShelter.y);
+      // The four passengers move as a group. The Jedi stays at the original net under its load.
+      window.CinderFieldArt?.draw(g,'net-cage',x,y+(net.done?-43:-20),76,55);
+      g.save();g.translate(x-44,y-3);g.scale(.75,.75);
+      hunter(g,0,0,'saren',0,t,net.done?'hold':'listen');g.restore();
+      if(net.done)window.CinderFieldArt?.draw(g,'support-strap',x-18,y-11,24,18);
+    }
     if(m.echo&&!m.echo.solved){
       const mark=m.echo.collected?m.echo.terminal:m.echo.source;
       if(mark&&onscreen(mark)){const x=X(mark.x),y=Y(mark.y);
@@ -227,6 +235,8 @@ window.HuntPaint = (() => {
             if(!o.done)poly(g,[[x,y-59],[x+4,y-64],[x,y-69],[x-4,y-64]],'#f4cc86');
           }else node(g,x,y,stage.kind,!o.done,t,actor,walking);
         }
+        if(m.q===7&&m.s===4&&stage.kind==='forge'&&o.prepared)window.CinderFieldArt?.draw(g,'voice-spool',x+18,y-8,30,27);
+        if(m.boss&&stage.wardTriggered&&stage.sealWitness===o.id)window.CinderFieldArt?.draw(g,'command-die',x+15,y,32,25);
       }
       else if(Math.hypot(o.x-p.x,o.y-p.y)<3)ring(g,X(o.x),Y(o.y),6,'#e9dbba70');
     }

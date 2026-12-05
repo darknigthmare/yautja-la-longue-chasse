@@ -1,0 +1,188 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2940,
+  "nextIndex": 2968,
+  "completedFiles": [
+    {
+      "index": 2940,
+      "path": "app/game/SpaceRoutesPanelV159.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2941,
+      "path": "app/game/TrophyWorkshop.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2942,
+      "path": "app/game/TrophyTutorialBay.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2943,
+      "path": "app/game/EnemyTrophyPreview.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2944,
+      "path": "app/game/RecentFaunaReferencesV85.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2945,
+      "path": "app/game/HomeworldFaunaCatalogueV77.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2946,
+      "path": "app/game/AlienBaseArchiveV1.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2947,
+      "path": "app/game/EnemyBestiaryV8.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2948,
+      "path": "app/game/YautjaGlossaryV147.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2949,
+      "path": "app/game/CatalogueHunterBrowser.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2950,
+      "path": "app/game/HuntAccessibilityPanelV112.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2951,
+      "path": "app/game/FirstInterstellarV173.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2952,
+      "path": "app/game/EarthHiveGauge.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2953,
+      "path": "app/game/EarthCongoVoiceBank.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2954,
+      "path": "app/game/EarthHumanNewsV211.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2955,
+      "path": "app/game/EarthFieldManualV211.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2956,
+      "path": "app/game/EarthPackOuting.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2957,
+      "path": "app/game/EarthTraceList.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2958,
+      "path": "app/game/EarthBiomaskAnalysis.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2959,
+      "path": "app/game/EarthArchiveReadersV211.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2960,
+      "path": "app/game/EarthFieldPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2961,
+      "path": "app/game/SundarbansWitnessHud.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2962,
+      "path": "app/game/EarthExtractionClock.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2963,
+      "path": "app/game/ArgosBaseSceneV207.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2964,
+      "path": "app/game/EarthArgosEscape.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2965,
+      "path": "app/game/EarthOkavangoV171.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2966,
+      "path": "app/game/ControlBindingsPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2967,
+      "path": "app/game/GameClient.tsx",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 22.368412945,
+  "finalMemoryKiB": {
+    "rss": 1772888,
+    "heapTotal": 1646900,
+    "heapUsed": 1601269,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 43486872,
+    "systemCPUTime": 2608520,
+    "maxRSS": 1775372,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 533853,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 24,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 23811,
+    "involuntaryContextSwitches": 1133
+  }
+}

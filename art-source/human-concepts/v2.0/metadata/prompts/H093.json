@@ -1,0 +1,14 @@
+{
+  "id": "H093",
+  "full_body_prompt": "Use case: photorealistic-natural. One original fictional adult Uzbek man Timur Rakhimov from Tashkent, age48 in2026, cash-in-transit guard and former instructor. Broad stocky heavyset practical build, warm medium tan skin, broad cheekbones, deep-set dark brown eyes, short salt-and-pepper black hair, neatly trimmed dark-grey moustache, lined serious face. Subtly shifts weight away from stiff right knee, no visible injury. Authentic2026 unbranded security work clothing: dark navy collared shirt, grey-black protective vest without lettering, loose dark cargo trousers, sturdy black boots, wrapped spare bandages clipped in sealed pouch, battered plain stopwatch on belt. Short conventional carbine hanging safely muzzle down by sling, hands relaxed away from trigger. Entire body top of head to both soles visible with clear margin, vertical2:3 full-body photo, slight three-quarter stance facing camera. Neutral dark olive-grey studio backdrop and floor, cinematic natural photorealism, detailed adult pores and fabrics, soft lateral light and readable fill. No text, badges lettering, brand logos, frame, collage, other people, gunfire or gore.",
+  "tool": "builtin image_gen",
+  "portrait_prompt": "Use case: identity-preserve. A new square individual head-and-shoulders photoreal portrait of exactly SAME fictional Uzbek man Timur Rakhimov age48 shown in full-body reference. Preserve broad lined face, cheekbones, medium tan skin, dark brown eyes, short salt-and-pepper hair, neat moustache, stocky neck and stern quiet expression; same navy shirt and black security protective vest with plain straps. Entire head within frame with top margin, shoulders and upper chest, eyes toward camera. Neutral dark olive-grey studio background with soft lateral key and fill, highly natural adult skin texture. No text, insignia letters, logos, frames, watermark, extra person, collage, gore or age reduction.",
+  "reference_for_portrait": "/workspace/scratch/6ac184d37189/output/human_images/full_body/H093_full_body.png",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Carabine courte",
+    "edits": [],
+    "full_body_current": "full_body/H093_full_body.png",
+    "portrait_current": "portraits/H093_portrait.png"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "H081",
+  "version": "2.0",
+  "generation_tool": "image_gen built-in",
+  "status": "complete",
+  "full_body": {
+    "path": "full_body/H081_full_body.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1975732,
+    "sha256": "6ba0c3ace3fce4cee18bdf37fdbde7d53f468894e33c5df5515c2e6589731195"
+  },
+  "portrait": {
+    "path": "portraits/H081_portrait.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2074233,
+    "sha256": "c391aadc5bf77e1e51f4e15df62616535d76fc4bdefa4ededb88c9acf5c1125c"
+  },
+  "revision_files": []
+}

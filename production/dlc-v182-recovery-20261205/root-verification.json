@@ -1,0 +1,213 @@
+{
+  "schema": "yautja.phg-v182-gallery-root-verification.20261205.v1",
+  "baselineCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+  "status": "PASS",
+  "scope": "Historical source-gallery connection only; immutable archive recovery and provisional access. No new generation, equipment admission, gameplay or save changes.",
+  "before": {
+    "records": 3158,
+    "preferred": 2784,
+    "packs": 78
+  },
+  "after": {
+    "records": 3168,
+    "preferred": 2784,
+    "packs": 79
+  },
+  "addition": {
+    "originalConcepts": 1,
+    "derivativePngs": 9,
+    "archivePngEntries": 10,
+    "distinctPngContents": 9,
+    "historicalRecords": 10,
+    "preferredRecords": 0,
+    "archiveBytes": 3454724,
+    "pngEntryBytes": 3297450,
+    "distinctPngBytes": 3163105,
+    "sourceAuxiliaryFiles": 3,
+    "newGenerations": 0,
+    "pixelTransformationsDuringRecovery": 0,
+    "humanArtValidated": false,
+    "canonCertified": false,
+    "animationReady": false,
+    "rigReady": false,
+    "gameplayIntegrated": false,
+    "gameplayEquipmentUnlock": false
+  },
+  "qualification": {
+    "tests": {
+      "status": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "newRecoveryTests": 5,
+      "historicalV182Tests": 6
+    },
+    "typecheck": {
+      "status": "PASS",
+      "version": "5.9.3",
+      "trackedEligibleRoots": 1562,
+      "trackedTypeScriptFiles": 1575,
+      "configurationNarrowed": false
+    },
+    "eslint": {
+      "status": "PASS",
+      "files": 5
+    },
+    "browser": {
+      "status": "PASS",
+      "checks": 29,
+      "decodedPngs": 10,
+      "originalComparisons": 9,
+      "screenshots": 5,
+      "stableExecutedInputs": 44,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "failedRequests": []
+    },
+    "independentReview": {
+      "status": "PASS",
+      "baselineExecutedFromGit": true,
+      "blockingFindings": []
+    },
+    "diffCheck": {
+      "status": "PASS",
+      "command": "git diff --check"
+    }
+  },
+  "inputs": [
+    {
+      "path": ".github/workflows/phg-v182-archive.yml",
+      "bytes": 2789,
+      "sha256": "ec3c0f04d5a6eeb8099b2c51ec51a564f72ec2079bd9b750a025ae312f749fc7"
+    },
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "bytes": 23429,
+      "sha256": "4c34e2f6a9091f4ebbc4f80dc3956af5d70876a53ada3d615ba83389f5d78836"
+    },
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "bytes": 25520,
+      "sha256": "52ee3131dc4026841350fadc9b39c59e7425866036c3f04ddebd57752e874712"
+    },
+    {
+      "path": "app/game/systems/recentSpriteCodexV85.ts",
+      "bytes": 4860,
+      "sha256": "1d195517321f59e076b434a43c75f1678fa95461375d9236b003384d7edbbe1f"
+    },
+    {
+      "path": "app/game/data/phgV182ArchiveRecovery20261205.json",
+      "bytes": 58313,
+      "sha256": "ddb5de9998d04bed67d0e6a5b12ccf272482bb685fde8d2f3487fdb9bc82f5df"
+    },
+    {
+      "path": "scripts/recover-phg-v182-gallery-20261205.py",
+      "bytes": 22564,
+      "sha256": "02a5850bbc943f7276fe99db78d3beec541054b96ed885df1f4d972b7cf32513"
+    },
+    {
+      "path": "scripts/qa-phg-v182-gallery-20261205.mjs",
+      "bytes": 18984,
+      "sha256": "5f7cb1ee5c55b4dea93bffb9b033aecd5f5d733b4769bd5ac8bca050f85c0ef8"
+    },
+    {
+      "path": "tests/phg-v182-gallery-recovery-20261205.test.mjs",
+      "bytes": 7875,
+      "sha256": "4270ea2c6a023a313015033e05489d819dff3f6c584515b17d2f4f1f20c5b3d4"
+    },
+    {
+      "path": "tests/phg-v182-archive.test.mjs",
+      "bytes": 4437,
+      "sha256": "87c930dcb30cd505679a64d69a14f05aa0019d3a9a0465f0707d04dd2b622819"
+    },
+    {
+      "path": "tests/helpers/homeworld-scene-ssr-v78.mjs",
+      "bytes": 2288,
+      "sha256": "3f584f4c7d49d5e39abc99488db144091b61d4c54ee6bde0b00c16e613ea935a"
+    },
+    {
+      "path": "package.json",
+      "bytes": 8761,
+      "sha256": "bb28b0fe026a8157c55da0a315de98ca24d54b17a434753f6116688e4d6f9e7c"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 392821,
+      "sha256": "46cee2f3e51c7258b618a6668228cf907d9a2df9c5febe82227f61cdc7bd46d9"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 887,
+      "sha256": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/baseline.json",
+      "bytes": 221873,
+      "sha256": "d28fb734a57c613f65bf3b13aa4fe84c9edc149c83fa137d25a7dd1a53ea8b6e"
+    },
+    {
+      "path": "dlc/CONTINUATION_V182_20261205.md",
+      "bytes": 8207,
+      "sha256": "394152707759d189f327472de34bf2c0577e07853373b98e5de7ee0da7700be0"
+    }
+  ],
+  "proofs": [
+    {
+      "path": "production/dlc-v182-recovery-20261205/manifest.json",
+      "bytes": 16034,
+      "sha256": "d60f598ee42461fbb1c16573e72f5c41929e573c81996286e14611ef4fb06eea"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/image-integrity.json",
+      "bytes": 15751,
+      "sha256": "01637b4731f6f771dc450501cce63f09bc7663d5f343a10afba3ecf8b75f3015"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/tests.json",
+      "bytes": 3353,
+      "sha256": "9aa7f0afafc036791da9414770d619f1234a0258faefb70a5b15d57a5c80472f"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/typecheck.json",
+      "bytes": 1796,
+      "sha256": "a17eb722e97439aaffff006908f79133505a2fd035fbad5d228d078b2b3e6de3"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/independent-review.json",
+      "bytes": 62226,
+      "sha256": "d118214f52a334f3ff38236e099ac7ae649cc693184cb0a2097cdea6dab71470"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/remote-baseline-ci.json",
+      "bytes": 25250,
+      "sha256": "706421f871145a20e5d94e426401e8b9cadd169cb1e52b27d1538ce93c02fcca"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/browser/report.json",
+      "bytes": 25790,
+      "sha256": "fae704f48ce03341a67a24c42e5c7f8c61603cb8253bede383b57180641c2b94"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/browser/visual-review.json",
+      "bytes": 3377,
+      "sha256": "d41ca25a8b59664922f9f2fca0b206dd15c917430318d57dd7932a34b1944d0e"
+    },
+    {
+      "path": "production/dlc-v182-recovery-20261205/browser/baseline-image-materialization.json",
+      "bytes": 6362,
+      "sha256": "b47ee9884c921e12bfff55393bf1108766fa44340a425fe0d6a55b6cc025a554"
+    }
+  ],
+  "limitations": [
+    "Browser checks exercise the actual React source-gallery component in an isolated harness, not a full campaign or production Next build.",
+    "Remote checks and Vercel READY recorded by remote-baseline-ci.json attest only c452d231, not the subsequent publication commit.",
+    "The V182 art remains a historical inferred draft, with the original software matte and technical derivatives; no human art approval or 1:1 certification.",
+    "Publishing this continuation does not merge the PR or promote a production deployment."
+  ]
+}

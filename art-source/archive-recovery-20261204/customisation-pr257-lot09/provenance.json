@@ -1,0 +1,73 @@
+{
+  "sourceDelivery": {
+    "kind": "git-commit",
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "commit": "c741751e83c3b1f02a070aea1dd7ec6308de453c",
+    "pullRequest": 257,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/c741751e83c3b1f02a070aea1dd7ec6308de453c"
+  },
+  "receipt": "production/archive-recovery-20261204/customisation-pr257-lot09.json",
+  "selected": [
+    {
+      "id": "archive-20261204:sinestro-corps-sword-neca",
+      "sourceNativeId": "sinestro-corps-sword-neca",
+      "src": "/assets/produced-arsenal/sinestro-corps-sword-neca.png",
+      "sha256": "52ae561489354aaf63626b0451a286f2abc9e8137ce2dcf918f7e376a95c14e7",
+      "gitBlob": "0573193e4ca7f6bf84db10caa18b4c990d3b0a8f"
+    },
+    {
+      "id": "archive-20261204:sinestro-corps-spear-neca",
+      "sourceNativeId": "sinestro-corps-spear-neca",
+      "src": "/assets/produced-arsenal/sinestro-corps-spear-neca.png",
+      "sha256": "d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0",
+      "gitBlob": "7ff7cba3e02cac6f546ef6f69ad5ad5adf611e74"
+    },
+    {
+      "id": "archive-20261204:assassin-wristblade-neca",
+      "sourceNativeId": "assassin-wristblade-neca",
+      "src": "/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "sha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+      "gitBlob": "ce6589ee2b8541487aff1220dbe84cf290fa78bd"
+    },
+    {
+      "id": "archive-20261204:huntress-lean-training-front-lot09",
+      "sourceNativeId": "huntress-lean-training-front-lot09",
+      "src": "/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+      "sha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+      "gitBlob": "b2a6ec871bd16349bb45932c119598a8b911406e"
+    },
+    {
+      "id": "archive-20261204:huntress-balanced-training-front-lot09",
+      "sourceNativeId": "huntress-balanced-training-front-lot09",
+      "src": "/assets/produced-bodies/huntress-balanced-training-front-lot09.png",
+      "sha256": "3d12283a8f4ae928187c2cd16c0951588df04e6842ba2bb3330741de78f0760e",
+      "gitBlob": "e1cb4607431941fcefb7e5bbc1d2ad1f2f10c613"
+    },
+    {
+      "id": "archive-20261204:elder-balanced-training-front-lot09",
+      "sourceNativeId": "elder-balanced-training-front-lot09",
+      "src": "/assets/produced-bodies/elder-balanced-training-front-lot09.png",
+      "sha256": "1ef7fdb2f18d9fac881628dfbc3ded7fedb10604dab296cc106de71d18e48da0",
+      "gitBlob": "aa545779343e950fcb193b45087dda160ef4e526"
+    },
+    {
+      "id": "archive-20261204:elder-powerful-training-front-lot09",
+      "sourceNativeId": "elder-powerful-training-front-lot09",
+      "src": "/assets/produced-bodies/elder-powerful-training-front-lot09.png",
+      "sha256": "0a6d5ac56b3e306e27e7f2ecf0b027e700403bf051c4946d3c0677d43e481cb2",
+      "gitBlob": "e07776b3e5f0166cd610754a43317b50d1dd24cf"
+    },
+    {
+      "id": "archive-20261204:young-lean-training-front-lot09",
+      "sourceNativeId": "young-lean-training-front-lot09",
+      "src": "/assets/produced-bodies/young-lean-training-front-lot09.png",
+      "sha256": "a3905d09542304c698bf200d1da5b1ae542ee7a0a70ef6d729ea4a965eec04b1",
+      "gitBlob": "667c496147ef0809bff8ca7b8281b33db3e73c0b"
+    }
+  ],
+  "archiveImported": false,
+  "pixelEditsApplied": false,
+  "rigReady": false,
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1"
+}

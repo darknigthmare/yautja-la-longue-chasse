@@ -1,0 +1,117 @@
+{
+  "generator": "built-in image_gen.imagegen",
+  "baseCommit": "47f2f37b5788bf85224c5b490851732c7072664a",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "cliUsed": false,
+  "jobs": [
+    {
+      "id": "relay-kit",
+      "status": "retained-runtime",
+      "prompt": "Use case: stylized-concept.\nAsset type: a transparent six-sprite mission-prop atlas for the original Yautja La Longue Chasse game.\nReference image 1 is the existing lever console, reference image 2 is the existing fixed relay. They are STYLE and MATERIAL references only: dark charcoal/blue-grey worn alloy, muted aged bronze edges, restrained amber indicators, painterly 3D game assets. These new objects are original project designs, not film-certified devices.\nCreate exactly SIX isolated props in a THREE-column by TWO-row atlas. Each column pairs the SAME object in two different physical states at the same camera angle and scale. Top row contains intact/active states; bottom row contains broken/inactive states.\nColumn 1 TOP: a compact PORTABLE RELAY CONTROL BOX, hard-sided rectangular alloy case with one carry handle, two physical latches, recessed connector ports and a small amber readout; NO mast or aerial, visually carryable. Column 1 BOTTOM: the same case BROKEN, one crushed corner, opened cracked cover revealing damaged dark circuit plates and a broken handle/latch; lamp off. Remains clearly the same object and footprint.\nColumn 2 TOP: a freestanding OPAQUE RELAY BULKHEAD PANEL, tall solid industrial rectangular metal barrier supported by two short feet, dark alloy with bronze reinforcing ribs, no window or hole. Column 2 BOTTOM: the same panel destroyed, visibly buckled and toppled low with a wide broken gap and bent ribs, several connected fragments clustered within the original base width. Do not retain an intact upright obstacle.\nColumn 3 TOP: an ACTIVE MECHANICAL LOCK module on a small low metal base, two robust receiver jaws held together by an EXTENDED horizontal locking bolt, closed geometry and one amber indicator. Column 3 BOTTOM: the exact same mechanism INACTIVE/UNLOCKED, bolt fully RETRACTED into one side, a clearly visible open gap between the jaws, amber lamp off. It is unlocked, not smashed.\nOrthographic three-quarter isometric camera, visible front and top surfaces, same camera elevation and lighting for all props. Each object fully contained with at least 12% empty transparent margin. The pairs preserve their size and physical shape where unchanged. Each cell is cleanly separated; no shared ground plane or cross-cell fragments. Aim 2048 by 1536 pixels.\nThe solid materials are opaque; the background and holes around/between fragments are genuinely transparent RGBA. No cast ground shadows, background, checkerboard, smoke, fire, sparks, characters, text, letters, labels, frame lines or grid.",
+      "references": [
+        "/workspace/scratch/1ffe98eaa7f7/yautja/public/game/clan-war/v237/terrain/mission-circuit-intact.png",
+        "/workspace/scratch/1ffe98eaa7f7/yautja/public/game/clan-war/v235/terrain/relay-active.png"
+      ],
+      "sourceIds": [
+        "W3-RTS07:E12",
+        "W3-RTS07:I12",
+        "W3-RTS07:K12",
+        "W3-RTS07:L12",
+        "W3-MAP04:H9",
+        "W3-MAP04:I9",
+        "CW120-A-OR-004"
+      ],
+      "assetIds": [
+        "mission-relay-box-intact",
+        "mission-relay-panel-intact",
+        "mission-lock-active",
+        "mission-relay-box-broken",
+        "mission-relay-panel-broken",
+        "mission-lock-inactive"
+      ],
+      "source": "art-source/clan-war-v238/relay-kit-original.png",
+      "toolOutput": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-8104218c-ece4-4cd4-8c7c-18a8fb81c6b7.png",
+      "retainedForRuntime": true,
+      "sourceMatchesToolOutput": true,
+      "sourceSha256": "7bd6692ba45c2f6484ebe122218ea57e87e14a03ca46fb02607feb1c172748d5",
+      "sourceBytes": 1843349,
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "id": "root-bridge",
+      "prompt": "Use case: stylized-concept.\nAsset type: one independent transparent 2.5D game prop, a NARROW ROOT BRIDGE for the original game's river-crossing mission.\nReference image 1 gives the existing project's orthographic isometric bridge camera and detailed painterly finish; reference image 2 gives the existing jungle's braided root bark, muted green moss and brown wood. Create a different original root bridge; do not retain the old bridge's stone deck or metal handrails.\nOne short, clearly WALKABLE narrow span woven from thick interlocked living roots and rough flattened wooden crosspieces, with a mostly level tread and two low curving root edge rails. It is visibly suited to a single light formation, not a wide cargo road. A few small weathered anchoring rocks and root stubs at each end belong to the bridge. All roots and ends are attached, no floating loose pieces. Open space beneath the shallow arch is transparent. No river, ground rectangle, terrain island, cliff, landscape or people.\nOrthographic three-quarter isometric view matching the reference angle, long axis from lower-left to upper-right. Full bridge isolated and centred, entire ends and root tips visible, generous 12% transparent margin. Soft neutral daylight within the object, earthy brown bark, desaturated green moss, worn grey anchors. No cast ground shadow. Aim a detailed 1536 by 1024 canvas.\nGenuine RGBA transparent background, not a checkerboard or colour backdrop. No labels, lettering, HUD, grid, magic effects, smoke or decorative scene. Original project prop, not a film-certified artifact.",
+      "references": [
+        "/workspace/scratch/1ffe98eaa7f7/yautja/public/game/clan-war/v234/terrain/bridge.png",
+        "/workspace/scratch/1ffe98eaa7f7/yautja/public/game/clan-war/v235/terrain/jungle-tree.png"
+      ],
+      "sourceIds": [
+        "W3-RTS12:I17",
+        "W3-RTS12:L17",
+        "W3-MAP06:G11"
+      ],
+      "assetIds": [
+        "mission-root-bridge"
+      ],
+      "status": "retained-runtime",
+      "source": "art-source/clan-war-v238/root-bridge-original.png",
+      "toolOutput": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-52b0b253-462e-4647-a86c-d1e09cbe7e68.png",
+      "retainedForRuntime": true,
+      "sourceMatchesToolOutput": true,
+      "sourceSha256": "b9fd237eb9022ce397292aa54ac3bf9009ff680fc9c97812b87c1dab9e80d346",
+      "sourceBytes": 1921138,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    },
+    {
+      "id": "collapse-rubble",
+      "prompt": "Use case: stylized-concept.\nAsset type: one independent transparent 2.5D game obstacle, COLLAPSED RELAY ROOF RUBBLE.\nReference image 1 supplies the project's weathered stone texture and moss palette; reference image 2 supplies dark industrial relay alloy with bronze reinforcement. Create a low dense opaque mound of collapsed roof and wall pieces: angular grey stone slabs, broken dark alloy panels, snapped bronze-edged structural ribs, and small attached fragments clustered around the base. The pile has an irregular solid central obstruction with readable thickness, not a mere dust cloud and not a still-standing wall or arch. Keep the silhouette compact and all fragments inside the image. No intact building, intact control box, scaffold or additional prop.\nOrthographic three-quarter isometric view, detailed painterly 3D game asset matching references, neutral top-left light. A little muted moss and weathering is fine. No ground plane, terrain tile, smoke, fire, sparks, blood, people, letters or labels. No cast ground shadow.\nOne isolated obstacle on real RGBA transparency, with 12% empty padding on every edge. Aim 1536 square. Background and gaps between fragments are transparent; the stones and metal themselves remain opaque. Original project construction debris, not a certified film artifact.",
+      "references": [
+        "/workspace/scratch/1ffe98eaa7f7/yautja/public/game/clan-war/v235/terrain/ruined-arch.png",
+        "/workspace/scratch/1ffe98eaa7f7/yautja/public/game/clan-war/v235/terrain/relay-active.png"
+      ],
+      "sourceIds": [
+        "W3-RTS08:I13",
+        "W3-RTS08:L13",
+        "CW120-A-OR-019"
+      ],
+      "assetIds": [
+        "mission-collapse-rubble"
+      ],
+      "status": "retained-runtime",
+      "source": "art-source/clan-war-v238/collapse-rubble-original.png",
+      "toolOutput": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-aad4af88-9cb2-47b4-8287-87e0a7c57fe6.png",
+      "retainedForRuntime": true,
+      "sourceMatchesToolOutput": true,
+      "sourceSha256": "3c569e23e429efbb51e82071c73b7777a48485e50af2893b501b7f114b7b7f9e",
+      "sourceBytes": 1253787,
+      "sourceWidth": 1254,
+      "sourceHeight": 1254
+    },
+    {
+      "id": "coastal-transport",
+      "prompt": "Use case: stylized-concept.\nAsset type: one independent transparent 2.5D RTS vehicle prop, a small neutral COASTAL TRANSPORT for the original project.\nThe reference image is a STYLE/MATERIAL reference only: dark weathered blue-grey alloy, aged bronze edging, restrained amber details and detailed painterly 3D rendering. Design a compact practical shallow-draft coastal transport skiff for moving an existing small formation and supply loads between shore landing points. Single continuous boat hull, broad stable flat cargo deck, low enclosed control cabin near the stern, modest protected engine housing at the rear, front loading ramp clearly folded UP and latched for travel, functional rails and tie-down points. No weapon, turret, military insignia, gigantic spaceship wings or added passengers. No recognizable franchise ship. This is an original modest utility vessel, not a film-canonical design.\nOrthographic three-quarter isometric view with bow facing upper-right and stern lower-left, consistent with the project's ground props. Show top deck and near hull side clearly. Keep proportions practical and silhouette compact. All hull, ramp, engine and rail parts physically attached. Weathered matte metal, muted bronze bands, tiny amber running lights. No detached cargo pieces.\nFull vehicle centred on a real transparent RGBA canvas, 12% safe empty margin. Aim 1536 by 1024. No water, wake, foam, sea, landscape, ground shadow, exhaust plume, smoke, characters, text, letters, labels, frame or checkerboard.",
+      "references": [
+        "/workspace/scratch/1ffe98eaa7f7/yautja/public/game/clan-war/v235/terrain/relay-active.png"
+      ],
+      "sourceIds": [
+        "W3-RTS16:E21",
+        "W3-RTS16:I21",
+        "W3-RTS16:L21"
+      ],
+      "assetIds": [
+        "mission-coastal-transport"
+      ],
+      "status": "retained-runtime",
+      "source": "art-source/clan-war-v238/coastal-transport-original.png",
+      "toolOutput": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-9d4eff73-5f4e-4c4d-b9ee-d359e96d97c0.png",
+      "retainedForRuntime": true,
+      "sourceMatchesToolOutput": true,
+      "sourceSha256": "ff609547da33a12f02e291a347ceafc1f53fdc71bc8d9893873632d94d818d68",
+      "sourceBytes": 1913742,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    }
+  ]
+}
