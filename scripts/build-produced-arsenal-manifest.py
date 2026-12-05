@@ -237,23 +237,47 @@ def build(inventory, files):
             "assets": assets, "entries": entries}
 
 
+def retain_installed_arsenal_order(result, root=ROOT):
+    """Keep existing IDs in place while every record value comes from production.
+
+    Independent series and merged production lots can arrive after user weapons.
+    The installed catalogue supplies only ordering, never records or membership:
+    unknown IDs cannot create an entry, and newly built IDs are appended. A stale
+    field, orphan or missing record still fails the exact --check comparison.
+    """
+    path = root / "app/game/data/producedArsenal.json"
+    if not path.is_file():
+        return result
+    previous = json.loads(path.read_text())
+    if not isinstance(previous, dict):
+        raise ValueError("Invalid installed arsenal ordering source")
+    ordered = {**result}
+    for field in ("assets", "entries"):
+        if not isinstance(previous.get(field), list):
+            raise ValueError(f"Invalid installed arsenal ordering source: {field}")
+        built = unique_by(result[field], "id", "rebuilt arsenal " + field)
+        prior = unique_by(previous[field], "id", "installed arsenal " + field)
+        ordered[field] = [built[ident] for ident in prior if ident in built]
+        ordered[field].extend(row for ident, row in built.items() if ident not in prior)
+    return ordered
+
+
 def include_user_variant_arsenal(result, root=ROOT):
     """Compose installed variant weapons from their compiled production sources.
 
     The historical inventory remains authoritative for its own identities. The
     variant builder owns a separate namespace and exports complete records in
-    compiled/*.json. Reading those sources, rather than the previous arsenal
-    output, makes both a normal rebuild and --check reproduce the same catalogue.
+    user-variants-*/compiled/*.json. All record values come from those sources;
+    installed IDs retain their relative order when production lots are merged.
     A partial checkout or stale variant aggregate must fail before any write.
     """
     runtime_path = root / "app/game/data/userHunterVariants.json"
-    directory = root / "production/user-variants-20261205/compiled"
-    paths = sorted(directory.glob("*.json"))
+    paths = sorted((root / "production").glob("user-variants-*/compiled/*.json"))
     if not runtime_path.exists() and not paths:
         previous_path = root / "app/game/data/producedArsenal.json"
         if previous_path.is_file():
             previous = json.loads(previous_path.read_text())
-            if any(str(item.get("id", "")).startswith("user-ref")
+            if any(str(item.get("id", "")).startswith("user-")
                    for field in ("entries", "assets") for item in previous.get(field, [])):
                 raise ValueError("Missing installed user-variant sources; refusing to discard existing weapons")
         return result
@@ -341,7 +365,7 @@ def include_user_variant_arsenal(result, root=ROOT):
     combined = {**result, "assets": [*result["assets"], *assets], "entries": [*result["entries"], *additions]}
     unique_by(combined["assets"], "id", "arsenal image across production sources")
     unique_by(combined["entries"], "id", "arsenal entry across production sources")
-    return combined
+    return retain_installed_arsenal_order(combined, root)
 
 
 def png_alpha_summary(data):
