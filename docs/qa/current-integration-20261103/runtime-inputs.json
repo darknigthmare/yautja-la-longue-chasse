@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3109,
-  "bytes": 1350703104,
+  "bytes": 1350703382,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -600,13 +600,13 @@
     },
     {
       "path": "app/game/ClanWarPanelV85.module.css",
-      "bytes": 42275,
-      "sha256": "2f1ca2389b30a44edf5a38250f693f71728e6554f817e621d2b93a0bb61756d2"
+      "bytes": 42260,
+      "sha256": "47dabaecd7e651498c67841e70390bac5fb054ab3f52c5b1f13fd3c76a57ccf8"
     },
     {
       "path": "app/game/ClanWarPanelV85.tsx",
-      "bytes": 93382,
-      "sha256": "8b27b013c6be6b7c57669cdf3dadebbc297a5e3d694c26667f0c639130ebd5c0"
+      "bytes": 93675,
+      "sha256": "a4cba17c23081730e7283b94311fd44e34dd63b01a14ad3a8c905aaf0651a46e"
     },
     {
       "path": "app/game/ClanWarPlanetsV96.module.css",

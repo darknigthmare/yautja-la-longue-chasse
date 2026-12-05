@@ -2,7 +2,7 @@
 import type {WarHeroHunterV116} from "./systems/clanWarHeroContractV116";
 import type {GameSfxId,GameMusicContext} from "./sound";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import type { RecordedSceneAudioPort } from "./systems/sceneAudio";
 import type { SaveGame } from "./types";
@@ -108,6 +108,9 @@ function Entry({ entry }: { entry: ClanWarEntryV85 }) {
 }
 
 /** Campaign mandates and independently stored autonomous exercises. */
+/** Council-room art of the command console, served from public/ (a CSS variable: bundlers leave runtime assets alone). */
+const COUNCIL_ART_STYLE = {"--clan-war-council-art": 'url("/game/clan-ship/interiors/conseil-v1.webp")'} as CSSProperties;
+
 export default function ClanWarPanelV85({ save, onClose, suspended = false, initialPlanetId, onGauntletSound,onEquipGauntlet,onClaimGauntletStudy,createSceneAudio,campaignRoutesPanel,onNarrativeCommand,onConquestCommand,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { save: SaveGame; onClose: () => void; suspended?: boolean; initialPlanetId?: string; onGauntletSound?: (theme: GauntletThemeV132) => void; onEquipGauntlet?: (id:string)=>boolean; onClaimGauntletStudy?: (id:string)=>boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; campaignRoutesPanel?: ReactNode; onNarrativeCommand?: (command: WarNarrativeCommandR2M035) => { ok: boolean; message: string }; onConquestCommand?: (command: ConquestCommandR2M037) => { ok: boolean; message: string }; heroHunter?:WarHeroHunterV116|null; onHeroSound?:(sound:GameSfxId)=>void; onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
   const root = useRef<HTMLElement>(null);
   const focusPlanetSelection = useRef(Boolean(initialPlanetId));
@@ -524,7 +527,7 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
 
   if (!loaded) return <section className={styles.panel} aria-labelledby="clan-war-loading-title" data-clan-war-v85="loading" inert={suspended} ref={root}><h2 id="clan-war-loading-title">Archives des exercices</h2><p role="status">Vérification des archives et des écritures interrompues…</p><button type="button" onClick={onClose}>Retour</button></section>;
 
-  return <section className={`${styles.panel} ${styles.commandShell} ${presentation === "gauntlet" ? gauntletStyles.holoPanel : ""}`} aria-labelledby="clan-war-v85-title" data-clan-war-v85="free-profile" data-war-campaign-write={tab === "m035" && onNarrativeCommand ? "narrative" : tab === "m037" && onConquestCommand ? "conquest" : "none"} data-war-presentation={presentation} inert={suspended} ref={root}>
+  return <section className={`${styles.panel} ${styles.commandShell} ${presentation === "gauntlet" ? gauntletStyles.holoPanel : ""}`} aria-labelledby="clan-war-v85-title" data-clan-war-v85="free-profile" data-war-campaign-write={tab === "m035" && onNarrativeCommand ? "narrative" : tab === "m037" && onConquestCommand ? "conquest" : "none"} data-war-presentation={presentation} inert={suspended} ref={root} style={COUNCIL_ART_STYLE}>
     <header className={styles.commandHeader}>
       <div className={styles.commandIdentity}><span className={styles.commandSigil} aria-hidden="true"><CommandMark kind="operations"/></span><div><p className={styles.eyebrow}>CONSEIL DE GUERRE · LIAISON DU CLAN</p><h2 id="clan-war-v85-title">Guerres de territoire</h2></div></div>
       <div className={styles.commandOperator}><strong>{save.profile.hunterName}</strong><span>{save.profile.rankId} · {persistedWar ? "Archive locale confirmée" : pendingWrites > 0 ? "Transmission…" : "Front en mémoire"}</span></div>
