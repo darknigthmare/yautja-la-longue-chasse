@@ -25,3 +25,4 @@
 .details { border-block-start: 1px solid #40594e; padding-block-start: .65rem; }
 .details summary { cursor: pointer; color: #d5e8d9; }
 .details p { margin-block: .5rem; }
+.details a { color: #d3efba; text-underline-offset: .15em; }

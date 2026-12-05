@@ -1,0 +1,16 @@
+{
+  "command": "node --test --test-name-pattern='reviewed export rectangles' tests/user-hunter-variants-series02.test.mjs",
+  "status": "PASS",
+  "tests": 1,
+  "detectedCandidates": [
+    1,
+    0
+  ],
+  "exportedBodyPartsPerFixture": 15,
+  "bodyReconstructionMaxRGBAError": 0,
+  "historicalAssetsRebuilt": false,
+  "sourceHashes": {
+    "scripts/build-user-variants-20261205.py": "31376951aca03ba2ae2619daacc94a401c036383c3d0abdcd8d59de5fa62d1c6",
+    "tests/user-hunter-variants-series02.test.mjs": "ce901ad442ad94b548e33af7a2ee453094cdc7e6bb627812e2db1aa23a303b4d"
+  }
+}

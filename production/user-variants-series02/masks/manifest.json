@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "collection": {
+    "id": "series02-masks",
+    "name": "Biomasks de la planche de références",
+    "referenceId": "series02-ref14-mask-sheet",
+    "referenceSrc": "/assets/user-variants/series02-masks/reference.webp",
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "11 apparences générées pour 10 équipements, dont Falmer ouvert et fermé. Adaptations de la planche utilisateur ; les noms sont ses légendes, sans certification canonique. Les volumes, matières monochromes et vues frontales sont des reconstructions. Le dessin Predator Skull reste sans PNG généré après refus de sortie. Aucun masque généré n’est certifié 1:1."
+  },
+  "parts": [
+    {
+      "id": "series02-mask-gryphon",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Gryphon",
+      "src": "/assets/user-variants/series02-masks/gryphon.png",
+      "placement": {
+        "x": 91.047364,
+        "y": 10.499553,
+        "width": 83.905273,
+        "height": 100.686327
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-abductor",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Abductor",
+      "src": "/assets/user-variants/series02-masks/abductor.png",
+      "placement": {
+        "x": 90.673854,
+        "y": 12.074573,
+        "width": 84.504942,
+        "height": 101.008086
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-guyver-i",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Predator-Guyver I",
+      "src": "/assets/user-variants/series02-masks/guyver-i.png",
+      "placement": {
+        "x": 92.737158,
+        "y": 14.015411,
+        "width": 80.385274,
+        "height": 96.462329
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-guyver-ii",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Predator-Guyver II",
+      "src": "/assets/user-variants/series02-masks/guyver-ii.png",
+      "placement": {
+        "x": 95.4112,
+        "y": 16.9664,
+        "width": 75.112,
+        "height": 90.1344
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-guyver-iii",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Predator-Guyver III",
+      "src": "/assets/user-variants/series02-masks/guyver-iii.png",
+      "placement": {
+        "x": 93.383539,
+        "y": 15.288066,
+        "width": 79.232922,
+        "height": 90.368724
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-guyver-jaw-a",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Predator-Guyver — mâchoire A",
+      "src": "/assets/user-variants/series02-masks/guyver-jaw-a.png",
+      "placement": {
+        "x": 95.503994,
+        "y": 16.052716,
+        "width": 74.992013,
+        "height": 89.990415
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-guyver-jaw-b",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Predator-Guyver — mâchoire B",
+      "src": "/assets/user-variants/series02-masks/guyver-jaw-b.png",
+      "placement": {
+        "x": 94.29654,
+        "y": 16.70346,
+        "width": 77.406919,
+        "height": 92.672158
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-guyver-jaw-c",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Predator-Guyver — mâchoire C",
+      "src": "/assets/user-variants/series02-masks/guyver-jaw-c.png",
+      "placement": {
+        "x": 93.622054,
+        "y": 15.341751,
+        "width": 79.031987,
+        "height": 94.838384
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-falmer-covered",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Falmer — fermé",
+      "src": "/assets/user-variants/series02-masks/falmer-covered.png",
+      "placement": {
+        "x": 88.29517,
+        "y": 7.408766,
+        "width": 89.257603,
+        "height": 101.802326
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-falmer-open",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Falmer — ouvert",
+      "src": "/assets/user-variants/series02-masks/falmer-open.png",
+      "placement": {
+        "x": 88.285265,
+        "y": 7.828392,
+        "width": 89.65858,
+        "height": 102.259659
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-cetanu-bio",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Cetanu Bio",
+      "src": "/assets/user-variants/series02-masks/cetanu-bio.png",
+      "placement": {
+        "x": 89.565523,
+        "y": 11.813544,
+        "width": 86.794195,
+        "height": 101.297274
+      },
+      "removable": true
+    }
+  ],
+  "assets": [
+    {
+      "id": "series02-mask-gryphon",
+      "path": "public/assets/user-variants/series02-masks/gryphon.png",
+      "src": "/assets/user-variants/series02-masks/gryphon.png",
+      "width": 1145,
+      "height": 1374,
+      "sha256": "5c69acca4995221e67ab8e1833545f3673dec4eb83f092f059ec180bd3911137",
+      "bytes": 1344760,
+      "bounds": [
+        245,
+        116,
+        900,
+        1235
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 1077179,
+      "visiblePixels": 481436,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "La silhouette osseuse, les orbites et la mâchoire effilée sont conservées ; les crêtes et microreliefs sont réinterprétés en métal sombre.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-abductor",
+      "path": "public/assets/user-variants/series02-masks/abductor.png",
+      "src": "/assets/user-variants/series02-masks/abductor.png",
+      "width": 1147,
+      "height": 1371,
+      "sha256": "118639d2f21e85ea485e15932f63166bead9b6f2912b64230416037cdea72bc2",
+      "bytes": 1609789,
+      "bounds": [
+        218,
+        94,
+        931,
+        1207
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 964267,
+      "visiblePixels": 598370,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Front haut arrondi, yeux grillagés et plaque faciale étroite conservés ; la matière argentée et les rayures traduisent la source monochrome.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-guyver-i",
+      "path": "public/assets/user-variants/series02-masks/guyver-i.png",
+      "src": "/assets/user-variants/series02-masks/guyver-i.png",
+      "width": 1145,
+      "height": 1374,
+      "sha256": "1730492b4a0a0b1d378298d3386ce6bb1eee272ccd033a11114a7152dc71347b",
+      "bytes": 1440433,
+      "bounds": [
+        247,
+        71,
+        900,
+        1239
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 1070465,
+      "visiblePixels": 490411,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Lentilles bleues, orbe frontal, disques temporaux et profil fermé conservés ; reliefs fins reconstruits.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-guyver-ii",
+      "path": "public/assets/user-variants/series02-masks/guyver-ii.png",
+      "src": "/assets/user-variants/series02-masks/guyver-ii.png",
+      "width": 1145,
+      "height": 1374,
+      "sha256": "8a1bcf02c123d297351efb81f965c2cb9ad50cf186e5e07151284eea2f66829d",
+      "bytes": 1367732,
+      "bounds": [
+        256,
+        31,
+        890,
+        1281
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 1078178,
+      "visiblePixels": 485109,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Lentilles jaunes et mâchoire fermée distincte ; quelques volumes et interstices sont recomposés.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-guyver-iii",
+      "path": "public/assets/user-variants/series02-masks/guyver-iii.png",
+      "src": "/assets/user-variants/series02-masks/guyver-iii.png",
+      "width": 1174,
+      "height": 1339,
+      "sha256": "ef7a11130dad61f1f3bb256f6c0db8d681721bee110b195342f11ada609a8afb",
+      "bytes": 1362195,
+      "bounds": [
+        275,
+        55,
+        899,
+        1270
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 1105816,
+      "visiblePixels": 456293,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Lentilles rouges et menton nervuré ; détails des évents interprétés à partir du petit dessin.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-guyver-jaw-a",
+      "path": "public/assets/user-variants/series02-masks/guyver-jaw-a.png",
+      "src": "/assets/user-variants/series02-masks/guyver-jaw-a.png",
+      "width": 1145,
+      "height": 1374,
+      "sha256": "d49660e9ac74b9c516c0a243eabd68fa6eb1da80a230e43d380c1effe7d3e7d5",
+      "bytes": 1363449,
+      "bounds": [
+        261,
+        45,
+        884,
+        1297
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 1089919,
+      "visiblePixels": 470985,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Menton central long et pointu distinct de B/C ; sculpture et matière reconstruites.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-guyver-jaw-b",
+      "path": "public/assets/user-variants/series02-masks/guyver-jaw-b.png",
+      "src": "/assets/user-variants/series02-masks/guyver-jaw-b.png",
+      "width": 1146,
+      "height": 1372,
+      "sha256": "648ca0028df64cf25fd31bd0a63d7275c950ed4f6da6447afddf6d685b2e1d7b",
+      "bytes": 1503842,
+      "bounds": [
+        222,
+        34,
+        924,
+        1248
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 992228,
+      "visiblePixels": 567005,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Menton central large à terminaison presque plate distinct de A/C ; reliefs reconstruits.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-guyver-jaw-c",
+      "path": "public/assets/user-variants/series02-masks/guyver-jaw-c.png",
+      "src": "/assets/user-variants/series02-masks/guyver-jaw-c.png",
+      "width": 1145,
+      "height": 1374,
+      "sha256": "4a2762a57c4366ccc62aafb793e0a630bf9e044cce3fcc2b151558958087529f",
+      "bytes": 1436486,
+      "bounds": [
+        242,
+        53,
+        899,
+        1241
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 1069541,
+      "visiblePixels": 487828,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Mandibules écartées et menton à plusieurs pointes ; reliefs reconstruits.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-falmer-covered",
+      "path": "public/assets/user-variants/series02-masks/falmer-covered.png",
+      "src": "/assets/user-variants/series02-masks/falmer-covered.png",
+      "width": 1174,
+      "height": 1339,
+      "sha256": "1929e300581d021380bf01c60ca49901d518a6ddcfbcd83ae775bac89eb9ab5d",
+      "bytes": 1520832,
+      "bounds": [
+        151,
+        113,
+        1025,
+        1231
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 1011102,
+      "visiblePixels": 544458,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Version fermée avec plaque centrale, mêmes cornes et réseau de nervures que la version ouverte ; épaisseur des plaques interprétée.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-falmer-open",
+      "path": "public/assets/user-variants/series02-masks/falmer-open.png",
+      "src": "/assets/user-variants/series02-masks/falmer-open.png",
+      "width": 1174,
+      "height": 1339,
+      "sha256": "4c412b9a5ccf20672ae6cbad160e0924aa398b88f59573666cf32efd88120c30",
+      "bytes": 1515645,
+      "bounds": [
+        135,
+        107,
+        1036,
+        1220
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 1024705,
+      "visiblePixels": 529303,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Version ouverte avec deux longues mandibules et vide central transparent ; supérieur guidé par le PNG fermé. Deux états statiques, aucune animation mécanique produite.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    },
+    {
+      "id": "series02-mask-cetanu-bio",
+      "path": "public/assets/user-variants/series02-masks/cetanu-bio.png",
+      "src": "/assets/user-variants/series02-masks/cetanu-bio.png",
+      "width": 1161,
+      "height": 1355,
+      "sha256": "fbcb1872702ce796c92ab589067fbafb8daaea09e10461d9d1fc7b8bbdb74f3f",
+      "bytes": 1612715,
+      "bounds": [
+        161,
+        56,
+        1001,
+        1193
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 976655,
+      "visiblePixels": 580816,
+      "edgeVisiblePixels": 0,
+      "referenceMatchNotes": "Écailles et pointes conservées ; vue frontale reconstruite depuis une vue en trois quarts, symétrie et plaques non visibles inférées.",
+      "artStatus": "generated-unvalidated",
+      "nativeUnmodified": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "series02-mask-predator-skull",
+      "name": "Predator Skull",
+      "status": "blocked",
+      "error": "image generation output rejected by safety system: moderation_blocked, category other",
+      "requestId": "1e2e5873-e27a-46b4-89be-1d58aa73b959",
+      "reason": "image generation output rejected by safety system: moderation_blocked, category other"
+    }
+  ],
+  "requestedAppearances": 12,
+  "generatedAppearances": 11,
+  "nativePixelsUnmodified": true,
+  "registration": "working-placement: uniform alpha-bounds fit to historical head bind (133,95), bottom 101; needs inspection on each target anatomy",
+  "reference": {
+    "sourceFilename": "dd6936f95427a772e81e2cb3eb96824e.webp",
+    "sha256": "faaa0a7b6ada70e3e9031101860eca01f7daca60fdf33e79698b7f021dc7e50a",
+    "visibleCredit": "Designs: Mike Loh appears on Abductor and Predator-Guyver sections; no canon attribution inferred."
+  },
+  "generatedEquipmentConcepts": 10,
+  "requestedEquipmentConcepts": 11
+}

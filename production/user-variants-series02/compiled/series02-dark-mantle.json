@@ -1,0 +1,1078 @@
+{
+  "variant": {
+    "id": "series02-dark-mantle",
+    "name": "Chasseur sombre au mantelet de lames",
+    "referenceId": "series02-dark-mantle-ref",
+    "description": "Masque bas irrégulier; mantelet noir à lames; torse beige découvert.",
+    "fullBodySrc": "/assets/user-variants/series02-dark-mantle/full.png",
+    "referenceSrc": "/assets/user-variants/series02-dark-mantle-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 95.132,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 78.698,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 65.252,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 160.868,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 177.302,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 190.748,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 110.072,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 98.12,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 92.144,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 145.928,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 157.88,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 163.856,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 541 × 960 — référence partielle sombre. Parties cachées/reconstituées : jambes, pieds, dos, accessoires peu lisibles. Référence sombre et tronquée aux cuisses. Visage sous masque, jambes, pieds et extrémités cachées des lames reconstitués.; Torse découvert conservé : mantelet porté aux épaules avec cape en arrière-plan, sans pull.; Plaques d’épaule découpées de la partie haute du mantelet natif ; la cape complète reste séparée derrière le corps.",
+    "defaultPartIds": [
+      "series02-dark-mantle-head",
+      "series02-dark-mantle-torso",
+      "series02-dark-mantle-pelvis",
+      "series02-dark-mantle-upper-arm-back",
+      "series02-dark-mantle-upper-arm-front",
+      "series02-dark-mantle-forearm-back",
+      "series02-dark-mantle-forearm-front",
+      "series02-dark-mantle-hand-back",
+      "series02-dark-mantle-hand-front",
+      "series02-dark-mantle-thigh-back",
+      "series02-dark-mantle-thigh-front",
+      "series02-dark-mantle-shin-back",
+      "series02-dark-mantle-shin-front",
+      "series02-dark-mantle-foot-back",
+      "series02-dark-mantle-foot-front",
+      "series02-dark-mantle-mask",
+      "series02-dark-mantle-dreads",
+      "series02-dark-mantle-cape",
+      "series02-dark-mantle-shoulder-back",
+      "series02-dark-mantle-shoulder-front",
+      "series02-dark-mantle-gauntlet-back",
+      "series02-dark-mantle-gauntlet-front",
+      "series02-dark-mantle-belt",
+      "series02-dark-mantle-thigh-armor-back",
+      "series02-dark-mantle-thigh-armor-front",
+      "series02-dark-mantle-greave-back",
+      "series02-dark-mantle-greave-front"
+    ],
+    "weaponEntryIds": [
+      "user-series02-dark-mantle-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series02-dark-mantle-head",
+      "variantId": "series02-dark-mantle",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series02-dark-mantle/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 83.9,
+        "y": 24.72,
+        "width": 88.92,
+        "height": 75.6
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-torso",
+      "variantId": "series02-dark-mantle",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series02-dark-mantle/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 84.26,
+        "y": 78.0,
+        "width": 87.84,
+        "height": 115.2
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-pelvis",
+      "variantId": "series02-dark-mantle",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series02-dark-mantle/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 90.74,
+        "y": 158.64,
+        "width": 74.52,
+        "height": 90.72
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-upper-arm-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series02-dark-mantle/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 63.74,
+        "y": 89.16,
+        "width": 42.84,
+        "height": 69.48
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-upper-arm-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series02-dark-mantle/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 149.78,
+        "y": 89.16,
+        "width": 42.12,
+        "height": 69.48
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-forearm-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series02-dark-mantle/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 55.46,
+        "y": 139.2,
+        "width": 32.76,
+        "height": 62.64
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-forearm-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series02-dark-mantle/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 167.42,
+        "y": 139.2,
+        "width": 32.76,
+        "height": 62.64
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-hand-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series02-dark-mantle/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 54.02,
+        "y": 188.52,
+        "width": 34.92,
+        "height": 34.92
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-hand-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series02-dark-mantle/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 177.5,
+        "y": 188.52,
+        "width": 24.48,
+        "height": 34.92
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-thigh-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series02-dark-mantle/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 82.46,
+        "y": 180.96,
+        "width": 33.48,
+        "height": 94.68
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-thigh-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series02-dark-mantle/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.06,
+        "y": 180.96,
+        "width": 33.12,
+        "height": 94.68
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-shin-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series02-dark-mantle/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 74.18,
+        "y": 251.52,
+        "width": 35.28,
+        "height": 99.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-shin-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series02-dark-mantle/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 145.1,
+        "y": 251.52,
+        "width": 36.72,
+        "height": 99.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-foot-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series02-dark-mantle/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 63.74,
+        "y": 333.96,
+        "width": 35.64,
+        "height": 31.32
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-foot-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series02-dark-mantle/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 154.1,
+        "y": 333.96,
+        "width": 41.04,
+        "height": 30.96
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-dark-mantle-mask",
+      "variantId": "series02-dark-mantle",
+      "slot": "mask",
+      "name": "Biomask sombre à front allongé",
+      "src": "/assets/user-variants/series02-dark-mantle/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 98.12,
+        "y": 17.16,
+        "width": 59.76,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-dreads",
+      "variantId": "series02-dark-mantle",
+      "slot": "dreads",
+      "name": "Longs dreadlocks noirs",
+      "src": "/assets/user-variants/series02-dark-mantle/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 87.662,
+        "y": 20.58,
+        "width": 80.676,
+        "height": 95.76
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-cape",
+      "variantId": "series02-dark-mantle",
+      "slot": "cape",
+      "name": "Mantelet de plaques et cape noire",
+      "src": "/assets/user-variants/series02-dark-mantle/cape.png",
+      "bone": "torso",
+      "z": 5,
+      "placement": {
+        "x": 45.83,
+        "y": 82.14,
+        "width": 164.34,
+        "height": 273.6
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-shoulder-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "shoulder-back",
+      "name": "Plaques arrière du mantelet — extraction native",
+      "src": "/assets/user-variants/series02-dark-mantle/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 69.734,
+        "y": 78.72,
+        "width": 44.82,
+        "height": 75.24
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-shoulder-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "shoulder-front",
+      "name": "Plaques avant du mantelet — extraction native",
+      "src": "/assets/user-variants/series02-dark-mantle/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 141.446,
+        "y": 78.72,
+        "width": 44.82,
+        "height": 75.24
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-gauntlet-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "gauntlet-back",
+      "name": "Brassard sombre arrière",
+      "src": "/assets/user-variants/series02-dark-mantle/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 49.43681,
+        "y": 145.64391,
+        "width": 43.58237,
+        "height": 57.67218
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-gauntlet-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "gauntlet-front",
+      "name": "Brassard sombre avant",
+      "src": "/assets/user-variants/series02-dark-mantle/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 162.98081,
+        "y": 145.64391,
+        "width": 43.58237,
+        "height": 57.67218
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-belt",
+      "variantId": "series02-dark-mantle",
+      "slot": "belt",
+      "name": "Ceinture de crocs",
+      "src": "/assets/user-variants/series02-dark-mantle/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 84.674,
+        "y": 171.06,
+        "width": 86.652,
+        "height": 51.3
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-thigh-armor-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "thigh-armor-back",
+      "name": "Panneau de cuir arrière",
+      "src": "/assets/user-variants/series02-dark-mantle/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 83.18,
+        "y": 191.58,
+        "width": 43.326,
+        "height": 68.4
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-thigh-armor-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "thigh-armor-front",
+      "name": "Panneau de cuir avant",
+      "src": "/assets/user-variants/series02-dark-mantle/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 129.494,
+        "y": 191.58,
+        "width": 43.326,
+        "height": 68.4
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-greave-back",
+      "variantId": "series02-dark-mantle",
+      "slot": "greave-back",
+      "name": "Bandes de jambe arrière",
+      "src": "/assets/user-variants/series02-dark-mantle/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 74.24134,
+        "y": 278.68658,
+        "width": 43.27532,
+        "height": 78.86685
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-dark-mantle-greave-front",
+      "variantId": "series02-dark-mantle",
+      "slot": "greave-front",
+      "name": "Bandes de jambe avant",
+      "src": "/assets/user-variants/series02-dark-mantle/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 138.48334,
+        "y": 278.68658,
+        "width": 43.27532,
+        "height": 78.86685
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series02-dark-mantle-weapon-1",
+      "label": "Lames courbes de poignet sombres · Chasseur sombre au mantelet de lames",
+      "family": "wristblades",
+      "character": "Chasseur sombre au mantelet de lames",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series02-dark-mantle-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-dark-mantle-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-dark-mantle-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3291e399f0b3d5ab273ca916494cfdd0.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series02-dark-mantle-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png",
+      "width": 50,
+      "height": 169,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 49,
+        "height": 168
+      },
+      "pivot": {
+        "x": 17.5,
+        "y": 6.76
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 68,
+        "rotationDegrees": -18,
+        "status": "working-placement"
+      },
+      "sha256": "12e390c343488d3e26fb3a3f1ca8295bf4284589f1750375656177228740234e",
+      "bytes": 13284,
+      "referenceIds": [
+        "series02-dark-mantle-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series02-dark-mantle",
+    "sourceKitSha256": "ee060d8be4347e2276968042ead7ef67723c0fb22e6237176acad44a82b83c2f",
+    "equipmentSources": {},
+    "fullCrop": [
+      46,
+      11,
+      453,
+      982
+    ],
+    "bodyCrop": [
+      522,
+      43,
+      415,
+      950
+    ],
+    "sourceBodySize": [
+      415,
+      950
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 12,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/head.png",
+        "width": 247,
+        "height": 210,
+        "sha256": "71187587dcdb4b463644a854d86cc138af1e4a6c7ba5a4573f488eaaca9d251e",
+        "bytes": 62836,
+        "visiblePixels": 22454,
+        "transparentPixels": 29416,
+        "bounds": [
+          0,
+          0,
+          247,
+          210
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/torso.png",
+        "width": 244,
+        "height": 320,
+        "sha256": "27e237f9566a5895e9cca9cd67860934d84938187f0f65489c4cf852555e162b",
+        "bytes": 116540,
+        "visiblePixels": 46720,
+        "transparentPixels": 31360,
+        "bounds": [
+          0,
+          0,
+          244,
+          320
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/pelvis.png",
+        "width": 207,
+        "height": 252,
+        "sha256": "b7fe77012f62118f784f86c8cd8602ebe42c9d822455b26999bb73cef54576fc",
+        "bytes": 58063,
+        "visiblePixels": 23537,
+        "transparentPixels": 28627,
+        "bounds": [
+          0,
+          0,
+          207,
+          252
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/upper-arm-back.png",
+        "width": 119,
+        "height": 193,
+        "sha256": "d791e054f55794cafd476fe745018b4b4590888a16b21879dcbb5e48a1879389",
+        "bytes": 29614,
+        "visiblePixels": 11150,
+        "transparentPixels": 11817,
+        "bounds": [
+          0,
+          0,
+          119,
+          193
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/upper-arm-front.png",
+        "width": 117,
+        "height": 193,
+        "sha256": "30a15e78b74dd2a924500109efcdae9f0aac9421ae1d4303df6019e053d3edde",
+        "bytes": 30691,
+        "visiblePixels": 11269,
+        "transparentPixels": 11312,
+        "bounds": [
+          0,
+          0,
+          117,
+          193
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/forearm-back.png",
+        "width": 91,
+        "height": 174,
+        "sha256": "c699883b819b84aa2797a991a70adfc91db370eb3dd3c1bff1a8e82597e8c64e",
+        "bytes": 22992,
+        "visiblePixels": 8177,
+        "transparentPixels": 7657,
+        "bounds": [
+          0,
+          0,
+          91,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/forearm-front.png",
+        "width": 91,
+        "height": 174,
+        "sha256": "d22ca89ef2bbfb1535d9adbd5d95143384e9bd6dd0a372b92ec518e80e2d3a2a",
+        "bytes": 22530,
+        "visiblePixels": 8034,
+        "transparentPixels": 7800,
+        "bounds": [
+          0,
+          0,
+          91,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/hand-back.png",
+        "width": 97,
+        "height": 97,
+        "sha256": "e4c1604fc9973372b5c80ebff53a1417c8dbf31ecf5447199d68c2ddc84d3146",
+        "bytes": 10995,
+        "visiblePixels": 3473,
+        "transparentPixels": 5936,
+        "bounds": [
+          0,
+          0,
+          97,
+          97
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/hand-front.png",
+        "width": 68,
+        "height": 97,
+        "sha256": "b90457b2438882e16602d06b628d0a843d46eb0ee775fe0078b72d0ca9668ed2",
+        "bytes": 10883,
+        "visiblePixels": 3536,
+        "transparentPixels": 3060,
+        "bounds": [
+          0,
+          0,
+          68,
+          97
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/thigh-back.png",
+        "width": 93,
+        "height": 263,
+        "sha256": "1cfbe477d9856216fabb14210882cf798be2a488bebc2067765905f75ad899bc",
+        "bytes": 42455,
+        "visiblePixels": 16895,
+        "transparentPixels": 7564,
+        "bounds": [
+          0,
+          0,
+          93,
+          263
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/thigh-front.png",
+        "width": 92,
+        "height": 263,
+        "sha256": "44464723cabb52b7bf6b67fcbc11ee944a897f4ab739795239044637210d5689",
+        "bytes": 42646,
+        "visiblePixels": 16977,
+        "transparentPixels": 7219,
+        "bounds": [
+          0,
+          0,
+          92,
+          263
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/shin-back.png",
+        "width": 98,
+        "height": 275,
+        "sha256": "845698aa209f5c380dc72dc3841a81b417156db86887e808d42d81b5c22e37b5",
+        "bytes": 41562,
+        "visiblePixels": 16166,
+        "transparentPixels": 10784,
+        "bounds": [
+          0,
+          0,
+          98,
+          275
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/shin-front.png",
+        "width": 102,
+        "height": 275,
+        "sha256": "899f46a29de0954ea20a522df11624f41f15596d048082a02578bbe088a83f95",
+        "bytes": 43259,
+        "visiblePixels": 16696,
+        "transparentPixels": 11354,
+        "bounds": [
+          0,
+          0,
+          102,
+          275
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/foot-back.png",
+        "width": 99,
+        "height": 87,
+        "sha256": "bdb0e77ce7ec2453bc5f1e8ea2ea379790a7d907db6fd6c087f8da2b7a275f34",
+        "bytes": 15446,
+        "visiblePixels": 5484,
+        "transparentPixels": 3129,
+        "bounds": [
+          0,
+          0,
+          99,
+          87
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/foot-front.png",
+        "width": 114,
+        "height": 86,
+        "sha256": "856dbf0c5b73a5b3c3812ff488d50fab113aaebebe40578e6038f3c7fd294576",
+        "bytes": 17164,
+        "visiblePixels": 6025,
+        "transparentPixels": 3779,
+        "bounds": [
+          0,
+          0,
+          114,
+          86
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/mask.png",
+        "width": 175,
+        "height": 193,
+        "sha256": "0992d953e1562193fb24b94a471b8751a2f6b9deb959d476ec937299bc1b675d",
+        "bytes": 59544,
+        "visiblePixels": 21967,
+        "transparentPixels": 11808,
+        "bounds": [
+          0,
+          0,
+          175,
+          193
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/dreads.png",
+        "width": 214,
+        "height": 243,
+        "sha256": "81337be55523531c98e0f3374026941d64068e005396bfbd2c48bc9361f8fcc0",
+        "bytes": 74594,
+        "visiblePixels": 28663,
+        "transparentPixels": 23339,
+        "bounds": [
+          0,
+          0,
+          214,
+          243
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/cape.png",
+        "width": 290,
+        "height": 541,
+        "sha256": "1161140d5760e20d395d77e1185e90d530337840897aece75022863c6ec50242",
+        "bytes": 198968,
+        "visiblePixels": 93738,
+        "transparentPixels": 63152,
+        "bounds": [
+          0,
+          0,
+          290,
+          541
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/shoulder-back.png",
+        "width": 141,
+        "height": 209,
+        "sha256": "ff8410abfb7d5211c9d46d72a5b30d80877b3790a43789f6dd597e885ba5a4ce",
+        "bytes": 46949,
+        "visiblePixels": 19507,
+        "transparentPixels": 9962,
+        "bounds": [
+          0,
+          0,
+          141,
+          209
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/shoulder-front.png",
+        "width": 133,
+        "height": 176,
+        "sha256": "777b99e7e62e790fb1fb990f2e6d8c7e18acf407baa77feda1cb26ca071f4f43",
+        "bytes": 31237,
+        "visiblePixels": 12789,
+        "transparentPixels": 10619,
+        "bounds": [
+          0,
+          0,
+          133,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/gauntlet-back.png",
+        "width": 129,
+        "height": 187,
+        "sha256": "c1078bd76e51c3a77807e9209ec96ceb5bb12481656c5107b21802ce5cf4e2d4",
+        "bytes": 30120,
+        "visiblePixels": 10933,
+        "transparentPixels": 13190,
+        "bounds": [
+          9,
+          7,
+          124,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/gauntlet-front.png",
+        "width": 142,
+        "height": 194,
+        "sha256": "9bcfd89952fdf1d87a72c138941b9e7a1529b9a37a36b72973bd69ac1dae2b8d",
+        "bytes": 34999,
+        "visiblePixels": 12287,
+        "transparentPixels": 15261,
+        "bounds": [
+          8,
+          9,
+          141,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/belt.png",
+        "width": 251,
+        "height": 125,
+        "sha256": "e57c1841f05a4eabb4826e478317057bf775b9ac18a89714ae555c3314d5906d",
+        "bytes": 52644,
+        "visiblePixels": 19408,
+        "transparentPixels": 11967,
+        "bounds": [
+          0,
+          0,
+          251,
+          125
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/thigh-armor-back.png",
+        "width": 131,
+        "height": 171,
+        "sha256": "1bbd02e735751200e18bfb5bb5766c82ae3a453c508f7667f6d45c9720f6583a",
+        "bytes": 33626,
+        "visiblePixels": 12870,
+        "transparentPixels": 9531,
+        "bounds": [
+          0,
+          0,
+          131,
+          171
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/thigh-armor-front.png",
+        "width": 139,
+        "height": 170,
+        "sha256": "32f8d5e02a12fcac323303604c3e85d4dc559fc5bc6a3d5729637d4e337cbe68",
+        "bytes": 37560,
+        "visiblePixels": 13988,
+        "transparentPixels": 9642,
+        "bounds": [
+          0,
+          0,
+          139,
+          170
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/greave-back.png",
+        "width": 117,
+        "height": 219,
+        "sha256": "1b1cfa64acc5359d1bfac6711ff84703f2135529e38d185f6dd2ebea049c8c72",
+        "bytes": 36765,
+        "visiblePixels": 13928,
+        "transparentPixels": 11695,
+        "bounds": [
+          9,
+          3,
+          115,
+          215
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/greave-front.png",
+        "width": 111,
+        "height": 212,
+        "sha256": "2f2cb12bcb02eb1d99ae58abdaa6f1f8ef9d53b7f81bfd0b1cf77ca9837fbe4e",
+        "bytes": 36277,
+        "visiblePixels": 14088,
+        "transparentPixels": 9444,
+        "bounds": [
+          1,
+          2,
+          105,
+          209
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-dark-mantle/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "119c07f1227f993f302770bc367d54b33e5b119fc610cef257a4080dae79d21c",
+        "bytes": 1295859,
+        "visiblePixels": 612327,
+        "transparentPixels": 960537,
+        "bounds": [
+          183,
+          69,
+          840,
+          1461
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png",
+        "width": 50,
+        "height": 169,
+        "sha256": "12e390c343488d3e26fb3a3f1ca8295bf4284589f1750375656177228740234e",
+        "bytes": 13284,
+        "visiblePixels": 4596,
+        "transparentPixels": 3854,
+        "bounds": [
+          0,
+          0,
+          50,
+          169
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "series": "series02",
+    "sourceReferenceSha256": "c290bd0116f3a8211690d82779987eaf9021892cd452420015cb4f61e79f52b6",
+    "layoutSha256": "b3f4044a4b15cff3ef7a2dc491561f538b865e40390e9dbadaa7a340efa9320b"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "requestedCharacters": 18,
+  "generatedCharacters": 16,
+  "requestedMaskAppearances": 12,
+  "generatedMaskAppearances": 11,
+  "missing": [
+    {
+      "id": "series02-red-marked-blades",
+      "name": "Chasseur aux marques rouges et deux lames",
+      "status": "generation-blocked",
+      "outputFile": null,
+      "reason": "Le générateur a refusé la sortie initiale et une demande de sous-couche plus couvrante. Aucun personnage générique substitué.",
+      "referencePreserved": true
+    },
+    {
+      "id": "series02-radiant-dreads",
+      "name": "Biomask à yeux rouges et dreadlocks rayonnants",
+      "status": "generation-blocked",
+      "outputFile": null,
+      "reason": "Le générateur a refusé la sortie initiale et une demande de sous-couche plus couvrante. Aucun personnage générique substitué.",
+      "referencePreserved": true
+    },
+    {
+      "id": "series02-mask-predator-skull",
+      "name": "Predator Skull — planche de masques",
+      "status": "generation-blocked",
+      "outputFile": null,
+      "reason": "Sortie refusée par le générateur. Aucune image ni entrée fictive.",
+      "referencePreserved": true
+    }
+  ],
+  "notComplete": [
+    "Animation spécifique de déplacement/combat des deux montures",
+    "États animés Falmer ouvert-fermé",
+    "Corps découverts fidèles des variantes noir-rouge et mécanique bleu acier",
+    "Arme à feu complète de la référence bleu acier : source tronquée"
+  ],
+  "artValidation": "generated-unvalidated; all images remain candidates, not certified 1:1"
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "series02-bronze-archer",
+    "initial": {
+      "status": "fulfilled"
+    },
+    "revised": null,
+    "final": null
+  },
+  {
+    "id": "series02-red-marked-blades",
+    "initial": {
+      "status": "rejected",
+      "reason": "first-batch-no-returned-result-no-reason-retained"
+    },
+    "revised": {
+      "status": "rejected",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID ed712334-6479-4b2c-a049-ca078075a768.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    "final": null
+  },
+  {
+    "id": "series02-engraved-spikes",
+    "initial": {
+      "status": "fulfilled",
+      "value": {
+        "id": "series02-engraved-spikes",
+        "path": "/workspace/scratch/ad29897732af/generated_images/exec-eadbbf73-7a07-4f0a-991b-851ba4d76300.png"
+      }
+    },
+    "revised": null,
+    "final": null
+  },
+  {
+    "id": "series02-blue-horns",
+    "initial": {
+      "status": "rejected",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID e9ea43f4-88e8-40e2-9388-c77b58779107. safety_violations=[sexual].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"sexual\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    "revised": {
+      "status": "fulfilled",
+      "value": {
+        "id": "series02-blue-horns",
+        "path": "/workspace/scratch/ad29897732af/generated_images/exec-1015f6d2-2248-434b-a20a-068f72858628.png"
+      }
+    },
+    "final": null
+  },
+  {
+    "id": "series02-rhino-rider",
+    "initial": {
+      "status": "fulfilled",
+      "value": {
+        "id": "series02-rhino-rider",
+        "path": "/workspace/scratch/ad29897732af/generated_images/exec-b4f08675-674e-499a-a59b-f47968f60957.png"
+      }
+    },
+    "revised": null,
+    "final": null
+  },
+  {
+    "id": "series02-radiant-dreads",
+    "initial": {
+      "status": "rejected",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID eed73872-17c9-4f15-8e32-674f14a7204d.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    "revised": null,
+    "final": {
+      "status": "rejected",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 5b0a5a1c-d7d5-4653-a2d6-459f84b3a316.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    }
+  },
+  {
+    "id": "series02-biomech-rider",
+    "initial": {
+      "status": "fulfilled",
+      "value": {
+        "id": "series02-biomech-rider",
+        "path": "/workspace/scratch/ad29897732af/generated_images/exec-5fadf43b-dd2a-4ffc-8e8c-f35deb94f067.png"
+      }
+    },
+    "revised": null,
+    "final": {
+      "status": "fulfilled",
+      "value": {
+        "id": "series02-biomech-rider",
+        "path": "/workspace/scratch/ad29897732af/generated_images/exec-e233de02-3bb0-4dad-9107-3b3f0c37e502.png"
+      }
+    }
+  },
+  {
+    "id": "series02-crescent-axe",
+    "initial": {
+      "status": "fulfilled",
+      "value": {
+        "id": "series02-crescent-axe",
+        "path": "/workspace/scratch/ad29897732af/generated_images/exec-2cb12e8b-1640-45cb-9dd3-40c81d542b63.png"
+      }
+    },
+    "revised": null,
+    "final": null
+  },
+  {
+    "id": "series02-prey-cloaked",
+    "initial": {
+      "status": "fulfilled",
+      "value": {
+        "id": "series02-prey-cloaked",
+        "path": "/workspace/scratch/ad29897732af/generated_images/exec-4f73ac45-0b7a-460e-84d0-82babda0ded8.png"
+      }
+    },
+    "revised": null,
+    "final": null
+  },
+  {
+    "id": "series02-prey-bladed",
+    "initial": {
+      "status": "fulfilled",
+      "value": {
+        "id": "series02-prey-bladed",
+        "path": "/workspace/scratch/ad29897732af/generated_images/exec-776d8287-f8a4-4b8c-a59c-d66f3ee98504.png"
+      }
+    },
+    "revised": null,
+    "final": null
+  }
+]

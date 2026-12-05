@@ -27,6 +27,12 @@ const poseVariants = poseIds.map(id => {
 });
 const first = poseVariants[0];
 const posesOnly = process.env.USER_VARIANTS_POSES_ONLY === '1';
+const requestedPresetIds = process.env.USER_VARIANTS_PRESET_IDS?.split(',').filter(Boolean);
+const presetVariants = requestedPresetIds ? requestedPresetIds.map(id => {
+  const variant = catalogue.variants.find(item => item.id === id);
+  assert.ok(variant, `Preset review variant ${id} must be installed`);
+  return variant;
+}) : catalogue.variants;
 const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/user-hunter-variants.fixture.tsx'],
   bundle: true, write: false, jsx: 'automatic', platform: 'browser', target: 'es2022', external: ['/game/*','/assets/*'],
   outfile: '/tmp/user-variant-browser/fixture.js', logLevel: 'silent',
@@ -106,7 +112,7 @@ try {
   await scenario('Installed presets are admitted and reviewed native PNGs load correctly', async () => {
     const count = await page.locator('[data-user-variant-select] option').count();
     assert.equal(count,catalogue.variants.length+1);
-    for (const variant of posesOnly ? poseVariants : catalogue.variants) {
+    for (const variant of posesOnly ? poseVariants : presetVariants) {
       await select(variant.id);
       assert.equal((await state()).appearance.userVariant.variantId,variant.id);
       assert.equal(await page.locator('[data-user-fixture-rig] [data-rig-slot^="user-variant-"]').count(),variant.defaultPartIds.length);
@@ -189,6 +195,44 @@ try {
     await page.reload({ waitUntil: 'domcontentloaded' });await ready();assert.deepEqual((await state()).appearance.userVariant,expected);
     await capture(first.id+'-mixed-'+foreign.slot);
     await page.locator('[data-user-variant-reset]').click();await ready();
+  });
+  const accessoryOwnerIds = new Set((catalogue.accessoryCollections ?? []).map(collection => collection.id));
+  const accessoryParts = catalogue.parts.filter(part => accessoryOwnerIds.has(part.variantId));
+  if (accessoryParts.length) await scenario('Independent equipment uses the real editor, both scene renderers and durable saves without adding bodies', async () => {
+    await select(first.id);
+    for (const part of accessoryParts) {
+      await page.locator(`[data-user-part-slot="${part.slot}"]`).selectOption(part.id); await ready();
+      const expected = (await state()).appearance.userVariant;
+      assert.equal(expected.variantId, first.id);
+      assert.equal(expected.partOverrides[part.slot], part.id);
+      for (const scope of ['[data-user-fixture-rig]', '[data-user-homeworld-rig]']) {
+        const selected = page.locator(`${scope} img[data-rig-slot="user-variant-${part.slot}"]`);
+        assert.equal(await selected.getAttribute('src'), part.src);
+        await selected.evaluate(image => image.decode());
+      }
+      await page.locator('[data-user-accessory-references] summary').click();
+      assert.ok(await page.locator('[data-user-accessory-references]').textContent());
+      await page.reload({waitUntil:'domcontentloaded'}); await ready();
+      assert.deepEqual((await state()).appearance.userVariant, expected);
+      await capture(part.id+'-independent-equipment');
+      await page.locator('[data-user-variant-reset]').click(); await ready();
+    }
+  });
+  const mountedStudies = catalogue.variants.filter(variant => variant.mountStudy);
+  if (mountedStudies.length) await scenario('Mount studies open separately and leave the playable character and saved selection intact', async () => {
+    for (const variant of mountedStudies) {
+      await select(variant.id);
+      const before = (await state()).appearance.userVariant;
+      await page.getByRole('button',{name:'Étude de monture',exact:true}).click();
+      const source = page.locator('[data-user-variant-comparison="mount"] img');
+      await source.evaluate(image => image.decode());
+      assert.equal(await source.getAttribute('src'),variant.mountStudy.src);
+      assert.deepEqual((await state()).appearance.userVariant,before);
+      assert.ok(await page.locator('[data-user-mount-study]').textContent());
+      await page.locator('[data-user-variant-comparison="mount"]').screenshot({path:resolve(out,variant.id+'-mount-study.png')});
+      await page.getByRole('button',{name:'Pièces assemblées',exact:true}).click();
+    }
+    await select(first.id);
   });
   await scenario('The two silver-reference foot plates can be removed separately and survive campaign reload', async () => {
     const variant = catalogue.variants.find(item => item.id === 'ref11-silver-reference-sheet');
@@ -319,7 +363,7 @@ try {
 } catch(error){failure=String(error);console.error(error);}
 finally {
   if(page && failure) { try{await page.screenshot({path:resolve(out,'failure.png'),fullPage:true});}catch{} }
-  writeFileSync(resolve(out,'verification.json'),JSON.stringify({date:'2026-12-05',scope:posesOnly ? 'Native component pose inspection only' : 'Actual React editor, native PNG composition, campaign persistence and six rig poses; no artistic 1:1 certification or full mission completion',browser:version,status:failure?'FAIL':'PASS',catalogueSha256:createHash('sha256').update(JSON.stringify(catalogue)).digest('hex'),variants:catalogue.variants.map(v=>v.id),parts:catalogue.parts.length,completeImages,results,comparisons,recoveredPreviews,errors,missingAssets:[...missing],servedAssets:[...served].sort(),historicalAssetsReadFromHead:[...historical].filter(([,data])=>data).map(([path])=>path),expectedFailureInjection:[...expectedFailures],failure},null,2)+'\n');
+  writeFileSync(resolve(out,'verification.json'),JSON.stringify({date:'2026-12-05',scope:posesOnly ? 'Native component pose inspection only' : 'Actual React editor, native PNG composition, campaign persistence and six rig poses; no artistic 1:1 certification or full mission completion',browser:version,status:failure?'FAIL':'PASS',catalogueSha256:createHash('sha256').update(JSON.stringify(catalogue)).digest('hex'),variants:catalogue.variants.map(v=>v.id),reviewedPresetIds:(posesOnly?poseVariants:presetVariants).map(v=>v.id),parts:catalogue.parts.length,completeImages,results,comparisons,recoveredPreviews,errors,missingAssets:[...missing],servedAssets:[...served].sort(),historicalAssetsReadFromHead:[...historical].filter(([,data])=>data).map(([path])=>path),expectedFailureInjection:[...expectedFailures],failure},null,2)+'\n');
   await browser?.close();await new Promise(resolveClose=>server.close(resolveClose));
 }
 if(failure)process.exitCode=1;
