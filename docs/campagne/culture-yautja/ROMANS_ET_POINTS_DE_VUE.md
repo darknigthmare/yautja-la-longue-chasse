@@ -1,6 +1,6 @@
 # Romans et nouvelles : pensées, souvenirs et jugements
 
-[Référentiel culturel](README.md) · [Récits sous licence](JEUX_RECITS_ET_CLANS.md) · Recherche du 4 décembre 2026
+[Référentiel culturel](README.md) · [Récits sous licence](JEUX_RECITS_ET_CLANS.md) · Recherche du 5 décembre 2026
 
 **Attribuer une pensée à celui qui la pense.** Un personnage peut exposer ses préjugés comme des évidences ; un humain peut interpréter un geste sans en connaître le motif. Pour écrire une réaction yautja, conserver cette différence entre l'action, la conviction du personnage et ce que le récit permet effectivement d'établir.
 
@@ -57,6 +57,14 @@ Steve Perry indique que sa fille et lui avaient créé quelques termes pour leur
 **Pour les dialogues.** Relever chaque terme dans son œuvre et sa scène. Conserver séparément le vocabulaire des romans, la langue créée pour *Badlands* et les mots originaux de *La Longue Chasse*. Un son plausible ou une traduction répétée sur plusieurs sites ne suffit pas à lui donner une source.
 
 [Steve Perry, « Alien Creatures… », billet personnel du 27 décembre 2013](https://themanwhonevermissed.blogspot.com/2013/12/alien-creatures.html). Le billet porte sur sa propre contribution ; les créations ultérieures ont à documenter leur provenance. Voir aussi le [registre linguistique de la campagne](../LANGUE_YAUTJA.md).
+
+### Une pensée écrite et une parole entendue
+
+S. D. Perry explique le choix du point de vue Predator par l'adaptation de pages de comics où les chasseurs agissent sans dialogue ni récitatif. Steve Perry décrit leur projet d'intériorité, fondé sur les films et comics, pour rendre les personnages compréhensibles au lecteur. Ces témoignages de fabrication ne fournissent aucun nouveau passage de fiction ni une psychologie commune à tous les clans.
+
+Sources : [S. D. Perry, entretien du 5 septembre 2014, question sur la création de la culture](https://www.avpgalaxy.net/website/interviews/stephani-danelle-perry/) ; [Steve Perry, « Yautja », 29 octobre 2007](https://themanwhonevermissed.blogspot.com/2007/10/yautja.html). Paragraphes pertinents consultés dans l'index ; ouvertures directes indisponibles lors du contrôle.
+
+**Consigne originale pour nos créations.** Dans la fiche de production, séparer ce que le chasseur veut, ce que son geste montre, ce qu'il choisit de dire et ce que son partenaire comprend. Une intention écrite pour guider l'animateur ne devient pas automatiquement une réplique. Le partenaire peut lire une hésitation sans en connaître la cause ; sa réponse doit tenir compte de cette limite. Une scène silencieuse conserve ainsi une décision, tandis qu'une scène parlée donne à chaque interlocuteur une raison de révéler ou de retenir une information.
 
 ## 6. Anthologies : des choix éditoriaux à confronter à chaque nouvelle
 

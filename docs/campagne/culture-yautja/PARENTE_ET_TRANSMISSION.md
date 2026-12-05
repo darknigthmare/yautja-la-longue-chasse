@@ -27,6 +27,19 @@ Le feu de camp donne à voir comment naît cette proximité. [La scène et les g
 
 Pour écrire un accompagnement, préciser qui fixe l’objectif, qui conduit le novice sur place, qui doit revenir le chercher et ce que chacun attend du retour. Ces responsabilités peuvent être séparées. La [scène du préquel de Badlands](COMICS_ET_PRESTIGE.md#10-predator-badlands-nº-1--recevoir-une-tâche-avant-de-pouvoir-choisir-sa-chasse) donne un précédent situé ; les critères d’évaluation de notre novice doivent être écrits pour son clan.
 
+## Secourir, former et accorder une place
+
+Les biographies situées de [Stalker](JEUX_RECITS_ET_CLANS.md#stalker--survivre-à-deux-puis-trouver-une-place) et de [Snake](JEUX_RECITS_ET_CLANS.md#snake--accompagner-un-clan-sans-en-être-membre) donnent deux repères complémentaires. Le dossier lié conserve les faits et les liens vers les photographies des emballages ; les questions ci-dessous sont des **consignes originales pour notre campagne**.
+
+| Relation ou décision | Ce qu'il faut établir dans la scène |
+| --- | --- |
+| Secourir un proche | Ce que le personnage a perçu de son état, ce qu'il accepte d'interrompre et le geste d'aide effectivement possible. Cette aide ne décide pas à elle seule du jugement d'un acte antérieur. |
+| Former après une faute | L'objet à rendre ou le dommage à réparer, puis la personne qui accepte l'élève et ce qu'elle lui confie. La compétence reconnue et la confiance acquise peuvent progresser séparément. |
+| Embarquer comme observateur | Ce que le jeune doit relever, les limites de son intervention et celui qui recevra son compte rendu. L'autorisation de partir doit rester distincte du droit de choisir une proie. |
+| Accompagner un autre clan | L'engagement qui justifie la présence, son bénéficiaire et sa fin. Le compagnon peut partager la route sans partager tous les devoirs des membres du groupe. |
+
+**Proposition de direction.** Au retour, un aîné soutient le poignet blessé de son cadet pendant que celui-ci remet un outil pris sans accord à son propriétaire. L'aîné l'aide à tenir l'objet, puis le laisse répondre lui-même. Le propriétaire examine l'outil avant de décider s'il acceptera un apprentissage. Le soutien familial, la restitution et la décision d'enseigner ont chacun leur auteur et leur moment. La règle enfreinte et les suites possibles doivent être fixées pour ce clan ; cette scène proposée n'est pas implémentée.
+
 ## Parenté et fonction politique
 
 Pour notre campagne, préciser ce qu’un lien de parenté permet de réclamer et ce qu’il ne dispense pas de faire reconnaître. Un héritier, un commandant chargé d’une expédition et un membre du conseil peuvent avoir trois autorités différentes. La fiche de scène doit nommer celle qui intervient dans le conflit. Les [mandats et successions](JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée) distinguent les précédents de supports différents et les règles retenues pour le jeu.

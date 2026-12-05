@@ -4,7 +4,7 @@ Un ancien peut réserver une proie à un novice, se réserver une chasse pour lu
 
 ## Approfondissements par média
 
-Les nouvelles lectures du 4 décembre 2026 sont réparties entre [jeux et règles de chasse](JEUX_ET_REGLES_DE_CHASSE.md), [comics et prestige](COMICS_ET_PRESTIGE.md), et [romans et points de vue](ROMANS_ET_POINTS_DE_VUE.md). Chaque entrée précise le document effectivement consulté et sépare le fait de la proposition pour la campagne. Le [corpus et ses pistes](CORPUS_ET_PISTES.md) conserve les limites d'accès et les passages encore recherchés.
+Les approfondissements des 4 et 5 décembre 2026 sont répartis entre [jeux et règles de chasse](JEUX_ET_REGLES_DE_CHASSE.md), [comics et prestige](COMICS_ET_PRESTIGE.md), et [romans et points de vue](ROMANS_ET_POINTS_DE_VUE.md), avec les biographies NECA ci-dessous. Chaque entrée précise le document effectivement consulté et sépare le fait de la proposition pour la campagne. Le [corpus et ses pistes](CORPUS_ET_PISTES.md) conserve les limites d'accès et les passages encore recherchés.
 
 ## Qui mène, qui décide, qui peut contester
 
@@ -36,6 +36,26 @@ Une scène de remise d’arme demande aussi de préciser si l’objet est prêt�
 **Ce que raconte une armure.** Dans la notice du DLC Bionic, IllFonic associe la prothèse cybernétique au retour d’un chasseur gravement blessé. La notice d’Exiled décrit un individu qui a étudié des guerriers du Pacifique et adapté son équipement à ses rencontres. Pour la personnalisation, rattacher un bras de remplacement à une blessure et une pièce empruntée à un voyage précis. Selon le cas, la même silhouette évoque la survie, un adversaire admiré ou une ruse personnelle. [IllFonic, fiches Bionic et Exiled](https://predator.illfonic.com/)
 
 **Ce que les sources laissent ouvert.** Les œuvres citées donnent des exemples de soins, de transmission, de distinctions et de vie commune à bord. Elles laissent à construire une grande partie de la vie des foyers, du marché, des ateliers et des chenils de notre cité. Pour chacun, écrire une coutume locale avec un bénéficiaire et une conséquence visible. Dans une scène originale au chenil du hub, la maîtresse de meute confie la longe au novice qui sait reconnaître le chien blessé et annule la sortie s’il l’ignore. Cette règle s’applique à son chenil.
+
+## Deux biographies NECA : accueil et engagements entre groupes
+
+Ces notices appartiennent aux figurines **Ultimate**, collection *Predator 2 — 30th Anniversary*. Elles développent des individus de la scène du vaisseau ; les événements qu'elles racontent ne sont pas montrés dans le film. Les biographies imprimées ont été lues sur les photographies des dos de boîte indiquées ci-dessous.
+
+### Stalker : survivre à deux puis trouver une place
+
+La biographie fait fuir Stalker et Boar après l'attaque d'un clan rival. Ils survivent en comptant l'un sur l'autre et deviennent voleurs. Stalker prépare les plans, Boar privilégie l'exécution. Greyback les surprend en train de le voler, puis choisit de les former. Leur présence à Los Angeles est d'abord celle d'observateurs. Le duo finit par travailler hors monde sur des missions de protection, d'extraction et de chasse aux trophées. Ce parcours appartient à cette biographie NECA.
+
+**Pour une création originale.** Préciser ce que chaque partenaire prépare, vérifie et peut contester. Un rôle complémentaire ne résume pas toute sa personnalité. Si une autorité choisit d'enseigner après une faute, écrire séparément la restitution, la décision de former et la confiance à acquérir. Pour un départ comme observateur, donner une tâche de repérage et son destinataire. La seule présence sur le terrain ne confère pas au personnage le mérite d'une mise à mort.
+
+Accès : *Ultimate Stalker Predator*, nº 03, [galerie Toyark de Joe Moore, 10 février 2021](https://www.toyark.com/2021/02/10/predator-2-ultimate-stalker-predator-figure-by-neca-toyark-photo-shoot-417636), [photo 002 du dos de boîte](https://www.toyark.com/wp-content/uploads/2021/02/NECA-Ultimate-Stalker-Predator-002.jpg). Texte de l'emballage examiné visuellement. Il s'agit du Stalker de la Lost Tribe, distinct du Stalker phosphorescent de la gamme d'hommages Kenner. Aucune procédure générale d'amnistie ou organisation économique complète ne découle de cette notice.
+
+### Snake : accompagner un clan sans en être membre
+
+Snake est présenté comme un assassin du Serpent Clan, où même son frère Viper peut être une menace. Des commanditaires négocient ses missions ; des Elders l'emploient dans leurs rivalités. Il accompagne parfois les chasses de la Lost Tribe sans en être un véritable membre. La biographie relie cette présence à une dette de Greyback envers le Serpent Clan, remboursable en trophées hors monde. Il s'agit du contexte de ce personnage dans la version NECA.
+
+**Pour une création originale.** Noter le motif de présence de chaque accompagnateur, la personne à qui il répond et la limite de son engagement. Un chef de terrain peut recevoir l'aide d'un spécialiste dont l'obligation vient d'ailleurs. Pour la remise d'une pièce, distinguer l'auteur de la prise, son propriétaire et le bénéficiaire de l'accord. Recevoir un trophée ne transfère automatiquement ni le mérite de la chasse ni le droit d'en mener une autre. L'[enquête sur la provenance](PROVENANCE_DES_TROPHEES.md) doit conserver ces distinctions.
+
+Accès : *Ultimate Snake Predator*, nº 09, produit **51426**, [page officielle NECA](https://store.necaonline.com/products/predator-2-ultimate-snake-7-inch-action-figure), [photographie officielle du dos de boîte, fichier 51426_PKG_2](https://store.necaonline.com/cdn/shop/files/51426_PKG_2.jpg?v=1738167589&width=1500). Texte examiné visuellement. La notice ne détaille ni l'origine ni le montant de la dette ; elle n'établit pas une économie commune à tous les clans. Ses éloges absolus des attaques du personnage ne donnent pas une indétectabilité garantie à notre IA.
 
 ## Honneur, faute et réparation
 

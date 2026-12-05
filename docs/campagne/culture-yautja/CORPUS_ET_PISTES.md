@@ -1,6 +1,6 @@
 # Corpus consulté et pistes de lecture
 
-[Référentiel culturel](README.md) · État de la recherche : 4 décembre 2026
+[Référentiel culturel](README.md) · État de la recherche : 5 décembre 2026
 
 **Cette bible sert à retrouver une preuve et à prendre une décision de création.** Chaque ajout doit indiquer l'œuvre, le personnage, le document réellement consulté et ce qu'il permet d'affirmer. Le statut d'accès compte : lire un passage, examiner une case, consulter un manuel et lire une annonce ne donnent pas les mêmes informations.
 
@@ -89,6 +89,20 @@ Les dossiers [comics](COMICS_ET_PRESTIGE.md), [gestes](GESTES_ET_VOIX.md), [grou
 Les aperçus du nº 4 de *Black, White & Blood* ont également été examinés : le contexte disponible ne suffit pas à ajouter une règle de trahison entre partenaires ou d'abandon des animaux blessés. Les interprétations de narrateurs restent attribuées. Les images consultées ne sont pas redistribuées dans le dépôt.
 
 **Attributions corrigées sans changer la progression du projet.** « San Drad Queen Mother », les antécédents précis de Ny'ytap, les fonctions de l'Adjutant dans *Hunter's Planet* et l'interdiction attribuée au roman *Prey* sont suivis avec leur niveau de preuve. Les [lectures romanesques à compléter](ROMANS_ET_POINTS_DE_VUE.md#lectures-à-compléter-avant-daffirmer-davantage) et le dossier Capcom permettent de retrouver ce qui reste à vérifier. Une règle de notre clan peut être conservée comme telle sans attendre la confirmation de cette attribution.
+
+## Approfondissement : appartenance, coopération et langage
+
+Contrôle documentaire du **5 décembre 2026**. Les dossiers liés portent les résumés factuels et les sources précises ; cette table indique l'accès réellement obtenu.
+
+| Document | Accès réellement obtenu | Dossier d'application |
+| --- | --- | --- |
+| NECA, *Ultimate Stalker* et *Ultimate Snake*, collection *Predator 2 — 30th Anniversary* | Deux biographies imprimées lues sur les photographies des dos de boîte. Il s'agit de récits sous licence, pas de nouvelles scènes du film. | [Appartenance et engagements](JEUX_RECITS_ET_CLANS.md#deux-biographies-neca--accueil-et-engagements-entre-groupes), [formation et place accordée](PARENTE_ET_TRANSMISSION.md#secourir-former-et-accorder-une-place). |
+| *Predator: Bloodshed* nº 3 et nº 4 | Trois planches de récit par numéro dans les aperçus officiels diffusés par AIPT ; numéros complets non lus. | [Actions coordonnées et interprétation humaine](COMICS_ET_PRESTIGE.md#15-predator-bloodshed-nº-3--une-coopération-sans-accord-vérifié). |
+| *Predator vs. Spider-Man*, Benjamin Percy | Déclaration de l'auteur dans la communication Marvel reprise par ComicsBeat ; aperçu du nº 1 examiné, série complète non lue. | [Caractérisation d'une exception individuelle](COMICS_ET_PRESTIGE.md#16-predator-vs-spider-man--situer-un-chasseur-conçu-comme-une-exception). |
+| S. D. Perry, entretien de 2014 ; Steve Perry, billet de 2007 | Passages indexés des témoignages de création ; aucun nouvel extrait de fiction obtenu par ces deux textes. | [Pensée écrite et parole entendue](ROMANS_ET_POINTS_DE_VUE.md#une-pensée-écrite-et-une-parole-entendue). |
+| Britton Watkins, entretien du 15 décembre 2025 | Sections de la transcription publique sur la parole, la grammaire et l'écriture ; quatre feuilles graphiques effectivement vues avec leurs transcriptions et gloses. Aucun prétendu décodage complet de l'alphabet. | [Langue et inscriptions](../LANGUE_YAUTJA.md#registre-imitation-et-documents-graphiques-de-badlands), [direction de la voix](GESTES_ET_VOIX.md#écrire-sur-une-arme-un-masque-ou-un-vêtement). |
+
+Les recherches complémentaires dans les aperçus romanesques n'ont pas établi de nouveau passage sur la vie des foyers ou les croyances funéraires. La dette située d'une notice ne suffit pas à définir le commerce de tous les clans. Les questions ci-dessous restent ouvertes ; elles peuvent donner lieu à des usages originaux explicitement attribués à la campagne.
 
 ## Questions encore ouvertes
 

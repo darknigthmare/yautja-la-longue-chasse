@@ -1,6 +1,6 @@
 # Culture et comportement des Yautja
 
-Chapitre de la [bible de campagne](../BIBLE_DE_CAMPAGNE.md) · 4 décembre 2026
+Chapitre de la [bible de campagne](../BIBLE_DE_CAMPAGNE.md) · 5 décembre 2026
 
 Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du congénère qu’il vient de tuer. Greyback s’avance et lui tend un vieux pistolet. Le groupe emporte son mort, Harrigan repart vivant. Pour écrire l’Ancien, il faut comprendre ce qu’il a reconnu chez l’adversaire. Remplacer « merci » par un grognement tout en lui faisant distribuer une prime raconterait une autre scène. [La scène expliquée par le studio de Stan Winston](https://www.stanwinstonschool.com/blog/predator-2-making-the-predator-suits)
 
@@ -13,6 +13,10 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Comparer les règles d'équipement, les objectifs de clan et les comportements des jeux | [Jeux, manuels et entretiens](JEUX_ET_REGLES_DE_CHASSE.md) |
 | Écrire une revendication collective, une réputation ou une prise décevante | [Comics, préquel de Badlands et niveaux d’accès](COMICS_ET_PRESTIGE.md) |
 | Distinguer une pensée yautja, un préjugé et une interprétation humaine | [Romans, nouvelles et points de vue](ROMANS_ET_POINTS_DE_VUE.md) |
+| Écrire la présence d'un visiteur, une dette entre groupes ou un observateur en formation | [Biographies NECA de Stalker et Snake](JEUX_RECITS_ET_CLANS.md#deux-biographies-neca--accueil-et-engagements-entre-groupes), [scène de la pièce promise](RELECTURE_DES_CREATIONS.md#la-pièce-promise--présence-dette-et-mérite) |
+| Faire coopérer deux personnages sans leur prêter un accord compris | [Bloodshed nº 3](COMICS_ET_PRESTIGE.md#15-predator-bloodshed-nº-3--une-coopération-sans-accord-vérifié) |
+| Séparer l'intention de jeu d'acteur, la réplique et ce que l'autre comprend | [Intériorité et parole](ROMANS_ET_POINTS_DE_VUE.md#une-pensée-écrite-et-une-parole-entendue) |
+| Choisir une forme d'adresse ou documenter une inscription | [Langue, graphies et quatre feuilles de Watkins](../LANGUE_YAUTJA.md#registre-imitation-et-documents-graphiques-de-badlands) |
 | Retrouver les documents effectivement consultés et les lectures encore ouvertes | [Corpus, animation et pistes de recherche](CORPUS_ET_PISTES.md) |
 | Dessiner un visage ou une pose, animer un déplacement, enregistrer une voix | [Gestes, mouvement, jeu masqué, mandibules et voix](GESTES_ET_VOIX.md) |
 | Donner au son un émetteur, au chant des pratiquants et à la musique une fonction | [Musique, chants et écoute](GESTES_ET_VOIX.md#chant-musique-et-sons-que-le-personnage-peut-entendre) |

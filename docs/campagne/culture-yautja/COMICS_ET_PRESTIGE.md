@@ -1,8 +1,8 @@
 # Comics : mérite, réputation et conduite du groupe
 
-[Référentiel culturel](README.md) · [Clans en conflit](CLANS_EN_CONFLIT.md) · Recherche du 4 décembre 2026
+[Référentiel culturel](README.md) · [Clans en conflit](CLANS_EN_CONFLIT.md) · Recherche du 5 décembre 2026
 
-**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales, quatre planches lettrées du préquel de *Badlands*, les aperçus des nº 1 de *Predator vs. Black Panther* et *Predator vs. Wolverine*, ainsi que des extraits des nº 2 et 3 de *Black, White & Blood*. Les limites de lecture de chaque entrée restent indiquées.
+**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales, quatre planches lettrées du préquel de *Badlands*, les aperçus des nº 1 de *Predator vs. Black Panther* et *Predator vs. Wolverine*, ainsi que des extraits des nº 2 et 3 de *Black, White & Blood* et des nº 3 et 4 de *Bloodshed*. Les limites de lecture de chaque entrée restent indiquées.
 
 ## 1. Aliens vs. Predator: Fire and Stone nº 1 — contester la revendication d'un compagnon
 
@@ -121,6 +121,26 @@ Dans *Black, White & Blood* nº 3, une jeune humaine chasse un crocodile. Deux c
 Accès : Joe Kelly et Álvaro López, [aperçu du nº 3 diffusé par AIPT](https://aiptcomics.com/2025/09/19/marvel-preview-predator-black-white-blood-3/) ; [sommaire, fichier 2](https://aiptcomics.com/wp-content/uploads/2025/09/PREDATORBLKWHBL2025003_Preview-2.jpeg), [chasse, fichier 3](https://aiptcomics.com/wp-content/uploads/2025/09/PREDATORBLKWHBL2025003_Preview-3.jpeg) et [échange de gestes, fichier 4](https://aiptcomics.com/wp-content/uploads/2025/09/PREDATORBLKWHBL2025003_Preview-4.jpeg). Les fichiers `Preview-2` à `8` ont été examinés ; seuls 3–4 concernent cette partie de *Bloodwood*. Numéro complet non lu.
 
 **Contrôle des sommaires.** Les crédits suivent les sommaires imprimés ; les annonces des deux pages d'aperçu présentent des attributions discordantes.
+
+## 15. Predator: Bloodshed nº 3 — une coopération sans accord vérifié
+
+Le chasseur et plusieurs humains affrontent les mêmes mercenaires. Les humains annoncent entre eux une trêve temporaire et prévoient de se retourner ensuite contre lui. Sara lui propose une coopération ; sa réponse est un cri. Les humains doutent qu’il comprenne. Lorsqu’elle projette un adversaire vers lui, il le transperce à la lance. L’action coordonnée est visible ; la compréhension de l’anglais et l’acceptation des conditions humaines restent inconnues. Le locuteur du cartouche final n’est pas identifié dans l’extrait.
+
+**Pour une rencontre originale.** Donner au partenaire une action que le chasseur peut percevoir et exploiter. Distinguer l’aide effectivement reçue, les intentions prêtées à l’autre et l’engagement reconnu. Une passe réussie peut rendre possible un second geste commun ; la durée de la confiance doit ensuite avoir sa propre scène. Cette proposition de jeu ne transforme pas le cri du personnage en accord traduit.
+
+Accès : Jordan Morris ; Roland Boschi et Ruairí Coleman crédités au dessin ; [aperçu officiel du nº 3 diffusé par AIPT le 23 avril 2026](https://aiptcomics.com/2026/04/23/exclusive-marvel-preview-predator-bloodshed-3/). Couverture et trois planches lettrées examinées, fichiers `Preview-2` à `Preview-4` pour le récit ; numéro complet non lu. [Encerclement](https://i0.wp.com/aiptcomics.com/wp-content/uploads/2026/04/PREDATORBLOOD2026003_Preview-2.jpeg?resize=674%2C1024&ssl=1), [proposition et doute humains](https://i0.wp.com/aiptcomics.com/wp-content/uploads/2026/04/PREDATORBLOOD2026003_Preview-3.jpeg?resize=674%2C1024&ssl=1), [projection et coup de lance](https://i0.wp.com/aiptcomics.com/wp-content/uploads/2026/04/PREDATORBLOOD2026003_Preview-4.jpeg?resize=674%2C1024&ssl=1). Ces repères ne sont pas des folios imprimés.
+
+**Complément du nº 4 : préparer l’espace.** Un intervenant humain rapporte l’hypothèse des techniciens : les appareils formeraient un réseau d’énergie. L’un apparaît sur une image de surveillance du toit. Un transport explose au-dessus du bâtiment, où un champ géométrique est visible. Le chasseur traverse ensuite le plafond vers les spectateurs. La pose du dispositif n’est pas montrée et l’explication technique reste attribuée aux humains. Pour une création, donner une conséquence visible aux voies de sortie et à l’angle d’entrée avant de fixer l’intention du chasseur.
+
+Accès : [aperçu officiel du nº 4 diffusé par AIPT le 15 mai 2026](https://aiptcomics.com/2026/05/15/marvel-preview-predator-bloodshed-4/), trois planches `Preview-2` à `Preview-4` examinées ; [appareil et interprétation](https://i0.wp.com/aiptcomics.com/wp-content/uploads/2026/05/PREDATORBLOOD2026004_Preview-2.jpeg?resize=740%2C1124&ssl=1), [transport et champ](https://i0.wp.com/aiptcomics.com/wp-content/uploads/2026/05/PREDATORBLOOD2026004_Preview-3.jpeg?resize=740%2C1124&ssl=1), [entrée par le plafond](https://i0.wp.com/aiptcomics.com/wp-content/uploads/2026/05/PREDATORBLOOD2026004_Preview-4.jpeg?resize=740%2C1124&ssl=1). Numéro complet non lu ; le sort des spectateurs n’est pas établi par ces pages.
+
+## 16. Predator vs. Spider-Man — situer un chasseur conçu comme une exception
+
+Benjamin Percy présente **Skinner** comme un Yautja sans code et sans clan, conçu pour s’opposer à Peter Parker. Cette caractérisation appartient à l’intention déclarée de l’auteur pour cet individu du crossover Marvel. Elle ne décrit ni une procédure d’exil ni la manière dont tous les clans sanctionnent une transgression.
+
+**Pour un antagoniste original.** Définir les actes que le personnage choisit, la pratique qu’il refuse et ceux qui peuvent le juger. L’existence d’un chasseur explicitement exceptionnel ne permet pas d’attribuer sa conduite à tous les membres de l’espèce. Dans notre campagne, la désignation de renégat doit conserver sa preuve et son autorité de jugement.
+
+Accès : [déclaration de Percy dans la communication Marvel reprise par ComicsBeat le 11 mars 2025](https://www.comicsbeat.com/preview-predator-vs-spider-man/). Témoignage d’auteur ; série complète non lue. Dans l’[aperçu du nº 1](https://aiptcomics.com/2025/04/18/marvel-preview-predator-vs-spider-man-1/), l’intervenant en combinaison de protection sur la scène de crime est Peter Parker infiltré. Cette séquence humaine ne documente aucune pratique de déguisement yautja.
 
 ## Choisir une scène de référence sans perdre sa portée
 
