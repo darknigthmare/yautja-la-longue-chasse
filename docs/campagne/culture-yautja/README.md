@@ -9,6 +9,7 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Choisir ce qu’un clan accepte, ce qu’un adversaire représente, ou ce qu’une mort exige | [Neuf films, scènes et contre-exemples](FILMS_ET_SCENES.md) |
 | Faire réagir celui qui porte le corps, le survivant ou l’Ancien qui les reçoit | [Qui a vu tomber le chasseur ?](RITES_ET_MEMOIRE.md#ceux-qui-ont-vu-tomber-le-chasseur) |
 | Écrire un renoncement, une reddition ou un témoin qui reparaît | [Quand le Yautja renonce à la prise](RENONCER_A_LA_PRISE.md) |
+| Écrire un captif qui attend, un surveillant qui se trompe ou un sauvetage disputé | [Les quatre planches de Captive](COMICS_ET_PRESTIGE.md#18-predator-captive--lattente-du-captif-et-les-hypothèses-de-ses-gardiens), [quête du chasseur derrière la vitre](RELECTURE_DES_CREATIONS.md#le-chasseur-derrière-la-vitre--sauver-quelquun-qui-a-son-propre-but) |
 | Écrire un apprenti, une chasseuse, un vétéran, un renégat ou un Enforcer | [Jeux, romans, comics et figurines sous licence](JEUX_RECITS_ET_CLANS.md) |
 | Comparer les règles d'équipement, les objectifs de clan et les comportements des jeux | [Jeux, manuels et entretiens](JEUX_ET_REGLES_DE_CHASSE.md) |
 | Écrire une revendication collective, une réputation ou une prise décevante | [Comics, préquel de Badlands et niveaux d’accès](COMICS_ET_PRESTIGE.md) |
@@ -19,6 +20,8 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Choisir une forme d'adresse ou documenter une inscription | [Langue, graphies et quatre feuilles de Watkins](../LANGUE_YAUTJA.md#registre-imitation-et-documents-graphiques-de-badlands) |
 | Retrouver les documents effectivement consultés et les lectures encore ouvertes | [Corpus, animation et pistes de recherche](CORPUS_ET_PISTES.md) |
 | Dessiner un visage ou une pose, animer un déplacement, enregistrer une voix | [Gestes, mouvement, jeu masqué, mandibules et voix](GESTES_ET_VOIX.md) |
+| Faire réagir le chasseur au comportement propre de sa proie | [Approche, rupture et nouvel appui](GESTES_ET_VOIX.md#faire-bouger-le-chasseur-en-réponse-à-sa-proie) |
+| Donner une raison à un équipement inspiré d’une autre culture | [Emissary dans Hunting Grounds](JEUX_ET_REGLES_DE_CHASSE.md#13-hunting-grounds--pourquoi-emissary-reprend-des-formes-humaines) |
 | Donner au son un émetteur, au chant des pratiquants et à la musique une fonction | [Musique, chants et écoute](GESTES_ET_VOIX.md#chant-musique-et-sons-que-le-personnage-peut-entendre) |
 | Écrire la réaction d’un novice chargé d’une tâche ordinaire | [Proposition aux Citernes et critères de relecture](RELECTURE_DES_CREATIONS.md#une-récupération-aux-citernes--ce-que-le-novice-veut-prouver) |
 | Monter un rite à trois, faire revenir un corps, décider du sort d’un disparu | [Quatza-Rij, soins possibles, mémoire et croyances du clan](RITES_ET_MEMOIRE.md) |
@@ -32,6 +35,7 @@ Dans le vaisseau de *Predator 2*, Harrigan est seul devant les chasseurs du cong
 | Mettre en conflit le but d'une intervention et le trophée désiré | [Moyens et objectifs d'Unleashed](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission), [proposition de rencontre](RELECTURE_DES_CREATIONS.md#la-prise-encore-vivante--quand-lintervention-change-de-but) |
 | Écrire une formation, une filiation ou l’admission d’un étranger | [Parenté, transmission et signes de famille](PARENTE_ET_TRANSMISSION.md) |
 | Rendre crédibles un dispensaire, une halte, un atelier, un chenil ou une réserve de vivres | [Corps, soins, repos et compagnons](CORPS_SOINS_ET_COMPAGNONS.md), [armure conservée dans South China Sea](ROMANS_ET_POINTS_DE_VUE.md#le-prologue-en-traduction-roumaine--une-armure-réparée-qui-garde-son-histoire) |
+| Écrire un soin entre compagnons et le retour d’un blessé | [Aide reçue et jugement du groupe](CORPS_SOINS_ET_COMPAGNONS.md#accepter-une-aide-et-répondre-de-ses-choix) |
 | Évoquer le Premier Chasseur dans les forges, la réserve ou The PIT | [Kaail, les Amengi et la mémoire de la révolte](ALPHA_ET_AMENGI.md) |
 | Déterminer ce qu’un chasseur a pu voir, entendre ou manquer | [Les modes du biomasque et les fausses pistes](PERCEPTION_ET_FAUSSES_PISTES.md), [la phrase imitée dans Hunters III](COMICS_ET_PRESTIGE.md#17-predator-hunters-iii-nº-1--repérer-la-source-dune-voix-imitée) |
 | Attribuer une prise, dater une relique ou écrire le geste de celui qui la donne | [Le parcours du pistolet Adolini et les droits sur un trophée](PROVENANCE_DES_TROPHEES.md) |

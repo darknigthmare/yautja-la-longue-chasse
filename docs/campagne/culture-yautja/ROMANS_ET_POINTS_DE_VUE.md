@@ -4,7 +4,7 @@
 
 **Attribuer une pensée à celui qui la pense.** Un personnage peut exposer ses préjugés comme des évidences ; un humain peut interpréter un geste sans en connaître le motif. Pour écrire une réaction yautja, conserver cette différence entre l'action, la conviction du personnage et ce que le récit permet effectivement d'établir.
 
-Les passages de fiction effectivement consultés sont identifiés ci-dessous : *Rift War*, le début de « The Titans », l'ouverture de *South China Sea* en traduction roumaine et un extrait promotionnel de *Forever Midnight*. Ils ne constituent pas une lecture intégrale des romans. Les aperçus commerciaux d'Everand ont été rendus par l'index de recherche ; l'ouverture directe des pages signalait une indisponibilité territoriale au moment du contrôle.
+Les passages de fiction effectivement consultés sont identifiés ci-dessous : *Rift War*, le début de « The Titans », l'ouverture de *South China Sea* en traduction roumaine, un extrait promotionnel de *Forever Midnight* et l'ouverture humaine de *Hunters and Hunted*. Ils ne constituent pas une lecture intégrale des romans. Pour *Rift War* et « The Titans », les aperçus commerciaux d'Everand ont été rendus par l'index de recherche ; l'ouverture directe des pages signalait une indisponibilité territoriale au moment du contrôle. L'aperçu de *Hunters and Hunted* était directement lisible.
 
 ## 1. Rift War : le travail de préparation et le conflit de loyauté
 
@@ -102,6 +102,18 @@ Greenberger emprunte sélectivement à *Forever Midnight*, dont le nom Hish. La 
 
 **Pour les créations du jeu.** Conserver la pensée, l’attention et la décision d’un personnage même quand la scène lui donne peu de paroles. Dans une coopération, écrire ce qu’il croit accepter et le moment où une information nouvelle le conduit à réviser sa conduite. Un objectif partagé peut laisser subsister un désaccord sur la manière de l’atteindre. Le choix du silence ne permet pas de conclure à une incapacité linguistique de l’espèce.
 
+## 8. Hunters and Hunted : choisir les moyens et le regard du témoin
+
+**Intention d'auteur.** James A. Moore explique son choix de faire affronter un alligator à son chasseur au corps à corps. Il apprécie aussi les scènes vues par un témoin extérieur qui ne comprend pas l'attaque. Ces propos renseignent sa construction du roman ; ils ne donnent ni l'obligation générale de combattre à mains nues, ni l'interprétation complète du chasseur.
+
+Source : [entretien avec James A. Moore, 3 août 2018](https://www.avpgalaxy.net/website/interviews/james-a-moore-2/), échanges sur l'alligator et sur les points de vue qu'il a préféré écrire. Transcription abrégée consultée dans l'index ; ouverture directe indisponible. Le jugement de l'intervieweur sur l'honneur des Predators reste son commentaire.
+
+**Pour une création originale.** Préciser ce que le chasseur veut éprouver en choisissant son approche : sa prise, son équilibre, sa lecture du mouvement adverse. Montrer quand il rend un outil disponible ou cesse de s'en servir. Si le but devient de protéger un passage ou de ramener quelqu'un, faire réévaluer les moyens d'après cette nouvelle tâche. Ce changement demande un motif visible ; aucun défaut d'équipement n'est nécessaire pour l'expliquer.
+
+Pour une scène vue depuis un abri, définir l'ouverture qui permet au témoin de regarder, ce qu'il entend hors champ et l'instant où il perd le chasseur. Son récit au retour conserve ces interruptions. Il peut attribuer au choix des armes une cause qui reste à vérifier. Ces indications sont des propositions pour le jeu.
+
+**Accès au roman.** L'[aperçu commercial Everand](https://www.everand.com/book/641519851/The-Predator-Hunters-and-Hunted-Official-Movie-Prequel) donne le chapitre 1 et le début du chapitre 2, centrés sur les humains de Stargazer. Il s'arrête pendant le rappel du passé d'Elliott. Le combat avec l'alligator n'y figure pas ; son passage publié reste à lire.
+
 ## Lectures à compléter avant d'affirmer davantage
 
 | Texte ou question | Ce qui manque encore | Usage actuel dans la campagne |
@@ -111,6 +123,7 @@ Greenberger emprunte sélectivement à *Forever Midnight*, dont le nom Hish. La 
 | Antécédents de Ny'ytap comme Battlemaster | La [biographie secondaire](https://www.avpcentral.com/nyytap-predator) associe son titre à un conflit lié au trafic de technologie. Le passage primaire racontant cet événement n'a pas été obtenu ici. | La condition de notre titre reste originale ; le précédent fonctionnel directement consulté se trouve dans [Unleashed](JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission). |
 | Cetanu, Guerrier noir, traduction « Destructeur » | Attestation primaire et contexte exact. Cette passe n'en fournit pas de nouvelle. | Maintenir les distinctions du dossier [Rites et mémoire](RITES_ET_MEMOIRE.md). |
 | « Bitter Hunt », « Field Trip » et « Proving Ground » | Le [registre des lectures ciblées](CORPUS_ET_PISTES.md#lectures-ciblées-pour-la-parenté-et-les-croyances) donne les auteurs et débuts de nouvelles vérifiés dans la table des matières. Leur prose reste à lire. | Pistes de lecture ; aucun modèle domestique général ajouté. |
+| *The Predator: Hunters and Hunted* | Passage du combat avec l'alligator et scènes vues par les témoins évoqués en entretien. | Intention d'auteur documentée ; ouverture humaine du roman lue, sans ces scènes. |
 | *Rage War* | Passage nouveau qui précise une pratique sociale au-delà des événements déjà documentés. | Conserver les précédents de migration et de coopération du [chapitre existant](JEUX_RECITS_ET_CLANS.md). |
 | *If It Bleeds* et *Ultimate Prey* | Lecture de chaque nouvelle avant d'en expliquer les gestes, rites ou motifs particuliers. | Les notices et entretiens orientent la recherche ; ils ne valent pas lecture du recueil. |
 

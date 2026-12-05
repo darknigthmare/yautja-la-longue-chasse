@@ -1,6 +1,6 @@
 # Jeux : ce que le chasseur fait, ce que les règles permettent
 
-[Référentiel culturel](README.md) · [Récits sous licence](JEUX_RECITS_ET_CLANS.md) · Recherche du 4 décembre 2026
+[Référentiel culturel](README.md) · [Récits sous licence](JEUX_RECITS_ET_CLANS.md) · Recherche du 5 décembre 2026
 
 **Distinguer l'événement raconté, le fonctionnement de l'équipement et la règle de progression.** Un manuel peut expliquer une limitation par l'honneur tout en décrivant un fonctionnement différent de celui d'un autre jeu. Pour une création de *La Longue Chasse*, préciser le personnage et le modèle d'équipement avant d'écrire le jugement du clan.
 
@@ -116,6 +116,24 @@ Les captures de la fin montrent une lame présentée aux humains avec une appré
 **Repères et accès.** Capcom, *Alien vs. Predator* (arcade, 1994) : [galerie de fin, Video Game Museum](https://www.vgmuseum.com/end/arcade/b/avp.htm), 26 captures fixes examinées ; en particulier [lame, image 14](https://www.vgmuseum.com/end/arcade/b/avsp-14.gif), [reconnaissance, 15](https://www.vgmuseum.com/end/arcade/b/avsp-15.gif), [visées, 18](https://www.vgmuseum.com/end/arcade/b/avsp-18.gif), [réponse, 19](https://www.vgmuseum.com/end/arcade/b/avsp-19.gif), [interprétation humaine, 22](https://www.vgmuseum.com/end/arcade/b/avsp-22.gif). Textes anglais ; révision de cette galerie non documentée.
 
 Pour le nom de la reine : [captation publique, fichier MP4 effectivement examiné](https://archive.org/download/alien-vs.-predator-capcom-arcade-pal-gameplay-full-game-longplay-recorded-by-zeusdaz/Alien%20Vs.%20Predator%20Capcom%20Arcade%20PAL%20Gameplay%20%28Full%20Game%20Longplay%20Recorded%20By%20Archive%29.ia.mp4#t=1185), écran de démarrage **940520 / EURO**, interface anglaise. Contrôle par images échantillonnées de l'ouverture et entre 10:00 et 20:00, puis capture ciblée à 19:45 ; aucun visionnage intégral. Le mot « PAL » du titre fourni par l'hébergeur n'identifie pas la révision du jeu.
+
+## 13. Hunting Grounds : pourquoi Emissary reprend des formes humaines
+
+La notice d'Emissary décrit un chasseur resté caché pour étudier les militaires humains et leurs pratiques. Il dérobe et fabrique progressivement un équipement qui rappelle le leur. Cette ressemblance provoque davantage de confusion et de peur chez ses adversaires. Le portrait concerne cet individu dans *Hunting Grounds* ; il ne décrit pas une habitude vestimentaire de toute l'espèce.
+
+**Pour une création originale.** Préciser ce que le chasseur a observé, quelle fonction il reprend et quel effet il attend de cette ressemblance. En animation et en personnalisation, garder la morphologie, les prises et les appuis de la variante yautja choisie. Dans une rencontre, un humain pourrait commencer à adresser un signal familier à la silhouette équipée, puis interrompre son geste en reconnaissant son porteur. Cette réaction est proposée pour notre scène. Le vêtement ne décide pas à lui seul d'une allégeance.
+
+**Accès et portée.** [Notice anglaise d'IllFonic, rubrique Emissary DLC Pack](https://predator.illfonic.com/), également publiée dans les [notes officielles du 19 avril 2022](https://forum.predator.illfonic.com/t/patch-notes-2-39/27316), et [fiche française officielle Xbox](https://www.xbox.com/fr-FR/games/store/predator-hunting-grounds-emissary-predator-dlc-pack/9NBGWZW0P9LH/0010/), textes directement consultés. La mention du vol figure dans l'anglais. Ces fiches n'établissent ni service dans une armée humaine, ni adoption de toutes les pratiques observées. Cette version du DLC conserve sa provenance propre.
+
+## 14. Legendary Encounters : distinguer la coopération et le soin
+
+Le manuel distingue les dommages physiques et les pertes d'honneur, traités par deux mécanismes. Dans le mode compétitif, un Predator ne peut ni soigner ni restaurer l'honneur d'un autre. Le mode coopératif permet ces aides, ainsi que la neutralisation d'un piège affectant un partenaire. Les joueurs doivent choisir la coopération avant de commencer. Cette différence appartient aux règles des modes d'un même jeu.
+
+**Portée.** Ces différences entre modes ne prouvent aucun tabou médical de l'espèce. *Heal* et *Restore* sont des ressources de jeu ; leurs valeurs ne décrivent ni traitement clinique ni procédure universelle d'acquittement.
+
+**Pour une scène originale de soin à deux.** Décrire la nécessité matérielle, le partenaire capable d'aider et la façon dont le blessé accepte, demande ou refuse cette aide. Une rivalité peut peser sur ce choix, mais sa cause doit être écrite. Une restriction propre à une épreuve de notre campagne doit aussi être annoncée avant d'être invoquée. Conserver séparément le résultat physique du soin et le jugement éventuel du groupe.
+
+**Accès primaire.** Upper Deck, *Legendary Encounters: A Predator Deck Building Game*, 2015, [manuel lié depuis le site de l'éditeur](https://theupperdeckco.wpenginepowered.com/wp-content/uploads/2024/05/Legendary_Encounters_Rules-Predator.pdf). Texte consulté ; [copie du revendeur](https://gamers-hq.de/media/pdf/a4/20/fd/PredatorRulebook_low.pdf) examinée visuellement aux pages imprimées **23, 24 et 26** — PDF **24, 25 et 27** — et aux crédits. Aucune partie jouée pour ce contrôle.
 
 ## Ce qui reste à confronter à l'œuvre
 

@@ -2,7 +2,7 @@
 
 [Référentiel culturel](README.md) · [Clans en conflit](CLANS_EN_CONFLIT.md) · Recherche du 5 décembre 2026
 
-**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales, quatre planches lettrées du préquel de *Badlands*, les aperçus des nº 1 de *Predator vs. Black Panther* et *Predator vs. Wolverine*, ainsi que des extraits de *Black, White & Blood* nº 2–3, de *Bloodshed* nº 3–4 et de *Hunters III* nº 1. Les limites de lecture de chaque entrée restent indiquées.
+**Une victoire, une prise et l'estime reçue peuvent raconter des choses différentes.** Les entrées suivantes complètent les précédents de Machiko, d'Ahab et des Bad Blood déjà présents dans la bible. Chacune précise le document effectivement consulté. Le dossier réunit des entretiens, des présentations éditoriales, trois cases originales, quatre planches lettrées du préquel de *Badlands*, les aperçus des nº 1 de *Predator vs. Black Panther* et *Predator vs. Wolverine*, ainsi que des extraits de *Black, White & Blood* nº 2–3, de *Bloodshed* nº 3–4, de *Hunters III* nº 1 et de *Captive*. Les limites de lecture de chaque entrée restent indiquées.
 
 ## 1. Aliens vs. Predator: Fire and Stone nº 1 — contester la revendication d'un compagnon
 
@@ -149,6 +149,22 @@ Un homme assure à un adversaire qui a jeté son arme qu’il a raison de se ren
 **Pour une rencontre originale.** Faire entendre le fragment à sa source avant sa réutilisation et décider qui a pu l’entendre. Une parole reconnaissable peut attirer l’attention sans fournir une information fiable sur celui qui parle. Si notre scène propose réellement un cessez-le-feu, lui donner un geste et une réponse observables. L’intonation familière, seule, ne doit pas décider du résultat de la rencontre.
 
 Accès : Chris Warner, Brian Thies et Wes Dzioba, Dark Horse, 2020 ; [aperçu officiel diffusé par ComicsBeat le 3 février 2020](https://www.comicsbeat.com/predator-hunters-iii-1-exclusive-preview/). Quatre planches lettrées examinées : [fichier `PRHTRS3_i1_16`, reddition et parole humaine](https://www.comicsbeat.com/wp-content/uploads/2020/02/PRHTRS3_i1_16.jpg), [17, exécution et première reprise](https://www.comicsbeat.com/wp-content/uploads/2020/02/PRHTRS3_i1_17.jpg), [18, attaque du groupe](https://www.comicsbeat.com/wp-content/uploads/2020/02/PRHTRS3_i1_18.jpg) et [19, parole du chasseur visible](https://www.comicsbeat.com/wp-content/uploads/2020/02/PRHTRS3_i1_19.jpg). Les nombres appartiennent aux noms des fichiers fournis pour l’aperçu ; aucun folio imprimé n’est lisible. Numéro et série complets non lus ; aucun rite de deuil ni traitement d’un compagnon n’est documenté par cette scène.
+
+## 18. Predator: Captive — l’attente du captif et les hypothèses de ses gardiens
+
+Stern présente la docilité du captif comme l’acceptation d’une fuite impossible ; son interlocuteur y voit une étude des défenses. Le Yautja apparaît immobile sur une branche. Les opérateurs constatent ensuite une panne puis des constantes anormales. Ces observations et hypothèses n’exposent ni sa pensée ni la cause certaine des perturbations.
+
+**Pour une scène originale de captivité.** Fixer ce que le prisonnier peut percevoir et ce qu’il peut encore faire. Donner à ses observateurs des informations différentes : une posture vue, une mesure de capteur, une routine interrompue. Si notre scène retient une stratégie d’évasion, écrire les actions qui la rendent possible et l’information attendue avant de passer à l’acte. Le calme apparent ne suffit pas à démontrer cette stratégie ni une résignation. Cette proposition n’est pas implémentée.
+
+Accès : Gordon Rennie, Dean Ormston et Fiona Stephenson, Dark Horse, 1998 ; [aperçu officiel de *Captive*](https://www.darkhorse.com/comics/97-361/predator-captive/). Quatre planches lettrées examinées : [fichier `prcap1p1`](https://images.darkhorse.com/common/salestools/previews/prcap1/prcap1p1.jpg), [`prcap1p2`](https://images.darkhorse.com/common/salestools/previews/prcap1/prcap1p2.jpg), [`prcap1p3`](https://images.darkhorse.com/common/salestools/previews/prcap1/prcap1p3.jpg) et [`prcap1p4`](https://images.darkhorse.com/common/salestools/previews/prcap1/prcap1p4.jpg). Ces noms identifient l’aperçu, sans donner de folios imprimés. Numéro complet non lu ; le dénouement reste hors de cet extrait. La description humaine de l’atmosphère reconstituée ne fixe pas la physiologie respiratoire de l’espèce.
+
+## 19. Predator: Primal — concevoir une chasse visuelle
+
+**Intention d’auteur.** Kevin J. Anderson explique avoir voulu confronter un Predator à un grizzly et conçu une grande partie de *Primal* comme un récit visuel, depuis le chasseur ou l’ours, avec peu de dialogue. Il décrit ses esquisses de pages et précise n’avoir pas encore vu le dessin final.
+
+**Pour une chasse originale.** Écrire aussi la conduite de la proie : le déplacement qui modifie l’approche, la trace qui disparaît, l’obstacle qui inverse l’avantage. Déterminer ce que chacun perçoit, puis rendre l’enchaînement lisible sans dialogue. Le chasseur doit réagir à cette conduite et au terrain. Si la caméra change de point de vue, vérifier ce qu’elle permet de comprendre au joueur et ce que le personnage sait effectivement.
+
+Accès : [entretien de Kevin J. Anderson par Tom Fassbender chez Dark Horse](https://www.darkhorse.com/interviews/kevin-j-anderson-1997-08-25/), date affichée du 25 août 1997 ; réponses sur la genèse, la narration visuelle et les esquisses de mise en page. Texte public directement consulté. Ce témoignage de préparation ne décrit ni une obligation générale de courage ni un rite d’autodestruction. Le choix de peu de dialogue ne démontre aucune incapacité linguistique du chasseur.
 
 ## Choisir une scène de référence sans perdre sa portée
 

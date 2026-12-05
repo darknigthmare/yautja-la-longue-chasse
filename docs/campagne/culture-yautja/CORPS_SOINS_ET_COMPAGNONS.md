@@ -23,6 +23,14 @@ Au feu de camp de *Badlands*, Bud imite Dek. Dan Trachtenberg décrit cet échan
 
 **Proposition pour le vaisseau de clan.** Le joueur rencontre le même pisteur à trois moments. Au retour, il pose son équipement du côté qu’il peut encore mobiliser. À la halte suivante, un autre chasseur lui présente une pièce que le blessé examine avant de l’accepter. Plus tard, le pisteur reprend sa place au chenil et adapte toujours son appui pour ouvrir l’enclos. Cette continuité donne du poids à une demande d’aide sans imposer à l’espèce un serment médical, une honte du soin ou un comportement uniforme devant la douleur. Le poste de repos peut montrer plusieurs activités, de la conversation au silence.
 
+### Accepter une aide et répondre de ses choix
+
+Le [manuel de *Legendary Encounters*](JEUX_ET_REGLES_DE_CHASSE.md#14-legendary-encounters--distinguer-la-coopération-et-le-soin) fournit un cas précis où l'entraide dépend du mode choisi. Pour notre campagne, la nécessité d'un soin et le jugement sur la conduite du blessé doivent rester identifiables séparément.
+
+**Direction originale pour une halte.** Le blessé pose l'arme dont la prise lui est devenue difficile. Son compagnon la maintient à portée pendant qu'il prépare l'accès à la zone atteinte. Le premier peut accepter l'aide, demander qu'on attende la fin d'un passage exposé ou choisir de poursuivre seul. Donner à ce choix une raison située et une conséquence physique. S'il accepte, laisser voir comment il participe au geste avec les appuis qui lui restent. Conserver la blessure et le matériel déplacé à la reprise de la marche.
+
+Au retour, une question sur une arme abandonnée, un ordre ignoré ou un partenaire laissé derrière porte sur cet acte précis. La réponse peut reconnaître une contrainte, confirmer un choix ou ouvrir un désaccord. Le traitement de la blessure ne suffit pas à décider de cette réponse. Cette scène et les usages de l'aide restent des propositions pour le clan jouable, à implémenter.
+
 ## Objets marqués et gestes d’entretien
 
 | Témoin matériel | Lecture étayée | Consigne pour les accessoires du jeu |

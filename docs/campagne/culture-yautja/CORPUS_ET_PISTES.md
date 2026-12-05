@@ -30,7 +30,9 @@ Le communiqué officiel de 20th Century Studios présente *Predator: Killer of K
 
 Les notices du podcast **Best TV Never Made**, des 31 juillet et 7 août 2023, présentent les entretiens d'Eric Calderon et Dave Baker sur un projet d'anime de dix épisodes. Elles distinguent leur proposition et leurs scripts d'une autre approche retenue par le studio japonais.
 
-Un article du 27 avril 2026 signale des planches de personnages et d'armures partagées par Josh Izzo, ancien responsable des licences. **Ce signalement a été lu ; les planches elles-mêmes n'ont pas été analysées dans cette passe.** Les épisodes n'ont pas été accessibles pour la recherche.
+Le signalement du 27 avril 2026 a été complété par l'examen d'une **planche comparative de tailles**, reproduite publiquement. Elle juxtapose des personnages d'apparence humaine, deux représentations de Xénomorphes et un Predator masqué. Chez celui-ci, l'asymétrie de l'équipement et un bras gauche d'apparence mécanique sont visibles. La planche ne suffit pas à établir son rang, l'origine de cette modification ou son comportement dans un épisode.
+
+[Reproduction examinée](https://knowyourmeme.com/photos/3255272-alien), intitulée « A3 キャラクター対比表 » sur l'image. La page donne comme [source une publication du compte de Josh Izzo](https://x.com/joshua_izzo/status/2048586608618975287), dont le texte n'a pas pu être consulté. Cette chaîne d'attribution reste indiquée. Les autres vues d'armure annoncées et les épisodes n'ont pas été examinés ; aucune taille du Predator n'est déduite de sa position sur la grille.
 
 [Notices originales du podcast](https://podcasts.apple.com/us/podcast/best-tv-never-made/id1689979199) ; [article annonçant les dessins partagés par Izzo](https://www.avpgalaxy.net/2026/04/27/heres-a-look-at-the-characters-from-the-cancelled-avp-anime/).
 
@@ -118,7 +120,21 @@ Contrôle documentaire du **5 décembre 2026**. Les résumés des sources resten
 | Dimitrius Schuster-Koloamatangi, entretien AvPGalaxy du 3 mars 2026 | Sections de la transcription publique sur le travail du visage et la vulnérabilité de Dek. Témoignage d’interprétation et de fabrication. | [Émotion retenue et réaction à l’échec](GESTES_ET_VOIX.md#montrer-ce-que-le-chasseur-cherche-à-retenir), [proposition pour le retour d’un survivant](RITES_ET_MEMOIRE.md#ce-que-le-survivant-retient-pendant-son-retour). |
 | Paula Fairfield et Carla Murray, entretien Designing Sound du 30 juillet 2010 | Réponse sur la fabrication des voix individuelles dans *Predators*. Texte directement consulté. | [Reconnaître les voix des compagnons](GESTES_ET_VOIX.md#distinguer-les-voix-de-plusieurs-chasseurs). |
 
-**Pistes qui ne deviennent pas des règles.** Les recadrages accessibles de *Captive* et de *Primal* ne fournissent pas assez de contexte pour établir le motif complet du captif ou l’enchaînement d’une défaite et d’une autodestruction. Ils ne sont pas ajoutés comme preuves de ces conduites. Les notices et aperçus supplémentaires des anthologies et de *Rage War* n’ont pas apporté de nouveau passage sur la vie des foyers ou les croyances funéraires. Les images d’emballage et les planches examinées ne sont pas redistribuées dans le dépôt.
+**Pistes qui ne deviennent pas des règles.** Les recadrages alors accessibles de *Captive* et de *Primal* ne suffisaient pas à établir le motif complet du captif ou l’enchaînement d’une défaite et d’une autodestruction. L'accès obtenu ensuite aux quatre planches officielles de *Captive* et à un entretien de l'auteur de *Primal* est décrit ci-dessous ; ces questions de dénouement restent ouvertes. Les notices et aperçus supplémentaires des anthologies et de *Rage War* n’ont pas apporté de nouveau passage sur la vie des foyers ou les croyances funéraires. Les images d’emballage et les planches examinées ne sont pas redistribuées dans le dépôt.
+
+## Approfondissement : captivité, soins et adaptation
+
+Contrôle documentaire du **5 décembre 2026**. Cette passe apporte des documents supplémentaires sur les conduites individuelles ; elle ne complète pas à elle seule les usages des foyers ou la formation des jeunes.
+
+| Document | Accès réellement obtenu | Dossier d'application |
+| --- | --- | --- |
+| *Predator: Captive* | Quatre planches lettrées de l'aperçu officiel Dark Horse, fichiers `prcap1p1` à `prcap1p4`. Numéro complet non lu. | [Attente du captif et interprétations de ses gardiens](COMICS_ET_PRESTIGE.md#18-predator-captive--lattente-du-captif-et-les-hypothèses-de-ses-gardiens). |
+| Kevin J. Anderson, *Predator: Primal* | Entretien publié par Dark Horse, date affichée du 25 août 1997. Témoignage de préparation ; dessin final encore non vu par l'auteur au moment de ses réponses. | [Point de vue de la proie et narration visuelle](COMICS_ET_PRESTIGE.md#19-predator-primal--concevoir-une-chasse-visuelle). |
+| James A. Moore, *Hunters and Hunted* | Entretien AvPGalaxy du 3 août 2018, transcription abrégée indexée ; aperçu Everand directement lisible, chapitre 1 et début 2, centrés sur les humains. Les scènes commentées en entretien sont hors de cet aperçu. | [Choix des moyens et regard d'un témoin](ROMANS_ET_POINTS_DE_VUE.md#8-hunters-and-hunted--choisir-les-moyens-et-le-regard-du-témoin). |
+| IllFonic, Emissary dans *Hunting Grounds* | Notice officielle anglaise et fiche Xbox française. La formulation anglaise précise le prélèvement du matériel. | [Emprunt visuel motivé](JEUX_ET_REGLES_DE_CHASSE.md#13-hunting-grounds--pourquoi-emissary-reprend-des-formes-humaines). |
+| Upper Deck, *Legendary Encounters: A Predator Deck Building Game* | Manuel officiel repéré dans l'index de l'éditeur, texte consulté ; copie du revendeur contrôlée visuellement, pages imprimées 23, 24 et 26, ainsi que les crédits. | [Coopération, soin et honneur](JEUX_ET_REGLES_DE_CHASSE.md#14-legendary-encounters--distinguer-la-coopération-et-le-soin). |
+
+L'aperçu officiel de *Homeworld* nº 1 examiné pendant cette recherche ne montre pas de conduite yautja permettant de compléter la vie de clan. Les nouvelles « First Hunt », « Proving Ground », « Bitter Hunt » et « Field Trip » restent des lectures ciblées : aucun nouveau passage primaire de leur prose n'a été obtenu. La [planche d'Annihilation](#aliens-vs-predator-annihilation--documents-de-production-épisodes-non-examinés) complète les références visuelles, avec son attribution et ses limites.
 
 ## Questions encore ouvertes
 

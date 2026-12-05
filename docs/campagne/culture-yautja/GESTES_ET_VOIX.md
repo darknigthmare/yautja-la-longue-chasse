@@ -57,6 +57,21 @@ Derek Thompson explique avoir exploité le pouce griffu du pied présent sur son
 | Se soigner ou protéger un autre | Reporter l’effort sur les appuis disponibles. Pour l’aide à un tiers, choisir le premier contact en fonction de son état et du lien qui les unit. | Une blessure modifie-t-elle la sortie de l’animation ? L’action d’aide rend-elle visible ce que le chasseur accepte de lâcher, de porter ou de laisser passer ? |
 | Achever ou interrompre un défi | Réserver des fins différentes à la victoire, au retrait, à la reconnaissance d’un rival et au refus d’emporter un trophée. | Si le joueur quitte l’arène avec deux issues différentes, voit-il vraiment deux décisions, même en coupant les sous-titres ? |
 
+### Faire bouger le chasseur en réponse à sa proie
+
+Les intentions de narration de [Kevin J. Anderson pour *Primal*](COMICS_ET_PRESTIGE.md#19-predator-primal--concevoir-une-chasse-visuelle) et de [James A. Moore pour *Hunters and Hunted*](ROMANS_ET_POINTS_DE_VUE.md#8-hunters-and-hunted--choisir-les-moyens-et-le-regard-du-témoin) donnent deux entrées pour choisir une approche. Les faits et les limites de lecture restent dans ces dossiers.
+
+**Exercice original de direction.** Choisir une proie de notre campagne, puis écrire ce qu'elle tente de faire pendant l'approche : rejoindre un abri, défendre une distance ou changer de rive. Cette conduite modifie les gestes du chasseur.
+
+| Moment de notre scène | Ce que la proie fait | Réponse du chasseur à rendre visible |
+| --- | --- | --- |
+| Approche | Elle s'arrête sur un sol qui amplifie les vibrations. | Le chasseur suspend son pas et recherche un appui qui permette de poursuivre l'approche choisie. |
+| Rupture | Elle tourne et ferme l'accès que le chasseur comptait utiliser. | Il freine, réoriente son masque et renonce à l'appui devenu dangereux. |
+| Perte de contact | Elle passe derrière une paroi. | Il s'arrête à la dernière information disponible ; sa pose n'anticipe pas sa position cachée. |
+| Nouvelle décision | Elle reparaît plus loin ou révèle un autre passage par un son. | Il choisit de reprendre, de changer de moyen ou de cesser la poursuite selon ce qu'il cherchait à éprouver. |
+
+La sensibilité de cette proie et le terrain appartiennent à notre proposition. Pour chaque changement d'appui, conserver le poids du matériel et le temps nécessaire au rétablissement du corps. Le dessin final doit permettre de retrouver l'événement qui a fait changer le chasseur d'avis. Une alternance de gros plans peut donner davantage d'information au joueur ; elle ne transmet rien automatiquement au personnage.
+
 ### Poses et rythme dans Killer of Killers
 
 Joshua Wassung décrit des poses ajustables à la caméra et un travail de durée et d’exagération destiné à clarifier l’action, avec une animation « on twos ». Il prend notamment pour exemple le duel entre les deux frères humains. [Wassung, entretien de Tara Bennett, Cartoon Brew, 5 juin 2025, réponse sur les séquences d’action](https://www.cartoonbrew.com/feature-film/no-longer-just-a-previs-studio-the-third-floor-produces-its-first-animated-film-predator-killer-of-killers-247631.html).
