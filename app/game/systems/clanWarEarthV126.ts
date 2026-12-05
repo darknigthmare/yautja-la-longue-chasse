@@ -33,7 +33,7 @@ export const EARTH_FILM_SITES_V126:readonly EarthFilmSiteV126[] = [
   world:"earth",lat:null,lon:null,precision:"ambiguous",countryOrRegion:"Amérique centrale / nord de l'Amérique du Sud (continuités divergentes)",
   biome:"tropical-forest",climate:"tropical-forest",status:"broad-region",
   sourceUrl:"https://www.avpcentral.com/predator-timeline-order-of-movies-and-comics",
-  notes:"Val Verde est fictif ; Guatemala et Colombie relèvent d'autres continuités. Les lieux de tournage mexicains ne sont pas la géographie fictive."},
+  notes:"Le film montre une jungle d'Amérique centrale ; Val Verde est un nom repris par le projet, non confirmé à l'écran. Guatemala et Colombie relèvent d'autres continuités. Les lieux de tournage mexicains ne sont pas la géographie fictive."},
  {id:"earth-predator2-la",work:"Predator 2 (1990)",referencePeriod:"1997 dans le récit",
   name:"Los Angeles",world:"earth",lat:34.0522,lon:-118.2437,precision:"city-centre",
   countryOrRegion:"Californie, États-Unis",biome:"metropolitan",climate:"temperate-urban",status:"film-location",
