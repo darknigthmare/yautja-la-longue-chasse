@@ -54,7 +54,7 @@ export const TEMPLATES_V2 = {
   /** l1-far, l2-mid, l3-near: transparent cut of the variant's plate. */
   CUT: "Layer separation of this exact painting. Keep ONLY {WHAT}, pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Make every other part of the image fully transparent (alpha 0). Where the kept part was hidden behind nearer objects, paint its plausible continuation so the layer has no holes.",
   /** l0-sky: opaque cut that also fills the holes the nearer cuts leave. */
-  "CUT-SKY": "Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze ({WHAT}), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.",
+  "CUT-SKY": "Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze ({WHAT}) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.",
   ALPHA: [
     "Use case: stylized-concept",
     "Asset type: ONE isolated, independent layer of a layered, animated main-menu background for the 2D game Yautja: The Long Hunt (Predator universe). The other layers are generated separately and stacked; this image contains only the subject requested.",
@@ -216,7 +216,7 @@ const ROLE_NAME = { "l1-far": "the far layer", "l2-mid": "the middle-ground laye
 /** Box of every plate-first role layer: the whole 16:9 frame. */
 export const FULL_BOX = [0, 0, 100, 100];
 const CUT_AVOID = "moving, rescaling or redrawing the kept part, changed lighting or colours, parts of other depth layers, halo or fringe around the edges, semi-transparent kept areas";
-const SKY_CUT_AVOID = "moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects";
+const SKY_CUT_AVOID = "moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects";
 const ACTOR_MOTION = {
   walk: "in-place walk cycle: the body stays centred in its cell and the legs cycle under it (treadmill); the game moves the sprite across the scene.",
   idle: "idle loop: breathing, small head and limb movements, feet fixed at the anchor.",
@@ -549,7 +549,7 @@ export function build() {
       quality: "high"
     },
     pipeline: {
-      plateFirst: "per background and variant: one opaque plate (day: generations, or an edit of the source background's day plate for derived moods; night: edit of the day plate), then four edits of that plate: l0-sky (opaque sky + haze, everything below the horizon replaced by sky, so it fills any hole the nearer cuts leave), l1-far, l2-mid, l3-near (transparent, pixel-aligned). Plates are sources only (no runtime file).",
+      plateFirst: "per background and variant: one opaque plate (day: generations, or an edit of the source background's day plate for derived moods; night: edit of the day plate), then four edits of that plate: l0-sky (opaque clean backdrop: sky, haze and the bare water/ground/floor surface, raised elements removed, so it fills any hole the nearer cuts leave without floating islands), l1-far, l2-mid, l3-near (transparent, pixel-aligned). Plates are sources only (no runtime file).",
       frame: "full-frame layers are generated 1536x1024, cropped to the central 16:9 band (left 0, top 80, 1536x864) and upscaled x1.6667 to 2560x1440 (Lanczos3). Role layers stay full frame (box [0,0,100,100]). Separately generated full-frame extras (export.fit = trim-contain) are trimmed to their painted pixels and fitted into their box (box % of 2560x1440, top-left anchor). WebP.",
       band: "sized single images / tiles: native canvas with the closest aspect, centred band of the runtime aspect cropped, resized to the runtime size.",
       sheet: "sprite sheets are generated as a grid on a native canvas, then each cell is cut, fitted (contain, aligned to the pivot) into the runtime cell and re-packed into one horizontal strip <frames x cell>.",

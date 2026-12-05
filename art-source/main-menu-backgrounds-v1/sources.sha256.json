@@ -1,0 +1,386 @@
+{
+ "art-source/main-menu-backgrounds-v1/MMB-001/l0-sky.cut.png": {
+  "sha256": "9ab1b9f8dcd4d51cdbe537779cc80a5372641e377d323e6a791085e010a0f794",
+  "bytes": 1928406,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:41:05.408Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-001/l1-far.cut.png": {
+  "sha256": "81a28fed9ade449477e59c2653ea92e75f38a20ef5f64444aa95b235f8807980",
+  "bytes": 1048369,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:30:14.764Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-001/l2-mid.cut.png": {
+  "sha256": "cb048c2abf079b077c141b925fbc29a52b4bb2b2e04aef99640a78d2229f8bea",
+  "bytes": 1698225,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:30:24.718Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-001/l3-near.cut.png": {
+  "sha256": "c315dbf6660861173642813639ddbc5eda307c8f704626d89d4b834d5e71b679",
+  "bytes": 1694203,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:30:34.009Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-001/plate.png": {
+  "sha256": "2d0617123cc8646c5f740163316f2bddc85184434ceae37b5911fedc12885016",
+  "bytes": 2514044,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:28:21.771Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-002/l0-sky.night.cut.png": {
+  "sha256": "9f59b5ba2b3e299782cab48d4b521bf57bd3550392a197a53012af1e49d8e888",
+  "bytes": 2252104,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:41:53.537Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-002/l1-far.night.cut.png": {
+  "sha256": "1984a3899fb6221f46147d1a94c5c5e446dd7c411f2cd9b10a992240a1169804",
+  "bytes": 1030822,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:33:43.340Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-002/l2-mid.night.cut.png": {
+  "sha256": "86381ee97513a83fd3fb7590fcfc4fd02eeb3e5cf28868f29e5efa74d362647b",
+  "bytes": 1552621,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:33:54.364Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-002/l3-near.night.cut.png": {
+  "sha256": "9f5df345369f876a7fe1ec8a50a0ff8d30a9d02facaa1b8b052f4441ba2fac64",
+  "bytes": 1734228,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:34:04.672Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-002/plate.night.png": {
+  "sha256": "7d2bac05a4e2cd8e56d05ef91acbdf3942de32b262e75ecd974b615a98bad99e",
+  "bytes": 2590820,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:29:10.487Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/l0-sky.cut.png": {
+  "sha256": "48e84db660bcaed6c2d213ad3ee5e0f47c72a2241995da64375f61d17302b631",
+  "bytes": 2681037,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:41:17.540Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/l0-sky.night.cut.png": {
+  "sha256": "4fa9b5fa8dbe1b84b568e6a7c5f5e74f3d8fe405b8fe3ce9267da2d33c99a20b",
+  "bytes": 2022635,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:42:04.696Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/l1-far.cut.png": {
+  "sha256": "f391dccca9704f72941d203c990ecf4025e1b14a7df68fb7755caf0afa65ed64",
+  "bytes": 1652416,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:30:56.726Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/l1-far.night.cut.png": {
+  "sha256": "20c76be2eb861220466e286e5e6c14adcc6120e331ab6840049460df6ba30d05",
+  "bytes": 1420453,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:34:29.453Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/l2-mid.cut.png": {
+  "sha256": "f1fde71d438e3d864e48df071949c40220c2d77e21b3def605f4327dcc9f5de6",
+  "bytes": 1671972,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:31:07.293Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/l2-mid.night.cut.png": {
+  "sha256": "40ee1859648118938d4323515e43ab9cac1129639fa308265a8e0989cacdb301",
+  "bytes": 1386507,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:34:40.701Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/l3-near.cut.png": {
+  "sha256": "244da5352af65bacde98c8dd2e1f73d8d3f53ddbe34ec1284fe17a13a2977897",
+  "bytes": 1375264,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:31:18.801Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/l3-near.night.cut.png": {
+  "sha256": "a91e9cc1383eb5ab77eef7f0bb49f7e83a2651e5550b4fe96f29dfb64fb26bdb",
+  "bytes": 1285996,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:34:51.190Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/plate.night.png": {
+  "sha256": "2ea32fcb4d7ce43209f2b8120ca2cd7475e9423a4617d3163f1d512e2977675c",
+  "bytes": 2245115,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:29:21.401Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-055/plate.png": {
+  "sha256": "cf72a1a81003917c01c82418178377f0a54d0907c04ef08d4a949390bb9800fb",
+  "bytes": 2761685,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:28:32.852Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/l0-sky.cut.png": {
+  "sha256": "9be543eec92187f8f9ffcf01be4daec2603cd07e263404285c13c35811e7aef1",
+  "bytes": 2307922,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:41:27.044Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/l0-sky.night.cut.png": {
+  "sha256": "fe72fdb8a6d151a50904e5e5626d9153e151238fbe83bc49c0fe0538bded0f68",
+  "bytes": 2386566,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:42:13.778Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/l1-far.cut.png": {
+  "sha256": "0a8d0c679db4a28060a1a69b7efd0ebc7fac79c6c96e3e69c84250fa6f3b2eda",
+  "bytes": 2104644,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:31:38.938Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/l1-far.night.cut.png": {
+  "sha256": "2dfaee463f6d97716f641c421e7455f0b1a01d72433508010b71ca75f585b85c",
+  "bytes": 1374584,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:35:07.612Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/l2-mid.cut.png": {
+  "sha256": "8a7548eee781fc8c437dd26e3255abc5f75fde8a1a9394b627b7ccae55c33257",
+  "bytes": 1330121,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:31:49.843Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/l2-mid.night.cut.png": {
+  "sha256": "f62b9f0a9708f0a150fd1c0cf8382681dd803bb3d479f80f3e566fb8dd93cfb7",
+  "bytes": 1466345,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:35:17.238Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/l3-near.cut.png": {
+  "sha256": "b92a97e0078b5e1f6557baa28dddeaed4c3a886afe7448daaf06660d841bcd01",
+  "bytes": 1551058,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:32:00.435Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/l3-near.night.cut.png": {
+  "sha256": "3c2dfba5f452168fa52000b46622b318f92c0048ef3456086293e4038aab83c2",
+  "bytes": 1485677,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:35:28.242Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/plate.night.png": {
+  "sha256": "46427b19193094bf739aa978a5a14a314e5f49b9897cc844226cda865489432f",
+  "bytes": 2535619,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:29:31.349Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-072/plate.png": {
+  "sha256": "526561c7e903661b0c6372994e3a46996a829332a165f34b6685a387f710df68",
+  "bytes": 2550874,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:28:42.608Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/l0-sky.cut.png": {
+  "sha256": "47fabf8e8c545bcb0ecca2e4072cd1d5bbd16ac4268a582a10a78fb5f893309a",
+  "bytes": 2186023,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:41:37.601Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/l0-sky.night.cut.png": {
+  "sha256": "afee820680be8fbd841d9bba13838c7428a08d9fcb342b19b28513bb51f1ccc8",
+  "bytes": 2498393,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:42:22.499Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/l1-far.cut.png": {
+  "sha256": "d98b7036dba572f9aa4397a937c93c7c12d37608349ca718b957a20d6604b3dc",
+  "bytes": 1189798,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:32:18.461Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/l1-far.night.cut.png": {
+  "sha256": "d580058b662b80b4b38fa0aa331220d2f2d518b12a026a2eb7879553b38d260c",
+  "bytes": 1167762,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:35:48.418Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/l2-mid.cut.png": {
+  "sha256": "baaf86a044710b092436eaf2ed7f31ad897fe9eab20a59085577198355b25e88",
+  "bytes": 1760477,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:32:28.230Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/l2-mid.night.cut.png": {
+  "sha256": "3151b63ca8a5a978dba4a5cffc0b9369c5d7c0d9c18c3fa9906b2828cfae9eff",
+  "bytes": 1429835,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:36:00.833Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/l3-near.cut.png": {
+  "sha256": "ab3097c33336dedf146c36e239e1490d425c7fb597aee1d85c95c58999a1a3ab",
+  "bytes": 1629252,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:32:38.893Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/l3-near.night.cut.png": {
+  "sha256": "86658d61ecfbb3ebf6a3c662108d615dd1b575b29d3a153ad6a468b5edc486a6",
+  "bytes": 1753586,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:36:11.201Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/plate.night.png": {
+  "sha256": "1475f3079b447be76fd41fc0bce2de14a433f2489c2f7635da56376d6178101e",
+  "bytes": 2921324,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:29:43.339Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-095/plate.png": {
+  "sha256": "f3ed1cb24ef123c31ded1efcc3dc71197ff65c39389a4ee0fb8af34d1d1e6048",
+  "bytes": 2596366,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:28:51.235Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/l0-sky.cut.png": {
+  "sha256": "288286d751548f9e32830a425d68a0a5ea858b75bfd2b8bc9181f50acf0320ec",
+  "bytes": 1928741,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:41:45.692Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/l0-sky.night.cut.png": {
+  "sha256": "6d50a04aa08714727a1e8da284f43338438dea6fc31ebc530e415f4c998681d3",
+  "bytes": 2123461,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:42:30.902Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/l1-far.cut.png": {
+  "sha256": "7b681c82a589a680a9b17b7a0c8bf4751e9c8dd393797711a5aef03d9cac61be",
+  "bytes": 1323791,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:33:05.871Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/l1-far.night.cut.png": {
+  "sha256": "b02c00289e00c3716dd5396ae42c67c503ddce2a45efd2ba4b9ab2ee0575398f",
+  "bytes": 898180,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:36:29.604Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/l2-mid.cut.png": {
+  "sha256": "d89aa14527382c36ba11a0f87350af712e1eeff44a7a44a70190286676cf6f2d",
+  "bytes": 1152264,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:33:16.643Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/l2-mid.night.cut.png": {
+  "sha256": "3ce71371c35630c532b685ea41b905bb8a950753be6823c27f852658555cfe41",
+  "bytes": 1031132,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:36:39.174Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/l3-near.cut.png": {
+  "sha256": "a8fed5750ec21ee6e4bb48c60bb7515b8f36b05ade8badcacd9cfeef355911ca",
+  "bytes": 1054501,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:33:25.022Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/l3-near.night.cut.png": {
+  "sha256": "ec9ad6032b84e0b5520396867b126b0c6d3142804deb49a8d08056fddbe8cbca",
+  "bytes": 1066861,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:36:47.107Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/plate.night.png": {
+  "sha256": "bf0bcdefd37ad06554b67f27fd7222e7e665c2d83c0b100408676d22ee2a3c76",
+  "bytes": 2445893,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:29:56.330Z"
+ },
+ "art-source/main-menu-backgrounds-v1/MMB-098/plate.png": {
+  "sha256": "25936ccd01b96b0c8319150235bd888cc2b63e0826831c1501eb65f9164418c5",
+  "bytes": 2409307,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:28:59.339Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-bat-flutter.png": {
+  "sha256": "5ed88e185c3f5ad2a46ea20a31a598371fd81aa8a57b21b551ced58ca837692c",
+  "bytes": 1657028,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:37:58.369Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-car-drive.png": {
+  "sha256": "a96fa3a827e2f4d527d51a0dbd757ba3023d1980a74d00ea6a4bdb048ea6ea7a",
+  "bytes": 1842623,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:39:20.667Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-elder-walk.png": {
+  "sha256": "6354e49f71769fe82fa86c3953f57a38f1e1f76f418dd84e22b3fb6e9345a0f4",
+  "bytes": 1849782,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:37:25.713Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-fish-jump.png": {
+  "sha256": "455b4848934d52a8f3cbe3a66c6a40711abdf9bf9f9a35a8715fae634112c3fa",
+  "bytes": 1887355,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:38:38.092Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-fishing-boat.png": {
+  "sha256": "fa384e596754825e9fe2564a4f17eed86f83f967f0dc94bd6eebef7527b90250",
+  "bytes": 1558443,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:39:11.796Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-hound-idle.png": {
+  "sha256": "e5ae56aae0f8374384010dc110930602d95d293392cd2dc7230add1dae9f7505",
+  "bytes": 2495377,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:37:37.744Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-hunter-walk.png": {
+  "sha256": "d281d565448a5d203d323189d02bee9acef1583eb626b35b3446c308217a2c78",
+  "bytes": 1570487,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:36:58.960Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-maint-drone.png": {
+  "sha256": "636cf3f17a1b5dcfd9ed7c487a8609e414b3c9744e420f84df1fd030ab2dbb91",
+  "bytes": 1688608,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:39:00.780Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-monkey-idle.png": {
+  "sha256": "d440deb4b1923e1fee32ad7f8b7b380c3599670636135b56a6993ec44de4dd92",
+  "bytes": 1751398,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:38:27.996Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-parrot-flap.png": {
+  "sha256": "898e9a906f1797d3958b09e40721f305bc82768f99acc0bc25100d841e5ad7e0",
+  "bytes": 1153545,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:38:17.531Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-raptor-glide.png": {
+  "sha256": "d1d7bb13cfc835c00cc1352a5639159493a5f4d6f20e5badca17415e149b56e3",
+  "bytes": 1916715,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:37:48.141Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-seabird-flap.png": {
+  "sha256": "f91b722f0725aa51b30250d17b018bff05d5da165ac855bafcd2cd6d8d845443",
+  "bytes": 1173809,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:38:07.622Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-yautja-skiff.png": {
+  "sha256": "156f034269121d5c3e02329a5314b7be61044044043086d2e6a8988dbaee749f",
+  "bytes": 2056757,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:38:48.943Z"
+ },
+ "art-source/main-menu-backgrounds-v1/actors/ac-youngling-run.png": {
+  "sha256": "b418ad45ff7266241551fd1d4611549399bf78bbc3657eed4bd3058fd3495aad",
+  "bytes": 2019731,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-05T16:37:12.314Z"
+ }
+}

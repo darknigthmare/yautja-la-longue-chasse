@@ -528,8 +528,8 @@ Output: one 1536x1024 PNG, opaque, fully painted, no transparency.
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-001/l0-sky.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (Dawn sky over an alien desert world, hot amber glow at the right horizon fading to dusty violet at the top left, thin high streaks of cloud, a large pale moon low on the right), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (Dawn sky over an alien desert world, hot amber glow at the right horizon fading to dusty violet at the top left, thin high streaks of cloud, a large pale moon low on the right) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
@@ -591,8 +591,8 @@ Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-002/l0-sky.night.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (Night sky over an alien desert world, deep blue-black with dense faint stars, a large pale moon high on the right, a faint violet band of a distant nebula), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (Night sky over an alien desert world, deep blue-black with dense faint stars, a large pale moon high on the right, a faint violet band of a distant nebula) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
@@ -677,8 +677,8 @@ Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-055/l0-sky.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (Huge starfield bay at the rear, deep space with faint nebula, framed by distant gantries silhouettes), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (Huge starfield bay at the rear, deep space with faint nebula, framed by distant gantries silhouettes) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
@@ -725,8 +725,8 @@ Output: same size 1536x1024, PNG with a transparent background (alpha 0 outside 
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-055/l0-sky.night.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (the starfield bay at the rear is darker and deeper, fewer bright stars, the faint nebula cooler; gantry silhouettes framing it almost black, with two or three tiny red standby lights), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (the starfield bay at the rear is darker and deeper, fewer bright stars, the faint nebula cooler; gantry silhouettes framing it almost black, with two or three tiny red standby lights) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
@@ -830,8 +830,8 @@ Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-072/l0-sky.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (Grey rain-soaked jungle depths with mist, light from upper right), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (Grey rain-soaked jungle depths with mist, light from upper right) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
@@ -878,8 +878,8 @@ Output: same size 1536x1024, PNG with a transparent background (alpha 0 outside 
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-072/l0-sky.night.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (very dark blue-green rain-soaked jungle depths with mist, a faint cold moonlit haze at upper right where the canopy thins; no daylight), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (very dark blue-green rain-soaked jungle depths with mist, a faint cold moonlit haze at upper right where the canopy thins; no daylight) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
@@ -964,8 +964,8 @@ Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-095/l0-sky.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (overcast grey sky after rain, bright breaks in the clouds at upper right, no orange city glow, no moon), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (overcast grey sky after rain, bright breaks in the clouds at upper right, no orange city glow, no moon) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
@@ -1012,8 +1012,8 @@ Output: same size 1536x1024, PNG with a transparent background (alpha 0 outside 
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-095/l0-sky.night.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (Overcast night sky lit orange from below by city light), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (Overcast night sky lit orange from below by city light) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
@@ -1117,8 +1117,8 @@ Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-098/l0-sky.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (Orange-violet sunset sky), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (Orange-violet sunset sky) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
@@ -1165,8 +1165,8 @@ Output: same size 1536x1024, PNG with a transparent background (alpha 0 outside 
 - Export : crop 1536x864 at (0, 80) -> resize 2560x1440 (Lanczos) (plein cadre) -> WebP `public/game/main-menu/v1/mmb-098/l0-sky.night.webp`
 
 ```text
-Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze (deep blue-violet night sky with stars and a pale moon high at upper right, the lower part of the sky faintly lit red by the volcano; no sunset colours), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.
-Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects.
+Layer separation of this exact painting: the clean backdrop plate. Keep the sky and the atmospheric haze (deep blue-violet night sky with stars and a pale moon high at upper right, the lower part of the sky faintly lit red by the volcano; no sunset colours) AND the base surface under it — the sea, lake or river surface, the flat ground plane, the floor or deck — pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle them. Remove every raised element that stands on that surface or in front of the sky (mountains, hills, cliffs, rocks, trees, plants, buildings, structures, vehicles, boats, figures) and fill where it stood with a seamless continuation of what lies behind it: sky and haze above the horizon, the same water, ground or floor surface below it. The result is one full, opaque backdrop with no holes and no transparency.
+Avoid: reproduction of a specific film frame, actor likeness, franchise logo, xenomorph creatures, alien hive resin, moving or restyling the sky or the ground surface, transparent areas, holes, sky painted over water or ground, buildings, silhouettes, horizon objects.
 Output: same size 1536x1024, opaque PNG, fully painted, no transparency.
 ```
 
