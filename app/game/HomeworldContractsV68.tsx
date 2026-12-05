@@ -70,14 +70,14 @@ export default function HomeworldContractsV68({ value, npcId, eligible, disabled
           <h5>{definition.title}</h5><p className={styles.region}>{definition.objectives.map(objective => contractRegionNameV68(objective.regionId)).join(' → ')}</p>
           {narrative ? <section className={styles.narrative} aria-label={`Parole de ${narrative.speaker}`} data-contract-narrative-v70={narrative.phase}>
             <span>{narrative.phaseLabel}</span><blockquote><YautjaTranslationV67 text={narrative.reply} paused={disabled} reducedMotion={reducedMotion} /></blockquote>
-            <details><summary>Motif et preuves du dossier</summary><p>{narrative.motive}</p>
-              <strong>{narrative.stageIndex === null ? 'Lecture du dossier' : `Étape ${narrative.stageIndex + 1} · preuves exigées`}</strong>
+            <details><summary>Sa demande et les gestes attendus</summary><p>{narrative.motive}</p>
+              <strong>{narrative.stageIndex === null ? 'Les gestes accomplis' : `Étape ${narrative.stageIndex + 1} · sur le terrain`}</strong>
               <ul>{narrative.requiredEvidence.map(line => <li key={line}>{line}</li>)}</ul>
             </details>
             {!!narrative.confirmedReports.length && <details data-contract-reports-v70><summary>Rapports confirmés · {narrative.confirmedReports.length}</summary>
               <ul>{narrative.confirmedReports.map(line => <li key={line}>{line}</li>)}</ul></details>}
           </section> : <p><YautjaTranslationV67 text={contractBriefDisplayV70(definition.id, definition.brief)} paused={disabled} reducedMotion={reducedMotion} /></p>}
-          {definition.chain && <><p className={styles.relation}>{definition.chain.relation}</p>
+          {definition.chain && <><p className={styles.relation}>{narrative?.relation ?? definition.chain.relation}</p>
             <ol className={styles.itinerary} aria-label="Itinéraire dans l’ordre">
               {definition.objectives.map((objective, index) => <li key={objective.regionId} data-contract-route-state={active?.route[index].status ?? (phase === 'completed' ? 'confirmed' : index === 0 ? 'field' : 'later')}>
                 <strong>{index + 1}. {contractRegionNameV68(objective.regionId)}</strong><span>{objective.text}</span>
@@ -118,7 +118,7 @@ export function HomeworldContractsJournalV68({ value }: { value: unknown }) {
       : <ul>{journal.active.map(item => <li key={item.id} data-contract-journal-id={item.id}>
         <strong>{item.title}</strong><span>{item.completedStages}/{item.totalStages} retours confirmés</span>
         <p data-contract-destination-v69><strong>Destination :</strong> {item.destination.label}<br /><strong>{item.nextAction} :</strong> {item.objective}</p>
-        {item.chain && <p className={styles.relation}>{item.chain.title} · {item.chain.chapter}/{item.chain.total}<br />{item.relation}</p>}
+        {item.chain && <p className={styles.relation}>{item.chain.title} · {item.chain.chapter}/{item.chain.total}<br />{contractChapterNarrativeV70(value, item.id)?.relation ?? item.relation}</p>}
         {item.chain && <p data-contract-narrative-journal-v70>{contractChapterNarrativeV70(value, item.id)?.reply}</p>}
         {item.id === 'v69-measure-3' && <p data-contract-access-notice-v70>{contractChapterNarrativeV70(value, item.id)?.accessNotice}</p>}
       </li>)}</ul>}

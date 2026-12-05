@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "checks": 28,
+  "screenshots": [
+    {
+      "file": "1100-masked-unarmed-decision.png",
+      "width": 1100,
+      "sha256": "8cb75ae6e4912dc511611f9edfca9469dff28bae2aa8be0a6ec7158b4da7a992"
+    },
+    {
+      "file": "390-unmasked-unarmed-decision.png",
+      "width": 390,
+      "sha256": "50a1c57268d27429ab5e7004a04887d09e695fcdfe60cc70a9f194bf4bcf8b64"
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "layout": [
+    {
+      "width": 1100,
+      "scenario": "masked decision",
+      "viewport": 1100,
+      "document": 1100,
+      "overflow": false
+    },
+    {
+      "width": 1100,
+      "scenario": "confirmed masked act",
+      "viewport": 1100,
+      "document": 1100,
+      "overflow": false
+    },
+    {
+      "width": 1100,
+      "scenario": "unmasked decision",
+      "viewport": 1100,
+      "document": 1100,
+      "overflow": false
+    },
+    {
+      "width": 1100,
+      "scenario": "native reserve after escape",
+      "viewport": 1100,
+      "document": 1100,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "scenario": "masked decision",
+      "viewport": 390,
+      "document": 390,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "scenario": "confirmed masked act",
+      "viewport": 390,
+      "document": 390,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "scenario": "unmasked decision",
+      "viewport": 390,
+      "document": 390,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "scenario": "native reserve after escape",
+      "viewport": 390,
+      "document": 390,
+      "overflow": false
+    }
+  ]
+}

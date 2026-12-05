@@ -14,6 +14,11 @@ import type { ModeAppearanceSourceV147 } from "./hunterModeAppearanceV147.ts";
 
 /** Combat profile of the slot: the shared balanced Yautja duel profile. */
 export const PIT_PERSONAL_FIGHTER_BASE_V147 = "jungle-hunter" as const satisfies PitFirstEditionFighterId;
+/** Only the live campaign avatar borrows Jungle Hunter's rules. Its opponent still needs its own content. */
+export function pitFightersRequiringPacksV147(fighterIds: readonly string[], campaignAvatar: boolean): readonly string[] {
+  return campaignAvatar && fighterIds[0] === PIT_PERSONAL_FIGHTER_BASE_V147 ? fighterIds.slice(1) : fighterIds;
+}
+
 export const PIT_PERSONAL_FIGHTER_MODES_V147 = Object.freeze(["cpu", "local", "training"] as const);
 export const PIT_PERSONAL_FIGHTER_SLOT_V147 = 0 as const;
 export const PIT_PERSONAL_NAME_MAX_V147 = 40;

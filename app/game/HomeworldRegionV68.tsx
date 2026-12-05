@@ -1,5 +1,7 @@
 'use client';
 /* eslint-disable @next/next/no-img-element -- unmodified native ground, architectural modules and animation cells */
+import { LastLooksPanel, useLastLooksAvailable } from "./LastLooksPanel";
+import { lastLooksHomeworldMarker } from "./systems/lastLooksFieldSites";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import type { SaveGame } from './types';
 import { homeworldRegionNames, yautjaLocalLabel } from './systems/yautjaPlaceNames';
@@ -62,6 +64,7 @@ export interface HomeworldRegionV68Props {
   /** V158: voie mission played on this route (null when none applies here). */
   pathMissionV158?(disabled: boolean): ReactNode;
 }
+
 const axes = [['left', '←'], ['up', '↑'], ['down', '↓'], ['right', '→']] as const;
 type Move = typeof axes[number][0];
 const actions = ['hunt.moveLeft', 'hunt.moveRight', 'hunt.moveUp', 'hunt.moveDown'] as const;
@@ -76,6 +79,7 @@ function currentYard(save: SaveGame, state: HomeworldRegionStateV68) {
 
 export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const { regionId, save, suspended = false } = props, definition = HOMEWORLD_REGIONS_V68[regionId];
+  const lastLooksAvailable = useLastLooksAvailable();
   const names = homeworldRegionNames(regionId);
   const regionLabel = names ? yautjaLocalLabel(names.region) : definition.name;
   const villageLabel = names ? yautjaLocalLabel(names.village) : definition.village;
@@ -211,16 +215,18 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   useEffect(() => {
     if (!modal || suspended) return;
     const dialog = panel.current; if (!dialog) return;
-    const buttons = () => Array.from(dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
-    const initial = () => (buttons()[0] ?? dialog).focus(); initial();
-    const contain = (e: FocusEvent) => { if (!latest.current.suspended && e.target instanceof Node && !dialog.contains(e.target)) initial(); };
-    const tab = (e: KeyboardEvent) => { if (e.key !== 'Tab' || latest.current.suspended) return; e.preventDefault(); const targets = buttons(), index = targets.indexOf(document.activeElement as HTMLButtonElement); const nextIndex = index < 0 ? e.shiftKey ? targets.length - 1 : 0 : (index + (e.shiftKey ? -1 : 1) + targets.length) % targets.length; (targets[nextIndex] ?? dialog).focus(); };
+    const buttons = () => Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled),summary'))
+      .filter(element => element.getClientRects().length > 0);
+    const ownsFocus = () => !latest.current.suspended && !document.querySelector('dialog:modal');
+    const initial = () => { if (ownsFocus()) (buttons()[0] ?? dialog).focus(); }; initial();
+    const contain = (e: FocusEvent) => { if (ownsFocus() && e.target instanceof Node && !dialog.contains(e.target)) initial(); };
+    const tab = (e: KeyboardEvent) => { if (e.key !== 'Tab' || !ownsFocus()) return; e.preventDefault(); const targets = buttons(), index = targets.indexOf(document.activeElement as HTMLButtonElement); const nextIndex = index < 0 ? e.shiftKey ? targets.length - 1 : 0 : (index + (e.shiftKey ? -1 : 1) + targets.length) % targets.length; (targets[nextIndex] ?? dialog).focus(); };
     document.addEventListener('focusin', contain); document.addEventListener('keydown', tab);
     return () => { document.removeEventListener('focusin', contain); document.removeEventListener('keydown', tab); };
   }, [modal, suspended, ready, error, notice, localPanel]);
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (document.hidden || !document.hasFocus() || latest.current.suspended || e.target instanceof HTMLElement && e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      if (document.hidden || !document.hasFocus() || latest.current.suspended || document.querySelector('dialog:modal') || e.target instanceof HTMLElement && e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
       const b = latest.current.save.settings.controlBindings;
       if (matchesControlAction('hunt.pause', e, b)) { e.preventDefault(); if (!e.repeat) { if (pauseRef.current) resume(); else pause(); } return; }
       if (pauseRef.current || e.target instanceof HTMLElement && e.target.closest('button')) return;
@@ -243,7 +249,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
       try { controller = navigator.getGamepads?.().find(p => p?.connected) ?? null; }
       catch { /* A controller error must not stop the region simulation. */ }
       const sample = stepHomeworldGamepad(gamepad.current, controller, blocked ? 'inactive' : pauseRef.current ? 'paused' : 'world'); gamepad.current = sample.state;
-      if (sample.actions.pause) { if (pauseRef.current) resume(); else pause(); }
+      if (sample.actions.pause && !document.querySelector('dialog:modal')) { if (pauseRef.current) resume(); else pause(); }
       if (blocked || pauseRef.current || !current.current) { accumulator = 0; interact.current = false; }
       else {
         // A gamepad edge belongs to one simulation step, not one render frame.
@@ -306,6 +312,9 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const d = HOMEWORLD_GEOMETRY_V64.depthScale, position = project(state.actor), zoom = Math.min(.98, Math.max(.6, size.height / 720));
   const world = state.zone === 'passage' ? { width: 18700, depth: 3300 } : state.zone === 'interior' ? HOMEWORLD_REGION_INTERIOR_V68 : HOMEWORLD_VILLAGE_WORLD_V68;
   const camera = { x: world.width * zoom < size.width ? -(size.width - world.width * zoom) / 2 : Math.max(0, Math.min(world.width * zoom - size.width, position.x * zoom - size.width / 2)), y: state.zone === 'interior' && world.depth * d * zoom < size.height - 240 ? -(size.height - world.depth * d * zoom) / 2 : Math.max(-180, Math.min(world.depth * d * zoom - size.height + 190, position.y * zoom - size.height * .66)) };
+  const maskMarker = lastLooksAvailable && lastLooksHomeworldMarker(regionId, state.zone, definition);
+  const maskPosition = maskMarker ? project(maskMarker) : null;
+  const nearMask = !!maskMarker && Math.hypot(state.actor.x - maskMarker.x, state.actor.y - maskMarker.y) <= 175;
   const guests = props.guestsV150?.(state) ?? [];
   const interaction = homeworldRegionInteractionV68(state, guests), activity = !interaction && state.zone === 'village' ? nearestVillageActivityV70(regionId, state.actor) : null, villageResident = !interaction && !activity && state.zone === 'village' ? nearestHomeworldVillageResidentV69(regionId, state.tick, state.actor) : null, appearance = save.appearance;
   const bibleNearby=!!props.onBibleSceneAction&&bibleCulturalNearbyV86(state),b=BIBLE_CULTURAL_BINDING_V86;
@@ -438,6 +447,11 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
         </span>)}
         {carriesResidence && <span data-residence-cargo><HomeworldNativePropV64 id="residence-cargo" artId="chest"
           art={HOMEWORLD_PROP_ART_V64.chest} x={position.x - 62} y={position.y + 6} depth={state.actor.y + 1} /></span>}
+        {maskPosition && <span className={styles.waypoint} style={{ left: maskPosition.x, top: maskPosition.y - 40 }}>
+          <img src="/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-biomask-fendu.webp"
+            width={38} height={38} alt="" draggable={false} style={{ display: 'block', margin: '0 auto', objectFit: 'contain' }} />
+          <b>Signal de biomasque</b><small>Approcher pour examiner</small>
+        </span>}
         <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{(youthWelcome || hero.exactPreset) && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
       </div>
     </div>
@@ -482,12 +496,17 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
           bibleNearby ? 'Parler à l’hôte de la halte' : interaction?.label ?? (activity ? `Participer : ${activity.name}` : villageResident ? `Parler : ${villageResident.name}` : 'Approche un lieu ou un habitant')} <small>{controlActionShortcut('hunt.interact', save.settings.controlBindings)}</small></button>
       {departureAlternative?.near && <button type="button" data-o6-departure-alternative={departureAlternative.order}
         disabled={!localAllowed} onClick={() => commitDeparture(departureAlternative.order)}>{departureAlternative.label}</button>}
+      {nearMask && <button type="button" disabled={!localAllowed} onClick={() => {
+        pause();
+        setLocalPanel('last-looks');
+      }}>Examiner le signal de biomasque</button>}
       {residenceThreshold && props.residenceV149 && <button type="button" data-residence-open-threshold
         disabled={!localAllowed} onClick={openResidenceThreshold}>Au seuil de la demeure</button>}
       <small>{controlActionShortcut('hunt.pause', save.settings.controlBindings)} · Pause</small></footer>
     {modal && <div className={styles.backdrop}><div className={`${styles.dialog} ${localPanel === 'atlas' ? styles.atlasDialog : ''}`} role="dialog" aria-modal="true" aria-labelledby="region-v68-title" tabIndex={-1} ref={panel}>
       <span>{regionLabel}</span><h2 id="region-v68-title">{error ? 'Reprise conservée' : localPanel === 'atlas' ? 'Chemins du village' : selectedActivity ? selectedActivity.name : localPanel === 'residence-threshold' ? 'Au seuil de la résidence' : localPanel === 'interior' ? serviceBuilding?.label : notice ? 'Paroles du clan' : !gate.allowed ? 'Départ accompagné requis' : state.status === 'at-city' ? 'La cité est devant toi' : state.zone === 'passage' ? definition.routeTitle : villageLabel}</h2>
-      {error ? <p>{error}</p> : localPanel === 'bible-v86' ?
+      {error ? <p>{error}</p> : localPanel === 'last-looks' && nearMask ?
+        <LastLooksPanel sector="homeworld" site={regionId + ":" + state.zone} /> : localPanel === 'bible-v86' ?
         <BibleSceneCulturalV86 ledger={save.homeworld.bibleScenesV86} context={bibleContext} onAction={bibleAction}
           message={bibleMessage} onClose={() => { bibleOpenRef.current = false; resume(); }}
           onOpenHaltEpilogue={props.onOpenHaltEpilogue ? () => {

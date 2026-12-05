@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-ancient-primal-hunt",
+  "fighterId": "user-ancient-primal-hunt",
+  "title": "Ancient — Primal Hunt — LV-1201 — sanctuaire ancien",
+  "stageIds": [
+    "arena-dlc-user-ancient-primal-hunt-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2120,
+      "sha256": "c0451d75b470450e1116453bc61e7a9c71ed7f74ebca7283cf2bc3fafc246710"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 22852,
+      "sha256": "c17b7d8d42675d72e828f9ee621bd9f8453cf9af6959c5eac6ead25b3567bc85"
+    }
+  ],
+  "content": {
+    "id": "pit-user-ancient-primal-hunt",
+    "fighterId": "user-ancient-primal-hunt",
+    "title": "Ancient — Primal Hunt — LV-1201 — sanctuaire ancien",
+    "sourceWork": "Jeux — compléments",
+    "sourceUrls": [
+      "https://www.ggmania.com/?smsid=aliens-vs-predator-2-expansion-announced-11091",
+      "https://manuals.plus/m/8e3276e114e335d2d35b0a04f7890c5e10f243ad8cfa95c1d16e75087680cd2f",
+      "https://www.avpgalaxy.net/games/avp2/primal-hunt-review/",
+      "https://www.youtube.com/watch?v=HTp7_0FQaVc",
+      "https://en.wikipedia.org/wiki/Aliens_versus_Predator_2",
+      "https://upload.wikimedia.org/wikipedia/en/e/ea/Aliens_versus_Predator_2_-_Primal_Hunt_Coverart.png"
+    ],
+    "continuityNote": "Ancient est le Predator de Primal Hunt ; garder l’époque antérieure distincte de l’occupation humaine d’AVP2. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Ancient — Primal Hunt entre en lice sur le terrain « LV-1201 — sanctuaire ancien ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-ancient-primal-hunt-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-ancient-primal-hunt-duel",
+        "slug": "duel",
+        "name": "LV-1201 — sanctuaire ancien · Ancient — Primal Hunt",
+        "setting": "Ruines des Pilotes de LV-1201 dans le passé, avant les installations humaines du jeu principal.",
+        "sector": 0,
+        "visualTheme": "LV-1201 — sanctuaire ancien",
+        "landmarks": [],
+        "canonicalStatus": "Ancient est le Predator de Primal Hunt ; garder l’époque antérieure distincte de l’occupation humaine d’AVP2. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#172b27",
+          "ground": "#424339",
+          "accent": "#9caa73"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-146-primal-hunt-pilot-ruins",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-ancient-primal-hunt-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Ancient — Primal Hunt dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-ancient-primal-hunt",
+        "role": "play-fighter",
+        "cosmeticReward": "user-ancient-primal-hunt-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-ancient-primal-hunt-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-ancient-primal-hunt-title-duel",
+        "type": "title",
+        "label": "Ancient — Primal Hunt · Victoire en exhibition",
+        "description": "Titre de profil gagné sur LV-1201 — sanctuaire ancien.",
+        "exclusiveToPack": "user-ancient-primal-hunt"
+      }
+    ]
+  }
+}

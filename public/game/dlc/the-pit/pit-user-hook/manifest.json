@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-hook",
+  "fighterId": "user-hook",
+  "title": "Hook — Charter — traversée interrompue",
+  "stageIds": [
+    "arena-dlc-user-hook-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1753,
+      "sha256": "1027d9b0c20793e8bc3c5b32f693c735ef79f687fc3d4e9731d5c49779f58d4a"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 27136,
+      "sha256": "35c751059391dccdbaeecd7db09400854fb7945d486146dcb70da2fa9d3ae154"
+    }
+  ],
+  "content": {
+    "id": "pit-user-hook",
+    "fighterId": "user-hook",
+    "title": "Hook — Charter — traversée interrompue",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://digital.darkhorse.com/books/70ff6216b8ba476bbe8e73de1fd3f627/alien-vs-predator-thicker-than-blood-1",
+      "https://www.avpcentral.com/yaquita-predator"
+    ],
+    "continuityNote": "Dark Horse atteste le charter spatial de luxe de Thicker Than Blood. Raccord provisoire au cadre de l’œuvre ; la notice ne nomme pas Hook et ne certifie ni l’alias du pack ni sa présence dans cette coursive originale.",
+    "intro": "Hook entre en lice sur le terrain « Charter — traversée interrompue ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-hook-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-hook-duel",
+        "slug": "duel",
+        "name": "Charter — traversée interrompue · Hook",
+        "setting": "Charter spatial de luxe : coursive à portes, cloisons et vue spatiale ; adaptation originale séparée du skyliner de Big Mama.",
+        "sector": 0,
+        "visualTheme": "Charter — traversée interrompue",
+        "landmarks": [],
+        "canonicalStatus": "Dark Horse atteste le charter spatial de luxe de Thicker Than Blood. Raccord provisoire au cadre de l’œuvre ; la notice ne nomme pas Hook et ne certifie ni l’alias du pack ni sa présence dans cette coursive originale.",
+        "palette": {
+          "sky": "#202936",
+          "ground": "#464749",
+          "accent": "#b4b7a4"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-158-thicker-blood-charter",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-hook-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Hook dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-hook",
+        "role": "play-fighter",
+        "cosmeticReward": "user-hook-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-hook-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-hook-title-duel",
+        "type": "title",
+        "label": "Hook · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Charter — traversée interrompue.",
+        "exclusiveToPack": "user-hook"
+      }
+    ]
+  }
+}

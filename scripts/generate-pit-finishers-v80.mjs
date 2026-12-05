@@ -4,11 +4,11 @@ import { build } from 'esbuild';
 import assert from 'node:assert/strict';
 
 // Generate exact roster coverage, not weapons inferred from a name or shared Jungle preset.
-const built = await build({ stdin: { contents: "export {PIT_FIGHTERS} from './app/game/systems/pitCombat'; export {PIT_VERSUS_FIGHTER_IDS} from './app/game/systems/pitRosterExpansion'; export {getPitFighterVariants} from './app/game/systems/pitUserRoster';", loader: 'ts', resolveDir: process.cwd() }, bundle: true, write: false, platform: 'node', format: 'cjs', logLevel: 'silent' });
+const built = await build({ stdin: { contents: "export {PIT_FIGHTERS} from './app/game/systems/pitCombat'; export {PIT_ARCHIVE_VERSUS_FIGHTER_IDS} from './app/game/systems/pitRosterExpansion'; export {getPitFighterVariants} from './app/game/systems/pitUserRoster';", loader: 'ts', resolveDir: process.cwd() }, bundle: true, write: false, platform: 'node', format: 'cjs', logLevel: 'silent' });
 const compiledModule = { exports: {} };
 new Function('require', 'module', 'exports', built.outputFiles[0].text)(createRequire(import.meta.url), compiledModule, compiledModule.exports);
-const { PIT_FIGHTERS, PIT_VERSUS_FIGHTER_IDS, getPitFighterVariants } = compiledModule.exports;
-assert.equal(PIT_VERSUS_FIGHTER_IDS.length, 201);
+const { PIT_FIGHTERS, PIT_ARCHIVE_VERSUS_FIGHTER_IDS, getPitFighterVariants } = compiledModule.exports;
+assert.equal(PIT_ARCHIVE_VERSUS_FIGHTER_IDS.length, 201);
 const neca = 'https://necaonline.com/';
 const sources = {
   jungle: neca + '2016/12/predator-7-scale-action-figure-ultimate-jungle-hunter/',
@@ -73,7 +73,7 @@ const workbook = JSON.parse(await fs.readFile('docs/v56-excel-priorities.json', 
 const p0 = new Map(workbook.p0Specifications.map(item => [item.fighterId, item]));
 const originalFamilies = ['capture', 'sweep', 'rush', 'counter', 'ritual', 'heavy'];
 const hash = value => [...value].reduce((sum, char) => (Math.imul(sum, 33) ^ char.charCodeAt(0)) >>> 0, 5381);
-const profiles = PIT_VERSUS_FIGHTER_IDS.map(id => {
+const profiles = PIT_ARCHIVE_VERSUS_FIGHTER_IDS.map(id => {
   const definition = PIT_FIGHTERS[id], variants = getPitFighterVariants(id), defaultArt = variants[0];
   const seed = hash(id + ':' + (defaultArt?.id ?? definition.name)), override = overrides.get(id);
   const family = override?.family ?? originalFamilies[seed % originalFamilies.length];

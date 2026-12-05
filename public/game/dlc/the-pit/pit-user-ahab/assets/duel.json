@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-ahab",
+  "arenaId": "arena-dlc-user-ahab-duel",
+  "runtimeArenaId": "arena-148-ahab-lv223",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/0c8ceb1c953ccade7dc0e80cd2ae0d1c779396cc8f3669ecc9bb4aa07712d4fb.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/0c8ceb1c953ccade7dc0e80cd2ae0d1c779396cc8f3669ecc9bb4aa07712d4fb.png",
+    "stanceSha256": "0c8ceb1c953ccade7dc0e80cd2ae0d1c779396cc8f3669ecc9bb4aa07712d4fb",
+    "defaultVariantId": "ahab-avec-casque-0c8ceb1c95"
+  },
+  "variants": [
+    {
+      "id": "ahab-avec-casque-0c8ceb1c95",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/0c8ceb1c953ccade7dc0e80cd2ae0d1c779396cc8f3669ecc9bb4aa07712d4fb.png",
+      "sha256": "0c8ceb1c953ccade7dc0e80cd2ae0d1c779396cc8f3669ecc9bb4aa07712d4fb"
+    },
+    {
+      "id": "ahab-sans-casque-91544a7fb2",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/91544a7fb294bd2585977a09cb99d2ce7d9cf7b4da5d2cb0fe287240ea7d1a69.png",
+      "sha256": "91544a7fb294bd2585977a09cb99d2ce7d9cf7b4da5d2cb0fe287240ea7d1a69"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/san-diego-comic-con/sdcc-feature-friday-4-exclusive-fire-and-stone-ahab-predator-action-figure",
+    "https://books.google.com/books/about/Prometheus.html?id=yBHaCwAAQBAJ",
+    "https://digital.darkhorse.com/pages/66/aliens-predator-prometheus-avp",
+    "https://necaonline.com/2017/05/predator-7-scale-action-figure-ultimate-ahab-predator/"
+  ]
+}

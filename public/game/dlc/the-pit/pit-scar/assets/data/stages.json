@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "autel",
+    "name": "Autel des initiés",
+    "setting": "Pyramide sous l’Antarctique ; salle cérémonielle recomposée.",
+    "visualTheme": "Pierre sombre, glyphes géométriques, lumière froide du puits et petites flammes latérales ; sol de dalles intact.",
+    "landmarks": [
+      "Autel central reculé pour dégager le duel",
+      "Reliefs de chasse sur les murs",
+      "Puits de lumière vertical",
+      "Rainures des blocs automatisés"
+    ],
+    "canonicalStatus": "Pyramide et rite attestés ; salle précise originale.",
+    "palette": {
+      "sky": "#14212a",
+      "ground": "#424340",
+      "accent": "#b5bd8f"
+    },
+    "id": "arena-dlc-scar-01",
+    "sector": 0
+  },
+  {
+    "slug": "marques",
+    "name": "Galerie des marques",
+    "setting": "Galerie de la même pyramide derrière une ouverture rectangulaire.",
+    "visualTheme": "Passage monumental plus étroit en profondeur, bas-reliefs, torches basses et poussière de pierre.",
+    "landmarks": [
+      "Porte de pierre partagée avec l’autel",
+      "Trois panneaux gravés",
+      "Marches uniquement dans le fond",
+      "Poussière aux joints mobiles"
+    ],
+    "canonicalStatus": "Galerie proposée dans le cadre attesté ; pas de copie 1:1.",
+    "palette": {
+      "sky": "#15252c",
+      "ground": "#464642",
+      "accent": "#7dabad"
+    },
+    "id": "arena-dlc-scar-02",
+    "sector": 1
+  }
+]

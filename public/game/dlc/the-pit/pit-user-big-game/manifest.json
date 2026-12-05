@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-big-game",
+  "fighterId": "user-big-game",
+  "title": "Big Game Predator / Adilgashii — Big Game — désert du Nouveau-Mexique",
+  "stageIds": [
+    "arena-dlc-user-big-game-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1716,
+      "sha256": "2a0b766f94f76f88d20936391286908b87ab8ffc50a53bccc3819f5cf56f51ff"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 30672,
+      "sha256": "557b17e95edef8fe7d03c4108e52fa9b8011098b61f0954f45ab14446a7b7547"
+    }
+  ],
+  "content": {
+    "id": "pit-user-big-game",
+    "fighterId": "user-big-game",
+    "title": "Big Game Predator / Adilgashii — Big Game — désert du Nouveau-Mexique",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://titanbooks.com/8986-the-complete-predator-omnibus/",
+      "https://www.avpcentral.com/big-game-predator"
+    ],
+    "continuityNote": "Le pack nomme Big Game ; Titan situe cette chasse dans le désert accidenté du Nouveau-Mexique. Ni base exacte ni second nom Adilgashii certifié par cette notice.",
+    "intro": "Big Game Predator / Adilgashii entre en lice sur le terrain « Big Game — désert du Nouveau-Mexique ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-big-game-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-big-game-duel",
+        "slug": "duel",
+        "name": "Big Game — désert du Nouveau-Mexique · Big Game Predator / Adilgashii",
+        "setting": "Désert accidenté du Nouveau-Mexique, panorama latéral original lié à la chasse d’Enoch Nakai.",
+        "sector": 0,
+        "visualTheme": "Big Game — désert du Nouveau-Mexique",
+        "landmarks": [],
+        "canonicalStatus": "Le pack nomme Big Game ; Titan situe cette chasse dans le désert accidenté du Nouveau-Mexique. Ni base exacte ni second nom Adilgashii certifié par cette notice.",
+        "palette": {
+          "sky": "#25313d",
+          "ground": "#494841",
+          "accent": "#bea57c"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-143-big-game-new-mexico",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-big-game-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Big Game Predator / Adilgashii dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-big-game",
+        "role": "play-fighter",
+        "cosmeticReward": "user-big-game-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-big-game-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-big-game-title-duel",
+        "type": "title",
+        "label": "Big Game Predator / Adilgashii · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Big Game — désert du Nouveau-Mexique.",
+        "exclusiveToPack": "user-big-game"
+      }
+    ]
+  }
+}

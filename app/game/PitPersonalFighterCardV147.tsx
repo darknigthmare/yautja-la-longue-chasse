@@ -38,8 +38,8 @@ export default function PitPersonalFighterCardV147({ personal }: { personal: Pit
       </dl>
       <details className={styles.fighterProfile} data-pit-fighter-profile>
         <summary aria-label={`Consulter le profil de ${personal.name}`}>Profil du combattant</summary>
-        <p>Nom et apparence viennent de ta sauvegarde de campagne : la tenue assignée au Pit si elle existe, sinon ton apparence de campagne. Le combat utilise les règles équilibrées de {base.name} ; ta campagne n’est pas modifiée.</p>
-        <p>Duel CPU, versus local et entraînement. Arcade, Circuit et Descente restent réservés aux chroniques du roster. Les replays rejouent le duel avec {base.name}.</p>
+        <p>Nom et apparence viennent de ta sauvegarde de campagne : la tenue assignée au Pit si elle existe, sinon ton apparence de campagne. En combat libre, ton chasseur utilise le profil de duel équilibré de {base.name}. Dans la carrière d’arène, les victoires classées comptent pour ton propre palmarès.</p>
+        <p>Joue en duel CPU, en versus local ou en entraînement. Depuis la campagne, ouvre Carrière d’arène pour affronter les trente rivaux. Les parcours Arcade, Circuit et Descente suivent les combattants de première édition. Les replays rejouent le duel avec {base.name}.</p>
         <p>En combat, le rig modulaire est teint pièce par pièce (peau, filet, dreads, biomasque, plastron, ceinture, épaulette, jambières). Les équipements sans planche teintable gardent leurs couleurs d’origine ; les poses dessinées de {base.name} servent tant que le rig n’est pas chargé.</p>
       </details>
     </article>

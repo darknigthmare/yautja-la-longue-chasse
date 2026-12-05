@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-stalker-kenner",
+  "fighterId": "user-stalker-kenner",
+  "title": "Stalker Predator — Kenner — Cercle Éclipse",
+  "stageIds": [
+    "arena-dlc-user-stalker-kenner-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1831,
+      "sha256": "17d3c289235b6922dd791fa4c409122d9cd0c1256461efed574075a4aeb062f0"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 24654,
+      "sha256": "1c23aa1a9e3d763e717d18e33a624d94fa83461dd7c7f0fb336ee24465824f84"
+    }
+  ],
+  "content": {
+    "id": "pit-user-stalker-kenner",
+    "fighterId": "user-stalker-kenner",
+    "title": "Stalker Predator — Kenner — Cercle Éclipse",
+    "sourceWork": "Kenner — adaptations NECA",
+    "sourceUrls": [
+      "https://necaonline.com/2016/02/predator-7-scale-action-figures-series-16-assortment/",
+      "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/02/590x-Predator-Series-16-NEW-GROUP.jpg"
+    ],
+    "continuityNote": "Choix de présentation partagé ; aucun clan d’origine ou monde natal ajouté. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Stalker Predator — Kenner entre en lice sur le terrain « Cercle Éclipse ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-stalker-kenner-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-stalker-kenner-duel",
+        "slug": "duel",
+        "name": "Cercle Éclipse · Stalker Predator — Kenner",
+        "setting": "Arène sombre à liserés lumineux accessibles",
+        "sector": 0,
+        "visualTheme": "Cercle Éclipse",
+        "landmarks": [],
+        "canonicalStatus": "Choix de présentation partagé ; aucun clan d’origine ou monde natal ajouté. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-089-cercle-eclipse",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-stalker-kenner-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Stalker Predator — Kenner dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-stalker-kenner",
+        "role": "play-fighter",
+        "cosmeticReward": "user-stalker-kenner-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-stalker-kenner-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-stalker-kenner-title-duel",
+        "type": "title",
+        "label": "Stalker Predator — Kenner · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle Éclipse.",
+        "exclusiveToPack": "user-stalker-kenner"
+      }
+    ]
+  }
+}

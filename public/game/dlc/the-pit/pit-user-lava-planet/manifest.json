@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-lava-planet",
+  "fighterId": "user-lava-planet",
+  "title": "Lava Planet Predator — Cercle de basalte",
+  "stageIds": [
+    "arena-dlc-user-lava-planet-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1789,
+      "sha256": "c40f45b601b3b5d8870d24f82872ae2456e99f47ce55963fa4149c0b056d47fd"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 25806,
+      "sha256": "0a1aac70ee4db7c8fa2ac8930c05db780ecfeb37990a5dda9ed148aebd07db99"
+    }
+  ],
+  "content": {
+    "id": "pit-user-lava-planet",
+    "fighterId": "user-lava-planet",
+    "title": "Lava Planet Predator — Cercle de basalte",
+    "sourceWork": "Kenner — adaptations NECA",
+    "sourceUrls": [
+      "https://necaonline.com/2013/06/predators-7-action-figure-series-10-asst-case-14/",
+      "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2013/06/51487-Predator-Series10Asst.jpg"
+    ],
+    "continuityNote": "Exposition partagée ; ni Hive Wars ni Lava Planet ne suffisent à établir une géographie personnelle. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Lava Planet Predator entre en lice sur le terrain « Cercle de basalte ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-lava-planet-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-lava-planet-duel",
+        "slug": "duel",
+        "name": "Cercle de basalte · Lava Planet Predator",
+        "setting": "Système Cinder · annexe orbitale du Cercle",
+        "sector": 0,
+        "visualTheme": "Cercle de basalte",
+        "landmarks": [],
+        "canonicalStatus": "Exposition partagée ; ni Hive Wars ni Lava Planet ne suffisent à établir une géographie personnelle. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#10171a",
+          "ground": "#282722",
+          "accent": "#c66e3b"
+        }
+      }
+    ],
+    "runtimeArenaId": "the-pit",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-lava-planet-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Lava Planet Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-lava-planet",
+        "role": "play-fighter",
+        "cosmeticReward": "user-lava-planet-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-lava-planet-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-lava-planet-title-duel",
+        "type": "title",
+        "label": "Lava Planet Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle de basalte.",
+        "exclusiveToPack": "user-lava-planet"
+      }
+    ]
+  }
+}

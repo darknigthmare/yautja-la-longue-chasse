@@ -16,3 +16,7 @@
 .bonsho{display:block;width:min(100%,300px);height:auto}
 .hunt{position:fixed;inset:0;z-index:40;background:#000}
 @media(max-width:680px){.header{flex-direction:column}.panel{padding:16px}}
+
+/* V206 — rappel des commandes en surimpression, façon HUD. */
+.controlsHintV206 { position: sticky; top: 0; z-index: 5; margin: 0 0 .5rem; padding: .35rem .8rem; width: fit-content; color: #e6dcc6; font-size: .75rem; letter-spacing: .06em; background: #050b0ee6; border-left: 3px solid #e4472f; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.controlsHintV206 kbd { display: inline-block; min-width: 1.4em; margin: 0 .15em; padding: 0 .3em; text-align: center; color: #ffe3cf; background: #3b1a12; border: 1px solid #e4472f; }

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-extinction-hydra",
+  "arenaId": "arena-dlc-user-extinction-hydra-duel",
+  "runtimeArenaId": "arena-147-extinction-lv742",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/d70f18d63d9ff951fbea1e72622e6dbd39ca20291499f1c08152074a53725acd.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/d70f18d63d9ff951fbea1e72622e6dbd39ca20291499f1c08152074a53725acd.png",
+    "stanceSha256": "d70f18d63d9ff951fbea1e72622e6dbd39ca20291499f1c08152074a53725acd",
+    "defaultVariantId": "extinction-hydra-avec-casque-d70f18d63d"
+  },
+  "variants": [
+    {
+      "id": "extinction-hydra-avec-casque-d70f18d63d",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/d70f18d63d9ff951fbea1e72622e6dbd39ca20291499f1c08152074a53725acd.png",
+      "sha256": "d70f18d63d9ff951fbea1e72622e6dbd39ca20291499f1c08152074a53725acd"
+    },
+    {
+      "id": "extinction-hydra-sans-casque-287e3d6c60",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/287e3d6c6069b406237e7e7fb6e3bfae9e13195aa6b4c3ed894428d7a339e41a.png",
+      "sha256": "287e3d6c6069b406237e7e7fb6e3bfae9e13195aa6b4c3ed894428d7a339e41a"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+    "https://www.avpgalaxy.net/games/avp-extinction/predators/",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/09/predator03.jpg"
+  ]
+}

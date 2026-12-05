@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-broken-tusk",
+  "fighterId": "user-broken-tusk",
+  "title": "Broken Tusk Predator — Ryushi — Prosperity Wells",
+  "stageIds": [
+    "arena-dlc-user-broken-tusk-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2012,
+      "sha256": "ccb4d1d971d68957e4f48304cc097fb38a4c3728ddcb485603729d2d323976bf"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 22936,
+      "sha256": "73ce6fedc98e8c40b89b04d9331a5c29bceed55a76d8ee9d87a3a68586f0f539"
+    }
+  ],
+  "content": {
+    "id": "pit-user-broken-tusk",
+    "fighterId": "user-broken-tusk",
+    "title": "Broken Tusk Predator — Ryushi — Prosperity Wells",
+    "sourceWork": "Comics et jeux — figurines NECA",
+    "sourceUrls": [
+      "https://titanbooks.com/8792-the-complete-aliens-vs-predator-omnibus/",
+      "https://digital.darkhorse.com/books/9bb496a44e944fcda26662b44db247be/aliens-vs-predator-the-essential-comics-volume-1",
+      "https://www.sideshow.com/collectibles/predator-broken-tusk-predator-hot-toys-914875",
+      "https://necaonline.com/2017/06/predator-7-scale-action-figures-series-18-assortment/"
+    ],
+    "continuityNote": "Titan atteste Machiko, la colonie d’élevage de Ryushi et Prosperity Wells ; Dark Horse atteste son cycle comics. Leur géométrie exacte n’est pas certifiée ici.",
+    "intro": "Broken Tusk Predator entre en lice sur le terrain « Ryushi — Prosperity Wells ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-broken-tusk-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-broken-tusk-duel",
+        "slug": "duel",
+        "name": "Ryushi — Prosperity Wells · Broken Tusk Predator",
+        "setting": "Colonie d’élevage de Ryushi : bâtiments utilitaires et enclos lointains, réinterprétation latérale pour Machiko et Broken Tusk.",
+        "sector": 0,
+        "visualTheme": "Ryushi — Prosperity Wells",
+        "landmarks": [],
+        "canonicalStatus": "Titan atteste Machiko, la colonie d’élevage de Ryushi et Prosperity Wells ; Dark Horse atteste son cycle comics. Leur géométrie exacte n’est pas certifiée ici.",
+        "palette": {
+          "sky": "#433b2e",
+          "ground": "#614d33",
+          "accent": "#d2b57b"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-138-avp-ryushi-prosperity-wells",
+    "stageBindingKind": "dedicated-lateral-adaptation",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-broken-tusk-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Broken Tusk Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-broken-tusk",
+        "role": "play-fighter",
+        "cosmeticReward": "user-broken-tusk-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-broken-tusk-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-broken-tusk-title-duel",
+        "type": "title",
+        "label": "Broken Tusk Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Ryushi — Prosperity Wells.",
+        "exclusiveToPack": "user-broken-tusk"
+      }
+    ]
+  }
+}

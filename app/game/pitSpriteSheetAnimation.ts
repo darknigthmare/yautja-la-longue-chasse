@@ -1,3 +1,4 @@
+import { resolvePitDlcAssetUrl } from './systems/pitDlcRuntime';
 import {
   countHunterSpriteAtlasCoverage,
   prepareHunterSpriteAtlasPage,
@@ -201,7 +202,7 @@ export async function loadPitSpriteSheetAnimations(
       const usedPages = new Set(atlas.clips.filter(clip => clip.status === "validated")
         .flatMap(clip => clip.frames.map(frame => frame.pageId)));
       await Promise.all(atlas.pages.filter(page => page.status === "validated" && usedPages.has(page.id)).map(async page => {
-        const image = await loadPage(page.src, timeoutMs, options.signal);
+        const image = await loadPage(resolvePitDlcAssetUrl(definition.fighterId, page.src), timeoutMs, options.signal);
         if (!image || options.signal?.aborted) return;
         let canvas: HTMLCanvasElement | null = null;
         const proof = prepareHunterSpriteAtlasPage(atlas, page.id, image, () => {

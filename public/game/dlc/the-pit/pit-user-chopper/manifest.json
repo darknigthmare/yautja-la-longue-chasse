@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-chopper",
+  "fighterId": "user-chopper",
+  "title": "Chopper — Chambre sacrificielle",
+  "stageIds": [
+    "arena-dlc-user-chopper-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1797,
+      "sha256": "76e469733a330b1ac6382ee855afd3293ed0d5659b7255add3d3001ffb51cb3a"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 22848,
+      "sha256": "986d69d6ac5b35f2ea5789f0d58d2450bdf70bdc6859d90599b1b3aea6f6c583"
+    }
+  ],
+  "content": {
+    "id": "pit-user-chopper",
+    "fighterId": "user-chopper",
+    "title": "Chopper — Chambre sacrificielle",
+    "sourceWork": "AVP — figurines NECA",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/alien-vs-predator",
+      "https://youtu.be/c02eQqMbIBg",
+      "https://necaonline.com/2015/12/closer-look-predators-series-14-action-figures-final/"
+    ],
+    "continuityNote": "Cadre commun AVP 2004 ; recommandation liée à l’œuvre, sans présence de chaque membre attestée dans cette salle exacte.",
+    "intro": "Chopper entre en lice sur le terrain « Chambre sacrificielle ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-chopper-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-chopper-duel",
+        "slug": "duel",
+        "name": "Chambre sacrificielle · Chopper",
+        "setting": "Chambre des hôtes dans la pyramide",
+        "sector": 0,
+        "visualTheme": "Chambre sacrificielle",
+        "landmarks": [],
+        "canonicalStatus": "Cadre commun AVP 2004 ; recommandation liée à l’œuvre, sans présence de chaque membre attestée dans cette salle exacte.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-122-avp-2004-sacrificial-chamber",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-chopper-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Chopper dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-chopper",
+        "role": "play-fighter",
+        "cosmeticReward": "user-chopper-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-chopper-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-chopper-title-duel",
+        "type": "title",
+        "label": "Chopper · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Chambre sacrificielle.",
+        "exclusiveToPack": "user-chopper"
+      }
+    ]
+  }
+}

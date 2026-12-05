@@ -66,6 +66,9 @@ export function youthCampaignMatchesSave(value: unknown, { bloodingVerified = fa
     const cohortRecognized = normalizeSoloV68Campaign(value.soloV68)?.status === "completed" && soloV68MatchesSave(value);
     const evidence = ["intro-begun", "intro-completed", "training-completed",
       ...(soloV66MatchesSave(value) ? ["first-tracks"] : []), ...(soloV67MatchesSave(value) ? ["unguided-hunt"] : [])];
+    // V211 — Bible L-03 : la cérémonie du masque est consignée quand le journal du temple a reçu la présentation du crâne.
+    const templeJournal = record(value.bloodedTempleV174) && Array.isArray(value.bloodedTempleV174.events) ? value.bloodedTempleV174.events : [];
+    if (templeJournal.some(event => record(event) && event.action === "present")) evidence.push("mask-ceremony-l03");
     if (bloodingVerified) {
       evidence.push(...CHRONICLE_RITES.find(rite => rite.id === "blooding-mark")!.requiredEvidenceIds);
       if (cradleBriefed) evidence.push("queen-mission-briefing");

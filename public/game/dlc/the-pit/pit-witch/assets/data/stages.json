@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "megalithes",
+    "name": "Sentier des mégalithes",
+    "setting": "Forêt de Britannia antique ; chemin de pierres levées original.",
+    "visualTheme": "Mégalithes moussus, fougères et bois humide sous un ciel blanc ; petits reflets de technologie dissimulée.",
+    "landmarks": [
+      "Deux pierres levées au bord du chemin",
+      "Mousse et racines épaisses",
+      "Drone compact posé sur une souche",
+      "Ouverture forestière vers le camp"
+    ],
+    "canonicalStatus": "Cadre historique de la biographie attesté ; site mégalithique sans nom et composition originaux.",
+    "palette": {
+      "sky": "#162e27",
+      "ground": "#414c35",
+      "accent": "#adc99b"
+    },
+    "id": "arena-dlc-witch-01",
+    "sector": 0
+  },
+  {
+    "slug": "peaux",
+    "name": "Clairière des peaux",
+    "setting": "Clairière voisine aménagée en halte guerrière.",
+    "visualTheme": "Pieux, cuir tendu, boucliers et feu bas ; végétation identique au sentier et petites lueurs de capteurs.",
+    "landmarks": [
+      "Abri en peaux",
+      "Piquets de palissade espacés",
+      "Boucliers celtiques inspirés sans prétention archéologique",
+      "Pierre levée visible au raccord"
+    ],
+    "canonicalStatus": "Camp original issu du contexte officiel ; aucune magie, aucun clan humain canonique inventé.",
+    "palette": {
+      "sky": "#243328",
+      "ground": "#574a32",
+      "accent": "#ccac6a"
+    },
+    "id": "arena-dlc-witch-02",
+    "sector": 1
+  }
+]

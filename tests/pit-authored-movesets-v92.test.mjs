@@ -61,9 +61,9 @@ test('Ahab medium uses a real longer contact hitbox, not a renamed shared strike
   assert.equal(miss.phases.filter(phase => phase === 'recovery').length, 20, 'whiff cannot cancel or shorten commitment');
 });
 
-test('the remaining199 runtime recipes stay byte-equivalent and no extension, boss, guest or original receives these weapons', () => {
+test('the remaining 229 runtime recipes stay byte-equivalent and no extension, boss, guest or original receives these weapons', () => {
   const owners = new Set(['user-ahab', 'user-samurai']);
-  assert.equal(Object.keys(p.PIT_FIGHTERS).length, 201);
+  assert.equal(Object.keys(p.PIT_FIGHTERS).length, 231);
   let unchanged = 0;
   for (const [id, definition] of Object.entries(p.PIT_FIGHTERS)) {
     if (owners.has(id)) continue;
@@ -72,7 +72,7 @@ test('the remaining199 runtime recipes stay byte-equivalent and no extension, bo
     assert.equal(p.getPitAuthoredMovesetV92(id, refs.samurai), null, id);
     unchanged++;
   }
-  assert.equal(unchanged, 199);
+  assert.equal(unchanged, 229);
 });
 
 test('Ahab technique thrust contacts an idle opponent and stays attached with no gun, wave or autonomous spear', () => {

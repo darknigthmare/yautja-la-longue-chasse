@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-05T10:13:47.101Z",
+  "head": "9ebdb7737929b49621e655a0ea26a3017365702d",
+  "scope": "Final sequential browser recipes after integrating 5bd67a; source hashes checked against the current worktree. No global TypeScript compilation performed.",
+  "status": "passed",
+  "cases": 17,
+  "uniqueSourcesChecked": 445,
+  "screenshotsChecked": 26,
+  "reports": [
+    {
+      "recipe": "tribunal",
+      "reportPath": "docs/qa/culture-20261205-suite/tribunal/verification.json",
+      "executedAt": "2026-12-05T10:12:18.539Z",
+      "cases": 6,
+      "sourceHashesChecked": 440,
+      "sourceMismatches": [],
+      "screenshotHashesChecked": 10,
+      "screenshotMismatches": [],
+      "failures": [],
+      "reportSha256": "5cc46aa45ca2ca64e47b76f4e90ca17d5b247e84a67f375273dd7ecc6c999352",
+      "runner": "scripts/qa-culture-tribunal-20261205.mjs",
+      "runnerSha256": "aed69d45b3ac7f997e3719ba4814c98e851ce72783643ee4101a4e7b3b150f25"
+    },
+    {
+      "recipe": "openworld",
+      "reportPath": "docs/qa/culture-20261205-suite/openworld/results.json",
+      "executedAt": "2026-12-05T10:12:29.816Z",
+      "cases": 5,
+      "sourceHashesChecked": 90,
+      "sourceMismatches": [],
+      "screenshotHashesChecked": 5,
+      "screenshotMismatches": [],
+      "failures": [],
+      "reportSha256": "d3582b914f8bad846ec1fd01d3ede2725b345cb4a57ca3134c7f1943336ae16f",
+      "runner": "scripts/qa-culture-openworld-20261205.mjs",
+      "runnerSha256": "45fa972c433488b0d8e11a7b7118861b2c01d78e101bee55684c743fc16dd350"
+    },
+    {
+      "recipe": "openworld-return",
+      "reportPath": "docs/qa/culture-20261205-suite/openworld-return/results.json",
+      "executedAt": "2026-12-05T10:13:14.253Z",
+      "cases": 6,
+      "sourceHashesChecked": 437,
+      "sourceMismatches": [],
+      "screenshotHashesChecked": 11,
+      "screenshotMismatches": [],
+      "failures": [],
+      "reportSha256": "2e95c15fcdba92ef10200ae58ab84a6d8e10f9b3ef363479c385379d1b735a8c",
+      "runner": "scripts/qa-culture-openworld-return-20261205.mjs",
+      "runnerSha256": "b92379ca6d406f484d7986a9f220050f5b2db65770c10f3d1219ffa336fe69ea"
+    }
+  ]
+}

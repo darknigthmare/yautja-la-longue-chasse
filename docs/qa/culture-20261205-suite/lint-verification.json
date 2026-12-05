@@ -1,0 +1,408 @@
+{
+  "checked_at_utc": "2026-12-05T10:23:38.094018+00:00",
+  "exit_code": -6,
+  "files": 70,
+  "checked_files": 69,
+  "unverified_files": [
+    "app/game/GameClient.tsx"
+  ],
+  "source_sha256": {
+    "app/game/CompanionResidencePanel.tsx": "c8ce75ec3f26a51c46919e79c688799a10b00499bdfbb407a0339a76a99f6b3b",
+    "app/game/EarthDuelSceneV208.tsx": "e15bd038329864e3fb2fe354b29c420f700f689d0f1619ff950d5dffb353152c",
+    "app/game/EndgamePanelV213.tsx": "858abcaf1f8138094783465a5b3815646c737d6e3737f8368c797af1bfd248a2",
+    "app/game/GameClient.tsx": "a136cdeb91f17e05355f40371f46561d944c4ec076eb60eaae51deeb858e4d89",
+    "app/game/HomeworldContractsV68.tsx": "9fceab4ac9ffbe79703e26e4d9c34f2b7eb1d06f6fb205c9326f029c6d0180df",
+    "app/game/HomeworldOpenWorldV225.tsx": "40985e5be7e4388c2afd10298cd88e7fa70c142beca4d05fc609ab683ac2085c",
+    "app/game/HonorTribunalPanelV147.tsx": "1911851091d4d42ada9973a8c7e41f64e4093dc3374cd8e81c432a0b71e3910a",
+    "app/game/HuntCanvas.tsx": "e30f4264f019a95e4aa927d183c7a0896e30ec78a7d7f66ac613e9b1599b64f1",
+    "app/game/HuntRitesMenuV77.tsx": "184a4e4ac7322546a2be2f19d7dd094c4e4df8539b09f6937290a499a8829278",
+    "app/game/MobilityGarage.tsx": "3957683d1bd66efec50d1c0ab4380cfa82ccbd005a6acff55abd47e16885c91a",
+    "app/game/data.ts": "e7a3851b040a6b8b11ff90c7e73ba35b79e8ecd8f7d61b555891dfa22a69ac4b",
+    "app/game/save.ts": "7fb1c8e13ce387ddd7e97ae8b90c7047f7891f62593ce813d379ce8ae3c00327",
+    "app/game/systems/campaignSoloV69.ts": "9c3a5ff16dc481b4b33d4991dc55bef8311107c63a6455a86c127e6fe6ed340d",
+    "app/game/systems/clanShipDialogue.ts": "fb0886b2296065458bf047d2c80df0ea028595a43a42ca757eb8d93d0a2dbcf6",
+    "app/game/systems/clanShipIncidents.ts": "9d0f49e7c416343be295898b7707f0dce05ae91f3aa61f239d70fce55fd369ee",
+    "app/game/systems/companionResidence.ts": "dfc2d51b333293c2d161db07a6e0b2fefcee51feb949bf505753cd8ff44acf4f",
+    "app/game/systems/earthFieldHunts.ts": "568dddce930e4b84973dea3fd7a0e6577349afb6d06adcfd033eef19c7d9eb28",
+    "app/game/systems/endgameCampaignV213.ts": "b07f07e9ed01cdeca31ebed0573b8b4233b2119d61e97dc09e8be4be13130a7c",
+    "app/game/systems/endgameV213.ts": "8fee40343310d248c36aa487f571148cfe56f0fef9c0051cb7cf41e5704ae8ac",
+    "app/game/systems/firstHuntSoloV69.ts": "dab241849f268a200210c0f84288870499e4c4e43eac298d94454364a8ffe3d7",
+    "app/game/systems/homeworldContractNarrativeV70.ts": "124f8b78b8bad54f8e2c124c9e32cb8b955fd32d5605b59fb223278e5b9794b0",
+    "app/game/systems/homeworldOpenWorldV225.ts": "c058b22c7f9ce9ae9f98eeb97097c09dd3f7694c869415ef6bb037f126cce42a",
+    "app/game/systems/honorTribunalV147.ts": "a1745fe8296204af3cd0d87b1a75ef577147beccacdc681020aad2128af5f6f3",
+    "app/game/systems/huntInsertion.ts": "928dbb06254446fa10dff42c348dcba565a11ec23304bf50e9b937d062878d0b",
+    "app/game/systems/huntRitesRuntimeV77.ts": "8bc81a1c8759b5edef6441a5f4eeda7eef90778b0c6f21d3870d1342e6116fc8",
+    "app/game/systems/huntingHoundsV147.ts": "3841944956dbfe5923a77becafd2c6026058d25988a2d7ac2757ef6bc596f51f",
+    "app/game/systems/openTravelSettlementV229.ts": "d3e03a34ae6d79c8a60cb48cea3a486ee3fd876dbc6953a7b26bbe038e835ef4",
+    "app/game/systems/openWorldLifeV227.ts": "98f53f3f0f015d66e4653b38741dfe30ca1d39e295ff0bf7c93399c563ca2301",
+    "app/game/systems/ritesOfHuntV77.ts": "cf8d41fec3cc50d9f0718815e4c40a2b1f0fac80dbeadb2f9506f62160905bac",
+    "app/game/systems/tribunalReparationHuntV147.ts": "8b3e1772168332a892f1aba2c2f767c4dc642c91b01abac13052fc39513a3d93",
+    "app/game/systems/tribunalReparationSaveV147.ts": "fa825e42ada86918380c2887e6774a2764217136018dcd04a68c573e0a9aea35",
+    "scripts/qa-culture-companions-v19-20261205.mjs": "71b10867b91783c96ad5908f652939ede5fcd20fa1499c8dacb35d176b788c1b",
+    "scripts/qa-culture-endgame-20261205.mjs": "059a62e4ed967ca5ce110a67f3e5ad4976a4e268103849d90bc4120b90741571",
+    "scripts/qa-culture-openworld-20261205.mjs": "45fa972c433488b0d8e11a7b7118861b2c01d78e101bee55684c743fc16dd350",
+    "scripts/qa-culture-openworld-return-20261205.mjs": "b92379ca6d406f484d7986a9f220050f5b2db65770c10f3d1219ffa336fe69ea",
+    "scripts/qa-culture-reserve-v19-20261205.mjs": "c6ea74c77dbb1fb1107b0a00ab3c7b54500023cc0feae73ef613427828aa01b6",
+    "scripts/qa-culture-rites-20261205.mjs": "46a84d725ae32bb3340f30478754aa0c9d3da4606a14bb4b8c53778ca16969ec",
+    "scripts/qa-culture-tribunal-20261205.mjs": "aed69d45b3ac7f997e3719ba4814c98e851ce72783643ee4101a4e7b3b150f25",
+    "scripts/qa-culture-voices-20261205.mjs": "7a84f151ea869d87eb934ddfa7443e2ddfbcf90e5e2bb646cc776f1bbd6613c4",
+    "scripts/verify-culture-v19-types.mjs": "9d359faf85e70080e7c2e215302717facbd8c678b8b83f15433971202855a35a",
+    "tests/browser/culture-openworld-20261205.fixture.tsx": "95322ff0dec7c88484e40906e4449d6aebfe8b9a70735e2d642929e23de198bb",
+    "tests/browser/culture-openworld-return-20261205.fixture.tsx": "ad833a486f333f689132108318bc15c67d40ead13a27c49865dbb5cf5e899a8a",
+    "tests/browser/culture-tribunal-20261205.fixture.tsx": "6d259efa466ebb8c98fdebae88e9be303f987f014fb4af09f26400d3512b8cb1",
+    "tests/campaign-solo-v69.test.mjs": "b8758cc13087d824d6326e9da92f7853bb042ff139e902f9af3e8e27b4191b72",
+    "tests/clan-ship-hunt-dialogue.test.mjs": "a7f546be0110250539836fac2d9702ac46ae6f5a645396df0b512d4d1e196123",
+    "tests/clan-ship-voices-v19.test.mjs": "9bc7f99133d2281223af6c115137000c9fe79629e3dc2bd6be65b7820dce5601",
+    "tests/companion-residence.test.mjs": "1b315235b6f90bab72ee9dae6d806c76961aa1ebef271fc8bb0d402a5b121249",
+    "tests/endgame-consequences-v19.test.mjs": "7b19884ee1a23130bbf0130241286e3015d7dbe7d71b3916da31bf7e64509b51",
+    "tests/endgame-culture-v18.test.mjs": "246feb3ad4c428b2d170a8bfdfa3cf8e4d08f6e173c25d6ce6608c1e2f2859af",
+    "tests/endgame-hunt-captures-v221.test.mjs": "68bb5bcddf6c81a9ad439b3bc6f51a432c41f1d6144a74b19db1743f5c9b6f0d",
+    "tests/endgame-v213.test.mjs": "afc61d50bbd5007ef35a593e596f1c140f4b681fc988a6e868bed374bad82b18",
+    "tests/first-hunt-solo-v69.test.mjs": "46305db0d100524a52b6fe5e1e1045c99341937fe7aa6ad8eaac4cf2945504d5",
+    "tests/game-client-ship-flow.test.mjs": "a7256fb4208e8b8cdc0478509a45076327f43a5e7c22c78afedbd328d9858091",
+    "tests/helpers/reserve-campaign-fixture-v19.mjs": "ed2b8c639531f9e2a20de4a6e627a036e0fee2217e6bee9a0735d2767fe8714f",
+    "tests/homeworld-contract-narrative-v70.test.mjs": "1be9141c8ae99060c8b24207a1e5fce8b0dbd78d9700d6be7022169a595b86c4",
+    "tests/homeworld-contracts-v68-integration.test.mjs": "1046332580aec5207d0e44fe8502f4db088d7ba6449de2c4b60b8d441d53b35b",
+    "tests/homeworld-culture-20261205.test.mjs": "511e66ace87a8438b954ee61a5e39a61730b04d7701cde7805fc7b7057e575b4",
+    "tests/homeworld-region-return-v68.test.mjs": "dfbd434c73d8754a36c8c6111bbfff621a1e61f7416a68919f73ee266465cc85",
+    "tests/homeworld-wilds-culture-v17.test.mjs": "279f9662fc1479af3068031ecb18b7e8feacac7f336e0724f36cf11fe73f63a3",
+    "tests/honor-tribunal-v147.test.mjs": "d204e88bbf085cad0956fdee6060f17e34f6a849657521d823e75cbf9f13f0fb",
+    "tests/hunt-culture-v19.test.mjs": "3100feda5664f0070d0194429282b6ae4c05ffc07c36d9e36c8e160e0344a521",
+    "tests/hunt-group-culture-v18.test.mjs": "e90d740e0108230e3ab0ed0947080712d9db89217ba19ec7675dd70f71258d80",
+    "tests/hunt-hound-runtime-v147.test.mjs": "73077cb97661e83d70eaf43003599d83092676838552baa4c33b1d6f11d91ead",
+    "tests/hunt-insertion.test.mjs": "dc4b7ddc9a46682676149ab6debdefeb2ac2fdf40c223517ff511925a2270aa8",
+    "tests/hunting-hounds-v147.test.mjs": "7e3a61000dbd7eed1944d31571798ebe95c7f05288b9bd14de95f2184319f591",
+    "tests/open-travel-settlement-v229.test.mjs": "dcaeaea4867dc3d63f3a27b2ae48a72b8825283bd064f347dc5d13d3599247b1",
+    "tests/reserve-tribunal-culture-v19.test.mjs": "39337067204a25c9d18c641cd9ccc5cabe7ca8c3ebe538ea82cee489bd86d639",
+    "tests/solo-save-v69.test.mjs": "e5db263a200873bf3d8dabc8a72e6925a8d7adfd66d517451595fd0975810707",
+    "tests/tribunal-reparation-hunt-v147.test.mjs": "9b2148a26d10a286504ce8c77f20ed144ccb628bbb32eb51c14fb6c2ee7f05e0",
+    "tests/tribunal-reparation-save.test.mjs": "24d3037b8882f8884c68cd811ac4ce938ca0c928d4c209bf11bb0560ad1bc058"
+  },
+  "source_files_unchanged": true,
+  "changed_during_verification": [],
+  "duration_seconds": 58.526,
+  "batches": [
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "app/game/GameClient.tsx"
+      ],
+      "files": [
+        "app/game/GameClient.tsx"
+      ],
+      "exit_code": -6,
+      "duration_seconds": 25.647,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "app/game/HuntCanvas.tsx"
+      ],
+      "files": [
+        "app/game/HuntCanvas.tsx"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 7.163,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "app/game/CompanionResidencePanel.tsx",
+        "app/game/EarthDuelSceneV208.tsx",
+        "app/game/EndgamePanelV213.tsx",
+        "app/game/HomeworldContractsV68.tsx",
+        "app/game/HomeworldOpenWorldV225.tsx",
+        "app/game/HonorTribunalPanelV147.tsx"
+      ],
+      "files": [
+        "app/game/CompanionResidencePanel.tsx",
+        "app/game/EarthDuelSceneV208.tsx",
+        "app/game/EndgamePanelV213.tsx",
+        "app/game/HomeworldContractsV68.tsx",
+        "app/game/HomeworldOpenWorldV225.tsx",
+        "app/game/HonorTribunalPanelV147.tsx"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 3.392,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "app/game/HuntRitesMenuV77.tsx",
+        "app/game/MobilityGarage.tsx",
+        "app/game/data.ts",
+        "app/game/save.ts",
+        "app/game/systems/campaignSoloV69.ts",
+        "app/game/systems/clanShipDialogue.ts"
+      ],
+      "files": [
+        "app/game/HuntRitesMenuV77.tsx",
+        "app/game/MobilityGarage.tsx",
+        "app/game/data.ts",
+        "app/game/save.ts",
+        "app/game/systems/campaignSoloV69.ts",
+        "app/game/systems/clanShipDialogue.ts"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 3.658,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "app/game/systems/clanShipIncidents.ts",
+        "app/game/systems/companionResidence.ts",
+        "app/game/systems/earthFieldHunts.ts",
+        "app/game/systems/endgameCampaignV213.ts",
+        "app/game/systems/endgameV213.ts",
+        "app/game/systems/firstHuntSoloV69.ts"
+      ],
+      "files": [
+        "app/game/systems/clanShipIncidents.ts",
+        "app/game/systems/companionResidence.ts",
+        "app/game/systems/earthFieldHunts.ts",
+        "app/game/systems/endgameCampaignV213.ts",
+        "app/game/systems/endgameV213.ts",
+        "app/game/systems/firstHuntSoloV69.ts"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.575,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "app/game/systems/homeworldContractNarrativeV70.ts",
+        "app/game/systems/homeworldOpenWorldV225.ts",
+        "app/game/systems/honorTribunalV147.ts",
+        "app/game/systems/huntInsertion.ts",
+        "app/game/systems/huntRitesRuntimeV77.ts",
+        "app/game/systems/huntingHoundsV147.ts"
+      ],
+      "files": [
+        "app/game/systems/homeworldContractNarrativeV70.ts",
+        "app/game/systems/homeworldOpenWorldV225.ts",
+        "app/game/systems/honorTribunalV147.ts",
+        "app/game/systems/huntInsertion.ts",
+        "app/game/systems/huntRitesRuntimeV77.ts",
+        "app/game/systems/huntingHoundsV147.ts"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.577,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "app/game/systems/openTravelSettlementV229.ts",
+        "app/game/systems/openWorldLifeV227.ts",
+        "app/game/systems/ritesOfHuntV77.ts",
+        "app/game/systems/tribunalReparationHuntV147.ts",
+        "app/game/systems/tribunalReparationSaveV147.ts",
+        "scripts/qa-culture-companions-v19-20261205.mjs"
+      ],
+      "files": [
+        "app/game/systems/openTravelSettlementV229.ts",
+        "app/game/systems/openWorldLifeV227.ts",
+        "app/game/systems/ritesOfHuntV77.ts",
+        "app/game/systems/tribunalReparationHuntV147.ts",
+        "app/game/systems/tribunalReparationSaveV147.ts",
+        "scripts/qa-culture-companions-v19-20261205.mjs"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.851,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "scripts/qa-culture-endgame-20261205.mjs",
+        "scripts/qa-culture-openworld-20261205.mjs",
+        "scripts/qa-culture-openworld-return-20261205.mjs",
+        "scripts/qa-culture-reserve-v19-20261205.mjs",
+        "scripts/qa-culture-rites-20261205.mjs",
+        "scripts/qa-culture-tribunal-20261205.mjs"
+      ],
+      "files": [
+        "scripts/qa-culture-endgame-20261205.mjs",
+        "scripts/qa-culture-openworld-20261205.mjs",
+        "scripts/qa-culture-openworld-return-20261205.mjs",
+        "scripts/qa-culture-reserve-v19-20261205.mjs",
+        "scripts/qa-culture-rites-20261205.mjs",
+        "scripts/qa-culture-tribunal-20261205.mjs"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.67,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "scripts/qa-culture-voices-20261205.mjs",
+        "scripts/verify-culture-v19-types.mjs",
+        "tests/browser/culture-openworld-20261205.fixture.tsx",
+        "tests/browser/culture-openworld-return-20261205.fixture.tsx",
+        "tests/browser/culture-tribunal-20261205.fixture.tsx",
+        "tests/campaign-solo-v69.test.mjs"
+      ],
+      "files": [
+        "scripts/qa-culture-voices-20261205.mjs",
+        "scripts/verify-culture-v19-types.mjs",
+        "tests/browser/culture-openworld-20261205.fixture.tsx",
+        "tests/browser/culture-openworld-return-20261205.fixture.tsx",
+        "tests/browser/culture-tribunal-20261205.fixture.tsx",
+        "tests/campaign-solo-v69.test.mjs"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.569,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "tests/clan-ship-hunt-dialogue.test.mjs",
+        "tests/clan-ship-voices-v19.test.mjs",
+        "tests/companion-residence.test.mjs",
+        "tests/endgame-consequences-v19.test.mjs",
+        "tests/endgame-culture-v18.test.mjs",
+        "tests/endgame-hunt-captures-v221.test.mjs"
+      ],
+      "files": [
+        "tests/clan-ship-hunt-dialogue.test.mjs",
+        "tests/clan-ship-voices-v19.test.mjs",
+        "tests/companion-residence.test.mjs",
+        "tests/endgame-consequences-v19.test.mjs",
+        "tests/endgame-culture-v18.test.mjs",
+        "tests/endgame-hunt-captures-v221.test.mjs"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.053,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "tests/endgame-v213.test.mjs",
+        "tests/first-hunt-solo-v69.test.mjs",
+        "tests/game-client-ship-flow.test.mjs",
+        "tests/helpers/reserve-campaign-fixture-v19.mjs",
+        "tests/homeworld-contract-narrative-v70.test.mjs",
+        "tests/homeworld-contracts-v68-integration.test.mjs"
+      ],
+      "files": [
+        "tests/endgame-v213.test.mjs",
+        "tests/first-hunt-solo-v69.test.mjs",
+        "tests/game-client-ship-flow.test.mjs",
+        "tests/helpers/reserve-campaign-fixture-v19.mjs",
+        "tests/homeworld-contract-narrative-v70.test.mjs",
+        "tests/homeworld-contracts-v68-integration.test.mjs"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.902,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "tests/homeworld-culture-20261205.test.mjs",
+        "tests/homeworld-region-return-v68.test.mjs",
+        "tests/homeworld-wilds-culture-v17.test.mjs",
+        "tests/honor-tribunal-v147.test.mjs",
+        "tests/hunt-culture-v19.test.mjs",
+        "tests/hunt-group-culture-v18.test.mjs"
+      ],
+      "files": [
+        "tests/homeworld-culture-20261205.test.mjs",
+        "tests/homeworld-region-return-v68.test.mjs",
+        "tests/homeworld-wilds-culture-v17.test.mjs",
+        "tests/honor-tribunal-v147.test.mjs",
+        "tests/hunt-culture-v19.test.mjs",
+        "tests/hunt-group-culture-v18.test.mjs"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.787,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "tests/hunt-hound-runtime-v147.test.mjs",
+        "tests/hunt-insertion.test.mjs",
+        "tests/hunting-hounds-v147.test.mjs",
+        "tests/open-travel-settlement-v229.test.mjs",
+        "tests/reserve-tribunal-culture-v19.test.mjs",
+        "tests/solo-save-v69.test.mjs"
+      ],
+      "files": [
+        "tests/hunt-hound-runtime-v147.test.mjs",
+        "tests/hunt-insertion.test.mjs",
+        "tests/hunting-hounds-v147.test.mjs",
+        "tests/open-travel-settlement-v229.test.mjs",
+        "tests/reserve-tribunal-culture-v19.test.mjs",
+        "tests/solo-save-v69.test.mjs"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.749,
+      "cumulative_children_max_rss_kib": 1920360
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=1536",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "tests/tribunal-reparation-hunt-v147.test.mjs",
+        "tests/tribunal-reparation-save.test.mjs"
+      ],
+      "files": [
+        "tests/tribunal-reparation-hunt-v147.test.mjs",
+        "tests/tribunal-reparation-save.test.mjs"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.923,
+      "cumulative_children_max_rss_kib": 1920360
+    }
+  ]
+}

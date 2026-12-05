@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-cleopatra-phg",
+  "fighterId": "user-cleopatra-phg",
+  "title": "Cleopatra — Overgrowth — rivière des ruines",
+  "stageIds": [
+    "arena-dlc-user-cleopatra-phg-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2194,
+      "sha256": "4cdb87bc2510f0c3b47d4a2414b947e31d41b1e1bc4bc35a876a5ae3f86d4e73"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 29550,
+      "sha256": "9eb0c5cf1f22f81e12e1895a873e9c1f9fbc818af3dfad55ac2937b4a0386bfc"
+    }
+  ],
+  "content": {
+    "id": "pit-user-cleopatra-phg",
+    "fighterId": "user-cleopatra-phg",
+    "title": "Cleopatra — Overgrowth — rivière des ruines",
+    "sourceWork": "Jeux — compléments",
+    "sourceUrls": [
+      "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+      "https://predator.illfonic.com/",
+      "https://store.steampowered.com/app/1696000/Predator_Hunting_Grounds__Cleopatra_Predator/",
+      "https://www.avpcentral.com/cleopatra-predator",
+      "https://www.avpcentral.com/images/cleopatra-predator/cleopatra-predator.webp",
+      "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+      "https://store.steampowered.com/app/1696000/"
+    ],
+    "continuityNote": "Personnage ou classe Hunting Grounds : décor commun du jeu proposé, aucun lieu exclusif attesté par cette tenue. Sa biographie historique nécessite ses propres références avant création d’une scène.",
+    "intro": "Cleopatra entre en lice sur le terrain « Overgrowth — rivière des ruines ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-cleopatra-phg-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-cleopatra-phg-duel",
+        "slug": "duel",
+        "name": "Overgrowth — rivière des ruines · Cleopatra",
+        "setting": "Vallée cachée d'Overgrowth : rivière sinueuse, ruines et jungle montagneuse sud-américaine.",
+        "sector": 0,
+        "visualTheme": "Overgrowth — rivière des ruines",
+        "landmarks": [],
+        "canonicalStatus": "Personnage ou classe Hunting Grounds : décor commun du jeu proposé, aucun lieu exclusif attesté par cette tenue. Sa biographie historique nécessite ses propres références avant création d’une scène.",
+        "palette": {
+          "sky": "#2e4236",
+          "ground": "#494b31",
+          "accent": "#c8bd78"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-cleopatra-phg-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Cleopatra dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-cleopatra-phg",
+        "role": "play-fighter",
+        "cosmeticReward": "user-cleopatra-phg-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-cleopatra-phg-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-cleopatra-phg-title-duel",
+        "type": "title",
+        "label": "Cleopatra · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Overgrowth — rivière des ruines.",
+        "exclusiveToPack": "user-cleopatra-phg"
+      }
+    ]
+  }
+}

@@ -148,7 +148,7 @@ Suite de l'[Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121
 - **Boss Carver :** phase 2 il fait tourner l'hélice comme une arme ; phase 3 il jette son arme et lève les mains (reddition) : le joueur ne peut plus le tuer.
 - **Objectifs :** aucun tir pendant l'orage ; pilote désarmé épargné.
 - **Répliques :** Carver : « D'accord, d'accord ! Prends la cargaison, je m'en fiche ! »
-- **Récompenses :** caisses d'armes (trophée), honneur ; Carver épargné devient témoin ou Honoré.
+- **Récompenses prévues.** Les caisses d’armes servent de trophée matériel. Le contrat associe de l’honneur à la reddition respectée. Carver repart vivant et peut témoigner. Si le clan en fait plus tard un Honoré, montrer l’acte qui lui vaut ce titre. [Direction de la rencontre](culture-yautja/RENONCER_A_LA_PRISE.md)
 
 ### T-CT-04B — Le Vieux du Fitzroy (Kimberley)
 - **Déroulé :** crocodile marin géant au billabong (S4) ; l'attirer hors de l'eau ou combattre dans l'eau (révèle le camouflage).
@@ -402,6 +402,7 @@ Suite de l'[Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121
 - **Boss Strand :** phase 2 renforcée (il pose des pièges sur les traces du joueur) ; phase 3 il propose le duel.
 - **Objectif :** vaincre Strand sans camouflage.
 - **Répliques :** Strand : « Quarante ans que je chasse. Je sais reconnaître un chasseur. »
+- **Retour du guide.** La reconnaissance peut laisser Strand en vie. Si la chasse qui suit aboutit à une décision et que le joueur en rapporte le résultat, c’est cette issue qui détermine la suite avec son élève. Le joueur qui quitte le terrain avant de revenir au dépôt garde la dernière issue attestée.
 
 ### T-CT-17B — Grand-Dos (Brooks Range)
 - **Déroulé :** grizzly dans la rivière ; lame seulement.

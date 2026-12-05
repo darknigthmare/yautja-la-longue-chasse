@@ -1,0 +1,19 @@
+{"command": ["node", "--max-old-space-size=1024", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "app/game/GameClient.tsx"]}
+
+<--- Last few GCs --->
+
+[27:0x3ecd4000]    15971 ms: Scavenge 1011.8 (1028.8) -> 1007.6 (1036.6) MB, pooled: 0 MB, 1.65 / 0.00 ms  (average mu = 0.273, current mu = 0.225) allocation failure;
+[27:0x3ecd4000]    16219 ms: Mark-Compact (reduce) 1018.4 (1039.4) -> 1004.3 (1018.4) MB, pooled: 0 MB, 229.00 / 0.00 ms  (+ 9.4 ms in 127 steps since start of marking, biggest step 3.2 ms, walltime since start of marking 249 ms) (average mu = 0.234, curr
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x91df90  [node]
+ 2: 0x75bb9f node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 3: 0xc77280  [node]
+ 4: 0xc7737f  [node]
+ 5: 0xf272b5  [node]
+ 6: 0xf272e2  [node]
+ 7: 0xf27664  [node]
+ 8: 0xf393ca  [node]
+ 9: 0xf3d880  [node]
+10: 0x1a420c1  [node]

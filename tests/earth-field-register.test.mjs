@@ -123,3 +123,56 @@ test("Seules les transmissions de terrain font monter l’Indice, et les dénoue
   assert.equal(view(state).field.active.contractId, "T-CT-19A");
   assert.equal(view(state).field.indice, 80);
 });
+
+test("Les suites de Strand suivent le dernier duel archivé et les anciennes admissions restent rejouables", () => {
+  const { earthFieldHuntTrophies } = qa.load("app/game/systems/earthFieldHunts.ts");
+  const reconId = "T-CT-17A";
+  const chaseId = reconId + "-chasse";
+  const recon = solveEarthField(engine, register.earthFieldContract(reconId));
+  const chase = register.earthFieldContract(chaseId);
+  const route = solveEarthField(engine, { ...chase, hunt: undefined });
+  assert(recon && route);
+  const encounter = route.orders.findLastIndex(order => order.kind === "interact") + 1;
+  assert(encounter > 0);
+  const hunt = action => command({ kind: "hunt-act", action });
+  const exchanges = ["dodge", "strike", "feint", "strike", "parry", "strike", "dodge", "strike"].map(hunt);
+  const elderAccess = { ...access, fieldAdmission: { rank: "elder", era: "E4" } };
+  const next = (state, orders) => {
+    for (const order of orders) {
+      const result = earth.commitEarthOkavangoV171(state, order, elderAccess);
+      assert(result.accepted, JSON.stringify(order) + " · " + result.reason);
+      state = result.state;
+    }
+    return state;
+  };
+
+  for (const [choice, verdict] of [["honore", "finish"], ["refus", "spare"]]) {
+    const returnsAlive = verdict === "spare";
+    const original = next(null, [prepare(reconId), ...recon.orders.map(order =>
+      command(order.choice ? { ...order, choice } : order))]);
+    const pending = next(original, [prepare(chaseId), ...route.orders.slice(0, encounter).map(command), ...exchanges]);
+    const decision = next(pending, [hunt(verdict), ...(returnsAlive ? [] : [hunt("identify"), hunt("harvest")])]);
+    const retreated = next(decision, [command({ kind: "withdraw" })]);
+    const archived = next(decision, route.orders.slice(encounter).map(command));
+    const replay = earth.inspectEarthOkavangoV171(JSON.parse(JSON.stringify(archived)), OWNER);
+    assert.equal(replay.status, "valid");
+    assert.equal(replay.view.field.archives[chaseId].hunt.phase, returnsAlive ? "honored" : "secured");
+    assert.deepEqual(earthFieldHuntTrophies(replay.view.field.archives).map(trophy => trophy.title),
+      returnsAlive ? [] : ["Crâne de Strand"]);
+
+    for (const id of ["T-CT-17C", "T-CT-20B"]) {
+      const enter = state => earth.commitEarthOkavangoV171(state, prepare(id), elderAccess);
+      assert.equal(enter(original).accepted, choice === "honore");
+      assert.equal(enter(retreated).accepted, choice === "honore");
+      assert.equal(enter(archived).accepted, returnsAlive);
+      if (returnsAlive) {
+        const opened = enter(archived).state;
+        assert.equal(opened.orders.at(-1).currentHuntRules, true);
+        assert.equal(earth.inspectEarthOkavangoV171(opened, OWNER).status, "valid");
+      }
+      // Existing saves carried the original reconnaissance rule on unmarked admissions.
+      const oldSave = { ...archived, orders: [...archived.orders, prepare(id)] };
+      assert.equal(earth.inspectEarthOkavangoV171(oldSave, OWNER).status, choice === "honore" ? "valid" : "invalid");
+    }
+  }
+});

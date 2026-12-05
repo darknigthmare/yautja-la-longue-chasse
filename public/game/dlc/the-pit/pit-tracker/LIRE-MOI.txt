@@ -1,0 +1,20 @@
+Tracker — La piste de la meute
+
+Installer ce dossier dans DLC/ThePIT/pit-tracker/. Nécessite la mise à jour PIT DLC v1 du jeu.
+
+Les empreintes se croisent dans la terre détrempée. Tracker écoute le sous-bois avant de barrer la route à la dernière proie.
+
+SCÈNES
+Piste de rabattage — Sous-bois de la planète-réserve, sentier de chasse original.
+Enclos de la meute — Zone de contention proposée au bord de la piste.
+
+DÉFIS
+Couper la retraite : Remporter un match complet avec Tracker.
+Le gantelet attend : Remporter le match complet après trois contres de technique confirmés.
+Rabattage terminé : Remporter le match complet après deux projections réussies.
+
+Tracker appartient au groupe de chasseurs de Predators et se distingue par son masque à défenses. La piste évoque le rabattage du film ; l’enclos est un ajout original, pas une zone canonique démontrée. Les chiens restent liés à son identité, sans annoncer une IA de meute que les règles du duel ne possèdent pas.
+
+Les dessins et mouvements du combattant reprennent le lot V42 existant. Les états sans animation complète conservent sa pose de repli. Les scènes sont des adaptations originales pour le combat latéral, pas des relevés 1:1.
+
+Retirer le pack rend son contenu indisponible ; la progression sauvegardée reste conservée.
