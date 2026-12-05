@@ -6,22 +6,22 @@
 .viewport { overflow-x: auto; overflow-y: hidden; position: relative; height: 420px; isolation: isolate; border: 1px solid #a8743f; border-radius: 8px;
   background: radial-gradient(ellipse at 62% 30%, #5a2c12 0, #2b160b 45%, #120a06 80%); }
 .viewport:focus-visible { outline: 3px solid #ffcf86; outline-offset: 3px; }
-.world { position: relative; height: 420px; min-width: 1040px; }
+.world { position: relative; height: 420px; min-width: 1260px; }
 .floor { position: absolute; inset: 360px 0 0; border-top: 3px solid #b07a44; background: repeating-linear-gradient(90deg, #2c1a0f 0 46px, #24150c 46px 92px); }
 .arch { position: absolute; top: 6px; height: 360px; width: 290px; object-fit: contain; opacity: .55; transform: translateX(-50%); z-index: 0; }
 .brazier { position: absolute; top: 200px; height: 165px; width: 130px; object-fit: contain; transform: translateX(-50%); z-index: 1; }
 .altar { position: absolute; top: 300px; width: 120px; height: 60px; transform: translateX(-50%); z-index: 1; border: 2px solid #c79257; border-radius: 4px 4px 0 0; background: linear-gradient(#5b3a22, #3a2415); }
-.relic { position: absolute; width: 64px; height: 47px; object-fit: contain; transform: translate(-50%, -100%); z-index: 2; }
+.relic { position: absolute; width: 64px; height: 47px; object-fit: contain; transform: translate(-50%, -100%); z-index: 5; } /* in front of the trio standing at the altar */
 .elder { position: absolute; top: 140px; width: 150px; height: 225px; transform: translateX(-50%); z-index: 2; }
 .elder img.body { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* Stand-in for the ceremonial mask: Quatza-Rij skull (skin and bone), three circles on the brow, no laser sight. */
 .mask { position: absolute; left: 50%; top: 4%; width: 62px; height: 45px; transform: translateX(-38%); }
 .mask img { width: 100%; height: 100%; object-fit: contain; filter: sepia(.35) brightness(1.05); }
 .circles { position: absolute; left: 50%; top: 2px; display: flex; gap: 3px; transform: translateX(-50%); }
-.circles span, .armorCircles span { width: 8px; height: 8px; border: 2px solid #f4d9a6; border-radius: 50%; }
+.circles span, .armorCircles span { width: 10px; height: 10px; border: 2px solid #f4d9a6; border-radius: 50%; }
 .actor { position: absolute; top: 360px; width: 0; height: 0; z-index: 4; }
 .actor > div { transform: translate(-50%, -100%); }
-.name { position: absolute; bottom: 104px; left: 0; transform: translateX(-50%); white-space: nowrap; color: #ffe2ad; background: #2a170cdd; border-radius: 4px; padding: 0 5px; font-size: .85rem; }
+.name { position: absolute; z-index: 1; bottom: 104px; left: 0; transform: translateX(-50%); white-space: nowrap; color: #ffe2ad; background: #2a170cdd; border-radius: 4px; padding: 0 5px; font-size: .85rem; }
 .armorCircles { position: absolute; bottom: 60px; left: 0; display: flex; gap: 3px; transform: translateX(-50%); }
 .marker { position: absolute; top: 34px; z-index: 3; max-width: 150px; padding: 6px; border-left: 2px solid #ffcf86; background: #1b0f08dd; color: #ffe8c4; font-size: .85rem; transform: translateX(-12%); }
 .marker[data-ready=true] { border-color: #8ef0a6; color: #d9ffe2; }
