@@ -5,10 +5,10 @@ import { mobilityDefinition, type MobilityLevels } from './systems/mobility/cata
 import { MobilityHeldControls } from './systems/mobility/controls';
 import {
   CAPITAL_PLACES_V225, FRONTIER_TRAILS_V225, OPEN_CONVOYS_V225, OPEN_HERDS_V225, OPEN_REGIONS_V225, OPEN_WORLD_V225,
-  OPEN_FOOT_ID_V227, encodeTravelInputV227, enemyDefV227, lifeAnchorV227, travellerPositionV227,
-  type OpenTravelSegmentV227, type OpenTravelSetupV227, type OpenTravelHoundOrderV227,
+  OPEN_FOOT_ID_V227, encodeTravelInputV227, enemyDefV227, lifeAnchorV227, travellerPositionV227, openWorldTakeMessageV225,
+  type OpenTravelHoundOrderV227, type OpenTravelSegmentV227, type OpenTravelSetupV227,
   createOpenWorldV225, hazardActiveV225, herdPositionV225, obstaclesInCellV225, openRoadsV225, openTrailV225, recordTravelHoundOrderV227,
-  regionAtV225, stepOpenWorldV225, type OpenCompanionV225, type OpenConvoyIdV225, type OpenEventV225, type OpenWorldStateV225,
+  regionAtV225, stepOpenWorldV225, type OpenCompanionV225, type OpenConvoyIdV225, type OpenWorldStateV225,
 } from './systems/homeworldOpenWorldV225';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
 import { LIFE_POIS_V227, LIFE_TRAVELLERS_V227 } from './systems/openWorldLifeV227';
@@ -23,7 +23,10 @@ const HOUND_KEYS: Record<string, HoundOrderIdV147> = { Digit1: 'recall', Digit2:
 
 export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered: OpenConvoyIdV225 | null; condition: number; energy: number; distance: number; houndKills: number;
   /** V227 : relevé à rejouer par le registre (engin ou monture), prises et lieux découverts. */
-  segments: OpenTravelSegmentV227[]; setup: OpenTravelSetupV227; kills: number; discovered: string[] }
+  segments: OpenTravelSegmentV227[]; setup: OpenTravelSetupV227; kills: number; discovered: string[]; completedAt: string }
+export type OpenTravelCommitResultV229 = { status: 'accepted' | 'already-settled' }
+  | { status: 'gate-refused' | 'write-refused'; message: string };
+interface PendingOpenWorldExitV225 { regionId: HomeworldRegionIdV68 | null; exit: OpenWorldExitV225; message: string }
 
 /**
  * V225 · Traversée du monde natal : conduite ou monte libre de la capitale aux dix régions, sentiers de
@@ -32,59 +35,102 @@ export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered:
 export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState }: {
   net?: boolean; mountBond?: number; modelId: string; isMount?: boolean; levels?: MobilityLevels; energy?: number; condition?: number; companions: OpenCompanionV225[];
   convoy?: OpenConvoyIdV225; expeditions: Readonly<Record<string, unknown>>; suspended?: boolean;
-  onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean; onExit: (exit: OpenWorldExitV225) => void;
+  onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => OpenTravelCommitResultV229;
+  onExit: (exit: OpenWorldExitV225) => OpenTravelCommitResultV229;
   initialState?: OpenWorldStateV225;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [initial] = useState<OpenWorldStateV225>(() => initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond }));
+  const [initial] = useState<OpenWorldStateV225>(() => initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond, rulesVersion: 2 }));
   const stateRef = useRef<OpenWorldStateV225>(initial);
   const controls = useRef(new MobilityHeldControls());
   const [hud, setHud] = useState(initial);
   const [feed, setFeed] = useState<string[]>([]);
+  const [pendingExit, setPendingExit] = useState<PendingOpenWorldExitV225 | null>(null);
+  const pendingExitRef = useRef<PendingOpenWorldExitV225 | null>(null);
+  const [completed, setCompleted] = useState(false);
+  const completedRef = useRef(false);
+  const gateAttemptRef = useRef<HomeworldRegionIdV68 | null>(null);
+  const callbacks = useRef({ onEnterRegion, onExit });
   const def = mobilityDefinition(modelId);
   const segments = useRef<OpenTravelSegmentV227[]>([]);
   const houndOrders = useRef<OpenTravelHoundOrderV227[]>([]);
-  const setup: OpenTravelSetupV227 = { companions, convoy: convoy ?? null, expeditions: Object.keys(expeditions).filter(k => expeditions[k]), net, mountBond };
-  const summary = (s: OpenWorldStateV225): OpenWorldExitV225 => ({ visited: s.visited, delivered: s.convoy?.delivered ? s.convoy.id : null,
+  const [setup] = useState<OpenTravelSetupV227>(() => ({ companions: companions.map(c => ({ ...c })), convoy: convoy ?? null,
+    expeditions: Object.keys(expeditions).filter(k => expeditions[k]), net, mountBond,
+    ...(initial.rulesVersion === 2 ? { rulesVersion: 2 as const } : {}) }));
+  const summary = (s: OpenWorldStateV225): OpenWorldExitV225 => ({ visited: [...s.visited], delivered: s.convoy?.delivered ? s.convoy.id : null,
     condition: s.condition, energy: s.energy, distance: s.distance, houndKills: s.hound?.down.length ?? 0,
     segments: segments.current.map(x => [...x] as OpenTravelSegmentV227),
-    setup: { ...setup, houndOrders: houndOrders.current.map(command => ({ ...command })) }, kills: s.kills, discovered: s.discovered });
+    setup: { ...setup, companions: setup.companions.map(companion => ({ ...companion })), expeditions: [...setup.expeditions],
+      ...(setup.rulesVersion === 2 ? { houndOrders: houndOrders.current.map(command => ({ ...command })) } : {}) },
+    kills: s.kills, discovered: [...s.discovered], completedAt: new Date().toISOString() });
   const push = (line: string) => setFeed(f => [line, ...f].slice(0, 5));
+  const attemptExit = (regionId: HomeworldRegionIdV68 | null, exit: OpenWorldExitV225): boolean => {
+    if (completedRef.current) return true;
+    const result = regionId === null ? callbacks.current.onExit(exit) : callbacks.current.onEnterRegion(regionId, exit);
+    if (result.status === 'gate-refused') {
+      pendingExitRef.current = null; setPendingExit(null); push(result.message);
+      return false;
+    }
+    controls.current.clear();
+    setHud(stateRef.current); drawOpenWorldV225(canvasRef.current, stateRef.current);
+    if (result.status === 'write-refused') {
+      const pending = { regionId, exit, message: result.message };
+      pendingExitRef.current = pending; setPendingExit(pending);
+    } else {
+      completedRef.current = true; setCompleted(true);
+      pendingExitRef.current = null; setPendingExit(null);
+    }
+    return true;
+  };
+
+  useEffect(() => { callbacks.current = { onEnterRegion, onExit }; }, [onEnterRegion, onExit]);
 
   useEffect(() => {
-    if (suspended) return;
+    if (suspended || pendingExit || completed) return;
     const down = (e: KeyboardEvent) => {
+      if (pendingExitRef.current || completedRef.current) return;
       if (HOUND_KEYS[e.code]) {
         e.preventDefault();
-        if (!e.repeat) { stateRef.current = recordTravelHoundOrderV227(stateRef.current, houndOrders.current, HOUND_KEYS[e.code]); push(stateRef.current.log); }
-        return;
+        if (e.repeat) return;
+        if (setup.rulesVersion === 2) {
+          const current = stateRef.current;
+          if (current.mode === 'foot' ? current.health <= 0 : current.condition <= 0) return;
+        }
+        stateRef.current = recordTravelHoundOrderV227(stateRef.current, houndOrders.current, HOUND_KEYS[e.code]); push(stateRef.current.log); return;
       }
       const c = KEYMAP[e.code]; if (!c) return; e.preventDefault(); controls.current.press('k:' + e.code, c);
     };
-    const up = (e: KeyboardEvent) => controls.current.release('k:' + e.code);
+    const up = (e: KeyboardEvent) => {
+      controls.current.release('k:' + e.code);
+      if (!controls.current.resolve().interact) gateAttemptRef.current = null;
+    };
     window.addEventListener('keydown', down); window.addEventListener('keyup', up);
     let raf = 0, last = performance.now(), acc = 0, frame = 0;
     const loop = (now: number) => {
+      if (pendingExitRef.current || completedRef.current) return;
       acc = Math.min(.25, acc + (now - last) / 1000); last = now;
-      const events: OpenEventV225[] = [];
       while (acc >= OPEN_WORLD_V225.step) {
         const input = controls.current.resolve();
+        if (!input.interact) gateAttemptRef.current = null;
         encodeTravelInputV227(segments.current, input);
         const r = stepOpenWorldV225(stateRef.current, input, levels);
-        stateRef.current = r.state; events.push(...r.events); acc -= OPEN_WORLD_V225.step;
-      }
-      for (const ev of events) {
-        if (ev.type === 'gate') { if (onEnterRegion(ev.regionId, summary(stateRef.current))) return; push('Accès refusé à cette région.'); }
-        else if (ev.type === 'capital') { onExit(summary(stateRef.current)); return; }
-        else if (ev.type === 'region') push('Tu entres dans ' + OPEN_REGIONS_V225.find(r => r.id === ev.regionId)!.name + '.');
-        else if (ev.type === 'hazard') push(ev.label);
-        else if (ev.type === 'spotted') push(ev.by + ' repère une harde (' + OPEN_HERDS_V225.find(h => h.id === ev.herd)!.name + ').');
-        else if (ev.type === 'hound') push(ev.text);
-        else if (ev.type === 'threat' || ev.type === 'poi' || ev.type === 'npc' || ev.type === 'raid' || ev.type === 'rest') push(ev.text);
-        else if (ev.type === 'enemy-down') push(ev.label + ' abattu' + (ev.by === 'toi' ? '.' : ' (' + ev.by + ').'));
-        else if (ev.type === 'enemy-captured') push(ev.label + ' immobilisé vivant dans le filet.');
-        else if (ev.type === 'down') { push(isMount ? 'Ta monture s’effondre : retour de sécurité.' : modelId === OPEN_FOOT_ID_V227 ? 'Tu t’effondres : les tiens te ramènent.' : 'L’engin est hors d’usage : retour de sécurité.'); onExit(summary(stateRef.current)); return; }
-        else if (ev.type === 'convoy-loaded' || ev.type === 'convoy-delivered') push(ev.type === 'convoy-loaded' ? 'Chargement arrimé.' : 'Convoi livré.');
+        stateRef.current = r.state; acc -= OPEN_WORLD_V225.step;
+        for (const ev of r.events) {
+          if (ev.type === 'gate') {
+            if (gateAttemptRef.current === ev.regionId) continue;
+            gateAttemptRef.current = ev.regionId;
+            if (attemptExit(ev.regionId, summary(stateRef.current))) return;
+          }
+          else if (ev.type === 'capital') { if (attemptExit(null, summary(stateRef.current))) return; }
+          else if (ev.type === 'region') push('Tu entres dans ' + OPEN_REGIONS_V225.find(r => r.id === ev.regionId)!.name + '.');
+          else if (ev.type === 'hazard') push(ev.label);
+          else if (ev.type === 'spotted') push(ev.by + ' repère une harde (' + OPEN_HERDS_V225.find(h => h.id === ev.herd)!.name + ').');
+          else if (ev.type === 'hound') push(ev.text);
+          else if (ev.type === 'threat' || ev.type === 'poi' || ev.type === 'npc' || ev.type === 'raid' || ev.type === 'rest') push(ev.text);
+          else if (ev.type === 'enemy-down' || ev.type === 'enemy-captured') push(openWorldTakeMessageV225(ev));
+          else if (ev.type === 'down') { push(isMount ? 'Ta monture s’effondre : retour de sécurité.' : modelId === OPEN_FOOT_ID_V227 ? 'Tu t’effondres : les tiens te ramènent.' : 'L’engin est hors d’usage : retour de sécurité.'); if (attemptExit(null, summary(stateRef.current))) return; }
+          else if (ev.type === 'convoy-loaded' || ev.type === 'convoy-delivered') push(ev.type === 'convoy-loaded' ? 'Chargement arrimé.' : 'Convoi livré.');
+        }
       }
       drawOpenWorldV225(canvasRef.current, stateRef.current);
       if (++frame % 6 === 0) setHud(stateRef.current);
@@ -94,20 +140,25 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     const held = controls.current;
     return () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); held.clear(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [suspended]);
+  }, [suspended, pendingExit, completed]);
 
   const region = regionAtV225(hud);
   const conv = hud.convoy ? OPEN_CONVOYS_V225.find(c => c.id === hud.convoy!.id) : null;
   return <section data-homeworld-open-world-v225={modelId} aria-label="Traversée du monde natal">
     <header><strong>{modelId === OPEN_FOOT_ID_V227 ? 'À pied' : def?.name ?? modelId}</strong> · {region ? region.name : 'Capitale'} · {Math.round(Math.abs(hud.speed))} u/s ·
       {hud.mode === 'foot' ? <> santé {Math.round(hud.health)} · souffle {Math.round(hud.energy)}</> : <>{isMount ? ' endurance ' : ' énergie '}{Math.round(hud.energy)} · état {Math.round(hud.condition)} · chaleur {Math.round(hud.heat)}</>}
-      {' · prises '}{hud.kills} · lieux {hud.discovered.length}{hud.raid === 'active' ? ' · PILLARDS' : ''}
+      {' · prises '}{hud.kills + (hud.hound?.down.length ?? 0)} · lieux {hud.discovered.length}{hud.raid === 'active' ? ' · PILLARDS' : ''}
       {conv && <> · convoi : {conv.label} ({hud.convoy!.delivered ? 'livré' : hud.convoy!.loaded ? conv.kg + ' kg à bord' : 'à charger'})</>}</header>
     <canvas ref={canvasRef} width={960} height={540} style={{ width: '100%', maxWidth: 960, background: '#11161a' }}
       aria-label="Monde natal : capitale au centre, routes vers les dix régions, sentiers de frontière" />
     <p>Diriger : flèches / ZQSD · frein : Espace · poussée : Maj · E : porte, chargement, repos au village, parler, fouiller une cache, honorer un sanctuaire, frapper (à pied), filet sur une bête blessée qui fuit{hud.hound ? ' · chien : 1 revenir, 2 pister, 3 rabattre, 4 attaquer' : ''}</p>
     <ul aria-live="polite">{feed.map((l, i) => <li key={i}>{l}</li>)}</ul>
-    <button type="button" onClick={() => onExit(summary(stateRef.current))}>Rentrer à la capitale</button>
+    {pendingExit && <div role="alert">
+      <p>{pendingExit.message} La traversée reste en pause jusqu’à la sauvegarde du retour.</p>
+      <button type="button" disabled={suspended} onClick={() => attemptExit(pendingExit.regionId, pendingExit.exit)}>Réessayer la sauvegarde</button>
+    </div>}
+    <button type="button" disabled={suspended || !!pendingExit || completed}
+      onClick={() => attemptExit(null, summary(stateRef.current))}>Rentrer à la capitale</button>
   </section>;
 }
 

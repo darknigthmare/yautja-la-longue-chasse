@@ -92,6 +92,7 @@ export function settleTribunalReparationHuntV147(
   const hunt = reparation?.hunt;
   if (!tribunal || !reparation || !hunt || hunt.outcome !== "active" ||
       progressed.tribunalV147?.reparation?.verdictId !== reparation.verdictId ||
+      progressed.tribunalV147?.reparation?.orderedAt !== reparation.orderedAt ||
       before.createdAt !== progressed.createdAt || hunt.ownerCreatedAt !== before.createdAt ||
       session.ownerSaveCreatedAt !== before.createdAt || session.missionId !== hunt.missionId ||
       result.missionId !== hunt.missionId || session.encounterRun !== hunt.encounterRun ||
@@ -99,7 +100,10 @@ export function settleTribunalReparationHuntV147(
       !identifier(session.runId) || !iso(result.completedAt) || Date.parse(result.completedAt) < Date.parse(hunt.startedAt)) return progressed;
   const previous = before.missionProgress[hunt.missionId], next = progressed.missionProgress[hunt.missionId];
   if (previous.attempts !== hunt.encounterRun || previous.completions !== hunt.completionsAtDeparture || next.attempts !== previous.attempts + 1 ||
-      next.completions !== previous.completions + (result.outcome === "success" ? 1 : 0)) return progressed;
+      next.completions !== previous.completions + (result.outcome === "success" ? 1 : 0) ||
+      next.lastPlayedAt !== result.completedAt ||
+      (before.inventory.harvestV112?.settledEncounterRuns[hunt.missionId] ?? -1) >= hunt.encounterRun ||
+      progressed.inventory.harvestV112?.settledEncounterRuns[hunt.missionId] !== hunt.encounterRun) return progressed;
   const mission = MISSION_BY_ID[hunt.missionId];
   const events = Array.isArray(result.honorEvents) ? result.honorEvents : [];
   const missedOptionalBonus = (event: MissionResult["honorEvents"][number]): boolean =>
@@ -148,8 +152,9 @@ export function tribunalReparationMatchesCampaignV147(
 }
 
 export function reparationReturnReadyV147(
-  value: HonorTribunalV147 | null | undefined, ownerCreatedAt: string, progress: SaveGame["missionProgress"],
+  value: HonorTribunalV147 | null | undefined, ownerCreatedAt: string, progress: SaveGame["missionProgress"], now?: string,
 ): boolean {
   const hunt = value?.reparation?.hunt;
-  return !!hunt && hunt.outcome === "success" && tribunalReparationMatchesCampaignV147(value, ownerCreatedAt, progress);
+  return !!hunt && hunt.outcome === "success" && tribunalReparationMatchesCampaignV147(value, ownerCreatedAt, progress) &&
+    (now === undefined || (iso(now) && Date.parse(hunt.completedAt!) <= Date.parse(now)));
 }

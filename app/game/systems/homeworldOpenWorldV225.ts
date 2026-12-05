@@ -158,6 +158,8 @@ export function herdPositionV225(h: HerdV225, tick: number, driven: Vec | null):
 // ——— État de la traversée ———
 export interface OpenCompanionV225 { kind: "hound" | "recruit"; id: string; name: string; bond: number; aptitude?: Parameters<typeof isOrderUnlockedV147>[2] }
 export interface OpenWorldStateV225 {
+  /** Absent in historical journals: keep their original combat and hound rules. */
+  rulesVersion?: 2;
   modelId: string; isMount: boolean;
   x: number; y: number; heading: number; speed: number; tick: number;
   energy: number; heat: number; condition: number; distance: number; impacts: number; hitCooldown: number; overheated: boolean;
@@ -190,10 +192,15 @@ export type OpenEventV225 =
   | { type: "gate"; regionId: HomeworldRegionIdV68 } | { type: "capital" } | { type: "convoy-loaded" | "convoy-delivered"; convoy: OpenConvoyIdV225 }
   | { type: "region"; regionId: HomeworldRegionIdV68 } | { type: "hazard"; label: string } | { type: "spotted"; herd: string; by: string }
   | { type: "hound"; text: string }
-  | { type: "threat"; enemy: string; text: string } | { type: "enemy-down"; enemy: string; label: string; by: string }
-  | { type: "enemy-captured"; enemy: string; label: string }
+  | { type: "threat"; enemy: string; text: string } | { type: "enemy-down" | "enemy-captured"; enemy: string; label: string; by: string }
   | { type: "hit"; enemy: string; damage: number } | { type: "poi"; poi: string; text: string } | { type: "npc"; text: string }
   | { type: "raid"; text: string } | { type: "rest"; text: string } | { type: "down" };
+
+/** A living captive and a fatal strike have different facts in the field log. */
+export function openWorldTakeMessageV225(event: Extract<OpenEventV225, { type: "enemy-down" | "enemy-captured" }>): string {
+  return event.type === "enemy-captured" ? "Capture vivante au filet : " + event.label + "."
+    : event.label + " abattu" + (event.by === "toi" ? "." : " (" + event.by + ").");
+}
 
 export const OPEN_FOOT_ID_V227 = "foot";
 /** Position d'ancrage d'un élément de vie : de la porte vers la capitale (f), décalé latéralement (side). */
@@ -219,10 +226,11 @@ export function travellerPositionV227(id: string, tick: number): Vec {
   return { x: c.x + (g.x - c.x) * (.15 + .7 * k) + 40, y: c.y + (g.y - c.y) * (.15 + .7 * k) };
 }
 const FOOT_STATS = { speed: 130, acceleration: 420, turn: 4.2, collisionResistance: 0, capacity: 30, cooling: 12, energyUse: .05 };
-export function createOpenWorldV225(modelId: string, opts: { isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number } = {}): OpenWorldStateV225 {
+export function createOpenWorldV225(modelId: string, opts: { isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number; rulesVersion?: 2 } = {}): OpenWorldStateV225 {
   const start = CAPITAL_PLACES_V225.forges;
   const companions = (opts.companions ?? []).slice(0, 3).map((c, i) => ({ ...c, x: start.x - 60 - 50 * i, y: start.y + 40 }));
-  return { modelId, isMount: !!opts.isMount, x: start.x, y: start.y + 120, heading: Math.PI / 2, speed: 0, tick: 0,
+  return { modelId, isMount: !!opts.isMount, ...(opts.rulesVersion === 2 ? { rulesVersion: 2 as const } : {}),
+    x: start.x, y: start.y + 120, heading: Math.PI / 2, speed: 0, tick: 0,
     energy: opts.energy ?? 100, heat: 0, condition: opts.condition ?? 100, distance: 0, impacts: 0, hitCooldown: 0, overheated: false,
     convoy: opts.convoy ? { id: opts.convoy, loaded: false, delivered: false } : null, visited: [], companions,
     openTrails: FRONTIER_TRAILS_V225.filter(t => frontierTrailOpenV225(t, opts.expeditions ?? {})).map(t => [...t] as [HomeworldRegionIdV68, HomeworldRegionIdV68]),
@@ -238,9 +246,11 @@ const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
 
 /** Ordre au chien actif ; refusé si le lien ne l'a pas débloqué. */
 export function orderHoundV225(s: OpenWorldStateV225, order: HoundOrderIdV147): OpenWorldStateV225 {
-  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) return s;
+  if (s.rulesVersion === 2 && (s.mode === "foot" ? s.health <= 0 : s.condition <= 0)) return s;
   const hound = s.companions.find(c => c.kind === "hound");
   if (!hound || !s.hound) return { ...s, log: "Aucun chien ne t’accompagne." };
+  if (s.rulesVersion === 2 && s.houndWounded && order !== "recall")
+    return { ...s, log: hound.name + " est blessé : il revient au pied jusqu’aux soins du chenil." };
   if (!isOrderUnlockedV147(order, hound.bond, hound.aptitude)) return { ...s, log: hound.name + " ne connaît pas encore cet ordre (lien " + hound.bond + ")." };
   let marked = s.hound.marked;
   if (order === "track") {
@@ -259,6 +269,7 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: MobilityInput
     hound: prev.hound ? { ...prev.hound, driven: { ...prev.hound.driven }, down: [...prev.hound.down] } : null,
     enemies: Object.fromEntries(Object.entries(prev.enemies).map(([k, v]) => [k, { ...v }])), discovered: [...prev.discovered],
     takes: [...prev.takes], captured: [...prev.captured], looted: [...prev.looted], prayed: [...prev.prayed], patrols: { ...prev.patrols } };
+  if (s.rulesVersion === 2 && s.houndWounded && s.hound) s.hound = { ...s.hound, order: "recall", marked: null };
   if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) return { state: { ...s, speed: 0 }, events: [] };
   const events: OpenEventV225[] = [], dt = OPEN_WORLD_V225.step;
   const convoy = s.convoy ? OPEN_CONVOYS_V225.find(c => c.id === s.convoy!.id)! : null;
@@ -295,7 +306,7 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: MobilityInput
     else s.condition = clamp(s.condition - region.hazard.wear * (1 - .5 * affinity), 0, 100);
     if ((s.tick + region.gate.x) % region.hazard.period === 0) events.push({ type: "hazard", label: region.hazard.label });
   }
-  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) {
+  if (s.rulesVersion === 2 && (s.mode === "foot" ? s.health <= 0 : s.condition <= 0)) {
     s.speed = 0; s.tick++; events.push({ type: "down" });
     return { state: s, events };
   }
@@ -329,7 +340,7 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: MobilityInput
     }
   });
   stepLifeV227(s, input, stats.collisionResistance, events);
-  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) {
+  if (s.rulesVersion === 2 && (s.mode === "foot" ? s.health <= 0 : s.condition <= 0)) {
     s.speed = 0; s.tick++;
     return { state: s, events };
   }
@@ -364,6 +375,9 @@ function shrineOrCache(s: OpenWorldStateV225) {
 function restPoi(s: OpenWorldStateV225) {
   return LIFE_POIS_V227.find(p => (p.kind === "village" || p.kind === "camp") && dist(s, lifeAnchorV227(p.region, p.at)) < 160);
 }
+// These two V227 definitions lacked the flag when old travel journals were recorded.
+// Keep their historical outcome only for an unversioned replay; new trips require an explicitly capturable species.
+const LEGACY_CAPTURE_EXCEPTIONS_V225 = new Set(["ruines-badbloods", "rivage-houle"]);
 /** Prédateurs et menaces (comportements par région), lieux découverts, pillards du convoi, recrues au combat. */
 function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number, events: OpenEventV225[]) {
   const dt = OPEN_WORLD_V225.step;
@@ -411,11 +425,13 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
     }
     if (e.phase === "warning") { if (--e.t <= 0) e.phase = "attack"; continue; }
     // Capture au filet (à pied, filet possédé) : bête capturable blessée qui rompt.
-    if (e.phase === "retreat" && s.mode === "foot" && input.interact && s.hitCooldownLife === 0 && s.net && dist(s, e) < 90 && !raider && enemyDefV227(key).capturable === true &&
+    if (e.phase === "retreat" && s.mode === "foot" && input.interact && s.net && dist(s, e) < 90 && !raider &&
+      (s.rulesVersion === 2 ? enemyDefV227(key).capturable === true && s.hitCooldownLife === 0
+        : enemyDefV227(key).capturable !== false || LEGACY_CAPTURE_EXCEPTIONS_V225.has(def.id)) &&
       e.hp < def.hp * .3 && enemyDefV227(key).tier !== "nommé") {
       s.captured.push(key.split("#")[0]); e.phase = "down"; e.t = s.tick + (enemyDefV227(key).respawn ?? 0);
-      s.hitCooldownLife = .45;
-      events.push({ type: "enemy-captured", enemy: key, label: def.label });
+      if (s.rulesVersion === 2) s.hitCooldownLife = .45;
+      events.push({ type: "enemy-captured", enemy: key, label: def.label, by: "toi" });
       continue;
     }
     if (e.phase === "retreat") {
@@ -440,26 +456,43 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
         s.convoy = { ...s.convoy, loaded: false }; s.raid = "lost";
         events.push({ type: "raid", text: "Les pillards arrachent le chargement. Reprends-le au départ du convoi." });
       }
-      if (hound && dist(hound, e) < 120 && !s.houndWounded && def.damage >= 15) { s.houndWounded = true; events.push({ type: "hound", text: hound.name + " est blessé : soins au Chenil des Pisteurs." }); }
-      if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) { events.push({ type: "down" }); return; }
+      if (hound && dist(hound, e) < 120 && !s.houndWounded && def.damage >= 15) {
+        s.houndWounded = true;
+        if (s.rulesVersion === 2 && s.hound) s.hound = { ...s.hound, order: "recall", marked: null };
+        events.push({ type: "hound", text: hound.name + " est blessé : soins au Chenil des Pisteurs." });
+      }
+      if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) {
+        events.push({ type: "down" });
+        if (s.rulesVersion === 2) return;
+      }
     }
     // Dégâts reçus : percussion à vitesse, frappe à pied (Agir), recrues et chien en soutien.
     let taken = 0, by = "toi", byKind: TakeV229["by"] = "player";
-    // Ordre déterministe des impacts du pas : le premier coup qui termine la cible garde son auteur.
-    // Un soutien arrivé après la mort ne peut ni remplacer ce nom ni transformer sa prise en la nôtre.
-    const strike = (damage: number, kind: TakeV229["by"], name: string) => {
-      if (e.hp <= 0) return;
-      e.hp -= damage; taken += damage; byKind = kind; by = name;
+    const contributions: { damage: number; by: string; kind: TakeV229["by"] }[] = [];
+    const contribute = (damage: number, actor: string, kind: TakeV229["by"]) => {
+      taken += damage;
+      if (s.rulesVersion === 2) contributions.push({ damage, by: actor, kind });
     };
     // Monture : au lien 75, la charge montée double l'impact (bible, « Montures » : charge au seuil 75).
     const charge = s.mode === "mount" && s.mountBond >= 75 && input.boost ? 2 : 1;
-    if (s.mode !== "foot" && Math.abs(s.speed) > 60 && dist(s, e) < 60 && s.hitCooldownLife === 0) { strike(Math.abs(s.speed) * .35 * charge, "player", "toi"); s.hitCooldownLife = .6; }
-    if (s.mode === "foot" && input.interact && dist(s, e) < 75 && s.hitCooldownLife === 0) { strike(34, "player", "toi"); s.hitCooldownLife = .45; }
+    if (s.mode !== "foot" && Math.abs(s.speed) > 60 && dist(s, e) < 60 && s.hitCooldownLife === 0) { contribute(Math.abs(s.speed) * .35 * charge, "toi", "player"); s.hitCooldownLife = .6; }
+    if (s.mode === "foot" && input.interact && dist(s, e) < 75 && s.hitCooldownLife === 0) { contribute(34, "toi", "player"); s.hitCooldownLife = .45; }
     // Le chien défend : il mord la bête qui t'attaque, sauf rappel (sa prise compte comme la tienne).
-    if (hound && s.hound && s.hound.order !== "recall" && e.phase === "attack" && dist(hound, e) < 260) strike(10 * dt, "hound", hound.name);
-    for (const r of recruits) if (dist(r, e) < 520) strike(14 * dt, "recruit", r.name);
-    for (const p of Object.values(s.patrols)) if (dist(p, e) < 450 && e.phase === "attack") strike(12 * dt, "patrol", "Patrouille du clan");
+    if (hound && s.hound && s.hound.order !== "recall" && e.phase === "attack" && dist(hound, e) < 260 &&
+        (s.rulesVersion !== 2 || !s.houndWounded)) {
+      contribute(10 * dt, hound.name, "hound"); if (taken < 1) { by = hound.name; byKind = "hound"; }
+    }
+    for (const r of recruits) if (dist(r, e) < 520) { contribute(14 * dt, r.name, "recruit"); if (byKind !== "player" || taken < 1) { by = r.name; byKind = "recruit"; } }
+    for (const p of Object.values(s.patrols)) if (dist(p, e) < 450 && e.phase === "attack") { contribute(12 * dt, "Patrouille du clan", "patrol"); if (taken < 1) { by = "Patrouille du clan"; byKind = "patrol"; } }
+    if (s.rulesVersion === 2) {
+      let remaining = e.hp;
+      for (const contribution of contributions) {
+        remaining -= contribution.damage;
+        if (remaining <= 0) { by = contribution.by; byKind = contribution.kind; break; }
+      }
+    }
     if (taken > 0) {
+      e.hp -= taken;
       if (taken >= 1) events.push({ type: "hit", enemy: key, damage: Math.round(taken) });
       if (e.hp <= 0) {
         e.phase = "down"; s.kills++;
@@ -480,15 +513,18 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
 export interface OpenTravelHoundOrderV227 { tick: number; order: HoundOrderIdV147 }
 export interface OpenTravelSetupV227 {
   companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number;
-  /** Ordres réellement donnés pendant la sortie, avant le pas indiqué. Absent des anciens relevés. */
+  /** Only newly started trips opt into corrected attribution and persistent hound orders. */
+  rulesVersion?: 2;
   houndOrders?: OpenTravelHoundOrderV227[];
 }
 /** [throttle, steer, flags (1 frein, 2 poussée, 4 agir), nombre de pas]. */
 export type OpenTravelSegmentV227 = [number, number, number, number];
 export const OPEN_TRAVEL_MAX_TICKS_V227 = 60 * 60 * 30;
-/** Même commande pour le clavier et le relevé : le retour ne doit pas oublier le travail du chien. */
+/** Record the actual V2 command before its simulation step. Old journeys never gain a new journal implicitly. */
 export function recordTravelHoundOrderV227(s: OpenWorldStateV225, orders: OpenTravelHoundOrderV227[], order: HoundOrderIdV147): OpenWorldStateV225 {
+  if (s.rulesVersion !== 2) return orderHoundV225(s, order);
   if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) return s;
+  if (orders.length >= 20000) return { ...s, log: "Le relevé des ordres est plein : rentre avant de donner un nouvel ordre." };
   orders.push({ tick: s.tick, order });
   return orderHoundV225(s, order);
 }
@@ -513,31 +549,32 @@ export function validTravelSegmentsV227(v: unknown): v is OpenTravelSegmentV227[
 export function replayOpenTravelV227(modelId: string, start: { isMount?: boolean; energy: number; condition: number }, setup: OpenTravelSetupV227,
   segments: OpenTravelSegmentV227[], levels?: MobilityLevels): OpenWorldStateV225 {
   let s = createOpenWorldV225(modelId, { isMount: start.isMount, energy: start.energy, condition: start.condition, companions: setup.companions,
-    convoy: setup.convoy ?? undefined, expeditions: Object.fromEntries(setup.expeditions.map(k => [k, true])), net: !!setup.net, mountBond: setup.mountBond ?? 0 });
-  const orders = setup.houndOrders ?? [];
-  let orderIndex = 0, tick = 0;
+    convoy: setup.convoy ?? undefined, expeditions: Object.fromEntries(setup.expeditions.map(k => [k, true])), net: !!setup.net, mountBond: setup.mountBond ?? 0,
+    rulesVersion: setup.rulesVersion });
+  const orders = setup.rulesVersion === 2 ? setup.houndOrders ?? [] : [];
+  let orderIndex = 0, replayTick = 0;
   const applyOrders = () => {
-    while (orderIndex < orders.length && orders[orderIndex].tick === tick) {
-      s = orderHoundV225(s, orders[orderIndex].order); orderIndex++;
+    while (orderIndex < orders.length && orders[orderIndex].tick === replayTick) {
+      s = orderHoundV225(s, orders[orderIndex++].order);
     }
   };
   for (const [throttle, steer, flags, n] of segments) for (let i = 0; i < n; i++) {
     applyOrders();
     s = stepOpenWorldV225(s, { throttle: throttle as -1 | 0 | 1, steer: steer as -1 | 0 | 1, brake: !!(flags & 1), boost: !!(flags & 2), interact: !!(flags & 4) }, levels).state;
-    tick++;
+    replayTick++;
   }
-  // Le joueur peut donner son dernier ordre puis rentrer avant le prochain pas de simulation.
   applyOrders();
   return s;
 }
 export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
   if (!v || typeof v !== "object") return false;
   const o = v as OpenTravelSetupV227;
+  if (o.rulesVersion !== undefined && o.rulesVersion !== 2) return false;
+  if (o.houndOrders !== undefined && (o.rulesVersion !== 2 || !Array.isArray(o.houndOrders) || o.houndOrders.length > 20000 ||
+      !o.houndOrders.every((command, index) => command && Number.isSafeInteger(command.tick) && command.tick >= 0 && command.tick <= OPEN_TRAVEL_MAX_TICKS_V227 &&
+        HOUND_ORDER_IDS_V147.includes(command.order) && (index === 0 || command.tick >= o.houndOrders![index - 1].tick)))) return false;
   return Array.isArray(o.companions) && o.companions.length <= 3 && o.companions.every(c => c && (c.kind === "hound" || c.kind === "recruit") &&
     typeof c.id === "string" && typeof c.name === "string" && Number.isInteger(c.bond) && c.bond >= 0 && c.bond <= 100) &&
     (o.convoy === null || OPEN_CONVOYS_V225.some(c => c.id === o.convoy)) && Array.isArray(o.expeditions) && o.expeditions.every(e => typeof e === "string") && o.expeditions.length <= 10 &&
-    (o.net === undefined || typeof o.net === "boolean") && (o.mountBond === undefined || (Number.isInteger(o.mountBond) && o.mountBond >= 0 && o.mountBond <= 100)) &&
-    (o.houndOrders === undefined || (Array.isArray(o.houndOrders) && o.houndOrders.length <= 20000 && o.houndOrders.every((command, i, commands) =>
-      command && Number.isInteger(command.tick) && command.tick >= 0 && command.tick <= OPEN_TRAVEL_MAX_TICKS_V227 &&
-      (i === 0 || command.tick >= commands[i - 1].tick) && HOUND_ORDER_IDS_V147.includes(command.order))));
+    (o.net === undefined || typeof o.net === "boolean") && (o.mountBond === undefined || (Number.isInteger(o.mountBond) && o.mountBond >= 0 && o.mountBond <= 100));
 }

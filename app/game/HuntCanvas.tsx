@@ -330,9 +330,10 @@ import { SKIN_PATTERN_OPACITY, SKIN_PATTERN_TILE_SIZE, skinPatternPaint, type Sk
 import {
   HOUND_MARK_SECONDS_V147, HOUND_TARGET_RANGE_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
   houndOrderModeV147, houndOrdersV147, issueHoundOrderV147, houndStickOrderV147, nextHoundOrderV147,
-  killHonorV147, pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147, snapshotHoundFieldV147,
+  killHonorV147, pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147,
+  retainHoundInjuryV147, snapshotHoundFieldV147,
   stepHoundFieldV147, type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
-  type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
+  type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147, type KillSourceV147,
 } from "./systems/huntingHoundsV147";
 import { BRECHE_HOUND_ID_V147, FIELD_HOUND_SPRITE_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
 import { renderAnimalAppearance } from "./animalAppearanceCanvas";
@@ -2427,6 +2428,7 @@ function deserializeActiveHuntCheckpoint(
   }
 
   const checkpoint = snapshot.checkpoint;
+  if (checkpoint.houndFieldV147 !== undefined && !restoreHoundFieldV147(checkpoint.houndFieldV147)) return null;
   if (
     typeof checkpoint.phase !== "string" ||
     !ACTIVE_HUNT_PHASES.has(checkpoint.phase as HuntPhase) ||
@@ -2658,6 +2660,14 @@ function restoreCheckpoint(
   checkpoint: MissionCheckpointPayload,
   mode: "retry" | "resume" = "retry",
 ): GameState {
+  if (checkpoint.houndFieldV147 !== undefined) {
+    const savedHound = restoreHoundFieldV147(checkpoint.houndFieldV147);
+    const currentHound = state.houndFieldV147;
+    if (!savedHound || !currentHound || savedHound.houndId !== currentHound.houndId ||
+        (savedHound.aptitude && savedHound.aptitude !== currentHound.aptitude)) {
+      return { ...state, paused: true, message: "Le chien enregistré ne correspond pas à cette sortie ; reprise refusée.", messageTimer: 5 };
+    }
+  }
   const exploration = mergeExplorationProgress(state.exploration,
     explorationForMission(state.world.missionId, checkpoint.exploration));
   const worldBeforeCollapse = applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
@@ -2739,7 +2749,7 @@ function restoreCheckpoint(
     player.meleeCooldown = 0;
   }
 
-  const houndField = restoredHoundFieldV147(state, checkpoint);
+  const houndField = restoredHoundFieldV147(state, checkpoint, mode);
   return {
     ...state,
     insertion: restoredInsertion ?? state.insertion,
@@ -7610,13 +7620,14 @@ function damageEnemy(
   mission: MissionDefinition,
   enemy: EnemyState,
   amount: number,
-  source: "melee" | "weapon",
-  attacker: "player" | "hound" | ExpeditionMemberId = "player",
+  source: KillSourceV147,
+  attacker: "player" | "hound" | ExpeditionMemberId = source === "hound" ? "hound" : "player",
 ): void {
   if (!enemy.alive || !enemy.active) return;
   const appliedAmount =
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
-  enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source);
+  // Keep the existing tissue-damage balance for bites; attribution is a separate fact.
+  enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source === "hound" ? "weapon" : source);
   enemy.health -= appliedAmount;
   if (enemy.boss && appliedAmount > 0) state.lastBossHitAtV209 = state.elapsed;
   enemy.hitFlash = 0.12;
@@ -11709,14 +11720,18 @@ function attachHoundV147(state: GameState, hound: HoundV147): void {
 }
 
 /** Checkpoint field of the same hound; otherwise the live one (old checkpoints). */
-function restoredHoundFieldV147(state: GameState, checkpoint: MissionCheckpointPayload): HoundFieldV147 | undefined {
+function restoredHoundFieldV147(
+  state: GameState, checkpoint: MissionCheckpointPayload, mode: "retry" | "resume",
+): HoundFieldV147 | undefined {
   if (!state.houndFieldV147) return undefined;
   if (!checkpoint.houndFieldV147) return state.houndFieldV147;
   const field = restoreHoundFieldV147(checkpoint.houndFieldV147);
   const original = state.houndFieldV147;
   if (!field || field.houndId !== original.houndId || (field.aptitude && field.aptitude !== original.aptitude)) return original;
   if (!field.aptitude && original.aptitude) field.aptitude = original.aptitude;
-  return field;
+  // A cold resume restores the recorded commands and health. Restarting an
+  // earlier checkpoint in the same hunt cannot undo a real wound or death.
+  return mode === "retry" ? retainHoundInjuryV147(field, original) : field;
 }
 
 /** Height above the floor a hound can still reach with a bite or a push (proposé). */
@@ -11824,7 +11839,7 @@ function updateHoundV147(
         state.world.platforms, state.world.floorY);
       enemy.x = motion.x;
     } else if (event.type === "bite" && enemy && enemy.alive && enemy.active) {
-      damageEnemy(state, mission, enemy, event.damage, "weapon", "hound");
+      damageEnemy(state, mission, enemy, event.damage, "hound");
       // The prey fights back while it stands (provisional value, proposé).
       if (enemy.alive) field = damageHoundFieldV147(field, Math.max(1, enemy.damage * 0.35));
     } else if (event.type === "marked" && enemy) {
@@ -12948,6 +12963,7 @@ export default function HuntCanvas({
       // V155: a Hardcore death is final; the retry and relay are never offered.
       if (hardcoreHunt && game.phase === "dead") return;
       const retryFromCheckpoint = Boolean(game.lastCheckpoint);
+      const houndBeforeRetry = game.houndFieldV147;
       const visitedBeforeRetry = game.visitedScreenIds;
       const explorationBeforeRetry = game.exploration;
       game = game.lastCheckpoint
@@ -12966,6 +12982,12 @@ export default function HuntCanvas({
             game.insertionRunId,
             game.insertionShipId,
           );
+      if (!retryFromCheckpoint && frozenHound) {
+        attachHoundV147(game, frozenHound);
+        if (game.houndFieldV147 && houndBeforeRetry) {
+          game.houndFieldV147 = retainHoundInjuryV147(game.houndFieldV147, houndBeforeRetry);
+        }
+      }
       if(input.accessibility){
         game.huntAccessibility=input.accessibility;
         game.ritualAssistV112=freshRitualAssistV112();

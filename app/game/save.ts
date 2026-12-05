@@ -57,7 +57,7 @@ import {
   applyTribunalActionV147, effectiveRankV147, keepsTribunalDossierV147, normalizeHonorTribunalV147, recordInfractionV147,
   tribunalVersionStatusV147, type RecordInfractionInputV147, type TribunalActionResultV147, type TribunalActionV147,
 } from "./systems/honorTribunalV147";
-import { tribunalReparationMatchesCampaignV147 } from "./systems/tribunalReparationHuntV147";
+import { isTribunalSaveSuccessorV147, tribunalEvidenceMatchesCampaignV147 } from "./systems/tribunalReparationSaveV147";
 import { defaultHomeworldProgress, normalizeHomeworldProgress } from "./systems/homeworld";
 import { triadCityHasNewTempleOrderM016, triadCityMatchesSaveM016, triadCityMatchesWriteM016 } from "./systems/homeworldTriadM016";
 import {normalizeCntlipLedgerV77} from './systems/cntlipLedgerV77';
@@ -2193,7 +2193,7 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   const selectedAdjutant = isRecord(value.homeworld) ? value.homeworld.adjutantM029 : undefined;
   if (isRecord(selectedAdjutant) && Number(selectedAdjutant.version) > 1) return { save: null, failure: "future-version" };
   const save = normalizeSave(value);
-  if (!tribunalReparationMatchesCampaignV147(save.tribunalV147, save.createdAt, save.missionProgress)) {
+  if (!tribunalEvidenceMatchesCampaignV147(save)) {
     return { save: null, failure: "invalid-save" };
   }
   if (isRecord(value.legacyFinaleR2) && Number(value.legacyFinaleR2.version) > 2) {
@@ -2482,7 +2482,8 @@ function persistCampaign(
       }
       const previousEarth = previous.earthV171;
       const requestedEarth = requested.earthV171;
-      if (!keepsTribunalDossierV147(previous.tribunalV147, requested.tribunalV147)) {
+      if (!keepsTribunalDossierV147(previous.tribunalV147, requested.tribunalV147) ||
+          !isTribunalSaveSuccessorV147(previous, requested, RANK_THRESHOLDS[previous.profile.rankId])) {
         return failed("save-conflict", previous);
       }
       if (!keepsEndgameConductV213(previous.endgameV213, requested.endgameV213)) {

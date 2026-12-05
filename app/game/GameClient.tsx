@@ -92,10 +92,8 @@ import {
 } from "./hunterLookOptions";
 import { HOUND_KENNEL_LOCATION_V147, activeHoundV147, houndAptitudeV147 } from "./systems/huntingHoundsV147";
 import { CLAN_SHIP_CREW_NAMES } from "./systems/clanShipCrewNames";
-import { gainBondV147, woundHoundV147 } from "./systems/huntingHoundsV147";
-import { OPEN_FOOT_ID_V227, replayOpenTravelV227, validTravelSegmentsV227, validTravelSetupV227 } from "./systems/homeworldOpenWorldV225";
-import { settleWildsV229 } from "./systems/homeworldWildsV229";
-import type { OpenWorldExitV225 } from "./HomeworldOpenWorldV225";
+import { prepareOpenTravelSettlementV229, type OpenTravelDepartureV229 } from "./systems/openTravelSettlementV229";
+import type { OpenTravelCommitResultV229, OpenWorldExitV225 } from "./HomeworldOpenWorldV225";
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
 import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
@@ -405,7 +403,8 @@ import { recordGlassDesertExpedition, type HomeworldProgress, type HomeworldServ
 import type { GlassDesertProof } from "./systems/glassDesert";
 
 import { tribunalAccessV147, tribunalBlocksChroniclePromotionV147, tribunalClanShipDepartureV147 } from "./systems/honorTribunalV147";
-import { bindTribunalReparationHuntV147, settleTribunalReparationHuntV147 } from "./systems/tribunalReparationHuntV147";
+import { bindTribunalReparationDepartureV147 } from "./systems/tribunalReparationSaveV147";
+import { settleTribunalReparationHuntV147 } from "./systems/tribunalReparationHuntV147";
 import { advanceJusticeTime, applyJusticeAction, getJusticeStatus, getJusticeRouteControl, type JusticeProgress, type JusticeJurisdictionId } from "./systems/justice";
 
 import { normalizeHomeworldExpeditionProof, type HomeworldExpeditionProof } from "./systems/homeworldExpedition";
@@ -3407,58 +3406,73 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setScreen("homeworld");
   }, [entry.ownerCreatedAt, regionalLoopSuspendedM014, screen]);
 
-  const openHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09): boolean => {
+  const canCommitOpenTravelV229 = useCallback((owner: string): boolean => {
     const current = saveRef.current;
-    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || current.homeworldPassageV67) return false;
-    if (!tribunalAccessV147(current.tribunalV147).city) { setToast("La cité est fermée pendant l’exil."); return false; }
+    return sessionAliveRef.current && current.createdAt === entry.ownerCreatedAt && owner === current.createdAt &&
+      screen === "mobility" && stationReturnScreen === "homeworld" && atMobilityForge(current) &&
+      !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy && !resumableHunt &&
+      !activeHuntSessionRef.current && gameFocusedV89 && !settingsOpen;
+  }, [entry.ownerCreatedAt, screen, stationReturnScreen, archiveTransferBusy, archiveRecoveryIssue,
+    campaignSaveBusy, resumableHunt, gameFocusedV89, settingsOpen]);
+
+  const commitHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09,
+    terminal?: { exit: OpenWorldExitV225; travel: OpenTravelDepartureV229 }): OpenTravelCommitResultV229 => {
+    const current = saveRef.current;
+    const refused = (message: string): OpenTravelCommitResultV229 => ({ status: "gate-refused", message });
+    if (terminal && !canCommitOpenTravelV229(terminal.travel.ownerCreatedAt))
+      return { status: "write-refused", message: "Service suspendu ou départ de traversée non confirmé." };
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || current.homeworldPassageV67)
+      return refused("Reviens au terme du passage en cours avant de rejoindre cette région.");
+    if (!tribunalAccessV147(current.tribunalV147).city) return refused("La cité est fermée pendant l’exil.");
     const access = canEnterHomeworldRegionV68(current, regionId);
-    if (!access.allowed) { setToast(access.reason); return false; }
+    if (!access.allowed) return refused(access.reason);
     const previous = current.homeworldRegionV68;
-    if (previous && previous.status !== "at-city" && previous.regionId !== regionId) { setToast("Reviens au seuil de la cité avant de changer de région."); return false; }
+    if (previous && previous.status !== "at-city" && previous.regionId !== regionId)
+      return refused("Reviens au seuil de la cité avant de changer de région.");
     const resumed = previous && previous.status !== "at-city" ? previous : null;
-    const runId = resumed?.runId ?? globalThis.crypto.randomUUID();
+    // A terminal retry keeps both the travel receipt and its destination stable.
+    const runId = resumed?.runId ?? terminal?.travel.runId ?? globalThis.crypto.randomUUID();
     const skiffReceipt = regionId === "thermal-caves" && !resumed ? skiffArrivalReceiptW3S09(arrival, runId) : null;
-    if (regionId === "thermal-caves" && !resumed && !skiffReceipt) {
-      setToast("Termine la traversée avec le passeur pour ouvrir cette rive.");
-      return false;
-    }
+    if (regionId === "thermal-caves" && !resumed && !skiffReceipt)
+      return refused("Termine la traversée avec le passeur pour ouvrir cette rive.");
     const state = resumed ?? createHomeworldRegionV68(regionId, runId, false, skiffReceipt ?? undefined);
     const binding = bindContractsVillageRunV68(current.homeworld.contractsV68, regionId, state.runId);
     // V160 : la même sortie est liée aux épreuves de mini-arc suivies, dans la même écriture.
     const arcsBinding = bindMinorArcsRunV160(current.minorArcsV160, current.createdAt, regionId, state.runId);
-    if (!binding.ok || !arcsBinding.ok || !persistSocialProgress({ homeworldRegionV68: state, homeworld: { ...current.homeworld, contractsV68: binding.state },
-      ...(arcsBinding.changed && arcsBinding.state ? { minorArcsV160: arcsBinding.state } : {}) })) return false;
-    if (arrival) acknowledgeSkiffReceiptW3S09(arrival);
-    setHubLocation("homeworld"); setScreen("homeworld-region-v68"); return true;
-  }, [entry.ownerCreatedAt, persistSocialProgress]);
-  // V229 : règlement des terres sauvages — la traversée est rejouée depuis l'état d'avant l'écriture du registre.
-  const onWildsReportV229 = useCallback((exit: OpenWorldExitV225, travel: { modelId: string; isMount: boolean }): string[] => {
-    const current = saveRef.current;
-    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !exit.segments.length) return [];
-    if (!validTravelSetupV227(exit.setup) || !validTravelSegmentsV227(exit.segments)) return ["Relevé de traversée invalide : rien n’est réglé."];
-    const owned = current.mobilityV1?.owned.find(v => v.id === travel.modelId);
-    const mount = current.mountsV153?.mounts.find(m => m.id === travel.modelId);
-    const start = travel.modelId === OPEN_FOOT_ID_V227 ? { energy: 100, condition: 100 }
-      : travel.isMount ? (mount ? { isMount: true, energy: 100 - mount.fatigue, condition: 100 - mount.injury } : null)
-      : owned ? { energy: owned.energy, condition: owned.condition } : null;
-    if (!start) return ["Engin ou monture introuvable : rien n’est réglé."];
-    const end = replayOpenTravelV227(travel.modelId, start, exit.setup, exit.segments, owned?.upgrades);
-    const runId = globalThis.crypto.randomUUID();
-    const settled = settleWildsV229(current.homeworldWildsV229, current.createdAt, runId, end, { reserveCeded: !!current.clanLeaderV212?.reserveCeded });
-    if (!settled) return [];
-    let hounds = current.houndsV147 ?? undefined;
-    const active = activeHoundV147(hounds);
-    if (hounds && active && exit.setup.companions.some(c => c.kind === "hound" && c.id === active.id)) {
-      const bond = gainBondV147(hounds, active.id, "wilds-" + runId, settled.houndBond);
-      if (bond.ok) hounds = bond.state;
-      if (settled.houndWounded) { const w = woundHoundV147(hounds, active.id, new Date().toISOString()); if (w.ok) hounds = w.state; }
+    if (!binding.ok || !arcsBinding.ok) return refused("Le registre régional ne permet pas ce départ.");
+    // Admission comes first: a refused gate never consumes the continuing journey.
+    const settled = terminal ? prepareOpenTravelSettlementV229(current, terminal.exit, terminal.travel) : null;
+    if (settled?.status === "refused") return { status: "write-refused", message: settled.message };
+    if (settled?.status === "already-settled") {
+      if (resumed) { setHubLocation("homeworld"); setScreen("homeworld-region-v68"); }
+      return { status: "already-settled" };
     }
-    const endgame = settled.capturedForReserve.length && current.endgameV213
-      ? { ...current.endgameV213, wildReserve: [...(current.endgameV213.wildReserve ?? []), ...settled.capturedForReserve] } : undefined;
-    const ok = persistSocialProgress({ homeworldWildsV229: settled.state, profile: { ...current.profile, honor: current.profile.honor + settled.honorDelta },
-      ...(hounds !== current.houndsV147 && hounds ? { houndsV147: hounds } : {}), ...(endgame ? { endgameV213: endgame } : {}) });
-    return ok ? settled.lines : ["Sauvegarde refusée : rien n’est réglé."];
-  }, [entry.ownerCreatedAt, persistSocialProgress]);
+    if (!persistSocialProgress({ ...(settled?.status === "ready" ? settled.update : {}),
+      homeworldRegionV68: state, homeworld: { ...current.homeworld, contractsV68: binding.state },
+      ...(arcsBinding.changed && arcsBinding.state ? { minorArcsV160: arcsBinding.state } : {}) }))
+      return { status: "write-refused", message: "Entrée et traversée non confirmées. Réessaie leur sauvegarde." };
+    if (settled?.status === "ready" && settled.lines.length) setToast(settled.lines.join(" "));
+    if (arrival) acknowledgeSkiffReceiptW3S09(arrival);
+    setHubLocation("homeworld"); setScreen("homeworld-region-v68"); return { status: "accepted" };
+  }, [entry.ownerCreatedAt, persistSocialProgress, canCommitOpenTravelV229]);
+  const openHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09): boolean => {
+    const result = commitHomeworldRegionV68(regionId, arrival);
+    if (result.status === "gate-refused" || result.status === "write-refused") { setToast(result.message); return false; }
+    return true;
+  }, [commitHomeworldRegionV68]);
+  // The same durable receipt covers rewards, companion changes and transport wear.
+  const onWildsReportV229 = useCallback((exit: OpenWorldExitV225, travel: OpenTravelDepartureV229): OpenTravelCommitResultV229 => {
+    if (!canCommitOpenTravelV229(travel.ownerCreatedAt))
+      return { status: "write-refused", message: "Service suspendu ou départ de traversée non confirmé." };
+    const current = saveRef.current;
+    const settled = prepareOpenTravelSettlementV229(current, exit, travel);
+    if (settled.status === "already-settled") return { status: "already-settled" };
+    if (settled.status === "refused") return { status: "write-refused", message: settled.message };
+    if (Object.keys(settled.update).length && !persistSocialProgress(settled.update))
+      return { status: "write-refused", message: "Traversée non confirmée. Réessaie la sauvegarde du relevé." };
+    if (settled.lines.length) setToast(settled.lines.join(" "));
+    return { status: "accepted" };
+  }, [canCommitOpenTravelV229, persistSocialProgress]);
   // V225 : traversée du monde natal depuis les Forges ; les portes ouvrent la vraie région.
   const activeHoundForTravel = activeHoundV147(save.houndsV147);
   const mobilityOpenWorldV225 = useMemo(() => ({
@@ -3468,11 +3482,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       ...(save.clanShipOperations?.recruitedNpcIds ?? []).slice(0, 2).map(id => ({ kind: "recruit" as const, id, name: CLAN_SHIP_CREW_NAMES[id], bond: 100 })),
     ],
     expeditions: save.homeworld.expeditions as Readonly<Record<string, unknown>>,
-    onEnterRegion: (regionId: HomeworldRegionIdV68) => openHomeworldRegionV68(regionId),
+    onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225, travel: OpenTravelDepartureV229) =>
+      commitHomeworldRegionV68(regionId, undefined, { exit, travel }),
     onWildsReport: onWildsReportV229,
     net: save.inventory.unlockedGearIds.includes("netgun" as never),
     wilds: save.homeworldWildsV229,
-  }), [activeHoundForTravel, save.clanShipOperations?.recruitedNpcIds, save.homeworld.expeditions, openHomeworldRegionV68, onWildsReportV229, save.inventory.unlockedGearIds, save.homeworldWildsV229]);
+  }), [activeHoundForTravel, save.clanShipOperations?.recruitedNpcIds, save.homeworld.expeditions, commitHomeworldRegionV68, onWildsReportV229, save.inventory.unlockedGearIds, save.homeworldWildsV229]);
   /** V150: guests set out / go home and absence is counted with each region checkpoint (same write). */
   const settleResidenceLifeForRegionV150 = useCallback((current: SaveGame, state: HomeworldRegionStateV68): { residenceLifeV150?: SaveGame["residenceLifeV150"] } => {
     if (isFutureResidenceLifeV150(current.residenceLifeV150) || isFutureResidenceV149(current.residenceV149)) return {};
@@ -4275,11 +4290,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       encounterRun: runtimeSave.missionProgress[selectedMission.id].attempts, shipId: personalShipId, insertion: chosenInsertion,
     });
     if (!companions.accepted) { setToast(companions.message); return; }
-    const tribunal = bindTribunalReparationHuntV147(runtimeSave.tribunalV147, {
-      ownerSaveCreatedAt: runtimeSave.createdAt, missionId: selectedMission.id,
-      encounterRun: arrival.encounterRun, startedAt: now, runId,
-      missionCompletions: runtimeSave.missionProgress[selectedMission.id].completions,
-    });
+    const tribunal = bindTribunalReparationDepartureV147(runtimeSave, arrival, run);
     if (!persistSocialProgress({ planetArrival: arrival, planetArrivalRun: run,
       ...(cloakDebit ? { shipInsertionEnergy: cloakDebit.state } : {}),
       ...(binding?.changed ? { clanShipOperations: binding.state } : {}),

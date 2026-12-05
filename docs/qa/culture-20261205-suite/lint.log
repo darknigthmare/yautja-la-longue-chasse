@@ -1,0 +1,33 @@
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "app/game/GameClient.tsx"]}
+
+<--- Last few GCs --->
+
+[27:0x28a39000]    25310 ms: Scavenge 1528.1 (1548.9) -> 1523.5 (1548.3) MB, pooled: 0 MB, 0.85 / 0.00 ms  (average mu = 0.246, current mu = 0.193) allocation failure;
+[27:0x28a39000]    25550 ms: Mark-Compact (reduce) 1525.9 (1548.9) -> 1522.1 (1539.7) MB, pooled: 0 MB, 104.74 / 0.00 ms  (+ 127.1 ms in 26 steps since start of marking, biggest step 6.4 ms, walltime since start of marking 239 ms) (average mu = 0.215, cur
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x91df90  [node]
+ 2: 0x75bb9f node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 3: 0xc77280  [node]
+ 4: 0xc7737f  [node]
+ 5: 0xf272b5  [node]
+ 6: 0xf272e2  [node]
+ 7: 0xf27664  [node]
+ 8: 0xf393ca  [node]
+ 9: 0xf3d880  [node]
+10: 0x1a420c1  [node]
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "app/game/HuntCanvas.tsx"]}
+[BABEL] Note: The code generator has deoptimised the styling of /workspace/scratch/451cd339cad5/yautja/app/game/HuntCanvas.tsx as it exceeds the max of 500KB.
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "app/game/CompanionResidencePanel.tsx", "app/game/EarthDuelSceneV208.tsx", "app/game/EndgamePanelV213.tsx", "app/game/HomeworldContractsV68.tsx", "app/game/HomeworldOpenWorldV225.tsx", "app/game/HonorTribunalPanelV147.tsx"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "app/game/HuntRitesMenuV77.tsx", "app/game/MobilityGarage.tsx", "app/game/data.ts", "app/game/save.ts", "app/game/systems/campaignSoloV69.ts", "app/game/systems/clanShipDialogue.ts"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "app/game/systems/clanShipIncidents.ts", "app/game/systems/companionResidence.ts", "app/game/systems/earthFieldHunts.ts", "app/game/systems/endgameCampaignV213.ts", "app/game/systems/endgameV213.ts", "app/game/systems/firstHuntSoloV69.ts"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "app/game/systems/homeworldContractNarrativeV70.ts", "app/game/systems/homeworldOpenWorldV225.ts", "app/game/systems/honorTribunalV147.ts", "app/game/systems/huntInsertion.ts", "app/game/systems/huntRitesRuntimeV77.ts", "app/game/systems/huntingHoundsV147.ts"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "app/game/systems/openTravelSettlementV229.ts", "app/game/systems/openWorldLifeV227.ts", "app/game/systems/ritesOfHuntV77.ts", "app/game/systems/tribunalReparationHuntV147.ts", "app/game/systems/tribunalReparationSaveV147.ts", "scripts/qa-culture-companions-v19-20261205.mjs"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "scripts/qa-culture-endgame-20261205.mjs", "scripts/qa-culture-openworld-20261205.mjs", "scripts/qa-culture-openworld-return-20261205.mjs", "scripts/qa-culture-reserve-v19-20261205.mjs", "scripts/qa-culture-rites-20261205.mjs", "scripts/qa-culture-tribunal-20261205.mjs"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "scripts/qa-culture-voices-20261205.mjs", "scripts/verify-culture-v19-types.mjs", "tests/browser/culture-openworld-20261205.fixture.tsx", "tests/browser/culture-openworld-return-20261205.fixture.tsx", "tests/browser/culture-tribunal-20261205.fixture.tsx", "tests/campaign-solo-v69.test.mjs"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "tests/clan-ship-hunt-dialogue.test.mjs", "tests/clan-ship-voices-v19.test.mjs", "tests/companion-residence.test.mjs", "tests/endgame-consequences-v19.test.mjs", "tests/endgame-culture-v18.test.mjs", "tests/endgame-hunt-captures-v221.test.mjs"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "tests/endgame-v213.test.mjs", "tests/first-hunt-solo-v69.test.mjs", "tests/game-client-ship-flow.test.mjs", "tests/helpers/reserve-campaign-fixture-v19.mjs", "tests/homeworld-contract-narrative-v70.test.mjs", "tests/homeworld-contracts-v68-integration.test.mjs"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "tests/homeworld-culture-20261205.test.mjs", "tests/homeworld-region-return-v68.test.mjs", "tests/homeworld-wilds-culture-v17.test.mjs", "tests/honor-tribunal-v147.test.mjs", "tests/hunt-culture-v19.test.mjs", "tests/hunt-group-culture-v18.test.mjs"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "tests/hunt-hound-runtime-v147.test.mjs", "tests/hunt-insertion.test.mjs", "tests/hunting-hounds-v147.test.mjs", "tests/open-travel-settlement-v229.test.mjs", "tests/reserve-tribunal-culture-v19.test.mjs", "tests/solo-save-v69.test.mjs"]}
+{"command": ["node", "--max-old-space-size=1536", "node_modules/eslint/bin/eslint.js", "--max-warnings=0", "tests/tribunal-reparation-hunt-v147.test.mjs", "tests/tribunal-reparation-save.test.mjs"]}

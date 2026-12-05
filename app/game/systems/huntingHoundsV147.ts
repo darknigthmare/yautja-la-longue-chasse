@@ -562,6 +562,18 @@ export function damageHoundFieldV147(field: HoundFieldV147, amount: number): Hou
     ...(wounded && !field.wounded ? { order: "recall" as const, targetId: null, orderDone: true } : {}) };
 }
 
+/** A retry rewinds the encounter, not the companion's injuries or recorded death.
+ * Commands, marks and completed-order counts still belong to the checkpoint;
+ * they are not added to the discarded attempt a second time. */
+export function retainHoundInjuryV147(restored: HoundFieldV147, current: HoundFieldV147): HoundFieldV147 {
+  if (restored.houndId !== current.houndId || restored.aptitude !== current.aptitude) return restored;
+  const health = Math.min(restored.health, current.health);
+  const dead = restored.dead || current.dead || health <= 0;
+  const wounded = restored.wounded || current.wounded || !dead && health <= restored.maxHealth * HOUND_FIELD_V147.woundedShare;
+  return { ...restored, health: dead ? 0 : health, dead, wounded,
+    ...(dead || wounded ? { order: "recall", targetId: null, orderDone: true } : {}) };
+}
+
 type HoundMotionResolverV147 = (
   from: { x: number; y: number }, desired: { x: number; y: number },
 ) => { x: number; y: number };
@@ -784,12 +796,15 @@ export function restoreHoundFieldV147(raw: unknown): HoundFieldV147 | null {
   if (!Number.isInteger(orders) || orders < 0 || orders > 9_999) return null;
   const dead = raw.dead as boolean;
   if (dead !== (health <= 0)) return null;
+  const wounded = raw.wounded || !dead && health <= maxHealth * HOUND_FIELD_V147.woundedShare;
   return {
     houndId: raw.houndId, ...(aptitude === undefined ? {} : { aptitude: aptitude as HoundAptitudeV147 }),
     x: raw.x as number, y: raw.y as number, health, maxHealth,
     order: raw.order as HoundOrderIdV147, targetId: raw.targetId as string | null,
     biteCooldown: Math.max(0, Math.min(HOUND_FIELD_V147.biteInterval, raw.biteCooldown as number)),
     orderDone: raw.orderDone, ordersCompleted: orders, markedIds: [...raw.markedIds as string[]],
-    wounded: raw.wounded as boolean, dead,
+    wounded, dead,
+    // Historical or edited low-health fields must still obey the retreat rule.
+    ...(wounded && raw.order !== "recall" ? { order: "recall", targetId: null, orderDone: true } : {}),
   };
 }

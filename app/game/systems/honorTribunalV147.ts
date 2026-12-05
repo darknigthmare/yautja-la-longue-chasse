@@ -271,7 +271,8 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
     if (v && consistent) {
       const hunt = value.version === 1 ? null : parseTribunalReparationHuntV147(value.reparation.hunt);
       const orderedAt = value.version === 1 ? v.deliveredAt : value.reparation.orderedAt as string;
-      if (hunt && Date.parse(hunt.startedAt) < Date.parse(orderedAt)) return null;
+      if (Date.parse(orderedAt) < Date.parse(v.deliveredAt) ||
+          (hunt && Date.parse(hunt.startedAt) < Date.parse(orderedAt))) return null;
       t.reparation = { verdictId: v.id, kind: value.reparation.kind,
         missionsCompletedAtSentence: value.reparation.missionsCompletedAtSentence, orderedAt, hunt };
     }
@@ -317,16 +318,16 @@ export function tribunalVersionStatusV147(value: unknown): "absent" | "ok" | "fu
 export function accusationCaseV147(i: InfractionRecordV147) {
   return {
     traces: i.traces.filter(t => t.shows === "act"),
-    witnesses: i.witnesses.filter(w => w.role === "accuser"),
+    witnesses: i.witnesses.filter(w => w.role === "accuser" && w.account === "confirms-accusation"),
   };
 }
 /** Pièces que le joueur peut présenter : toutes celles que l'accusation n'utilise pas. */
 export function defenseTraces(i: InfractionRecordV147): TribunalTraceV147[] {
   return i.traces.filter(t => t.shows !== "act");
 }
-/** Témoins appelables : compagnons et membres du pack. */
+/** Companions, pack members, and an initial accuser who now supports the player. */
 export function callableWitnesses(i: InfractionRecordV147): TribunalWitnessV147[] {
-  return i.witnesses.filter(w => w.role === "companion" || w.role === "pack");
+  return i.witnesses.filter(w => w.role === "companion" || w.role === "pack" || w.account === "confirms-player");
 }
 
 function priorEstablishedCount(t: HonorTribunalV147, i: InfractionRecordV147): number {
@@ -366,9 +367,11 @@ export function deliberateV147(t: HonorTribunalV147, trial: TribunalTrialV147): 
   // confirme) » demande ici les deux éléments réunis.
   const wellConducted = constraintShown && witnessConfirms;
   const accusation = accusationCaseV147(i);
-  const accusationItems = accusation.traces.length + accusation.witnesses.length;
+  // A companion's adverse account counts only after that witness actually spoke.
+  const accusationItems = accusation.traces.length + accusation.witnesses.length +
+    called.filter(w => w.role !== "accuser" && w.account === "confirms-accusation").length;
   let outcome: TribunalOutcomeV147; let reduced = false;
-  if (contraryShown) {
+  if (contraryShown || accusationItems === 0) {
     // « exil, sauf preuve contraire présentée au procès ». Interprétation : la
     // preuve contraire établit que l'acte n'a pas eu lieu (JUST-19 : pas d'acte
     // établi, pas de statut), pour toutes les gravités.
@@ -596,8 +599,16 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
       verdict = { id: "ver-" + t.nextId++, infractionId: infraction.id, judge: trial.judge, baseGravity: d.baseGravity,
         outcome: d.outcome, reduced: d.reduced, definitive: d.definitive, honorLost: lost, deliveredAt: context.now };
       t.verdicts.push(verdict); infraction.verdictId = verdict.id; t.trial = null;
-      if (d.outcome === "acquitted") return reply(true, "Preuve contraire présentée : l'acte n'est pas établi. Aucune peine.");
+      if (d.outcome === "acquitted") return reply(true, d.contraryShown
+        ? "Preuve contraire présentée : l'acte n'est pas établi. Aucune peine."
+        : "Aucune pièce ni aucun témoignage entendu ne soutient l'accusation. L'acte n'est pas établi : aucune peine.");
       honor -= lost;
+      // A new conviction renews the pending trial. An accusation or acquittal
+      // never erases a return or becomes another fault by itself.
+      if (t.reparation) {
+        t.reparation.orderedAt = context.now;
+        t.reparation.hunt = null;
+      }
       // « le rang acquis reste » : le rang du moment devient un plancher.
       t.rankFloor = t.rankFloor ? maxRank(t.rankFloor, context.rankId) : context.rankId;
       if (d.outcome === "blame") return reply(true, `Blâme : ${lost} points d'honneur perdus. Aucune autre peine.`);
@@ -623,7 +634,7 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
     case "complete-reparation": {
       const r = t.reparation;
       if (!r) return reply(false, "Aucune épreuve n'est due.");
-      if (!reparationReturnReadyV147(t, context.ownerCreatedAt, context.missionProgress))
+      if (!reparationReturnReadyV147(t, context.ownerCreatedAt, context.missionProgress, context.now))
         return reply(false, "Aucun retour recevable pour cette épreuve : pars en chasse après la peine, accomplis ses objectifs et ses consignes, puis reviens devant le tribunal.");
       t.reparation = null; t.freeze = null;
       if (r.kind === "imposed" && t.exile) {

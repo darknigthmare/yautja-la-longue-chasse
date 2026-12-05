@@ -123,8 +123,11 @@ test("V147 a hound's kill counts as the player's for the honour code (same event
   const closeBoss = m.killHonorV147({ enemyId: "b", boss: true, targetName: "Reine", source: "melee" });
   assert.equal(closeBoss.value, 18);
   assert.equal(closeBoss.kind, "honorable-kill", "a close victory does not itself establish a duel");
-  // The actual Canvas consumer and saved attribution are exercised in
-  // hunt-group-culture-v18.test.mjs; the runtime now calls this shared rule.
+  assert.equal(hound.label, "Proie abattue par ton chien");
+  assert.equal(player.label, "Proie neutralisée");
+  // The actual Canvas dispatch, rewards and reports are exercised by
+  // hunt-hound-runtime-v147.test.mjs and hunt-group-culture-v18.test.mjs,
+  // without assuming duplicated formulas.
 });
 
 test("V147 historical field orders work without a registered aptitude", async () => {

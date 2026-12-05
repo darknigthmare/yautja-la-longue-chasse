@@ -54,7 +54,8 @@ function returned(fixture, overrides = {}, session = fixture.session) {
   const progressed = api.applyMissionResult(fixture.before, report);
   return { report, progressed, save: api.settleTribunalReparationHuntV147(fixture.before, progressed, report, session) };
 }
-const present = save => api.applyTribunalActionToSaveV147(save, { type: "complete-reparation" }, RETURNED);
+const present = save => api.applyTribunalActionToSaveV147(save, { type: "complete-reparation" },
+  save.tribunalV147?.reparation?.hunt?.completedAt ?? RETURNED);
 
 test("a recorded departure and its actual accepted return make the trial presentable, including a real scan event", () => {
   const fixture = departure();

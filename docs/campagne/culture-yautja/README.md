@@ -105,6 +105,8 @@ La [suite de cette passe](CORRECTIONS_DU_JEU_20261205_SUITE.md) corrige l'observ
 
 La [passe sur les prises, la réserve et les paroles du clan](CORRECTIONS_DU_JEU_20261205_CHASSE_ET_RESERVE.md) conserve les corps et le mérite des compagnons, limite le chien aux informations accessibles et exige une capture au filet réellement accomplie. Elle retire le faux combat du civil désarmé et la sanction générale du soin d'urgence, distingue les bonus des consignes obligatoires pour la réparation, et reprend les voix de huit chapitres existants. Les preuves jointes indiquent les composants vérifiés et les limites de la traversée et de la production artistique.
 
+La [consolidation des preuves et des retours](CORRECTIONS_DU_JEU_20261205_RETOURS_ET_PREUVES.md) réunit ces lots et protège leur compatibilité : anciennes simulations conservées, blessure du chien après reprise, verdict et retour réellement enregistrés, règlement unique d'une traversée avec son transport. Une porte refusée ne crédite rien ; une écriture incertaine garde le même rapport pour sa reprise. Les recettes distinguent les fonctions de production, la sauvegarde et les composants joués.
+
 La [suite sur la perception, les interlocuteurs et les conséquences](CORRECTIONS_DU_JEU_20261205_PERCEPTION_ET_RETOURS.md) retire la poursuite omnisciente du Paria, rattache les entretiens au poste réel de leur interlocuteur et situe les préparatifs de Silex et Rhazor avant leur arrivée. Une évasion modifie la population de la réserve. Le coup mortel porté à un civil avec un masque ouvre un dossier fondé sur cet enregistrement ; le jugement reste à jouer. Les reprises et refus d'écriture sont vérifiés avec les composants et les systèmes de campagne.
 
 ### Mettre à jour ce chapitre

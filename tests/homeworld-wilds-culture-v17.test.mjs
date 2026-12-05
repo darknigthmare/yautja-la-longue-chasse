@@ -15,7 +15,8 @@ const recruits = [
 const elite = W.allEnemiesV229().find(e => e.tier === "élite" && e.behavior === "ambush");
 
 function encounter(key, { hp = 5, phase = "retreat", companions = [], net = true } = {}) {
-  const s = W.createOpenWorldV225(W.OPEN_FOOT_ID_V227, { companions, net });
+  // Recovered V17 behavior applies to new trips; unversioned journals retain their historical simulation.
+  const s = W.createOpenWorldV225(W.OPEN_FOOT_ID_V227, { companions, net, rulesVersion: 2 });
   const def = W.enemyDefV227(key);
   const home = W.lifeAnchorV227(def.region, def.at);
   const e = { ...s.enemies[key], x: home.x + 100, y: home.y, hp, phase, cool: 2 };
@@ -115,9 +116,9 @@ test("culture V17 : le coup fatal du joueur n'est pas réattribué à un soutien
 });
 
 test("culture V17 : les ordres du chien sont rejoués dans leur ordre jusqu'au retour", () => {
-  const setup = { companions: [hound], convoy: null, expeditions: [], houndOrders: [] };
+  const setup = { companions: [hound], convoy: null, expeditions: [], rulesVersion: 2, houndOrders: [] };
   const segments = [];
-  let live = W.createOpenWorldV225(W.OPEN_FOOT_ID_V227, { companions: setup.companions });
+  let live = W.createOpenWorldV225(W.OPEN_FOOT_ID_V227, { companions: setup.companions, rulesVersion: setup.rulesVersion });
   live = W.recordTravelHoundOrderV227(live, setup.houndOrders, "track");
   assert.ok(live.hound.marked, "une harde proche a réellement été repérée depuis les Forges");
   live = W.recordTravelHoundOrderV227(live, setup.houndOrders, "attack");
@@ -141,7 +142,7 @@ test("culture V17 : les ordres du chien sont rejoués dans leur ordre jusqu'au r
 });
 
 test("culture V17 : les ordres rejoués restent soumis au lien et à la validation du relevé", () => {
-  const setup = { companions: [{ ...hound, bond: 10 }], convoy: null, expeditions: [],
+  const setup = { companions: [{ ...hound, bond: 10 }], convoy: null, expeditions: [], rulesVersion: 2,
     houndOrders: [{ tick: 0, order: "track" }, { tick: 0, order: "attack" }] };
   assert.equal(W.validTravelSetupV227(setup), true);
   const replay = W.replayOpenTravelV227(W.OPEN_FOOT_ID_V227, { energy: 100, condition: 100 }, setup, [[0, 0, 0, 1]]);

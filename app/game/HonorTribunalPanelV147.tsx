@@ -41,7 +41,7 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
   const pending = tribunal?.infractions.filter(i => !i.verdictId) ?? [];
   const reparationHunt = tribunal?.reparation?.hunt;
   const reparationMission = reparationHunt ? MISSION_BY_ID[reparationHunt.missionId] : null;
-  const reparationReady = reparationReturnReadyV147(tribunal, save.createdAt, save.missionProgress);
+  const reparationReady = reparationReturnReadyV147(tribunal, save.createdAt, save.missionProgress, save.updatedAt);
 
   const perform = (action: TribunalActionV147) => {
     const { update, result } = applyTribunalActionToSaveV147(current.current, action);
@@ -99,7 +99,7 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
               : trial.step === "defense" && <button type="button" onClick={() => perform({ type: "present-evidence", traceId: t.id })}>Présenter</button>}
           </li>)}
           {!defenseTraces(infraction).length && <li>Aucune pièce à ta décharge au dossier.</li>}
-          {callableWitnesses(infraction).map(w => <li key={w.id}>Témoin · {w.name} ({w.role === "companion" ? "compagnon" : "pack"})
+          {callableWitnesses(infraction).map(w => <li key={w.id}>Témoin · {w.name} ({w.role === "companion" ? "compagnon" : w.role === "pack" ? "pack" : "témoin initial"})
             {trial.calledWitnessIds.includes(w.id) ? <strong> — {w.account === "confirms-player" ? "confirme ta version" : "ne confirme pas"}</strong>
               : trial.step === "witnesses" && <button type="button" onClick={() => perform({ type: "call-witness", witnessId: w.id })}>Appeler</button>}
           </li>)}
@@ -109,7 +109,7 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
       {trial.step === "defense" && <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "close-evidence" })}>Clore la présentation des preuves</button></div>}
       {trial.step === "witnesses" && <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "close-witnesses" })}>Clore l&apos;audition des témoins</button></div>}
       {trial.step === "deliberation" && <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "hear-verdict" })}>Entendre le verdict</button></div>}
-      <p>Un procès bien mené (preuve d&apos;une contrainte et témoin qui confirme) peut faire descendre la peine d&apos;un cran. Une preuve contraire écarte l&apos;exil.</p>
+      <p>Un procès bien mené (preuve d&apos;une contrainte et témoin qui confirme) peut faire descendre la peine d&apos;un cran. Sans élément à charge ou lorsqu&apos;une preuve contraire est présentée, l&apos;acte n&apos;est pas établi et aucune peine n&apos;est prononcée.</p>
     </section>}
 
     {tribunal?.reparation && <section className={justiceStyles.detention} aria-labelledby="tribunal-v147-reparation">
@@ -121,7 +121,7 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
           : reparationReady ? "retour recevable — présente-le au tribunal"
           : reparationHunt.outcome === "conduct-breached" ? "retour accompli, mais les consignes de l’épreuve ne sont pas toutes établies"
           : reparationHunt.outcome === "abandoned" ? "repli — tu peux repartir pour l’épreuve" : "échec — tu peux repartir pour l’épreuve"}.</p>
-        <ul>{reparationMission.honorRules.map(rule => <li key={rule.id}>{rule.label}</li>)}</ul>
+        <ul>{reparationMission.honorRules.map(rule => <li key={rule.id}>{rule.label}{rule.violationPenalty === 0 ? " (bonus facultatif)" : ""}</li>)}</ul>
         {reparationHunt.outcome === "conduct-breached" && <p>Le gel reste en place. Engage une nouvelle chasse et respecte ses consignes.</p>}
       </>}
       <button type="button" disabled={!reparationReady} onClick={() => perform({ type: "complete-reparation" })}>Présenter l&apos;épreuve accomplie</button>
