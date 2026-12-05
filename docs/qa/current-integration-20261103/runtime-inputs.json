@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3119,
-  "bytes": 1350917327,
+  "files": 3123,
+  "bytes": 1350989009,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -657,6 +657,16 @@
       "path": "app/game/ClanWarRtsSquadsV133.tsx",
       "bytes": 27494,
       "sha256": "93f478c8c2a18722d65fbce93382864056c6d2fe633704680f76155aac3c727f"
+    },
+    {
+      "path": "app/game/ClanWarSiegeV1.module.css",
+      "bytes": 4697,
+      "sha256": "730d6817cc304141b40efe0b1cab647e982b33fbf2863df6cf8fac86308d3d9e"
+    },
+    {
+      "path": "app/game/ClanWarSiegeV1.tsx",
+      "bytes": 26881,
+      "sha256": "58219a352298a61af7a6c78d5db53c4dc2624095fdc3a2c2885614e8b1ca1a8f"
     },
     {
       "path": "app/game/ClanWarSourceMapStudyV128.module.css",
@@ -3017,6 +3027,11 @@
       "path": "app/game/data/clanWarOriginalPlacesV120.json",
       "bytes": 2514,
       "sha256": "a29dbb2566a1660263ae3408b32a74d0accf41882b3ccd6b113bbaa9e54b5233"
+    },
+    {
+      "path": "app/game/data/clanWarSiegeV1.json",
+      "bytes": 4553,
+      "sha256": "c3d7fcb95e8690bb9309ef67c5794c89e1d23840fffc88b2a57f58bd8f97497a"
     },
     {
       "path": "app/game/data/clanWarUnitSprites.json",
@@ -5597,6 +5612,11 @@
       "path": "app/game/systems/clanWarShapeLibraryV137.ts",
       "bytes": 1764,
       "sha256": "a89d7f833442f06af78c5693bef691521185809424577db5058003a5c5153bda"
+    },
+    {
+      "path": "app/game/systems/clanWarSiegeV1.ts",
+      "bytes": 35551,
+      "sha256": "c92081518f45ee1a0fce24edc16e709c8e2ad3d45ab8552477a84c856592a6ea"
     },
     {
       "path": "app/game/systems/clanWarSourceAuditV146.ts",
