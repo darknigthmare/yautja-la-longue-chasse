@@ -1,0 +1,76 @@
+/* Main menu scenery V1: decorative layers behind the menu, never interactive. */
+.root {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: #120d0b;
+}
+.root [hidden] { display: none !important; }
+
+/* Today's image, kept until a layer loads (and for good when none does). */
+.fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 46%;
+}
+
+/* 16:9 frame covering the viewport. On narrow screens it is anchored so that
+   the manifest's mobileVisibleBandX (55-78 %, centre 66.5 %) stays visible. */
+.frame {
+  --frame-w: max(100vw, calc(100vh * 16 / 9));
+  --frame-h: max(100vh, calc(100vw * 9 / 16));
+  position: absolute;
+  top: calc((100vh - var(--frame-h)) / 2);
+  left: clamp(calc(100vw - var(--frame-w)), calc(50vw - var(--frame-w) * 0.665), 0px);
+  width: var(--frame-w);
+  height: var(--frame-h);
+}
+
+.layer {
+  position: absolute;
+  overflow: hidden;
+  transform:
+    translate3d(calc(var(--pointer-x, 0) * var(--depth, 0) * var(--parallax-px, 48px) * -1),
+                calc(var(--pointer-y, 0) * var(--depth, 0) * var(--parallax-px, 48px) * -0.5), 0)
+    scale(var(--scale, 1));
+  transition: transform 220ms ease-out;
+  will-change: transform;
+}
+/* Drifting and sheet layers keep their full box; drift may slide a little past it. */
+.layer[data-scene-animation="drift"] { overflow: visible; }
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Horizontal sprite sheet: the strip is `frames` boxes wide and steps through them. */
+.sheet {
+  display: block;
+  width: calc(var(--frames, 1) * 100%);
+  max-width: none;
+  height: 100%;
+  animation: sceneSheet var(--duration, 1s) steps(var(--frames, 1), jump-end) infinite;
+}
+.layer[data-scene-loop="pingpong"] .sheet { animation-direction: alternate; }
+
+.layer[data-scene-animation="drift"][data-scene-axis="x"] .image { animation: sceneDriftX var(--duration, 60s) ease-in-out infinite alternate; }
+.layer[data-scene-animation="drift"][data-scene-axis="y"] .image { animation: sceneDriftY var(--duration, 60s) ease-in-out infinite alternate; }
+
+@keyframes sceneSheet { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes sceneDriftX { from { transform: translateX(0); } to { transform: translateX(calc(var(--drift, 0%) * -1)); } }
+@keyframes sceneDriftY { from { transform: translateY(0); } to { transform: translateY(calc(var(--drift, 0%) * -1)); } }
+
+/* Reduced motion: every animation frozen on frame 0, no parallax. */
+@media (prefers-reduced-motion: reduce) {
+  .layer { transform: scale(var(--scale, 1)); transition: none; }
+  .sheet, .image { animation: none !important; transform: none; }
+}

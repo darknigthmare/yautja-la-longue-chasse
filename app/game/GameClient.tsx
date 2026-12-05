@@ -169,7 +169,8 @@ import { actCompanionResidence, bindCompanionResidenceMission, settleCompanionRe
   registerCompanionResidenceRecruitment, registerInstalledExpeditionCrew, expeditionCrewMatchesCabins, expeditionBoardingIssue,
   availableClanResidenceCrew, clanResidenceCrewPostRooms, type CompanionResidenceAction, type CompanionResidenceObservation } from './systems/companionResidence';
 import { createWolfCastleVisit, inspectWolfCastleVisit, actWolfCastle, applyWolfCastleCheckpoint, type WolfCastleAction, type WolfCastleCheckpoint } from "./systems/wolfCastle";
-import { createPlanetArrival, inspectPlanetArrival, completePlanetArrivalHandoff, type PlanetArrivalState } from "./systems/planetArrival";
+import { createPlanetArrival, inspectPlanetArrival, completePlanetArrivalHandoff, planetArrivalDestination, type PlanetArrivalState } from "./systems/planetArrival";
+import { deriveMenuSceneKeyV1 } from "./systems/menuSceneKeyV1";
 import { inspectPlanetArrivalRun, type PlanetArrivalRun } from "./systems/planetArrivalRun";
 import { DEFAULT_PLAN, assignExpeditionMember, careForExpeditionMember, expeditionMember, expeditionMemberIds, expeditionTrioReady, isExpeditionCrewId,
   normalizePlanetInsertionPlan, recruitExpeditionMember, reserveExpeditionMember, samePlanetInsertion, settleExpeditionOutcome, shipSupportsSurfaceInsertion,
@@ -5230,6 +5231,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     : save.buriedCradle && ['active', 'suspended'].includes(save.buriedCradle.status) ? 'buried-cradle'
     : !tribunalAccessV147(save.tribunalV147).city ? tribunalClanShipDepartureV147(save.clanShipDocking?.status) ? "clan-ship" : "deck"
     : screen === "clan-ship" || save.clanShipDocking?.status === "aboard" || save.clanShipDocking?.status === "approach" ? "clan-ship" : hubLocation === "homeworld" ? "homeworld" : "deck";
+  // Menu scenery V1: finer place recorded with each checkpoint (cosmetic, never read by gameplay).
+  const campaignMenuSceneKey = deriveMenuSceneKeyV1({
+    location: campaignLocation, screen,
+    clanShipStatus: save.clanShipDocking?.status ?? null, clanShipRoomId: save.clanShipDocking?.roomId ?? null,
+    wolfCastleRoomId: save.wolfCastle && save.wolfCastle.status !== "departed" ? save.wolfCastle.roomId : null,
+    cradleCheckpointId: save.buriedCradle?.progress.checkpointId ?? null, cradleBossDefeated: !!save.buriedCradle?.progress.bossDefeated,
+    planetId: save.planetArrival ? planetArrivalDestination(save.planetArrival.missionId)?.body.id.replace(/^planet-/, "") ?? null : null,
+    homeworldRegionId: screen === "homeworld-region-v68" ? save.homeworldRegionV68?.regionId ?? null
+      : screen === "homeworld-passage-v67" && save.homeworldPassageV67?.status === "at-biome" ? save.homeworldPassageV67.regionId : null,
+    gameReserveId: save.gameReserveV66?.reserveId ?? null,
+  });
   const checkpointBlockedReason = pendingTrophyCommit ? "Un rite attend sa sauvegarde : réessayez ou exportez son résultat avant de quitter."
     : pendingHuntResult || saveFailure ? "La progression principale attend sa sauvegarde. Réessayez avant de créer un checkpoint."
     : ["homeworld-expedition", "glass-desert-expedition"].includes(screen) ? "Rapportez ou quittez l’expédition avant de sauvegarder son retour. Une expédition non rapportée n’est pas un checkpoint."
@@ -5243,7 +5255,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     campaignOperationRef.current = true; setCampaignSaveBusy(true);
     try {
-      const result = await saveCampaignCheckpoint(entry.slotId, { kind, index, expectedRevision: expectedRevision ?? slot.revision, location: campaignLocation });
+      const result = await saveCampaignCheckpoint(entry.slotId, { kind, index, expectedRevision: expectedRevision ?? slot.revision, location: campaignLocation, menuSceneKey: campaignMenuSceneKey });
       if (!sessionAliveRef.current) return false;
       setCampaignCatalog(result.catalog); setCampaignSaveMessage(result.ok ? `${kind === "manual" ? "Sauvegarde manuelle " + index : "Autosauvegarde"} confirmée.` : result.message);
       return result.ok;
@@ -5251,7 +5263,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (sessionAliveRef.current) setCampaignSaveMessage(error instanceof Error ? error.message : "Sauvegarde non confirmée. Aucun changement de partie effectué.");
       return false;
     } finally { campaignOperationRef.current = false; if (sessionAliveRef.current) setCampaignSaveBusy(false); }
-  }, [archiveTransferBusy, campaignCatalog, campaignLocation, entry.slotId, hydrated, pendingHuntResult, saveFailure, screen]);
+  }, [archiveTransferBusy, campaignCatalog, campaignLocation, campaignMenuSceneKey, entry.slotId, hydrated, pendingHuntResult, saveFailure, screen]);
   const latestCampaignCheckpointRef = useRef(saveManagedCheckpoint);
   useEffect(() => { latestCampaignCheckpointRef.current = saveManagedCheckpoint; }, [saveManagedCheckpoint]);
   useEffect(() => {

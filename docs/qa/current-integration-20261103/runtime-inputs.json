@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3113,
-  "bytes": 1350752839,
+  "files": 3118,
+  "bytes": 1350858919,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -235,13 +235,13 @@
     },
     {
       "path": "app/game/CampaignMainMenu.module.css",
-      "bytes": 15237,
-      "sha256": "493fb0aa0f7e8d5ff1b2a33382ccd2fc3cbf89c6540d0b47eaef4ca4249d3162"
+      "bytes": 15074,
+      "sha256": "8c9bf9a67fa8ff77f6d972b7c54dd723d30ff05d3056f0814b8e6d3a4481ac2a"
     },
     {
       "path": "app/game/CampaignMainMenu.tsx",
-      "bytes": 47051,
-      "sha256": "1956255b5ec9b7da82c40960ba39d9297494f6c7bd73a5bf31b82626dda3a7a5"
+      "bytes": 47378,
+      "sha256": "d754c7096252da215aada14d313d32553cfb9219b5504484ce0533a131aebc22"
     },
     {
       "path": "app/game/CatalogueHunterBrowser.tsx",
@@ -1015,8 +1015,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 498391,
-      "sha256": "426e39c50774a1a9cb0e25f9dc7d57cd0ffca610c2e870dcbab3c0cb44b897a9"
+      "bytes": 499539,
+      "sha256": "81fec5b11198844bbe1e3e5aeb09781fc6ec556f99b108bf45085e255070a457"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1947,6 +1947,16 @@
       "path": "app/game/MainMenuBonusModesV81.tsx",
       "bytes": 17309,
       "sha256": "3919be47bce5379642a8dfaca3edd3ff843da4e103587e2a86efecb04d223375"
+    },
+    {
+      "path": "app/game/MainMenuSceneryV1.module.css",
+      "bytes": 2762,
+      "sha256": "ddd88e1b16fdd6b78e96a760cdb510b1315fad84a57b986bff583acb5df6863b"
+    },
+    {
+      "path": "app/game/MainMenuSceneryV1.tsx",
+      "bytes": 6617,
+      "sha256": "f21af3f92e04ca69ecac4f9c69e8f231420fbb267aacfbae497c541575987ed6"
     },
     {
       "path": "app/game/Mausoleum.module.css",
@@ -3514,6 +3524,11 @@
       "sha256": "33e7b78186f893baad2d0cfa204b32fcc67ecd5257248461ca5fe2b23ab9dab2"
     },
     {
+      "path": "app/game/data/mainMenuSceneV1.json",
+      "bytes": 84358,
+      "sha256": "9166a87dd49b467da5f43272c5ffd4d28ec497d6e432bdcef812d863c4fb3180"
+    },
+    {
       "path": "app/game/data/npcProductionV615.json",
       "bytes": 52512,
       "sha256": "3d3c2a15d29f9877ad5ceb8ff7cf135c6dbca4bf9235f3f922179b7eb18e0733"
@@ -4910,8 +4925,8 @@
     },
     {
       "path": "app/game/systems/campaignSlots.ts",
-      "bytes": 66117,
-      "sha256": "5013f76c3b18767e9cd6317b898f475a50203319f453635de0f870d298a27e53"
+      "bytes": 67437,
+      "sha256": "04987a18cae46ef68e03cd7daa24f29f94261a4491b19d99b083bff34ee830e3"
     },
     {
       "path": "app/game/systems/campaignSoloV66.ts",
@@ -7249,6 +7264,11 @@
       "sha256": "1b19935ba8430cb6f50503dd6af09cd4e2a19fc7525f072f37a89286becad36c"
     },
     {
+      "path": "app/game/systems/mainMenuSceneV1.ts",
+      "bytes": 6222,
+      "sha256": "e5f137213d9bf8a940b3f7123e20acd5f3d8d0256e221ca43196f180e7832fc2"
+    },
+    {
       "path": "app/game/systems/mausoleum.ts",
       "bytes": 15545,
       "sha256": "f68253d264e3eea06a6364ed4fa62caa48e73dd358d314db333636d0fcb41406"
@@ -7262,6 +7282,11 @@
       "path": "app/game/systems/menuNavigation.ts",
       "bytes": 2254,
       "sha256": "0b51fd81acffe645a799a6247a0192a760b111e813733bfc38dc905a66a140cf"
+    },
+    {
+      "path": "app/game/systems/menuSceneKeyV1.ts",
+      "bytes": 3489,
+      "sha256": "10d23ef82436e48a2a40ee8a3f2bd4eb3fbe61b5d72644007579d0699c7e1fe5"
     },
     {
       "path": "app/game/systems/metroidvaniaPilot.ts",
