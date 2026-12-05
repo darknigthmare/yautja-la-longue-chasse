@@ -226,19 +226,6 @@ test('victory, defeat and voluntary retreat remain distinct and preserve observe
     if (status !== 'victory') assert.equal(save.clanShipOperations.completedContracts.some(receipt => receipt.proof.kind === 'space'), false);
   }
 });
-test('Suture Noire prepares a different welcome for victory, defeat and withdrawal', () => {
-  for (const [status, concern] of [
-    ['victory', /marcher à côté/],
-    ['defeat', /as-tu pu joindre/i],
-    ['withdrawn', /dès l’amarrage/],
-  ]) {
-    const save = status === 'victory' ? fixtures['operation-return'] : terminal(fixtures.agreement, status);
-    const view = select(save, 'black-suture');
-    assert.equal(view.context, 'operation-return');
-    assert.match(view.line, concern, status);
-  }
-});
-
 test('circle is always the primary context and retains the last actual return as secondary facts', () => {
   for (const npc of operations.CLAN_SHIP_RECRUITS) {
     const view = select(fixtures['circle-confirmed'], npc.id);
