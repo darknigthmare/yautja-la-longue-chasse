@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3118,
-  "bytes": 1350863778,
+  "files": 3119,
+  "bytes": 1350917327,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1950,13 +1950,13 @@
     },
     {
       "path": "app/game/MainMenuSceneryV1.module.css",
-      "bytes": 3025,
-      "sha256": "612380b230310f3a958808e96b9f801be074b2aab7cdfe95c662fef1839690aa"
+      "bytes": 8010,
+      "sha256": "412f3d5c1f34934121fd6a73b64ad4fb7c1339a49826f9b14f338fb2b721e91f"
     },
     {
       "path": "app/game/MainMenuSceneryV1.tsx",
-      "bytes": 7779,
-      "sha256": "4e8ea010da133c86e00a1588a412f05de85511405a0a7c70e3d52e548c7df65a"
+      "bytes": 23902,
+      "sha256": "872960a2a6b36b882331ecd0f3ef98b4de1a30e111cd2824e85d57a1378972c2"
     },
     {
       "path": "app/game/Mausoleum.module.css",
@@ -4135,8 +4135,8 @@
     },
     {
       "path": "app/game/hunterPaletteFiltersV114.ts",
-      "bytes": 1497,
-      "sha256": "b07ed7bf6c8f79971f511567d01b1b03ae98ac21fcd732f7c7e29d6a748ac825"
+      "bytes": 1500,
+      "sha256": "e2f6162926a0256b83b034978fe1b3201f59549673e2b53da808b0d72501b49a"
     },
     {
       "path": "app/game/hunterPieceZonesV148.ts",
@@ -4160,8 +4160,8 @@
     },
     {
       "path": "app/game/hunterSkinTones.ts",
-      "bytes": 2417,
-      "sha256": "896f8aeba20ba03eff95b4552551c71c0833e571275a86a1457780a3942dc0d6"
+      "bytes": 2420,
+      "sha256": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26"
     },
     {
       "path": "app/game/hunterSpriteAtlas.ts",
@@ -5080,8 +5080,8 @@
     },
     {
       "path": "app/game/systems/clanShipReturnEscort.ts",
-      "bytes": 21049,
-      "sha256": "0fac9efb73358b1f744a50e3812062264286c855450461a479cb1b75c3eb76cc"
+      "bytes": 21211,
+      "sha256": "26ea4acbeccff735ef848261e27252ca1d2cdbfbb15f53f5c70732c920e124ed"
     },
     {
       "path": "app/game/systems/clanShipSpaceEncounter.ts",
@@ -7265,8 +7265,8 @@
     },
     {
       "path": "app/game/systems/mainMenuSceneV1.ts",
-      "bytes": 9656,
-      "sha256": "1d43fea42b0817087fd84418bee303a473cdc451108cbfe504cadbc8817462bc"
+      "bytes": 31260,
+      "sha256": "7b8dee7775fe8a9c3c6b3431cd350cc93727842f204ab2e2aa95796c6741a76c"
     },
     {
       "path": "app/game/systems/mausoleum.ts",
@@ -13725,8 +13725,8 @@
     },
     {
       "path": "scripts/check-homeworld-publication-history-v112-r7.mjs",
-      "bytes": 17861,
-      "sha256": "55553b085e3518fc2e5cae207709c4bd823201926a8533f85673d5dabaf64a03"
+      "bytes": 17995,
+      "sha256": "a58751345c0bdcda74b0a9d85828e02ed10a6861863d8067005a8dd8dfae7b18"
     },
     {
       "path": "scripts/check-p0p1-coherence-20261109.mjs",
@@ -13835,8 +13835,8 @@
     },
     {
       "path": "scripts/lib/historical-excel-context.mjs",
-      "bytes": 9959,
-      "sha256": "9dfe0f521ceec164f6b63aa162f3f213c217fa6042ad8a11d95c23b5895b878c"
+      "bytes": 10019,
+      "sha256": "fdd5302fcdd3163bb4f1d35e69437a25c5690554ed0fefe3d6c851b4bc74990b"
     },
     {
       "path": "scripts/lib/historical-git.mjs",
@@ -13844,9 +13844,14 @@
       "sha256": "9359f32c5104124c65f98e916be2a231dad8c72189f58698c16935c5e0b8679e"
     },
     {
+      "path": "scripts/lib/historical-node-dependencies.mjs",
+      "bytes": 4075,
+      "sha256": "2d9e21b34cfc508ac7ebc892c2ba2ebf50dfe793f5a11a8eb2e339fab0ad858e"
+    },
+    {
       "path": "scripts/lib/historical-shared-inputs.mjs",
-      "bytes": 6170,
-      "sha256": "64185270327f452cab6cbddec3b542e991234808b90aae8c7187662fea6ede0a"
+      "bytes": 8972,
+      "sha256": "d34095409d69149b8ff1aa730a70ee39e468d3a4bb9d52ac50587141ede1c312"
     },
     {
       "path": "scripts/lib/pit-observed-launch-v112.mjs",
@@ -15080,13 +15085,13 @@
     },
     {
       "path": "tests/homeworld-connector-detour-v113.test.mjs",
-      "bytes": 16178,
-      "sha256": "5300d27253191870592a77141f2211b4642a707e99e6a70cfc47e2832d89a5c4"
+      "bytes": 16904,
+      "sha256": "fe0121b6a642b09bab34dee5523ada30266f5745364d26bcb2c5a3100675a4b8"
     },
     {
       "path": "tests/homeworld-continuation-integration-v111.test.mjs",
-      "bytes": 31725,
-      "sha256": "47c0c000ba9f14e9b0a7c607355f988b0a00fe96cb907a8f6a254d1af2a6a62b"
+      "bytes": 32896,
+      "sha256": "adbb13e1df2a0b3031901594d61377cd55dbd17d960deb36b2bc9344f4ffcb0f"
     },
     {
       "path": "tests/homeworld-current-production-v113.test.mjs",
@@ -15140,8 +15145,8 @@
     },
     {
       "path": "tests/homeworld-ground-joints-v112.test.mjs",
-      "bytes": 11084,
-      "sha256": "0836d5779d53e2a70b2d09c63a005cc51ac4d0a92c8e14f5f4cf336be913916a"
+      "bytes": 11941,
+      "sha256": "0364213af60c22fd72eca3dd26cd1e258b321c8e7e1193ca224ee0202643da1b"
     },
     {
       "path": "tests/homeworld-life-v69.test.mjs",
@@ -15520,8 +15525,8 @@
     },
     {
       "path": "tests/r7-publication-history-v113.test.mjs",
-      "bytes": 6367,
-      "sha256": "d1b972ec42a4384a97281620adac61475ef5588c71d18550dc4bb0fc2b1362d1"
+      "bytes": 7211,
+      "sha256": "69ae236cd7b46c68bd25e425d7b647b290af20c08f51bb315849d41784d6d9e8"
     },
     {
       "path": "tests/residence-scenes-v154.test.mjs",

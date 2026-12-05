@@ -1,5 +1,5 @@
 import type { ArmorTintId, DreadTintId, HunterSkinId } from "./types";
-import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
+import { HUNTER_SKIN_TONES } from "./hunterSkinTones.ts";
 
 /** Shared grades for the base anatomy in the DOM and hunt Canvas. */
 export const HUNTER_SKIN_FILTERS_V114 = Object.freeze(Object.fromEntries(

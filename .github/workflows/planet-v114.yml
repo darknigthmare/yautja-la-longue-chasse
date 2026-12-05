@@ -58,6 +58,7 @@ jobs:
             /drizzle/
             /build/
             /.openai/hosting.json
+            /content/the-pit/les-masques-brises/
             /public/**/manifest.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
