@@ -1,15 +1,21 @@
-// Main-menu backgrounds V2 (GPT Image plan, day + night): manifest.v2.json + generation-queue.v2.jsonl.
+// Main-menu backgrounds V2 (GPT Image plan, day + night, plate-first, living actors): manifest.v2.json + generation-queue.v2.jsonl.
 // Each check runs on the real data (must pass) and on a deliberately broken fixture (must fail),
 // so every assertion is proven able to fail.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import test from "node:test";
 import {
   checkBackgroundCount, checkDayNightPairs, checkUniqueFiles, checkSceneKeys,
-  checkQueueMatchesManifest, checkQueueOrder, checkPromptSyntax, checkNativeSizes, checkAll, NATIVE
+  checkQueueMatchesManifest, checkQueueOrder, checkPromptSyntax, checkNativeSizes, checkPlateFirst, checkActors, checkAll, NATIVE
 } from "../scripts/menu-backgrounds-v2-checks.mjs";
-import { parseArgs, selectLines, requestFields } from "../scripts/generate-menu-backgrounds-v2.mjs";
-import { build } from "../scripts/build-menu-backgrounds-v2.mjs";
+import {
+  parseArgs, selectLines, requestFields, DEFAULT_MODEL, EDIT_IMAGE_FIELD, ledgerEntry, mergeLedger, needsExport, exportLine
+} from "../scripts/generate-menu-backgrounds-v2.mjs";
+import { build, stripLead } from "../scripts/build-menu-backgrounds-v2.mjs";
 
 const DIR = "art-source/main-menu-backgrounds-v1";
 const loadManifest = () => JSON.parse(fs.readFileSync(`${DIR}/manifest.v2.json`, "utf8"));
@@ -93,7 +99,8 @@ test("scene key check fails on duplicate, malformed and non-prefix place keys", 
 test("queue lines match the manifest one to one", () => {
   // Act
   const errors = checkQueueMatchesManifest(M, Q);
-  const generated = M.backgrounds.flatMap((b) => b.layers.filter((l) => l.generated)).length + M.sharedLibrary.filter((s) => s.generated).length;
+  const generated = M.backgrounds.flatMap((b) => [...b.plates, ...b.layers.filter((l) => l.generated)]).length
+    + M.sharedLibrary.filter((s) => s.generated).length + M.actorLibrary.filter((a) => a.generated).length;
   // Assert
   assert.deepEqual(errors, []);
   assert.equal(Q.length, generated);
@@ -130,7 +137,7 @@ test("pilots come first and every edit follows the line producing its input", ()
 test("order check fails when a pilot line follows a non-pilot line or an edit precedes its input", () => {
   const late = clone(Q);
   late.push({ ...late.shift() });
-  assert.match(checkQueueOrder(late).join("\n"), /pilot shared\/sh-01-particles at line 886 after non-pilot line/);
+  assert.match(checkQueueOrder(late).join("\n"), new RegExp(`pilot MMB-001/plate@day at line ${Q.length} after non-pilot line`));
   const edit = clone(Q);
   const i = edit.findIndex((x) => x.endpoint === "edits");
   edit.unshift(edit.splice(i, 1)[0]);
@@ -145,7 +152,7 @@ test("prompts use plain 'Avoid:' sentences, never negative-prompt syntax", () =>
 test("prompt syntax check fails on negative-prompt syntax, placeholders and missing Avoid", () => {
   const q = clone(Q.slice(0, 4));
   q[0].prompt += "\nNegative prompt: blurry";
-  q[1].prompt = q[1].prompt.replace("Scene rig", "{RIG} Scene rig");
+  q[1].prompt += " {RIG}";
   q[2].prompt = q[2].prompt.replace(/\nAvoid: [^\n]+/, "");
   q[3].prompt += " --no text";
   const text = checkPromptSyntax(q).join("\n");
@@ -180,7 +187,7 @@ test("files on disk are exactly what the builder produces", () => {
   assert.equal(lines.map((x) => JSON.stringify(x)).join("\n") + "\n", fs.readFileSync(`${DIR}/generation-queue.v2.jsonl`, "utf8"));
 });
 
-test("generator defaults to gpt-image-2, documented request fields only, pilot selection", () => {
+test("generator defaults to gpt-image-2.6-flare, documented request fields only, pilot selection", () => {
   // Arrange
   const o = parseArgs(["--pilots"]);
   // Act
@@ -188,11 +195,203 @@ test("generator defaults to gpt-image-2, documented request fields only, pilot s
   const pilots = selectLines(Q, o);
   const only = selectLines(Q, parseArgs(["--only", "MMB-098"]));
   // Assert
-  assert.equal(o.model, "gpt-image-2");
+  assert.equal(o.model, "gpt-image-2.6-flare");
+  assert.equal(DEFAULT_MODEL, "gpt-image-2.6-flare");
   assert.equal(parseArgs(["--model", "gpt-image-1"]).model, "gpt-image-1");
   assert.deepEqual(Object.keys(fields).sort(), ["background", "model", "n", "output_format", "prompt", "quality", "size"]);
+  assert.ok(!("input_fidelity" in fields));
   assert.equal(fields.n, 1);
   assert.equal(pilots.length, M.counts.pilotRequests);
-  assert.ok(only.length === 8 && only.every((x) => x.backgroundId === "MMB-098"));
+  assert.ok(only.length === Q.filter((x) => x.backgroundId === "MMB-098").length && only.every((x) => x.backgroundId === "MMB-098"));
   assert.throws(() => parseArgs(["--bogus"]), /unknown option/);
+});
+
+// ---- plate-first -----------------------------------------------------------
+test("plate_first_every_role_layer_full_frame_and_cut_from_its_variant_plate", () => {
+  // Act
+  const errors = checkPlateFirst(M);
+  const b = M.backgrounds.find((x) => x.id === "MMB-055");
+  // Assert
+  assert.deepEqual(errors, []);
+  assert.deepEqual(b.plates.map((p) => `${p.variant}:${p.gpt.endpoint}`), ["day:generations", "night:edits"]);
+  assert.equal(b.plates[1].gpt.inputImage, b.plates[0].source);
+  for (const l of b.layers.filter((x) => /^l[0-3]-/.test(x.id))) {
+    assert.deepEqual(l.box, [0, 0, 100, 100]);
+    assert.equal(l.gpt.inputImage, b.plates.find((p) => p.variant === l.variant).source);
+  }
+});
+
+test("plate_first_check_fails_on_cropped_box_wrong_plate_transparent_sky_and_generated_night_plate", () => {
+  // Arrange
+  const broken = clone({ backgrounds: [M.backgrounds[54]] });
+  const b = broken.backgrounds[0];
+  b.layers.find((l) => l.id === "l2-mid" && l.variant === "day").box = [45, 30, 55, 40];
+  b.layers.find((l) => l.id === "l1-far" && l.variant === "night").gpt.inputImage = b.plates[0].source;
+  b.layers.find((l) => l.id === "l0-sky" && l.variant === "day").gpt.background = "transparent";
+  b.layers.find((l) => l.id === "l3-near" && l.variant === "day").export.extract = { left: 0, top: 0, width: 10, height: 10 };
+  b.plates[1].gpt = { ...b.plates[1].gpt, endpoint: "generations" };
+  // Act
+  const text = checkPlateFirst(broken).join("\n");
+  // Assert
+  assert.match(text, /MMB-055\/l2-mid@day: role layer box must be \[0,0,100,100\]/);
+  assert.match(text, /MMB-055\/l1-far@night: must be an edit of .*plate\.night\.png/);
+  assert.match(text, /MMB-055\/l0-sky@day: background must be opaque/);
+  assert.match(text, /MMB-055\/l3-near@day: full-frame cut must not be cropped/);
+  assert.match(text, /MMB-055\/plate@night: must be an edit of a day plate/);
+});
+
+test("plate_first_pairs_share_one_plate_per_variant_and_night_edits_the_sibling_day_plate", () => {
+  // Arrange
+  const d1 = M.backgrounds.find((x) => x.id === "MMB-001"), n2 = M.backgrounds.find((x) => x.id === "MMB-002");
+  // Act
+  const nightOf1 = d1.layers.find((l) => l.id === "l2-mid" && l.variant === "night");
+  // Assert
+  assert.deepEqual(d1.plates.map((p) => p.variant), ["day"]);
+  assert.deepEqual(n2.plates.map((p) => p.variant), ["night"]);
+  assert.equal(n2.plates[0].gpt.inputImage, d1.plates[0].source);
+  assert.equal(nightOf1.reuse, "MMB-002/l2-mid@night");
+  assert.match(n2.plates[0].fullPrompt, /^Same scene, same framing, at night: /);
+});
+
+test("plate_and_cut_prompts_follow_the_tested_wording", () => {
+  // Arrange
+  const plate = Q.find((x) => x.id === "MMB-001/plate@day");
+  const cut = Q.find((x) => x.id === "MMB-001/l2-mid@day");
+  const sky = Q.find((x) => x.id === "MMB-001/l0-sky@day");
+  // Assert
+  assert.match(plate.prompt, /^Painted key art for a video game main menu, 3:2 landscape, one single coherent scene\. /);
+  assert.match(plate.prompt, /\nComposition from back to front: \(1\) .+; \(2\) far: .+; \(3\) middle: .+; \(4\) foreground: .+\.\n/);
+  assert.match(plate.prompt, /The left 40% of the frame stays calm and low-detail \(menu text goes there\)\. No characters, no text, no logos, no film frames\./);
+  assert.match(cut.prompt, /^Layer separation of this exact painting\. Keep ONLY the middle-ground layer — .+ —, pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it\. Make every other part of the image fully transparent \(alpha 0\)\./);
+  assert.match(sky.prompt, /full, opaque backdrop with no holes/);
+  assert.equal(stripLead("Relight to night: city dark blue."), "city dark blue");
+  assert.equal(stripLead("Near: cliff top, dark.."), "cliff top, dark");
+});
+
+test("queue_order_check_fails_on_missing_dependsOn_and_night_plate_before_day_plate", () => {
+  // Arrange
+  const dep = clone(Q);
+  dep.find((x) => x.id === "MMB-055/l1-far@day").dependsOn = [];
+  const swapped = clone(Q);
+  const iDay = swapped.findIndex((x) => x.id === "MMB-055/plate@day"), iNight = swapped.findIndex((x) => x.id === "MMB-055/plate@night");
+  [swapped[iDay], swapped[iNight]] = [swapped[iNight], swapped[iDay]];
+  // Act + Assert
+  assert.match(checkQueueOrder(dep).join("\n"), /MMB-055\/l1-far@day dependsOn must name MMB-055\/plate@day/);
+  const text = checkQueueOrder(swapped).join("\n");
+  assert.match(text, /MMB-055\/plate@night comes before its day plate/);
+  assert.match(text, /MMB-055\/plate@night needs .* before it is produced/);
+});
+
+test("pilot_queue_starts_with_plates_then_cuts_and_holds_extras_shared_and_actors", () => {
+  // Act
+  const pilots = Q.filter((x) => x.pilot);
+  const firstCut = pilots.findIndex((x) => /^l[0-3]-/.test(x.layerId));
+  const lastPlate = pilots.map((x) => x.layerId).lastIndexOf("plate");
+  // Assert
+  assert.equal(pilots.length, M.counts.pilotRequests);
+  assert.equal(M.counts.pilotPlates, 10);
+  assert.equal(M.counts.pilotCuts, 40);
+  assert.ok(lastPlate < firstCut);
+  assert.ok(pilots.some((x) => x.id.startsWith("actors/")) && pilots.some((x) => x.id.startsWith("shared/")));
+  assert.equal(M.counts.total, M.counts.plates + M.counts.cuts + M.counts.extrasBothVariants + M.counts.sharedImages + M.counts.actorsGenerated);
+});
+
+// ---- actors -----------------------------------------------------------------
+test("actors_one_to_three_per_background_from_the_library_with_placement_and_path", () => {
+  // Act
+  const errors = checkActors(M);
+  const boat = M.backgrounds.find((b) => b.id === "MMB-098").layers.find((l) => l.actor === "ac-fishing-boat");
+  const bat = M.backgrounds.find((b) => b.id === "MMB-072").layers.find((l) => l.actor === "ac-bat-flutter");
+  // Assert
+  assert.deepEqual(errors, []);
+  assert.equal(M.counts.actorPlacements, M.backgrounds.reduce((n, b) => n + b.layers.filter((l) => l.role === "actor").length, 0));
+  assert.deepEqual(Object.keys(boat.placement).sort(), ["anchor", "groundY", "scale", "xRange"]);
+  assert.equal(boat.path.dir, "right");
+  assert.deepEqual(bat.visibleIn, ["night"]);
+  assert.ok(M.actorLibrary.filter((a) => a.xeno).every((a) => M.backgrounds.every((b) => !b.layers.some((l) => l.actor === a.id) || M.xenoCanonBackgrounds.includes(b.id))));
+});
+
+test("actor_check_fails_on_unknown_actor_too_many_actors_xeno_outside_canon_and_bad_path", () => {
+  // Arrange
+  const broken = clone({ actorLibrary: M.actorLibrary, xenoCanonBackgrounds: M.xenoCanonBackgrounds, backgrounds: [M.backgrounds[0], M.backgrounds[97]] });
+  const [b1, b98] = broken.backgrounds;
+  const acts = b1.layers.filter((l) => l.role === "actor");
+  b1.layers.push({ ...clone(acts[0]), id: "ac4-extra" });
+  acts[1].actor = "ac-unicorn";
+  const xeno = M.actorLibrary.find((a) => a.xeno);
+  Object.assign(b98.layers.find((l) => l.role === "actor"), { actor: xeno.id, file: xeno.file, animation: { type: "sheet", frames: xeno.frames } });
+  acts[0].path = { ...acts[0].path, dir: "left" };
+  // Act
+  const text = checkActors(broken).join("\n");
+  // Assert
+  assert.match(text, /MMB-001: expected 1-3 actors, got 4/);
+  assert.match(text, /MMB-001\/ac2-hound-idle: unknown actor ac-unicorn/);
+  assert.match(text, /MMB-098\/ac1-fishing-boat: xenomorph actor outside a canon place/);
+  assert.match(text, /MMB-001\/ac1-youngling-run: bad path/);
+});
+
+// ---- generator: edits, ledger, export -------------------------------------------
+test("edits_send_the_input_as_image_array_field_and_ledger_records_sha256_sorted", () => {
+  // Arrange
+  const buf = Buffer.from("png-bytes");
+  // Act
+  const e = ledgerEntry(buf, "gpt-image-2.6-flare", "2026-12-05T00:00:00.000Z");
+  const ledger = mergeLedger({ "z.png": { sha256: "x" } }, "a.png", e);
+  // Assert
+  assert.equal(EDIT_IMAGE_FIELD, "image[]");
+  assert.equal(e.sha256, createHash("sha256").update(buf).digest("hex"));
+  assert.match(e.sha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(Object.keys(e), ["sha256", "bytes", "model", "created"]);
+  assert.equal(e.bytes, 9);
+  assert.deepEqual(Object.keys(ledger), ["a.png", "z.png"]);
+});
+
+test("export_runs_when_runtime_file_is_missing_or_older_than_its_source", () => {
+  assert.equal(needsExport({ force: false, srcExists: true, outExists: false, srcMtime: 1, outMtime: 0 }), true);
+  assert.equal(needsExport({ force: false, srcExists: true, outExists: true, srcMtime: 2, outMtime: 1 }), true);
+  assert.equal(needsExport({ force: false, srcExists: true, outExists: true, srcMtime: 1, outMtime: 2 }), false);
+  assert.equal(needsExport({ force: true, srcExists: true, outExists: true, srcMtime: 1, outMtime: 2 }), true);
+  assert.equal(needsExport({ force: true, srcExists: false, outExists: false, srcMtime: 0, outMtime: 0 }), false);
+});
+
+test("export_keeps_cuts_full_frame_and_fits_only_trim_contain_extras_into_their_box", async () => {
+  // Arrange
+  const sharp = (await import("sharp")).default;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mmb-export-"));
+  try {
+    const src = path.join(dir, "src.png");
+    await sharp({ create: { width: 1536, height: 1024, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+      .composite([{ input: { create: { width: 100, height: 100, channels: 4, background: { r: 255, g: 0, b: 0, alpha: 1 } } }, left: 700, top: 500 }]).png().toFile(src);
+    const cut = Q.find((x) => x.id === "MMB-001/l1-far@day");
+    const extra = Q.find((x) => x.export?.fit === "trim-contain");
+    // Act
+    await exportLine(sharp, { ...cut, source: src, output: path.join(dir, "cut.webp") });
+    await exportLine(sharp, { ...extra, source: src, output: path.join(dir, "extra.webp") });
+    const a = await sharp(path.join(dir, "cut.webp")).metadata();
+    const b = await sharp(path.join(dir, "extra.webp")).metadata();
+    // Assert
+    assert.equal(cut.export.extract, null);
+    assert.deepEqual([a.width, a.height], [2560, 1440]);
+    assert.deepEqual([b.width, b.height], [extra.export.extract.width, extra.export.extract.height]);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("runtime_data_from_v2_manifest_has_full_frame_role_boxes_and_actor_paths", () => {
+  // Arrange
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mmb-scene-"));
+  try {
+    const out = path.join(dir, "scene.json");
+    // Act
+    execFileSync(process.execPath, ["scripts/generate-main-menu-scene-v1.mjs", "--manifest", `${DIR}/manifest.v2.json`, "--out", out], { stdio: "pipe" });
+    const data = JSON.parse(fs.readFileSync(out, "utf8"));
+    const mmb001 = data.backgrounds.find((b) => b.id === "MMB-001");
+    const walker = mmb001.layers.find((l) => l.id.startsWith("ac") && l.path);
+    // Assert
+    assert.equal(data.source, `${DIR}/manifest.v2.json`);
+    assert.deepEqual(data.backgrounds.map((b) => b.id), M.backgrounds.map((b) => b.id));
+    for (const id of ["l0-sky", "l1-far", "l2-mid", "l3-near"]) assert.deepEqual(mmb001.layers.find((l) => l.id === id).box, [0, 0, 100, 100]);
+    assert.equal(mmb001.layers.filter((l) => l.id === "l0-sky").length, 1);
+    assert.equal(walker.a.t, "sheet");
+    assert.deepEqual(Object.keys(walker.path).sort(), ["dir", "fromX", "loop", "pause", "s", "toX"]);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

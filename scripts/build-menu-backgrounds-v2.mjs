@@ -5,6 +5,9 @@
  * Inputs (read only):
  *   art-source/main-menu-backgrounds-v1/manifest.v1.json   (never modified)
  *   art-source/main-menu-backgrounds-v1/v2-authoring.json  (scene keys, day/night counterparts, pilots)
+ *   art-source/main-menu-backgrounds-v1/actors-v2.json     (living-actor library and per-background placements)
+ * Method: plate-first. One opaque plate per background and variant, then l0-sky / l1-far / l2-mid / l3-near are
+ * edits ("layer separation") of that plate, full frame. Extras, shared elements and actors are generated separately.
  *   app/game/**  (only to verify that each menuSceneKey source token exists)
  * Outputs:
  *   art-source/main-menu-backgrounds-v1/manifest.v2.json
@@ -35,17 +38,23 @@ const EMISSIVE_SHARED = new Set(["sh-06-brazier-flame", "sh-07-torch-flame", "sh
 
 /** GPT Image templates. Placeholders in {BRACES} are all resolved in fullPrompt. */
 export const TEMPLATES_V2 = {
+  /** Day plate (or the authored-variant plate): the whole scene in one image; every role layer is cut from it. */
   PLATE: [
-    "Use case: stylized-concept",
-    "Asset type: back plate (layer 0, opaque) of a layered, animated main-menu background for the 2D game Yautja: The Long Hunt (Predator universe). One single image, not a collage, not a poster.",
-    "Format: opaque landscape image {W}x{H}, no transparency; the final frame is the central 16:9 band (80 px are cropped at the top and at the bottom), so keep everything important away from the top and bottom 80 px.",
-    "Style/medium: polished high-detail hand-painted 2D videogame environment painting, realistic forms but NOT photography, soft atmospheric depth, restrained saturation, painterly sky.",
-    "Menu composition: the left 40% of the frame is darker and calm (menu buttons sit there under a dark gradient); the focal area is the right half (x 48-88%, y 18-62%); the bottom-right corner stays calm for caption text; the bottom 20% may fall to near black.",
-    "This plate contains ONLY the sky or farthest backdrop described below; terrain, buildings and characters are separate layers painted on top later.",
-    "Scene rig (shared by every layer of this background): {RIG}",
-    "Layer request: {PROMPT}",
-    "Constraints: no text, letters, numbers, logos, UI, border, watermark."
+    "Painted key art for a video game main menu, 3:2 landscape, one single coherent scene. {RIG}",
+    "Composition from back to front: (1) {SKY}; (2) far: {FAR}; (3) middle: {MID}; (4) foreground: {NEAR}.",
+    "The left 40% of the frame stays calm and low-detail (menu text goes there). No characters, no text, no logos, no film frames."
   ].join("\n"),
+  /** Night plate (edit of the day plate) or a derived mood (edit of another background's plate). */
+  "PLATE-EDIT": [
+    "Same scene, same framing, {LABEL}: {RIG}",
+    "Changes from back to front: (1) sky: {SKY}; (2) far: {FAR}; (3) middle: {MID}; (4) foreground: {NEAR}.",
+    "Keep the camera, the horizon and every shape and position exactly as in the attached image; change only light, colour, weather and light sources.",
+    "The left 40% of the frame stays calm and low-detail (menu text goes there). No characters, no text, no logos, no film frames."
+  ].join("\n"),
+  /** l1-far, l2-mid, l3-near: transparent cut of the variant's plate. */
+  CUT: "Layer separation of this exact painting. Keep ONLY {WHAT}, pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Make every other part of the image fully transparent (alpha 0). Where the kept part was hidden behind nearer objects, paint its plausible continuation so the layer has no holes.",
+  /** l0-sky: opaque cut that also fills the holes the nearer cuts leave. */
+  "CUT-SKY": "Layer separation of this exact painting. Keep ONLY the sky and the atmospheric haze ({WHAT}), pixel-aligned at exactly the same position, scale and lighting; do not move, redraw or restyle it. Replace the horizon line, the terrain, the buildings and every object in front of the sky with a seamless continuation of the same sky and haze, so the result is one full, opaque backdrop with no holes and no transparency.",
   ALPHA: [
     "Use case: stylized-concept",
     "Asset type: ONE isolated, independent layer of a layered, animated main-menu background for the 2D game Yautja: The Long Hunt (Predator universe). The other layers are generated separately and stacked; this image contains only the subject requested.",
@@ -84,15 +93,19 @@ export const TEMPLATES_V2 = {
     "Element: {PROMPT}",
     "Constraints: no text, logos, UI, watermark."
   ].join("\n"),
-  EDIT: [
-    "Use case: precise-object-edit",
-    "Reference: the attached image is layer {DERIVED} of the same background. Keep exactly the same framing, geometry, silhouettes, positions and horizon as the attached image, and the same hand-painted style and detail density. {ALPHA_RULE}",
-    "Change only: {PROMPT}",
-    "Scene rig of this variant: {RIG}",
-    "Output: same size ({W}x{H}), {OUTPUT_RULE}. No text, letters, numbers, logos, UI, watermark."
+  /** Living actor (character, animal, vehicle) as an isolated in-place sprite sheet; the renderer places and moves it. */
+  ACTOR: [
+    "Use case: stylized-concept",
+    "Asset type: sprite sheet of ONE living actor (character, animal or vehicle) for a layered, animated main-menu background of the 2D game Yautja: The Long Hunt (Predator universe). It is composited later over a painted scene, so it is isolated on full transparency.",
+    "Format: PNG with a transparent background, canvas {W}x{H}.",
+    "Layout: {FRAMES} animation frames arranged in a grid of {COLS} columns x {ROWS} rows of equal cells of {GW}x{GH} px, read left to right then top to bottom{EMPTY}; identical scale, registration and anchor point ({PIVOT}) in every cell; each frame stays fully inside its cell with a small transparent margin; the motion loops seamlessly (the last frame flows into the first). No grid lines, no frame numbers, no ground, no cast shadow outside the subject.",
+    "Motion: {MOTION}",
+    "View: strict side view facing right (the game mirrors it for leftward moves), full body visible, same size in every frame.",
+    "Style/medium: polished hand-painted 2D game art, realistic forms, crisp silhouette readable at 5% of the screen height. {RIG}",
+    "Actor: {PROMPT}",
+    "Constraints: no text, letters, numbers, logos, UI, watermark."
   ].join("\n")
 };
-
 const fill = (tpl, map) => tpl.replace(/\{([A-Z_]+)\}/g, (m, k) => (k in map ? String(map[k]) : m));
 const sizeStr = ([w, h]) => `${w}x${h}`;
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
@@ -144,7 +157,7 @@ function boxPx(box) {
 /** Layout + export spec for one generated layer. */
 function layoutFor(l) {
   const template = l.template;
-  if (template === "SHEET") {
+  if (template === "SHEET" || template === "ACTOR") {
     const frames = l.frames ?? l.animation?.frames;
     const cell = l.cell;
     const g = chooseSheetGrid(frames, cell);
@@ -172,7 +185,7 @@ function layoutFor(l) {
     }
     return { gen, vars, template: template === "ALPHA" ? "ALPHA-BAND" : "TILE", export: { kind: "band", band, size } };
   }
-  // full 16:9 frame layer (PLATE, ALPHA, EDIT)
+  // full 16:9 frame layer (plates, cuts, full-frame extras)
   return { gen: GEN, vars: {}, export: { kind: "frame", band: frameBand, resize: RUNTIME, extract: null } };
 }
 
@@ -187,12 +200,40 @@ function avoidList(base, negBases, { lore, extra, xeno }) {
 }
 
 function composePrompt(body, avoid, gen, transparent, isEdit = false) {
-  const out = isEdit ? "" : `\nOutput: one ${gen[0]}x${gen[1]} PNG, ${transparent ? "transparent background (alpha), isolated element" : "opaque, fully painted, no transparency"}.`;
+  const out = isEdit
+    ? `\nOutput: same size ${gen[0]}x${gen[1]}, ${transparent ? "PNG with a transparent background (alpha 0 outside the kept part)" : "opaque PNG, fully painted, no transparency"}.`
+    : `\nOutput: one ${gen[0]}x${gen[1]} PNG, ${transparent ? "transparent background (alpha), isolated element" : "opaque, fully painted, no transparency"}.`;
   return `${body}\nAvoid: ${avoid.join(", ")}.${out}`;
 }
 
+/** Strip the relight prefixes of v2-authoring change texts ("Relight to night: ...", "Day version: ..."). */
+export const stripLead = (t) => String(t ?? "").trim()
+  .replace(/^(Relight(?: to [^:]{1,40})?|(?:Night|Day|Ship night-cycle|[A-Z][a-z-]+) version|Sky|Far|Mid|Middle|Near|Foreground)\s*:\s*/i, "")
+  .replace(/^(Near|Far|Mid|Foreground)\s*:\s*/i, "").trim().replace(/[.\s]+$/, "");
+const ROLE_IDS = ["l0-sky", "l1-far", "l2-mid", "l3-near"];
+const ROLE_KEY = { "l0-sky": "sky", "l1-far": "far", "l2-mid": "mid", "l3-near": "near" };
+const ROLE_NAME = { "l1-far": "the far layer", "l2-mid": "the middle-ground layer", "l3-near": "the foreground layer" };
+/** Box of every plate-first role layer: the whole 16:9 frame. */
+export const FULL_BOX = [0, 0, 100, 100];
+const CUT_AVOID = "moving, rescaling or redrawing the kept part, changed lighting or colours, parts of other depth layers, halo or fringe around the edges, semi-transparent kept areas";
+const SKY_CUT_AVOID = "moving or restyling the sky, transparent areas, holes, terrain, buildings, silhouettes, horizon objects";
+const ACTOR_MOTION = {
+  walk: "in-place walk cycle: the body stays centred in its cell and the legs cycle under it (treadmill); the game moves the sprite across the scene.",
+  idle: "idle loop: breathing, small head and limb movements, feet fixed at the anchor.",
+  work: "in-place work loop, feet fixed at the anchor.",
+  fly: "in-place flight cycle: wing beats and glides, body centred in its cell; the game moves the sprite across the scene.",
+  hover: "in-place hover: gentle up-down bob and pulsing lights, centred in its cell; the game moves the sprite.",
+  float: "in-place rocking on water, waterline fixed at the anchor; the game moves the sprite.",
+  drive: "in-place drive cycle: wheels turning, small suspension bounce, centred in its cell; the game moves the sprite.",
+  jump: "jump loop anchored at the water line: rest, leap, fall back, splash."
+};
+const ACTOR_PIVOT = { fly: "centre of the body", hover: "centre of the body", float: "waterline bottom centre", jump: "water line bottom centre", drive: "wheels bottom centre" };
+
 const runtimeFileFor = (file, variant) => (variant === "night" ? file.replace(/\.webp$/, ".night.webp") : file);
 const sourceFor = (bgId, layerId, variant) => `${DIR}/${bgId}/${layerId}${variant === "night" ? ".night" : ""}.png`;
+/** Plate-first sources: the plate of a variant and the cuts made from it (distinct names from the v2 per-layer pilots). */
+export const plateSource = (bgId, variant) => `${DIR}/${bgId}/plate${variant === "night" ? ".night" : ""}.png`;
+const cutSource = (bgId, layerId, variant) => `${DIR}/${bgId}/${layerId}${variant === "night" ? ".night" : ""}.cut.png`;
 
 export function build() {
   const v1 = readJson(`${DIR}/manifest.v1.json`);
@@ -204,10 +245,6 @@ export function build() {
   for (const id of auth.pilots) { const p = auth.backgrounds[id]?.pair; if (p) pilotSet.add(p); }
   const dayOnly = new Set(auth.dayOnlyLayers), nightOnly = new Set(auth.nightOnlyLayers);
   const emissiveRe = new RegExp(auth.emissiveKeywords.join("|"), "i");
-
-  /** variant in which the v1 art of a background is authored */
-  const baseOf = (id) => auth.backgrounds[id].base;
-  const authoredSource = (ref) => { const [bg, layer] = ref.split("/"); return sourceFor(bg, layer, baseOf(bg)); };
 
   const sceneVerify = (src) => {
     if (!src) return { verified: false, codeRef: null };
@@ -238,54 +275,144 @@ export function build() {
   });
   const sharedById = new Map(shared.map((s) => [s.id, s]));
 
-  // ---------- backgrounds ----------
+  // ---------- actors (shared actor library) ----------
+  const actorsAuth = readJson(`${DIR}/actors-v2.json`);
+  const ACTOR_RIG = "Neutral even lighting, soft key light from upper right, desaturated values with clear structure: the game tints and dims the sprite per scene and per day or night.";
+  const actorLib = actorsAuth.library.map((x) => {
+    if (x.shared) {
+      const s = sharedById.get(x.shared);
+      if (!s?.generated) throw new Error(`actors-v2.json: ${x.id} refers to unknown shared ${x.shared}`);
+      return { ...x, generated: false, frames: s.frames, cell: s.cell, fps: s.animation?.fps ?? 6, loop: s.animation?.loop ?? "loop", file: s.file };
+    }
+    const pivot = x.pivot ?? ACTOR_PIVOT[x.motion] ?? "feet bottom centre";
+    const lay = layoutFor({ template: "ACTOR", frames: x.frames, cell: x.cell, pivot });
+    const body = fill(TEMPLATES_V2.ACTOR, { ...lay.vars, W: lay.gen[0], H: lay.gen[1], MOTION: ACTOR_MOTION[x.motion], RIG: ACTOR_RIG, PROMPT: x.prompt });
+    const avoid = avoidList(["NEG-SHEET"], neg, { lore: !!x.lore, extra: "film character, recognisable person, scenery behind the actor, ground plane, several different actors", xeno: !x.xeno });
+    return {
+      ...x, pivot, loop: x.loop ?? "loop", generated: true, template: "ACTOR",
+      gpt: { endpoint: "generations", size: sizeStr(lay.gen), background: "transparent", quality: "high", output_format: "png" },
+      fullPrompt: composePrompt(body, avoid, lay.gen, true),
+      source: `${DIR}/actors/${x.id}.png`, export: lay.export, file: `public/game/main-menu/v1/actors/${x.id}.sheet.webp`
+    };
+  });
+  const actorById = new Map(actorLib.map((x) => [x.id, x]));
+  const round2 = (n) => Math.round(n * 100) / 100;
+  function actorLayer(bgId, p, i, runtime) {
+    const ac = actorById.get(p.actor);
+    if (!ac) throw new Error(`actors-v2.json: ${bgId} uses unknown actor ${p.actor}`);
+    if (ac.xeno && !XENO_OK.has(bgId)) throw new Error(`actors-v2.json: ${bgId} is not a xenomorph-canon place (${p.actor})`);
+    const h = p.scale, w = round2(h * (ac.cell[0] / ac.cell[1]) * RUNTIME[1] / RUNTIME[0]);
+    const path = p.path ? { ...p.path, dir: p.path.toX >= p.path.fromX ? "right" : "left" } : undefined;
+    const lo = path ? Math.min(path.fromX, path.toX) : p.x, hi = path ? Math.max(path.fromX, path.toX) : p.x;
+    return {
+      id: `ac${i + 1}-${ac.id.slice(3)}`, role: "actor", actor: ac.id, variant: "both", generated: false, file: ac.file,
+      box: [p.x, round2(p.groundY - h), w, h], depth: p.depth,
+      animation: { type: "sheet", frames: ac.frames, fps: ac.fps, loop: ac.loop },
+      placement: { groundY: p.groundY, xRange: [lo, round2(Math.min(100, hi + w))], scale: h, anchor: ac.pivot ?? "feet bottom centre" },
+      ...(path ? { path } : {}),
+      visibleIn: p.visibleIn ?? ["day", "night"], runtime
+    };
+  }
+
+  // ---------- backgrounds (plate-first) ----------
+  const rootContent = (bgId, r) => {
+    const l = byId.get(bgId).layers.find((x) => x.id === r);
+    if (l.template === "EDIT") return rootContent(l.derivedFrom.split("/")[0], r);
+    if (l.reuse) return rootContent(l.reuse.split("/")[0], r);
+    return l.prompt;
+  };
+  /** Background owning the day plate of `id` (a night-base pair borrows its sibling's). */
+  const dayPlateOwner = (id) => { const x = auth.backgrounds[id]; return x.pair && x.base === "night" ? x.pair : id; };
+  const moodLabel = (variant) => (/night/.test(variant) ? "at night" : `in a ${variant.replace(/-/g, " ")} mood`);
+  const plateAvoid = (b, xeno) => avoidList(["NEG-COMMON"], neg, { lore: b.layers.some((l) => ROLE.test(l.id) && l.lore), extra: "", xeno });
+
   const backgrounds = v1.backgrounds.map((b) => {
     const a = auth.backgrounds[b.id];
     if (!a) throw new Error(`v2-authoring.json: missing ${b.id}`);
     const base = a.base, other = base === "day" ? "night" : "day";
     const xeno = !XENO_OK.has(b.id);
     const sv = sceneVerify(a.src);
+    const roleV1 = Object.fromEntries(ROLE_IDS.map((r) => [r, b.layers.find((l) => l.id === r)]));
+    const derivedLayer = ROLE_IDS.map((r) => roleV1[r]).find((l) => l.template === "EDIT" || l.reuse);
+    const derivedFrom = derivedLayer ? (derivedLayer.derivedFrom ?? derivedLayer.reuse).split("/")[0] : null;
+    /** Rig + per-depth texts describing variant v of this background. */
+    const texts = (v) => {
+      if (v === base) return { rig: b.rig, ...Object.fromEntries(ROLE_IDS.map((r) => [ROLE_KEY[r], roleV1[r].reuse ? "unchanged" : roleV1[r].prompt])) };
+      const t = { rig: a.rig };
+      for (const r of ROLE_IDS) {
+        const k = ROLE_KEY[r];
+        if (a[k]) t[k] = a[k];
+        else if (roleV1[r].reuse) t[k] = "unchanged";
+        else throw new Error(`v2-authoring.json: ${b.id} lacks '${k}'`);
+      }
+      return t;
+    };
+    const runtime = (emissive) => (base === "day" ? { night: { brightness: emissive ? 1 : 0.55 } } : { day: { brightness: 1, opacity: emissive ? 0.5 : 1 } });
+
+    // plates owned by this background
+    const plates = [];
+    const owned = a.pair ? [base] : ["day", "night"];
+    const plateLine = (variant, template, t, label, input, derived) => {
+      const vars = { RIG: t.rig, LABEL: label, SKY: t.sky, FAR: t.far, MID: t.mid, NEAR: t.near };
+      // edits keep a leading "Relight:" word only through the RIG/LABEL; every depth text loses its prefix and final period
+      for (const k of ["SKY", "FAR", "MID", "NEAR"]) vars[k] = stripLead(vars[k]);
+      const isEdit = template === "PLATE-EDIT";
+      return {
+        id: "plate", role: "plate", variant, generated: true, template, rig: t.rig, derivedFrom: derived ?? undefined,
+        gpt: { endpoint: isEdit ? "edits" : "generations", size: sizeStr(GEN), background: "opaque", quality: "high", output_format: "png", ...(input ? { inputImage: input } : {}) },
+        fullPrompt: composePrompt(fill(TEMPLATES_V2[template], vars), plateAvoid(b, xeno), GEN, false, isEdit),
+        source: plateSource(b.id, variant), export: null, file: null
+      };
+    };
+    if (owned.includes("day")) {
+      const t = texts("day");
+      if (derivedFrom) plates.push(plateLine("day", "PLATE-EDIT", t, base === "day" ? moodLabel(b.variant) : "by day", plateSource(dayPlateOwner(derivedFrom), "day"), `${dayPlateOwner(derivedFrom)}/plate@day`));
+      else plates.push(plateLine("day", "PLATE", t, "", null, null));
+    }
+    if (owned.includes("night")) {
+      const from = a.pair ? dayPlateOwner(a.pair) : b.id;
+      plates.push(plateLine("night", "PLATE-EDIT", texts("night"), "at night", plateSource(from, "day"), `${from}/plate@day`));
+    }
+
     const layers = [];
-    const counterpartRig = a.pair ? null : a.rig;
-
-    for (const l of b.layers) {
-      const role = ROLE.test(l.id);
-      const key = `${b.id}/${l.id}`;
-      const common = { id: l.id, role: role ? l.id.slice(3) : (l.ref ? "shared-ref" : "extra"), box: l.box, depth: l.depth, animation: l.animation };
-      for (const k of ["tint", "tints", "opacity", "mirror", "scale", "instances", "overlay", "lore", "frames", "cell", "pivot", "grid", "tileable", "size"]) if (l[k] !== undefined) common[k] = l[k];
-
-      if (!role) {
-        // extras and shared refs: one art for both variants, runtime lighting per variant
-        const emissive = l.ref ? (EMISSIVE_SHARED.has(l.ref) || (l.ref === "sh-01-particles" && /ember|firefl|spore|glint/.test(l.animation?.cell ?? ""))) : emissiveRe.test(l.id + " " + (l.prompt ?? ""));
-        const runtime = base === "day" ? { night: { brightness: emissive ? 1 : 0.55 } } : { day: { brightness: 1, opacity: emissive ? 0.5 : 1 } };
-        const visibleIn = dayOnly.has(key) ? ["day"] : nightOnly.has(key) ? ["night"] : ["day", "night"];
-        if (l.ref) { layers.push({ ...common, variant: "both", ref: l.ref, visibleIn, runtime, generated: false }); continue; }
-        if (l.reuse) { layers.push({ ...common, variant: "both", reuse: l.reuse, visibleIn, runtime, generated: false, file: reuseFile(l.reuse, "day") }); continue; }
-        layers.push({ ...genLayer(b, l, base, b.rig, l.template, l.prompt, l.negativePrompt, l.derivedFrom, common, xeno, l.file, "both"), visibleIn, runtime });
-        continue;
-      }
-
-      // role layer: authored variant (v1 art)
-      if (l.reuse) {
-        layers.push({ ...common, variant: base, reuse: `${l.reuse}@${base}`, generated: false, file: reuseFile(l.reuse, base) });
-      } else {
-        layers.push(genLayer(b, l, base, b.rig, l.template, l.prompt, l.negativePrompt, l.derivedFrom, common, xeno, runtimeFileFor(l.file, base), base));
-      }
-      // counterpart variant
-      if (a.pair) {
-        const pl = byId.get(a.pair).layers.find((x) => x.id === l.id);
-        const f = pl.reuse ? reuseFile(pl.reuse, other) : runtimeFileFor(pl.file, other);
-        layers.push({ ...common, variant: other, reuse: `${a.pair}/${l.id}@${other}`, generated: false, file: f });
-      } else if (l.reuse) {
-        layers.push({ ...common, variant: other, reuse: `${l.reuse}@${other}`, generated: false, file: reuseFile(l.reuse, other) });
-      } else {
-        const changeKey = { "l0-sky": "sky", "l1-far": "far", "l2-mid": "mid", "l3-near": "near" }[l.id];
-        const change = a[changeKey];
-        if (!change) throw new Error(`v2-authoring.json: ${b.id} lacks '${changeKey}'`);
-        const negExtra = l.negativePrompt;
-        layers.push(genLayer(b, l, other, counterpartRig, "EDIT", change, negExtra, `${b.id}/${l.id}`, common, xeno, runtimeFileFor(l.file, other), other, l.template === "PLATE"));
+    for (const r of ROLE_IDS) {
+      const l = roleV1[r];
+      const common = { id: r, role: r.slice(3), box: [...FULL_BOX], v1Box: l.box, depth: l.depth, animation: l.animation };
+      for (const k of ["tint", "tints", "opacity", "mirror", "scale", "overlay", "lore"]) if (l[k] !== undefined) common[k] = l[k];
+      for (const v of [base, other]) {
+        if (!owned.includes(v)) { layers.push({ ...common, variant: v, reuse: `${a.pair}/${r}@${v}`, generated: false, file: reuseFile(`${a.pair}/${r}`, v) }); continue; }
+        if (l.reuse) { layers.push({ ...common, variant: v, reuse: `${l.reuse}@${v}`, generated: false, file: reuseFile(l.reuse, v) }); continue; }
+        const sky = r === "l0-sky";
+        const vt = texts(v)[ROLE_KEY[r]];
+        const content = v === base || vt === "unchanged" ? rootContent(b.id, r) : vt;
+        const what = sky ? stripLead(texts(v).sky) : `${ROLE_NAME[r]} — ${stripLead(content)} —`;
+        const input = plateSource(b.id, v);
+        const avoid = avoidList([], neg, { lore: !!l.lore, extra: sky ? SKY_CUT_AVOID : CUT_AVOID, xeno });
+        layers.push({
+          ...common, variant: v, generated: true, template: sky ? "CUT-SKY" : "CUT", cutFrom: `${b.id}/plate@${v}`,
+          gpt: { endpoint: "edits", size: sizeStr(GEN), background: sky ? "opaque" : "transparent", quality: "high", output_format: "png", inputImage: input },
+          fullPrompt: composePrompt(fill(TEMPLATES_V2[sky ? "CUT-SKY" : "CUT"], { WHAT: what }), avoid, GEN, !sky, true),
+          source: cutSource(b.id, r, v),
+          export: { kind: "frame", band: frameBand, resize: RUNTIME, extract: null },
+          file: runtimeFileFor(l.file, v)
+        });
       }
     }
+
+    for (const l of b.layers) {
+      if (ROLE.test(l.id)) continue;
+      const key = `${b.id}/${l.id}`;
+      const common = { id: l.id, role: l.ref ? "shared-ref" : "extra", box: l.box, depth: l.depth, animation: l.animation };
+      for (const k of ["tint", "tints", "opacity", "mirror", "scale", "instances", "overlay", "lore", "frames", "cell", "pivot", "grid", "tileable", "size"]) if (l[k] !== undefined) common[k] = l[k];
+      // extras and shared refs: one art for both variants, runtime lighting per variant
+      const emissive = l.ref ? (EMISSIVE_SHARED.has(l.ref) || (l.ref === "sh-01-particles" && /ember|firefl|spore|glint/.test(l.animation?.cell ?? ""))) : emissiveRe.test(l.id + " " + (l.prompt ?? ""));
+      const visibleIn = dayOnly.has(key) ? ["day"] : nightOnly.has(key) ? ["night"] : ["day", "night"];
+      if (l.ref) { layers.push({ ...common, variant: "both", ref: l.ref, visibleIn, runtime: runtime(emissive), generated: false }); continue; }
+      if (l.reuse) { layers.push({ ...common, variant: "both", reuse: l.reuse, visibleIn, runtime: runtime(emissive), generated: false, file: reuseFile(l.reuse, "day") }); continue; }
+      layers.push({ ...genExtra(b, l, b.rig, common, xeno), visibleIn, runtime: runtime(emissive) });
+    }
+    (actorsAuth.backgrounds[b.id] ?? []).forEach((p, i) => layers.push(actorLayer(b.id, p, i, runtime(false))));
+
     return {
       id: b.id, group: b.group,
       menuSceneKey: a.key,
@@ -295,10 +422,11 @@ export function build() {
       v1Variant: b.variant, mood: b.mood, intent: b.intent,
       baseLighting: base,
       nightPolicy: a.pair ? `pair:${a.pair}` : base === "day" ? "authored-night-counterpart" : "authored-day-counterpart",
-      rigs: { [base]: b.rig, [other]: a.pair ? byId.get(a.pair).rig : counterpartRig },
-      derivedFrom: b.derivedFrom ?? null,
+      rigs: { [base]: b.rig, [other]: a.pair ? byId.get(a.pair).rig : a.rig },
+      derivedFrom: derivedFrom,
       reference: b.reference ?? null,
       pilot: pilotSet.has(b.id),
+      plates,
       layers
     };
   });
@@ -306,116 +434,135 @@ export function build() {
   function reuseFile(ref, variant) {
     const [bg, layer] = ref.split("/");
     const l = byId.get(bg).layers.find((x) => x.id === layer);
-    const isRole = ROLE.test(layer);
-    return isRole ? runtimeFileFor(l.file, variant) : l.file;
+    return ROLE.test(layer) ? runtimeFileFor(l.file, variant) : l.file;
   }
 
-  function genLayer(b, l, variant, rig, template, prompt, negExtra, derived, common, xeno, file, fileVariant, plateEdit = false) {
-    const isEdit = template === "EDIT";
-    const transparent = isEdit ? !plateEdit : template !== "PLATE";
-    const lay = layoutFor({ ...l, template: isEdit ? (plateEdit ? "PLATE" : "ALPHA") : template });
-    const tplKey = isEdit ? "EDIT" : (lay.template ?? template);
-    const vars = {
-      ...lay.vars, W: lay.gen[0], H: lay.gen[1], RIG: rig, PROMPT: prompt, DERIVED: derived ?? "",
-      ALPHA_RULE: transparent ? "Keep the same transparency mask: everything transparent in the attached image stays fully transparent." : "The image stays fully opaque.",
-      OUTPUT_RULE: transparent ? "PNG with a transparent background" : "opaque PNG"
-    };
-    const body = fill(TEMPLATES_V2[tplKey], vars);
-    const negBase = isEdit ? (plateEdit ? "NEG-COMMON" : "NEG-ALPHA") : defNeg[template];
-    const avoid = avoidList([negBase], neg, { lore: !!l.lore, extra: negExtra, xeno });
-    const exp = lay.export.kind === "frame" && transparent ? { ...lay.export, extract: boxPx(l.box) } : lay.export;
-    const source = sourceFor(b.id, l.id, fileVariant === "both" ? "day" : fileVariant);
-    const input = isEdit ? (derived === `${b.id}/${l.id}` ? sourceFor(b.id, l.id, variant === "day" ? "night" : "day") : authoredSource(derived)) : null;
+  /** Separately generated extra (one art for day and night). */
+  function genExtra(b, l, rig, common, xeno) {
+    const template = l.template;
+    const transparent = template !== "PLATE";
+    const lay = layoutFor(l);
+    const tplKey = lay.template ?? template;
+    const body = fill(TEMPLATES_V2[tplKey], { ...lay.vars, W: lay.gen[0], H: lay.gen[1], RIG: rig, PROMPT: l.prompt });
+    const avoid = avoidList([defNeg[template]], neg, { lore: !!l.lore, extra: l.negativePrompt, xeno });
+    // GPT Image ignores the requested placement of an isolated element: trim it and fit it in its box (see exportLine).
+    const exp = lay.export.kind === "frame" ? { ...lay.export, extract: boxPx(l.box), fit: "trim-contain" } : lay.export;
     return {
-      ...common, variant: fileVariant, generated: true,
-      template: tplKey, rig, prompt, derivedFrom: derived ?? undefined,
-      counterpartOf: isEdit && derived === `${b.id}/${l.id}` ? `${b.id}/${l.id}@${variant === "day" ? "night" : "day"}` : undefined,
-      gpt: { endpoint: isEdit ? "edits" : "generations", size: sizeStr(lay.gen), background: transparent ? "transparent" : "opaque", quality: "high", output_format: "png", ...(input ? { inputImage: input } : {}) },
-      fullPrompt: composePrompt(body, avoid, lay.gen, transparent, isEdit),
-      source, export: exp, file
+      ...common, variant: "both", generated: true, template: tplKey, rig, prompt: l.prompt,
+      gpt: { endpoint: "generations", size: sizeStr(lay.gen), background: transparent ? "transparent" : "opaque", quality: "high", output_format: "png" },
+      fullPrompt: composePrompt(body, avoid, lay.gen, transparent),
+      source: sourceFor(b.id, l.id, "day"), export: exp, file: l.file
     };
   }
 
   // ---------- queue ----------
-  const lines = [];
-  const pushShared = (s, pilot) => lines.push({
-    id: `shared/${s.id}`, pilot, backgroundId: null, layerId: s.id, variant: "both", endpoint: s.gpt.endpoint,
-    prompt: s.fullPrompt, size: s.gpt.size, background: s.gpt.background, quality: "high", output_format: "png", n: 1,
-    inputImage: null, dependsOn: [], source: s.source, export: s.export, output: s.output
+  const mk = (id, pilot, backgroundId, layerId, variant, x, output) => ({
+    id, pilot, backgroundId, layerId, variant, endpoint: x.gpt.endpoint,
+    prompt: x.fullPrompt, size: x.gpt.size, background: x.gpt.background, quality: "high", output_format: "png", n: 1,
+    inputImage: x.gpt.inputImage ?? null, dependsOn: [], source: x.source, export: x.export, output
   });
-  const lineOf = (b, l) => ({
-    id: `${b.id}/${l.id}@${l.variant}`, pilot: b.pilot, backgroundId: b.id, layerId: l.id, variant: l.variant, endpoint: l.gpt.endpoint,
-    prompt: l.fullPrompt, size: l.gpt.size, background: l.gpt.background, quality: "high", output_format: "png", n: 1,
-    inputImage: l.gpt.inputImage ?? null, dependsOn: [], source: l.source, export: l.export, output: l.file
-  });
-  const sharedUsedBy = (bgs) => dedupe(bgs.flatMap((b) => b.layers.filter((l) => l.ref).map((l) => l.ref))).filter((id) => sharedById.get(id)?.generated).sort();
-  const pilotBgs = backgrounds.filter((b) => b.pilot);
-  const pilotShared = sharedUsedBy(pilotBgs);
-  for (const id of pilotShared) pushShared(sharedById.get(id), true);
-  const bgLines = (bgs) => {
+  const usedBy = (bgs, pick) => dedupe(bgs.flatMap((b) => b.layers.map(pick).filter(Boolean)));
+  const section = (bgs, pilot) => {
     const out = [];
-    for (const b of bgs) for (const l of b.layers) if (l.generated && l.variant !== (b.baseLighting === "day" ? "night" : "day")) out.push(lineOf(b, l));
-    for (const b of bgs) for (const l of b.layers) if (l.generated && l.variant === (b.baseLighting === "day" ? "night" : "day")) out.push(lineOf(b, l));
+    for (const v of ["day", "night"]) for (const b of bgs) for (const p of b.plates) if (p.variant === v) out.push(mk(`${b.id}/plate@${v}`, pilot, b.id, "plate", v, p, null));
+    for (const v of ["day", "night"]) for (const b of bgs) for (const l of b.layers) if (l.generated && l.variant === v) out.push(mk(`${b.id}/${l.id}@${v}`, pilot, b.id, l.id, v, l, l.file));
+    for (const b of bgs) for (const l of b.layers) if (l.generated && l.variant === "both") out.push(mk(`${b.id}/${l.id}@both`, pilot, b.id, l.id, "both", l, l.file));
     return out;
   };
-  lines.push(...bgLines(pilotBgs));
-  for (const s of shared) if (s.generated && !pilotShared.includes(s.id)) pushShared(s, false);
-  lines.push(...bgLines(backgrounds.filter((b) => !b.pilot)));
-  // dependencies: inputImage must be produced by an earlier line
-  const bySource = new Map(lines.map((x, i) => [x.source, i]));
-  lines.forEach((x, i) => {
-    if (!x.inputImage) return;
-    const j = bySource.get(x.inputImage);
-    if (j === undefined) throw new Error(`${x.id}: input ${x.inputImage} is produced by no queue line`);
-    if (j >= i) throw new Error(`${x.id}: input produced later (line ${j + 1})`);
-    x.dependsOn = [lines[j].id];
-  });
+  const sharedLine = (s, pilot) => mk(`shared/${s.id}`, pilot, null, s.id, "both", { ...s, gpt: s.gpt }, s.output);
+  const actorLine = (x, pilot) => mk(`actors/${x.id}`, pilot, null, x.id, "both", x, x.file);
+  const pilotBgs = backgrounds.filter((b) => b.pilot);
+  const pilotShared = new Set(usedBy(pilotBgs, (l) => l.ref).filter((id) => sharedById.get(id)?.generated));
+  const pilotActors = new Set(usedBy(pilotBgs, (l) => l.actor));
+  // actors aliasing a shared sheet pull that sheet into the pilot set
+  for (const id of pilotActors) { const x = actorById.get(id); if (x.shared) pilotShared.add(x.shared); }
+  const ordered = [
+    ...section(pilotBgs, true),
+    ...[...pilotShared].sort().map((id) => sharedLine(sharedById.get(id), true)),
+    ...actorLib.filter((x) => x.generated && pilotActors.has(x.id)).map((x) => actorLine(x, true)),
+    ...section(backgrounds.filter((b) => !b.pilot), false),
+    ...shared.filter((s) => s.generated && !pilotShared.has(s.id)).map((s) => sharedLine(s, false)),
+    ...actorLib.filter((x) => x.generated && !pilotActors.has(x.id)).map((x) => actorLine(x, false))
+  ];
+  // stable topological pass: a line waits until the line producing its inputImage is placed
+  const producer = new Map(ordered.map((x) => [x.source, x]));
+  const lines = [], placed = new Set(), waiting = new Map();
+  const place = (x) => {
+    lines.push(x); placed.add(x.source);
+    const next = waiting.get(x.source) ?? [];
+    waiting.delete(x.source);
+    next.forEach(place);
+  };
+  for (const x of ordered) {
+    if (x.inputImage && !producer.has(x.inputImage)) throw new Error(`${x.id}: input ${x.inputImage} is produced by no queue line`);
+    if (x.inputImage && !placed.has(x.inputImage)) { const w = waiting.get(x.inputImage) ?? []; w.push(x); waiting.set(x.inputImage, w); continue; }
+    place(x);
+  }
+  if (waiting.size) throw new Error(`queue: unresolved inputs ${[...waiting.keys()].join(", ")}`);
+  for (const x of lines) if (x.inputImage) x.dependsOn = [producer.get(x.inputImage).id];
   lines.forEach((x, i) => { x.seq = i + 1; });
 
   // ---------- counts ----------
   const gen = backgrounds.flatMap((b) => b.layers.filter((l) => l.generated));
+  const plateList = backgrounds.flatMap((b) => b.plates);
+  const pilotLines = lines.filter((x) => x.pilot);
   const counts = {
-    dayRoleLayers: gen.filter((l) => l.variant === "day").length,
-    nightRoleLayers: gen.filter((l) => l.variant === "night").length,
+    plates: plateList.length,
+    platesDay: plateList.filter((p) => p.variant === "day").length,
+    platesNight: plateList.filter((p) => p.variant === "night").length,
+    cuts: gen.filter((l) => l.template === "CUT" || l.template === "CUT-SKY").length,
+    skyCuts: gen.filter((l) => l.template === "CUT-SKY").length,
     extrasBothVariants: gen.filter((l) => l.variant === "both").length,
     sharedImages: shared.filter((s) => s.generated).length,
     sharedShaders: shared.filter((s) => !s.generated).length,
+    actorsGenerated: actorLib.filter((x) => x.generated).length,
+    actorsFromShared: actorLib.filter((x) => !x.generated).length,
+    actorPlacements: backgrounds.reduce((n, b) => n + b.layers.filter((l) => l.role === "actor").length, 0),
     total: lines.length,
-    pilotRequests: lines.filter((x) => x.pilot).length,
-    edits: lines.filter((x) => x.endpoint === "edits").length
+    pilotRequests: pilotLines.length,
+    pilotPlates: pilotLines.filter((x) => x.layerId === "plate").length,
+    pilotCuts: pilotLines.filter((x) => x.backgroundId && ROLE.test(x.layerId)).length,
+    pilotExtras: pilotLines.filter((x) => x.backgroundId && x.layerId !== "plate" && !ROLE.test(x.layerId)).length,
+    pilotShared: pilotLines.filter((x) => x.id.startsWith("shared/")).length,
+    pilotActors: pilotLines.filter((x) => x.id.startsWith("actors/")).length,
+    edits: lines.filter((x) => x.endpoint === "edits").length,
+    generations: lines.filter((x) => x.endpoint === "generations").length
   };
 
   const keys = backgrounds.map((b) => ({ id: b.id, menuSceneKey: b.menuSceneKey, verified: b.sceneKeySource.verified, codeRef: b.sceneKeySource.codeRef }));
 
   const manifest = {
     version: 2,
-    name: "Main-menu backgrounds - GPT Image plan (day + night)",
+    name: "Main-menu backgrounds - GPT Image plan (day + night, plate-first, living actors)",
     createdOn: "2026-12-05",
     status: "prompt-only; nothing generated yet",
     derivedFrom: `${DIR}/manifest.v1.json (unchanged)`,
     doc: `${DIR}/PILOTES_GPT_IMAGE.md`,
-    builtBy: "scripts/build-menu-backgrounds-v2.mjs (do not hand-edit: change v2-authoring.json or manifest.v1.json and rebuild)",
+    builtBy: "scripts/build-menu-backgrounds-v2.mjs (do not hand-edit: change v2-authoring.json, actors-v2.json or manifest.v1.json and rebuild)",
     generator: {
       tool: "ChatGPT image generation / OpenAI Images API (GPT Image); repo convention image_gen.imagegen (art-source/clan-ship-v1/generation.json)",
-      apiModelDefault: "gpt-image-2 (scripts/generate-menu-backgrounds-v2.mjs --model)",
+      apiModelDefault: "gpt-image-2.6-flare (scripts/generate-menu-backgrounds-v2.mjs --model; gpt-image-2 rejects background=transparent)",
       nativeSizes: NATIVE_SIZES.map(sizeStr),
       negativePrompts: "GPT Image has no negative-prompt field: negatives are folded into each fullPrompt as one plain 'Avoid: ...' sentence.",
-      transparency: "layers other than PLATE request background=transparent + PNG and an isolated element; PLATE and plate edits are opaque.",
+      transparency: "plates, plate edits and the l0-sky cut are opaque; l1-l3 cuts, extras, shared elements and actors request background=transparent + PNG.",
+      sources: "PNG sources are not in git (.gitignore); scripts/generate-menu-backgrounds-v2.mjs records path -> sha256, bytes, model, created in art-source/main-menu-backgrounds-v1/sources.sha256.json (committed).",
       quality: "high"
     },
     pipeline: {
-      frame: "full-frame layers are generated 1536x1024, cropped to the central 16:9 band (left 0, top 80, 1536x864), upscaled x1.6667 to 2560x1440 (Lanczos3), then alpha layers are cropped to their box (box % of 2560x1440, top-left anchor) and saved as WebP.",
+      plateFirst: "per background and variant: one opaque plate (day: generations, or an edit of the source background's day plate for derived moods; night: edit of the day plate), then four edits of that plate: l0-sky (opaque sky + haze, everything below the horizon replaced by sky, so it fills any hole the nearer cuts leave), l1-far, l2-mid, l3-near (transparent, pixel-aligned). Plates are sources only (no runtime file).",
+      frame: "full-frame layers are generated 1536x1024, cropped to the central 16:9 band (left 0, top 80, 1536x864) and upscaled x1.6667 to 2560x1440 (Lanczos3). Role layers stay full frame (box [0,0,100,100]). Separately generated full-frame extras (export.fit = trim-contain) are trimmed to their painted pixels and fitted into their box (box % of 2560x1440, top-left anchor). WebP.",
       band: "sized single images / tiles: native canvas with the closest aspect, centred band of the runtime aspect cropped, resized to the runtime size.",
       sheet: "sprite sheets are generated as a grid on a native canvas, then each cell is cut, fitted (contain, aligned to the pivot) into the runtime cell and re-packed into one horizontal strip <frames x cell>.",
-      edits: "counterpart variants (night for a day base, day for a night base) are image edits of the authored layer so geometry, horizon and alpha mask stay identical; the authored layer must exist first (queue order guarantees it).",
+      edits: "POST /v1/images/edits multipart (image[] = input PNG, model, prompt, size, quality, background, output_format); input_fidelity is not sent. Every edit depends on the line producing its input (dependsOn); queue order guarantees it.",
+      actors: "living actors (characters, animals, vehicles) come from actorLibrary: isolated in-place sprite sheets generated once and reused; each background places 1-3 of them (layers role=actor: box from placement, optional path for the renderer to move walkers, visibleIn day/night).",
       webp: "quality 90, alphaQuality 100, effort 5 (sharp, already in node_modules).",
       runtimeSize: RUNTIME
     },
     conventions: {
       ...v1.conventions,
-      variants: "every background has a day and a night variant. Role layers l0-sky, l1-far, l2-mid, l3-near have distinct art per variant (file <layer>.webp = day, <layer>.night.webp = night). Extras and shared refs are one art for both variants with runtime lighting (runtime.night / runtime.day, visibleIn). baseLighting tells which variant the v1 art describes; the other one is an EDIT counterpart, or the sibling background's art when nightPolicy is pair:<id>.",
+      variants: "every background has a day and a night variant. Role layers l0-sky, l1-far, l2-mid, l3-near have distinct art per variant (file <layer>.webp = day, <layer>.night.webp = night), all cut from that variant's plate and full frame (box [0,0,100,100]; v1Box keeps the v1 box for reference). Extras, shared refs and actors are one art for both variants with runtime lighting (runtime.night / runtime.day, visibleIn). baseLighting tells which variant the v1 art describes; nightPolicy pair:<id> means the other variant is the sibling background's art.",
       menuSceneKey: "<resumeLocation>:<detail>[:<alternate mood>] (or <detail> when resumeLocation is null), lowercase segments joined by - or :, max 64 chars: the grammar of isMenuSceneKeyV1. The game saves the place key it derives from its state; a background whose key extends it (alternate mood, e.g. homeworld:port:night) is reached by prefix match; menuPlaceKey is that shared place key. resumeLocation stays the fallback when no key matches.",
-      file: "public/game/main-menu/v1/<id lowercase>/<layer id>.webp (day) | <layer id>.night.webp (night) | <layer id>.sheet.webp (sheets); shared: public/game/main-menu/v1/shared/<sh id>.webp; sources: art-source/main-menu-backgrounds-v1/<ID>/<layer id>[.night].png and .../shared/<sh id>.png",
+      file: "public/game/main-menu/v1/<id lowercase>/<layer id>.webp (day) | <layer id>.night.webp (night) | <layer id>.sheet.webp (sheets); shared: public/game/main-menu/v1/shared/<sh id>.webp; actors: public/game/main-menu/v1/actors/<ac id>.sheet.webp; sources: art-source/main-menu-backgrounds-v1/<ID>/plate[.night].png, <ID>/<layer id>[.night].cut.png, <ID>/<extra id>.png, shared/<sh id>.png, actors/<ac id>.png",
       selection: "1) exact menuSceneKey, then its shorter ':' prefixes, 2) backgrounds sharing menuPlaceKey (alternates by stable seed = slot id + savedAt, filtered by place.when), 3) place.resumeLocation, 4) MMB-001. Then show the day or the night files of the chosen background (rule owned by the menu integration)."
     },
     templates: TEMPLATES_V2,
@@ -427,6 +574,7 @@ export function build() {
     counts,
     menuSceneKeys: keys,
     sharedLibrary: shared,
+    actorLibrary: actorLib,
     backgrounds
   };
   return { manifest, lines, counts, keys };
@@ -434,35 +582,47 @@ export function build() {
 
 // ---------- PILOTES_GPT_IMAGE.md ----------
 function exportText(e, out) {
+  if (!e) return "aucun export (plaque source, sert d'entrée aux découpes)";
   if (e.kind === "frame") {
-    const ex = e.extract ? `, then crop the box left ${e.extract.left}, top ${e.extract.top}, ${e.extract.width}x${e.extract.height}` : "";
+    const ex = e.extract ? (e.fit === "trim-contain" ? `, rogner au contenu peint puis l'ajuster (contain) dans la boîte ${e.extract.width}x${e.extract.height} à (${e.extract.left}, ${e.extract.top})` : `, then crop the box left ${e.extract.left}, top ${e.extract.top}, ${e.extract.width}x${e.extract.height}`) : " (plein cadre)";
     return `crop ${e.band.width}x${e.band.height} at (${e.band.left}, ${e.band.top}) -> resize 2560x1440 (Lanczos)${ex} -> WebP \`${out}\``;
   }
   if (e.kind === "band") return `crop ${e.band.width}x${e.band.height} at (${e.band.left}, ${e.band.top}) -> resize ${e.size[0]}x${e.size[1]} -> WebP \`${out}\``;
   return `cut ${e.grid.cols}x${e.grid.rows} cells of ${e.grid.cellW}x${e.grid.cellH}, fit each into ${e.cell[0]}x${e.cell[1]} (aligned ${e.align}), re-pack ${e.frames} frames in one row ${e.size[0]}x${e.size[1]} -> WebP \`${out}\``;
 }
 
+function stepBlock(out, n, x) {
+  out.push(`### ${n}. ${x.id} — ${x.variant === "both" ? "jour + nuit" : x.variant}`, "");
+  out.push(`- Mode : ${x.endpoint === "edits" ? `**édition** — joindre \`${x.inputImage}\`` : "nouvelle image"} · taille ${x.size} · fond **${x.background}** · qualité high · PNG${x.dependsOn?.length ? ` · après \`${x.dependsOn[0]}\`` : ""}`);
+  out.push(`- Source : \`${x.source}\``, `- Export : ${exportText(x.export, x.output)}`, "", "```text", x.prompt, "```", "");
+}
+
 function pilotDoc(manifest, lines) {
   const out = [];
   const auth = readJson(`${DIR}/v2-authoring.json`);
   const c = manifest.counts;
-  out.push("# Pilotes GPT Image — fonds du menu principal (jour + nuit)", "");
-  out.push("Fichier généré par `node scripts/build-menu-backgrounds-v2.mjs` à partir de `manifest.v1.json` (inchangé) et de `v2-authoring.json`. Ne pas éditer à la main : modifier la source et relancer.", "");
+  out.push("# Pilotes GPT Image — fonds du menu principal (jour + nuit, plaque d'abord, acteurs vivants)", "");
+  out.push("Fichier généré par `node scripts/build-menu-backgrounds-v2.mjs` à partir de `manifest.v1.json` (inchangé), de `v2-authoring.json` et de `actors-v2.json`. Ne pas éditer à la main : modifier la source et relancer.", "");
   out.push("Les prompts sont en anglais et **autonomes** : chaque bloc se colle tel quel dans ChatGPT (génération d'image) ou part dans l'API Images. Les négatifs sont repliés en une phrase « Avoid: … » (GPT Image n'a pas de champ négatif).", "");
-  out.push("## Pipeline", "");
-  out.push("1. **Générer** au format natif GPT Image (1536×1024, 1024×1536 ou 1024×1024), qualité `high`, PNG. Calques transparents : `background: transparent` (dans ChatGPT : demander « transparent background PNG, isolated element », c'est déjà écrit dans le prompt). Ciel / plaque : opaque.");
-  out.push("2. **Éditer** pour la variante complémentaire (nuit d'un fond de jour, jour d'un fond de nuit) : joindre l'image source indiquée (`edits`). La géométrie, l'horizon et le masque alpha restent identiques.");
-  out.push("3. **Exporter** : rogner la bande centrale 16:9 (1536×864 à y = 80), agrandir ×1,6667 en 2560×1440 (Lanczos), rogner la boîte du calque, WebP qualité 90. `scripts/generate-menu-backgrounds-v2.mjs` le fait avec sharp (déjà dans `node_modules`).");
-  out.push("4. **Ranger** : source PNG dans `art-source/main-menu-backgrounds-v1/<ID>/<calque>[.night].png`, WebP dans `public/game/main-menu/v1/<id>/<calque>[.night].webp`.", "");
-  out.push("Via l'API : `node scripts/generate-menu-backgrounds-v2.mjs --pilots --dry-run` (affiche), puis sans `--dry-run` quand `OPENAI_API_KEY` est défini (`proxy-injected` si le proxy ajoute l'en-tête).", "");
+  out.push("## Méthode : la plaque d'abord", "");
+  out.push("Générer chaque calque séparément donnait des vignettes indépendantes et des empilements incohérents (`production/qa/evidence/main-menu-pilots-20261205/mmb-098-day.png`). L'essai « plaque d'abord » a fonctionné (`mmb-001-plate-first-test.png`) : on peint la scène entière, puis on en découpe les calques.", "");
+  out.push("1. **Plaque de jour** : une image opaque 1536×1024 de toute la scène (`generations`). Pour une ambiance dérivée d'un autre fond (orage, aube…), édition de la plaque de jour de ce fond.");
+  out.push("2. **Plaque de nuit** : édition de la plaque de jour « Same scene, same framing, at night » (opaque). Les paires (MMB-002 = nuit de MMB-001, MMB-019 de MMB-018, MMB-063 de MMB-062) : la plaque de nuit appartient au fond de nuit et part de la plaque de jour du fond de jour.");
+  out.push("3. **Découpes** de chaque plaque (`edits`, l'image jointe est la plaque) : `l0-sky` opaque (ciel et brume seuls, tout ce qui est sous l'horizon remplacé par le ciel : il bouche les trous laissés entre les plans), `l1-far`, `l2-mid`, `l3-near` transparents, alignés au pixel.");
+  out.push("4. **Exporter** : bande centrale 16:9 (1536×864 à y = 80), agrandie en 2560×1440 (Lanczos), WebP qualité 90. Les calques de rôle restent **plein cadre** (boîte [0, 0, 100, 100]). Seuls les éléments propres générés à part sont rognés à leur contenu et ajustés dans leur boîte.");
+  out.push("5. **Éléments animés, bibliothèque partagée et acteurs** : générés à part, isolés sur fond transparent (planches de sprites).", "");
+  out.push("Modèle par défaut : `gpt-image-2.6-flare` (`gpt-image-2` refuse `background: transparent`). Édition : `POST /v1/images/edits` multipart avec `image[]`, sans `input_fidelity`.", "");
+  out.push("Via l'API : `node scripts/generate-menu-backgrounds-v2.mjs --pilots --dry-run` (affiche), puis sans `--dry-run` avec `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt OPENAI_API_KEY=proxy-injected` derrière le proxy. Les PNG sources restent hors de git ; leurs empreintes vont dans `sources.sha256.json` (versionné).", "");
+  out.push("## Acteurs vivants", "");
+  out.push(`Chaque fond place 1 à 3 acteurs (personnages, animaux, véhicules) tirés d'une bibliothèque commune (\`actors-v2.json\`) : ${c.actorsGenerated} planches générées + ${c.actorsFromShared} reprises de la bibliothèque partagée, ${c.actorPlacements} placements. Un acteur porte sa ligne de sol (y %), sa plage en x, son échelle (hauteur en % du cadre), sa planche (images, fps, boucle), un trajet facultatif (de x % à x %, durée, sens, pause) et ses moments (jour, nuit). Le dessin est de profil vers la droite ; le moteur le retourne pour un trajet vers la gauche.`, "");
   out.push("## Ordre et volumes", "");
-  out.push(`- Requêtes pilotes : **${c.pilotRequests}** (éléments partagés des pilotes compris), toutes en tête de \`generation-queue.v2.jsonl\`.`);
-  out.push(`- Lot complet : ${c.total} requêtes = ${c.dayRoleLayers} calques jour + ${c.nightRoleLayers} calques nuit + ${c.extrasBothVariants} éléments propres (une image pour jour et nuit) + ${c.sharedImages} éléments partagés (+ ${c.sharedShaders} shaders sans image).`, "");
-  const pilotShared = lines.filter((x) => x.pilot && x.backgroundId === null);
-  out.push("## Éléments partagés nécessaires aux pilotes", "");
-  out.push("Générés une seule fois, teintés à l'exécution (pas de version nuit). Les prompts complets sont dans la file (`id` = `shared/<sh-id>`) ; ils sont repris ci-dessous.", "");
-  for (const s of pilotShared) {
-    const users = manifest.backgrounds.filter((b) => b.pilot && b.layers.some((l) => l.ref === s.layerId)).map((b) => b.id);
+  out.push(`- Requêtes pilotes : **${c.pilotRequests}** = ${c.pilotPlates} plaques + ${c.pilotCuts} découpes + ${c.pilotExtras} éléments propres + ${c.pilotShared} éléments partagés + ${c.pilotActors} acteurs, toutes en tête de \`generation-queue.v2.jsonl\` (plaques, puis découpes, puis le reste).`);
+  out.push(`- Lot complet : ${c.total} requêtes = ${c.plates} plaques (${c.platesDay} jour, ${c.platesNight} nuit) + ${c.cuts} découpes (dont ${c.skyCuts} ciels) + ${c.extrasBothVariants} éléments propres + ${c.sharedImages} éléments partagés (+ ${c.sharedShaders} shaders sans image) + ${c.actorsGenerated} acteurs. ${c.generations} générations, ${c.edits} éditions.`, "");
+  const pilotLib = lines.filter((x) => x.pilot && x.backgroundId === null);
+  out.push("## Éléments partagés et acteurs nécessaires aux pilotes", "");
+  out.push("Générés une seule fois, teintés à l'exécution (pas de version nuit). Les prompts complets sont dans la file (`id` = `shared/<sh-id>` ou `actors/<ac-id>`).", "");
+  for (const s of pilotLib) {
+    const users = manifest.backgrounds.filter((b) => b.pilot && b.layers.some((l) => l.ref === s.layerId || l.actor === s.layerId || (l.actor && manifest.actorLibrary.find((a) => a.id === l.actor)?.shared === s.layerId))).map((b) => b.id);
     out.push(`### ${s.layerId} — utilisé par ${users.join(", ")}`, "");
     out.push(`- Taille ${s.size} · fond ${s.background} · qualité high`, `- Export : ${exportText(s.export, s.output)}`, `- Source : \`${s.source}\``, "", "```text", s.prompt, "```", "");
   }
@@ -475,15 +635,12 @@ function pilotDoc(manifest, lines) {
     out.push(`- Rig jour : ${b.rigs.day}`, `- Rig nuit : ${b.rigs.night}`);
     const refs = b.layers.filter((l) => l.ref).map((l) => `${l.id} → ${l.ref}${l.visibleIn.length < 2 ? ` (${l.visibleIn[0]} seulement)` : ""}`);
     if (refs.length) out.push(`- Calques partagés (aucune génération) : ${refs.join(" · ")}`);
-    if (b.nightPolicy.startsWith("pair:")) out.push(`- La nuit de ${b.id} réutilise les calques de ${b.nightPolicy.slice(5)} (même lieu, déjà peint en nuit par édition de ${b.id}) : ce sont les étapes « night » ci-dessous.`);
+    const acts = group.flatMap((g) => g.layers.filter((l) => l.role === "actor").map((l) => `${g.id}/${l.id} (${l.actor}, sol ${l.placement.groundY} %, x ${l.placement.xRange.join("–")} %, échelle ${l.placement.scale} %${l.path ? `, trajet ${l.path.fromX}→${l.path.toX} % en ${l.path.s} s ${l.path.loop}` : ""}${l.visibleIn.length < 2 ? `, ${l.visibleIn[0]} seulement` : ""})`));
+    if (acts.length) out.push(`- Acteurs : ${acts.join(" · ")}`);
+    if (b.nightPolicy.startsWith("pair:")) out.push(`- La nuit de ${b.id} est la plaque de nuit de ${b.nightPolicy.slice(5)} (édition de la plaque de jour de ${b.id}) et ses découpes : ce sont les étapes « night » ci-dessous.`);
     out.push("");
     let n = 0;
-    for (const g of group) for (const x of lines.filter((l) => l.backgroundId === g.id)) {
-      n += 1;
-      out.push(`### ${n}. ${x.id} — ${x.variant === "both" ? "jour + nuit" : x.variant}`, "");
-      out.push(`- Mode : ${x.endpoint === "edits" ? `**édition** — joindre \`${x.inputImage}\`` : "nouvelle image"} · taille ${x.size} · fond **${x.background}** · qualité high · PNG`);
-      out.push(`- Source : \`${x.source}\``, `- Export : ${exportText(x.export, x.output)}`, "", "```text", x.prompt, "```", "");
-    }
+    for (const g of group) for (const x of lines.filter((l) => l.backgroundId === g.id)) stepBlock(out, ++n, x);
   }
   return out.join("\n");
 }

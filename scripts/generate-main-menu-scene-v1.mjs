@@ -10,14 +10,22 @@
 // public/ (and `n: 1` its `.night.webp` variant), so the menu never requests art that
 // has not been delivered. Rerun after delivering art.
 //
-// Usage: node scripts/generate-main-menu-scene-v1.mjs [--check]
+// With --manifest art-source/main-menu-backgrounds-v1/manifest.v2.json (plate-first GPT Image plan) the boxes and
+// files come from v2: role layers l0-l3 are full frame (box [0,0,100,100]) and use their day file; `n: 1` when the
+// night file is the `.night.webp` sibling, `ns` (night url) when the night art lives elsewhere (pair backgrounds);
+// actor layers carry their sheet, `path` (fromX/toX/s/loop/pause/dir) and `vis` (day|night) when restricted.
+//
+// Usage: node scripts/generate-main-menu-scene-v1.mjs [--check] [--manifest <path>] [--out <path>]
 import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const manifestPath = path.join(root, "art-source/main-menu-backgrounds-v1/manifest.v1.json");
-const outPath = path.join(root, "app/game/data/mainMenuSceneV1.json");
+const argValue = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
+const manifestRel = argValue("--manifest") ?? "art-source/main-menu-backgrounds-v1/manifest.v1.json";
+const manifestPath = path.resolve(root, manifestRel);
+const outPath = path.resolve(root, argValue("--out") ?? "app/game/data/mainMenuSceneV1.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+const isV2 = manifest.version === 2;
 const shared = new Map((manifest.sharedLibrary ?? []).map(entry => [entry.id, entry]));
 const RENDERED = new Set(["static", "drift", "sheet", "scroll", "pulse"]);
 const KEY = /^[a-z0-9]+(?:[-:][a-z0-9]+)*$/;
@@ -52,6 +60,7 @@ const backgrounds = manifest.backgrounds.map(bg => {
     .filter(key => typeof key === "string" && KEY.test(key));
   const layers = [];
   for (const layer of bg.layers) {
+    if (isV2 && layer.variant === "night") continue; // read below as the night file of its day layer
     const type = layer.animation?.type ?? "static";
     if (!RENDERED.has(type)) continue; // emitter, event, shader: not rendered by V1
     const src = publicUrl(layer.file) ?? publicUrl(layer.ref ? shared.get(layer.ref)?.file : null);
@@ -60,7 +69,13 @@ const backgrounds = manifest.backgrounds.map(bg => {
     if (typeof layer.tint === "string") out.tint = layer.tint;
     if (typeof layer.opacity === "number") out.o = layer.opacity;
     if (exists(src)) out.d = 1;
-    if (layer.file && exists(nightUrl(src))) out.n = 1;
+    if (isV2 && layer.variant === "day") {
+      const night = publicUrl(bg.layers.find(l => l.id === layer.id && l.variant === "night")?.file);
+      if (night && night === nightUrl(src)) { if (exists(night)) out.n = 1; }
+      else if (night && exists(night)) out.ns = night;
+    } else if (layer.file && exists(nightUrl(src))) out.n = 1;
+    if (isV2 && layer.path) out.path = { fromX: layer.path.fromX, toX: layer.path.toX, s: layer.path.s, loop: layer.path.loop, pause: layer.path.pause ?? 0, dir: layer.path.dir };
+    if (isV2 && Array.isArray(layer.visibleIn) && layer.visibleIn.length === 1) out.vis = layer.visibleIn[0];
     layers.push(out);
   }
   const entry = { id: bg.id, loc, keys, v: bg.variant ?? "", layers };
@@ -68,7 +83,7 @@ const backgrounds = manifest.backgrounds.map(bg => {
   return entry;
 });
 
-const output = JSON.stringify({ version: 1, source: "art-source/main-menu-backgrounds-v1/manifest.v1.json", defaultId: "MMB-001", backgrounds }) + "\n";
+const output = JSON.stringify({ version: 1, source: path.relative(root, manifestPath).split(path.sep).join("/"), defaultId: "MMB-001", backgrounds }) + "\n";
 if (process.argv.includes("--check")) {
   const current = fs.existsSync(outPath) ? fs.readFileSync(outPath, "utf8") : "";
   if (current !== output) { console.error(`${path.relative(root, outPath)} is stale; rerun without --check.`); process.exit(1); }

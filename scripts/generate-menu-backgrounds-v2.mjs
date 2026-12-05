@@ -7,40 +7,53 @@
  *   node scripts/generate-menu-backgrounds-v2.mjs [options]
  *     --dry-run            print what would be done, no network, no file written (default when OPENAI_API_KEY is unset)
  *     --pilots             only the pilot lines (queue head)
- *     --only <ids>         comma list; a queue id (MMB-001/l0-sky@day, shared/sh-02-fog-band) or a prefix (MMB-001, shared/)
- *     --model <name>       Images API model (default gpt-image-2)
+ *     --only <ids>         comma list; a queue id (MMB-001/plate@day, MMB-001/l0-sky@day, shared/sh-02-fog-band, actors/ac-hunter-walk) or a prefix (MMB-001, shared/, actors/)
+ *     --model <name>       Images API model (default gpt-image-2.6-flare; gpt-image-2 rejects background=transparent)
  *     --limit <n>          stop after n API requests
  *     --force              regenerate even when the source PNG exists
  *     --no-export          do not write the WebP runtime files
  *     --export-only        no API call; export the sources that already exist
  *     --queue <path>       another queue file (JSONL)
  *     --verbose            print full prompts in dry-run
+ *     --record-existing    no API call; add the selected source PNGs that exist but are missing from sources.sha256.json
+ *                          (model recorded as --model-of-existing, default "unknown")
  *
  * Network: requests are sent only when OPENAI_API_KEY is set and --dry-run is absent.
- * OPENAI_API_KEY=proxy-injected (or any value starting with "proxy") sends a placeholder Authorization header;
- * a network proxy replaces it with the real key. The key is never printed. OPENAI_BASE_URL overrides https://api.openai.com/v1.
+ * Every request carries "Authorization: Bearer <OPENAI_API_KEY>"; behind the agent proxy use OPENAI_API_KEY=proxy-injected
+ * (the proxy replaces the placeholder) and start node with NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt.
+ * The key is never printed. OPENAI_BASE_URL overrides https://api.openai.com/v1.
  *
- * Resumable: a line whose source PNG exists is skipped (exported if its WebP is missing).
+ * Plate-first queue: per background and variant one opaque plate (generations, or an edit of a day plate), then four
+ * edits of that plate (l0-sky opaque, l1-l3 transparent). Plates have no runtime output.
+ * Resumable: a line whose source PNG exists is skipped (exported when its WebP is missing or older than the PNG).
  * An edit whose input PNG does not exist yet is deferred, not failed.
- * Request parameters: model, prompt, size, quality, background, output_format, n=1 (+ image for edits).
+ * Request parameters: model, prompt, size, quality, background, output_format, n=1. Edits: multipart POST
+ * /images/edits with the input PNG as image[]; input_fidelity is not sent (unsupported).
  * A 4xx answer (other than 429) stops the run with the API message; 429/5xx are retried 3 times with backoff.
+ * Each generated PNG is recorded in art-source/main-menu-backgrounds-v1/sources.sha256.json
+ * (path -> sha256, bytes, model, created); the PNGs themselves stay out of git.
  *
- * Export (sharp, already in node_modules): central 16:9 band -> 2560x1440 -> layer box, or band -> runtime size,
+ * Export (sharp, already in node_modules): central 16:9 band -> 2560x1440 (role layers stay full frame; extras with
+ * export.fit = trim-contain are trimmed and fitted into their box), or band -> runtime size,
  * or sprite-sheet grid -> one horizontal strip. WebP quality 90, alphaQuality 100.
  *
  * Node built-ins + global fetch/FormData/Blob only (sharp is loaded dynamically for the export step).
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, basename, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_QUEUE = "art-source/main-menu-backgrounds-v1/generation-queue.v2.jsonl";
 const RUNTIME = [2560, 1440];
+/** Default Images API model (gpt-image-2 rejects background=transparent). */
+export const DEFAULT_MODEL = "gpt-image-2.6-flare";
+export const SOURCES_LEDGER = "art-source/main-menu-backgrounds-v1/sources.sha256.json";
 
 /** Parse argv into options. Exported for tests. */
 export function parseArgs(argv) {
-  const o = { dryRun: false, pilots: false, only: [], model: "gpt-image-2", limit: Infinity, force: false, export: true, exportOnly: false, queue: DEFAULT_QUEUE, verbose: false };
+  const o = { dryRun: false, pilots: false, only: [], model: DEFAULT_MODEL, limit: Infinity, force: false, export: true, exportOnly: false, queue: DEFAULT_QUEUE, verbose: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => { const v = argv[++i]; if (v === undefined || v.startsWith("--")) throw new Error(`${a} needs a value`); return v; };
@@ -54,6 +67,8 @@ export function parseArgs(argv) {
     else if (a === "--export-only") o.exportOnly = true;
     else if (a === "--queue") o.queue = next();
     else if (a === "--verbose") o.verbose = true;
+    else if (a === "--record-existing") o.recordExisting = true;
+    else if (a === "--model-of-existing") o.modelOfExisting = next();
     else if (a === "--help" || a === "-h") o.help = true;
     else throw new Error(`unknown option ${a}`);
   }
@@ -74,6 +89,26 @@ export function requestFields(line, model) {
   return { model, prompt: line.prompt, size: line.size, quality: line.quality ?? "high", background: line.background, output_format: line.output_format ?? "png", n: 1 };
 }
 
+/** Multipart field name of the input image of an edit. */
+export const EDIT_IMAGE_FIELD = "image[]";
+
+/** Ledger entry of one generated source PNG. Exported for tests. */
+export function ledgerEntry(buf, model, created) {
+  return { sha256: createHash("sha256").update(buf).digest("hex"), bytes: buf.length, model, created };
+}
+
+/** Merge one entry into a ledger object and return it with sorted keys (stable diffs). Exported for tests. */
+export function mergeLedger(ledger, path, entry) {
+  const all = { ...(ledger ?? {}), [path]: entry };
+  return Object.fromEntries(Object.keys(all).sort().map((k) => [k, all[k]]));
+}
+
+/** True when the runtime file must be (re)written from the source. Exported for tests. */
+export function needsExport({ force, srcExists, outExists, srcMtime, outMtime }) {
+  if (!srcExists) return false;
+  return force || !outExists || srcMtime > outMtime;
+}
+
 const abs = (p) => (isAbsolute(p) ? p : join(ROOT, p));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -81,15 +116,15 @@ class StopError extends Error {}
 
 async function callApi(line, o, key) {
   const base = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
-  const headers = {};
-  if (key) headers.Authorization = `Bearer ${key}`;
+  // always sent: behind the agent proxy the placeholder value is replaced by the real key
+  const headers = { Authorization: `Bearer ${key}` };
   const fields = requestFields(line, o.model);
   let url, body;
   if (line.endpoint === "edits") {
     url = `${base}/images/edits`;
     const form = new FormData();
     for (const [k, v] of Object.entries(fields)) form.append(k, String(v));
-    form.append("image", new Blob([readFileSync(abs(line.inputImage))], { type: "image/png" }), basename(line.inputImage));
+    form.append(EDIT_IMAGE_FIELD, new Blob([readFileSync(abs(line.inputImage))], { type: "image/png" }), basename(line.inputImage));
     body = form;
   } else {
     url = `${base}/images/generations`;
@@ -129,7 +164,16 @@ export async function exportLine(sharp, line) {
   let img;
   if (e.kind === "frame") {
     const band = await sharp(src).extract(e.band).resize(e.resize[0], e.resize[1], { kernel: "lanczos3", fit: "fill" }).png().toBuffer();
-    img = e.extract ? sharp(band).extract(e.extract) : sharp(band);
+    if (e.extract && e.fit === "trim-contain") {
+      // GPT Image ignores the requested placement and paints the element across the frame:
+      // trim the transparent margin and fit the element inside its box instead of cutting the box out.
+      const element = await sharp(band).trim({ threshold: 1 }).png().toBuffer();
+      const grounded = e.extract.top + e.extract.height >= e.resize[1] * 0.95;
+      img = sharp(element).resize(e.extract.width, e.extract.height, {
+        fit: "contain", position: grounded ? "bottom" : "centre", kernel: "lanczos3",
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      });
+    } else img = e.extract ? sharp(band).extract(e.extract) : sharp(band); // role layers: full frame
   } else if (e.kind === "band") {
     img = sharp(await sharp(src).extract(e.band).resize(e.size[0], e.size[1], { kernel: "lanczos3", fit: "fill" }).png().toBuffer());
   } else if (e.kind === "sheet") {
@@ -150,6 +194,7 @@ export async function exportLine(sharp, line) {
 }
 
 function describeExport(e) {
+  if (!e) return "no runtime export (plate)";
   if (e.kind === "frame") return `band ${e.band.width}x${e.band.height}@${e.band.top} -> ${RUNTIME.join("x")}${e.extract ? ` -> box ${e.extract.width}x${e.extract.height}@${e.extract.left},${e.extract.top}` : ""}`;
   if (e.kind === "band") return `band ${e.band.width}x${e.band.height}@${e.band.left},${e.band.top} -> ${e.size.join("x")}`;
   return `grid ${e.grid.cols}x${e.grid.rows} -> strip ${e.size.join("x")}`;
@@ -166,6 +211,20 @@ async function main() {
 
   const lines = readFileSync(abs(o.queue), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
   const todo = selectLines(lines, o);
+  if (o.recordExisting) {
+    const ledgerPath = abs(SOURCES_LEDGER);
+    let ledger = existsSync(ledgerPath) ? JSON.parse(readFileSync(ledgerPath, "utf8")) : {};
+    let added = 0;
+    for (const line of todo) {
+      if (ledger[line.source] || !existsSync(abs(line.source))) continue;
+      const st = statSync(abs(line.source));
+      ledger = mergeLedger(ledger, line.source, ledgerEntry(readFileSync(abs(line.source)), o.modelOfExisting ?? "unknown", st.mtime.toISOString()));
+      added++;
+    }
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 1) + "\n");
+    console.log(`recorded ${added} existing source(s) in ${SOURCES_LEDGER}`);
+    return;
+  }
   let sharp = null;
   if (o.export && !dry) {
     try { sharp = (await import("sharp")).default; } catch { console.warn("sharp not found: export step skipped (TODO: crop/resize/WebP by hand, see PILOTES_GPT_IMAGE.md)."); }
@@ -179,8 +238,8 @@ async function main() {
     if (dry) {
       const state = have && !o.force ? "exists, skip" : needInput && !existsSync(abs(line.inputImage)) ? `waits for ${line.inputImage}` : "would request";
       console.log(`#${line.seq} ${line.id} [${state}] POST /images/${line.endpoint} size=${line.size} background=${line.background} quality=${line.quality}${needInput ? ` image=${line.inputImage}` : ""}`);
-      console.log(`    -> ${line.source} -> ${describeExport(line.export)} -> ${line.output}`);
-      console.log(o.verbose ? line.prompt.replace(/^/gm, "    | ") : `    | ${line.prompt.split("\n").find((l) => /^(Layer request|Element|Change only):/.test(l)) ?? line.prompt.slice(0, 120)}`);
+      console.log(`    -> ${line.source} -> ${describeExport(line.export)}${line.output ? ` -> ${line.output}` : ""}${line.dependsOn?.length ? ` (after ${line.dependsOn.join(", ")})` : ""}`);
+      console.log(o.verbose ? line.prompt.replace(/^/gm, "    | ") : `    | ${line.prompt.split("\n").find((l) => /^(Actor|Element|Composition|Changes)/.test(l))?.slice(0, 160) ?? line.prompt.slice(0, 160)}`);
       if (have && !o.force) stats.skipped++; else if (state.startsWith("waits")) stats.deferred++; else stats.requested++;
       continue;
     }
@@ -199,9 +258,13 @@ async function main() {
       mkdirSync(dirname(out), { recursive: true });
       writeFileSync(`${out}.tmp`, png);
       renameSync(`${out}.tmp`, out);
+      const ledgerPath = abs(SOURCES_LEDGER);
+      const ledger = existsSync(ledgerPath) ? JSON.parse(readFileSync(ledgerPath, "utf8")) : {};
+      writeFileSync(ledgerPath, JSON.stringify(mergeLedger(ledger, line.source, ledgerEntry(png, o.model, new Date().toISOString())), null, 1) + "\n");
       stats.generated++;
     } else if (have) stats.skipped++;
-    if (sharp && existsSync(abs(line.source)) && (o.force || !existsSync(abs(line.output)))) {
+    const srcExists = existsSync(abs(line.source)), outExists = !!line.output && existsSync(abs(line.output));
+    if (sharp && line.export && line.output && needsExport({ force: o.force, srcExists, outExists, srcMtime: srcExists ? statSync(abs(line.source)).mtimeMs : 0, outMtime: outExists ? statSync(abs(line.output)).mtimeMs : 0 })) {
       await exportLine(sharp, line);
       stats.exported++;
       console.log(`  exported ${line.output}`);

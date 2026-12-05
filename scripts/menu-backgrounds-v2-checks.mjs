@@ -41,13 +41,90 @@ export function checkDayNightPairs(m) {
   return errs;
 }
 
-/** Generated layers (backgrounds + shared) have unique runtime files and unique source PNGs. */
+/** Generated images (plates, layers, shared, actors) have unique runtime files and unique source PNGs. */
 export function checkUniqueFiles(m) {
   const errs = [];
   const files = new Map(), sources = new Map();
   const add = (map, key, who, kind) => { if (!key) return errs.push(`${who}: missing ${kind}`); if (map.has(key)) errs.push(`${kind} ${key} used by ${map.get(key)} and ${who}`); else map.set(key, who); };
   for (const s of m.sharedLibrary) if (s.generated) { add(files, s.output, s.id, "file"); add(sources, s.source, s.id, "source"); }
-  for (const b of m.backgrounds) for (const l of b.layers) if (l.generated) { const who = `${b.id}/${l.id}@${l.variant}`; add(files, l.file, who, "file"); add(sources, l.source, who, "source"); }
+  for (const a of m.actorLibrary ?? []) if (a.generated) { add(files, a.file, a.id, "file"); add(sources, a.source, a.id, "source"); }
+  for (const b of m.backgrounds) {
+    for (const p of b.plates ?? []) add(sources, p.source, `${b.id}/plate@${p.variant}`, "source");
+    for (const l of b.layers) if (l.generated) { const who = `${b.id}/${l.id}@${l.variant}`; add(files, l.file, who, "file"); add(sources, l.source, who, "source"); }
+  }
+  return errs;
+}
+
+const FULL = (box) => Array.isArray(box) && box.length === 4 && box[0] === 0 && box[1] === 0 && box[2] === 100 && box[3] === 100;
+/**
+ * Plate-first contract: every role layer is full frame; each generated role layer is an edit of its own
+ * background's plate for the same variant (l0-sky opaque, l1-l3 transparent, no box crop at export);
+ * night plates are edits of a day plate; a variant without its own plate takes all its role layers from elsewhere.
+ */
+export function checkPlateFirst(m) {
+  const errs = [];
+  const plateSources = new Map();
+  for (const b of m.backgrounds) for (const p of b.plates ?? []) plateSources.set(p.source, { bg: b.id, variant: p.variant });
+  for (const b of m.backgrounds) {
+    const plates = b.plates ?? [];
+    for (const p of plates) {
+      if (p.gpt?.background !== "opaque") errs.push(`${b.id}/plate@${p.variant}: plate must be opaque`);
+      if (p.variant === "night") {
+        const src = plateSources.get(p.gpt?.inputImage);
+        if (p.gpt?.endpoint !== "edits" || !src || src.variant !== "day") errs.push(`${b.id}/plate@night: must be an edit of a day plate`);
+      } else if (p.variant === "day") {
+        if (p.gpt?.endpoint === "edits" && plateSources.get(p.gpt.inputImage)?.variant !== "day") errs.push(`${b.id}/plate@day: derived plate must edit a day plate`);
+      } else errs.push(`${b.id}: plate variant ${p.variant}`);
+    }
+    for (const l of b.layers) {
+      if (!ROLE.test(l.id)) continue;
+      const who = `${b.id}/${l.id}@${l.variant}`;
+      if (!FULL(l.box)) errs.push(`${who}: role layer box must be [0,0,100,100], got ${JSON.stringify(l.box)}`);
+      if (!l.generated) continue;
+      const own = plates.find((p) => p.variant === l.variant);
+      if (!own) { errs.push(`${who}: generated but ${b.id} has no ${l.variant} plate`); continue; }
+      if (l.gpt?.endpoint !== "edits" || l.gpt?.inputImage !== own.source) errs.push(`${who}: must be an edit of ${own.source}`);
+      const want = l.id === "l0-sky" ? "opaque" : "transparent";
+      if (l.gpt?.background !== want) errs.push(`${who}: background must be ${want}`);
+      if (l.export?.extract) errs.push(`${who}: full-frame cut must not be cropped to a box at export`);
+    }
+    for (const v of ["day", "night"]) {
+      const roles = b.layers.filter((l) => ROLE.test(l.id) && l.variant === v);
+      if (roles.some((l) => l.generated) !== plates.some((p) => p.variant === v)) errs.push(`${b.id}: ${v} plate and ${v} cuts must come together`);
+    }
+  }
+  return errs;
+}
+
+/** Living actors: 1-3 per background, from the actor library, sane placement/path, xenomorphs only on canon places. */
+export function checkActors(m) {
+  const errs = [];
+  const lib = new Map((m.actorLibrary ?? []).map((a) => [a.id, a]));
+  const xenoOk = new Set(m.xenoCanonBackgrounds ?? []);
+  const num = (x, lo, hi) => typeof x === "number" && Number.isFinite(x) && x >= lo && x <= hi;
+  for (const a of lib.values()) {
+    if (a.generated && !(a.frames >= 2 && a.fps > 0 && Array.isArray(a.cell))) errs.push(`actor ${a.id}: frames/fps/cell missing`);
+    if (!a.generated && !a.shared) errs.push(`actor ${a.id}: neither generated nor shared`);
+  }
+  for (const b of m.backgrounds) {
+    const acts = b.layers.filter((l) => l.role === "actor");
+    if (acts.length < 1 || acts.length > 3) errs.push(`${b.id}: expected 1-3 actors, got ${acts.length}`);
+    for (const l of acts) {
+      const who = `${b.id}/${l.id}`;
+      const a = lib.get(l.actor);
+      if (!a) { errs.push(`${who}: unknown actor ${l.actor}`); continue; }
+      if (l.file !== a.file) errs.push(`${who}: file differs from actor library`);
+      if (a.xeno && !xenoOk.has(b.id)) errs.push(`${who}: xenomorph actor outside a canon place`);
+      if (l.variant !== "both" || !Array.isArray(l.visibleIn) || !l.visibleIn.length || l.visibleIn.some((v) => v !== "day" && v !== "night")) errs.push(`${who}: bad variant/visibleIn`);
+      const p = l.placement;
+      if (!p || !num(p.groundY, 0, 100) || !num(p.scale, 0.5, 40) || !Array.isArray(p.xRange) || !num(p.xRange[0], 0, 100) || !num(p.xRange[1], p.xRange[0], 100)) errs.push(`${who}: bad placement`);
+      if (l.animation?.type !== "sheet" || l.animation.frames !== a.frames) errs.push(`${who}: animation must be the actor sheet`);
+      if (l.path) {
+        const q = l.path;
+        if (!num(q.fromX, 0, 100) || !num(q.toX, 0, 100) || q.fromX === q.toX || !num(q.s, 0.5, 600) || !num(q.pause ?? 0, 0, 600) || !["pingpong", "wrap"].includes(q.loop) || q.dir !== (q.toX > q.fromX ? "right" : "left")) errs.push(`${who}: bad path ${JSON.stringify(q)}`);
+      }
+    }
+  }
   return errs;
 }
 
@@ -71,6 +148,8 @@ export function checkQueueMatchesManifest(m, lines) {
   const errs = [];
   const want = new Map();
   for (const s of m.sharedLibrary) if (s.generated) want.set(`shared/${s.id}`, { prompt: s.fullPrompt, size: s.gpt.size, background: s.gpt.background, output: s.output, source: s.source });
+  for (const a of m.actorLibrary ?? []) if (a.generated) want.set(`actors/${a.id}`, { prompt: a.fullPrompt, size: a.gpt.size, background: a.gpt.background, output: a.file, source: a.source });
+  for (const b of m.backgrounds) for (const p of b.plates ?? []) want.set(`${b.id}/plate@${p.variant}`, { prompt: p.fullPrompt, size: p.gpt.size, background: p.gpt.background, output: null, source: p.source, inputImage: p.gpt.inputImage ?? null });
   for (const b of m.backgrounds) for (const l of b.layers) if (l.generated) want.set(`${b.id}/${l.id}@${l.variant}`, { prompt: l.fullPrompt, size: l.gpt.size, background: l.gpt.background, output: l.file, source: l.source, inputImage: l.gpt.inputImage ?? null });
   const seen = new Set();
   for (const x of lines) {
@@ -78,7 +157,7 @@ export function checkQueueMatchesManifest(m, lines) {
     seen.add(x.id);
     const w = want.get(x.id);
     if (!w) { errs.push(`queue: ${x.id} not in manifest`); continue; }
-    for (const k of ["prompt", "size", "background", "output", "source"]) if (x[k] !== w[k]) errs.push(`queue: ${x.id} ${k} differs from manifest`);
+    for (const k of ["prompt", "size", "background", "output", "source"]) if ((x[k] ?? null) !== (w[k] ?? null)) errs.push(`queue: ${x.id} ${k} differs from manifest`);
     if ("inputImage" in w && (x.inputImage ?? null) !== w.inputImage) errs.push(`queue: ${x.id} inputImage differs from manifest`);
     if (x.quality !== "high") errs.push(`queue: ${x.id} quality must be high`);
   }
@@ -86,16 +165,26 @@ export function checkQueueMatchesManifest(m, lines) {
   return errs;
 }
 
-/** All pilot lines come before the first non-pilot line; edits come after the line producing their input. */
+/**
+ * All pilot lines come before the first non-pilot line; edits come after the line producing their input and
+ * name it in dependsOn; a background's day plate comes before its night plate.
+ */
 export function checkQueueOrder(lines) {
   const errs = [];
   let firstNon = -1;
   lines.forEach((x, i) => { if (!x.pilot && firstNon < 0) firstNon = i; if (x.pilot && firstNon >= 0) errs.push(`queue: pilot ${x.id} at line ${i + 1} after non-pilot line ${firstNon + 1}`); });
   if (!lines.some((x) => x.pilot)) errs.push("queue: no pilot line");
-  const done = new Set();
+  const done = new Map();
   for (const x of lines) {
     if (x.inputImage && !done.has(x.inputImage)) errs.push(`queue: ${x.id} needs ${x.inputImage} before it is produced`);
-    done.add(x.source);
+    if (x.inputImage && done.has(x.inputImage) && !(x.dependsOn ?? []).includes(done.get(x.inputImage))) errs.push(`queue: ${x.id} dependsOn must name ${done.get(x.inputImage)}`);
+    if (x.endpoint === "edits" && !x.inputImage) errs.push(`queue: ${x.id} is an edit without inputImage`);
+    done.set(x.source, x.id);
+  }
+  const at = new Map(lines.map((x, i) => [x.id, i]));
+  for (const x of lines) if (x.layerId === "plate" && x.variant === "night") {
+    const day = at.get(`${x.backgroundId}/plate@day`);
+    if (day !== undefined && day > at.get(x.id)) errs.push(`queue: ${x.id} comes before its day plate`);
   }
   return errs;
 }
@@ -127,7 +216,7 @@ export function checkNativeSizes(lines) {
 /** Run every check. */
 export function checkAll(m, lines) {
   return [
-    ...checkBackgroundCount(m), ...checkDayNightPairs(m), ...checkUniqueFiles(m), ...checkSceneKeys(m),
+    ...checkBackgroundCount(m), ...checkDayNightPairs(m), ...checkUniqueFiles(m), ...checkSceneKeys(m), ...checkPlateFirst(m), ...checkActors(m),
     ...checkQueueMatchesManifest(m, lines), ...checkQueueOrder(lines), ...checkPromptSyntax(lines), ...checkNativeSizes(lines)
   ];
 }
