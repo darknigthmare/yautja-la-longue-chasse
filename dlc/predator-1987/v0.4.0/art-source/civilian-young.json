@@ -1,0 +1,34 @@
+{
+  "id": "civilian-young",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create ONE neutral full-body transparent 2D game character sprite based on the young bystander in the WHITE T-SHIRT in the supplied Predator (1987) coastal village frame. This is a peaceful fully dressed child NPC: loose plain white short-sleeve crewneck t-shirt, straight dark brown long trousers, short dark hair, medium tan skin, plain worn shoes, ordinary child proportions. Standing relaxed with hands empty at sides, 3/4 side view facing right; no weapons, no dangerous interaction, no injuries, no adult proportions, no exaggerated caricature. Preserve visible simple costume and silhouette, don't add jewelry or invented insignia. Head and both feet entirely visible with clear transparent margin. High detail painted semi-realistic 2D videogame sprite, muted natural colors, neutral light, crisp contour. No background, no ground shadow, no halo, no text, no other person. True transparent alpha.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-016.jpg",
+      "filename": "predator1-bluray-016.jpg",
+      "sha256": "2ae230e1695a32addec02526cefeaab7a6a54c97a7fee312b93e66f0c83e32d7"
+    }
+  ],
+  "file": "assets/civilian-young.png",
+  "generatedSourceBasename": "exec-f59935e9-de5c-4a09-933a-70f26bd83d0e.png",
+  "sha256": "b252e213433981cfba85621a68da84415cc51a1a27c5fb1ade84dcb9611974f6",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 319,
+    "y": 24,
+    "width": 381,
+    "height": 1493
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": []
+}

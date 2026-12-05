@@ -1,0 +1,30 @@
+{
+  "id": "blast-aftermath-background",
+  "label": "Jungle après autodestruction",
+  "generator": "OpenAI image_gen builtin (recovered prior output)",
+  "createdAt": "2026-12-05",
+  "prompt": null,
+  "promptRecoveryNote": "La sortie native est retrouvée; le texte exact du prompt précédent n’est pas récupéré. Aucun prompt ne lui est attribué rétroactivement.",
+  "transparentRequested": false,
+  "references": [
+    {
+      "role": "film-screencap-reviewed-on-recovery",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-637.jpg",
+      "sha256": "3e1ce4edbed40ecbcb31386e4afd8933aadbc65a7c26fb772d7d47eea2bab080"
+    }
+  ],
+  "file": "assets/blast-aftermath-background.png",
+  "generatedSourceBasename": "exec-71e5717a-a4b6-4221-844f-d968618e5780.png",
+  "sha256": "85e07b9020177c795d5ea86b0a9c1b313e64acb0f81aefe16059a0bfc18efdbd",
+  "width": 1672,
+  "height": 941,
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Fond statique reconstruit, correspondant au cadrage du plan 637; le personnage est rendu séparément.",
+    "La géométrie des zones hors champ et la fumée animée ne sont pas couvertes."
+  ]
+}

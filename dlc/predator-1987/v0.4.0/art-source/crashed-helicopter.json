@@ -1,0 +1,47 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "crashed-helicopter",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: one independent transparent 2D game prop, the wrecked helicopter hanging in the canopy in Predator (1987). Image 1 is the exact film wreck reference. Create the damaged dark olive helicopter cabin/fuselage seen tangled on its side and partly upside down: angular glass cockpit, broken window frames, open torn side door, bent thin tubular landing skids, ragged metal edges and severed short tail remains. Preserve the reference's irregular damaged silhouette, dark gray-olive metal and rust/dirt; do NOT draw a clean intact Huey or add an intact long tail and complete rotor. Remove the human and the entire forest. Retain a SMALL amount of the vine/leaf tangles attached directly to the wreck as part of this prop, no surrounding tree, ground or background. Image 2 gives the refined hand-painted realistic game style only, never its character, armor, grid, halo or lighting. Isolate ONE full wreck, horizontally centered in a mild side/three-quarter game view matching the pictured tilt, wholly visible with at least 8 percent empty transparent margin all around. Thin controlled edges, detailed rivets and weathered material, neutral diffuse light, no cast floor shadow. Real alpha transparency, no scene, no white/black background, no checkerboard pixels, no text, label, border, grid, extra view or other object. Reconstruction of occluded wreck surfaces should stay restrained and consistent with the photographed damage.",
+  "reference_images": [
+    "predator1-bluray-075.jpg",
+    "game-art-style.png"
+  ],
+  "reference_role": "Inspected film captures identify object shape and materials; game-art-style.png is rendering style only.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-d0325d4f-a277-49ec-8f95-b3c6fe19053e.png",
+  "output": "assets/crashed-helicopter.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "Wreck orientation and occluded interior reconstructed for use as one lateral prop.",
+    "Complete tail and original pre-crash model are not verified; retained truncated wreck profile."
+  ],
+  "file_verification": {
+    "id": "crashed-helicopter",
+    "pixelSize": [
+      1660,
+      948
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      76,
+      46,
+      1584,
+      897
+    ],
+    "sha256": "4bca724c7b634189c536f9bea8da640ead83ebdd456b25a58806d17d16571651",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-075.jpg"
+  ]
+}

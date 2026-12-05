@@ -1,0 +1,67 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "fern-cluster",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: ONE independent transparent 2D jungle undergrowth prop for the Predator (1987) DLC, identifier fern-cluster. Image 1 is the film reference: match the low feather-shaped green fronds at the lower left and in the understory around the trunks, with long arching central ribs and many slim narrow pointed leaflets on both sides. Build one compact low natural cluster of several such fronds arising from a small obscured central crown, the outer fronds bowing sideways and a few rising in the middle; asymmetrical and layered as the film foliage, not a decorative houseplant. The exact species is not established; preserve the observed feather-frond silhouette rather than adding complex lace-like fern branches. Image 2 controls ONLY detailed realistic hand-painted 2D game vegetation surfaces. Dark and mid desaturated jungle greens, subtle gray-green rib highlights, a few brown tips. Ground-height front/lateral view for a side-scroller, root crown at bottom, full frond tips inside canvas with at least 8 percent clear margin. True alpha transparency between every leaflet. No pot, soil mound, ground tile, trunk, branches, hanging moss, people, bodies, animals, background, shadow, label or spritesheet. This isolated cluster arrangement is an adaptation of observed undergrowth, not an exact full plant copied from the film.",
+  "reference_images": [
+    "predator1-bluray-105.jpg",
+    "camp-palm-screen.png"
+  ],
+  "reference_role": "First image is an inspected film frame identifying the prop or vegetation morphology; the existing game PNG controls rendering style only. Occluded construction and isolated grouping are identified in inferences.",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-4656b421-48a8-46b6-bf2b-c2297444e754.png",
+  "output": "assets/fern-cluster.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "The reference confirms long feather-like fronds in the jungle understory, but their botanical species is not established; fern-cluster is a gameplay asset identifier.",
+    "The isolated root crown, number and full arrangement of fronds are reconstructed because the plants overlap the wider set.",
+    "Single still vegetation cluster; wind and collision states remain runtime adaptations."
+  ],
+  "scene_context": "Jungle understory around the earlier-team discovery and other visually compatible jungle traversal areas.",
+  "file_verification": {
+    "id": "fern-cluster",
+    "pixelSize": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      69,
+      52,
+      1708,
+      859
+    ],
+    "sha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-105.jpg"
+  ],
+  "reference_files": [
+    {
+      "path": "/workspace/scratch/0d37993f2377/reference_research/predator1-bluray-105.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-105.jpg",
+      "sha256": "e69c5af15d8657aa9c7ec8feb417dcb453f001ba398cb692fa0681c70a35a18c",
+      "role": "inspected film reference"
+    },
+    {
+      "path": "/workspace/scratch/10018636996b/yautja/dlc/predator-1987/v0.4.0/assets/camp-palm-screen.png",
+      "url": null,
+      "sha256": "c22a48980c07bc8219fbaacd4d115ef62bc85a0418f5b7a376fa4353f6f84d4d",
+      "role": "existing game art rendering style only"
+    }
+  ],
+  "assistant_visual_inspection": {
+    "completed": true,
+    "notes": "Single complete prop inspected after generation. No person, labels, sprite sheet or scene background. Visible alpha bounds remain within canvas. This does not establish exact measurements or concealed film details."
+  }
+}

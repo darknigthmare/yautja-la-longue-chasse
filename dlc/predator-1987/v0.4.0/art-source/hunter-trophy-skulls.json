@@ -1,0 +1,43 @@
+{
+  "id": "hunter-trophy-skulls",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one transparent standalone 2D game scene prop guided by the cleaned bone trophies in reference image 1 from Predator (1987). Match the three weathered human skulls grouped closely together in the Hunter's resting place: pale old ivory and gray-brown bone, dark eye sockets, natural anatomical proportions, dry cleaned bone only. One three-skull arrangement resting on a very small dark woven rope support, seen from slightly above and in front as in the film. Image 2 is ONLY the detailed hand-painted rope/material finish for the game. Preserve irregular spacing and varied tilt, no repetitive identical copies, no extra skulls, no spine, no flesh or blood. Remove the Predator, limbs, forest and large tree branch from the shot; only the grouped trophy prop and small supporting woven patch. No decorative candles, fantasy shrine or labels. Full silhouette with margins, muted neutral light, finely painted realistic 2D sprite. True transparent alpha.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-537.jpg",
+      "sha256": "072b3c4fcb7f416ecbde2ba3189c1262899dc16c78956f29ea53d0b42b7b83cc"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50"
+    }
+  ],
+  "file": "assets/hunter-trophy-skulls.png",
+  "generatedSourceBasename": "exec-587bd3a7-9217-42f4-8159-937666d09160.png",
+  "sha256": "97aec5b2c95902d9b6dda27cc5442251443933c5e8176977814e9883ba19a0d0",
+  "width": 1754,
+  "height": 897,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 211,
+    "y": 24,
+    "width": 1307,
+    "height": 815
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
+    "Pose fixe; aucun mouvement dessiné image par image."
+  ],
+  "label": "Jungle Hunter — crânes sur filet"
+}

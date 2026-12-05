@@ -1,0 +1,61 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "mac-hunt",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: transparent independent sprite for Predator (1987). MAC ELIOT (Bill Duke, 1987), later jungle hunt after loss of Blain, exactly the bald uncovered look in inspected film320 and IMFDBM60E3-7. Tall strong-built Black adult man, recognizable long clean-shaven head, completely BALD with NO CAP, dark stern face with faded black camouflage smears, worried focused expression. Woodland camouflage COLLARED LONG-SLEEVE FIELD SHIRT, sleeves rolled only to forearms; dark black/olive tactical web vest with plain rectangular flap pouches and shoulder holster, woodland camouflage fatigue trousers, dark belt, black fingerless gloves, black/olive jungle boots. Hold his black SHORT-BARREL M60E3 machine gun low at waist, muzzle to RIGHT, with large rectangular receiver, buttstock, vertical foregrip below the barrel, short barrel and front sight, and brass ammunition belt entering side. Preserve period M60E3 silhouette, not a minigun or M16. One hand at rear pistol grip and one supporting front foregrip. No headgear, sunglasses, bare torso, modern optics, rails or modern tactical armor. STYLE AND DELIVERY: one refined semi-realistic hand-painted high-definition 2D game character sprite, fine precise dark contours, realistic anatomy, earthy film colors, neutral daylight on the person. Entire character in a neutral alert standing three-quarter view facing screenRIGHT. Full figure, boots, weapon and any backpack COMPLETELY in frame with ample EMPTY transparent margin: do not let hat, feet or muzzle touch the edges. Actual transparent alpha outside silhouette. No ground, floor shadow, glow, halo, mist, scene, jungle, text, label, caption, grid or extra pose. Static state only, no firing or motion.",
+  "reference_images": [
+    "predator1-bluray-320.jpg",
+    "predator1-bluray-375.jpg",
+    "imfdb-PredatorM60E3-7.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-320.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-375.jpg",
+    "https://www.imfdb.org/images/1/1c/PredatorM60E3-7.jpg"
+  ],
+  "reference_role": "Inspected primary film captures: identity, clothing and weapon; new standing pose reconstructed.",
+  "film_state": "After Blain's death and into the night/hunt: bare shaved head, long-sleeve camouflage uniform and M60E3.",
+  "suggested_chapters": [
+    "H08-after-blain",
+    "H09",
+    "H10"
+  ],
+  "chapter_boundary_status": "Suggested from observed costume states, not exact frame-timed transitions.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-def31f7a-7f63-41d4-b85a-41f1bbf3d56e.png",
+  "output": "assets/mac-hunt.png",
+  "copy_policy": "Byte-identical native image_gen output; no programmatic pixel processing, crop, resizing or background extraction.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "pose": "Full-body static neutral alert three-quarter facing screen right; no animation claimed.",
+  "inferences": [
+    "Full neutral standing pose reconstructed from cropped film captures.",
+    "Lower uniform and vest arrangement use adjacent mission continuity."
+  ],
+  "remaining_fidelity_review": [
+    "Exact weapon silhouette, gear arrangement and costume transition need human art review."
+  ],
+  "technical_observation": {
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "transparent_pixels": 1003406,
+    "bounds_alpha_gt_16": [
+      91,
+      6,
+      960,
+      1529
+    ],
+    "bounds_alpha_gt_128": [
+      92,
+      7,
+      959,
+      1528
+    ],
+    "sha256": "5aa30fe9e153427aaf2d1aeaf596c8f6fe6146abfb8ed032539688e9f7320bb9"
+  }
+}

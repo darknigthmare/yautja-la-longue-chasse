@@ -1,0 +1,48 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "poncho-civilian",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: single transparent full-body 2D game character sprite for Yautja The Long Hunt, Predator (1987) DLC. Create Jorge 'Poncho' Ramirez (Richard Chaves, 1987 appearance) in the CIVILIAN ARRIVAL outfit visible in the provided reference: short neat dark hair, clean-shaven angular face, large dark thick-frame aviator sunglasses, white short-sleeve open-collar polo with a broad muted grey horizontal stripe across chest and both sleeves, thin muted pink/red lines bordering the grey stripe, white collar. Small silver cross pendant at open neck. Shirt tucked into straight dark grey-blue jeans/trousers with dark belt and silver buckle. Plain dark low shoes. Keep the specific white/grey/red polo pattern, no camouflage. Natural lean athletic adult proportions. One whole figure only, standing neutral relaxed 3/4 side pose facing screen RIGHT, hands empty and slightly apart from torso, both complete feet visible with transparent margin all around. Match game-art-style in refined hand-painted realistic 2D sprite style: fine crisp dark edges, textured material shading, warm subdued highlights, not a photograph and not cartoon chibi. Neutral diffuse light; transparent alpha background and no cast floor shadow. No helicopter, floor, environment, weapon, text, label, grid, multiple views or second figure.",
+  "reference_images": [
+    "poncho-arrives-in-civilian-clothes.webp",
+    "game-art-style.png"
+  ],
+  "reference_role": "Inspected film captures identify character/outfit; game-art-style.png is rendering style only.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-43d585a2-a3a3-4955-9ed2-1665fae79ed1.png",
+  "output": "assets/poncho-civilian.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "pose": "single neutral full body, 3/4 facing screen right",
+  "inferences": [
+    "Neutral standing pose reconstructed for game use.",
+    "Shoes and portions of lower legs not confirmed by the close/medium film references."
+  ],
+  "technical_observation": {
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "transparent_pixels": 1103325,
+    "bounds_alpha_gt_16": [
+      238,
+      10,
+      759,
+      1530
+    ],
+    "bounds_alpha_gt_128": [
+      238,
+      12,
+      759,
+      1530
+    ],
+    "sha256": "2dc7502cd7c67d853b0b18412f78a3425d395f733de3cc8e26d4056ecc37df89"
+  },
+  "source_urls": [
+    "https://www.avpcentral.com/images/poncho-ramirez/poncho-arrives-in-civilian-clothes.webp"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "id": "guerrilla-hut-burned",
+  "asset_id": "guerrilla-hut-burned",
+  "created_on": "2026-12-05",
+  "createdAt": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparentRequested": true,
+  "transparent_background_requested": true,
+  "prompt": "Use case: precise-object-edit. Asset type: ONE independent transparent 2D game prop, the damaged/burned state of the existing Predator (1987) guerrilla camp hut. Image 1 is the exact edit target. Keep its full footprint, overall width, mostly front-facing camera, doorway position at left, vertical support post positions, open windows, low broad palm-thatch pitched roof geometry, simple bamboo/reed half-wall construction, scale and realistic hand-painted rendering. Images 2 and 3 are film context showing camp huts burning after the raid; use their charred timber, scorched thatch and smoke-darkened materials as a conservative visual reference. Change only the hut damage state: blacken and scorch the thatch and wall panels unevenly, remove limited sections of thatch to expose wooden roof laths, partly break one central bamboo half-wall, and add a small amount of collapsed charred straw and splinters directly against the hut base within its footprint. Keep most main supporting posts and broad silhouette so this remains a readable state swap of image 1, no new architecture, no stone ruins, no elaborate wreckage. Show the post-fire static state with NO flames, NO smoke cloud, NO VFX or glow; these are separate runtime layers. This damage pattern is a gameplay reconstruction, not an exact shot recreation. Entire hut stays inside frame with a clear transparent margin. Preserve true alpha background including doorway and open windows. No surrounding ground plate, jungle, trees, people, bodies, weapons, vehicles, black canvas, checkerboard, caption, text, watermark, extra props, multiple views or sprite sheet. One independent complete PNG.",
+  "reference_images": [
+    "guerrilla-hut.png",
+    "predator1-bluray-145.jpg",
+    "predator1-bluray-147.jpg"
+  ],
+  "references": [
+    {
+      "file": "guerrilla-hut.png",
+      "role": "edit-target",
+      "url": null,
+      "sha256": "63a32174e5505843d9dac1750fe1af132b7d4f50202333656df5f187900b7449",
+      "repositoryPath": "dlc/predator-1987/v0.4.0/assets/guerrilla-hut.png"
+    },
+    {
+      "file": "predator1-bluray-145.jpg",
+      "role": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-145.jpg",
+      "sha256": "66cf03425fa55af88201af126f5bf5e523b939d87d25d2b8cec6bd8c471fcfa2"
+    },
+    {
+      "file": "predator1-bluray-147.jpg",
+      "role": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-147.jpg",
+      "sha256": "1ad830e27f91b46726f6dd2f4a15ae83bb741fbf5ac74d1474af4e86b6168a80"
+    }
+  ],
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-145.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-147.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-145.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-147.jpg"
+  ],
+  "generatedSourceBasename": "exec-edfb919d-3b78-44cd-83e3-c6f86bc2ba40.png",
+  "generated_source": "/workspace/scratch/10018636996b/generated_images/exec-edfb919d-3b78-44cd-83e3-c6f86bc2ba40.png",
+  "file": "assets/guerrilla-hut-burned.png",
+  "output": "assets/guerrilla-hut-burned.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "sha256": "34edb5454c956a71613020c8a53f714cde61ba5f5614be5d3af4d087aa342f6d",
+  "width": 1774,
+  "height": 887,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 38,
+    "y": 127,
+    "width": 1703,
+    "height": 670
+  },
+  "frames": 1,
+  "pixelEdits": [],
+  "humanValidated": false,
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "status": "generated-candidate",
+  "reviewStatus": "reference-guided-candidate",
+  "limitations": [
+    "État de dégâts jouable dérivé de la hutte existante ; répartition précise des brûlures et ouvertures reconstruite, non transcrite depuis un seul plan.",
+    "Les photogrammes 145/147 confirment les incendies du camp, mais ne documentent pas toutes les faces de cette hutte.",
+    "Image statique sans flammes ni fumée ; ces effets restent des couches séparées."
+  ],
+  "inferences": [
+    "État de dégâts jouable dérivé de la hutte existante ; répartition précise des brûlures et ouvertures reconstruite, non transcrite depuis un seul plan.",
+    "Les photogrammes 145/147 confirment les incendies du camp, mais ne documentent pas toutes les faces de cette hutte.",
+    "Image statique sans flammes ni fumée ; ces effets restent des couches séparées."
+  ],
+  "file_verification": {
+    "id": "guerrilla-hut-burned",
+    "pixelSize": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      38,
+      127,
+      1741,
+      797
+    ],
+    "sha256": "34edb5454c956a71613020c8a53f714cde61ba5f5614be5d3af4d087aa342f6d",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  }
+}
