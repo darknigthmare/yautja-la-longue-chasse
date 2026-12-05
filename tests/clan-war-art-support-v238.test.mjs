@@ -31,7 +31,11 @@ test('real carry and stabilization sequences resolve only for their own action a
     }
   }
   assert.equal(api.resolveCombatArtV235('W3-U07', 'right', 'carry', 'carry-wounded').motion, 'idle');
-  assert.equal(api.resolveCombatArtV235('W3-U15', 'right', 'attack', 'net-launch').motion, 'idle');
+  assert.equal(manifest.entries.some(entry => entry.unitId === 'W3-U15' && entry.motion === 'attack'), false, 'V238 support production did not supply the missing net attack');
+  const net = api.resolveCombatArtV235('W3-U15', 'right', 'attack', 'net-launch');
+  assert.equal(net.motion, 'attack'); assert.equal(net.actionSemantic, 'net-launch');
+  assert.equal(net.provenance, 'generated-v244', 'the dedicated net comes from its later weapon generation, not a support action');
+  assert.equal(net.identityFamily, 'generated-v236'); assert.equal(net.frames.length, 4);
 });
 
 test('intact and destroyed devices keep one physical presentation scale', async () => {

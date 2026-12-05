@@ -2,7 +2,7 @@ import { createWarRts25dV234, elevationWarRts25dV234, visibleWarRts25dEnemiesV23
 import { clanWarFieldArt } from "./systems/clanWarFieldArt";
 import { resolveCombatArtV235, combatFrameV235, getClanWarEffectV235, getClanWarTerrainV235, CLAN_WAR_COMBAT_ART_V235, resolveClanWarFaunaV239, clanWarFaunaFrameV239, resolveClanWarTravelerV242, clanWarTravelerFrameV242, resolveClanWarCasualtyArtV243 } from "./systems/clanWarCombatArtV235";
 import { rtsPlaneOpacityV239, rtsOccludingPropOpacityV239, rtsSpriteBoundsV239 } from "./systems/clanWarRtsTraversalPresentationV239";
-import { resolveDirectionalArtV236 } from "./systems/clanWarDirectionalArtV236";
+import { resolveDirectionalArtV236, resolveDirectionalMotionV244, directionalTravelFrameV244, updateDirectionalTravelV244, type DirectionalTravelV244 } from "./systems/clanWarDirectionalArtV236";
 import { updateCombatPresentationV237, combatShotSemanticV237, combatEffectVisibleV237, type CombatPresentationV237, type CombatShotReceiptV237 } from "./systems/clanWarCombatPresentationV237";
 import { previewWarRtsBuildV236, warRtsStructureActiveV236, WAR_RTS_TACTICAL_BALANCE_V236, type WarRtsTacticsV236, type WarRtsStateV236 } from "./systems/clanWarRtsTacticsV236";
 import type { RtsPlanningV236 } from "./ClanWarRtsTacticsPanelV236";
@@ -38,6 +38,7 @@ const medicalReceipts = new WeakMap<HTMLCanvasElement, { mission: string; time: 
 const combatReceipts = new WeakMap<HTMLCanvasElement, CombatPresentationV237>();
 const carePresentations = new WeakMap<HTMLCanvasElement, WarRtsCarePresentationV238>();
 const craftPresentations = new WeakMap<HTMLCanvasElement, RtsWorkPresentationV241>();
+const directionalTravel = new WeakMap<HTMLCanvasElement, { mission: string; units: Map<string, DirectionalTravelV244> }>();
 const missionViews = new WeakMap<object, ReturnType<typeof warRtsMissionContractV243>>();
 const missionTargetViews = new WeakMap<object, WarRtsMissionTargetV243[]>();
 function missionViewV239(state: RtsFieldV234) {
@@ -54,7 +55,7 @@ function missionTargetsV239(state: RtsFieldV234) {
 }
 export function resetRtsPresentationV237(canvas: HTMLCanvasElement | null) {
   if (!canvas) return;
-  combatReceipts.delete(canvas); medicalReceipts.delete(canvas); workReceipts.delete(canvas); carePresentations.delete(canvas); craftPresentations.delete(canvas);
+  combatReceipts.delete(canvas); medicalReceipts.delete(canvas); workReceipts.delete(canvas); carePresentations.delete(canvas); craftPresentations.delete(canvas); directionalTravel.delete(canvas);
 }
 const noise = (x: number, y: number, seed = 0) => {
   const n = Math.sin(x * 127.1 + y * 311.7 + seed * .013) * 43758.5453;
@@ -287,12 +288,19 @@ function drawActor(ctx: CanvasRenderingContext2D, unit: RtsActorV234, state: Rts
   const patientCarrierArt = icePatient && unit.unitId === "W3-U17" ? resolveCombatArtV235(unit.unitId, patientPose!.facing, "carry", "carry-patient") : null;
   const motion = patientCarrierArt?.actionSemantic === "carry-patient" ? patientCarrierArt : attacking ? attackArt : stabilizing ? careArt : working ? workArt : carrying ? cargoArt : resolveCombatArtV235(unit.unitId, facing, moving && !reduced ? "walk" : "idle");
   let drawn = false, carriedFrame: CombatFrameV235 | null = null;
-  // The new angles are real stationary views. Keep true walk/attack cycles
-  // while acting; a turnaround must never be sold as a moving animation.
-  const directional = !moving && !attacking && !stabilizing && !working && !carrying && !icePatient && unit.unitId !== "W3-U24" && !(state.missionV242 && unit.unitId === "W3-U16") ? resolveDirectionalArtV236(unit.unitId, unit.facing) : null;
+  // Use the separately drawn walk for the real screen-space heading. Action
+  // and cargo poses retain priority; missing angles keep the existing fallback.
+  const canUseDirectional = !attacking && !stabilizing && !working && !carrying && !icePatient && unit.unitId !== "W3-U24" && !(state.missionV242 && unit.unitId === "W3-U16");
+  const walkCandidate = canUseDirectional ? resolveDirectionalMotionV244(unit.unitId, unit.facing) : null;
+  const travel = directionalTravel.get(ctx.canvas)?.units.get(unit.id);
+  const directionalWalk = walkCandidate && travel?.moving ? walkCandidate : null;
+  const directional = directionalWalk ?? (canUseDirectional && (!moving || walkCandidate && !travel?.moving) ? resolveDirectionalArtV236(unit.unitId, unit.facing) : null);
   if (directional) {
-    const frame = directional.frames[0], img = spriteImage(frame.src);
-    if (img) { const scale = 68 / directional.referenceBodyHeight; ctx.drawImage(img, 0, 0, frame.width, frame.height, -frame.pivot[0] * scale, -frame.pivot[1] * scale, frame.width * scale, frame.height * scale); drawn = true; }
+    for (const candidate of directional.frames) spriteImage(candidate.src);
+    const frame = directionalWalk ? directionalTravelFrameV244(directionalWalk, travel?.distance ?? 0, reduced) : directional.frames[0];
+    const requested = spriteImage(frame.src), chosen = requested ? frame : directional.frames[0];
+    const img = requested ?? spriteImage(chosen.src);
+    if (img) { const scale = 68 / (chosen.referenceBodyHeight ?? directional.referenceBodyHeight); ctx.drawImage(img, 0, 0, chosen.width, chosen.height, -chosen.pivot[0] * scale, -chosen.pivot[1] * scale, chosen.width * scale, chosen.height * scale); drawn = true; }
   }
   if (!drawn && motion && motion.frames.length) {
     // Prime the whole independent sequence once; never flash another identity while it loads.
@@ -702,6 +710,11 @@ function drawTraversalTerrainV239(ctx: CanvasRenderingContext2D, state: RtsField
   }
 }
 export function drawRts25dV234(ctx: CanvasRenderingContext2D, state: RtsFieldV234, render: RtsRenderV234) {
+  const previousTravel = directionalTravel.get(ctx.canvas);
+  const sameMission = previousTravel?.mission === state.mission.id;
+  directionalTravel.set(ctx.canvas, { mission: state.mission.id, units: new Map(state.units.map(unit => [unit.id,
+    updateDirectionalTravelV244(sameMission ? previousTravel!.units.get(unit.id) : undefined,
+      { time: state.time, x: unit.x, y: unit.y, level: warRtsUnitLevelV243(state as WarRtsStateV243, unit) })])) });
   if (!effectsPrimed) { for (const effect of CLAN_WAR_COMBAT_ART_V235.effects) for (const frame of effect.frames) spriteImage(frame.src); effectsPrimed = true; }
   const { camera, viewport, selected } = render, { width, height } = viewport, z = camera.zoom;
   ctx.clearRect(0, 0, width, height); ctx.fillStyle = "#101b16"; ctx.fillRect(0, 0, width, height);

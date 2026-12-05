@@ -1,0 +1,164 @@
+[
+  {
+    "action": "attack",
+    "semantic": "lateral_attack_four_keyframes",
+    "identityFamily": "generated-v236",
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "frameOrder": "row-major"
+    },
+    "tool": "image_gen.imagegen",
+    "status": "generated_pending_parent_review",
+    "mode": "RGBA",
+    "id": "u11-attack-left",
+    "unit": "u11",
+    "facing": "left",
+    "actionSemantic": "spear-thrust",
+    "referencePath": "/workspace/scratch/f5152268a65c/generated_images/exec-faef8d73-0a28-439a-814e-c1d8cdb57f4f.png",
+    "referenceSha256": "3b1f8d356d239c7143a4eeb70e92c9c5aa2e887f781b8189839c8c2c3373bf9e",
+    "identityReferencePath": "/workspace/scratch/53960599b34b/yautja/public/game/clan-war/v236/units/u11/left/walk-00.png",
+    "identityReferenceSha256": "abf4fa057538e90ddcde13e839038703f26a0ac90e7aff640c4de99dbc656340",
+    "prompt": "Use case: precise-object-edit. Edit the provided 2 by 2 sheet of FOUR left-facing Yautja spear attack frames. Preserve EVERYTHING about the four existing character poses, proportions, armor, hands, facial mandibles, dreadlocks, colors, rendering, and the ONE double-ended combistick held in the hands.\nOne specific defect must be removed: in EACH quadrant there is an erroneous EXTRA SILVER SPEAR TIP sticking upward behind the top/rear of the head and dreadlocks. Remove that EXTRA upright point and any associated second upright shaft from all four frames. Reconstruct only the tiny dreadlock/silhouette area it wrongly occupies. There must be exactly ONE spear per warrior, the existing two-handed bronze combistick held across the body. Keep BOTH ends of the legitimately held combistick intact. Do not remove the hand-held spear tips.\nKeep the same four frames in the same 2 by 2 order: anticipation, leftward lunge thrust, recovery, compact guard. All face screen LEFT, fixed lateral orthographic view, same detailed hand-painted 2D game style. Keep whole figures with both feet and the full held spear visible. Give the sheet generous completely transparent gutters between its two rows and two columns; if necessary shrink all four characters and weapons uniformly by a small amount to keep every legitimate sprite fully inside its quadrant. No overlap, no detached objects, no duplicate weapon, no new ornament, no new effects, no text, no labels, no grid, no floor, no shadow. Real transparent alpha background.",
+    "initialGenerationPrompt": "Use case: identity-preserve. Create a production source PNG sprite sheet of FOUR keyframes for the same existing U11 combistick hunter in the reference, ClanWars LateralWave. The input is the exact LEFT-facing identity, anatomy, gear, color and art-style reference. Preserve the bronze shoulder armor and crossed chest harness, mottled tan reptilian skin, layered dark loincloth, pouches, greaves, thick dark dreadlocks with bronze rings, ridged cranium, and four external alien mandibles. Entirely alien face, no human nose or lips. Bare skin and armor harness remain exactly as shown, no shirt or sweater. Preserve near-side and far-side equipment assignment from this LEFT-side source, not a mirrored right-side version.\nA wide 3:2 canvas containing exactly FOUR complete figures arranged 2 by 2, upper-left then upper-right then lower-left then lower-right. Each pose fits wholly inside its own quadrant, generous clean transparent gutters and outer margin, same body scale and same relative ground baseline. Every frame faces screen LEFT and keeps the reference's fixed orthographic lateral camera.\nThe sequence is a genuine two-handed spear thrust: frame 1 anticipation with knees bending, torso coiling back, two hands on the shaft drawing the spear back while its point aims LEFT; frame 2 strong forward lunge toward LEFT, front foot planted, rear leg extended, arms thrusting the spear horizontally LEFT; frame 3 retracting the spear by bending the elbows and recovering body weight; frame 4 stable compact hunting guard with the spear held diagonally forward LEFT. All four poses visibly differ through body mechanics, not walking substitutions.\nThe weapon is the EXACT slim bronze double-ended COMBISTICK in the reference: cylindrical segmented telescoping shaft, narrow silver pointed forked spear tips at both ends, consistent total length. NOT a halberd, axe, trident, banner or broad axe blade. Both hands convincingly hold the same shaft in all four frames; no duplicate or detached weapon. Keep all toes, elbows, dreadlocks and both spear tips uncut inside each quadrant with ample space, at least 8 percent quadrant padding. Detailed crisp hand-painted 2D game style and constant upper-left light matching source. No opponent, no projectile, no impact effect, no motion trail. True transparent alpha background and openings; no scenery, floor, shadow patch, labels, text, borders, grid or watermark.",
+    "toolOutput": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-a0bed639-788f-4a43-86f5-2d9df57cb82a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-a0bed639-788f-4a43-86f5-2d9df57cb82a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generatedPath": "/workspace/scratch/f5152268a65c/generated_images/exec-a0bed639-788f-4a43-86f5-2d9df57cb82a.png",
+    "sourceSha256": "5ee18796ad614737feeff252ba6680993e7e3a8ba5f3578996fe92f54f7effe9",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "transparentFraction": 0.7226384480794271,
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "qaNotes": [
+      "Removed erroneous second upright spear tip behind dreadlocks using image_gen; only held combistick remains.",
+      "Use adaptive per-row vertical separator to preserve full thrust spear."
+    ],
+    "targetRelativePath": "art-source/clan-war-v244/sources/u11-attack-left.png",
+    "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u11-attack-left.png"
+  },
+  {
+    "action": "attack",
+    "semantic": "lateral_attack_four_keyframes",
+    "identityFamily": "generated-v236",
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "frameOrder": "row-major"
+    },
+    "tool": "image_gen.imagegen",
+    "status": "generated_pending_parent_review",
+    "mode": "RGBA",
+    "id": "u11-attack-right",
+    "unit": "u11",
+    "facing": "right",
+    "actionSemantic": "spear-thrust",
+    "referencePath": "/workspace/scratch/53960599b34b/yautja/public/game/clan-war/v236/units/u11/right/walk-00.png",
+    "referenceSha256": "d664d21fdfc4f9de7c841f4f8ab87ffafec490c1044343c15433929857d8e7e3",
+    "prompt": "Use case: identity-preserve.\nAsset type: production 2D game attack animation sprite sheet, Yautja The Long Hunt, ClanWars LateralWave, unit U11, facing screen RIGHT.\nInput image: the provided local right-facing walk frame is the sole identity, anatomy, costume, weapon, rendering and side-view reference. Create four new poses of EXACTLY THIS SAME alien warrior. Keep the same ornate bronze armor, mottled tan reptilian skin, bare open chest crossed by bronze straps, layered dark loincloth, patterned greaves, thick dark dread tendrils with bronze rings, exposed four external alien mandibles and ridged cranial dome. NO human face, lips, nose, clothing or sweater. Do not copy the red fringe pixels from the source: all areas outside each subject must be clean transparent alpha.\nPrimary request: One complete readable four-keyframe TWO-HANDED COMBISTICK THRUST attack sequence directed entirely to the RIGHT, no victim. 2 by 2 grid, reading order upper left, upper right, lower left, lower right. The four poses are: (1) anticipation: lowered stance, both hands grip the spear shaft, spear drawn back beside hip and aimed right; (2) engagement: powerful planted forward lunge and straight horizontal two-hand spear thrust to the right, visibly extended arms and forward weight transfer; (3) recovery: pull the same spear back with elbows bending and weight settling; (4) compact ready guard: grounded side stance with both hands still holding the same spear diagonally forward to the right. Head stays looking right in every cell.\nWeapon invariants: reproduce the exact bronze double-ended telescoping COMBISTICK from the reference, with a slim straight cylindrical segmented shaft and the narrow silver pointed forked spear tips at both ends. Keep the same total length in every pose. NOT an axe, NOT a halberd, no wide axe blade, no ornamental banner. It remains held by anatomically convincing hands in every cell. No duplicate or detached weapon, no loose projectile, no impact effect, no muzzle flash, no motion trail.\nStyle: highly detailed crisp hand-painted 2D sprite rendering matching the provided game sprite exactly, consistent warm bronze and leathery tan palette, dark controlled outlines, constant upper-left illumination. Not a photograph of a figurine; no toy joints.\nCamera and layout: unchanged strictly lateral orthographic view, same character scale across all four frames; genuinely different body action and arm positions, not four walking poses. Full head, dread tips, both feet, both spear tips remain visible with generous padding. Square canvas around 2048 by 2048, exactly four equal invisible cells, generous transparent outer margin and at least 100 pixels of fully transparent horizontal AND vertical gutter centered on the sheet. Entire figure and weapon must fit within its own quadrant without touching another quadrant. Keep the ground baseline at the same relative height in each quadrant. No terrain, no floor, no shadow puddle, no background, no labels, no grid lines, no text, no watermark. Preserve real transparency.",
+    "toolOutput": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-f195bc1d-b663-4c9f-988c-fb3eb15ee69d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-f195bc1d-b663-4c9f-988c-fb3eb15ee69d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generatedPath": "/workspace/scratch/f5152268a65c/generated_images/exec-f195bc1d-b663-4c9f-988c-fb3eb15ee69d.png",
+    "sourceSha256": "2f5c59f173a24d82af7cb7ff5740ae4832ccf93195493b7f0639f3cf6e954314",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "transparentFraction": 0.6714888751529396,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "qaNotes": [
+      "Reconsidered initial visual matte rejection after alpha-aware inspection; residual background flecks have negligible alpha.",
+      "Use adaptive per-row vertical separator, not geometric half: upper-right foot remains complete; real inter-sprite gutter is free."
+    ],
+    "targetRelativePath": "art-source/clan-war-v244/sources/u11-attack-right.png",
+    "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u11-attack-right.png"
+  },
+  {
+    "action": "attack",
+    "semantic": "lateral_attack_four_keyframes",
+    "identityFamily": "generated-v236",
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "frameOrder": "row-major"
+    },
+    "tool": "image_gen.imagegen",
+    "status": "generated_pending_parent_review",
+    "mode": "RGBA",
+    "id": "u13-attack-left",
+    "unit": "u13",
+    "facing": "left",
+    "actionSemantic": "ranged-shot",
+    "referencePath": "/workspace/scratch/53960599b34b/yautja/public/game/clan-war/v236/units/u13/left/walk-00.png",
+    "referenceSha256": "29fbd618c4a3d1ee11cdd79487d1e8213c1242bf1e3ec3799463d2cf26ed002a",
+    "prompt": "Use case: identity-preserve. Create a production source PNG sheet of FOUR attack animation keyframes for the existing U13 Yautja speargun hunter in the reference, ClanWars LateralWave.\nThe input LEFT-facing image is the exact character identity, anatomy, equipment and rendering reference. Keep its nonhuman ridged head and four external mandibles, tan mottled reptilian skin, large dark ringed dreadlocks, bronze armor and crossed bare-chest harness, layered dark loincloth, pouches, greaves and claws. No human nose or lips, shirt, sweater or army uniform. Preserve near-side and far-side anatomy and equipment from this LEFT-facing source, never mirror a right-facing drawing.\nExactly four full-body poses in a 2 by 2 layout on a wide 3:2 canvas, reading order upper left, upper right, lower left, lower right. Every character faces LEFT in the same fixed orthographic lateral view at the same scale. Wide transparent central horizontal and vertical gutters, no overlap, every figure and entire gun inside its own quadrant with at least 8 percent quadrant padding. Constant relative foot baseline.\nFour-frame firing action: (1) anticipation with knees flexed, planted feet, lifting speargun toward horizontal LEFT aim; (2) firing recoil while the barrel still aims LEFT, torso briefly recoils backward to the right, elbows absorbing a small physical kick, feet grounded; (3) recovery/re-aim with gun returning to level LEFT and weight settling; (4) compact ready guard, gun slightly lowered LEFT. Distinct body and arm poses, no walking sequence.\nPreserve the exact source's long dark-silver speargun with parallel barrel rails and small reddish-brown rear housing. One continuous gun, consistent shape and length in all frames. Anatomical RIGHT hand holds the REAR trigger grip close to the body, anatomical LEFT hand supports the FORWARD underside with extended forearm. In this left-facing view the near-side LEFT forearm should visibly support the FRONT portion of the gun, while the far-side RIGHT hand remains at the REAR trigger. Do not swap hands. No human rifle redesign, no bow, no detached weapon, no bullet or spear projectile, no muzzle flash, no smoke, no effect: projectiles are separate game assets.\nCrisp highly detailed painted 2D sprite style, bronze/tan palette, controlled dark outlines and consistent upper-left lighting matching the input. Preserve entire feet, muzzle, dreadlocks and head uncut. Clean real transparency outside each figure; no colored matte, scenery, floor, shadow, gradient, text, labels, grid or watermark.",
+    "toolOutput": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-95a41e34-d8bd-4edb-a532-2968eb7624d3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-95a41e34-d8bd-4edb-a532-2968eb7624d3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generatedPath": "/workspace/scratch/f5152268a65c/generated_images/exec-95a41e34-d8bd-4edb-a532-2968eb7624d3.png",
+    "sourceSha256": "e0e4ebce7597b75a5605505a7540d07219344fd2ab418c555255d8bdfb09409c",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "transparentFraction": 0.6917813618977865,
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "checks": {
+      "centreVerticalPixelsAbove16": 0,
+      "centreHorizontalPixelsAbove16": 0,
+      "projectilesBaked": false
+    },
+    "targetRelativePath": "art-source/clan-war-v244/sources/u13-attack-left.png",
+    "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u13-attack-left.png"
+  },
+  {
+    "id": "u13-attack-right",
+    "unit": "u13",
+    "facing": "right",
+    "action": "attack",
+    "semantic": "lateral_attack_four_keyframes",
+    "actionSemantic": "ranged-shot",
+    "identityFamily": "generated-v236",
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "frameOrder": "row-major"
+    },
+    "referencePath": "/workspace/scratch/53960599b34b/yautja/public/game/clan-war/v236/units/u13/right/walk-00.png",
+    "tool": "image_gen.imagegen",
+    "prompt": "Use case: identity-preserve.\nAsset type: production 2D game animation sprites, Yautja The Long Hunt, ClanWars LateralWave, unit U13 SPEARGUN, facing screen RIGHT.\nInput image is the EXACT unit identity and weapon reference. Preserve this unmasked alien Yautja's anatomical proportions, ridged tan cranium, four external mandibles around an alien inner mouth, mottled reptilian skin, dark ringed dread tendrils, bronze shoulder armor and gauntlets, bare chest under crossed leather/bronze harness, layered dark loincloth, pouches, greaves, claws, and its exact dark-silver elongated speargun with parallel barrel rails and a small reddish-brown rear housing. No human face, nose, lips, opaque shirt, sweater or military uniform. The reference has unwanted red matte artifacts OUTSIDE the character: completely REMOVE those red flecks and halo, retaining only clean natural character edges over transparent alpha.\nPrimary request: create a four-keyframe SIDE-VIEW SPEARGUN FIRING cycle of this same unit facing and aiming RIGHT in every frame, in a 2 by 2 grid. Reading order: upper left (1) raise/anticipate, spread planted feet and bring speargun up toward a horizontal aim; upper right (2) firing recoil, speargun still aimed right, torso leaning slightly back from a small controlled recoil, forearms tense, elbows absorb the force; lower left (3) recover/re-aim, elbows and torso settling forwards with level barrel; lower right (4) guard, barrel lowered slightly right and stable hunting posture. Four genuinely distinct poses, no walking sequence.\nHAND AND WEAPON INVARIANTS: anatomical RIGHT hand stays on REAR trigger grip close to the warrior's body; anatomical LEFT hand supports the FORWARD underside/rail with extended forearm. Keep this handedness unchanged and keep the weapon continuously attached to both hands. Same single speargun and exact same length, barrels and housing in every frame. No human assault-rifle redesign, no bow, no detached dart, no loose gun, no detached weapon components, no muzzle flash, no smoke, no beam, no impact effect. Projectile and VFX will be separate game assets.\nComposition: wide landscape canvas, aspect ratio 3:2. Four equal invisible quadrants. Each full figure and entire barrel must fit strictly inside its own quadrant, with very generous transparent gutters: at least 8 percent of each quadrant width clear on EVERY side. The entire centre vertical and horizontal bands must be transparent. Common body scale and foot baseline relative to each cell, all feet, muzzle, dread tips and head entirely visible. Fixed orthographic lateral camera, no isometric or front view. Crisp detailed painted 2D sprite style exactly matching the input, warm bronze and tan palette, dark controlled outlines, upper-left lighting. Real clean transparent alpha only: no red matte, no colored backdrop, no floor, no shadow patch, no text, no cell border, no labels or watermark.",
+    "toolOutput": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-0f490c0e-ff43-42ca-9be7-a9d4b982b885.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-0f490c0e-ff43-42ca-9be7-a9d4b982b885.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "generatedPath": "/workspace/scratch/f5152268a65c/generated_images/exec-0f490c0e-ff43-42ca-9be7-a9d4b982b885.png",
+    "targetRelativePath": "art-source/clan-war-v244/sources/u13-attack-right.png",
+    "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u13-attack-right.png",
+    "status": "generated_pending_parent_review",
+    "sourceSha256": "2fbf2467bfa76325edad568363622e2447af01a2dd57d704539606ffa39f29db",
+    "referenceSha256": "532828e999eed732d62d7f743cc4ae5890c41223ba896c745c7c0284f678dad1",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "transparentFraction": 0.7905324300130209,
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "checks": {
+      "centreVerticalPixelsAbove3": 0,
+      "centreHorizontalPixelsAbove3": 0,
+      "weaponHeldByBothHands": true,
+      "projectilesBaked": false
+    }
+  }
+]

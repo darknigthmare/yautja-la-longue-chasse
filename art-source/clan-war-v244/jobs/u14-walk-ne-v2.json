@@ -1,0 +1,45 @@
+{
+  "id": "u14-walk-ne-v2",
+  "unitId": "W3-U14",
+  "direction": "NE",
+  "revisionOf": "u14-walk-ne",
+  "references": [
+    "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u14-walk-ne.png",
+    "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/public/game/clan-war/v236/directions/u14/ne.png"
+  ],
+  "prompt": "Make a targeted correction to ONLY THE BOTTOM-RIGHT SPRITE, frame03, of the supplied first 2x2 sprite sheet. Preserve all four same U14 bronze-armored alien characters and exact rear three-quarter NORTHEAST view facing upper-right, away from viewer. The second image is the exact identity and equipment reference. In the top-right frame01, the NEAR leg with the LARGE OVAL LATERAL KNEE PLATE is planted and the FAR leg is lifted. The current bottom-right repeats it. In the corrected bottom-right, REVERSE THE SUPPORT: the NEAR anatomical RIGHT leg, identifiable by that big oval side plate and visible broad outer thigh, must be BENT AND LIFTED, heel raised backward toward the viewer so its sole is visible, with transparent air under the entire foot. This lifted near/right foot is toward SCREEN LEFT of the body and ABOVE the grounded foot baseline. The FAR anatomical LEFT leg must now carry the weight, its mostly banded shin extending down vertically behind the nearer thigh, its foot PLANTED nearer SCREEN RIGHT under the pelvis. The near leg with the large oval plate is NOT the planted leg in frame03. Show two separate legs attached to their own hips; do not merely change the armor plate on the same stance. Preserve upper-left, upper-right, lower-left poses visually, especially their existing opposite contacts. Fixed rear camera, body still faces upper-right, no face/chest turn toward viewer. Same black bronze-banded tendrils, spotted skin, engraved bronze armor, overlapping skirt, belt, bracers, claws, empty hands. Keep the compact shoulder plasma caster on anatomical LEFT shoulder, the far shoulder at screen-left behind the hair, physically attached and unchanged; no spear, no handheld weapon. Exact painted sprite style and light from reference. Keep full bodies entirely inside each cell with generous actual transparent gutters. RGBA transparent background outside silhouettes: no opaque patches, white backgrounds, halo, glow, scene, floor, shadow, writing, borders, motion blur, projectiles or extra objects. Do not mirror any character.",
+  "transparent_background": true,
+  "status": "generated-awaiting-independent-review",
+  "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-ef08db7e-90a1-4183-af79-486822396c1f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-ef08db7e-90a1-4183-af79-486822396c1f.png",
+  "targetRelativePath": "art-source/clan-war-v244/sources/u14-walk-ne-v2.png",
+  "creatorReview": "Bottom-right now lifts the near anatomical right leg with oval lateral knee plate and visible sole, while the far left leg is planted. Other phases and shoulder caster remain visually consistent.",
+  "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u14-walk-ne-v2.png",
+  "sourceSha256": "cb41f0a5f68f3e4e25c61cbce2ea8976a7576db25ffec86ee5f90ab90787e56e",
+  "sourceMatchesToolOutput": true,
+  "referenceSha256": [
+    "fc5a515f0ceff01b7b6123c4cb8fec5ba8dab2ead56429e68468ca8b51c26ce6",
+    "d5c8d9f43a79444097e712afe342229b6dafe7709784d9dd2fea8befa292f34c"
+  ],
+  "dimensions": [
+    1211,
+    1299
+  ],
+  "mode": "RGBA",
+  "alpha": {
+    "borderMax": 1,
+    "redMax": 2,
+    "redPixelsAbove3": 0,
+    "transparentPercent": 70.79,
+    "meaningfulOuterMargins": [
+      154,
+      15,
+      131,
+      64
+    ]
+  },
+  "completedAt": "2026-12-05T08:31:10.015961+00:00",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "startedAt": "2026-12-05T08:30:01.023570+00:00"
+}

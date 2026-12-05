@@ -31,7 +31,11 @@ test('three new bidirectional attack cycles keep their actual walking and idle i
     assert.equal(api.resolveCombatArtV235(unitId, facing, 'attack', 'net-launch').motion, 'idle');
     assert.equal(api.combatFrameV235(attack, 3 / attack.fps).src, attack.frames[3].src);
   }
-  assert.equal(api.resolveCombatArtV235('W3-U15', 'right', 'attack', 'net-launch').motion, 'idle', 'refused generation is never represented as produced');
+  assert.equal(manifest.entries.some(entry => entry.unitId === 'W3-U15' && entry.motion === 'attack'), false, 'the refused V237 net generation remains absent from its historical manifest');
+  const net = api.resolveCombatArtV235('W3-U15', 'right', 'attack', 'net-launch');
+  assert.equal(net.motion, 'attack'); assert.equal(net.actionSemantic, 'net-launch');
+  assert.equal(net.provenance, 'generated-v244', 'the later authored net sequence must not be attributed to V237');
+  assert.equal(net.identityFamily, 'generated-v236'); assert.equal(net.frames.length, 4);
 });
 
 test('physical mission devices have distinct independent states and one ambiguous beacon appearance', async () => {

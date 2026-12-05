@@ -34,14 +34,21 @@ test('new role walks resolve without inventing an attack or replacing their gene
   const expected = [3, 4, 6, 8, 10, 11, 12, 13, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30].map(id => `W3-U${String(id).padStart(2, '0')}`);
   assert.deepEqual(roles, expected); assert.equal(manifest.entries.length, 46);
   assert.equal(manifest.entries.reduce((sum, entry) => sum + entry.frames.length, 0), 184);
+  assert(manifest.entries.every(entry => entry.motion === 'walk'), 'V236 contains no authored idle or attack cycles; later generations do not change its historical coverage');
+  const v244Semantics = { 'W3-U11': 'spear-thrust', 'W3-U13': 'ranged-shot', 'W3-U15': 'net-launch', 'W3-U26': 'wrist-slash' };
   for (const role of roles) for (const facing of ['left', 'right']) {
     const walk = api.resolveCombatArtV235(role, facing, 'walk');
     assert.equal(walk.motion, 'walk'); assert.equal(walk.frames.length, 4); assert.equal(new Set(walk.frames.map(frame => frame.src)).size, 4);
-    const idle = api.resolveCombatArtV235(role, facing, 'idle'), attack = api.resolveCombatArtV235(role, facing, 'attack');
+    const idle = api.resolveCombatArtV235(role, facing, 'idle'), attack = api.resolveCombatArtV235(role, facing, 'attack', v244Semantics[role]);
     if (role === 'W3-U24') {
       assert.equal(idle.frames.length, 4); assert.equal(idle.actionSemantic, 'polar-watch');
       assert.equal(idle.provenance, 'generated-v243'); assert.equal(idle.identityFamily, 'generated-v236');
       assert.equal(idle.derivedStill, undefined);
+    } else if (v244Semantics[role]) {
+      assert.equal(walk.provenance, 'generated-v236', 'the added V244 guard preserves this role\'s original walk');
+      assert.equal(idle.motion, 'idle'); assert.equal(idle.frames.length, 4); assert.equal(idle.fps, 5);
+      assert.equal(idle.provenance, 'generated-v244'); assert.equal(idle.identityFamily, 'generated-v236');
+      assert.equal(idle.derivedStill, undefined, 'an authored V244 guard replaces the former held walking pose');
     } else {
       assert.equal(idle.frames.length, 1); assert.equal(idle.derivedStill, true);
     }
@@ -49,8 +56,17 @@ test('new role walks resolve without inventing an attack or replacing their gene
       assert.equal(attack.motion, 'attack'); assert.equal(attack.provenance, 'generated-v239');
       assert.equal(attack.identityFamily, walk.identityFamily ?? walk.provenance);
       assert.equal(attack.actionSemantic, role === 'W3-U08' ? 'wrist-blade-strike' : 'shield-bash');
+    } else if (v244Semantics[role]) {
+      assert.equal(attack.motion, 'attack'); assert.equal(attack.frames.length, 4);
+      assert.equal(attack.provenance, 'generated-v244'); assert.equal(attack.actionSemantic, v244Semantics[role]);
+      assert.equal(attack.identityFamily, walk.identityFamily ?? walk.provenance);
     } else {
       assert.equal(attack.motion, 'idle'); assert.equal(attack.provenance, role === 'W3-U24' ? 'generated-v243' : walk.provenance);
+    }
+    if (role === 'W3-U15') {
+      const ordinaryShot = api.resolveCombatArtV235(role, facing, 'attack', 'ranged-shot');
+      assert.equal(ordinaryShot.motion, 'idle'); assert.equal(ordinaryShot.provenance, 'generated-v244');
+      assert.notEqual(ordinaryShot.actionSemantic, 'net-launch', 'the dedicated net does not fill the missing ordinary ranged attack');
     }
     assert.equal(api.combatFrameV235(walk, 4 / walk.fps).src, walk.frames[0].src);
   }

@@ -55,19 +55,20 @@ jobs:
             /art-source/clan-war-v241/
             /art-source/clan-war-v242/
             /art-source/clan-war-v243/
+            /art-source/clan-war-v244/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify native contracts, saved identities, actual pixels and interfaces
-        run: node scripts/verify-clan-war-v243.mjs --out=outputs/clan-war-v243
+        run: node scripts/verify-clan-war-v244.mjs --out=outputs/clan-war-v244
       - name: Ensure verification left game content unchanged
         run: git diff --exit-code -- app/game public/game scripts tests
       - name: Preserve exact verification logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: clan-war-v243-contracts-and-art
-          path: outputs/clan-war-v243/
+          name: clan-war-v244-contracts-and-art
+          path: outputs/clan-war-v244/
           retention-days: 30
           if-no-files-found: warn

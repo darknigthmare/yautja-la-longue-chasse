@@ -8,6 +8,7 @@ import generatedArtV240 from "../data/clanWarUnitArtV240.json";
 import generatedArtV241 from "../data/clanWarUnitArtV241.json";
 import generatedArtV242 from "../data/clanWarUnitArtV242.json";
 import generatedArtV243 from "../data/clanWarUnitArtV243.json";
+import generatedArtV244 from "../data/clanWarUnitArtV244.json";
 import casualtyArtV243 from "../data/clanWarCasualtyArtV243.json";
 import travelerArtV242 from "../data/clanWarTravelerArtV242.json";
 import faunaArtV239 from "../data/clanWarFaunaArtV239.json";
@@ -28,6 +29,8 @@ export type CombatMotionV235 = "idle" | "walk" | "attack" | "carry" | "stabilize
 export interface CombatFrameV235 {
   src: string; width: number; height: number;
   rect: [number, number, number, number]; pivot: [number, number];
+  /** Source-specific scale when one reviewed pose is generated separately. */
+  referenceBodyHeight?: number;
   /** Empty-hand centre in cropped PNG pixels; the physical cargo is drawn once here. */
   cargoAnchor?: [number, number];
   /** Centre of the hauling grip, in cropped PNG pixels; cable is a world object. */
@@ -100,6 +103,7 @@ export function clanWarFaunaFrameV239(art: ClanWarFaunaArtV239, seconds: number)
   return art.frames[Math.floor(age * Math.max(1, art.fps)) % art.frames.length];
 }
 const entries = [
+  ...(generatedArtV244 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v244" })),
   ...(generatedArtV243 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v243" })),
   ...(generatedArtV242 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v242" })),
   ...(generatedArtV241 as unknown as { entries: CombatArtV235[] }).entries.map(entry => ({ ...entry, provenance: entry.provenance ?? "generated-v241" })),

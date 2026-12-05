@@ -1,0 +1,3353 @@
+{
+  "schema": "yautja.clan-war-art-extraction-audit.v244",
+  "sourceCommit": "70b4e090de362eb6f095ec24734d670243bc932e",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "mirrored": false,
+  "pixelProcessing": "geometric-crops-only",
+  "configuration": "art-source/clan-war-v244/extraction-config.json",
+  "generatedOn": "2026-12-05",
+  "generator": "image_gen.imagegen built-in",
+  "meaningfulAlphaThreshold": 16,
+  "cropPadding": 8,
+  "retainedOriginals": 16,
+  "runtimeFrames": 64,
+  "pixelMismatches": 0,
+  "borderMaxAlpha": 4,
+  "sources": [
+    {
+      "id": "u11-attack-right",
+      "source": "art-source/clan-war-v244/sources/u11-attack-right.png",
+      "bytes": 1206526,
+      "sha256": "2f5c59f173a24d82af7cb7ff5740ae4832ccf93195493b7f0639f3cf6e954314",
+      "gitBlobSha1": "03c21cab18661390d4856fa72925e7e6000f40fc",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentSourcePixels": 1055927,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-f195bc1d-b663-4c9f-988c-fb3eb15ee69d.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-generation-receipts.json",
+      "referenceBodyHeight": 500,
+      "scaleMethod": "Inspected standing-equivalent head-to-sole height; grounded stance-centre pivots retain the spear lunge without changing character size.",
+      "visualReview": "One intact double-ended combistick per figure, readable thrust and recovery. Adaptive transparent gutter separates the long lunge; no painted pixel removed or mirrored.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u11-attack-left",
+      "source": "art-source/clan-war-v244/sources/u11-attack-left.png",
+      "bytes": 2132143,
+      "sha256": "5ee18796ad614737feeff252ba6680993e7e3a8ba5f3578996fe92f54f7effe9",
+      "gitBlobSha1": "f14a98d9dfe43c13411ec286b5cd6ddfa6d3ddd5",
+      "width": 1536,
+      "height": 1024,
+      "fullyTransparentSourcePixels": 1136612,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-a0bed639-788f-4a43-86f5-2d9df57cb82a.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-generation-receipts.json",
+      "referenceBodyHeight": 500,
+      "scaleMethod": "Inspected standing-equivalent head-to-sole height; grounded stance-centre pivots retain the spear lunge without changing character size.",
+      "visualReview": "One intact double-ended combistick per figure, readable thrust and recovery. Adaptive transparent gutter separates the long lunge; no painted pixel removed or mirrored.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u13-attack-right",
+      "source": "art-source/clan-war-v244/sources/u13-attack-right.png",
+      "bytes": 1862626,
+      "sha256": "2fbf2467bfa76325edad568363622e2447af01a2dd57d704539606ffa39f29db",
+      "gitBlobSha1": "05817ae94ed5ec2226435ce4403e5e9c92504dbd",
+      "width": 1536,
+      "height": 1024,
+      "fullyTransparentSourcePixels": 1243400,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-0f490c0e-ff43-42ca-9be7-a9d4b982b885.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-generation-receipts.json",
+      "referenceBodyHeight": 480,
+      "scaleMethod": "Inspected adult head-to-sole reference with crouched weapon stance kept slightly below walking height.",
+      "visualReview": "Four distinct isolated full-body attack poses, complete equipment and both hand connections; meaningful alpha clears boundaries; red fringes have alpha at most2/255.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u13-attack-left",
+      "source": "art-source/clan-war-v244/sources/u13-attack-left.png",
+      "bytes": 2001395,
+      "sha256": "e0e4ebce7597b75a5605505a7540d07219344fd2ab418c555255d8bdfb09409c",
+      "gitBlobSha1": "c3d5ba5fc96833e03c13c81ba8947093fdd4a66a",
+      "width": 1536,
+      "height": 1024,
+      "fullyTransparentSourcePixels": 1088078,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-95a41e34-d8bd-4edb-a532-2968eb7624d3.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-generation-receipts.json",
+      "referenceBodyHeight": 480,
+      "scaleMethod": "Inspected head-to-sole adult height and planted stance-centre pivots, independent of speargun extension.",
+      "visualReview": "Four complete aiming, firing and recovery keyframes. Rear trigger grip stays on the anatomical right, forward support on left; no baked projectile or mirror.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u15-attack-right",
+      "source": "art-source/clan-war-v244/sources/u15-attack-right.png",
+      "bytes": 1221876,
+      "sha256": "5706d1dc75f0215298648d8f9f2bbffd1e6bfe525df3d77985c39724a9301457",
+      "gitBlobSha1": "b3e678cad4aa3d9cbcd5b2ebee511ec1b3ddca56",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentSourcePixels": 1170690,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-95480e60-5ece-4954-8991-0f81e2299de4.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-generation-receipts.json",
+      "referenceBodyHeight": 525,
+      "scaleMethod": "Inspected anatomical adult height from head to sole, excluding the projected launcher; same 525px reference for both sides.",
+      "visualReview": "Four separated source poses; net launcher stays left, computer and weighted cord stay right; no net or second object baked into firing pose. Red fringe alpha maximum2/255.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u15-attack-left",
+      "source": "art-source/clan-war-v244/sources/u15-attack-left.png",
+      "bytes": 1157595,
+      "sha256": "5a0055ab3f6c2d9f3b9191836c8facd6ce80b45925771f762139203802a1fcad",
+      "gitBlobSha1": "eaed0b65f1ff3c7f374b4f7a32389d2bf0e00bdb",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentSourcePixels": 1186129,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-34b5863f-fbfb-4f24-8e89-b508026eb0ff.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-generation-receipts.json",
+      "referenceBodyHeight": 525,
+      "scaleMethod": "Inspected anatomical adult height from head to sole, excluding the projected launcher; same 525px reference for both sides.",
+      "visualReview": "Four separated source poses; net launcher stays left, computer and weighted cord stay right; no net or second object baked into firing pose. Red fringe alpha maximum2/255.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u26-attack-right",
+      "source": "art-source/clan-war-v244/sources/u26-attack-right.png",
+      "bytes": 1513254,
+      "sha256": "2659a3049fa972b9186cf9cf0f74012d5ee3c404e4a1b452ec8dce60c419b06a",
+      "gitBlobSha1": "45f52d31f30faa159f0a6e36a94c2266c33c2cce",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentSourcePixels": 890575,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-1fb4672f-540e-4c49-b8de-3d452957769e.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-generation-receipts.json",
+      "referenceBodyHeight": 530,
+      "scaleMethod": "Inspected adult head-to-sole reference with crouched weapon stance kept slightly below walking height.",
+      "visualReview": "Four distinct isolated full-body attack poses, complete equipment and both hand connections; meaningful alpha clears boundaries; red fringes have alpha at most2/255.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u26-attack-left",
+      "source": "art-source/clan-war-v244/sources/u26-attack-left.png",
+      "bytes": 1402393,
+      "sha256": "0f56d9bfd3bfee08dfcc9a4f41984742b68bc97719fbd7b328bc01aec0830c94",
+      "gitBlobSha1": "18f7facef1458d3fedfc2717160dd6421a51018e",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentSourcePixels": 1031046,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-be12ee8e-d086-4b7a-8b94-1457997712b7.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-generation-receipts.json",
+      "referenceBodyHeight": 510,
+      "scaleMethod": "Inspected adult head-to-sole reference with crouched weapon stance kept slightly below walking height.",
+      "visualReview": "Four distinct isolated full-body attack poses, complete equipment and both hand connections; meaningful alpha clears boundaries; red fringes have alpha at most2/255.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u11-idle-right",
+      "source": "art-source/clan-war-v244/sources/u11-idle-right.png",
+      "bytes": 1813728,
+      "sha256": "2f403d5d8752a0018f83fd240b66f0fc6d25a51c4f8c821f8175ef5d476efc46",
+      "gitBlobSha1": "221bf2fbaaa9c11e32374c79ba4ef36a5998def6",
+      "width": 1536,
+      "height": 1024,
+      "fullyTransparentSourcePixels": 1146270,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-25f84c65-f48c-47b5-a21b-1389237d7194.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-idle-generation-receipts.json",
+      "referenceBodyHeight": 460,
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Combistick upright in the anatomical right hand, fixed stance and subtle breathing; complete independent facing, no mirrored copy.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u11-idle-left",
+      "source": "art-source/clan-war-v244/sources/u11-idle-left.png",
+      "bytes": 1690963,
+      "sha256": "2f8529e9195ad9069a509b3768e49426a282ab7e8f624bb784ed1d757d504151",
+      "gitBlobSha1": "31f652d3e7e8110952103bdbe516f676a37cadb8",
+      "width": 1536,
+      "height": 1024,
+      "fullyTransparentSourcePixels": 1301316,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-0836a6aa-d874-4e9e-8570-0105f358c629.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-idle-generation-receipts.json",
+      "referenceBodyHeight": 470,
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Combistick upright in the anatomical right hand, fixed stance and subtle breathing; complete independent facing, no mirrored copy.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u13-idle-right",
+      "source": "art-source/clan-war-v244/sources/u13-idle-right.png",
+      "bytes": 1653683,
+      "sha256": "05d8e4323b8c71f7a91344e2caa335fef9a22603a4fc4a28c7b6f99cc14fa74e",
+      "gitBlobSha1": "985117c13cb2d8792b636de19a2a9390f73e045e",
+      "width": 1536,
+      "height": 1024,
+      "fullyTransparentSourcePixels": 1297802,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-94a26441-15de-411a-b19c-bd85ed61b49f.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-idle-generation-receipts.json",
+      "referenceBodyHeight": 480,
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Speargun held in a neutral low-ready stance, right trigger grip and left support; feet remain planted through subtle breathing.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u13-idle-left",
+      "source": "art-source/clan-war-v244/sources/u13-idle-left.png",
+      "bytes": 1844338,
+      "sha256": "264b2bfee35ccd49df5b9be5006ff1d01f74851248e88057319115cf0b67cf9e",
+      "gitBlobSha1": "261a637dbed729e760c94098a13614500742e126",
+      "width": 1536,
+      "height": 1024,
+      "fullyTransparentSourcePixels": 1221079,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-728e1645-ee28-419c-9272-697fcdbc67c6.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u11-u13-idle-generation-receipts.json",
+      "referenceBodyHeight": 485,
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Speargun held in a neutral low-ready stance, right trigger grip and left support; feet remain planted through subtle breathing.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u15-idle-right",
+      "source": "art-source/clan-war-v244/sources/u15-idle-right.png",
+      "bytes": 1148685,
+      "sha256": "82e4866b630e50504a6f58c76a640c72fef62f22a05279c7dda9bfc65efd23c5",
+      "gitBlobSha1": "342cc78c2d51080647196b3aa1e2fb5a2413f988",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentSourcePixels": 1185974,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-54d676a7-aafb-4c6f-a132-22e549f7a132.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-idle-generation-receipts.json",
+      "referenceBodyHeight": 540,
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Neutral low-held net launcher, restrained breathing, planted stance, same independently generated facing and anatomical equipment; no mirror.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u15-idle-left",
+      "source": "art-source/clan-war-v244/sources/u15-idle-left.png",
+      "bytes": 1321907,
+      "sha256": "835817053f2f335176dc0c58dbabbcef7248a3cac074449a3763dd9793843acd",
+      "gitBlobSha1": "d8b03f57e3fa550f622bf6237b796a6122cf8561",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentSourcePixels": 1064366,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-998f4482-18d1-45eb-83e6-8f094e2fbecb.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-idle-generation-receipts.json",
+      "referenceBodyHeight": 570,
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for the four breathing poses.",
+      "visualReview": "Neutral low-held net launcher, restrained breathing, planted stance, same independently generated facing and anatomical equipment; no mirror.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u26-idle-right",
+      "source": "art-source/clan-war-v244/sources/u26-idle-right.png",
+      "bytes": 1255952,
+      "sha256": "555522596dededd378000d9a4207570379984f48ad5261485f06a9a5b84d3747",
+      "gitBlobSha1": "65560346ce03b5dd4adf5be00a199f297c34d639",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentSourcePixels": 1158360,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-add5078d-6b14-4117-81a6-65f2848444e4.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-idle-generation-receipts.json",
+      "referenceBodyHeight": 540,
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for all four breathing poses.",
+      "visualReview": "Complete heavy armored biomask identity and paired blades at both wrists; planted stance and subtle breathing, no attack or mirrored copy.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    },
+    {
+      "id": "u26-idle-left",
+      "source": "art-source/clan-war-v244/sources/u26-idle-left.png",
+      "bytes": 1152730,
+      "sha256": "13b7945d7e6903a0694bf76ef58b559939ccb92ba7c0887a77081c672665b1d0",
+      "gitBlobSha1": "8779f3f50f3232faef41201713981671fa71098c",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentSourcePixels": 1184929,
+      "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-a31c01e2-5dea-4add-b30b-8cd0d77280e1.png",
+      "sourceMatchesToolOutput": true,
+      "generationReceipt": "art-source/clan-war-v244/u15-u26-idle-generation-receipts.json",
+      "referenceBodyHeight": 525,
+      "scaleMethod": "Inspected neutral head-to-sole height; fixed grounded body-centre pivots for all four breathing poses.",
+      "visualReview": "Complete heavy armored biomask identity and paired blades at both wrists; planted stance and subtle breathing, no attack or mirrored copy.",
+      "supersedesSourceSha256": null,
+      "revisionReason": null
+    }
+  ],
+  "frames": [
+    {
+      "file": "public/game/clan-war/v244/units/u11/right/attack-00.png",
+      "source": "art-source/clan-war-v244/sources/u11-attack-right.png",
+      "id": "u11-attack-right",
+      "unitId": "W3-U11",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "frameIndex": 0,
+      "sourceRect": [
+        53,
+        102,
+        461,
+        427
+      ],
+      "sourceCell": [
+        0,
+        0,
+        550,
+        611
+      ],
+      "sourcePivot": [
+        270,
+        519
+      ],
+      "meaningfulSourceBounds": [
+        61,
+        110,
+        506,
+        521
+      ],
+      "pivot": [
+        217,
+        417
+      ],
+      "width": 461,
+      "height": 427,
+      "referenceBodyHeight": 500,
+      "meaningfulPixels": 74686,
+      "standaloneSourceOverride": false,
+      "bytes": 293409,
+      "sha256": "90f7dca642b9c9c93b639748e84217c4f04e13f8d2f31c7ac306728cb7cbe27d",
+      "gitBlobSha1": "f58ef1636388cf0a800dfe388b631ef93455e00a",
+      "rawPixelSha256": "31587d58ebbce25eb64591957f2772c2d7338aac00b3a570108ff97cf567d0cc",
+      "fullyTransparentPixels": 93536,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/right/attack-01.png",
+      "source": "art-source/clan-war-v244/sources/u11-attack-right.png",
+      "id": "u11-attack-right",
+      "unitId": "W3-U11",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "frameIndex": 1,
+      "sourceRect": [
+        587,
+        106,
+        649,
+        423
+      ],
+      "sourceCell": [
+        550,
+        0,
+        1254,
+        611
+      ],
+      "sourcePivot": [
+        806,
+        519
+      ],
+      "meaningfulSourceBounds": [
+        595,
+        114,
+        1228,
+        521
+      ],
+      "pivot": [
+        219,
+        413
+      ],
+      "width": 649,
+      "height": 423,
+      "referenceBodyHeight": 500,
+      "meaningfulPixels": 73074,
+      "standaloneSourceOverride": false,
+      "bytes": 294279,
+      "sha256": "c2a3f53cdb74266fb2d79481d1f66134cb09f68c7a198b8516fc526678b42280",
+      "gitBlobSha1": "17af28215d9b4419d96fa9e14ebb0f999185f48c",
+      "rawPixelSha256": "911feff4d24fd96cb4e6f06979b6d585bc3bf63ffe3e8f4c0fca4e0f1347d7b6",
+      "fullyTransparentPixels": 171485,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/right/attack-02.png",
+      "source": "art-source/clan-war-v244/sources/u11-attack-right.png",
+      "id": "u11-attack-right",
+      "unitId": "W3-U11",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "frameIndex": 2,
+      "sourceRect": [
+        65,
+        713,
+        500,
+        469
+      ],
+      "sourceCell": [
+        0,
+        611,
+        624,
+        1254
+      ],
+      "sourcePivot": [
+        283,
+        1172
+      ],
+      "meaningfulSourceBounds": [
+        73,
+        721,
+        557,
+        1174
+      ],
+      "pivot": [
+        218,
+        459
+      ],
+      "width": 500,
+      "height": 469,
+      "referenceBodyHeight": 500,
+      "meaningfulPixels": 80203,
+      "standaloneSourceOverride": false,
+      "bytes": 320246,
+      "sha256": "bca10e1916f9d1bce4c37f72d56c1589be8cf1e5deae2d55228aeff336c5a745",
+      "gitBlobSha1": "b71cf44c653e0f60178ccdd11008fac68625fcf2",
+      "rawPixelSha256": "2ccde58a020d07e7e12dd33957fa5a737dd8bec2d1325b0f8e64ce49191ee035",
+      "fullyTransparentPixels": 104908,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/right/attack-03.png",
+      "source": "art-source/clan-war-v244/sources/u11-attack-right.png",
+      "id": "u11-attack-right",
+      "unitId": "W3-U11",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "frameIndex": 3,
+      "sourceRect": [
+        684,
+        693,
+        478,
+        485
+      ],
+      "sourceCell": [
+        624,
+        611,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        876,
+        1168
+      ],
+      "meaningfulSourceBounds": [
+        692,
+        701,
+        1154,
+        1170
+      ],
+      "pivot": [
+        192,
+        475
+      ],
+      "width": 478,
+      "height": 485,
+      "referenceBodyHeight": 500,
+      "meaningfulPixels": 81316,
+      "standaloneSourceOverride": false,
+      "bytes": 324789,
+      "sha256": "7ae269142064aba61bda3522cf6d2094b053f8006e84ae0759ad172c1753860c",
+      "gitBlobSha1": "3ab7732f257845eccb0a36d29bbb15146c83b525",
+      "rawPixelSha256": "ca10527c5be557b96f70b69077f40bfa9c5c9a9b0ca9d2cf843f846a282fe89d",
+      "fullyTransparentPixels": 114778,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/left/attack-00.png",
+      "source": "art-source/clan-war-v244/sources/u11-attack-left.png",
+      "id": "u11-attack-left",
+      "unitId": "W3-U11",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "frameIndex": 0,
+      "sourceRect": [
+        144,
+        14,
+        488,
+        473
+      ],
+      "sourceCell": [
+        0,
+        0,
+        667,
+        504
+      ],
+      "sourcePivot": [
+        425,
+        477
+      ],
+      "meaningfulSourceBounds": [
+        152,
+        22,
+        624,
+        479
+      ],
+      "pivot": [
+        281,
+        463
+      ],
+      "width": 488,
+      "height": 473,
+      "referenceBodyHeight": 500,
+      "meaningfulPixels": 83137,
+      "standaloneSourceOverride": false,
+      "bytes": 524952,
+      "sha256": "9708860573a48aa6d3cec62eb6c22922fa4e4fc38996af274690f10759780bef",
+      "gitBlobSha1": "0cf4e3d12822ca6644b0f61bcf45588017e3a0e2",
+      "rawPixelSha256": "bf4eaf14f68ee83447a8f8768ad0abed302d027fc27c3d15518638bbaba5d2aa",
+      "fullyTransparentPixels": 128954,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/left/attack-01.png",
+      "source": "art-source/clan-war-v244/sources/u11-attack-left.png",
+      "id": "u11-attack-left",
+      "unitId": "W3-U11",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "frameIndex": 1,
+      "sourceRect": [
+        702,
+        34,
+        772,
+        449
+      ],
+      "sourceCell": [
+        667,
+        0,
+        1536,
+        504
+      ],
+      "sourcePivot": [
+        1192,
+        473
+      ],
+      "meaningfulSourceBounds": [
+        710,
+        42,
+        1466,
+        475
+      ],
+      "pivot": [
+        490,
+        439
+      ],
+      "width": 772,
+      "height": 449,
+      "referenceBodyHeight": 500,
+      "meaningfulPixels": 89554,
+      "standaloneSourceOverride": false,
+      "bytes": 682345,
+      "sha256": "27dcd217ac59ce7f5b8af08e3b1f74a357333f4aaacb308ac9803f6fd7fa9f80",
+      "gitBlobSha1": "f3ca42328825a413aa339d4ba0eea3f3a24cb27a",
+      "rawPixelSha256": "08686af6233bf1fe08bad909f696779a1d550a6fb4c85c3da585a647a43cbb18",
+      "fullyTransparentPixels": 232090,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/left/attack-02.png",
+      "source": "art-source/clan-war-v244/sources/u11-attack-left.png",
+      "id": "u11-attack-left",
+      "unitId": "W3-U11",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "frameIndex": 2,
+      "sourceRect": [
+        117,
+        523,
+        521,
+        483
+      ],
+      "sourceCell": [
+        0,
+        504,
+        731,
+        1024
+      ],
+      "sourcePivot": [
+        427,
+        996
+      ],
+      "meaningfulSourceBounds": [
+        125,
+        531,
+        630,
+        998
+      ],
+      "pivot": [
+        310,
+        473
+      ],
+      "width": 521,
+      "height": 483,
+      "referenceBodyHeight": 500,
+      "meaningfulPixels": 86170,
+      "standaloneSourceOverride": false,
+      "bytes": 563718,
+      "sha256": "b9dcee945f40e93613ceaae7cf5034e4021f774704f28a265e2cdb054c2f87b2",
+      "gitBlobSha1": "5a3ba5c1f820772a0745b8f05cc06fdf8109ab71",
+      "rawPixelSha256": "2d8fc0156fe615b4a6022e159bf624ac6ecb5f826b8b3029849e715e4380bd13",
+      "fullyTransparentPixels": 146508,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/left/attack-03.png",
+      "source": "art-source/clan-war-v244/sources/u11-attack-left.png",
+      "id": "u11-attack-left",
+      "unitId": "W3-U11",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "spear-thrust",
+      "frameIndex": 3,
+      "sourceRect": [
+        824,
+        521,
+        520,
+        487
+      ],
+      "sourceCell": [
+        731,
+        504,
+        1536,
+        1024
+      ],
+      "sourcePivot": [
+        1137,
+        998
+      ],
+      "meaningfulSourceBounds": [
+        832,
+        529,
+        1336,
+        1000
+      ],
+      "pivot": [
+        313,
+        477
+      ],
+      "width": 520,
+      "height": 487,
+      "referenceBodyHeight": 500,
+      "meaningfulPixels": 86063,
+      "standaloneSourceOverride": false,
+      "bytes": 570104,
+      "sha256": "f0f28fe7ce976b5b39dd2a23db25d3e1f1c6cc549495411ca81f4111e35225c1",
+      "gitBlobSha1": "656255f093627adbe89293b0bcbb4efa9b75caac",
+      "rawPixelSha256": "88c7358f2d5689dd695714fd907021672b04ce60398b6def1319ed0a4f1255b9",
+      "fullyTransparentPixels": 147221,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/right/attack-00.png",
+      "source": "art-source/clan-war-v244/sources/u13-attack-right.png",
+      "id": "u13-attack-right",
+      "unitId": "W3-U13",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "frameIndex": 0,
+      "sourceRect": [
+        173,
+        0,
+        430,
+        488
+      ],
+      "sourceCell": [
+        0,
+        0,
+        758,
+        501
+      ],
+      "sourcePivot": [
+        351,
+        478
+      ],
+      "meaningfulSourceBounds": [
+        181,
+        7,
+        595,
+        480
+      ],
+      "pivot": [
+        178,
+        478
+      ],
+      "width": 430,
+      "height": 488,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 70040,
+      "standaloneSourceOverride": false,
+      "bytes": 430451,
+      "sha256": "61765627f2c842ede00290574298f745c4777dfce93b2ac332852e03b1751def",
+      "gitBlobSha1": "5161f18ecc2965c86f1447cd6f7e6b5c202f500a",
+      "rawPixelSha256": "96914724e85b4d980beac5c4ee3a0399a4329819ca0488c8d2a14b83b8a37087",
+      "fullyTransparentPixels": 128263,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/right/attack-01.png",
+      "source": "art-source/clan-war-v244/sources/u13-attack-right.png",
+      "id": "u13-attack-right",
+      "unitId": "W3-U13",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "frameIndex": 1,
+      "sourceRect": [
+        914,
+        11,
+        430,
+        476
+      ],
+      "sourceCell": [
+        758,
+        0,
+        1536,
+        501
+      ],
+      "sourcePivot": [
+        1094,
+        478
+      ],
+      "meaningfulSourceBounds": [
+        922,
+        19,
+        1336,
+        479
+      ],
+      "pivot": [
+        180,
+        467
+      ],
+      "width": 430,
+      "height": 476,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 70114,
+      "standaloneSourceOverride": false,
+      "bytes": 420017,
+      "sha256": "86b6184b67ef480f3c6bc44cad80668c8a03bc4b0a84589117a045656962d183",
+      "gitBlobSha1": "6a4b94bae113e713d069012985b09b3214a741ae",
+      "rawPixelSha256": "0fb98d9c0dd7219ec04232701a3592a74c88ce38ee773156e6356893c9a91de7",
+      "fullyTransparentPixels": 122347,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/right/attack-02.png",
+      "source": "art-source/clan-war-v244/sources/u13-attack-right.png",
+      "id": "u13-attack-right",
+      "unitId": "W3-U13",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "frameIndex": 2,
+      "sourceRect": [
+        174,
+        516,
+        454,
+        491
+      ],
+      "sourceCell": [
+        0,
+        501,
+        771,
+        1024
+      ],
+      "sourcePivot": [
+        351,
+        997
+      ],
+      "meaningfulSourceBounds": [
+        182,
+        524,
+        620,
+        999
+      ],
+      "pivot": [
+        177,
+        481
+      ],
+      "width": 454,
+      "height": 491,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 70744,
+      "standaloneSourceOverride": false,
+      "bytes": 445115,
+      "sha256": "d26ba5737643a26af02dcc0e13c97fcf14e90efa3372b455121dac954453432c",
+      "gitBlobSha1": "536519ed6269e9c89f90fda3f717d95e47b628fc",
+      "rawPixelSha256": "091823733226b42a07c8b43e2e5cfd0da6c3d44762051af28228f1ebd32e8fab",
+      "fullyTransparentPixels": 139123,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/right/attack-03.png",
+      "source": "art-source/clan-war-v244/sources/u13-attack-right.png",
+      "id": "u13-attack-right",
+      "unitId": "W3-U13",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "frameIndex": 3,
+      "sourceRect": [
+        914,
+        514,
+        400,
+        492
+      ],
+      "sourceCell": [
+        771,
+        501,
+        1536,
+        1024
+      ],
+      "sourcePivot": [
+        1094,
+        996
+      ],
+      "meaningfulSourceBounds": [
+        922,
+        522,
+        1306,
+        998
+      ],
+      "pivot": [
+        180,
+        482
+      ],
+      "width": 400,
+      "height": 492,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 69890,
+      "standaloneSourceOverride": false,
+      "bytes": 412381,
+      "sha256": "1232d882efae2c45b7aa4a4ebf331e0e14809e1974691acac03d23e637ddeb7a",
+      "gitBlobSha1": "a86507a015f12741c0bd3aaf02bb78841e51a1dd",
+      "rawPixelSha256": "624bd54d84e5f730f03c526b036e9dfd94c4568b4896e5314e835376ccdae0cd",
+      "fullyTransparentPixels": 116623,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/left/attack-00.png",
+      "source": "art-source/clan-war-v244/sources/u13-attack-left.png",
+      "id": "u13-attack-left",
+      "unitId": "W3-U13",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "frameIndex": 0,
+      "sourceRect": [
+        177,
+        12,
+        465,
+        470
+      ],
+      "sourceCell": [
+        0,
+        0,
+        786,
+        501
+      ],
+      "sourcePivot": [
+        453,
+        472
+      ],
+      "meaningfulSourceBounds": [
+        185,
+        20,
+        634,
+        474
+      ],
+      "pivot": [
+        276,
+        460
+      ],
+      "width": 465,
+      "height": 470,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 77177,
+      "standaloneSourceOverride": false,
+      "bytes": 469737,
+      "sha256": "9ba4f53e570fb793f6d979d0aa8cd81cc5a53738716729419060bb38fa3cf29a",
+      "gitBlobSha1": "ce2e941311275ebabda8568143989f35faac1e7d",
+      "rawPixelSha256": "8afa4236aeac834c123466435723aaf00cf346dceeb843156b220df87b4ac99d",
+      "fullyTransparentPixels": 107646,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/left/attack-01.png",
+      "source": "art-source/clan-war-v244/sources/u13-attack-left.png",
+      "id": "u13-attack-left",
+      "unitId": "W3-U13",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "frameIndex": 1,
+      "sourceRect": [
+        930,
+        6,
+        431,
+        476
+      ],
+      "sourceCell": [
+        786,
+        0,
+        1536,
+        501
+      ],
+      "sourcePivot": [
+        1156,
+        472
+      ],
+      "meaningfulSourceBounds": [
+        938,
+        14,
+        1353,
+        474
+      ],
+      "pivot": [
+        226,
+        466
+      ],
+      "width": 431,
+      "height": 476,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 77042,
+      "standaloneSourceOverride": false,
+      "bytes": 450161,
+      "sha256": "a17b2fe71f5453df64cd10143adc4d34a4693e5dad025322048fae2bc9f1b81e",
+      "gitBlobSha1": "ec64308b4725af52b1c5782957aa5a7f48b3f8bb",
+      "rawPixelSha256": "69122893d0fcf5675459515fbe85475a252d324464c6eb45991750ade1a6f0ce",
+      "fullyTransparentPixels": 98401,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/left/attack-02.png",
+      "source": "art-source/clan-war-v244/sources/u13-attack-left.png",
+      "id": "u13-attack-left",
+      "unitId": "W3-U13",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "frameIndex": 2,
+      "sourceRect": [
+        149,
+        521,
+        492,
+        485
+      ],
+      "sourceCell": [
+        0,
+        501,
+        784,
+        1024
+      ],
+      "sourcePivot": [
+        452,
+        996
+      ],
+      "meaningfulSourceBounds": [
+        157,
+        529,
+        633,
+        998
+      ],
+      "pivot": [
+        303,
+        475
+      ],
+      "width": 492,
+      "height": 485,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 78580,
+      "standaloneSourceOverride": false,
+      "bytes": 500984,
+      "sha256": "8ed3b48a077b5b7f802778a85b67b9d17afdf7740de69f02e3e2070a05ead73b",
+      "gitBlobSha1": "30e412ceeb3be1c1817a11859acad7602b1c9c2f",
+      "rawPixelSha256": "31c86756072ca5b1088832cff3cdea6381c09f8bd6003367d809ce9c0b6e9cb4",
+      "fullyTransparentPixels": 118584,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/left/attack-03.png",
+      "source": "art-source/clan-war-v244/sources/u13-attack-left.png",
+      "id": "u13-attack-left",
+      "unitId": "W3-U13",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "ranged-shot",
+      "frameIndex": 3,
+      "sourceRect": [
+        927,
+        521,
+        431,
+        485
+      ],
+      "sourceCell": [
+        784,
+        501,
+        1536,
+        1024
+      ],
+      "sourcePivot": [
+        1167,
+        996
+      ],
+      "meaningfulSourceBounds": [
+        935,
+        529,
+        1350,
+        998
+      ],
+      "pivot": [
+        240,
+        475
+      ],
+      "width": 431,
+      "height": 485,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 74718,
+      "standaloneSourceOverride": false,
+      "bytes": 451975,
+      "sha256": "a4e5aae26e2ee77b4471847e68694acf8dbf11f5f64de845132e85aeaca97c42",
+      "gitBlobSha1": "7046223d79707ddcfbefddd35e8932cfeebbdd0b",
+      "rawPixelSha256": "31b411cf948b337a65c651e46c7d44a9ee44feba4255f24ea83c048c41e910fe",
+      "fullyTransparentPixels": 99788,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/right/attack-00.png",
+      "source": "art-source/clan-war-v244/sources/u15-attack-right.png",
+      "id": "u15-attack-right",
+      "unitId": "W3-U15",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "frameIndex": 0,
+      "sourceRect": [
+        101,
+        6,
+        436,
+        533
+      ],
+      "sourceCell": [
+        0,
+        0,
+        633,
+        589
+      ],
+      "sourcePivot": [
+        291,
+        529
+      ],
+      "meaningfulSourceBounds": [
+        109,
+        14,
+        529,
+        531
+      ],
+      "pivot": [
+        190,
+        523
+      ],
+      "width": 436,
+      "height": 533,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 89290,
+      "standaloneSourceOverride": false,
+      "bytes": 330500,
+      "sha256": "82297620639f2b6428976941b1caa3ff67a2b836460f629f66d3f60420f6d34d",
+      "gitBlobSha1": "b865c6830bcd597cbd3985dfcd4c188722ccdf39",
+      "rawPixelSha256": "7b5a54881561c3d54d7f884372551d5cd9db24fd8cfa3aca96e6df5dec3f7f84",
+      "fullyTransparentPixels": 131420,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/right/attack-01.png",
+      "source": "art-source/clan-war-v244/sources/u15-attack-right.png",
+      "id": "u15-attack-right",
+      "unitId": "W3-U15",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "frameIndex": 1,
+      "sourceRect": [
+        729,
+        12,
+        383,
+        527
+      ],
+      "sourceCell": [
+        633,
+        0,
+        1254,
+        589
+      ],
+      "sourcePivot": [
+        919,
+        529
+      ],
+      "meaningfulSourceBounds": [
+        737,
+        20,
+        1104,
+        531
+      ],
+      "pivot": [
+        190,
+        517
+      ],
+      "width": 383,
+      "height": 527,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 87370,
+      "standaloneSourceOverride": false,
+      "bytes": 320652,
+      "sha256": "43b8464a9630766306a6a6fea281ad88a074410cf1d05b81a5a1ed07c42d26f3",
+      "gitBlobSha1": "3ba67901c4aaacadb9568786619338f4ccadbae0",
+      "rawPixelSha256": "c15367a1b73a8ffe9aa286f8d7c520f764a0fdf676d5289057e7630627e9096e",
+      "fullyTransparentPixels": 103783,
+      "borderMaxAlpha": 0,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/right/attack-02.png",
+      "source": "art-source/clan-war-v244/sources/u15-attack-right.png",
+      "id": "u15-attack-right",
+      "unitId": "W3-U15",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "frameIndex": 2,
+      "sourceRect": [
+        101,
+        639,
+        384,
+        535
+      ],
+      "sourceCell": [
+        0,
+        589,
+        607,
+        1254
+      ],
+      "sourcePivot": [
+        291,
+        1165
+      ],
+      "meaningfulSourceBounds": [
+        109,
+        647,
+        477,
+        1166
+      ],
+      "pivot": [
+        190,
+        526
+      ],
+      "width": 384,
+      "height": 535,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 86721,
+      "standaloneSourceOverride": false,
+      "bytes": 317776,
+      "sha256": "3996a1876aad64876b575ac2bcf3f7de392caa8a47de86b7278986117dada479",
+      "gitBlobSha1": "cfe33bf94045547c43450f3ec59d6e9fcfb61efd",
+      "rawPixelSha256": "b9fc90ae81179aa856060c2a4c50bb164a5b9ceeaf106661e4f732456f2a3a1b",
+      "fullyTransparentPixels": 105978,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/right/attack-03.png",
+      "source": "art-source/clan-war-v244/sources/u15-attack-right.png",
+      "id": "u15-attack-right",
+      "unitId": "W3-U15",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "frameIndex": 3,
+      "sourceRect": [
+        729,
+        641,
+        383,
+        533
+      ],
+      "sourceCell": [
+        607,
+        589,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        919,
+        1165
+      ],
+      "meaningfulSourceBounds": [
+        737,
+        649,
+        1104,
+        1166
+      ],
+      "pivot": [
+        190,
+        524
+      ],
+      "width": 383,
+      "height": 533,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 86020,
+      "standaloneSourceOverride": false,
+      "bytes": 314616,
+      "sha256": "043fd57a50b5ea34cc9477db5273f9a911cddc33575b62f6e1199f2da3153a90",
+      "gitBlobSha1": "4c52f1b56222c2cec6c8adeeeaea6a68de9d557f",
+      "rawPixelSha256": "20d8c673cc0e162fea6e0bcb1b3a7b6293c2f6047cc9c16d0f31a8be595e6260",
+      "fullyTransparentPixels": 107489,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/left/attack-00.png",
+      "source": "art-source/clan-war-v244/sources/u15-attack-left.png",
+      "id": "u15-attack-left",
+      "unitId": "W3-U15",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "frameIndex": 0,
+      "sourceRect": [
+        126,
+        21,
+        407,
+        520
+      ],
+      "sourceCell": [
+        0,
+        0,
+        638,
+        598
+      ],
+      "sourcePivot": [
+        337,
+        531
+      ],
+      "meaningfulSourceBounds": [
+        134,
+        29,
+        525,
+        533
+      ],
+      "pivot": [
+        211,
+        510
+      ],
+      "width": 407,
+      "height": 520,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 84802,
+      "standaloneSourceOverride": false,
+      "bytes": 311916,
+      "sha256": "896a491e5106602dab46c7bddbd234cc35ef3ff2cb1e52a485102b075e37199d",
+      "gitBlobSha1": "dfa929400ff028a419367d5e3321fb485d4cda16",
+      "rawPixelSha256": "ae4f11c05c6d6c8b27ab0ea36a787e43f0720c65993e49820f06317e34066407",
+      "fullyTransparentPixels": 115800,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/left/attack-01.png",
+      "source": "art-source/clan-war-v244/sources/u15-attack-left.png",
+      "id": "u15-attack-left",
+      "unitId": "W3-U15",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "frameIndex": 1,
+      "sourceRect": [
+        744,
+        17,
+        387,
+        523
+      ],
+      "sourceCell": [
+        638,
+        0,
+        1254,
+        598
+      ],
+      "sourcePivot": [
+        940,
+        530
+      ],
+      "meaningfulSourceBounds": [
+        752,
+        25,
+        1123,
+        532
+      ],
+      "pivot": [
+        196,
+        513
+      ],
+      "width": 387,
+      "height": 523,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 84898,
+      "standaloneSourceOverride": false,
+      "bytes": 314596,
+      "sha256": "d371803c7bd9d0178972ae807317c90d3cb99dcc68555b5c6bf82ced8d5701e6",
+      "gitBlobSha1": "311e1597e59cc86b9fa7e338b05b71abf84b3c1d",
+      "rawPixelSha256": "e2faefde58fb0d1ce40e693a17f42f3efdcffe400dda95549a24826760d46739",
+      "fullyTransparentPixels": 105857,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/left/attack-02.png",
+      "source": "art-source/clan-war-v244/sources/u15-attack-left.png",
+      "id": "u15-attack-left",
+      "unitId": "W3-U15",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "frameIndex": 2,
+      "sourceRect": [
+        139,
+        655,
+        394,
+        535
+      ],
+      "sourceCell": [
+        0,
+        598,
+        637,
+        1254
+      ],
+      "sourcePivot": [
+        337,
+        1180
+      ],
+      "meaningfulSourceBounds": [
+        147,
+        663,
+        525,
+        1182
+      ],
+      "pivot": [
+        198,
+        525
+      ],
+      "width": 394,
+      "height": 535,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 85629,
+      "standaloneSourceOverride": false,
+      "bytes": 314357,
+      "sha256": "4255cc48629ad8c0a84e269ef3368d2d11777fa4e37ecd961a60c8f0afd29023",
+      "gitBlobSha1": "028a67630e1266db06fb10bdd081b1808ab65d30",
+      "rawPixelSha256": "44a37e6694af5fdba429b7cfb96fe8eb31859d5b61e9a0b08f7b47e7e8f653a0",
+      "fullyTransparentPixels": 114832,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/left/attack-03.png",
+      "source": "art-source/clan-war-v244/sources/u15-attack-left.png",
+      "id": "u15-attack-left",
+      "unitId": "W3-U15",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "net-launch",
+      "frameIndex": 3,
+      "sourceRect": [
+        742,
+        657,
+        396,
+        533
+      ],
+      "sourceCell": [
+        637,
+        598,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        940,
+        1180
+      ],
+      "meaningfulSourceBounds": [
+        750,
+        665,
+        1130,
+        1182
+      ],
+      "pivot": [
+        198,
+        523
+      ],
+      "width": 396,
+      "height": 533,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 84149,
+      "standaloneSourceOverride": false,
+      "bytes": 308133,
+      "sha256": "71a6f81c16106d436125b3aeb58cd6d6636210cc315d348a857156ecf720eea7",
+      "gitBlobSha1": "b8933470c317100c017a409857fd98b34c5d0800",
+      "rawPixelSha256": "d1cd2459b6fe58749a0deab347b06613955c195d61ec54cca19b5ca35d8975cc",
+      "fullyTransparentPixels": 116623,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/right/attack-00.png",
+      "source": "art-source/clan-war-v244/sources/u26-attack-right.png",
+      "id": "u26-attack-right",
+      "unitId": "W3-U26",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "frameIndex": 0,
+      "sourceRect": [
+        76,
+        38,
+        444,
+        523
+      ],
+      "sourceCell": [
+        0,
+        0,
+        596,
+        615
+      ],
+      "sourcePivot": [
+        300,
+        552
+      ],
+      "meaningfulSourceBounds": [
+        84,
+        46,
+        512,
+        553
+      ],
+      "pivot": [
+        224,
+        514
+      ],
+      "width": 444,
+      "height": 523,
+      "referenceBodyHeight": 530,
+      "meaningfulPixels": 99271,
+      "standaloneSourceOverride": false,
+      "bytes": 379042,
+      "sha256": "d68516eb2362458842201760206188319e682f72f2f98c503767c5debe20f8c1",
+      "gitBlobSha1": "e346d415e08d8675615f4b70f2dfb1c5100eac45",
+      "rawPixelSha256": "ceb4fc51067ce342fa6bbada53852e40e254a1667003acbb67b1eb7a45922ea4",
+      "fullyTransparentPixels": 81788,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/right/attack-01.png",
+      "source": "art-source/clan-war-v244/sources/u26-attack-right.png",
+      "id": "u26-attack-right",
+      "unitId": "W3-U26",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "frameIndex": 1,
+      "sourceRect": [
+        673,
+        48,
+        575,
+        514
+      ],
+      "sourceCell": [
+        596,
+        0,
+        1254,
+        615
+      ],
+      "sourcePivot": [
+        912,
+        553
+      ],
+      "meaningfulSourceBounds": [
+        681,
+        56,
+        1240,
+        554
+      ],
+      "pivot": [
+        239,
+        505
+      ],
+      "width": 575,
+      "height": 514,
+      "referenceBodyHeight": 530,
+      "meaningfulPixels": 102903,
+      "standaloneSourceOverride": false,
+      "bytes": 397051,
+      "sha256": "21ba3554c276931b85771228381db9672f893baff5d9076ab7f73326901f6caa",
+      "gitBlobSha1": "0b650239f35d7fd19b07215d35387136da303829",
+      "rawPixelSha256": "97fb107cc682e9f575d2c0f177de8af6d71c3d57adb413b529d01dad003b3967",
+      "fullyTransparentPixels": 147329,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/right/attack-02.png",
+      "source": "art-source/clan-war-v244/sources/u26-attack-right.png",
+      "id": "u26-attack-right",
+      "unitId": "W3-U26",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "frameIndex": 2,
+      "sourceRect": [
+        88,
+        669,
+        430,
+        524
+      ],
+      "sourceCell": [
+        0,
+        615,
+        612,
+        1254
+      ],
+      "sourcePivot": [
+        300,
+        1183
+      ],
+      "meaningfulSourceBounds": [
+        96,
+        677,
+        510,
+        1185
+      ],
+      "pivot": [
+        212,
+        514
+      ],
+      "width": 430,
+      "height": 524,
+      "referenceBodyHeight": 530,
+      "meaningfulPixels": 97108,
+      "standaloneSourceOverride": false,
+      "bytes": 369561,
+      "sha256": "6d9c23f578ff04eef683cffed7dd3cd2c06bf7eb0ccadd6bea01e2fb133322e7",
+      "gitBlobSha1": "353bfb9b595b4a2a9d4136cd9193dc2840589275",
+      "rawPixelSha256": "260e42d0c2bc6242436d966b77840ba825ffba68e62bb5712292cdbd8c947c53",
+      "fullyTransparentPixels": 69744,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/right/attack-03.png",
+      "source": "art-source/clan-war-v244/sources/u26-attack-right.png",
+      "id": "u26-attack-right",
+      "unitId": "W3-U26",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "frameIndex": 3,
+      "sourceRect": [
+        706,
+        682,
+        435,
+        512
+      ],
+      "sourceCell": [
+        612,
+        615,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        925,
+        1184
+      ],
+      "meaningfulSourceBounds": [
+        714,
+        690,
+        1133,
+        1186
+      ],
+      "pivot": [
+        219,
+        502
+      ],
+      "width": 435,
+      "height": 512,
+      "referenceBodyHeight": 530,
+      "meaningfulPixels": 96697,
+      "standaloneSourceOverride": false,
+      "bytes": 369598,
+      "sha256": "84e1389920fbb6361ff5582c2c1e9c44515dff38051080cb964ac1c49e298d31",
+      "gitBlobSha1": "ccafc1f4fb40febfe67b8f8a48908c81838eca3c",
+      "rawPixelSha256": "fcbc9d4772cf1cba69278a161b3b03bfeef7efb7c266e3f30ebf7f8f44f077a2",
+      "fullyTransparentPixels": 62185,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/left/attack-00.png",
+      "source": "art-source/clan-war-v244/sources/u26-attack-left.png",
+      "id": "u26-attack-left",
+      "unitId": "W3-U26",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "frameIndex": 0,
+      "sourceRect": [
+        97,
+        55,
+        455,
+        500
+      ],
+      "sourceCell": [
+        0,
+        0,
+        594,
+        620
+      ],
+      "sourcePivot": [
+        332,
+        545
+      ],
+      "meaningfulSourceBounds": [
+        105,
+        63,
+        544,
+        547
+      ],
+      "pivot": [
+        235,
+        490
+      ],
+      "width": 455,
+      "height": 500,
+      "referenceBodyHeight": 510,
+      "meaningfulPixels": 100298,
+      "standaloneSourceOverride": false,
+      "bytes": 373670,
+      "sha256": "6ee018970acdbe0dac84f16e88cdf3ec1f3dca9e5a56fb3f84d7d48690dc5eef",
+      "gitBlobSha1": "41edf0a3c1052cad7588dba69d0f8bcbf9b63bf6",
+      "rawPixelSha256": "b2c3b86e540e1ae06698d0a41f900ed5d56f6d42ee989d16e09d2491e6907b54",
+      "fullyTransparentPixels": 100581,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/left/attack-01.png",
+      "source": "art-source/clan-war-v244/sources/u26-attack-left.png",
+      "id": "u26-attack-left",
+      "unitId": "W3-U26",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "frameIndex": 1,
+      "sourceRect": [
+        636,
+        56,
+        581,
+        501
+      ],
+      "sourceCell": [
+        594,
+        0,
+        1254,
+        620
+      ],
+      "sourcePivot": [
+        952,
+        547
+      ],
+      "meaningfulSourceBounds": [
+        644,
+        64,
+        1209,
+        549
+      ],
+      "pivot": [
+        316,
+        491
+      ],
+      "width": 581,
+      "height": 501,
+      "referenceBodyHeight": 510,
+      "meaningfulPixels": 100774,
+      "standaloneSourceOverride": false,
+      "bytes": 380447,
+      "sha256": "200285c53cfa1c63ab9c8899127c2497621de9db3f04a325fe01f6fd1171ab16",
+      "gitBlobSha1": "4af2a3a8f2489f89d088c6ae744454a4f5b60841",
+      "rawPixelSha256": "ba05ca25c08681c72ebe244d7dac213b2f0a1e874ee6d6994e42d7ff703302a9",
+      "fullyTransparentPixels": 157391,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/left/attack-02.png",
+      "source": "art-source/clan-war-v244/sources/u26-attack-left.png",
+      "id": "u26-attack-left",
+      "unitId": "W3-U26",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "frameIndex": 2,
+      "sourceRect": [
+        109,
+        684,
+        468,
+        499
+      ],
+      "sourceCell": [
+        0,
+        620,
+        666,
+        1254
+      ],
+      "sourcePivot": [
+        341,
+        1173
+      ],
+      "meaningfulSourceBounds": [
+        117,
+        692,
+        569,
+        1175
+      ],
+      "pivot": [
+        232,
+        489
+      ],
+      "width": 468,
+      "height": 499,
+      "referenceBodyHeight": 510,
+      "meaningfulPixels": 93851,
+      "standaloneSourceOverride": false,
+      "bytes": 352781,
+      "sha256": "ec0dd303197145dc382d1564c2cf57f0eca1e46c7df09ea1a057bd6d75eaa7fc",
+      "gitBlobSha1": "ad55b0aa35687c060f69b715f2ba39f80a5f82c9",
+      "rawPixelSha256": "13137a9f5a72fddcf5da77b59d4e350405ee118e88dcb917ca890e2cb3d25fcb",
+      "fullyTransparentPixels": 103602,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/left/attack-03.png",
+      "source": "art-source/clan-war-v244/sources/u26-attack-left.png",
+      "id": "u26-attack-left",
+      "unitId": "W3-U26",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "wrist-slash",
+      "frameIndex": 3,
+      "sourceRect": [
+        755,
+        683,
+        428,
+        500
+      ],
+      "sourceCell": [
+        666,
+        620,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        970,
+        1173
+      ],
+      "meaningfulSourceBounds": [
+        763,
+        691,
+        1175,
+        1175
+      ],
+      "pivot": [
+        215,
+        490
+      ],
+      "width": 428,
+      "height": 500,
+      "referenceBodyHeight": 510,
+      "meaningfulPixels": 93418,
+      "standaloneSourceOverride": false,
+      "bytes": 346746,
+      "sha256": "d76edc1b0b28d8f95321bca33f7b92b97aa50cd61720876579b4fa0d1d67ab80",
+      "gitBlobSha1": "6ea732d29568925f159ea6cdf679479d3d4bf28f",
+      "rawPixelSha256": "fb762696990700b2b48f4ba00b784a71d52254b0aac14247c8d981181bd0a74f",
+      "fullyTransparentPixels": 94265,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/right/idle-00.png",
+      "source": "art-source/clan-war-v244/sources/u11-idle-right.png",
+      "id": "u11-idle-right",
+      "unitId": "W3-U11",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 0,
+      "sourceRect": [
+        245,
+        2,
+        299,
+        473
+      ],
+      "sourceCell": [
+        0,
+        0,
+        775,
+        493
+      ],
+      "sourcePivot": [
+        395,
+        465
+      ],
+      "meaningfulSourceBounds": [
+        253,
+        10,
+        536,
+        467
+      ],
+      "pivot": [
+        150,
+        463
+      ],
+      "width": 299,
+      "height": 473,
+      "referenceBodyHeight": 460,
+      "meaningfulPixels": 61232,
+      "standaloneSourceOverride": false,
+      "bytes": 351526,
+      "sha256": "f068541642fd71c5dc51e0b4560db9e56033eff354a7f0392c65363d8c00ed9d",
+      "gitBlobSha1": "b3f70872d6438d65f56a1f1b96cfabc7b080bacc",
+      "rawPixelSha256": "e96da290b09b254a39582b8c8e3787789fc90c68b3e4282f3350e3d5d10ea8db",
+      "fullyTransparentPixels": 47646,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/right/idle-01.png",
+      "source": "art-source/clan-war-v244/sources/u11-idle-right.png",
+      "id": "u11-idle-right",
+      "unitId": "W3-U11",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 1,
+      "sourceRect": [
+        1014,
+        0,
+        298,
+        475
+      ],
+      "sourceCell": [
+        775,
+        0,
+        1536,
+        493
+      ],
+      "sourcePivot": [
+        1164,
+        465
+      ],
+      "meaningfulSourceBounds": [
+        1022,
+        8,
+        1304,
+        467
+      ],
+      "pivot": [
+        150,
+        465
+      ],
+      "width": 298,
+      "height": 475,
+      "referenceBodyHeight": 460,
+      "meaningfulPixels": 61633,
+      "standaloneSourceOverride": false,
+      "bytes": 353356,
+      "sha256": "1c6f28c4646d600182ecfd9759692739116782150c7717d2b51b96ecd2a17e7e",
+      "gitBlobSha1": "b185326f7f0b1ce8c8c2c77e92cb469748ad86d0",
+      "rawPixelSha256": "8adaf80507fe3605a774ef902ac94d1f8d984284b44c94d8217ff22c3f4b9b7a",
+      "fullyTransparentPixels": 49033,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/right/idle-02.png",
+      "source": "art-source/clan-war-v244/sources/u11-idle-right.png",
+      "id": "u11-idle-right",
+      "unitId": "W3-U11",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 2,
+      "sourceRect": [
+        246,
+        511,
+        297,
+        475
+      ],
+      "sourceCell": [
+        0,
+        493,
+        774,
+        1024
+      ],
+      "sourcePivot": [
+        395,
+        976
+      ],
+      "meaningfulSourceBounds": [
+        254,
+        519,
+        535,
+        978
+      ],
+      "pivot": [
+        149,
+        465
+      ],
+      "width": 297,
+      "height": 475,
+      "referenceBodyHeight": 460,
+      "meaningfulPixels": 62935,
+      "standaloneSourceOverride": false,
+      "bytes": 356485,
+      "sha256": "f07157fb7c3ccd2500b01c8201e12315d7ffd9656fa143d11e704b8c7a21a71d",
+      "gitBlobSha1": "81302397f76701e903a4fb8dd92bbf1eaa4ca13d",
+      "rawPixelSha256": "1b343c7f92dcd09aa98c893f58d804da43df8b220dd1ae8ba429757c612d9ad0",
+      "fullyTransparentPixels": 44302,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/right/idle-03.png",
+      "source": "art-source/clan-war-v244/sources/u11-idle-right.png",
+      "id": "u11-idle-right",
+      "unitId": "W3-U11",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 3,
+      "sourceRect": [
+        1014,
+        515,
+        298,
+        471
+      ],
+      "sourceCell": [
+        774,
+        493,
+        1536,
+        1024
+      ],
+      "sourcePivot": [
+        1164,
+        976
+      ],
+      "meaningfulSourceBounds": [
+        1022,
+        523,
+        1304,
+        978
+      ],
+      "pivot": [
+        150,
+        461
+      ],
+      "width": 298,
+      "height": 471,
+      "referenceBodyHeight": 460,
+      "meaningfulPixels": 60900,
+      "standaloneSourceOverride": false,
+      "bytes": 349130,
+      "sha256": "0328976d68f3288daa785f03a63b68a672e1151baad7f1d5b0b5bdf9041faa13",
+      "gitBlobSha1": "f7d230dc1c38e6be606ec29679a93d2aa74cc6ba",
+      "rawPixelSha256": "d154b762ddef4628d7aa7d4ee0c9946d0a2e22414784447b15fbf6999fbd765e",
+      "fullyTransparentPixels": 47775,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/left/idle-00.png",
+      "source": "art-source/clan-war-v244/sources/u11-idle-left.png",
+      "id": "u11-idle-left",
+      "unitId": "W3-U11",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 0,
+      "sourceRect": [
+        236,
+        0,
+        313,
+        483
+      ],
+      "sourceCell": [
+        0,
+        0,
+        776,
+        497
+      ],
+      "sourcePivot": [
+        394,
+        473
+      ],
+      "meaningfulSourceBounds": [
+        244,
+        7,
+        541,
+        475
+      ],
+      "pivot": [
+        158,
+        473
+      ],
+      "width": 313,
+      "height": 483,
+      "referenceBodyHeight": 470,
+      "meaningfulPixels": 57144,
+      "standaloneSourceOverride": false,
+      "bytes": 340989,
+      "sha256": "c2f920f7d50467b4345ce2fcda5e79d91336aea73e0e8d28d4f4205ee05ee2ed",
+      "gitBlobSha1": "8c03ff17c7fa7d8c33ed4e2a5725eddcd6047ed5",
+      "rawPixelSha256": "dcb59bc7d8b6e50dfc9875e809c794467adf074ba9f5e0026fed75f79ea9e510",
+      "fullyTransparentPixels": 84889,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/left/idle-01.png",
+      "source": "art-source/clan-war-v244/sources/u11-idle-left.png",
+      "id": "u11-idle-left",
+      "unitId": "W3-U11",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 1,
+      "sourceRect": [
+        1004,
+        0,
+        313,
+        483
+      ],
+      "sourceCell": [
+        776,
+        0,
+        1536,
+        497
+      ],
+      "sourcePivot": [
+        1162,
+        473
+      ],
+      "meaningfulSourceBounds": [
+        1012,
+        7,
+        1309,
+        475
+      ],
+      "pivot": [
+        158,
+        473
+      ],
+      "width": 313,
+      "height": 483,
+      "referenceBodyHeight": 470,
+      "meaningfulPixels": 57343,
+      "standaloneSourceOverride": false,
+      "bytes": 343983,
+      "sha256": "180731eaedd208aee305242619d23053e05fb3e64fe37ea3ffdd2a8318e19d02",
+      "gitBlobSha1": "7fabd71df64aca15ddaacba5a198f718e1ec47a6",
+      "rawPixelSha256": "5a95dd2060e4e8a68e556fee59b28c9bea454aa02eeddad3329aee959e8eaac1",
+      "fullyTransparentPixels": 84120,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/left/idle-02.png",
+      "source": "art-source/clan-war-v244/sources/u11-idle-left.png",
+      "id": "u11-idle-left",
+      "unitId": "W3-U11",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 2,
+      "sourceRect": [
+        236,
+        511,
+        313,
+        484
+      ],
+      "sourceCell": [
+        0,
+        497,
+        776,
+        1024
+      ],
+      "sourcePivot": [
+        394,
+        985
+      ],
+      "meaningfulSourceBounds": [
+        244,
+        519,
+        541,
+        987
+      ],
+      "pivot": [
+        158,
+        474
+      ],
+      "width": 313,
+      "height": 484,
+      "referenceBodyHeight": 470,
+      "meaningfulPixels": 57907,
+      "standaloneSourceOverride": false,
+      "bytes": 343483,
+      "sha256": "8f62623d6662d4cbc84b57b6129787536afc71550fba0e5d28e424fa42362170",
+      "gitBlobSha1": "1ddf4d757602e4c03d59dafddf7b432230ccfe31",
+      "rawPixelSha256": "20ed5094ac2d83d039d19a11c062751fc1b9aec6f3bf4ab45fa88eb16a9f2cda",
+      "fullyTransparentPixels": 84859,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u11/left/idle-03.png",
+      "source": "art-source/clan-war-v244/sources/u11-idle-left.png",
+      "id": "u11-idle-left",
+      "unitId": "W3-U11",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 3,
+      "sourceRect": [
+        1004,
+        512,
+        313,
+        482
+      ],
+      "sourceCell": [
+        776,
+        497,
+        1536,
+        1024
+      ],
+      "sourcePivot": [
+        1162,
+        984
+      ],
+      "meaningfulSourceBounds": [
+        1012,
+        520,
+        1309,
+        986
+      ],
+      "pivot": [
+        158,
+        472
+      ],
+      "width": 313,
+      "height": 482,
+      "referenceBodyHeight": 470,
+      "meaningfulPixels": 57268,
+      "standaloneSourceOverride": false,
+      "bytes": 340645,
+      "sha256": "aa73e9b0acc06047cdf77394572ab4f34440964d15f1f878e90da081c485c5a9",
+      "gitBlobSha1": "83bc8575524185a0d656db6bd13d37ede78b9eae",
+      "rawPixelSha256": "a70da397164a2374ef86b8e20b85ef5c9144b9e59303cd72bcfc79cf9576b193",
+      "fullyTransparentPixels": 83396,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/right/idle-00.png",
+      "source": "art-source/clan-war-v244/sources/u13-idle-right.png",
+      "id": "u13-idle-right",
+      "unitId": "W3-U13",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 0,
+      "sourceRect": [
+        279,
+        0,
+        283,
+        489
+      ],
+      "sourceCell": [
+        0,
+        0,
+        784,
+        499
+      ],
+      "sourcePivot": [
+        395,
+        479
+      ],
+      "meaningfulSourceBounds": [
+        287,
+        8,
+        554,
+        481
+      ],
+      "pivot": [
+        116,
+        479
+      ],
+      "width": 283,
+      "height": 489,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 57972,
+      "standaloneSourceOverride": false,
+      "bytes": 311993,
+      "sha256": "d27ee4cb670ab784ab43572bdedb7313e633332ed4cef11fffa757e5c1fb6d64",
+      "gitBlobSha1": "04dc29d183a07235b5db6d4ef5fd40b218f31fd4",
+      "rawPixelSha256": "847f504cd8e2e19208466b6f85fcc49c5c5deec53675f916037861fa13c8832b",
+      "fullyTransparentPixels": 70866,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/right/idle-01.png",
+      "source": "art-source/clan-war-v244/sources/u13-idle-right.png",
+      "id": "u13-idle-right",
+      "unitId": "W3-U13",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 1,
+      "sourceRect": [
+        1032,
+        0,
+        278,
+        489
+      ],
+      "sourceCell": [
+        784,
+        0,
+        1536,
+        499
+      ],
+      "sourcePivot": [
+        1148,
+        479
+      ],
+      "meaningfulSourceBounds": [
+        1040,
+        8,
+        1302,
+        481
+      ],
+      "pivot": [
+        116,
+        479
+      ],
+      "width": 278,
+      "height": 489,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 57688,
+      "standaloneSourceOverride": false,
+      "bytes": 309198,
+      "sha256": "c7dc790e93e3c5a6573137d6e5c226d3f18bf42d1b74e9e7607e0298830cba2f",
+      "gitBlobSha1": "4f5f9fd93cf1b4629bb0861d0bfd7f2e26cdc611",
+      "rawPixelSha256": "9236e6a197f59a9d2cab4b6e122f6ed9c4f6d2dad85bcdfcbcd79ae792873342",
+      "fullyTransparentPixels": 69949,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/right/idle-02.png",
+      "source": "art-source/clan-war-v244/sources/u13-idle-right.png",
+      "id": "u13-idle-right",
+      "unitId": "W3-U13",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 2,
+      "sourceRect": [
+        279,
+        509,
+        279,
+        492
+      ],
+      "sourceCell": [
+        0,
+        499,
+        782,
+        1024
+      ],
+      "sourcePivot": [
+        395,
+        991
+      ],
+      "meaningfulSourceBounds": [
+        287,
+        517,
+        550,
+        993
+      ],
+      "pivot": [
+        116,
+        482
+      ],
+      "width": 279,
+      "height": 492,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 58414,
+      "standaloneSourceOverride": false,
+      "bytes": 312571,
+      "sha256": "59d2600b5d35c0ac3a40960c4843e83b4c9b67fe50fc5265b09fb06b465c84f9",
+      "gitBlobSha1": "84b25f2a99733b575472ec851a48e3ce30436b76",
+      "rawPixelSha256": "bb10ba12d647ab91564abae378cce8dd7c044ccd29f4614a4032732802a21218",
+      "fullyTransparentPixels": 69067,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/right/idle-03.png",
+      "source": "art-source/clan-war-v244/sources/u13-idle-right.png",
+      "id": "u13-idle-right",
+      "unitId": "W3-U13",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 3,
+      "sourceRect": [
+        1033,
+        512,
+        283,
+        489
+      ],
+      "sourceCell": [
+        782,
+        499,
+        1536,
+        1024
+      ],
+      "sourcePivot": [
+        1148,
+        991
+      ],
+      "meaningfulSourceBounds": [
+        1041,
+        520,
+        1308,
+        993
+      ],
+      "pivot": [
+        115,
+        479
+      ],
+      "width": 283,
+      "height": 489,
+      "referenceBodyHeight": 480,
+      "meaningfulPixels": 57783,
+      "standaloneSourceOverride": false,
+      "bytes": 311757,
+      "sha256": "647466b3d0fa9fc935ad5d1926c4a53654225c6391e331f1fd171d54ee680678",
+      "gitBlobSha1": "fa54f6ffe05c652e02698aeb6c63f3fd5e7de485",
+      "rawPixelSha256": "4156b62bdc5d84bb325b2c8407482647aed5e32fb5669f87fb2892777b73ba38",
+      "fullyTransparentPixels": 70830,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/left/idle-00.png",
+      "source": "art-source/clan-war-v244/sources/u13-idle-left.png",
+      "id": "u13-idle-left",
+      "unitId": "W3-U13",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 0,
+      "sourceRect": [
+        217,
+        0,
+        370,
+        493
+      ],
+      "sourceCell": [
+        0,
+        0,
+        774,
+        500
+      ],
+      "sourcePivot": [
+        408,
+        483
+      ],
+      "meaningfulSourceBounds": [
+        225,
+        7,
+        579,
+        485
+      ],
+      "pivot": [
+        191,
+        483
+      ],
+      "width": 370,
+      "height": 493,
+      "referenceBodyHeight": 485,
+      "meaningfulPixels": 67563,
+      "standaloneSourceOverride": false,
+      "bytes": 391395,
+      "sha256": "14070a1dbd108aab7106c2f16f5855137381265aa9106d427955a978e2e9efc5",
+      "gitBlobSha1": "aea2c47f9a987f3ed96ac9c56b299ffb76bd5c3a",
+      "rawPixelSha256": "a545a20a6ef1848ad22446526123a461235f520ec5359ff31229ee48d9623f57",
+      "fullyTransparentPixels": 100967,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/left/idle-01.png",
+      "source": "art-source/clan-war-v244/sources/u13-idle-left.png",
+      "id": "u13-idle-left",
+      "unitId": "W3-U13",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 1,
+      "sourceRect": [
+        962,
+        0,
+        372,
+        493
+      ],
+      "sourceCell": [
+        774,
+        0,
+        1536,
+        500
+      ],
+      "sourcePivot": [
+        1155,
+        483
+      ],
+      "meaningfulSourceBounds": [
+        970,
+        7,
+        1326,
+        485
+      ],
+      "pivot": [
+        193,
+        483
+      ],
+      "width": 372,
+      "height": 493,
+      "referenceBodyHeight": 485,
+      "meaningfulPixels": 68060,
+      "standaloneSourceOverride": false,
+      "bytes": 394646,
+      "sha256": "0da8f63fb6e0ec4ce4be49e530961d70a51912de344532299c3778d9179d3738",
+      "gitBlobSha1": "9c2715cad30ed5ade8a094bd88a8458c1c4a5d7c",
+      "rawPixelSha256": "f438bb5c7e4f2ea91970a85d91a3d64443f39760da4abce96c6276aec90b50a0",
+      "fullyTransparentPixels": 100269,
+      "borderMaxAlpha": 4,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/left/idle-02.png",
+      "source": "art-source/clan-war-v244/sources/u13-idle-left.png",
+      "id": "u13-idle-left",
+      "unitId": "W3-U13",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 2,
+      "sourceRect": [
+        213,
+        508,
+        374,
+        496
+      ],
+      "sourceCell": [
+        0,
+        500,
+        775,
+        1024
+      ],
+      "sourcePivot": [
+        408,
+        994
+      ],
+      "meaningfulSourceBounds": [
+        221,
+        516,
+        579,
+        996
+      ],
+      "pivot": [
+        195,
+        486
+      ],
+      "width": 374,
+      "height": 496,
+      "referenceBodyHeight": 485,
+      "meaningfulPixels": 69290,
+      "standaloneSourceOverride": false,
+      "bytes": 400744,
+      "sha256": "6642a3ed437f0b895cbb655a04c82a67c24c509e955be16ea7678ab8980d663e",
+      "gitBlobSha1": "6645b916d539f77f28c182b220289d156c07c7c7",
+      "rawPixelSha256": "e8a524f376feb8f17d4b991c4cacf52f783ecb4c86d5621c7985653d3b07b61c",
+      "fullyTransparentPixels": 96047,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u13/left/idle-03.png",
+      "source": "art-source/clan-war-v244/sources/u13-idle-left.png",
+      "id": "u13-idle-left",
+      "unitId": "W3-U13",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 3,
+      "sourceRect": [
+        964,
+        513,
+        370,
+        492
+      ],
+      "sourceCell": [
+        775,
+        500,
+        1536,
+        1024
+      ],
+      "sourcePivot": [
+        1155,
+        995
+      ],
+      "meaningfulSourceBounds": [
+        972,
+        521,
+        1326,
+        997
+      ],
+      "pivot": [
+        191,
+        482
+      ],
+      "width": 370,
+      "height": 492,
+      "referenceBodyHeight": 485,
+      "meaningfulPixels": 67786,
+      "standaloneSourceOverride": false,
+      "bytes": 390099,
+      "sha256": "4441e05563e98e7c4c3c4f4b8ed9f00b8201e5b841562116a0a114ede9cf553c",
+      "gitBlobSha1": "bec285ebc05ffdf1f61e8e739572450c310e6031",
+      "rawPixelSha256": "b571fb7a3b063109b83677fc35561b926669ff7760c0f31f1fd1c879431675d3",
+      "fullyTransparentPixels": 97104,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/right/idle-00.png",
+      "source": "art-source/clan-war-v244/sources/u15-idle-right.png",
+      "id": "u15-idle-right",
+      "unitId": "W3-U15",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 0,
+      "sourceRect": [
+        135,
+        15,
+        356,
+        549
+      ],
+      "sourceCell": [
+        0,
+        0,
+        627,
+        604
+      ],
+      "sourcePivot": [
+        311,
+        554
+      ],
+      "meaningfulSourceBounds": [
+        143,
+        23,
+        483,
+        556
+      ],
+      "pivot": [
+        176,
+        539
+      ],
+      "width": 356,
+      "height": 549,
+      "referenceBodyHeight": 540,
+      "meaningfulPixels": 83007,
+      "standaloneSourceOverride": false,
+      "bytes": 305617,
+      "sha256": "47ed3ca7dc1256384f8c4355138904a143e02691e8c8eae2f9c55de67e4d1cb1",
+      "gitBlobSha1": "fff679175cc810c4c2587960be19b3fc40538485",
+      "rawPixelSha256": "396951faf572626371a2e3b8c1c459ffaeb283a5a7e081d1d1baf03f5d42797e",
+      "fullyTransparentPixels": 101495,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/right/idle-01.png",
+      "source": "art-source/clan-war-v244/sources/u15-idle-right.png",
+      "id": "u15-idle-right",
+      "unitId": "W3-U15",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 1,
+      "sourceRect": [
+        763,
+        12,
+        355,
+        552
+      ],
+      "sourceCell": [
+        627,
+        0,
+        1254,
+        604
+      ],
+      "sourcePivot": [
+        938,
+        554
+      ],
+      "meaningfulSourceBounds": [
+        771,
+        20,
+        1110,
+        556
+      ],
+      "pivot": [
+        175,
+        542
+      ],
+      "width": 355,
+      "height": 552,
+      "referenceBodyHeight": 540,
+      "meaningfulPixels": 83681,
+      "standaloneSourceOverride": false,
+      "bytes": 304728,
+      "sha256": "d1211152213bce4e71e55ee5e3e23d63ab2db07090d35944fca0ecd211c912a1",
+      "gitBlobSha1": "8b5ecb5db225a065e19687a6fe003743faa63f9b",
+      "rawPixelSha256": "14aecc2332e8d4ee26ebe5db5e5074dc758501c91f4f3845cacdd0903d0b1d40",
+      "fullyTransparentPixels": 102296,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/right/idle-02.png",
+      "source": "art-source/clan-war-v244/sources/u15-idle-right.png",
+      "id": "u15-idle-right",
+      "unitId": "W3-U15",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 2,
+      "sourceRect": [
+        135,
+        645,
+        356,
+        546
+      ],
+      "sourceCell": [
+        0,
+        604,
+        626,
+        1254
+      ],
+      "sourcePivot": [
+        311,
+        1181
+      ],
+      "meaningfulSourceBounds": [
+        143,
+        653,
+        483,
+        1183
+      ],
+      "pivot": [
+        176,
+        536
+      ],
+      "width": 356,
+      "height": 546,
+      "referenceBodyHeight": 540,
+      "meaningfulPixels": 82286,
+      "standaloneSourceOverride": false,
+      "bytes": 303192,
+      "sha256": "8df4a99a3795f7b0a3ca38f1fdc9ff03e15984db5b1229ccc5d92f244da1ea17",
+      "gitBlobSha1": "c4b5e9f55e45086b5436358c8897573cc37570c3",
+      "rawPixelSha256": "069ced9c440cd80f9934df118267536a62c8f68d3627ea6b33d8fa7c90b85363",
+      "fullyTransparentPixels": 99019,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/right/idle-03.png",
+      "source": "art-source/clan-war-v244/sources/u15-idle-right.png",
+      "id": "u15-idle-right",
+      "unitId": "W3-U15",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 3,
+      "sourceRect": [
+        762,
+        644,
+        356,
+        547
+      ],
+      "sourceCell": [
+        626,
+        604,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        938,
+        1181
+      ],
+      "meaningfulSourceBounds": [
+        770,
+        652,
+        1110,
+        1183
+      ],
+      "pivot": [
+        176,
+        537
+      ],
+      "width": 356,
+      "height": 547,
+      "referenceBodyHeight": 540,
+      "meaningfulPixels": 82853,
+      "standaloneSourceOverride": false,
+      "bytes": 303706,
+      "sha256": "87dadc68748cd164cd47569c59dd718a9ab465093af87684b54d5755b9af3710",
+      "gitBlobSha1": "608500e8db80ba3213b97a1eafe495c292b9263b",
+      "rawPixelSha256": "b0b3a43571b0b370b69541effc3447704f057dba157e68cc10c3786e9dcbebf6",
+      "fullyTransparentPixels": 99261,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/left/idle-00.png",
+      "source": "art-source/clan-war-v244/sources/u15-idle-left.png",
+      "id": "u15-idle-left",
+      "unitId": "W3-U15",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 0,
+      "sourceRect": [
+        114,
+        10,
+        394,
+        582
+      ],
+      "sourceCell": [
+        0,
+        0,
+        624,
+        616
+      ],
+      "sourcePivot": [
+        310,
+        582
+      ],
+      "meaningfulSourceBounds": [
+        122,
+        18,
+        500,
+        584
+      ],
+      "pivot": [
+        196,
+        572
+      ],
+      "width": 394,
+      "height": 582,
+      "referenceBodyHeight": 570,
+      "meaningfulPixels": 96218,
+      "standaloneSourceOverride": false,
+      "bytes": 351391,
+      "sha256": "65aefc22a4e57cb14ae58fba68d386d09fbced32723dff55f9baf4fbd49d5629",
+      "gitBlobSha1": "7a9c04ba5366f7e9d3c2fe7b37d128bb8e8920e0",
+      "rawPixelSha256": "2703377c9a81f614d8915a44c8ad2a8ad7e356198c94452acb967f3b017a337c",
+      "fullyTransparentPixels": 114226,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/left/idle-01.png",
+      "source": "art-source/clan-war-v244/sources/u15-idle-left.png",
+      "id": "u15-idle-left",
+      "unitId": "W3-U15",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 1,
+      "sourceRect": [
+        741,
+        5,
+        394,
+        587
+      ],
+      "sourceCell": [
+        624,
+        0,
+        1254,
+        616
+      ],
+      "sourcePivot": [
+        937,
+        582
+      ],
+      "meaningfulSourceBounds": [
+        749,
+        13,
+        1127,
+        584
+      ],
+      "pivot": [
+        196,
+        577
+      ],
+      "width": 394,
+      "height": 587,
+      "referenceBodyHeight": 570,
+      "meaningfulPixels": 96684,
+      "standaloneSourceOverride": false,
+      "bytes": 352920,
+      "sha256": "95526305fe0fe966607a5a487f20d8881f2973ebd12046b80b4f82e8b4bccd19",
+      "gitBlobSha1": "cc1632646291e114a5590a0bf2f7a57b7c456bdf",
+      "rawPixelSha256": "38de5c2efe15c8d8ee904e4f5e7ce184c51512c12163e2264c5e92b924129b6d",
+      "fullyTransparentPixels": 115795,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/left/idle-02.png",
+      "source": "art-source/clan-war-v244/sources/u15-idle-left.png",
+      "id": "u15-idle-left",
+      "unitId": "W3-U15",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 2,
+      "sourceRect": [
+        114,
+        640,
+        394,
+        579
+      ],
+      "sourceCell": [
+        0,
+        616,
+        624,
+        1254
+      ],
+      "sourcePivot": [
+        310,
+        1209
+      ],
+      "meaningfulSourceBounds": [
+        122,
+        648,
+        500,
+        1211
+      ],
+      "pivot": [
+        196,
+        569
+      ],
+      "width": 394,
+      "height": 579,
+      "referenceBodyHeight": 570,
+      "meaningfulPixels": 95710,
+      "standaloneSourceOverride": false,
+      "bytes": 350542,
+      "sha256": "12f7742cca453b52762344091fd4075f42c0807d5ce23d785b20e02acf459ad9",
+      "gitBlobSha1": "80246b40b7ad0d7163d4fd97ee152f865eac5b82",
+      "rawPixelSha256": "76659901bc8aeefc1b7513c267863017bc1786caed303ffa205fcb1704230cfb",
+      "fullyTransparentPixels": 109070,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u15/left/idle-03.png",
+      "source": "art-source/clan-war-v244/sources/u15-idle-left.png",
+      "id": "u15-idle-left",
+      "unitId": "W3-U15",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 3,
+      "sourceRect": [
+        741,
+        641,
+        394,
+        578
+      ],
+      "sourceCell": [
+        624,
+        616,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        937,
+        1209
+      ],
+      "meaningfulSourceBounds": [
+        749,
+        649,
+        1127,
+        1211
+      ],
+      "pivot": [
+        196,
+        568
+      ],
+      "width": 394,
+      "height": 578,
+      "referenceBodyHeight": 570,
+      "meaningfulPixels": 95759,
+      "standaloneSourceOverride": false,
+      "bytes": 349681,
+      "sha256": "d4e4eb085bd6bdbc2432edf49d923deb96f80a163bbca6fe730b6a85107292f6",
+      "gitBlobSha1": "52572068019eb51058e4e4bed310b18c9d36150a",
+      "rawPixelSha256": "507d04273751b90b8ed21ea3c1fa029d51c39c623598aa8474c687220fc8601b",
+      "fullyTransparentPixels": 113644,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/right/idle-00.png",
+      "source": "art-source/clan-war-v244/sources/u26-idle-right.png",
+      "id": "u26-idle-right",
+      "unitId": "W3-U26",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 0,
+      "sourceRect": [
+        135,
+        9,
+        368,
+        551
+      ],
+      "sourceCell": [
+        0,
+        0,
+        632,
+        599
+      ],
+      "sourcePivot": [
+        318,
+        550
+      ],
+      "meaningfulSourceBounds": [
+        143,
+        17,
+        495,
+        552
+      ],
+      "pivot": [
+        183,
+        541
+      ],
+      "width": 368,
+      "height": 551,
+      "referenceBodyHeight": 540,
+      "meaningfulPixels": 89376,
+      "standaloneSourceOverride": false,
+      "bytes": 326301,
+      "sha256": "c29f050044c9d460bbf10a363e357046c8a13981c038e2d576d2dfb2cf310ada",
+      "gitBlobSha1": "07eb8763e8bde37902a26b0037cb4a29225f6b25",
+      "rawPixelSha256": "70dd5d5c29656a8dbbf2e57a566ca38934be5551e89cf8a36b318b6c0651a0d9",
+      "fullyTransparentPixels": 100885,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/right/idle-01.png",
+      "source": "art-source/clan-war-v244/sources/u26-idle-right.png",
+      "id": "u26-idle-right",
+      "unitId": "W3-U26",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 1,
+      "sourceRect": [
+        762,
+        5,
+        368,
+        555
+      ],
+      "sourceCell": [
+        632,
+        0,
+        1254,
+        599
+      ],
+      "sourcePivot": [
+        945,
+        550
+      ],
+      "meaningfulSourceBounds": [
+        770,
+        13,
+        1122,
+        552
+      ],
+      "pivot": [
+        183,
+        545
+      ],
+      "width": 368,
+      "height": 555,
+      "referenceBodyHeight": 540,
+      "meaningfulPixels": 90490,
+      "standaloneSourceOverride": false,
+      "bytes": 330297,
+      "sha256": "33425b4cdfade41efdc44d0746d6ee9b99f6d8542b3767153c4a138bdba8bd0f",
+      "gitBlobSha1": "440bdffeca191cb027d4d7deec2836c4150a34da",
+      "rawPixelSha256": "b1ace458ccefcbe0b32a9dbc588ee8e1dc20d95d1dd6a94f8c8ee86b236b0da7",
+      "fullyTransparentPixels": 99259,
+      "borderMaxAlpha": 2,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/right/idle-02.png",
+      "source": "art-source/clan-war-v244/sources/u26-idle-right.png",
+      "id": "u26-idle-right",
+      "unitId": "W3-U26",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 2,
+      "sourceRect": [
+        135,
+        639,
+        368,
+        548
+      ],
+      "sourceCell": [
+        0,
+        599,
+        632,
+        1254
+      ],
+      "sourcePivot": [
+        318,
+        1177
+      ],
+      "meaningfulSourceBounds": [
+        143,
+        647,
+        495,
+        1179
+      ],
+      "pivot": [
+        183,
+        538
+      ],
+      "width": 368,
+      "height": 548,
+      "referenceBodyHeight": 540,
+      "meaningfulPixels": 89000,
+      "standaloneSourceOverride": false,
+      "bytes": 324290,
+      "sha256": "ccdf3730e886add1f4d90b8ad0158c0b7e8c62bc25cc03e4ad1c2add963b96e9",
+      "gitBlobSha1": "78452aac9c05c0b2c1a6370fecba0307401189d4",
+      "rawPixelSha256": "26a9945cee08e00f8667c6d2ae3261b81a3b7dfdcb5e29739e74bcc0182837a9",
+      "fullyTransparentPixels": 99834,
+      "borderMaxAlpha": 0,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/right/idle-03.png",
+      "source": "art-source/clan-war-v244/sources/u26-idle-right.png",
+      "id": "u26-idle-right",
+      "unitId": "W3-U26",
+      "facing": "right",
+      "motion": "idle",
+      "frameIndex": 3,
+      "sourceRect": [
+        762,
+        639,
+        368,
+        548
+      ],
+      "sourceCell": [
+        632,
+        599,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        945,
+        1177
+      ],
+      "meaningfulSourceBounds": [
+        770,
+        647,
+        1122,
+        1179
+      ],
+      "pivot": [
+        183,
+        538
+      ],
+      "width": 368,
+      "height": 548,
+      "referenceBodyHeight": 540,
+      "meaningfulPixels": 89309,
+      "standaloneSourceOverride": false,
+      "bytes": 324506,
+      "sha256": "85354ba8f2f18130b281203e4b323687817e6147dfcc05bf93d7781d0fca00ab",
+      "gitBlobSha1": "fa0d5fde02db9cad593f5fe68c3cf5b1ea950d24",
+      "rawPixelSha256": "a7f99d46f78611b7ba622a4e21cb8ee7e55fe3605ac0addc7075221812057b7e",
+      "fullyTransparentPixels": 100017,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/left/idle-00.png",
+      "source": "art-source/clan-war-v244/sources/u26-idle-left.png",
+      "id": "u26-idle-left",
+      "unitId": "W3-U26",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 0,
+      "sourceRect": [
+        134,
+        26,
+        334,
+        532
+      ],
+      "sourceCell": [
+        0,
+        0,
+        614,
+        606
+      ],
+      "sourcePivot": [
+        300,
+        548
+      ],
+      "meaningfulSourceBounds": [
+        142,
+        34,
+        460,
+        550
+      ],
+      "pivot": [
+        166,
+        522
+      ],
+      "width": 334,
+      "height": 532,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 81341,
+      "standaloneSourceOverride": false,
+      "bytes": 295916,
+      "sha256": "8586d23ed50d2e763d943006a570c64a5d656a7493c3b42ab7813650202b83f9",
+      "gitBlobSha1": "d65c7e21b10c7b1ac7d66501913c6a990a4f7231",
+      "rawPixelSha256": "32c478ad46f2b40bffa22aa5ddf517b242c363f3dc267ca7bdc75b05c29cc57d",
+      "fullyTransparentPixels": 84113,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/left/idle-01.png",
+      "source": "art-source/clan-war-v244/sources/u26-idle-left.png",
+      "id": "u26-idle-left",
+      "unitId": "W3-U26",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 1,
+      "sourceRect": [
+        761,
+        20,
+        334,
+        538
+      ],
+      "sourceCell": [
+        614,
+        0,
+        1254,
+        606
+      ],
+      "sourcePivot": [
+        927,
+        548
+      ],
+      "meaningfulSourceBounds": [
+        769,
+        28,
+        1087,
+        550
+      ],
+      "pivot": [
+        166,
+        528
+      ],
+      "width": 334,
+      "height": 538,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 82511,
+      "standaloneSourceOverride": false,
+      "bytes": 298264,
+      "sha256": "9115305dbd11c4d4e087724beefc58f61646757b2cc0d810d06c4fb1fe400d4c",
+      "gitBlobSha1": "5b63adc9ac4d047db42c7f65c7e890d5b7350fdc",
+      "rawPixelSha256": "9c6b27e810f4c5357b5097bc168507453c0faf9553204d9aa8ce60aa835eec67",
+      "fullyTransparentPixels": 85751,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/left/idle-02.png",
+      "source": "art-source/clan-war-v244/sources/u26-idle-left.png",
+      "id": "u26-idle-left",
+      "unitId": "W3-U26",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 2,
+      "sourceRect": [
+        134,
+        656,
+        334,
+        529
+      ],
+      "sourceCell": [
+        0,
+        606,
+        614,
+        1254
+      ],
+      "sourcePivot": [
+        300,
+        1175
+      ],
+      "meaningfulSourceBounds": [
+        142,
+        664,
+        460,
+        1177
+      ],
+      "pivot": [
+        166,
+        519
+      ],
+      "width": 334,
+      "height": 529,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 81118,
+      "standaloneSourceOverride": false,
+      "bytes": 294733,
+      "sha256": "8cb388fc3464516435ebfd0d3760e26b5b210077e3ba5d99a32bd6ef16ba82ce",
+      "gitBlobSha1": "c1fb69895aa26ecbe59b67aa857f3cb1c0599953",
+      "rawPixelSha256": "749fc979c59523530fdd4018154d4349f0fc370444080c08fc7c92649b8dc466",
+      "fullyTransparentPixels": 84406,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v244/units/u26/left/idle-03.png",
+      "source": "art-source/clan-war-v244/sources/u26-idle-left.png",
+      "id": "u26-idle-left",
+      "unitId": "W3-U26",
+      "facing": "left",
+      "motion": "idle",
+      "frameIndex": 3,
+      "sourceRect": [
+        761,
+        655,
+        334,
+        530
+      ],
+      "sourceCell": [
+        614,
+        606,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        927,
+        1175
+      ],
+      "meaningfulSourceBounds": [
+        769,
+        663,
+        1087,
+        1177
+      ],
+      "pivot": [
+        166,
+        520
+      ],
+      "width": 334,
+      "height": 530,
+      "referenceBodyHeight": 525,
+      "meaningfulPixels": 81427,
+      "standaloneSourceOverride": false,
+      "bytes": 297042,
+      "sha256": "4d5144d060828937028b4930a3dfb7eb0b93950eecfa0b80eede35c397bfe6a2",
+      "gitBlobSha1": "ad4251917224323686981a74be27b5056d25189b",
+      "rawPixelSha256": "c23ee7b7604b681802dc35bc1ccef387f7a384fb68fbcf3d5098877d84c56181",
+      "fullyTransparentPixels": 83587,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    }
+  ],
+  "limits": [
+    "Exact RGBA extraction does not establish canonical or human-approved artistic fidelity.",
+    "Four-frame generated cycles retain their source details and require visual review for continuity."
+  ]
+}

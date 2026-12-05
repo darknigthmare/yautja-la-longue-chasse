@@ -1,0 +1,12 @@
+{
+  "id": "u07-walk-se",
+  "unitId": "W3-U07",
+  "direction": "SE",
+  "ref": "/workspace/scratch/53960599b34b/yautja/public/game/clan-war/v236/directions/u07/se.png",
+  "specific": "The bronze double-ended staff stays upright in the anatomical RIGHT hand, on the left side of the displayed body in this view; keep its full silhouette.",
+  "heading": "screen lower RIGHT (southeast), exact front three-quarter view shown",
+  "prompt": "Create a transparent production sprite-animation sheet of the SAME armored alien character in the supplied reference. Four separate walk poses, laid out in a spacious 2 by 2 grid. Preserve the reference character identity, mask design, mottled skin, proportions, tendrils, engraved bronze armor and leather equipment exactly. Fixed orthographic 2.5D RTS camera around30 degrees above ground, facing screen lower RIGHT (southeast), exact front three-quarter view shown in ALL four poses. The bronze double-ended staff stays upright in the anatomical RIGHT hand, on the left side of the displayed body in this view; keep its full silhouette. Upper left: right foot forward contact. Upper right: right leg supporting as left leg passes forward. Lower left: left foot forward contact. Lower right: left leg supporting as right leg passes forward. A calm, grounded walking cycle with natural knee flexion and small head/torso motion. Keep scale and view identical in all four drawings; no direction changes or mirrored poses. The entire character and all accessories must fit completely inside each cell with broad transparent gutters and generous padding. Match the high-detail painted game sprite reference, soft neutral top-left light. Actual RGBA transparency, no ground, cast shadow, scenery, lettering, grid lines, motion blur or extra objects. Clear distinct steps, no duplicated stills. Clean alpha edges.",
+  "startedAt": "2026-12-05T08:03:16.411Z",
+  "outputHint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-f4c4f2f2-5b68-4195-bcf4-bc05fe333aef.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "status": "generated"
+}
