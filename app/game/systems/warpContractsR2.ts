@@ -1,4 +1,4 @@
-export const WARP_CONTRACT_BRANCHES = ["W-03", "W-04"] as const;
+export const WARP_CONTRACT_BRANCHES = ["W-01", "W-02", "W-03", "W-04", "W-05", "W-GB"] as const;
 export type WarpContractBranch = typeof WARP_CONTRACT_BRANCHES[number];
 export const WARP_CONTRACT_ORDERS = ["forward", "back", "up", "down", "wait", "cover", "inspect", "return"] as const;
 export type WarpContractOrder = typeof WARP_CONTRACT_ORDERS[number];
@@ -28,9 +28,36 @@ export type WarpContractView = Point & {
   phase: "field" | "retreat" | "complete";
 };
 
+// V215 — project replay contracts for the fjord and castle epochs.
+const fjord = ["Grève gelée", "Longères", "Falaise"] as const;
+const castle = ["Douves", "Cour", "Remparts"] as const;
 const harbor = ["Ponton bas", "Quai", "Hangars"] as const;
 const plains = ["Ravin", "Lisière", "Crête"] as const;
+const airfield = ["Fossé", "Piste", "Hangars"] as const;
+const cove = ["Grève", "Ponton", "Passerelle"] as const;
 const routes: Record<WarpContractBranch, readonly [Route, Route, Route]> = {
+  "W-01": [
+    { title: "Les traces sur la glace", lanes: fjord, posts: [
+      { x: 3, lane: 0, label: "Pas de bottes sur la glace du fjord" }, { x: 7, lane: 2, label: "Feu de guet sur la falaise" }],
+      blocks: [{ x: 4, lane: 1 }, { x: 6, lane: 0 }], patrolOffset: 0 },
+    { title: "La longère du champion", lanes: fjord, posts: [
+      { x: 4, lane: 1, label: "Bouclier peint à la porte" }, { x: 8, lane: 0, label: "Barque tirée sur la grève" }],
+      blocks: [{ x: 3, lane: 0 }, { x: 6, lane: 2 }], patrolOffset: 1 },
+    { title: "Le guet des remparts de bois", lanes: fjord, posts: [
+      { x: 5, lane: 2, label: "Cor de veille suspendu" }, { x: 7, lane: 1, label: "Rondins fraîchement taillés" }],
+      blocks: [{ x: 4, lane: 2 }, { x: 6, lane: 1 }], patrolOffset: 2 },
+  ],
+  "W-02": [
+    { title: "Les douves sous la lune", lanes: castle, posts: [
+      { x: 3, lane: 0, label: "Barque amarrée aux douves" }, { x: 7, lane: 2, label: "Ronde des archers sur le rempart" }],
+      blocks: [{ x: 4, lane: 0 }, { x: 6, lane: 1 }], patrolOffset: 1 },
+    { title: "La cour du château", lanes: castle, posts: [
+      { x: 4, lane: 1, label: "Lanternes de la cour" }, { x: 8, lane: 2, label: "Sabre posé au râtelier" }],
+      blocks: [{ x: 3, lane: 1 }, { x: 6, lane: 0 }], patrolOffset: 2 },
+    { title: "La relève du rempart", lanes: castle, posts: [
+      { x: 5, lane: 0, label: "Cloche de relève" }, { x: 7, lane: 1, label: "Corde de l’échauguette" }],
+      blocks: [{ x: 4, lane: 1 }, { x: 6, lane: 2 }], patrolOffset: 0 },
+  ],
   "W-03": [
     { title: "Les amarres du quai", lanes: harbor, posts: [
       { x: 4, lane: 0, label: "Marques d’usure sur les aussières" }, { x: 7, lane: 2, label: "Marques de la cale sèche" }],
@@ -53,6 +80,28 @@ const routes: Record<WarpContractBranch, readonly [Route, Route, Route]> = {
       { x: 5, lane: 2, label: "Piste croisée dans l’herbe sèche" }, { x: 7, lane: 1, label: "Indices à la sortie du ravin" }],
       blocks: [{ x: 4, lane: 2 }, { x: 6, lane: 1 }], patrolOffset: 0 },
   ],
+  "W-05": [
+    { title: "Les feux de bord de piste", lanes: airfield, posts: [
+      { x: 4, lane: 0, label: "Cadence du feu au pied du fossé" }, { x: 8, lane: 2, label: "Registre du hangar à l’abri des tôles" }],
+      blocks: [{ x: 3, lane: 1 }, { x: 6, lane: 2 }], patrolOffset: 0 },
+    { title: "Le passage de la génératrice", lanes: airfield, posts: [
+      { x: 3, lane: 2, label: "Tracé du câble sous l’auvent" }, { x: 7, lane: 0, label: "Trace de pas derrière la génératrice" }],
+      blocks: [{ x: 4, lane: 0 }, { x: 6, lane: 1 }], patrolOffset: 1 },
+    { title: "Le retour des patrouilles", lanes: airfield, posts: [
+      { x: 5, lane: 1, label: "Intervalle de passage sur la piste" }, { x: 8, lane: 0, label: "Balise de bordure au creux du talus" }],
+      blocks: [{ x: 3, lane: 2 }, { x: 7, lane: 1 }], patrolOffset: 2 },
+  ],
+  "W-GB": [
+    { title: "La chaloupe de la crique", lanes: cove, posts: [
+      { x: 4, lane: 0, label: "Marques de la chaloupe sur la grève" }, { x: 7, lane: 2, label: "Anneau d’amarrage sous la passerelle" }],
+      blocks: [{ x: 3, lane: 1 }, { x: 6, lane: 0 }], patrolOffset: 2 },
+    { title: "Les deux lanternes", lanes: cove, posts: [
+      { x: 3, lane: 2, label: "Ordre des éclats depuis la passerelle" }, { x: 8, lane: 0, label: "Empreinte au pied de la lanterne basse" }],
+      blocks: [{ x: 4, lane: 1 }, { x: 6, lane: 2 }], patrolOffset: 0 },
+    { title: "La passe des amarres", lanes: cove, posts: [
+      { x: 5, lane: 0, label: "Sillage de la relève à marée basse" }, { x: 7, lane: 1, label: "Marques de la chaîne de la passe" }],
+      blocks: [{ x: 3, lane: 0 }, { x: 6, lane: 1 }], patrolOffset: 1 },
+  ],
 };
 export const WARP_CONTRACT_LENGTH = 10;
 export const WARP_CONTRACT_ORDER_LIMIT = 52;
@@ -63,7 +112,7 @@ const initial: WarpContractView = { ...anchor, turn: 0, covered: false, observat
 const samePoint = (a: Point, b: Point) => a.x === b.x && a.lane === b.lane;
 
 export function isWarpContractBranch(value: unknown): value is WarpContractBranch {
-  return value === "W-03" || value === "W-04";
+  return WARP_CONTRACT_BRANCHES.some(branch => branch === value);
 }
 
 export function warpContractRoute(run: Pick<WarpContractRun, "branch" | "serial">): Route {
@@ -137,7 +186,7 @@ export function advanceWarpContract(run: WarpContractRun, order: WarpContractOrd
 const shape = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value);
 const numberedTrip = /^warp-trip-([1-9][0-9]{0,6})$/;
-const eventPattern = /^trip:(warp-trip-[1-9][0-9]{0,6}):warp-contract-r2:(W-03|W-04):([1-9][0-9]{0,3}):(start|report)$/;
+const eventPattern = /^trip:(warp-trip-[1-9][0-9]{0,6}):warp-contract-r2:(W-01|W-02|W-03|W-04|W-05|W-GB):([1-9][0-9]{0,3}):(start|report)$/;
 const isOrder = (value: unknown): value is WarpContractOrder =>
   WARP_CONTRACT_ORDERS.some(order => order === value);
 const eventMarker = ":warp-contract-r2:";
@@ -195,7 +244,7 @@ export function readWarpContractBook(value: unknown, facts: LedgerFacts): WarpCo
   }
 
   const starts = new Map<string, { branch: WarpContractBranch; serial: number; index: number }>();
-  const serials = { "W-03": 0, "W-04": 0 };
+  const serials: Record<WarpContractBranch, number> = { "W-01": 0, "W-02": 0, "W-03": 0, "W-04": 0, "W-05": 0, "W-GB": 0 };
   const indices = new Map(facts.events.map((event, index) => [event, index]));
   let reportIndex = 0;
   let previousTrip = 0;

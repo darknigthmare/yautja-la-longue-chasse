@@ -172,7 +172,13 @@ function prepareTrophyHall(save: SaveGame): SaveGame {
 
 /** Historical inputs are prepared only in the disposable owner created by /dev. */
 export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
+  if (id === "dev-origin-companions") {
+    save.prologue = preparedChronicle(save);
+    save.profile = { ...save.profile, rankId: "elite", acquiredRankIdV166: "elite", honor: RANK_THRESHOLDS.elite };
+    save.originV151 = createOriginV151("O6");
+  }
   if (id === "dev-trophy-hall") return prepareTrophyHall(save);
+  if (id === "dev-war-operations") save.inventory.harvestV112 ??= emptyHarvestInventoryV112();
   if (id === "dev-mount-tournament") prepareTournamentMount(save);
   if (id === "dev-mount-terrain") prepareTerrainMounts(save);
   if (id === "dev-mounts-expeditions") {
@@ -205,7 +211,7 @@ export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
       audience: "restricted", witnessed: true, prepared: true, recognized: true, trials: preparedEliteTrials(),
     };
   }
-  if (id === "dev-acheron-field" || id === "dev-forge" || id === "dev-forge-lots" || id === "dev-weapon-range") {
+  if (id === "dev-war-operations" || id === "dev-acheron-field" || id === "dev-forge" || id === "dev-forge-lots" || id === "dev-weapon-range") {
     save.loadout = { ...save.loadout, weaponIds: ["plasma-caster", "smart-disc"] };
   }
   if (id === "dev-field-support") {

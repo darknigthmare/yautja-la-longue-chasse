@@ -88,6 +88,21 @@ jobs:
             /public/game/ui/
             /public/game/vehicles/
             /public/game/planets/v101/runtime/
+            /public/game/hud/field/chronometer.webp
+            /public/game/hud/field/cloak-off.webp
+            /public/game/hud/field/endurance.webp
+            /public/game/hud/field/energy.webp
+            /public/game/hud/field/integrity.webp
+            /public/game/hud/v202/objective-scanner.webp
+            /public/game/interface/v200/actions/examiner.webp
+            /public/game/interface/v200/actions/suivre.webp
+            /public/game/interface/v200/wheel.webp
+            /public/game/interface/v213/biomasks/jungle.webp
+            /public/game/vfx/v209/oseris-iv/ambiance.webp
+            /public/game/vfx/v209/oseris-iv/annonce-attaque.webp
+            /public/game/vfx/v209/oseris-iv/extraction.webp
+            /public/game/vfx/v209/oseris-iv/impact.webp
+            /public/game/vfx/v209/oseris-iv/mort-boss.webp
             /public/game/ships/v12/classic-predator-spaceship.webp
             /public/game/ships/v13/classic-predator-spaceship-top.webp
             /public/game/ships/v14/avp-predator-mothership.webp

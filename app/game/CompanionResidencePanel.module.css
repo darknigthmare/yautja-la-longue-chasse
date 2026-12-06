@@ -49,3 +49,4 @@
 .capacity h4 { margin-bottom: 6px; }
 .status { min-height: 24px; margin: 15px 0 0; font-size: 12px; line-height: 1.6; color: #c6d6b5; }
 @media(max-width:600px) { .content { padding: 0 12px 14px; } .panel > summary { padding: 14px 12px; } .summaryCount { max-width: 120px; text-align: right; font-size: 11px; } .heading { gap: 10px; } .heading h3 { font-size: 19px; } .balance strong { font-size: 21px; } .balance span { max-width: 75px; white-space: normal; } .sectionTitle { align-items: start; } .sectionTitle h4 { font-size: 15px; } .card { padding: 13px; } }
+.statusGlyph { width: 1.35rem; height: 1.35rem; object-fit: contain; image-rendering: pixelated; vertical-align: middle; margin-inline-end: .35rem; }

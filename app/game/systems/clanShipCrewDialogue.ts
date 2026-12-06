@@ -42,36 +42,36 @@ export interface ClanShipCrewDialogueView {
 }
 
 const MISSING: Record<ClanShipNpcId, string> = {
-  'ash-scar': 'Prépare les repères de l’exercice, puis confronte-les à la trace de la galerie. Je veux comprendre la décision que ton geste prépare.',
-  'star-watch': 'Rapporte les observations de la route sous la glace. Une route proposée doit garder la trace de ce qui a été vérifié.',
-  'iron-claw': 'Relève les marques du râtelier et compare-les au registre. Chaque pièce confiée doit rester identifiable.',
-  'cold-trace': 'Accepte le dossier d’Oseris-IV et rapporte les observations de cette chasse. Une trace exploitable demande un retour confirmé.',
-  'black-suture': 'Prépare le poste de soins et contrôle le passage depuis le hangar. Le retour se prépare avant le départ.',
-  'threshold-guard': 'Compare les témoins du sas, des soins et des archives, puis reviens contrôler le circuit. Un seul témoin ne ferme pas cette chaîne.',
+  'ash-scar': 'Place tes cibles. Ensuite, viens à la galerie regarder ce qu’a fait la proie. Laquelle de tes cibles aurait pu faire de même ?',
+  'star-watch': 'Avant d’y envoyer les suivants, je veux voir ce qui passe sous la glace. Rapporte-moi les images de ton retour.',
+  'iron-claw': 'Regarde les marques sur ces armes, puis cherche leurs porteurs aux archives. Je veux pouvoir rendre à chacun la sienne.',
+  'cold-trace': 'Mes images d’Oseris-IV datent de ma chasse. Prends la demande, regarde où passe la proie aujourd’hui et reviens me la montrer.',
+  'black-suture': 'Viens voir où je pose mes outils. Puis marche du hangar jusqu’ici. Aurais-tu encore assez de place avec le poids d’un autre sur l’épaule ?',
+  'threshold-guard': 'Lis les verrous au sas. Aux soins, cherche le même lot. Laisse les deux relevés aux archives, puis reviens regarder la fermeture avec moi.',
 };
 const PROVEN: Record<ClanShipNpcId, string> = {
-  'ash-scar': 'Les repères préparés et la trace étudiée figurent dans ton dossier. Nous pouvons maintenant parler de préparer les sorties ensemble.',
-  'star-watch': 'Le retour sous la glace et ses observations sont confirmés. Ces données donnent une base à la route que nous pourrions préparer ensemble.',
-  'iron-claw': 'Le râtelier et son registre concordent dans ton audit. Tu peux me proposer de suivre la préparation des équipements de ton cercle.',
-  'cold-trace': 'Le dossier d’Oseris-IV contient une extraction confirmée et ses scans. Je peux examiner avec toi une place dans ton cercle.',
-  'black-suture': 'Le poste et le passage depuis le hangar ont été contrôlés. Nous pouvons convenir de préparer les prochains retours ensemble.',
-  'threshold-guard': 'La chaîne des contrôles est complète dans ton dossier. Nous pouvons discuter de tenir ce seuil ensemble.',
+  'ash-scar': 'Tu es revenu des trophées avec une raison de placer tes cibles ainsi. Si tu veux d’un second regard à l’exercice, demande-moi.',
+  'star-watch': 'Tu as parcouru la route sous la glace. Étale ta carte à côté de la mienne. Veux-tu que je prépare la prochaine traversée avec toi ?',
+  'iron-claw': 'Cette marque, je la reconnais. Tu as retrouvé à qui revient la lame. Veux-tu que je veille sur les armes de ton cercle ?',
+  'cold-trace': 'Sur tes images d’Oseris-IV, j’aimerais te montrer où mon regard s’arrête. Tu voudrais d’un pisteur aux archives de ton cercle ?',
+  'black-suture': 'Tu as fait le trajet depuis le hangar. Tu sais combien de place il faut me garder. Veux-tu de moi pour préparer tes retours ?',
+  'threshold-guard': 'Tu es revenu au sas après les archives. C’est ce dernier regard sur les verrous que j’attendais. Veux-tu que je tienne le seuil ?',
 };
 const AGREED: Record<ClanShipNpcId, string> = {
-  'ash-scar': 'Notre accord tient. À chaque préparation, demande-toi quelle décision l’exercice te permettra de prendre.',
-  'star-watch': 'J’ai accepté de préparer les routes avec ton cercle. Gardons ensemble les observations et ce qu’il reste à vérifier.',
-  'iron-claw': 'J’ai accepté de suivre la préparation du cercle. Gardons les marques des équipements avec leurs relevés.',
-  'cold-trace': 'J’ai rejoint ton cercle pour y conserver des preuves exploitables. Apporte les relevés avec leur contexte.',
-  'black-suture': 'Notre accord porte aussi sur le retour. Préparons le passage et le poste avant la prochaine sortie.',
-  'threshold-guard': 'Notre accord demeure. Les contrôles du seuil accompagnent chaque départ et chaque retour.',
+  'ash-scar': 'Au prochain exercice, tu places la première cible. Je te dirai ce que je vois de là où se tiendrait ta proie.',
+  'star-watch': 'Avant le prochain départ, viens tracer le retour avec moi. Là où ta main hésite, je veux savoir ce que tu as vu.',
+  'iron-claw': 'Quand tu me confies une lame du cercle, montre-moi la marque de la main à laquelle je devrai la rendre.',
+  'cold-trace': 'La prochaine fois que tu me montreras une prise, laisse tourner l’image un peu avant qu’elle entre dans ton champ. C’est là que commence ma chasse.',
+  'black-suture': 'Quand tu rentreras, laisse-moi un côté du passage. Même si tu peux encore marcher, celui qui s’appuie sur toi aura besoin de cette place.',
+  'threshold-guard': 'Notre accord tient. À ton retour, annonce ce que tu ramènes tant que la prise se trouve encore de ton côté du seuil.',
 };
 const CIRCLE: Record<ClanShipNpcId, string> = {
-  'ash-scar': 'Le conseil a confirmé notre cercle. Gardons aux exercices leur but : préparer les décisions de la prochaine sortie.',
-  'star-watch': 'Notre cercle est confirmé au conseil. Je continuerai à séparer les routes vérifiées des trajets encore proposés.',
-  'iron-claw': 'Le cercle est confirmé. La préparation commune garde chaque équipement lié à ses marques et à son registre.',
-  'cold-trace': 'Le conseil a confirmé le cercle. Conservons les preuves et leurs limites, même lorsque le récit nous flatte.',
-  'black-suture': 'Notre cercle est confirmé. Le retour reste une responsabilité à préparer ensemble.',
-  'threshold-guard': 'Le cercle est confirmé au conseil. Nous gardons les contrôles d’accès avec les relevés de chaque retour.',
+  'ash-scar': 'Nous sommes du même cercle, à présent. La prochaine fois que je poserai les cibles, tu me diras à ton tour laquelle te paraît mal placée.',
+  'star-watch': 'Le cercle a sa navigatrice. Qui a déjà traversé cette glace ? Qu’il vienne près de la carte, il y a une route que je veux lui montrer.',
+  'iron-claw': 'Le cercle me confie ses armes. Si deux lames se ressemblent, retourne-les. Tu connais maintenant les marques que je cherche.',
+  'cold-trace': 'Nous avons un cercle. Quand deux des nôtres reviendront de la même chasse, j’aimerais voir ce que chacun a suivi des yeux.',
+  'black-suture': 'Que le cercle vienne voir le passage depuis le hangar. Je veux pouvoir le prendre à deux de front, même quand vos prises seront à bord.',
+  'threshold-guard': 'Le conseil a reconnu notre cercle. Quand le premier des nôtres franchira le sas, qui restera avec la prise ? Convenons-en avant de partir.',
 };
 const ORDERS: Record<ClanShipSpaceOrder, string> = {
   scan: 'analyse', manoeuvre: 'manœuvre', recharge: 'répartition d’énergie', brace: 'écran', disrupt: 'neutralisation des moteurs',
@@ -84,19 +84,24 @@ const outcomeWithArticle = (encounter: ClanShipSpaceEncounter): string => encoun
 function returnLine(id: ClanShipNpcId, encounter: ClanShipSpaceEncounter, hasRequiredProof: boolean): string {
   switch (id) {
     case 'ash-scar': return encounter.status === 'withdrawn'
-      ? 'Tu as ordonné le repli. Relisons la situation qui a guidé ce choix pour préparer la prochaine décision.'
+      ? 'Tu as ordonné le repli. Qu’est-ce qui t’a décidé à revenir ? Choisis ce moment pour notre prochain exercice.'
       : encounter.history.includes('board')
-        ? `L’abordage figure dans les ordres de cette opération, close par ${outcomeWithArticle(encounter)}. Reprenons sa préparation.`
-        : `L’opération se termine par ${outcomeWithArticle(encounter)}. Reprenons les décisions consignées avant le prochain exercice.`;
+        ? `Tu as donné l’ordre d’abordage. Cela s’est terminé par ${outcomeWithArticle(encounter)}. Quel ordre aurais-tu voulu essayer avant de passer à bord ?`
+        : `Tu reviens après ${outcomeWithArticle(encounter)}. Choisis l’instant que tu voudrais rejouer aux cibles. C’est là que je veux reprendre avec toi.`;
     case 'star-watch': return hasRequiredProof
-      ? 'Comparons le relevé de glace confirmé et la suite des manœuvres réellement consignées. Chaque route garde sa propre preuve.'
-      : 'Relisons la suite des manœuvres réellement consignées. Le relevé de glace reste à rapporter pour préparer cette autre route.';
-    case 'iron-claw': return 'Relisons l’énergie restante et l’intégrité enregistrée de la formation. Le contrôle des équipements se fait avec leurs marques à l’arsenal.';
-    case 'cold-trace': return `Le dossier tactique porte ${outcomeWithArticle(encounter)} et un niveau d’analyse de ${encounter.scanLevel} sur 2. Conservons ces limites avec les observations.`;
-    case 'black-suture': return `Le relevé indique ${outcomeWithArticle(encounter)}. Reprenons la préparation de l’accueil à partir de cette issue.`;
+      ? 'Voici le trajet de la formation. Ton relevé sous la glace est là aussi. Lequel veux-tu étaler sur la table en premier ?'
+      : 'Montre-moi le trajet de la formation. Pour la route sous la glace, le relevé reste à rapporter. Je garde cette carte de côté.';
+    case 'iron-claw': return 'Je vois ce qu’il restait d’énergie à la formation. Pour te dire ce qu’une pièce a supporté, il me faut la pièce en main.';
+    case 'cold-trace': return `Cela s’est terminé par ${outcomeWithArticle(encounter)}. Reprends le contact sur ton écran. Jusqu’où l’as-tu vraiment vu ?`;
+    case 'black-suture':
+      if (encounter.status === 'withdrawn')
+        return 'Vous avez fait demi-tour. Si quelqu’un a besoin d’une épaule pour passer le sas, appelle-moi dès l’amarrage.';
+      if (encounter.status === 'victory')
+        return 'Vous avez eu ce que vous cherchiez. Laissez-moi juste assez de place pour marcher à côté de celui qui rentrera le dernier.';
+      return 'La table annonce la défaite. As-tu pu joindre ceux qui rentrent ? Je voudrais savoir combien de places garder près de moi.';
     case 'threshold-guard': return encounter.kind === 'recovery' && encounter.status === 'victory'
-      ? 'La récupération et son extraction sont confirmées dans le relevé tactique. Reprenons les contrôles d’accès avec ce dossier.'
-      : `Le retour tactique porte ${outcomeWithArticle(encounter)}. Relisons cette issue avant de reprendre les contrôles du seuil.`;
+      ? 'La récupération et son extraction sont confirmées. Garde la capsule de ton côté du sas. Sais-tu déjà ce qu’elle contient ?'
+      : `Tu annonces ${outcomeWithArticle(encounter)}. Avant d’ouvrir, j’ai besoin de savoir ce qui demande à passer avec toi.`;
   }
 }
 

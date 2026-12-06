@@ -1,0 +1,113 @@
+{
+  "widths": [
+    390,
+    1440
+  ],
+  "screens": [
+    {
+      "width": 390,
+      "id": "M002-harek"
+    },
+    {
+      "width": 390,
+      "id": "M002-yena"
+    },
+    {
+      "width": 390,
+      "id": "M002-tov"
+    },
+    {
+      "width": 390,
+      "id": "M002-saar"
+    },
+    {
+      "width": 390,
+      "id": "M016-classic"
+    },
+    {
+      "width": 390,
+      "id": "M016-cohort"
+    },
+    {
+      "width": 390,
+      "id": "compagnons-locked"
+    },
+    {
+      "width": 390,
+      "id": "compagnons-recruit"
+    },
+    {
+      "width": 390,
+      "id": "compagnons-reserve"
+    },
+    {
+      "width": 390,
+      "id": "compagnons-active"
+    },
+    {
+      "width": 390,
+      "id": "compagnons-mission"
+    },
+    {
+      "width": 1440,
+      "id": "M002-harek"
+    },
+    {
+      "width": 1440,
+      "id": "M002-yena"
+    },
+    {
+      "width": 1440,
+      "id": "M002-tov"
+    },
+    {
+      "width": 1440,
+      "id": "M002-saar"
+    },
+    {
+      "width": 1440,
+      "id": "M016-classic"
+    },
+    {
+      "width": 1440,
+      "id": "M016-cohort"
+    },
+    {
+      "width": 1440,
+      "id": "compagnons-locked"
+    },
+    {
+      "width": 1440,
+      "id": "compagnons-recruit"
+    },
+    {
+      "width": 1440,
+      "id": "compagnons-reserve"
+    },
+    {
+      "width": 1440,
+      "id": "compagnons-active"
+    },
+    {
+      "width": 1440,
+      "id": "compagnons-mission"
+    }
+  ],
+  "art": [
+    "/game/interface/companions/active.png",
+    "/game/interface/companions/assign.png",
+    "/game/interface/companions/locked.png",
+    "/game/interface/companions/on-mission.png",
+    "/game/interface/companions/recruit.png",
+    "/game/interface/companions/reserve.png",
+    "/game/interface/triade/approche.webp",
+    "/game/interface/triade/frappe.webp",
+    "/game/interface/triade/ouverture.webp",
+    "/game/portraits/cohorte/harek.webp",
+    "/game/portraits/cohorte/saar.webp",
+    "/game/portraits/cohorte/tov.webp",
+    "/game/portraits/cohorte/yena.webp"
+  ],
+  "runtimeErrors": [],
+  "missingResources": []
+}

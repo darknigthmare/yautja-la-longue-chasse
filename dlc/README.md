@@ -1,5 +1,11 @@
 # DLC conservés — sources et provenance
 
+## Chronique jouable du convoi de Sa’ren
+
+[Le Serment des Trois Cendres](../docs/campagne/LE_SERMENT_DES_TROIS_CENDRES.md) se lance depuis le module Warp du vaisseau ou depuis **Archives & chroniques** au menu principal. La [version autonome](../public/dlc/serment-des-trois-cendres/index.html) fonctionne aussi après téléchargement.
+
+## Archives historiques
+
 Les sous-dossiers conservent les prototypes et livraisons historiques retrouvés dans les discussions du projet. La présence d'un paquet dans Git ne l'active pas dans la campagne Yautja.
 
 | Dossier | Version conservée | État de cette récupération |

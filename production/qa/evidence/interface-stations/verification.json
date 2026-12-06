@@ -1,0 +1,79 @@
+{
+  "base_ui": "b9e7060fccb08a0f99b21a7da41a108eaf023ee6",
+  "fixture": "GameSession monté avec une sauvegarde locale de test. Le briefing est initialisé sur le premier contrat de la campagne, Sang dans la canopée.",
+  "method": "Chromium. Chaque relevé est déplié puis replié. Les contrôles de la salle passent de Pont à Archives. Les images visibles sont chargées et la largeur du document est mesurée.",
+  "sizes": [
+    {
+      "view": "ship",
+      "width": 1440,
+      "height": 900,
+      "input": "keyboard",
+      "client": 1440,
+      "scroll": 1440,
+      "broken": []
+    },
+    {
+      "view": "map",
+      "width": 1440,
+      "height": 900,
+      "input": "keyboard",
+      "client": 1440,
+      "scroll": 1440,
+      "broken": []
+    },
+    {
+      "view": "briefing",
+      "width": 1440,
+      "height": 900,
+      "input": "keyboard",
+      "client": 1440,
+      "scroll": 1440,
+      "broken": []
+    },
+    {
+      "view": "ship",
+      "width": 390,
+      "height": 844,
+      "input": "tap",
+      "client": 390,
+      "scroll": 390,
+      "broken": []
+    },
+    {
+      "view": "map",
+      "width": 390,
+      "height": 844,
+      "input": "tap",
+      "client": 390,
+      "scroll": 390,
+      "broken": []
+    },
+    {
+      "view": "briefing",
+      "width": 390,
+      "height": 844,
+      "input": "tap",
+      "client": 390,
+      "scroll": 390,
+      "broken": []
+    }
+  ],
+  "room_marks": [
+    "archives.png",
+    "armory.png",
+    "bridge-map.png",
+    "hangar.png",
+    "medbay.png",
+    "training.png",
+    "trophy-hall.png"
+  ],
+  "game_tests": {
+    "passed": 40,
+    "failed": 0,
+    "suites": [
+      "ship-hub-input-runtime",
+      "galaxy-navigation",
+      "first-hunt-guide-v46"
+    ]
+  }
+}

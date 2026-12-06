@@ -4,6 +4,7 @@
 import { useState, type KeyboardEvent } from "react";
 import type { SaveGame } from "./types";
 import { WarpWalker } from "./WarpCommonSceneR2";
+import { WarpHazardsV207, useWarpRealtimeV207 } from "./WarpRealtimeV207";
 import {
   W03_HARBOR_ART, W03_HARBOR_LIMIT, warpHarborNextStage, warpHarborPosition,
   type WarpHarborAction, type WarpHarborRecord,
@@ -19,6 +20,7 @@ export default function WarpHarborScene({ record, alerted, identity, onAction }:
 }) {
   const [at, setAt] = useState(record ? warpHarborPosition(record.stage, alerted) : 0);
   const [facing, setFacing] = useState<-1 | 1>(record?.stage === "copied" ? -1 : 1);
+  const realtimeV207 = useWarpRealtimeV207("harbor", at, false, cell => setAt(cell));
   const stage = warpHarborNextStage(record?.stage);
   const target = stage === null ? 0 : warpHarborPosition(stage, alerted);
   const floor = "19%";
@@ -31,6 +33,7 @@ export default function WarpHarborScene({ record, alerted, identity, onAction }:
   };
 
   function move(direction: -1 | 1) {
+    if (!realtimeV207.gate(at, at + direction)) return;
     setFacing(direction);
     setAt(position => Math.max(0, Math.min(W03_HARBOR_LIMIT, position + direction)));
   }
@@ -55,7 +58,8 @@ export default function WarpHarborScene({ record, alerted, identity, onAction }:
         data-near={stage === "observed" && at === target}>Lanterne</span>
       {record && <span className={styles.landmark} style={{ left: positionAt(warpHarborPosition("copied", alerted)), bottom: floor }}
         data-near={stage === "copied" && at === target}>{copyLabel}</span>}
-      <WarpWalker identity={identity} position={at} facing={facing} limit={W03_HARBOR_LIMIT} floor={floor} inset={10} />
+      <WarpHazardsV207 sceneKey="harbor" limit={W03_HARBOR_LIMIT} inset={10} floor={floor} clock={realtimeV207.clock} alert={realtimeV207.alert} airborne={realtimeV207.airborne} notice={realtimeV207.notice} onJump={realtimeV207.jump} />
+      <WarpWalker airborne={realtimeV207.airborne} identity={identity} position={at} facing={facing} limit={W03_HARBOR_LIMIT} floor={floor} inset={10} />
     </div>
     <div className={styles.actions} role="group" aria-label="Déplacements et gestes au port">
       <button type="button" data-harbor-walk="left" disabled={at === 0} onClick={() => move(-1)}>Marcher à gauche</button>

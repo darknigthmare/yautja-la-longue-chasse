@@ -1,0 +1,431 @@
+{
+  "schema": "yautja.official-part-art-candidates.v1",
+  "date": "2026-12-03",
+  "status": "HOLD_READ_ONLY_STUDY",
+  "generationTool": "OpenAI built-in image_gen",
+  "sourceBaseCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "referenceEvidenceCommit": "8adb1f70467317ef9297f8d03fb0f98f2ea3e179",
+  "secondReferenceEvidenceCommit": "d2ca0b586348d2e7a6833664280c8f17c14571ec",
+  "payloadEvidenceCommit": "9ef99af8b65a25408cea90e618d96de6d4fc4600",
+  "nativeCopies": [
+    "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+    "art-source/official-parts-v215/ahab-equipment-study-native.png"
+  ],
+  "native": {
+    "expectedGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+    "bytes": 1863733,
+    "width": 1536,
+    "height": 1024,
+    "colorType": 6,
+    "pixelAlphaVerified": false,
+    "status": "HOLD",
+    "sha256": "7f34274e8ab31c940da46db97cbb513cbae36ab2c3418f3af2fb4d7bdb1af795",
+    "pixelAnalysisPerformed": true
+  },
+  "layout": {
+    "columns": 3,
+    "rows": 2,
+    "occupiedCells": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "emptyCells": [
+      5
+    ]
+  },
+  "studies": [
+    {
+      "referenceId": "v183-ahab-dos-ornement-ahab-support-dorsal-pour-engineer-gun",
+      "label": "Ahab — support dorsal pour Engineer Gun",
+      "slot": "dos-ornement",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1",
+      "studyNote": "Assemblage visible de l’arme portée au dos ; la fixation masquée reste à relever."
+    },
+    {
+      "referenceId": "v183-ahab-bras-droit-ahab-gauntlet-droit-ultimate",
+      "label": "Ahab — gauntlet droit Ultimate",
+      "slot": "bras-droit",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+      "crop": {
+        "x": 512,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames",
+      "label": "Ahab — gauntlet à 2 lames",
+      "slot": "lames-poignet",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+      "crop": {
+        "x": 1024,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
+      "label": "Ahab — gauntlet à 3 lames",
+      "slot": "lames-poignet",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+      "crop": {
+        "x": 0,
+        "y": 512,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-ahab-armure-dos-ahab-cape-textile",
+      "label": "Ahab — cape textile",
+      "slot": "armure-dos",
+      "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+      "crop": {
+        "x": 512,
+        "y": 512,
+        "width": 512,
+        "height": 512
+      },
+      "previewPivot": {
+        "x": 256,
+        "y": 256
+      },
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "referenceVisualVerdicts": [
+    {
+      "id": "ahab-001",
+      "verdict": "matched",
+      "observation": "Same Ultimate Ahab figure; forearm housing and crimson cape visible."
+    },
+    {
+      "id": "ahab-004",
+      "verdict": "matched-visible-assembly",
+      "observation": "Visible rear-mounted Engineer Gun and cape; internal bracket obscured, no hidden socket geometry certified."
+    },
+    {
+      "id": "ahab-006",
+      "verdict": "matched",
+      "observation": "Ahab three thin wrist blades and forearm housing visible."
+    },
+    {
+      "id": "ahab-008",
+      "verdict": "matched",
+      "observation": "Same Ahab, rear cape shape and uneven red hem visible."
+    },
+    {
+      "id": "feral-mandibles",
+      "verdict": "obscured",
+      "observation": "Bone biomask hides mandibles, not adequate for interchangeable jaw anatomy."
+    },
+    {
+      "id": "feral-camo-backpack",
+      "verdict": "obscured",
+      "observation": "Frontal Camo Reveal figure; backpack not shown."
+    },
+    {
+      "id": "assassin-06",
+      "verdict": "obscured",
+      "observation": "Frontal close-up; not a dorsal armor reference."
+    },
+    {
+      "id": "assassin-12",
+      "verdict": "matched-visible-blade",
+      "observation": "Assassin wristblade visible, rear carapace obscured."
+    },
+    {
+      "id": "hornhead-02",
+      "verdict": "group-only-obscured",
+      "observation": "Series18 group includes Hornhead at right; no clear sheath or rear view."
+    },
+    {
+      "id": "hornhead-05",
+      "verdict": "wrong-identity",
+      "observation": "Broken Tusk green armor and yellow mask, excluded from Hornhead generation."
+    },
+    {
+      "id": "feral-overview",
+      "verdict": "matched-mandibles-only",
+      "observation": "Unmasked head and two detached jaw expressions visible; no new generation included in this delivery."
+    },
+    {
+      "id": "feral-camo-12/09/01",
+      "verdict": "obscured-backpack",
+      "observation": "Frontal or front three-quarter only; no rack or socket shown."
+    },
+    {
+      "id": "assassin-15/overview",
+      "verdict": "obscured-back",
+      "observation": "Front and front three-quarter armor, no rear carapace view."
+    },
+    {
+      "id": "series18-16/17/18",
+      "verdict": "matched-frontal-scope",
+      "observation": "Hornhead identity consistent with horned silver/red mask, elongated diagonal item visible from front; rear fittings not shown."
+    }
+  ],
+  "notGenerated": [
+    "Feral interchangeable mandibles",
+    "Feral Camo Reveal backpack",
+    "Assassin removable wristblade",
+    "Assassin rear carapace",
+    "Hornhead rear sheath"
+  ],
+  "rigEquippable": false,
+  "humanArtApproval": false,
+  "canonicalOneToOneCertified": false,
+  "scope": "Five source-guided Ahab visual studies only. Both native revisions remain HOLD under unchanged pixel criteria. Revision 2 is retained for read-only inspection; source transport and native decoding do not grant artistic admission. Hidden hardware, additional identities and unseen angles stay open. No gameplay item, rig socket, native motion or official-reference completion is granted.",
+  "revision": 2,
+  "pixelAuditHistory": [
+    {
+      "revision": 1,
+      "status": "HOLD",
+      "evidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+      "reportPath": "outputs/qa-bible-art-ingestion-20261203/ahab/metrology.json",
+      "reportGitBlob": "32910d263464f8868981c9f0459d67ffeb3066d8",
+      "payloadCommit": "e33f35c1fec92bd3dc80405e057843b625a371a0",
+      "nativeGitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc",
+      "bytes": 1883375,
+      "alpha": {
+        "totalPixels": 1572864,
+        "transparentPixels": 1193194,
+        "opaquePixels": 0,
+        "partialAlphaPixels": 379670,
+        "nonZeroAlphaPixels": 379670,
+        "nonZeroAlphaBounds": [
+          0,
+          0,
+          1518,
+          1024
+        ]
+      },
+      "holds": [
+        "Cell 0 touches its frame edge; clipping or overlap requires review",
+        "Cell 1 touches its frame edge; clipping or overlap requires review",
+        "Cell 4 touches its frame edge; clipping or overlap requires review",
+        "Reserved empty cell 5 contains native alpha pixels"
+      ],
+      "bytesUnmodified": true
+    },
+    {
+      "revision": 2,
+      "status": "HOLD",
+      "evidenceCommit": "692e2c8c90243ca494b8edab009399e15ace0305",
+      "reportPath": "outputs/qa-bible-art-ingestion-20261203/ahab/metrology.json",
+      "reportGitBlob": "81304666e7c0359486d240a6f3e174e4d054d1a5",
+      "runId": 47084091194,
+      "jobId": 144175384717,
+      "payloadCommit": "9ef99af8b65a25408cea90e618d96de6d4fc4600",
+      "nativeGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+      "sha256": "7f34274e8ab31c940da46db97cbb513cbae36ab2c3418f3af2fb4d7bdb1af795",
+      "bytes": 1863733,
+      "alpha": {
+        "totalPixels": 1572864,
+        "transparentPixels": 1233224,
+        "opaquePixels": 0,
+        "partialAlphaPixels": 339640,
+        "nonZeroAlphaPixels": 339640,
+        "nonZeroAlphaBounds": [
+          0,
+          31,
+          1492,
+          1009
+        ]
+      },
+      "holds": [
+        "Cell 0 touches its frame edge; clipping or overlap requires review",
+        "Cell 1 touches its frame edge; clipping or overlap requires review",
+        "Cell 2 touches its frame edge; clipping or overlap requires review",
+        "Cell 3 touches its frame edge; clipping or overlap requires review",
+        "Reserved empty cell 5 contains native alpha pixels"
+      ],
+      "cells": [
+        {
+          "index": 0,
+          "expectedOccupied": true,
+          "nonZeroAlphaPixels": 50170,
+          "coreAlphaPixels": 40725,
+          "boundsLocal": [
+            0,
+            31,
+            512,
+            504
+          ],
+          "coreBoundsLocal": [
+            184,
+            35,
+            361,
+            487
+          ],
+          "touchesFrameEdge": true
+        },
+        {
+          "index": 1,
+          "expectedOccupied": true,
+          "nonZeroAlphaPixels": 60262,
+          "coreAlphaPixels": 55556,
+          "boundsLocal": [
+            1,
+            37,
+            512,
+            478
+          ],
+          "coreBoundsLocal": [
+            81,
+            110,
+            405,
+            399
+          ],
+          "touchesFrameEdge": true
+        },
+        {
+          "index": 2,
+          "expectedOccupied": true,
+          "nonZeroAlphaPixels": 58387,
+          "coreAlphaPixels": 51481,
+          "boundsLocal": [
+            0,
+            37,
+            468,
+            512
+          ],
+          "coreBoundsLocal": [
+            54,
+            98,
+            439,
+            444
+          ],
+          "touchesFrameEdge": true
+        },
+        {
+          "index": 3,
+          "expectedOccupied": true,
+          "nonZeroAlphaPixels": 59747,
+          "coreAlphaPixels": 49884,
+          "boundsLocal": [
+            0,
+            1,
+            508,
+            494
+          ],
+          "coreBoundsLocal": [
+            79,
+            76,
+            466,
+            462
+          ],
+          "touchesFrameEdge": true
+        },
+        {
+          "index": 4,
+          "expectedOccupied": true,
+          "nonZeroAlphaPixels": 110937,
+          "coreAlphaPixels": 105615,
+          "boundsLocal": [
+            33,
+            23,
+            498,
+            497
+          ],
+          "coreBoundsLocal": [
+            82,
+            36,
+            400,
+            486
+          ],
+          "touchesFrameEdge": false
+        },
+        {
+          "index": 5,
+          "expectedOccupied": false,
+          "nonZeroAlphaPixels": 137,
+          "coreAlphaPixels": 0,
+          "boundsLocal": [
+            1,
+            4,
+            432,
+            490
+          ],
+          "coreBoundsLocal": null,
+          "touchesFrameEdge": false
+        }
+      ],
+      "coreComponentsCrossingCells": [],
+      "bytesUnmodified": true,
+      "rigReady": false,
+      "humanArtApproval": false,
+      "canonicalOneToOneCertified": false
+    }
+  ],
+  "editingInput": {
+    "evidenceCommit": "db2d3326edb59451803703e3cc0a5eb267095a78",
+    "gitBlob": "d740e45f3fafa920458a90342d0a4fbfe5fbc7dc"
+  }
+}

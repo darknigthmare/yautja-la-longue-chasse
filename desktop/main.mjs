@@ -4,7 +4,7 @@ import path from "node:path";
 import { readFile } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { DESKTOP_RELEASE_TAG } from "./release.mjs";
-import { APP_ORIGIN, CSP, appWindowPath, isAppUrl, resolveAppFile, parseAudioByteRange, appDownloadKind } from "./protocol.mjs";
+import { APP_ORIGIN, documentPolicy, appWindowPath, isAppUrl, resolveAppFile, parseAudioByteRange, appDownloadKind } from "./protocol.mjs";
 
 app.setName("Yautja La Longue Chasse");
 const qaProfile = process.env.YAUTJA_DESKTOP_QA_PROFILE;
@@ -127,7 +127,7 @@ if (!app.requestSingleInstanceLock()) {
       if (!stat.isFile()) return new Response("Introuvable", { status: 404 });
       const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".ogg": "audio/ogg", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".flac": "audio/flac", ".aac": "audio/aac", ".webm": "audio/webm", ".opus": "audio/ogg", ".woff2": "font/woff2" };
       const headers = new Headers({ "Content-Type": mime[path.extname(file).toLowerCase()] ?? "application/octet-stream" });
-      headers.set("Content-Security-Policy", CSP);
+      headers.set("Content-Security-Policy", documentPolicy(request.url));
       headers.set("X-Content-Type-Options", "nosniff");
 
       if (/\.(ogg|mp3|m4a|wav|flac|aac|webm|opus)$/i.test(file)) {

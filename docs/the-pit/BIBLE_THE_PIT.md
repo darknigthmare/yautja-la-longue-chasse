@@ -262,7 +262,7 @@ Dans `buildPitRewardSlotsV1`, la disponibilité par défaut concerne la carte de
 
 ### Langage visuel et interactions
 
-**Raccordement actuel :** [`PitHonorsPanel.tsx`](../../app/game/PitHonorsPanel.tsx) affiche les 18 distinctions par défaut, avec sceaux SVG originaux, états d’accès, conditions et progression. Les couleurs des palettes restent masquées avant acquisition. Ces sceaux constituent une création d’interface ; ils ne reproduisent pas un glyphe canonique et ne remplacent aucun sprite de personnage. Le filtre « seulement les distinctions obtenues » reste disponible.
+**Galerie des distinctions.** Les 18 fiches de [la galerie du vaisseau](../../app/game/PitHonorsPanel.tsx) affichent une silhouette sombre avec contour et fermoir avant acquisition. Les douze palettes d’Arcade reprennent la pose native du chasseur concerné. Les cinq marques du Circuit et la bannière de Descente possèdent des motifs originaux. L’acquisition enregistrée révèle la gravure et, pour une palette, ses couleurs. La fiche détaillée reprend le même état. Un contenu dont l’identité est cachée garde un emblème neutre. Le filtre des distinctions obtenues et le retour du focus restent liés à la consultation. [Sources des médaillons](../../art-source/distinctions/provenance.json) · [Vérifications en jeu](../../production/qa/evidence/pit-honors-v210/controle.json)
 
 Un slot verrouillé utilise un portrait assombri ou une silhouette noire **avec contour, symbole de fermeture, texte et focus visible**. La direction Yautja retenue emploie un cadre de trophée ou un panneau de scan ; elle reste une métaphore d’interface propre au projet.
 

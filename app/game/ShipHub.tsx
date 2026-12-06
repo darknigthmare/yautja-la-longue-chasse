@@ -1,5 +1,6 @@
 "use client";
 
+import stationStyles from "./StationReadouts.module.css";
 import { rankCampaignReceiptsV168 } from "./systems/rankRiteDossierV168";
 
 /* eslint-disable @next/next/no-img-element -- generated ship art has per-master dimensions */
@@ -961,7 +962,7 @@ export default function ShipHub({
         return;
       }
       if (
-        target instanceof HTMLButtonElement &&
+        (target instanceof HTMLButtonElement || (target as HTMLElement).tagName === "SUMMARY") &&
         (event.key === "Enter" || event.key === " ")
       ) {
         return;
@@ -1051,7 +1052,10 @@ export default function ShipHub({
             <h1 id="ship-hub-title" className="panel-title">
               {activeRoom.label}
             </h1>
-            <p className="panel-subtitle">{activeRoom.description}</p>
+            <details key={activeRoomId} className={stationStyles.readout}>
+              <summary>Fonction de la salle</summary>
+              <p>{activeRoom.description}</p>
+            </details>
           </div>
           <div style={styles.rankBlock} aria-label="Progression du clan">
             <small>Rang {clan.rankLabel}</small>
@@ -1061,6 +1065,7 @@ export default function ShipHub({
         </header>
 
         <nav
+          className={stationStyles.roomNav}
           aria-label="Salles du vaisseau"
           inert={shipFlightActive || roomLocked}
           hidden={roomLocked}
@@ -1078,7 +1083,7 @@ export default function ShipHub({
               style={styles.roomButton}
             >
               <span className="hub-action-icon" aria-hidden="true">
-                {room.glyph}
+                <img className={stationStyles.roomMark} src={`/game/interface/stations/${room.id}.png`} width="32" height="32" alt="" />
               </span>
               <span>
                 <strong>{room.shortLabel}</strong>
@@ -1087,7 +1092,7 @@ export default function ShipHub({
           ))}
         </nav>
 
-        <div style={styles.contentGrid}>
+        <div className={stationStyles.roomColumns} style={styles.contentGrid}>
           <div className="hub-room-panel" style={styles.roomPanel}>
             <div inert={shipFlightActive}>
             {activeRoomId === "hangar" && onShipAppearanceChange && (
@@ -1116,7 +1121,7 @@ export default function ShipHub({
             {activeRoomId === "archives" && <DialogueBibleReaderV85 source={dialogueSource} suspended={suspended} onActiveChange={setShipInspectionActive} />}
           </div>
 
-          <div>
+          <div className={stationStyles.drawer}>
             <p className="hub-message">
               <strong>ACTIONS DE SALLE</strong>
             </p>
@@ -1135,7 +1140,7 @@ export default function ShipHub({
                   style={styles.actionButton}
                 >
                   <span className="hub-action-icon" aria-hidden="true">
-                    {activeRoom.glyph}
+                    <img className={stationStyles.roomMark} src={`/game/interface/stations/${activeRoom.id}.png`} width="32" height="32" alt="" />
                   </span>
                   <span>
                     <strong>{action.label}</strong>

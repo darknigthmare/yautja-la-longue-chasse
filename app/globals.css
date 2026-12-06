@@ -6214,3 +6214,31 @@ select:focus-visible,
   .pigment-lab-access { position: relative; top: auto; right: auto; max-width: none; margin: 144px 12px 0; }
   .physical-medbay-entry:has(> .pigment-lab-access) > .hub-screen .hub-stage { padding-top: 16px; }
 }
+
+/* V203 — cohérence AAA et lore : mêmes codes visuels que la roue d'action et le cadre
+   d'interlocuteur (bronze noirci, coins taillés, focus rouge du tri-laser). Seulement le
+   nécessaire : actions du vaisseau, en-têtes de salle compacts, panneaux. */
+.hub-screen[data-ship-room] .hub-stage > nav .hub-action,
+.hub-screen[data-ship-room] .hub-nav .hub-action {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  border-color: #6d5a3a;
+  background: linear-gradient(180deg, #121b1e, #0a1013);
+}
+.hub-screen[data-ship-room] .hub-action.selected,
+.hub-screen[data-ship-room] .hub-action[aria-current="page"] {
+  border-color: #e4472f;
+  background: linear-gradient(180deg, #3b1a12, #1a0d09);
+  box-shadow: inset 3px 0 0 #e4472f, 0 0 14px #e4472f33;
+}
+.hub-action:focus-visible { outline: 2px solid #e4472f; outline-offset: 2px; }
+/* En-tête de salle : nom gravé ; la description passe en bulle au survol/focus au lieu d'un paragraphe permanent. */
+.hub-screen[data-ship-room] .hub-stage > header > div:first-child { position: relative; padding-left: 12px; border-left: 3px solid #e4472f; }
+.hub-screen[data-ship-room] .hub-stage > header .panel-subtitle {
+  position: absolute; left: 12px; top: 100%; z-index: 25; width: min(440px, 80vw); margin: 6px 0 0; padding: 8px 12px;
+  background: #050b0ef2; border: 1px solid #6d5a3a; opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.hub-screen[data-ship-room] .hub-stage > header > div:first-child:hover .panel-subtitle,
+.hub-screen[data-ship-room] .hub-stage > header > div:first-child:focus-within .panel-subtitle { opacity: 1; }
+.panel-screen { background-image: repeating-linear-gradient(90deg, #b6925108 0 2px, transparent 2px 26px); }
+@media (prefers-reduced-motion: reduce) { .hub-screen[data-ship-room] .hub-stage > header .panel-subtitle { transition: none; } }

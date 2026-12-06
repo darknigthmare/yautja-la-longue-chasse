@@ -1,5 +1,7 @@
+import { loadYouthNativeSupplementArt } from './youthNativeSupplementArt';
 import { loadYouthArt,youthClipFrame,type YouthArtBank,type YouthArtPose,type YouthPropSprite } from './youthTrainingRendering';
-import { YOUTH_ART_MANIFEST } from './youthArtManifest';
+import { trainingYouthArtV214 } from './trainingActorArtV214';
+import type { TrainingArchetypeKeyV214 } from './trainingArchetypesV214';
 import { drawActorContactShadow,getSpriteContact } from './spriteContact';
 import { TEMPLE_MODULAR_ATLAS_V70,drawTempleModuleV70 } from './templeModularArtV70';
 import { SOLO_V70_PURGE_M017, SOLO_V70_GALLERY_M017, SOLO_V70_ROYAL_M017, SOLO_V70_RESCUE_M017,
@@ -12,7 +14,18 @@ export const TEMPLE_OPEN_EGG_M017 = '/game/xeno-prime/berceau-v1/sprites/ruche/0
 export const TEMPLE_FACEHUGGER_M017 = '/game/xeno-prime/berceau-v1/sprites/personnages/058_facehugger.png';
 // The temple uses a shaded view of the existing xenomorph artwork for its captive queen.
 export const TEMPLE_ROYAL_M017 = '/game/xeno-prime/berceau-v1/sprites/personnages/059_matriarche_intacte.png';
-export async function loadTempleArtV70(expanded = false, gallery = false, royal = false):Promise<YouthArtBank>{const bank=await loadYouthArt(YOUTH_ART_MANIFEST),images=new Map(bank.images);await Promise.all([TEMPLE_MODULAR_ATLAS_V70.src,TEMPLE_DRONE_V70,TEMPLE_GUARD_V70,...(expanded ? [TEMPLE_EGG_M017] : []),...(gallery ? [TEMPLE_OPEN_EGG_M017, TEMPLE_FACEHUGGER_M017] : []),...(royal ? [TEMPLE_ROYAL_M017] : [])].map(src=>new Promise<void>((resolve,reject)=>{const image=new Image();image.onload=()=>{images.set(src,image);resolve();};image.onerror=()=>reject(new Error('Image native du temple indisponible : '+src));image.src=src;})));return {...bank,images};}
+import { drawFieldGlyphV208 } from "./fieldGlyphsV208";
+
+export async function loadTempleArtV70(expanded = false, gallery = false, royal = false, trainingKey?: TrainingArchetypeKeyV214): Promise<YouthArtBank> {
+ const bank = await loadYouthArt(trainingYouthArtV214(trainingKey));
+ return loadYouthNativeSupplementArt(bank, [
+  { src: TEMPLE_MODULAR_ATLAS_V70.src, sourceWidth: TEMPLE_MODULAR_ATLAS_V70.sourceWidth, sourceHeight: TEMPLE_MODULAR_ATLAS_V70.sourceHeight },
+  ...[TEMPLE_DRONE_V70, TEMPLE_GUARD_V70,
+   ...(expanded ? [TEMPLE_EGG_M017] : []),
+   ...(gallery ? [TEMPLE_OPEN_EGG_M017, TEMPLE_FACEHUGGER_M017] : []),
+   ...(royal ? [TEMPLE_ROYAL_M017] : [])].map(src => ({ src })),
+ ]);
+}
 /** Deterministic dust follows the already moving architecture in world coordinates. */
 function drawMechanismDust(ctx: CanvasRenderingContext2D, x: number, y: number, tick: number, span: number): void {
   ctx.save();
@@ -56,6 +69,7 @@ export function drawFirstHuntSoloV70(ctx:CanvasRenderingContext2D,s:SoloV70State
    ctx.setLineDash([7, 6]);
    for (const platform of preview.platforms) ctx.strokeRect(platform.x, platform.y, platform.width, 25);
    ctx.restore();
+   drawFieldGlyphV208(ctx, 'movement', SOLO_V70_RECONNECTION.x, 282, 42);
    text('GLYPHE · ' + Math.ceil(preview.remainingTicks / 60) + ' s', SOLO_V70_RECONNECTION.x, 320, '#ffd78b', 14);
  }
  const bridgeElapsed = soloV70NefDeploymentM017(s);

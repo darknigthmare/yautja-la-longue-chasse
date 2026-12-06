@@ -45,6 +45,35 @@ test("recognition, terrain and two local supports gate the exercise", () => {
   assert.equal(command(prepared, stations.east, { type: "prepare", side: "east" }, 0).ok, false);
 });
 
+test("pausing to read the ground and turning toward the grazer follow the novice on either bank", () => {
+  for (const first of ["west", "east"]) {
+    const second = first === "west" ? "east" : "west";
+    const towardSupport = first === "west" ? "left" : "right";
+    const towardPrey = first === "west" ? "right" : "left";
+    for (const choice of ["hint", "alone"]) {
+      const state = begin(first, second, choice).elderMentoringV168;
+      const opening = lesson.mentoringFrames(state, 0);
+      assert.equal(opening[0].noviceMoving, false);
+      assert.equal(opening[0].noviceFacing, towardPrey);
+      if (choice === "alone") {
+        assert.deepEqual(opening[0].novice, opening[1].novice);
+        assert.equal(opening[1].noviceMoving, false);
+        assert.equal(opening[1].noviceFacing, towardSupport);
+      }
+      assert.equal(opening.at(-1).noviceFacing, towardSupport);
+      let previous = lesson.MENTORING_NOVICE;
+      const approach = lesson.mentoringFrames(state, 1);
+      for (const frame of [...opening, ...approach]) {
+        assert.equal(frame.noviceMoving, frame.novice.column !== previous.column || frame.novice.row !== previous.row);
+        assert.ok(frame.cue);
+        previous = frame.novice;
+      }
+      assert.equal(approach.at(-1).noviceFacing, towardPrey);
+      assert.match(approach.at(-1).cue, /brouteur est en vue/);
+    }
+  }
+});
+
 test("the novice chooses independently of the prompt and reacts to the exercise prey", () => {
   const autonomous = begin("west", "east", "alone").elderMentoringV168;
   const assisted = begin("west", "east", "hint").elderMentoringV168;

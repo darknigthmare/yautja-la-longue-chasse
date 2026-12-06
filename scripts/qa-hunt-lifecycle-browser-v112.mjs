@@ -4,6 +4,7 @@
  * represent a played campaign, the entire GameClient, artwork or real devices.
  */
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createServer} from 'node:http';
@@ -12,8 +13,10 @@ import {build} from 'esbuild';
 import ts from 'typescript';
 import sharp from 'sharp';
 import {chromium} from 'playwright-core';
+import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),out=path.resolve(root,process.env.YAUTJA_HUNT_LIFECYCLE_OUTPUT??'outputs/qa-hunt-lifecycle-v112');
 await fs.mkdir(out,{recursive:true});
+const native=createPinnedNativePublicServerV94({root});
 function extractCallback(source,name){
  const ast=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let expression;
  const visit=node=>{if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text===name){
@@ -23,7 +26,7 @@ function extractCallback(source,name){
  return expression.getText(ast);
 }
 const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-lifecycle-v112.fixture.jsx'],
- bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',
+ bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',external:['/game/*'],
  plugins:[{name:'actual-mounted-hunt-and-callbacks',setup(builder){
   builder.onResolve({filter:/^hunt-lifecycle-(native|callbacks)-v112$/},args=>({path:args.path,namespace:'v112-lifecycle'}));
   builder.onLoad({filter:/.*/,namespace:'v112-lifecycle'},async args=>{
@@ -32,7 +35,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     let source=await fs.readFile(path.join(resolveDir,'HuntCanvas.tsx'),'utf8');
     const marker='    const fixedStep = 1 / 60;';
     assert.equal(source.split(marker).length,2,'One production lifecycle instrumentation point');
-    source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},mission,encounterRun});\n'+marker);
+    source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},mission,encounterRun});\n'+marker);
     return{loader:'tsx',resolveDir,contents:source+'\nexport const __qaApiV112={makeEnemy,damageEnemy,createDropShipArrival};\n'};
    }
    const source=await fs.readFile(path.join(resolveDir,'GameClient.tsx'),'utf8');
@@ -66,7 +69,7 @@ const server=createServer(async(req,res)=>{
   if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);}
   else if(req.url==='/fixture.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(js.contents);}
   else if(req.url==='/fixture.css'){res.writeHead(200,{'Content-Type':'text/css'});res.end(css?.contents??'');}
-  else if(/^\/game\/ui\/v112\/[a-z0-9-]+\.svg$/.test(req.url??'')){res.writeHead(200,{'Content-Type':'image/svg+xml'});res.end(await fs.readFile(path.join(root,'public',req.url.slice(1))));}
+  else if(await native.serve(req,res)) return;
   else{fallbackRequests++;res.writeHead(404);res.end();}
  }catch{res.writeHead(404);res.end();}
 });
@@ -78,18 +81,42 @@ try{
  const executablePath=process.env.CHROMIUM_EXECUTABLE_PATH??process.env.AUDIT_CHROME_EXECUTABLE;
  browser=await chromium.launch(executablePath?{executablePath,args:['--no-sandbox','--disable-dev-shm-usage']}:process.env.AUDIT_CHROME_CHANNEL?{channel:process.env.AUDIT_CHROME_CHANNEL}:{});
  const page=await browser.newPage({viewport:{width:1120,height:900}});page.setDefaultTimeout(12000);
+ native.observe(page,'http://127.0.0.1:'+address.port);
  page.on('pageerror',error=>errors.push(error.message));
- await page.goto('http://127.0.0.1:'+address.port+'/');await page.bringToFront();
+ await page.goto('http://127.0.0.1:'+address.port+'/',{waitUntil:'domcontentloaded',timeout:60000});await page.bringToFront();
  const state=()=>page.evaluate(()=>window.__huntLifecycleV112.state());
  const frame=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  const capture=async name=>{
+  await native.ready(page);
   const original=await page.screenshot({animations:'disabled',fullPage:name==='mapped-workshop-phone'});
-  const png=await sharp(original).resize({width:640,withoutEnlargement:true}).png({palette:true,colours:32,dither:0,compressionLevel:9}).toBuffer();
+  // Keep the full native capture in the artifact. The 100 KB limit applies only
+  // to the inline log preview, whose entropy increases with actual scene artwork.
+  const metadata=await sharp(original).metadata();
+  assert.ok(metadata.format==='png'&&metadata.width>0&&metadata.height>0&&original.length<=8*1024*1024,'Bounded native PNG capture required');
+  const nativeFile=name+'-native.png';await fs.writeFile(path.join(out,nativeFile),original);
+  let png;
+  for(const width of [640,480,320,240]){
+   png=await sharp(original).resize({width,withoutEnlargement:true}).png({palette:true,colours:32,dither:0,compressionLevel:9}).toBuffer();
+   if(png.length<=100000)break;
+  }
   assert.ok(png.length<=100000);await fs.writeFile(path.join(out,name+'.png'),png);
-  captures.push({file:name+'.png',bytes:png.length});console.log('V112_LIFECYCLE_CAPTURE_BEGIN:'+name+':'+png.toString('base64')+':V112_LIFECYCLE_CAPTURE_END');
+  captures.push({file:name+'.png',bytes:png.length,nativeFile,nativeBytes:original.length,nativeWidth:metadata.width,nativeHeight:metadata.height,nativeSha256:createHash('sha256').update(original).digest('hex'),scope:'Original native PNG retained unchanged; bounded inline preview only.'});console.log('V112_LIFECYCLE_CAPTURE_BEGIN:'+name+':'+png.toString('base64')+':V112_LIFECYCLE_CAPTURE_END');
  };
- await page.waitForFunction(()=>window.__huntLifecycleV112?.runtime&&window.__huntLifecycleV112.state());
- await page.getByRole('button',{name:'Commencer la chasse',exact:true}).waitFor();
+ try{
+  await page.waitForFunction(()=>window.__huntLifecycleV112?.runtime&&window.__huntLifecycleV112.state(),null,{timeout:45000});
+  // The actual component's briefing is gated by completion of its native image
+  // Promise.all. A mounted motor alone does not mean that its controls exist.
+  await page.waitForFunction(()=>window.__huntLifecycleV112.runtime.assetsReady===true,null,{timeout:60000});
+  await page.getByRole('button',{name:'Commencer la chasse',exact:true}).waitFor();
+ }catch(error){
+  const observed=await page.evaluate(()=>({
+   runtime:!!window.__huntLifecycleV112?.runtime,assetsReady:window.__huntLifecycleV112?.runtime?.assetsReady??null,
+   state:window.__huntLifecycleV112?.state?.()??null,
+   buttons:[...document.querySelectorAll('button')].map(button=>({text:button.textContent,disabled:button.disabled})).slice(0,40),
+  })).catch(failure=>({diagnosticFailure:String(failure)}));
+  console.error('V112_LIFECYCLE_BOOTSTRAP_FAILURE '+JSON.stringify({runtimeCommit:native.evidence().sourceCommit,observed,browserErrors:errors,nativeAssets:native.evidence()}));
+  throw error;
+ }
  await scenario('mounted briefing owns input and freezes the native simulation until consent',async()=>{
   const before=await state();await page.keyboard.down('ArrowRight');await frame();await page.keyboard.up('ArrowRight');
   const after=await state();assert.equal(after.elapsed,before.elapsed);assert.equal(after.player.x,before.player.x);
@@ -252,7 +279,8 @@ try{
   await page.waitForFunction(expected=>window.__huntLifecycleV112.menuBacks===expected,backBase+2);
   await page.evaluate(()=>window.__huntLifecycleV112.menuPad(3,false));await frame();
  });
- const report={schemaVersion:1,release:'V112',runtimeCommit:process.env.GITHUB_SHA??'unrecorded-local',scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.',results,errors,captures,fallbackRequests};
+ try{await native.ready(page);native.assertSuccessful();}catch(error){errors.push(String(error));}
+ const report={schemaVersion:1,release:'V112',nativeAssets:native.evidence(),runtimeCommit:native.evidence().sourceCommit,scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.',results,errors,captures,fallbackRequests};
  await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);assert.equal(results.filter(row=>row.status!=='PASS').length,0);assert.equal(results.length,12);
 }finally{await browser?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}

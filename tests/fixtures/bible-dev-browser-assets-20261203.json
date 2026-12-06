@@ -1,0 +1,199 @@
+{
+  "schema": "yautja.bible-dev-runtime-assets.v1",
+  "sourceCommit": "d241fdea80dbc7bc92bf90fadd15693235d4221a",
+  "evidence": {
+    "commit": "96f585e8a871798d216f60bd86a75a3381db07db",
+    "runId": 47087923531,
+    "reportPath": "outputs/qa-bible-dev-20261203/report.json",
+    "reportGitBlob": "25ec69e00b7cee0de3d4cc75d6f134a96a18bf60"
+  },
+  "scope": "Only the exact committed public paths observed as HTTP404 in the strict compiled Next /dev recipe. Some also appear in existing scene manifests; materialization deduplicates them. No generated substitutes or ignored HTTP errors.",
+  "paths": [
+    "public/game/assets/v19/biome-decor/volcano/cov/cov-charred-idol-03-pierced.webp",
+    "public/game/backgrounds/ship.webp",
+    "public/game/props/v4/crown-platform.png",
+    "public/game/sprites/bad-blood.webp",
+    "public/game/sprites/cryostalker.webp",
+    "public/game/sprites/mercenary.webp",
+    "public/game/sprites/v4/bad-blood-initiate.png",
+    "public/game/sprites/v4/commandante-vey.png",
+    "public/game/sprites/v4/cryostalker-brute.png",
+    "public/game/sprites/v4/cryostalker-runner.png",
+    "public/game/sprites/v4/heavy.png",
+    "public/game/sprites/v4/scout.png",
+    "public/game/sprites/v6/masks-trophies-atlas.png",
+    "public/game/sprites/v6/ranks-lasers-atlas.png",
+    "public/game/sprites/v6/ships-atlas.png",
+    "public/game/sprites/v8/ecology/cinder-12/acid-pitcher-sheet.png",
+    "public/game/sprites/v8/ecology/cinder-12/ash-recovery-synth-sheet.png",
+    "public/game/sprites/v8/ecology/cinder-12/bad-blood-trapper-sheet.png",
+    "public/game/sprites/v8/ecology/cinder-12/bad-blood-trophy-butcher-sheet.png",
+    "public/game/sprites/v8/ecology/cinder-12/glass-thorn-sheet.png",
+    "public/game/sprites/v8/ecology/cinder-12/lava-skimmer-sheet.png",
+    "public/game/sprites/v8/ecology/cinder-12/magma-tick-sheet.png",
+    "public/game/sprites/v8/ecology/cinder-12/volcanic-ashmaw-sheet.png",
+    "public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png",
+    "public/game/sprites/v8/ecology/common/spore-tick-sheet.png",
+    "public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png"
+  ],
+  "entries": [
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/cov/cov-charred-idol-03-pierced.webp",
+      "gitBlob": "fb0e4ffc1933dd3f34b5b87b3b3963d264123d70",
+      "bytes": 160220,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/backgrounds/ship.webp",
+      "gitBlob": "fda8ca46cc93f0d14ac3c027926c64934ec94fe3",
+      "bytes": 306748,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/props/v4/crown-platform.png",
+      "gitBlob": "f0f9ec553b1da68ade4d25e15a8e0c55fd2ffbd0",
+      "bytes": 189821,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/bad-blood.webp",
+      "gitBlob": "dd0946a8f568cfb1be7b748830a8d736994feb0c",
+      "bytes": 190394,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/cryostalker.webp",
+      "gitBlob": "b13f11ac581affb32795d3cf06df5177eb04045d",
+      "bytes": 172800,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/mercenary.webp",
+      "gitBlob": "1fc73d6ee5aa998011f48af2956586da76c61166",
+      "bytes": 98468,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v4/bad-blood-initiate.png",
+      "gitBlob": "16965ca8e1f59461312bd061286b20ab36b2f057",
+      "bytes": 1031175,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v4/commandante-vey.png",
+      "gitBlob": "085614a7a48e7c72e6284586f3e7ff2dbfeb26fc",
+      "bytes": 991001,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v4/cryostalker-brute.png",
+      "gitBlob": "f0e4eec8092838c7afa87822e85931f16963e149",
+      "bytes": 1898729,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v4/cryostalker-runner.png",
+      "gitBlob": "60f73c3cbdfc810f42cb129b6d65f85754134833",
+      "bytes": 607276,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v4/heavy.png",
+      "gitBlob": "af51c67ba26d11ce8cd6c9e6d48fcb73a2412780",
+      "bytes": 1218441,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v4/scout.png",
+      "gitBlob": "3f68de0a869b98b0d7fd6c9e650e4ca254770386",
+      "bytes": 912109,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v6/masks-trophies-atlas.png",
+      "gitBlob": "4d34a8addb7d6c53e8ebf5020915bb8d86cc0141",
+      "bytes": 1905332,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v6/ranks-lasers-atlas.png",
+      "gitBlob": "f5d4f7d7afe812947e848fed287b1d07c88e65b7",
+      "bytes": 856184,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v6/ships-atlas.png",
+      "gitBlob": "64082f36a8af4b99470f02644ead78d60116f34a",
+      "bytes": 1658225,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/acid-pitcher-sheet.png",
+      "gitBlob": "f671eef829d481e007508ed444756b270c566a96",
+      "bytes": 261918,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/ash-recovery-synth-sheet.png",
+      "gitBlob": "60f82efead0868c66423bc87f276e79cde32127f",
+      "bytes": 190019,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/bad-blood-trapper-sheet.png",
+      "gitBlob": "891e441bf5d22bbf3c5919aea61c1de6ca7c67d5",
+      "bytes": 274399,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/bad-blood-trophy-butcher-sheet.png",
+      "gitBlob": "ff7540400b195dff84041c03b1e5063da690d8b7",
+      "bytes": 343706,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/glass-thorn-sheet.png",
+      "gitBlob": "af7456ebafb9231d9cdf401dfc76d704ca9ffa79",
+      "bytes": 246024,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/lava-skimmer-sheet.png",
+      "gitBlob": "475413dc008ec6418748bfe108ac6e317d3a98ab",
+      "bytes": 184073,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/magma-tick-sheet.png",
+      "gitBlob": "033ea564c7726a964390eba191e27c3c3c8a134d",
+      "bytes": 230150,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/volcanic-ashmaw-sheet.png",
+      "gitBlob": "5bf9e95dff5636037c58e863660fd95d1ddc8105",
+      "bytes": 265447,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png",
+      "gitBlob": "2b9d7b9d8ad4caa5cd15475a8017574caf2b7cec",
+      "bytes": 227568,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/spore-tick-sheet.png",
+      "gitBlob": "74341e553192f6c8b7a0cea2711e9dad56087ef3",
+      "bytes": 244065,
+      "mode": "100644"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png",
+      "gitBlob": "16322c007c9c4d467f95bc65244f78396b631fd7",
+      "bytes": 246865,
+      "mode": "100644"
+    }
+  ],
+  "humanArtValidated": false,
+  "canonCertified": false
+}

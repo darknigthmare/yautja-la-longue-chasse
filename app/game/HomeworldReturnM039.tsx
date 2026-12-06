@@ -6,6 +6,7 @@ import {
 } from "./systems/homeworldReturnM039";
 import type { MissionDefinition } from "./types";
 import styles from "./HomeworldCity.module.css";
+import SkillCheckV208 from "./SkillCheckV208";
 
 const goals = {
   assigned: "Rejoins la maîtresse des parures à l’Atelier des parures.",
@@ -56,10 +57,10 @@ export default function HomeworldReturnM039({ contact, receipt, hunts, disabled,
       )}
       {phase === "offer" && <button type="button" disabled={disabled} onClick={() => onAction({ kind: "accept" })}>Prendre en charge le relais du quai</button>}
       {phase === "assigned" && contact === "artisan" && (
-        <button type="button" disabled={disabled} onClick={() => onAction({ kind: "receive-part" })}>Ajuster et prendre le disjoncteur</button>
+        <SkillCheckV208 label="Ajuster et prendre le disjoncteur" spec={{ hits: 2, zone: [.4, .6], period: 1.6 }} disabled={disabled} onSuccess={() => onAction({ kind: "receive-part" })} />
       )}
-      {phase === "part-ready" && contact === "officer" && <button type="button" disabled={disabled} onClick={() => onAction({ kind: "mount" })}>Monter le disjoncteur</button>}
-      {phase === "mounted" && contact === "officer" && <button type="button" disabled={disabled} onClick={() => onAction({ kind: "test" })}>Tester le relais sous charge</button>}
+      {phase === "part-ready" && contact === "officer" && <SkillCheckV208 label="Monter le disjoncteur" spec={{ hits: 2, zone: [.35, .55], period: 1.4 }} disabled={disabled} onSuccess={() => onAction({ kind: "mount" })} />}
+      {phase === "mounted" && contact === "officer" && <SkillCheckV208 label="Tester le relais sous charge" spec={{ hits: 3, zone: [.42, .62], period: 1.2 }} disabled={disabled} onSuccess={() => onAction({ kind: "test" })} />}
       {phase === "commissioned" && contact === "officer" && (
         <div>
           <p>À qui transmets-tu le rapport de remise en service ?</p>

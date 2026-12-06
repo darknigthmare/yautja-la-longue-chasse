@@ -90,7 +90,7 @@ test("L'import refuse les signaux inventés, les gestes hors portée et les reç
   }
 });
 
-test("Le graphe de vol dessert douze repères distincts, sur écran large et étroit", () => {
+test("Le graphe de vol dessert quarante-deux repères distincts, sur écran large et étroit", () => {
   const flight = qa.load("app/game/galaxyFlight.ts");
   const seen = new Set();
   for (const signal of signals.ORBITAL_SIGNALS_V175) {
@@ -114,5 +114,5 @@ test("Le graphe de vol dessert douze repères distincts, sur écran large et ét
       }
     }
   }
-  assert.equal(seen.size, 12);
+  assert.equal(seen.size, 42);
 });

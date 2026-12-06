@@ -1,5 +1,7 @@
 "use client";
 
+import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
+import { TRIAD_SIGNALS } from "./triadRoleSignals";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { ControlBindings } from "./systems/controlBindings";
 import { sampleYouthControls, YOUTH_CONTROL_ACTIONS, type YouthTouchAction } from "./systems/youthControls";
@@ -12,6 +14,7 @@ import { normalizeSoloV90State, stepSoloV90, soloV90NeedsImmediateCheckpoint, so
 import styles from "./FirstHuntSoloV90.module.css";
 
 export interface FirstHuntSoloV90Props {
+  trainingKey?: TrainingArchetypeKeyV214;
   checkpoint: unknown; bindings: ControlBindings; externallyPaused?: boolean; reducedMotion?: boolean; persistenceError?: string | null;
   soundEnabled?: boolean; masterVolume?: number; effectsVolume?: number;
   onCheckpoint(state: SoloV90State): boolean;
@@ -73,9 +76,9 @@ export default function FirstHuntSoloV90(props: FirstHuntSoloV90Props) {
   useEffect(() => { audioRef.current?.setMix({ master: props.masterVolume ?? 1, effects: props.effectsVolume ?? 1, music: 0, muted: props.soundEnabled === false || !!props.externallyPaused || paused || pendingUi || !!artError || !bank }); }, [props.masterVolume, props.effectsVolume, props.soundEnabled, props.externallyPaused, paused, pendingUi, artError, bank]);
   useEffect(() => {
     let active = true;
-    loadTrainingArtV90().then(result => { if (active) { setBank(result); setArtError(""); } }).catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Images indisponibles."); } });
+    loadTrainingArtV90(props.trainingKey).then(result => { if (active) { setBank(result); setArtError(""); } }).catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Images indisponibles."); } });
     return () => { active = false; };
-  }, [loadAttempt]);
+  }, [loadAttempt, props.trainingKey]);
   useEffect(() => {
     if (props.externallyPaused || paused || pendingUi || artError) clear();
     if ((paused || pendingUi || artError || templeHandoff || state?.phase === "complete") && !props.externallyPaused) {
@@ -223,6 +226,13 @@ export default function FirstHuntSoloV90(props: FirstHuntSoloV90Props) {
           : state.roster ? "Poste d’approche accepté par Yena" : "Poste d’approche accepté par Vek"}</span>
         {rehearsalPending && state.scan > 0 && <span>Signaux joués {Math.floor(state.scan / (SOLO_V90_REHEARSAL.ticks / 3))}/3</span>}
       </div>}
+    {state?.formationPlan && ["assemble", "observe", "combat"].includes(state.phase) &&
+      <ul className={styles.triadRoles} aria-label="Composition de la triade">
+        {TRIAD_SIGNALS.map((signal, index) => <li key={signal.id}>
+          <img src={signal.src} width={25} height={25} alt="" />
+          <span>{signal.label} · {index === 2 ? "Toi" : partners[state.formationPlan === "complementary" ? 1 - index : index].name}</span>
+        </li>)}
+      </ul>}
     {state && soloV90RoleBoardReady(state) && !modal && <div className={styles.rolePlan} role="group" aria-label="Répartition des trois postes">
       <button type="button" data-solo-v90-plan="preference" aria-pressed={state.formationPlan === "preference"}
         disabled={!!props.externallyPaused || pendingUi || !bank || rehearsalPending && acceptedPlan !== "preference"} onClick={() => chooseRoles("preference")}>

@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 import ts from 'typescript';
+import {homeworldSceneSsrV78} from './helpers/homeworld-scene-ssr-v78.mjs';
+const {homeworldYouthDirectionV74} = homeworldSceneSsrV78().load('app/game/systems/homeworldYouthMotionV74.ts');
 import { createHomeworldGamepadState, stepHomeworldGamepad } from '../app/game/systems/homeworldInput.ts';
 
 // Execute each production RAF callback with the real input model. The world-step
@@ -11,14 +13,16 @@ async function productionLoop(kind) {
   const path = `../app/game/${kind === 'passage' ? 'HomeworldPassageV67' : 'HomeworldRegionV68'}.tsx`;
   const source = await readFile(new URL(path, import.meta.url), 'utf8');
   const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  const callbacks = [];
+  const callbacks = []; let publisher;
   function visit(node) {
+    if (ts.isVariableDeclaration(node) && node.name.getText(tree) === 'publishState') publisher = node.initializer.arguments[0];
     if (ts.isCallExpression(node) && node.expression.getText(tree) === 'useEffect' &&
         node.arguments[0]?.getText(tree).includes('stepHomeworldGamepad')) callbacks.push(node.arguments[0]);
     ts.forEachChild(node, visit);
   }
   visit(tree); assert.equal(callbacks.length, 1, 'exactly one live polling effect');
-  return ts.transpileModule(`const effect = ${callbacks[0].getText(tree)}; effect;`, {
+  if (kind === 'region') assert(publisher, 'Execute the real motion/state publication callback');
+  return ts.transpileModule(`${kind === 'region' ? `const publishState = ${publisher.getText(tree)};` : ''} const effect = ${callbacks[0].getText(tree)}; effect;`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
 }
@@ -27,14 +31,16 @@ function fixture(kind) {
   const actor = { x: 10, y: 10 }, current = { current: { tick: 1, actor, status: kind === 'passage' ? 'travelling' : 'walking', zone: 'passage' } };
   const paused = { current: false }, padState = { current: createHomeworldGamepadState() };
   const controller = { id: 'qa-pad', index: 0, connected: true, axes: [0, 0], buttons: Array.from({length:16},()=>({pressed:false})) };
-  const inputs = [], frames = new Map(); let nextId = 0;
+  const inputs = [], published = [], motion = [], frames = new Map(); let nextId = 0;
   const interact = { current: false }, held = { current: new Set() }, touch = { current: new Set() };
   const clear = () => { interact.current = false; held.current.clear(); touch.current.clear(); padState.current = createHomeworldGamepadState(); };
   const step = (value, input) => { inputs.push({ ...input }); return { ...value, tick: value.tick + 1 }; };
   const env = {
-    createHomeworldGamepadState, stepHomeworldGamepad, regionId: 'ash-marches',
+    createHomeworldGamepadState, stepHomeworldGamepad, homeworldYouthDirectionV74, regionId: 'ash-marches',
+    youthTravel: { current: { distance: 0, direction: 'e' } },
+    setYouthMotion(value) { motion.push(value); },
     navigator: { getGamepads: () => [controller] },
-    document: { hidden: false, hasFocus: () => true },
+    document: { hidden: false, hasFocus: () => true, querySelector: () => null },
     requestAnimationFrame: cb => { frames.set(++nextId, cb); return nextId; },
     cancelAnimationFrame: id => frames.delete(id),
     latest: { current: { suspended: false, save: { settings: { controlBindings: {} } } } },
@@ -45,12 +51,12 @@ function fixture(kind) {
     stepHomeworldPassageV67: step, stepHomeworldRegionV68: step,
     homeworldRegionInteractionV68: () => null, bibleCulturalNearbyV86: () => false,
     nearestVillageActivityV70: () => null, nearestHomeworldVillageResidentV69: () => null,
-    regionInteractionDialogueV68: () => '', setState() {}, persist: () => true,
+    regionInteractionDialogueV68: () => '', setState(value) { published.push(value); }, persist: () => true,
     field: () => true, freeze: clear, leave: clear, openBible: clear,
     pause: () => { clear(); paused.current = true; }, resume: () => { clear(); paused.current = false; },
   };
   const cleanup = runInNewContext(callbacks[kind], env)();
-  return { env, controller, inputs, clear, cleanup,
+  return { env, controller, inputs, published, motion, clear, cleanup,
     tick(now) { const batch = [...frames]; frames.clear(); for (const [, cb] of batch) cb(now); assert.equal(frames.size, 1); },
     confirms() { return inputs.filter(i => i.interact).length; },
   };
@@ -103,3 +109,14 @@ for (const kind of ['passage','region']) for (const loss of ['hidden','unfocused
   }finally{f.cleanup();}
  });
 }
+
+test('region: RAF publication copies the current motion before publishing its matching state', () => {
+  const f = fixture('region'); try {
+    f.env.youthTravel.current = { distance: 42, direction: 'nw' };
+    f.tick(1); f.tick(21);
+    assert.equal(f.published.at(-1), f.env.current.current);
+    assert.deepEqual({ ...f.motion.at(-1) }, { distance: 42, direction: 'nw' });
+    f.env.youthTravel.current.direction = 's';
+    assert.equal(f.motion.at(-1).direction, 'nw', 'The rendered motion frame is a copy, not a mutable motor ref');
+  } finally { f.cleanup(); }
+});

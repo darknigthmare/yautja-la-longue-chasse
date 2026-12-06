@@ -24,7 +24,7 @@ import sharp from 'sharp';
  * are thresholds: the report records the actual
  * elapsed time and rendered anchors, including the screenshot interval.
  *
- * A final natural 62-second route uses the real production /dev page, with its
+ * A final natural 62.75-second route uses the real production /dev page, with its
  * real HuntCanvas handoff, resize, pause, resume and Skip controls.
  *
  * npm run build:production
@@ -75,7 +75,7 @@ const x11LaunchArgs = ['--ozone-platform=x11', '--disable-gpu', '--disable-gpu-c
 const fixtureBundle = await build({
   stdin: {
     contents: `export { MISSIONS } from './app/game/data';
-      export { PLANET_ARRIVAL_SHOTS, PLANET_ARRIVAL_CONTACT_PROGRESS, createPlanetArrival,
+      export { PLANET_ARRIVAL_SHOTS, PLANET_ARRIVAL_CONTACT_PROGRESS, PLANET_ARRIVAL_DURATION_MS, createPlanetArrival,
         planetArrivalAssets, planetArrivalLanding } from './app/game/systems/planetArrival';
       export { defaultSave } from './app/game/save';
       export { DEFAULT_SHIP_ID, isShipId, shipProfileAssetPath } from './app/game/shipCatalogue';
@@ -83,7 +83,7 @@ const fixtureBundle = await build({
       export { ARRIVAL_CONTACT_MS, ARRIVAL_HUNTER_MOVE_START_MS, ARRIVAL_HUNTER_MOVE_END_MS, ARRIVAL_HUNTER_THRESHOLD_LEAVE_MS,
         ARRIVAL_HUNTER_GROUND_CONTACT_MS, arrivalFormationSlots,
         arrivalShipCloakFrame } from './app/game/systems/planetArrivalPresentation';
-      export { arrivalSurfaceShipGeometry } from './app/game/systems/planetArrivalSpatial';
+      export { arrivalSurfaceShipGeometry, arrivalPlanetLayoutFor } from './app/game/systems/planetArrivalSpatial';
       export { arrivalShipMotionFrame, arrivalShipMotionAssetPaths } from './app/game/systems/planetArrivalShipMotion';
       export { arrivalPodEntryFrame, arrivalPodPanelAngle, ARRIVAL_POD_FLIGHT_PANELS,
         ARRIVAL_POD_SHUTTERS_OPEN_START_MS, ARRIVAL_POD_SHUTTERS_OPEN_END_MS } from './app/game/systems/planetArrivalPodFlight';
@@ -546,6 +546,13 @@ async function readFrame(target = page, contactObservation) {
       planet: root.querySelector('[data-arrival-scene]')?.getAttribute('data-arrival-planet'),
       ship: root.querySelector('[data-arrival-scene]')?.getAttribute('data-arrival-ship'),
       planetImage: root.querySelector('[data-arrival-planet-image]')?.getAttribute('data-arrival-planet-image') ?? null,
+      planetRepresentations: [...root.querySelectorAll('[data-arrival-planet-layout]')].map(element => ({
+        layout: element.getAttribute('data-arrival-planet-layout'), opacity: opacity(element), ...rect(element),
+        images: [...element.querySelectorAll('img')].map(image => ({
+          path: image.getAttribute('src'), complete: image.complete,
+          naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight, opacity: opacity(image), ...rect(image),
+        })),
+      })),
       groundFrame: root.querySelector('[data-arrival-ground-frame]')?.getAttribute('data-arrival-ground-frame'),
       images: [...root.querySelectorAll('img')].map(image => ({
         path: image.getAttribute('src'), complete: image.complete, width: image.naturalWidth, height: image.naturalHeight,
@@ -593,6 +600,36 @@ const groundPoint = (frame, id) => ({
   x: (frame.anchors[id].x - frame.anchors['ground-reference'].x) / frame.groundScale,
   y: (frame.anchors[id].y - frame.anchors['ground-reference'].y) / frame.groundScale,
 });
+
+function assertPlanetArtwork(frame, assets, label) {
+  // The actual run selects either a calibrated globe or its biome's authored
+  // horizon. The fixture's synthetic "expected" run does not select this layout.
+  assert.ok(frame.run, `${label}: native arrival run identity is required.`);
+  const layout = api.arrivalPlanetLayoutFor(frame.run);
+  assert.equal(frame.planetRepresentations.length, 1, `${label}: exactly one native planet representation is required.`);
+  const representation = frame.planetRepresentations[0];
+  assert.equal(representation.layout, layout, `${label}: orbital framing must follow the actual native run.`);
+  if (layout === 'horizon') {
+    assert.ok(assets.orbitalHorizon, `${label}: horizon must have registered destination artwork.`);
+    assert.equal(frame.planetImage, null, `${label}: horizon must replace the calibrated globe, not overlay another planet.`);
+    assert.equal(representation.images.length, 1, `${label}: horizon must render exactly one registered image.`);
+    const image = representation.images[0];
+    assert.equal(image.path, assets.orbitalHorizon, `${label}: horizon must retain its registered biome source.`);
+    assert.ok(image.complete && image.naturalWidth > 0 && image.naturalHeight > 0,
+      `${label}: horizon must be a fully decoded real image.`);
+    assert.ok(representation.opacity > .99 && image.opacity > .99,
+      `${label}: destination horizon must be visibly opaque.`);
+    for (const box of [representation, image]) {
+      assert.ok(box.width > 0 && box.height > 0 && box.right > frame.stage.x && box.x < frame.stage.right &&
+        box.bottom > frame.stage.y && box.y < frame.stage.bottom,
+      `${label}: destination horizon must occupy the visible native stage.`);
+    }
+  } else {
+    assert.equal(frame.planetImage, assets.planet, 'Planet calibration must retain the registered source path.');
+    assert.ok([...frame.images, ...frame.svgImages].some(image => image.path === assets.planet),
+      'Destination must render its registered planet artwork.');
+  }
+}
 
 function assertSpatial(frame, label) {
   assert.ok(frame.scene && frame.stage && frame.stageLayout, `${label}: missing canonical stage.`);
@@ -1401,7 +1438,7 @@ function observeMoment({ region, schedule, paint }) {
     if (!Number.isFinite(threshold)) return read();
     // Arm before the final interval. Observe the actual React commit locally,
     // rather than returning waitElapsed to Node and resolving another locator
-    // after the 250 ms standing interval has already begun. This observer only
+    // after the final standing interval has already begun. This observer only
     // reads the scene; it neither advances nor pauses its native clock.
     return new Promise((resolve, reject) => {
       const observer = new MutationObserver(inspect);
@@ -1720,7 +1757,7 @@ async function capturePreparedMoment(label, prepared, target = page, attempt = 1
     // Only now wait for the unused auxiliary renderer response, if necessary.
     await auxiliaryComposition;
     startStage('pngMaterialization');
-    const lateCompletion = prepared.region === 'formation-detail' && after.status === 'complete' && after.elapsedMs === 62_000;
+    const lateCompletion = prepared.region === 'formation-detail' && after.status === 'complete' && after.elapsedMs === api.PLANET_ARRIVAL_DURATION_MS;
     const photographLabel = label + (lateCompletion ? `-rejected-attempt-${attempt}` : '');
     const file = photographLabel + '.png';
     let bytes = preparedRoiSource ? null : Buffer.from(screenshot.data, 'base64');
@@ -2462,7 +2499,7 @@ try {
           'The walking PNG must be requested while a real formation member is walking.');
         const finalDetail = variant.plan.team === 'triad';
         // Observe the first real standing commit, with no extra delay that can
-        // discard a whole frame from the trio's 250 ms pre-completion window.
+        // discard a frame from the trio's one-second pre-completion window.
         // readMoment also requires every actual member to be standing/grounded.
         const finalTime = api.ARRIVAL_HUNTER_MOVE_END_MS + Math.max(...api.arrivalFormationSlots(variant.plan.team).map(slot => slot.delayMs));
         const validateFinalFrame = frame => {
@@ -2545,11 +2582,7 @@ try {
           const label = `${viewport.id}-${mission.id}-${shotId}`;
           const frame = prepared ? (await captureMoment(label, prepared)).frame : await capture(label);
           assert.equal(frame.planet, expected.destinationId);
-          if (shotId === 'carrier') {
-            assert.equal(frame.planetImage, assets.planet, 'Planet calibration must retain the registered source path.');
-            assert.ok([...frame.images, ...frame.svgImages].some(image => image.path === assets.planet),
-              'Destination must render its registered planet artwork.');
-          }
+          if (shotId === 'carrier') assertPlanetArtwork(frame, assets, label);
           else {
             assert.ok(frame.groundFrame, 'Destination must use the native biome crop.');
             assert.equal(await page.locator('[data-arrival-ground-frame] image').getAttribute('href'), assets.ground);
@@ -2770,7 +2803,7 @@ try {
     const session = page.locator(`[data-dev-session="arrival-${primaryMission.id}"]`);
     assert.equal(await session.getAttribute('data-dev-arrival-run'), first.run);
     assert.equal(await session.getAttribute('data-dev-arrival-completed-by'), 'natural');
-    assert.equal(await session.getAttribute('data-dev-arrival-elapsed'), '62000');
+    assert.equal(await session.getAttribute('data-dev-arrival-elapsed'), String(api.PLANET_ARRIVAL_DURATION_MS));
     assert.deepEqual(visited, api.PLANET_ARRIVAL_SHOTS.map(shot => shot.id));
     assert.deepEqual(await storageSnapshot(page), protectedStorage, 'Native test travel must preserve browser campaign storage.');
     report.native.shots = visited; report.native.completedBy = 'natural';

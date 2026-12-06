@@ -51,6 +51,58 @@ export const ORBITAL_SIGNALS_V175: readonly OrbitalSignalV175[] = [
     report: 'Le relais reçoit la dernière position de la capsule hors occultation.',
     steps: rescue({ x: 63, y: 70 }, { x: 74, y: 55 }, { x: 62, y: 29 }),
   },
+  // Extensions du projet : dix rencontres locales dans les systèmes déjà reliés.
+  // Les lieux viennent du registre galactique ; les incidents et trajectoires sont originaux.
+  {
+    id: 'cinder-forge-sonde', systemId: 'system-cinder', title: "Sonde de l’Anneau Forge",
+    report: "La mémoire récupérée décrit les dérives de l’Anneau Forge.",
+    steps: probe({ x: 25, y: 65 }, { x: 41, y: 43 }, { x: 23, y: 24 }),
+  },
+  {
+    id: 'naraka-ghar-detresse', systemId: 'system-naraka', title: "Capsule du récif Ghar",
+    report: "La position de la capsule hors du récif Ghar a été transmise au relais.",
+    steps: rescue({ x: 64, y: 68 }, { x: 75, y: 46 }, { x: 60, y: 24 }),
+  },
+  {
+    id: 'serekh-pelerin-sonde', systemId: 'system-serekh', title: "Sonde du Relais du Pèlerin",
+    report: "Les relevés du Relais du Pèlerin sont ramenés à bord.",
+    steps: probe({ x: 21, y: 62 }, { x: 38, y: 40 }, { x: 22, y: 20 }),
+  },
+  {
+    id: 'pelagos-watcher-detresse', systemId: 'system-pelagos', title: "Détresse de la plateforme Watcher",
+    report: "Le relais reçoit la position de la capsule écartée de la plateforme Watcher.",
+    steps: rescue({ x: 63, y: 72 }, { x: 76, y: 50 }, { x: 62, y: 25 }),
+  },
+  {
+    id: 'mycora-derive-sonde', systemId: 'system-mycora', title: "Sonde de la Dérive des Spores",
+    report: "Le module récupéré conserve les mesures de la Dérive des Spores.",
+    steps: probe({ x: 25, y: 66 }, { x: 40, y: 43 }, { x: 24, y: 21 }),
+  },
+  {
+    id: 'acheron-cite-sonde', systemId: 'system-acheron', title: "Sonde de la cité orbitale",
+    report: "Le module de mémoire de l’approche d’Acheron est à bord. Son origine reste indéterminée.",
+    steps: probe({ x: 23, y: 64 }, { x: 37, y: 42 }, { x: 20, y: 23 }),
+  },
+  {
+    id: 'kaail-harde-detresse', systemId: 'system-kaail', title: "Capsule du Sanctuaire de Harde",
+    report: "La capsule guidée hors du couloir d’approche du Sanctuaire a été signalée au relais.",
+    steps: rescue({ x: 62, y: 70 }, { x: 74, y: 48 }, { x: 61, y: 26 }),
+  },
+  {
+    id: 'vardos-chantier-detresse', systemId: 'system-vardos', title: "Détresse du chantier Vardos",
+    report: "La capsule du chantier Vardos est localisée dans le couloir sûr.",
+    steps: rescue({ x: 65, y: 68 }, { x: 76, y: 45 }, { x: 63, y: 23 }),
+  },
+  {
+    id: 'umbra-pulsar-sonde', systemId: 'system-umbra', title: "Sonde de la Balise du Pulsar",
+    report: "La mémoire de la sonde de la Balise du Pulsar a été récupérée.",
+    steps: probe({ x: 22, y: 65 }, { x: 38, y: 43 }, { x: 21, y: 21 }),
+  },
+  {
+    id: 'tempest-geante-detresse', systemId: 'system-tempest', title: "Signal du Cœur de Géante",
+    report: "Le relais confirme la position de la capsule guidée hors du Cœur de Géante.",
+    steps: rescue({ x: 64, y: 72 }, { x: 75, y: 49 }, { x: 62, y: 24 }),
+  },
 ];
 
 export const ORBITAL_SIGNAL_RANGE_V175 = 4.5;

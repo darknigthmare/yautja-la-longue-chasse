@@ -1,5 +1,5 @@
 import type { BiomeId } from '../types';
-import { PLANET_ARRIVAL_CONTACT_PROGRESS, PLANET_ARRIVAL_SHOTS, type PlanetArrivalShotId } from './planetArrival';
+import { PLANET_ARRIVAL_CONTACT_PROGRESS, PLANET_ARRIVAL_PRESENTATION_END_MS, PLANET_ARRIVAL_SHOTS, type PlanetArrivalShotId } from './planetArrival';
 import { EXPEDITION_SLOT_OFFSETS, expeditionMember, expeditionMemberIds, type ExpeditionMemberId, type PlanetInsertionPlan } from './planetInsertion';
 
 /** Presentation values are driven by the saved cinematic clock, never wall time. */
@@ -52,7 +52,7 @@ type LightColor = readonly [number, number, number];
  * Distortion follows the saved clock, so a pause also freezes the optical field. */
 export function arrivalShipCloakFrame(elapsedMs: number,
   plan?: Pick<PlanetInsertionPlan, 'method' | 'shipCloak'>, reducedMotion = false) {
-  const time = clamp(elapsedMs, 0, 62_000);
+  const time = clamp(elapsedMs, 0, PLANET_ARRIVAL_PRESENTATION_END_MS);
   const requested = plan?.method === 'ship' && plan.shipCloak === true;
   const strength = requested ? 1 - smooth((time - ARRIVAL_SHIP_CLOAK_RELEASE_START_MS) /
     (ARRIVAL_SHIP_CLOAK_RELEASE_END_MS - ARRIVAL_SHIP_CLOAK_RELEASE_START_MS)) : 0;
@@ -78,7 +78,7 @@ export function arrivalShipCloakFrame(elapsedMs: number,
  * snap or an independently running CSS/rig clock after the hunter stops.
  */
 export function arrivalHunterMotion(elapsedMs: number, reducedMotion = false) {
-  const time = clamp(elapsedMs, 0, 62_000);
+  const time = clamp(elapsedMs, 0, PLANET_ARRIVAL_PRESENTATION_END_MS);
   const visible = time >= (reducedMotion ? PLANET_ARRIVAL_SHOTS[7].startMs : ARRIVAL_HUNTER_MOVE_START_MS);
   const walking = !reducedMotion && time >= ARRIVAL_HUNTER_GROUND_CONTACT_MS && time < ARRIVAL_HUNTER_MOVE_END_MS;
   const crossing = clamp((time - ARRIVAL_HUNTER_MOVE_START_MS) /
@@ -198,7 +198,7 @@ export function arrivalLighting(biome: BiomeId, shot: PlanetArrivalShotId, elaps
   const ground = ARRIVAL_BIOME_LIGHTING[biome];
   const surface = shot === 'landing' || shot === 'egress';
   const atmosphere = shot === 'atmosphere';
-  const time = clamp(elapsedMs, 0, 62_000);
+  const time = clamp(elapsedMs, 0, PLANET_ARRIVAL_PRESENTATION_END_MS);
   return {
     environment: surface ? 'surface' : atmosphere ? 'atmosphere' : 'space',
     key: surface ? ground.key : [197, 217, 241] as LightColor,
@@ -231,7 +231,7 @@ export function arrivalLightGradient(
 }
 
 export function arrivalEffectsFrame(elapsedMs: number, reducedMotion = false) {
-  const time = clamp(elapsedMs, 0, 62_000);
+  const time = clamp(elapsedMs, 0, PLANET_ARRIVAL_PRESENTATION_END_MS);
   const impactAge = time - ARRIVAL_CONTACT_MS;
   const ventAge = time - ARRIVAL_VENT_START_MS;
   const ventProgress = clamp(ventAge / ARRIVAL_VENT_DURATION_MS);
