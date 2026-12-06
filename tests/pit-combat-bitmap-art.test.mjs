@@ -5,15 +5,7 @@ import { readFile } from "node:fs/promises";
 import { build } from "esbuild";
 import sharp from "sharp";
 
-// Fixture tests inject their own reviewed art; production registry is verified separately.
-const registryFixture = { name: "empty-production-registry", setup(bundle) {
-  bundle.onResolve({ filter: /pitWorkbookNormalRegistryV104$/ }, () => ({ path: "normal-registry", namespace: "recipe-fixture" }));
-  bundle.onResolve({ filter: /pitWorkbookRegistryV105$/ }, () => ({ path: "workbook-registry", namespace: "recipe-fixture" }));
-  bundle.onLoad({ filter: /.*/, namespace: "recipe-fixture" }, () => ({ contents: "export const PIT_WORKBOOK_NORMAL_AND_LEGACY_REGISTRY_V104 = []; export const PIT_WORKBOOK_AND_LEGACY_REGISTRY_V105 = [];", loader: "js" }));
-  bundle.onResolve({ filter: /pitSpriteSheetRegistry$/ }, () => ({ path: "registry", namespace: "fixture" }));
-  bundle.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ contents: "export const PIT_SPRITE_SHEET_REGISTRY = [];", loader: "js" }));
-} };
-const built = await build({ plugins: [registryFixture],
+const built = await build({
   stdin: { contents: "export * from './app/game/pitCombatBitmapArt.ts'; export { createPitCombatState, PIT_FIGHTERS } from './app/game/systems/pitCombat.ts';", resolveDir: fileURLToPath(new URL("..", import.meta.url)) },
   bundle: true, format: "esm", platform: "node", write: false, logLevel: "silent",
 });
@@ -29,7 +21,7 @@ const load = (ids, options = {}) => rawLoad(ids, { ...options, spriteSheetRegist
 test("all sixteen exact-ID alpha plates exist with their expected dimensions and constant support bounds", async () => {
   assert.equal(ids.length, 16);
   const originalsV56 = ['original-arid-ermit-yautja', 'original-mutated-yautja', 'guest-amengi-female'];
-  const currentExactIds = Object.keys(PIT_FIGHTERS).filter(id => !id.startsWith("user-") && !["theta", "machiko-noguchi"].includes(id));
+  const currentExactIds = Object.keys(PIT_FIGHTERS).filter(id => !id.startsWith("user-") && !id.startsWith("campaign-") && !["theta", "machiko-noguchi"].includes(id));
   assert.equal(currentExactIds.length, 19);
   assert.deepEqual(new Set([...ids, ...originalsV56]), new Set(currentExactIds));
   for (const id of originalsV56) assert.match(definitionFor(id).src, /^\/game\/user-pack\/v56\/cutouts\//, id);

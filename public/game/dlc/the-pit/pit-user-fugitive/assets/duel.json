@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-fugitive",
+  "arenaId": "arena-dlc-user-fugitive-duel",
+  "runtimeArenaId": "arena-112-the-predator-2018-forest-crash",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/921c7d5c5410cfa229d330092847e0945de2637b9e30acb8b1e553791a22be81.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/921c7d5c5410cfa229d330092847e0945de2637b9e30acb8b1e553791a22be81.png",
+    "stanceSha256": "921c7d5c5410cfa229d330092847e0945de2637b9e30acb8b1e553791a22be81",
+    "defaultVariantId": "fugitive-avec-casque-921c7d5c54"
+  },
+  "variants": [
+    {
+      "id": "fugitive-avec-casque-921c7d5c54",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/921c7d5c5410cfa229d330092847e0945de2637b9e30acb8b1e553791a22be81.png",
+      "sha256": "921c7d5c5410cfa229d330092847e0945de2637b9e30acb8b1e553791a22be81"
+    },
+    {
+      "id": "fugitive-sans-casque-82540f714d",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/82540f714d7e77026db4143a29602e3d37e2993714f1b10fd91c5da7968467cd.png",
+      "sha256": "82540f714d7e77026db4143a29602e3d37e2993714f1b10fd91c5da7968467cd"
+    },
+    {
+      "id": "fugitive-lab-escape-avec-casque-4e32dec7bb",
+      "name": "Fugitive Predator — Lab Escape · Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/4e32dec7bbfdc80ff5d023cd1b6018b116fbc6c18c8a98e6a999740477da2aa0.png",
+      "sha256": "4e32dec7bbfdc80ff5d023cd1b6018b116fbc6c18c8a98e6a999740477da2aa0"
+    },
+    {
+      "id": "fugitive-lab-escape-sans-casque-454f20cdbd",
+      "name": "Fugitive Predator — Lab Escape · Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/454f20cdbd8e7b769a24145d987c940c005286b1edbeaac1fa817638bef7211e.png",
+      "sha256": "454f20cdbd8e7b769a24145d987c940c005286b1edbeaac1fa817638bef7211e"
+    },
+    {
+      "id": "fugitive-warp-719e8944aa",
+      "name": "Galerie Warp",
+      "sprite": "/game/sprites/v44/user-hunters/719e8944aa2ba956c7f80c5849b585ac466236c0b52bd703365a01fe5f48468c.png",
+      "sha256": "719e8944aa2ba956c7f80c5849b585ac466236c0b52bd703365a01fe5f48468c"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/the-predator",
+    "https://youtu.be/eDUP3gtKvhE",
+    "https://necaonline.com/2018/06/predator-2018-7-scale-action-figure-ultimate-predator/",
+    "https://necaonline.com/wp-content/uploads/2018/02/Pred11.jpg",
+    "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-fugitive-predator-lab-escape/"
+  ]
+}

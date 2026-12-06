@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-tichinde",
+  "fighterId": "user-tichinde",
+  "title": "Tichinde — Ryushi — Prosperity Wells",
+  "stageIds": [
+    "arena-dlc-user-tichinde-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1813,
+      "sha256": "59c6db2afdd49ae031fccadd70190cecfa318d85ce85a02e797a4fa12fdac8cb"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 26646,
+      "sha256": "005eb2df6ea388ae8c7534ffa443ad90b8e87c026b30cba5d6a424b702922e13"
+    }
+  ],
+  "content": {
+    "id": "pit-user-tichinde",
+    "fighterId": "user-tichinde",
+    "title": "Tichinde — Ryushi — Prosperity Wells",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://books.google.com/books/about/Prey.html?id=UZbRngEACAAJ",
+      "https://titanbooks.com/8792-the-complete-aliens-vs-predator-omnibus/",
+      "https://www.avpcentral.com/bad-blood-predators"
+    ],
+    "continuityNote": "Prey contient Tichinde dans son index et situe la chasse à Ryushi près de Prosperity Wells ; Titan confirme le cadre. Réemploi du lieu d’œuvre existant, sans certifier le portrait ni une présence dans chaque portion du décor.",
+    "intro": "Tichinde entre en lice sur le terrain « Ryushi — Prosperity Wells ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-tichinde-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-tichinde-duel",
+        "slug": "duel",
+        "name": "Ryushi — Prosperity Wells · Tichinde",
+        "setting": "Colonie d’élevage de Ryushi : bâtiments utilitaires et enclos lointains, réinterprétation latérale pour Machiko et Broken Tusk.",
+        "sector": 0,
+        "visualTheme": "Ryushi — Prosperity Wells",
+        "landmarks": [],
+        "canonicalStatus": "Prey contient Tichinde dans son index et situe la chasse à Ryushi près de Prosperity Wells ; Titan confirme le cadre. Réemploi du lieu d’œuvre existant, sans certifier le portrait ni une présence dans chaque portion du décor.",
+        "palette": {
+          "sky": "#433b2e",
+          "ground": "#614d33",
+          "accent": "#d2b57b"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-138-avp-ryushi-prosperity-wells",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-tichinde-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Tichinde dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-tichinde",
+        "role": "play-fighter",
+        "cosmeticReward": "user-tichinde-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-tichinde-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-tichinde-title-duel",
+        "type": "title",
+        "label": "Tichinde · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Ryushi — Prosperity Wells.",
+        "exclusiveToPack": "user-tichinde"
+      }
+    ]
+  }
+}

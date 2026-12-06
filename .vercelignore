@@ -2,6 +2,8 @@ art-source
 docs
 /scripts/*
 !/scripts/build-production-v94.mjs
+!/scripts/prepare-pit-dlc-web.mjs
+!/scripts/ensure-self-contained-git-v89.mjs
 !/scripts/build-audio-manifest.mjs
 !/scripts/verify-pit-built-css-v61.mjs
 !/scripts/compact-vercel-static-v87.mjs
@@ -37,7 +39,9 @@ tests
 # Exclude the entries themselves too, including Windows cache junctions.
 /node_modules
 
-/desktop
+/desktop/*
+!/desktop/pit-dlc.mjs
+!/desktop/protocol.mjs
 
 # This exact historical group is served by the SHA-pinned beforeFiles rewrite.
 # Exclude it at packaging time instead of mutating mounted generated copies.

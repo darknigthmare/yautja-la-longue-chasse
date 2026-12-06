@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-extinction-stalker",
+  "arenaId": "arena-dlc-user-extinction-stalker-duel",
+  "runtimeArenaId": "arena-147-extinction-lv742",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/da892057a190560feb937bc284ed53d42829c9b402b75c5eb2d76e8c2afc9eff.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/da892057a190560feb937bc284ed53d42829c9b402b75c5eb2d76e8c2afc9eff.png",
+    "stanceSha256": "da892057a190560feb937bc284ed53d42829c9b402b75c5eb2d76e8c2afc9eff",
+    "defaultVariantId": "extinction-stalker-avec-casque-da892057a1"
+  },
+  "variants": [
+    {
+      "id": "extinction-stalker-avec-casque-da892057a1",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/da892057a190560feb937bc284ed53d42829c9b402b75c5eb2d76e8c2afc9eff.png",
+      "sha256": "da892057a190560feb937bc284ed53d42829c9b402b75c5eb2d76e8c2afc9eff"
+    },
+    {
+      "id": "extinction-stalker-sans-casque-8cea71bf1a",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/8cea71bf1ab2503023ffded6868333109e64e513f58951a05875025da4a1a8a6.png",
+      "sha256": "8cea71bf1ab2503023ffded6868333109e64e513f58951a05875025da4a1a8a6"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+    "https://www.avpgalaxy.net/games/avp-extinction/predators/",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/09/predator02.jpg"
+  ]
+}

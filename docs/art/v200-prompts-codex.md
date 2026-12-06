@@ -65,7 +65,7 @@ Même gabarit que A, fichiers public/game/portraits/v200/crew-<id>.webp : crew-a
 | Interface | 18 | Cadre, roue, tiroir, 8 actions et 7 objectifs avec transparence | [Examiner les glyphes](v200/interface.jpg) |
 | Arrivées planétaires | 15 | 1 capsule et 6 vaisseaux en 1536 × 1024 avec transparence, 8 horizons en 2560 × 1440 | [Comparer les silhouettes et les biomes](v200/arrivee.jpg) |
 
-Cinq portraits ont été peints pour cette livraison. Les treize autres reprennent le dessin du personnage affiché dans la cité ou le navire. Le tableau de [provenance des portraits](../../art-source/v200/portraits/README.md) indique les costumes et accessoires V200/V202 qui restent à illustrer. La caméra de descente utilise la coque du vaisseau sélectionné et le biome de destination. Les vues des six coques reprennent les visuels du dépôt. La certification de fidélité aux médias de référence reste ouverte.
+Cinq portraits conservent les illustrations de la livraison initiale. Les huit autres habitants de la cité et cinq membres du navire ont été redessinés à partir de leurs premiers bustes de dialogue. Le tableau de [provenance des portraits](../../art-source/v200/portraits/README.md) décrit les dessins d’origine et les costumes V200/V202 visibles dans les dialogues. La caméra de descente utilise la coque du vaisseau sélectionné et le biome de destination. Les vues des six coques reprennent les visuels du dépôt. La certification de fidélité aux médias de référence reste ouverte.
 
 Les huit actions disposent chacune de leur glyphe. Le jeu les affiche sur les commandes correspondantes du monde natal, du navire, de la salle des trophées et de The PIT. La roue du monde natal conserve ses quatre commandes contextuelles.
 

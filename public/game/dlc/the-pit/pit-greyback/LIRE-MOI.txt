@@ -1,0 +1,20 @@
+Greyback — Le jugement du vaisseau
+
+Installer ce dossier dans DLC/ThePIT/pit-greyback/. Nécessite la mise à jour PIT DLC v1 du jeu.
+
+La galerie s’illumine lorsque l’ancien avance. Devant ses prises, chaque geste doit prouver davantage qu’une simple envie de vaincre.
+
+SCÈNES
+Galerie des prises — Vaisseau des chasseurs de Predator 2 ; galerie recomposée.
+Sas de l’ancien — Sas attenant à la galerie, extension originale du même vaisseau.
+
+DÉFIS
+Respect de l’ancien : Remporter un match complet avec Greyback.
+Patience éprouvée : Remporter le match complet après trois contres de technique confirmés.
+Autorité intacte : Remporter le match entier sans perdre de vie ni concéder de manche.
+
+Greyback désigne ici l’ancien démasqué de Predator 2, avec le pistolet à silex de sa présentation. Il ne doit pas être mélangé à Golden Angel jeune, à l’Elder de Bouvetøya ou au chef de Badlands. Les deux espaces du vaisseau sont adaptés, pas relevés à l’échelle du film.
+
+Les dessins et mouvements du combattant reprennent le lot V42 existant. Les états sans animation complète conservent sa pose de repli. Les scènes sont des adaptations originales pour le combat latéral, pas des relevés 1:1.
+
+Retirer le pack rend son contenu indisponible ; la progression sauvegardée reste conservée.

@@ -1,0 +1,8 @@
+.scope { min-inline-size: 0; margin: .8rem 0; padding: .8rem; border: 1px solid #897446; }
+.scope label, .scope input { display: block; width: 100%; margin-block: .45rem; }
+.scope button { margin: .15rem .4rem .15rem 0; min-height: 2.75rem; }
+.view { position: relative; overflow: hidden; height: 7rem; background: #332d25 url('/game/backgrounds/ruins-depth-v8.png') 0 60% / 180% auto; }
+.ray { position: absolute; top: 0; bottom: 0; width: 14%; background: linear-gradient(90deg, transparent, #ffefaa70, transparent); transform: skewX(-15deg); }
+.track { position: absolute; bottom: 20%; left: 54%; display: flex; gap: 3px; transform: rotate(30deg); }
+.track i { display: block; width: 3px; height: 17px; background: #e6d1ac; border: 1px solid #48392c; }
+.track i:last-child { height: 4px; }

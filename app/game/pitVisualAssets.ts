@@ -1,3 +1,4 @@
+import { resolvePitDlcAssetUrl } from './systems/pitDlcRuntime';
 import type { PitFighterId } from "./systems/pitCombat";
 import { getPitCombatBitmapArtDefinition } from "./pitCombatBitmapArt";
 
@@ -83,8 +84,9 @@ export function getPitFighterKeyArt(
   fighterId: PitFighterId,
   requestedFacing: "right" | "left" = "right",
 ): PitFighterKeyArt | null {
-  if (fighterId === "city-hunter" && requestedFacing === "left") return PIT_CITY_HUNTER_LEFT_KEY_ART;
-  return Object.hasOwn(PIT_FIGHTER_KEY_ART, fighterId)
-    ? PIT_FIGHTER_KEY_ART[fighterId as PitIllustratedFighterId]
-    : null;
+  const art = fighterId === "city-hunter" && requestedFacing === "left" ? PIT_CITY_HUNTER_LEFT_KEY_ART
+    : Object.hasOwn(PIT_FIGHTER_KEY_ART, fighterId) ? PIT_FIGHTER_KEY_ART[fighterId as PitIllustratedFighterId] : null;
+  if (!art) return null;
+  const src = resolvePitDlcAssetUrl(fighterId, art.src);
+  return src === art.src ? art : { ...art, src };
 }

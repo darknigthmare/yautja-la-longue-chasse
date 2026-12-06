@@ -2,6 +2,9 @@
 /* eslint-disable @next/next/no-img-element -- preserve the native supplied character plates. */
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps } from 'react';
 import PitCanvas from './PitCanvas';
+import PitDlcSilhouette from './PitDlcSilhouette';
+import { usePitDlc } from './usePitDlc';
+import { getPitDlcBlockReason, isPitDlcFighterAvailable, refreshPitDlc } from './systems/pitDlcRuntime';
 import PitMasksBrokenPrologue from './PitMasksBrokenPrologue';
 import PitWorkbookCampaignV107 from './PitWorkbookCampaignV108';
 import PitExtensionPortrait from './PitExtensionPortrait';
@@ -20,10 +23,11 @@ import {
 } from './systems/pitCharacterChroniclesV79';
 import type { PitNarrativeResultInput } from './systems/pitNarrativeTrialsV57';
 import { useMenuGamepad } from './useMenuGamepad';
+import PitCampaignCareer, { type PitCareerCampaignLink } from './PitCampaignCareer';
 import styles from './PitExperienceV79.module.css';
 
 export interface PitChronicleStorageV81 { getItem(key: string): string | null; setItem(key: string, value: string): void }
-type Props = ComponentProps<typeof PitCanvas> & { ownerSaveCreatedAt: string; chronicleStorage?: PitChronicleStorageV81 };
+type Props = ComponentProps<typeof PitCanvas> & { ownerSaveCreatedAt: string; chronicleStorage?: PitChronicleStorageV81; campaignCareer?: PitCareerCampaignLink };
 function subscribeCompactRoster(notify: () => void) {
   const media = window.matchMedia('(max-width: 760px)');
   media.addEventListener('change', notify); return () => media.removeEventListener('change', notify);
@@ -33,17 +37,20 @@ const desktopRosterSnapshot = () => false;
 
 /** The original versus controller is unmounted while reading. No combat input
  * listener or gamepad loop remains behind these menus or a second duel. */
-export default function PitExperienceV79({ ownerSaveCreatedAt, chronicleStorage, initialHonorRoute, ...pitProps }: Props) {
+export default function PitExperienceV79({ ownerSaveCreatedAt, chronicleStorage, campaignCareer, initialHonorRoute, ...pitProps }: Props) {
   const [selected, setSelected] = useState<PitVersusFighterId | null>(null);
   const [workbookExerciseV107, setWorkbookExerciseV107] = useState(false);
   const [lastFighter, setLastFighter] = useState<PitVersusFighterId | undefined>();
   const [entryHonorRoute, setEntryHonorRoute] = useState(initialHonorRoute);
   const [masksOpen, setMasksOpen] = useState(false);
+  const [careerOpen, setCareerOpen] = useState(false);
   const choose = (id: PitVersusFighterId) => { setEntryHonorRoute(undefined); setWorkbookExerciseV107(false); setLastFighter(id); setSelected(id); };
+  if (careerOpen && campaignCareer && pitProps.personalFighterV147) return <PitCampaignCareer key={ownerSaveCreatedAt} campaign={campaignCareer} personal={pitProps.personalFighterV147} pit={pitProps} onBack={() => setCareerOpen(false)} />;
   if (masksOpen) return <PitMasksBrokenPrologue key={ownerSaveCreatedAt}
     owner={ownerSaveCreatedAt} pit={pitProps} onClose={() => setMasksOpen(false)} />;
   if (workbookExerciseV107 && (selected === 'feral-hunter' || selected === 'scar')) return <PitWorkbookCampaignV107 key={ownerSaveCreatedAt+selected} fighterId={selected} owner={ownerSaveCreatedAt} pitProps={pitProps} storage={chronicleStorage} onBack={() => setWorkbookExerciseV107(false)} />;
-  return selected === null ? <PitCanvas {...pitProps} initialHonorRoute={entryHonorRoute} initialLeftId={lastFighter ?? pitProps.initialLeftId} onOpenCharacterChronicle={choose}
+  return selected === null ? <PitCanvas {...pitProps} ownerSaveCreatedAt={ownerSaveCreatedAt} initialHonorRoute={entryHonorRoute} initialLeftId={lastFighter ?? pitProps.initialLeftId} onOpenCharacterChronicle={choose}
+      onOpenCampaignCareer={campaignCareer && pitProps.personalFighterV147 ? () => { setEntryHonorRoute(undefined); setCareerOpen(true); } : undefined}
       onOpenMasksBrokenPrologue={() => { setEntryHonorRoute(undefined); setMasksOpen(true); }} />
     : <PitCharacterChronicleControllerV79 key={ownerSaveCreatedAt} ownerSaveCreatedAt={ownerSaveCreatedAt}
       selectedId={selected} onOpenWorkbookExerciseV107={() => setWorkbookExerciseV107(true)} onChoose={choose} onBack={() => setSelected(null)} pitProps={pitProps} chronicleStorage={chronicleStorage} />;
@@ -58,6 +65,7 @@ function PitCharacterChronicleControllerV79({ ownerSaveCreatedAt, selectedId, on
   onBack: () => void; pitProps: ComponentProps<typeof PitCanvas>;
   chronicleStorage?: PitChronicleStorageV81; onOpenWorkbookExerciseV107?: () => void;
 }) {
+  const dlc = usePitDlc();
   const [run, setRun] = useState<PitCharacterChronicleRunV79 | null>(null);
   const [contentVersion, setContentVersion] = useState<1 | 2>(2);
   const [loadedVersion, setLoadedVersion] = useState<1 | 2 | null>(null);
@@ -138,13 +146,16 @@ function PitCharacterChronicleControllerV79({ ownerSaveCreatedAt, selectedId, on
   };
   const update = (next: PitCharacterChronicleRunV79) => { setRun(next); store(next); };
   const start = () => {
-    if (!route) return;
+    if (!route || !isPitDlcFighterAvailable(selectedId)) return;
     const id = typeof crypto.randomUUID === 'function' ? `chronicle-${crypto.randomUUID()}` : `chronicle-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     update(createPitCharacterChronicleRunV79(route.fighterId, ownerSaveCreatedAt, id, contentVersion)); setReviewPanel(null); setConfirmRestart(false);
   };
   const encounter = currentRun ? getPitCharacterChronicleEncounterV79(currentRun) : null;
   const resultLimitReached = currentRun?.phase === 'pre' && currentRun.results.length >= PIT_CHARACTER_CHRONICLE_MAX_RESULTS_V79;
-  const ready = !currentRun || currentRun.phase !== 'pre' || (preview?.id === encounter?.arenaId && preview?.status === 'ready');
+  const packReason = currentRun?.phase === 'pre' && encounter
+    ? getPitDlcBlockReason([encounter.leftId, encounter.rightId], [encounter.arenaId])
+    : getPitDlcBlockReason([selectedId], []);
+  const ready = !packReason && (!currentRun || currentRun.phase !== 'pre' || (preview?.id === encounter?.arenaId && preview?.status === 'ready'));
   const advance = () => {
     if (!currentRun || !ready || resultLimitReached) return;
     completedDuel.current = null;
@@ -184,7 +195,7 @@ function PitCharacterChronicleControllerV79({ ownerSaveCreatedAt, selectedId, on
     <div className={styles.content} inert={confirmRestart}>
     <header className={styles.header}><div><span>THE PIT · MÉMOIRES DU CERCLE</span><h2 id="pit-character-chronicle-title">Chroniques des chasseurs</h2></div>
       <button type="button" onClick={onBack}>Retour au roster</button></header>
-    {(selectedId === 'feral-hunter' || selectedId === 'scar') && <aside><p>Huit étapes du classeur, avec carnet persistant et partenaires d’exercice explicitement substitués.</p><button data-pit-workbook-campaign-open onClick={onOpenWorkbookExerciseV107}>Ouvrir le parcours d’exercice V107</button></aside>}
+    {(selectedId === 'feral-hunter' || selectedId === 'scar') && <aside><p>Huit étapes du classeur, avec carnet persistant et partenaires d’exercice explicitement substitués.</p><button data-pit-workbook-campaign-open disabled={!isPitDlcFighterAvailable(selectedId)} onClick={onOpenWorkbookExerciseV107}>Ouvrir le parcours d’exercice V107</button></aside>}
     {currentRun ? <button type="button" aria-expanded={catalogueOpen} aria-controls="pit-chronicle-catalogue" onClick={() => setCatalogueOpen(value => !value)}>{catalogueOpen ? 'Revenir au récit' : 'Choisir un autre chasseur'}</button> : null}
     {!currentRun || catalogueOpen ? <div id="pit-chronicle-catalogue" data-chronicle-catalogue>
     <div className={styles.catalogueTools}>
@@ -200,16 +211,17 @@ function PitCharacterChronicleControllerV79({ ownerSaveCreatedAt, selectedId, on
     </div>
     <nav className={styles.routes} aria-label="Chroniques jouables">
       {visibleRoutes.map(item => {
+        const available = isPitDlcFighterAvailable(item.fighterId);
         const icon = getPitRosterIcon(item.fighterId) ?? getPitCombatBitmapArtDefinition(item.fighterId);
-        return <button type="button" key={item.id} aria-pressed={selectedId === item.fighterId && contentVersion === 2} onClick={() => { setCatalogueOpen(false); setContentVersion(2); onChoose(item.fighterId); }}>
-          {icon ? <img loading="lazy" decoding="async" src={icon.src} width={icon.width} height={icon.height} alt="" /> : <div className={styles.routePortrait} aria-hidden="true">Portrait sur la fiche</div>}
+        return <button type="button" key={item.id} disabled={!available} data-pit-dlc-locked={!available || undefined} aria-pressed={selectedId === item.fighterId && contentVersion === 2} onClick={() => { setCatalogueOpen(false); setContentVersion(2); onChoose(item.fighterId); }}>
+          {!available ? <PitDlcSilhouette fighterId={item.fighterId} /> : icon ? <img loading="lazy" decoding="async" src={icon.src} width={icon.width} height={icon.height} alt="" /> : <div className={styles.routePortrait} aria-hidden="true">Portrait sur la fiche</div>}
           <span>{getPitFighterProfile(item.fighterId).name}<small>{item.encounters.length} duels · {item.title}</small></span></button>;
       })}
     </nav>
     </div> : null}
     {legacyAvailable ? <div className={styles.edition}><button type="button" aria-pressed={contentVersion === 2} onClick={() => setContentVersion(2)}>Chronique V80 · 8 duels</button>
       <button type="button" aria-pressed={contentVersion === 1} onClick={() => setContentVersion(1)}>Parcours V79 conservé · 3 duels / ancien checkpoint</button></div> : null}
-    <PitCharacterChronicleSceneV79 key={`${selectedId}:${previewRetry}:${contentVersion}`} fighterId={selectedId} run={currentRun} contentVersion={contentVersion} reviewPanel={reviewPanel} highContrast={pitProps.highContrast} onPreview={reportPreview} />
+    {packReason ? <div role="status" data-pit-dlc-blocked><p>{packReason}</p>{dlc.phase !== 'loading' && <button type="button" onClick={() => { void refreshPitDlc(); }}>Actualiser les packs</button>}</div> : <PitCharacterChronicleSceneV79 key={`${selectedId}:${previewRetry}:${contentVersion}`} fighterId={selectedId} run={currentRun} contentVersion={contentVersion} reviewPanel={reviewPanel} highContrast={pitProps.highContrast} onPreview={reportPreview} />}
     <div className={styles.controls}>
       {reviewPanel && route ? <>
         <button type="button" data-chronicle-primary disabled={reviewPanel.page === 0} onClick={() => setReviewPanel({ ...reviewPanel, page: reviewPanel.page - 1 })}>Tableau précédent</button>
@@ -219,7 +231,7 @@ function PitCharacterChronicleControllerV79({ ownerSaveCreatedAt, selectedId, on
         {currentRun && !['finished', 'failed'].includes(currentRun.phase)
           ? <button type="button" data-chronicle-primary disabled={!ready || resultLimitReached} onClick={advance}>
             {resultLimitReached ? 'Registre des tentatives complet' : currentRun.phase === 'pre' ? ready ? 'Entrer dans le cercle' : 'Préparation du décor…' : currentRun.phase === 'defeat' ? 'Reprendre l’épreuve' : 'Continuer le récit'}</button>
-          : <button type="button" data-chronicle-primary disabled={loadedId !== selectedId || loadedVersion !== contentVersion} onClick={() => currentRun || hasCheckpoint ? setConfirmRestart(true) : start()}>{currentRun ? 'Rejouer la chronique' : 'Commencer la chronique'}</button>}
+          : <button type="button" data-chronicle-primary disabled={Boolean(packReason) || loadedId !== selectedId || loadedVersion !== contentVersion} onClick={() => currentRun || hasCheckpoint ? setConfirmRestart(true) : start()}>{currentRun ? 'Rejouer la chronique' : 'Commencer la chronique'}</button>}
         {currentRun ? <><button type="button" onClick={() => store(currentRun)}>Sauvegarder le checkpoint</button>
           <button type="button" onClick={() => setConfirmRestart(true)}>Recommencer</button>
           <button type="button" onClick={() => setReviewPanel({ phase: 'intro', page: 0 })}>Galerie · introduction découverte</button>

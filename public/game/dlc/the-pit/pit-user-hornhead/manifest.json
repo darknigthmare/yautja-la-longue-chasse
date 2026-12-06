@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-hornhead",
+  "fighterId": "user-hornhead",
+  "title": "Hornhead Predator — Tartarus — site de prospection",
+  "stageIds": [
+    "arena-dlc-user-hornhead-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1939,
+      "sha256": "009ea865d655c068deda1cb596e1ecae6d4dacc4652a4b701689409c4998b7bf"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 22848,
+      "sha256": "c31b82016a35cc9254080120d159f1dc341e3040ea151df0a5bf6fe1d2d29b9b"
+    }
+  ],
+  "content": {
+    "id": "pit-user-hornhead",
+    "fighterId": "user-hornhead",
+    "title": "Hornhead Predator — Tartarus — site de prospection",
+    "sourceWork": "Comics et jeux — figurines NECA",
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1",
+      "https://books.google.com/books/about/Predator_Life_and_Death.html?id=mW27DAAAQBAJ",
+      "https://necaonline.com/2017/06/predator-7-scale-action-figures-series-18-assortment/"
+    ],
+    "continuityNote": "NECA rattache Hornhead à Life and Death ; la notice Dark Horse situe l’action sur Tartarus près d’une prospection et d’un vaisseau en fer à cheval. Adaptation de l’œuvre, pas relevé d’un duel exact.",
+    "intro": "Hornhead Predator entre en lice sur le terrain « Tartarus — site de prospection ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-hornhead-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-hornhead-duel",
+        "slug": "duel",
+        "name": "Tartarus — site de prospection · Hornhead Predator",
+        "setting": "Tartarus : zone de prospection et masse lointaine d’un vaisseau en fer à cheval, avec terrain de duel original.",
+        "sector": 0,
+        "visualTheme": "Tartarus — site de prospection",
+        "landmarks": [],
+        "canonicalStatus": "NECA rattache Hornhead à Life and Death ; la notice Dark Horse situe l’action sur Tartarus près d’une prospection et d’un vaisseau en fer à cheval. Adaptation de l’œuvre, pas relevé d’un duel exact.",
+        "palette": {
+          "sky": "#31342d",
+          "ground": "#474438",
+          "accent": "#b0a17b"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-154-life-death-tartarus",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-hornhead-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Hornhead Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-hornhead",
+        "role": "play-fighter",
+        "cosmeticReward": "user-hornhead-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-hornhead-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-hornhead-title-duel",
+        "type": "title",
+        "label": "Hornhead Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Tartarus — site de prospection.",
+        "exclusiveToPack": "user-hornhead"
+      }
+    ]
+  }
+}

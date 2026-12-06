@@ -2,6 +2,72 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { thresholds as p, environment, playThresholds, thresholdsInput } from './helpers/solo-v69-played-route.mjs';
 
+/** Reach the post after the patrol has already turned, using actual movement and waiting. */
+function reachObservationAfterAbsence(initial = p.createSoloV69State()) {
+  let state = playThresholds({ initial, stop: 'observation' }).state;
+  state = p.stepSoloV69(state, {}, environment).state;
+  for (let tick = 0; tick < 2000; tick++) state = p.stepSoloV69(state, {}, environment).state;
+  assert(state.veteran.turns >= 2);
+  while (state.player.x < 814) state = p.stepSoloV69(state, { move: 1 }, environment).state;
+  return state;
+}
+
+test('a late novice observes future turns instead of inheriting the patrol history', () => {
+  let state = reachObservationAfterAbsence();
+  const arrivedTurns = state.veteran.turns;
+  for (let tick = 0; tick < 179; tick++) state = p.stepSoloV69(state, { interact: true }, environment).state;
+  assert.equal(state.veteran.turns, arrivedTurns, 'no turn occurred during this first observation');
+  assert.equal(state.observedTurns, 0);
+  assert.equal(state.phase, 'observation');
+  assert.equal(p.soloV69Receipts(state).length, 1);
+  const witnessed = [];
+  const run = playThresholds({ initial: state, stop: 'signals', onStep(out, before) {
+    if (out.state.observedTurns === before.observedTurns) return;
+    witnessed.push(out.state.tick);
+    assert.equal(out.state.veteran.turns, before.veteran.turns + 1);
+    assert.equal(out.state.observedTurns, before.observedTurns + 1);
+    assert(p.soloV69NeedsImmediateCheckpoint(before, out.state));
+  } });
+  assert.equal(witnessed.length, 2);
+  assert.equal(run.state.veteran.turns, arrivedTurns + 2);
+  assert.deepEqual(run.receipts.map(receipt => receipt.id), ['veteran-observed']);
+});
+
+test('turns seen with the back to the patrol are not credited, including after cold restoration', () => {
+  let state = reachObservationAfterAbsence();
+  state = p.stepSoloV69(state, { move: -1 }, environment).state;
+  assert.equal(state.player.facing, -1);
+  const absentTurns = state.veteran.turns;
+  for (let tick = 0; tick < 1400; tick++) {
+    if (tick === 700) {
+      state = p.normalizeSoloV69State(JSON.parse(JSON.stringify(state)));
+      assert.equal(state.observationRules, 1);
+      state = p.stepSoloV69(state, {}, environment).state;
+    }
+    state = p.stepSoloV69(state, { interact: true }, environment).state;
+  }
+  assert(state.veteran.turns >= absentTurns + 2);
+  assert.equal(state.observedTurns, 0);
+  assert.equal(state.observedTicks, 0);
+  state = p.stepSoloV69(state, { move: 1 }, environment).state;
+  const continued = playThresholds({ initial: state, stop: 'signals', restoreEvery: 83 });
+  assert.equal(continued.state.observedTurns, 2);
+});
+
+test('old observation checkpoints retain their own rule and no new observation is invented on import', () => {
+  const initial = p.createSoloV69State(); delete initial.observationRules;
+  let state = reachObservationAfterAbsence(initial);
+  const turns = state.veteran.turns;
+  for (let tick = 0; tick < 179; tick++) state = p.stepSoloV69(state, { interact: true }, environment).state;
+  assert.equal(state.phase, 'signals');
+  assert.equal(state.veteran.turns, turns, 'the historical behavior is preserved only for old lessons');
+  const restored = p.normalizeSoloV69State(JSON.parse(JSON.stringify(state)));
+  assert(restored);
+  assert.equal(Object.hasOwn(restored, 'observationRules'), false);
+  assert.deepEqual(p.soloV69Receipts(restored), p.soloV69Receipts(state));
+  assert.equal(p.normalizeSoloV69State({ ...state, observationRules: 2 }), null);
+});
+
 test('a physically played preparation uses sensing, three timed sas, real signal/return escort and twelve ordered proofs', () => {
   const run = playThresholds();
   assert.equal(run.state.phase, 'complete'); assert.deepEqual(run.receipts.map(r => r.id), [...p.SOLO_V69_PROOFS]);

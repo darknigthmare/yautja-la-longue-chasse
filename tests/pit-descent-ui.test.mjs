@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
+import ts from "typescript";
 
 const [canvas, client, styles, selection] = await Promise.all([
   readFile(new URL("../app/game/PitCanvas.tsx", import.meta.url), "utf8"),
@@ -106,16 +108,37 @@ test("selection remains locked while a route transition is pending or failed", (
   assert.match(lock, /runTransitionPersistence\.status === "failed"/);
 
   const modeChange = section(canvas, "const changePitMode", "const resetLiveInputs");
-  assert.match(modeChange, /if \(narrativeEncounter \|\| runTransitionSelectionLocked\) return/);
-  assert.ok(modeChange.indexOf('if (narrativeEncounter || runTransitionSelectionLocked) return;') < modeChange.indexOf('setMode(nextMode)'),
+  const modeGuard = modeChange.match(/if \(narrativeEncounter \|\| runTransitionSelectionLocked[^\n]*\) return;/);
+  assert.ok(modeGuard && modeGuard.index < modeChange.indexOf('setMode(nextMode)'),
     'both imposed narratives and unsettled route transitions block mode changes before mutation');
   assert.match(canvas, /disabled=\{runTransitionSelectionLocked\}/);
-  assert.match(canvas, /locked=\{runTransitionSelectionLocked\}/);
+  assert.match(canvas, /locked=\{dlcChecking \|\| runTransitionSelectionLocked\}/);
   assert.match(selection, /disabled=\{isFighterUnavailable\(id\)\}/);
   assert.match(selection, /const isFighterUnavailable = .* => locked \|\|/);
-  assert.match(selection, /disabled=\{\(locked && state\.step !== "stage"\) \|\| props\.launchDisabled/);
-  const confirmSelection = section(selection, "const confirm =", "const back =");
-  assert.ok(confirmSelection.indexOf('if (state.step === "stage") { if (stageReady) props.onLaunch(); return; }') < confirmSelection.indexOf('if (locked) return;'), "a failed route save can retry its stage confirmation while choices stay locked");
+  assert.match(selection, /disabled=\{confirmDisabled\}/);
+
+  const tree = ts.createSourceFile('PitSelectionFlow.tsx', selection, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const declarations = new Map();
+  function visit(node) {
+    if (ts.isVariableDeclaration(node)) declarations.set(node.name.getText(tree), node.initializer);
+    ts.forEachChild(node, visit);
+  }
+  visit(tree);
+  const script = ts.transpileModule(
+    'const confirmDisabled = ' + declarations.get('confirmDisabled').getText(tree) + '; (' + declarations.get('confirm').getText(tree) + ')();',
+    { compilerOptions: { target: ts.ScriptTarget.ES2022 } },
+  ).outputText;
+  for (const [step, stageReady, launchDisabled, expectedLaunches] of [
+    ['fighters', true, false, 0], ['stage', false, false, 0], ['stage', true, true, 0], ['stage', true, false, 1],
+  ]) {
+    let launches = 0;
+    runInNewContext(script, {
+      state: { step }, locked: true, stageReady, playerAvailable: true, opponentAvailable: true,
+      selectedSlotAvailable: true, playerIdentity: {}, opponentIdentity: {}, present() {},
+      props: { launchDisabled, onLaunch() { launches++; } },
+    });
+    assert.equal(launches, expectedLaunches, 'a locked selection can only retry the confirmed, ready stage');
+  }
 });
 
 test("relic and recovery floors persist without forging a match result", () => {

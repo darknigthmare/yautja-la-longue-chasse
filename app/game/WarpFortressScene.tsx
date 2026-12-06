@@ -4,6 +4,7 @@
 import { useState, type KeyboardEvent } from "react";
 import type { SaveGame } from "./types";
 import { WarpWalker } from "./WarpCommonSceneR2";
+import { WarpHazardsV207, useWarpRealtimeV207 } from "./WarpRealtimeV207";
 import { W01_FJORD_ART, type WarpFjordRoute } from "./systems/warpFjordW01";
 import {
   W01_FORTRESS_APPROACH, W01_FORTRESS_HALL_ART, W01_FORTRESS_HALL_START, W01_FORTRESS_LIMIT,
@@ -25,6 +26,7 @@ export default function WarpFortressScene({ record, route, identity, onAction }:
   const [at, setAt] = useState(() => stage === "copied" ? W01_FORTRESS_TABLE :
     stage === "entered" ? approach.gate : stage === "sounded" ? W01_FORTRESS_TIDE_POST : 0);
   const [facing, setFacing] = useState<-1 | 1>(stage === "copied" ? -1 : 1);
+  const realtimeV207 = useWarpRealtimeV207("fortress", at, false, cell => setAt(cell));
   const nextStage = warpFortressNextStage(stage);
   const limit = stage === "entered" || stage === "copied" ? W01_FORTRESS_LIMIT : approach.gate;
   const hall = at >= W01_FORTRESS_HALL_START;
@@ -46,6 +48,7 @@ export default function WarpFortressScene({ record, route, identity, onAction }:
   const inReach = !!landmark && warpFortressInReach(at, landmark.at);
 
   function move(direction: -1 | 1) {
+    if (!realtimeV207.gate(at, at + direction)) return;
     if (direction < 0 ? at <= 0 : at >= limit) return;
     setFacing(direction);
     setAt(position => Math.max(0, Math.min(limit, position + direction)));
@@ -78,7 +81,8 @@ export default function WarpFortressScene({ record, route, identity, onAction }:
       </>}
       {hall && <span className={styles.landmark} data-near={landmark?.at === W01_FORTRESS_TABLE && inReach}
         style={{ left: percent(W01_FORTRESS_TABLE), bottom: floor }}>Table du guet</span>}
-      <WarpWalker identity={identity} position={at} facing={facing} limit={W01_FORTRESS_LIMIT} floor={floor} inset={10} />
+      <WarpHazardsV207 sceneKey="fortress" limit={W01_FORTRESS_LIMIT} inset={10} floor={floor} clock={realtimeV207.clock} alert={realtimeV207.alert} airborne={realtimeV207.airborne} notice={realtimeV207.notice} onJump={realtimeV207.jump} />
+      <WarpWalker airborne={realtimeV207.airborne} identity={identity} position={at} facing={facing} limit={W01_FORTRESS_LIMIT} floor={floor} inset={10} />
     </div>
     <div className={styles.actions} role="group" aria-label="Déplacements et gestes dans la forteresse">
       <button type="button" data-fortress-walk="left" disabled={at <= 0} onClick={() => move(-1)}>Marcher à gauche</button>

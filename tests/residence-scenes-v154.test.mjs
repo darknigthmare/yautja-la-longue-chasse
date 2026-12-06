@@ -83,7 +83,7 @@ test("gestures in order; leaving keeps them and the decision stays open (« Coû
   assert.equal(scenes.scenes["V5-HOME-CM07-S1"].gestures, 2);
 });
 
-test("a started scene resumes even when its trigger is gone (proposé); a new one needs it", () => {
+test("a started visit keeps its gestures but waits for the invitation before continuing", () => {
   const c = base("HOME-CM08", { rankId: "elite" });
   let residence = ok(R.acceptHouseMissionV149(R.emptyResidenceV149(), "HOME-CM08", c));
   residence = field(residence, "r1", ["ward", "recover", "report"]);
@@ -92,7 +92,11 @@ test("a started scene resumes even when its trigger is gone (proposé); a new on
   residence = ok(R.activateFirstResidenceV149(residence, "HOME-CM08", c));
   assert.equal(S.sceneGestureV154(S.emptyResidenceScenesV154(), residence, "V5-HOME-CM08-S2", 0, c).ok, false, "« Invitation en cours » not reached");
   let scenes = ok(S.sceneGestureV154(S.emptyResidenceScenesV154(), residence, "V5-HOME-CM08-S2", 0, base("HOME-CM08", { rankId: "elite", invitationPending: true })));
-  scenes = ok(S.sceneGestureV154(scenes, residence, "V5-HOME-CM08-S2", 1, c));
+  const paused = S.sceneGestureV154(scenes, residence, "V5-HOME-CM08-S2", 1, c);
+  assert.equal(paused.ok, false);
+  assert.match(paused.reason, /invitation en cours/);
+  assert.equal(scenes.scenes["V5-HOME-CM08-S2"].gestures, 1, "completed gesture remains available");
+  scenes = ok(S.sceneGestureV154(scenes, residence, "V5-HOME-CM08-S2", 1, { ...c, invitationPending: true }));
   assert.equal(scenes.scenes["V5-HOME-CM08-S2"].gestures, 2);
 });
 
@@ -166,15 +170,18 @@ test("SSR: panel shows the scene with its source trigger; conversation shows cor
   const resolved = ok(S.sceneChooseV154(scenes, residence, "V5-HOME-CM07-S1", 0, base("HOME-CM07")));
   const after = source.render("app/game/HouseScenesPanelV154.tsx", { ...props, scenes: resolved });
   assert.match(after, /data-house-scene-result="0"/);
-  assert.match(after, /<button disabled="" data-house-scene-review="V5-HOME-CM07-S1">Revoir la conversation/);
-  assert.match(after, /Les invités doivent être présents/);
+  assert.match(after, /<button data-house-scene-review="V5-HOME-CM07-S1">Relire le souvenir de la scène/);
+  assert.doesNotMatch(after, /Les invités doivent être présents/);
   assert.match(after, /data-house-scene-consumed/);
   assert.equal(source.render("app/game/HouseScenesPanelV154.tsx", { ...props, house: R.houseV149("HOME-CM08") }), "", "not the active residence");
   const chunk = JSON.parse(readFileSync(new URL("../app/game/data/dialoguesV6-401-500.json", import.meta.url), "utf8"));
   const dialogue = D.houseDialogueFromChunkV154(chunk, "V5-HOME-CM07-S1");
-  const talk = source.render("app/game/HouseSceneConversationV154.tsx", { guests: ["Ka’resh"], dialogue, moment: { kind: "opening" } });
+  const guests = [{ id: "artisan", name: "Ka’resh" }];
+  const talk = source.render("app/game/HouseSceneConversationV154.tsx", { guests, dialogue, moment: { kind: "opening" } });
   assert.ok(talk.includes(D.dialogueLinesForV154(dialogue, { kind: "opening" })[0].text.replace(/’/g, "’")));
-  const presence = source.render("app/game/HouseSceneConversationV154.tsx", { guests: ["Ka’resh"], dialogue: null, moment: { kind: "opening" } });
+  assert.match(talk, /data-house-scene-story/);
+  assert.doesNotMatch(talk, /data-house-scene-live-line/);
+  const presence = source.render("app/game/HouseSceneConversationV154.tsx", { guests, dialogue: null, moment: { kind: "opening" } });
   assert.match(presence, /data-house-scene-conversation="presence"/);
   assert.doesNotMatch(presence, /data-dialogue-line/);
   // The real loader finds the corpus scene (dynamic import of the chunk).

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-long-spear",
+  "arenaId": "arena-dlc-user-long-spear-duel",
+  "runtimeArenaId": "arena-137-concrete-jungle-neonopolis",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/fab493fb784672fc605ed501f4934e5732a8553d20ee313e9d294732924e295a.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/fab493fb784672fc605ed501f4934e5732a8553d20ee313e9d294732924e295a.png",
+    "stanceSha256": "fab493fb784672fc605ed501f4934e5732a8553d20ee313e9d294732924e295a",
+    "defaultVariantId": "long-spear-avec-casque-fab493fb78"
+  },
+  "variants": [
+    {
+      "id": "long-spear-avec-casque-fab493fb78",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/fab493fb784672fc605ed501f4934e5732a8553d20ee313e9d294732924e295a.png",
+      "sha256": "fab493fb784672fc605ed501f4934e5732a8553d20ee313e9d294732924e295a"
+    },
+    {
+      "id": "long-spear-sans-casque-1ea0e41f74",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/1ea0e41f741fb210f200a800ba4c574a8e49522a907824e88c6e578496251279.png",
+      "sha256": "1ea0e41f741fb210f200a800ba4c574a8e49522a907824e88c6e578496251279"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.necaonline.com/products/predator-7-scale-action-figure-concrete-jungle-stone-heart-predator",
+    "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-video-game-appearance-ultimate-scarface-predator",
+    "https://www.avpcentral.com/cyborg-predators-cybernetically-enhanced-yautja",
+    "https://www.avpcentral.com/images/cyborg-predators/long-spear-predator.webp",
+    "https://www.youtube.com/watch?v=l6A7wmU_Eeo"
+  ]
+}

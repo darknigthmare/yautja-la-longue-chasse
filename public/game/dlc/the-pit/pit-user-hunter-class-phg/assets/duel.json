@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-hunter-class-phg",
+  "arenaId": "arena-dlc-user-hunter-class-phg-duel",
+  "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/406cf16f35907bcc3be71b2fa0bef7799805e024025e56a3c43993f58ba29a91.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/406cf16f35907bcc3be71b2fa0bef7799805e024025e56a3c43993f58ba29a91.png",
+    "stanceSha256": "406cf16f35907bcc3be71b2fa0bef7799805e024025e56a3c43993f58ba29a91",
+    "defaultVariantId": "hunter-class-phg-avec-casque-406cf16f35"
+  },
+  "variants": [
+    {
+      "id": "hunter-class-phg-avec-casque-406cf16f35",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/406cf16f35907bcc3be71b2fa0bef7799805e024025e56a3c43993f58ba29a91.png",
+      "sha256": "406cf16f35907bcc3be71b2fa0bef7799805e024025e56a3c43993f58ba29a91"
+    },
+    {
+      "id": "hunter-class-phg-sans-casque-c957117f46",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/c957117f462ed6a124c906eb5f13c9d1136ac547b4a9f31ef183a92736e2b35b.png",
+      "sha256": "c957117f462ed6a124c906eb5f13c9d1136ac547b4a9f31ef183a92736e2b35b"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+    "https://predator.illfonic.com/",
+    "https://www.playstation.com/en-us/games/predator-hunting-grounds/"
+  ]
+}

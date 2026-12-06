@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-homeworld-masque-anguleux",
+  "fighterId": "user-homeworld-masque-anguleux",
+  "title": "Bad Blood Homeworld — masque anguleux — Bassin des Chasses",
+  "stageIds": [
+    "arena-dlc-user-homeworld-masque-anguleux-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1743,
+      "sha256": "07c1639892479b4831c9bba4e0ebe9a86dcad663a261bcd95752c158893d5d2d"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 26018,
+      "sha256": "f99b400ef9081b8b7703ca8001eb3c5229b062cb2be2e6a97378e09ad783bfc4"
+    }
+  ],
+  "content": {
+    "id": "pit-user-homeworld-masque-anguleux",
+    "fighterId": "user-homeworld-masque-anguleux",
+    "title": "Bad Blood Homeworld — masque anguleux — Bassin des Chasses",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.avpcentral.com/bad-blood-predators"
+    ],
+    "continuityNote": "Exposition originale commune dans le Bassin des Chasses du projet. Les quatre entrées sont nommées Homeworld dans le pack, mais aucun cadre précis n’est suffisamment vérifié ici ; ni Yellowstone ni monde natal yautja ne sont revendiqués.",
+    "intro": "Bad Blood Homeworld — masque anguleux entre en lice sur le terrain « Bassin des Chasses ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-homeworld-masque-anguleux-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-homeworld-masque-anguleux-duel",
+        "slug": "duel",
+        "name": "Bassin des Chasses · Bad Blood Homeworld — masque anguleux",
+        "setting": "Amphithéâtre naturel entouré de pistes anciennes",
+        "sector": 0,
+        "visualTheme": "Bassin des Chasses",
+        "landmarks": [],
+        "canonicalStatus": "Exposition originale commune dans le Bassin des Chasses du projet. Les quatre entrées sont nommées Homeworld dans le pack, mais aucun cadre précis n’est suffisamment vérifié ici ; ni Yellowstone ni monde natal yautja ne sont revendiqués.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-047-bassin-des-chasses",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-homeworld-masque-anguleux-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Bad Blood Homeworld — masque anguleux dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-homeworld-masque-anguleux",
+        "role": "play-fighter",
+        "cosmeticReward": "user-homeworld-masque-anguleux-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-homeworld-masque-anguleux-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-homeworld-masque-anguleux-title-duel",
+        "type": "title",
+        "label": "Bad Blood Homeworld — masque anguleux · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Bassin des Chasses.",
+        "exclusiveToPack": "user-homeworld-masque-anguleux"
+      }
+    ]
+  }
+}

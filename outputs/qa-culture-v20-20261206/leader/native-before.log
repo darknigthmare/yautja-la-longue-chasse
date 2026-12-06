@@ -1,0 +1,101 @@
+✖ V20 : la fondation se reverrouille après une perte d’honneur et reprend avec les mêmes fidèles (17.738817ms)
+✖ V20 : le défi garde son ouverture puis sa décision, sans accorder le titre sous le seuil (3.651748ms)
+✖ V20 : la succession conserve le premier duel gagné et reprend le second au seuil retrouvé (2.862021ms)
+✔ V20 : un titre déjà gagné et sa réserve restent acquis après perte d’honneur et export/import (3.654932ms)
+✔ V20 : les ruches préparatoires restent accessibles à Elder avant les 12 000 d’honneur (0.436025ms)
+✖ V20 : le panneau montre le verrou de la fondation et désactive les gestes sans effacer les fidèles (32.234387ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5257.361077
+
+✖ failing tests:
+
+test at tests/clan-leader-honor-v20.test.mjs:63:1
+✖ V20 : la fondation se reverrouille après une perte d’honneur et reprend avec les mêmes fidèles (17.738817ms)
+  AssertionError [ERR_ASSERTION]: the current honor must lock recruit
+  
+  true !== false
+  
+      at locked (file:///workspace/scratch/c152182a8b6d/yautja/tests/clan-leader-honor-v20.test.mjs:57:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/clan-leader-honor-v20.test.mjs:66:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/clan-leader-honor-v20.test.mjs:75:1
+✖ V20 : le défi garde son ouverture puis sa décision, sans accorder le titre sous le seuil (3.651748ms)
+  AssertionError [ERR_ASSERTION]: the current honor must lock duel
+  
+  true !== false
+  
+      at locked (file:///workspace/scratch/c152182a8b6d/yautja/tests/clan-leader-honor-v20.test.mjs:57:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/clan-leader-honor-v20.test.mjs:80:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/clan-leader-honor-v20.test.mjs:89:1
+✖ V20 : la succession conserve le premier duel gagné et reprend le second au seuil retrouvé (2.862021ms)
+  AssertionError [ERR_ASSERTION]: the current honor must lock duel
+  
+  true !== false
+  
+      at locked (file:///workspace/scratch/c152182a8b6d/yautja/tests/clan-leader-honor-v20.test.mjs:57:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/clan-leader-honor-v20.test.mjs:94:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/clan-leader-honor-v20.test.mjs:116:1
+✖ V20 : le panneau montre le verrou de la fondation et désactive les gestes sans effacer les fidèles (32.234387ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Voie suspendue/. Input:
+  
+  '<section class="panel" data-clan-leader-v212="fondation" aria-labelledby="clan-leader-title"><h3 id="clan-leader-title">Vers Clan Leader · les trois voies</h3><ol class="hives"><li data-hive="xp-z05-faille" data-crest="true"><strong>Ruche de la Faille</strong> · XP-Z05 · crête rapportée</li><li data-hive="xp-z08-puits" data-crest="true"><strong>Ruche du Puits</strong> · XP-Z08 · crête rapportée</li><li data-hive="xp-z10-colonnes" data-crest="true"><strong>Ruche des Colonnes</strong> · XP-Z10 · crête rapportée</li></ol><div class="foundation"><p>Ceux qui te suivent (1) :</p><button type="button" disabled="">Saar · pisteur de la triade</button><button type="button">Vek · garde de la triade</button><button type="button">Dhar’sek « Balafre de Cendre » · recrue du navire de clan</button><button type="button">Thar’zek « Garde du Seuil » · recrue du navire de clan</button><label>Nom du clan <input maxLength="32" value=""/></label><button type="button">Déclarer le clan devant les Matriarches</button></div></section>'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/clan-leader-honor-v20.test.mjs:119:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="panel" data-clan-leader-v212="fondation" aria-labelledby="clan-leader-title"><h3 id="clan-leader-title">Vers Clan Leader · les trois voies</h3><ol class="hives"><li data-hive="xp-z05-faille" data-crest="true"><strong>Ruche de la Faille</strong> · XP-Z05 · crête rapportée</li><li data-hive="xp-z08-puits" data-crest="true"><strong>Ruche du Puits</strong> · XP-Z08 · crête rapportée</li><li data-hive="xp-z10-colonnes" data-crest="true"><strong>Ruche des Colonnes</strong> · XP-Z10 · crête rapportée</li></ol><div class="foundation"><p>Ceux qui te suivent (1) :</p><button type="button" disabled="">Saar · pisteur de la triade</button><button type="button">Vek · garde de la triade</button><button type="button">Dhar’sek « Balafre de Cendre » · recrue du navire de clan</button><button type="button">Thar’zek « Garde du Seuil » · recrue du navire de clan</button><label>Nom du clan <input maxLength="32" value=""/></label><button type="button">Déclarer le clan devant les Matriarches</button></div></section>',
+    expected: /Voie suspendue/,
+    operator: 'match',
+    diff: 'simple'
+  }

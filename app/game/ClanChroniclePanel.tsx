@@ -9,6 +9,7 @@ import concepts from "./preserveHumanConceptsV36.json";
 import {
   CHRONICLE_RANK_LABELS, CHRONICLE_RITES,
   evaluateChroniclePromotion, migrateV35ClanChronicle, getChronicleRank,
+  hasMaskCeremonyL03V211,
 } from "./systems/clanChronicle";
 import styles from "./ClanChroniclePanel.module.css";
 import YautjaTranslationV67 from "./YautjaTranslationV67";
@@ -68,12 +69,16 @@ function HomeworldRegionArt({ name }: { name: string }) {
 
 /** The dossier presents receipts and delegates each playable rite to its campaign owner. */
 export default function ClanChroniclePanel({
-  save, onClose, onGameReserveV66, reserveSurveyPanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand,
+  save, onClose, onGameReserveV66, reserveSurveyPanel, clanLeaderPanel, endgamePanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand,
 }: {
   save: SaveGame;
   onClose: () => void;
   onGameReserveV66?: (fresh: boolean, version?: GameReserveChoiceV109) => boolean;
   reserveSurveyPanel?: ReactNode;
+  /** V212 : ruches écrites et trois voies du clan (Clan Leader). */
+  clanLeaderPanel?: ReactNode;
+  /** V213 : réserve, Warlord, Adjudicator, Philosopher. */
+  endgamePanel?: ReactNode;
   onOpenCradle?: () => void;
   onPassageCommand?: (command: PassageCommand) => PassageResponse;
   onMentoringCommand?: (command: MentoringCommand) => MentoringResponse;
@@ -116,7 +121,7 @@ export default function ClanChroniclePanel({
     {section === "journey" && <div>
       <aside className={styles.legacy} data-chronicle-legacy-rank={chronicle.legacyRecognition?.rankId ?? "none"}>
         <h3>{save.prologue ? "Chronique de jeunesse" : "Campagne existante préservée"}</h3>
-        <p>{save.profile.hunterName} · {save.prologue ? (narrativeRank === "young-blood" ? "Reconnaissance locale de la cohorte" : CHRONICLE_RANK_LABELS[narrativeRank]) : CHRONICLE_RANK_LABELS[save.profile.rankId]} · {save.profile.honor} honneur · {save.statistics.missionsCompleted} mission(s) terminée(s).</p>
+        <p>{save.profile.hunterName} · {save.prologue ? (narrativeRank === "young-blood" ? (hasMaskCeremonyL03V211(save.prologue.chronicle) ? "Young Blood · membre adulte du clan, trois cercles" : "Reconnaissance locale de la cohorte") : CHRONICLE_RANK_LABELS[narrativeRank]) : CHRONICLE_RANK_LABELS[save.profile.rankId]} · {save.profile.honor} honneur · {save.statistics.missionsCompleted} mission(s) terminée(s).</p>
         <p>{save.prologue ? "Le rang narratif vient du prologue et de ses rites réellement enregistrés. Aucun honneur adulte, biomask ou vaisseau n’est accordé par la nurserie." : "Cette reconnaissance historique ne valide pas rétroactivement les nouveaux rites. Le grade affiché appartient à la carrière adulte. Les actes du parcours du clan figurent dans le registre ci-dessous."}</p>
       </aside>
       <div className={styles.opening}><p className={styles.eyebrow}>OUVERTURE · YOUNGLING</p><h3>L’Arène de la nurserie</h3><p>Duel d’enfance sans HUD, vision rouge, orange et jaune. Maintien « Prêt », poings, prises, petites lames détachées et victoire au KO. La caméra révèle ensuite la nurserie bâtie autour du squelette sec et évidé d’un scolopendre géant, puis la lune rouge.</p><p>Le titre reste <strong>Yautja: The Long Hunt</strong>. Le passage Unblooded précède l’arrivée à la cité, le dojo, le premier biomask, les baraquements et le premier réveil.</p></div>
@@ -267,6 +272,8 @@ export default function ClanChroniclePanel({
     </div>}
 
     {section === "worlds" && <div>
+      {clanLeaderPanel}
+      {endgamePanel}
       {reserveSurveyPanel}
       <GameReserveEntryV66 save={save} onOpen={onGameReserveV66} />
       <h3 className={styles.subheading}>Homeworld · cinq familles confirmées</h3>

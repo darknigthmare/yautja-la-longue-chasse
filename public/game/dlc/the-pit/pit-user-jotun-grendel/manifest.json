@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-jotun-grendel",
+  "fighterId": "user-jotun-grendel",
+  "title": "Jotun / Grendel — The Shield — Lac gelé des Vikings",
+  "stageIds": [
+    "arena-dlc-user-jotun-grendel-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2273,
+      "sha256": "4f62cc5e458862eb419efb58389bec53333a77c69e43966941c56ecb5aefe549"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 23516,
+      "sha256": "8df3c4f7d8326cfd712392359c54561d75637111fdeaf06c59562635bff9607d"
+    }
+  ],
+  "content": {
+    "id": "pit-user-jotun-grendel",
+    "fighterId": "user-jotun-grendel",
+    "title": "Jotun / Grendel — The Shield — Lac gelé des Vikings",
+    "sourceWork": "Films — compléments",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+      "https://www.youtube.com/watch?v=fbddYji1F8s",
+      "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+      "https://www.avpcentral.com/viking-killer-predator-profile"
+    ],
+    "continuityNote": "Cadre du récit The Shield, déjà adapté.",
+    "intro": "Jotun / Grendel — The Shield entre en lice sur le terrain « Lac gelé des Vikings ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-jotun-grendel-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-jotun-grendel-duel",
+        "slug": "duel",
+        "name": "Lac gelé des Vikings · Jotun / Grendel — The Shield",
+        "setting": "Espace enneigé et glace du segment viking",
+        "sector": 0,
+        "visualTheme": "Lac gelé des Vikings",
+        "landmarks": [],
+        "canonicalStatus": "Cadre du récit The Shield, déjà adapté.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-116-killer-of-killers-2025-viking-ice",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-jotun-grendel-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Jotun / Grendel — The Shield dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-jotun-grendel",
+        "role": "play-fighter",
+        "cosmeticReward": "user-jotun-grendel-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-jotun-grendel-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-jotun-grendel-title-duel",
+        "type": "title",
+        "label": "Jotun / Grendel — The Shield · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Lac gelé des Vikings.",
+        "exclusiveToPack": "user-jotun-grendel"
+      }
+    ]
+  }
+}

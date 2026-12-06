@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-vega4-snes",
+  "fighterId": "user-vega4-snes",
+  "title": "Predator de Vega 4 — protagoniste SNES — Égouts AVP — étude SNES",
+  "stageIds": [
+    "arena-dlc-user-vega4-snes-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1912,
+      "sha256": "90994ea1be32a2c1c5d02433e38d46dc62bd7068ba9327a9e27bf1c44d304aeb"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 25724,
+      "sha256": "3cb0434a956cb46288261d9404b5e2b459188f6b98374cdefdd7435f3a5c9271"
+    }
+  ],
+  "content": {
+    "id": "pit-user-vega4-snes",
+    "fighterId": "user-vega4-snes",
+    "title": "Predator de Vega 4 — protagoniste SNES — Égouts AVP — étude SNES",
+    "sourceWork": "Jeux — compléments",
+    "sourceUrls": [
+      "https://snescentral.com/0/2/0/0206/SNS-AP-USA-box-back.jpg",
+      "https://www.avpcentral.com/alien-vs-predator-snes",
+      "https://www.avpcentral.com/images/furthest-point-in-predator-timeline/snes-predator.webp",
+      "https://www.avpcentral.com/images/underrated-predators/vega-4-predator.webp"
+    ],
+    "continuityNote": "Réemploi de l’étude latérale SNES existante ; la boîte confirme la ville et planète mais pas la fidélité des égouts. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Predator de Vega 4 — protagoniste SNES entre en lice sur le terrain « Égouts AVP — étude SNES ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-vega4-snes-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-vega4-snes-duel",
+        "slug": "duel",
+        "name": "Égouts AVP — étude SNES · Predator de Vega 4 — protagoniste SNES",
+        "setting": "Étude de tunnels bas et répétition de voûtes",
+        "sector": 0,
+        "visualTheme": "Égouts AVP — étude SNES",
+        "landmarks": [],
+        "canonicalStatus": "Réemploi de l’étude latérale SNES existante ; la boîte confirme la ville et planète mais pas la fidélité des égouts. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-054-egouts-avp-etude-snes",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-vega4-snes-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Predator de Vega 4 — protagoniste SNES dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-vega4-snes",
+        "role": "play-fighter",
+        "cosmeticReward": "user-vega4-snes-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-vega4-snes-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-vega4-snes-title-duel",
+        "type": "title",
+        "label": "Predator de Vega 4 — protagoniste SNES · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Égouts AVP — étude SNES.",
+        "exclusiveToPack": "user-vega4-snes"
+      }
+    ]
+  }
+}

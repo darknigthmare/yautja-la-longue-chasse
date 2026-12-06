@@ -36,15 +36,25 @@ export default function YautjaGlossaryV147() {
       </ul>
       {archive.length > 0 && <details className={styles.rules} open={query.trim() ? true : undefined}>
         <summary>Archive de la Bible de campagne</summary>
-        <p>Les fiches d’origine conservent les variantes et les sens recensés à l’époque de leur rédaction.</p>
+        <p>Ces fiches conservent les sens attribués dans l’ancien registre V147. Les notes historiques gardent la formulation de cette archive ; elles ne constituent pas une confirmation de chacune de ses attributions.</p>
+        <p>
+          <a href="https://www.oafe.net/blog/wp-content/uploads/2020/12/necapredalpha9.jpg" target="_blank" rel="noreferrer">Feuillet NECA de Kaail</a>
+          {" · "}
+          <a href="https://www.kaburi.es/predator-partida-de-caza.html" target="_blank" rel="noreferrer">Présentation espagnole de Partida de Caza</a>
+        </p>
         <ul className={styles.list}>
           {archive.map(entry => (
-            <li key={entry.id}>
+            <li key={entry.id} data-yautja-archive-entry={entry.id}>
               <strong lang="x-yautja">{entry.word}</strong>
-              <span>{plainBibleTextV147(entry.meaning)}</span>
+              <span>Sens attribué dans l’archive : {plainBibleTextV147(entry.meaning)}</span>
+              {entry.id === "cetanu" && <small><strong>Attribution à vérifier.</strong> L’équivalence avec le Guerrier noir figure dans une présentation commerciale espagnole de <cite>Partida de Caza</cite>. Le sens « Destructeur » et les passages précis des romans cités par l’ancienne note restent à établir. Dans La Longue Chasse, le sacrifice final relève de la tradition du clan jouable.</small>}
+              {entry.id === "kaail" && <small>Le feuillet de l’Alpha Predator publié par NECA donne au nom Kaail le sens de « rage ». Le système stellaire de la campagne en reprend le nom ; cette notice ne fournit pas une traduction dans la langue de <cite>Badlands</cite>.</small>}
               {entry.usage && <small>Usage proposé dans la Bible · {entry.usage}</small>}
-              {entry.bibleNotes.map(note => <small key={note.section}>{plainBibleTextV147(note.quote)}</small>)}
-              {entry.source.url && <a href={entry.source.url} target="_blank" rel="noreferrer">{entry.source.label}</a>}
+              {entry.bibleNotes.length > 0 && <details>
+                <summary>Note historique du registre V147</summary>
+                {entry.bibleNotes.map(note => <p key={note.section}>{plainBibleTextV147(note.quote)}</p>)}
+              </details>}
+              {entry.source.url && <a href={entry.source.url} target="_blank" rel="noreferrer">Recension citée par l’ancien registre · {entry.source.label}</a>}
             </li>
           ))}
         </ul>

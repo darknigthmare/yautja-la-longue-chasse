@@ -1,4 +1,4 @@
-import { PIT_VERSUS_FIGHTER_IDS, getPitFighterProfile, isPitVersusFighterId, type PitVersusFighterId } from './pitRosterExpansion';
+import { PIT_ARCHIVE_VERSUS_FIGHTER_IDS, getPitFighterProfile, isPitVersusFighterId, type PitVersusFighterId } from './pitRosterExpansion';
 import { isPitOriginalFighterIdV56 } from './pitOriginalFightersV56';
 import type { PitArenaId } from './pitCombat';
 import type { PitNarrativeResultInput } from './pitNarrativeTrialsV57';
@@ -170,7 +170,7 @@ export function getPitCharacterChronicleRouteV79(fighterId: unknown, contentVers
   return (contentVersion === 1 ? PIT_CHARACTER_CHRONICLE_ROUTES_V79 : PIT_CHARACTER_CHRONICLE_ROUTES_V80).find(route => route.fighterId === fighterId) ?? null;
 }
 export function getPitCharacterChronicleStatusV79(fighterId: unknown, contentVersion: 1 | 2 = 2) {
-  if (!isPitVersusFighterId(fighterId)) return null;
+  if (!isPitVersusFighterId(fighterId) || !(PIT_ARCHIVE_VERSUS_FIGHTER_IDS as readonly string[]).includes(fighterId)) return null;
   const profile = getPitFighterProfile(fighterId), route = getPitCharacterChronicleRouteV79(fighterId, contentVersion);
   return { fighterId, name: profile.name, sourceWork: profile.sourceWork,
     status: route ? 'authored-reconstruction' as const : 'archive-only' as const,
@@ -179,7 +179,7 @@ export function getPitCharacterChronicleStatusV79(fighterId: unknown, contentVer
     limitation: route?.limitation ?? 'Fiche issue du profil existant. Chronique illustrée non produite ; cette archive ne certifie ni biographie canonique complète ni fidélité visuelle 1:1.',
     route };
 }
-export const PIT_CHARACTER_CHRONICLE_ARCHIVE_IDS_V79: readonly PitVersusFighterId[] = PIT_VERSUS_FIGHTER_IDS;
+export const PIT_CHARACTER_CHRONICLE_ARCHIVE_IDS_V79: readonly PitVersusFighterId[] = PIT_ARCHIVE_VERSUS_FIGHTER_IDS;
 
 export type PitCharacterChroniclePhaseV79 = 'intro' | 'pre' | 'fight' | 'post' | 'defeat' | 'outro' | 'finished' | 'failed';
 export interface PitCharacterChronicleResultV79 {

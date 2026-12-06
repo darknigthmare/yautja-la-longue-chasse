@@ -2,6 +2,7 @@ import { mobilityDefinition, mobilityRankIndex, MOBILITY_MODULES, SAND_SKIMMER_M
 import { createMobilityCourse, isMobilityRoute, validMobilityCourse, validMobilityInput, stepMobilityCourse, mobilityCoursePassed, parkedAtDepot, type MobilityCourseState, type MobilityInput, type MobilityRoute } from './course.ts';
 import type { SaveGame } from '../../types';
 import { evaluateClanShipAccess } from '../clanShipOperations';
+import { replayOpenTravelV227, validTravelSegmentsV227, validTravelSetupV227, type OpenTravelSegmentV227, type OpenTravelSetupV227 } from '../homeworldOpenWorldV225';
 export interface OwnedMobility {
   id: string; acquiredBy: 'purchase'|'quest'; condition: number; energy: number; bond: number;
   upgrades: MobilityLevels; distance: number;
@@ -39,7 +40,9 @@ export type MobilityOrder =
   | { type:'start'; modelId:string; loaned:boolean; route?:MobilityRoute }
   | { type:'drive'; runId:number; inputs:MobilityInput[] }
   | { type:'return'; runId:number }
-  | { type:'recover'; runId:number };
+  | { type:'recover'; runId:number }
+  /** V227 : traversée du monde natal rejouée ; usure, énergie et distance inscrites sur l’engin. */
+  | { type:'open-travel'; modelId:string; setup:OpenTravelSetupV227; segments:OpenTravelSegmentV227[] };
 export type MobilityCommand = MobilityOrder & { ownerCreatedAt:string; expectedRevision:number };
 export interface MobilityResult { accepted:boolean; message:string; state:MobilityLedger|null; clanMarks:number }
 const record=(v:unknown):v is Record<string,unknown>=>typeof v==='object'&&v!==null&&!Array.isArray(v);
@@ -255,6 +258,16 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       route==='dunes-crossing'?'Piste des dunes ouverte. Surveille la dérive latérale et les portions rocheuses.':
       route==='forge-delivery'?'Contrat ouvert. Rejoins le quai nord-ouest et rapporte la caisse au sas.':
       training?'Engin d’apprentissage confié, sans propriété ni récompense de rang.':'Engin sorti sur l’aire des convois.';
+  }else if(command.type==='open-travel'){
+    if(state.active)return refuse('Remise au hangar requise avant de partir en traversée.');
+    if(state.recoveryDebt>0)return refuse('Règle le remorquage avant une nouvelle sortie.');
+    const owned=state.owned.find(v=>v.id===command.modelId);
+    if(!owned||!mobilityDefinition(command.modelId))return refuse('Engin non possédé.');
+    if(owned.condition<25||owned.energy<10)return refuse('Répare et recharge cet engin avant de repartir.');
+    if(!validTravelSetupV227(command.setup)||!validTravelSegmentsV227(command.segments))return refuse('Relevé de traversée invalide.');
+    const end=replayOpenTravelV227(command.modelId,{energy:owned.energy,condition:owned.condition},command.setup,command.segments,owned.upgrades);
+    owned.condition=Math.max(0,Math.min(100,end.condition));owned.energy=Math.max(0,Math.min(100,end.energy));owned.distance+=end.distance;
+    message='Traversée consignée : '+Math.round(end.distance)+' u, état '+Math.round(owned.condition)+' %, réserve '+Math.round(owned.energy)+' %.';
   }else if(command.type==='drive'){
     if(!state.active||state.active.id!==command.runId||!Array.isArray(command.inputs)||command.inputs.length<1||command.inputs.length>60||!command.inputs.every(validMobilityInput))return refuse('Séquence de conduite invalide ou périmée.');
     const owned=state.owned.find(v=>v.id===state.active!.modelId);

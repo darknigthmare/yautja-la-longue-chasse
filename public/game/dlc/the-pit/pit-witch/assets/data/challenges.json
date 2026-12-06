@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "witch-challenge-1",
+      "title": "Lire les traces",
+      "objective": "Remporter un match complet avec Witch.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "witch-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "megalithes",
+        "peaux"
+      ],
+      "playerFighterId": "witch",
+      "role": "play-fighter"
+    },
+    {
+      "id": "witch-challenge-2",
+      "title": "Ouvertures préparées",
+      "objective": "Remporter le match complet après quatre touches de technique confirmées.",
+      "kind": "technique-hits",
+      "target": 4,
+      "cosmeticReward": "witch-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "megalithes",
+        "peaux"
+      ],
+      "playerFighterId": "witch",
+      "role": "play-fighter"
+    },
+    {
+      "id": "witch-challenge-3",
+      "title": "Disparaître intacte",
+      "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+      "kind": "perfect",
+      "target": 1,
+      "cosmeticReward": "witch-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "megalithes",
+        "peaux"
+      ],
+      "playerFighterId": "witch",
+      "role": "play-fighter"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "witch-cosmetic-1",
+      "type": "title",
+      "label": "Veille de Britannia",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "witch"
+    },
+    {
+      "id": "witch-cosmetic-2",
+      "type": "banner",
+      "label": "Pierres et peaux",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "witch"
+    },
+    {
+      "id": "witch-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Œil du drone",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "witch"
+    }
+  ]
+}

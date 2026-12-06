@@ -4,6 +4,7 @@
 import { useState, type KeyboardEvent } from "react";
 import type { SaveGame } from "./types";
 import { WarpWalker } from "./WarpCommonSceneR2";
+import { WarpHazardsV207, useWarpRealtimeV207 } from "./WarpRealtimeV207";
 import {
   W01_FJORD_ART, W01_FJORD_FORK, W01_FJORD_LIMIT, W01_FJORD_ROUTES, warpFjordWithinReach,
   type WarpFjordAction, type WarpFjordPosition, type WarpFjordRecord,
@@ -25,6 +26,7 @@ export default function WarpFjordScene({ record, identity, onAction }: {
   const [route, setRoute] = useState<WarpFjordPosition>(record?.route ?? "grotte");
   const [at, setAt] = useState(record ? W01_FJORD_ROUTES[record.route].checkpoint : 0);
   const [facing, setFacing] = useState<-1 | 1>(record ? -1 : 1);
+  const realtimeV207 = useWarpRealtimeV207("fjord", at, false, cell => setAt(cell));
   const inCave = route === "grotte";
   const minimum = inCave ? 0 : W01_FJORD_FORK;
   const maximum = inCave ? W01_FJORD_FORK : W01_FJORD_LIMIT;
@@ -33,6 +35,7 @@ export default function WarpFjordScene({ record, identity, onAction }: {
   const nearSite = warpFjordWithinReach(at, site.at);
 
   function move(direction: -1 | 1) {
+    if (!realtimeV207.gate(at, at + direction)) return;
     setFacing(direction);
     setAt(position => Math.max(minimum, Math.min(maximum, position + direction)));
   }
@@ -63,7 +66,8 @@ export default function WarpFjordScene({ record, identity, onAction }: {
       <span className={styles.landmark} style={{ left: positionAt(site.at), bottom: site.floor }} data-near={nearSite}>{site.landmark}</span>
       {route === "quai" && <img className={styles.winch} src={W01_FJORD_ART.winch} alt="" width={1536} height={1024}
         data-warp-fjord-winch style={{ left: positionAt(site.at), bottom: site.floor }} />}
-      <WarpWalker identity={identity} position={at} facing={facing} limit={W01_FJORD_LIMIT} floor={site.floor} inset={10} />
+      <WarpHazardsV207 sceneKey="fjord" limit={W01_FJORD_LIMIT} inset={10} floor={site.floor} clock={realtimeV207.clock} alert={realtimeV207.alert} airborne={realtimeV207.airborne} notice={realtimeV207.notice} onJump={realtimeV207.jump} />
+      <WarpWalker airborne={realtimeV207.airborne} identity={identity} position={at} facing={facing} limit={W01_FJORD_LIMIT} floor={site.floor} inset={10} />
     </div>
     <div className={styles.actions} role="group" aria-label="Déplacements et gestes dans le fjord">
       <button type="button" data-fjord-walk="left" disabled={at === minimum} onClick={() => move(-1)}>Marcher à gauche</button>

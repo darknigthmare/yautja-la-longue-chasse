@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "referenceMain": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "arbitrations": [
+    {
+      "id": "ARB-01",
+      "subject": "Le mot canon recouvre plusieurs supports",
+      "sourceSections": [
+        "Référentiel lore 1:1",
+        "Époque, cités, Matriarches, races"
+      ],
+      "conclusion": "Attribuer chaque fait à une œuvre, une édition et un individu. La cohérence du jeu n’impose pas que toutes les œuvres partagent chaque règle.",
+      "limit": "Aucun nouveau fait de biologie ou de société n’est élevé au rang de loi universelle.",
+      "sourceIds": [
+        "SRC-GAME",
+        "SRC-CULTURE-PR236"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-02",
+      "subject": "Quatza-Rij, sortie du monde et vaisseau",
+      "sourceSections": [
+        "Campagne révisée lore 1:1",
+        "Échelle des rangs"
+      ],
+      "conclusion": "Conserver le choix explicite du projet : transport encadré Unblooded, coque personnelle Blooded, chasse solitaire comme preuve Elite.",
+      "limit": "Ce raccord diffère de la lecture littérale du texte commercial qui lie la chasse solitaire au départ hors du monde.",
+      "sourceIds": [
+        "SRC-QUATZA",
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-03",
+      "subject": "Pyramide ancienne et progression révisée",
+      "sourceSections": [
+        "L-04 — La pyramide",
+        "R2-M017 — Le Temple"
+      ],
+      "conclusion": "Faire primer L-02 à L-04 : Quatza à trois et reconnaissance, puis Blooding de chacun, marque et retour. Les numéros R2 restent des identifiants historiques.",
+      "limit": "Aucun rang accordé par un duel d’entraînement ne remplace les preuves qualifiantes.",
+      "sourceIds": [
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-04",
+      "subject": "Fin des huit chasses et Elder",
+      "sourceSections": [
+        "R2-M024.8 — Les chasseurs de pierre",
+        "Échelle des rangs"
+      ],
+      "conclusion": "Lire l’ouverture historique du rite Elder comme accès à la suite de campagne, sous réserve des prérequis de carrière. La transmission Elder reste sa propre reconnaissance.",
+      "limit": "Ne pas promouvoir directement Elder à la mort du Gardien.",
+      "sourceIds": [
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-05",
+      "subject": "Clan, Elder et navire de clan",
+      "sourceSections": [
+        "L-08 — Les trois voies",
+        "Échelle des rangs"
+      ],
+      "conclusion": "Préserver l’échelle actuelle : possibilités ouvertes à Elite, rang Clan Leader et acquisition effective après leurs conditions. Distinguer fonction narrative, seuil, épreuve et propriété du navire.",
+      "limit": "Les fiches placées historiquement avant Elder ne donnent pas automatiquement le titre Level 7.",
+      "sourceIds": [
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-06",
+      "subject": "Rite solitaire en coopération",
+      "sourceSections": [
+        "Coop de campagne",
+        "L-05 — Le Quatza-Rij seul"
+      ],
+      "conclusion": "Conserver la variante assistée autorisée par le propriétaire, avec sa règle d’honneur ; identifier son reçu comme variante assistée.",
+      "limit": "Cette variante ne peut pas être certifiée comme acte solitaire fidèle 1:1. Le présent lot ne change pas les sauvegardes existantes.",
+      "sourceIds": [
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-07",
+      "subject": "Honneur, modifications et interdits",
+      "sourceSections": [
+        "Les infractions (code canon)",
+        "Époque, cités, Matriarches, races"
+      ],
+      "conclusion": "Attribuer les interdits de campagne au clan jouable et ses juridictions. Les autres clans gardent les usages de leur source.",
+      "limit": "Les modifications montrées dans la franchise ne démontrent pas un interdit ou une permission universels.",
+      "sourceIds": [
+        "SRC-GAME",
+        "SRC-CULTURE-PR236"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-08",
+      "subject": "Races, clans et apparences",
+      "sourceSections": [
+        "Races jouables",
+        "Direction artistique des races"
+      ],
+      "conclusion": "Conserver les IDs ; présenter séparément lignée, clan, classe de jeu, mutation, statut et tenue dans les outils de production.",
+      "limit": "Ne pas convertir Lost Tribe, Cyborg ou Exiled en espèces prouvées par leur nom.",
+      "sourceIds": [
+        "SRC-LOST",
+        "SRC-PHG",
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-09",
+      "subject": "Femelles, force et vie sociale",
+      "sourceSections": [
+        "Personnage",
+        "Époque, cités, Matriarches, races"
+      ],
+      "conclusion": "Les gabarits jouables et l’autorité des Matriarches restent les choix du jeu. Nommer le clan qui les pratique et les personnages qui la reconnaissent.",
+      "limit": "Ne pas universaliser la taille, la puissance ou les lieux de résidence à toute la franchise.",
+      "sourceIds": [
+        "SRC-BADLANDS",
+        "SRC-CULTURE-PR236"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-10",
+      "subject": "Warp, voyage temporel et héros",
+      "sourceSections": [
+        "Warp gate",
+        "Missions du Warp",
+        "Fidélité aux films"
+      ],
+      "conclusion": "Le module et le portail du joueur sont une adaptation de la campagne. Chroniques : issues préservées. Réécritures : branche explicitement séparée.",
+      "limit": "La nouvelle vérification primaire des bios NECA reste ouverte ; aucun portail filmique n’est inventé comme preuve.",
+      "sourceIds": [
+        "SRC-WARP-NECA",
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-11",
+      "subject": "1715, 1718, 1719 et pistolet",
+      "sourceSections": [
+        "Le Warp, époques canon",
+        "Ellipses"
+      ],
+      "conclusion": "Conserver chaque date avec sa référence précise et sa branche. La gravure 1715 d’un objet n’est pas, à elle seule, la date démontrée de son acquisition par Greyback.",
+      "limit": "Ne pas fusionner le récit de Predator: 1718, les bios de figurines et les événements de Prey sans signaler leur provenance.",
+      "sourceIds": [
+        "SRC-SWS-P2",
+        "SRC-PREY-NOTES",
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-12",
+      "subject": "Quatre reines ou organismes distincts",
+      "sourceSections": [
+        "Xeno Prime",
+        "Combat contre la Reine Mère",
+        "Combat du Black God"
+      ],
+      "conclusion": "Séparer reine de la pyramide, Matriarche du Berceau XP-Z12, Reine Mère et Cœur-Mère mycélien ; XP-Z09 demeure un vestige.",
+      "limit": "Un trophée ou une image d’une de ces entités ne valide aucune des autres.",
+      "sourceIds": [
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-13",
+      "subject": "Black God et Cetanu",
+      "sourceSections": [
+        "Fin de jeu : Reine Mère",
+        "Combat du Black God"
+      ],
+      "conclusion": "Le statut légendaire et l’Ancienne déchue restent des créations explicites de La Longue Chasse. Le sacrifice demeure le choix final prévu.",
+      "limit": "Le personnage ne devient pas un dieu canonique par une convention de niveau.",
+      "sourceIds": [
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    },
+    {
+      "id": "ARB-14",
+      "subject": "Durées, catalogue et achèvement",
+      "sourceSections": [
+        "Besoins transverses",
+        "Écarts connus et chantiers ouverts"
+      ],
+      "conclusion": "Séparer temps de référence de replay, cible de durée, mesure de partie et quantité de fiches écrites. Maintenir les seuils d’honneur existants.",
+      "limit": "Aucune promesse de 100 % ou de fidélité 1:1 n’est déduite d’un JSON valide.",
+      "sourceIds": [
+        "SRC-GAME"
+      ],
+      "status": "règle de lecture du complément, aucune migration du jeu"
+    }
+  ]
+}

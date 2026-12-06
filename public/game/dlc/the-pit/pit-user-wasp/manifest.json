@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-wasp",
+  "fighterId": "user-wasp",
+  "title": "Wasp Predator — Dead End — Dead End — impasse sous la pluie",
+  "stageIds": [
+    "arena-dlc-user-wasp-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2114,
+      "sha256": "7c30753e254dfe9503e0ff505de3c89b6a3dc3d95bbcc504cdcb460c39ab90df"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 23040,
+      "sha256": "bdfc61662126d52b723b1e2c92604cd10cd579d1cd5c136fd835a1732db8b8a1"
+    }
+  ],
+  "content": {
+    "id": "pit-user-wasp",
+    "fighterId": "user-wasp",
+    "title": "Wasp Predator — Dead End — Dead End — impasse sous la pluie",
+    "sourceWork": "Comics et jeux — figurines NECA",
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/closer-look-predators-series-7-big-red-predator-action-figure",
+      "https://store.necaonline.com/blogs/san-diego-comic-con/sdcc-2013-exclusive-meet-the-albino-predator-action-figure",
+      "https://store.necaonline.com/blogs/news/174239303-shipping-predators-series-11-a-new-pacific-rim-action-figure-2-pack-and-tf2-blu-soldier-and-heavy",
+      "https://mediamikes.com/2011/02/interview-with-sandy-collora/",
+      "https://necaonline.com/2013/08/predators-7-action-figure-series-11-asst-case-14/"
+    ],
+    "continuityNote": "Même fan-film et même famille de lieu ; un décor commun, trois associations. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Wasp Predator — Dead End entre en lice sur le terrain « Dead End — impasse sous la pluie ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-wasp-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-wasp-duel",
+        "slug": "duel",
+        "name": "Dead End — impasse sous la pluie · Wasp Predator — Dead End",
+        "setting": "Impasse urbaine nocturne du fan-film, adaptation originale pour Big Red et les chasseurs associés.",
+        "sector": 0,
+        "visualTheme": "Dead End — impasse sous la pluie",
+        "landmarks": [],
+        "canonicalStatus": "Même fan-film et même famille de lieu ; un décor commun, trois associations. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#25313d",
+          "ground": "#494841",
+          "accent": "#bea57c"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-142-dead-end-alley",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-wasp-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Wasp Predator — Dead End dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-wasp",
+        "role": "play-fighter",
+        "cosmeticReward": "user-wasp-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-wasp-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-wasp-title-duel",
+        "type": "title",
+        "label": "Wasp Predator — Dead End · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Dead End — impasse sous la pluie.",
+        "exclusiveToPack": "user-wasp"
+      }
+    ]
+  }
+}

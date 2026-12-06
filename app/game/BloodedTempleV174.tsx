@@ -1,10 +1,13 @@
 "use client";
 
+import { LastLooksPanel, useLastLooksAvailable } from "./LastLooksPanel";
 import { useEffect, useState } from "react";
 import type { SaveGame } from "./types";
 import { BLOODED_ROOMS, bloodedEncounterV174, bloodedHuntRecordM017, inspectBloodedTempleV174, templePassageLaneV174, type TempleActionV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
 import { shipAcquisitionAuthorityV161 } from "./systems/shipReceiptV161";
 import styles from "./BloodedTempleV174.module.css";
+import TempleArenaV205 from "./TempleArenaV205";
+import MaskCeremonyL03V211 from "./MaskCeremonyL03V211";
 import { YautjaTermV67 } from "./YautjaTranslationV67";
 
 type Props = {
@@ -30,20 +33,23 @@ export function BloodedHuntReportM017({ record }: { record: ReturnType<typeof bl
 }
 
 export default function BloodedTempleV174({ save, suspended, onCommand, onClose }: Props) {
+  const lastLooksAvailable = useLastLooksAvailable();
   const temple = inspectBloodedTempleV174(save.bloodedTempleV174, save.createdAt);
   const { state, view } = temple;
   const huntRecord = bloodedHuntRecordM017(save, temple);
   const [feedback, setFeedback] = useState("");
+  const [gesture, setGesture] = useState<{ action: TempleActionV174; hit: boolean; room: number } | null>(null);
+  useEffect(() => {
+    if (!gesture) return;
+    const timer = window.setTimeout(() => setGesture(null), 380);
+    return () => window.clearTimeout(timer);
+  }, [gesture]);
   const [clock, setClock] = useState(() => Date.now());
   const room = BLOODED_ROOMS[view.room];
   const nameFor = (role: "joueur" | "pisteur" | "garde") =>
     huntRecord?.hunts.find(hunt => hunt.role === role)?.hunter;
   const hunter = "hunter" in room ? nameFor(room.hunter) : null;
   const encounter = state?.version === 2 ? bloodedEncounterV174(view) : null;
-  const formation = encounter ? (["pisteur", "garde"] as const).map((role, index) => {
-    const deployed = view.supportReady && (role === encounter.support || role === encounter.fighter);
-    return { role, lane: 1 - room.lane, column: deployed ? role === encounter.support ? 3 : 4 : index + 1 };
-  }) : [];
   const deadline = view.deadline;
   useEffect(() => {
     if (deadline === null) return;
@@ -53,7 +59,12 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
   function act(action: TempleActionV174) {
     if (suspended) return;
     setClock(Date.now());
-    setFeedback(onCommand({ action, expectedRevision: state?.events.length ?? 0 }).notice);
+    const result = onCommand({ action, expectedRevision: state?.events.length ?? 0 });
+    setFeedback(result.notice);
+    if (result.ok && view.stage === "temple") {
+      const hit = action === "strike" && (state?.version === 2 ? view.supportReady : view.guarded);
+      setGesture({ action, hit, room: view.room });
+    }
   }
   const button = (action: TempleActionV174, label: string, disabled = false) => (
     <button type="button" className="ghost-button" data-blooded-action={typeof action === "string" ? action : "mark-" + action.mark}
@@ -62,6 +73,23 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
   const elapsed = deadline !== null && clock >= deadline;
   const canFight = view.column === 3 && view.lane === room.lane && view.enemy > 0;
   const opening = canFight && encounter ? view.supportReady ? "supported" : view.guarded ? "covered" : "telegraph" : undefined;
+  const currentGesture = gesture?.room === view.room ? gesture : null;
+  const action = currentGesture?.action;
+  const walking = action === "left" || action === "right" || action === "lane";
+  const striking = action === "strike";
+  const playerPose = view.carriesWounded ? "porter-blessé" : walking ? "avancer" :
+    striking && ("hunter" in room && (state?.version === 1 || room.hunter === "joueur")) ? "frappe" :
+    action === "dodge" ? "esquive" : action === "guard" || view.guarded ? "garde" : "idle";
+  const showStrike = currentGesture?.hit === true;
+  // Hold both hunters at their posts through impact, including the room's closing blow.
+  const combatRoom = state?.version === 2 && "hunter" in room && (encounter || showStrike) ? room : null;
+  const inPosition = view.supportReady || showStrike;
+  const formation = combatRoom ? (["pisteur", "garde"] as const).map((role, index) => {
+    const atTarget = inPosition && role === combatRoom.hunter;
+    const column = atTarget ? 4 : inPosition && role === combatRoom.support ? 3 : index + 1;
+    // Within cell four the fighter stands just left of the creature, facing it.
+    return { role, lane: atTarget ? room.lane : 1 - room.lane, column, spriteColumn: atTarget ? column - 0.4 : column };
+  }) : [];
   const tracing = view.marks.at(-1) ?? [];
   return (
     <section className={styles.temple} aria-labelledby="blooded-temple-title"
@@ -87,20 +115,36 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
       </header>
       <p><YautjaTermV67 term="kainde-amedha-chiva" /></p>
       {view.stage === "council" && <>
+        <MaskCeremonyL03V211 named={false} />
         <p>Les Anciens portent le masque cérémoniel. Ils attendent le crâne du Quatza-Rij et le témoignage du trio rentré ensemble.</p>
         {button("present", "Présenter le crâne et entendre les Anciens")}
       </>}
+      {view.stage === "temple" && view.room === 0 && view.column === 0 && !view.plate && <MaskCeremonyL03V211 named />}
       {view.stage === "temple" && <>
         <h4>{room.name}</h4>
+        {view.column === 2 && view.lane === room.lane && deadline === null && !suspended && <LastLooksPanel sector="temple" site={"temple-" + view.room} />}
         <p>{view.room === 4 ? "La reine captive force la grille. Prépare la console puis déclenche la purge derrière le verrou."
           : view.room === 5 ? "Prends le blessé au mécanisme et atteins le sas avant sa fermeture."
           : view.room === 0 && view.plate ? "La cloison a basculé. Le passage s’ouvre sur l’autre voie." :
             room.objective + ". La voie du mécanisme est marquée au sol."}</p>
+        {view.room === 5 && deadline !== null && lastLooksAvailable && <p>Deux signaux dans le sas. Passe la cloison avec le blessé pour examiner les masques à couvert.</p>}
         <p className={styles.report}>
           <span>Preuves des chasseurs · {view.proofs.length}/3</span>
           <span>Endurance · {view.vitality}/3</span>
           {deadline !== null && <span>Purge · {Math.max(0, Math.ceil((deadline - clock) / 1000))} s</span>}
         </p>
+        <TempleArenaV205 roomName={room.name} purge={deadline !== null}
+          player={{ column: view.column, lane: view.lane, carriesWounded: view.carriesWounded, pose: playerPose }}
+          allies={formation.map(member => ({
+            role: member.role, lane: member.lane, column: member.spriteColumn, name: nameFor(member.role) ?? undefined,
+            pose: showStrike && member.role === combatRoom?.hunter ? "frappe" :
+              inPosition && member.role === combatRoom?.support ? "appui" : walking ? "avancer" : "idle",
+          }))}
+          sealedPassage={view.room === 0 && !view.plate}
+          woundedWaiting={view.room === 5 && !view.carriesWounded}
+          mechanism={{ column: 2, lane: room.lane, done: view.prepared }} passageLane={templePassageLaneV174(view)}
+          threat={"hunter" in room ? { lane: room.lane, attack: encounter?.attack ?? null, opening,
+            condition: view.enemy === 0 ? "mort" : currentGesture?.hit ? "touché" : undefined } : null} />
         <div className={styles.floor} role="img" aria-label={"Voie " + (view.lane + 1) + ", position " + (view.column + 1) + " sur 6"}>
           {[0, 1].flatMap(lane => Array.from({ length: 6 }, (_, column) => {
             const player = view.column === column && view.lane === lane;
@@ -145,6 +189,10 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
       </>}
       {view.stage === "mark" && <>
         <h4>Le retour et la marque</h4>
+        {lastLooksAvailable && !suspended && <div>
+          <p>Le blessé est à couvert. Les effets recueillis dans le sas reposent près de la civière.</p>
+          <LastLooksPanel sector="temple" site="temple-5" />
+        </div>}
         {view.marks.length === 3 ? button("return-tools", "Rendre les outils aux témoins") : <>
           <p>{view.marks.length === 1 ? "Trace le symbole du clan sur le masque. Relie au moins quatre points voisins."
             : "Reproduis sur le front le tracé du masque, dans le même ordre."}</p>
@@ -179,6 +227,11 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
           {view.witnessGreeted ? <p>{view.ceremony === "cohort" ? "La cohorte reprend le salut avec toi." :
             "Le témoin rend ton salut et laisse la galerie au silence."}</p> : view.courtPosition < 2 ?
             button("right", "Approcher des témoins") : button("greet-witness", "Saluer les témoins")}
+          {view.witnessGreeted && !suspended && lastLooksAvailable && <details>
+            <summary>Effets des chasseurs rapportés de la pyramide</summary>
+            <p>Les témoins ont scellé les trouvailles salle par salle. Tu peux examiner les masques laissés dans le Temple.</p>
+            {[0, 1, 2, 5].map(index => <LastLooksPanel key={index} sector="temple" site={"temple-" + index} />)}
+          </details>}
           {view.witnessGreeted && !view.huntRecordPresented && huntRecord && button("present-hunt-record", "Présenter les trois prises aux témoins")}
         </>}
       </section>}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-alpha",
+  "arenaId": "arena-dlc-user-alpha-duel",
+  "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/b6011f980dcd72247a2c9c7a98c19be653dfc1e88b0b2c632d60e2653d443bcb.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/b6011f980dcd72247a2c9c7a98c19be653dfc1e88b0b2c632d60e2653d443bcb.png",
+    "stanceSha256": "b6011f980dcd72247a2c9c7a98c19be653dfc1e88b0b2c632d60e2653d443bcb",
+    "defaultVariantId": "alpha-avec-casque-b6011f980d"
+  },
+  "variants": [
+    {
+      "id": "alpha-avec-casque-b6011f980d",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/b6011f980dcd72247a2c9c7a98c19be653dfc1e88b0b2c632d60e2653d443bcb.png",
+      "sha256": "b6011f980dcd72247a2c9c7a98c19be653dfc1e88b0b2c632d60e2653d443bcb"
+    },
+    {
+      "id": "alpha-sans-casque-fe4ff2a15a",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/fe4ff2a15aba8e1ab45e819699b927ebd339c9cd9f4d0cc181e0e2a991cd7367.png",
+      "sha256": "fe4ff2a15aba8e1ab45e819699b927ebd339c9cd9f4d0cc181e0e2a991cd7367"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://blog.playstation.com/?p=333379",
+    "https://necaonline.com/2020/06/the-alpha-is-coming-to-predator-hunting-grounds/",
+    "https://predator.illfonic.com/",
+    "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/"
+  ]
+}

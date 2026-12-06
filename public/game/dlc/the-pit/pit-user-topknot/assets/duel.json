@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-topknot",
+  "arenaId": "arena-dlc-user-topknot-duel",
+  "runtimeArenaId": "arena-028-mat-du-vaisseau-temple",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/c52e2d9360c5b1506556164bfbf25d72e4de153119c72796082e1bba5974c321.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/c52e2d9360c5b1506556164bfbf25d72e4de153119c72796082e1bba5974c321.png",
+    "stanceSha256": "c52e2d9360c5b1506556164bfbf25d72e4de153119c72796082e1bba5974c321",
+    "defaultVariantId": "topknot-avec-casque-c52e2d9360"
+  },
+  "variants": [
+    {
+      "id": "topknot-avec-casque-c52e2d9360",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/c52e2d9360c5b1506556164bfbf25d72e4de153119c72796082e1bba5974c321.png",
+      "sha256": "c52e2d9360c5b1506556164bfbf25d72e4de153119c72796082e1bba5974c321"
+    },
+    {
+      "id": "topknot-sans-casque-0c716ddb1c",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/0c716ddb1c480d2c9f4fe34f838d9c440c3fb57f5e2a53e55346c8e7b02703f0.png",
+      "sha256": "0c716ddb1c480d2c9f4fe34f838d9c440c3fb57f5e2a53e55346c8e7b02703f0"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.avpcentral.com/aliens-vs-predator-war"
+  ]
+}

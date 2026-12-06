@@ -5,6 +5,7 @@ import { PIT_ARENA, PIT_FIGHTERS, type PitInput, type PitCombatState } from "./s
 import { canCallTeam, createPitTeamRound, PIT_TEAM_PAIRS, stepPitTeamRound, TEAM_RULES, type PitTeamRound, type Slot, type TeamCommand, type TeamProfile } from "./systems/pitTeamV209";
 import { pitInputFromControlCodes, type ControlBindings } from "./systems/controlBindings";
 import { getPitCombatBitmapFighterArtStatus, loadPitCombatBitmapArt, type PitCombatBitmapArtBank } from "./pitCombatBitmapArt";
+import { getPitDlcBlockReason, refreshPitDlc } from "./systems/pitDlcRuntime";
 import { loadPitArenaArt, type PitArenaArtBank } from "./pitArenaRendering";
 import { loadPitCompanionArt, type PitCompanionArtBank } from "./pitCompanionArt";
 import { loadPitFalconerDroneArt, type PitFalconerDroneArtBank } from "./pitFalconerDroneArt";
@@ -49,6 +50,13 @@ function TeamHud({
     </div>
   </section>;
 }
+const teamFighters = PIT_TEAM_PAIRS.flat();
+
+async function checkTeamPacks() {
+  await refreshPitDlc();
+  return getPitDlcBlockReason(teamFighters, [PIT_ARENA.id]);
+}
+
 interface Props {
   controlBindings: ControlBindings;
   onExit: () => void;
@@ -76,6 +84,9 @@ export default function PitTeamArenaV209({
     [art, setArt] = useState<TeamArt | null>(null),
     [error, setError] = useState(""),
     [attempt, setAttempt] = useState(0);
+  const [checkingStart, setCheckingStart] = useState(false);
+  const pendingStart = useRef(false);
+  const activeLoad = useRef<AbortController | null>(null);
   const [snap, setSnap] = useState(() => createPitTeamRound());
   const [bind, setBind] = useState<readonly string[]>(["Digit7", "Digit8"]);
   const reserved = Object.entries(controlBindings).filter(([id]) => id.startsWith("pit.p1")).flatMap(([, codes]) => codes);
@@ -102,7 +113,20 @@ export default function PitTeamArenaV209({
       };
     setArt(null);
     setError("");
-    Promise.all([loadPitCombatBitmapArt(PIT_TEAM_PAIRS.flat(), options), loadPitArenaArt(PIT_ARENA.id, options), loadPitCompanionArt("tracker-hound", options), loadPitFalconerDroneArt(options)]).then(bank => {
+    activeLoad.current = controller;
+    async function load() {
+      const blocked = await checkTeamPacks();
+      if (controller.signal.aborted) return;
+      if (blocked) {
+        setError(blocked);
+        return;
+      }
+      const bank: TeamArt = await Promise.all([
+        loadPitCombatBitmapArt(teamFighters, options),
+        loadPitArenaArt(PIT_ARENA.id, options),
+        loadPitCompanionArt("tracker-hound", options),
+        loadPitFalconerDroneArt(options),
+      ]);
       if (controller.signal.aborted) return;
       const testRound = createPitTeamRound();
       const missing = [...testRound.combat.fighters, ...testRound.sides.map(s => s.reserve)].filter(f => getPitCombatBitmapFighterArtStatus(bank[0], f) === "missing");
@@ -111,7 +135,8 @@ export default function PitTeamArenaV209({
         return;
       }
       setArt(bank);
-    }).catch(() => {
+    }
+    void load().catch(() => {
       if (!controller.signal.aborted) setError("Chargement de l’arène interrompu.");
     });
     return () => controller.abort();
@@ -124,7 +149,20 @@ export default function PitTeamArenaV209({
     r.neutral = false;
     r.oldPad = [false, false];
   };
-  function launch() {
+  async function launch() {
+    const load = activeLoad.current;
+    if (!load || load.signal.aborted || pendingStart.current || !art) return;
+    pendingStart.current = true;
+    setCheckingStart(true);
+    const blocked = await checkTeamPacks();
+    pendingStart.current = false;
+    if (load.signal.aborted) return;
+    setCheckingStart(false);
+    if (blocked) {
+      setArt(null);
+      setError(blocked);
+      return;
+    }
     clear();
     const model = createPitTeamRound(pair, reverse, profile);
     refs.current.round = model;
@@ -207,14 +245,14 @@ export default function PitTeamArenaV209({
     {!run ? <div className={styles.setup}>
       <label>Règles <select value={profile} onChange={e => setProfile(e.target.value as TeamProfile)}>
       <option value="hybrid">Hybride · assistance et relais</option><option value="tag">Tag à deux · relais</option><option value="assist">Assistance · un combattant actif</option></select></label>
-      <label>Équipe <select value={pair} onChange={e => setPair(Number(e.target.value) as Slot)}>{PIT_TEAM_PAIRS.map((ids, i) => <option value={i} key={i}>{ids.map(id => PIT_FIGHTERS[id].name).join(" / ")}</option>)}</select></label>
-      <label>Meneur <select value={reverse ? "1" : "0"} onChange={e => setReverse(e.target.value === "1")}>{PIT_TEAM_PAIRS[pair].map((id, i) => <option key={id} value={i}>{PIT_FIGHTERS[id].name}</option>)}</select></label>
+      <label>Équipe <select disabled={!art || checkingStart} value={pair} onChange={e => setPair(Number(e.target.value) as Slot)}>{PIT_TEAM_PAIRS.map((ids, i) => <option value={i} key={i}>{ids.map(id => PIT_FIGHTERS[id].name).join(" / ")}</option>)}</select></label>
+      <label>Meneur <select disabled={!art || checkingStart} value={reverse ? "1" : "0"} onChange={e => setReverse(e.target.value === "1")}>{PIT_TEAM_PAIRS[pair].map((id, i) => <option key={id} value={i}>{PIT_FIGHTERS[id].name}</option>)}</select></label>
       <p aria-live="polite">Actif · {PIT_FIGHTERS[PIT_TEAM_PAIRS[pair][reverse ? 1 : 0]].name}<br />{profile === "assist" ? "Soutien" : profile === "tag" ? "Réserve" : "Réserve et soutien"} · {PIT_FIGHTERS[PIT_TEAM_PAIRS[pair][reverse ? 0 : 1]].name}</p>
       <label>Adversaire <select value={practice ? "practice" : "cpu"} onChange={e => setPractice(e.target.value === "practice")}><option value="cpu">Équipe CPU</option><option value="practice">Entraînement · mannequin immobile</option></select></label>
       <p>{profile === "assist" ? "Le KO du meneur élimine son équipe. Le soutien peut frapper et être touché." : profile === "tag" ? "Deux combattants, deux vies. Le relais après KO est gratuit." : "Deux vies par équipe. Le soutien peut frapper et être touché. Un relais après KO est gratuit."} Un coup porté rapporte 10 unités et un coup gardé en rapporte 4.</p>
       <fieldset><legend>Commandes d’équipe</legend>{(["Assistance", "Relais"] as const).map((name, i) => profile === "tag" && i === 0 || profile === "assist" && i === 1 ? null : <label key={name}>{name} · {(swapPad ? 1 - i : i) === 0 ? "L3" : "R3"} <select value={effective[i]} onChange={e => setBind(i === 0 ? [e.target.value, effective[1]] : [effective[0], e.target.value])}>{candidates.filter(k => k !== effective[1 - i]).map(k => <option key={k}>{k}</option>)}</select></label>)}<label><input type="checkbox" checked={swapPad} onChange={e => setSwapPad(e.target.checked)} />Inverser L3 / R3</label></fieldset>
       <p>Exhibition libre. Tracker et Falconer chassent en binôme. Scar et Celtic représentent les jeunes chasseurs de Bouvetøya avant la chute de Celtic.</p>
-      {error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(v => v + 1)}>Réessayer</button></> : <button disabled={!art} onClick={launch}>{art ? "Entrer dans l’arène" : "Chargement des chasseurs…"}</button>}
+      {error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(v => v + 1)}>Réessayer</button></> : <button disabled={!art || checkingStart} onClick={launch}>{checkingStart ? "Vérification des packs…" : art ? "Entrer dans l’arène" : "Chargement des chasseurs…"}</button>}
     </div> : <div ref={focus} className={styles.fight} tabIndex={0} onKeyDown={e => {
       if (e.target !== e.currentTarget) return;
       if (e.key === "Escape") {
