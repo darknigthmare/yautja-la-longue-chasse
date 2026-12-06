@@ -1,0 +1,49 @@
+{
+  "reviewDate": "2026-12-04",
+  "scope": "Real begin/commands/reader/settlement. Existing test fixtures supply positions and forced closure. Input corruption probes are independent changes to otherwise accepted archives.",
+  "sources": {
+    "app/game/systems/clanWarAssaultRegistryV238.ts": "b41f01a7aca02c5fdc1eb416fa7ee200af5b33ab9724c692b3eee4e3caf54f7a",
+    "app/game/systems/clanWarAssaultMissionsV238.ts": "aca4f96a1950a34e5b706674cffe7b20f6d5535e489db5d51ef0b64dbf55734b",
+    "app/game/systems/clanWarAssaultCareV237.ts": "bc77ada62b61c4a27115c433e47ac034aca6156eb34e7183ed04cac41e3042d3",
+    "app/game/systems/clanWarOperationsV115.ts": "be1771d48672626f571d4d173863f9fdee1c2d334682c8af78407e25987370c4"
+  },
+  "results": [
+    {
+      "name": "original special consumption erased",
+      "acceptedInvalidArchive": false
+    },
+    {
+      "name": "original skill consumption erased",
+      "acceptedInvalidArchive": false
+    },
+    {
+      "name": "isolated original HP increased without a possible medical intervention",
+      "acceptedInvalidArchive": false
+    },
+    {
+      "name": "isolated original cloak energy increased away from extraction",
+      "acceptedInvalidArchive": false
+    },
+    {
+      "name": "isolation removed without rendezvous status",
+      "acceptedInvalidArchive": false
+    },
+    {
+      "name": "rendezvous granted at tick zero without rescuer deployed",
+      "acceptedInvalidArchive": false
+    },
+    {
+      "name": "origin actor removed with no fall or extraction",
+      "acceptedInvalidArchive": false
+    },
+    {
+      "name": "carried patient dropped while its origin carrier remains isolated",
+      "acceptedInvalidArchive": false
+    },
+    {
+      "name": "original medical consumption erased",
+      "acceptedInvalidArchive": false
+    }
+  ],
+  "acceptedInvalidArchives": 0
+}

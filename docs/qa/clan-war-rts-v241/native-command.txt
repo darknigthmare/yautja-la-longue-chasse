@@ -1,0 +1,1 @@
+{"result":"victory","time":104.43333333332997,"returned":3,"checkpoints":13,"allyShots":12,"enemyShots":7,"output":"/workspace/scratch/1ffe98eaa7f7/yautja/docs/qa/clan-war-rts-v241/native-rts15.json"}

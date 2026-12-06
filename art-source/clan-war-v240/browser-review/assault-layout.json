@@ -1,0 +1,158 @@
+{
+  "before": [
+    {
+      "className": "ClanWarAssaultStageV234_bar",
+      "flex": "0 1 auto",
+      "height": 77,
+      "margin": "0px",
+      "minHeight": "auto",
+      "tag": "HEADER",
+      "width": 1363
+    },
+    {
+      "className": "ClanWarAssaultStageV234_briefing",
+      "flex": "0 1 auto",
+      "height": 101,
+      "margin": "0px",
+      "minHeight": "auto",
+      "tag": "DIV",
+      "width": 1363
+    },
+    {
+      "className": "ClanWarAssaultStageV234_alert",
+      "flex": "0 1 auto",
+      "height": 32,
+      "margin": "8px 0px 14px",
+      "minHeight": "auto",
+      "tag": "P",
+      "width": 1363
+    },
+    {
+      "className": "ClanWarAssaultStageV234_terrainWarning",
+      "flex": "0 1 auto",
+      "height": 32,
+      "margin": "8px 0px 14px",
+      "minHeight": "auto",
+      "tag": "P",
+      "width": 1363
+    },
+    {
+      "className": "ClanWarAssaultStageV234_viewport",
+      "flex": "1 1 0%",
+      "height": 152,
+      "margin": "0px",
+      "minHeight": "120px",
+      "tag": "DIV",
+      "width": 1363
+    },
+    {
+      "className": "ClanWarAssaultStageV234_tacticalReadout",
+      "flex": "0 1 auto",
+      "height": 60,
+      "margin": "0px",
+      "minHeight": "auto",
+      "tag": "DIV",
+      "width": 1363
+    },
+    {
+      "className": "ClanWarAssaultStageV234_deployment",
+      "flex": "0 0 auto",
+      "height": 356,
+      "margin": "0px",
+      "minHeight": "auto",
+      "tag": "DIV",
+      "width": 1363
+    },
+    {
+      "className": "ClanWarAssaultStageV234_readout",
+      "flex": "0 1 auto",
+      "height": 38,
+      "margin": "0px",
+      "minHeight": "auto",
+      "tag": "FOOTER",
+      "width": 1363
+    },
+    {
+      "className": "",
+      "flex": "0 1 auto",
+      "height": 22,
+      "margin": "8px 0px 14px",
+      "minHeight": "auto",
+      "tag": "P",
+      "width": 1363
+    }
+  ],
+  "after": {
+    "children": [
+      {
+        "className": "ClanWarAssaultStageV234_bar",
+        "height": 77,
+        "margin": "0px",
+        "tag": "HEADER",
+        "width": 1348
+      },
+      {
+        "className": "ClanWarAssaultStageV234_briefing",
+        "height": 101,
+        "margin": "0px",
+        "tag": "DIV",
+        "width": 1348
+      },
+      {
+        "className": "ClanWarAssaultStageV234_alert",
+        "height": 32,
+        "margin": "0px",
+        "tag": "P",
+        "width": 1348
+      },
+      {
+        "className": "ClanWarAssaultStageV234_terrainWarning",
+        "height": 32,
+        "margin": "0px",
+        "tag": "P",
+        "width": 1348
+      },
+      {
+        "className": "ClanWarAssaultStageV234_viewport",
+        "height": 393,
+        "margin": "0px",
+        "tag": "DIV",
+        "width": 1348
+      },
+      {
+        "className": "ClanWarAssaultStageV234_tacticalReadout",
+        "height": 60,
+        "margin": "0px",
+        "tag": "DIV",
+        "width": 1348
+      },
+      {
+        "className": "ClanWarAssaultStageV234_deployment",
+        "height": 206,
+        "margin": "0px",
+        "tag": "DIV",
+        "width": 1348
+      },
+      {
+        "className": "ClanWarAssaultStageV234_readout",
+        "height": 38,
+        "margin": "0px",
+        "tag": "FOOTER",
+        "width": 1348
+      },
+      {
+        "className": "ClanWarAssaultStageV234_fullscreenIssue",
+        "height": 29,
+        "margin": "0px",
+        "tag": "P",
+        "width": 1348
+      }
+    ],
+    "clientHeight": 936,
+    "screen": {
+      "height": 936,
+      "width": 1363
+    },
+    "scrollHeight": 968
+  }
+}

@@ -1,5 +1,7 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
+import {warAssaultDistanceV238,warAssaultLineOfSightV238} from "./clanWarAssaultMapsV238";
 
 /** V145 — one-time, paid protective interposition, not a new Predator
  * shield weapon or automatic reinforcement. A living rear-guard may absorb
@@ -13,6 +15,8 @@ export function commandWarAssaultInterposeV145(
  const mission=state.active,arena=mission?.assault;
  if(state.sourceSha!==rules.metadata.sha256||mission?.mode!=="assault"||!arena)
   return reject("La manœuvre exige un assaut en cours et des règles V6 vérifiées.");
+ if(warAssaultSupportBlocksCombatV237(arena,guardianTeamId))
+  return reject("Le protecteur doit avoir les mains libres et ne pas être engagé dans le repli général.");
  if(!guardianTeamId||!protectedTeamId||guardianTeamId===protectedTeamId||
    !mission.teamIds.includes(guardianTeamId)||!mission.teamIds.includes(protectedTeamId))
   return reject("Deux formations engagées et distinctes doivent être désignées.");
@@ -27,7 +31,7 @@ export function commandWarAssaultInterposeV145(
    (arena.interposeUsedIds??[]).includes(guardianTeamId)||
    (arena.interposeOrders??{})[protectedTeamId])
   return reject("Protecteur déjà utilisé, groupe extrait ou poste déjà couvert.");
- if(guardian.x>target.x||target.x-guardian.x>6)
+ if(guardian.x>target.x||warAssaultDistanceV238(guardian,target,arena.mapV238?.layoutId)>6||!warAssaultLineOfSightV238(arena,guardian,target))
   return reject("Le protecteur doit rester physiquement derrière son allié, à six unités maximum.");
  if(!rules.units.some(u=>u.id===guardian.unitId&&u.fullMembers>0)||
    !rules.units.some(u=>u.id===target.unitId&&u.fullMembers>0))

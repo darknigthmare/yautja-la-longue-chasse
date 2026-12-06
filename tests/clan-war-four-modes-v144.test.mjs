@@ -48,6 +48,8 @@ function pairAssault(){
  for(const id of combo){
   const r=api.deployAssaultUnitV115(state,id,rules);
   assert.equal(r.accepted,true,r.message);state=r.state;
+  // V235: the next real squad waits until this one clears the arrival lane.
+  state=api.stepAssaultV115(state,rules).state;
  }
  state={...state,active:{...state.active,assault:{...state.active.assault,
   actors:state.active.assault.actors.map((u,i)=>({...u,x:22+3*i}))}}};

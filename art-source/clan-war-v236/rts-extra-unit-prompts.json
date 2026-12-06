@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 236,
+  "assetKind": "independent-unit-walk-originals",
+  "generatedOn": "2026-12-04",
+  "generator": "image_gen",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "cellGrid": {
+    "columns": 4,
+    "rows": 2,
+    "top": "screen-right",
+    "bottom": "screen-left"
+  },
+  "policy": {
+    "mirror": false,
+    "resize": false,
+    "manualPixelRetouch": false,
+    "referenceConditionedGeneratorEdits": true,
+    "originalsPreserved": true
+  },
+  "entries": [
+    {
+      "id": "W3-U26",
+      "label": "Briseurs de blocus",
+      "source": "art-source/clan-war-v236/u26-walk-original.png",
+      "reference": "public/game/clan-war/v235/units/w3-u26-right-static-native.png",
+      "originalToolPath": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-e16ab510-f95f-4ba6-afac-e749e4b61c75.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent walking spritesheet for an existing original game character.\nReference image 1 locks the identity, outfit and equipment of W3-U26 \"Briseurs de blocus\": this SAME adult Yautja alien. Preserve its powerful heavy infantry proportions, tan mottled reptilian skin, black long dreadlocks tied with small bronze rings, entirely enclosed dark charcoal bio-mask with engraved warm brass outlines and black eye apertures. The face is FULLY MASKED in all eight poses. Keep the layered blackened metal armour edged with fine bronze lines, overlapping shoulder plates, articulated geometric chest and abdomen plates, the engraved large round belt clasp, the dark front tabard with the same brass geometric design, heavy bronze-edged knee and shin armour, exposed clawed feet. Preserve both forearm gauntlets and the long silver wrist blades already mounted on BOTH anatomical forearms; no hand-held weapons. Keep the two small dark leather belt pouches on the anatomical RIGHT hip and the metal hanging ring just to the RIGHT of the front tabard; these must change near/far occlusion naturally in opposite views, never swap body sides. Same armour density, same materials, same silhouette, no extra guns, helmet changes, shields, backpack or decorations.\nExactly EIGHT full-body walking poses on ONE transparent spritesheet, FOUR equal columns by TWO equal rows. Top row: four poses facing SCREEN RIGHT, exposing anatomical RIGHT side. Bottom row: four INDEPENDENTLY DRAWN poses facing SCREEN LEFT, exposing anatomical LEFT side, never a horizontal mirror. Every asymmetric item must remain on its true anatomical side when near/far visibility reverses. The right-hip pouches are clearly near-side on the top row and far-side/mostly occluded on the bottom row.\nFour different grounded walking phases in each row: 1 near leg extended forward/far leg back; 2 near leg supports body/far knee swings forward; 3 near leg extended BACKWARD/far leg reaches FORWARD; 4 near knee raised passing forward/far leg supports. Clearly alternate legs, not four copies of the same stance. Natural arm motion compatible with the lowered wrist blades. Calm deliberate heavy-infantry patrol locomotion only, no striking or projectile, no target. Coherent adult alien anatomy, no duplicated fingers, hands or limbs. Same body scale across all eight, coherent foot baseline in each row. Entire body and equipment remain visible with generous safe margins, no inter-cell overlap.\nOrthographic lateral side-view game sprite illustration, detailed painterly 3D rendering matching the provided role's material finish, colour palette and proportions. Aim 2048x1536, four by two clean cells, at least 10% empty transparent gap around each figure. Genuine RGBA transparency, no ground shadow, no colour backdrop, no checkerboard, no labels, no text, no frame lines, no background scene or extra objects. Do not retain the dark backdrop of the reference.",
+      "transparentBackground": true,
+      "visualReview": "Eight separate full-body figures, four right-facing on top and four left-facing below. Closed mask, bronze-edged heavy armour, clawed feet and both wrist-blade gauntlets preserved. Right-hip pouches visible on right-side views and occluded on left-side views. Walking variation and independent opposite silhouettes observed; not human/canon-certified.",
+      "width": 1448,
+      "height": 1086,
+      "channels": 4,
+      "hasAlpha": true,
+      "sha256": "965d7e0a9bdf2ed87a8f04191f4d753cf7de61e93b01d6441e1ae804afad79ab",
+      "referenceSha256": "76833ff1317e6ed5bbdcd336156c922b219dc72e4450edef8bb4bf7f5ffa0b71",
+      "alpha": {
+        "transparent": 988902,
+        "lowOpacity1to3": 78639,
+        "partial": 581766,
+        "opaque": 1860
+      },
+      "byteIdenticalToToolOriginal": true
+    },
+    {
+      "id": "W3-U27",
+      "label": "Sentinelles de quarantaine",
+      "source": "art-source/clan-war-v236/u27-walk-original.png",
+      "reference": "public/game/clan-war/v235/units/w3-u27-right-static-native.png",
+      "originalToolPath": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-2000a453-5a4a-4b7c-9089-1ca0db17f26f.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent walking spritesheet for an existing original game character.\nReference image 1 locks the identity, outfit and equipment of W3-U27 \"Sentinelles de quarantaine\": this SAME adult Yautja alien. Preserve its tan mottled reptilian skin, long black dreadlocks held with bronze bands, full closed dark green patinated bio-mask with bronze outlines and a round bronze respirator disc on each cheek. This character stays MASKED. Preserve its weathered teal-green metal chest and abdomen plates with warm bronze trim, asymmetrical large overlapping anatomical RIGHT shoulder pauldron and smaller anatomical LEFT shoulder plate, diagonal leather chest harness, engraved round belt clasp, teal geometric front tabard, green bronze-edged shin plates, cloth wraps and exposed clawed feet.\nLock the asymmetric equipment exactly: the cylindrical amber-glowing handheld quarantine lantern/canister is in the anatomical LEFT HAND, held upright in a firm fist; the anatomical RIGHT HAND is empty. The rectangular amber-glowing instrument inset belongs to the anatomical RIGHT forearm gauntlet only. The TWO small amber-glowing cylindrical vials at the belt belong to the anatomical RIGHT HIP only, next to its pouch and front hanging metal ring. Do not put that lighted instrument on the left forearm. No wrist blades or guns. In screen-RIGHT poses, the right forearm device and right-hip pair of vials are on the NEAR side; the handheld lantern stays in the FAR left hand and can be partially occluded. In screen-LEFT poses, the LEFT hand and its upright lantern are NEAR and clear, while the right forearm device and right-hip vials become far-side or occluded. Never exchange left and right equipment.\nExactly EIGHT full-body walking poses on ONE transparent spritesheet, FOUR equal columns by TWO equal rows. Top row: four poses facing SCREEN RIGHT, exposing anatomical RIGHT side. Bottom row: four INDEPENDENTLY DRAWN poses facing SCREEN LEFT, exposing anatomical LEFT side, never a horizontal mirror. Every asymmetric item must remain on its true anatomical side when near/far visibility reverses.\nFour different grounded walking phases in each row: 1 near leg extended forward/far leg back; 2 near leg supports body/far knee swings forward; 3 near leg extended BACKWARD/far leg reaches FORWARD; 4 near knee raised passing forward/far leg supports. Clearly alternate legs, not four copies of the same stance. Natural arm motion compatible with the upright lantern remaining in the left hand and the right hand relaxed. Calm quarantine patrol locomotion only, no striking or projectile, no target. Coherent adult alien anatomy, no duplicated fingers, hands or limbs. Same body scale across all eight, coherent foot baseline in each row. Entire body and equipment remain visible with generous safe margins, no inter-cell overlap.\nOrthographic lateral side-view game sprite illustration, detailed painterly 3D rendering matching the provided role's material finish, colour palette and proportions. Aim 2048x1536, four by two clean cells, at least 10% empty transparent gap around each figure. Genuine RGBA transparency, no ground shadow, no colour backdrop, no checkerboard, no labels, no text, no frame lines, no background scene or extra objects. Do not retain the dark backdrop of the reference.",
+      "transparentBackground": true,
+      "visualReview": "Eight separate full-body figures with four right-facing and four independently drawn left-facing walking poses. Mask and teal-bronze palette preserved. Handheld amber lantern remains in anatomical left hand, while right-forearm amber instrument and right-hip pair of vials reverse near/far occlusion naturally. No human/canon certification.",
+      "width": 1448,
+      "height": 1086,
+      "channels": 4,
+      "hasAlpha": true,
+      "sha256": "48b4594eba076586a6acd03e3053394f8365c8f59d192166cb650326353127f8",
+      "referenceSha256": "23530b790f194c37f395f61ef81b25332903fec494b20fae8a37a597f0e7880b",
+      "alpha": {
+        "transparent": 1005407,
+        "lowOpacity1to3": 93211,
+        "partial": 565031,
+        "opaque": 2090
+      },
+      "byteIdenticalToToolOriginal": true
+    },
+    {
+      "id": "W3-U28",
+      "label": "Messagers de coalition",
+      "source": "art-source/clan-war-v236/u28-walk-original.png",
+      "reference": "public/game/clan-war/v235/units/w3-u28-right-static-native.png",
+      "originalToolPath": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-98a986d0-10a1-4b33-b128-e0fb2fb44153.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent walking spritesheet for an existing original game character.\nReference image 1 locks the identity, outfit and equipment of W3-U28 \"Messagers de coalition\": this SAME adult Yautja alien. Preserve its lean athletic courier proportions, tan spotted reptilian skin, bare domed mottled cranium, UNMASKED exposed alien face with open reddish mandibles and small ivory teeth, long black dreadlocks with bronze bands. Do not add a helmet or cover the face. Keep the low-profile dark weathered shoulder plates with brass edges, light dark chest plates and leather harness, leather straps crossing diagonally across the torso, engraved round belt clasp, dark front tabard with fine warm-brass angular ornament, calf cloth wraps, small shin plates and exposed clawed feet.\nLock the asymmetric gear: the worn brown leather courier satchel with broad flap and two closure straps hangs on the anatomical RIGHT HIP from a strap running from the anatomical LEFT shoulder across the chest. The small amber-glowing rectangular communicator belongs to the anatomical LEFT forearm only; its left elbow is loosely bent and the screen faces upward/outward as in the reference. The anatomical RIGHT forearm has a plain engraved dark bronze-edged protective gauntlet with no light; the right hand is empty and relaxed. Both hands empty, no weapons. In screen-RIGHT poses the RIGHT hip satchel and plain right gauntlet are NEAR, the left communicator is FAR and may be partly occluded. In screen-LEFT poses the LEFT communicator is NEAR, the right-hip satchel is FAR and mostly occluded behind the body. Never swap the satchel, strap attachment or illuminated forearm.\nExactly EIGHT full-body walking poses on ONE transparent spritesheet, FOUR equal columns by TWO equal rows. Top row: four poses facing SCREEN RIGHT, exposing anatomical RIGHT side. Bottom row: four INDEPENDENTLY DRAWN poses facing SCREEN LEFT, exposing anatomical LEFT side, never a horizontal mirror. Every asymmetric item must remain on its true anatomical side when near/far visibility reverses.\nFour different grounded walking phases in each row: 1 near leg extended forward/far leg back; 2 near leg supports body/far knee swings forward; 3 near leg extended BACKWARD/far leg reaches FORWARD; 4 near knee raised passing forward/far leg supports. Clearly alternate legs, not four copies of the same stance. Natural arm motion, subtle satchel movement, left arm carrying the communicator near the torso. Purposeful walking courier patrol, not jumping or sprinting, no striking or projectile, no target. Coherent adult alien anatomy, no duplicated fingers, hands or limbs. Same body scale across all eight, coherent foot baseline in each row. Entire body and equipment remain visible with generous safe margins, no inter-cell overlap.\nOrthographic lateral side-view game sprite illustration, detailed painterly 3D rendering matching the provided role's material finish, colour palette and proportions. Aim 2048x1536, four by two clean cells, at least 10% empty transparent gap around each figure. Genuine RGBA transparency, no ground shadow, no colour backdrop, no checkerboard, no labels, no text, no frame lines, no background scene or extra objects. Do not retain the dark backdrop of the reference.",
+      "transparentBackground": true,
+      "visualReview": "Eight separate full-body figures with four right-facing and four independently drawn left-facing walking poses. Bare face/mandibles and courier silhouette retained. Leather satchel remains anatomical right hip; amber communicator remains anatomical left forearm. Bag is near-side on top row and far-side/mostly occluded below; communicator is near-side below. No human/canon certification.",
+      "width": 1448,
+      "height": 1086,
+      "channels": 4,
+      "hasAlpha": true,
+      "sha256": "41ef152bef0f75cf0c50482301d1d8b7f39a5fa35794530376148d6115fafa2c",
+      "referenceSha256": "a9ceca2a03ebae87da3f457283db8c2321e4a3b2f7eb81d6b551086db3546334",
+      "alpha": {
+        "transparent": 1066364,
+        "lowOpacity1to3": 54342,
+        "partial": 504510,
+        "opaque": 1654
+      },
+      "byteIdenticalToToolOriginal": true
+    },
+    {
+      "id": "W3-U29",
+      "label": "Gardiens de témoins",
+      "source": "art-source/clan-war-v236/u29-walk-original.png",
+      "reference": "public/game/clan-war/v235/units/w3-u29-right-static-native.png",
+      "originalToolPath": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-39ac15e2-83be-40d4-bed0-a9ad1a8c0599.png",
+      "prompt": "Use case: stylized-concept. Asset type: transparent walking spritesheet for an existing original game character.\nReference image 1 locks the identity, outfit and equipment of W3-U29 \"Gardiens de témoins\": this SAME adult Yautja alien. Preserve its stocky muscular adult proportions, tan spotted reptilian skin, bare domed mottled cranium, UNMASKED exposed alien face with open reddish mandibles and small ivory teeth, long black dreadlocks with bronze bands. Do not add a helmet or cover the face. Keep the layered blackened shoulder armour with warm bronze trim, large tiered anatomical RIGHT shoulder pauldron and smaller anatomical LEFT shoulder plate, dark torso armour crossed by the same two leather chest straps, engraved round belt clasp, central dark tabard with the fine bronze angular design, wrapped calves, small bronze-edged shin plates and exposed clawed feet.\nLock the asymmetric gear: the long cylindrical bronze-ringed guardian baton is held upright in the anatomical LEFT HAND, with solid rounded capped ends and the same long wrapped shaft from chest height to lower calf height. It is not a spear or gun and has no blade. The oversized dark angular shield-shaped protective gauntlet belongs to the anatomical RIGHT forearm only; the right hand is empty and relaxed. The anatomical LEFT forearm has the smaller plain wrapped guard. Two compact leather pouches and the hanging metal belt ring remain on the anatomical RIGHT side of the front belt. In screen-RIGHT poses the broad right gauntlet, tiered right shoulder and right belt pouches are NEAR, the left hand and upright baton are FAR and may be partly occluded. In screen-LEFT poses the left hand and baton are NEAR and clear, the broad right gauntlet and pouches become FAR and partly occluded. Never exchange left and right gear.\nExactly EIGHT full-body walking poses on ONE transparent spritesheet, FOUR equal columns by TWO equal rows. Top row: four poses facing SCREEN RIGHT, exposing anatomical RIGHT side. Bottom row: four INDEPENDENTLY DRAWN poses facing SCREEN LEFT, exposing anatomical LEFT side, never a horizontal mirror. Every asymmetric item must remain on its true anatomical side when near/far visibility reverses.\nFour different grounded walking phases in each row: 1 near leg extended forward/far leg back; 2 near leg supports body/far knee swings forward; 3 near leg extended BACKWARD/far leg reaches FORWARD; 4 near knee raised passing forward/far leg supports. Clearly alternate legs, not four copies of the same stance. Natural arm motion compatible with the upright baton staying firmly in the left hand. Calm protective guard patrol locomotion only, no striking or projectile, no target. Coherent adult alien anatomy, no duplicated fingers, hands or limbs. Same body scale across all eight, coherent foot baseline in each row. Entire body and equipment remain visible with generous safe margins, no inter-cell overlap.\nOrthographic lateral side-view game sprite illustration, detailed painterly 3D rendering matching the provided role's material finish, colour palette and proportions. Aim 2048x1536, four by two clean cells, at least 10% empty transparent gap around each figure. Genuine RGBA transparency, no ground shadow, no colour backdrop, no checkerboard, no labels, no text, no frame lines, no background scene or extra objects. Do not retain the dark backdrop of the reference.",
+      "transparentBackground": true,
+      "visualReview": "Eight separate full-body figures with four right-facing and four independently drawn left-facing walking poses. Bare face/mandibles and dark-bronze guardian armour retained. Upright baton remains anatomical left hand; broad angular gauntlet and pouches remain anatomical right side. Near/far visibility reverses between rows without mirroring. No human/canon certification.",
+      "width": 1448,
+      "height": 1086,
+      "channels": 4,
+      "hasAlpha": true,
+      "sha256": "0495f5bd0153e46d40c23862bb56455c05a678cc5f52d367e2f9867ec0469cb1",
+      "referenceSha256": "2c535227fe0630ed03975f1323070be0b6be44e9bee43ea6a51c447142d639e1",
+      "alpha": {
+        "transparent": 1033797,
+        "lowOpacity1to3": 46236,
+        "partial": 536516,
+        "opaque": 2215
+      },
+      "byteIdenticalToToolOriginal": true
+    },
+    {
+      "id": "W3-U30",
+      "label": "Ancien coordinateur",
+      "source": "art-source/clan-war-v236/u30-walk-scar-correction-original.png",
+      "reference": "public/game/clan-war/v235/units/w3-u30-right-static-native.png",
+      "referencedSources": [
+        "art-source/clan-war-v236/u30-walk-initial-original.png",
+        "public/game/clan-war/v235/units/w3-u30-right-static-native.png"
+      ],
+      "originalToolPath": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-cca8123b-0946-4d0d-8ba6-31be79057a63.png",
+      "prompt": "Use case: precise asset edit. Edit IMAGE 1, the existing transparent 4-column × 2-row walking spritesheet, using IMAGE 2 only as the native identity/equipment reference. Keep the SAME eight figures, SAME locations, SAME walking poses, SAME canvas, SAME character scale, SAME colour/material finish, SAME actual RGBA transparency. Do not redesign any figure. Preserve the upper row exactly as it is.\nMake ONE anatomical correction in the LOWER ROW ONLY: these four screen-left-facing figures expose the character's anatomical LEFT upper arm. Remove the conspicuous reddish linear healed SCARS from the visible NEAR upper arm in each of these four lower-row figures; replace those specific marks with ordinary tan-brown mottled reptilian skin texture matching the native character's unscarred skin. Keep muscles, skin spots, shading and silhouette unchanged. The conspicuous red scars belong to the anatomical RIGHT upper arm (near side in the UPPER ROW), and MUST remain unchanged on that upper row. Keep the old reddish scars on the bare forehead unchanged on all eight heads. Do not remove the forehead scars.\nEverything else must remain unchanged: exposed unmasked face and mandibles, grey-black dreadlocks, bronze bands, fang trophies, armour, belt, tabards, walking phase, and especially asymmetrical equipment. The staff remains in the anatomical LEFT hand, near-side in the lower row, with its carved bronze cap and two tooth charms; the amber communicator remains on the anatomical RIGHT forearm, far-side in the lower row. Do not swap or duplicate these objects. No mirroring, no new clothing, no new weapons, no altered pose or framing. Genuine transparent RGBA background, no ground, no added text, no shadows or scene.",
+      "transparentBackground": true,
+      "visualReview": "Selected corrected sheet: eight separate full-body figures, four right-facing and four independently drawn left-facing. Bare elder face, forehead scars, grey dreadlocks, tooth trophies and dark-bronze palette retained. Staff remains anatomical left hand, communicator anatomical right forearm. The first generation duplicated conspicuous right-arm scars onto the left-arm views; a reference-conditioned image_gen correction removed those duplicated near-side marks from the lower row. Actual image edit is not asserted pixel-identical outside the corrected region. No human/canon certification.",
+      "attempts": [
+        {
+          "source": "art-source/clan-war-v236/u30-walk-initial-original.png",
+          "originalToolPath": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-81e6f24f-dca3-4144-b595-8c234c22928e.png",
+          "prompt": "Use case: stylized-concept. Asset type: transparent walking spritesheet for an existing original game character.\nReference image 1 locks the identity, outfit and equipment of W3-U30 \"Ancien coordinateur\": this SAME adult elder Yautja alien. Preserve its mature broad muscular proportions, weathered tan mottled reptilian skin, bare domed cranium with reddish old scars, UNMASKED exposed alien face with open reddish mandibles and ivory teeth, long charcoal-grey dreadlocks bound with warm bronze bands. Do not add a helmet or cover the face, do not make it young. Retain the conspicuous healed red scars across its anatomical RIGHT exposed upper arm. Keep its dark worn armour and leather harness with thin warm-bronze borders, small shoulder plates, crossed leather chest straps, ornamental ivory fang trophies hanging at the upper chest and front belt, ornate large round gold-bronze belt clasp, long layered dark front tabard with the same bronze angular ornament, calf cloth wraps, small shin plates and exposed clawed feet.\nLock asymmetric gear exactly: the long engraved bronze elder's staff is held upright in the anatomical LEFT HAND, from chest height almost to the feet, with the same decorated broad rounded top, narrow wrapped shaft and TWO little ivory tooth charms tied below the hand. It has no spear blade. The amber-glowing rectangular communicator belongs to the anatomical RIGHT forearm gauntlet only; the anatomical RIGHT hand is empty and relaxed. The anatomical LEFT forearm has the plain wrapped bracer. The hanging metal belt ring stays just to the anatomical RIGHT of the front tabard. In screen-RIGHT poses the scarred right upper arm, illuminated right gauntlet and belt ring are NEAR, the left hand and staff are FAR and can be partially occluded. In screen-LEFT poses the left hand and decorated staff are NEAR and clear, the glowing right device and scarred right arm become FAR and partly occluded. Never exchange left and right gear. No guns, extra weapons or additional trophy shapes.\nExactly EIGHT full-body walking poses on ONE transparent spritesheet, FOUR equal columns by TWO equal rows. Top row: four poses facing SCREEN RIGHT, exposing anatomical RIGHT side. Bottom row: four INDEPENDENTLY DRAWN poses facing SCREEN LEFT, exposing anatomical LEFT side, never a horizontal mirror. Every asymmetric item must remain on its true anatomical side when near/far visibility reverses.\nFour different grounded walking phases in each row: 1 near leg extended forward/far leg back; 2 near leg supports body/far knee swings forward; 3 near leg extended BACKWARD/far leg reaches FORWARD; 4 near knee raised passing forward/far leg supports. Clearly alternate legs, not four copies of the same stance. Natural arm motion compatible with the upright staff staying firmly in the left hand. Calm deliberate elder's patrol locomotion only, no striking or projectile, no target. Coherent adult alien anatomy, no duplicated fingers, hands or limbs. Same body scale across all eight, coherent foot baseline in each row. Entire body and equipment remain visible with generous safe margins, no inter-cell overlap.\nOrthographic lateral side-view game sprite illustration, detailed painterly 3D rendering matching the provided role's material finish, colour palette and proportions. Aim 2048x1536, four by two clean cells, at least 10% empty transparent gap around each figure. Genuine RGBA transparency, no ground shadow, no colour backdrop, no checkerboard, no labels, no text, no frame lines, no background scene or extra objects. Do not retain the dark backdrop of the reference.",
+          "selected": false,
+          "rejectionReason": "Conspicuous anatomical right upper-arm scars duplicated on the near anatomical left arm in the four lower-row poses.",
+          "transparentBackground": true,
+          "width": 1448,
+          "height": 1086,
+          "channels": 4,
+          "hasAlpha": true,
+          "sha256": "471bba64d633f235e0286ca63c71ca05f6615a3940ad91262a584259bd81c0d1",
+          "alpha": {
+            "transparent": 977841,
+            "lowOpacity1to3": 60878,
+            "partial": 592830,
+            "opaque": 1857
+          },
+          "byteIdenticalToToolOriginal": true
+        }
+      ],
+      "width": 1448,
+      "height": 1086,
+      "channels": 4,
+      "hasAlpha": true,
+      "sha256": "333b5bc05af3c4047526990860206fd67f40841aaf74fafa78e394af97d0c048",
+      "alpha": {
+        "transparent": 956960,
+        "lowOpacity1to3": 68879,
+        "partial": 614958,
+        "opaque": 610
+      },
+      "byteIdenticalToToolOriginal": true,
+      "referenceSha256": "1b1d52ffaa0cccf79bdc2ee23b6e445ef38484f998bf8e2f925419f33a4af55d"
+    }
+  ]
+}

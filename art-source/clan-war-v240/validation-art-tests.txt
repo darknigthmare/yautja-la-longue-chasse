@@ -1,0 +1,21 @@
+✔ four U08/U10 attack bindings retain their walking identity and exact committed-action semantic (4.816385ms)
+✔ seven mission props resolve with a shared state scale and a physically transparent breach (37.565151ms)
+✔ the original unnamed prey has two independent four-frame walking profiles (21.537223ms)
+✔ all 31 registered runtime PNGs are exact RGBA source crops; 10 originals remain outside runtime (977.666929ms)
+✔ U01 resolves coherent walk, committed ranged action and stationary idle on both sides (1.219404ms)
+✔ U01 frame timing follows actual shot receipts and stays frozen when simulation time does not advance (0.301584ms)
+✔ four cargo states resolve with stable paired scales and no replacement of the existing transport (3.082114ms)
+✔ all twenty runtime PNGs are exact independent RGBA crops with real transparency and preserved sources (575.65291ms)
+✔ rejected and superseded jobs stay excluded while each sequence has a common scale and pivot (3.121823ms)
+✔ real U08/U10 attack crops preserve body scale and floor through their widest poses (3.671982ms)
+ℹ U10 left, 180×225: all frames bodyHeight 177.03 px, ground 200.52 px; no per-frame scale or floor shift.
+✔ both fauna profiles use one pivot-aligned framing for all four independent PNGs (1.314293ms)
+✔ frame-specific body or object references normalize differently sized sources before computing shared bounds (0.918261ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2063.070756

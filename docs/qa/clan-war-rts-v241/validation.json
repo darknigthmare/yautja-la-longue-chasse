@@ -1,0 +1,110 @@
+{
+  "version": 241,
+  "scope": "RTS15 / MAP08 engine contract; V240 delegation for other missions",
+  "sessionDate": "2026-12-04",
+  "baseCommit": "41812772155fceaf19361b7bde4d9d44cf45b472",
+  "checks": [
+    {
+      "command": "node --test tests/clan-war-rts-beacon-missions-v241.test.mjs",
+      "exitCode": 0,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "log": "tests.txt"
+    },
+    {
+      "command": "node scripts/qa-clan-war-rts15-v241.mjs",
+      "exitCode": 0,
+      "log": "native-command.txt",
+      "receipt": "native-rts15.json"
+    },
+    {
+      "command": "node_modules/.bin/eslint app/game/systems/clanWarRtsBeaconMissionsV241.ts scripts/qa-clan-war-rts15-v241.mjs tests/clan-war-rts-beacon-missions-v241.test.mjs",
+      "exitCode": 0,
+      "log": "eslint.txt",
+      "diagnostics": 0
+    }
+  ],
+  "native": {
+    "result": "victory",
+    "time": 104.43333333332997,
+    "returned": [
+      "W234-W3-RTS15-ALLY-2-M1",
+      "W234-W3-RTS15-ALLY-3-M1",
+      "W234-W3-RTS15-ALLY-3-M2"
+    ],
+    "lost": [
+      "W234-W3-RTS15-ALLY-1-M1"
+    ],
+    "towerState": "abandoned",
+    "fixtureMutations": [],
+    "campaignApplied": false
+  },
+  "nativeCombat": {
+    "allyShots": 12,
+    "enemyShots": 7,
+    "survivors": [
+      {
+        "id": "W234-W3-RTS15-ALLY-2-M1",
+        "hp": 2,
+        "maxHp": 18,
+        "status": "evacuated"
+      },
+      {
+        "id": "W234-W3-RTS15-ALLY-3-M1",
+        "hp": 11.5,
+        "maxHp": 19.5,
+        "status": "evacuated"
+      },
+      {
+        "id": "W234-W3-RTS15-ALLY-3-M2",
+        "hp": 19.5,
+        "maxHp": 19.5,
+        "status": "evacuated"
+      }
+    ],
+    "casualties": [
+      {
+        "id": "W234-W3-RTS15-ALLY-1-M1",
+        "hp": 0,
+        "maxHp": 17.5,
+        "status": "down",
+        "x": 1280.8036245099397,
+        "y": 925.5534295671713,
+        "level": 1
+      }
+    ]
+  },
+  "checkpointCount": 13,
+  "nativeSourceHashesRechecked": true,
+  "legacy": {
+    "all24CurrentMissionRoundTrips": true,
+    "previousV240RTS15RemainsGeneric": true,
+    "previousRosterAndRavPreserved": true
+  },
+  "fixtureDisclosure": [
+    "Quiet work/optic tests set existing guards down.",
+    "Geometry/awareness tests assign legal positions.",
+    "Withdrawal tests move all ammunition into the spent ledger.",
+    "Carrier-death test sets the existing runner down during a stair transit.",
+    "Finite-ammunition test heals its existing target each tick without changing guard rounds or cooldown."
+  ],
+  "limits": [
+    "Final repository-wide TypeScript and integration validation are owned by the root task; no parallel compilation performed.",
+    "Headless engine recipe only; no browser win, visual or performance certification.",
+    "RTS11 unchanged; 14 of 24 mission IDs have physical creation contracts.",
+    "Campaign transaction, XP, world ownership and rematch propagation remain unconnected; campaignApplied is false.",
+    "A lens dropped midway on stairs is preserved at its real position; no special mid-stair pickup interaction exists.",
+    "Save validation checks consistency, not a signed full command history."
+  ],
+  "sha256": {
+    "app/game/systems/clanWarRtsBeaconMissionsV241.ts": "5ad79f6ad8ff30fdc8cd4f91562e1c377e5e2a3f8b342cc8af882d35c9b58920",
+    "scripts/qa-clan-war-rts15-v241.mjs": "0977fd111433d551c8866807f1daff121f1ea46c307f7d99e64b429d79e61979",
+    "tests/clan-war-rts-beacon-missions-v241.test.mjs": "7477c01c94752749b1042c697749c891eabf5b49293eb00a745956886d5c0418",
+    "docs/clan-war-rts-bible-audit-v241.md": "0118c7fa05d07ebb6dba88e4cca73ebe10ea4b59cd9a7a60dbe1907896b4d284",
+    "docs/qa/clan-war-rts-v241/tests.txt": "18711975b45997cc33566358a098960151bf2541041f82fc37e39f9333a3f20f",
+    "docs/qa/clan-war-rts-v241/eslint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/qa/clan-war-rts-v241/native-command.txt": "d18772b13e8caa0d922a0f0dec3dfdb0fa1a9cca2bb5ae888d97ef83122775be",
+    "docs/qa/clan-war-rts-v241/native-rts15.json": "09b2a5b2e633da0a654c97b636466f6f57749ab8a1f8915c68727966a7013f97"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "u07-walk-nw-v2",
+  "unitId": "W3-U07",
+  "direction": "NW",
+  "ref": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u07-walk-nw.png",
+  "prompt": "Edit this exact transparent 2x2 sprite sheet with four rear three-quarter walking poses. Correct ONLY the length of the double-ended bronze staff in each of the four poses. Preserve the warrior, every pose, head, legs, armor, hand locations, camera direction, scale, light and transparent margins. The staff is currently shortened below the gripping RIGHT hand: EXTEND ITS LOWER SHAFT downward so its lower metal point reaches near the height of the grounded foot in EVERY pose, while retaining the existing upper tip and grip location. This is the same full-length combistick held upright, total length approximately the warrior's full standing height, not a short baton. The staff remains behind the body on the anatomical RIGHT side and naturally occluded by the forearm/torso where appropriate. One continuous straight shaft and exactly two end points, no extra weapon or floating tip. All four entire extended staffs safely within their cells. Keep original bronze material and ring details; no other visual change. Actual transparent background, no writing or grid.",
+  "startedAt": "2026-12-05T08:16:00.322Z",
+  "replaces": "u07-walk-nw",
+  "status": "generated",
+  "outputHint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-8866feb7-b4d7-4470-a571-f51b474642f9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

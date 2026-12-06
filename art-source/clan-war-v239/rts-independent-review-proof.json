@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "command": "node art-source/clan-war-v239/rts-independent-review.mjs",
+  "passed": 2,
+  "failed": 0,
+  "scope": "Independent confirmation of the two previously reproduced RTS13 defects only.",
+  "limitations": [
+    "These are explicit navigation and boundary fixtures, not victories under native combat conditions.",
+    "No browser, visual/pixel assessment, global test suite, TypeScript compilation or production build is performed.",
+    "This confirmation checks release before boarding starts; the engine regression suite owns additional mid-transit guard-loss cases.",
+    "The sinking fixture carries the mission cargo with no hauled RAV; it does not independently exercise an immersed RAV shipment.",
+    "Source hashes identify the reviewed code. No claim is made about complete Bible coverage or exhaustive checkpoint validation."
+  ],
+  "sourceSha256": {
+    "app/game/systems/clanWarRtsTraversalMissionsV239.ts": "6cbc7b89f070e384c14c93e424e82ab57a76c59b0dee7ec030c32b36ac75a8e5",
+    "app/game/systems/clanWarRtsExtendedMissionsV238.ts": "0f30f8160329436910bb4b19baba4b3248d572beb128afd729ac797be680b94e",
+    "app/game/systems/clanWarRtsMissionContractsV237.ts": "e9fc12f3c21efae51c6fea415d7f43346ab7981984ab68977b6d472a65b39654",
+    "app/game/systems/clanWarRtsTacticsV236.ts": "71a0634ebf7d852e941d291570ef0b0a5f529edbddaf9986f899278e7871b291",
+    "app/game/systems/clanWarRtsLogisticsV235.ts": "b66e0d217f055fcedf3e26270870daabe76a7e151fc2c04b80b955a7995b5d1f",
+    "app/game/systems/clanWarRts25dV234.ts": "c9103db637287ee6ec7ba0827ac9f0c1b477ac22b113d5a2f0eabcc125202025",
+    "app/game/systems/clanWarBibleV6.ts": "66de0c9d66d9f9fffa65fd1037b9f1b428cdbe7545211c08a9afe77162833dab",
+    "art-source/clan-war-v239/rts-independent-review.mjs": "7763e6605f0b5ce01fd9cc04a8b4b776771ca2f875fb26464c53ae90bdea9ee8"
+  },
+  "acceptedCommands": 21,
+  "exactCheckpointRoundTrips": 7,
+  "probes": [
+    {
+      "id": "heavy-boarding-after-lever-release",
+      "passed": true,
+      "fixture": "All enemy combatants disabled at setup; lever and transport use public commands. Release occurs before the first boarding step.",
+      "before": {
+        "time": 28.700000000000585,
+        "leverActive": false,
+        "passengers": [],
+        "pendingBoardIds": [
+          "W234-W3-RTS13-ALLY-3-M1",
+          "W234-W3-RTS13-ALLY-3-M2",
+          "W234-W3-RTS13-ALLY-3-M3"
+        ]
+      },
+      "after": {
+        "time": 40.70000000000025,
+        "leverActive": false,
+        "passengers": [],
+        "transits": [],
+        "heavyIds": [
+          "W234-W3-RTS13-ALLY-3-M1",
+          "W234-W3-RTS13-ALLY-3-M2",
+          "W234-W3-RTS13-ALLY-3-M3"
+        ],
+        "restorable": true,
+        "ravUnchanged": true,
+        "identitiesUnchanged": true
+      },
+      "acceptedCommands": 9,
+      "exactCheckpointRoundTrips": 3
+    },
+    {
+      "id": "sinking-carrier-over-70-pixels-from-hull",
+      "passed": true,
+      "fixture": "Enemy combatants disabled during the genuine command-driven cargo route; one original U09 reactivated at (330,1400), hull set to 1 HP and boat-hit timer made due during a 0.9-second disembark. Native damage resolves the sinking.",
+      "before": {
+        "time": 90.79999999999741,
+        "restorable": true,
+        "boat": {
+          "x": 252,
+          "y": 1235
+        },
+        "boatHp": 1,
+        "carrier": {
+          "id": "W234-W3-RTS13-ALLY-3-M1",
+          "x": 273.6,
+          "y": 1316,
+          "distanceFromBoat": 83.83054335980414
+        },
+        "transit": {
+          "unitId": "W234-W3-RTS13-ALLY-3-M1",
+          "connectionId": "W239-W3-RTS13-boat",
+          "kind": "disembark",
+          "from": {
+            "x": 240,
+            "y": 1235,
+            "level": 0
+          },
+          "to": {
+            "x": 296,
+            "y": 1370,
+            "level": 0
+          },
+          "progress": 0.8999999999999999,
+          "required": 1.5
+        },
+        "cargo": {
+          "id": "W239-W3-RTS13-dock-cargo",
+          "label": "Charge du stockage de falaise",
+          "kind": "cargo",
+          "x": 273.6,
+          "y": 1316,
+          "level": 0,
+          "status": "carried",
+          "carrierId": "W234-W3-RTS13-ALLY-3-M1",
+          "identified": true,
+          "sourceId": "W3-RTS13",
+          "load": 2,
+          "eligibleRoleIds": [
+            "W3-U26",
+            "W3-U17",
+            "W3-U19"
+          ],
+          "destinationId": null
+        },
+        "shooter": {
+          "id": "W234-W3-RTS13-RIVAL-3-M1",
+          "role": "W3-U09",
+          "x": 330,
+          "y": 1400,
+          "attack": 8,
+          "range": 208
+        }
+      },
+      "after": {
+        "time": 90.9339999999974,
+        "boatPhase": "destroyed",
+        "lostPassengerIds": [
+          "W234-W3-RTS13-ALLY-3-M2",
+          "W234-W3-RTS13-ALLY-3-M3",
+          "W234-W3-RTS13-ALLY-3-M1"
+        ],
+        "carrier": {
+          "id": "W234-W3-RTS13-ALLY-3-M1",
+          "status": "down",
+          "hp": 0,
+          "x": 272.9653333333333,
+          "y": 1314.47
+        },
+        "cargo": {
+          "id": "W239-W3-RTS13-dock-cargo",
+          "label": "Charge du stockage de falaise",
+          "kind": "cargo",
+          "x": 272.9653333333333,
+          "y": 1314.47,
+          "level": 0,
+          "status": "lost",
+          "carrierId": null,
+          "identified": true,
+          "sourceId": "W3-RTS13",
+          "load": 2,
+          "eligibleRoleIds": [
+            "W3-U26",
+            "W3-U17",
+            "W3-U19"
+          ],
+          "destinationId": null
+        },
+        "restorable": true,
+        "corpseRemainedInPlace": true,
+        "ravUnchanged": true,
+        "identitiesUnchanged": true
+      },
+      "acceptedCommands": 12,
+      "exactCheckpointRoundTrips": 4
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "schema": "clan-war-delivery-validation.v243",
+  "reviewedOn": "2026-12-05",
+  "timezone": "Europe/Paris",
+  "baseCommit": "009c81d9b7de0b621eb12cb4933600f6e1c44703",
+  "pr": 254,
+  "branch": "feat/clan-war-rts25d-assault-art",
+  "scope": "Local validation before publishing V243. Remote CI is reported separately for the resulting commit. Browser stability is not established.",
+  "tests": {
+    "tests": 482,
+    "pass": 482,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "files": 57,
+    "durationMs": 134587
+  },
+  "typescript": {
+    "exitCode": 0,
+    "diagnostics": 0,
+    "durationMs": 46563,
+    "scope": "Targeted strict program for the changed game integration, including BibleV6Panel. Not the entire application."
+  },
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 3,
+    "warningOrigin": "Existing native img elements in art gallery."
+  },
+  "ssr": {
+    "exitCode": 0,
+    "cases": 14,
+    "warnings": [],
+    "limits": "Server rendering of actual RTS briefing, mission panels and gallery. Operations renders only its initial hydration gate. Not browser, interaction, layout or FPS validation."
+  },
+  "art": {
+    "retainedSourcePngCount": 22,
+    "visuallyRejectedSourcePngCount": 3,
+    "serviceRejectedWithoutRasterCount": 3,
+    "addedRuntimePngCount": 46,
+    "runtimePngCount": 693,
+    "pixelMismatches": 0,
+    "maximumBorderAlpha": 2,
+    "humanArtValidated": false,
+    "canonCertified": false
+  },
+  "nativeRts17": {
+    "result": "victory",
+    "seconds": 108.5999999999964,
+    "returned": 7,
+    "lost": 1,
+    "lostUnitIds": [
+      "W234-W3-RTS17-ALLY-2-M3"
+    ],
+    "sourcePatient": {
+      "id": "W3-RTS17-TRACKED-01",
+      "initialHp": 8
+    },
+    "patientPhase": "safe",
+    "patientHp": 8,
+    "sledPhase": "returned",
+    "sledDistance": 950,
+    "allyShots": 0,
+    "enemyShots": 8,
+    "sourceEnemiesSurviving": 7,
+    "checkpoints": 8,
+    "sameCommandReplay": "identical serialized V243 state",
+    "fixtureMutations": []
+  },
+  "nativeAssault": {
+    "routes": [
+      {
+        "scenario": "CW120-A-OR-003",
+        "exchanges": 96,
+        "acceptedCommands": 111,
+        "fixture": "Initial roster selected from unchanged source V6 roles; all subsequent positions, health, AP, source waves and objectives follow public commands only."
+      },
+      {
+        "scenario": "CW120-A-OR-024",
+        "exchanges": 74,
+        "acceptedCommands": 87,
+        "fixture": "Initial roster selected from unchanged source V6 roles; all subsequent positions, health, AP, source waves and objectives follow public commands only."
+      }
+    ],
+    "recovery": {
+      "firstExchanges": 33,
+      "rescueExchanges": 83,
+      "fixture": "Initial source roster only. The existing U20 stays undeployed during the deliberate depot destruction; its later rescue clears real rubble and contacts the same two surviving formations. No HP, AP, position, wave or resource edits."
+    },
+    "receipt": "docs/qa/clan-war-assault-v243/verification.json"
+  },
+  "browser": {
+    "receipt": "browser-review.json",
+    "rts17": "Public file imports, carrying/deposit/recovery, towing/release/resumption and final native report.",
+    "or024": "Real role guard, paid recruitment/delay, launch, deployment and one confirmed exchange; further approach interrupted.",
+    "rendererCrashReports": 3,
+    "causeEstablished": false,
+    "browserStabilityValidated": false,
+    "fullVictoryPlayedInBrowser": false,
+    "applicationConsoleErrors": null,
+    "fpsMeasured": false,
+    "audioListeningMeasured": false,
+    "productionBuild": false
+  },
+  "preview": {
+    "inputs": 720,
+    "inputHashMismatches": [],
+    "outputs": [
+      {
+        "file": "app.js",
+        "bytes": 13224636,
+        "sha256": "ac591ad1da62e4e47b9b8ac972584a81df77890492fa55e1bf5b6dc4dc4efa88"
+      },
+      {
+        "file": "app.css",
+        "bytes": 226707,
+        "sha256": "563ee15b26f98fa17fb352fefebafc4c3758a61cccb32f6f683bc7fa7637a285"
+      }
+    ],
+    "warnings": []
+  },
+  "proofSourceConsistency": [
+    {
+      "receipt": "docs/qa/clan-war-rts-v243/validation.json",
+      "verifiedSourceFiles": 8,
+      "mismatches": []
+    },
+    {
+      "receipt": "docs/qa/clan-war-assault-v243/verification.json",
+      "verifiedSourceFiles": 14,
+      "mismatches": []
+    }
+  ],
+  "coverage": {
+    "physicalRtsScenarios": 16,
+    "totalRtsScenarios": 24,
+    "genericRtsScenarios": [
+      "RTS10",
+      "RTS18",
+      "RTS19",
+      "RTS20",
+      "RTS21",
+      "RTS22",
+      "RTS23",
+      "RTS24"
+    ],
+    "assaultMaps": 12,
+    "assaultContracts": 13
+  },
+  "sourceFilesSha256": {
+    ".github/workflows/clan-war-rts25d-assault-v241.yml": "59e45478dcff598cccb4debee0a586ed25ae22fa8c1e40babd852538575a1fb4",
+    "app/game/ClanWarArtGalleryV235.tsx": "26aef3fc0bbe5a7d0f5897d2fed510a360070179638c89bcc4f80be910bec374",
+    "app/game/ClanWarAssaultCommandDockV235.tsx": "79ec7c5550c2c15d6e379590c1fc92f951ae9ed5775a9e0c0097df2d87ca9241",
+    "app/game/ClanWarAssaultStageV234.tsx": "71b214de4df4dd1649097aef070b33c48681e0b66dd7ef32a3a4492b44cca65a",
+    "app/game/ClanWarBibleV6Panel.tsx": "83ae682337f815bdeb98492a7ab5146082d8321c5a9a22a86a46f8bb054cf163",
+    "app/game/ClanWarOperationsV115.tsx": "3683e3c237d2ce5f6c99c45c0d7661fedc8c807dfdd470a9cbe2e0d0ccc89b44",
+    "app/game/ClanWarRts25dV234.module.css": "831761a9845489450188b63e9b7688532e8a5540af72a8883b57ac8665eef01f",
+    "app/game/ClanWarRts25dV234.tsx": "2b13441f1fcc0a07cb15690d0286a9bcad3e918644fb2220ccb1d27ae79aef81",
+    "app/game/ClanWarRtsIcePanelV243.module.css": "265ea8fc2a5d5aeae1d09e959567695429639a2dcfb472ad5a9c1e39234fe3fa",
+    "app/game/ClanWarRtsIcePanelV243.tsx": "db946d954a1b90d7b46655e77dbfefbaadcf271ad871653c666f0674a2f9af49",
+    "app/game/ClanWarRtsLogisticsPanelV235.tsx": "5d83a1aff517ca1ecde9f1a1d382cb211300f01739d11beb0add10f6c4347710",
+    "app/game/ClanWarRtsMissionPanelV243.tsx": "4e760a98136b7ce4380d1e4f499b058836f68ca7738b2698830320fe4cd1bd04",
+    "app/game/clanWarRts25dRendererV234.ts": "a1aaf53685bae4e6c1663c12d4692a2a33866b4d77d8dd34075660c8c080cc49",
+    "app/game/data/clanWarCasualtyArtV243.json": "14740358d6bea9aa7527a4a5f5e06706b278c82784c0938adae1d6388ca8a80e",
+    "app/game/data/clanWarMissionArtV243.json": "27859e5f61cbfc6609d78544defaccdea37ff42873155f1c36f1c171b94e0e5b",
+    "app/game/data/clanWarUnitArtV243.json": "23bb5a7a267203af2985a2cfa7dfc1a61420f156f4ecccc96ccf6f2ae741904a",
+    "app/game/systems/clanWarAssaultDiversionV243.ts": "66ef435264afcec0a4fee078675d534fe4e0cac038a09d906a1a4e7f1432d89e",
+    "app/game/systems/clanWarAssaultMapsV238.ts": "e0cf4e62b06ee1a31debdf7b96794ad84c6e6a5f6d252ac87b66e127c1689536",
+    "app/game/systems/clanWarAssaultMissionsV238.ts": "d2d53793b917b2354990f6edf427ce9f415ec77d4fcad9b039f68153930af2c5",
+    "app/game/systems/clanWarAssaultNavigationV238.ts": "f8c17ea4dbe5cfc1fc5cfebac5137d4149ec05c027208e976f1deac8367e9c93",
+    "app/game/systems/clanWarAssaultRegistryV238.ts": "d2138c581bedbc92c289b76e71b97858e355c7bfd05c399867ca6f50f1ecf9c3",
+    "app/game/systems/clanWarCombatArtV235.ts": "fc67331b7bc79f9655ae0f3f1a857f9b5d19bc01a6ff3ef27c90c0fa994bcf6e",
+    "app/game/systems/clanWarOperationsV115.ts": "c1748b9cf5ce35d294a0f5c6ad3c93243671dddfb48195327c8c75ec5c762d7d",
+    "app/game/systems/clanWarRts25dV234.ts": "2a76d9c9341a2c7d397542fac6222b8a013a19c4a89a5f098dc2122c5f9f1502",
+    "app/game/systems/clanWarRtsIceAudioV243.ts": "c0a689ec471af1a85601ffe34abaf158300853f785b2d3dfa8e6e1707edf1b41",
+    "app/game/systems/clanWarRtsIceMissionsV243.ts": "c079cc743fc94f24cf05db831139781cfb2939c583324edcb135d7a4e2633482",
+    "app/game/systems/clanWarRtsIcePresentationV243.ts": "5aed18097c022ff5d67821f2e987f7ba3b8d2a03f2566974c9bfb1af64b90f35",
+    "app/game/systems/clanWarRtsLogisticsV235.ts": "83e11840e452224d366b137b3ed2ddc742570477f2d5659affcc954e7d0dc2bc",
+    "app/game/systems/clanWarRtsTacticsV236.ts": "587152ffe0e0f04358ec6c90bcfa515540997f2d60717b1df1c9ff02d02aba73",
+    "app/game/systems/clanWarRtsWorkPresentationV241.ts": "52a348ba0c0e3ad028426dafbc9942ebc3631cf9293a6a30a5959301c5db188c",
+    "art-source/clan-war-v243/build-art-qa.mjs": "cf12ffec2fd5cf097d7029cb640981fcd3e00dc03fa503586597f8893dcb79fa",
+    "art-source/clan-war-v243/build-preview.mjs": "b5b3e55e9e3924755108a2bfe0f5952335391356fa8a8bb34fc6d7b813895408",
+    "art-source/clan-war-v243/build-runtime-inventory.mjs": "9eae6cfe314de590f19649f968ed4c485bd3f74bd173e858d620e1c89193200b",
+    "art-source/clan-war-v243/extract-art.mjs": "e566bbd46537559c4aa1e71254635175ab605c9cd2f42c6e54654f055874fba6",
+    "scripts/qa-clan-war-assault-v243.mjs": "bc269f40764a01bdf3f8638705620a58474e1173ac091884e29388b982cfa02e",
+    "scripts/qa-clan-war-rts17-v243.mjs": "b8f57a2e8b627e123288832e44b74d4d9c06cd53356697195257995621ec038d",
+    "scripts/qa-clan-war-v243-ssr.mjs": "49447d5fac90d6272002511917e18495c702cd7b44b0fed40249a045aac61e44",
+    "scripts/qa-clan-war-v243-suite.json": "08ee9412b0954b36c4285b1b14d2e59eb3a1dabe3b499adb12621a0f94bf6b06",
+    "scripts/replay-clan-war-assault-v115.mjs": "c3a51e97b48db4e5e16f1aea43629af25db90649b30e2e55854893cd0fe26133",
+    "scripts/verify-clan-war-v243.mjs": "ec7ff02614d6c78d93059855f1b9c92417204b55e2a245b81a81f29c64d9ccd4",
+    "tests/clan-war-art-actions-v243.test.mjs": "59e37c82aefc6f7ee6045c07c3dd4c68acabe835e1574355f1e88219551b6e42",
+    "tests/clan-war-art-expansion-v236.test.mjs": "ce819b7aac6ce48ebd495463a95e3ddfcf9df6adbaa9e71cd98c0a9b5a5ce73c",
+    "tests/clan-war-assault-diversion-v243.test.mjs": "d21cd70f478f76a4114d0ad17f60c23ee601808c9868e5deee8c751977601ef5",
+    "tests/clan-war-ice-audio-v243.test.mjs": "dbd14db0e55d8dd1b12870543b0dac71a8d97e7d6cbf22375b07c0df92b5d787",
+    "tests/clan-war-ice-presentation-v243.test.mjs": "c98dad2b83a0ce642ed57e27cdca1785900616453317bc7489ef9e2e8139a620",
+    "tests/clan-war-rts-ice-missions-v243.test.mjs": "ef167dd631bfc36ed92fb1815797d22c795285825c2342ad24597be475381e5d",
+    "tsconfig.clan-war-rts25d-v243.json": "1f71e716cfd19fb5a8762c3d71533eb257c66117b57553f5deaa7f27d9646af4"
+  },
+  "proofFilesSha256": {
+    "art-source/clan-war-v243/README.md": "5a30db2d4ee23175e12b8af279f28c0ee2f4675297909ce3898708effda18dea",
+    "art-source/clan-war-v243/art-extraction-audit.json": "2b417383b650ada78a7821f5087205c4e63a147a383e4fb712a309931edbf52e",
+    "art-source/clan-war-v243/art-validation.json": "128d99baa1844ccd21e772ce63462e44129ff66d6c1769d867ab79e05166c582",
+    "art-source/clan-war-v243/browser-review.json": "8bda2bf023531200597f18e330ffd4150959751b074c1680816c9ff59ab306bc",
+    "art-source/clan-war-v243/extraction-config.json": "cc008db1818d48c7644eeedb65ddd2647c21fbc6015fbddc7015647e4581526d",
+    "art-source/clan-war-v243/generation-prompts.json": "cd44d1af08962a20e1c3c1e5308910f8335097e80eac28de4f41bb65f00de3c7",
+    "art-source/clan-war-v243/implementation-plan.md": "2a802427bcc77882796e0ba6b8a0c8bd9491aaaf0f282b8aa21ac0009d18071c",
+    "art-source/clan-war-v243/preview-build.json": "a2e6aaabdae23eac06ca423bf7799f7eeeec136d5154eec122a942130a5ab4ca",
+    "art-source/clan-war-v243/qa/carrier-patient-composition.png": "6cf95335a1f3ba9bba9e5c4d0d63c848582059fd3a4ed67d21881f6ec015d073",
+    "art-source/clan-war-v243/qa/composition-geometry.json": "bca8332f0d042d7397c224cd5023c0642eabf067cadcc2d755cb23ad89e14f31",
+    "art-source/clan-war-v243/qa/contact-sheet.png": "a734d314ce38cfd07e0c6dbbb192c26025909e368ef9adbfe0739657a35fc5f0",
+    "art-source/clan-war-v243/qa/haul-anchor-review.png": "b4b5a82adb542aef5cfdebb0d336a609129cc706c95dac1cae287b1416079556",
+    "art-source/clan-war-v243/qa/haul-hitch-composition.png": "b0589dcf898c128a1e92b2c9941990c61bb41408e91dd53eb685da151da2a2ce",
+    "art-source/clan-war-v243/qa/rts17-carried.jpg": "cd96bae4b86d6617b08d1de1be1f603d19df2adbe0a58ee3dfecf02c53e6cc90",
+    "art-source/clan-war-v243/qa/rts17-ground.jpg": "e0147948dd6cc12c92f7c042f61dee3dc47f9756e8df9757e109dba3a7094c2a",
+    "art-source/clan-war-v243/qa/rts17-return.jpg": "8e7bc48c3c29dce5b1b93adc240f3626d4747ea36ce2aa0b4d86654a1d4c161c",
+    "art-source/clan-war-v243/qa/rts17-traction.jpg": "51450ca232e76ce2d5fe0172b1dc823b83b4551f02d14b73741342185c53bfe3",
+    "art-source/clan-war-v243/runtime-inventory.json": "1cd1fed5184817c7f31e82ef146a7ddc6bc0853e2abd0d4c113c1d8a5cad15e3",
+    "art-source/clan-war-v243/validation-lint.txt": "0b38c607463576544fb6bcd9a3c015b224cf5aad21f4bb20692c39ec623385e6",
+    "art-source/clan-war-v243/validation-ssr.json": "4cb4ca68955bf56b966b7dcded2f4864a093168b1e4ac7da05ea2e7ec740003c",
+    "art-source/clan-war-v243/validation-ssr.txt": "c5e3a281d527ad86beaf2f903445475630050011b9494372150424633bdf6a58",
+    "art-source/clan-war-v243/validation-static.json": "92a84734ec9f8c112fd9c341b436e9e0f512c257a30b4e386d1cc6b95ff5ab1b",
+    "art-source/clan-war-v243/validation-tests.json": "d2dcc27bd045942f559611b8f22eaf7778131b61e7384916ba1022f5a8b4f46c",
+    "art-source/clan-war-v243/validation-tests.txt": "e8e62b8746c5892a4a9397fc32231834ca7a08e0ec890cd37f853cea7305abf8",
+    "art-source/clan-war-v243/validation-typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/clan-war-assault-maps-v243.md": "97b8e440e52f01a5eb1b43c3a61c89e824c89bd6662757b0f9c1421250527bc0",
+    "docs/clan-war-culture-audit-v243.md": "4c0e3ed7c3b7e02d02feae33f0d62d09ed7008313a43a734c4f0e0aaf99b4058",
+    "docs/clan-war-rts-bible-audit-v243.md": "216a0c6c93873a3913e8ef56e9145147d1ebe2534aafbabf4347d8790fe9008c",
+    "docs/clan-war-rts25d-assault-v243.md": "0f98a74ccd363750ae4e2a76edf9c6c4ab3d45ccc33513cc4dd491f67ccfe608",
+    "docs/qa/clan-war-assault-v243/native-routes.json": "95705bf21294393c996c23a6a4cec194c5b6428f2979fc5966c901d07c7f39dd",
+    "docs/qa/clan-war-assault-v243/native-routes.stdout.txt": "23a6ccf2caf25794373d1a74642f43e66a91904018d43edec8af6d18458b97e9",
+    "docs/qa/clan-war-assault-v243/regression-v238-v243.tap.txt": "2a568a4c280571af68f4bb85605670bd7071599b625c14f20025e8ce7ac2448c",
+    "docs/qa/clan-war-assault-v243/v243-targeted.spec.txt": "baa013d7bcaf17c0378a3d0f7ea714d5ed02a2411f861a463031a3950a629b4f",
+    "docs/qa/clan-war-assault-v243/verification.json": "13379b29e57c2b0ed9352c2869d62c7c1386f3ba9bc4cd153a6933719c23f76b",
+    "docs/qa/clan-war-rts-v243/both-supports-probed.save.json": "3199a92fbc16780f6ff8fef838d003bdf6a267a461d91bb13b38408fb4847519",
+    "docs/qa/clan-war-rts-v243/finite-support-installed.save.json": "faa9f9465519211c3309440eafa59ea6b99e84df2901ede19aa3b61cb231b7e9",
+    "docs/qa/clan-war-rts-v243/lint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/qa/clan-war-rts-v243/native-rts17.json": "05e02960156bc4df8404df2cb6c9fe11cfc427fb75b92759fc5d3d11401d13fa",
+    "docs/qa/clan-war-rts-v243/physical-return.save.json": "cf37191aa8eb002261331517d9e5c326372aac0f8a603f0c25337c85db069cfd",
+    "docs/qa/clan-war-rts-v243/same-cargo-returned.save.json": "26ba02bee8456bfcfaf3aad877dffd94619a742333681b73673b41f1383315f4",
+    "docs/qa/clan-war-rts-v243/same-patient-returned.save.json": "26ba02bee8456bfcfaf3aad877dffd94619a742333681b73673b41f1383315f4",
+    "docs/qa/clan-war-rts-v243/same-sled-in-traction.save.json": "cc7098ce027bf04f75800f37384ffb45e48af2b355885bc03b04559c3b507fad",
+    "docs/qa/clan-war-rts-v243/source-patient-carried.save.json": "86272e327601093d75b7679149230641702562e313c6fb7ce20dd7f794f9ac5a",
+    "docs/qa/clan-war-rts-v243/source-start.save.json": "3f38f70b6208421b3faee8d54d1ae5b2c0c07dffa65ebee82cbc12926528795e",
+    "docs/qa/clan-war-rts-v243/tests.txt": "3e78b98f953a3c07104d67141f42a05ae00c2783c7f2f8ad9ba1ca17049e9768",
+    "docs/qa/clan-war-rts-v243/typecheck.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/qa/clan-war-rts-v243/validation.json": "43d8398faea8648a44ff9c5742cdebc6406673c3ff4ef7f822aa7a934f508ce6"
+  },
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "limits": [
+    "Three cloud-browser renderer interruptions remain undiagnosed; no claim of prolonged browser stability.",
+    "No local production Next build, measured FPS, browser memory profile or acoustic listening measurement.",
+    "No blanket franchise canon certification; original clan mandates and source roles are separately attributed.",
+    "RTS campaign transaction ownership, shared hero, XP, fatigue and specializations remain outside this tranche.",
+    "Animated angles, remaining attack/injury/death cycles and comprehensive human art review remain open.",
+    "Historical RTS14 cavity/extra height and RTS15 mid-stair dropped lens recovery limits remain."
+  ]
+}

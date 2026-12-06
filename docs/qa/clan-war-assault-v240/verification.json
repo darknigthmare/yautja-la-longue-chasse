@@ -1,0 +1,118 @@
+{
+  "scope": "ClanWars assault V240 OR005/OR020",
+  "checkedAt": "2026-12-04T21:08:12.886585+00:00",
+  "parentPublishedCommit": "09db216c",
+  "tests": {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/clan-war-assault-hud.test.mjs",
+      "tests/clan-war-assault-arrivals-and-contact.test.mjs",
+      "tests/clan-war-assault-special-v117.test.mjs",
+      "tests/clan-war-assault-command-v235.test.mjs",
+      "tests/clan-war-assault-terrain-v236.test.mjs",
+      "tests/clan-war-assault-care-v237.test.mjs",
+      "tests/clan-war-assault-maps-v238.test.mjs",
+      "tests/clan-war-assault-maps-v239.test.mjs",
+      "tests/clan-war-assault-maps-v240.test.mjs",
+      "tests/clan-war-operations-v115.test.mjs",
+      "tests/clan-war-assault-replay-v115.test.mjs"
+    ],
+    "exitCode": 0,
+    "files": 11,
+    "tests": 110.0,
+    "pass": 110.0,
+    "fail": 0.0,
+    "cancelled": 0.0,
+    "skipped": 0.0,
+    "duration_ms": 17551.044706,
+    "log": "regression.txt"
+  },
+  "lint": {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "app/game/systems/clanWarAssaultMapsV238.ts",
+      "app/game/systems/clanWarAssaultMissionsV238.ts",
+      "app/game/systems/clanWarAssaultRegistryV238.ts",
+      "tests/clan-war-assault-maps-v240.test.mjs",
+      "scripts/replay-clan-war-assault-v115.mjs"
+    ],
+    "exitCode": 0,
+    "log": "lint.txt"
+  },
+  "typescriptAttempt": {
+    "memoryMb": 1024,
+    "exitCode": 134,
+    "result": "heap limit reached; no TypeScript success claimed",
+    "log": "typecheck-memory-limit.txt"
+  },
+  "nativeJourneys": [
+    {
+      "scenario": "CW120-A-OR-005",
+      "outcome": "victory",
+      "ticks": 86,
+      "acceptedCommands": 103,
+      "opponents": "active",
+      "deterministicReplay": true
+    },
+    {
+      "scenario": "CW120-A-OR-020",
+      "outcome": "victory",
+      "ticks": 85,
+      "acceptedCommands": 99,
+      "opponents": "active",
+      "deterministicReplay": true
+    },
+    {
+      "scenario": "CW120-A-OR-019 on CW120-A-OR-005",
+      "origin": "failed alarm state prepared by explicit fixture",
+      "outcome": "victory",
+      "ticks": 48,
+      "startingFieldClock": 70,
+      "identityCountPreserved": 2,
+      "opponents": "active",
+      "deterministicReplay": true
+    }
+  ],
+  "evidenceBoundaries": {
+    "browser": false,
+    "canvasVisualReview": false,
+    "fpsMeasured": false,
+    "newArtCreatedByThisChange": false,
+    "fullNextBuild": false,
+    "campaignOwnerConnected": false
+  },
+  "sourceHashes": [
+    {
+      "path": "app/game/systems/clanWarAssaultMapsV238.ts",
+      "sha256": "8f0eaa10f5cd85c16ddacc7bec11dc6915764d3c953487b45cc1f79010c2c926"
+    },
+    {
+      "path": "app/game/systems/clanWarAssaultMissionsV238.ts",
+      "sha256": "b9d16415f40e07b023fe15373964457b5a8475c12fd76e4aa4e3273612219532"
+    },
+    {
+      "path": "app/game/systems/clanWarAssaultRegistryV238.ts",
+      "sha256": "1c31e6cb95bd841d08621b913655ad86323ff4133360ca2b64aa1e21fd460b11"
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "sha256": "016d274b8da011556bc71a6c15170bc11897833857647618b8bdd12fde6c9433"
+    },
+    {
+      "path": "scripts/replay-clan-war-assault-v115.mjs",
+      "sha256": "b6b184200af3b0683386077a9e612879350d6ea369e20325dc776f7f4cb4fabb"
+    },
+    {
+      "path": "tests/clan-war-assault-maps-v239.test.mjs",
+      "sha256": "84d6eb0468795bcf860b0e62f04382b3e5f45efae56a45abd8e2fd3709d8e81f"
+    },
+    {
+      "path": "tests/clan-war-assault-maps-v240.test.mjs",
+      "sha256": "fb48e87bd616e27b3e740c909e56715024f301d2f828fe8adab52d5e04415a4c"
+    }
+  ]
+}

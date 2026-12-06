@@ -1,0 +1,20 @@
+✔ only RTS15 gains the new physical contract; all 24 scenarios and the exact older generic roster round-trip (1306.351211ms)
+✔ stairs move the same bodies continuously, enforce capacity, pause correctly and preserve an interrupted transition (219.672557ms)
+✔ cliff occlusion blocks a lower observer from seeing or shooting through the raised rock (15.792885ms)
+✔ observing and disabling require roles, actual arrival and elapsed work; interrupting preserves progress (236.430402ms)
+✔ native RTS15 route fights active source guards, preserves the real casualty, returns its survivors and lens, and replays its checkpoints (718.388706ms)
+✔ long aim is interrupted by announced gusts; optic hits consume real RAV/cadence and leave a damaged tower (348.178469ms)
+✔ guard magazines and cache are finite, real shots deplete them and reloading needs presence and time (453.838727ms)
+✔ an unseen flank does not trigger a knowing retreat; an exhausted stock triggers a physical lens withdrawal and enemy exit (257.762341ms)
+✔ a fallen lens carrier drops the same object and ceases the withdrawal state, including on an interrupted stair (90.224244ms)
+✔ partial retreat records only people actually at the exit and never awards campaign or a lens left behind (25.79211ms)
+✔ new paid recruits keep ground deployment, PC/RAV accounting and then use the same physical stairs (160.261395ms)
+✔ malformed saves cannot mint ammo, duplicate a lens, teleport an ascent or declare all work complete at time zero (77.963364ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4370.630456

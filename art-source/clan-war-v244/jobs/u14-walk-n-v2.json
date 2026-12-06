@@ -1,0 +1,45 @@
+{
+  "id": "u14-walk-n-v2",
+  "unitId": "W3-U14",
+  "direction": "N",
+  "revisionOf": "u14-walk-n",
+  "references": [
+    "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u14-walk-n.png",
+    "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/public/game/clan-war/v236/directions/u14/n.png"
+  ],
+  "prompt": "Correct ONLY the gait of the BOTTOM-LEFT sprite (frame02) in the first supplied 2x2 transparent sprite sheet. Retain the same U14 bronze-armored alien and exact direct BACK view facing screen UP, away from the viewer. The second image is the exact identity/back equipment reference. In the first image, the top-left contact pose has the SCREEN RIGHT leg trailing backward/down toward the viewer and SCREEN LEFT leg extending forward/up away. The bottom-left currently repeats that same arrangement. Replace bottom-left with the true OPPOSITE contact: SCREEN RIGHT leg, on the side OPPOSITE the shoulder cannon, extends FORWARD and AWAY FROM THE VIEWER (UP the image), with its foot farther away/higher; SCREEN LEFT leg, underneath the shoulder-cannon side, extends BACKWARD TOWARD THE VIEWER (DOWN the image), with that left heel/foot lower and closer/larger. Show a clear split stride, both feet at their contact phase; use thigh attachments to the correct left/right hips, not just changing armor decorations or bending the existing right trailing foot. The near/lower trailing calf must now be SCREEN LEFT. The screen-right calf must be farther/higher and forward. Preserve the other three existing cells visually, including their distinct support phases. Keep the left shoulder plasma caster physically attached on SCREEN LEFT, same black tendrils with bronze rings, belt and layered back skirt, spotted skin, engraved armor, empty hands, proportions, camera elevation, light and painted style. No front face or front chest visible. Do not mirror or swap equipment. Full bodies and fingers/toes completely inside separated cells, generous actual alpha gutters. True RGBA TRANSPARENT background outside every silhouette, no floor, shadow, halo, gradient, glow, opaque white patch, writing, grid, target, projectile, flash or extra object.",
+  "output_hint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-0329258e-5ee4-473c-836f-91166cd82d9a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "toolOutput": "/workspace/scratch/f5152268a65c/generated_images/exec-0329258e-5ee4-473c-836f-91166cd82d9a.png",
+  "targetRelativePath": "art-source/clan-war-v244/sources/u14-walk-n-v2.png",
+  "transparent_background": true,
+  "status": "generated-awaiting-independent-review",
+  "creatorReview": "Frame02 visibly trails with screen-left leg and leads with screen-right, opposite contact00; equipment retained.",
+  "sourcePath": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u14-walk-n-v2.png",
+  "sourceSha256": "46fe8a3cf8ae539e8925a5b57af5f6d885aaaac077234c228d52d497470f4da1",
+  "sourceMatchesToolOutput": true,
+  "referenceSha256": [
+    "803346181c16e728d6d5cc88a3d936040a8ed85688ff3f2ef2901a4505911a70",
+    "c928f9cb7a9fa5ba3bf6d8e9ae18b7ca5292575a80b3edd2915b92cf713af223"
+  ],
+  "dimensions": [
+    1263,
+    1246
+  ],
+  "mode": "RGBA",
+  "alpha": {
+    "borderMax": 1,
+    "redMax": 2,
+    "redPixelsAbove3": 0,
+    "transparentPercent": 73.69,
+    "meaningfulOuterMargins": [
+      192,
+      10,
+      224,
+      73
+    ]
+  },
+  "completedAt": "2026-12-05T08:26:33.102478+00:00",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "startedAt": "2026-12-05T08:24:17.369531+00:00"
+}
