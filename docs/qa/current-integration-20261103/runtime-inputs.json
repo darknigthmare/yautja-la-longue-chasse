@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3226,
-  "bytes": 1352826462,
+  "files": 3236,
+  "bytes": 1354145229,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1115,8 +1115,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 520232,
-      "sha256": "956ba5b03e08d6bec2f3b72ffad7f38e5a255ffb2c4cba12ecaa25fa6de5a9f4"
+      "bytes": 520534,
+      "sha256": "8f9e56bc2c2f91535ff1f9d07ab6ea9ea187fd8e0373a1eb5629aa19406b8753"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -9960,8 +9960,8 @@
     },
     {
       "path": "docs/v113-runtime-public-inputs.json",
-      "bytes": 206113,
-      "sha256": "5ee94180bc439cfa917c743ed3ce34f1b4c084cf01cacdbdadf0c89d11c4f76a"
+      "bytes": 209076,
+      "sha256": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385"
     },
     {
       "path": "next.config.ts",
@@ -11017,6 +11017,56 @@
       "path": "public/game/dialogues/v85/bible-ships.json",
       "bytes": 501882,
       "sha256": "b453927c3e4449da2e88c023356772c91de982132128e1a545a3390478279001"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/cntlip-service.webp",
+      "bytes": 87940,
+      "sha256": "9bd3281dfd88f53cb11a9dad164f4b14e4dcdebb6aebf574ce164d406da176ea"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/council-hall.webp",
+      "bytes": 258430,
+      "sha256": "de654f66112061a047113cb56333e303e651ab324cfd0434b1b6087718cf3763"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/edge-bridge.webp",
+      "bytes": 85990,
+      "sha256": "82160e88446c7d44673845dfb3d75487e87efe017f7bf036f3913b861389b9c0"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/edge-curb.webp",
+      "bytes": 52182,
+      "sha256": "b6c2c70bd0e32560660b361caa2a5e45afc1dbcc120d3d91174438ffd0c0df7c"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/lava-skiff.webp",
+      "bytes": 113530,
+      "sha256": "0ef1a89b0dd77c863af6df9b568fcad9e253146a823f93933243215d2110f477"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/residence-forge.webp",
+      "bytes": 152312,
+      "sha256": "8e86e2f3b401ad416dd9025156ade9f3826603493d3e581dd3873034ff611b87"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/residence-tiered.webp",
+      "bytes": 174046,
+      "sha256": "6669e1e05a65d9fe67cb21b3978f1bcedec42be4c542aa6c291ba88104707b9d"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/residence-tower.webp",
+      "bytes": 99442,
+      "sha256": "a6f18738b2bd9344033770e0ef50028d7c0080aaf71846b6ae5813cbf9f121d5"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/residence-vault.webp",
+      "bytes": 178810,
+      "sha256": "1ce569f7a151c07a16ea109bfd4e5258d03354dddae35a4f8a71816c68658929"
+    },
+    {
+      "path": "public/game/homeworld/city-v1/stair-flight.webp",
+      "bytes": 112820,
+      "sha256": "ab85a6026f011c560accef78732354221e9cb885a99debb2dbfb8f80dc598ddc"
     },
     {
       "path": "public/game/homeworld/v109/archive-plaque-atlas-v109.png",
