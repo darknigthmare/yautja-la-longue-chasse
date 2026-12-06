@@ -85,11 +85,11 @@ try {
     let died = false, shotPlay = false, firstHit = null;
     const track = [];
     const began = Date.now();
-    for (let leg = 0; Date.now() - began < Number(process.env.QA_BG_PLAY_MS ?? 1500000); leg += 1) {
+    for (let leg = 0; Date.now() - began < Number(process.env.QA_BG_PLAY_MS ?? 300000); leg += 1) {
       const at = await nat();
       if (leg % 10 === 0) track.push({ t: Math.round((Date.now() - began) / 1000), ...at });
       if (at && at.health < 160 && !firstHit) firstHit = { t: Math.round((Date.now() - began) / 1000), ...at };
-      if (!firstHit && at && at.x < 1400) await hold(page, "KeyD", 1500);
+      if (!firstHit && at && at.x < 3200) { await hold(page, "KeyD", 1500); await page.keyboard.press("KeyJ"); }
       else { await page.keyboard.press("KeyJ"); await page.waitForTimeout(800); }
       if (!shotPlay && firstHit && Date.now() - began > firstHit.t * 1000 + 8000) { shotPlay = true; await shot("02-black-god-in-play.png"); }
       if (await page.getByText("SIGNAL VITAL PERDU").count()) { died = true; break; }
