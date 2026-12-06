@@ -69,6 +69,8 @@ const report = {
 };
 const requested = new Set(), missing = new Set();
 let browser, harness, harnessDir, nativeServer, nativeExit = null, page, x11Client, currentCheck = 'setup';
+// Bounded replays of the final trio photograph (about 6.5 s each on CI); see its loop.
+const FINAL_DETAIL_CAPTURE_ATTEMPTS = 20;
 let harnessContext, compositionVideo, compositionFinalization;
 const x11LaunchArgs = ['--ozone-platform=x11', '--disable-gpu', '--disable-gpu-compositing', '--no-xshm'];
 
@@ -2472,7 +2474,16 @@ try {
             'The landed hull must remain stationary throughout disembarkation, including rejected photographic attempts.');
         };
         let finalCapture = null;
-        for (let attempt = 1; attempt <= (finalDetail ? 3 : 1); attempt += 1) {
+        // The trio stands for only 250 ms (finalTime to the egress end) of native
+        // playback before the cinematic completes at 62 000 ms. CI's desktop X11
+        // presentation alone took 191-238 ms, so one acquisition is close to an
+        // even draw and three fresh playbacks failed twice on one commit (before
+        // 61 783 ms, after 62 000 ms). Replay the unchanged native shot until one
+        // acquisition is observed entirely inside that interval. Only "completed
+        // during acquisition" is retried; every guard on an accepted photograph
+        // is unchanged, each rejected one is still preserved and reported, and
+        // any other mismatch remains fatal on its first occurrence.
+        for (let attempt = 1; attempt <= (finalDetail ? FINAL_DETAIL_CAPTURE_ATTEMPTS : 1); attempt += 1) {
           await openShot(primaryMission.id, 'egress', false, api.DEFAULT_SHIP_ID, variant.plan);
           const finalPrepared = await prepareMoment(page, finalDetail ? 'formation-detail' : 'scene', finalTime,
             captureProfiles.get(variant.id));
@@ -2480,7 +2491,7 @@ try {
             finalPrepared, page, attempt, validateFinalFrame, { atMs: finalTime, shot: egress.id });
           if (finalCapture) break;
         }
-        assert.ok(finalCapture, 'Every final trio PNG crossed completion; all attempts remain rejected and no final visual proof is available.');
+        assert.ok(finalCapture, `Every final trio PNG crossed completion; all ${finalDetail ? FINAL_DETAIL_CAPTURE_ATTEMPTS : 1} attempts remain rejected and no final visual proof is available.`);
         assert.ok(finalCapture.capturedBefore.members.every(member => member.stage === 'standing' && member.contact === 'ground'),
           'The final PNG must be requested after every hunter is standing on the floor and before completion.');
         const final = finalCapture.frame;

@@ -1,0 +1,3224 @@
+{
+ "version": 1,
+ "doc": "Living actors of the main-menu backgrounds (characters, animals, vehicles). Read by scripts/build-menu-backgrounds-v2.mjs. Library entries are generated once as isolated transparent sprite sheets (template ACTOR) and reused across backgrounds; entries with `shared` reuse an existing shared-library sheet (no request). Placement: groundY = % of frame height where the sprite's anchor (feet, waterline, flight line) sits; x = left edge % of the frame at rest (path start); scale = sprite height in % of frame height; depth = parallax factor of the plane it stands on; path (optional) = horizontal move fromX -> toX (left edge %, frame %) in s seconds, loop pingpong|wrap, pause s at each end; visibleIn restricts to day or night (default both). Canon: `canon` lists the visual-canon subjects of art-source/main-menu-backgrounds-v1/canon-v2.json appended to the actor prompt. Lore: docs/campagne/BIBLE_DE_CAMPAGNE.md (xenomorphs only on canon places, no film characters, Unblooded do not hunt humans). Fauna follows canon-v2.json: franchise designs, the project registry (Bible « Montures » mobility catalogue, ecologyV8 hunt-planet fauna) or real Earth animals on Earth places only. Actor prompts describe gear neutrally (no blood, gore, killing or trophy wording): such words get a request refused by the image API's safety system.",
+ "library": [
+  {
+   "id": "ac-hunter-walk",
+   "kind": "character",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 8,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": true,
+   "prompt": "Adult Yautja hunter (Blooded rank) walking calmly, helmed: carved bone-and-bronze hunting helm with a single visor slit, backswept quill crest, scale-hide armour with bronze lamellar plates, a broad bracer on each forearm with its blade folded flat, short bolt-thrower slung across the back; heavy, deliberate, unhurried gait.",
+   "canon": [
+    "yautja-body",
+    "jungle-hunter-kit"
+   ]
+  },
+  {
+   "id": "ac-unblooded-walk",
+   "kind": "character",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 8,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": true,
+   "prompt": "Young Unblooded Yautja (adolescent, slimmer than an adult hunter, shorter quill crest) in a plain bone half-helm and a light harness of hide straps, walking with a training spear on the shoulder.",
+   "canon": [
+    "yautja-body",
+    "unblooded-kit"
+   ]
+  },
+  {
+   "id": "ac-youngling-run",
+   "kind": "character",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 10,
+   "cell": [
+    256,
+    384
+   ],
+   "lore": true,
+   "prompt": "Yautja youngling (a child of the species at small scale: short soft quill crest without cords, plain hide wrap, no armour, no helm, empty hands) running playfully.",
+   "canon": [
+    "youngling"
+   ]
+  },
+  {
+   "id": "ac-elder-walk",
+   "kind": "character",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 6,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": true,
+   "prompt": "Elder Yautja with a tall crest of long grey-white quills, unmasked, heavy hide cloak and carved bone charms, walking slowly with a tall carved staff-spear planted at every second step.",
+   "canon": [
+    "yautja-body",
+    "elder"
+   ]
+  },
+  {
+   "id": "ac-guard-idle",
+   "kind": "character",
+   "motion": "idle",
+   "frames": 6,
+   "fps": 4,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": true,
+   "prompt": "Yautja Temple Guard standing at attention holding a long bronze-bladed glaive-spear upright, crested bronze helm with a visor slit, heavy lamellar shoulder armour, short hide cape stirring in the wind; breathing, slow head turn.",
+   "canon": [
+    "yautja-body",
+    "temple-guard"
+   ]
+  },
+  {
+   "id": "ac-smith-hammer",
+   "kind": "character",
+   "motion": "work",
+   "frames": 6,
+   "fps": 8,
+   "cell": [
+    384,
+    384
+   ],
+   "lore": true,
+   "prompt": "Yautja smith seen in profile at a small stone anvil, unmasked, leather apron over scale-hide, bare scaled forearms, raising and striking a glowing bronze blade with a heavy hammer; anvil and blade included in every frame.",
+   "canon": [
+    "yautja-body",
+    "yautja-face"
+   ]
+  },
+  {
+   "id": "ac-sparring-pair",
+   "kind": "character",
+   "motion": "work",
+   "frames": 8,
+   "fps": 8,
+   "cell": [
+    512,
+    384
+   ],
+   "lore": true,
+   "prompt": "Two Unblooded Yautja of the pack sparring with wooden staffs in a loop: thrust, parry, step back, circle; both full body, side view, close together.",
+   "canon": [
+    "yautja-body",
+    "unblooded-kit"
+   ]
+  },
+  {
+   "id": "ac-xeno-drone-crawl",
+   "kind": "creature",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 10,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": false,
+   "xeno": true,
+   "prompt": "Kainde Amedha hive creature crawling low on its six limbs: short wedge-shaped head armoured by bone plates, a cluster of small pale eyes, matte umber and bruised-violet chitin, short spikes along the spine, long tail ending in a barbed fan.",
+   "canon": [
+    "xeno-body"
+   ]
+  },
+  {
+   "id": "ac-viking-guard",
+   "kind": "human",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 8,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": false,
+   "prompt": "Ninth-century Norse warrior walking through snow: round wooden shield on the back, spear, fur cloak, iron helmet without horns; anonymous, no recognisable person.",
+   "canon": [
+    "era-841-norse"
+   ]
+  },
+  {
+   "id": "ac-samurai-patrol",
+   "kind": "human",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 7,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": false,
+   "prompt": "Feudal Japanese castle guard of the early 17th century walking on a rampart at night, lacquered armour, yari spear, holding a glowing paper lantern; anonymous.",
+   "canon": [
+    "era-1629-japan"
+   ]
+  },
+  {
+   "id": "ac-sailor-1715",
+   "kind": "human",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 8,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": false,
+   "prompt": "Early 18th-century harbour sailor walking and carrying a small barrel on the shoulder: knit cap (no tricorne), loose linen shirt, waistcoat, breeches, bare feet or buckled shoes; anonymous.",
+   "canon": [
+    "era-1715-harbour"
+   ]
+  },
+  {
+   "id": "ac-soldier-1942",
+   "kind": "human",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 8,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": false,
+   "prompt": "1942 North-African desert airfield mechanic soldier walking: khaki shirt and shorts, cap, carrying a toolbox; anonymous, no insignia legible.",
+   "canon": [
+    "era-1942-desert"
+   ]
+  },
+  {
+   "id": "ac-soldier-patrol",
+   "kind": "human",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 8,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": false,
+   "prompt": "Modern island-base soldier on night patrol walking with a rifle held low, helmet, rain poncho; anonymous, no insignia legible.",
+   "canon": [
+    "era-modern"
+   ]
+  },
+  {
+   "id": "ac-hound-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 9,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": true,
+   "prompt": "Yautja hunting hound trotting on four legs: low-slung reptilian quadruped the size of a large boar, broad flat head under a shovel-shaped bony plate, two curved lower tusks, short mane of stiff quills on the neck, banded slate-and-rust scaled hide, long thin tail.",
+   "canon": [
+    "hellhound"
+   ]
+  },
+  {
+   "id": "ac-hound-idle",
+   "kind": "animal",
+   "motion": "idle",
+   "frames": 6,
+   "fps": 4,
+   "cell": [
+    384,
+    384
+   ],
+   "lore": true,
+   "prompt": "Yautja hunting hound standing alert on all four legs (not sitting), head low and forward, tusked jaws slightly open panting, the short neck quills rising and settling, head turning slowly.",
+   "canon": [
+    "hellhound"
+   ]
+  },
+  {
+   "id": "ac-hauler-beast-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 6,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": true,
+   "prompt": "Stoneback, the draught beast of the Yautja homeworld: gigantic alien-rhinoceros quadruped with a back of layered rock and a flat ram-like horn, ritual leather harness and a bronze cargo frame strapped on its back, slow heavy walk.",
+   "canon": [
+    "stoneback"
+   ]
+  },
+  {
+   "id": "ac-raptor-glide",
+   "kind": "animal",
+   "motion": "fly",
+   "frames": 8,
+   "fps": 8,
+   "cell": [
+    384,
+    256
+   ],
+   "lore": true,
+   "prompt": "Wild Razorwing of the Yautja homeworld: predatory flier with four sickle-shaped wings, dark body, long tail and narrow armoured head, cruising with a few strong wing beats and short glides; no saddle, no rider.",
+   "canon": [
+    "razorwing"
+   ]
+  },
+  {
+   "id": "ac-grazer-herd",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 8,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": true,
+   "prompt": "Small herd of three vineback grazers walking together: long-legged alien herbivores, shoulders overgrown with living vines and moss, mottled green-brown hide, heads bobbing.",
+   "canon": [
+    "vineback-grazer"
+   ]
+  },
+  {
+   "id": "ac-boar-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 9,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": false,
+   "prompt": "Wild boar (real Earth animal, Sus scrofa) trotting and sniffing the ground: coarse dark bristly coat, short tusks.",
+   "canon": [
+    "isles-verdant"
+   ]
+  },
+  {
+   "id": "ac-desert-lizard",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 6,
+   "fps": 12,
+   "cell": [
+    384,
+    192
+   ],
+   "lore": false,
+   "prompt": "Quill lizard of Serekh-9 scuttling fast: low alien desert lizard, curved quill-scales along the back, long tail, red-ochre sand colours.",
+   "canon": [
+    "quill-lizard"
+   ]
+  },
+  {
+   "id": "ac-marsh-wader",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 6,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": false,
+   "prompt": "Hook-beak of Naraka-Delta: tall long-legged alien wading creature with a long neck and a hooked beak, slow careful stalking steps.",
+   "canon": [
+    "hook-beak"
+   ]
+  },
+  {
+   "id": "ac-kharha-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 7,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": true,
+   "prompt": "Wild Kha'Rha of the Yautja homeworld jungle walking: feline-reptilian quadruped with high shoulders, a mane of filaments, a wide jaw and natural back plates; no saddle.",
+   "canon": [
+    "kha-rha"
+   ]
+  },
+  {
+   "id": "ac-sand-mauler-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 7,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": true,
+   "prompt": "Wild Sand Mauler of the Yautja homeworld desert walking: six-legged low-bodied beast with a shovel-shaped head and sensory side sails, dark ochre hide; no saddle.",
+   "canon": [
+    "sand-mauler"
+   ]
+  },
+  {
+   "id": "ac-ice-fang-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 6,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": true,
+   "prompt": "Wild Ice Fang of the Yautja homeworld snowfields walking through snow: white-blue predator on four main legs with two stabiliser limbs, long gripping claws, translucent fangs, breath vapour; no saddle.",
+   "canon": [
+    "ice-fang"
+   ]
+  },
+  {
+   "id": "ac-ash-horn-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 6,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": true,
+   "prompt": "Wild Ash Horn of the Yautja homeworld walking: basalt-skinned quadruped with glowing red fissures, a hollow horn glowing like an ember, cloven hooves, steam rising from its plates; no saddle.",
+   "canon": [
+    "ash-horn"
+   ]
+  },
+  {
+   "id": "ac-swamp-strider-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 6,
+   "cell": [
+    256,
+    512
+   ],
+   "lore": true,
+   "prompt": "Wild Swamp Strider of the Yautja homeworld marshes wading slowly: long wading legs, dark armoured body, short neck, breathing sacs on its flanks; no saddle.",
+   "canon": [
+    "swamp-strider"
+   ]
+  },
+  {
+   "id": "ac-razorback-grazer-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 6,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": false,
+   "prompt": "Razorback grazer of Nivalis-K plodding through snow: polar alien herbivore with a jagged ridge along its back and two scraping tusks, thick pale grey-blue hide.",
+   "canon": [
+    "razorback-grazer"
+   ]
+  },
+  {
+   "id": "ac-rot-grazer-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 7,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": false,
+   "prompt": "Rot grazer of Mycora-V walking calmly: alien herbivore with antler-like growths of sporulating wood, pale spotted hide with small fungal caps.",
+   "canon": [
+    "rot-grazer"
+   ]
+  },
+  {
+   "id": "ac-wavefin-leap",
+   "kind": "animal",
+   "motion": "jump",
+   "frames": 8,
+   "fps": 12,
+   "cell": [
+    256,
+    384
+   ],
+   "lore": false,
+   "prompt": "Wavefin of Pelagos-M leaping out of the sea and falling back: sleek alien sea creature with a tall bony dorsal fin, blue-grey and silver, a small foam ring at the bottom of every frame (frames 1 and 8: only small ripples).",
+   "canon": [
+    "wavefin"
+   ]
+  },
+  {
+   "id": "ac-bat-flutter",
+   "kind": "animal",
+   "motion": "fly",
+   "frames": 6,
+   "fps": 12,
+   "cell": [
+    256,
+    256
+   ],
+   "lore": false,
+   "prompt": "Bat in flight, wings flapping fast, dark silhouette with a faint rim light."
+  },
+  {
+   "id": "ac-seabird-flap",
+   "kind": "animal",
+   "motion": "fly",
+   "frames": 8,
+   "fps": 10,
+   "cell": [
+    256,
+    256
+   ],
+   "lore": false,
+   "prompt": "Gull-like sea bird flying: a few flaps then a short glide, white and grey plumage."
+  },
+  {
+   "id": "ac-parrot-flap",
+   "kind": "animal",
+   "motion": "fly",
+   "frames": 8,
+   "fps": 10,
+   "cell": [
+    256,
+    256
+   ],
+   "lore": false,
+   "prompt": "Tropical parrot flying, long tail, vivid red and blue plumage softened by distance."
+  },
+  {
+   "id": "ac-monkey-idle",
+   "kind": "animal",
+   "motion": "idle",
+   "frames": 6,
+   "fps": 5,
+   "cell": [
+    384,
+    384
+   ],
+   "lore": false,
+   "prompt": "Small monkey sitting on a branch, scratching, looking around, tail hanging; the branch is NOT painted (only the monkey)."
+  },
+  {
+   "id": "ac-fish-jump",
+   "kind": "animal",
+   "motion": "jump",
+   "frames": 8,
+   "fps": 12,
+   "cell": [
+    256,
+    384
+   ],
+   "lore": false,
+   "prompt": "Silver fish leaping out of water and falling back, with a small splash ring at the bottom of every frame (frames 1 and 8: only small ripples)."
+  },
+  {
+   "id": "ac-bison-walk",
+   "kind": "animal",
+   "motion": "walk",
+   "frames": 8,
+   "fps": 6,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": false,
+   "prompt": "American bison walking slowly across grassland, huge shaggy shoulders, head low.",
+   "canon": [
+    "era-1719-plains"
+   ]
+  },
+  {
+   "id": "ac-yautja-skiff",
+   "kind": "vehicle",
+   "motion": "hover",
+   "frames": 6,
+   "fps": 6,
+   "cell": [
+    512,
+    256
+   ],
+   "lore": true,
+   "prompt": "Small Yautja skiff (the clan's river and highland skiff) hovering: organic predatory hull of dark bronze like a marine creature, two turquoise engine glows pulsing, gentle up-down bob.",
+   "canon": [
+    "yautja-ship"
+   ]
+  },
+  {
+   "id": "ac-fighter-flyby",
+   "kind": "vehicle",
+   "motion": "fly",
+   "frames": 4,
+   "fps": 8,
+   "cell": [
+    512,
+    192
+   ],
+   "lore": true,
+   "prompt": "Small Yautja attack ship in flight, side view heading right, curved predatory hull like a bird of prey, engine trail flickering.",
+   "canon": [
+    "yautja-ship"
+   ]
+  },
+  {
+   "id": "ac-maint-drone",
+   "kind": "vehicle",
+   "motion": "hover",
+   "frames": 6,
+   "fps": 8,
+   "cell": [
+    256,
+    256
+   ],
+   "lore": true,
+   "prompt": "Small Yautja service drone (project design, not from the films): ribbed bronze disc with three hanging bone-like probes and one blinking turquoise light, hovering and bobbing.",
+   "canon": [
+    "yautja-tech"
+   ]
+  },
+  {
+   "id": "ac-fishing-boat",
+   "kind": "vehicle",
+   "motion": "float",
+   "frames": 6,
+   "fps": 4,
+   "cell": [
+    512,
+    384
+   ],
+   "lore": false,
+   "prompt": "Small wooden tropical fishing boat with a cabin and a short mast with a lamp, rocking gently on water; waterline at the bottom of each frame.",
+   "canon": [
+    "era-modern"
+   ]
+  },
+  {
+   "id": "ac-sailing-ship",
+   "kind": "vehicle",
+   "motion": "float",
+   "frames": 6,
+   "fps": 3,
+   "cell": [
+    384,
+    384
+   ],
+   "lore": false,
+   "prompt": "Early 18th-century three-masted merchant sailing ship at anchor, sails furled, rocking gently; waterline at the bottom of each frame; no flags with readable symbols.",
+   "canon": [
+    "era-1715-harbour"
+   ]
+  },
+  {
+   "id": "ac-patrol-boat",
+   "kind": "vehicle",
+   "motion": "float",
+   "frames": 6,
+   "fps": 6,
+   "cell": [
+    512,
+    192
+   ],
+   "lore": false,
+   "prompt": "Modern grey military patrol boat moving with a small white bow wake, searchlight on the roof; no legible markings.",
+   "canon": [
+    "era-modern"
+   ]
+  },
+  {
+   "id": "ac-car-drive",
+   "kind": "vehicle",
+   "motion": "drive",
+   "frames": 4,
+   "fps": 8,
+   "cell": [
+    384,
+    192
+   ],
+   "lore": false,
+   "prompt": "Modern compact car driving, side view, headlights and tail lights on, wheels turning; no logos or plates.",
+   "canon": [
+    "era-modern"
+   ]
+  },
+  {
+   "id": "ac-plane-1942",
+   "kind": "vehicle",
+   "motion": "fly",
+   "frames": 4,
+   "fps": 12,
+   "cell": [
+    512,
+    192
+   ],
+   "lore": false,
+   "prompt": "1942 single-engine propeller fighter plane in flight, side view heading right, propeller blur, desert camouflage; no legible insignia.",
+   "canon": [
+    "era-1942-desert"
+   ]
+  },
+  {
+   "id": "ac-hunter-watch",
+   "kind": "character",
+   "motion": "idle",
+   "shared": "sh-12-hunter-standing"
+  },
+  {
+   "id": "ac-hunter-crouch",
+   "kind": "character",
+   "motion": "idle",
+   "shared": "sh-13-hunter-crouched"
+  },
+  {
+   "id": "ac-elder-idle",
+   "kind": "character",
+   "motion": "idle",
+   "shared": "sh-14-elder-staff"
+  },
+  {
+   "id": "ac-flock",
+   "kind": "animal",
+   "motion": "fly",
+   "shared": "sh-18-flyer-flock"
+  }
+ ],
+ "backgrounds": {
+  "MMB-001": [
+   {
+    "actor": "ac-youngling-run",
+    "groundY": 72,
+    "x": 52,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 52,
+     "toX": 70,
+     "s": 9,
+     "loop": "pingpong",
+     "pause": 3
+    }
+   },
+   {
+    "actor": "ac-hound-idle",
+    "groundY": 74,
+    "x": 77,
+    "scale": 5,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-raptor-glide",
+    "groundY": 27,
+    "x": 45,
+    "scale": 5,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 35,
+     "loop": "wrap",
+     "pause": 20
+    }
+   }
+  ],
+  "MMB-002": [
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 72,
+    "x": 60,
+    "scale": 10,
+    "depth": 0.18,
+    "path": {
+     "fromX": 60,
+     "toX": 76,
+     "s": 26,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-hound-idle",
+    "groundY": 74,
+    "x": 80,
+    "scale": 5,
+    "depth": 0.18
+   }
+  ],
+  "MMB-003": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 72,
+    "x": 55,
+    "scale": 10,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 75,
+     "s": 18,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   },
+   {
+    "actor": "ac-hound-walk",
+    "groundY": 73,
+    "x": 52,
+    "scale": 5,
+    "depth": 0.18,
+    "path": {
+     "fromX": 52,
+     "toX": 72,
+     "s": 18,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-004": [
+   {
+    "actor": "ac-youngling-run",
+    "groundY": 78,
+    "x": 50,
+    "scale": 10,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 78,
+     "s": 10,
+     "loop": "pingpong",
+     "pause": 3
+    }
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 70,
+    "x": 82,
+    "scale": 14,
+    "depth": 0.18
+   }
+  ],
+  "MMB-005": [
+   {
+    "actor": "ac-smith-hammer",
+    "groundY": 72,
+    "x": 68,
+    "scale": 16,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-unblooded-walk",
+    "groundY": 72,
+    "x": 50,
+    "scale": 14,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 62,
+     "s": 12,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-006": [
+   {
+    "actor": "ac-sparring-pair",
+    "groundY": 70,
+    "x": 60,
+    "scale": 12,
+    "depth": 0.18
+   }
+  ],
+  "MMB-007": [
+   {
+    "actor": "ac-unblooded-walk",
+    "groundY": 58,
+    "x": 50,
+    "scale": 6,
+    "depth": 0.07,
+    "path": {
+     "fromX": 50,
+     "toX": 85,
+     "s": 30,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-sand-mauler-walk",
+    "groundY": 60,
+    "x": 62,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 62,
+     "toX": 88,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-008": [
+   {
+    "actor": "ac-sparring-pair",
+    "groundY": 70,
+    "x": 58,
+    "scale": 16,
+    "depth": 0.18
+   }
+  ],
+  "MMB-009": [
+   {
+    "actor": "ac-unblooded-walk",
+    "groundY": 64,
+    "x": 48,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 48,
+     "toX": 80,
+     "s": 24,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   },
+   {
+    "actor": "ac-sparring-pair",
+    "groundY": 64,
+    "x": 68,
+    "scale": 9,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-hound-idle",
+    "groundY": 66,
+    "x": 84,
+    "scale": 4,
+    "depth": 0.18
+   }
+  ],
+  "MMB-010": [
+   {
+    "actor": "ac-unblooded-walk",
+    "groundY": 64,
+    "x": 55,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 78,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   },
+   {
+    "actor": "ac-hound-walk",
+    "groundY": 66,
+    "x": 50,
+    "scale": 4,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 75,
+     "s": 18,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-011": [
+   {
+    "actor": "ac-xeno-drone-crawl",
+    "groundY": 68,
+    "x": 85,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 85,
+     "toX": 58,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 66,
+    "x": 50,
+    "scale": 10,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 64,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-012": [
+   {
+    "actor": "ac-hauler-beast-walk",
+    "groundY": 60,
+    "x": 50,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 90,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-013": [
+   {
+    "actor": "ac-unblooded-walk",
+    "groundY": 62,
+    "x": 72,
+    "scale": 9,
+    "depth": 0.18,
+    "path": {
+     "fromX": 72,
+     "toX": 60,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-hound-idle",
+    "groundY": 66,
+    "x": 76,
+    "scale": 4,
+    "depth": 0.18
+   }
+  ],
+  "MMB-014": [
+   {
+    "actor": "ac-kharha-walk",
+    "groundY": 72,
+    "x": 50,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 80,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-flock",
+    "groundY": 26,
+    "x": 45,
+    "scale": 5,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 30,
+     "loop": "wrap",
+     "pause": 20
+    }
+   }
+  ],
+  "MMB-015": [
+   {
+    "actor": "ac-unblooded-walk",
+    "groundY": 62,
+    "x": 55,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 70,
+     "s": 18,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-raptor-glide",
+    "groundY": 24,
+    "x": 95,
+    "scale": 5,
+    "depth": 0.05,
+    "path": {
+     "fromX": 100,
+     "toX": 45,
+     "s": 35,
+     "loop": "wrap",
+     "pause": 20
+    }
+   }
+  ],
+  "MMB-016": [
+   {
+    "actor": "ac-elder-idle",
+    "groundY": 66,
+    "x": 64,
+    "scale": 18,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 66,
+    "x": 82,
+    "scale": 16,
+    "depth": 0.18
+   }
+  ],
+  "MMB-017": [
+   {
+    "actor": "ac-xeno-drone-crawl",
+    "groundY": 70,
+    "x": 85,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 85,
+     "toX": 60,
+     "s": 12,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-018": [
+   {
+    "actor": "ac-yautja-skiff",
+    "groundY": 32,
+    "x": 50,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 50,
+     "toX": 100,
+     "s": 30,
+     "loop": "wrap",
+     "pause": 15
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 60,
+    "x": 55,
+    "scale": 5,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 75,
+     "s": 20,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-019": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 60,
+    "x": 55,
+    "scale": 5,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 75,
+     "s": 20,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 60,
+    "x": 72,
+    "scale": 5,
+    "depth": 0.18
+   }
+  ],
+  "MMB-020": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 66,
+    "x": 75,
+    "scale": 12,
+    "depth": 0.18,
+    "path": {
+     "fromX": 75,
+     "toX": 55,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   },
+   {
+    "actor": "ac-hauler-beast-walk",
+    "groundY": 60,
+    "x": 60,
+    "scale": 9,
+    "depth": 0.18,
+    "path": {
+     "fromX": 60,
+     "toX": 82,
+     "s": 30,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-youngling-run",
+    "groundY": 70,
+    "x": 50,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 65,
+     "s": 8,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-021": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 66,
+    "x": 75,
+    "scale": 12,
+    "depth": 0.18,
+    "path": {
+     "fromX": 75,
+     "toX": 55,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   },
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 64,
+    "x": 55,
+    "scale": 11,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 70,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   }
+  ],
+  "MMB-022": [
+   {
+    "actor": "ac-smith-hammer",
+    "groundY": 72,
+    "x": 66,
+    "scale": 16,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 72,
+    "x": 50,
+    "scale": 16,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 60,
+     "s": 10,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   }
+  ],
+  "MMB-023": [
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 40,
+    "x": 55,
+    "scale": 4,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 66,
+    "x": 80,
+    "scale": 10,
+    "depth": 0.18,
+    "path": {
+     "fromX": 80,
+     "toX": 62,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-024": [
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 62,
+    "x": 70,
+    "scale": 9,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 64,
+    "x": 50,
+    "scale": 9,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 80,
+     "s": 32,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-025": [
+   {
+    "actor": "ac-sparring-pair",
+    "groundY": 60,
+    "x": 62,
+    "scale": 8,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-unblooded-walk",
+    "groundY": 62,
+    "x": 72,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 72,
+     "toX": 90,
+     "s": 18,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-026": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 66,
+    "x": 50,
+    "scale": 10,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 75,
+     "s": 20,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   },
+   {
+    "actor": "ac-hound-idle",
+    "groundY": 68,
+    "x": 80,
+    "scale": 5,
+    "depth": 0.18
+   }
+  ],
+  "MMB-027": [
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 72,
+    "x": 64,
+    "scale": 16,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 72,
+    "x": 80,
+    "scale": 16,
+    "depth": 0.18
+   }
+  ],
+  "MMB-028": [
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 72,
+    "x": 55,
+    "scale": 16,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 75,
+     "s": 24,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 38,
+    "x": 55,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-029": [
+   {
+    "actor": "ac-raptor-glide",
+    "groundY": 24,
+    "x": 45,
+    "scale": 5,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 35,
+     "loop": "wrap",
+     "pause": 20
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 72,
+    "x": 50,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 80,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-030": [
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 56,
+    "x": 66,
+    "scale": 8,
+    "depth": 0.07,
+    "path": {
+     "fromX": 66,
+     "toX": 74,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 70,
+    "x": 58,
+    "scale": 12,
+    "depth": 0.18
+   }
+  ],
+  "MMB-031": [
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 70,
+    "x": 58,
+    "scale": 12,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-elder-idle",
+    "groundY": 54,
+    "x": 70,
+    "scale": 8,
+    "depth": 0.07
+   }
+  ],
+  "MMB-032": [
+   {
+    "actor": "ac-yautja-skiff",
+    "groundY": 30,
+    "x": 45,
+    "scale": 4,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 30,
+     "loop": "wrap",
+     "pause": 15
+    }
+   },
+   {
+    "actor": "ac-raptor-glide",
+    "groundY": 22,
+    "x": 95,
+    "scale": 5,
+    "depth": 0.05,
+    "path": {
+     "fromX": 100,
+     "toX": 45,
+     "s": 35,
+     "loop": "wrap",
+     "pause": 20
+    }
+   }
+  ],
+  "MMB-033": [
+   {
+    "actor": "ac-yautja-skiff",
+    "groundY": 34,
+    "x": 95,
+    "scale": 4,
+    "depth": 0.05,
+    "path": {
+     "fromX": 100,
+     "toX": 45,
+     "s": 25,
+     "loop": "wrap",
+     "pause": 12
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 78,
+    "x": 50,
+    "scale": 10,
+    "depth": 0.3,
+    "path": {
+     "fromX": 50,
+     "toX": 70,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-034": [
+   {
+    "actor": "ac-hauler-beast-walk",
+    "groundY": 58,
+    "x": 50,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 85,
+     "s": 36,
+     "loop": "wrap",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 60,
+    "x": 60,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 60,
+     "toX": 75,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-035": [
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 74,
+    "x": 74,
+    "scale": 16,
+    "depth": 0.3
+   },
+   {
+    "actor": "ac-raptor-glide",
+    "groundY": 26,
+    "x": 45,
+    "scale": 5,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 35,
+     "loop": "wrap",
+     "pause": 20
+    }
+   }
+  ],
+  "MMB-036": [
+   {
+    "actor": "ac-hauler-beast-walk",
+    "groundY": 58,
+    "x": 55,
+    "scale": 6,
+    "depth": 0.07,
+    "path": {
+     "fromX": 55,
+     "toX": 85,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 58,
+    "x": 52,
+    "scale": 6,
+    "depth": 0.07,
+    "path": {
+     "fromX": 52,
+     "toX": 82,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-037": [
+   {
+    "actor": "ac-sand-mauler-walk",
+    "groundY": 60,
+    "x": 70,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 70,
+     "toX": 92,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 6
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 56,
+    "x": 60,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 60,
+     "toX": 85,
+     "s": 26,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-038": [
+   {
+    "actor": "ac-kharha-walk",
+    "groundY": 74,
+    "x": 55,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 80,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-flock",
+    "groundY": 24,
+    "x": 45,
+    "scale": 5,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 30,
+     "loop": "wrap",
+     "pause": 20
+    }
+   }
+  ],
+  "MMB-039": [
+   {
+    "actor": "ac-swamp-strider-walk",
+    "groundY": 60,
+    "x": 62,
+    "scale": 9,
+    "depth": 0.18,
+    "path": {
+     "fromX": 62,
+     "toX": 80,
+     "s": 30,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   },
+   {
+    "actor": "ac-yautja-skiff",
+    "groundY": 56,
+    "x": 50,
+    "scale": 4,
+    "depth": 0.07,
+    "path": {
+     "fromX": 50,
+     "toX": 85,
+     "s": 30,
+     "loop": "pingpong",
+     "pause": 8
+    }
+   }
+  ],
+  "MMB-040": [
+   {
+    "actor": "ac-raptor-glide",
+    "groundY": 24,
+    "x": 45,
+    "scale": 5,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 35,
+     "loop": "wrap",
+     "pause": 20
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 50,
+    "x": 55,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 55,
+     "toX": 70,
+     "s": 18,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-041": [
+   {
+    "actor": "ac-raptor-glide",
+    "groundY": 26,
+    "x": 95,
+    "scale": 6,
+    "depth": 0.05,
+    "path": {
+     "fromX": 100,
+     "toX": 45,
+     "s": 35,
+     "loop": "wrap",
+     "pause": 20
+    }
+   },
+   {
+    "actor": "ac-hunter-watch",
+    "groundY": 72,
+    "x": 80,
+    "scale": 16,
+    "depth": 0.3
+   }
+  ],
+  "MMB-042": [
+   {
+    "actor": "ac-ash-horn-walk",
+    "groundY": 70,
+    "x": 56,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 56,
+     "toX": 80,
+     "s": 30,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-043": [
+   {
+    "actor": "ac-ice-fang-walk",
+    "groundY": 62,
+    "x": 55,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 85,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 64,
+    "x": 50,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 70,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-044": [
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 62,
+    "x": 60,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 60,
+     "toX": 75,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-raptor-glide",
+    "groundY": 24,
+    "x": 45,
+    "scale": 5,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 35,
+     "loop": "wrap",
+     "pause": 20
+    }
+   }
+  ],
+  "MMB-045": [
+   {
+    "actor": "ac-hound-walk",
+    "groundY": 66,
+    "x": 55,
+    "scale": 5,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 80,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 70,
+    "x": 82,
+    "scale": 12,
+    "depth": 0.18
+   }
+  ],
+  "MMB-046": [
+   {
+    "actor": "ac-hunter-watch",
+    "groundY": 72,
+    "x": 64,
+    "scale": 22,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 40,
+    "x": 55,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-047": [
+   {
+    "actor": "ac-hunter-watch",
+    "groundY": 72,
+    "x": 64,
+    "scale": 22,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 40,
+    "x": 55,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-048": [
+   {
+    "actor": "ac-yautja-skiff",
+    "groundY": 62,
+    "x": 60,
+    "scale": 14,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 40,
+    "x": 55,
+    "scale": 4,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-049": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 72,
+    "x": 55,
+    "scale": 16,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 75,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 38,
+    "x": 55,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-050": [
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 72,
+    "x": 55,
+    "scale": 16,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 75,
+     "s": 26,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-051": [
+   {
+    "actor": "ac-elder-idle",
+    "groundY": 72,
+    "x": 70,
+    "scale": 20,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 40,
+    "x": 55,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-052": [
+   {
+    "actor": "ac-sparring-pair",
+    "groundY": 72,
+    "x": 62,
+    "scale": 18,
+    "depth": 0.18
+   }
+  ],
+  "MMB-053": [
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 40,
+    "x": 55,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 72,
+    "x": 58,
+    "scale": 16,
+    "depth": 0.18,
+    "path": {
+     "fromX": 58,
+     "toX": 76,
+     "s": 26,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-054": [
+   {
+    "actor": "ac-fighter-flyby",
+    "groundY": 40,
+    "x": 45,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 18,
+     "loop": "wrap",
+     "pause": 20
+    }
+   },
+   {
+    "actor": "ac-fighter-flyby",
+    "groundY": 58,
+    "x": 95,
+    "scale": 2,
+    "depth": 0.03,
+    "path": {
+     "fromX": 100,
+     "toX": 50,
+     "s": 22,
+     "loop": "wrap",
+     "pause": 30
+    }
+   }
+  ],
+  "MMB-055": [
+   {
+    "actor": "ac-yautja-skiff",
+    "groundY": 50,
+    "x": 60,
+    "scale": 14,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 62,
+    "x": 50,
+    "scale": 12,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 80,
+     "s": 20,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 35,
+    "x": 55,
+    "scale": 4,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-056": [
+   {
+    "actor": "ac-elder-idle",
+    "groundY": 62,
+    "x": 68,
+    "scale": 20,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 62,
+    "x": 84,
+    "scale": 20,
+    "depth": 0.18
+   }
+  ],
+  "MMB-057": [
+   {
+    "actor": "ac-smith-hammer",
+    "groundY": 62,
+    "x": 68,
+    "scale": 18,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 36,
+    "x": 55,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-058": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 62,
+    "x": 55,
+    "scale": 18,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 78,
+     "s": 20,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   }
+  ],
+  "MMB-059": [
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 36,
+    "x": 55,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-elder-idle",
+    "groundY": 62,
+    "x": 72,
+    "scale": 20,
+    "depth": 0.18
+   }
+  ],
+  "MMB-060": [
+   {
+    "actor": "ac-maint-drone",
+    "groundY": 36,
+    "x": 55,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 88,
+     "s": 22,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 62,
+    "x": 56,
+    "scale": 18,
+    "depth": 0.18,
+    "path": {
+     "fromX": 56,
+     "toX": 76,
+     "s": 26,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-061": [
+   {
+    "actor": "ac-sparring-pair",
+    "groundY": 62,
+    "x": 62,
+    "scale": 18,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-hunter-watch",
+    "groundY": 62,
+    "x": 84,
+    "scale": 20,
+    "depth": 0.18
+   }
+  ],
+  "MMB-062": [
+   {
+    "actor": "ac-grazer-herd",
+    "groundY": 72,
+    "x": 55,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 80,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 70,
+    "x": 50,
+    "scale": 12,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 66,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-063": [
+   {
+    "actor": "ac-grazer-herd",
+    "groundY": 72,
+    "x": 55,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 80,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   }
+  ],
+  "MMB-064": [
+   {
+    "actor": "ac-razorback-grazer-walk",
+    "groundY": 62,
+    "x": 85,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 85,
+     "toX": 55,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 64,
+    "x": 50,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 65,
+     "s": 20,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-065": [
+   {
+    "actor": "ac-hound-walk",
+    "groundY": 72,
+    "x": 58,
+    "scale": 5,
+    "depth": 0.18,
+    "path": {
+     "fromX": 58,
+     "toX": 80,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   }
+  ],
+  "MMB-066": [
+   {
+    "actor": "ac-marsh-wader",
+    "groundY": 62,
+    "x": 60,
+    "scale": 9,
+    "depth": 0.18,
+    "path": {
+     "fromX": 60,
+     "toX": 80,
+     "s": 30,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-067": [
+   {
+    "actor": "ac-desert-lizard",
+    "groundY": 74,
+    "x": 58,
+    "scale": 3,
+    "depth": 0.18,
+    "path": {
+     "fromX": 58,
+     "toX": 80,
+     "s": 5,
+     "loop": "pingpong",
+     "pause": 7
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 56,
+    "x": 55,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 55,
+     "toX": 85,
+     "s": 30,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-068": [
+   {
+    "actor": "ac-wavefin-leap",
+    "groundY": 66,
+    "x": 64,
+    "scale": 4,
+    "depth": 0.18
+   }
+  ],
+  "MMB-069": [
+   {
+    "actor": "ac-rot-grazer-walk",
+    "groundY": 72,
+    "x": 55,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 80,
+     "s": 18,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 70,
+    "x": 62,
+    "scale": 12,
+    "depth": 0.18,
+    "path": {
+     "fromX": 62,
+     "toX": 76,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-070": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 62,
+    "x": 52,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 52,
+     "toX": 78,
+     "s": 24,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-071": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 62,
+    "x": 52,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 52,
+     "toX": 78,
+     "s": 24,
+     "loop": "pingpong",
+     "pause": 2
+    }
+   }
+  ],
+  "MMB-072": [
+   {
+    "actor": "ac-monkey-idle",
+    "groundY": 55,
+    "x": 66,
+    "scale": 8,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-parrot-flap",
+    "groundY": 30,
+    "x": 95,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 100,
+     "toX": 50,
+     "s": 9,
+     "loop": "wrap",
+     "pause": 14
+    },
+    "visibleIn": [
+     "day"
+    ]
+   },
+   {
+    "actor": "ac-bat-flutter",
+    "groundY": 30,
+    "x": 50,
+    "scale": 4,
+    "depth": 0.07,
+    "path": {
+     "fromX": 50,
+     "toX": 100,
+     "s": 8,
+     "loop": "wrap",
+     "pause": 12
+    },
+    "visibleIn": [
+     "night"
+    ]
+   }
+  ],
+  "MMB-073": [
+   {
+    "actor": "ac-bat-flutter",
+    "groundY": 30,
+    "x": 50,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 50,
+     "toX": 95,
+     "s": 8,
+     "loop": "wrap",
+     "pause": 12
+    },
+    "visibleIn": [
+     "night"
+    ]
+   },
+   {
+    "actor": "ac-parrot-flap",
+    "groundY": 30,
+    "x": 95,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 100,
+     "toX": 50,
+     "s": 10,
+     "loop": "wrap",
+     "pause": 16
+    },
+    "visibleIn": [
+     "day"
+    ]
+   }
+  ],
+  "MMB-074": [
+   {
+    "actor": "ac-xeno-drone-crawl",
+    "groundY": 56,
+    "x": 80,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 80,
+     "toX": 62,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 66,
+    "x": 50,
+    "scale": 9,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 64,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-075": [
+   {
+    "actor": "ac-xeno-drone-crawl",
+    "groundY": 64,
+    "x": 82,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 82,
+     "toX": 62,
+     "s": 12,
+     "loop": "pingpong",
+     "pause": 7
+    }
+   }
+  ],
+  "MMB-076": [
+   {
+    "actor": "ac-xeno-drone-crawl",
+    "groundY": 64,
+    "x": 80,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 80,
+     "toX": 64,
+     "s": 12,
+     "loop": "pingpong",
+     "pause": 7
+    }
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 66,
+    "x": 52,
+    "scale": 10,
+    "depth": 0.18,
+    "path": {
+     "fromX": 52,
+     "toX": 62,
+     "s": 12,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   }
+  ],
+  "MMB-077": [
+   {
+    "actor": "ac-xeno-drone-crawl",
+    "groundY": 70,
+    "x": 84,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 84,
+     "toX": 60,
+     "s": 12,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-xeno-drone-crawl",
+    "groundY": 52,
+    "x": 72,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 72,
+     "toX": 90,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 8
+    }
+   }
+  ],
+  "MMB-078": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 70,
+    "x": 52,
+    "scale": 14,
+    "depth": 0.18,
+    "path": {
+     "fromX": 52,
+     "toX": 66,
+     "s": 18,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-079": [
+   {
+    "actor": "ac-fighter-flyby",
+    "groundY": 40,
+    "x": 45,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 18,
+     "loop": "wrap",
+     "pause": 25
+    }
+   }
+  ],
+  "MMB-080": [
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 70,
+    "x": 72,
+    "scale": 16,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 70,
+    "x": 52,
+    "scale": 14,
+    "depth": 0.18,
+    "path": {
+     "fromX": 52,
+     "toX": 66,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   }
+  ],
+  "MMB-081": [
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 70,
+    "x": 62,
+    "scale": 16,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 70,
+    "x": 84,
+    "scale": 16,
+    "depth": 0.18
+   }
+  ],
+  "MMB-082": [
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 68,
+    "x": 55,
+    "scale": 12,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 75,
+     "s": 24,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   },
+   {
+    "actor": "ac-hound-idle",
+    "groundY": 70,
+    "x": 80,
+    "scale": 6,
+    "depth": 0.18
+   }
+  ],
+  "MMB-083": [
+   {
+    "actor": "ac-grazer-herd",
+    "groundY": 60,
+    "x": 50,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 50,
+     "toX": 85,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-084": [
+   {
+    "actor": "ac-hound-walk",
+    "groundY": 66,
+    "x": 55,
+    "scale": 5,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 80,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-grazer-herd",
+    "groundY": 56,
+    "x": 60,
+    "scale": 4,
+    "depth": 0.07,
+    "path": {
+     "fromX": 60,
+     "toX": 90,
+     "s": 36,
+     "loop": "wrap",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-085": [
+   {
+    "actor": "ac-grazer-herd",
+    "groundY": 64,
+    "x": 58,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 58,
+     "toX": 80,
+     "s": 30,
+     "loop": "pingpong",
+     "pause": 8
+    }
+   },
+   {
+    "actor": "ac-hound-walk",
+    "groundY": 70,
+    "x": 50,
+    "scale": 5,
+    "depth": 0.18,
+    "path": {
+     "fromX": 50,
+     "toX": 70,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-086": [
+   {
+    "actor": "ac-hound-walk",
+    "groundY": 60,
+    "x": 58,
+    "scale": 4,
+    "depth": 0.07,
+    "path": {
+     "fromX": 58,
+     "toX": 80,
+     "s": 16,
+     "loop": "pingpong",
+     "pause": 5
+    }
+   }
+  ],
+  "MMB-087": [
+   {
+    "actor": "ac-grazer-herd",
+    "groundY": 58,
+    "x": 55,
+    "scale": 4,
+    "depth": 0.07,
+    "path": {
+     "fromX": 55,
+     "toX": 85,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-088": [
+   {
+    "actor": "ac-viking-guard",
+    "groundY": 64,
+    "x": 55,
+    "scale": 8,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 78,
+     "s": 26,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-seabird-flap",
+    "groundY": 28,
+    "x": 45,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 14,
+     "loop": "wrap",
+     "pause": 15
+    },
+    "visibleIn": [
+     "day"
+    ]
+   }
+  ],
+  "MMB-089": [
+   {
+    "actor": "ac-samurai-patrol",
+    "groundY": 56,
+    "x": 55,
+    "scale": 6,
+    "depth": 0.07,
+    "path": {
+     "fromX": 55,
+     "toX": 78,
+     "s": 26,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-bat-flutter",
+    "groundY": 30,
+    "x": 50,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 50,
+     "toX": 95,
+     "s": 8,
+     "loop": "wrap",
+     "pause": 14
+    },
+    "visibleIn": [
+     "night"
+    ]
+   }
+  ],
+  "MMB-090": [
+   {
+    "actor": "ac-sailing-ship",
+    "groundY": 60,
+    "x": 66,
+    "scale": 8,
+    "depth": 0.07
+   },
+   {
+    "actor": "ac-sailor-1715",
+    "groundY": 66,
+    "x": 52,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 52,
+     "toX": 70,
+     "s": 20,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-parrot-flap",
+    "groundY": 28,
+    "x": 95,
+    "scale": 4,
+    "depth": 0.05,
+    "path": {
+     "fromX": 100,
+     "toX": 50,
+     "s": 10,
+     "loop": "wrap",
+     "pause": 16
+    },
+    "visibleIn": [
+     "day"
+    ]
+   }
+  ],
+  "MMB-091": [
+   {
+    "actor": "ac-bison-walk",
+    "groundY": 62,
+    "x": 50,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 50,
+     "toX": 90,
+     "s": 50,
+     "loop": "wrap",
+     "pause": 4
+    }
+   },
+   {
+    "actor": "ac-bison-walk",
+    "groundY": 66,
+    "x": 62,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 62,
+     "toX": 88,
+     "s": 44,
+     "loop": "wrap",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-092": [
+   {
+    "actor": "ac-plane-1942",
+    "groundY": 30,
+    "x": 45,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 12,
+     "loop": "wrap",
+     "pause": 25
+    }
+   },
+   {
+    "actor": "ac-soldier-1942",
+    "groundY": 66,
+    "x": 55,
+    "scale": 7,
+    "depth": 0.18,
+    "path": {
+     "fromX": 55,
+     "toX": 75,
+     "s": 20,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-093": [
+   {
+    "actor": "ac-sparring-pair",
+    "groundY": 70,
+    "x": 60,
+    "scale": 10,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 56,
+    "x": 82,
+    "scale": 8,
+    "depth": 0.07
+   }
+  ],
+  "MMB-094": [
+   {
+    "actor": "ac-hunter-walk",
+    "groundY": 70,
+    "x": 58,
+    "scale": 14,
+    "depth": 0.18,
+    "path": {
+     "fromX": 58,
+     "toX": 68,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-095": [
+   {
+    "actor": "ac-car-drive",
+    "groundY": 72,
+    "x": 45,
+    "scale": 2.5,
+    "depth": 0.18,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 14,
+     "loop": "wrap",
+     "pause": 6
+    }
+   },
+   {
+    "actor": "ac-seabird-flap",
+    "groundY": 30,
+    "x": 50,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 50,
+     "toX": 100,
+     "s": 14,
+     "loop": "wrap",
+     "pause": 15
+    },
+    "visibleIn": [
+     "day"
+    ]
+   }
+  ],
+  "MMB-096": [
+   {
+    "actor": "ac-parrot-flap",
+    "groundY": 28,
+    "x": 95,
+    "scale": 5,
+    "depth": 0.07,
+    "path": {
+     "fromX": 100,
+     "toX": 50,
+     "s": 9,
+     "loop": "wrap",
+     "pause": 14
+    },
+    "visibleIn": [
+     "day"
+    ]
+   },
+   {
+    "actor": "ac-monkey-idle",
+    "groundY": 52,
+    "x": 70,
+    "scale": 7,
+    "depth": 0.18
+   },
+   {
+    "actor": "ac-boar-walk",
+    "groundY": 76,
+    "x": 55,
+    "scale": 6,
+    "depth": 0.3,
+    "path": {
+     "fromX": 55,
+     "toX": 78,
+     "s": 14,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   }
+  ],
+  "MMB-097": [
+   {
+    "actor": "ac-patrol-boat",
+    "groundY": 64,
+    "x": 50,
+    "scale": 3,
+    "depth": 0.07,
+    "path": {
+     "fromX": 50,
+     "toX": 90,
+     "s": 40,
+     "loop": "wrap",
+     "pause": 6
+    }
+   },
+   {
+    "actor": "ac-soldier-patrol",
+    "groundY": 60,
+    "x": 62,
+    "scale": 4,
+    "depth": 0.07,
+    "path": {
+     "fromX": 62,
+     "toX": 80,
+     "s": 26,
+     "loop": "pingpong",
+     "pause": 4
+    }
+   }
+  ],
+  "MMB-098": [
+   {
+    "actor": "ac-fishing-boat",
+    "groundY": 66,
+    "x": 58,
+    "scale": 6,
+    "depth": 0.18,
+    "path": {
+     "fromX": 58,
+     "toX": 74,
+     "s": 60,
+     "loop": "pingpong",
+     "pause": 8
+    }
+   },
+   {
+    "actor": "ac-seabird-flap",
+    "groundY": 30,
+    "x": 50,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 50,
+     "toX": 100,
+     "s": 14,
+     "loop": "wrap",
+     "pause": 15
+    },
+    "visibleIn": [
+     "day"
+    ]
+   },
+   {
+    "actor": "ac-fish-jump",
+    "groundY": 70,
+    "x": 72,
+    "scale": 3,
+    "depth": 0.18
+   }
+  ],
+  "MMB-099": [
+   {
+    "actor": "ac-elder-walk",
+    "groundY": 72,
+    "x": 58,
+    "scale": 14,
+    "depth": 0.18,
+    "path": {
+     "fromX": 58,
+     "toX": 72,
+     "s": 24,
+     "loop": "pingpong",
+     "pause": 6
+    }
+   },
+   {
+    "actor": "ac-guard-idle",
+    "groundY": 72,
+    "x": 82,
+    "scale": 14,
+    "depth": 0.18
+   }
+  ],
+  "MMB-100": [
+   {
+    "actor": "ac-fighter-flyby",
+    "groundY": 40,
+    "x": 45,
+    "scale": 3,
+    "depth": 0.05,
+    "path": {
+     "fromX": 45,
+     "toX": 100,
+     "s": 16,
+     "loop": "wrap",
+     "pause": 18
+    }
+   },
+   {
+    "actor": "ac-fighter-flyby",
+    "groundY": 56,
+    "x": 95,
+    "scale": 2,
+    "depth": 0.03,
+    "path": {
+     "fromX": 100,
+     "toX": 50,
+     "s": 20,
+     "loop": "wrap",
+     "pause": 24
+    }
+   }
+  ]
+ }
+}

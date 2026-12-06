@@ -1,0 +1,157 @@
+{
+ "staging": [
+  "S5 capture only (after phase): in the next hunt, hunter moved beside the mount post for the screenshot",
+  "S3b' capture only: after the break, hunter moved beside the broken pillar for the stump screenshot",
+  "S1 settings.huntAccessibility.ritualTiming=unlimited (player option)",
+  "S2 profile.rankId mirrored to the chronicle rank (blooded), clan marks 10000; kha_rha recruited via V153 trust exercises, bond set to 50",
+  "S3a hunt: hunter placed beside each wristcomp trace node; the scan itself is a real V press",
+  "S3b hunt: Alpha activated and hunter placed beyond a breakable arena pillar so the real charge AI runs into it (no plate edited)",
+  "S3c hunt: Alpha health set to 1 and hunter placed beside it; kill by real J presses",
+  "S4 hunt: hunter placed on the extraction beacon after the trophy rite"
+ ],
+ "viewport": {
+  "width": 1440,
+  "height": 1000
+ },
+ "httpErrors": [],
+ "rankPath": "bloodedTempleAdmissionV174 + Temple of the Three Shadows played to blooding-mark; getChronicleRank === blooded asserted in node",
+ "scope": "Declared normalized checkpoint at the First City Ruins gate; real UI afterwards. Not browser travel, not a played First Tracks. The hunt runs to its end with the stagings S3a–S4 named here.",
+ "gate": {
+  "id": "region-ash-marches",
+  "levelId": "0",
+  "x": 7000,
+  "y": 2290
+ },
+ "checks": [
+  {
+   "name": "Step marked done in the save",
+   "passed": true,
+   "detail": {
+    "at": "2026-12-06T14:05:48.027Z",
+    "seed": 77490243,
+    "dishonour": 0
+   }
+  },
+  {
+   "name": "Panel advances to Act II",
+   "passed": true,
+   "detail": {
+    "step1": "act2-balise",
+    "act": "silent-reserves"
+   }
+  },
+  {
+   "name": "Reward chip « Licence des enclos » shown",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "A mount is offered in the next region hunt",
+   "passed": true,
+   "detail": {
+    "rider": {
+     "mountId": "kha_rha",
+     "name": "Kha’Rha",
+     "bond": 50
+    },
+    "zones": [
+     {
+      "id": "homeworld-hunt-ash-marches-39e66b0-s3-mount",
+      "x0": 2620,
+      "x1": 3540,
+      "postX": 2760
+     }
+    ],
+    "mountX": 2760,
+    "phase": "on-foot"
+   }
+  }
+ ],
+ "observations": {
+  "ledger": {
+   "version": 1,
+   "steps": {
+    "act1-flanc-marque": {
+     "at": "2026-12-06T14:05:48.027Z",
+     "seed": 77490243,
+     "dishonour": 0
+    }
+   }
+  },
+  "regionHunt": {
+   "ash-marches": {
+    "outcome": "trophy-taken",
+    "lastOutcome": "trophy-taken",
+    "trophyId": "homeworld-trophy-ash-marches-alpha",
+    "dishonour": 0,
+    "seed": 77490243,
+    "attempts": 1,
+    "lastPlayedAt": "2026-12-06T14:05:48.027Z"
+   }
+  },
+  "secondHunt": {
+   "phase": "tracking",
+   "boss": {
+    "x": 6115,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": false,
+    "alive": true,
+    "health": 720
+   },
+   "player": {
+    "x": 200,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7280,
+    "y": 624
+   },
+   "ritual": null,
+   "extracting": false,
+   "mount": {
+    "phase": "on-foot",
+    "mountId": null
+   },
+   "armorPlates": 3,
+   "brokenPillars": [],
+   "scans": [
+    false,
+    false,
+    false
+   ],
+   "honorEvents": [],
+   "health": 160,
+   "ride": {
+    "rider": {
+     "mountId": "kha_rha",
+     "name": "Kha’Rha",
+     "bond": 50
+    },
+    "zones": [
+     {
+      "id": "homeworld-hunt-ash-marches-39e66b0-s3-mount",
+      "x0": 2620,
+      "x1": 3540,
+      "postX": 2760
+     }
+    ],
+    "mountX": 2760,
+    "phase": "on-foot"
+   }
+  }
+ },
+ "captures": [
+  "t8-panel-act2-licence-after.png",
+  "t9-next-briefing-after.png",
+  "t10-next-hunt-mount-after.png"
+ ],
+ "errors": [],
+ "consoleErrors": [],
+ "phase": "after",
+ "shotDpr": 1,
+ "lastStage": "t10-next-hunt-mount"
+}

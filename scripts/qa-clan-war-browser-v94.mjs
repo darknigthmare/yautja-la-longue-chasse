@@ -10,7 +10,7 @@ import {chromium} from 'playwright-core';
 import {reportGithubActionsFailure} from './lib/github-actions-annotation.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const outputDirectory=path.resolve(root,process.env.CLAN_WAR_BROWSER_OUTPUT||'outputs/qa-audit-v94');
-const compiled=await build({entryPoints:[path.join(root,'tests/browser/clan-war-v94.fixture.tsx')],bundle:true,write:false,outdir:path.join(root,'outputs/qa-clan-war-v94-build'),format:'esm',platform:'browser',jsx:'automatic',logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'test-static-next-image',setup(b){
+const compiled=await build({entryPoints:[path.join(root,'tests/browser/clan-war-v94.fixture.tsx')],bundle:true,write:false,external:['/game/*','/audio/*'],outdir:path.join(root,'outputs/qa-clan-war-v94-build'),format:'esm',platform:'browser',jsx:'automatic',logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'test-static-next-image',setup(b){
  b.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'static-test-image'}));
  b.onLoad({filter:/.*/,namespace:'static-test-image'},()=>({contents:`import React from 'react'; export default function Image({unoptimized,priority,fill, ...props}) { return React.createElement('img',props); }`,loader:'js',resolveDir:root}));
 }}]});

@@ -301,23 +301,24 @@ test('a pride that sees the hunter closes in and attacks, no more than once ever
   assert.ok(rout.events.every(event => event.type !== 'attack' || !event.animalId.startsWith(pride.key + ':')), 'et n’attaquent plus');
 });
 
-test('a kill gives the honour of the species, and the animal stays dead for its cell during 20 game minutes', () => {
-  const herd = groupsOf('tallgrass', 'antilope', 4)[0], home = standOff(herd, 100), away = hunter(home.x, home.z + 1200);
+test('a kill of dangerous game gives the honour of the species, and the animal stays dead for its cell during 20 game minutes', () => {
+  const herd = groupsOf('tallgrass', 'buffle', 4)[0], home = standOff(herd, 100), away = hunter(home.x, home.z + 1200);
   const at = minutes => ({hour: 12 + minutes / 60, day: 0});
   let state = run(F.createIslesFaunaV1(SEED), 1, () => home, at(0)).state;
   const prey = ofGroup(state, herd)[0];
   assert.ok(prey, 'le troupeau est apparu à 100 m');
   const wound = F.damageIslesFaunaV1(state, prey.id, 10);
-  assert.deepEqual([wound.killed, wound.honor, wound.species], [false, 0, 'antilope']);
-  assert.equal(F.islesFaunaViewV1(wound.state).find(item => item.id === prey.id).health01, (rules.species.antilope.health - 10) / rules.species.antilope.health);
-  assert.equal(state.animals.find(animal => animal.id === prey.id).health, rules.species.antilope.health, 'l’état d’origine n’est pas modifié');
+  assert.deepEqual([wound.killed, wound.honor, wound.species], [false, 0, 'buffle']);
+  assert.equal(F.islesFaunaViewV1(wound.state).find(item => item.id === prey.id).health01, (rules.species.buffle.health - 10) / rules.species.buffle.health);
+  assert.equal(state.animals.find(animal => animal.id === prey.id).health, rules.species.buffle.health, 'l’état d’origine n’est pas modifié');
   const kill = F.damageIslesFaunaV1(wound.state, prey.id, 9999);
-  assert.deepEqual([kill.killed, kill.honor, kill.species], [true, rules.species.antilope.honor, 'antilope']);
+  assert.deepEqual([kill.killed, kill.honor, kill.species], [true, rules.species.buffle.honor, 'buffle']);
+  assert.ok(kill.honor > 0, 'un buffle qui charge est une proie digne');
   const body = F.islesFaunaViewV1(kill.state).find(item => item.id === prey.id);
   assert.deepEqual([body.dead, body.state, body.health01], [true, 'dead', 0]);
-  assert.deepEqual(F.damageIslesFaunaV1(kill.state, prey.id, 50), {state: kill.state, killed: false, honor: 0, species: 'antilope'});
+  assert.deepEqual(F.damageIslesFaunaV1(kill.state, prey.id, 50), {state: kill.state, killed: false, honor: 0, species: 'buffle'});
   assert.deepEqual(F.damageIslesFaunaV1(kill.state, 'nobody', 50), {state: kill.state, killed: false, honor: 0, species: null});
-  // The hunter leaves (the body is forgotten) and returns ten minutes later: the antelope is not back.
+  // The hunter leaves (the body is forgotten) and returns ten minutes later: the buffalo is not back.
   state = run(kill.state, 1, () => away, at(5)).state;
   assert.equal(state.animals.length === 0 || state.animals.every(animal => far(animal, away) <= T.despawnRadius), true);
   assert.ok(!state.animals.some(animal => animal.id === prey.id), 'loin : le cadavre est oublié');
@@ -327,8 +328,20 @@ test('a kill gives the honour of the species, and the animal stays dead for its 
   state = run(state, 1, () => away, at(24)).state;
   state = run(state, 1, () => home, at(26)).state;
   const back = state.animals.find(animal => animal.id === prey.id);
-  assert.ok(back && !back.dead && back.health === rules.species.antilope.health, 'vingt minutes après : de retour');
+  assert.ok(back && !back.dead && back.health === rules.species.buffle.health, 'vingt minutes après : de retour');
   assert.deepEqual(state.killed, {});
+});
+
+test('fleeing game is unworthy prey: no honour, so no trophy (code: « proie sans défense ou indigne »)', () => {
+  const fleeing = Object.entries(rules.species).filter(([, species]) => species.temper === 'flee');
+  assert.ok(fleeing.length > 0);
+  for (const [id, species] of fleeing) assert.equal(species.honor, 0, id + ' fuit : honneur 0');
+  for (const id of ['buffle', 'sanglier', 'mouflon', 'morse', 'elan', 'lion', 'loup', 'crocodile']) assert.ok(rules.species[id].honor > 0, id + ' reste une proie digne');
+  const herd = groupsOf('tallgrass', 'antilope', 4)[0], home = standOff(herd, 100);
+  const state = run(F.createIslesFaunaV1(SEED), 1, () => home, {hour: 12, day: 0}).state;
+  const prey = ofGroup(state, herd)[0];
+  assert.ok(prey, 'le troupeau d’antilopes est apparu à 100 m');
+  assert.deepEqual((({killed, honor, species}) => [killed, honor, species])(F.damageIslesFaunaV1(state, prey.id, 9999)), [true, 0, 'antilope']);
 });
 
 test('a protected turtle gives no honour', () => {

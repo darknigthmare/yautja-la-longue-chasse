@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "doc": "Painted cutouts of the Homeworld capital (city art V1): Council hall, four residence/workshop facades, carved stair flight, district-edge curb and footbridge, lava skiff and C'ntlip service set. Same chain as the region backdrops (OpenAI Images API, GPT Image) driven by scripts/generate-homeworld-city-v1.mjs. Original designs of this game only; no film or franchise design, no text. Matched to the existing v81 cutouts (council-hall-left, royal-pyramid-front): dark basalt, bronze ribs, amber glow, red banners.",
+ "engineContract": {
+  "renderer": "app/game/HomeworldWorldSceneV77.tsx (DOM sprites, depth-sorted by ground y)",
+  "integration": "app/game/systems/homeworldCityArtV1.ts: render-time image swap fitted to the existing building geometry; collision, doors and navigation keep the original art records",
+  "export": "alpha-trimmed WebP (lossy, alpha kept) under public/game/homeworld/city-v1/, longest side capped by item maxSide"
+ },
+ "pipeline": {
+  "model": "gpt-image-2.6-flare",
+  "endpoint": "generations",
+  "quality": "high",
+  "background": "transparent",
+  "output_format": "png",
+  "export": { "format": "webp", "quality": 86, "alphaQuality": 100, "trimThreshold": 12, "padding": 4 }
+ },
+ "promptParts": {
+  "lead": "Single isolated game sprite cutout on a fully transparent background (real alpha, no backdrop, no ground plane, no cast floor shadow beyond the object's own base), the whole object inside the frame with a clear empty margin on every side.",
+  "preface": "House design of Yautja: The Long Hunt (original designs made for this game; never copy a film or franchise character, creature, costume, mask, gear, ship or prop design; original composition, no logo):",
+  "world": "Yautja Prime capital city: monumental, tribal and martial architecture that is never human.",
+  "style": "Style/medium: polished hand-painted 2D game art in the exact style of an existing building set: heavy dark basalt masonry blocks with chipped edges, warm bronze and brass ribs, caps and trims, narrow slits and seams glowing amber-orange, deep red cloth banners bearing abstract angular dot-and-stroke glyphs, crisp edges, soft warm light from the upper left, rich but not oversaturated values, readable silhouette at small size.",
+  "avoid": "No characters, no people, no creatures, no text, letters, readable glyphs, numbers, logo, UI, watermark, signature, frame, multi-panel, collage, photograph, photorealistic 3D render, cartoon, anime, neon, lens flare, human or Earth architecture, gothic churches, Egyptian or Aztec copies, franchise logo, copy of a film ship, mask or prop design, skulls of humans.",
+  "output": "Output: one PNG with transparent background."
+ },
+ "items": [
+  {
+   "id": "council-hall",
+   "role": "building-art override for rite-sanctum (Conseil des Anciens)",
+   "size": "1536x1024",
+   "maxSide": 1400,
+   "scene": "Subject: the Hall of the Council of Elders, a long low and wide ceremonial hall. Seen from slightly above in a three-quarter view from the front-left, about 20 degrees: the long front facade faces the viewer and recedes gently toward the right, the short left side wall is visible. Three receding stepped basalt roof tiers, crowned by a row of short bronze-capped blade finials. In the middle of the front facade a tall recessed gateway framed by two massive buttresses that curve outward like stylised tusks, bronze-banded; a wide dais of three shallow steps leads up to the dark gateway. Along the facade a rhythm of tall narrow amber-lit slit windows between ribbed pilasters, four long red banners, two squat bronze braziers with a low flame either side of the steps. The base is a solid continuous basalt plinth along the whole front.",
+   "file": "public/game/homeworld/city-v1/council-hall.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/council-hall.png"
+  },
+  {
+   "id": "residence-vault",
+   "role": "residence facade variant A",
+   "size": "1024x1024",
+   "maxSide": 900,
+   "scene": "Subject: a small clan dwelling seen from the front and slightly above, symmetrical, the doorway centred at the bottom middle. Two storeys of dark basalt, a long barrel-vaulted roof clad in overlapping bronze-ribbed slate plates, a stretched dark hide awning on two bronze poles over the doorway, two small amber window slits high up, one short red banner on the right. Solid flat base resting on a low stone step.",
+   "file": "public/game/homeworld/city-v1/residence-vault.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/residence-vault.png"
+  },
+  {
+   "id": "residence-forge",
+   "role": "workshop facade variant B",
+   "size": "1024x1024",
+   "maxSide": 900,
+   "scene": "Subject: a small artisan workshop-house seen from the front and slightly above, the wide doorway centred at the bottom middle and glowing faintly amber from an inner forge. A squat basalt block with a flat bronze-trimmed roof, a tall square chimney stack on the left with a warm glow at its top and a thin wisp of smoke, bronze pipes running down the facade, a rack of long metal blanks and spear shafts leaning beside the door, a small anvil block in front on the right. Solid flat base.",
+   "file": "public/game/homeworld/city-v1/residence-forge.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/residence-forge.png"
+  },
+  {
+   "id": "residence-tiered",
+   "role": "residence facade variant C",
+   "size": "1024x1024",
+   "maxSide": 900,
+   "scene": "Subject: a sturdy clan dwelling seen from the front and slightly above, symmetrical, doorway centred at the bottom middle. A two-step stepped basalt mass (a small echo of a stepped pyramid) with angular battlement teeth capped in bronze, a deep doorway under a heavy carved lintel, hooks on the facade holding braided cords and the bleached horns of alien beasts, two narrow amber slits, a red banner hanging from the upper step. Solid flat base.",
+   "file": "public/game/homeworld/city-v1/residence-tiered.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/residence-tiered.png"
+  },
+  {
+   "id": "residence-tower",
+   "role": "residence facade variant D",
+   "size": "1024x1024",
+   "maxSide": 900,
+   "scene": "Subject: a narrow tower-house seen from the front and slightly above, doorway centred at the bottom middle. A tall slightly tapering basalt tower of three storeys with bronze corner ribs, a jutting upper balcony with a bronze railing, a caged bronze lantern with an amber light hanging beside the door, a sloped single-pitch roof of dark plates, a long red banner down the right side. Solid flat base, a little wider than the tower.",
+   "file": "public/game/homeworld/city-v1/residence-tower.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/residence-tower.png"
+  },
+  {
+   "id": "stair-flight",
+   "role": "district-edge stair prop",
+   "size": "1024x1024",
+   "maxSide": 800,
+   "scene": "Subject: a short, wide flight of carved basalt stairs seen from the front and slightly above, rising straight away from the viewer: seven broad steps between two low solid parapet walls capped with bronze, each parapet ending at the bottom in a squat post with a small amber lantern, worn edges on the treads, abstract carved angular grooves on the parapet faces. The bottom step is the lowest point of the image; nothing above the top step.",
+   "file": "public/game/homeworld/city-v1/stair-flight.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/stair-flight.png"
+  },
+  {
+   "id": "edge-curb",
+   "role": "district-edge curb/parapet segment prop",
+   "size": "1536x1024",
+   "maxSide": 1000,
+   "scene": "Subject: one long straight low parapet wall segment seen from the front and slightly above, running horizontally across most of the width and filling only the middle third of the height: knee-high dark basalt blocks with a continuous bronze coping on top, small amber glow slits at regular intervals along the base, two slightly taller end posts with bronze caps. Plain, modular, the same at both ends so segments can be placed side by side.",
+   "file": "public/game/homeworld/city-v1/edge-curb.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/edge-curb.png"
+  },
+  {
+   "id": "edge-bridge",
+   "role": "district-edge footbridge prop",
+   "size": "1536x1024",
+   "maxSide": 1000,
+   "scene": "Subject: a short single-span arched footbridge of dark basalt seen from the side and slightly above, spanning left to right: a shallow arch with a bronze keystone band, a flat walkway deck with low bronze railings on thick basalt posts, small amber lights in the posts, each end landing on a squared basalt abutment. Nothing under the arch (transparent).",
+   "file": "public/game/homeworld/city-v1/edge-bridge.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/edge-bridge.png"
+  },
+  {
+   "id": "lava-skiff",
+   "role": "lava skiff (thermal-caves dock), visual over the existing deck geometry",
+   "size": "1536x1024",
+   "maxSide": 1000,
+   "scene": "Subject: an original low lava barge seen in three-quarter view from the front-left and slightly above, bow pointing to the left. A long flat shallow hull built of dark basalt slabs bound by riveted bronze bands, a wide open flat deck for passengers, a raised angular bronze prow blade, a small raised steering platform at the stern on the right with a bronze console post and a long tiller pole, glowing amber heat vents and drips of orange light along the waterline of the hull, a short red pennant on the stern post. Nobody aboard. No liquid surface around it.",
+   "file": "public/game/homeworld/city-v1/lava-skiff.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/lava-skiff.png"
+  },
+  {
+   "id": "cntlip-service",
+   "role": "C'ntlip service set placed on the existing meal tables",
+   "size": "1024x1024",
+   "maxSide": 640,
+   "scene": "Subject: a ceremonial drinking service set grouped compactly on a low rectangular tray of dark wood with bronze edges, seen from the front and slightly above: one squat pot-bellied basalt jug bound with bronze bands with a long curved bronze spout and a stopper, four small drinking cups carved from dark horn with bronze rims, a small bronze ladle, a folded strip of red cloth. A faint amber sheen of liquid in the cups.",
+   "file": "public/game/homeworld/city-v1/cntlip-service.webp",
+   "sourcePng": "art-source/homeworld-city-v1/sources/cntlip-service.png"
+  }
+ ]
+}

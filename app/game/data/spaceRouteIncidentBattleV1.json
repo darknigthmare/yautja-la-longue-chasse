@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "note": "Incidents de route V159 résolus aux commandes (V1). Proposé ici : aucune source du classeur ne fixe quels incidents sont des combats, la coque adverse, ni la correspondance entre l’issue du combat et les deux choix sourcés. Seuls les incidents où un appareil armé fait face au vaisseau reçoivent l’option ; les 34 autres gardent leurs deux boutons seuls. Coques et noms sont des créations originales de ce jeu (classes de clanShipSpaceBattleV1.json).",
+  "mappingNote": "Chaque issue (victory, retreat, defeat) désigne l’un des deux choix sourcés de l’incident (0 ou 1). Le combat n’ajoute aucun effet : il enregistre ce choix, avec l’étape de trajet que ce choix ajoute déjà. Un abordage né du combat se ramène aux mêmes issues (bord pris ou tenu : victory ; grappins largués : retreat ; bord perdu : defeat). Une victoire que le clan refuse pour déshonneur (seuil honour.victoryRefusedAtMarks du combat spatial) compte comme un repli.",
+  "seedSearchLimit": 64,
+  "seedNote": "La graine vient de la sauvegarde, du voyage, de la route, de l’incident et de l’étape. Le combat spatial tire sa coque de la graine : on avance la graine d’un pas, au plus seedSearchLimit fois, jusqu’à obtenir la coque voulue.",
+  "incidents": {
+    "SPACE-E05": {
+      "kind": "poursuite",
+      "enemyClassId": "rodeur-epine",
+      "enemyName": "Rôdeur Épine « Ombre-Longue »",
+      "hint": "L’appareil qui tient ton sillage est un rôdeur armé. Tu peux prendre la barre et le forcer à lâcher prise.",
+      "outcomes": { "victory": 0, "retreat": 0, "defeat": 1 },
+      "rationale": "Chassé ou semé, le poursuivant ne tient plus la ligne : « rompre la ligne ». Battu, le vaisseau se réfugie dans une halte."
+    },
+    "SPACE-E34": {
+      "kind": "blocus",
+      "enemyClassId": "fregate-braise",
+      "enemyName": "Frégate Braise « Veille-du-Seuil »",
+      "hint": "Une frégate de garde barre le passage revendiqué. Tu peux prendre la barre et lui disputer la traversée.",
+      "outcomes": { "victory": 0, "retreat": 1, "defeat": 1 },
+      "rationale": "La garde écartée, la traversée est acquise sans détour. Replié ou battu, le vaisseau suit le détour."
+    }
+  },
+  "leftAlone": {
+    "SPACE-E25": "Défi d’un clan : le duel se lit sur un terrain et se tient « au bon lieu », plus tard. Ce n’est pas un combat de vaisseaux sur la route.",
+    "SPACE-E20": "Faune orbitale observée derrière une vitre : aucun appareil armé.",
+    "SPACE-E22": "Convoi dispersé à regrouper ou escorter : aucun assaillant n’est nommé."
+  },
+  "text": {
+    "pilot": "Piloter soi-même",
+    "summary": "Combat en temps réel aux commandes. Son issue enregistre l’un des deux choix ci-dessus :",
+    "results": { "victory": "Victoire", "retreat": "Repli", "defeat": "Défaite" },
+    "outcomeLine": "{result} : « {choice} »{delay}",
+    "delay": " (+{legs} étape)",
+    "via": { "battle": "Combat piloté", "boarding-attack": "Abordage", "boarding-defence": "Défense du bord" },
+    "report": "{via} face à {enemy} : {result}.",
+    "settle": "Consigner le rapport de combat",
+    "unsettled": "Le rapport de combat n’est pas encore consigné dans la sauvegarde. Le combat n’est pas à rejouer.",
+    "chooseBlocked": "Un combat a déjà tranché cet incident : consigne d’abord son rapport.",
+    "loading": "Le vaisseau se met en ordre de combat…"
+  }
+}

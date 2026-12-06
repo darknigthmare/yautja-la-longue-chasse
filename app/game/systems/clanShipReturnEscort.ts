@@ -45,7 +45,9 @@ export interface ClanShipReturnEscortResult {
 }
 export interface ClanShipReturnEscortTarget extends ClanShipReturnEscortObservation { label: string }
 export const CLAN_SHIP_RETURN_ESCORT_POSTS: Readonly<Record<ClanShipReturnEscortPost, ClanShipReturnEscortTarget>> = {
-  'medical-bed': { roomId: 'soins', x: 740, y: 655, label: 'Poste de contrôle médical' },
+  // The bed and its footprint moved 30 units forward with the native painted
+  // silhouette; the control post follows so both returnee flanks stay clear of it.
+  'medical-bed': { roomId: 'soins', x: 740, y: 685, label: 'Poste de contrôle médical' },
   'medical-terminal': { roomId: 'soins', x: 1030, y: 620, label: 'Poste de diagnostic du retour' },
 };
 const phases: readonly ClanShipReturnEscortPhase[] = ['accepted', 'prepared', 'escorting', 'at-medical', 'reported'];

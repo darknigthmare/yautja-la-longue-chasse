@@ -86,6 +86,8 @@ async function imageEffect(kind,check,{retry=false}={}) {
  const asset=src=>({src}),props=Object.fromEntries(Array.from({length:9},(_,i)=>[`p${i}`,asset(`/prop-${i}.png`)]));props.beacon=asset('/beacon.png');
  const readyRef={current:true};let ready=true,error='old error';
  const env={Image:ImageFixture,definition:{panorama:'/panorama.png'},regionId:'ash-marches',artAttempt:retry?1:0,youthWelcome:false,
+  // The wild region has no village/interior service host, hence no supplemental NPC art.
+  artZone:undefined,artBuildingId:undefined,URL,
   HOMEWORLD_YOUTH_PLATE_V69:asset('/youth.png'),HOMEWORLD_GROUND_ART_V64:asset('/ground.png'),HOMEWORLD_INTERIOR_ART_V64:{north:asset('/wall.png')},
   HOMEWORLD_PASSAGE_BRIDGE_V67:asset('/bridge.png'),HOMEWORLD_BUILDING_ART_V64:{hall:asset('/hall.png')},HOMEWORLD_PROP_ART_V64:props,REGION_FAUNA_ART_V68:{},
   homeworldFaunaSourceUrlsV77:()=>[],homeworldFaunaDimensionsV77:(_src,w,h)=>w===20&&h===30,

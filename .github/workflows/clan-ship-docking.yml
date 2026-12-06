@@ -89,6 +89,8 @@ jobs:
             /public/game/ships/v13/classic-predator-spaceship-top.webp
             /public/game/backgrounds/ship-hub-v4.webp
             /public/game/ship-interior/
+            /public/game/p0-sprites-20261113/props/medical-empty.png
+            /public/game/p0-sprites-20261113/structures/s01-s06.png
       - name: Include the interior artwork and shared ship services
         run: |
           node --input-type=module <<'NODE'

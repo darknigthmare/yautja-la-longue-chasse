@@ -87,7 +87,7 @@ export default function EliteRecognition({ save, onCommand, onClose, onOpenTrial
             </div>)}
           </dl>
           {evidence.disciplines.length > 0 && <p>{evidence.disciplines.map(id => MASTERY_LABELS[id]).join(" · ")}</p>}
-          {!ready && <p>Il faut la crête, le retour solitaire, deux disciplines et 5 000 points d’honneur pour poursuivre.</p>}
+          {!ready && <p>Il faut le rang Adjutant, la crête, le retour solitaire, deux disciplines et 5 000 points d’honneur pour poursuivre.</p>}
           {ready && !state?.audience && at(POSTS.entry) && <div className={styles.controls}>
             <button type="button" data-elite-audience="public" onClick={() => submit({ type: "audience", audience: "public" })}>Retour public</button>
             <button type="button" data-elite-audience="restricted" onClick={() => submit({ type: "audience", audience: "restricted" })}>Retour restreint</button>

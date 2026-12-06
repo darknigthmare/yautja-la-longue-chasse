@@ -48,7 +48,7 @@ function fixture(where,attribute){
  if(where==='dialog')root.querySelectorAll=selector=>selector==='controls'?[control]:[dialog];
  const scope=where==='dialog'?dialog:root;document.activeElement=control;
  const env={useEffect:fn=>fn(),useRef:value=>({current:value}),freshMenuPadState,menuPadStep,menuFocusIndex,
-  FOCUSABLE:'controls',adjustControl:()=>false,document,HTMLElement:Element,navigator:{getGamepads:()=>[pad]},
+  FOCUSABLE:'controls',sceneOwnsGamepadV1:()=>false,adjustControl:()=>false,document,HTMLElement:Element,navigator:{getGamepads:()=>[pad]},
   window:{requestAnimationFrame:fn=>{callback=fn;return 1;},cancelAnimationFrame(){}}};
  runInNewContext(scopeCode+';useMenuGamepad',env)({current:root},true,'test',()=>backs++);
  callback(0);scope.attribute=attribute;

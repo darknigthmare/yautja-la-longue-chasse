@@ -3,6 +3,7 @@ import type {
   ArmorId,
   CodexEntryId,
   DifficultyDefinition,
+  HuntHonorCodeDefinition,
   DifficultyId,
   GearDefinition,
   GearId,
@@ -241,6 +242,41 @@ export const ARMORS: readonly ArmorDefinition[] = [
     upgradeCosts: [250, 550],
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Hunt code (every campaign hunt)
+// ---------------------------------------------------------------------------
+
+/**
+ * Bible de campagne : « Seuls les humains armés et dignes sont des proies ; tuer
+ * des désarmés […] est une infraction jugée au tribunal » ; barème « proie non
+ * digne (malade, enceinte, désarmée, enfant) : gain annulé + infraction ».
+ * La pénalité de terrain reprend celle de « Force mesurée » (15, proposé) ; la
+ * perte de 500 à 1 500 reste celle du jugement au tribunal.
+ * Camouflage : en 1987 le Yautja tire au canon d'épaule sans se découvrir ; seuls
+ * ce tir et le corps à corps le font scintiller brièvement. L'eau le coupe
+ * toujours (dangers `revealsCloak`, vase).
+ */
+export const HUNT_HONOR_CODE: HuntHonorCodeDefinition = {
+  defenselessKill: {
+    id: "hunt-code-defenseless",
+    label: "Proie sans défense",
+    description:
+      "Ne tue jamais un humain sans arme, désarmé ou qui s'est rendu : ni honneur ni trophée, et l'acte est noté pour le tribunal.",
+    kind: "no-collateral",
+    condition: "no-defenseless-kill",
+    bonus: 0,
+    violationPenalty: 15,
+  },
+  infractionKind: "kill-defenseless-or-unworthy",
+  unarmedHumanEnemyIds: [],
+  cloakDisturbance: {
+    seconds: 0.4,
+    visibility: 0.45,
+    flickerAlpha: 0.62,
+    rangedWeaponIds: ["plasma-caster"],
+  },
+};
 
 export const DIFFICULTIES: readonly DifficultyDefinition[] = [
   {
@@ -1586,7 +1622,7 @@ export const CODEX_ENTRIES: readonly CodexEntryDefinition[] = [
     id: "cloaking-device",
     category: "technology",
     title: "Camouflage actif",
-    text: "Presque parfait à l'arrêt, le camouflage réfracte visiblement la lumière en mouvement et cède au moment d'attaquer.",
+    text: "Presque parfait à l'arrêt, le camouflage réfracte visiblement la lumière en mouvement. Il tient pendant l'attaque : un tir du canon d'épaule ou un coup de lame le fait seulement scintiller un court instant. L'eau le coupe toujours.",
   },
   {
     id: "osiris-jungle",

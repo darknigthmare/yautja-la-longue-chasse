@@ -14,7 +14,7 @@ export async function verifyDesktopNewCampaign(page, capture, checks) {
   await menu.waitFor();
   assert(await page.getByRole('button', { name: /^Continuer/ }).isDisabled());
   assert(await page.getByRole('button', { name: /^Charger une partie/ }).isDisabled());
-  await page.locator('[data-campaign-scenery]').evaluate(image => image.decode());
+  await page.locator('[data-campaign-scenery-fallback]').evaluate(image => image.decode());
   const bounds = await menu.evaluate(node => {
     const r = node.getBoundingClientRect();
     return { x: r.x, y: r.y, width: r.width, height: r.height, vw: innerWidth, vh: innerHeight, scrollWidth: document.documentElement.scrollWidth };

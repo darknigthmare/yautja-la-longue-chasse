@@ -68,7 +68,7 @@ test('all eight hunts, the Blooded rite and an owned hull gate departure indepen
   save.profile.honor = 999999; save.profile.rankId = 'elder';
   assert.equal(campaign.evaluateBuriedCradleAccess(save, SHIP, [SHIP]).allowed, false);
   save.prologue.chronicle = { version: 1, evidence: chronicle.CHRONICLE_EVIDENCE.map(({ id, sourceId }) => ({ id, sourceId })),
-    rites: chronicle.CHRONICLE_RITES.slice(0, 3).map(({ id, sourceId }) => ({ id, sourceId })), legacyRecognition: null };
+    rites: chronicle.CHRONICLE_RITES.filter(({ id }) => ['nursery-recognition', 'quatza-rij-mask-ceremony', 'blooding-mark'].includes(id)).map(({ id, sourceId }) => ({ id, sourceId })), legacyRecognition: null };
   assert.equal(chronicle.getChronicleRank(save.prologue.chronicle), 'blooded');
   assert(campaign.evaluateBuriedCradleAccess(save, SHIP, [SHIP]).allowed, 'Elite is never a prerequisite');
 });
@@ -143,7 +143,7 @@ test('autonomous acid marks or destroys the actual cargo independently of player
   // eligible chronicle that has not yet recorded a queen-hunt receipt.
   const prologue = { status: 'completed', chronicle: { version: 1,
     evidence: chronicle.CHRONICLE_EVIDENCE.filter(item => item.id !== 'first-queen-hunt').map(({ id, sourceId }) => ({ id, sourceId })),
-    rites: chronicle.CHRONICLE_RITES.slice(0, 3).map(({ id, sourceId }) => ({ id, sourceId })), legacyRecognition: null } };
+    rites: chronicle.CHRONICLE_RITES.filter(({ id }) => ['nursery-recognition', 'quatza-rij-mask-ceremony', 'blooding-mark'].includes(id)).map(({ id, sourceId }) => ({ id, sourceId })), legacyRecognition: null } };
   const hasQueenEvidence = ({ prologue }) => prologue.chronicle.evidence.some(item => item.id === 'first-queen-hunt');
   assert.equal(hasQueenEvidence(act({ ...markedReturn, prologue }, 'report')), true);
 
@@ -181,7 +181,7 @@ test('queen proof records no automatic Elite rite and no duplicate trophy econom
   const save = fresh();
   save.prologue = { status: 'completed', chronicle: { version: 1,
     evidence: chronicle.CHRONICLE_EVIDENCE.filter(item => !['first-queen-hunt', 'queen-mission-briefing'].includes(item.id)).map(({ id, sourceId }) => ({ id, sourceId })),
-    rites: chronicle.CHRONICLE_RITES.slice(0, 3).map(({ id, sourceId }) => ({ id, sourceId })), legacyRecognition: null } };
+    rites: chronicle.CHRONICLE_RITES.filter(({ id }) => ['nursery-recognition', 'quatza-rij-mask-ceremony', 'blooding-mark'].includes(id)).map(({ id, sourceId }) => ({ id, sourceId })), legacyRecognition: null } };
   let next = act(act(save, 'prepare'), 'depart');
   assert(next.prologue.chronicle.evidence.some(item => item.id === 'queen-mission-briefing'));
   next = act(act(next, 'extract', { progress: completedProgress(true) }), 'report');

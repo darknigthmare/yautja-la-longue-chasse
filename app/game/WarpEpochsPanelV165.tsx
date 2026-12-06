@@ -30,6 +30,7 @@ import WarpAirfieldScene from "./WarpAirfieldScene";
 import WarpGreybackScene from "./WarpGreybackScene";
 import WarpBranchEncounterV165 from "./WarpBranchEncounterV165";
 import WarpContractSceneR2 from "./WarpContractSceneR2";
+import WarpBranchActionChooserV1 from "./WarpBranchActionChooserV1";
 import { warpContractRoute, type WarpContractBranch } from "./systems/warpContractsR2";
 import { isWarpEncounterBranch, warpEncounterView, type WarpEncounterBranch } from "./systems/warpBranchEncounterV165";
 import { readWarpFieldRecord, W05_AIRFIELD_JOURNAL, WGB_GREYBACK_JOURNAL } from "./systems/warpFieldJournalV165";
@@ -144,9 +145,9 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       </article>;
     }
     return state.activeTripBranchId === branch
-      ? <WarpBranchEncounterV165 key={state.activeWarpTripId} branch={branch} record={visit.branchEncounter}
+      ? <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="encounter" branch={branch} state={state} identity={save} onApply={apply}><WarpBranchEncounterV165 key={state.activeWarpTripId} branch={branch} record={visit.branchEncounter}
           identity={save} onAction={action => apply(advanceWarpBranchEncounterV165(state, branch, action))}
-          onRetreat={() => apply(returnFromWarpV165(state))} />
+          onRetreat={() => apply(returnFromWarpV165(state))} /></WarpBranchActionChooserV1>
       : <p>Engage un nouveau voyage dans cette branche pour suivre le relevé jusqu’au champion.</p>;
   };
   const renderContracts = (branch: WarpContractBranch) => {
@@ -174,7 +175,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
     </article>;
   };
   const conditionRows = [
-    ["blooded", "Rang Blooded"], ["ship", "Vaisseau personnel possédé"], ["adjutant", "Fonction Adjutant"],
+    ["blooded", "Rang Blooded"], ["ship", "Vaisseau personnel possédé"], ["adjutant", "Rang Adjutant"],
     ["quest", "Quête commune réussie"], ["module", "Module installé"],
   ] as const;
 
@@ -205,7 +206,7 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       <h3>Quête commune (R2-M030 → R2-M032)</h3>
       {spatialRoute && <>
         {!canWork && commonView.section !== "ready" && <p className={styles.missing}>
-          L’accès à l’observatoire exige Blooded, le dossier Adjutant et la coque remise au chantier naval.
+          L’accès à l’observatoire exige Blooded, le rang Adjutant et la coque remise au chantier naval.
         </p>}
         <WarpCommonSceneR2 key={commonView.section} view={commonView} identity={save} disabled={!canWork}
           onCommand={command => apply(advanceWarpCommonRouteV165(state, ctx, hull?.instanceId, command))} />
@@ -244,8 +245,8 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       {state.activeWarpTripId && <p>Voyage {state.activeWarpTripId} engagé vers {state.activeTripBranchId}. Le retour reste réservé même si une condition de départ se perd.</p>}
       {state.firstSurveyR2?.stage === "complete" ? <p className={styles.ok} data-warp-survey-complete>
         Le relevé du col est archivé. {state.firstSurveyR2.nicheVisited ? "L’alcôve figure dans le rapport." : "Retour direct par la fenêtre."}
-      </p> : inW02 && <WarpSurveySceneR2 key={state.activeWarpTripId} survey={state.firstSurveyR2} identity={save}
-        onAction={action => apply(advanceWarpSurveyR2(state, action))} />}
+      </p> : inW02 && <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="survey" state={state} identity={save} onApply={apply}><WarpSurveySceneR2 key={state.activeWarpTripId} survey={state.firstSurveyR2} identity={save}
+        onAction={action => apply(advanceWarpSurveyR2(state, action))} /></WarpBranchActionChooserV1>}
     </div>
 
     {(inW01 || fjord?.returned) && <div className={styles.section} data-warp-w01>
@@ -254,20 +255,20 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
         <h4>Registre du vaisseau · Une voile dans la brume</h4>
         <p>{W01_FJORD_ROUTES[fjord.route].label} · {W01_FJORD_ROUTES[fjord.route].finding}</p>
         <p>Voyage {fjord.tripId} · Retour par la fenêtre réservée</p>
-      </article> : <WarpFjordScene key={state.activeWarpTripId} record={fjord} identity={save}
-        onAction={action => apply(advanceWarpFjordW01(state, action))} />}
+      </article> : <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="fjord" state={state} identity={save} onApply={apply}><WarpFjordScene key={state.activeWarpTripId} record={fjord} identity={save}
+        onAction={action => apply(advanceWarpFjordW01(state, action))} /></WarpBranchActionChooserV1>}
       {fortress?.stage === "returned" ? <article data-warp-fortress-register>
         <h4>Registre du vaisseau · La forteresse des marées</h4>
         <p>Les marques de relève relient la halle du guet à la tour du guerrier.</p>
         <p>Voyage {fortress.tripId} · Retour par la fenêtre réservée</p>
-      </article> : inW01 && fjord?.returned ? <WarpFortressScene key={state.activeWarpTripId} record={fortress}
-        route={fjord.route} identity={save} onAction={action => apply(advanceWarpFortressW01(state, action))} />
+      </article> : inW01 && fjord?.returned ? <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="fortress" state={state} identity={save} onApply={apply}><WarpFortressScene key={state.activeWarpTripId} record={fortress}
+        route={fjord.route} identity={save} onAction={action => apply(advanceWarpFortressW01(state, action))} /></WarpBranchActionChooserV1>
         : fjord?.returned && <p>Engage un nouveau voyage W-01 pour atteindre la forteresse avec ce relevé.</p>}
       {cliffArchived ? <article data-warp-cliff-register>
         <h4>Registre du vaisseau · Le champion de la falaise</h4>
         <p>Agrafe du guet scellée · {cliff.tripId} · Retour par la fenêtre réservée.</p>
-      </article> : fortress?.stage === "returned" && (inW01 && fjord ? <WarpCliffScene key={state.activeWarpTripId}
-        record={cliff} identity={save} onAction={action => apply(advanceWarpCliffW01(state, action))} />
+      </article> : fortress?.stage === "returned" && (inW01 && fjord ? <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="cliff" state={state} identity={save} onApply={apply}><WarpCliffScene key={state.activeWarpTripId}
+        record={cliff} identity={save} onAction={action => apply(advanceWarpCliffW01(state, action))} /></WarpBranchActionChooserV1>
         : <p>Le relevé de la halle indique une troisième visite au guet de la falaise.</p>)}
     </div>}
 
@@ -276,8 +277,8 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       {harbor?.stage === "returned" ? <article data-warp-harbor-register data-harbor-alerted={String(harbor.alerted)}>
         <h4>Registre du vaisseau · Signal d’amarrage</h4>
         <p>{harbor.alerted ? "Relevé par le ponton bas" : "Relevé par le quai principal"} · Voyage {harbor.tripId}</p>
-      </article> : <WarpHarborScene key={state.activeWarpTripId} record={harbor} alerted={warpHarborAlertedW03(state)}
-        identity={save} onAction={action => apply(advanceWarpHarborW03(state, action))} />}
+      </article> : <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="harbor" state={state} identity={save} onApply={apply}><WarpHarborScene key={state.activeWarpTripId} record={harbor} alerted={warpHarborAlertedW03(state)}
+        identity={save} onAction={action => apply(advanceWarpHarborW03(state, action))} /></WarpBranchActionChooserV1>}
       {renderEncounter(W03_HARBOR_BRANCH, harbor?.stage === "returned")}
       {renderContracts(W03_HARBOR_BRANCH)}
     </div>}
@@ -287,8 +288,8 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       {plains?.stage === "returned" ? <article data-warp-plains-register>
         <h4>Registre du vaisseau · La piste sous le vent</h4>
         <p>Empreintes de la coulée et piste de la lisière · Voyage {plains.tripId}</p>
-      </article> : <WarpPlainsScene key={state.activeWarpTripId} record={plains}
-        identity={save} onAction={action => apply(advanceWarpPlainsW04(state, action))} />}
+      </article> : <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="plains" state={state} identity={save} onApply={apply}><WarpPlainsScene key={state.activeWarpTripId} record={plains}
+        identity={save} onAction={action => apply(advanceWarpPlainsW04(state, action))} /></WarpBranchActionChooserV1>}
       {renderEncounter(W04_PLAINS_BRANCH, plains?.stage === "returned")}
       {renderContracts(W04_PLAINS_BRANCH)}
     </div>}
@@ -298,8 +299,8 @@ export default function WarpEpochsPanelV165({ save, shipContext = { personalShip
       {airfield?.stage === "returned" ? <article data-warp-airfield-register>
         <h4>Registre du vaisseau · Le carnet des trois feux</h4>
         <p>Carnet du hangar et trois repères aériens · Voyage {airfield.tripId}</p>
-      </article> : <WarpAirfieldScene key={state.activeWarpTripId} record={airfield}
-        identity={save} onAction={action => apply(advanceWarpAirfieldW05(state, action))} />}
+      </article> : <WarpBranchActionChooserV1 key={state.activeWarpTripId ?? "none"} sceneId="airfield" state={state} identity={save} onApply={apply}><WarpAirfieldScene key={state.activeWarpTripId} record={airfield}
+        identity={save} onAction={action => apply(advanceWarpAirfieldW05(state, action))} /></WarpBranchActionChooserV1>}
       {renderEncounter(W05_AIRFIELD_JOURNAL.branch, airfield?.stage === "returned")}
     </div>}
 

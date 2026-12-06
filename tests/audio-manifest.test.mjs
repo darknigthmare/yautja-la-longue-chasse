@@ -20,7 +20,7 @@ test("inventory covers every declared effect, biome and music context without re
     "vacuum-step", "vacuum-impact", "vacuum-energy",
     "vacuum-field-warning", "vacuum-field-active", "vacuum-field-clear",
   ].sort(), "the declared optional slots retain every native effect, including pod, field, canopy and vacuum events");
-  assert.equal(expected.filter(slot => slot.category === "ambience").length, 10);
+  assert.equal(expected.filter(slot => slot.category === "ambience").length, 11);
   assert.equal(expected.filter(slot => slot.category === "music").length, 9);
   await fixture(async root => {
     const result = await buildAudioManifest({ root: path.join(root, "absent"), slots, write: false });
