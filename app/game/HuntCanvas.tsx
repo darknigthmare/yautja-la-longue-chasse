@@ -121,6 +121,8 @@ import {
   type HunterBodyPartId,
 } from "./hunterVisuals";
 import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
+import { hunterNativeAccessoryForCutSource, hunterNativeAccessorySourceTransform,
+  hunterNativeAccessoryTransform, loadHunterNativeAccessory } from "./hunterNativeAccessories";
 import { hunterBodyPartColorV62, hunterBodyPartClipV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_SOURCE_ROOT as HUNTER_DREAD_ROOT, solveHunterDreadsV63, solveHunterSideDreadsV145, stepHunterDreadsV63 } from "./hunterDreadsV63";
 import { chromaticCanvasSourceV113 } from "./hunterChromaticCanvasV113";
@@ -4089,6 +4091,15 @@ function drawRegisteredLayer(
   options: RegisteredLayerOptions = {},
 ): boolean {
   if (!image) return false;
+  const nativeAccessory = hunterNativeAccessoryForCutSource(image.src);
+  if (nativeAccessory) {
+    // The PNG already contains its master's fit. Keep the existing source-space
+    // animation (including hinges and blade travel), then remove that baked fit.
+    options = { ...options, placement: nativeAccessory.placement,
+      registration: hunterNativeAccessoryTransform(nativeAccessory, hunterNativeAccessorySourceTransform(options)),
+      translateX: 0, translateY: 0, pivot: undefined, rotation: undefined,
+      scale: undefined, scaleX: undefined, scaleY: undefined };
+  }
   const matrix = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId);
   // V146: a piece colour replaces the channel colour for this layer only.
   const biomask = options.chromatics?.channel === "biomask" ? options.chromatics.appearance : null;
@@ -5085,7 +5096,8 @@ function drawHunterLayered(
   // Gantelet (V145) : l'ordinateur passe sur l'avant-bras AVANT, les lames
   // sur l'avant-bras arrière ; le lid pivote toujours sur sa charnière source.
   const gauntletPlacement = (image: HTMLImageElement | null): RegisteredLayerOptions => {
-    const registered = !!image && isGauntletRigSpriteV139(image.src);
+    const native = image ? hunterNativeAccessoryForCutSource(image.src) : null;
+    const registered = !!image && (isGauntletRigSpriteV139(image.src) || native?.key.startsWith("gauntlet-factory-") === true);
     return {
       registration: gauntletFrontArmMatrixV145(appearance.bodyMorphId, registered),
       pieceTint: registered ? undefined : { appearance, piece: "gauntlet" },
@@ -12853,6 +12865,14 @@ export default function HuntCanvas({
         }),
       );
     };
+    const queueAccessoryImage = (
+      morph: HunterAppearance["bodyMorphId"], path: string,
+      assign: (image: HTMLImageElement | null) => void,
+    ) => {
+      loadTasks.push(loadHunterNativeAccessory(morph, path, loadImage).then(image => {
+        if (alive) assign(image);
+      }));
+    };
     queueHuntEffectsV209(mission.id, assets.huntEffectsV209, queueImage);
     const environmentPropLoads = new Map<string, Promise<void>>();
     const worldScreenLayout = worldScreensFor(mission.id);
@@ -12986,6 +13006,7 @@ export default function HuntCanvas({
       const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterCoveredHead: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
         hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null },
+        hunterPlasma: { ...assets.hunterPlasma }, hunterWristblades: { ...assets.hunterWristblades },
         hunterProducedArsenal: {}, hunterUserVariants: {}, hunterWeapons: { ...assets.hunterWeapons }, hunterGear: { ...assets.hunterGear } };
       assets.insertionCompanions[member.id] = { appearance: look, loadout: kit, assets: bank };
       queueProducedArsenalRuntime(look, kit, bank, queueImage);
@@ -13010,7 +13031,11 @@ export default function HuntCanvas({
       for (const [part, path] of Object.entries(paths) as [HunterArmorAssetId, string][])
         queueImage(path, image => { bank.hunterArmor[part] = image; });
       for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.gauntlet) as [HunterGauntletAssetId, string][])
-        queueImage(path, image => { bank.hunterGauntlet[part] = image; });
+        queueAccessoryImage(look.bodyMorphId, path, image => { bank.hunterGauntlet[part] = image; });
+      for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.plasma))
+        if (part !== "laser") queueAccessoryImage(look.bodyMorphId, path, image => { bank.hunterPlasma[part as HunterPlasmaAssetId] = image; });
+      for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.wristblades) as [HunterWristbladeAssetId, string][])
+        queueAccessoryImage(look.bodyMorphId, path, image => { bank.hunterWristblades[part] = image; });
       for (const weapon of ['combistick', 'combistick-folded'] as const)
         queueImage(hunterRegisteredAssetPath('weapons', weapon), image => { bank.hunterWeapons[weapon] = image; });
       for (const gear of kit.gearIds)
@@ -13041,7 +13066,7 @@ export default function HuntCanvas({
       [keyof typeof HUNTER_EQUIPMENT_V3.plasma, string]
     >) {
       if (moduleId === "laser") continue;
-      queueImage(path, (image) => {
+      queueAccessoryImage(appearance.bodyMorphId, path, (image) => {
         assets.hunterPlasma[moduleId] = image;
       });
     }
@@ -13052,14 +13077,15 @@ export default function HuntCanvas({
       // Draws the same registered source as HunterRigPreview. Only a missing
       // image falls back to the V3 generic; never mutate PlayerState / stats.
       loadTasks.push(
-        loadGauntletRigPartV141(gauntletVisualId,moduleId,loadImage,legacyPath,gauntletColors)
+        loadGauntletRigPartV141(gauntletVisualId,moduleId,
+          source => loadHunterNativeAccessory(appearance.bodyMorphId, source, loadImage), legacyPath, gauntletColors)
           .then(image=>{if(alive) assets.hunterGauntlet[moduleId]=image;}),
       );
     }
     for (const [moduleId, path] of Object.entries(
       HUNTER_EQUIPMENT_V3.wristblades,
     ) as Array<[HunterWristbladeAssetId, string]>) {
-      queueImage(path, (image) => {
+      queueAccessoryImage(appearance.bodyMorphId, path, (image) => {
         assets.hunterWristblades[moduleId] = image;
       });
     }

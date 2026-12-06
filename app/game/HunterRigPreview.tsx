@@ -56,6 +56,8 @@ import { hunterBuildPreviewAxesV186, HUNTER_BUILD_PREVIEW_FIDELITY_V186 } from "
 import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from "./hunterMountedPose";
 import { mountedGripHandSelections, nativeMountedGripHand } from "./mountedGripHands";
+import { mountedBodyProfileFor, mountedBodyProfileLayers } from "./mountedBodyProfiles";
+import { hunterNativeAccessoryForSource, hunterNativeAccessoryTransform } from "./hunterNativeAccessories";
 import { mountedHunterCarryLayers } from "./hunterMountedCarry";
 import {
   HUNTER_RIG_CANVAS,
@@ -107,8 +109,12 @@ export interface HunterRigPreviewProps {
   userMaskFrame?: { readonly partId: string; readonly src: string; readonly placement: HunterLayerPlacement };
   /** Registered closed hands for the currently selected native hands or modular gloves. */
   mountedGripHands?: boolean;
+  /** Continuous owned profile blend supplied only by the mounted solver. */
+  mountedBodyProfileAmount?: number;
   /** Keep hand weapons stowed on their own rig, freeing both hands for the saddle. */
   mountedCarry?: boolean;
+  /** Optional physical strand angles supplied by the existing Homeworld simulation. */
+  dreadAngles?: readonly number[];
 }
 
 const ARMOR_LABEL: Record<ArmorId, string> = {
@@ -383,10 +389,13 @@ export function HunterRigPreview({
   layerVisibility = "all",
   userMaskFrame,
   mountedGripHands = false,
+  mountedBodyProfileAmount = 0,
   mountedCarry = false,
+  dreadAngles,
 }: HunterRigPreviewProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState<HunterPreviewViewport | null>(null);
+  const [failedAccessoryCuts, setFailedAccessoryCuts] = useState<Readonly<Record<string, true>>>({});
   useEffect(() => {
     if (framing !== "contain" || !viewportRef.current) return;
     const element = viewportRef.current;
@@ -415,8 +424,17 @@ export function HunterRigPreview({
     path: string, matrix: AffineMatrix, zIndex: number, slot: string, filter?: string,
     opacity?: number, placement?: HunterLayerPlacement, clipPath?: string,
   ): React.ReactNode => {
+    const accessory = hunterNativeAccessoryForSource(appearance.bodyMorphId, path);
+    const cut = accessory && !failedAccessoryCuts[accessory.src] ? accessory : null;
+    if (cut) {
+      path = cut.src;
+      matrix = hunterNativeAccessoryTransform(cut, matrix);
+      placement = cut.placement;
+      clipPath = undefined;
+    }
     includeFrameLayer(matrix, placement, opacity);
-    const base = registeredLayerBase(path, matrix, zIndex, slot, filter, opacity, placement, clipPath);
+    const base = registeredLayerBase(path, matrix, zIndex, slot, filter, opacity, placement, clipPath,
+      cut ? () => setFailedAccessoryCuts(current => current[cut.src] ? current : { ...current, [cut.src]: true }) : undefined);
     const piece: HunterPieceIdV146 | null = slot.startsWith("caster-") && !slot.includes("laser") ? "caster"
       : slot === "blade-housing" || slot === "wristblades" ? "wristblades"
       : slot.startsWith("weapon-") ? "weapons"
@@ -474,7 +492,8 @@ export function HunterRigPreview({
   const [failedUserAssets, setFailedUserAssets] = useState<Readonly<Record<string, true>>>({});
   const selectedUserVariant = userHunterVariantById(normalizeUserHunterVariant(appearance.userVariant)?.variantId);
   const gripHands = mountedGripHands ? mountedGripHandSelections(appearance) : [];
-  const userLayers = userHunterVariantLayers(appearance, frame, maskWorn)
+  const bodyProfile = mountedBodyProfileAmount > 0 && rigFrame ? mountedBodyProfileFor(appearance) : null;
+  const userLayers = mountedBodyProfileLayers(userHunterVariantLayers(appearance, frame, maskWorn), frame, bodyProfile, mountedBodyProfileAmount)
     .filter(layer => !gripHands.some(hand => hand.hidesAnatomy && hand.bone === layer.part.bone && layer.part.slot.startsWith("hand-")))
     .map(layer => {
       const grip = gripHands.find(hand => hand.asset.sourcePartId === layer.part.id)?.asset;
@@ -484,6 +503,12 @@ export function HunterRigPreview({
     });
   const userVariantFailed = userLayers.some(layer => failedUserAssets[layer.part.src]);
   const userVariantActive = !!selectedUserVariant && !userVariantFailed;
+  const userLayerGroups = new Map<string, typeof userLayers>();
+  for (const layer of userLayers.filter(layer => hunterMountedBoneVisible(layer.part.bone, layerVisibility))) {
+    const group = userLayerGroups.get(layer.part.id);
+    if (group) group.push(layer);
+    else userLayerGroups.set(layer.part.id, [layer]);
+  }
   if (userVariantActive) frame = retargetUserHunterRigFrame(appearance, frame);
   const stowedWeapons = mountedCarry ? mountedHunterCarryLayers(appearance, weaponIds, frame) : [];
 
@@ -679,21 +704,31 @@ export function HunterRigPreview({
           return next;
         })} style={{ marginInlineStart: "8px", cursor: "pointer", pointerEvents: "auto" }}>Réessayer les pièces</button>
       </span>}
-      {userVariantActive && userLayers.filter(layer => hunterMountedBoneVisible(layer.part.bone, layerVisibility)).map(layer => {
-        includeFrameLayer(layer.matrix, layer.part.placement);
-        return registeredLayerBase(layer.part.src, layer.matrix, layer.part.z,
-          `user-variant-${layer.part.slot}`, undefined, undefined, layer.part.placement, undefined,
-          () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }),
-          () => setFailedUserAssets(current => {
-            if (!current[layer.part.src]) return current;
-            const next = { ...current };
-            delete next[layer.part.src];
-            return next;
-          }));
+      {userVariantActive && [...userLayerGroups].map(([partId, layers]) => {
+        const blending = layers.length > 1;
+        const images = layers.map(layer => {
+          includeFrameLayer(layer.matrix, layer.part.placement, layer.opacity);
+          return <span key={layer.renderKey} data-mounted-body-layer={layer.renderKey}
+            style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>
+            {registeredLayerBase(layer.part.src, layer.matrix, layer.part.z,
+            `user-variant-${layer.part.slot}`, undefined, blending ? 1 : layer.opacity, layer.part.placement, undefined,
+            () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }),
+            () => setFailedUserAssets(current => {
+              if (!current[layer.part.src]) return current;
+              const next = { ...current };
+              delete next[layer.part.src];
+              return next;
+            }))}</span>;
+        });
+        // Add premultiplied samples only within this part. Source-over between
+        // two half-opacity views would make opaque overlap 25% transparent.
+        // Isolation keeps the neighboring armor, limbs and mount out of the sum.
+        return blending ? <span key={partId} data-mounted-body-crossfade={partId}
+          style={{ ...fullCanvasImage, zIndex: layers[0].part.z, isolation: "isolate" }}>{images}</span> : images;
       })}
 
       {!userVariantActive && hunterMountedBoneVisible("head", layerVisibility) && solveHunterDreadsV63(frame, appearance.bodyMorphId, appearance.dreadStyleId, appearance.headStyleId,
-        HUNTER_DREAD_STRANDS_V63.map((_, index) => Math.max(-.13, Math.min(.34, speed / 1100 + verticalVelocity / 8000)) + Math.sin(phase * Math.PI * 2 + index) * .018)
+        dreadAngles ?? HUNTER_DREAD_STRANDS_V63.map((_, index) => Math.max(-.13, Math.min(.34, speed / 1100 + verticalVelocity / 8000)) + Math.sin(phase * Math.PI * 2 + index) * .018)
       ).map((strand, index) => {
         includeFrameLayer(strand.matrix);
         return (
@@ -823,7 +858,7 @@ export function HunterRigPreview({
 
       {/* V145 side dreadlocks: in front of the near shoulder, under a worn biomask. */}
       {!userVariantActive && hunterMountedBoneVisible("head", layerVisibility) && solveHunterSideDreadsV145(frame, appearance.bodyMorphId, appearance.dreadStyleId, appearance.headStyleId,
-        HUNTER_DREAD_STRANDS_V63.map((_, index) => Math.max(-.13, Math.min(.34, speed / 1100 + verticalVelocity / 8000)) + Math.sin(phase * Math.PI * 2 + index) * .018)
+        dreadAngles ?? HUNTER_DREAD_STRANDS_V63.map((_, index) => Math.max(-.13, Math.min(.34, speed / 1100 + verticalVelocity / 8000)) + Math.sin(phase * Math.PI * 2 + index) * .018)
       ).map((strand, index) => {
         includeFrameLayer(strand.matrix);
         return (

@@ -17,6 +17,7 @@ const { outputFiles } = await build({
     'export { defaultSave } from "./app/game/save.ts";',
     'export * from "./app/game/producedArsenal.ts";',
     'export * from "./app/game/hunterRig.ts";',
+    'export * from "./app/game/hunterNativeAccessories.ts";',
     'export { HUNTER_WEAPONS_V3 } from "./app/game/hunterVisuals.ts";',
     'export { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./app/game/systems/huntSystems.ts";',
   ].join("\n"), resolveDir: root, loader: "ts" },

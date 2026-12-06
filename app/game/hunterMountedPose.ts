@@ -3,6 +3,7 @@ import { HUNTER_RIG_BONE_ORDER, multiplyAffine, solveHunterRig, transformPoint,
 import { retargetUserHunterRigFrame, userHunterVariantParts } from "./userHunterVariants";
 import footContacts from "./data/mountedHunterContactOffsets.json";
 import { mountedGripHandSelections, mountedHunterUsesGrip } from "./mountedGripHands";
+import { applyMountedBodyProfileAttachments, mountedBodyProfileAmount, mountedBodyProfileFor } from "./mountedBodyProfiles";
 import type { HunterAppearance } from "./types";
 import type { MountedRiderAction, UserMountAnchors } from "./userHunterMountAnimations";
 
@@ -67,6 +68,8 @@ export interface MountedHunterPoseInput {
   readonly phase?: number;
   readonly seatAmount?: number;
   readonly hurtAmount?: number;
+  /** Inspection can compare the original art with the complete owned profile. */
+  readonly bodyProfile?: boolean;
 }
 export interface MountedHunterPose {
   readonly frame: HunterRigFrame;
@@ -74,6 +77,8 @@ export interface MountedHunterPose {
   readonly targets: Readonly<Record<MountedRiderContact, RigPoint>>;
   readonly contactError: Readonly<Record<MountedRiderContact, number>>;
   readonly seatAmount: number;
+  readonly bodyProfileId: string | null;
+  readonly bodyProfileAmount: number;
 }
 const clamp = (value: number, low = 0, high = 1): number => Math.max(low, Math.min(high, value));
 const smooth = (value: number): number => { const t = clamp(value); return t * t * (3 - 2 * t); };
@@ -91,7 +96,7 @@ function rebuild(frame: HunterRigFrame): void {
 
 /** Solve joint rotations only. A target beyond the authored limbs is clamped and reported, never stretched. */
 function solveLimb(frame: HunterRigFrame, upper: HunterRigBoneId, lower: HunterRigBoneId, end: HunterRigBoneId,
-  target: RigPoint, contact: RigPoint, scale: number, bend: -1 | 1, endAngle: number): void {
+  target: RigPoint, contact: RigPoint, scale: number, bend: -1 | 1, endAngle: number, straightenForBranch = 0): void {
   const parent = PARENTS[upper]!;
   const parentAngle = Math.atan2(frame.bones[parent].b, frame.bones[parent].a);
   const origin = transformPoint(frame.bones[upper], { x: 0, y: 0 });
@@ -116,8 +121,16 @@ function solveLimb(frame: HunterRigFrame, upper: HunterRigBoneId, lower: HunterR
   const wrist = { x: target.x - (cos * contact.x - sin * contact.y) * scale,
     y: target.y - (sin * contact.x + cos * contact.y) * scale };
   const dx = wrist.x - origin.x, dy = wrist.y - origin.y;
-  const distance = clamp(Math.hypot(dx, dy), Math.abs(l1 - l2) + .001, l1 + l2 - .001);
+  let distance = clamp(Math.hypot(dx, dy), Math.abs(l1 - l2) + .001, l1 + l2 - .001);
   const direction = Math.atan2(dy, dx);
+  if (straightenForBranch > 0) {
+    // During the initial approach, open fingers can move a little to let the
+    // two IK branches meet at actual full extension. This changes their path,
+    // never either segment length, and is finished before the saddle is held.
+    distance += (l1 + l2 - distance) * clamp(straightenForBranch);
+    target.x = origin.x + Math.cos(direction) * distance + (cos * contact.x - sin * contact.y) * scale;
+    target.y = origin.y + Math.sin(direction) * distance + (sin * contact.x + cos * contact.y) * scale;
+  }
   const shoulderOffset = Math.acos(clamp((l1 * l1 + distance * distance - l2 * l2) / (2 * l1 * distance), -1, 1));
   const firstAngle = direction - bend * shoulderOffset;
   const elbow = { x: origin.x + Math.cos(firstAngle) * l1, y: origin.y + Math.sin(firstAngle) * l1 };
@@ -151,6 +164,12 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
   // This owned retargeted frame keeps the existing retarget marker. Rendering must not
   // apply a variant's bind spacing twice after solving its contact constraints.
   const frame = retargetUserHunterRigFrame(input.appearance, solveHunterRig({ pose: "idle", facing: 1, phase: 0 }));
+  const bodyProfile = input.bodyProfile === false ? null : mountedBodyProfileFor(input.appearance);
+  const profileAmount = bodyProfile ? mountedBodyProfileAmount(amount) : 0;
+  if (bodyProfile && profileAmount > 0) {
+    applyMountedBodyProfileAttachments(frame, bodyProfile, profileAmount);
+    rebuild(frame);
+  }
   const { saddle, ground } = input.anchors;
   const standX = saddle.x - 130 * scale;
   const naturalSeatHeight = Math.max(
@@ -184,7 +203,14 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
     frame.localMatrices.head = rotateLocal(frame.localMatrices.head, -torsoLean * .65);
     rebuild(frame);
     solveLimb(frame, "armBackUpper", "armBackLower", "handBack", targets.handFront, contactOffsets.handFront, scale, -1, -.12);
-    solveLimb(frame, "armFrontUpper", "armFrontLower", "handFront", targets.handBack, contactOffsets.handBack, scale, 1, -.12);
+    // The projected far shoulder needs the elbow down beside the torso. Its
+    // original near-straight standing arm passes through exact extension at
+    // 3% of installation, then folds on that side. The same seat coordinate
+    // reverses this path during dismount; there is no switch at the art blend.
+    const farBend = bodyProfile && amount > .03 ? -1 : 1;
+    const approachExtension = bodyProfile && amount > 0 && amount < .06 ? Math.sin(amount / .06 * Math.PI) ** 2 : 0;
+    solveLimb(frame, "armFrontUpper", "armFrontLower", "handFront", targets.handBack, contactOffsets.handBack, scale,
+      farBend, -.12, approachExtension);
     return Math.max(...(["handBack", "handFront"] as const).map(bone => {
       const point = transformPoint(frame.bones[MOUNTED_CONTACT_BONES[bone]], contactOffsets[bone]);
       return Math.hypot(point.x - targets[bone].x, point.y - targets[bone].y);
@@ -244,5 +270,6 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
     [key, transformPoint(frame.bones[MOUNTED_CONTACT_BONES[key]], contactOffsets[key])])) as Record<MountedRiderContact, RigPoint>;
   const contactError = Object.fromEntries((Object.keys(contacts) as MountedRiderContact[]).map(key =>
     [key, Math.hypot(contacts[key].x - targets[key].x, contacts[key].y - targets[key].y)])) as Record<MountedRiderContact, number>;
-  return { frame, contacts, targets, contactError, seatAmount: amount };
+  return { frame, contacts, targets, contactError, seatAmount: amount,
+    bodyProfileId: profileAmount > 0 ? bodyProfile!.id : null, bodyProfileAmount: profileAmount };
 }

@@ -20,7 +20,35 @@
   ],
   "notComplete": [
     "Corps découverts fidèles des variantes noir-rouge et mécanique bleu acier",
-    "Arme à feu complète de la référence bleu acier : source tronquée"
+    "Arme à feu complète de la référence bleu acier : source tronquée",
+    "Nouvelle anatomie trois quarts du cavalier rhino : génération refusée, aucun profil activé",
+    "Nouvelles anatomies trois quarts des six corps natifs : non produites par le raccord de leurs accessoires"
+  ],
+  "missingMountedProfiles": [
+    {
+      "id": "series02-rhino-mounted-three-quarter",
+      "ownerId": "series02-rhino-rider",
+      "status": "anatomy-generation-blocked",
+      "outputFile": null,
+      "runtimeProfileIntegrated": false,
+      "existingArtPreserved": true,
+      "generationEventFile": "production/mounted-perspective-20261206/rhino/generation-event.json",
+      "reason": "La nouvelle base anatomique trois quarts a été refusée par le générateur. Aucune autre tentative ni autre voie de génération n’a été utilisée pour cette anatomie ; le cavalier rhino conserve son rendu existant."
+    },
+    {
+      "id": "native-mounted-three-quarter",
+      "owners": [
+        "classic",
+        "elder",
+        "super",
+        "feral",
+        "huntress",
+        "young"
+      ],
+      "status": "not-produced",
+      "runtimeProfileIntegrated": false,
+      "reason": "Les six corps et leurs anatomies existantes sont conservés. Les 78 accessoires publiés sont des copies exactes des anciennes découpes de masters équipés, pas de nouvelles anatomies trois quarts."
+    }
   ],
   "artValidation": "generated-unvalidated; all images remain candidates, not certified 1:1",
   "updatedAt": "2026-12-06",
@@ -97,6 +125,80 @@
       "originalHandsPreserved": true,
       "unsupportedSelectedHands": "existing-sprite-fallback",
       "certifiedOneToOne": false
+    },
+    {
+      "id": "native-accessories-master-cutouts",
+      "status": "generated-unvalidated",
+      "nativeBodies": 6,
+      "runtimeAccessoryCutouts": 78,
+      "uniquePngHashes": 33,
+      "newDrawings": 0,
+      "runtimeManifest": "app/game/hunterNativeAccessoryData.json",
+      "report": "production/mounted-perspective-20261206/native-accessories/README.md",
+      "integration": [
+        "dom-rig-and-mounted-passes",
+        "hunt-canvas-and-companion-banks",
+        "homeworld-native-player-explicit-loadout"
+      ],
+      "homeworldFullSelectedEquipment": true,
+      "homeworldExplicitDreadAnglesPreserved": true,
+      "originalPixelsAndWeaponIdentitiesPreserved": true,
+      "newCharacters": 0,
+      "newMounts": 0,
+      "newAnimationCycles": 0,
+      "certifiedOneToOne": false
+    },
+    {
+      "id": "biomech-mounted-three-quarter",
+      "ownerId": "series02-biomech-rider",
+      "status": "generated-unvalidated",
+      "runtimeManifest": "app/game/data/mountedHunterBodyProfiles.json",
+      "report": "production/mounted-perspective-20261206/biomech/README.md",
+      "layers": [
+        "head",
+        "torso",
+        "pelvis",
+        "shoulder-back",
+        "shoulder-front",
+        "dreads",
+        "chest",
+        "belt"
+      ],
+      "layerCount": 8,
+      "projectedProximalAttachments": true,
+      "originalLimbLengthsAndContactsPreserved": true,
+      "blend": {
+        "input": "seatAmount",
+        "start": 0.62,
+        "end": 1,
+        "easing": "smoothstep",
+        "scope": "profile-images-and-proximal-attachments; the mounting gesture can move before this threshold"
+      },
+      "criticalBorrowedParts": "complete-original-view-fallback",
+      "falmerMask": "complete-original-view-fallback",
+      "removedEquipment": "remains-absent",
+      "missingImage": "loading-error-with-retry; no-partial-profile",
+      "newCharacters": 0,
+      "newMounts": 0,
+      "newAnimationCycles": 0,
+      "certifiedOneToOne": false
     }
-  ]
+  ],
+  "currentContinuationValidation": {
+    "lot": "production/mounted-perspective-20261206",
+    "status": "targeted-checks-passed",
+    "nativeAccessories": "targeted-checks-passed",
+    "nativeAccessoryValidationFile": "production/mounted-perspective-20261206/native-accessories/validation.json",
+    "biomechMasterReviewFile": "production/mounted-perspective-20261206/biomech/review/master-review-report.json",
+    "mountedProfileFinalReview": "technical-and-visual-review-complete; generated-unvalidated",
+    "combinedTests": 172,
+    "combinedTestFiles": 22,
+    "mountedProfileBrowserControls": 9,
+    "mountedAnimationBrowserControls": 47,
+    "contactCases": 18720,
+    "verificationFile": "production/mounted-perspective-20261206/qa/verification.json",
+    "visualReviewFile": "production/mounted-perspective-20261206/qa/visual-review.json",
+    "historicalReportsUnchanged": true,
+    "certifiedOneToOne": false
+  }
 }

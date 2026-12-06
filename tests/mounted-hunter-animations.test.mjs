@@ -97,6 +97,7 @@ test('user anatomy lengths and equipment overrides survive mounted retargeting e
     const bind = m.retargetUserHunterRigFrame(withRemovedMask, m.solveHunterRig({ pose: 'idle', facing: 1, phase: 0 }));
     const posed = solve({ appearance: withRemovedMask });
     for (const bone of m.HUNTER_RIG_BONE_ORDER.filter(bone => bone !== 'root')) {
+      if (posed.bodyProfileId && ['head', 'armBackUpper', 'armFrontUpper', 'legBackUpper', 'legFrontUpper', 'casterShoulderMount'].includes(bone)) continue;
       assert.equal(posed.frame.localMatrices[bone].e, bind.localMatrices[bone].e, `${variant.id}/${bone}/x`);
       assert.equal(posed.frame.localMatrices[bone].f, bind.localMatrices[bone].f, `${variant.id}/${bone}/y`);
     }

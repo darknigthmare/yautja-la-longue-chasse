@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- registered transparent layers share the canonical V3 canvas */
-import { useContext, useMemo, type CSSProperties } from "react";
+import { useContext, useMemo, useState, type CSSProperties } from "react";
 import { HunterRigPreview } from "./HunterRigPreview";
 import { normalizeUserHunterVariant } from "./userHunterVariants";
 import { ClanPaletteContextV146 } from "./clanPaletteContextV146";
@@ -21,6 +21,7 @@ import { hunterBodyPartColorV62, hunterBodyPartClipCssV62 } from "./hunterHeadAr
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
 import { solveHunterRig } from "./hunterRig";
 import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
+import { hunterNativeAccessoryForSource, hunterNativeAccessoryTransform } from "./hunterNativeAccessories";
 
 /** Same authored skull socket and strand placement used by HunterRigPreview, at rest. */
 export const HOMEWORLD_DREAD_ROOT = { x: 143, y: 43, canvasWidth: 256, canvasHeight: 384 } as const;
@@ -43,8 +44,8 @@ const restMatrixCss = (m: { a: number; b: number; c: number; d: number; e: numbe
 const imageStyle: CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "fill", pointerEvents: "none", userSelect: "none" };
 /**
  * These are the exact registered 256x384 V3 plates used by HunterRigPreview.
- * Homeworld remains a static/resting composite; no pose is invented or
- * substituted for the pre-existing six body morphologies.
+ * Anatomical previews and NPCs keep the lightweight resting composite. An
+ * explicitly equipped player uses the shared rig with these same body parts.
  */
 export function homeworldArmorSlotsV114(
   appearance: Partial<Pick<HunterAppearance, "armorStyleId" | "armorPlateStyles">> | undefined,
@@ -85,7 +86,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
   hasWristblades?: boolean;
   weaponIds?: readonly WeaponId[];
   gearIds?: readonly GearId[];
-  /** Wrist computer identity worn on the back (left) forearm; same V139 shells as the rig. */
+  /** Wrist computer identity worn on the front forearm; same V139 shells as the rig. */
   gauntletVariantId?: string;
   appearance?: Pick<HunterAppearance, "skinId" | "dreadTintId" | "headStyleId"> &
     Partial<Pick<HunterAppearance, "armorStyleId" | "armorPlateStyles" | "armorTintId" | "chromaticsV113" | "presetId" | "biomaskId" | "piecesV146" | "lightsV146" | "skinPatternIdV146" | "userVariant" | "producedArsenalSelections">>;
@@ -93,38 +94,46 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
   clanNpcId?: string;
 }) {
   const clanPalette = useContext(ClanPaletteContextV146);
+  const [failedAccessoryCuts, setFailedAccessoryCuts] = useState<Record<string, true>>({});
   const appearance = clanNpcId && clanPalette && appearanceProp && !appearanceProp.piecesV146
     ? { ...appearanceProp, piecesV146: clanNpcPiecesV146(clanPalette, clanNpcId) }
     : appearanceProp;
   const dreadPath = hunterDreadPath(dreadStyleId);
   const dreadFilter = HUNTER_DREAD_FILTERS_V114[appearance?.dreadTintId ?? "obsidian"];
   const netPath = `${HUNTER_ASSET_ROOT_V3}/body/${morphId}/net/full.webp`;
+  const userVariant = normalizeUserHunterVariant(appearance?.userVariant);
+  // Gameplay callers already pass their saved loadout. Keep the lightweight
+  // anatomical/NPC inspection path when no explicit worn kit was supplied.
+  const usesEquippedRig = !!userVariant || showArmor && (weaponIds !== undefined || gearIds.length > 0);
   const { piecesV146, lightsV146 } = appearanceProp ?? {};
   const gauntletSprites = useMemo(() => {
-    if (!showArmor) return null;
+    if (!showArmor || usesEquippedRig) return null;
     const livery = gauntletRigColorsV139({ piecesV146, lightsV146 });
     return {
       base: gauntletRigSpriteV139(gauntletVariantId, "base", livery),
       lid: gauntletRigSpriteV139(gauntletVariantId, "lid", livery),
     };
-  }, [showArmor, gauntletVariantId, piecesV146, lightsV146]);
+  }, [showArmor, usesEquippedRig, gauntletVariantId, piecesV146, lightsV146]);
   const bladeColors = pieceZoneColorsV148(appearance, "wristblades");
-  if (normalizeUserHunterVariant(appearance?.userVariant)) {
+  if (usesEquippedRig) {
     // Player calls provide the full saved appearance. Defaults keep the smaller
     // NPC/inspection contract safe without creating a second renderer or save.
-    const variantAppearance: HunterAppearance = {
+    const rigAppearance: HunterAppearance = {
       presetId: "custom", bodyMorphId: morphId, dreadStyleId,
       skinId: "ochre-mottle", dreadTintId: "obsidian", biomaskId: null,
       armorStyleId: "classic", armorTintId: "bronze", trophyAdornmentId: "none", laserColorId: "crimson",
       ...appearance,
     };
-    return <span className={className} style={style} data-modular-homeworld-character data-body-morph={morphId}
-      data-modular-status="user-variant-rig" aria-hidden="true">
-      <HunterRigPreview appearance={variantAppearance} armorId={armorId}
+    const equipped = <HunterRigPreview appearance={rigAppearance} armorId={armorId}
         weaponIds={showArmor ? weaponIds ?? (hasWristblades ? ["wristblades"] : []) : []}
         gearIds={showArmor ? gearIds : []} gauntletVariantId={gauntletVariantId}
         pose={speed > 5 ? "run" : "idle"} phase={speed > 5 ? motionPhase : 0} speed={speed}
-        size="100%" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        dreadAngles={dreadAngles}
+        size="100%" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />;
+    return <span className={className} style={style} data-modular-homeworld-character data-body-morph={morphId}
+      data-modular-status={userVariant ? "user-variant-rig" : "native-equipped-rig"} aria-hidden="true">
+      {userVariant ? equipped : <span data-native-equipped-frame style={{ position: "absolute", height: "100%", aspectRatio: "2 / 3",
+        left: "50%", bottom: 0, transform: "translateX(-50%)", isolation: "isolate" }}>{equipped}</span>}
     </span>;
   }
   return <span className={className} style={style} data-modular-homeworld-character data-body-morph={morphId} data-modular-status="static-bitmap-composition" aria-hidden="true">
@@ -222,19 +231,33 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
       {/* Worn kit at rest, with the same forearm fits as HunterRigPreview (V145):
           wrist computer on the front forearm, blade housing on the back one. */}
       {gauntletSprites && (() => {
-        const gauntlet = restMatrixCss(gauntletFrontArmMatrixV145(morphId, true));
+        const gauntlet = gauntletFrontArmMatrixV145(morphId, true);
         const bladePath = HUNTER_EQUIPMENT_V3.wristblades.housing;
+        const bladeCut = hunterNativeAccessoryForSource(morphId, bladePath);
+        const bladeAsset = bladeCut && !failedAccessoryCuts[bladeCut.src] ? bladeCut : null;
+        const bladeFit = hunterWristbladeRegistrationMatrix(morphId);
         const bladeStyle: CSSProperties = { ...imageStyle, zIndex: 26, transformOrigin: "0 0",
-          transform: restMatrixCss(hunterWristbladeRegistrationMatrix(morphId)) };
+          transform: restMatrixCss(bladeAsset ? hunterNativeAccessoryTransform(bladeAsset, bladeFit) : bladeFit) };
+        const cutStyle = (placement: { x: number; y: number; width: number; height: number } | undefined): CSSProperties => placement
+          ? { ...imageStyle, inset: "auto", left: `${placement.x / 256 * 100}%`, top: `${placement.y / 384 * 100}%`,
+            width: `${placement.width / 256 * 100}%`, height: `${placement.height / 384 * 100}%` } : imageStyle;
         return <>
           {(["base", "lid"] as const).map((part, index) => {
             const path = gauntletSprites[part];
-            const layerStyle: CSSProperties = { ...imageStyle, zIndex: 24 + index, transformOrigin: "0 0", transform: gauntlet };
-            return <img key={part} alt="" draggable={false} data-homeworld-layer="gauntlet" data-gauntlet-part={part}
-              src={path} style={layerStyle} />;
+            const cut = hunterNativeAccessoryForSource(morphId, path);
+            const asset = cut && !failedAccessoryCuts[cut.src] ? cut : null;
+            const layerStyle: CSSProperties = { ...imageStyle, zIndex: 24 + index, transformOrigin: "0 0",
+              transform: restMatrixCss(asset ? hunterNativeAccessoryTransform(asset, gauntlet) : gauntlet) };
+            return <span key={part} data-homeworld-layer="gauntlet" data-gauntlet-part={part} style={layerStyle}>
+              <img alt="" draggable={false} src={asset?.src ?? path} style={cutStyle(asset?.placement)}
+                onError={asset ? () => setFailedAccessoryCuts(current => ({ ...current, [asset.src]: true })) : undefined} />
+            </span>;
           })}
-          {hasWristblades && <PieceZoneLayerV148 piece="wristblades" src={bladePath} colors={bladeColors} style={bladeStyle}
-            base={<img alt="" draggable={false} data-homeworld-layer="blade-housing" src={bladePath} style={bladeStyle} />} />}
+          {hasWristblades && <PieceZoneLayerV148 piece="wristblades" src={bladeAsset?.src ?? bladePath} placement={bladeAsset?.placement} colors={bladeColors} style={bladeStyle}
+            base={<span data-homeworld-layer="blade-housing" style={bladeStyle}>
+              <img alt="" draggable={false} src={bladeAsset?.src ?? bladePath} style={cutStyle(bladeAsset?.placement)}
+                onError={bladeAsset ? () => setFailedAccessoryCuts(current => ({ ...current, [bladeAsset.src]: true })) : undefined} />
+            </span>} />}
         </>;
       })()}
     </span>

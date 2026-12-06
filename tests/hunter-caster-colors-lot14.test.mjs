@@ -14,6 +14,7 @@ const core = await build({
     'export * from "./app/game/hunterCasterColorsV188.ts";',
     'export * from "./app/game/hunterPieceZonesV148.ts";',
     'export * from "./app/game/hunterRig.ts";',
+    'export * from "./app/game/hunterNativeAccessories.ts";',
     'export * from "./app/game/producedArsenal.ts";',
   ].join("\n"), resolveDir: root, loader: "ts" },
   bundle: true, write: false, platform: "node", format: "esm", target: "es2022", logLevel: "silent",

@@ -56,7 +56,7 @@ test("actual 12k-line HuntCanvas preloads per-hunter assets once and preserves b
   const preview=read("app/game/HunterRigPreview.tsx");
   assert.match(runtime,/gauntletVariantId\?: string/);
   assert.match(runtime,/const \[gauntletVisualId\]=useState\(\(\)=>gauntletVariantId \?\? "jungle-hunter"\)/);
-  assert.match(runtime,/loadGauntletRigPartV141\(gauntletVisualId,moduleId,loadImage,legacyPath,gauntletColors\)/);
+  assert.match(runtime,/loadGauntletRigPartV141\(gauntletVisualId,moduleId,\s*source => loadHunterNativeAccessory\(appearance\.bodyMorphId, source, loadImage\), legacyPath, gauntletColors\)/);
   assert.match(runtime,/assets\.hunterGauntlet\[moduleId\]=image/);
   const tree=ts.createSourceFile("HuntCanvas.tsx",runtime,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
   const component=tree.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text==="HuntCanvas");

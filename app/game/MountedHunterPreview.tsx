@@ -6,6 +6,7 @@ import { HunterRigPreview } from "./HunterRigPreview";
 import { solveMountedHunterPose } from "./hunterMountedPose";
 import { mountedHunterCarryLayers } from "./hunterMountedCarry";
 import { mountedGripHandAssets, mountedHunterUsesGrip } from "./mountedGripHands";
+import { mountedBodyProfileAssets } from "./mountedBodyProfiles";
 import { mountedActionClipId, mountedCompositionBounds, sampleUserMountAnimation, type MountedRiderAction, type UserMountAnimation } from "./userHunterMountAnimations";
 import type { ArmorId, GearId, HunterAppearance, WeaponId } from "./types";
 import styles from "./MountedHunterPreview.module.css";
@@ -25,23 +26,25 @@ export interface MountedHunterPreviewProps {
   readonly className?: string;
   readonly style?: CSSProperties;
   readonly label?: string;
+  readonly bodyProfile?: boolean;
 }
 
 /** Shared composition: far limbs → mount → seated body → saddle rim → hands on the grips. */
 export default function MountedHunterPreview({ mount, appearance, armorId = "hunter", weaponIds = [], gearIds = [], action = "idle", cycleMs = 0,
-  seatAmount = 1, hurtAmount = 0, facing = 1, debugContacts = false, className, style, label }: MountedHunterPreviewProps) {
+  seatAmount = 1, hurtAmount = 0, facing = 1, debugContacts = false, className, style, label, bodyProfile = true }: MountedHunterPreviewProps) {
   const [retry, setRetry] = useState(0);
   const [load, setLoad] = useState({ key: "", status: "loading" as "loading" | "ready" | "error" });
   const clipId = mountedActionClipId(mount, action);
   const sample = sampleUserMountAnimation(mount, clipId, cycleMs);
   const pose = useMemo(() => solveMountedHunterPose({ appearance, anchors: sample.anchors, riderScale: mount.riderScale,
-    canvasWidth: mount.frameWidth, facing, action, phase: sample.phase, seatAmount, hurtAmount }),
-  [appearance, sample.anchors, mount.riderScale, mount.frameWidth, facing, action, sample.phase, seatAmount, hurtAmount]);
+    canvasWidth: mount.frameWidth, facing, action, phase: sample.phase, seatAmount, hurtAmount, bodyProfile }),
+  [appearance, sample.anchors, mount.riderScale, mount.frameWidth, facing, action, sample.phase, seatAmount, hurtAmount, bodyProfile]);
   // A stable value prevents native comparison appearances, recreated each animation
   // tick, from restarting preloading. Each source retains its own real dimensions.
   const equipmentAssetKey = JSON.stringify([
     ...mountedHunterCarryLayers(appearance, weaponIds, pose.frame).map(asset => ({ id: asset.assetId, src: asset.src, width: asset.placement.width, height: asset.placement.height })),
     ...mountedGripHandAssets(appearance).map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
+    ...(bodyProfile ? mountedBodyProfileAssets(appearance).map(asset => ({ id: asset.sourcePartId, src: asset.src, width: asset.width, height: asset.height })) : []),
   ]);
   const assetKey = `${mount.id}:${equipmentAssetKey}:${retry}`;
   useEffect(() => {
@@ -77,22 +80,26 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
     data-mounted-preview={mount.id} data-mounted-status={status} data-mounted-action={action}
     data-mounted-frame={sample.frame.id} data-mounted-frame-index={sample.frameIndex} data-mounted-facing={facing}
     data-mounted-seat={pose.seatAmount.toFixed(4)} data-mounted-contact-error={contactError.toFixed(4)}
+    data-mounted-body-profile={pose.bodyProfileId ?? "original"} data-mounted-body-profile-amount={pose.bodyProfileAmount.toFixed(4)}
     data-mounted-rider={appearance.userVariant?.variantId ?? appearance.bodyMorphId} data-art-status="generated-unvalidated">
     {status === "ready" ? <div className={styles.layers} role="img" aria-label={label ?? `${mount.name}, ${action}, cavalier équipé`}>
       <div style={{ ...compositionStyle, zIndex: 1 }} aria-hidden="true" data-mounted-pass="far">
         <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
-          layerVisibility="far" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
+          layerVisibility="far" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} mountedBodyProfileAmount={pose.bodyProfileAmount}
+          facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>
       <img src={sample.frame.src} alt="" draggable={false} style={{ ...imageStyle, zIndex: 2 }} data-mounted-raster="base" />
       <div style={{ ...compositionStyle, zIndex: 3 }} aria-hidden="true" data-mounted-pass="near">
         <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
-          layerVisibility="near" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
+          layerVisibility="near" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} mountedBodyProfileAmount={pose.bodyProfileAmount}
+          facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>
       {sample.frame.foregroundSrc && <img src={sample.frame.foregroundSrc} alt="" draggable={false}
         style={{ ...imageStyle, zIndex: 4 }} data-mounted-raster="foreground" />}
       <div style={{ ...compositionStyle, zIndex: 5 }} aria-hidden="true" data-mounted-pass="grip">
         <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
-          layerVisibility="grip" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
+          layerVisibility="grip" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} mountedBodyProfileAmount={pose.bodyProfileAmount}
+          facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>
       {debugContacts && <svg className={styles.contacts} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
         <g transform={`translate(${padX} ${padTop})`}>

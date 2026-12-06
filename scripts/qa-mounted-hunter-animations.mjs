@@ -15,6 +15,7 @@ const output = resolve(root, process.env.MOUNT_QA_OUTPUT ?? process.env.MOUNT_QA
 mkdirSync(output, { recursive: true });
 const catalogue = JSON.parse(readFileSync(resolve(root, 'app/game/data/userHunterMountAnimations.json'), 'utf8'));
 const gripCatalogue = JSON.parse(readFileSync(resolve(root, 'app/game/data/mountedHunterGripHands.json'), 'utf8'));
+const profileCatalogue = JSON.parse(readFileSync(resolve(root, 'app/game/data/mountedHunterBodyProfiles.json'), 'utf8'));
 assert.equal(catalogue.mounts.length, 2, 'Both complete animation packs must be exported before browser QA');
 assert.equal(gripCatalogue.hands.length, 16, 'Each original body and associated rider needs its own painted grip pair');
 const buildResult = await build({ absWorkingDir: root, entryPoints: ['tests/browser/mounted-hunter-animations.fixture.tsx'],
@@ -25,13 +26,18 @@ const css = buildResult.outputFiles.find(file => file.path.endsWith('.css'))?.co
 const publicRoot = resolve(root, 'public');
 const missing = new Set(), errors = [], checks = [];
 const gitAssets = new Map();
-const sourceHashes = Object.fromEntries([
+const sourceFiles = [
   'app/game/MountedHunterPreview.tsx', 'app/game/HunterRigPreview.tsx', 'app/game/hunterMountedCarry.ts',
   'app/game/hunterMountedPose.ts', 'app/game/mountedGripHands.ts', 'app/game/userHunterMountAnimations.ts',
   'app/game/data/userHunterMountAnimations.json', 'app/game/data/mountedHunterGripHands.json',
+  'app/game/mountedBodyProfiles.ts', 'app/game/data/mountedHunterBodyProfiles.json',
+  'app/game/hunterNativeAccessories.ts', 'app/game/hunterNativeAccessoryData.json',
   'app/game/MountRidingYardV156.tsx', 'app/game/UserMountedAnimationWorkbench.tsx',
   'tests/browser/mounted-hunter-animations.fixture.tsx', 'scripts/qa-mounted-hunter-animations.mjs',
-].filter(path => existsSync(resolve(root, path))).map(path => [path, createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex')]));
+  ...profileCatalogue.profiles.flatMap(profile => profile.layers.map(layer => 'public' + layer.src)),
+].filter(path => existsSync(resolve(root, path)));
+const hashSources = () => Object.fromEntries(sourceFiles.map(path => [path, createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex')]));
+const sourceHashes = hashSources();
 const server = createServer((request, response) => {
   const pathname = new URL(request.url || '/', 'http://localhost').pathname;
   if (pathname === '/') {
@@ -456,9 +462,49 @@ try {
         check('Captured sequence shows the production mount, rider and selected equipment', { mount: mount.id, clip: clip.id,
           sourceLoop: clip.loop, reviewGifLoops: true, frames: clip.frames.length });
       }
+      if (process.env.MOUNT_QA_GIF_TRANSITIONS === '1' && mount.id === 'series02-biomech-rider') {
+        await page.locator('[data-mounted-action-control="idle"]').click();
+        // install() alone still runs with wall time. Freeze between expensive
+        // screenshots so each recorded 50 ms interval is a real clock interval.
+        await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 100);
+        const frames = resolve(output, 'rendered-frames', mount.id, 'mount-dismount');
+        mkdirSync(frames, { recursive: true });
+        const transitionStates = [];
+        let frameIndex = 0;
+        for (const action of ['dismount', 'mount']) {
+          await page.locator(`[data-mounted-action-control="${action}"]`).click();
+          await page.locator('[data-mounted-pause]').click();
+          const startedAt = await page.evaluate(() => performance.now());
+          for (let index = 0; index < 27; index++) {
+            if (index) await page.clock.runFor(50);
+            await waitImages();
+            const capturedAt = await page.evaluate(() => performance.now());
+            assert.equal(capturedAt - startedAt, index * 50, 'A screenshot must not consume unrecorded simulation time');
+            transitionStates.push({ action, elapsedMs: capturedAt - startedAt, seat: Number(await preview().getAttribute('data-mounted-seat')),
+              profile: Number(await preview().getAttribute('data-mounted-body-profile-amount')) });
+            await preview().screenshot({ path: resolve(frames, `frame-${String(++frameIndex).padStart(2, '0')}.png`), animations: 'disabled' });
+            assert.equal(await page.evaluate(() => performance.now()), capturedAt, 'Rendering pixels leaves the controlled clock fixed');
+          }
+          await page.locator('[data-mounted-pause]').click();
+          assert.equal(Number(await preview().getAttribute('data-mounted-seat')), action === 'dismount' ? 0 : 1);
+          const seats = transitionStates.filter(state => state.action === action).map(state => state.seat);
+          assert.ok(new Set(seats).size >= 18, 'The recording must show the intermediate installation poses');
+          for (let index = 1; index < seats.length; index++) {
+            const delta = seats[index] - seats[index - 1];
+            assert.ok(Math.abs(delta) <= .1 && (action === 'dismount' ? delta <= 0 : delta >= 0), 'Every recorded step advances the expected continuous direction');
+          }
+        }
+        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '20', '-i', resolve(frames, 'frame-%02d.png'),
+          '-filter_complex', 'scale=560:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a',
+          '-loop', '0', resolve(output, `${mount.id}-mounted-mount-dismount.gif`)], { maxBuffer: 2 * 1024 * 1024 });
+        check('Recorded actual workbench descent and installation with continuous elbow approach and profile blend',
+          { mount: mount.id, source: 'production clock and buttons', frames: frameIndex, framesPerSecond: 20, transitionStates });
+      }
     }
   }
-  writeFileSync(resolve(output, 'report.json'), JSON.stringify({ status: 'PASS', checks, errors, missing: [...missing], sourceHashes,
+  const finalSourceHashes = hashSources();
+  assert.deepEqual(finalSourceHashes, sourceHashes, 'The runtime, profile PNG and fixture sources must stay unchanged during browser QA');
+  writeFileSync(resolve(output, 'report.json'), JSON.stringify({ status: 'PASS', checks, errors, missing: [...missing], sourceHashes, finalSourceHashes,
     gitServedAssets: [...gitAssets].map(([path, bytes]) => ({ path, sha256: createHash('sha256').update(bytes).digest('hex') })),
     limitation: 'Behavior and contact geometry verified. Artistic 1:1 fidelity still requires human review.' }, null, 2) + '\n');
   console.log(JSON.stringify({ status: 'PASS', checks: checks.length, output }));
