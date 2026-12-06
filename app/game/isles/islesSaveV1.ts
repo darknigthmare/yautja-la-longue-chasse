@@ -1,7 +1,7 @@
 /** The Isles V1 · mode profile `islesV1`, stored under its own local key. It never reads or
  * writes the campaign slots (decision of 21 November 2026: no effect on the campaign). */
 
-import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211";
+import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;

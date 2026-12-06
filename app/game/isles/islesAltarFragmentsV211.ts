@@ -1,5 +1,5 @@
-import records from "../data/islesAltarFragmentsV211.json";
-import verdant from "../data/islesFreeHuntV1.json";
+import records from "../data/islesAltarFragmentsV211.json" with { type: "json" };
+import verdant from "../data/islesFreeHuntV1.json" with { type: "json" };
 import type {IslesProfileV1} from "./islesSaveV1";
 
 export const altarChapters = [

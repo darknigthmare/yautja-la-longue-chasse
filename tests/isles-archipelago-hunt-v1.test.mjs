@@ -362,13 +362,15 @@ test('save: a profile written before the hunt of the archipelago loads unchanged
   // The shape stored by the build of 28 November 2026 (Verdant in free hunt): no `archipelagoHunt`, no `bossSpoils`.
   const old = {version: 1, honor: 742, reputationPenalty: 1, faults: 1, worldSeconds: 5400,
     trophies: [{id: '7-n12-311', kind: 'jaguar', label: 'jaguar', honor: 30, takenAtSeconds: 311, place: 'Verdant · Bassin du fleuve'}],
-    lairs: ['verdant-chutes'], fragments: ['F01', 'F03'], codex: ['Fragment F01 — …'], bountiesClaimed: ['predicateur'], legendariesTaken: [],
+    lairs: ['verdant-chutes'], fragments: ['F01', 'F03'], codex: ['Fragment F01 — La gravure montre des pirogues qui reviennent de la pêche. Au-dessus des arbres, trois lumières descendent sans bruit.', 'Fragment F03 — Le peuple taille des marches dans la colline. À chaque palier, un crâne de jaguar est déposé.'], bountiesClaimed: ['predicateur'], legendariesTaken: [],
     trialBestSeconds: 48.2, trialMedals: ['argent'], missions: {'I-MP-01': 'done'},
     contracts: {day: 3, accepted: ['jaguar-lame', 'crocodile', 'braconnier-aube'], done: ['crocodile'], progress: {crocodile: 1}}};
   const storage = memory({[H.ISLES_PROFILE_KEY_V1]: JSON.stringify(old)});
   const {profile, warning} = H.loadIslesProfileV1(storage);
   assert.equal(warning, null);
-  assert.deepEqual(profile, old, 'rien n’est perdu ni ajouté');
+  // Only the ready-weapon default is added to an old profile.
+  assert.deepEqual({...profile, readyWeapon: undefined}, {...old, readyWeapon: undefined}, 'rien n’est perdu ni ajouté');
+  assert.equal(profile.readyWeapon, 'blade');
   assert.equal('archipelagoHunt' in profile, false);
   // The archipelago starts an empty board from it, and the bounty claimed on the map of Verdant stays claimed.
   assert.deepEqual(H.createIslesHuntBoardV1(SEED, 0, profile.archipelagoHunt), {seed: SEED, day: 0, island: '', accepted: [], done: [], progress: {}});
@@ -379,7 +381,7 @@ test('save: a profile written before the hunt of the archipelago loads unchanged
   const again = H.loadIslesProfileV1(storage).profile;
   assert.deepEqual(again.archipelagoHunt, read.board);
   assert.deepEqual(again.contracts, old.contracts);
-  assert.deepEqual({...again, archipelagoHunt: undefined}, {...old, archipelagoHunt: undefined});
+  assert.deepEqual({...again, archipelagoHunt: undefined, readyWeapon: undefined}, {...old, archipelagoHunt: undefined, readyWeapon: undefined});
   assert.deepEqual([...storage.map.keys()], [H.ISLES_PROFILE_KEY_V1], 'aucune autre clé écrite');
 });
 

@@ -22,6 +22,8 @@ const DEATH = { id: m.BLACK_GOD_ACTION_DATA_V1.deathHonourEventId, label: "Défa
 function legend(createdAt = OWNER) {
   const save = m.defaultSave(createdAt);
   save.profile = { ...save.profile, hunterName: "Kha’ra", honor: 40_000, rankId: "elder" };
+  // V214: the trial also requires the Philosopher title (Level 9).
+  save.endgameV213 = { philosopher: true };
   return save;
 }
 /** The text trial's own winning run (same answers as tests/black-god-v162.test.mjs). */
