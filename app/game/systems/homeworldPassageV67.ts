@@ -69,7 +69,7 @@ export function homeworldPassageLengthV67(id: HomeworldPlayableRegionId) {
 }
 export function canEnterHomeworldPassageV67(save: Pick<SaveGame, 'prologue' | 'homeworld'>, id: unknown) {
   if (id !== 'ash-marches' && id !== 'glass-desert') return { allowed: false, reason: 'Cette région n’a pas encore de passage jouable.' };
-  const youth = !!save.prologue && !['blooded', 'elite', 'elder', 'ancient'].includes(getChronicleRank(save.prologue.chronicle) ?? '');
+  const youth = !!save.prologue && !['blooded', 'adjutant', 'elite', 'elder', 'ancient'].includes(getChronicleRank(save.prologue.chronicle) ?? '');
   if (youth) return { allowed: false, reason: 'Les sorties de jeunesse restent accompagnées par le maître. Cette route adulte ne remplace pas ta formation.' };
   if (!save.homeworld.evidenceIds.includes('suspect-trophy')) return { allowed: false, reason: 'Relève d’abord la marque du trophée du convoi au port avant de suivre sa route hors de la cité.' };
   if (id === 'glass-desert' && !save.homeworld.expeditions['ash-marches']) return { allowed: false, reason: 'Remets le rapport durable des Marches avant de parcourir la Voie du Verre.' };

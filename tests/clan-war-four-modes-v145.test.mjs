@@ -151,7 +151,10 @@ test("V145 Outer Ops: a V144 legal reroute consumes FIVE seconds without enterin
  const after=api.warOuterTravelLedgerV145(order,original.startedAt+6000,rules);
  assert.equal(atStart.currentPassageProgress,during.currentPassageProgress);
  assert.equal(during.workable,false);
- assert.ok(during.pauseReasons.some(x=>x.includes("V144")));
+ // The public pause label describes the maneuver, not its implementation version.
+ assert.equal(during.pauseReasons.length,1);
+ assert.ok(during.pauseReasons.every(reason=>typeof reason==="string"&&reason.trim().length>0));
+ assert.deepEqual(during.routeIds,alternative.passageIds);
  assert.equal(during.pausedMs,3000);
  assert.equal(after.pausedMs,5000);
  assert.equal(after.workable,true);

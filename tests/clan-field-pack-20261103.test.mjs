@@ -56,7 +56,7 @@ test('AZERTY/QWERTY/arrows issue exactly one safe input with no repeat',()=>{
  assert.equal(api.fieldKeyboardTargetBlocked(null),false);
 });
 test('sprite URLs cannot become external URLs or arbitrary save-controlled paths',()=>{
- for(const id of api.FIELD_SPRITE_IDS)assert.equal(api.fieldSpriteUrl(id),`/game/assets/clan-field-20261103/${id}.svg`);
+ for(const id of api.FIELD_SPRITE_IDS)assert.equal(api.fieldSpriteUrl(id),`/game/p0-sprites-20261113/props/${id}.png`);
  for(const bad of ['../main','https://example.com/x','unknown',null])assert.throws(()=>api.fieldSpriteUrl(bad),RangeError);
 });
 test('UI wiring keeps save locks, hidden actors and action preconditions',()=>{

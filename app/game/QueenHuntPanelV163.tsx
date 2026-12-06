@@ -2,7 +2,7 @@ import {
   QUEEN_HUNT_CONTRACTS_V163, QUEEN_HUNT_RANK_NOTE_V163, queenHuntContractV163,
   type QueenHuntAccessV163, type QueenHuntStateV163,
 } from "./systems/queenHuntV163";
-import QueenDescentScene from "./QueenDescentScene";
+import QueenDescentScene, { type QueenDescentInPersonV1 } from "./QueenDescentScene";
 import type { QueenDescentAction } from "./systems/queenDescent";
 
 export interface QueenHuntPanelV163Props {
@@ -16,13 +16,15 @@ export interface QueenHuntPanelV163Props {
   onAbandon(): void;
   onLaunch(): void;
   onDescent(action: QueenDescentAction, revision: number): void;
+  /** Offers the Descent on foot (real time) next to the button version; absent, only the buttons are shown. */
+  descentInPerson?: QueenDescentInPersonV1;
   onClose(): void;
 }
 
 const OUTCOME_LABELS = { reussi: "réussi", echoue: "échoué", replie: "repli" } as const;
 const FIRST_QUEEN_LABELS = { non_resolu: "non résolu", reussi: "réussi", echoue: "échoué", replie: "repli" } as const;
 
-export default function QueenHuntPanelV163({ access, descentAccess, state, nextEncounterShowsXeno, busy, onTake, onAbandon, onLaunch, onDescent, onClose }: QueenHuntPanelV163Props) {
+export default function QueenHuntPanelV163({ access, descentAccess, state, nextEncounterShowsXeno, busy, onTake, onAbandon, onLaunch, onDescent, descentInPerson, onClose }: QueenHuntPanelV163Props) {
   const active = state?.activeContract ? queenHuntContractV163(state.activeContract.contractId) : null;
   const results = state?.results ?? [];
   return (
@@ -65,7 +67,7 @@ export default function QueenHuntPanelV163({ access, descentAccess, state, nextE
           </div>
         )}
         {active && <p>Règle ou rends le contrat avant d’entrer dans la Descente.</p>}
-        <QueenDescentScene state={state?.descent} locked={!descentAccess.allowed || !!active} busy={busy} onAction={onDescent} />
+        <QueenDescentScene state={state?.descent} locked={!descentAccess.allowed || !!active} busy={busy} onAction={onDescent} inPerson={descentInPerson} />
         <h2>Première reine (jalon commun)</h2>
         <p data-first-queen-resolved={state?.firstQueenResolved.value ?? "non_resolu"}>
           firstQueenResolved : {FIRST_QUEEN_LABELS[state?.firstQueenResolved.value ?? "non_resolu"]}. Seule la reine active de XP-Z12

@@ -1,0 +1,100 @@
+{
+  "startedAt": "2026-12-06T10:04:43.274Z",
+  "viewport": "1100x700 (interact @1, shots @2)",
+  "steps": [
+    {
+      "step": "okavango-chooser",
+      "buttons": [
+        "Repérer soi-même · Îlot de papyrus",
+        "Repérer soi-même · Banc du chenal"
+      ]
+    },
+    {
+      "step": "okavango-play",
+      "track": [
+        {
+          "x": 823.8260204885642,
+          "health": 160
+        },
+        {
+          "x": 887.192767626595,
+          "health": 160
+        },
+        {
+          "x": 950.3030485345653,
+          "health": 160
+        },
+        {
+          "x": 993.0327215409399,
+          "health": 160
+        }
+      ],
+      "hud": "TRAQUE L’ivoire rouge · Repérage Delta de l’Okavango Intégrité 160/160 Endurance 100/100 Énergie 100/100 Ⅱ Emport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100 Wristcomp · Journal de terrain OBJECTIF ACTIF Relever les trois traces 2/3 signatures — approche puis utilise le scan [V / LB]. Détails · 00:08 2 signatures analysées. ◀ ⇧ ▶ ⇩ ⤒ Lames J Plasma K Scan V Interagir E Équipement et techniques Commandes clavier et manette"
+    },
+    {
+      "step": "contract-chooser",
+      "buttons": [
+        "Partir · La roulade du Fitzroy · version d’origine",
+        "Chasser en temps réel · La roulade du Fitzroy"
+      ]
+    },
+    {
+      "step": "contract-play",
+      "track": [
+        {
+          "x": 838.2385897318279,
+          "health": 160
+        },
+        {
+          "x": 892.3081233413661,
+          "health": 160
+        },
+        {
+          "x": 960.9424581160416,
+          "health": 160
+        },
+        {
+          "x": 1016.1620413530106,
+          "health": 160
+        }
+      ],
+      "hud": "TRAQUE T-CT-04B-chasse · La roulade du Fitzroy Kimberley Intégrité 160/160 Endurance 100/100 Énergie 100/100 Ⅱ Emport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100 Wristcomp · Journal de terrain OBJECTIF ACTIF Gestes du contrat 1/2 signatures — approche puis utilise le scan [V / LB]. Détails · 00:08 Aucune nouvelle signature dans la portée du biomask. ◀ ⇧ ▶ ⇩ ⤒ Lames J Plasma K Scan V Interagir E Équipement et techniques Commandes clavier et manette"
+    },
+    {
+      "step": "argos-chooser",
+      "text": "Deux façons de t’évader. Le débrief ARGOS est inscrit de la même manière au registre.\n\nS’évader soi-même · en temps réel\nou la version d’origine ci-dessous, salle par salle."
+    },
+    {
+      "step": "argos-play",
+      "track": [
+        {
+          "x": 889.9768219499604,
+          "health": 160
+        },
+        {
+          "x": 973.4300823973035,
+          "health": 160
+        },
+        {
+          "x": 1056.9825374489674,
+          "health": 149.8
+        },
+        {
+          "x": 1112.2028995946832,
+          "health": 149.8
+        }
+      ],
+      "hud": "TRAQUE Évasion de la base ARGOS Base ARGOS Intégrité 150/160 Endurance 100/100 Énergie 100/100 Ⅱ Emport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100 Wristcomp · Journal de terrain OBJECTIF ACTIF Entraves et enclos 2/3 signatures — approche puis utilise le scan [V / LB]. Détails · 00:09 ◀ ⇧ ▶ ⇩ ⤒ Lames J Plasma K Scan V Interagir E Équipement et techniques Commandes clavier et manette"
+    }
+  ],
+  "shots": [
+    "01-okavango-chooser.png",
+    "02-okavango-in-play.png",
+    "03-contract-chooser.png",
+    "04-contract-fitzroy-in-play.png",
+    "05-argos-chooser.png",
+    "06-argos-in-play.png"
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-06T10:07:37.007Z"
+}

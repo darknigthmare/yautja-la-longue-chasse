@@ -13,11 +13,17 @@ import {
 } from "./systems/clanWarMissionModesV114";
 import { warTerritoriesForSimulationV96, type WarSimulationV85, type WarOrderKindV85 } from "./systems/clanWarV85";
 import { fieldKeyboardAction } from "./systems/clanWarFieldControls";
+import { WAR_FACTIONS_V85, type WarFactionIdV85 } from "./systems/clanWarV85Data";
+import type { SaveGame } from "./types";
+import { clanWarRealtimeChoiceForModeV1, clanWarRealtimeSeedV1, warMissionReportFromRealtimeV114, type ClanWarRealtimeResultV1 } from "./systems/clanWarRealtimeChoiceV1";
+import { ClanWarRealtimeButtonV1, ClanWarRealtimeStageV1, type ClanWarRealtimeRunRequestV1 } from "./ClanWarRealtimeChoiceV1";
 import styles from "./ClanWarMissionsV114.module.css";
 
 interface Props {
   simulation: WarSimulationV85; planetName: string; active: boolean;
   onPrepareSite: (fromId: string, targetId: string, kind: WarOrderKindV85) => void;
+  /** Campaign save: lets the hunter lead a field mandate in person (real-time choice). Absent → command only. */
+  save?: SaveGame | null;
 }
 interface ActiveRun {
   id: string; mode: Exclude<WarMissionModeV114, "dispatch">;
@@ -47,7 +53,7 @@ const formatTime = (millis: number) => {
   return Math.floor(sec / 60) + " min " + String(sec % 60).padStart(2, "0") + " s";
 };
 /** All four mission types share ONLY this free-exercise ledger. No main-game grant. */
-export default function ClanWarMissionsV114({ simulation, planetName, active, onPrepareSite }: Props) {
+export default function ClanWarMissionsV114({ simulation, planetName, active, onPrepareSite, save = null }: Props) {
   const planetId = simulation.planetId ?? "korthas";
   const [board, setBoard] = useState(() => createWarMissionBoardV114(planetId));
   const boardRef = useRef(board);
@@ -68,6 +74,8 @@ export default function ClanWarMissionsV114({ simulation, planetName, active, on
   const [rts, setRts] = useState(() => createWarRtsV114());
   const [selectedSquad, setSelectedSquad] = useState<string>("own-1");
   const sequence = useRef(0);
+  // Real-time run of the current mandate (launch-time choice, never stored); the grid run stays frozen meanwhile.
+  const [realtime, setRealtime] = useState<{ runId: string; request: ClanWarRealtimeRunRequestV1 } | null>(null);
   const stealthHelpId = useId();
 
   const definitions = warTerritoriesForSimulationV96(simulation);
@@ -147,7 +155,7 @@ export default function ClanWarMissionsV114({ simulation, planetName, active, on
   }, [active, hydrated, blocked, planetId]);
 
   useEffect(() => {
-    if (!active || paused || !run || run.recorded) return;
+    if (!active || paused || realtime || !run || run.recorded) return;
     if (run.mode === "line" && line.phase === "active") {
       const timer = window.setInterval(() => setLine(current => stepWarLineV114(current)), 340);
       return () => window.clearInterval(timer);
@@ -156,7 +164,7 @@ export default function ClanWarMissionsV114({ simulation, planetName, active, on
       const timer = window.setInterval(() => setRts(current => stepWarRtsV114(current)), 380);
       return () => window.clearInterval(timer);
     }
-  }, [active, paused, run, line.phase, rts.phase]);
+  }, [active, paused, realtime, run, line.phase, rts.phase]);
 
   useEffect(() => {
     if (!run || run.recorded || !hydrated || blocked) return;
@@ -176,9 +184,9 @@ export default function ClanWarMissionsV114({ simulation, planetName, active, on
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run, line.phase, stealth.phase, rts.phase, hydrated, blocked, planetId]);
 
-  function startMission() {
-    if (!active || blocked || !hydrated || !origin || !target || mode === "dispatch") return;
-    if (!hostileTarget) { setNotice("Code d\u0027honneur : ce mandat offensif cible uniquement une position militaire hostile connue. Choisissez un front adverse."); return; }
+  function startMission(): string | null {
+    if (!active || blocked || !hydrated || !origin || !target || mode === "dispatch") return null;
+    if (!hostileTarget) { setNotice("Code d\u0027honneur : ce mandat offensif cible uniquement une position militaire hostile connue. Choisissez un front adverse."); return null; }
     sequence.current++;
     const id = "mission-" + planetId + "-" + board.revision + "-" + sequence.current;
     setRun({ id, mode, templateId: template.id, fromId, targetId, recorded: false });
@@ -187,7 +195,28 @@ export default function ClanWarMissionsV114({ simulation, planetName, active, on
     setRts(createWarRtsV114(board.rav, board.intel, board.sabotage));
     setSelectedSquad("own-1"); setPaused(false);
     setNotice("Mandat lancé : " + template.title + ". Les pièces visibles sont des marqueurs provisoires, pas les sprites finaux.");
+    return id;
   }
+  const realtimeChoice = mode === "dispatch" ? null : clanWarRealtimeChoiceForModeV1("v114-" + mode);
+  function startRealtime() {
+    if (!realtimeChoice) return;
+    const id = startMission();
+    if (!id) return;
+    setRealtime({ runId: id, request: { choice: realtimeChoice, seed: clanWarRealtimeSeedV1(id), regionName: target?.name ?? targetId,
+      enemyClanName: WAR_FACTIONS_V85[simulation.territories[targetId]?.controller as WarFactionIdV85] ?? "adverse",
+      threat: template.threat, save } });
+  }
+  function finishRealtime(result: ClanWarRealtimeResultV1) {
+    const current = realtime;
+    if (!current || !run || run.id !== current.runId || run.recorded) { setRealtime(null); return; }
+    const report = warMissionReportFromRealtimeV114(run, planetId, result, current.request.choice.via, Date.now());
+    setRealtime(null);
+    if (report && commit(finishWarMissionV114(boardRef.current, report))) {
+      setRun(value => value?.id === current.runId ? { ...value, recorded: true } : value);
+      setNotice(report.success ? "Mandat mené en temps réel : objectif rempli. Le rapport est enregistré." : "Mandat mené en temps réel : échec ou repli. Le rapport est enregistré.");
+    }
+  }
+  function exitRealtime() { setRealtime(null); setRun(null); setNotice("Mandat temps réel annulé avant l’insertion : rien n’est consigné."); }
   function dispatch() {
     if (!active || !hydrated || blocked || now <= 0 || !origin || !target || mode !== "dispatch") return;
     const result = issueWarDispatchV114(boardRef.current, simulation, template.id, fromId, targetId, selectedMembers, now);
@@ -274,9 +303,12 @@ export default function ClanWarMissionsV114({ simulation, planetName, active, on
         <p>{item.status === "running" ? "En mission · " + formatTime(item.dueAt - now) : item.result === "success" ? "Mission réussie · pertes d’exercice : " + item.losses : "Mission échouée · pertes d’exercice : " + item.losses}</p>
       </article>)}</div>
     </section> : <section className={styles.content}>
-      <div className={styles.actions}><button type="button" onClick={startMission} disabled={!active || !hydrated || blocked || !targetId || !hostileTarget}>{run ? "Recommencer ce mandat" : "Lancer la mission"}</button>
+      <div className={styles.actions} data-war-v114-launch><button type="button" onClick={() => { startMission(); }} disabled={!active || !hydrated || blocked || !targetId || !hostileTarget || Boolean(realtime)}>{run ? "Recommencer ce mandat" : "Lancer la mission"} <small>· grille d’origine</small></button>
+        <ClanWarRealtimeButtonV1 choice={realtimeChoice} save={save} disabled={!active || !hydrated || blocked || !targetId || !hostileTarget || Boolean(realtime)} onPick={startRealtime}/>
         {(mode === "line" || mode === "rts") && run?.mode === mode && <button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "Reprendre" : "Pause"}</button>}</div>
-      {run?.mode === "line" && <div data-testid="war-line-v114">
+      <ClanWarRealtimeStageV1 request={realtime?.request ?? null} onComplete={finishRealtime} onExit={exitRealtime}/>
+      {realtime && <p role="status" data-war-realtime-active>Mandat en cours en temps réel : la grille d’origine attend son rapport.</p>}
+      {!realtime && run?.mode === "line" && <div data-testid="war-line-v114">
         <div className={styles.progress}><span>Poste allié {line.ownBase} PV</span><span>AP {line.ap}/160</span><span>Poste adverse {line.enemyBase} PV</span></div>
         <div className={styles.line} role="img" aria-label="Front latéral ; soldats alliés et adverses progressant entre deux postes">
           <div className={styles.ownBase}>POSTE</div><div className={styles.enemyBase}>CIBLE</div>
@@ -286,7 +318,7 @@ export default function ClanWarMissionsV114({ simulation, planetName, active, on
         <button type="button" disabled={!active || paused || line.phase !== "active" || line.tick - line.lastSpecial < 22} onClick={() => setLine(activateWarLineSupportV114)}>Appui coordonné · récupération 22 temps</button>
         <p>Temps {line.tick} · {line.phase === "active" ? "En cours" : line.phase === "victory" ? "Victoire tactique" : "Repli / défaite"}</p>
       </div>}
-      {run?.mode === "stealth" && <div data-testid="war-stealth-v114">
+      {!realtime && run?.mode === "stealth" && <div data-testid="war-stealth-v114">
         <div className={styles.progress}><span>Alarme {stealth.alarm}/4</span><span>Énergie de camouflage {stealth.energy}/10</span><span>Relais {stealth.planted ? "neutralisé" : "actif"}</span></div>
         <p id={stealthHelpId}>Sur le terrain, déplacez-vous avec les flèches, ZQSD ou WASD. Appuyez sur E à portée du relais.
           Le relais se trouve en {tileLabel(WAR_STEALTH_RELAY_V114)} et l’extraction en {tileLabel(WAR_STEALTH_EXIT_V114)}.</p>
@@ -310,7 +342,7 @@ export default function ClanWarMissionsV114({ simulation, planetName, active, on
           <button type="button" disabled={!canPlayStealth} onClick={() => stealthAction("interact")}>Neutraliser le relais</button>
         </div>
       </div>}
-      {run?.mode === "rts" && <div data-testid="war-rts-v114">
+      {!realtime && run?.mode === "rts" && <div data-testid="war-rts-v114">
         <div className={styles.progress}><span>Points de commandement {rts.points}</span><span>Ouest {rts.leftCapture}/7</span><span>Est {rts.rightCapture}/7</span><span>Tenue {rts.hold}/6</span></div>
         <p>Sélectionnez un groupe allié (A), puis une case de destination. Les adversaires (E) contestent les deux positions (◉). Les groupes combattent automatiquement à courte portée.</p>
         <div className={styles.rtsMap} role="group" aria-label="Bataille vue de dessus">

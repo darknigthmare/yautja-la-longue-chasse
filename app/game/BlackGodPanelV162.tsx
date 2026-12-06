@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
+import { blackGodActionRunV1, type BlackGodActionOutcomeV1 } from "./systems/blackGodActionV1";
 import type { BiomaskId, SaveGame, WeaponId } from "./types";
 import { V6_MASK_VISUAL_BY_ID } from "./v6Visuals";
 import {
@@ -13,6 +14,8 @@ import styles from "./HeritagePanelV152.module.css";
 export interface BlackGodSacrificeChoiceV162 { weaponId: WeaponId | null; maskId: BiomaskId | null; gesture: BlackGodGestureV162 }
 type Result = { ok: boolean; message: string };
 const date = (value: string) => new Date(value).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+// Lazy: the in-person trial pulls the whole hunt runtime; the panel must stay light (and server-renderable).
+const BlackGodActionHandoffV1 = lazy(() => import("./BlackGodActionHandoffV1"));
 const OUT_OF_CANON = "Hors canon : le canon ne prévoit pas qu’un Yautja devienne le Black Warrior. Ce rang, cette épreuve et ce sacrifice sont des inventions du projet.";
 
 /**
@@ -35,6 +38,15 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
   const [weaponId, setWeaponId] = useState<WeaponId | "">(""), [maskId, setMaskId] = useState<BiomaskId | "">("");
   const [gesture, setGesture] = useState<BlackGodGestureV162 | "">("");
   const [step, setStep] = useState<"idle" | "choose" | "confirm">("idle");
+  /** Attempt number of the in-person trial being played (choice made at launch, never stored). */
+  const [inPerson, setInPerson] = useState<number | null>(null);
+  const concludeInPerson = (outcome: BlackGodActionOutcomeV1) => {
+    setInPerson(null);
+    // Same terminal run the text trial reaches; the player records it with the same « Inscrire » button.
+    const ended = blackGodActionRunV1(save, outcome);
+    if (ended) { setRun(ended); setMessage(""); }
+    else setMessage(outcome ? "L’épreuve ne peut plus être inscrite pour cette chronique." : "Épreuve quittée : rien n’est inscrit ; elle recommencera au début (proposé).");
+  };
   const victory = !!state?.victoryAt;
   const ready = !!gesture && (!!testament || (!!weaponId && (!!wornMask || !!maskId)));
   const phase = run && run.phase !== "victoire" && run.phase !== "defaite" ? BLACK_GOD_PHASES_V162.find(p => p.id === run.phase) : null;
@@ -48,10 +60,19 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
       <p>{BLACK_GOD_SOURCE_V162.prey}</p>
       <p data-black-god-honor>Honneur cumulé : {save.profile.honor} / {BLACK_GOD_HONOR_THRESHOLD_V162}.{state?.failedAttempts ? ` Tentatives perdues : ${state.failedAttempts}.` : ""}</p>
       {access.allowed
-        ? <div className={styles.actions}><button type="button" data-black-god-start disabled={disabled} onClick={() => {
-            const started = startBlackGodTrialV162(save);
-            if (started.ok) { setRun(started.run); setMessage(""); } else setMessage(started.reason);
-          }}>Partir pour le monde-ruche</button></div>
+        ? <div className={styles.actions} role="group" aria-label="Façon de mener l’épreuve finale" data-black-god-choice>
+            <button type="button" data-black-god-mode="action" disabled={disabled} onClick={() => {
+              const started = startBlackGodTrialV162(save);
+              if (started.ok) { setInPerson(started.run.attempt); setMessage(""); } else setMessage(started.reason);
+            }}><strong>Affronter en personne</strong> · en temps réel sur le monde-ruche</button>
+            <button type="button" data-black-god-start data-black-god-mode="buttons" disabled={disabled} onClick={() => {
+              const started = startBlackGodTrialV162(save);
+              if (started.ok) { setRun(started.run); setMessage(""); } else setMessage(started.reason);
+            }}><strong>Partir pour le monde-ruche</strong> · la version d’origine, en texte</button>
+            {inPerson !== null && <Suspense fallback={<p role="status">Le vaisseau se pose sur le monde-ruche…</p>}>
+              <BlackGodActionHandoffV1 save={save} attempt={inPerson} onConclude={concludeInPerson} onExit={() => setInPerson(null)} />
+            </Suspense>}
+          </div>
         : <ul data-black-god-locked>{access.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>}
     </>}
     {!future && !victory && run && <div data-black-god-phase={run.phase}>
@@ -106,7 +127,7 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
     <details><summary>Source</summary><ul>
       <li>{BLACK_GOD_SOURCE_V162.rank}</li><li>{BLACK_GOD_SOURCE_V162.threshold}</li><li>{BLACK_GOD_SOURCE_V162.canon}</li>
       <li>{BLACK_GOD_SOURCE_V162.heritage}</li><li>{BLACK_GOD_SOURCE_V162.epilogue}</li><li>{BLACK_GOD_SOURCE_V162.badBlood}</li>
-    </ul><p className={styles.note}>Proposé : rang Elder à la place de Philosopher (L7 → L9 absents du jeu) ; épreuve en texte (le combat 2,5D n’est pas produit) avec ses actions, ses parades et la limite de trois blessures ; accès depuis le Mausolée ; tentative non sauvegardée ; sauvegardes antérieures non chargeables après le sacrifice. Non implémenté : contrôle Bad Blood (le jeu n’a pas d’état Bad Blood du joueur), capacités de figure légendaire, scène d’épilogue, masque déposé au lieu de la fin de voie, défaite en Hardcore comme mort définitive.</p></details>
+    </ul><p className={styles.note}>Proposé : rang Elder à la place de Philosopher (L7 → L9 absents du jeu) ; épreuve en texte (le combat 2,5D n’est pas produit ; une version en temps réel sur le moteur de chasse est offerte au départ et inscrit la même issue) avec ses actions, ses parades et la limite de trois blessures ; accès depuis le Mausolée ; tentative non sauvegardée ; sauvegardes antérieures non chargeables après le sacrifice. Non implémenté : contrôle Bad Blood (le jeu n’a pas d’état Bad Blood du joueur), capacités de figure légendaire, scène d’épilogue, masque déposé au lieu de la fin de voie, défaite en Hardcore comme mort définitive.</p></details>
   </section>;
 }
 

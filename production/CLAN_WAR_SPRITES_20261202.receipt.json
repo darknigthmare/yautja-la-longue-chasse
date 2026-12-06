@@ -1,0 +1,129 @@
+{
+  "schema": "yautja.clan-war-integration-distribution.v1",
+  "date": "2026-12-02",
+  "sourceCommit": "62ada7b3081348fb2c751cf0037571a9c97e634d",
+  "sourceAppTree": "6724ce45494194a4908225bb6f2ef0b9d37e39c4",
+  "qualification": "PASS",
+  "runUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46925972793",
+  "workflowCommit": "9f9e498fc988db9850afa5835bcf2b34e1b35557",
+  "evidenceCommit": "e037da0e12c62c6b01266860d488743bb13a6cb6",
+  "evidenceRoot": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/e037da0e12c62c6b01266860d488743bb13a6cb6/outputs",
+  "artifacts": [
+    {
+      "from": "outputs/qa-clan-war-final-20261202/CLAN_WAR_SPRITES_20261202.json",
+      "path": "production/CLAN_WAR_SPRITES_20261202.json",
+      "sha": "d25b5409fa6a112b80a7ac13382885c058678dcc",
+      "bytes": 535885
+    },
+    {
+      "from": "outputs/qa-clan-war-final-20261202/CLAN_WAR_SPRITES_20261202.csv",
+      "path": "production/CLAN_WAR_SPRITES_20261202.csv",
+      "sha": "5f5a4ae2c26eb0148ab89c31c810572547c07879",
+      "bytes": 292753
+    },
+    {
+      "from": "outputs/qa-clan-war-final-20261202/CLAN_WAR_SPRITES_20261202.xlsx",
+      "path": "production/CLAN_WAR_SPRITES_20261202.xlsx",
+      "sha": "db7dc96cd2bb614c3af4ed39ec0b8bc63147b187",
+      "bytes": 71484
+    },
+    {
+      "from": "outputs/qa-clan-war-final-20261202/qualification.json",
+      "path": "production/CLAN_WAR_SPRITES_20261202.qualification.json",
+      "sha": "baebc1b7e39ac6ca368dd8040c2986be4aacb62a",
+      "bytes": 6651
+    },
+    {
+      "from": "outputs/qa-clan-war-final-20261202/runtime-inputs.json",
+      "path": "production/CLAN_WAR_SPRITES_20261202.runtime-inputs.json",
+      "sha": "3066f26fcdbff37686aa8115730d0bd9f1e8aae5",
+      "bytes": 929172
+    },
+    {
+      "from": "outputs/qa-clan-war-final-20261202/workbook-result.json",
+      "path": "production/CLAN_WAR_SPRITES_20261202.workbook-result.json",
+      "sha": "feb4b4830d6edc5b305e817d4084c8bd1d89897f",
+      "bytes": 5114
+    },
+    {
+      "from": "outputs/clan-war-evidence-manifest.json",
+      "path": "production/CLAN_WAR_SPRITES_20261202.evidence-manifest.json",
+      "sha": "ca019b087834d50e380e8ca933e9eb8f7395eb8c",
+      "bytes": 1301
+    }
+  ],
+  "workbookChecks": [
+    "Node evidence export --require-mounted",
+    "Python seven-sheet build",
+    "Node export --check",
+    "Python workbook --check",
+    "Runtime freeze --check"
+  ],
+  "counts": {
+    "unitIdentities": 30,
+    "unitPoses": 60,
+    "unitSourceFiles": 10,
+    "props": 12,
+    "structureCards": 18,
+    "fieldSourceFiles": 15,
+    "existingPlayableStructuresIllustrated": 12,
+    "newPlayableStructuresCreated": 0,
+    "spriteEntries": 90,
+    "coreSourceFiles": 25,
+    "mobilityModels": 40,
+    "mobilityEligiblePreviews": 38,
+    "mobilityCopiedPreviews": 28,
+    "mobilityAlreadyPublic": 10,
+    "mobilityExcluded": 2,
+    "pitReservePoses": 99,
+    "pitReserveIdentities": 16,
+    "pitCombatIntegrations": 0,
+    "technicalReports": 4,
+    "qualifiedReports": 4,
+    "sourceFilesMounted": 63,
+    "sourceFilesDeclared": 63,
+    "humanArtApprovals": 0,
+    "canonicalOneToOneCertifications": 0
+  },
+  "reports": [
+    {
+      "path": "outputs/clan-war-v152-rts-lock/v152-real-rts-web-lock-evidence.json",
+      "gitBlob": "97ecf2504d32deb23fb7b090198d52629152acf6",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e037da0e12c62c6b01266860d488743bb13a6cb6/outputs/clan-war-v152-rts-lock/v152-real-rts-web-lock-evidence.json"
+    },
+    {
+      "path": "outputs/qa-clan-war-final-20261202/published-evidence.json",
+      "gitBlob": "3f7f0e02c34e4933b96297884dd23bea50fbd032",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e037da0e12c62c6b01266860d488743bb13a6cb6/outputs/qa-clan-war-final-20261202/published-evidence.json"
+    },
+    {
+      "path": "outputs/qa-clan-war-hero-gameclient-20261202/report.json",
+      "gitBlob": "9fdc074eb3aefcb3373d5cec3852252cecf00694",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e037da0e12c62c6b01266860d488743bb13a6cb6/outputs/qa-clan-war-hero-gameclient-20261202/report.json"
+    },
+    {
+      "path": "outputs/qa-clan-war-hero-v116/report.json",
+      "gitBlob": "256a0b70f562c7901c3efeddfa667f1f29a136c1",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e037da0e12c62c6b01266860d488743bb13a6cb6/outputs/qa-clan-war-hero-v116/report.json"
+    },
+    {
+      "path": "outputs/qa-clan-war-integration-20261202/report.json",
+      "gitBlob": "39deda8e5a3a86e062600c94970901df50f09c20",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e037da0e12c62c6b01266860d488743bb13a6cb6/outputs/qa-clan-war-integration-20261202/report.json"
+    },
+    {
+      "path": "outputs/qa-clan-war-rts-groups-20261202/report.json",
+      "gitBlob": "b106ef7cc80bacf0500011470a0c0fbaa8ce9038",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e037da0e12c62c6b01266860d488743bb13a6cb6/outputs/qa-clan-war-rts-groups-20261202/report.json"
+    },
+    {
+      "path": "outputs/qa-mobility-source-art-20261202/report.json",
+      "gitBlob": "4a9896fbc535cb17c8dd21f9a12d47a7702936ac",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e037da0e12c62c6b01266860d488743bb13a6cb6/outputs/qa-mobility-source-art-20261202/report.json"
+    }
+  ],
+  "nativeMissionCompletionQualified": false,
+  "remoteMultiplayerQualified": false,
+  "humanArtApprovalRecorded": false,
+  "scope": "Packaging only. Source code, native images and registry blobs are identical to the qualified app. Reports and captures stay at their immutable evidence commit. Historical workbooks and failed qualification runs are retained."
+}

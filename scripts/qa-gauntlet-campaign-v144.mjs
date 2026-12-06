@@ -18,6 +18,8 @@ const bundle=await build({absWorkingDir:root,
   entryPoints:["tests/browser/gauntlet-campaign-v144.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
   outfile:"campaign-v144.js",write:false,logLevel:"warning",
+  // Runtime assets are served from public/ at /game/… : CSS url() keeps them as they are.
+  external:["/game/*"],
   plugins:[{name:"static-next-image-for-local-qa",setup(compilation){
     compilation.onResolve({filter:new RegExp("^next/image$")},()=>({path:"qa-image",namespace:"qa-image"}));
     compilation.onLoad({filter:/.*/,namespace:"qa-image"},()=>({

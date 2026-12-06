@@ -153,7 +153,7 @@ test('only existing Blooded eligibility opens preparation; it never gives the ra
   young.evidence = [{id: 'intro-begun', sourceId: 'chronicle.intro.started'}];
   const youngSave = {...context().save, profile: {rankId: 'blooded'}, prologue: {chronicle: young}};
   assert.equal(api.shipAcquisitionEligibleV89(youngSave), false, 'Profile cannot bypass active chronicle');
-  const rites = chronicleApi.CHRONICLE_RITES.slice(0, 3);
+  const rites = chronicleApi.CHRONICLE_RITES.filter(({id}) => ['nursery-recognition', 'quatza-rij-mask-ceremony', 'blooding-mark'].includes(id));
   const needed = new Set(['intro-begun', ...rites.flatMap(rite => rite.requiredEvidenceIds)]);
   const bloodedChronicle = chronicleApi.createClanChronicle();
   bloodedChronicle.evidence = chronicleApi.CHRONICLE_EVIDENCE.filter(item => needed.has(item.id))

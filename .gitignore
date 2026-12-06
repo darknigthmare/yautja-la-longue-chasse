@@ -79,3 +79,7 @@ docs/consistency-failures.md
 
 # Generated for the local game and desktop package.
 /public/game/dlc/prey-1719/
+# Main-menu background sources (GPT Image PNG: plates, cuts, extras, shared, actors) stay out of git;
+# their sha256 ledger art-source/main-menu-backgrounds-v1/sources.sha256.json is committed.
+art-source/main-menu-backgrounds-v1/**/*.png
+art-source/main-menu-backgrounds-v1/**/*.png.tmp

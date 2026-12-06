@@ -1,0 +1,414 @@
+{
+ "note": "WebAudio cannot be heard headless: AudioContexts and nodes counted by an init script; what the mode asked of the audio from window.__islesV1.audio() (loop keys carry their stepped gain).",
+ "samples": [
+  {
+   "at": "avant la première touche",
+   "audit": {
+    "contexts": 1,
+    "nodes": {
+     "createGain": 15,
+     "createDynamicsCompressor": 1,
+     "createBufferSource": 10,
+     "createBiquadFilter": 8,
+     "createBuffer": 10,
+     "createOscillator": 4
+    },
+    "states": [
+     "running"
+    ]
+   },
+   "mode": {
+    "ambience": "jungle",
+    "music": "exploration",
+    "loops": {
+     "wind": "wind:0.1440",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.0000",
+     "rain": "rain:0.1080",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.0000",
+     "pad": "pad:exploration:0.027"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 1,
+     "loop:rain": 1,
+     "music:exploration": 1,
+     "loop:pad": 1
+    },
+    "pans": {},
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   }
+  },
+  {
+   "at": "après la première touche (calme)",
+   "audit": {
+    "contexts": 1,
+    "nodes": {
+     "createGain": 15,
+     "createDynamicsCompressor": 1,
+     "createBufferSource": 11,
+     "createBiquadFilter": 8,
+     "createBuffer": 11,
+     "createOscillator": 4
+    },
+    "states": [
+     "running"
+    ]
+   },
+   "mode": {
+    "ambience": "jungle",
+    "music": "exploration",
+    "loops": {
+     "wind": "wind:0.1440",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.0000",
+     "rain": "rain:0.1080",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.0000",
+     "pad": "pad:exploration:0.027"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 1,
+     "loop:rain": 1,
+     "music:exploration": 1,
+     "loop:pad": 1
+    },
+    "pans": {},
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   },
+   "alert": 0
+  },
+  {
+   "at": "vague du siège, étape 1",
+   "mode": {
+    "ambience": "ocean",
+    "music": "boss",
+    "loops": {
+     "wind": "wind:0.0480",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.1400",
+     "rain": "rain:0.1080",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.2000",
+     "pad": "pad:boss:0.031"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 2,
+     "loop:rain": 1,
+     "music:exploration": 1,
+     "loop:pad": 2,
+     "ambience:ocean": 1,
+     "music:boss": 1,
+     "pulse": 13,
+     "sfx:enemy-alert": 2,
+     "loop:city": 2,
+     "gunfire": 2,
+     "loop:rotor": 2
+    },
+    "pans": {
+     "rotor": 0
+    },
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   },
+   "alert": 5,
+   "nodes": {
+    "createGain": 60,
+    "createDynamicsCompressor": 1,
+    "createBufferSource": 29,
+    "createBiquadFilter": 46,
+    "createBuffer": 27,
+    "createOscillator": 31
+   }
+  },
+  {
+   "at": "vague du siège, étape 3",
+   "mode": {
+    "ambience": "ocean",
+    "music": "boss",
+    "loops": {
+     "wind": "wind:0.0480",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.1400",
+     "rain": "rain:0.1080",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.2000",
+     "pad": "pad:boss:0.031"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 2,
+     "loop:rain": 1,
+     "music:exploration": 1,
+     "loop:pad": 2,
+     "ambience:ocean": 1,
+     "music:boss": 1,
+     "pulse": 33,
+     "sfx:enemy-alert": 2,
+     "loop:city": 2,
+     "gunfire": 5,
+     "loop:rotor": 4
+    },
+    "pans": {
+     "rotor": 0
+    },
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   },
+   "alert": 4,
+   "nodes": {
+    "createGain": 97,
+    "createDynamicsCompressor": 1,
+    "createBufferSource": 40,
+    "createBiquadFilter": 83,
+    "createBuffer": 38,
+    "createOscillator": 57
+   }
+  },
+  {
+   "at": "Maple Hollow la nuit",
+   "mode": {
+    "ambience": "jungle",
+    "music": "boss",
+    "loops": {
+     "wind": "wind:0.0480",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.0840",
+     "rain": "rain:0.0000",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.0000",
+     "pad": "pad:boss:0.031"
+    },
+    "counts": {
+     "ambience:jungle": 2,
+     "loop:wind": 5,
+     "loop:rain": 1,
+     "music:exploration": 1,
+     "loop:pad": 2,
+     "ambience:ocean": 1,
+     "music:boss": 1,
+     "pulse": 83,
+     "sfx:enemy-alert": 2,
+     "loop:city": 5,
+     "gunfire": 6,
+     "loop:rotor": 4,
+     "loop:jungle": 1,
+     "loop:engine": 1
+    },
+    "pans": {},
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   },
+   "alert": 0
+  },
+  {
+   "at": "Hollowpine 2.2 (montagne, lac)",
+   "mode": {
+    "ambience": "jungle",
+    "music": "boss",
+    "loops": {
+     "wind": "wind:0.1920",
+     "surf": "surf:0.1200",
+     "jungle": "jungle:0.0280",
+     "city": "city:0.0280",
+     "rain": "rain:0.0000",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.0000",
+     "pad": "pad:boss:0.031"
+    },
+    "counts": {
+     "ambience:jungle": 3,
+     "loop:wind": 7,
+     "loop:rain": 2,
+     "music:exploration": 1,
+     "loop:pad": 2,
+     "ambience:ocean": 1,
+     "music:boss": 1,
+     "pulse": 116,
+     "sfx:enemy-alert": 2,
+     "loop:city": 6,
+     "gunfire": 6,
+     "loop:rotor": 4,
+     "loop:jungle": 2,
+     "loop:engine": 1,
+     "ambience:ruins": 1,
+     "loop:surf": 1
+    },
+    "pans": {
+     "rotor": 0.40209240982547734
+    },
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   }
+  }
+ ],
+ "finalNodes": {
+  "contexts": 1,
+  "nodes": {
+   "createGain": 236,
+   "createDynamicsCompressor": 1,
+   "createBufferSource": 72,
+   "createBiquadFilter": 209,
+   "createBuffer": 70,
+   "createOscillator": 161
+  },
+  "states": [
+   "running"
+  ]
+ },
+ "byAlertLevel": {
+  "note": "From the pure rules (islesAudioV1, islesAmbientV1.json), rising from 0 to 5 then calming back; pad and pulse gains before the music/effects volume scale.",
+  "rising": [
+   {
+    "alert": 0,
+    "music": "exploration",
+    "padGain": 0.035,
+    "pulseBpm": 0,
+    "pulseGain": 0,
+    "gunfireEverySeconds": null,
+    "alarmCueOnRise": true
+   },
+   {
+    "alert": 1,
+    "music": "exploration",
+    "padGain": 0.035,
+    "pulseBpm": 0,
+    "pulseGain": 0,
+    "gunfireEverySeconds": null,
+    "alarmCueOnRise": true
+   },
+   {
+    "alert": 2,
+    "music": "combat",
+    "padGain": 0.03,
+    "pulseBpm": 112,
+    "pulseGain": 0.09,
+    "gunfireEverySeconds": null,
+    "alarmCueOnRise": true
+   },
+   {
+    "alert": 3,
+    "music": "combat",
+    "padGain": 0.03,
+    "pulseBpm": 112,
+    "pulseGain": 0.09,
+    "gunfireEverySeconds": [
+     2.5,
+     7
+    ],
+    "alarmCueOnRise": true
+   },
+   {
+    "alert": 4,
+    "music": "combat",
+    "padGain": 0.03,
+    "pulseBpm": 112,
+    "pulseGain": 0.09,
+    "gunfireEverySeconds": [
+     2.5,
+     7
+    ],
+    "alarmCueOnRise": true
+   },
+   {
+    "alert": 5,
+    "music": "combat",
+    "padGain": 0.03,
+    "pulseBpm": 112,
+    "pulseGain": 0.09,
+    "gunfireEverySeconds": [
+     2.5,
+     7
+    ],
+    "alarmCueOnRise": true
+   }
+  ],
+  "falling": [
+   {
+    "alert": 4,
+    "music": "combat",
+    "padGain": 0.03,
+    "pulseBpm": 112,
+    "pulseGain": 0.09,
+    "gunfireEverySeconds": [
+     2.5,
+     7
+    ],
+    "alarmCueOnRise": true
+   },
+   {
+    "alert": 3,
+    "music": "combat",
+    "padGain": 0.03,
+    "pulseBpm": 112,
+    "pulseGain": 0.09,
+    "gunfireEverySeconds": [
+     2.5,
+     7
+    ],
+    "alarmCueOnRise": true
+   },
+   {
+    "alert": 2,
+    "music": "combat",
+    "padGain": 0.03,
+    "pulseBpm": 112,
+    "pulseGain": 0.09,
+    "gunfireEverySeconds": null,
+    "alarmCueOnRise": true
+   },
+   {
+    "alert": 1,
+    "music": "combat",
+    "padGain": 0.03,
+    "pulseBpm": 112,
+    "pulseGain": 0.09,
+    "gunfireEverySeconds": null,
+    "alarmCueOnRise": true
+   },
+   {
+    "alert": 0,
+    "music": "exploration",
+    "padGain": 0.035,
+    "pulseBpm": 0,
+    "pulseGain": 0,
+    "gunfireEverySeconds": null,
+    "alarmCueOnRise": true
+   }
+  ]
+ }
+}

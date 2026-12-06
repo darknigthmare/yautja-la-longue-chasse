@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useId, useRef, useState } from "react";
+import { useContext, useId, useRef, useState, type ReactNode } from "react";
 import { W3S18RoutePostContext } from "./W3S18RoutePostContext";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import styles from "./SpaceRoutesPanelV159.module.css";
@@ -31,9 +31,19 @@ export interface SpaceRoutesPanelV159Props {
   disabled?: boolean;
   /** Persists the action first; the panel only shows what the save confirmed. */
   onAction: (action: SpaceRoutesActionV159) => SpaceRoutesResultV159;
+  /**
+   * Prompt of a ship met on this leg (`SpaceTravelContactV1`). While present it
+   * takes the place of the "next leg" button: the contact is answered first.
+   */
+  travelContact?: ReactNode;
+  /**
+   * Third answer of a combat incident (`SpaceRouteIncidentPilotV1`), placed after
+   * the two sourced choices in the same row. Absent: the two buttons alone.
+   */
+  incidentPilot?: ReactNode;
 }
 
-export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disabled = false, onAction }: SpaceRoutesPanelV159Props) {
+export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disabled = false, onAction, travelContact, incidentPilot }: SpaceRoutesPanelV159Props) {
   const [message, setMessage] = useState<string | null>(null);
   const mapDestination = useContext(GalaxyRouteDestinationContext);
   const confirmW3S18Post = useContext(W3S18RoutePostContext);
@@ -202,7 +212,8 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
               Voyage engagé avant l’exigence du reçu de vaisseau : il peut aller jusqu’à son arrivée. Un nouveau départ exigera la mission « Une coque vraiment acquise » conclue au chantier naval.
             </p>
           )}
-          {!pending && (
+          {!pending && travelContact}
+          {!pending && !travelContact && (
             <button type="button" className="alien-button" disabled={disabled}
               onClick={() => run({ kind: "advance" })}>
               {trip.legsDone + 1 >= trip.legsTotal ? "Achever le trajet" : "Parcourir l’étape suivante"}
@@ -230,6 +241,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
                 {choice}
               </button>
             ))}
+            {incidentPilot}
           </div>
           <p className={styles.note}>{pending.consequence}</p>
         </article>

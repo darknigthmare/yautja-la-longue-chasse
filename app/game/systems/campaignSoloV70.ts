@@ -3,6 +3,7 @@ import { SOLO_V70_DEPTH_POSTS_M017, SOLO_V70_PURGE_M017, SOLO_V70_GALLERY_M017, 
   soloV70DepthPostM017, soloV70DepthAppuisM017, soloV70PurgeRemainingM017 } from './firstHuntSoloV70DepthsM017';
 import { normalizeSoloV69Campaign, soloV69MatchesSave, templeRankKeepsEarlierTrialV174 } from './campaignSoloV69';
 import { normalizeSoloV90Campaign, soloV90AtTempleHandoffM017 } from './campaignSoloV90Progress';
+import { chronicleUsesLegacyRiteOrder } from './clanChronicle';
 import { createSoloV70State, normalizeSoloV70State, SOLO_V70_PHASES, SOLO_V70_SIGNS, SOLO_V70_ENERGY_VAULT, SOLO_V70_LOAN_RACK, SOLO_V70_QUARANTINE_THRESHOLD,
   SOLO_V70_DEPTHS_M017, soloV70DepthPlatesReadyM017, soloV70HuntTargetM017, SOLO_V70_BELVEDERE, SOLO_V70_RECONNECTION, SOLO_V70_NEF_RELAY_M017, soloV70NefDeploymentM017, soloV70NefPlatesReadyM017, soloV70BelvederePlatesReady, soloV70Receipts, soloV70CampaignPortal, soloV70CanTravel,
   soloV70TrioPresent, soloV70TrioObservation, type SoloV70State, type SoloV70Receipt } from './firstHuntSoloV70';
@@ -15,9 +16,12 @@ export function normalizeSoloV70Campaign(v:unknown):SoloV70Campaign|null{if(!rec
 function prerequisites(v: unknown, completed = false): v is SoloV70Save {
  if (!record(v) || !soloV69MatchesSave(v) || normalizeSoloV69Campaign(v.soloV69)?.status !== 'completed') return false;
  const { prologue, createdAt } = v as unknown as SoloV70Save;
- if (!templeRankKeepsEarlierTrialV174(prologue!.chronicle, completed)) return false;
- if (!prologue?.templeTriadFirstM017) return true;
+ if (!templeRankKeepsEarlierTrialV174(prologue!.chronicle, completed, 'temple')) return false;
  const formation = normalizeSoloV90Campaign(v.soloV90);
+ // Bible order (5 December 2026): the temple (pyramid) follows the completed trio
+ // preparation and the Quatza-Rij mask ceremony (Young Blood, checked above).
+ if (!chronicleUsesLegacyRiteOrder(prologue!.chronicle)) return !!formation && formation.ownerCreatedAt === createdAt && formation.status === 'completed';
+ if (!prologue?.templeTriadFirstM017) return true;
  return !!formation && formation.ownerCreatedAt === createdAt &&
    (completed ? formation.checkpoint.milestones['roles-positioned'] !== undefined : soloV90AtTempleHandoffM017(formation));
 }
@@ -206,12 +210,15 @@ export const soloV70NeedsScene=(progress:SoloV70Campaign|null|undefined)=>progre
 
 export type SoloV70HuntAdmissionM017 =
   | { kind: 'legacy' }
+  /** Bible order: the Quatza-Rij precedes the temple; its hunt threshold is an internal temple step. */
+  | { kind: 'bible-order' }
   | { kind: 'waiting'; evidence: 'temple' | 'threshold' | 'report' }
   | { kind: 'ready'; sectors: number; threshold: 'depths' | 'quarantine' }
   | { kind: 'invalid' };
 
 /** The dossier and the actual Quatza command use the same durable admission. */
 export function soloV70HuntAdmissionM017(save: SaveGame): SoloV70HuntAdmissionM017 {
+  if (save.prologue && !chronicleUsesLegacyRiteOrder(save.prologue.chronicle)) return { kind: 'bible-order' };
   if (save.prologue?.templeTriadFirstM017 !== true && !save.soloV70?.checkpoint.depthsM017) {
     return { kind: 'legacy' };
   }
@@ -234,5 +241,5 @@ export function soloV70HuntAdmissionM017(save: SaveGame): SoloV70HuntAdmissionM0
 
 export function soloV70AllowsTriadHuntM017(save: SaveGame): boolean {
   const admission = soloV70HuntAdmissionM017(save);
-  return admission.kind === 'legacy' || admission.kind === 'ready';
+  return admission.kind === 'legacy' || admission.kind === 'bible-order' || admission.kind === 'ready';
 }

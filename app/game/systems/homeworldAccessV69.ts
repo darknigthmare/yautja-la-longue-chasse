@@ -6,7 +6,7 @@ export type HomeworldAccessSaveV69 = Pick<SaveGame,'prologue'> & Partial<Pick<Sa
 /** Visual continuity only: this never grants access, gear, age or rank. Keep
  * the established city policy for every youth visit, including old saves. */
 export function usesHomeworldYouthAppearanceV69(save: Pick<SaveGame,'prologue'>) {
-  return Boolean(save.prologue) && !['blooded','elite','elder','ancient'].includes(getChronicleRank(save.prologue?.chronicle) ?? '');
+  return Boolean(save.prologue) && !['blooded','adjutant','elite','elder','ancient'].includes(getChronicleRank(save.prologue?.chronicle) ?? '');
 }
 export const HOMEWORLD_YOUTH_PLATE_V69 = {
   src: '/game/prologue/v47/unblooded-player.png', plateId: 'unblooded-player-v47',
@@ -19,7 +19,7 @@ export const HOMEWORLD_YOUTH_PLATE_V69 = {
 export function canVisitHomeworldVillagesV69(save: HomeworldAccessSaveV69) {
   if(!save.prologue) return true;
   const rank=getChronicleRank(save.prologue.chronicle);
-  if(['blooded','elite','elder','ancient'].includes(rank??'')) return true;
+  if(['blooded','adjutant','elite','elder','ancient'].includes(rank??'')) return true;
   if(!['unblooded','young-blood'].includes(rank??'')) return false;
   const youth=normalizeYouthCampaign(save.youthTraining),tracks=normalizeSoloV66Campaign(save.soloV66);
   return youth?.checkpoint.phase==='cage-complete' && tracks?.status==='completed' && soloV66MatchesSave(save);

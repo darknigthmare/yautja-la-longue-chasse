@@ -71,7 +71,7 @@ try{
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto(origin);await page.bringToFront();await view(page,'main');await frames(page);
  check('Root exposes four sections and focuses Campaign',await page.locator('[data-menu-section]').count()===4&&(await focused(page)).section==='campaign');
- await badge(page);await page.locator('[data-campaign-scenery]').evaluate(image=>image.decode());
+ await badge(page);await page.locator('[data-campaign-scenery-fallback]').evaluate(image=>image.decode());
  await screenshot(page,'01-main-desktop');const untouched=await disk(page);
  await page.keyboard.press('Enter');await view(page,'campaign');
  check('Entering Campaign focuses Continue', (await focused(page)).action==='continue');await badge(page);await screenshot(page,'02-campaign-desktop');

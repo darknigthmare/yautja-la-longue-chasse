@@ -10,7 +10,27 @@ Pinned Git submodules; not installed or activated by default. Review compatibili
 From the repository root, initialize on demand:
 
 ```sh
-git submodule update --init -- .external-sources/recastnavigation .external-sources/joltphysics .external-sources/awesome-llm-apps .external-sources/Terrain3D
+git submodule update --init --recursive --checkout -- .external-sources/recastnavigation .external-sources/joltphysics .external-sources/awesome-llm-apps .external-sources/Terrain3D
 ```
 
 Recast: navmesh/pathfinding; Jolt: native physics; Terrain3D: Godot 4 terrain extension; Awesome LLM Apps: examples, not a single dependency. Check version, platform, dependency and individual asset licensing before use. Do not execute examples or install dependencies automatically.
+
+## Default checkout and deployment scope
+
+Each entry in .gitmodules sets update = none. These four upstream repositories
+are optional local references; they are not runtime dependencies of this game.
+A normal submodule update, including the default recursive clone procedure,
+therefore leaves them inactive. The explicit --checkout command above activates
+the selected pinned commits when a developer needs them; it takes precedence
+over that default for that invocation. No upstream commit ID or license changes.
+
+Git documents the [update default](https://git-scm.com/docs/gitmodules),
+the [explicit checkout override](https://git-scm.com/docs/git-submodule),
+and the [recursive clone procedure](https://git-scm.com/docs/git-clone).
+
+Vercel documents support for public HTTP submodules, but its published
+[build features](https://vercel.com/docs/builds/build-features#git-submodules)
+do not guarantee that its checkout honors this default. This source change
+does not establish the cause of the production refusal or a successful
+deployment. The production guards remain active; no existing clone metadata
+is removed or normalized by this setting.

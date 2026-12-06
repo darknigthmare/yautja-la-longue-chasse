@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, lazy, useMemo, useState } from "react";
 import TrainingDrill from "./TrainingDrill";
 import { YautjaTermV67 } from "./YautjaTranslationV67";
 import HomeworldNpcSpriteV84 from "./HomeworldNpcSpriteV84";
@@ -15,6 +15,9 @@ import {
 import type { TrainingDrillTrace } from "./systems/trainingDrill";
 import styles from "./EliteRecognition.module.css";
 import arena from "./EliteClanRites.module.css";
+
+// Lazy: the real-time arena (Canvas loop) loads only when chosen; the panel stays server-renderable.
+const EliteRitesActionV1 = lazy(() => import("./EliteRitesActionV1"));
 
 const Criteria: Record<EliteClanTrialId, string> = {
   blades: "Réussis huit gestes sur dix. Montre une frappe et une parade.",
@@ -57,6 +60,8 @@ export default function EliteClanRites({ save, suspended, onCommand, onClose, on
   const [active, setActive] = useState<EliteClanTrialId | null>(null);
   const [pending, setPending] = useState<TrainingDrillTrace | null>(null);
   const [message, setMessage] = useState("");
+  /** Real-time arena or the original board: chosen here, never stored. */
+  const [realTime, setRealTime] = useState(false);
   const receipts = state?.trials ?? [];
   const next = ELITE_CLAN_TRIALS[receipts.length];
   const trial = ELITE_CLAN_TRIALS.find(item => item.id === active);
@@ -98,6 +103,18 @@ export default function EliteClanRites({ save, suspended, onCommand, onClose, on
       <div><h3 id="elite-clan-rites-heading">Les rites du clan</h3><YautjaTermV67 term="kehrite" /></div>
       <button type="button" onClick={onClose}>Fermer les épreuves</button>
     </header>
+    <div role="group" aria-label="Façon de mener les rites" data-elite-clan-choice style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "0 0 10px" }}>
+      <button type="button" data-elite-clan-mode="action" aria-pressed={realTime} disabled={active !== null}
+        onClick={() => { setMessage(""); setRealTime(true); }}><strong>Arène en temps réel</strong> · marcher jusqu’aux postes, épreuves jouées sur place</button>
+      <button type="button" data-elite-clan-mode="board" aria-pressed={!realTime}
+        onClick={() => setRealTime(false)}><strong>Plateau d’origine</strong> · cases et exercices</button>
+    </div>
+    {realTime ? <Suspense fallback={<p role="status">L’arène s’éclaire…</p>}>
+      <EliteRitesActionV1 next={next?.id ?? null} completed={receipts.map(receipt => receipt.id)} eligible={eligible}
+        suspended={suspended} bindings={save.settings.controlBindings}
+        onRecord={(id, trace, at) => onCommand({ expectedRevision: state?.revision ?? 0, position: at, operation: { type: "trial", id, trace } })}
+        onExit={at => { if (canWalkEliteClanRites(at)) setPosition(at); setRealTime(false); }} />
+    </Suspense> :
     <div className={arena.layout}>
       <div>
         <div className={arena.board} tabIndex={0} role="group" aria-label="Arène des rites du clan"
@@ -151,7 +168,7 @@ export default function EliteClanRites({ save, suspended, onCommand, onClose, on
             <button type="button" onClick={onOpenRecognition}>Rejoindre les témoins</button>}
         </>}
       </div>
-    </div>
+    </div>}
     {!trial && message && <p role="status">{message}</p>}
     {trial && <TrainingDrill disciplineId={trial.disciplineId} seed={trial.seed} clanPlasma={trial.clanPlasma}
       controlBindings={save.settings.controlBindings} suspended={suspended || !eligible} onTrace={recordTrial}

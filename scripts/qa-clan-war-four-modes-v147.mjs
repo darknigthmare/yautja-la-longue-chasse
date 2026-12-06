@@ -5,10 +5,11 @@
  */
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {mkdir,writeFile} from "node:fs/promises";
+import {mkdir,writeFile,readFile,realpath,lstat} from "node:fs/promises";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {build} from "esbuild";
+import {createHash} from "node:crypto";
 import {chromium} from "playwright-core";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const out=resolve(root,"outputs/clan-war-four-modes-v147");
@@ -23,12 +24,47 @@ const js=bundle.outputFiles.find(f=>f.path.endsWith(".js"))?.contents;
 const css=bundle.outputFiles.find(f=>f.path.endsWith(".css"))?.contents;
 assert.ok(js&&css,"Real V115 React and CSS must compile");
 const html=`<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V147: quatre modes réels</title><style>body{margin:0;background:#0d1f24;color:#eff9f5;font:14px system-ui}*{box-sizing:border-box}button,select{min-height:38px}</style><link rel="stylesheet" href="/v147.css"></head><body><div id="root"></div><script src="/v147.js"></script></body></html>`;
+const nativeHttpErrors=[];
+const nativeAssetReceipts=new Map();
+function serveNativePublic(pathname,response){
+ if(!pathname.startsWith("/game/")&&!pathname.startsWith("/audio/"))return false;
+ let decoded;
+ try{decoded=decodeURIComponent(pathname);}catch{
+  nativeHttpErrors.push({path:pathname,status:400,reason:"Invalid URL encoding"});
+  response.writeHead(400);response.end("Invalid native URL");return true;
+ }
+ const parts=decoded.slice(1).split("/");
+ if(parts.some(part=>!part||part==="."||part===".."||/[\\\0\r\n]/.test(part))||
+    !["game","audio"].includes(parts[0])){
+  nativeHttpErrors.push({path:pathname,status:403,reason:"Non-literal public path"});
+  response.writeHead(403);response.end("Non-literal native path");return true;
+ }
+ const file=resolve(root,"public",...parts),publicRoot=resolve(root,"public");
+ if(!file.startsWith(publicRoot+"/")){
+  nativeHttpErrors.push({path:pathname,status:403});response.writeHead(403);response.end();return true;
+ }
+ const type=/\.png$/i.test(file)?"image/png":/\.webp$/i.test(file)?"image/webp":
+  /\.svg$/i.test(file)?"image/svg+xml":/\.json$/i.test(file)?"application/json":
+  /\.jpe?g$/i.test(file)?"image/jpeg":/\.wav$/i.test(file)?"audio/wav":
+  /\.ogg$/i.test(file)?"audio/ogg":/\.mp3$/i.test(file)?"audio/mpeg":"application/octet-stream";
+ void Promise.all([readFile(file),realpath(file),lstat(file)]).then(([bytes,actual,metadata])=>{
+  if(actual!==file||!metadata.isFile()||metadata.isSymbolicLink())throw new Error("Non-literal source file");
+  nativeAssetReceipts.set(decoded,{path:"public"+decoded,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});
+  response.writeHead(200,{"content-type":type});response.end(bytes);
+ }).catch(error=>{
+  nativeHttpErrors.push({path:pathname,status:404,message:error.message});
+  response.writeHead(404);response.end("Committed native resource missing");
+ });
+ return true;
+}
 const server=createServer((req,res)=>{
  const path=new URL(req.url??"/","http://127.0.0.1").pathname;
  if(path==="/"){res.writeHead(200,{"content-type":"text/html;charset=utf-8"});res.end(html);return;}
  if(path==="/v147.js"){res.writeHead(200,{"content-type":"text/javascript;charset=utf-8"});res.end(js);return;}
  if(path==="/v147.css"){res.writeHead(200,{"content-type":"text/css;charset=utf-8"});res.end(css);return;}
  if(path==="/favicon.ico"){res.writeHead(204);res.end();return;}
+ if(serveNativePublic(path,res))return;
+  nativeHttpErrors.push({path:path,status:404,reason:"Unmapped fixture resource"});
  res.writeHead(404);res.end("Unavailable (no game asset was mocked)");
 });
 const modes=[
@@ -47,7 +83,7 @@ try{
  started=true;
  const addr=server.address();assert.ok(addr&&typeof addr==="object");
  const url=`http://127.0.0.1:${addr.port}/`;
- browser=await chromium.launch({channel:process.env.AUDIT_CHROME_CHANNEL||"chrome",headless:true});
+ browser=await chromium.launch(process.env.AUDIT_CHROME_EXECUTABLE?{executablePath:process.env.AUDIT_CHROME_EXECUTABLE,headless:true}:{channel:process.env.AUDIT_CHROME_CHANNEL||"chrome",headless:true});
  for(const plan of modes){
    const context=await browser.newContext({locale:"fr-FR",viewport:{width:1280,height:850}});
    const page=await context.newPage();page.setDefaultTimeout(30000);
@@ -63,18 +99,21 @@ try{
    await page.evaluate(key=>localStorage.setItem(key,"campaign-stays-unchanged"),sentinel);
    assert.equal(await readArchive(page),null);
    await op.getByRole("button",{name:plan.button}).click();
-   await op.getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(targetId);
-   const members=op.locator('input[type="checkbox"]');
+   const briefing=page.getByRole("dialog",{name:"Préparer un mandat",exact:true});await briefing.waitFor();
+   await briefing.locator('[data-war-briefing-step-button="target"]').click();
+   await briefing.getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(targetId);
+   await briefing.locator('[data-war-briefing-step-button="teams"]').click();
+   const members=briefing.locator('[data-war-briefing-panel="teams"] input[type="checkbox"]');
    const count=await members.count();
    assert.ok(count>=1,`Missing team roster in ${plan.id}`);
    for(let index=count-1;index>=1;index--){
      if(await members.nth(index).isChecked())await members.nth(index).uncheck();
    }
    if(!await members.first().isChecked())await members.first().check();
-   const launch=op.getByRole("button",{name:/^Lancer :/});
+   const launch=briefing.getByRole("button",{name:/^Lancer :/});
    assert.equal(await launch.isEnabled(),true,`Invalid real V6 route for ${plan.id}`);
    assert.equal(await op.locator('[data-testid="clan-operations-gauntlet-v133"]').getAttribute("data-current-mode"),plan.id);
-   await launch.click();
+   await launch.click();await briefing.waitFor({state:"hidden"});
    await page.waitForFunction(({id,key})=>{
       const raw=localStorage.getItem(key);
       if(!raw)return false;
@@ -100,7 +139,12 @@ try{
      const root=document.querySelector('[data-testid="clan-operations-gauntlet-v133"]');
      return root?.getAttribute("data-current-mode")===id;
    },plan.id,{timeout:25000});
-   assert.equal(await op.getByRole("combobox",{name:"Territoire de la Bible V6"}).inputValue(),targetId);
+   await op.locator('[data-war-command="briefing"]').click();
+   const resumedBriefing=page.getByRole("dialog",{name:"Préparer un mandat",exact:true});await resumedBriefing.waitFor();
+   await resumedBriefing.locator('[data-war-briefing-step-button="target"]').click();
+   assert.equal(await resumedBriefing.getByRole("combobox",{name:"Territoire de la Bible V6",exact:true}).inputValue(),targetId);
+   await resumedBriefing.getByRole("button",{name:"Fermer : Préparer un mandat",exact:true}).click();
+   await resumedBriefing.waitFor({state:"hidden"});
    const resumed=await readArchive(page);
    assert.equal(resumed.serial,1);
    assert.equal(resumed.rav,saved.rav);
@@ -127,11 +171,12 @@ try{
    await context.close();
  }
  assert.deepEqual(errors,[]);
+  assert.deepEqual(nativeHttpErrors,[],"All requested native public resources must be served from committed source bytes");
  assert.equal(checks.filter(c=>c.name.includes("launches")).length,4);
  assert.equal(checks.filter(c=>c.name.includes("resumes")).length,4);
  const result={
    schema:147,scope:"Four REAL ClanWarOperationsV115 mini-gameplays using source V6 and browser persistence. Not an adapter for 30 V85 planets, not full GameClient menus.",
-   uniqueModes:modes.map(m=>m.id),modeLaunches:4,resumes:4,
+   nativeAssets:[...nativeAssetReceipts.values()],nativeHttpErrors,uniqueModes:modes.map(m=>m.id),modeLaunches:4,resumes:4,
    unrelatedCampaignWrites:0,oneToOneArtValidated:0,checks,errors,
  };
  await writeFile(resolve(out,"v147-4-mode-browser-proof.json"),JSON.stringify(result,null,2)+"\n");

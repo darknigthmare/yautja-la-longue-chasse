@@ -105,8 +105,9 @@ try {
     await apply(desired); await page.clock.runFor(50);
   }
   assert(i < 4000, 'the actual playable chapter completed'); await apply(new Set()); await page.clock.runFor(200);
-  const complete = await saved(); assert.equal(complete.soloV68.status, 'completed'); assert.equal(complete.soloV68.receipts.length, 13); assert.equal(p.getChronicleRank(complete.prologue.chronicle), 'young-blood');
-  assert.deepEqual(complete.prologue.chronicle.rites.map(r => r.id), ['nursery-recognition', 'unguided-hunt-recognition']);
+  const complete = await saved(); assert.equal(complete.soloV68.status, 'completed'); assert.equal(complete.soloV68.receipts.length, 13); // Bible order (5 December 2026): the cohort is recognized without a rank; Young Blood follows the Quatza-Rij in trio.
+  assert.equal(p.getChronicleRank(complete.prologue.chronicle), 'unblooded');
+  assert.deepEqual(complete.prologue.chronicle.rites.map(r => r.id), ['nursery-recognition']);
   for (const field of ['inventory', 'statistics', 'loadout', 'youthTraining', 'soloV66', 'soloV67']) assert.deepEqual(complete[field], original[field]);
   assert(p.parseSaveImport(JSON.stringify(complete)).save, 'the completed real campaign passes the import parser');
   await capture('complete-Young-Blood-recognition'); await page.locator('[data-solo-return]').click(); await page.clock.runFor(200); await page.locator('[data-homeworld-hub]').waitFor();

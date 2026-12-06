@@ -182,7 +182,7 @@ La chaîne de jeunesse va de la nurserie à l’accueil Unblooded sur le Homewor
 | 34 | R2-M026 | La première reine | Blooded | Texte seul | — |
 | 35 | R2-M027 | Ce que la reine a changé | Blooded | Texte seul | — |
 | 36 | R2-M028 | L’essai de coordination | Blooded | Essai à deux équipes raccordé | Ordres au quai, verrou à l’atelier et reprise |
-| 37 | R2-M029 | La fonction Adjutant | Blooded | Parcours et fonction raccordés | Retour des élèves, service du quai et audience du Leader |
+| 37 | R2-M029 | Le rang Adjutant | Blooded | Parcours et rang raccordés | Retour des élèves, service du quai et audience du Leader |
 | 38 | R2-M030 | Le seuil du Warp | Blooded | Observatoire jouable | Trois anomalies et choix au dispositif dormant |
 | 39 | R2-M031 | Les pièces d’un retour | Blooded | Essais et transport raccordés | Diagnostics, réglages et chariot des trois pièces |
 | 40 | R2-M032 | Installer le module du Warp | Blooded | Installation et preuve raccordées | Supports, câbles et retour à vide |
@@ -408,7 +408,7 @@ Le joueur peut devenir Bad Blood par ses actes, ou chasser les Bad Bloods comme 
 | Unblooded qui chasse des humains | *Prey* : la viande molle est interdite aux unBlooded | jugement |
 | Tuer une proie sans défense ou indigne | code d'honneur | jugement |
 | Laisser sa technologie ou un frère tombé à l'ennemi | code d'honneur | blâme, puis jugement si répété |
-| Autodestruction dans une zone habitée | exil de Scarface (100 ans) | jugement |
+| Autodestruction dans une zone habitée | règle du projet ; l'exil de Scarface (*Predator: Concrete Jungle*, 2005) tient à sa technologie tombée aux mains des humains (Yautja_Base `yautja-game-concrete-scarface`), sans durée ni autodestruction attestées | jugement |
 | Voler un mérite ou un trophée | Two-Stripes devient Bad Blood pour une prise qui n'était pas la sienne | jugement |
 
 Chaque infraction est enregistrée avec ses témoins et ses traces. Au retour, un tribunal (JUST-06) décide : blâme, épreuve de réparation, ou exil.
@@ -2422,7 +2422,7 @@ Huit chasses jouables enchaînées : chacune exige la précédente, et la huiti�
 
 ## Acte VI — Blooded : Xeno Prime, Warp et guerre (R2-M025 → M043)
 
-Après les 8 chasses : première reine, fonction Adjutant, quête du Warp (facultative pour Elite), introduction aux trois modes de guerre, retour au Homeworld puis Quatza-Rij solitaire jusqu'au rang Elite. Le Berceau, le Warp, l’essai de coordination et le retour au Homeworld ont des parcours propres. Les trois modes Guerres des clans existent à part.
+Après les 8 chasses : première reine, rang Adjutant, quête du Warp (facultative pour Elite), introduction aux trois modes de guerre, retour au Homeworld puis Quatza-Rij solitaire jusqu'au rang Elite. Le Berceau, le Warp, l’essai de coordination et le retour au Homeworld ont des parcours propres. Les trois modes Guerres des clans existent à part.
 
 ### R2-M025 — Préparer Xeno Prime
 
@@ -2452,9 +2452,9 @@ Après les 8 chasses : première reine, fonction Adjutant, quête du Warp (facul
 
 *Production (proposé)* — **Props :** base avec console de coordination, deux équipes visibles sur écran, passage à ouvrir à distance, balise de signal, blocage à résoudre au sol (porte coincée). **VFX :** marqueurs d'équipe sur la carte, signal lumineux de balise. **SFX :** `radio-chatter`, `beacon-signal`, `door-jam`, ui (existe). **Musique :** MUS-46.
 
-### R2-M029 — La fonction Adjutant
+### R2-M029 — Le rang Adjutant
 
-**Déroulé :** recevoir un poste de coordination et le tester sur une mission de quai (dossiers, relais, aide bornée). **Choix :** accepter ou différer. **Sauvegarde :** `function.playerAdjutant=true` si accepté
+**Déroulé :** recevoir un poste de coordination et le tester sur une mission de quai (dossiers, relais, aide bornée). **Choix :** accepter ou différer. **Sauvegarde :** `rank.Adjutant=true` si accepté. Adjutant est un rang (Level 4), et non plus une simple fonction : voir « Échelle des rangs ». Mise en cohérence du 5 décembre 2026.
 
 *Production (proposé)* — **Props :** poste de coordination personnel, dossiers consultables, relais à placer, quai de mission brève. **VFX :** hologrammes de dossiers. **SFX :** ui / select (existe), `radio-chatter`. **Musique :** MUS-46.
 

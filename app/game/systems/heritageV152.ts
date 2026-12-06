@@ -107,7 +107,7 @@ export interface HeritageStateV152 {
 export type HeritageChangeV152 = { ok: true; state: HeritageStateV152; message: string } | { ok: false; reason: string };
 
 const RANK_ORDER: readonly RankId[] = ["young-blood", "blooded", "elite", "elder"];
-const CHRONICLE_ORDER: readonly ChronicleRankId[] = ["youngling", "unblooded", "young-blood", "blooded", "elite", "elder", "ancient"];
+const CHRONICLE_ORDER: readonly ChronicleRankId[] = ["youngling", "unblooded", "young-blood", "blooded", "adjutant", "elite", "elder", "ancient"];
 const WEAPON_IDS = WEAPONS.map(weapon => weapon.id);
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const iso = (v: unknown): v is string => typeof v === "string" && v.length <= 64 && /^\d{4}-\d{2}-\d{2}T/.test(v) && Number.isFinite(Date.parse(v));

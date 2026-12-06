@@ -150,7 +150,7 @@ test('V111 actual motor and render gates stop an interrupted carried candidate, 
     ts.forEachChild(node,visit);
   }
   visit(tree);assert(motorGuard&&renderGuard);
-  const environment={...api,active:true,handledAction:false,suspended:false,paused:false,inactive:false,dialog:null,spatialCodexOpen:false,wayfindingOpenV75:false,guideOptionsFocusedV111:false,transitV77:null,skiffV77:null,
+  const environment={...api,active:true,handledAction:false,suspended:false,realtimeM039:null,paused:false,inactive:false,dialog:null,spatialCodexOpen:false,wayfindingOpenV75:false,guideOptionsFocusedV111:false,transitV77:null,skiffV77:null,
     cargoMigrationPendingV108:false,motionAssetsV74:{ready:true},liftSessionOwnerV83:owner,save:{createdAt:owner},document:{hidden:false},
     suspendedRef:{current:false},pausedRef:{current:false},dialogStateRef:{current:null},plaqueDraftRefV109:{current:state.base},continuationDraftRefV111:{current:ledger},
     archiveDraftRefV106:{current:empty},comparisonDraftRefV107:{current:empty},cargoDraftRefV108:{current:empty},
@@ -180,8 +180,17 @@ test('V111 actual interact refuses an available doorway while A carries the frag
   assert.equal(env.continuationDraftRefV111.current.receipt.study.receipt.carrier,'fragment');
   assert.equal(api.nearestHomeworldDoorV77('0',env.actorRef.current)?.id,building.id,'the real doorway is available before interacting');
   assert.equal(api.nearestHomeworldConnectorV77('0',env.actorRef.current),null);
-  Object.assign(env,qa.load('app/game/systems/homeworldCartographyDefinitionV105.ts'),qa.load('app/game/systems/homeworldCntlipPhysicalV77.ts'),{
-    cargoMigrationPendingRefV108:{current:false},dialogStateRef:{current:null},
+  // Bind the live O6/youth interaction helpers added since the original
+  // V111 fixture. Do not stub their decisions; unexpected dispatches fail.
+  const newerInteractions = Object.assign({}, ...[
+    'originTownBellPlacesO6','originHorizonsO6','originTwilightReturnO6',
+    'originRivalRacePlaceO6','originRivalRaceO6','originLittleTrailO6',
+    'youthCityPlacesM003','youthCityStreetM003','youthCityGuideM003','youthCityErrandV172',
+  ].map(name=>qa.load('app/game/systems/'+name+'.ts')));
+  Object.assign(env,qa.load('app/game/systems/homeworldCartographyDefinitionV105.ts'),qa.load('app/game/systems/homeworldCntlipPhysicalV77.ts'),newerInteractions,{
+    cargoMigrationPendingRefV108:{current:false},dialogStateRef:{current:null},youthWelcome:false,
+    submitTownBellO6(){events.push('town-bell');},submitHorizonO6(){events.push('horizon');},
+    submitTwilightReturnO6(){events.push('twilight');},startWorkshopTrialO6(){events.push('workshop');},
     clearInputs(){env.cleared=(env.cleared??0)+1;},
     setActor(){events.push('move');},setDialog(){events.push('dialog');},
     enterInterior(id){events.push('enter:'+id);},exitInterior(){events.push('exit');},
@@ -214,10 +223,12 @@ test('V111 Save11 to13 preserves the genuine V110 campaign and B document while 
   const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
   const migrated=saves.parseSaveImport(JSON.stringify(previous)).save;assert(migrated);
   assert.deepEqual(migrated,{...previous,version:13,
+    profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
     inventory:{...previous.inventory,fieldToolIds:[],harvestV112:emptyHarvestInventoryV112()},
     settings:{...previous.settings,huntAccessibility:normalizeHuntAccessibilityV112(undefined),
-      controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX']}},
+      controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX'],
+        'hunt.houndOrder':['KeyT'],'hunt.wristcompTrack':['KeyG']}},
   },'every pre-existing campaign field survives; additive hunting, accessibility and material fields use their production defaults');
   assert.deepEqual(migrated.appearance.chromaticsV113,DEFAULT_CHROMATICS_V113,
     'V113 does not select a pigment, decal or material for a genuine V110 appearance');
@@ -236,10 +247,12 @@ test('V111 genuine Save12 carried continuation migrates to13 without changing ei
   const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
   const exact=JSON.stringify(previous),migrated=saves.parseSaveImport(exact);assert.equal(migrated.failure,null);
   assert.deepEqual(migrated.save,{...previous,version:13,
+    profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
     inventory:{...previous.inventory,fieldToolIds:[],harvestV112:emptyHarvestInventoryV112()},
     settings:{...previous.settings,huntAccessibility:normalizeHuntAccessibilityV112(undefined),
-      controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX']}},
+      controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX'],
+        'hunt.houndOrder':['KeyT'],'hunt.wristcompTrack':['KeyG']}},
   },'every V12 campaign field and carried continuation survives the additive migration');
   assert.equal(JSON.stringify(previous),exact,'migration does not mutate its genuine V12 input');
   for(const key of ['archivePlaqueV109','archiveContinuationV111','locationV77'])
@@ -256,13 +269,15 @@ test('V111 genuine Save11 and Save12 preserve custom X controls through pod migr
     legacy.settings.controlBindings={...legacy.settings.controlBindings,'hunt.toggleCloak':['KeyX']};
     const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
     assert.deepEqual(previous.settings.controlBindings['hunt.toggleCloak'],['KeyX']);
-    assert.equal(Object.hasOwn(previous.settings.controlBindings,'hunt.podSelfDestruct'),false,
-      'the source is an actual historical command profile without the later pod action');
+    for(const action of ['hunt.podSelfDestruct','hunt.houndOrder','hunt.wristcompTrack'])
+      assert.equal(Object.hasOwn(previous.settings.controlBindings,action),false,
+        'the source is an actual historical command profile without the later action: '+action);
     const exact=JSON.stringify(previous),migrated=saves.parseSaveImport(exact);assert.equal(migrated.failure,null);
     const bindings=migrated.save.settings.controlBindings,podKeys=bindings['hunt.podSelfDestruct'];
     assert.equal(podKeys.length,1);assert.notEqual(podKeys[0],'KeyX');
-    assert.deepEqual(bindings,{...previous.settings.controlBindings,'hunt.podSelfDestruct':podKeys},
-      'adding the pod shortcut preserves every historical binding, including custom controls');
+    assert.deepEqual(bindings,{...previous.settings.controlBindings,'hunt.podSelfDestruct':podKeys,
+      'hunt.houndOrder':['KeyT'],'hunt.wristcompTrack':['KeyG']},
+      'adding the pod, hound and wristcomp shortcuts preserves every historical binding, including custom controls');
     assert.deepEqual(controls.matchingControlActions('hunt','KeyX',bindings),['hunt.toggleCloak']);
     assert.deepEqual(controls.findControlBindingConflicts(bindings),[]);
     assert.equal(JSON.stringify(previous),exact,'migration does not mutate the historical input');
