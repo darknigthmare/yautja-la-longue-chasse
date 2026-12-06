@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3236,
-  "bytes": 1354145229,
+  "files": 3237,
+  "bytes": 1354174134,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -385,8 +385,8 @@
     },
     {
       "path": "app/game/ClanShipSpaceBattleV1.tsx",
-      "bytes": 35998,
-      "sha256": "d1717b7eda1a282347d99f33e8f7e1164dd765c34a6a09f8efeda6b965528eea"
+      "bytes": 37238,
+      "sha256": "1ce6805129f1b2ead2963f403b090d60edb71b3bbeaf91c2328c63c3beec4d8f"
     },
     {
       "path": "app/game/ClanShipSpaceEncounter.module.css",
@@ -1830,8 +1830,8 @@
     },
     {
       "path": "app/game/HomeworldWorldSceneV77.tsx",
-      "bytes": 28486,
-      "sha256": "24975a7693e50350b1d8d8def42676164a42168ab7f45b45ddcd5a9a037e1a5b"
+      "bytes": 29097,
+      "sha256": "c05142d179e265b469e0c4ea2e0f265b399948b86d86e5a6c83757122fd8f5d1"
     },
     {
       "path": "app/game/HomeworldYouthMotionV72.tsx",
@@ -1905,8 +1905,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 595363,
-      "sha256": "9dac0e1fcae07671c7f94bba7a694eb981508c2e425ed0570caf9a36980efc81"
+      "bytes": 595800,
+      "sha256": "f98599046dcaab51467f4a25a924388b4f4fa1373f6a8047e2c12118e6eb3639"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -2645,8 +2645,8 @@
     },
     {
       "path": "app/game/ShipBoardingV1.tsx",
-      "bytes": 9280,
-      "sha256": "e9a493aa97bd3b4657025af949dabdebacb09aac418a8cc9a484a13c25aeb038"
+      "bytes": 9900,
+      "sha256": "0eec3f212bb70719f377c6b440d259a9508c3073b01ac7dfbb7320961e527325"
     },
     {
       "path": "app/game/ShipFlightDrillV87.module.css",
@@ -3815,8 +3815,8 @@
     },
     {
       "path": "app/game/data/islesUndergroundLookV1.json",
-      "bytes": 2216,
-      "sha256": "80b877f098837fdc53a449cb75a569a62ad954fb0ee61aa08efe554158fe3d43"
+      "bytes": 3073,
+      "sha256": "e6b959b1536472166921bf09d09186e46e2b9a67aa71a5534d9890f21d6c24bc"
     },
     {
       "path": "app/game/data/islesUndergroundMetroV1.json",
@@ -4550,8 +4550,8 @@
     },
     {
       "path": "app/game/isles/islesArchipelagoGenV1.ts",
-      "bytes": 47514,
-      "sha256": "fde793c771803951951af55ec5234fc38bdffd1002411643b85d4ec6124dedbc"
+      "bytes": 47695,
+      "sha256": "0d1509b22b3010b8e745c04a863c6ad296e45d00385f46a3bf59258a7c73574a"
     },
     {
       "path": "app/game/isles/islesArchipelagoHuntV1.ts",
@@ -4670,8 +4670,8 @@
     },
     {
       "path": "app/game/isles/islesSceneV1.ts",
-      "bytes": 62293,
-      "sha256": "38efabe170590ac339cdb650d4c36ab87608262bde541207875a56844a6ef430"
+      "bytes": 64834,
+      "sha256": "ee0d978800a37df6affe63b1fb122403c1510d2ceafe0e37d1938986367ea1a7"
     },
     {
       "path": "app/game/isles/islesSiegeIronhookV1.ts",
@@ -6479,6 +6479,11 @@
       "sha256": "37f65e2034b61c21877ee1168c5468daf4d49e1ae2f39ae6580c55da81d36fa8"
     },
     {
+      "path": "app/game/systems/gamepadActionsV1.ts",
+      "bytes": 8998,
+      "sha256": "5574d04864ef8cbdcde6ca8c3c079f3a9c8f8d1b2ba1a34a49cd3191e2d4bbef"
+    },
+    {
       "path": "app/game/systems/gauntletCampaignV134.ts",
       "bytes": 8241,
       "sha256": "165bbb3199fbd39689c305ce439551df3da567a97dd370fa85c4cb44c6c66976"
@@ -6800,8 +6805,8 @@
     },
     {
       "path": "app/game/systems/homeworldCityArtV1.ts",
-      "bytes": 15012,
-      "sha256": "9ae97dbfd0b22ec477b4fd0d0606543ac978cff0dcec262debabe25e8f10c86e"
+      "bytes": 28084,
+      "sha256": "c53c9cf07ac6c1496ce021679958de87906dd7c642805fe872cf8f93536b8abb"
     },
     {
       "path": "app/game/systems/homeworldCityArtV54.ts",
@@ -9085,8 +9090,8 @@
     },
     {
       "path": "app/game/useMenuGamepad.ts",
-      "bytes": 7619,
-      "sha256": "602879e33e5c0ecd1ceba063e28ce9c7c82e8a36e54d9d87f7f0e2f7d589cd35"
+      "bytes": 7967,
+      "sha256": "7c7c604d66515a9f1ef92369da5bf03b5516a65e38255b8d4418aa9c547cc616"
     },
     {
       "path": "app/game/useNativeImageAssetsV94.ts",
