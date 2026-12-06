@@ -60,7 +60,8 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  modeAccess?:Readonly<Record<MainMenuGameModeV81,boolean>>;
  onOpenGameMode?:(mode:MainMenuGameModeV81,spoilersConfirmed:boolean)=>void;
 }){
- const [view,setView]=useState<MenuView>(initialEntry?.section??'main'),[selected,setSelected]=useState(1),[name,setName]=useState(''),[heritageFrom,setHeritageFrom]=useState<number|null>(null),[hardcore,setHardcore]=useState(false),[hardcoreAccepted,setHardcoreAccepted]=useState(false),[confirmation,setConfirmation]=useState<{slot:CampaignSlotView;checkpoint:CampaignCheckpointView}|null>(null);
+ const killerReturn=typeof window!=='undefined'&&window.location.hash===KILLER_OF_KILLERS_RETURN_HASH;
+ const [view,setView]=useState<MenuView>(initialEntry?.section??(killerReturn?'archives':'main')),[selected,setSelected]=useState(1),[name,setName]=useState(''),[heritageFrom,setHeritageFrom]=useState<number|null>(null),[hardcore,setHardcore]=useState(false),[hardcoreAccepted,setHardcoreAccepted]=useState(false),[confirmation,setConfirmation]=useState<{slot:CampaignSlotView;checkpoint:CampaignCheckpointView}|null>(null);
  const [importPreview,setImportPreview]=useState<CampaignSlotImportPreview|null>(null),[importConfirmation,setImportConfirmation]=useState<CampaignSlotImportPreview|null>(null);
  const [importFileName,setImportFileName]=useState(''),[importMessage,setImportMessage]=useState<string|null>(null),[importReading,setImportReading]=useState(false);
  const [importText,setImportText]=useState('');
@@ -88,13 +89,10 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  useMenuGamepad(rootRef,true,`${view}:${selected}:${Boolean(confirmation||replacement||spoilerMode||importConfirmation)}:${busy}`,back);
  useLayoutEffect(()=>{
   if(busy)return;
-  if (window.location.hash === KILLER_OF_KILLERS_RETURN_HASH) {
+  // The initial view already opened Archives for a Killer of Killers return; only clear its hash here.
+  if (typeof window !== 'undefined' && window.location.hash === KILLER_OF_KILLERS_RETURN_HASH) {
    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
-   navigationFocusRef.current = '[data-menu-action="killer-of-killers"]';
-   if (view !== 'archives') {
-    setView('archives');
-    return;
-   }
+   if (view === 'archives') navigationFocusRef.current = '[data-menu-action="killer-of-killers"]';
   }
   // Closing a checkpoint dialog returns to its exact originating save, not the menu header.
   const trigger=confirmationTriggerRef.current;
