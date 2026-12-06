@@ -75,6 +75,7 @@ jobs:
             /public/**/manifest.json
             /public/audio/
             /public/game/ship-interior/
+            /public/game/the-pit/campaign-rivals/
             /public/game/backgrounds/ship-hub-v4.webp
             /public/game/sprites/hunter.webp
             /public/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { BIOMASK_EDITIONS, BIOMASK_VIEW_LABELS, findBiomaskEdition } from "./biomaskEditions";
+import { BIOMASK_EDITIONS, BIOMASK_VIEW_LABELS, findBiomaskEdition } from "./biomaskEditions.ts";
 import type { BiomaskId } from "./types";
 import styles from "./BiomaskEditions.module.css";
 

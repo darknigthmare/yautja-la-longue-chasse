@@ -75,6 +75,7 @@ jobs:
             /public/**/manifest.json
             /public/audio/
             /public/game/homeworld/
+            /public/game/the-pit/campaign-rivals/
             /public/game/clan-ship/
             /public/game/ship-interior/
             /public/game/planet-arrival/
