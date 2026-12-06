@@ -147,7 +147,8 @@ try {
   await scene.locator("[data-solo-return]").waitFor();
   const completed = await saved();
   assert.equal(completed.soloV68.receipts.length, 13);
-  assert.equal(p.getChronicleRank(completed.prologue.chronicle), "young-blood");
+  // Bible order (5 December 2026): the cohort grants no rank.
+  assert.equal(p.getChronicleRank(completed.prologue.chronicle), "unblooded");
   assert.equal(completed.soloV68.receipts.at(-1).id, "aspirant-recognition");
   report.checks.push({ checkpoint: "The final native interaction granted the Young Blood receipt", receipts: 13 });
   await button("Sauvegarder et quitter").click();

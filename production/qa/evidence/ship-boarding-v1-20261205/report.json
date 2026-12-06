@@ -1,0 +1,253 @@
+{
+  "startedAt": "2026-12-05T19:53:54.522Z",
+  "runs": [
+    {
+      "name": "1440x900-attack-barge-ecorcheuse",
+      "levelId": "ship-boarding-attack-barge-ecorcheuse-1352955",
+      "outcome": "withdrawn",
+      "log": {
+        "completions": [
+          {
+            "outcome": "withdrawn",
+            "dishonour": 0
+          }
+        ],
+        "encounterOutcomes": [
+          "retreat"
+        ],
+        "exits": 0
+      },
+      "pauseButtons": [
+        "▶",
+        "◀",
+        "⇧",
+        "▶",
+        "⇩",
+        "⤒",
+        "Lames\nJ",
+        "Plasma\nK",
+        "Scan\nV",
+        "Interagir\nE",
+        "Reprendre",
+        "Suspendre et sauvegarder",
+        "Abandonner la chasse"
+      ],
+      "shots": [
+        "1440x900-attack-barge-ecorcheuse-01-briefing.png",
+        "1440x900-attack-barge-ecorcheuse-02-insertion.png",
+        "1440x900-attack-barge-ecorcheuse-03-corridor-strike.png",
+        "1440x900-attack-barge-ecorcheuse-04-cloak-advance.png",
+        "1440x900-attack-barge-ecorcheuse-05-deeper.png",
+        "1440x900-attack-barge-ecorcheuse-06-pause.png",
+        "1440x900-attack-barge-ecorcheuse-07-debrief.png"
+      ]
+    },
+    {
+      "name": "1440x900-defence-fregate-braise",
+      "levelId": "ship-boarding-defence-fregate-braise-7",
+      "outcome": "lost",
+      "log": {
+        "completions": [
+          {
+            "outcome": "lost",
+            "dishonour": 0
+          }
+        ],
+        "encounterOutcomes": [
+          "defeat"
+        ],
+        "exits": 0
+      },
+      "pauseButtons": [
+        "▶",
+        "◀",
+        "⇧",
+        "▶",
+        "⇩",
+        "⤒",
+        "Lames\nJ",
+        "Plasma\nK",
+        "Scan\nV",
+        "Interagir\nE",
+        "Reprendre",
+        "Suspendre et sauvegarder",
+        "Abandonner la chasse"
+      ],
+      "shots": [
+        "1440x900-defence-fregate-braise-01-briefing.png",
+        "1440x900-defence-fregate-braise-02-insertion.png",
+        "1440x900-defence-fregate-braise-03-corridor-strike.png",
+        "1440x900-defence-fregate-braise-04-cloak-advance.png",
+        "1440x900-defence-fregate-braise-05-deeper.png",
+        "1440x900-defence-fregate-braise-06-pause.png",
+        "1440x900-defence-fregate-braise-07-debrief.png"
+      ]
+    },
+    {
+      "name": "1440x900-attack-rodeur-epine",
+      "levelId": "ship-boarding-attack-rodeur-epine-2a",
+      "outcome": "withdrawn",
+      "log": {
+        "completions": [
+          {
+            "outcome": "withdrawn",
+            "dishonour": 1
+          }
+        ],
+        "encounterOutcomes": [
+          "retreat"
+        ],
+        "exits": 0
+      },
+      "pauseButtons": [
+        "▶",
+        "◀",
+        "⇧",
+        "▶",
+        "⇩",
+        "⤒",
+        "Lames\nJ",
+        "Plasma\nK",
+        "Scan\nV",
+        "Interagir\nE",
+        "Reprendre",
+        "Suspendre et sauvegarder",
+        "Abandonner la chasse"
+      ],
+      "shots": [
+        "1440x900-attack-rodeur-epine-01-briefing.png",
+        "1440x900-attack-rodeur-epine-02-insertion.png",
+        "1440x900-attack-rodeur-epine-03-corridor-strike.png",
+        "1440x900-attack-rodeur-epine-04-cloak-advance.png",
+        "1440x900-attack-rodeur-epine-05-deeper.png",
+        "1440x900-attack-rodeur-epine-06-pause.png",
+        "1440x900-attack-rodeur-epine-07-debrief.png"
+      ]
+    },
+    {
+      "name": "390x844-attack-barge-ecorcheuse",
+      "levelId": "ship-boarding-attack-barge-ecorcheuse-1352955",
+      "outcome": "withdrawn",
+      "log": {
+        "completions": [
+          {
+            "outcome": "withdrawn",
+            "dishonour": 0
+          }
+        ],
+        "encounterOutcomes": [
+          "retreat"
+        ],
+        "exits": 0
+      },
+      "pauseButtons": [
+        "▶",
+        "◀",
+        "⇧",
+        "▶",
+        "⇩",
+        "⤒",
+        "Lames",
+        "Plasma",
+        "Scan",
+        "Interagir",
+        "Reprendre",
+        "Suspendre et sauvegarder",
+        "Abandonner la chasse"
+      ],
+      "shots": [
+        "390x844-attack-barge-ecorcheuse-01-briefing.png",
+        "390x844-attack-barge-ecorcheuse-02-insertion.png",
+        "390x844-attack-barge-ecorcheuse-03-corridor-strike.png",
+        "390x844-attack-barge-ecorcheuse-04-cloak-advance.png",
+        "390x844-attack-barge-ecorcheuse-05-deeper.png",
+        "390x844-attack-barge-ecorcheuse-06-pause.png",
+        "390x844-attack-barge-ecorcheuse-07-debrief.png"
+      ]
+    },
+    {
+      "name": "390x844-defence-fregate-braise",
+      "levelId": "ship-boarding-defence-fregate-braise-7",
+      "outcome": "lost",
+      "log": {
+        "completions": [
+          {
+            "outcome": "lost",
+            "dishonour": 0
+          }
+        ],
+        "encounterOutcomes": [
+          "defeat"
+        ],
+        "exits": 0
+      },
+      "pauseButtons": [
+        "▶",
+        "◀",
+        "⇧",
+        "▶",
+        "⇩",
+        "⤒",
+        "Lames",
+        "Plasma",
+        "Scan",
+        "Interagir",
+        "Reprendre",
+        "Suspendre et sauvegarder",
+        "Abandonner la chasse"
+      ],
+      "shots": [
+        "390x844-defence-fregate-braise-01-briefing.png",
+        "390x844-defence-fregate-braise-02-insertion.png",
+        "390x844-defence-fregate-braise-03-corridor-strike.png",
+        "390x844-defence-fregate-braise-04-cloak-advance.png",
+        "390x844-defence-fregate-braise-05-deeper.png",
+        "390x844-defence-fregate-braise-06-pause.png",
+        "390x844-defence-fregate-braise-07-debrief.png"
+      ]
+    },
+    {
+      "name": "390x844-attack-rodeur-epine",
+      "levelId": "ship-boarding-attack-rodeur-epine-2a",
+      "outcome": "withdrawn",
+      "log": {
+        "completions": [
+          {
+            "outcome": "withdrawn",
+            "dishonour": 1
+          }
+        ],
+        "encounterOutcomes": [
+          "retreat"
+        ],
+        "exits": 0
+      },
+      "pauseButtons": [
+        "▶",
+        "◀",
+        "⇧",
+        "▶",
+        "⇩",
+        "⤒",
+        "Lames",
+        "Plasma",
+        "Scan",
+        "Interagir",
+        "Reprendre",
+        "Suspendre et sauvegarder",
+        "Abandonner la chasse"
+      ],
+      "shots": [
+        "390x844-attack-rodeur-epine-01-briefing.png",
+        "390x844-attack-rodeur-epine-02-insertion.png",
+        "390x844-attack-rodeur-epine-03-corridor-strike.png",
+        "390x844-attack-rodeur-epine-04-cloak-advance.png",
+        "390x844-attack-rodeur-epine-05-deeper.png",
+        "390x844-attack-rodeur-epine-06-pause.png",
+        "390x844-attack-rodeur-epine-07-debrief.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-05T20:03:34.564Z"
+}

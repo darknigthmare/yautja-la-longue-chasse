@@ -22,10 +22,10 @@ export interface CanonStorySettingV148 {
 export const PLANET_CANON_STORY_SETTINGS_V148: readonly CanonStorySettingV148[] = Object.freeze([
   {
     id:"predator-1987", film:"Predator", releaseYear:1987,
-    world:"earth",precision:"unspecified",setting:"Jungle sur Terre, pays et camp non déterminés par ce synopsis",
+    world:"earth",precision:"unspecified",setting:"Jungle d'Amérique centrale (Val Verde, nom repris par le projet)",
     earthAnchor:null,markerAccuracy:null,
     sourceUrl:"https://www.20thcenturystudios.com/movies/predator/",
-    evidence:"Le synopsis officiel mentionne la jungle et un Predator venu sur Terre, pas une position GPS.",
+    evidence:"Le synopsis officiel mentionne la jungle et un Predator venu sur Terre. Le film montre une jungle d'Amérique centrale ; Val Verde est le nom repris par le projet, non confirmé à l'écran : aucune position GPS.",
   },
   {
     id:"predator-2-1990",film:"Predator 2",releaseYear:1990,
@@ -36,7 +36,7 @@ export const PLANET_CANON_STORY_SETTINGS_V148: readonly CanonStorySettingV148[] 
   },
   {
     id:"predators-2010",film:"Predators",releaseYear:2010,
-    world:"unidentified-alien",precision:"unspecified",setting:"Planète extraterrestre de chasse non géolocalisée sur Terre",
+    world:"unidentified-alien",precision:"unspecified",setting:"Planète-réserve de chasse extraterrestre, non géolocalisée sur Terre",
     earthAnchor:null,markerAccuracy:null,
     sourceUrl:"https://www.20thcenturystudios.com/movies/predators",
     evidence:"Le synopsis officiel place les personnages sur une planète extraterrestre, sans coordonnées terrestres.",
@@ -50,10 +50,10 @@ export const PLANET_CANON_STORY_SETTINGS_V148: readonly CanonStorySettingV148[] 
   },
   {
     id:"predator-badlands-2025",film:"Predator: Badlands",releaseYear:2025,
-    world:"unidentified-alien",precision:"unspecified",setting:"Planète reculée extraterrestre",
+    world:"unidentified-alien",precision:"unspecified",setting:"Genna, planète reculée extraterrestre",
     earthAnchor:null,markerAccuracy:null,
     sourceUrl:"https://www.20thcenturystudios.com/movies/predator-badlands",
-    evidence:"Le synopsis officiel parle d'une planète reculée et n'assigne aucun point terrestre.",
+    evidence:"Le synopsis officiel parle d'une planète reculée ; le film la nomme Genna. Aucun point terrestre.",
   },
 ]);
 export function validCanonStorySettingV148(record:CanonStorySettingV148):boolean {

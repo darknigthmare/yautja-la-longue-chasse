@@ -1,10 +1,10 @@
 import art from '../data/homeworldLiftCabinArtV82.json';
 import {homeworldConnectorPlacementV82} from './homeworldConnectorArtV82';
-import {homeworldLevelV77,type HomeworldConnectorV77,type HomeworldLevelV77,type HomeworldTransitV77} from './homeworldWorldV77';
+import {homeworldLevelV77,nearestHomeworldConnectorV77,type HomeworldConnectorV77,type HomeworldLevelV77,type HomeworldTransitV77} from './homeworldWorldV77';
 import {homeworldProjectGroundV64} from './homeworldGeometryV64';
 import {homeworldSceneDepthV78} from './homeworldVisualLayersV78';
 import {homeworldTransitFractionsV82} from './homeworldTransitJourneyV82';
-import type {HomeworldLiftStationV83} from './homeworldLiftStationV83';
+import {homeworldLiftAtSocketV83,type HomeworldLiftStationV83} from './homeworldLiftStationV83';
 export type {HomeworldLiftStationV83} from './homeworldLiftStationV83';
 
 export const HOMEWORLD_LIFT_CABIN_ART_V82=art;
@@ -27,4 +27,19 @@ export function homeworldLiftCabinPlacementV82(connector:HomeworldConnectorV77,_
  const foot=homeworldProjectGroundV64(point,elevation),scale=layout.scale*art.scaleRelativeToGantry;
  return{left:foot.x-art.floorSocket.x*scale,top:foot.y-art.floorSocket.y*scale,width:art.sourceWidth*scale,height:art.sourceHeight*scale,
   scale,foot,elevation,travelFraction:t,depth:homeworldSceneDepthV78(point.y,elevation)-1,moving:!!(station?.journey||ride)&&t>0&&t<1};
+}
+
+/** A passenger belongs inside the cabin, including the few supported steps
+ * accepted by the existing boarding interaction. Sort only this cabin behind
+ * that actor; machinery at another dock, empty calls and unrelated scenery
+ * retain their ordinary depth. This does not change the actor's own layer. */
+export function homeworldLiftCabinDepthV82(
+ connector:HomeworldConnectorV77,levelId:HomeworldLevelV77,actor:{x:number;y:number},elevation:number,
+ transit:HomeworldTransitV77|null,station:HomeworldLiftStationV83|null|undefined,cabinDepth:number,
+):number{
+ if(connector.kind!=='lift')return cabinDepth;
+ const passenger=transit?.connectorId===connector.id;
+ const near=passenger?null:nearestHomeworldConnectorV77(levelId,actor);
+ const boarding=!!station&&near?.connector.id===connector.id&&homeworldLiftAtSocketV83(station,connector.id,near.reverse);
+ return passenger||boarding?Math.min(cabinDepth,homeworldSceneDepthV78(actor.y,elevation)-1):cabinDepth;
 }

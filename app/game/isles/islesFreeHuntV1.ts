@@ -671,7 +671,7 @@ export function stepFreeHuntV1(state: FreeHuntStateV1, input: FreeHuntInputV1, w
     // Trophy (cloak off while taking it).
     if (input.trophyHeld) {
       if (!p.trophy) {
-        const body = state.npcs.find(npc => npc.state === "dead" && !npc.trophyTaken && (npc.role === "animal" || npc.armed) && dist(npc, a) < rules.trophy.range);
+        const body = state.npcs.find(npc => npc.state === "dead" && !npc.trophyTaken && (npc.role === "animal" || npc.armed) && npc.honorValue > 0 && dist(npc, a) < rules.trophy.range);
         if (body) { p.trophy = {npcId: body.id, progress: 0}; p.actor = {...p.actor, cloaked: false}; }
       }
       if (p.trophy) {
@@ -706,7 +706,7 @@ export function stepFreeHuntV1(state: FreeHuntStateV1, input: FreeHuntInputV1, w
 
     // Interact.
     const target = interactable(state, world, rules);
-    state.prompt = target?.label ?? (state.npcs.some(npc => npc.state === "dead" && !npc.trophyTaken && (npc.role === "animal" || npc.armed) && dist(npc, a) < rules.trophy.range) ? "Maintenir T : prendre le trophée" : "");
+    state.prompt = target?.label ?? (state.npcs.some(npc => npc.state === "dead" && !npc.trophyTaken && (npc.role === "animal" || npc.armed) && npc.honorValue > 0 && dist(npc, a) < rules.trophy.range) ? "Maintenir T : prendre le trophée" : "");
     if (input.interact && target) interact(state, world, rules, target);
 
     // Trial of the canopy.

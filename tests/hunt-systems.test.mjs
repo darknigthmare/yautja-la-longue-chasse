@@ -1072,12 +1072,15 @@ test("HuntCanvas wires every biome, hunt signal, AI brain, boss loop and V4 prey
     "spawnExtractionThreat(state, mission)",
     "projectile.coverGraceSeconds",
     "stepBossMechanics(state.bossMechanics",
-    "feature-i-nest-pillar",
+    "isArmorBreakPillarV1(cover, Boolean(state.customLevel))",
     "assets.enemyV4[spriteId]",
     "/game/sprites/v4/${spriteId}.png",
   ]) {
     assert.ok(source.includes(marker), `missing runtime integration: ${marker}`);
   }
+  // The campaign nest pillar now lives in the shared armour-break predicate that HuntCanvas calls.
+  assert.ok((await readFile(new URL("../app/game/systems/huntCodeV1.ts", import.meta.url), "utf8")).includes('"feature-i-nest-pillar"'),
+    "missing runtime integration: feature-i-nest-pillar");
   for (const effectKind of Object.values(expansionBossEffects)) {
     assert.ok(
       source.includes(`case "${effectKind}"`),

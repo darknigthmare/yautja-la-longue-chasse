@@ -21,10 +21,10 @@ test('visual policy retains the city behavior through every correctly recognized
   const save={prologue:{chronicle}};
   assert.equal(api.usesHomeworldYouthAppearanceV69(save),true,'Youngling fallback keeps established city policy');
   for(const evidence of api.CHRONICLE_EVIDENCE)chronicle=api.recordChronicleEvidence(chronicle,evidence).state;
-  for(const rite of api.CHRONICLE_RITES.filter(r=>r.grantsRankId)) {
+  for(const rite of api.CHRONICLE_RITES.filter(r=>r.grantsRankId&&!r.legacyOnly)) {
     const result=api.performChronicleRite(chronicle,rite);assert.equal(result.accepted,true);chronicle=result.state;
     const rank=api.getChronicleRank(chronicle);assert.equal(rank,rite.grantsRankId);
-    assert.equal(api.usesHomeworldYouthAppearanceV69({prologue:{chronicle}}),!['blooded','elite','elder','ancient'].includes(rank),rank);
+    assert.equal(api.usesHomeworldYouthAppearanceV69({prologue:{chronicle}}),!['blooded','adjutant','elite','elder','ancient'].includes(rank),rank);
   }
 });
 

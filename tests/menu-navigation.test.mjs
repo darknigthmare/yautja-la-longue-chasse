@@ -105,6 +105,7 @@ test("simultaneous navigation and confirm activates the newly focused control", 
   document.activeElement = first;
   const environment = {
     useEffect: callback => callback(), useRef: value => ({ current: value }), freshMenuPadState, menuPadStep, menuFocusIndex,
+    sceneOwnsGamepadV1: () => false,
     FOCUSABLE: "controls", adjustControl: () => false, document, HTMLElement: Control,
     navigator: { getGamepads: () => [null, null, pad] },
     window: { requestAnimationFrame: callback => { frame = callback; return 1; }, cancelAnimationFrame() {} },

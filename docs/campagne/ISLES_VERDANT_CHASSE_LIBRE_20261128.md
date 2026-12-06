@@ -52,7 +52,7 @@ Les règles sont dans `app/game/data/islesFreeHuntV1.json` et le moteur dans `ap
   - trophée rapporté au repaire : + 20 % ;
   - contrats : 50 à 200 ; prime : 300 ; légendaire : 500 ; épreuve : 50 à 150 ; mission : 400.
 - **Réputation** : 1 à 10, d'après les seuils de l'économie du mode.
-- **Trophées** : on maintient T 4 secondes près d'un corps (le camouflage se coupe). Les trophées portés sont gardés en les rapportant au repaire. En cas de mort, ils tombent sur place pendant 10 minutes et le chasseur se relève au repaire.
+- **Trophées** : on maintient T 4 secondes près d'un corps (le camouflage se coupe). Seule une proie digne en donne un : un adversaire armé ou un animal qui rapporte de l'honneur ; jamais un civil ni le chien de pistage. Les trophées portés sont gardés en les rapportant au repaire. En cas de mort, ils tombent sur place pendant 10 minutes et le chasseur se relève au repaire.
 - **Alerte (marques 1 à 3)** :
   - qui la déclenche : un humain armé qui voit le chasseur pendant 3 s, un témoin qui atteint le village, ou une faute ;
   - les renforts selon le niveau : 3 gardes forestiers au niveau 1 ; 4 gardes et un hélicoptère à projecteur au niveau 2 ; 4 unités tactiques à vision thermique et 2 chiens de pistage au niveau 3 ;

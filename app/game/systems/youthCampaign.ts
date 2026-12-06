@@ -64,8 +64,15 @@ export function youthCampaignMatchesSave(value: unknown, { bloodingVerified = fa
     const raw = value.prologue.chronicle;
     if (!Array.isArray(raw.evidence) || !Array.isArray(raw.rites) || raw.evidence.length !== prologue.chronicle.evidence.length || raw.rites.length !== prologue.chronicle.rites.length) return false;
     const cohortRecognized = normalizeSoloV68Campaign(value.soloV68)?.status === "completed" && soloV68MatchesSave(value);
+    // Bible L-02/L-03: the witnessed trio return (skin, skull and both partners)
+    // allows the Quatza-Rij proof and the mask ceremony before the temple.
+    const triad = record(value.quatzaRij) && record(value.quatzaRij.expeditions) ? value.quatzaRij.expeditions.triad : null;
+    const triadPresented = record(triad) && Array.isArray(triad.attempts) && Array.isArray(triad.presentations) &&
+      record(triad.attempts.at(-1)) && (triad.attempts.at(-1) as Record<string, unknown>).phase === "delivered" &&
+      triad.presentations.includes("companions") && triad.presentations.includes("trophy");
     const evidence = ["intro-begun", "intro-completed", "training-completed",
-      ...(soloV66MatchesSave(value) ? ["first-tracks"] : []), ...(soloV67MatchesSave(value) ? ["unguided-hunt"] : [])];
+      ...(soloV66MatchesSave(value) ? ["first-tracks"] : []), ...(soloV67MatchesSave(value) ? ["unguided-hunt"] : []),
+      ...(triadPresented ? ["quatza-rij-triad-hunt"] : [])];
     // V211 — Bible L-03 : la cérémonie du masque est consignée quand le journal du temple a reçu la présentation du crâne.
     const templeJournal = record(value.bloodedTempleV174) && Array.isArray(value.bloodedTempleV174.events) ? value.bloodedTempleV174.events : [];
     if (templeJournal.some(event => record(event) && event.action === "present")) evidence.push("mask-ceremony-l03");
@@ -82,6 +89,7 @@ export function youthCampaignMatchesSave(value: unknown, { bloodingVerified = fa
     if (prologue.chronicle.evidence.some(item => !evidence.includes(item.id)) ||
         prologue.chronicle.rites.some(item => item.id !== "nursery-recognition" &&
           !(cohortRecognized && item.id === "unguided-hunt-recognition") &&
+          !(cohortRecognized && triadPresented && item.id === "quatza-rij-mask-ceremony") &&
           !(bloodingVerified && item.id === "blooding-mark") &&
           !(bloodingVerified && adjutantVerified && item.id === "adjutant-appointment") &&
           !(bloodingVerified && eliteRecognitionVerified && item.id === "elite-recognition") &&

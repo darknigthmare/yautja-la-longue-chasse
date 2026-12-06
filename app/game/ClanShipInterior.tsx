@@ -31,6 +31,8 @@ import {
   CLAN_SHIP_INTERIOR_ROOMS as ROOMS,
   canClanShipInteriorTransition,
   clanShipInteriorRoomRoute,
+  clanShipInteriorCamera,
+  clanShipInteriorCrewPoint,
   clanShipInteriorSpawn,
   freshClanShipInteriorPad,
   nearbyClanShipInteriorInteraction,
@@ -533,13 +535,6 @@ function InteriorRoom(props: ClanShipInteriorProps & {
 
   const actor = presentation.actor;
   const blocked = suspended || presentation.escortFrozen;
-  const scale = Math.max(viewport.width / METRICS.width, viewport.height / METRICS.height);
-  const cameraX = Math.min(0, Math.max(viewport.width - METRICS.width * scale, viewport.width / 2 - actor.x * scale));
-  const cameraY = Math.min(0, Math.max(viewport.height - METRICS.height * scale, viewport.height * 0.82 - actor.y * scale));
-  const controlInView = (x: number, width: number) => {
-    const screenX = x * scale + cameraX;
-    return screenX - width * scale / 2 >= 0 && screenX + width * scale / 2 <= viewport.width;
-  };
   const nearby = nearbyClanShipInteriorInteraction(roomId, actor);
   const serviceReady = distance(actor, room.servicePoint) <= METRICS.interactionReach;
   const selectedShipId = props.personalShipId ?? save.clanShipDocking?.personalShipId ?? 'classic-predator-spaceship';
@@ -552,6 +547,14 @@ function InteriorRoom(props: ClanShipInteriorProps & {
   // Existing residence assignments and gathered witnesses still own presence.
   const crew = save.clanShipOperations ? CLAN_SHIP_RECRUITS.filter(npc => npc.roomId === roomId &&
     !gatheredWitnesses.some(id => id === npc.id) && companionUsesLegacyClanPost(save, npc.id)) : [];
+  // When the hunter stands at the post, the crew talk button is framed with
+  // the hunter so it stays visible and tappable on narrow phone viewports.
+  const camera = clanShipInteriorCamera({ roomId, actor, viewport, crewPresent: crew.length > 0 });
+  const { scale, x: cameraX, y: cameraY } = camera;
+  const controlInView = (x: number, width: number) => {
+    const screenX = x * scale + cameraX;
+    return screenX - width * scale / 2 >= 0 && screenX + width * scale / 2 <= viewport.width;
+  };
   const residents = useMemo(() => companionResidencePresence(save,
     { kind: 'clan', shipId: 'avp-predator-mothership' }), [save]);
   const residentCrew = CLAN_SHIP_RECRUITS.filter(npc => !gatheredWitnesses.some(id => id === npc.id) &&
@@ -594,7 +597,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     data-clan-interior data-interior-room={roomId}
     data-interior-actor-x={actor.x.toFixed(2)} data-interior-actor-y={actor.y.toFixed(2)}
     data-interior-moving={!suspended && presentation.moving} data-interior-suspended={suspended}
-    data-interior-target-room={targetRoomId ?? ''} style={{ '--room-accent': room.accent } as CSSProperties}>
+    data-interior-target-room={targetRoomId ?? ''} data-interior-camera-framing={camera.framing.toFixed(2)} style={{ '--room-accent': room.accent } as CSSProperties}>
     <div className={styles.roomHeading}>
       <div><span className={styles.eyebrow}>PONT DU CLAN · {String(ROOM_ORDER.indexOf(roomId) + 1).padStart(2, '0')} / 07</span><h3>{room.label}</h3></div>
       <p>{room.subtitle}</p>
@@ -616,9 +619,9 @@ function InteriorRoom(props: ClanShipInteriorProps & {
           const recruited = save.clanShipOperations?.recruitedNpcIds.includes(npc.id) ?? false;
           // Feet stand on the raised service gallery behind the walkable floor;
           // the player cannot cross a stationary actor's authored footprint.
-          const x = roomId === 'conseil' ? 1120 : Math.min(1160, room.servicePoint.x + 180);
+          const { x, y } = clanShipInteriorCrewPoint(roomId);
           return <div key={npc.id} className={styles.crewActor} data-clan-crew={npc.id}
-            data-clan-crew-recruited={recruited} style={{ left: x, top: 500, zIndex: 500 }}>
+            data-clan-crew-recruited={recruited} style={{ left: x, top: y, zIndex: Math.round(y) }}>
             <span className={styles.crewPlatform} aria-hidden="true" />
             <HomeworldNpcSpriteV84 npcId={clanShipCrewArtIdentity(npc.id)} role={CLAN_SHIP_CREW_ART_ROLES[npc.id]} height={190} facing={-1} />
             <button type="button" className={styles.crewLabel} disabled={blocked || !props.onOperations}

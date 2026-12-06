@@ -55,7 +55,8 @@ test('the real causeway witness has no retained old floating quad and every natu
     const textured=html.indexOf('data-natural-rock-face-v112="'+face.id+'"');assert(textured>=0);
     const underlay=[...html.matchAll(/<polygon[^>]*data-natural-rock-underlay-v112="[^"]+"[^>]*>/g)].find(match=>match[0].includes('data-natural-rock-underlay-v112="'+face.id+'"'));
     assert(underlay,'native source transparency must not punch sky holes through the structural face');
-    assert(underlay[0].includes('fill="#1c1510"'));
+    assert(underlay[0].includes('data-homeworld-stone-backing-v90="true"'));
+    assert(underlay[0].includes('-natural-stone)'));
     assert(underlay[0].includes('points="'+face.polygon.map(point=>`${point.x},${point.y}`).join(' ')+'"'));
     assert(underlay.index<textured,'the unchanged native source must paint above its structural backing');
   }

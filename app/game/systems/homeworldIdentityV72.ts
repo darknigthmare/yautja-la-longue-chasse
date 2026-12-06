@@ -1,4 +1,5 @@
 import atlas from '../data/homeworldIdentityArtV72.json';
+import castV84 from '../data/homeworldNpcCastV84.json';
 import type { HomeworldNativeBuildingArtV64 } from './homeworldGeometryV64';
 const architecture=atlas['civic-identity-atlas'];
 const design = {
@@ -33,11 +34,23 @@ export function homeworldCivilianArtV72(role:HomeworldCivilianRoleV72){
   return {...source,...cell,role,heightWorld:role==='chief'?112:role==='apprentice'?82:100};
 }
 /** Deterministic occupations follow the existing residents and routes; no new NPC colliders. */
-export function homeworldResidentRoleV72(resident:{id:string;districtId:string;role:string;morphId:string}):HomeworldCivilianRoleV72{
+export function homeworldResidentLegacyRoleV72(resident:{id:string;districtId:string;role:string;morphId:string}):HomeworldCivilianRoleV72{
   if(resident.morphId==='young')return 'apprentice';
   if(resident.morphId==='elder')return resident.districtId==='temple'?'rite-keeper':'archivist';
   const roles:Record<string,readonly HomeworldCivilianRoleV72[]>={port:['dock-officer','courier'],market:['artisan','courier'],forges:['artisan','forge-master'],clans:['healer','courier'],memory:['archivist','herald'],terraces:['instructor','apprentice'],temple:['rite-keeper','herald'],arenas:['arena-steward','instructor'],undercity:['witness','courier'],enforcers:['guard','dock-officer'],citadel:['guard','herald'],'convoy-works':['forge-master','courier'],'rampart-walk':['guard','courier'],esplanade:['herald','archivist']};
   const family=roles[resident.districtId]??['courier'];
   const hash=[...resident.id].reduce((value,c)=>value+c.charCodeAt(0),0);
   return family[hash%family.length];
+}
+
+/** Stable V84 occupations select only an already authored native motion family.
+ * Young bodies keep the existing apprentice cycle and native proportions.
+ * Unsupported specialist families retain the historical explicit fallback;
+ * this does not create an animation, gender or rank from a static portrait. */
+const residentOccupationsV115 = new Map(castV84.cast.map(actor => [actor.id, actor.role] as const));
+export function homeworldResidentRoleV72(resident:{id:string;districtId:string;role:string;morphId:string}):HomeworldCivilianRoleV72{
+  if(resident.morphId==='young')return homeworldResidentLegacyRoleV72(resident);
+  const role=residentOccupationsV115.get(resident.id);
+  return role&&(HOMEWORLD_CIVILIAN_ROLES_V72 as readonly string[]).includes(role)
+    ?role as HomeworldCivilianRoleV72:homeworldResidentLegacyRoleV72(resident);
 }

@@ -7,6 +7,7 @@ import { warRtsScriptedEligibilityV119, createWarRtsScriptedObjectiveV119, resol
   type WarSourceRtsScenarioIdV119, type WarRtsScriptedObjectiveV119,
 } from "./clanWarRtsScenariosV119";
 import {planWarAssaultWavesV140,planWarOuterIncidentsV140,type WarAssaultWaveV140} from "./clanWarOpenBacklogV140";
+import {nextWarAssaultWaveV115} from "./clanWarAssaultWaveQueueV115";
 import { warMissionTerrainV116, warTerrainCellBlockedV116, warTerrainLineOfSightV116,
   warTerrainPathLengthV116, type WarMissionTerrainV116 } from "./clanWarMissionTerrainV116";
 import { warRtsNextPathStepV118 } from "./clanWarTacticalNavigationV118";
@@ -15,6 +16,7 @@ import {warStealthDecoyPatrolV141} from "./clanWarStealthDecoyV141";
 import {warStealthListenCueV115,type WarStealthListenCueV115} from "./clanWarStealthAcousticsV115";
 import {chooseStealthSupportGuard} from "./clanWarStealthGuardPlacement";
 import {warOuterRouteChoicesV142} from "./clanWarOuterChoicesV142";
+import {warOuterDispatchDurationV115,warOuterTimelineIsCoherentV115} from "./clanWarOuterTimelineV115";
 import {
   WAR_ASSAULT_CLOAK_CAPACITY_V115, WAR_ASSAULT_CLOAK_RECHARGE_EDGE_V115, warAssaultContactV141,
 } from "./clanWarAssaultContactV141";
@@ -31,6 +33,7 @@ export const WAR_OPERATIONS_LEGACY_STORAGE_V115 = "yautja.clan-war.v115.operatio
  * which cannot participate in the current Web Lock/IDB fence protocol. */
 export const WAR_OPERATIONS_STORAGE_V115 = "yautja.clan-war.v115.operations.fenced.v2";
 export type WarMissionModeV115 = "assault" | "outer" | "stealth" | "rts";
+import { validWarHeroStateV116, type WarHeroRunV116 } from "./clanWarHeroContractV116";
 export type WarMissionOutcomeV115 = "victory" | "defeat" | "retreat";
 export type OuterFocusV115 = "recon" | "intercept" | "escort";
 type Side = "ally" | "rival";
@@ -61,6 +64,8 @@ export interface WarAssaultV115 {
   interposeOrders?:Record<string,{guardianTeamId:string;expiresAtTick:number}>;
   /** PC-bounded, source territory-linked waves, never free reinforcements. */
   spawnedWaves?:WarAssaultWaveV140[];
+  /** First tick admitted by the delayed-arrival queue; legacy history stays intact. */
+  reinforcementsSinceTick?:number;
   baseScreenUsedIds?:string[];
   baseScreen?:{teamId:string;expiresAtTick:number};
 }
@@ -93,6 +98,8 @@ export interface WarRtsV115 {
 export interface WarPlayableMissionV115 {
   id: string; mode: "assault" | "stealth" | "rts"; targetId: string; teamIds: string[];
   tick: number; assault?: WarAssaultV115; stealth?: WarStealthV115; rts?: WarRtsV115;
+  /** Optional native action run, isolated from campaign progression. */
+  hero?: WarHeroRunV116;
 }
 export interface WarOuterMissionV115 {
   id: string; targetId: string; teamIds: string[]; focus: OuterFocusV115;
@@ -356,9 +363,10 @@ export function beginWarOperationV115(
         v.passageIds.join("|")===selectedOuterPassageIds.join("|"));
     if(!choice)return reject(state,"Route V6 impossible, hors capacité PC, interrompue ou non proposée au détachement.");
     const primary=routes.find(v=>v.isPrimary)!;
-    const duration = Math.max(20000,30000 + choice.passageIds.length*10000 +
-      Math.max(0,choice.cost-primary.cost)*2000-
-      (state.escortedIds.includes(targetId)?10000:0)); // bounded source-weighted exercise estimate
+    const duration=warOuterDispatchDurationV115(choice.passageIds.length,
+      choice.cost,primary.cost,state.escortedIds.includes(targetId));
+    if(!Number.isSafeInteger(now+duration))
+      return reject(state,"Horloge trop élevée pour conserver la date de retour.");
     const order:WarOuterMissionV115 = {id,targetId,teamIds:[...teamIds],focus,
       startedAt:now,dueAt:now+duration,routeIds:[...choice.passageIds],
       routeChoiceId:choice.id,
@@ -440,6 +448,7 @@ function recordOutcome(
     outer:state.outer.filter(item=>item.id!==id),
     reports:[...state.reports,report].slice(-MAX_REPORTS)};
 }
+export {recordOutcome as recordWarOperationOutcomeV116};
 export function leaveWarOperationV115(state:WarOperationsStateV115, rules:WarRulesV6):WarOperationsUpdateV115 {
   const mission=state.active;
   if(!mission) return reject(state,"Aucune mission jouable à interrompre.");
@@ -560,7 +569,12 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
   const profile=warAssaultWaveProfileV140(mission.targetId,rules);
   const roster=profile.unitIds;
   let wavesIssued=arena.wavesIssued??0;
-  const wave=planWarAssaultWavesV140(mission.targetId,rules).find(w=>w.turn===tick);
+  const reinforcementsSinceTick=arena.reinforcementsSinceTick??tick;
+  const wave=nextWarAssaultWaveV115({
+    plan:planWarAssaultWavesV140(mission.targetId,rules),
+    spawnedWaves:arena.spawnedWaves??[],actors,tick,
+    notBeforeTick:reinforcementsSinceTick,wavesIssued,maximumWaves:profile.maximumWaves,
+  });
   const spawnedWaves=[...(arena.spawnedWaves??[])];
   if(wave&&wavesIssued<profile.maximumWaves&&
      actors.filter(actor=>actor.side==="rival"&&actor.hp>0).length<7&&
@@ -595,7 +609,7 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
   const level=arena.apLevel??1;
   const nextArena={...arena,ap:clamp(arena.ap+9+(level-1)*4,0,100+(level-1)*35),ownBase:Math.max(0,ownBase),rivalBase:Math.max(0,rivalBase),
     actors:survivors,fallen:wounds,
-    rivalRosterIds:[...roster],wavesIssued,spawnedWaves,
+    rivalRosterIds:[...roster],wavesIssued,spawnedWaves,reinforcementsSinceTick,
     ...(arena.baseScreen?{baseScreen:screen&&absorbed===0&&screen.expiresAtTick>tick?screen:undefined}:{}),
     bracedUntil:Object.fromEntries(Object.entries(arena.bracedUntil??{})
       .filter(([,until])=>until>tick)),
@@ -620,6 +634,7 @@ export type StealthCommandV115 = "up"|"down"|"left"|"right"|"cloak"|"interact"|"
 export function commandStealthV115(state:WarOperationsStateV115,command:StealthCommandV115,rules:WarRulesV6):WarOperationsUpdateV115 {
  const mission=state.active, stealth=mission?.stealth;
  if(mission?.mode!=="stealth" || !stealth)return reject(state,"Aucune infiltration active.");
+ if(mission.hero)return reject(state,"Le raid d’action emploie les commandes natives du chasseur, pas la grille tactique.");
  if(stealth.reinforcementMode===undefined&&!stealth.supportGuard&&!stealth.reinforcementIssued)
   return reject(state,"Choisissez la règle de renfort pour reprendre cette archive.");
  if(state.sourceSha!==rules.metadata.sha256)return reject(state,"Bible de l'infiltration incompatible.");
@@ -1152,8 +1167,9 @@ export function warOuterSecondsRemainingV115(order:WarOuterMissionV115,now:numbe
 }
 export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperationsStateV115|null {
   try {
-    if(raw.length>450000) return null;
+    if(raw.length>1048576) return null;
     const v=JSON.parse(raw) as WarOperationsStateV115;
+    if(raw.length>450000&&!v?.active?.hero)return null;
     if(!v || v.version!==1 || v.context!=="free" || v.sourceSha!==rules.metadata.sha256 || v.baseId!==rules.territories[0]?.id) return null;
     if(!Number.isSafeInteger(v.serial)||v.serial<0||v.serial>100000 ||
       !Number.isSafeInteger(v.clock)||v.clock<0||v.clock>1000000 ||
@@ -1227,8 +1243,6 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
         order.routeDiversion.changedAt<order.startedAt||
         order.routeDiversion.changedAt-order.startedAt>
           Math.min(5000,(order.routeDiversion.originalDueAt-order.startedAt)*.15)||
-        order.routeDiversion.originalDueAt+5000>
-          (order.recall?.originalDueAt??order.dueAt)||
         !warOuterRouteChoicesV142(v.baseId,order.targetId,
           order.teamIds.reduce((total,id)=>total+
             (unitFor(rules,ownTeam(v,id)?.unitId??"")?.commandPoints??0),0),rules)
@@ -1259,9 +1273,6 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
         order.routeIncident.orderedAt>=order.routeIncident.originalDueAt||
         order.routeIncident.originalDueAt<=order.startedAt||
         order.routeIncident.paidRav!==(order.routeIncident.kind==="secure"?2:0)||
-        order.routeIncident.originalDueAt+
-          (order.routeIncident.kind==="detour"?10000:0)!==
-          (order.recall?.originalDueAt??order.dueAt)||
         !order.routeIds.includes(order.routeIncident.passageId)||
         !rules.passages.some(p=>p.id===order.routeIncident!.passageId&&
           (p.incident?.trim()||p.condition?.trim()||"").slice(0,240)===
@@ -1295,8 +1306,6 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
         order.reconHalt.originalDueAt<=order.startedAt||
         2*(order.reconHalt.orderedAt-order.startedAt)>=
           order.reconHalt.originalDueAt-order.startedAt||
-        order.reconHalt.originalDueAt+order.reconHalt.extraMs!==
-          (order.routeIncident?.originalDueAt??order.recall?.originalDueAt??order.dueAt)||
         order.reconHalt.originalDueAt+order.reconHalt.extraMs-order.startedAt>86400000))||
       (order.fieldSupport!==undefined&&(!order.fieldSupport||typeof order.fieldSupport!=="object"||
          order.fieldSupport.paidRav!==2||
@@ -1317,7 +1326,8 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
         order.dueAt<=order.recall.orderedAt||
         order.dueAt-order.recall.orderedAt!==Math.max(10000,Math.ceil((order.recall.orderedAt-order.startedAt)/2),order.routeIds.length*3000)))||
       !Array.isArray(order.routeIds)||order.routeIds.length>100||order.routeIds.some(id=>!passages.has(id))||
-      !["recon","intercept","escort"].includes(order.focus))) return null;
+      !["recon","intercept","escort"].includes(order.focus)||
+      !warOuterTimelineIsCoherentV115(order))) return null;
     if(unique(v.outer.map(order=>order.id)).length!==v.outer.length) return null;
     const validActor=(actor:WarMissionActorV115|WarRtsActorV115,mode:"assault"|"rts")=>
       isTextId(actor.id)&&!!unitFor(rules,actor.unitId)&&
@@ -1338,6 +1348,7 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
       (active.mode==="assault" && (!active.assault||!Array.isArray(active.assault.actors)))||
       (active.mode==="stealth" && (!active.stealth||!Number.isInteger(active.stealth.x)))||
       (active.mode==="rts" && (!active.rts||!Array.isArray(active.rts.actors))))) return null;
+    if(active?.hero!==undefined&&!validWarHeroStateV116(v,rules))return null;
     if(active?.mode==="assault"){
       const a=active.assault!;
       const apLevel=a.apLevel??1;
@@ -1407,6 +1418,8 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
           a.rivalRosterIds.some(id=>!rules.units.some(u=>u.id===id&&u.fullMembers>0&&u.commandPoints>0))))||
         (a.wavesIssued!==undefined&&(!Number.isInteger(a.wavesIssued)||
           a.wavesIssued<0||a.wavesIssued>warAssaultWaveProfileV140(active.targetId,rules).maximumWaves))||
+        (a.reinforcementsSinceTick!==undefined&&(!Number.isSafeInteger(a.reinforcementsSinceTick)||
+          a.reinforcementsSinceTick<1||a.reinforcementsSinceTick>active.tick+1))||
         !Array.isArray(a.surgeIssuedIds??[])||
         (a.spawnedWaves!==undefined&&(!Array.isArray(a.spawnedWaves)||
           a.spawnedWaves.length>11||

@@ -68,10 +68,10 @@ export const INFRACTIONS_V147: readonly InfractionDefinitionV147[] = Object.free
   { id: "kill-pregnant-or-child", label: "Tuer une femme enceinte ou un enfant", canonSource: "Interdit et peine du clan jouable ; Leona et l'enfant au jouet dans Predator 2", gravity: "exile" },
   { id: "kill-yautja-outside-duel", label: "Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood", canonSource: "Interdit du clan jouable ; d'autres autorités règlent les conflits de Predators et Badlands", gravity: "exile" },
   { id: "forbidden-hybrid-or-tech", label: "Hybridation ou technologie interdite", canonSource: "Interdit du clan jouable ; augmentation dans The Predator, matériel volé des bios Rogue Space Tribe (NECA)", gravity: "exile" },
-  { id: "unblooded-hunts-humans", label: "Unblooded qui chasse des humains", canonSource: "Interdit des novices dans le roman Aliens vs. Predator: Prey (1994), repris par le clan jouable", gravity: "judgment" },
+  { id: "unblooded-hunts-humans", label: "Unblooded qui chasse des humains", canonSource: "Interdit des novices dans le roman Aliens vs. Predator: Prey (1994, Steve Perry & Stephani Perry), repris par le clan jouable", gravity: "judgment" },
   { id: "kill-defenseless-or-unworthy", label: "Tuer une proie sans défense ou indigne", canonSource: "Code du clan jouable ; interprétation de Dutch pour Anna (Predator), Naru captive laissée par Feral (Prey)", gravity: "judgment" },
   { id: "leave-tech-or-fallen", label: "Laisser sa technologie ou un frère tombé à l'ennemi", canonSource: "Devoir du clan jouable ; technologie perdue dans Concrete Jungle, corps de Scar emporté dans AVP", gravity: "blame", repeatGravity: "judgment" },
-  { id: "self-destruct-inhabited", label: "Autodestruction dans une zone habitée", canonSource: "Interdit du clan jouable ; l'échec de Scarface dans Concrete Jungle expose la technologie aux humains", gravity: "judgment" },
+  { id: "self-destruct-inhabited", label: "Autodestruction dans une zone habitée", canonSource: "Règle du clan jouable ; l'exil de Scarface (Predator: Concrete Jungle, 2005) tient à sa technologie tombée aux mains des humains, sans durée ni autodestruction attestées", gravity: "judgment" },
   { id: "steal-merit-or-trophy", label: "Voler un mérite ou un trophée", canonSource: "Interdit du clan jouable ; précédent de Two-Stripes conservé par la bible de campagne", gravity: "judgment" },
 ]);
 const INFRACTION_BY_ID = Object.fromEntries(INFRACTIONS_V147.map(d => [d.id, d])) as Record<InfractionKindV147, InfractionDefinitionV147>;

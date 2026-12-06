@@ -21,6 +21,7 @@ import { createDefaultShipProgression, SHIP_PROGRESSION_STORAGE_KEY, SHIP_PROGRE
 import { ACTIVE_HUNT_STORAGE_KEY, ACTIVE_HUNT_SAVE_VERSION } from "./activeHuntSave";
 import { PIT_SAVE_STORAGE_KEY, pitSaveStorageKey, loadPitSave, PIT_SAVE_VERSION } from "./pitSave";
 import { PIT_REPLAY_STORAGE_KEY, pitReplayStorageKey, PIT_REPLAY_STORAGE_VERSION, normalizePitReplayArchive } from "./pitReplayStorage";
+import { isMenuSceneKeyV1 } from "./menuSceneKeyV1";
 
 export const CAMPAIGN_SLOT_IDS = [1, 2, 3, 4, 5] as const;
 export const CAMPAIGN_MANUAL_COUNT = 10;
@@ -33,6 +34,8 @@ export type CampaignSlotFailure = "storage-unavailable" | "read-failed" | "write
 export interface CampaignCheckpointSummary {
   id: CampaignCheckpointId; kind: "manual" | "auto"; index: number; label: string;
   savedAt: string; hasActiveHunt: boolean; playTimeSeconds: number; resumeLocation: CampaignResumeLocation;
+  /** Menu scenery V1: fine-grained place ("homeworld:ash-marches"). Cosmetic; absent on older checkpoints. */
+  menuSceneKey?: string;
 }
 interface Checkpoint extends CampaignCheckpointSummary { archive: CompleteArchive }
 interface SlotDocument {
@@ -71,6 +74,8 @@ export interface CampaignSlotResult {
 }
 export interface CampaignCheckpointOptions {
   kind: "manual" | "auto"; index?: number; expectedRevision: number; location?: CampaignResumeLocation;
+  /** Menu scenery V1: recorded on the checkpoint when well-formed, silently ignored otherwise. */
+  menuSceneKey?: string | null;
 }
 export const CAMPAIGN_SLOT_IMPORT_MAX_BYTES = SAVE_MAX_SERIALIZED_BYTES;
 export interface CampaignSlotImportPreview {
@@ -105,7 +110,8 @@ function browserStorage(): ArchiveStorage | null { try { return typeof window ==
 class Refusal extends Error { constructor(readonly failure: CampaignSlotFailure, message: string) { super(message); } }
 function fail(failure: CampaignSlotFailure, message: string): never { throw new Refusal(failure, message); }
 const summary = (c: Checkpoint): CampaignCheckpointSummary => ({ id: c.id, kind: c.kind, index: c.index, label: c.label,
-  savedAt: c.savedAt, hasActiveHunt: c.hasActiveHunt, playTimeSeconds: c.playTimeSeconds, resumeLocation: c.resumeLocation });
+  savedAt: c.savedAt, hasActiveHunt: c.hasActiveHunt, playTimeSeconds: c.playTimeSeconds, resumeLocation: c.resumeLocation,
+  ...(c.menuSceneKey === undefined ? {} : { menuSceneKey: c.menuSceneKey }) });
 function checkArchive(raw: string): CompleteArchive {
   const parsed = parseCompleteArchive(raw);
   if (!parsed.archive) fail(parsed.failure === "future-version" ? "future-version" : "invalid-archive", "Une archive intégrale est illisible ou incompatible. Elle reste intacte.");
@@ -125,7 +131,8 @@ function parseSlot(raw: string, id: CampaignSlotId): SlotDocument {
     if (!record(c) || !["manual", "auto"].includes(c.kind) || !Number.isInteger(c.index) || c.index < 1 ||
       c.index > (c.kind === "manual" ? 10 : 2) || c.id !== `${c.kind}-${c.index}` || ids.has(c.id) ||
       !iso(c.savedAt) || !locationValid(c.resumeLocation) || typeof c.label !== "string" || c.label.length > 80 ||
-      typeof c.hasActiveHunt !== "boolean" || !Number.isFinite(c.playTimeSeconds) || c.playTimeSeconds < 0) fail("invalid-slot", "Un emplacement de sauvegarde est invalide.");
+      typeof c.hasActiveHunt !== "boolean" || !Number.isFinite(c.playTimeSeconds) || c.playTimeSeconds < 0 ||
+      (c.menuSceneKey !== undefined && !isMenuSceneKeyV1(c.menuSceneKey))) fail("invalid-slot", "Un emplacement de sauvegarde est invalide.");
     ids.add(c.id);
     const archive = checkArchive(JSON.stringify(c.archive));
     if (archive.campaign.createdAt !== source.ownerCreatedAt || c.hasActiveHunt !== !!archive.attachments.activeHunt ||
@@ -273,7 +280,13 @@ function snapshotWorking(storage: ArchiveStorage): { archive: CompleteArchive; r
   if ([...preimage].some(([key, raw]) => storage.getItem(key) !== raw)) fail("save-conflict", "La campagne ou une annexe a changé pendant sa capture.");
   return { archive, rawCampaign: current.raw, preimage };
 }
-function checkpoint(archive: CompleteArchive, kind: "manual" | "auto", index: number, location: CampaignResumeLocation): Checkpoint {
+/** A scene key naming another resume location (e.g. "clan-ship:conseil" saved as "deck") is stale and dropped. */
+function menuSceneKeyFits(key: string | null | undefined, resumeLocation: CampaignResumeLocation): key is string {
+  if (!isMenuSceneKeyV1(key)) return false;
+  const head = key.split(":")[0];
+  return !locationValid(head) || head === resumeLocation;
+}
+function checkpoint(archive: CompleteArchive, kind: "manual" | "auto", index: number, location: CampaignResumeLocation, menuSceneKey?: string | null): Checkpoint {
   const hasActiveHunt = !!archive.attachments.activeHunt;
   const resumeLocation = archive.campaign.prologue?.status === "active" ? "prologue"
     : soloV90NeedsScene(archive.campaign.soloV90) || soloV70NeedsScene(archive.campaign.soloV70) || soloV69NeedsScene(archive.campaign.soloV69) || soloV68NeedsScene(archive.campaign.soloV68) || soloV67NeedsScene(archive.campaign.soloV67) || soloV66NeedsScene(archive.campaign.soloV66) || youthCampaignNeedsScene(archive.campaign.youthTraining) ? "youth-training"
@@ -289,7 +302,8 @@ function checkpoint(archive: CompleteArchive, kind: "manual" | "auto", index: nu
     : location === "game-reserve" ? archive.campaign.gameReserveV66 ? "game-reserve" : "deck"
     : location === "mission" || location === "prologue" ? "deck" : location;
   return { id: `${kind}-${index}`, kind, index, label: kind === "manual" ? `Sauvegarde manuelle ${index}` : `Autosauvegarde ${index}`,
-    savedAt: new Date().toISOString(), hasActiveHunt, playTimeSeconds: archive.campaign.profile.playTimeSeconds, resumeLocation, archive };
+    savedAt: new Date().toISOString(), hasActiveHunt, playTimeSeconds: archive.campaign.profile.playTimeSeconds, resumeLocation,
+    ...(menuSceneKeyFits(menuSceneKey, resumeLocation) ? { menuSceneKey } : {}), archive };
 }
 function initialDocument(id: CampaignSlotId, archive: CompleteArchive, name: string, location: CampaignResumeLocation): SlotDocument {
   const first = checkpoint(archive, "auto", 1, location);
@@ -312,8 +326,11 @@ function replaceCheckpoint(storage: ArchiveStorage, id: CampaignSlotId, options:
   if (snapshot.archive.campaign.createdAt !== doc.ownerCreatedAt) fail("owner-conflict", "Cette partie n’est pas la campagne active.");
   const last = doc.checkpoints.find(c => c.id === doc.lastCheckpointId)!;
   const lastLocation = last.resumeLocation;
-  const next = checkpoint(snapshot.archive, options.kind, index!, options.location ?? lastLocation);
-  const unchangedAuto = options.kind === "auto" && next.resumeLocation === last.resumeLocation &&
+  // An omitted scene key keeps the last recorded one while the resume location is unchanged.
+  let next = checkpoint(snapshot.archive, options.kind, index!, options.location ?? lastLocation, options.menuSceneKey);
+  if (options.menuSceneKey == null && next.menuSceneKey === undefined && last.menuSceneKey !== undefined && next.resumeLocation === last.resumeLocation)
+    next = { ...next, menuSceneKey: last.menuSceneKey };
+  const unchangedAuto = options.kind === "auto" && next.resumeLocation === last.resumeLocation && next.menuSceneKey === last.menuSceneKey &&
     archiveProgressJson(next.archive) === archiveProgressJson(last.archive);
   if (unchangedAuto) {
     // A no-op must not bypass the recovery protection normally enforced by persistSlot.

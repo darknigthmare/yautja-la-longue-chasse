@@ -3,3 +3,10 @@
 .farCliffs{position:absolute;z-index:-45000;background-repeat:repeat-x;pointer-events:none}
 .distantBlock,.skyTraffic{position:absolute;max-width:none;pointer-events:none;user-select:none}
 .distantBlock{filter:saturate(.72)}
+
+/* Blend the rectangular scenic plates into the atmosphere behind the physical terraces. */
+.distantBlock[data-homeworld-background-block-v81] {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+  mask-composite: intersect;
+}

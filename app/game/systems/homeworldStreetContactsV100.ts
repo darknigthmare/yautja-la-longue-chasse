@@ -6,6 +6,7 @@ import { HOMEWORLD_URBAN_EXTRAS_V78, type HomeworldUrbanExtraV78 } from './homew
 import { homeworldResidentOccludedV100 } from './homeworldResidentVisibilityV100';
 import { homeworldRouteSegmentV77 } from './homeworldNavigationV77';
 import { homeworldResidentPlacesV75 } from './homeworldResidentConversationsV75';
+import { homeworldCapitalPostV115 } from './homeworldCapitalPopulationV115';
 import { homeworldCivilianRoutineV84 } from './homeworldCivilianRoutinesV84';
 
 /** The accepted, already rendered people keep their original IDs, costumes,
@@ -73,6 +74,8 @@ const work = {
 } as const;
 
 function workText(contact: HomeworldUrbanExtraV78) {
+  const post = homeworldCapitalPostV115(contact.id);
+  if (post) return post.work;
   if (contact.role === 'Aspirant') return 'Je rejoins cette équipe pour écouter les consignes et apprendre à garder le passage libre. Mon trajet dans le quartier ne remplace pas les épreuves auprès de mon maître.';
   if (contact.id === 'urban-v84:stable-supplies') return 'Je prépare les fournitures des montures et les remets à leur équipe. Chaque animal garde ses soigneurs ; ce poste ne remet pas une monture à un visiteur.';
   if (contact.id === 'urban-v84:stable-harness') return 'Je vérifie les demandes de harnais et attends leur remise. Nous séparons les pièces à reprendre de celles prêtes à repartir avec les soigneurs.';
@@ -85,6 +88,8 @@ export function homeworldStreetConversationV100(contact: HomeworldUrbanExtraV78,
   if (topic === 'work') return `${youth ? 'Tu es encore en formation : observe les équipes sans couper leur passage.' : 'Les équipes reçoivent aussi les chasseurs de passage ; chacun garde la responsabilité de sa charge.'} ${workText(contact)}`;
   if (topic === 'places') return 'Nous pouvons relire les repères des quartiers que tu as déjà parcourus. Rejoins leur porte à pied et adresse-toi à la personne sur place pour toute demande.';
   const pose = homeworldResidentPoseV77(contact, seconds), routine = homeworldCivilianRoutineV84(contact);
+  const post = homeworldCapitalPostV115(contact.id);
+  if (post) return `Poste de travail · ${post.origin}. ${post.status === 'professional-visitor' ? 'Je reste à ce point de rencontre pendant ma visite professionnelle, avant mon retour dans ma communauté.' : 'Je reste à ce poste pour recevoir mon équipe et laisse libre la circulation.'}`;
   if (pose.moving) return `${pose.phaseLabel}. Je garde ce passage jusqu’à ma prochaine halte, puis je reviens par le même chemin. ${routine.groupLabel ? 'Mon équipe : ' + routine.groupLabel + '.' : ''}`;
   return `${pose.phaseLabel}. J’attends ici avant de reprendre le même passage. ${routine.groupLabel ? 'Mon équipe : ' + routine.groupLabel + '.' : ''}`;
 }

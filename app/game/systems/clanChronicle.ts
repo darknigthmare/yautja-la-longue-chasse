@@ -16,13 +16,13 @@ export const CLAN_CHRONICLE_SOURCE = {
 } as const;
 
 export const CHRONICLE_RANK_IDS = [
-  "youngling", "unblooded", "young-blood", "blooded", "elite", "elder", "ancient",
+  "youngling", "unblooded", "young-blood", "blooded", "adjutant", "elite", "elder", "ancient",
 ] as const;
 export type ChronicleRankId = typeof CHRONICLE_RANK_IDS[number];
 export const CHRONICLE_RANK_LABELS: Readonly<Record<ChronicleRankId, string>> = {
   youngling: "Youngling · Jeune du clan", unblooded: "Unblooded · Novice",
   "young-blood": "Young Blood · Aspirant", blooded: "Blooded · Chasseur reconnu",
-  elite: "Elite · Chasseur d’élite", elder: "Elder · Aîné du clan",
+  adjutant: "Adjutant · Second du Leader", elite: "Elite · Chasseur d’élite", elder: "Elder · Aîné du clan",
   ancient: "Ancient · Très ancien",
 };
 
@@ -56,9 +56,26 @@ export const CHRONICLE_EVIDENCE = [
 ] as const;
 export type ChronicleEvidenceId = typeof CHRONICLE_EVIDENCE[number]["id"];
 export interface ChronicleEvidenceReceipt { id: ChronicleEvidenceId; sourceId: string }
-export type ChronicleRiteId = "nursery-recognition" | "unguided-hunt-recognition" |
+export type ChronicleRiteId = "nursery-recognition" | "unguided-hunt-recognition" | "quatza-rij-mask-ceremony" |
   "blooding-mark" | "elite-recognition" | "elder-recognition" | "ancient-recognition" |
   "adjutant-appointment";
+/**
+ * Rank order follows docs/campagne/BIBLE_DE_CAMPAGNE.md, « Campagne révisée lore 1:1 »
+ * and « Échelle des rangs » (decision of 5 December 2026):
+ * Unblooded → Young Blood (Quatza-Rij in trio + mask ceremony, L-02/L-03) →
+ * Blooded (pyramid, L-04) → Adjutant (Level 4, R2-M029) → Elite (Level 5) → …
+ *
+ * Save compatibility (never removes an acquired rank, never renames an id):
+ * - `legacyOnly`: receipt still valid when an existing chronicle is replayed,
+ *   refused for any new write. `unguided-hunt-recognition` therefore keeps an
+ *   existing Young Blood, but a new journey reaches Young Blood only through
+ *   the mask ceremony.
+ * - `legacyFromRankIds`: an earlier starting rank still accepted for a
+ *   chronicle on the legacy rite order (it holds `unguided-hunt-recognition`).
+ *   Elite from Blooded, without Adjutant, stays valid for those journeys only.
+ * - `allowHigherRank`: the appointment may be received from a higher rank and
+ *   never lowers it (ranks are monotonic).
+ */
 export interface ChronicleRiteDefinition {
   id: ChronicleRiteId;
   label: string;
@@ -66,15 +83,19 @@ export interface ChronicleRiteDefinition {
   fromRankId: ChronicleRankId;
   grantsRankId: ChronicleRankId | null;
   requiredEvidenceIds: readonly ChronicleEvidenceId[];
+  legacyOnly?: true;
+  legacyFromRankIds?: readonly ChronicleRankId[];
+  allowHigherRank?: true;
 }
 export const CHRONICLE_RITES: readonly ChronicleRiteDefinition[] = [
   { id: "nursery-recognition", label: "Reconnaissance après la nurserie", sourceId: "chronicle.rite.nursery", fromRankId: "youngling", grantsRankId: "unblooded", requiredEvidenceIds: ["intro-completed"] },
-  { id: "unguided-hunt-recognition", label: "Reconnaissance de la Piste sans guide", sourceId: "chronicle.rite.unguided-hunt", fromRankId: "unblooded", grantsRankId: "young-blood", requiredEvidenceIds: ["first-tracks", "training-completed", "unguided-hunt"] },
+  { id: "unguided-hunt-recognition", label: "Reconnaissance de la Piste sans guide (ordre antérieur)", sourceId: "chronicle.rite.unguided-hunt", fromRankId: "unblooded", grantsRankId: "young-blood", requiredEvidenceIds: ["first-tracks", "training-completed", "unguided-hunt"], legacyOnly: true },
+  { id: "quatza-rij-mask-ceremony", label: "Cérémonie du masque après le Quatza-Rij en trio", sourceId: "chronicle.rite.quatza-rij-mask", fromRankId: "unblooded", grantsRankId: "young-blood", requiredEvidenceIds: ["first-tracks", "training-completed", "unguided-hunt", "quatza-rij-triad-hunt"] },
   { id: "blooding-mark", label: "Reconnaissance du Temple des Trois Ombres", sourceId: "chronicle.rite.blooding", fromRankId: "young-blood", grantsRankId: "blooded", requiredEvidenceIds: ["quatza-rij-triad-hunt", "temple-three-shadows-triad", "temple-three-shadows-changing-layout", "temple-three-shadows-no-energy", "initiation-return"] },
-  { id: "elite-recognition", label: "Reconnaissance de l’Elite", sourceId: "chronicle.rite.elite", fromRankId: "blooded", grantsRankId: "elite", requiredEvidenceIds: ["first-queen-hunt", "diverse-mastery", "solitary-trial"] },
+  { id: "adjutant-appointment", label: "Nomination au rang d’Adjutant, second du Leader", sourceId: "chronicle.appointment.adjutant", fromRankId: "blooded", grantsRankId: "adjutant", requiredEvidenceIds: ["multiple-world-hunts", "team-extraction"], allowHigherRank: true },
+  { id: "elite-recognition", label: "Reconnaissance de l’Elite", sourceId: "chronicle.rite.elite", fromRankId: "adjutant", grantsRankId: "elite", requiredEvidenceIds: ["first-queen-hunt", "diverse-mastery", "solitary-trial"], legacyFromRankIds: ["blooded"] },
   { id: "elder-recognition", label: "Conseil des aînés", sourceId: "chronicle.rite.elder", fromRankId: "elite", grantsRankId: "elder", requiredEvidenceIds: ["long-hunt-history", "next-generation", "elder-time-passage"] },
   { id: "ancient-recognition", label: "Transmission de l’héritage ancien", sourceId: "chronicle.rite.ancient", fromRankId: "elder", grantsRankId: "ancient", requiredEvidenceIds: ["ancient-time-passage", "lasting-legacy", "forgotten-debt"] },
-  { id: "adjutant-appointment", label: "Nomination comme second de chasse", sourceId: "chronicle.appointment.adjutant", fromRankId: "blooded", grantsRankId: null, requiredEvidenceIds: ["multiple-world-hunts", "team-extraction"] },
 ];
 export interface ChronicleRiteReceipt { id: ChronicleRiteId; sourceId: string }
 export interface ChronicleLegacyRecognition {
@@ -102,6 +123,17 @@ export interface ChronicleEvaluation {
 const record = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value);
 const rankIndex = (rank: ChronicleRankId | null) => rank === null ? -1 : CHRONICLE_RANK_IDS.indexOf(rank);
+const LEGACY_ORDER_RITE: ChronicleRiteId = "unguided-hunt-recognition";
+/** True when `rank` is a chronicle rank at or above `minimum` (Adjutant sits between Blooded and Elite). */
+export function chronicleRankAtLeast(rank: unknown, minimum: ChronicleRankId): boolean {
+  return typeof rank === "string" && CHRONICLE_RANK_IDS.includes(rank as ChronicleRankId) &&
+    CHRONICLE_RANK_IDS.indexOf(rank as ChronicleRankId) >= CHRONICLE_RANK_IDS.indexOf(minimum);
+}
+function riteRankMatches(definition: ChronicleRiteDefinition, currentRank: ChronicleRankId | null, legacyOrder: boolean): boolean {
+  if (definition.allowHigherRank) return rankIndex(currentRank) >= rankIndex(definition.fromRankId);
+  return currentRank === definition.fromRankId ||
+    (legacyOrder && currentRank !== null && definition.legacyFromRankIds?.includes(currentRank) === true);
+}
 const legacyRankIds = ["young-blood", "blooded", "elite", "elder"] as const;
 function legacyRecognition(value: unknown): ChronicleLegacyRecognition | null {
   if (!record(value) || value.source !== "v35" || value.accessPolicy !== "preserve-v35-access" ||
@@ -139,14 +171,14 @@ export function normalizeClanChronicle(value: unknown): ClanChronicle {
   }
   const rawRites = Array.isArray(value.rites) ? value.rites.slice(0, 64) : [];
   let currentRank: ChronicleRankId | null = result.evidence.some(e => e.id === "intro-begun") ? "youngling" : null;
+  let legacyOrder = false;
   for (const definition of CHRONICLE_RITES) {
     const hasReceipt = rawRites.some(item => record(item) && item.id === definition.id && item.sourceId === definition.sourceId);
-    const correctRank = definition.grantsRankId === null
-      ? rankIndex(currentRank) >= rankIndex(definition.fromRankId)
-      : currentRank === definition.fromRankId;
-    if (hasReceipt && correctRank && definition.requiredEvidenceIds.every(id => result.evidence.some(e => e.id === id))) {
+    if (hasReceipt && riteRankMatches(definition, currentRank, legacyOrder) && definition.requiredEvidenceIds.every(id => result.evidence.some(e => e.id === id))) {
       result.rites.push({ id: definition.id, sourceId: definition.sourceId });
-      if (definition.grantsRankId !== null) currentRank = definition.grantsRankId;
+      if (definition.id === LEGACY_ORDER_RITE) legacyOrder = true;
+      // Ranks are monotonic: a late appointment never lowers an acquired rank.
+      if (definition.grantsRankId !== null && rankIndex(definition.grantsRankId) > rankIndex(currentRank)) currentRank = definition.grantsRankId;
     }
   }
   return result;
@@ -156,7 +188,8 @@ function normalizedRank(state: ClanChronicle): ChronicleRankId | null {
   if (!state.evidence.some(e => e.id === "intro-begun")) return null;
   let result: ChronicleRankId = "youngling";
   for (const definition of CHRONICLE_RITES) {
-    if (definition.grantsRankId && state.rites.some(r => r.id === definition.id)) result = definition.grantsRankId;
+    if (definition.grantsRankId && state.rites.some(r => r.id === definition.id) &&
+        rankIndex(definition.grantsRankId) > rankIndex(result)) result = definition.grantsRankId;
   }
   return result;
 }
@@ -172,10 +205,27 @@ export function chronicleRankLabelV211(value: unknown): string | null {
     ? "Young Blood · Membre adulte du clan" : CHRONICLE_RANK_LABELS[rank];
 }
 export const hasMaskCeremonyL03V211 = (value: unknown) => normalizeClanChronicle(value).evidence.some(e => e.id === "mask-ceremony-l03");
-
+/**
+ * Legacy rite order: the journey was recognized Young Blood by the unguided
+ * hunt (before the 5 December 2026 alignment). Such a journey keeps its rank and
+ * finishes in the former chapter order; every other journey follows the Bible.
+ */
+export function chronicleUsesLegacyRiteOrder(value: unknown): boolean {
+  return normalizeClanChronicle(value).rites.some(r => r.id === LEGACY_ORDER_RITE);
+}
+/** Elite needs Adjutant on the Bible order; legacy-order journeys may still go from Blooded. */
+export function chronicleEliteStartingRankAllowed(value: unknown): boolean {
+  const state = normalizeClanChronicle(value);
+  const elite = CHRONICLE_RITES.find(rite => rite.id === "elite-recognition")!;
+  return riteRankMatches(elite, normalizedRank(state), state.rites.some(r => r.id === LEGACY_ORDER_RITE));
+}
 export function getChronicleRank(value: unknown): ChronicleRankId | null {
   return normalizedRank(normalizeClanChronicle(value));
 }
+/**
+ * @deprecated Adjutant is a rank (Level 4) since 5 December 2026. Kept for
+ * existing callers: reports the recorded appointment, which grants that rank.
+ */
 export function getChronicleFunctions(value: unknown): readonly "adjutant"[] {
   return normalizeClanChronicle(value).rites.some(r => r.id === "adjutant-appointment") ? ["adjutant"] : [];
 }
@@ -190,9 +240,8 @@ export function evaluateChroniclePromotion(value: unknown, riteId: unknown): Chr
   if (state.rites.some(r => r.id === definition.id)) return evaluation(state, []);
   const currentRank = normalizedRank(state);
   const missing: ChronicleRequirement[] = [];
-  const rankMatches = definition.grantsRankId === null
-    ? rankIndex(currentRank) >= rankIndex(definition.fromRankId)
-    : currentRank === definition.fromRankId;
+  if (definition.legacyOnly) missing.push({ id: "legacy-rite", label: "Rite de l’ordre antérieur : il reste valable mais ne s’accorde plus" });
+  const rankMatches = riteRankMatches(definition, currentRank, state.rites.some(r => r.id === LEGACY_ORDER_RITE));
   if (!rankMatches) missing.push({ id: "required-rank", label: "Parcours narratif requis : " + CHRONICLE_RANK_LABELS[definition.fromRankId] });
   for (const id of definition.requiredEvidenceIds) {
     if (!state.evidence.some(e => e.id === id)) missing.push({ id, label: CHRONICLE_EVIDENCE.find(e => e.id === id)!.label });
@@ -262,7 +311,8 @@ export function evaluateChronicleAccess(value: unknown, accessId: unknown, conte
     case "homeworld-dark-jungle": requireRank("young-blood"); break;
     case "personal-ship-acquisition": requireRank("blooded"); break;
     case "autonomous-hunt": requireRank("blooded"); requireShip(); break;
-    case "quatza-rij-triad-hunt": requireRank("young-blood"); break;
+    // Bible L-02: the trio hunts the Quatza-Rij as Unblooded; the kill grants Young Blood.
+    case "quatza-rij-triad-hunt": requireRank("unblooded"); break;
     case "temple-three-shadows": requireRank("young-blood"); requireEvidence("quatza-rij-triad-hunt"); break;
     case "reserve-hunt": requireRank("blooded"); requireShip(); requireEvidence("reserve-coordinates"); break;
     // The first queen is a story hunt available BEFORE Elite, not an Elite-only contract.
@@ -270,7 +320,9 @@ export function evaluateChronicleAccess(value: unknown, accessId: unknown, conte
     case "elite-contracts": requireRank("elite"); requireShip(); break;
     case "warp-universe":
       requireRank("blooded"); requireShip(); requireEvidence("warp-module-quest");
-      if (!state.rites.some(r => r.id === "adjutant-appointment")) missing.push({ id: "adjutant", label: "Nomination réelle comme Adjutant" });
+      // The Adjutant rank is conferred only by the R2-M029 appointment. A legacy
+      // Elite that skipped it must still be appointed (save.ts checks the same record).
+      if (!state.rites.some(r => r.id === "adjutant-appointment")) missing.push({ id: "adjutant", label: "Rang Adjutant obtenu par la nomination R2-M029" });
       if (context?.warpModuleInstalled !== true) missing.push({ id: "warp-installed", label: "Module Warp Universe installé" });
       break;
     default: missing.push({ id: "unknown-access", label: "Accès non défini" });

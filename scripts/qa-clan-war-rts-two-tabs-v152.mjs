@@ -5,10 +5,11 @@
  */
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {mkdir,writeFile} from "node:fs/promises";
+import {mkdir,writeFile,readFile,realpath,lstat} from "node:fs/promises";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {build} from "esbuild";
+import {createHash} from "node:crypto";
 import {chromium} from "playwright-core";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
@@ -24,12 +25,47 @@ const js=bundle.outputFiles.find(f=>f.path.endsWith(".js"))?.contents;
 const css=bundle.outputFiles.find(f=>f.path.endsWith(".css"))?.contents;
 assert.ok(js&&css,"Real four-mode V115 CSS and JS must bundle");
 const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V152 · RTS véritable et Web Lock</title><style>body{color:#e8faf0;background:#0d1e24;font:14px system-ui;margin:0}*{box-sizing:border-box}button,select{min-height:38px}</style><link rel="stylesheet" href="/v152.css"></head><body><div id="root"></div><script src="/v152.js"></script></body></html>`;
+const nativeHttpErrors=[];
+const nativeAssetReceipts=new Map();
+function serveNativePublic(pathname,response){
+ if(!pathname.startsWith("/game/")&&!pathname.startsWith("/audio/"))return false;
+ let decoded;
+ try{decoded=decodeURIComponent(pathname);}catch{
+  nativeHttpErrors.push({path:pathname,status:400,reason:"Invalid URL encoding"});
+  response.writeHead(400);response.end("Invalid native URL");return true;
+ }
+ const parts=decoded.slice(1).split("/");
+ if(parts.some(part=>!part||part==="."||part===".."||/[\\\0\r\n]/.test(part))||
+    !["game","audio"].includes(parts[0])){
+  nativeHttpErrors.push({path:pathname,status:403,reason:"Non-literal public path"});
+  response.writeHead(403);response.end("Non-literal native path");return true;
+ }
+ const file=resolve(root,"public",...parts),publicRoot=resolve(root,"public");
+ if(!file.startsWith(publicRoot+"/")){
+  nativeHttpErrors.push({path:pathname,status:403});response.writeHead(403);response.end();return true;
+ }
+ const type=/\.png$/i.test(file)?"image/png":/\.webp$/i.test(file)?"image/webp":
+  /\.svg$/i.test(file)?"image/svg+xml":/\.json$/i.test(file)?"application/json":
+  /\.jpe?g$/i.test(file)?"image/jpeg":/\.wav$/i.test(file)?"audio/wav":
+  /\.ogg$/i.test(file)?"audio/ogg":/\.mp3$/i.test(file)?"audio/mpeg":"application/octet-stream";
+ void Promise.all([readFile(file),realpath(file),lstat(file)]).then(([bytes,actual,metadata])=>{
+  if(actual!==file||!metadata.isFile()||metadata.isSymbolicLink())throw new Error("Non-literal source file");
+  nativeAssetReceipts.set(decoded,{path:"public"+decoded,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});
+  response.writeHead(200,{"content-type":type});response.end(bytes);
+ }).catch(error=>{
+  nativeHttpErrors.push({path:pathname,status:404,message:error.message});
+  response.writeHead(404);response.end("Committed native resource missing");
+ });
+ return true;
+}
 const server=createServer((req,res)=>{
   const pathname=new URL(req.url??"/","http://localhost").pathname;
   if(pathname==="/"){res.writeHead(200,{"content-type":"text/html;charset=utf-8"});res.end(html);return;}
   if(pathname==="/v152.js"){res.writeHead(200,{"content-type":"text/javascript;charset=utf-8"});res.end(js);return;}
   if(pathname==="/v152.css"){res.writeHead(200,{"content-type":"text/css;charset=utf-8"});res.end(css);return;}
   if(pathname==="/favicon.ico"){res.writeHead(204);res.end();return;}
+  if(serveNativePublic(pathname,res))return;
+  nativeHttpErrors.push({path:pathname,status:404,reason:"Unmapped fixture resource"});
   res.writeHead(404);res.end("No fake missions, no generated media");
 });
 const checks=[],pageErrors=[];
@@ -37,6 +73,14 @@ const pass=(name,detail)=>{checks.push({name,status:"PASS",detail});console.log(
 const op=page=>page.locator('[data-testid="clan-operations-v115"]');
 const read=page=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)||"null"),key);
 const raw=page=>page.evaluate(key=>localStorage.getItem(key),key);
+async function openArchive(page){
+  await page.bringToFront();
+  await op(page).locator('[data-war-command="archive"]').click();
+  const dialog=page.getByRole("dialog",{name:"Archives et règles",exact:true});
+  await dialog.waitFor({state:"visible"});
+  await dialog.evaluate(element=>Promise.all(element.getAnimations({subtree:true}).map(animation=>animation.finished.catch(()=>{}))));
+  return dialog;
+}
 let browser,online=false,held=false;
 try{
   await mkdir(output,{recursive:true});
@@ -66,13 +110,16 @@ try{
   const team=await lab.getAttribute("data-legal-team");
   assert.ok(target&&team);
   await op(a).getByRole("button",{name:/^Bataille totale/}).click();
-  await op(a).getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(target);
-  const choices=op(a).locator('input[type="checkbox"]');
+  const briefing=a.getByRole("dialog",{name:"Préparer un mandat",exact:true});await briefing.waitFor();
+  await briefing.locator('[data-war-briefing-step-button="target"]').click();
+  await briefing.getByRole("combobox",{name:"Territoire de la Bible V6"}).selectOption(target);
+  await briefing.locator('[data-war-briefing-step-button="teams"]').click();
+  const choices=briefing.locator('[data-war-briefing-panel="teams"] input[type="checkbox"]');
   for(let i=await choices.count()-1;i>=1;i--)if(await choices.nth(i).isChecked())await choices.nth(i).uncheck();
   if(!await choices.first().isChecked())await choices.first().check();
-  const launch=op(a).getByRole("button",{name:/^Lancer :/});
+  const launch=briefing.getByRole("button",{name:/^Lancer :/});
   assert.equal(await launch.isEnabled(),true,"Actual W3/V6 route is required");
-  await launch.click();
+  await launch.click();await briefing.waitFor({state:"hidden"});
   await a.waitForFunction(k=>{
     const s=JSON.parse(localStorage.getItem(k)||"null");
     return s?.serial===1&&s.active?.mode==="rts"&&s.active?.rts?.realtime===true;
@@ -135,7 +182,8 @@ try{
       {mode:"rts",realtime:false});
     await b.bringToFront();
     await op(b).getByRole("alert").filter({hasText:/Front V115 modifié/}).waitFor({timeout:15000});
-    assert.equal(await op(b).getByRole("button",{name:"Réinitialiser V115 uniquement"}).isDisabled(),true);
+    const staleArchive=await openArchive(b);
+    assert.equal(await staleArchive.getByRole("button",{name:"Réinitialiser V115 uniquement",exact:true}).isDisabled(),true);
     const latestBytes=await raw(b);
     await b.reload({waitUntil:"domcontentloaded"});
     await op(b).waitFor();
@@ -145,16 +193,18 @@ try{
         area?.textContent?.includes("Activer la bataille en temps réel");
     },null,{timeout:12000});
     assert.equal(await raw(b),latestBytes);
-    assert.equal(await op(b).getByRole("button",{name:"Réinitialiser V115 uniquement"}).isEnabled(),true);
+    const restoredArchive=await openArchive(b);
+    assert.equal(await restoredArchive.getByRole("button",{name:"Réinitialiser V115 uniquement",exact:true}).isEnabled(),true);
     pass("Stale RTS tab reloads authoritative alternating-mode archive without reset",
       {sameArchive:true});
     await b.screenshot({path:resolve(output,"04-rts-stale-reload.png"),fullPage:false});
   }
   assert.equal(await a.evaluate(k=>localStorage.getItem(k),hunterKey),"hunter-profile-unchanged");
   assert.deepEqual(pageErrors,[]);
+  assert.deepEqual(nativeHttpErrors,[],"All requested native public resources must be served from committed source bytes");
   const report={schema:152,runKind:"actual V115 RTS in two cooperating Chromium tabs",
     artOneToOneApproved:0,otherDevicesTested:false,cloudTested:false,fullGameClientTested:false,
-    checks,sourceSha:initial.sourceSha,mode:"rts",target,team,
+    nativeAssets:[...nativeAssetReceipts.values()],nativeHttpErrors,checks,sourceSha:initial.sourceSha,mode:"rts",target,team,
     campaingSaveUnchanged:true,errors:pageErrors};
   await writeFile(resolve(output,"v152-real-rts-web-lock-evidence.json"),JSON.stringify(report,null,2)+"\n");
   console.log(JSON.stringify({checks:checks.length,errors:pageErrors.length,

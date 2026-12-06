@@ -121,9 +121,10 @@ test('only the two false interior cliff faces disappear and every true exposed f
   const signature=edge=>[edge.a,edge.b].map(p=>`${p.x.toFixed(8)},${p.y.toFixed(8)}`).sort().join('|');
   const oldEdges=before.HOMEWORLD_EXPOSED_EDGES_V81['0'];
   for(const id of oldFaceIds)assert(oldEdges.some(item=>item.id===id),'the old actual extractor must reproduce the false interior cliff');
-  // Both caches include the later same-floor marsh joints. The comparison
-  // still removes only the two original mausoleum cracks and their faces.
-  assert.equal(oldEdges.length,154);assert.equal(after.HOMEWORLD_EXPOSED_EDGES_V81['0'].length,152);
+  // Both caches include the later same-floor marsh joints and, since #238,
+  // the two real sub-2-unit terrace faces the extractor no longer discards.
+  // The comparison still removes only the two original mausoleum cracks.
+  assert.equal(oldEdges.length,156);assert.equal(after.HOMEWORLD_EXPOSED_EDGES_V81['0'].length,154);
   for(const level of world.HOMEWORLD_LEVELS_V77){
     const expected=before.HOMEWORLD_EXPOSED_EDGES_V81[level.id].filter(item=>!oldFaceIds.includes(item.id));
     assert.deepEqual(after.HOMEWORLD_EXPOSED_EDGES_V81[level.id].map(signature).sort(),expected.map(signature).sort(),'outer cliff geometry must neither grow nor leave new seams');
@@ -133,9 +134,18 @@ test('only the two false interior cliff faces disappear and every true exposed f
   for(const joint of patches)assert(!after.HOMEWORLD_EXPOSED_EDGES_V81['0'].some(edge=>edge.id.startsWith(joint.id+':')),'an enclosed joint has no new freestanding cliff');
   for(const edge of after.HOMEWORLD_EXPOSED_EDGES_V81['0']){
     const group=[...html.matchAll(/<g\b[^>]*data-homeworld-exposed-ground-edge-v81="([^"]+)"[^>]*>[\s\S]*?<\/g>/g)].find(match=>match[1]===edge.id)?.[0];assert(group,edge.id);
+    // Since the connected foundations (#238) each exposed edge paints the
+    // clipped faces that stop at the first visible pavement beneath it.
     const [a,b]=after.homeworldProjectEdgeV81(edge),drop=after.homeworldFoundationDepthV81('0');
-    const quad=`${a.x},${a.y} ${b.x},${b.y} ${b.x},${b.y+drop} ${a.x},${a.y+drop}`;
-    assert.equal(group.split(`points="${quad}"`).length-1,2,'the painted face and opaque backing must meet the exact same floor edge');
-    assert(group.includes('fill="#1c1510"'));assert(group.includes(`d="M${a.x} ${a.y}L${b.x} ${b.y}"`));
+    const onEdge=p=>Math.abs((b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x))<=1e-6*Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))&&
+      p.x>=Math.min(a.x,b.x)-1e-6&&p.x<=Math.max(a.x,b.x)+1e-6;
+    for(const face of after.homeworldFoundationFacesV81(edge,['0'])){
+      const quad=face.polygon.map(p=>`${p.x},${p.y}`).join(' ');
+      assert.equal(group.split(`points="${quad}"`).length-1,2,'the painted face and opaque backing must meet the exact same floor edge');
+      assert(face.top.every(onEdge),'every painted face starts on the exact projected floor edge');
+      assert(face.polygon.slice(2).every((p,i)=>p.y-face.polygon[1-i].y>=-1e-6&&p.y-face.polygon[1-i].y<=drop+1e-6),'a face never descends past the storey below');
+      assert(group.includes(`d="M${face.top[0].x} ${face.top[0].y}L${face.top[1].x} ${face.top[1].y}"`));
+    }
+    assert(group.includes('data-homeworld-stone-backing-v90="true"')||!after.homeworldFoundationFacesV81(edge,['0']).length);
   }
 });

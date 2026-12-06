@@ -64,7 +64,7 @@ export const ENEMY_V7_DEFINITIONS = [
     runtimeKind: "beast",
     missionId: "volcano-bad-blood",
     role: "Pisteur de meute",
-    behavior: "Contourne, flaire les traces fraîches puis bondit en diagonale.",
+    behavior: "Chien de chasse yautja redevenu sauvage. Contourne, flaire les traces fraîches puis bondit en diagonale.",
     trophy: "Crâne canin à crête",
     threat: 2,
     width: 108,

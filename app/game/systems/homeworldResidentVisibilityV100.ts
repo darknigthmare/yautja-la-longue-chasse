@@ -3,8 +3,11 @@ import { homeworldBuildingRenderDepthV76, homeworldBuildingVisibleBoundsV72 } fr
 import { homeworldBuildingCoversPaintV76, homeworldProjectGroundV64 } from './homeworldGeometryV64';
 import { HOMEWORLD_BUILDINGS_V77, type HomeworldLevelV77 } from './homeworldWorldV77';
 import { HOMEWORLD_URBAN_FACADES_V78 } from './homeworldUrbanFacadesV78';
+import { HOMEWORLD_DRESSING_FACADES_BUILT_V113 } from './homeworldDressingMountV113';
 
-const facades = [...HOMEWORLD_BUILDINGS_V77, ...HOMEWORLD_URBAN_FACADES_V78];
+// Keep the same native facade families as the WorldScene draw pass. Closed
+// V113 volumes also hide inhabitants and their conversation prompts.
+const facades = [...HOMEWORLD_BUILDINGS_V77, ...HOMEWORLD_URBAN_FACADES_V78, ...HOMEWORLD_DRESSING_FACADES_BUILT_V113];
 
 /** Shared with the actual resident draw pass. A person hidden by the opaque
  * painting of a foreground building must not expose a conversation prompt. */

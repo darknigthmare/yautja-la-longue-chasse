@@ -12,6 +12,8 @@ export interface MissionHonorFacts {
   duelViolated: boolean;
   purgeStopped: boolean;
   secondWindUsed: boolean;
+  /** Unarmed, disarmed or surrendered humans killed during the hunt. */
+  defenselessKills?: number;
 }
 
 export interface HonorRuleResolution {
@@ -58,6 +60,8 @@ function conditionSatisfied(
       return facts.purgeStopped;
     case "no-second-wind":
       return !facts.secondWindUsed;
+    case "no-defenseless-kill":
+      return !(facts.defenselessKills ?? 0);
   }
 }
 

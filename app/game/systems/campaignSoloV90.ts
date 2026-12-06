@@ -4,6 +4,7 @@ import { normalizeSoloV69Campaign, soloV69MatchesSave, templeRankKeepsEarlierTri
 import { normalizeSoloV90Campaign, soloV90AtTempleHandoffM017, type SoloV90Campaign } from './campaignSoloV90Progress';
 export { normalizeSoloV90Campaign, type SoloV90Campaign } from './campaignSoloV90Progress';
 import { normalizeSoloV70Campaign, soloV70MatchesSave } from './campaignSoloV70';
+import { chronicleUsesLegacyRiteOrder } from './clanChronicle';
 import { normalizeTriadCityM016, triadCityHasNewTempleOrderM016 } from './homeworldTriadM016';
 import { createSoloV90State, normalizeSoloV90State, soloV90Receipts, stepSoloV90, unpackSoloV90Input, SOLO_V90_SOURCE_SHA, type SoloV90Receipt, type SoloV90State } from './firstHuntSoloV90';
 export const CAMPAIGN_TRAINING_SOURCE_V90 = source;
@@ -11,17 +12,21 @@ export type SoloV90Save = SaveGame & { soloV90?: SoloV90Campaign | null };
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const iso = (v: unknown): v is string => typeof v === 'string' && v.length <= 128 && Number.isFinite(Date.parse(v));
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-const triadFirst = (v: Record<string, unknown>) => record(v.prologue) && v.prologue.templeTriadFirstM017 === true;
+/** Bible order (5 December 2026): the preparation is completed before the Quatza-Rij, then the temple. */
+const bibleOrder = (v: Record<string, unknown>) => record(v.prologue) && !chronicleUsesLegacyRiteOrder(v.prologue.chronicle);
+/** Legacy M017 order only: the preparation pauses at the temple handoff. */
+const triadFirst = (v: Record<string, unknown>) => record(v.prologue) && v.prologue.templeTriadFirstM017 === true && !bibleOrder(v);
 const templeComplete = (v: Record<string, unknown>) => normalizeSoloV70Campaign(v.soloV70)?.status === 'completed';
 function prerequisites(v: Record<string, unknown>, completed = false): v is Record<string, unknown> & SoloV90Save {
   if (!iso(v.createdAt) || !record(v.prologue) || !soloV70MatchesSave(v) ||
       !templeRankKeepsEarlierTrialV174(v.prologue.chronicle, completed)) return false;
-  return triadFirst(v)
+  return triadFirst(v) || bibleOrder(v)
     ? soloV69MatchesSave(v) && normalizeSoloV69Campaign(v.soloV69)?.status === 'completed'
     : templeComplete(v);
 }
 const selectedRoster = (homeworld: unknown, owner: unknown, temple: unknown, prologue: unknown) => {
   if (triadCityHasNewTempleOrderM016(prologue)) return undefined;
+  if (record(prologue) && !chronicleUsesLegacyRiteOrder(prologue.chronicle)) return undefined;
   const ledger = record(homeworld) ? normalizeTriadCityM016(homeworld.triadCityM016) : null;
   return ledger && ledger.ownerCreatedAt === owner && normalizeSoloV70Campaign(temple)?.status === 'completed'
     ? ledger.roster : undefined;

@@ -138,13 +138,13 @@ export function actHomeworldAdjutantM029(
   }
   if (action === "defer" && prior.phase === "reported") {
     return { state: { ...prior, phase: "deferred", events: [...prior.events, action] },
-      message: "Le Leader garde ton dossier à disposition. La fonction reste à accepter." };
+      message: "Le Leader garde ton dossier à disposition. Le rang reste à accepter." };
   }
   if (action !== "accept" || (prior.phase !== "reported" && prior.phase !== "deferred") || !save.prologue) {
     return { message: "Le dossier actuel ne permet pas cette décision." };
   }
   let chronicle = save.prologue.chronicle;
-  if (getChronicleFunctions(chronicle).includes("adjutant")) return { message: "La fonction est déjà enregistrée." };
+  if (getChronicleFunctions(chronicle).includes("adjutant")) return { message: "Le rang d’Adjutant est déjà enregistré." };
   for (const id of appointment.requiredEvidenceIds) {
     const definition = CHRONICLE_EVIDENCE.find(evidence => evidence.id === id)!;
     const result = recordChronicleEvidence(chronicle, { id: definition.id, sourceId: definition.sourceId });
@@ -154,5 +154,5 @@ export function actHomeworldAdjutantM029(
   const result = performChronicleRite(chronicle, { id: appointment.id, sourceId: appointment.sourceId });
   if (!result.accepted || !result.changed) return { message: "La chronique n’a pas confirmé la nomination." };
   return { state: { ...prior, phase: "appointed", events: [...prior.events, action] }, prologue: { ...save.prologue, chronicle: result.state },
-    message: "Le Leader confirme ta fonction d’Adjutant. Les preuves et le service du quai sont inscrits." };
+    message: "Le Leader te confirme au rang d’Adjutant. Les preuves et le service du quai sont inscrits." };
 }

@@ -28,10 +28,10 @@ export default function HomeworldAdjutantM029({ station, record, disabled, mayAp
       {station === "leader" && (record?.phase === "reported" || record?.phase === "deferred") && <>
         <p>Les douze élèves sont revenus. Le Leader confirme la réception du signal et examine les relevés de deux mondes.</p>
         <ul>{record.witnessedWorlds.map(mission => <li key={mission}>{MISSION_BY_ID[mission].planetName}</li>)}</ul>
-        <button type="button" disabled={disabled || !mayAppoint} onClick={() => onAction("accept")}>Accepter la fonction d’Adjutant</button>
+        <button type="button" disabled={disabled || !mayAppoint} onClick={() => onAction("accept")}>Accepter le rang d’Adjutant</button>
         {record.phase === "reported" && <button type="button" disabled={disabled} onClick={() => onAction("defer")}>Différer la nomination</button>}
       </>}
-      {record?.phase === "appointed" && <p>La fonction d’Adjutant est inscrite dans la chronique.</p>}
+      {record?.phase === "appointed" && <p>Le rang d’Adjutant est inscrit dans la chronique.</p>}
     </section>
   );
 }

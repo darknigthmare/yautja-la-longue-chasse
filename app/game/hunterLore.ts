@@ -113,7 +113,7 @@ export const HUNTER_PRESETS = [
     signatureWeaponIds: ["wristblades", "plasma-caster"],
     signatureGearIds: ["motion-sensor", "audio-decoy"],
     description:
-      "Le chasseur classique de Val Verde : silhouette élancée, armure minimale, peau ocre mouchetée et biomask lisse.",
+      "Le chasseur classique de la jungle d'Amérique centrale (Val Verde pour le projet) : silhouette élancée, armure minimale, peau ocre mouchetée et biomask lisse.",
     fidelityNote:
       "Le leurre audio représente son mimétisme vocal ; le système de vision thermique reste porté par le biomask.",
     sourceUrls: [
@@ -607,7 +607,7 @@ export const HUNTER_PRESETS = [
     description:
       "Le nettoyeur balafré de Gunnison, vétéran solitaire équipé de deux plasmacasters et d'un masque abîmé.",
     fidelityNote:
-      "Le liquide dissolvant, les mines laser et le fouet xénomorphe sont approximés par les outils de contrôle existants.",
+      "Le liquide dissolvant et le fouet à lames (razor whip) sont approximés par les outils de contrôle existants.",
     sourceUrls: [
       "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem",
       "https://www.avpgalaxy.net/predator/wolf/",
@@ -823,7 +823,7 @@ export const HUNTER_PRESETS = [
     signatureWeaponIds: ["wristblades", "plasma-caster"],
     signatureGearIds: ["motion-sensor", "snare"],
     description:
-      "L'Upgrade Predator de onze pieds, dont la peau renforcée et les armes organiques remplacent presque toute armure.",
+      "L'Upgrade Predator, géant génétiquement amélioré, bien plus grand qu'un Yautja ordinaire, dont la peau renforcée remplace presque toute armure.",
     fidelityNote:
       "L'armure super obsidienne représente son exosquelette biologique ; il reste tête nue comme dans le film.",
     sourceUrls: [
@@ -1100,7 +1100,7 @@ export const HUNTER_PRESETS = [
     ],
     signatureGearIds: ["motion-sensor", "snare"],
     description:
-      "Le jeune Yautja banni de Genna, plus petit que son clan et contraint de transformer l'environnement en arsenal.",
+      "Le jeune Yautja exclu de son clan sur Yautja Prime et parti seul sur Genna, plus petit que les siens et contraint de transformer l'environnement en arsenal.",
     fidelityNote:
       "Le masque dek et le morph young couvrent sa silhouette ; ses armes improvisées de Genna sont ramenées aux familles jouables.",
     sourceUrls: [
@@ -1188,7 +1188,7 @@ export const HUNTER_PRESETS = [
     description:
       "Le chasseur défiguré de Concrete Jungle, exilé puis revenu à Neonopolis avec une armure reconstruite et un vaste arsenal.",
     fidelityNote:
-      "Le biomask V62 reprend la haute lame centrale et les joues de la figurine officielle NECA ; il adapte cette interprétation licenciée du comic sans certifier un tracé 1:1. Les variantes d’armure restent distinctes.",
+      "Le biomask V62 reprend la haute lame centrale et les joues de la figurine officielle NECA ; il adapte cette interprétation licenciée du jeu vidéo (Predator: Concrete Jungle, 2005) sans certifier un tracé 1:1. Les variantes d’armure restent distinctes.",
     sourceUrls: [
       "https://necaonline.com/2016/11/closer-look-video-game-appearance-ultimate-scarface-predator/",
     ],
@@ -1378,7 +1378,7 @@ export const HUNTER_PRESETS = [
   },
   {
     id: "broken-tusk",
-    name: "Broken Tusk / Dachande",
+    name: "Broken Tusk",
     work: "Aliens vs. Predator",
     year: 1989,
     media: "comic",
@@ -1395,7 +1395,7 @@ export const HUNTER_PRESETS = [
     signatureWeaponIds: ["wristblades", "combistick", "plasma-caster"],
     signatureGearIds: ["motion-sensor"],
     description:
-      "Le vétéran du comic AVP original, masque doré marqué d'un éclair et armure lourde ornée de carapace xénomorphe.",
+      "Le vétéran du comic AVP original (nommé Dachande dans le roman Aliens vs. Predator: Prey, 1994), masque doré marqué d'un éclair et armure lourde ornée de carapace xénomorphe.",
     fidelityNote:
       "Le plasmacaster représente son Burner portatif ; l'armure actuelle ne possède pas encore son plastron vert à tête de Xénomorphe.",
     sourceUrls: [
@@ -1422,7 +1422,7 @@ export const HUNTER_PRESETS = [
     signatureWeaponIds: ["combistick", "plasma-caster", "smart-disc"],
     signatureGearIds: ["motion-sensor", "snare"],
     description:
-      "L'Elder borgne obsédé par la chasse aux Engineers, couvert de cicatrices, de plaques disparates et de trophées antiques.",
+      "Le vétéran du cycle Fire and Stone qui traque les Engineers, couvert de cicatrices, de plaques disparates et de trophées antiques.",
     fidelityNote:
       "Son fusil d'Engineer et sa mandible mutilée ne sont pas encore des modules ; le preset conserve son âge et son équipement patchwork.",
     sourceUrls: [
@@ -1480,7 +1480,7 @@ export const HUNTER_PRESETS = [
     ],
     signatureGearIds: ["motion-sensor"],
     description:
-      "L'immense agent chargé d'abattre un Bad Blood, armuré d'argent sombre et coiffé d'un biomask à haute lame centrale.",
+      "L'immense chasseur lancé contre le Bad Blood de la série, au statut non fixé, armuré d'argent sombre et coiffé d'un biomask à haute lame centrale.",
     fidelityNote:
       "Le preset enforcer est la traduction directe de sa crête ; le speargun de poignet reste hors de l'arsenal courant.",
     sourceUrls: [

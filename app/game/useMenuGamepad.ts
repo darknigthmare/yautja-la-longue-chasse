@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import { freshMenuPadState, menuFocusIndex, menuPadStep, type MenuDirection } from "./systems/menuNavigation";
+import { sceneOwnsGamepadV1 } from "./systems/gamepadActionsV1";
 
 const FOCUSABLE = 'button:not(:disabled),a[href],input:not(:disabled):not([type="hidden"]),select:not(:disabled),textarea:not(:disabled),summary,[tabindex="0"]';
 
@@ -65,6 +66,9 @@ export function useMenuGamepad(rootRef: RefObject<HTMLElement | null>, enabled: 
       // Ignore every action, including Back, so gameplay cannot resume behind it.
       const root = rootRef.current;
       if (!root || root.closest('[inert],[aria-hidden="true"],[aria-disabled="true"],[hidden]')) { state = freshMenuPadState(); return; }
+      // An action scene (hunt, space battle, boarding, clan-war real-time layer) owns the pad while
+      // mounted, even portalled outside this root: B must not run this menu's Back behind it.
+      if (sceneOwnsGamepadV1(document, root)) { state = freshMenuPadState(); return; }
       let pad: Gamepad | null | undefined;
       try { pad = Array.from(navigator.getGamepads?.() ?? []).find(candidate => candidate?.connected); }
       catch { padIdentity = ""; state = freshMenuPadState(); return; }

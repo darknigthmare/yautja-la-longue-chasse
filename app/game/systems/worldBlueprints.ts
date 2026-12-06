@@ -139,6 +139,30 @@ export interface CoverNode extends WorldRect {
   protection: number;
   approach: "left" | "right" | "either";
   destructible: boolean;
+  /**
+   * Hosted custom levels only (`HuntCustomLevelV1`): a solid cover also blocks
+   * the hunter's movement and can be stood on. Campaign covers never set it.
+   */
+  solid?: boolean;
+}
+
+/**
+ * A gap in the floor (hosted custom levels only). The hunter whose body fits
+ * inside `x .. x + width` drops through `floorY`; a fall costs `damage`
+ * integrity (or the whole remaining integrity when `lethal`) and returns the
+ * hunter to the lip it came from. Placement helpers treat it like a hazard.
+ *
+ * @example
+ * const pit: WorldPit = { id: "crown-crevasse-0", x: 1800, width: 240, damage: 30, lethal: false, label: "la crevasse" };
+ */
+export interface WorldPit {
+  id: string;
+  x: number;
+  width: number;
+  damage: number;
+  lethal: boolean;
+  /** French noun phrase used in the fall announcement, e.g. « la crevasse ». */
+  label?: string;
 }
 
 export interface TrackSurface extends WorldRect {
@@ -206,6 +230,8 @@ export interface WorldBlueprint {
   surfaces: readonly TrackSurface[];
   routes: readonly AlternativeRoute[];
   trapSockets: readonly TrapSocket[];
+  /** Floor gaps; hosted custom levels only. Absent on every campaign world. */
+  pits?: readonly WorldPit[];
 }
 
 export interface SafeGroundXBounds {
@@ -231,12 +257,28 @@ function assertFinitePlacementValue(value: number, label: string): void {
   }
 }
 
+/**
+ * Horizontal spans no ground object may occupy: every hazard, plus the pits
+ * and solid covers of a hosted level. Returns `blueprint.hazards` itself when
+ * the world has neither, so campaign placement is unchanged and allocation-free.
+ */
+export function groundBlockingSpans(
+  blueprint: WorldBlueprint,
+): readonly { x: number; width: number }[] {
+  const pits = blueprint.pits ?? [];
+  if (pits.length === 0 && !blueprint.covers.some((cover) => cover.solid)) {
+    return blueprint.hazards;
+  }
+  return [...blueprint.hazards, ...pits,
+    ...blueprint.covers.filter((cover) => cover.solid)];
+}
+
 function isSafeGroundX(
   blueprint: WorldBlueprint,
   x: number,
   hazardMargin: number,
 ): boolean {
-  return blueprint.hazards.every(
+  return groundBlockingSpans(blueprint).every(
     (hazard) =>
       x < hazard.x - hazardMargin ||
       x > hazard.x + hazard.width + hazardMargin,
@@ -268,7 +310,7 @@ export function resolveNearestSafeGroundX(
 
   const targetX = Math.max(minX, Math.min(maxX, desiredX));
   const candidates = new Set<number>([targetX, minX, maxX]);
-  for (const hazard of blueprint.hazards) {
+  for (const hazard of groundBlockingSpans(blueprint)) {
     candidates.add(
       hazard.x - hazardMargin - SAFE_GROUND_EDGE_CLEARANCE,
     );
@@ -329,7 +371,7 @@ export function safeObjectiveGroundPositions(
     throw new RangeError("options.hazardMargin cannot be negative");
   }
 
-  const blockedIntervals = blueprint.hazards
+  const blockedIntervals = groundBlockingSpans(blueprint)
     .map((hazard) => ({
       start: Math.max(minX, hazard.x - hazardMargin),
       end: Math.min(maxX, hazard.x + hazard.width + hazardMargin),
@@ -1441,6 +1483,13 @@ export function validateWorldBlueprint(
     if (finite(`cover/${cover.id} protection`, cover.protection) &&
       (cover.protection < 0 || cover.protection > 1)) {
       errors.push(`cover/${cover.id} has invalid protection`);
+    }
+  }
+  for (const pit of blueprint.pits ?? []) {
+    register("pit", pit.id, { x: pit.x, y: blueprint.floorY, width: pit.width,
+      height: blueprint.height - blueprint.floorY });
+    if (finite(`pit/${pit.id} damage`, pit.damage) && pit.damage < 0) {
+      errors.push(`pit/${pit.id} has negative damage`);
     }
   }
   for (const surface of blueprint.surfaces) {

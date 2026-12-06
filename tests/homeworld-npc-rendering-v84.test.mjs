@@ -5,6 +5,7 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 
 const qa = homeworldSceneSsrV78();
 const api = qa.load('app/game/systems/homeworldNpcVariantsV84.ts');
+const castingV115 = qa.load('app/game/systems/homeworldNpcCastingV115.ts');
 const manifest = JSON.parse(fs.readFileSync('app/game/data/homeworldNpcVariantsV84.json', 'utf8'));
 const cast = JSON.parse(fs.readFileSync('app/game/data/homeworldNpcCastV84.json', 'utf8')).cast;
 const additions = JSON.parse(fs.readFileSync('app/game/data/homeworldNpcAdditionsV84.json', 'utf8'));
@@ -99,7 +100,8 @@ test('real city and village scenes retain native mobile actors and mount station
   let cityCount = 0, villageCount = 0;
   const inspect = html => {
     for (const node of renderedSprites(html)) {
-      const expected = api.homeworldNpcVariantV84(node.id);
+      const expected = api.HOMEWORLD_NPC_VARIANT_CATALOGUE_V84.castById.has(node.id)
+        ? api.homeworldNpcVariantV84(node.id) : castingV115.homeworldNpcVariantV115(node.id);
       assert(expected, node.id);
       assert.equal(node.variant, expected.id);
       if (seen.has(node.id)) assert.equal(node.variant, seen.get(node.id));

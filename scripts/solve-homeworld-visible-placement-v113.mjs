@@ -76,6 +76,8 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
   };
   const propArt = load('homeworldArtV64').HOMEWORLD_PROP_ART_V64, furnitureArt = furniture.HOMEWORLD_FURNITURE_ART_V72, courtArt = load('homeworldCourtArtV80').HOMEWORLD_COURT_ART_V80;
   const solids = collectHomeworldSolidsV113(root).map(s => ({...s, box: boxOf(s.polygon)}));
+  const painters = [...world.HOMEWORLD_BUILDINGS_V77, ...load('homeworldUrbanFacadesV78').HOMEWORLD_URBAN_FACADES_V78,
+    ...load('homeworldDressingV113').HOMEWORLD_DRESSING_FACADES_V113];
   const layerOf = id => {
     const prop = world.HOMEWORLD_PROPS_V77.find(p => p.id === id);
     if (prop) return {layer: 'prop-v77', table: 'HOMEWORLD_LEGACY_PROP_PLACEMENTS_V81', item: prop, art: propArt[prop.artId], height: () => prop.height,
@@ -96,7 +98,7 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
     const buildings = world.HOMEWORLD_BUILDINGS_V77.filter(b => b.levelId === level);
     const others = solids.filter(s => s.levelId === level && s.id !== id);
     const residents = world.HOMEWORLD_RESIDENTS_V77.filter(r => r.levelId === level).flatMap(r => r.path.length < 2 ? r.path : r.path.flatMap((a, i) => {
-      const b = r.path[(i + 1) % r.path.length], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 8));
+      const b = r.path[(i + 1) % r.path.length], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 2));
       return Array.from({length: n + 1}, (_, k) => ({x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n}));
     }));
     const doorways = buildings.map(b => geo.homeworldBuildingDoorwayV64(b)).filter(Boolean);
@@ -141,11 +143,12 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
       const p = geo.homeworldProjectGroundV64(cand, world.homeworldLevelV77(level).elevation), scale = spec.height() / art.alphaBounds.height;
       const box = {left: p.x + (art.alphaBounds.x - art.pivot.x) * scale, top: p.y + (art.alphaBounds.y - art.pivot.y) * scale, width: art.alphaBounds.width * scale, height: art.alphaBounds.height * scale};
       let worst = 0;
-      for (const b of buildings) {
-        if (!(cand.y < city.homeworldBuildingRenderDepthV76(b, cand))) continue;
-        const v = city.homeworldBuildingVisibleBoundsV72(b);
+      for (const b of painters) {
+        if (b.levelId !== level || !(cand.y < city.homeworldBuildingRenderDepthV76(b, cand))) continue;
+        const elevation = world.homeworldLevelV77(b.levelId).elevation;
+        const sourceBounds = city.homeworldBuildingVisibleBoundsV72(b), v = {...sourceBounds, top: sourceBounds.top - elevation};
         if (box.left > v.left + v.width || box.left + box.width < v.left || box.top > v.top + v.height || box.top + box.height < v.top) continue;
-        const place = geo.homeworldBuildingSpritePlacementV64(b), a = b.art, rect = a.sourceRect ?? {x: 0, y: 0, width: a.sourceWidth, height: a.sourceHeight};
+        const sourcePlace = geo.homeworldBuildingSpritePlacementV64(b), place = {...sourcePlace, top: sourcePlace.top - elevation}, a = b.art, rect = a.sourceRect ?? {x: 0, y: 0, width: a.sourceWidth, height: a.sourceHeight};
         const s = place.width / rect.width, {data, info} = await alphaOf(root, a.src);
         let opaque = 0;
         for (let gy = 0; gy < 10; gy++) for (let gx = 0; gx < 10; gx++) {
@@ -175,7 +178,8 @@ export async function solveVisiblePlacementsV113(ids, {root = ROOT, radius = 260
         if (clash) break;
       }
       if (clash) continue;
-      if (residents.some(q => q.x + 24 > box.left && q.x - 24 < box.right && q.y + 14 > box.top && q.y - 14 < box.bottom)) continue;
+      const residentMargin = spec.layer === 'exterior-v76' ? {x: 34, y: 24} : {x: 26, y: 16};
+      if (residents.some(q => q.x + residentMargin.x > box.left && q.x - residentMargin.x < box.right && q.y + residentMargin.y > box.top && q.y - residentMargin.y < box.bottom)) continue;
       if (approaches.some(a => Math.max(box.left - a.x, a.x - box.right, 0) ** 2 + Math.max(box.top - a.y, a.y - box.bottom, 0) ** 2 < 56 * 56)) continue;
       if (doors.some(d => corners.concat([centre]).some(c => {const ax = c.x - d.threshold.x, ay = c.y - d.threshold.y, along = ax * d.normal.x + ay * d.normal.y; return along > -20 && along < 200 && Math.abs(-ax * d.normal.y + ay * d.normal.x) < 90;}))) continue;
       candidates.push({x: Math.round(cand.x * 10) / 10, y: Math.round(cand.y * 10) / 10, shift: Math.round(Math.hypot(dx, dy))});

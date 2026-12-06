@@ -1,6 +1,7 @@
 import type {WarOuterMissionV115} from "./clanWarOperationsV115";
 import type {WarRulesV6} from "./clanWarBibleV6";
 import {warOuterWeightedProgressV141} from "./clanWarOuterWeightedProgressV141";
+import {warOuterPausesV115,warOuterPausedMillisecondsV115} from "./clanWarOuterTimelineV115";
 
 /** Source-only travel ledger: one honest pending maneuver, never a fabricated
  * waypoint or remotely observed rival. This fixes V144's missing five-second
@@ -9,17 +10,11 @@ export function warOuterTravelLedgerV145(
  order:WarOuterMissionV115,now:number,rules:WarRulesV6,
 ){
  const route=warOuterWeightedProgressV141(order,now,rules);
- const pauses=[
-  ...(order.routeDiversion?[{reason:"Recalcul de passage V144",
-    at:order.routeDiversion.changedAt,duration:5000}]:[]),
-  ...(order.reconHalt?[{reason:"Halte de reconnaissance V137",
-    at:order.reconHalt.orderedAt,duration:order.reconHalt.extraMs}]:[]),
-  ...(order.routeIncident?.kind==="detour"?[{reason:"Détour du passage V143",
-    at:order.routeIncident.orderedAt,duration:10000}]:[]),
- ];
- const activePauses=pauses.filter(p=>now>=p.at&&now<p.at+p.duration);
- const waited=pauses.reduce((sum,p)=>sum+
-  Math.max(0,Math.min(p.duration,now-p.at)),0);
+ const pauses=warOuterPausesV115(order);
+ const activePauses=route.phase==="outbound"?
+  pauses.filter(p=>now>=p.startsAt&&now<p.endsAt):[];
+ const clock=order.recall?Math.min(now,order.recall.orderedAt):now;
+ const waited=warOuterPausedMillisecondsV115(order,clock);
  return {
   operationId:order.id,phase:route.phase,
   currentPassageId:route.currentPassageId,

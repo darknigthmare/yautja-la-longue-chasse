@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "reports": [
+    {
+      "id": "capital-initial",
+      "format": "capital-v115",
+      "sourceCommit": "209a3b19b5d4d30a3401668f9b8d60b5601fe642",
+      "evidenceCommit": "01058e3e6e6ad1dbfc69aa53c14840222194607d",
+      "gitPath": "outputs/qa-homeworld-capital-v115/report.json",
+      "gitBlob": "57203ee36b6b89cff391e1dd3c29b8ad28b45095",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/01058e3e6e6ad1dbfc69aa53c14840222194607d/outputs/qa-homeworld-capital-v115/report.json"
+    },
+    {
+      "id": "villages-initial",
+      "format": "villages-v115",
+      "sourceCommit": "209a3b19b5d4d30a3401668f9b8d60b5601fe642",
+      "evidenceCommit": "f8e78a9ee133a458d8535adeae9ad49f7511e327",
+      "gitPath": "outputs/qa-homeworld-npcs-v115-20261202/result.json",
+      "gitBlob": "9f7a6466feb7fe2c1600b81f89053721d682f5b6",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f8e78a9ee133a458d8535adeae9ad49f7511e327/outputs/qa-homeworld-npcs-v115-20261202/result.json"
+    },
+    {
+      "id": "villages-desktop-retry",
+      "format": "villages-v115",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "evidenceCommit": "869dd06e700cf1d7013bc3eeb801d640f1960e52",
+      "gitPath": "outputs/qa-homeworld-npcs-v115-20261202/result.json",
+      "gitBlob": "f460ff7368268ecf864ced9dd1a1daebc2a98820",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/869dd06e700cf1d7013bc3eeb801d640f1960e52/outputs/qa-homeworld-npcs-v115-20261202/result.json",
+      "supersedes": [
+        "villages-initial"
+      ]
+    },
+    {
+      "id": "villages-touch-captions",
+      "format": "villages-v115",
+      "sourceCommit": "eefcd94e5e074275cc5af6798ada0a0f27bb11c6",
+      "evidenceCommit": "5e7ca6f1ddda620278568daf0266490b5e013ade",
+      "gitPath": "outputs/qa-homeworld-npcs-v115-20261202/result.json",
+      "gitBlob": "484170872d834bf5ec0a2f2b985f6f3e487c080c",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5e7ca6f1ddda620278568daf0266490b5e013ade/outputs/qa-homeworld-npcs-v115-20261202/result.json",
+      "supersedes": [
+        "villages-initial"
+      ]
+    }
+  ],
+  "medical": {
+    "id": "medical-final",
+    "format": "medical-component-v115",
+    "sourceCommit": "9896f51994d449291753b4a0a2f869039e129e15",
+    "evidenceCommit": "8a8a24354996eac88c08c9b913882ae4d51b66ee",
+    "gitPath": "outputs/qa-npc-medical-v115-20261202/medical-component-report.json",
+    "gitBlob": "34e891975726765b59a4b7b91dd78d25dee8d386",
+    "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/medical-component-report.json"
+  }
+}

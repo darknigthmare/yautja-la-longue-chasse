@@ -38,8 +38,8 @@ test('authored port shoulders have seven distinct geometry/recipes and never imp
  assert(new Set(courts.map(c=>c.props.length)).size>=3);
  assert(courts.some(c=>c.y>5500));assert(courts.some(c=>c.y<5200));
  for(const c of courts){assert(c.focus&&c.props.every(p=>p.purpose.length>15));}
- assert.equal(api.HOMEWORLD_URBAN_EXTRA_CANDIDATES_V78.length,18,'four V84 stable/kennel circuits extend the fourteen original candidates');
- assert.equal(api.HOMEWORLD_URBAN_EXTRAS_V78.length,16);
+ assert.equal(api.HOMEWORLD_URBAN_EXTRA_CANDIDATES_V78.length,24,'four V84 animal posts and six community professionals extend fourteen original candidates');
+ assert.equal(api.HOMEWORLD_URBAN_EXTRAS_V78.length,22);
  assert.deepEqual(api.HOMEWORLD_URBAN_EXTRAS_V78.filter(item=>item.id.startsWith('urban-v84:')).map(item=>item.id),[
   'urban-v84:stable-supplies','urban-v84:stable-harness','urban-v84:kennel-return','urban-v84:kennel-care',
  ]);

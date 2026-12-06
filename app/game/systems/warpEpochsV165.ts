@@ -641,7 +641,7 @@ export function inspectWarpEpochsV165(value: unknown, ownerCreatedAt: string): W
 export interface WarpAccessContextV165 {
   blooded: boolean;
   personalShip: boolean;
-  /** Fonction Adjutant actuelle du joueur. */
+  /** Rang Adjutant (Level 4) reçu par la nomination R2-M029 enregistrée dans la chronique. */
   adjutant: boolean;
 }
 type ChronicleSaveSource = { prologue?: { chronicle?: ClanChronicle | null } | null } & Record<string, unknown>;
@@ -668,7 +668,7 @@ export function warpConditionsV165(state: WarpEpochsStateV165 | null, ctx: WarpA
   const missing: WarpRequirementV165[] = [];
   if (!ctx.blooded) missing.push({ id: "blooded", label: "Rang Blooded", where: "Rite du Temple des Trois Ombres (chronique)" });
   if (!ctx.personalShip) missing.push({ id: "ship", label: "Vaisseau personnel réellement possédé", where: "Chantier naval" });
-  if (!ctx.adjutant) missing.push({ id: "adjutant", label: "Fonction Adjutant du joueur", where: "Nomination comme second de chasse (chronique)" });
+  if (!ctx.adjutant) missing.push({ id: "adjutant", label: "Rang Adjutant du joueur", where: "Nomination au rang d’Adjutant, second du Leader (R2-M029)" });
   if (state?.warpQuestOutcome !== "reussi") missing.push({ id: "quest", label: "Quête commune du Warp réussie (STATE5-25)", where: "R2-M030 → R2-M032, ci-dessous" });
   if (state?.warpModuleInstalled !== true) missing.push({ id: "module", label: "Module installé dans le vaisseau (STATE5-26)", where: "R2-M032, ci-dessous" });
   return missing;
@@ -701,7 +701,7 @@ function withVisit(state: WarpEpochsStateV165, id: WarpBranchIdV165, update: (vi
 /** R2-M030 — Entrée : Adjutant actif, vaisseau possédé. */
 export function startWarpCommonQuestV165(state: WarpEpochsStateV165, ctx: WarpAccessContextV165, choice: "stabilite" | "energie"): WarpUpdateV165 {
   if (state.warpQuestOutcome !== "non_commence") return refuse(state, "La quête commune est déjà commencée.");
-  if (!ctx.adjutant || !ctx.personalShip) return refuse(state, "Le seuil du Warp demande la fonction Adjutant et un vaisseau possédé.");
+  if (!ctx.adjutant || !ctx.personalShip) return refuse(state, "Le seuil du Warp demande le rang Adjutant et un vaisseau possédé.");
   if (!oneOf(choice, ["stabilite", "energie"] as const)) return refuse(state, "Choix inconnu.");
   return commit(state, "quest:R2-M030", { ...state, warpQuestOutcome: "en_cours", questStartChoice: choice },
     "Observatoire des Seuils atteint ; dispositif de passage retrouvé.");
@@ -730,7 +730,7 @@ export function advanceWarpCommonRouteV165(
   state: WarpEpochsStateV165, ctx: WarpAccessContextV165, hullInstanceId: string | undefined, action: WarpCommonCommandR2,
 ): WarpUpdateV165 {
   if (!ctx.blooded || !ctx.adjutant || !ctx.personalShip || !hullInstanceId) {
-    return refuse(state, "L’observatoire demande le rite Blooded, la fonction Adjutant et la coque acquise.");
+    return refuse(state, "L’observatoire demande le rite Blooded, le rang Adjutant et la coque acquise.");
   }
   if (state.activeWarpTripId || (!state.commonRouteR2 && state.warpQuestOutcome !== "non_commence")) {
     return refuse(state, "Un autre dossier de voyage est déjà ouvert.");

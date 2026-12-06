@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- source sprites retain their explicit review status */
 import {useMemo,useState} from 'react';
 import type {SaveGame} from './types';
 import type {GameSfxId} from './sound';
@@ -14,6 +13,7 @@ import type { HomeworldWildsV229 } from './systems/homeworldWildsV229';
 import type { OpenTravelDepartureV229 } from './systems/openTravelSettlementV229';
 import { OPEN_CONVOYS_V225, OPEN_FOOT_ID_V227, type OpenCompanionV225, type OpenConvoyIdV225 } from './systems/homeworldOpenWorldV225';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
+import MobilitySourcePreview from './MobilitySourcePreview';
 import MobilityMountsV153 from './MobilityMountsV153';
 import type {MountWriterV153} from './systems/mobility/mountsV153';
 import MountRidingYardV156 from './MountRidingYardV156';
@@ -102,7 +102,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
     </aside>
     <article className={styles.detail} aria-label={model.name}>
      <div className={styles.heading}><div><small>{model.family} · palier {model.tier}</small><h3>{model.name}</h3></div><span className={styles.tag}>{owned||save.mountsV153?.mounts.some(v=>v.id===model.id)?'POSSESSION CONFIRMÉE':modeLabels[model.acquisitionMode]}</span></div>
-     <div className={styles.preview}>{model.previewPath?<img src={model.previewPath} width="1536" height="1024" alt={`${model.name} — source statique en cours de revue`}/>:<div><strong>Référence de la bible</strong><p>{model.silhouette}</p></div>}<span>Source de revue · fidélité artistique non certifiée</span></div>
+     <MobilitySourcePreview key={model.id} modelId={model.id} name={model.name} silhouette={model.silhouette}/>
      <p>{model.role}</p>
      <dl className={styles.metrics}><div><dt>Vitesse de piste</dt><dd>{stats.speed.toFixed(1)} u/s</dd></div><div><dt>Accélération</dt><dd>{stats.acceleration.toFixed(1)} u/s²</dd></div><div><dt>Charge utile</dt><dd>{stats.capacity.toFixed(0)} kg</dd></div><div><dt>Résistance aux chocs</dt><dd>{(stats.collisionResistance*100).toFixed(0)} %</dd></div></dl>
      <p className={styles.hint}>Valeurs originales d’équilibrage de la piste, pas des mesures canoniques. Les capacités annoncées dans la bible ne sont pas toutes jouables.</p>

@@ -1,0 +1,22 @@
+.art {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 16rem;
+  margin: 0;
+  pointer-events: none;
+}
+.art img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 9rem;
+  object-fit: contain;
+}
+.caption {
+  display: block;
+  margin-block-start: .35rem;
+  color: inherit;
+  font-size: .75rem;
+  line-height: 1.35;
+  text-align: center;
+}

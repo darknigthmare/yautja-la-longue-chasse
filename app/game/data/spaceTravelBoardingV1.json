@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "note": "Contacts de route V1 (exploration spatiale). Navires, équipages, noms de coque et valeurs sont des créations originales de ce jeu, proposées ici : aucune source du classeur ne les fixe. Les classes renvoient à celles de l’abordage à pied (shipBoardingV1.json).",
+  "contactChancePercent": { "clan": 20, "humaine": 45, "sauvage": 55, "interdite": 70 },
+  "contactChanceNote": "Chance, par voyage engagé, de croiser un navire. Proposée : elle suit le risque que la bible attache à chaque type de route.",
+  "dishonourPenaltyPerMark": 20,
+  "dishonourNote": "Marques de clan retirées du gain d’un abordage réussi pour chaque marque de déshonneur ; un gain ne devient jamais une perte.",
+  "classStakes": {
+    "rodeur-epine": { "captured": 60, "repelled": 40, "attackLost": 20, "defenceLost": 30 },
+    "fregate-braise": { "captured": 90, "repelled": 60, "attackLost": 30, "defenceLost": 45 },
+    "barge-ecorcheuse": { "captured": 120, "repelled": 80, "attackLost": 40, "defenceLost": 60 }
+  },
+  "stakesNote": "Marques de clan : gain d’une prise (captured) ou d’un bord tenu (repelled) ; perte quand l’abordage est repoussé (attackLost) ou le bord pillé (defenceLost). Une chasse de campagne rapporte 180 à 520 marques.",
+  "contacts": [
+    {
+      "id": "epine-ronce-grise",
+      "shipClassId": "rodeur-epine",
+      "shipName": "Rôdeur Épine « Ronce-Grise »",
+      "stance": "passant",
+      "routeTypes": ["clan", "humaine", "sauvage"],
+      "weight": 3,
+      "sighting": "Un rôdeur de l’Épine longe la route à la limite des senseurs, soutes lourdes d’un pillage récent. Il ne t’a pas vu.",
+      "hail": "Aucun appel : ses feux sont coupés et il file vers l’ombre d’un champ de débris."
+    },
+    {
+      "id": "epine-croc-de-ronce",
+      "shipClassId": "rodeur-epine",
+      "shipName": "Rôdeur Épine « Croc-de-Ronce »",
+      "stance": "hostile",
+      "routeTypes": ["humaine", "sauvage"],
+      "weight": 2,
+      "sighting": "Un rôdeur de l’Épine sort de derrière une épave, déjà en route de collision. Ses grappins partent avant que ton occultation ne se referme.",
+      "hail": "« Coupe tes moteurs. Ce que tu portes est à nous. »"
+    },
+    {
+      "id": "braise-tison-veilleur",
+      "shipClassId": "fregate-braise",
+      "shipName": "Frégate Braise « Tison-Veilleur »",
+      "stance": "passant",
+      "routeTypes": ["humaine"],
+      "weight": 2,
+      "sighting": "Une frégate de la Braise tient sa patrouille sur la voie marchande, senseurs tournés vers les cargos. Ta coque occultée passe dans son angle mort.",
+      "hail": "Ses appels de routine balaient la voie ; aucun ne t’est adressé."
+    },
+    {
+      "id": "braise-cendre-haute",
+      "shipClassId": "fregate-braise",
+      "shipName": "Frégate Braise « Cendre-Haute »",
+      "stance": "hostile",
+      "routeTypes": ["humaine", "interdite"],
+      "weight": 2,
+      "sighting": "Une frégate de la Braise a relevé ta trace thermique. Elle vient bord à bord et ses fusiliers percent déjà ta coque.",
+      "hail": "« Navire inconnu, vous êtes saisi. Détachement d’assaut, à l’abordage. »"
+    },
+    {
+      "id": "ecorcheuse-peau-morte",
+      "shipClassId": "barge-ecorcheuse",
+      "shipName": "Barge écorcheuse « Peau-Morte »",
+      "stance": "passant",
+      "routeTypes": ["sauvage", "interdite"],
+      "weight": 2,
+      "sighting": "Une barge d’écorcheurs renégats dérive moteurs froids, occupée à dépecer une prise. Des chasseurs sans code, et un bord qui déshonore tous les clans.",
+      "hail": "Aucun appel : les renégats ne répondent à aucun clan."
+    },
+    {
+      "id": "ecorcheuse-machoire-creuse",
+      "shipClassId": "barge-ecorcheuse",
+      "shipName": "Barge écorcheuse « Mâchoire-Creuse »",
+      "stance": "hostile",
+      "routeTypes": ["sauvage", "interdite"],
+      "weight": 3,
+      "sighting": "Une barge d’écorcheurs renégats te chassait depuis la dernière balise. Elle lève son occultation contre ta coque et ses équipes sautent sur tes sas.",
+      "hail": "« Un chasseur seul sur une route sans clan. Ton masque finira à notre mur. »"
+    }
+  ],
+  "text": {
+    "eyebrow": "Contact de route · étape {leg}",
+    "stance": {
+      "passant": { "label": "Navire à portée d’abordage", "summary": "Tu peux jeter tes grappins sur ce navire, ou le laisser filer et poursuivre ta route." },
+      "hostile": { "label": "Ton vaisseau est abordé", "summary": "Les intrus sont déjà sur ta coque : la route ne reprend que lorsque le bord est défendu." }
+    },
+    "actions": {
+      "board": "Aborder ce navire",
+      "pass": "Laisser passer",
+      "defend": "Aux postes de défense",
+      "settle": "Consigner le rapport d’abordage"
+    },
+    "stakes": {
+      "captured": "Prise : +{marks} marques de clan",
+      "attackLost": "Abordage repoussé : −{marks} marques de clan",
+      "repelled": "Bord tenu : +{marks} marques de clan",
+      "defenceLost": "Bord pillé : −{marks} marques de clan",
+      "dishonour": "Chaque marque de déshonneur retire {marks} marques du gain."
+    },
+    "blocked": "{ship} tient ta coque : défends ton bord avant de poursuivre la route.",
+    "unsettled": "Le rapport d’abordage n’est pas encore consigné dans la sauvegarde. Le combat n’est pas à rejouer.",
+    "outcomes": {
+      "pass": "{ship} s’éloigne sans t’avoir relevé.",
+      "captured": "{ship} est pris : sa cargaison revient au clan (+{marks} marques de clan).",
+      "withdrawn": "Grappins largués : {ship} garde son bord et tu reprends ta route.",
+      "attackLost": "L’équipage de {ship} a tenu son pont. Tu regagnes ton vaisseau blessé (−{marks} marques de clan).",
+      "repelled": "Les intrus de {ship} sont rejetés et la brèche scellée (+{marks} marques de clan).",
+      "defenceLost": "Les équipes de {ship} vident tes râteliers puis décrochent ; tu reprends ton bord dépouillé (−{marks} marques de clan)."
+    }
+  }
+}

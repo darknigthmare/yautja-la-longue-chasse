@@ -1,6 +1,6 @@
 import type { SaveGame } from '../types';
 import { normalizeSoloV68Campaign, soloV68MatchesSave } from './campaignSoloV68';
-import { getChronicleRank, normalizeClanChronicle } from './clanChronicle';
+import { chronicleUsesLegacyRiteOrder, getChronicleRank, normalizeClanChronicle } from './clanChronicle';
 import { createSoloV69State, normalizeSoloV69State, soloV69Receipts, soloV69ProofCount, soloV69GateIndex, soloV69Hazard, SOLO_V69_GATES, SOLO_V69_POSTS, SOLO_V69_PHASES, type SoloV69State, type SoloV69Receipt } from './firstHuntSoloV69';
 
 export interface SoloV69Campaign { version: 1; status: 'active' | 'completed'; checkpoint: SoloV69State; receipts: SoloV69Receipt[]; startedAt: string; completedAt: string | null }
@@ -16,11 +16,21 @@ export function normalizeSoloV69Campaign(v: unknown): SoloV69Campaign | null {
   if ((v.status === 'completed') !== completed || (completed ? !iso(v.completedAt) || Date.parse(v.completedAt) < Date.parse(v.startedAt) : v.completedAt !== null)) return null;
   return { version: 1, status: v.status as SoloV69Campaign['status'], checkpoint, receipts: soloV69Receipts(checkpoint), startedAt: v.startedAt, completedAt: v.completedAt as string | null };
 }
-/** Promotion preserves finished trial receipts. Starting or advancing a trial still requires Young Blood. */
-export function templeRankKeepsEarlierTrialV174(value: unknown, completed: boolean): boolean {
+/**
+ * Promotion preserves finished trial receipts.
+ * - Legacy rite order (Young Blood by the unguided hunt): every trial requires
+ *   that Young Blood, as before.
+ * - Bible order: the thresholds (V69) and the trio preparation (V90) are played
+ *   as Unblooded before the Quatza-Rij; the temple (`stage: 'temple'`, V70) is
+ *   played as Young Blood after the mask ceremony.
+ */
+export function templeRankKeepsEarlierTrialV174(value: unknown, completed: boolean, stage: 'preparation' | 'temple' = 'preparation'): boolean {
   const { rites } = normalizeClanChronicle(value);
-  return (getChronicleRank(value) === 'young-blood' && rites.length === 2) ||
-    (completed && rites.some(rite => rite.id === 'blooding-mark'));
+  const rank = getChronicleRank(value);
+  const blooded = completed && rites.some(rite => rite.id === 'blooding-mark');
+  if (stage === 'temple' || chronicleUsesLegacyRiteOrder(value)) return (rank === 'young-blood' && rites.length === 2) || blooded;
+  return (rank === 'unblooded' && rites.length === 1) ||
+    (completed && rites.some(rite => rite.id === 'quatza-rij-mask-ceremony'));
 }
 function prerequisites(v: unknown, completed = false): v is SoloV69Save {
   if (!record(v) || !soloV68MatchesSave(v) || normalizeSoloV68Campaign(v.soloV68)?.status !== 'completed') return false;

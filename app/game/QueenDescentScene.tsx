@@ -1,18 +1,40 @@
+"use client";
+
+import { Suspense, lazy, useState } from "react";
 import {
   QUEEN_DESCENT_MAX_HEALTH, queenDescentCargo, queenDescentDanger,
   type QueenDescentAction, type QueenDescentState,
 } from "./systems/queenDescent";
+import type { QueenDescentActionResultV1 } from "./systems/queenDescentActionV1";
+import type { QueenDescentActionHunterV1 } from "./QueenDescentActionHandoffV1";
 import styles from "./QueenDescentScene.module.css";
+
+// Lazy: the on-foot descent pulls the whole hunt runtime; the panel must stay light (and server-renderable).
+const QueenDescentActionHandoffV1 = lazy(() => import("./QueenDescentActionHandoffV1"));
+
+/** What the host supplies to offer the Descent on foot next to the button version. */
+export interface QueenDescentInPersonV1 {
+  /** The hunter's real loadout and settings, from the campaign save. */
+  hunter: QueenDescentActionHunterV1;
+  /** Campaign identity (save creation date): with the register revision it seeds the hive. */
+  seedKey: string;
+  /** Receives the receipt once; the host writes it with `settleQueenDescentActionV1`. */
+  onComplete(receipt: QueenDescentActionResultV1): void;
+}
 
 const LANES = ["Passage gauche", "Passage central", "Passage droit"];
 const CRADLE_ART = "/game/xeno-prime/berceau-v1/sprites/personnages";
 
-export default function QueenDescentScene({ state, locked, busy, onAction }: {
+export default function QueenDescentScene({ state, locked, busy, onAction, inPerson }: {
   state?: QueenDescentState;
   locked: boolean;
   busy: boolean;
   onAction(action: QueenDescentAction, revision: number): void;
+  /** When given, « Descendre soi-même » is offered where the descent starts. The choice is made at launch and never stored. */
+  inPerson?: QueenDescentInPersonV1;
 }) {
+  // Register revision frozen at launch: with the campaign identity it seeds the hive of this one descent.
+  const [inPersonRevision, setInPersonRevision] = useState<number | null>(null);
   const run = state?.run ?? null;
   const revision = state?.revision ?? 0;
   const disabled = locked || busy;
@@ -32,11 +54,33 @@ export default function QueenDescentScene({ state, locked, busy, onAction }: {
       <p data-queen-descent-record>
         Meilleure remontée {state?.bestExtracted ?? 0} · Chitine archivée {state?.chitine ?? 0} · Fragments royaux {state?.fragments ?? 0}
       </p>
-      {!run || !pattern || !cargo ? (
+      {!run || !pattern || !cargo ? (inPerson ? (
+        <div className={styles.choice} role="group" aria-label="Façon de mener la descente" data-queen-descent-choice>
+          <p>Deux façons de descendre. Les paliers sécurisés sont archivés de la même manière dans ce registre.</p>
+          <div className={styles.choiceGrid}>
+            <button type="button" className="primary-button" data-queen-descent-mode="action" disabled={disabled}
+              onClick={() => setInPersonRevision(revision)}>
+              <strong>Descendre soi-même</strong>
+              <small>Ton chasseur dans les galeries, en temps réel : trois paliers, sans reine.</small>
+            </button>
+            <button type="button" className="ghost-button" data-queen-descent-mode="buttons" disabled={disabled} onClick={() => command("enter")}>
+              <strong>Entrer dans la ruche</strong>
+              <small>La version d’origine : commandes palier par palier, une reine tous les cinq paliers.</small>
+            </button>
+          </div>
+          {inPersonRevision !== null && (
+            <Suspense fallback={<p role="status">Le câble de descente se déroule…</p>}>
+              <QueenDescentActionHandoffV1 seedKey={inPerson.seedKey} revision={inPersonRevision} hunter={inPerson.hunter}
+                onConclude={(receipt) => { setInPersonRevision(null); inPerson.onComplete(receipt); }}
+                onExit={() => setInPersonRevision(null)} />
+            </Suspense>
+          )}
+        </div>
+      ) : (
         <button type="button" className="primary-button" disabled={disabled} onClick={() => command("enter")}>
           Entrer dans la ruche
         </button>
-      ) : (
+      )) : (
         <>
           <div className={styles.sighting} data-descent-floor={run.floor} data-descent-turn={run.turn}
             data-descent-queen={pattern.queen} data-descent-enemy-health={run.enemyHealth}

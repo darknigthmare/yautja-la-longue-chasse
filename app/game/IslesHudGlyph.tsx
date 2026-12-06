@@ -16,7 +16,10 @@ export const ISLES_HUD_ICONS = {
 } as const;
 type Group = keyof typeof ISLES_HUD_ICONS;
 type Icon = {[K in Group]: `${K}-${typeof ISLES_HUD_ICONS[K][number]}`}[Group] | "map-player";
-export type IslesMapTone = "player" | "site" | "lair" | "companion" | "alert";
+export type IslesMapTone = "player" | "site" | "lair" | "companion" | "alert" | "closed" | "sabotage" | "bounty";
+/** Tones that have a HUD glyph; closed, sabotage and bounty marks are labelled by text only. */
+export const isGlyphMapTone = (tone: IslesMapTone): tone is Exclude<IslesMapTone, "closed" | "sabotage" | "bounty"> =>
+  tone !== "closed" && tone !== "sabotage" && tone !== "bounty";
 
 export function IslesHudGlyph({icon}: {icon: Icon}) {
   const path = icon === "map-player" ? "/game/hud/field/map-hunter.webp" : `/game/hud/isles/${icon}.png`;

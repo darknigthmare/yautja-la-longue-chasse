@@ -9,6 +9,7 @@ import {useMenuGamepad} from './useMenuGamepad';
 import {menuFocusIndex,type MenuDirection} from './systems/menuNavigation';
 import styles from './CampaignMainMenu.module.css';
 import GameVersionBadge from './GameVersionBadge';
+import MainMenuSceneryV1 from './MainMenuSceneryV1';
 import CampaignCoopLobbyPanel from './CampaignCoopLobbyPanel';
 import {openCloudAccountV71} from './CloudAccountV71';
 import { MAIN_MENU_MODE_LABELS_V81, type MainMenuGameModeV81 } from './systems/mainMenuModesV81';
@@ -27,7 +28,7 @@ function subscribeFullscreen(changed:()=>void){
  return()=>document.removeEventListener('fullscreenchange',changed);
 }
 
-export interface CampaignCheckpointView {id:string;kind:'manual'|'auto';index:number;label:string;savedAt:string;hasActiveHunt:boolean;playTimeSeconds:number;resumeLocation?:string}
+export interface CampaignCheckpointView {id:string;kind:'manual'|'auto';index:number;label:string;savedAt:string;hasActiveHunt:boolean;playTimeSeconds:number;resumeLocation?:string;menuSceneKey?:string}
 export interface CampaignSlotView {id:number;status:'empty'|'ready'|'blocked';revision:number;ownerCreatedAt:string|null;hunterName:string|null;checkpoints:readonly CampaignCheckpointView[];lastCheckpointId:string|null;recoveryAvailable?:boolean;hardcoreV155?:'alive'|'death-pending'|'closed'|'future'|'invalid';blackGodV162?:'victory'|'sacrificed'|'future'|'invalid'}
 export interface CampaignHeritageOfferView {slotId:number;testamentId:string;hunterName:string;maskLabel:string;weaponLabel:string;claimed:boolean;claimedBySlotId:number|null}
 export interface CampaignCatalogView {slots:readonly CampaignSlotView[];activeSlotId:number|null;status?:'ready'|'blocked'|'unavailable';failure?:string|null;workspaceRecoveryAvailable?:boolean;heritageOffers?:readonly CampaignHeritageOfferView[]}
@@ -106,6 +107,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  const canRecoverWorkspace=Boolean(catalog?.workspaceRecoveryAvailable&&onWorkspaceRecover);
  const ready=catalog?.slots.filter(slot=>slot.status==='ready')??[];
  const current=ready.find(slot=>slot.id===catalog?.activeSlotId)??[...ready].sort((a,b)=>Math.max(0,...b.checkpoints.map(c=>Date.parse(c.savedAt)))-Math.max(0,...a.checkpoints.map(c=>Date.parse(c.savedAt))))[0];
+ const sceneCheckpoint=current?.checkpoints.find(checkpoint=>checkpoint.id===current.lastCheckpointId)??null;
  const slot=catalog?.slots.find(slot=>slot.id===selected);
  const canRecoverNew=Boolean(catalog?.workspaceRecoveryAvailable&&ready.length===0&&slot?.status==='empty'&&onRecoverNew);
  const currentCheckpoint=current?.checkpoints.find(checkpoint=>checkpoint.id===current.lastCheckpointId)??current?.checkpoints.toSorted((a,b)=>Date.parse(b.savedAt)-Date.parse(a.savedAt))[0];
@@ -157,7 +159,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
   else{confirmationTriggerRef.current=trigger;setSpoilerMode(mode);}
  },[busy,modeAccess,onOpenGameMode]);
  return <main ref={rootRef} className={styles.root} data-campaign-menu={view} data-game-content-version={GAME_CONTENT_VERSION} aria-busy={busy} onKeyDown={event=>navigateKeys(event,dialogRef.current??rootRef.current,back)}>
-  <img className={styles.scenery} src="/game/prologue/v47/village.png" alt="" fetchPriority="high" decoding="async" data-campaign-scenery />
+  <MainMenuSceneryV1 menuSceneKey={sceneCheckpoint?.menuSceneKey??null} resumeLocation={sceneCheckpoint?(sceneCheckpoint.hasActiveHunt?'mission':sceneCheckpoint.resumeLocation??null):'new-game'} seed={current&&sceneCheckpoint?`${current.id}:${sceneCheckpoint.savedAt}`:'new-game'} />
   <div className={styles.shell} inert={confirmation!==null||replacement!==null||spoilerMode!==null||importConfirmation!==null}>
    <header className={styles.header}>
     <div className={styles.archiveBar}><p>CHRONIQUES DU CLAN</p><GameVersionBadge className={styles.versionBadge} compact /></div>
@@ -186,7 +188,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
         <button className={styles.gameMode} type="button" disabled={busy} data-menu-action="game-reserve" data-main-menu-mode="game-reserve" data-story-unlocked={modeAccess?.['game-reserve']===true} onClick={event=>requestGameMode('game-reserve',event.currentTarget)}><span className={styles.actionTitle}>Game Reserve Planet</span><small>Expédition sur la réserve de Vharuun{!modeAccess?.['game-reserve']?' · avertissement spoilers':''}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
        </>}
        {onOpenClanWar&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="clan-war" onClick={event=>{if(busy)return;confirmationTriggerRef.current=event.currentTarget;setSpoilerMode('clan-war');}}><span className={styles.actionTitle}>Guerres des clans</span><small>30 planètes · conquêtes libres avec spoilers</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
-       {onOpenIsles&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="the-isles" onClick={onOpenIsles}><span className={styles.actionTitle}>The Isles</span><small>Île de test et Chasse inversée sur Verdant · solo</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
+       {onOpenIsles&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="the-isles" onClick={onOpenIsles}><span className={styles.actionTitle}>The Isles</span><small>Archipel ouvert de 48 × 49 km · chasse libre et Chasse inversée · 1 à 6 chasseurs</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
       </>:view==='archives'?<>
        <button type="button" disabled={busy} data-menu-action="trois-cendres" onClick={() => window.location.assign('/dlc/serment-des-trois-cendres/index.html?archives=1')}>
         <span className={styles.actionTitle}>Le Serment des Trois Cendres</span><small>Jouer la chronique autonome du convoi de Sa’ren</small><span className={styles.actionArrow} aria-hidden="true">›</span>

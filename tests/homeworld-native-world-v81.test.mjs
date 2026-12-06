@@ -89,3 +89,18 @@ test('actual exterior scene consumes separate native skies, proper atlas cells a
  assert(source.includes('homeworldBuildingGroundFrameV76'));assert(source.includes('data-map-real-door-v81'));
  assert.equal(world.HOMEWORLD_BUILDINGS_V77.length,43);
 });
+
+
+test('distant perspective follows the physical lift elevation without a jump when the occupied floor changes',()=>{
+ const camera={x:2800,y:600,viewHeight:1200};
+ for(const item of backdrop.HOMEWORLD_DISTANT_BLOCKS_V81){
+  const lower=backdrop.homeworldBackdropPositionV81(item,camera,'0',0);
+  const half=backdrop.homeworldBackdropPositionV81(item,camera,'0',260);
+  const before=backdrop.homeworldBackdropPositionV81(item,camera,'0',520);
+  const after=backdrop.homeworldBackdropPositionV81(item,camera,'+1',520);
+  near(half.top,(lower.top+before.top)/2);
+  near(before.top,after.top);
+  near(before.left,after.left);
+  near(backdrop.homeworldBackdropPositionV81(item,camera,'+1').top,after.top);
+ }
+});

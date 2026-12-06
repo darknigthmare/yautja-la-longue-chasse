@@ -30,8 +30,9 @@ function drawMechanismDust(ctx: CanvasRenderingContext2D, x: number, y: number, 
 }
 
 /** Separate rooms, native original architecture, actual support planes. Native
- * drone drawings are never mirrored: withdrawal keeps its left-facing guard. */
-export function drawFirstHuntSoloV70(ctx:CanvasRenderingContext2D,s:SoloV70State,bank:YouthArtBank|null,reducedMotion:boolean){
+ * drone drawings are never mirrored: withdrawal keeps its left-facing guard.
+ * `underActors` draws in world space just before the triad and hunter (R2-M017 crawlers). */
+export function drawFirstHuntSoloV70(ctx:CanvasRenderingContext2D,s:SoloV70State,bank:YouthArtBank|null,reducedMotion:boolean,underActors?:(ctx:CanvasRenderingContext2D)=>void){
  const width=ctx.canvas.width;ctx.save();ctx.clearRect(0,0,width,540);ctx.fillStyle='#0f1214';ctx.fillRect(0,0,width,540);if(!bank){ctx.restore();return;}
  const {images,manifest}=bank,room=soloV70Room(s.room),camera=Math.max(0,Math.min(1120-width,s.player.x-width*.45)),scene=manifest.scenes[room.scene],backdrop=images.get(scene.src)!,ground=room.scene==='camp'?780:733,scale=430/ground,panorama=backdrop.width*scale;
  ctx.drawImage(backdrop,-Math.min(camera*.09,Math.max(0,panorama-width)),0,panorama,backdrop.height*scale);ctx.drawImage(backdrop,0,ground,backdrop.width,backdrop.height-ground,0,430,width,110);
@@ -237,6 +238,7 @@ export function drawFirstHuntSoloV70(ctx:CanvasRenderingContext2D,s:SoloV70State
    ctx.restore();
    if (caption) text(caption, x, y - height + (carried ? 17 : -12), '#d5cbaa', 11);
  };
+ underActors?.(ctx);
  s.companions.forEach((c, i) => {
    if (i === 0 && rescueTarget) {
      if (!carryingSaar) actor('rival', c.x, 430, 1, 102, 'ko', 'SAAR · BLESSÉ');

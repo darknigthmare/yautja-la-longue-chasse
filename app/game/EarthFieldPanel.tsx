@@ -65,12 +65,14 @@ export function EarthFieldArchive({ contract, view }: { contract: EarthFieldCont
   </section>;
 }
 
-export function EarthFieldRegistry({ journal, admission, priorSurveys, blocked, onOrder }: {
+export function EarthFieldRegistry({ journal, admission, priorSurveys, blocked, onOrder, onRealtime }: {
   journal: EarthFieldJournal;
   admission: EarthFieldAdmission;
   priorSurveys: readonly string[];
   blocked: boolean;
   onOrder(order: EarthFieldOrder): boolean;
+  /** When given, each open contract can also be played in real time (V1); same debrief in the register. */
+  onRealtime?(contractId: string): void;
 }) {
   const archived = Object.keys(journal.archives).length;
   const last = journal.last && earthFieldContract(journal.last.contractId, journal.last.view.argosDuel);
@@ -102,7 +104,9 @@ export function EarthFieldRegistry({ journal, admission, priorSurveys, blocked, 
             <p>{contract.briefing}</p>
             {report ? <details><summary>Consulter le débrief</summary><EarthFieldArchive contract={earthFieldContract(contract.id, report.argosDuel) ?? contract} view={report} /></details>
               : <><button type="button" className="alien-button" data-earth-field-prepare={contract.id} disabled={blocked || !!reason}
-                onClick={() => onOrder({ kind: "field-prepare", contractId: contract.id })}>Partir · {contract.title}</button>
+                onClick={() => onOrder({ kind: "field-prepare", contractId: contract.id })}>Partir · {contract.title}{onRealtime ? " · version d’origine" : ""}</button>
+                {onRealtime && <button type="button" className="ghost-button" data-earth-realtime-contract={contract.id} disabled={blocked || !!reason}
+                  onClick={() => onRealtime(contract.id)}>Chasser en temps réel · {contract.title}</button>}
                 {reason && <p className={styles.lock}>{reason}</p>}</>}
           </article>;
         })}</div>

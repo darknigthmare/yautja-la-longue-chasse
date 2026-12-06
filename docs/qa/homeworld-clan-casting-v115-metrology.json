@@ -1,0 +1,1488 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "ff7db2a16bccde1ac51fb1f90ec80a1eaeed2574",
+  "qaSourceCommit": "011ac19a1ed35f4e18b9c46f36906882f7e6bf3b",
+  "scale": 0.16666666666666666,
+  "selection": {
+    "packId": "clans-v5",
+    "role": "Chefs de clan",
+    "expected": 10
+  },
+  "sourcePixelsModified": false,
+  "sheet": {
+    "path": "docs/qa/homeworld-clan-casting-v115-contact.png",
+    "sha256": "43b186b51ea330c61382012a1f9172d448e017ad86bf27a800fdba271fd522b0"
+  },
+  "records": [
+    {
+      "identityId": "maisons-des-braises--clan-leaders-01",
+      "groupId": "maisons-des-braises",
+      "groupLabel": "Maisons des Braises",
+      "regionId": "ash-marches",
+      "src": "/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png",
+      "sourcePath": "public/game/imports/v85/library/74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a.png",
+      "sha256": "74e2c0138e8e9ad930027708ccf3a907bf0d47d6187025861e54ad0639177f4a",
+      "bytes": 2500860,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 64,
+        "y": 19,
+        "width": 948,
+        "height": 1503,
+        "right": 1011,
+        "bottom": 1521,
+        "pixels": 665188
+      },
+      "alphaBounds16": {
+        "x": 88,
+        "y": 21,
+        "width": 805,
+        "height": 1493,
+        "right": 892,
+        "bottom": 1513,
+        "pixels": 629241
+      },
+      "alphaBounds128": {
+        "x": 89,
+        "y": 22,
+        "width": 803,
+        "height": 1491,
+        "right": 891,
+        "bottom": 1512,
+        "pixels": 621346
+      },
+      "automaticSilhouetteHeightPixels": 1493,
+      "automaticLowerBandPivotPixels": {
+        "x": 337.4681818181818,
+        "y": 1513
+      },
+      "bottomRows": [
+        {
+          "y": 1498,
+          "left": 272,
+          "right": 403,
+          "pixels": 132
+        },
+        {
+          "y": 1499,
+          "left": 272,
+          "right": 403,
+          "pixels": 132
+        },
+        {
+          "y": 1500,
+          "left": 272,
+          "right": 402,
+          "pixels": 131
+        },
+        {
+          "y": 1501,
+          "left": 273,
+          "right": 401,
+          "pixels": 129
+        },
+        {
+          "y": 1502,
+          "left": 273,
+          "right": 400,
+          "pixels": 128
+        },
+        {
+          "y": 1503,
+          "left": 275,
+          "right": 399,
+          "pixels": 125
+        },
+        {
+          "y": 1504,
+          "left": 276,
+          "right": 398,
+          "pixels": 123
+        },
+        {
+          "y": 1505,
+          "left": 278,
+          "right": 396,
+          "pixels": 119
+        },
+        {
+          "y": 1506,
+          "left": 280,
+          "right": 395,
+          "pixels": 116
+        },
+        {
+          "y": 1507,
+          "left": 282,
+          "right": 393,
+          "pixels": 112
+        },
+        {
+          "y": 1508,
+          "left": 285,
+          "right": 390,
+          "pixels": 106
+        },
+        {
+          "y": 1509,
+          "left": 288,
+          "right": 387,
+          "pixels": 100
+        },
+        {
+          "y": 1510,
+          "left": 291,
+          "right": 384,
+          "pixels": 94
+        },
+        {
+          "y": 1511,
+          "left": 295,
+          "right": 381,
+          "pixels": 87
+        },
+        {
+          "y": 1512,
+          "left": 302,
+          "right": 376,
+          "pixels": 75
+        },
+        {
+          "y": 1513,
+          "left": 317,
+          "right": 367,
+          "pixels": 51
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "peuple-des-citernes--clan-leaders-01",
+      "groupId": "peuple-des-citernes",
+      "groupLabel": "Peuple des Citernes",
+      "regionId": "glass-desert",
+      "src": "/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png",
+      "sourcePath": "public/game/imports/v85/library/809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60.png",
+      "sha256": "809ed1eee6f766d67c387aa296f70f834f88eb335f8bf6a70368ea331d39db60",
+      "bytes": 2409929,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 0,
+        "y": 0,
+        "width": 1012,
+        "height": 1520,
+        "right": 1011,
+        "bottom": 1519,
+        "pixels": 581979
+      },
+      "alphaBounds16": {
+        "x": 234,
+        "y": 12,
+        "width": 659,
+        "height": 1503,
+        "right": 892,
+        "bottom": 1514,
+        "pixels": 555186
+      },
+      "alphaBounds128": {
+        "x": 235,
+        "y": 13,
+        "width": 657,
+        "height": 1501,
+        "right": 891,
+        "bottom": 1513,
+        "pixels": 548347
+      },
+      "automaticSilhouetteHeightPixels": 1503,
+      "automaticLowerBandPivotPixels": {
+        "x": 371.5094991364421,
+        "y": 1514
+      },
+      "bottomRows": [
+        {
+          "y": 1499,
+          "left": 303,
+          "right": 436,
+          "pixels": 134
+        },
+        {
+          "y": 1500,
+          "left": 304,
+          "right": 435,
+          "pixels": 132
+        },
+        {
+          "y": 1501,
+          "left": 305,
+          "right": 435,
+          "pixels": 131
+        },
+        {
+          "y": 1502,
+          "left": 306,
+          "right": 434,
+          "pixels": 129
+        },
+        {
+          "y": 1503,
+          "left": 308,
+          "right": 434,
+          "pixels": 127
+        },
+        {
+          "y": 1504,
+          "left": 309,
+          "right": 433,
+          "pixels": 125
+        },
+        {
+          "y": 1505,
+          "left": 311,
+          "right": 432,
+          "pixels": 122
+        },
+        {
+          "y": 1506,
+          "left": 313,
+          "right": 431,
+          "pixels": 119
+        },
+        {
+          "y": 1507,
+          "left": 315,
+          "right": 430,
+          "pixels": 116
+        },
+        {
+          "y": 1508,
+          "left": 317,
+          "right": 428,
+          "pixels": 112
+        },
+        {
+          "y": 1509,
+          "left": 319,
+          "right": 427,
+          "pixels": 109
+        },
+        {
+          "y": 1510,
+          "left": 321,
+          "right": 425,
+          "pixels": 105
+        },
+        {
+          "y": 1511,
+          "left": 326,
+          "right": 424,
+          "pixels": 99
+        },
+        {
+          "y": 1512,
+          "left": 332,
+          "right": 420,
+          "pixels": 89
+        },
+        {
+          "y": 1513,
+          "left": 334,
+          "right": 408,
+          "pixels": 75
+        },
+        {
+          "y": 1514,
+          "left": 346,
+          "right": 358,
+          "pixels": 13
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "gardiens-des-hautes-branches--clan-leaders-01",
+      "groupId": "gardiens-des-hautes-branches",
+      "groupLabel": "Gardiens des Hautes Branches",
+      "regionId": "pillar-jungle",
+      "src": "/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png",
+      "sourcePath": "public/game/imports/v85/library/c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553.png",
+      "sha256": "c75054df4d665f3041b94de9d5884f3a11823175a8e6af2a9d0f430b01eab553",
+      "bytes": 2376050,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 45,
+        "y": 0,
+        "width": 965,
+        "height": 1517,
+        "right": 1009,
+        "bottom": 1516,
+        "pixels": 610244
+      },
+      "alphaBounds16": {
+        "x": 203,
+        "y": 9,
+        "width": 711,
+        "height": 1499,
+        "right": 913,
+        "bottom": 1507,
+        "pixels": 579416
+      },
+      "alphaBounds128": {
+        "x": 204,
+        "y": 10,
+        "width": 709,
+        "height": 1497,
+        "right": 912,
+        "bottom": 1506,
+        "pixels": 572332
+      },
+      "automaticSilhouetteHeightPixels": 1499,
+      "automaticLowerBandPivotPixels": {
+        "x": 342.98010610079575,
+        "y": 1507
+      },
+      "bottomRows": [
+        {
+          "y": 1492,
+          "left": 280,
+          "right": 407,
+          "pixels": 128
+        },
+        {
+          "y": 1493,
+          "left": 281,
+          "right": 406,
+          "pixels": 126
+        },
+        {
+          "y": 1494,
+          "left": 282,
+          "right": 404,
+          "pixels": 123
+        },
+        {
+          "y": 1495,
+          "left": 284,
+          "right": 402,
+          "pixels": 119
+        },
+        {
+          "y": 1496,
+          "left": 286,
+          "right": 400,
+          "pixels": 115
+        },
+        {
+          "y": 1497,
+          "left": 287,
+          "right": 399,
+          "pixels": 113
+        },
+        {
+          "y": 1498,
+          "left": 289,
+          "right": 397,
+          "pixels": 109
+        },
+        {
+          "y": 1499,
+          "left": 291,
+          "right": 394,
+          "pixels": 104
+        },
+        {
+          "y": 1500,
+          "left": 294,
+          "right": 392,
+          "pixels": 99
+        },
+        {
+          "y": 1501,
+          "left": 296,
+          "right": 389,
+          "pixels": 94
+        },
+        {
+          "y": 1502,
+          "left": 298,
+          "right": 386,
+          "pixels": 89
+        },
+        {
+          "y": 1503,
+          "left": 301,
+          "right": 383,
+          "pixels": 82
+        },
+        {
+          "y": 1504,
+          "left": 308,
+          "right": 380,
+          "pixels": 73
+        },
+        {
+          "y": 1505,
+          "left": 312,
+          "right": 377,
+          "pixels": 62
+        },
+        {
+          "y": 1506,
+          "left": 319,
+          "right": 367,
+          "pixels": 49
+        },
+        {
+          "y": 1507,
+          "left": 333,
+          "right": 355,
+          "pixels": 23
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "veilleurs-des-eaux-calmes--clan-leaders-01",
+      "groupId": "veilleurs-des-eaux-calmes",
+      "groupLabel": "Veilleurs des Eaux Calmes",
+      "regionId": "luminous-marshes",
+      "src": "/game/imports/v85/library/a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22.png",
+      "sourcePath": "public/game/imports/v85/library/a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22.png",
+      "sha256": "a2e7df861d3c19e22a3bf098af9aa9476f1bbc7954907c4f95d51fd421b6de22",
+      "bytes": 2489019,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 0,
+        "y": 0,
+        "width": 998,
+        "height": 1523,
+        "right": 997,
+        "bottom": 1522,
+        "pixels": 670362
+      },
+      "alphaBounds16": {
+        "x": 191,
+        "y": 8,
+        "width": 739,
+        "height": 1513,
+        "right": 929,
+        "bottom": 1520,
+        "pixels": 645348
+      },
+      "alphaBounds128": {
+        "x": 192,
+        "y": 9,
+        "width": 737,
+        "height": 1511,
+        "right": 928,
+        "bottom": 1519,
+        "pixels": 639239
+      },
+      "automaticSilhouetteHeightPixels": 1513,
+      "automaticLowerBandPivotPixels": {
+        "x": 378.57306955966817,
+        "y": 1520
+      },
+      "bottomRows": [
+        {
+          "y": 1505,
+          "left": 309,
+          "right": 445,
+          "pixels": 137
+        },
+        {
+          "y": 1506,
+          "left": 311,
+          "right": 444,
+          "pixels": 134
+        },
+        {
+          "y": 1507,
+          "left": 313,
+          "right": 443,
+          "pixels": 131
+        },
+        {
+          "y": 1508,
+          "left": 317,
+          "right": 441,
+          "pixels": 125
+        },
+        {
+          "y": 1509,
+          "left": 318,
+          "right": 440,
+          "pixels": 123
+        },
+        {
+          "y": 1510,
+          "left": 319,
+          "right": 438,
+          "pixels": 120
+        },
+        {
+          "y": 1511,
+          "left": 321,
+          "right": 436,
+          "pixels": 116
+        },
+        {
+          "y": 1512,
+          "left": 323,
+          "right": 434,
+          "pixels": 112
+        },
+        {
+          "y": 1513,
+          "left": 326,
+          "right": 431,
+          "pixels": 106
+        },
+        {
+          "y": 1514,
+          "left": 329,
+          "right": 429,
+          "pixels": 101
+        },
+        {
+          "y": 1515,
+          "left": 333,
+          "right": 418,
+          "pixels": 86
+        },
+        {
+          "y": 1516,
+          "left": 337,
+          "right": 417,
+          "pixels": 81
+        },
+        {
+          "y": 1517,
+          "left": 343,
+          "right": 416,
+          "pixels": 66
+        },
+        {
+          "y": 1518,
+          "left": 353,
+          "right": 411,
+          "pixels": 59
+        },
+        {
+          "y": 1519,
+          "left": 357,
+          "right": 405,
+          "pixels": 49
+        },
+        {
+          "y": 1520,
+          "left": 372,
+          "right": 392,
+          "pixels": 21
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "veilleurs-des-cretes--clan-leaders-01",
+      "groupId": "veilleurs-des-cretes",
+      "groupLabel": "Veilleurs des Crêtes",
+      "regionId": "storm-chain",
+      "src": "/game/imports/v85/library/23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74.png",
+      "sourcePath": "public/game/imports/v85/library/23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74.png",
+      "sha256": "23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74",
+      "bytes": 2426212,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 51,
+        "y": 0,
+        "width": 851,
+        "height": 1520,
+        "right": 901,
+        "bottom": 1519,
+        "pixels": 663048
+      },
+      "alphaBounds16": {
+        "x": 87,
+        "y": 7,
+        "width": 811,
+        "height": 1507,
+        "right": 897,
+        "bottom": 1513,
+        "pixels": 628738
+      },
+      "alphaBounds128": {
+        "x": 87,
+        "y": 8,
+        "width": 810,
+        "height": 1505,
+        "right": 896,
+        "bottom": 1512,
+        "pixels": 620664
+      },
+      "automaticSilhouetteHeightPixels": 1507,
+      "automaticLowerBandPivotPixels": {
+        "x": 360.78028503562945,
+        "y": 1513
+      },
+      "bottomRows": [
+        {
+          "y": 1498,
+          "left": 294,
+          "right": 427,
+          "pixels": 134
+        },
+        {
+          "y": 1499,
+          "left": 295,
+          "right": 426,
+          "pixels": 132
+        },
+        {
+          "y": 1500,
+          "left": 296,
+          "right": 425,
+          "pixels": 130
+        },
+        {
+          "y": 1501,
+          "left": 298,
+          "right": 424,
+          "pixels": 127
+        },
+        {
+          "y": 1502,
+          "left": 299,
+          "right": 423,
+          "pixels": 125
+        },
+        {
+          "y": 1503,
+          "left": 301,
+          "right": 422,
+          "pixels": 122
+        },
+        {
+          "y": 1504,
+          "left": 302,
+          "right": 420,
+          "pixels": 119
+        },
+        {
+          "y": 1505,
+          "left": 304,
+          "right": 418,
+          "pixels": 115
+        },
+        {
+          "y": 1506,
+          "left": 306,
+          "right": 416,
+          "pixels": 111
+        },
+        {
+          "y": 1507,
+          "left": 308,
+          "right": 414,
+          "pixels": 107
+        },
+        {
+          "y": 1508,
+          "left": 311,
+          "right": 411,
+          "pixels": 101
+        },
+        {
+          "y": 1509,
+          "left": 314,
+          "right": 408,
+          "pixels": 95
+        },
+        {
+          "y": 1510,
+          "left": 318,
+          "right": 404,
+          "pixels": 87
+        },
+        {
+          "y": 1511,
+          "left": 322,
+          "right": 399,
+          "pixels": 78
+        },
+        {
+          "y": 1512,
+          "left": 328,
+          "right": 389,
+          "pixels": 62
+        },
+        {
+          "y": 1513,
+          "left": 341,
+          "right": 379,
+          "pixels": 39
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "maisons-du-rivage--clan-leaders-01",
+      "groupId": "maisons-du-rivage",
+      "groupLabel": "Maisons du Rivage",
+      "regionId": "leviathan-coast",
+      "src": "/game/imports/v85/library/451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a.png",
+      "sourcePath": "public/game/imports/v85/library/451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a.png",
+      "sha256": "451c5b285a79cbb128a25c5d8cb9fa6f99d7cb62cddfe86dc2637fd974be022a",
+      "bytes": 2486224,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 65,
+        "y": 14,
+        "width": 831,
+        "height": 1509,
+        "right": 895,
+        "bottom": 1522,
+        "pixels": 671234
+      },
+      "alphaBounds16": {
+        "x": 183,
+        "y": 16,
+        "width": 710,
+        "height": 1505,
+        "right": 892,
+        "bottom": 1520,
+        "pixels": 646881
+      },
+      "alphaBounds128": {
+        "x": 183,
+        "y": 17,
+        "width": 710,
+        "height": 1503,
+        "right": 892,
+        "bottom": 1519,
+        "pixels": 639911
+      },
+      "automaticSilhouetteHeightPixels": 1505,
+      "automaticLowerBandPivotPixels": {
+        "x": 343.44958481613287,
+        "y": 1520
+      },
+      "bottomRows": [
+        {
+          "y": 1505,
+          "left": 271,
+          "right": 411,
+          "pixels": 141
+        },
+        {
+          "y": 1506,
+          "left": 273,
+          "right": 410,
+          "pixels": 138
+        },
+        {
+          "y": 1507,
+          "left": 276,
+          "right": 408,
+          "pixels": 133
+        },
+        {
+          "y": 1508,
+          "left": 277,
+          "right": 408,
+          "pixels": 132
+        },
+        {
+          "y": 1509,
+          "left": 278,
+          "right": 408,
+          "pixels": 131
+        },
+        {
+          "y": 1510,
+          "left": 281,
+          "right": 407,
+          "pixels": 127
+        },
+        {
+          "y": 1511,
+          "left": 281,
+          "right": 406,
+          "pixels": 126
+        },
+        {
+          "y": 1512,
+          "left": 283,
+          "right": 402,
+          "pixels": 120
+        },
+        {
+          "y": 1513,
+          "left": 285,
+          "right": 401,
+          "pixels": 117
+        },
+        {
+          "y": 1514,
+          "left": 288,
+          "right": 399,
+          "pixels": 112
+        },
+        {
+          "y": 1515,
+          "left": 292,
+          "right": 397,
+          "pixels": 105
+        },
+        {
+          "y": 1516,
+          "left": 305,
+          "right": 387,
+          "pixels": 83
+        },
+        {
+          "y": 1517,
+          "left": 305,
+          "right": 386,
+          "pixels": 81
+        },
+        {
+          "y": 1518,
+          "left": 309,
+          "right": 384,
+          "pixels": 69
+        },
+        {
+          "y": 1519,
+          "left": 317,
+          "right": 376,
+          "pixels": 48
+        },
+        {
+          "y": 1520,
+          "left": 338,
+          "right": 360,
+          "pixels": 23
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "artisans-de-la-roche-chaude--clan-leaders-01",
+      "groupId": "artisans-de-la-roche-chaude",
+      "groupLabel": "Artisans de la Roche Chaude",
+      "regionId": "thermal-caves",
+      "src": "/game/imports/v85/library/ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564.png",
+      "sourcePath": "public/game/imports/v85/library/ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564.png",
+      "sha256": "ac5c7e6604f3665f421929f5af33ebd9365ea2e12cf94c88334052077233c564",
+      "bytes": 2658958,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 65,
+        "y": 0,
+        "width": 879,
+        "height": 1522,
+        "right": 943,
+        "bottom": 1521,
+        "pixels": 794034
+      },
+      "alphaBounds16": {
+        "x": 73,
+        "y": 6,
+        "width": 866,
+        "height": 1514,
+        "right": 938,
+        "bottom": 1519,
+        "pixels": 766821
+      },
+      "alphaBounds128": {
+        "x": 73,
+        "y": 7,
+        "width": 865,
+        "height": 1512,
+        "right": 937,
+        "bottom": 1518,
+        "pixels": 760052
+      },
+      "automaticSilhouetteHeightPixels": 1514,
+      "automaticLowerBandPivotPixels": {
+        "x": 313.7642405063291,
+        "y": 1519
+      },
+      "bottomRows": [
+        {
+          "y": 1504,
+          "left": 239,
+          "right": 386,
+          "pixels": 148
+        },
+        {
+          "y": 1505,
+          "left": 240,
+          "right": 385,
+          "pixels": 146
+        },
+        {
+          "y": 1506,
+          "left": 241,
+          "right": 384,
+          "pixels": 144
+        },
+        {
+          "y": 1507,
+          "left": 243,
+          "right": 384,
+          "pixels": 142
+        },
+        {
+          "y": 1508,
+          "left": 244,
+          "right": 383,
+          "pixels": 140
+        },
+        {
+          "y": 1509,
+          "left": 246,
+          "right": 382,
+          "pixels": 137
+        },
+        {
+          "y": 1510,
+          "left": 248,
+          "right": 381,
+          "pixels": 134
+        },
+        {
+          "y": 1511,
+          "left": 250,
+          "right": 380,
+          "pixels": 131
+        },
+        {
+          "y": 1512,
+          "left": 253,
+          "right": 379,
+          "pixels": 127
+        },
+        {
+          "y": 1513,
+          "left": 255,
+          "right": 376,
+          "pixels": 122
+        },
+        {
+          "y": 1514,
+          "left": 258,
+          "right": 374,
+          "pixels": 117
+        },
+        {
+          "y": 1515,
+          "left": 262,
+          "right": 370,
+          "pixels": 109
+        },
+        {
+          "y": 1516,
+          "left": 265,
+          "right": 365,
+          "pixels": 101
+        },
+        {
+          "y": 1517,
+          "left": 269,
+          "right": 356,
+          "pixels": 88
+        },
+        {
+          "y": 1518,
+          "left": 276,
+          "right": 343,
+          "pixels": 68
+        },
+        {
+          "y": 1519,
+          "left": 284,
+          "right": 325,
+          "pixels": 42
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "maisons-du-givre--clan-leaders-01",
+      "groupId": "maisons-du-givre",
+      "groupLabel": "Maisons du Givre",
+      "regionId": "cold-crown",
+      "src": "/game/imports/v85/library/889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf.png",
+      "sourcePath": "public/game/imports/v85/library/889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf.png",
+      "sha256": "889752a98b6a2a8532b82366417682505568fd38c8386dd1f93c8fc6a59ea4bf",
+      "bytes": 2932191,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 63,
+        "y": 1,
+        "width": 931,
+        "height": 1535,
+        "right": 993,
+        "bottom": 1535,
+        "pixels": 854533
+      },
+      "alphaBounds16": {
+        "x": 89,
+        "y": 10,
+        "width": 902,
+        "height": 1504,
+        "right": 990,
+        "bottom": 1513,
+        "pixels": 817888
+      },
+      "alphaBounds128": {
+        "x": 90,
+        "y": 11,
+        "width": 900,
+        "height": 1502,
+        "right": 989,
+        "bottom": 1512,
+        "pixels": 807454
+      },
+      "automaticSilhouetteHeightPixels": 1504,
+      "automaticLowerBandPivotPixels": {
+        "x": 290.4883280757098,
+        "y": 1513
+      },
+      "bottomRows": [
+        {
+          "y": 1498,
+          "left": 221,
+          "right": 360,
+          "pixels": 140
+        },
+        {
+          "y": 1499,
+          "left": 222,
+          "right": 359,
+          "pixels": 138
+        },
+        {
+          "y": 1500,
+          "left": 223,
+          "right": 358,
+          "pixels": 136
+        },
+        {
+          "y": 1501,
+          "left": 224,
+          "right": 356,
+          "pixels": 133
+        },
+        {
+          "y": 1502,
+          "left": 226,
+          "right": 354,
+          "pixels": 129
+        },
+        {
+          "y": 1503,
+          "left": 229,
+          "right": 352,
+          "pixels": 124
+        },
+        {
+          "y": 1504,
+          "left": 231,
+          "right": 350,
+          "pixels": 120
+        },
+        {
+          "y": 1505,
+          "left": 233,
+          "right": 347,
+          "pixels": 115
+        },
+        {
+          "y": 1506,
+          "left": 236,
+          "right": 345,
+          "pixels": 110
+        },
+        {
+          "y": 1507,
+          "left": 240,
+          "right": 341,
+          "pixels": 100
+        },
+        {
+          "y": 1508,
+          "left": 243,
+          "right": 339,
+          "pixels": 87
+        },
+        {
+          "y": 1509,
+          "left": 248,
+          "right": 326,
+          "pixels": 72
+        },
+        {
+          "y": 1510,
+          "left": 263,
+          "right": 325,
+          "pixels": 63
+        },
+        {
+          "y": 1511,
+          "left": 264,
+          "right": 323,
+          "pixels": 60
+        },
+        {
+          "y": 1512,
+          "left": 271,
+          "right": 316,
+          "pixels": 46
+        },
+        {
+          "y": 1513,
+          "left": 283,
+          "right": 294,
+          "pixels": 12
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "conservateurs-des-anciennes-pierres--clan-leaders-01",
+      "groupId": "conservateurs-des-anciennes-pierres",
+      "groupLabel": "Conservateurs des Anciennes Pierres",
+      "regionId": "first-city-ruins",
+      "src": "/game/imports/v85/library/4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4.png",
+      "sourcePath": "public/game/imports/v85/library/4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4.png",
+      "sha256": "4ff912f362ddd9112342060df17502f622758e9e1b500595986b2fc6716131e4",
+      "bytes": 2753604,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 0,
+        "y": 0,
+        "width": 1006,
+        "height": 1523,
+        "right": 1005,
+        "bottom": 1522,
+        "pixels": 770730
+      },
+      "alphaBounds16": {
+        "x": 165,
+        "y": 12,
+        "width": 768,
+        "height": 1509,
+        "right": 932,
+        "bottom": 1520,
+        "pixels": 729070
+      },
+      "alphaBounds128": {
+        "x": 166,
+        "y": 13,
+        "width": 766,
+        "height": 1507,
+        "right": 931,
+        "bottom": 1519,
+        "pixels": 718281
+      },
+      "automaticSilhouetteHeightPixels": 1509,
+      "automaticLowerBandPivotPixels": {
+        "x": 374.63335377069285,
+        "y": 1520
+      },
+      "bottomRows": [
+        {
+          "y": 1505,
+          "left": 307,
+          "right": 441,
+          "pixels": 135
+        },
+        {
+          "y": 1506,
+          "left": 308,
+          "right": 440,
+          "pixels": 133
+        },
+        {
+          "y": 1507,
+          "left": 309,
+          "right": 439,
+          "pixels": 131
+        },
+        {
+          "y": 1508,
+          "left": 310,
+          "right": 437,
+          "pixels": 128
+        },
+        {
+          "y": 1509,
+          "left": 312,
+          "right": 436,
+          "pixels": 125
+        },
+        {
+          "y": 1510,
+          "left": 314,
+          "right": 435,
+          "pixels": 122
+        },
+        {
+          "y": 1511,
+          "left": 317,
+          "right": 433,
+          "pixels": 117
+        },
+        {
+          "y": 1512,
+          "left": 319,
+          "right": 431,
+          "pixels": 113
+        },
+        {
+          "y": 1513,
+          "left": 321,
+          "right": 429,
+          "pixels": 109
+        },
+        {
+          "y": 1514,
+          "left": 324,
+          "right": 426,
+          "pixels": 103
+        },
+        {
+          "y": 1515,
+          "left": 328,
+          "right": 423,
+          "pixels": 96
+        },
+        {
+          "y": 1516,
+          "left": 332,
+          "right": 420,
+          "pixels": 89
+        },
+        {
+          "y": 1517,
+          "left": 335,
+          "right": 415,
+          "pixels": 81
+        },
+        {
+          "y": 1518,
+          "left": 341,
+          "right": 407,
+          "pixels": 67
+        },
+        {
+          "y": 1519,
+          "left": 349,
+          "right": 403,
+          "pixels": 55
+        },
+        {
+          "y": 1520,
+          "left": 364,
+          "right": 390,
+          "pixels": 27
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "identityId": "gardiens-du-confinement--clan-leaders-01",
+      "groupId": "gardiens-du-confinement",
+      "groupLabel": "Gardiens du Confinement",
+      "regionId": "forbidden-reserve",
+      "src": "/game/imports/v85/library/e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3.png",
+      "sourcePath": "public/game/imports/v85/library/e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3.png",
+      "sha256": "e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3",
+      "bytes": 2339601,
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds1": {
+        "x": 49,
+        "y": 7,
+        "width": 961,
+        "height": 1513,
+        "right": 1009,
+        "bottom": 1519,
+        "pixels": 612891
+      },
+      "alphaBounds16": {
+        "x": 198,
+        "y": 12,
+        "width": 687,
+        "height": 1504,
+        "right": 884,
+        "bottom": 1515,
+        "pixels": 583627
+      },
+      "alphaBounds128": {
+        "x": 199,
+        "y": 13,
+        "width": 685,
+        "height": 1502,
+        "right": 883,
+        "bottom": 1514,
+        "pixels": 576320
+      },
+      "automaticSilhouetteHeightPixels": 1504,
+      "automaticLowerBandPivotPixels": {
+        "x": 417.34749034749035,
+        "y": 1515
+      },
+      "bottomRows": [
+        {
+          "y": 1500,
+          "left": 344,
+          "right": 487,
+          "pixels": 144
+        },
+        {
+          "y": 1501,
+          "left": 345,
+          "right": 487,
+          "pixels": 143
+        },
+        {
+          "y": 1502,
+          "left": 347,
+          "right": 486,
+          "pixels": 140
+        },
+        {
+          "y": 1503,
+          "left": 350,
+          "right": 485,
+          "pixels": 136
+        },
+        {
+          "y": 1504,
+          "left": 351,
+          "right": 484,
+          "pixels": 134
+        },
+        {
+          "y": 1505,
+          "left": 352,
+          "right": 483,
+          "pixels": 132
+        },
+        {
+          "y": 1506,
+          "left": 354,
+          "right": 482,
+          "pixels": 129
+        },
+        {
+          "y": 1507,
+          "left": 356,
+          "right": 480,
+          "pixels": 125
+        },
+        {
+          "y": 1508,
+          "left": 358,
+          "right": 477,
+          "pixels": 120
+        },
+        {
+          "y": 1509,
+          "left": 361,
+          "right": 476,
+          "pixels": 116
+        },
+        {
+          "y": 1510,
+          "left": 364,
+          "right": 474,
+          "pixels": 111
+        },
+        {
+          "y": 1511,
+          "left": 369,
+          "right": 471,
+          "pixels": 103
+        },
+        {
+          "y": 1512,
+          "left": 370,
+          "right": 465,
+          "pixels": 96
+        },
+        {
+          "y": 1513,
+          "left": 375,
+          "right": 458,
+          "pixels": 82
+        },
+        {
+          "y": 1514,
+          "left": 382,
+          "right": 448,
+          "pixels": 67
+        },
+        {
+          "y": 1515,
+          "left": 400,
+          "right": 437,
+          "pixels": 35
+        }
+      ],
+      "method": "alpha16-lower16rows-estimate-not-anatomical",
+      "sourcePixelsModified": false,
+      "pose": "single-pose-static",
+      "artValidation": "not-promoted",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ]
+}
