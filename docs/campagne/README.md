@@ -1,5 +1,26 @@
 # Bible de campagne
 
+## Compléments de conception du 3 décembre 2026
+
+Le [complément transversal](complements-20261203/README.md) développe 36 domaines
+et rapproche les 68 missions et 138 sujets transverses de l’inventaire existant.
+Il contient les [spécifications complètes](complements-20261203/BIBLE_COMPLEMENTS.md),
+les [plans des huit chasses](complements-20261203/NIVEAUX.md), les recettes des
+60 contrats Terre, dix scripts de scènes et 336 fiches de décors V19. Les 336 décors de ces fiches figurent désormais au catalogue de la PR.
+Le [dossier interactif autonome](complements-20261203/DOSSIER.html) facilite la
+recherche dans ces contenus et leurs sources.
+
+Les états historiques et les travaux ouverts de la PR #236 restent distingués.
+La rédaction documente les concepts ; elle ne déclare ni ces fonctionnalités
+terminées, ni une nouvelle validation artistique 1:1. Les décisions explicites
+du propriétaire et les raccords prioritaires ci-dessous restent applicables.
+
+## Le Serment des Trois Cendres
+
+[La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes principales, les trois enquêtes et les neuf contrats des maisons. Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.
+
+Pour une quête, un personnage, une animation ou un DLC, consulter le [référentiel de culture yautja](culture-yautja/README.md) et sa [fiche de relecture](culture-yautja/RELECTURE_DES_CREATIONS.md). Les sources sont rattachées à une œuvre, un individu ou un clan.
+
 ## Document principal et note de référence
 
 - [BIBLE_DE_CAMPAGNE.md](BIBLE_DE_CAMPAGNE.md) : export du 5 novembre 2026 du document vivant

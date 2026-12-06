@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-elder-belize",
+  "arenaId": "arena-dlc-user-elder-belize-duel",
+  "runtimeArenaId": "arena-031-c-ur-de-mangrove",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/48486e392ac1be215c4fb6648dcc1e07385492f3a3d1ab847e995f5f289690d2.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/48486e392ac1be215c4fb6648dcc1e07385492f3a3d1ab847e995f5f289690d2.png",
+    "stanceSha256": "48486e392ac1be215c4fb6648dcc1e07385492f3a3d1ab847e995f5f289690d2",
+    "defaultVariantId": "elder-belize-avec-casque-48486e392a"
+  },
+  "variants": [
+    {
+      "id": "elder-belize-avec-casque-48486e392a",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/48486e392ac1be215c4fb6648dcc1e07385492f3a3d1ab847e995f5f289690d2.png",
+      "sha256": "48486e392ac1be215c4fb6648dcc1e07385492f3a3d1ab847e995f5f289690d2"
+    },
+    {
+      "id": "elder-belize-sans-casque-1261b046dc",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/1261b046dcbccbf641295c92d1dad3ca2f436f25772cc8ba94dcdc76b50a8149.png",
+      "sha256": "1261b046dcbccbf641295c92d1dad3ca2f436f25772cc8ba94dcdc76b50a8149"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.avpcentral.com/predator-clans"
+  ]
+}

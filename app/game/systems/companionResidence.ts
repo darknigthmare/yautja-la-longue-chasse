@@ -54,6 +54,9 @@ interface RecruitmentStep {
 export interface CompanionRecruitmentDefinition {
   id: CompanionPilotId; rumour: string; missionId: MissionId; world: string;
   briefing: string; minimumScans: number; minimumScore: number;
+  /** Preparation at the player's station, before the animal is transported.
+   * This description establishes neither a remote call nor observed behavior. */
+  preparationContext?: string;
   consent: string; steps: readonly RecruitmentStep[];
 }
 /** Authored secondary agreements, distinct from the eight main hunt objectives
@@ -74,32 +77,34 @@ export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = 
     ] },
   { id: 'silex', rumour: 'Un chien attend derrière les balises du Paria', missionId: 'volcano-bad-blood', world: 'Cinder-12', minimumScans: 2, minimumScore: 45,
     briefing: 'Le réseau du Paria a servi à retenir un chien d’arène. Retourne dans le sanctuaire, relève les marques du réseau et neutralise les balises de la chasse. Reviens présenter le rapport avant d’approcher Silex au refuge.',
+    preparationContext: 'Silex reste au refuge. Tu prépares son accueil à bord : un examen sans contrainte et un passage vers son habitat qu’il pourra quitter ou reprendre.',
     consent: 'La soigneuse confie Silex au refuge le temps des travaux. Une fois son habitat installé, le Chenil des Pisteurs pourra inscrire son accord au registre.',
     steps: [
-      { id: 'rehabilitation', title: 'Préparer les soins de Silex', description: 'La soigneuse pose le collier de l’arène sur la table. Silex recule dès qu’il entend son cliquetis. Elle attend ton premier geste.', personalRoom: 'medical-bay', clanRoom: 'soins', choices: [
-        { id: 'quiet-exam', label: 'Mettre le collier de côté et préparer un examen calme', accepted: true, response: 'La soigneuse dépose le collier loin de la litière. Silex cesse de reculer et laisse une patte sur le tapis de soins.' },
-        { id: 'arena-collar', label: 'Reprendre le collier pour le maintenir', accepted: false, response: 'La soigneuse retire le collier de ta main. La séance reprend lorsque le refuge est calme.' },
+      { id: 'rehabilitation', title: 'Préparer les soins de Silex', description: 'Prépare le premier examen. Que prévois-tu si Silex refuse de s’approcher du tapis de soins ?', personalRoom: 'medical-bay', clanRoom: 'soins', choices: [
+        { id: 'quiet-exam', label: 'Prévoir un examen calme, sans le collier de contrainte', accepted: true, response: 'Tu retiens un examen sans contrainte, avec assez de recul pour Silex. Il faudra observer son approche avant de commencer les soins.' },
+        { id: 'arena-collar', label: 'Prévoir le collier pour le maintenir', accepted: false, response: 'Le collier imposerait la proximité sans montrer ce que Silex accepte. Prévois un examen qu’il puisse interrompre.' },
       ] },
-      { id: 'passage', title: 'Préparer son poste près du sas', description: 'Le maître de coursive réserve un passage. Il te demande où le chien se retirera si les portes et les armes l’agitent.', personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
-        { id: 'clear-exit', label: 'Libérer le passage et convenir d’un retour au tapis', accepted: true, response: 'Silex observe la coursive depuis le seuil et retrouve son tapis au rappel. Le passage restera ouvert.' },
-        { id: 'block-hatch', label: 'Fermer le passage pour en faire un poste fixe', accepted: false, response: 'Le maître de coursive garde le passage libre. Silex doit pouvoir rejoindre le refuge.' },
+      { id: 'passage', title: 'Préparer son poste près du sas', description: 'Pour le futur poste près du sas, choisis un lieu de retrait. Le passage devra rester praticable pendant l’essai de rappel.', personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
+        { id: 'clear-exit', label: 'Prévoir un passage libre et un retour au tapis', accepted: true, response: 'Tu retiens le retour au tapis comme fin de l’essai. Le rappel reste à éprouver avec Silex avant de compter dessus pour garder le sas.' },
+        { id: 'block-hatch', label: 'Fermer le passage pour en faire un poste fixe', accepted: false, response: 'Un poste fermé ne laisserait plus de retrait. Garde un passage jusqu’à l’habitat.' },
       ] },
     ] },
   { id: 'rhazor', rumour: 'Des jeunes Hell-Hounds longent les tunnels sous la glace', missionId: 'ice-cryostalker', world: 'Nivalis-K', minimumScans: 2, minimumScore: 55,
     briefing: 'Une meute de Hell-Hounds s’est rapprochée de tunnels où chasse le Cryostalker. Repars sur la banquise, relève la piste et libère la route. Rhazor gardera les jeunes à l’écart tant que le passage restera dangereux.',
-    consent: 'Rhazor accompagne le gardien jusqu’au refuge puis retourne vérifier sa meute. Elle pourra venir avec toi lorsque le grand habitat sera prêt. Les jeunes restent dans leur refuge.',
+    preparationContext: 'Rhazor reste avec sa meute au refuge. Prépare un accueil qui lui laisse le choix de s’approcher et un passage pour rejoindre les jeunes.',
+    consent: 'Le gardien accepte de préparer l’accueil de Rhazor. Elle reste avec sa meute tant que le grand habitat n’est pas installé. Les jeunes ne font pas partie de cet accueil à bord.',
     steps: [
-      { id: 'pack-signs', title: 'Reconnaître les traces de la meute', description: 'Sur la table des archives, une piste de grandes empreintes précède plusieurs traces jeunes. Le gardien te demande quel chemin indiquer aux autres chasseurs.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
-        { id: 'leave-corridor', label: 'Baliser un passage calme en gardant les jeunes à l’écart', accepted: true, response: 'Le gardien consigne le détour. La meute garde un passage vers son refuge.' },
-        { id: 'take-young', label: 'Faire enlever les jeunes pour attirer Rhazor', accepted: false, response: 'Le gardien referme la carte. Rhazor rejoint sa meute, elle ne l’échange pas.' },
+      { id: 'pack-signs', title: 'Préparer l’approche de la meute', description: 'Reprends les observations rapportées de la banquise. Choisis comment approcher le refuge sans attirer les jeunes vers la zone de chasse.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'leave-corridor', label: 'Prévoir un passage calme en gardant les jeunes à l’écart', accepted: true, response: 'Le détour est retenu pour l’approche. La place des jeunes devra être vérifiée avant de suivre ce passage.' },
+        { id: 'take-young', label: 'Faire enlever les jeunes pour attirer Rhazor', accepted: false, response: 'Prendre les jeunes pour retenir Rhazor contredit l’accueil proposé. Prévois un passage libre vers leur refuge.' },
       ] },
-      { id: 'pack-care', title: 'Choisir les soins des jeunes', description: 'Des entraves récupérées et les outils de soin attendent près de l’abri. Le gardien te demande de préparer le retour des jeunes vers leur meute.', personalRoom: 'medical-bay', clanRoom: 'soins', choices: [
-        { id: 'release-care', label: 'Écarter les entraves et préparer les soins à proximité du refuge', accepted: true, response: 'Le gardien réunit les soins près de la sortie du refuge. Rhazor reste entre toi et les jeunes jusqu’à ce qu’ils repartent.' },
-        { id: 'move-pack', label: 'Réserver d’emblée des places de bord pour la meute', accepted: false, response: 'Le gardien libère le passage vers la banquise. Le refuge reste le lieu de retour de la meute.' },
+      { id: 'pack-care', title: 'Prévoir les soins près du refuge', description: 'Si un jeune a besoin d’aide, comment préparer les soins tout en lui laissant un retour possible vers sa meute ?', personalRoom: 'medical-bay', clanRoom: 'soins', choices: [
+        { id: 'release-care', label: 'Prévoir les soins sans entraves, près du refuge', accepted: true, response: 'Tu prévois des soins sans entraves, près du lieu de retour des jeunes. Leur approche devra être observée avant toute intervention.' },
+        { id: 'move-pack', label: 'Réserver d’emblée des places de bord pour la meute', accepted: false, response: 'L’accueil proposé concerne Rhazor. Prépare les soins des jeunes près de leur refuge sans prévoir de les embarquer.' },
       ] },
-      { id: 'pack-recall', title: 'Préparer l’arrêt de la poursuite', description: 'Le gardien présente deux traces. La plus fraîche traverse un passage étroit. Un partenaire blessé doit emprunter l’autre chemin.', personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
-        { id: 'protected-retreat', label: 'Rappeler Rhazor et protéger la voie de repli', accepted: true, response: 'Le gardien note le signal d’arrêt convenu. Rhazor peut interrompre une poursuite pour rester près du partenaire en repli.' },
-        { id: 'continue-pursuit', label: 'Prolonger le rabattage au-delà du point de retour', accepted: false, response: 'Le gardien efface la seconde flèche. Sans retour commun, il n’y aura pas de sortie d’essai.' },
+      { id: 'pack-recall', title: 'Préparer l’arrêt de la poursuite', description: 'Prépare un signal d’arrêt pour une poursuite près d’un passage étroit. Si un partenaire doit battre en retraite, à quel moment rappelleras-tu Rhazor ?', personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
+        { id: 'protected-retreat', label: 'Prévoir le rappel et protéger la voie de repli', accepted: true, response: 'Le signal d’arrêt fait partie du plan d’essai. Il restera à vérifier comment Rhazor y répond avant de compter dessus pendant une chasse.' },
+        { id: 'continue-pursuit', label: 'Prolonger le rabattage au-delà du point de retour', accepted: false, response: 'Une poursuite sans point de retour abandonnerait le partenaire. Prévois la fin de l’essai autant que son départ.' },
       ] },
     ] },
   { id: 'eclisse', rumour: 'Une unité de commande répond encore', missionId: 'ruins-ancient-guardian', world: 'Acheron-Sigma', minimumScans: 2, minimumScore: 40,

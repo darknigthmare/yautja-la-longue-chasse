@@ -28,11 +28,11 @@ function attack(id, kind, distance) {
   return { state, events, effects, statuses };
 }
 
-test('fidelity inventory covers the complete actual 201-identity duel registry, not only twelve campaign fighters', () => {
+test('fidelity inventory covers the complete 231-identity duel registry including the campaign rivals', () => {
   const inventory = p.auditPitFidelityV91();
   assert.deepEqual(inventory.counts, {
-    runtime: 201, versus: 201, firstEdition: 12, expansion: 4, bosses: 2,
-    originalsAndGuests: 3, supplied: 180, sharedProfiles: 180, individualAdaptations: 21,
+    runtime: 231, versus: 231, firstEdition: 12, expansion: 4, bosses: 2,
+    originalsAndGuests: 3, supplied: 180, sharedProfiles: 180, individualAdaptations: 51,
     withScopedSources: 24, sourceIdentityDossiers: 24, humans: 2, nonYautja: 1,
     unverifiedSpecies: 174, oneToOneCertified: 0,
   });

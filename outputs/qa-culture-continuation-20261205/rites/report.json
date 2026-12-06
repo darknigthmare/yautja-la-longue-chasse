@@ -1,0 +1,93 @@
+{
+  "scope": "Real ritual menu, registration/runtime adapters, command reducer and timed analysis. Fixed dead-actor fixture; no full HuntCanvas battle or artistic validation.",
+  "startedAt": "2026-12-05T09:24:49.292Z",
+  "passed": true,
+  "checks": [
+    {
+      "width": 1100,
+      "label": "Claimant Ka’rhek and lack of an agreed sharing are visible; analysis and leave remain available",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "Five visible ownership-changing actions are disabled with a reason and rejected by the real reducer",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "Timed analysis completes without transferring ownership, specimens, honor, marking or carrying",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "Leaving keeps the body and its owner without rewards",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "bonecrest-ravager: native catalogued parts stay visible, locked and uncollected",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "hell-hound-stalker: native catalogued parts stay visible, locked and uncollected",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "No horizontal overflow",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "Claimant Ka’rhek and lack of an agreed sharing are visible; analysis and leave remain available",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "Five visible ownership-changing actions are disabled with a reason and rejected by the real reducer",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "Timed analysis completes without transferring ownership, specimens, honor, marking or carrying",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "Leaving keeps the body and its owner without rewards",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "bonecrest-ravager: native catalogued parts stay visible, locked and uncollected",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "hell-hound-stalker: native catalogued parts stay visible, locked and uncollected",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "No horizontal overflow",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "1100-companion-claim.png",
+    "390-companion-claim.png"
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "sourceSha256": {
+    "app/game/HuntRitesMenuV77.tsx": "184a4e4ac7322546a2be2f19d7dd094c4e4df8539b09f6937290a499a8829278",
+    "app/game/HuntRitesMenuV77.module.css": "4ae4aafacd2903aec731c96f2dc9463b18c1fcc91c3335dbce16d3eb563fa22d",
+    "app/game/systems/ritesOfHuntV77.ts": "cf8d41fec3cc50d9f0718815e4c40a2b1f0fac80dbeadb2f9506f62160905bac",
+    "app/game/systems/huntRitesRuntimeV77.ts": "8bc81a1c8759b5edef6441a5f4eeda7eef90778b0c6f21d3870d1342e6116fc8",
+    "public/game/ui/v112/field-harvest-symbols.svg": "bea22b01bbf8a6b394932abc705b850e40d5037f077add9e6e347b3b65fee1ad",
+    "scripts/qa-culture-rites-20261205.mjs": "46a84d725ae32bb3340f30478754aa0c9d3da4606a14bb4b8c53778ca16969ec"
+  },
+  "browserVersion": "153.0.8010.0",
+  "finishedAt": "2026-12-05T09:24:53.530Z"
+}

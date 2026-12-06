@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "node": "v24.22.3",
+  "baseline": "906c9baa20088103f29985ced00cda086a843984",
+  "testCommand": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/hunt-contact-culture-v20.test.mjs",
+    "tests/hunt-contact-runtime.test.mjs",
+    "tests/hunt-culture-v19.test.mjs",
+    "tests/hunt-insertion.test.mjs",
+    "tests/hunt-melee-combat.test.mjs",
+    "tests/platform-collision.test.mjs",
+    "tests/acheron-vacuum.test.mjs"
+  ],
+  "tests": {
+    "exitCode": 0,
+    "total": 123,
+    "passed": 123,
+    "failed": 0,
+    "newCases": 14,
+    "log": "tests-final.log"
+  },
+  "reproduction": {
+    "exitCode": 1,
+    "total": 6,
+    "passed": 1,
+    "failed": 5,
+    "log": "repro-before.log"
+  },
+  "sensorRegressionBeforeFix": {
+    "exitCode": 1,
+    "total": 14,
+    "passed": 12,
+    "failed": 2,
+    "log": "check-sensors.log"
+  },
+  "lintCommand": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/HuntCanvas.tsx",
+    "tests/hunt-contact-culture-v20.test.mjs"
+  ],
+  "lint": {
+    "exitCode": 0,
+    "log": "lint-final.log"
+  },
+  "diffCheck": {
+    "exitCode": 0
+  },
+  "typescript": "Parent performs the shared final check; not run in parallel by this agent.",
+  "sha256": {
+    "app/game/HuntCanvas.tsx": "16e311fe885dec0661699a7ebc3c2c79ba86c787f592f4d73c02180719030238",
+    "tests/hunt-contact-culture-v20.test.mjs": "8c60f2d4ebb151bef40deca29a6eda10a0fc80739c672240f68f683adb62cbb4"
+  }
+}

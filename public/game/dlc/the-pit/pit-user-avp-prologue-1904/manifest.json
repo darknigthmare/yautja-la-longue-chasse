@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-avp-prologue-1904",
+  "fighterId": "user-avp-prologue-1904",
+  "title": "Chasseur anonyme du prologue 1904 — Station baleinière",
+  "stageIds": [
+    "arena-dlc-user-avp-prologue-1904-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1859,
+      "sha256": "059a115a09f5c248d9461e6e96e23a4839e9768eada74113fc3259cf0c4e0bd6"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 27718,
+      "sha256": "570d8b0c5a4875fffe601fb3e53c7e72584def8df226e17b004d75969de271d4"
+    }
+  ],
+  "content": {
+    "id": "pit-user-avp-prologue-1904",
+    "fighterId": "user-avp-prologue-1904",
+    "title": "Chasseur anonyme du prologue 1904 — Station baleinière",
+    "sourceWork": "Films — compléments",
+    "sourceUrls": [
+      "https://necaonline.com/2016/04/closer-look-predator-series-15-action-figures/",
+      "https://www.avpgalaxy.net/avp-movies/avp-movie/deleted-scenes/",
+      "https://www.avpcentral.com/predator-clans"
+    ],
+    "continuityNote": "Le dossier fourni annonce un chasseur anonyme du prologue1904 ; le lien nominal/visuel précis n’est pas établi par la fiche NECA. Recommander le cadre de l’œuvre sans certifier ce modèle. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Chasseur anonyme du prologue 1904 entre en lice sur le terrain « Station baleinière ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-avp-prologue-1904-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-avp-prologue-1904-duel",
+        "slug": "duel",
+        "name": "Station baleinière · Chasseur anonyme du prologue 1904",
+        "setting": "Surface antarctique de la station abandonnée",
+        "sector": 0,
+        "visualTheme": "Station baleinière",
+        "landmarks": [],
+        "canonicalStatus": "Le dossier fourni annonce un chasseur anonyme du prologue1904 ; le lien nominal/visuel précis n’est pas établi par la fiche NECA. Recommander le cadre de l’œuvre sans certifier ce modèle. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-123-avp-2004-whaling-station",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-avp-prologue-1904-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Chasseur anonyme du prologue 1904 dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-avp-prologue-1904",
+        "role": "play-fighter",
+        "cosmeticReward": "user-avp-prologue-1904-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-avp-prologue-1904-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-avp-prologue-1904-title-duel",
+        "type": "title",
+        "label": "Chasseur anonyme du prologue 1904 · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Station baleinière.",
+        "exclusiveToPack": "user-avp-prologue-1904"
+      }
+    ]
+  }
+}

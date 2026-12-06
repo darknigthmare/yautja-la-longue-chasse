@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-dek",
+  "fighterId": "user-dek",
+  "title": "Dek — Domaine du clan",
+  "stageIds": [
+    "arena-dlc-user-dek-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2968,
+      "sha256": "eb54ad5799a2b0625949a6f8afc9606ea6324ae5724c722005b1f7c27deb37ae"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 24298,
+      "sha256": "869fc027068e64e9869cc77a37dae4971c432992513db7b0c664f301694bd71d"
+    }
+  ],
+  "content": {
+    "id": "pit-user-dek",
+    "fighterId": "user-dek",
+    "title": "Dek — Domaine du clan",
+    "sourceWork": "Films — figurines NECA",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator-badlands",
+      "https://www.youtube.com/watch?v=LkBqjfg8TGM",
+      "https://www.youtube.com/watch?v=i8dKccr9OiU",
+      "https://store.necaonline.com/products/predator-badlands-ultimate-dek-training-armor-7-inch-scale-action-figure",
+      "https://cdn.shopify.com/s/files/1/1227/0654/files/Legal_and_logo_51752_UNP_13_jpg.png?v=1764783932",
+      "https://www.avpgalaxy.net/2026/06/25/neca-announces-predator-badlands-bone-bison-armor-ultimate-dek-figure/",
+      "https://www.facebook.com/necaofficial/posts/pfbid02Qm39b9TzrZoMdkKB5QcPSzRzRqYBEmCLEzrutHqXfy2rRpGotDvqeznMqNJeECPMl"
+    ],
+    "continuityNote": "Cadre du clan dans Badlands, déjà représenté ; géométrie latérale recomposée.",
+    "intro": "Dek entre en lice sur le terrain « Domaine du clan ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-dek-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-dek-duel",
+        "slug": "duel",
+        "name": "Domaine du clan · Dek",
+        "setting": "Lieu du prologue de Dek et Kwei",
+        "sector": 0,
+        "visualTheme": "Domaine du clan",
+        "landmarks": [],
+        "canonicalStatus": "Cadre du clan dans Badlands, déjà représenté ; géométrie latérale recomposée.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-121-badlands-2025-clan-prologue",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-dek-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Dek dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-dek",
+        "role": "play-fighter",
+        "cosmeticReward": "user-dek-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-dek-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-dek-title-duel",
+        "type": "title",
+        "label": "Dek · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Domaine du clan.",
+        "exclusiveToPack": "user-dek"
+      }
+    ]
+  }
+}

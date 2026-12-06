@@ -226,12 +226,13 @@ export const HUNTER_PRESETS = [
     signatureWeaponIds: ["combistick", "smart-disc"],
     signatureGearIds: ["snare"],
     description:
-      "Un ancien émacié du Lost Tribe, présenté tête nue avec des ornements rituels et une allure de gardien spirituel.",
+      "Un membre âgé de la Lost Tribe, tête nue dans Predator 2. La biographie de sa figurine Ultimate chez NECA en fait un guide spirituel des jeunes chasseurs.",
     fidelityNote:
-      "Le crâne-masque et le bâton détaillés par les figurines licenciées ne sont pas visibles comme tels dans le film.",
+      "Le rôle spirituel développé par NECA appartient à cet individu. Le crâne-masque et le bâton des figurines licenciées ne sont pas visibles comme tels dans le film.",
     sourceUrls: [
       "https://www.20thcenturystudios.com/movies/predator-2",
       "https://necaonline.com/2022/02/predator-7-scale-action-figure-ultimate-shaman/",
+      "https://www.oafe.net/yo/necapred2ltu07sha.php",
     ],
   },
   {
@@ -1353,7 +1354,7 @@ export const HUNTER_PRESETS = [
     id: "witch",
     name: "Witch Predator",
     work: "Predator: Hunting Grounds",
-    year: 2024,
+    year: 2025,
     media: "video-game",
     continuity: "expanded",
     bodyMorphId: "huntress",
@@ -1368,9 +1369,9 @@ export const HUNTER_PRESETS = [
     signatureWeaponIds: ["wristblades", "yautja-bow"],
     signatureGearIds: ["motion-sensor", "snare"],
     description:
-      "Une chasseuse rituelle sombre, parée d'os et de trophées, pensée pour la furtivité et la terreur à longue portée.",
+      "La chasseuse Scout du récit d’IllFonic repère des bandes guerrières celtes avec ses drones, puis adapte son armure en remplaçant le métal par de l’os et de la peau.",
     fidelityNote:
-      "Le masque feral et l'ornement de trophée synthétisent son équipement osseux sans lui attribuer de pouvoirs surnaturels.",
+      "Le masque feral et l’ornement de trophée sont des approximations de son équipement osseux. Le kit actuel ne reproduit pas son drone de reconnaissance. Son nom et son armure n’établissent pas une fonction religieuse.",
     sourceUrls: [
       "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
     ],

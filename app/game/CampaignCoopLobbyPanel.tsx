@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import CampaignCoopNetPanelV223 from "./CampaignCoopNetPanelV223";
 import type { CampaignCatalogView } from "./CampaignMainMenu";
 import CampaignCoopExercisePanel from "./CampaignCoopExercisePanel";
 import {
@@ -175,5 +176,7 @@ export default function CampaignCoopLobbyPanel({ catalog }: { catalog: CampaignC
       run={command => { void act(command); }} />}
     {active && full && <p>Les trois places du trio sont réservées.</p>}
     <p aria-live="polite" role="status">{message}</p>
+    {available && <CampaignCoopNetPanelV223 owner={chosen ? { slotId: chosen.slotId, ownerCreatedAt: chosen.ownerCreatedAt } : null}
+      hunterName={chosen?.hunterName ?? ""} />}
   </div>;
 }

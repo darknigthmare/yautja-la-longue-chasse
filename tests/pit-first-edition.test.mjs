@@ -264,8 +264,8 @@ test("visible PIT wiring lists roster and arenas, exposes all published modes, a
   const selection = readFileSync(join(directory, "../app/game/PitSelectionFlow.tsx"), "utf8");
   assert.match(canvas, /<PitSelectionFlow\b/);
   assert.match(canvas, /mode=\{mode\} playerId=\{leftId\} opponentId=\{previewRightId\} arenaId=\{previewArenaId\}/);
-  assert.match(canvas, /onArenaChange=\{selected => \{ setArenaId\(selected\); setStageJourneyEnabled\(false\); \}\}/);
-  assert.match(selection, /PIT_VERSUS_FIGHTER_IDS\.filter/);
+  assert.match(canvas, /onArenaChange=\{chooseArenaWithJourney\}/);
+  assert.match(selection, /PIT_ORDERED_VERSUS_FIGHTER_IDS\.filter/);
   assert.match(selection, /rosterChoices\.map/);
   assert.match(selection, /const stageChoices = stageIds\.slice\(/);
   assert.match(selection, /stageChoices\.map/);
@@ -310,7 +310,7 @@ test("visible PIT wiring lists roster and arenas, exposes all published modes, a
     /arcadeRunRef\.current = application\.run|setArcadeRun\(application\.run\)/,
   );
   assert.match(canvas, /if \(arcadePersistence\.status !== "confirmed"\) return/);
-  assert.match(canvas, /disabled=\{!arcadePersistenceFailed && !arcadeResolutionReady\}/);
+  assert.match(canvas, /disabled=\{dlcChecking \|\| \(!arcadePersistenceFailed && \(!arcadeResolutionReady \|\| Boolean\(nextRouteDlcBlockReason\)\)\)\}/);
   assert.match(canvas, /onClick=\{arcadePersistenceFailed \? retryArcadeSettlement : continueArcade\}/);
   assert.match(canvas, /SAUVEGARDE ARCADE REQUISE/);
   assert.match(canvas, /aucune progression ni récompense n’est annoncée/);

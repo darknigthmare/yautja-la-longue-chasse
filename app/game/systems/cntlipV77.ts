@@ -30,11 +30,12 @@ export const CNTLIP_SITES_V77 = [
   { id: 'ship-mess', buildingId: null, label: 'Mess personnel équipé', stockSource: 'owned-ship-store', wakeSiteId: 'ship-mess' },
 ] as const;
 export type CntlipSiteIdV77 = typeof CNTLIP_SITES_V77[number]['id'];
+/** Original recollections of the four local hosts, not accounts from the licensed works. */
 export const CNTLIP_MEMORIES_V77 = [
-  { id: 'healer-empty-place', participantId: 'clan-table-healer', siteId: 'clan-common', minimumRank: 'young-blood', title: 'Une place à préserver', text: 'La soigneuse de relève explique pourquoi la maison laisse le passage libre pour ceux qui reviennent blessés. Ce personnage et ce récit sont des créations locales du jeu, sans soin gratuit.' },
-  { id: 'artisan-object-history', participantId: 'market-table-artisan', siteId: 'market-halt', minimumRank: 'young-blood', title: 'Ce qu’un objet raconte', text: 'L’artisane des délégations distingue le récipient transmis de la prise personnelle. Posséder un objet ne donne pas l’histoire de son ancien porteur. Personnage et scène originaux.' },
-  { id: 'steward-after-chronicles', participantId: 'pit-table-attendant', siteId: 'pit-rest', minimumRank: 'young-blood', title: 'Après les Chroniques', text: 'Le préposé à la halte raconte le travail des personnes qui préparent les arènes. Les Chroniques sont des reconstitutions, distinctes des vraies chasses. Ce préposé est un personnage original.' },
-  { id: 'leader-weight-of-name', participantId: 'court-table-herald', siteId: 'council-gathering', minimumRank: 'elite', title: 'Le poids d’un nom', text: 'Le porte-parole décrit les obligations de la cour locale envers ses délégations. Il ne parle ni à la place du chef, ni au nom de tous les Yautja. Personnage et récit originaux du jeu.' },
+  { id: 'healer-empty-place', participantId: 'clan-table-healer', siteId: 'clan-common', minimumRank: 'young-blood', title: 'Une place à préserver', text: 'La soigneuse regarde le passage vers l’aile des soins. « Un chasseur est revenu par là, les lames encore sorties. Sa prise était perdue ; sa compagne le portait. Il voulait repartir. J’ai posé sa main sur la blessure pour qu’il sente ce que chaque mouvement lui coûtait. Il a enfin rangé ses lames. » Elle revient à sa coupe. « Ils ont repris la piste ensemble, après sa guérison. Je leur garde ce passage. »' },
+  { id: 'artisan-object-history', participantId: 'market-table-artisan', siteId: 'market-halt', minimumRank: 'young-blood', title: 'Ce qu’un objet raconte', text: 'L’artisane fait tourner sa coupe jusqu’à une réparation ancienne. « Ma formatrice a gardé ce récipient pendant trois expéditions. J’ai refait son bord ; elle m’a laissé sa coupe quand j’ai quitté son atelier. » Elle suit la jointure du doigt. « Sa chasse demeure la sienne. Quand je bois ici, je me rappelle comment elle éprouvait mes pièces : elle tirait sur chaque attache avant de prononcer mon nom. »' },
+  { id: 'steward-after-chronicles', participantId: 'pit-table-attendant', siteId: 'pit-rest', minimumRank: 'young-blood', title: 'Après les Chroniques', text: 'Le préposé à la halte écoute les chocs venus de la Fosse. « J’ai repris un combat des Chroniques jusqu’à connaître l’instant de chaque attaque. Puis, dehors, ma proie a changé de direction. J’attendais encore le coup appris ici. » Ses griffes s’arrêtent sur le bord de la table. « Depuis, je regarde ce que fait l’adversaire avant de chercher ce que je sais déjà. La Fosse m’a appris une distance. La chasse m’a forcé à la changer. »' },
+  { id: 'leader-weight-of-name', participantId: 'court-table-herald', siteId: 'council-gathering', minimumRank: 'elite', title: 'Le poids d’un nom', text: 'Le porte-parole laisse passer une délégation avant de reprendre son récit. « J’ai porté une demande de chasse à leurs anciens. Le chef m’avait confié sa parole, pas leurs chasseurs. Ils ont voulu connaître la route de retour avant de nous suivre. » Il regarde les armes des visiteurs qui s’éloignent. « J’ai dû revenir chercher une réponse. Prononcer le nom du chef ne m’autorisait pas à engager ce qu’il ne m’avait pas confié. »' },
 ] as const;
 export type CntlipMemoryIdV77 = typeof CNTLIP_MEMORIES_V77[number]['id'];
 export type CntlipRankV77 = 'youngling' | 'unblooded' | 'young-blood' | 'blooded' | 'elite' | 'elder' | 'ancient';
@@ -154,9 +155,9 @@ export function applyCntlipV77(raw: unknown, action: CntlipActionV77, context: C
     return result(false, false, 'Rejoins physiquement une table accueillante dans une zone sûre.');
   }
   if (action.type === 'learn') {
-    if (state.knownLore) return result(true, false, 'Les données connues et les usages locaux restent distincts.');
+    if (state.knownLore) return result(true, false, 'Tu connais déjà cette halte et les récits qui accompagnent le C’ntlip.');
     state.knownLore = true;
-    return result(true, true, 'C’ntlip : breuvage yautja. La recette de ce clan n’est pas un fait canonique.');
+    return result(true, true, 'Le C’ntlip est un breuvage ardent. Dans cette maison, il accompagne la halte et les récits de ceux qui reviennent. Tu peux écouter sans prendre de coupe.');
   }
   if (!context.seated) return result(false, false, 'Installe-toi à la table avant de préparer une coupe ou te reposer.');
   if (action.type === 'start-serving') {
@@ -193,7 +194,7 @@ export function applyCntlipV77(raw: unknown, action: CntlipActionV77, context: C
       state.memories.push({ memoryId: memory.id, servingNumber: pending.servingNumber, siteId: site.id });
       return result(true, true, memory.text, { outcome: 'shared-memory' });
     }
-    return result(true, true, 'Une coupe partagée avec les lieux ; aucun gain de combat, d’honneur ou de rang.', { outcome: 'sip' });
+    return result(true, true, 'Tu reposes la coupe. La chaleur âpre du C’ntlip demeure tandis que les bruits du lieu retrouvent leur place.', { outcome: 'sip' });
   }
   if (action.type === 'rest') {
     if (state.pending) return result(false, false, 'Termine ou interromps d’abord la préparation.');

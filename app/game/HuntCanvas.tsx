@@ -1,5 +1,6 @@
 "use client";
 
+import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
@@ -124,6 +125,7 @@ import type { YautjaDecalZoneV133 } from "./yautjaDecalsV133.ts";
 import { maskChromaticsForAppearanceV131, type ChromaticChannelV113 } from "./hunterChromaticsV113";
 import {
   ageTracks,
+  DEFAULT_AI_CONFIG,
   GUARDIAN_ADAPTATION,
   advanceScentField,
   calculateLineOfSightOcclusion,
@@ -331,11 +333,12 @@ import { markColorV146, markLayerV146, markStrokesV146 } from "./hunterMarksArtV
 import { HUNTER_SKIN_FILTERS_V114 } from "./hunterPaletteFiltersV114";
 import { SKIN_PATTERN_OPACITY, SKIN_PATTERN_TILE_SIZE, skinPatternPaint, type SkinPatternColors } from "./hunterSkinPatterns";
 import {
-  HOUND_MARK_SECONDS_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
+  HOUND_MARK_SECONDS_V147, HOUND_TARGET_RANGE_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
   houndOrderModeV147, houndOrdersV147, issueHoundOrderV147, houndStickOrderV147, nextHoundOrderV147,
-  pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147, snapshotHoundFieldV147,
+  killHonorV147, pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147,
+  retainHoundInjuryV147, snapshotHoundFieldV147,
   stepHoundFieldV147, type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
-  type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
+  type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147, type KillSourceV147,
 } from "./systems/huntingHoundsV147";
 import { BRECHE_HOUND_ID_V147, FIELD_HOUND_SPRITE_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
 import { renderAnimalAppearance } from "./animalAppearanceCanvas";
@@ -563,6 +566,8 @@ interface EnemyState extends Vec2 {
   waveActivationAt: number | null;
   /** Only actual new deaths receive this proof; legacy corpses are never invented. */
   riteDefeatedAt?: number;
+  /** Physical corpse retained for its companion author; no transfer is inferred. */
+  riteClaimantV18?: ExpeditionMemberId;
   riteIntegrityLossV112?: number;
   riteFallVelocity?: number;
   riteInvestigate?: { x:number; y:number; until:number };
@@ -776,6 +781,7 @@ function selectedHandWeapon(
 }
 
 interface AssetBank {
+  huntEffectsV209: HuntEffectSheetsV209;
   adultHydra?: HTMLImageElement | null;
   purgeGlyphAtlas?: HTMLImageElement | null;
   houndPortraitV147?: HTMLImageElement | null;
@@ -859,6 +865,8 @@ interface InputHub {
 }
 
 interface GameState {
+  /** Cosmetic transient only; an impact is never replayed on checkpoint restore. */
+  lastBossHitAtV209?: number;
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
   houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
@@ -2009,20 +2017,56 @@ function companionPlayerState(player: PlayerState, member: HuntCompanion): Playe
     dreadVelocities: Array.from({ length: 8 }, () => 0) };
 }
 
-/** Hostiles choose a physically visible escort, never a remote off-screen roster entry. */
+/** Selection and combat must use the same body's visual, thermal and local signals. */
+function regularEnemyContactV20(
+  state: GameState,
+  enemy: EnemyState,
+  target: Pick<PlayerState, "x" | "y" | "width" | "height" | "velocityX"> & { cloaked?: boolean },
+  companion = false,
+) {
+  const selfPosition = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+  const targetPosition = { x: target.x + target.width / 2, y: target.y + target.height / 2 };
+  const targetDistance = distance(selfPosition, targetPosition);
+  const detectionMultiplier = DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
+  const visionRange = (enemy.kind === "human" ? 590 : enemy.kind === "yautja" ? 680 : 440) * detectionMultiplier;
+  const cloakVisibility = target.cloaked
+    ? clamp(.04 + state.mud.cloakShimmer + Math.abs(target.velocityX) / 1350, .04, .68)
+    : 1;
+  const intactCovers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
+  const coverOcclusion = calculateLineOfSightOcclusion(selfPosition, targetPosition, intactCovers);
+  const structuralOcclusion = huntStructuralBarrierV94(selfPosition, targetPosition, state.world.platforms);
+  const targetOccluded = structuralOcclusion || coverOcclusion >= .9;
+  const targetInFront = (targetPosition.x >= selfPosition.x ? 1 : -1) === enemy.facing;
+  const facingVisibility = targetInFront ? 1 : targetDistance <= 145 ? .52 : .18;
+  const visualContact = clamp(1 - targetDistance / visionRange, 0, 1) * cloakVisibility *
+    (companion || target.cloaked ? 1 : state.camouflageV146 ?? 1) * facingVisibility *
+    (1 - coverOcclusion * .9) * (targetOccluded ? 0 : 1);
+  const thermalContact = enemy.kind === "human" ? 0 :
+    clamp(1 - targetDistance / (visionRange * 1.15), 0, 1) * (companion ? 1 : state.mud.thermalVisibility) *
+    (targetInFront ? 1 : .42) * (1 - coverOcclusion * .66) * (targetOccluded ? 0 : 1);
+  const vacuumSignal = state.world.missionId === ACHERON_VACUUM_MISSION && !companion
+    ? detectAcheronHunter(state, enemy, structuralOcclusion || coverOcclusion >= .72)
+    : null;
+  return { selfPosition, targetPosition, targetDistance, detectionMultiplier, intactCovers,
+    visualContact, thermalContact, vacuumSignal,
+    hasDirectContact: Math.max(visualContact, thermalContact * .82, vacuumSignal?.strength ?? 0) >= .34 };
+}
+
+/** A nearer but unperceived hunter cannot mask an exposed escort, or vice versa. */
 function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCompanion | null {
-  const self = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
-  const player = { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height / 2 };
-  const covers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
-  const playerVisible = !state.player.cloaked && huntInsertionLineOfSight(self, player, state.world, covers);
-  const playerDistance = playerVisible ? distance(self, player) : Infinity;
-  return (state.insertion?.companions ?? []).filter(member => {
-    const center = { x: member.x + member.width / 2, y: member.y + member.height / 2 };
-    const range = distance(self, center);
-    return member.status === 'active' && range < Math.min(460, playerDistance) &&
-      ((center.x - self.x) * enemy.facing >= 0 || range <= 145) &&
-      huntInsertionLineOfSight(self, center, state.world, covers);
-  }).sort((a, b) => distance(self, a) - distance(self, b))[0] ?? null;
+  if (!state.insertion?.companions.some(member => member.status === "active")) return null;
+  const playerContact = regularEnemyContactV20(state, enemy, state.player);
+  const playerDistance = playerContact.hasDirectContact ? playerContact.targetDistance : Infinity;
+  let selected: HuntCompanion | null = null;
+  let selectedDistance = Math.min(460, playerDistance);
+  for (const member of state.insertion?.companions ?? []) {
+    if (member.status !== "active") continue;
+    const contact = regularEnemyContactV20(state, enemy, member, true);
+    if (!contact.hasDirectContact || contact.targetDistance >= selectedDistance) continue;
+    selected = member;
+    selectedDistance = contact.targetDistance;
+  }
+  return selected;
 }
 
 function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number): void {
@@ -2035,7 +2079,7 @@ function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinit
   for (const strike of strikes) {
     const enemy = state.enemies.find(target => target.id === strike.enemyId && target.active && target.alive && !target.boss);
     if (!enemy) continue;
-    damageEnemy(state, mission, enemy, strike.damage, 'melee');
+    damageEnemy(state, mission, enemy, strike.damage, 'melee', strike.memberId);
     const member = state.insertion.companions.find(entry => entry.id === strike.memberId)!;
     emitNoise(state, 'melee', .46, 250, { x: member.x + member.width / 2, y: member.y + member.height / 2 }, member.id);
   }
@@ -2439,6 +2483,7 @@ function deserializeActiveHuntCheckpoint(
   }
 
   const checkpoint = snapshot.checkpoint;
+  if (checkpoint.houndFieldV147 !== undefined && !restoreHoundFieldV147(checkpoint.houndFieldV147)) return null;
   if (
     typeof checkpoint.phase !== "string" ||
     !ACTIVE_HUNT_PHASES.has(checkpoint.phase as HuntPhase) ||
@@ -2595,6 +2640,8 @@ function deserializeActiveHuntCheckpoint(
     !(checkpoint.enemies as JsonObject[]).every(enemy =>
       typeof enemy.id === "string" && typeof enemy.alive === "boolean" &&
       typeof enemy.active === "boolean" && isValidSerializedHuntActor(enemy) &&
+      (enemy.riteClaimantV18 === undefined || !enemy.alive && enemy.health === 0 && !enemy.boss &&
+        !!expeditionMember(enemy.riteClaimantV18) && isFiniteJsonNumber(enemy.riteDefeatedAt)) &&
       (enemy.pendingAttackTargetId === undefined || enemy.pendingAttackTargetId === 'hunter' || !!expeditionMember(enemy.pendingAttackTargetId))) ||
     !(checkpoint.projectiles as JsonObject[]).every(isValidSerializedHuntProjectile)
   ) return null;
@@ -2671,6 +2718,14 @@ function restoreCheckpoint(
   checkpoint: MissionCheckpointPayload,
   mode: "retry" | "resume" = "retry",
 ): GameState {
+  if (checkpoint.houndFieldV147 !== undefined) {
+    const savedHound = restoreHoundFieldV147(checkpoint.houndFieldV147);
+    const currentHound = state.houndFieldV147;
+    if (!savedHound || !currentHound || savedHound.houndId !== currentHound.houndId ||
+        (savedHound.aptitude && savedHound.aptitude !== currentHound.aptitude)) {
+      return { ...state, paused: true, message: "Le chien enregistré ne correspond pas à cette sortie ; reprise refusée.", messageTimer: 5 };
+    }
+  }
   const exploration = mergeExplorationProgress(state.exploration,
     explorationForMission(state.world.missionId, checkpoint.exploration));
   const worldBeforeCollapse = applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
@@ -2752,7 +2807,7 @@ function restoreCheckpoint(
     player.meleeCooldown = 0;
   }
 
-  const houndField = restoredHoundFieldV147(state, checkpoint);
+  const houndField = restoredHoundFieldV147(state, checkpoint, mode);
   return {
     ...state,
     insertion: restoredInsertion ?? state.insertion,
@@ -5631,6 +5686,17 @@ function renderGame(
   if (mission.id === PILOT_MISSION_ID) drawPilotBackdrop(context, cameraX);
   if (mission.id === ICE_MISSION_ID) drawIceRegionBackdrop(context, cameraX, assets.iceRegionTextures);
 
+  if (!reducedMotion) {
+    // Keep scattered motes attached to the landscape as the camera travels.
+    const spacing = 380;
+    const first = Math.floor(cameraX / spacing);
+    for (let i = first; i <= Math.ceil((cameraX + VIEW_WIDTH) / spacing); i++) {
+      const cycle = (state.elapsed * 0.55 + i * 0.27) % 1;
+      drawHuntEffectV209(context, assets.huntEffectsV209.ambiance, cycle,
+        (i + 0.5) * spacing, state.world.floorY - 115 - (i % 3) * 48, 210, 0.42);
+    }
+  }
+
   // World geometry and mission markers.
   context.fillStyle = palette.ground;
   context.fillRect(
@@ -6083,6 +6149,9 @@ function renderGame(
   }
 
   if (state.phase === "extraction") {
+    drawHuntEffectV209(context, assets.huntEffectsV209.extraction,
+      reducedMotion ? 0.5 : (state.elapsed * 0.8) % 1,
+      state.world.extraction.x, state.world.floorY - 78, 156, reducedMotion ? 0.28 : 0.62);
     drawDropShipExtraction(context, state, mission, palette, assets);
   }
 
@@ -6125,6 +6194,15 @@ function renderGame(
         );
         context.restore();
       }
+    }
+  }
+
+  if (!reducedMotion && state.bossDefeatedAt !== null) {
+    const age = state.elapsed - state.bossDefeatedAt;
+    if (age >= 0 && age < 0.85) {
+      drawHuntEffectV209(context, assets.huntEffectsV209["mort-boss"], age / 0.85,
+        state.boss.x + state.boss.width / 2, state.boss.y + state.boss.height / 2,
+        Math.max(120, state.boss.height * 1.7), 0.85);
     }
   }
 
@@ -6286,6 +6364,25 @@ function renderGame(
         enemy.facing,
       );
     }
+    if (enemy.boss && enemy.alive) {
+      const centerX = enemy.x + enemy.width / 2;
+      const centerY = enemy.y + enemy.height / 2;
+      const size = Math.max(95, enemy.height * 1.4);
+      if (enemy.telegraph > 0) {
+        const attack = mission.boss.attacks.find(entry => entry.id === enemy.pendingAttackId);
+        const duration = Math.max(0.12, (attack?.telegraphMs ?? 750) / 1000);
+        drawHuntEffectV209(context, assets.huntEffectsV209["annonce-attaque"],
+          reducedMotion ? 0.65 : 1 - enemy.telegraph / duration, centerX, centerY, size, 0.6 * alpha);
+      }
+      if (!reducedMotion && state.lastBossHitAtV209 !== undefined) {
+        const age = state.elapsed - state.lastBossHitAtV209;
+        if (age >= 0 && age < 0.32) {
+          drawHuntEffectV209(context, assets.huntEffectsV209.impact, age / 0.32,
+            centerX, centerY, size * 0.8, 0.78 * alpha);
+        }
+      }
+    }
+
     const decoy = enemy.boss ? state.bossMechanics.audioDecoy : undefined;
     if (enemy.alive && decoy?.target && decoy.untilSeconds > state.elapsed) {
       context.save();
@@ -7310,9 +7407,9 @@ function hurtPlayer(
     addHonor(
       state,
       "second-wind",
-      "Second Wind déclenché",
-      -10,
-      "violation",
+      "Soin d’urgence au médicomp",
+      0,
+      "objective",
     );
     announce(state, "SECOND WIND — le Medicomp te maintient dans la chasse.", 4);
     return;
@@ -7482,14 +7579,19 @@ function updateHuntRitesV77(state:GameState,delta:number):void {
   if(state.riteMenuCorpseId&&!huntRiteMenuSnapshotV77(state.huntRites,context.actor,state.riteMenuCorpseId,true,riteRuntimeOptionsV112(state))?.open)state.riteMenuCorpseId=null;
   updateCorpseDiscoveryV112(state);
 }
+/** Radio is part of these campaign factions' equipment, not a species sense. */
+function enemyUsesContactRadio(enemy: EnemyState): boolean {
+  const group = enemyCoordinationGroup(enemy.archetype, enemy.kind);
+  return enemy.kind !== "beast" && (group === "human" || group === "bad-blood" || group === "automaton");
+}
+
 function discoveryActorsV112(enemies:readonly EnemyState[]):DiscoveryActorV112[] {
   return enemies.map(enemy=>{
     const definition=ecologyV8EnemyForId(enemy.archetype);
-    const group=enemyCoordinationGroup(enemy.archetype,enemy.kind);
     return {id:enemy.id,kind:enemy.kind,factionId:enemy.factionId,
       x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2,
       alive:enemy.alive,active:enemy.active,boss:enemy.boss,
-      radio:enemy.kind!=="beast"&&(group==="human"||group==="bad-blood"||group==="automaton"),
+      radio:enemyUsesContactRadio(enemy),
       animalResponse:animalCorpseResponseV112(definition?definition.role+" "+definition.name:enemy.archetype)};
   });
 }
@@ -7611,12 +7713,14 @@ function damageEnemy(
   mission: MissionDefinition,
   enemy: EnemyState,
   amount: number,
-  source: "melee" | "weapon",
+  source: KillSourceV147,
+  attacker: "player" | "hound" | ExpeditionMemberId = source === "hound" ? "hound" : "player",
 ): void {
   if (!enemy.alive || !enemy.active) return;
   const appliedAmount =
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
-  enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source);
+  // Keep the existing tissue-damage balance for bites; attribution is a separate fact.
+  enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source === "hound" ? "weapon" : source);
   if (enemy.boss && mission.id === "swamp-hydra") {
     const previousHeads = enemy.hydraHeads ?? initialHydraVitals(enemy.health);
     enemy.hydraHitHead = previousHeads.target;
@@ -7630,6 +7734,7 @@ function damageEnemy(
   } else {
     enemy.health -= appliedAmount;
   }
+  if (enemy.boss && appliedAmount > 0) state.lastBossHitAtV209 = state.elapsed;
   enemy.hitFlash = 0.12;
   spawnGore(state, enemy, "hit");
 
@@ -7652,7 +7757,9 @@ function damageEnemy(
 
   enemy.health = 0;
   enemy.alive = false;
+  const companion = expeditionMember(attacker);
   if(!enemy.boss){enemy.riteDefeatedAt=state.elapsed;enemy.riteFallVelocity=0;
+    if(companion)enemy.riteClaimantV18=companion.id;
     const context=riteContextV77(state),proof=context.prey.find(p=>p.id===enemy.id);
     if(proof)state.huntRites=registerRitePreyV77(state.huntRites,proof,context).state;
   }
@@ -7661,7 +7768,18 @@ function damageEnemy(
       ? 0.85
       : 0;
   spawnGore(state, enemy, "kill");
+  if (companion && !enemy.boss) {
+    // The party cleared this threat, but the hunter did not make this kill.
+    // Keep a factual report through the existing checkpoint/result journal;
+    // no personal trophy, rite or kill statistic is inferred from that support.
+    state.supportKills += 1;
+    addHonor(state, `companion-kill-${enemy.id}`,
+      `${companion.name} a abattu ${riteSourceLabelV77(enemy.archetype)}.`, 0, "objective");
+    return;
+  }
   state.kills += 1;
+  const killHonor = killHonorV147({ enemyId: enemy.id, boss: enemy.boss,
+    targetName: mission.targetName, source: attacker === "hound" ? "hound" : source });
   if (enemy.boss) {
     state.energyWeaponsLocked = false;
     state.bossDefeatedAt = state.elapsed;
@@ -7671,13 +7789,7 @@ function damageEnemy(
       mission,
       objectiveByKind(mission, "boss")?.id,
     );
-    addHonor(
-      state,
-      "boss-honorable-kill",
-      `Victoire sur ${mission.targetName}`,
-      source === "melee" ? 18 : 10,
-      source === "melee" ? "duel" : "honorable-kill",
-    );
+    addHonor(state, killHonor.id, killHonor.label, killHonor.value, killHonor.kind);
     announce(
       state,
       `${mission.targetName} est vaincu. Intégrité du trophée ${anatomyIntegrityV112(enemy.riteIntegrityLossV112)} %. Réclame le trophée avec [E].`,
@@ -7730,13 +7842,7 @@ function damageEnemy(
       });
     }
     state.supportKills += 1;
-    addHonor(
-      state,
-      `kill-${enemy.id}`,
-      source === "melee" ? "Mise à mort rapprochée" : "Proie neutralisée",
-      source === "melee" ? 3 : 1,
-      "honorable-kill",
-    );
+    addHonor(state, killHonor.id, killHonor.label, killHonor.value, killHonor.kind);
   }
 }
 
@@ -8138,7 +8244,7 @@ function updatePlayerMeleeCombat(
     player.aerialBoostUsed = false;
   }
   if (connected && attack.isExecution) {
-    announce(state, "Exécution accomplie : prise honorable confirmée.", 1.8);
+    announce(state, "Exécution accomplie : adversaire abattu.", 1.8);
   } else if (connected && attack.kind === "riposte") {
     announce(state, "Riposte des lames réussie.", 1.2, "routine");
   }
@@ -8160,6 +8266,7 @@ function stepEnemyMeleeHitReaction(
   delta: number,
   minimumX: number,
   maximumX: number,
+  world: WorldBlueprint,
 ): boolean {
   const hitStunSeconds = Number.isFinite(enemy.hitStunSeconds)
     ? Math.max(0, enemy.hitStunSeconds)
@@ -8188,13 +8295,6 @@ function stepEnemyMeleeHitReaction(
   }
 
   const reactionDelta = Math.max(0, delta);
-  enemy.x = clamp(
-    enemy.x + knockbackVelocityX * reactionDelta,
-    minimumX,
-    maximumX,
-  );
-  enemy.knockbackVelocityX =
-    knockbackVelocityX * Math.exp(-8.5 * reactionDelta);
   const verticalReaction = stepHuntMeleeVerticalReaction(
     {
       y: enemy.y,
@@ -8203,9 +8303,18 @@ function stepEnemyMeleeHitReaction(
     },
     reactionDelta,
   );
-  enemy.y = verticalReaction.state.y;
-  enemy.knockbackVelocityY = verticalReaction.state.velocityY;
-  enemy.knockbackRestY = verticalReaction.state.restY;
+  // A hit reaction returns before normal locomotion. Resolve the entire body
+  // here as well, so the force of a real strike cannot bypass solid geometry.
+  const moved = resolvePlatformMotion({ ...enemy, velocityX: knockbackVelocityX,
+    velocityY: verticalReaction.state.velocityY }, {
+    x: clamp(enemy.x + knockbackVelocityX * reactionDelta, minimumX, maximumX),
+    y: verticalReaction.state.y,
+  }, world.platforms, world.floorY);
+  enemy.x = moved.x;
+  enemy.y = moved.y;
+  enemy.knockbackVelocityX = moved.hitWall ? 0 : knockbackVelocityX * Math.exp(-8.5 * reactionDelta);
+  enemy.knockbackVelocityY = moved.velocityY;
+  enemy.knockbackRestY = moved.grounded ? moved.y : verticalReaction.state.restY;
   enemy.velocityX = enemy.knockbackVelocityX;
   enemy.hitStunSeconds = Math.max(0, hitStunSeconds - delta);
   enemy.telegraph = 0;
@@ -9857,6 +9966,29 @@ function regularEnemyAttackRequest(
   };
 }
 
+/** A nearby object is a ranged threat only while its visible flight approaches this body. */
+function perceivesIncomingProjectileV19(
+  state: GameState,
+  enemy: EnemyState,
+  covers: WorldBlueprint["covers"],
+): boolean {
+  const self = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+  return state.projectiles.some((projectile) => {
+    if (projectile.hostile || projectile.spentPickup || projectile.damage <= 0 || projectile.life <= 0) return false;
+    const range = distance(self, projectile);
+    if (range > 260 || ((projectile.x - self.x) * enemy.facing < 0 && range > 145) ||
+        calculateLineOfSightOcclusion(self, projectile, covers) >= .9 ||
+        huntStructuralBarrierV94(self, projectile, state.world.platforms)) return false;
+    const horizon = Math.min(.5, projectile.life);
+    // The existing swept hitbox also rejects shots passing above or away from
+    // the observer. The small margin allows a reaction to a visible near miss.
+    return sweptProjectileImpactTime(projectile, {
+      x: projectile.x + projectile.velocityX * horizon,
+      y: projectile.y + projectile.velocityY * horizon,
+    }, projectile.radius + 20, enemy) !== null;
+  });
+}
+
 function updateRegularEnemy(
   state: GameState,
   enemy: EnemyState,
@@ -9897,6 +10029,7 @@ function updateRegularEnemy(
       delta,
       Math.max(0, enemy.patrolLeft - 90),
       Math.min(state.world.width - enemy.width, enemy.patrolRight + 90),
+      state.world,
     )
   ) {
     return;
@@ -9940,62 +10073,18 @@ function updateRegularEnemy(
   const ecologyProfile = ecologyDefinition
     ? ecologyV8RuntimeProfile(ecologyDefinition)
     : null;
-  const selfPosition = {
-    x: enemy.x + enemy.width / 2,
-    y: enemy.y + enemy.height / 2,
+  const { selfPosition, targetPosition, targetDistance, detectionMultiplier,
+    intactCovers, visualContact, thermalContact, vacuumSignal } =
+    regularEnemyContactV20(state, enemy, player, !!targetCompanion);
+  const rangedAttack = enemy.kind === "human" || ecologyProfile?.attackStyle === "ranged";
+  const meleeRange = enemy.width * 0.8 + player.width * 0.55 + 52;
+  const defaultAiConfig = DEFAULT_AI_CONFIG[enemy.kind];
+  const aiConfig = rangedAttack ? defaultAiConfig : {
+    ...defaultAiConfig,
+    // The approach stop must be inside the actual strike envelope. A melee
+    // hunter must not hold permanently beyond the reach of its own blades.
+    preferredRange: Math.min(defaultAiConfig.preferredRange, meleeRange / 1.2),
   };
-  const targetPosition = {
-    x: player.x + player.width / 2,
-    y: player.y + player.height / 2,
-  };
-  const targetDistance = distance(selfPosition, targetPosition);
-  const detectionMultiplier =
-    DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
-  const visionRange =
-    (enemy.kind === "human" ? 590 : enemy.kind === "yautja" ? 680 : 440) *
-    detectionMultiplier;
-  const cloakVisibility = player.cloaked
-    ? clamp(
-        0.04 +
-          state.mud.cloakShimmer +
-          Math.abs(player.velocityX) / 1_350,
-        0.04,
-        0.68,
-      )
-    : 1;
-  const coverOcclusion = calculateLineOfSightOcclusion(
-    selfPosition,
-    targetPosition,
-    state.world.covers.filter(
-      (cover) => !state.brokenPillarIds.has(cover.id),
-    ),
-  );
-  const structuralOcclusion = huntStructuralBarrierV94(selfPosition, targetPosition, state.world.platforms);
-  const targetDirection =
-    targetPosition.x >= selfPosition.x ? 1 : -1;
-  const targetInFront = targetDirection === enemy.facing;
-  const facingVisibility = targetInFront
-    ? 1
-    : targetDistance <= 145
-      ? 0.52
-      : 0.18;
-  const visualContact =
-    clamp(1 - targetDistance / visionRange, 0, 1) *
-    cloakVisibility *
-    (player.cloaked ? 1 : state.camouflageV146 ?? 1) *
-    facingVisibility *
-    (1 - coverOcclusion * 0.9) * (structuralOcclusion ? 0 : 1);
-  const vacuumSignal = mission.id === ACHERON_VACUUM_MISSION && !targetCompanion
-    ? detectAcheronHunter(state, enemy, structuralOcclusion || coverOcclusion >= 0.72)
-    : null;
-  const thermalContact =
-    enemy.kind === "human"
-      ? 0
-      : clamp(1 - targetDistance / (visionRange * 1.15), 0, 1) *
-        (targetCompanion ? 1 : state.mud.thermalVisibility) *
-        (targetInFront ? 1 : 0.42) *
-        (1 - coverOcclusion * 0.66) * (structuralOcclusion ? 0 : 1);
-
   const wind = sampleWind(state.world.wind, state.elapsed, selfPosition.x);
   let heardNoise: ReturnType<typeof perceivedNoise> = null;
   for (const noise of state.noiseEvents) {
@@ -10010,8 +10099,9 @@ function updateRegularEnemy(
           : enemy.kind === "yautja"
             ? 1.15
             : 1) * detectionMultiplier,
-      occlusion: podNoise ? calculateLineOfSightOcclusion(selfPosition, noise,
-        state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id))) : coverOcclusion,
+      // The sound stays where it was emitted even after its owner moves.
+      occlusion: Math.max(calculateLineOfSightOcclusion(selfPosition, noise, intactCovers),
+        huntStructuralBarrierV94(selfPosition, noise, state.world.platforms) ? 1 : 0),
       wind,
     });
     if (
@@ -10028,6 +10118,18 @@ function updateRegularEnemy(
     enemy.kind === "beast" ? 280 : 190,
     state.elapsed,
   );
+  const senderUsesRadio = enemyUsesContactRadio(enemy);
+  const contactCall: NoiseEvent = {
+    id: `contact-call:${enemy.id}:${state.elapsed}`,
+    sourceId: enemy.id,
+    kind: "vocalization",
+    ...selfPosition,
+    loudness: 0.62,
+    radius: 520,
+    createdAtSeconds: state.elapsed,
+    durationSeconds: 0.8,
+    highFrequency: 0.5,
+  };
   const alliesInRange = state.enemies
     .filter(
       (ally) =>
@@ -10040,6 +10142,19 @@ function updateRegularEnemy(
           y: ally.y + ally.height / 2,
         }) <= 540,
     )
+    .filter((ally) => {
+      if (senderUsesRadio && enemyUsesContactRadio(ally)) return true;
+      if (state.world.missionId === ACHERON_VACUUM_MISSION) return false;
+      const position = { x: ally.x + ally.width / 2, y: ally.y + ally.height / 2 };
+      return perceivedNoise(contactCall, {
+        position,
+        elapsedSeconds: state.elapsed,
+        hearingMultiplier: (ally.kind === "beast" ? 1.28 : ally.kind === "yautja" ? 1.15 : 1) * detectionMultiplier,
+        occlusion: Math.max(calculateLineOfSightOcclusion(selfPosition, position, intactCovers),
+          huntStructuralBarrierV94(selfPosition, position, state.world.platforms) ? 1 : 0),
+        wind: sampleWind(state.world.wind, state.elapsed, position.x),
+      }) !== null;
+    })
     .map((ally) => ally.id);
   const nearbyCovers = state.world.covers
     .filter(
@@ -10100,20 +10215,16 @@ function updateRegularEnemy(
     trackPosition: track.newest
       ? { x: track.newest.x, y: track.newest.y }
       : null,
-    underRangedThreat: state.projectiles.some(
-      (projectile) =>
-        !projectile.hostile &&
-        Math.abs(projectile.x - selfPosition.x) < 260,
-    ),
+    underRangedThreat: perceivesIncomingProjectileV19(state, enemy, intactCovers),
     alliesInRange,
     alliesEngaged: alliesInRange.filter(
       (allyId) => state.aiBrains[allyId]?.mode === "engage",
     ).length,
     nearbyCovers,
-  });
+  }, aiConfig);
   state.aiBrains[enemy.id] = aiStep.brain;
 
-  if (aiStep.raisedAlert) {
+  if (aiStep.raisedAlert && aiStep.brain.lastKnownTarget) {
     queueSound(state, "enemy-alert");
     emitNoise(
       state,
@@ -10124,11 +10235,16 @@ function updateRegularEnemy(
       enemy.id,
     );
     for (const allyId of aiStep.brain.alertedAllyIds) {
-      const allyBrain = state.aiBrains[allyId];
-      if (!allyBrain) continue;
+      const ally = state.enemies.find((candidate) => candidate.id === allyId);
+      if (!ally) continue;
+      const allyBrain = state.aiBrains[allyId] ?? createAiBrain(allyId, ally.kind);
       state.aiBrains[allyId] = receiveAiAlert(
         allyBrain,
-        targetPosition,
+        // A radio report carries the sender's last observation. A local cry
+        // only draws an unequipped receiver toward the caller, not hidden prey.
+        senderUsesRadio && enemyUsesContactRadio(ally)
+          ? aiStep.brain.lastKnownTarget
+          : selfPosition,
         aiStep.brain.alertedAllyIds,
       );
     }
@@ -10163,10 +10279,7 @@ function updateRegularEnemy(
   enemy.velocityX =
     moveIntent * enemy.moveSpeed * (inspectingRite ? ecosystemReaction?.response==="avoid" ? .7 : .3 : aiStep.intent.speedMultiplier) *
     (1-localCorpseFear*.4);
-  const rangedAttack =
-    enemy.kind === "human" || ecologyProfile?.attackStyle === "ranged";
-  const meleeRange = enemy.width * 0.8 + player.width * 0.55 + 52;
-  const attackTargetVisible = !state.insertion?.companions.length || Math.max(visualContact, thermalContact * .82) >= .34;
+  const attackTargetVisible = aiStep.hasDirectContact;
   const wantsAttack = !inspectingRite && !investigatingInsertion && !lostCompanionTarget && attackTargetVisible && (
     aiStep.intent.action === "attack" ||
     aiStep.intent.action === "suppress");
@@ -10185,7 +10298,7 @@ function updateRegularEnemy(
     },
     {
       deltaSeconds: delta,
-      cancelled: inspectingRite || investigatingInsertion || lostCompanionTarget || Boolean(lockedTargetId && !attackTargetVisible),
+      cancelled: inspectingRite || investigatingInsertion || lostCompanionTarget || !attackTargetVisible || aiStep.intent.action === "retreat",
       request: requestedAttackId
         ? regularEnemyAttackRequest(enemy, requestedAttackId)
         : null,
@@ -10194,7 +10307,7 @@ function updateRegularEnemy(
   enemy.attackCooldown = attackStep.state.cooldownSeconds;
   enemy.telegraph = attackStep.state.telegraphSeconds;
   enemy.pendingAttackId = attackStep.state.pendingAttackId;
-  if (enemy.pendingAttackId && !wasPendingAttack && state.insertion?.companions.length)
+  if (enemy.pendingAttackId && !wasPendingAttack)
     enemy.pendingAttackTargetId = targetCompanion?.id ?? 'hunter';
   else if (!enemy.pendingAttackId) enemy.pendingAttackTargetId = undefined;
   if (attackStep.immobilized) {
@@ -10250,9 +10363,12 @@ function updateRegularEnemy(
   const nextX = clamp(enemy.x + enemy.velocityX * delta,
     investigatingInsertion ? Math.min(movementLeash.left, investigationPoint.x - enemy.width / 2) : movementLeash.left,
     investigatingInsertion ? Math.max(movementLeash.right, investigationPoint.x + enemy.width / 2) : movementLeash.right);
-  if (investigatingInsertion) {
+  if (investigatingInsertion || !ecologyProfile || ecologyProfile.mobility === "ground") {
     const moved = resolvePlatformMotion({ ...enemy, velocityY: 0 }, { x: nextX, y: enemy.y }, state.world.platforms, state.world.floorY);
     enemy.x = moved.x; enemy.velocityX = moved.velocityX;
+    if (moved.hitWall && aiStep.brain.mode === "patrol") {
+      state.aiBrains[enemy.id] = { ...state.aiBrains[enemy.id], searchDirection: moveIntent > 0 ? -1 : 1 };
+    }
   } else enemy.x = nextX;
   if (ecologyProfile?.mobility === "flying") {
     const flightPhase = state.elapsed * 2.1 + enemy.id.length * 0.47;
@@ -10522,6 +10638,58 @@ function heardBossAudioDecoys(state: GameState, position: { x: number; y: number
   });
 }
 
+/** The Pariah retains his authored combat phases, but needs an actual sensor or sound cue. */
+function pariahHunterContactV19(state: GameState, delta: number) {
+  const boss = state.boss, player = state.player;
+  const self = { x: boss.x + boss.width / 2, y: boss.y + boss.height / 2 };
+  const target = { x: player.x + player.width / 2, y: player.y + player.height / 2 };
+  const range = distance(self, target);
+  const detection = DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
+  const visionRange = 680 * detection;
+  const covers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
+  const occlusion = calculateLineOfSightOcclusion(self, target, covers);
+  const blocked = occlusion >= .9 || huntStructuralBarrierV94(self, target, state.world.platforms);
+  const inFront = (target.x - self.x) * boss.facing >= 0;
+  const cloakVisibility = player.cloaked
+    ? clamp(.04 + state.mud.cloakShimmer + Math.abs(player.velocityX) / 1350, .04, .68)
+    : 1;
+  const visualContact = blocked ? 0 : clamp(1 - range / visionRange, 0, 1) * cloakVisibility *
+    (player.cloaked ? 1 : state.camouflageV146 ?? 1) * (inFront ? 1 : range <= 145 ? .52 : .18) *
+    (1 - occlusion * .9);
+  const thermalContact = blocked ? 0 : clamp(1 - range / (visionRange * 1.15), 0, 1) *
+    state.mud.thermalVisibility * (inFront ? 1 : .42) * (1 - occlusion * .66);
+  let heardNoise: ReturnType<typeof perceivedNoise> = null;
+  const wind = sampleWind(state.world.wind, state.elapsed, self.x);
+  for (const noise of state.noiseEvents) {
+    if (noise.sourceId !== "hunter") continue;
+    const heard = perceivedNoise(noise, { position: self, elapsedSeconds: state.elapsed,
+      hearingMultiplier: 1.15 * detection, wind,
+      occlusion: Math.max(calculateLineOfSightOcclusion(self, noise, covers),
+        huntStructuralBarrierV94(self, noise, state.world.platforms) ? 1 : 0) });
+    if (heard && (!heardNoise || heard.strength > heardNoise.strength)) heardNoise = heard;
+  }
+  const contact = stepAiBrain(state.aiBrains[boss.id] ?? createAiBrain(boss.id, "yautja"), {
+    deltaSeconds: delta, elapsedSeconds: state.elapsed, self, target,
+    healthRatio: boss.health / boss.maxHealth, visualContact, thermalContact, heardNoise,
+    scentStrength: 0, scentDirection: 0, trackStrength: 0, trackPosition: null,
+    underRangedThreat: false, alliesInRange: [], alliesEngaged: 0, nearbyCovers: [],
+  }, { ...DEFAULT_AI_CONFIG.yautja, fleeHealthRatio: 0 });
+  // This existing checkpoint-owned record keeps the last observation on resume.
+  // His low-health duel/purge commitment remains the local encounter's decision.
+  state.aiBrains[boss.id] = contact.brain;
+  return contact;
+}
+
+function movePariahOnGroundV19(state: GameState, desiredX: number): void {
+  const boss = state.boss;
+  const moved = resolvePlatformMotion({ ...boss, velocityY: 0 }, {
+    x: clamp(desiredX, boss.patrolLeft, boss.patrolRight), y: boss.y,
+  }, state.world.platforms, state.world.floorY);
+  boss.x = moved.x;
+  boss.velocityX = moved.velocityX;
+  emitEnemyFootprint(state, boss);
+}
+
 function updateBoss(
   state: GameState,
   mission: MissionDefinition,
@@ -10562,6 +10730,7 @@ function updateBoss(
       delta,
       boss.patrolLeft,
       boss.patrolRight,
+      state.world,
     );
   const guardianAdaptation =
     state.bossMechanics.missionId === "ruins-ancient-guardian"
@@ -10590,7 +10759,11 @@ function updateBoss(
     x: player.x + player.width / 2,
     y: player.y + player.height / 2,
   };
-  const dx = playerCenter.x - bossCenter.x;
+  const pariahContact = state.bossMechanics.missionId === "volcano-bad-blood" && boss.alive
+    ? pariahHunterContactV19(state, delta) : null;
+  const pariahContactLost = pariahContact !== null && !pariahContact.hasDirectContact;
+  const knownTarget = pariahContact ? pariahContact.brain.lastKnownTarget : playerCenter;
+  const dx = knownTarget ? knownTarget.x - bossCenter.x : 0;
   const bossCoverOcclusion = calculateLineOfSightOcclusion(
     bossCenter,
     playerCenter,
@@ -10610,8 +10783,8 @@ function updateBoss(
     elapsedSeconds: state.elapsed,
     healthRatio: boss.health / boss.maxHealth,
     disabledHydraAttacks: boss.hydraHeads ? disabledHydraAttacks(boss.hydraHeads) : undefined,
-    distanceToPlayer: distance(bossCenter, playerCenter),
-    lineOfSight:
+    distanceToPlayer: knownTarget ? distance(bossCenter, knownTarget) : Infinity,
+    lineOfSight: pariahContact ? pariahContact.hasDirectContact :
       !guardianContactLost &&
       Math.abs(dx) < 900 &&
       bossCoverOcclusion < 0.72 &&
@@ -10638,7 +10811,12 @@ function updateBoss(
         ),
         sequence: bossMechanicsBeforeStep.sequence,
       } as BossMechanicState)
-    : mechanicStep.state;
+    : pariahContactLost
+      ? ({ ...mechanicStep.state,
+          attackCooldownSeconds: Math.max(0, bossMechanicsBeforeStep.attackCooldownSeconds - delta),
+          sequence: bossMechanicsBeforeStep.sequence,
+        } as BossMechanicState)
+      : mechanicStep.state;
   state.bossVulnerabilityMultiplier =
     mechanicStep.decision.vulnerabilityMultiplier;
   state.bossThermalVisibility = mechanicStep.decision.thermalVisibility;
@@ -10918,6 +11096,17 @@ function updateBoss(
     emitEnemyFootprint(state, boss);
     return;
   }
+  if (pariahContactLost) {
+    boss.pendingAttackId = null;
+    boss.telegraph = 0;
+    const targetX = knownTarget ? knownTarget.x - boss.width / 2 : boss.x;
+    const offset = targetX - boss.x;
+    const movement = clamp(offset, -boss.moveSpeed * .58 * delta, boss.moveSpeed * .58 * delta);
+    if (Math.abs(offset) > 1) boss.facing = offset > 0 ? 1 : -1;
+    boss.velocityX = delta > 0 ? movement / delta : 0;
+    movePariahOnGroundV19(state, boss.x + movement);
+    return;
+  }
   if (guardianContactLost && boss.pendingAttackId) {
     boss.pendingAttackId = null;
     boss.telegraph = 0;
@@ -11011,12 +11200,12 @@ function updateBoss(
     }
   }
 
-  boss.x = clamp(
-    boss.x + boss.velocityX * delta,
-    boss.patrolLeft,
-    boss.patrolRight,
-  );
-  emitEnemyFootprint(state, boss);
+  if (pariahContact) {
+    movePariahOnGroundV19(state, boss.x + boss.velocityX * delta);
+  } else {
+    boss.x = clamp(boss.x + boss.velocityX * delta, boss.patrolLeft, boss.patrolRight);
+    emitEnemyFootprint(state, boss);
+  }
   if (
     mission.id === "ice-cryostalker" &&
     Math.abs(boss.velocityX) > 500
@@ -11594,34 +11783,70 @@ function attachHoundV147(state: GameState, hound: HoundV147): void {
 }
 
 /** Checkpoint field of the same hound; otherwise the live one (old checkpoints). */
-function restoredHoundFieldV147(state: GameState, checkpoint: MissionCheckpointPayload): HoundFieldV147 | undefined {
+function restoredHoundFieldV147(
+  state: GameState, checkpoint: MissionCheckpointPayload, mode: "retry" | "resume",
+): HoundFieldV147 | undefined {
   if (!state.houndFieldV147) return undefined;
   if (!checkpoint.houndFieldV147) return state.houndFieldV147;
   const field = restoreHoundFieldV147(checkpoint.houndFieldV147);
   const original = state.houndFieldV147;
   if (!field || field.houndId !== original.houndId || (field.aptitude && field.aptitude !== original.aptitude)) return original;
   if (!field.aptitude && original.aptitude) field.aptitude = original.aptitude;
-  return field;
+  // A cold resume restores the recorded commands and health. Restarting an
+  // earlier checkpoint in the same hunt cannot undo a real wound or death.
+  return mode === "retry" ? retainHoundInjuryV147(field, original) : field;
 }
 
 /** Height above the floor a hound can still reach with a bite or a push (proposé). */
 const HOUND_REACH_ABOVE_FLOOR_V147 = 60;
+/** Ground body beneath the existing 54 px silhouette; this controller cannot climb. */
+const HOUND_GROUND_BODY_V147 = { width: 60, height: 54 };
+
+function houndSightV147(state: GameState, target: { x: number; y: number },
+  from = state.houndFieldV147 && { x: state.houndFieldV147.x, y: state.houndFieldV147.y - 27 }): boolean {
+  return !!from && distance(from, target) <= HOUND_TARGET_RANGE_V147 &&
+    huntInsertionLineOfSight(from, target, state.world,
+      state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)));
+}
+
+function resolveHoundMotionV147(state: GameState, from: { x: number; y: number },
+  desired: { x: number; y: number }): { x: number; y: number } {
+  const { width, height } = HOUND_GROUND_BODY_V147;
+  const body = { x: from.x - width / 2, y: from.y - height, width, height,
+    velocityX: desired.x - from.x, velocityY: 0 };
+  const motion = resolvePlatformMotion(body,
+    { x: clamp(desired.x, width / 2, state.world.width - width / 2) - width / 2,
+      y: state.world.floorY - height }, state.world.platforms, state.world.floorY);
+  return { x: motion.x + width / 2, y: motion.y + height };
+}
 
 /**
  * Prey the hound may work on. The hound stays on the ground: every position
- * is projected onto the floor, and only prey standing near the floor can be
- * driven or bitten (tracking follows the scent below any prey). The mission's
- * target (boss) can be tracked but never driven or attacked: the duel belongs
- * to the hunter (proposé).
+ * is projected onto the floor, and only observed prey standing near the floor
+ * can be driven or bitten. Tracking may follow a real surviving footprint;
+ * that clue never reveals the hidden animal's present position. The mission's
+ * target remains reserved for the hunter by this campaign's support rules.
  */
 function houndPreyV147(state: GameState, tracking: boolean, attackTargetId: string | null = null): FieldPreyV147[] {
   const floor = state.world.floorY;
-  return state.enemies
-    .filter(enemy => enemy.id === attackTargetId && !enemy.alive ||
-      enemy.active && enemy.alive && (tracking ||
-        !enemy.boss && floor - (enemy.y + enemy.height) <= HOUND_REACH_ABOVE_FLOOR_V147))
-    .map(enemy => ({ id: enemy.id, x: enemy.x + enemy.width / 2, y: floor, alive: enemy.alive,
-      trailAge: Math.max(0, state.elapsed - enemy.lastTrackAt) }));
+  return state.enemies.flatMap((enemy): FieldPreyV147[] => {
+    if (!enemy.active || !enemy.alive && enemy.id !== attackTargetId) return [];
+    const center = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+    const visible = houndSightV147(state, center);
+    if (visible && (tracking || !enemy.boss &&
+        Math.abs(floor - (enemy.y + enemy.height)) <= HOUND_REACH_ABOVE_FLOOR_V147)) {
+      return [{ id: enemy.id, x: center.x, y: floor, alive: enemy.alive, trailAge: 0 }];
+    }
+    if (!tracking || !enemy.alive) return [];
+    const trace = state.tracks.filter(track => track.sourceId === enemy.id &&
+      state.elapsed >= track.createdAtSeconds && state.elapsed - track.createdAtSeconds < track.lifetimeSeconds &&
+      Math.abs(floor - track.y) <= HOUND_REACH_ABOVE_FLOOR_V147 &&
+      !state.houndFieldV147?.markedIds.includes(`trail:${track.id}`) &&
+      houndSightV147(state, { x: track.x, y: track.y - 12 }))
+      .sort((a, b) => b.createdAtSeconds - a.createdAtSeconds)[0];
+    return trace ? [{ id: enemy.id, x: trace.x, y: floor, alive: true,
+      trailAge: state.elapsed - trace.createdAtSeconds, trailId: `trail:${trace.id}` }] : [];
+  });
 }
 
 const houndOrderDefinitionV147 = (order: HoundOrderIdV147, aptitude?: HoundAptitudeV147) =>
@@ -11634,12 +11859,19 @@ function updateHoundV147(
 ): void {
   let field = state.houndFieldV147;
   const hound = state.houndV147;
-  if (!field || !hound) { input.pressed.delete("houndOrder"); return; }
+  if (!field || !hound || state.paused || state.player.health <= 0 || state.phase === "dead" || state.phase === "finished") {
+    input.pressed.delete("houndOrder"); return;
+  }
   const player = { x: state.player.x + state.player.width / 2, y: state.world.floorY };
   const cycled = consume(input, "houndOrder");
   if (cycled || directOrder) {
     const target = pickHoundTargetV147(
-      { x: player.x, y: player.y, facing: state.player.facing }, houndPreyV147(state, false));
+      { x: player.x, y: player.y, facing: state.player.facing }, houndPreyV147(state, false)
+        .filter(prey => {
+          const enemy = state.enemies.find(entry => entry.id === prey.id)!;
+          return houndSightV147(state, { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 },
+            { x: player.x, y: state.player.y + state.player.height / 2 });
+        }));
     const next = directOrder ?? nextHoundOrderV147(field.order, hound.bond, !!target, field.aptitude);
     const definition = houndOrderDefinitionV147(next, field.aptitude);
     const needsPrey = houndOrderModeV147(next, field.aptitude) === "attack";
@@ -11659,14 +11891,18 @@ function updateHoundV147(
   const wasWounded = field.wounded, wasDead = field.dead, fromX = field.x;
   const mode = houndOrderModeV147(field.order, field.aptitude);
   const prey = houndPreyV147(state, mode === "track", mode === "attack" ? field.targetId : null);
-  const step = stepHoundFieldV147(field, { dt: delta, player, prey });
+  const step = stepHoundFieldV147(field, { dt: delta, player, prey,
+    resolveMotion: (from, desired) => resolveHoundMotionV147(state, from, desired) });
   field = step.field;
   for (const event of step.events) {
     const enemy = "preyId" in event ? state.enemies.find(entry => entry.id === event.preyId) : undefined;
     if (event.type === "push" && enemy && enemy.alive) {
-      enemy.x = clamp(enemy.x + event.dx, 0, state.world.width - enemy.width);
+      const motion = resolvePlatformMotion({ ...enemy, velocityY: 0 },
+        { x: clamp(enemy.x + event.dx, 0, state.world.width - enemy.width), y: enemy.y },
+        state.world.platforms, state.world.floorY);
+      enemy.x = motion.x;
     } else if (event.type === "bite" && enemy && enemy.alive && enemy.active) {
-      damageEnemy(state, mission, enemy, event.damage, "weapon");
+      damageEnemy(state, mission, enemy, event.damage, "hound");
       // The prey fights back while it stands (provisional value, proposé).
       if (enemy.alive) field = damageHoundFieldV147(field, Math.max(1, enemy.damage * 0.35));
     } else if (event.type === "marked" && enemy) {
@@ -11675,6 +11911,8 @@ function updateHoundV147(
         until: state.elapsed + (event.visibleSeconds ?? HOUND_MARK_SECONDS_V147),
       };
       announce(state, `${hound.name} marque une proie.`, 1.6);
+    } else if (event.type === "trail-found") {
+      announce(state, `${hound.name} a retrouvé une trace. La proie reste hors de vue.`, 2.4);
     } else if (event.type === "driven") {
       announce(state, `${hound.name} a rabattu la proie vers toi.`, 1.6);
     } else if (event.type === "returned") {
@@ -11688,7 +11926,12 @@ function updateHoundV147(
   if (field.dead && !wasDead) announce(state, `${hound.name} est mort. Il ne reviendra pas.`, 4);
   else if (field.wounded && !wasWounded) announce(state, `${hound.name} est blessé et revient au pied.`, 3);
   if (Math.abs(field.x - fromX) > 0.5) state.houndFacingV147 = field.x > fromX ? 1 : -1;
-  if (state.houndMarkV147 && (field.dead || state.houndMarkV147.until <= state.elapsed)) state.houndMarkV147 = null;
+  if (state.houndMarkV147) {
+    const marked = state.enemies.find(enemy => enemy.id === state.houndMarkV147?.preyId && enemy.active && enemy.alive);
+    if (field.dead || state.houndMarkV147.until <= state.elapsed || !marked ||
+        !houndSightV147(state, { x: marked.x + marked.width / 2, y: marked.y + marked.height / 2 },
+          { x: field.x, y: field.y - 27 })) state.houndMarkV147 = null;
+  }
   state.houndFieldV147 = field;
 }
 
@@ -11709,7 +11952,7 @@ function drawHoundV147(
   const mark = state.houndMarkV147;
   if (mark) {
     const prey = state.enemies.find(entry => entry.id === mark.preyId && entry.alive);
-    if (prey) {
+    if (prey && houndSightV147(state, { x: prey.x + prey.width / 2, y: prey.y + prey.height / 2 })) {
       const x = prey.x + prey.width / 2, y = prey.y - 18;
       context.save();
       context.strokeStyle = "#ffb347"; context.lineWidth = 2;
@@ -12252,6 +12495,7 @@ export default function HuntCanvas({
     let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     const assets: AssetBank = {
+      huntEffectsV209: {},
       hunterCoveredHead: null,
       background: null,
       farLake: null,
@@ -12371,6 +12615,7 @@ export default function HuntCanvas({
         }),
       );
     };
+    queueHuntEffectsV209(mission.id, assets.huntEffectsV209, queueImage);
     const environmentPropLoads = new Map<string, Promise<void>>();
     const worldScreenLayout = worldScreensFor(mission.id);
     let lastEnvironmentPreloadScreenId = "";
@@ -12788,6 +13033,7 @@ export default function HuntCanvas({
       // V155: a Hardcore death is final; the retry and relay are never offered.
       if (hardcoreHunt && game.phase === "dead") return;
       const retryFromCheckpoint = Boolean(game.lastCheckpoint);
+      const houndBeforeRetry = game.houndFieldV147;
       const visitedBeforeRetry = game.visitedScreenIds;
       const explorationBeforeRetry = game.exploration;
       game = game.lastCheckpoint
@@ -12806,6 +13052,12 @@ export default function HuntCanvas({
             game.insertionRunId,
             game.insertionShipId,
           );
+      if (!retryFromCheckpoint && frozenHound) {
+        attachHoundV147(game, frozenHound);
+        if (game.houndFieldV147 && houndBeforeRetry) {
+          game.houndFieldV147 = retainHoundInjuryV147(game.houndFieldV147, houndBeforeRetry);
+        }
+      }
       if(input.accessibility){
         game.huntAccessibility=input.accessibility;
         game.ritualAssistV112=freshRitualAssistV112();

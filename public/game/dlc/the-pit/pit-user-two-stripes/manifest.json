@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-two-stripes",
+  "fighterId": "user-two-stripes",
+  "title": "Two-Stripes — Réserve des Crocs",
+  "stageIds": [
+    "arena-dlc-user-two-stripes-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1672,
+      "sha256": "5cc9141d66d0f1341a5d9289da3875852e2455804e61413fa507924cc1a07825"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 28352,
+      "sha256": "27d1406d72f7b71cc9d12ea051c1a66f375fcd8f1d917b6717e0274116a5cf73"
+    }
+  ],
+  "content": {
+    "id": "pit-user-two-stripes",
+    "fighterId": "user-two-stripes",
+    "title": "Two-Stripes — Réserve des Crocs",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.avpcentral.com/bad-blood-predators"
+    ],
+    "continuityNote": "Exposition originale commune dans la Réserve des Crocs du projet. La scène commune de Blood Time/Duel n’est pas vérifiée ; aucun transfert de Two-Stripes dans Duel ou sur Ryushi n’est déduit de leur voisinage dans le recueil.",
+    "intro": "Two-Stripes entre en lice sur le terrain « Réserve des Crocs ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-two-stripes-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-two-stripes-duel",
+        "slug": "duel",
+        "name": "Réserve des Crocs · Two-Stripes",
+        "setting": "Enclos d'observation sécurisé, sans créature lâchée en classé",
+        "sector": 0,
+        "visualTheme": "Réserve des Crocs",
+        "landmarks": [],
+        "canonicalStatus": "Exposition originale commune dans la Réserve des Crocs du projet. La scène commune de Blood Time/Duel n’est pas vérifiée ; aucun transfert de Two-Stripes dans Duel ou sur Ryushi n’est déduit de leur voisinage dans le recueil.",
+        "palette": {
+          "sky": "#10221c",
+          "ground": "#2a3327",
+          "accent": "#a2be76"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-011-reserve-des-crocs",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-two-stripes-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Two-Stripes dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-two-stripes",
+        "role": "play-fighter",
+        "cosmeticReward": "user-two-stripes-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-two-stripes-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-two-stripes-title-duel",
+        "type": "title",
+        "label": "Two-Stripes · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Réserve des Crocs.",
+        "exclusiveToPack": "user-two-stripes"
+      }
+    ]
+  }
+}

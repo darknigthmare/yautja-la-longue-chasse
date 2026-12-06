@@ -537,6 +537,40 @@ test('a downed hunter cannot move or attack; aid requires proximity and spends e
   assert.equal(r.commandHuntCompanion(f.state, a.id, 'aid'), false); close(a.health, 55);
 });
 
+test('aid preserves the agreed position or follow order, including a downed partner and a real archive resume', () => {
+  for (const order of ['hold', 'follow']) for (const injury of [60, 100]) {
+    const f = fixture(), member = f.state.insertion.companions[0];
+    assert.equal(r.commandHuntCompanion(f.state, member.id, order), true);
+    assert.equal(r.hurtHuntCompanion(member, injury), true);
+    f.state.player.x = member.x - 70;
+    f.state.player.medicomps = 1;
+
+    assert.equal(r.commandHuntCompanion(f.state, member.id, 'aid'), true);
+    assert.equal(f.state.player.medicomps, 0);
+    assert.equal(member.status, 'active');
+    assert.equal(member.order, order, 'medical help is not a new movement command');
+    close(member.health, 100 - injury + 55);
+
+    const decoded = r.deserializeActiveHuntCheckpoint(r.serializeActiveHuntCheckpoint(r.captureCheckpoint(f.state, 'resume'), 0));
+    assert.ok(decoded, 'the treated state passes the production archive decoder');
+    const restored = r.restoreCheckpoint(fixture().state, decoded.checkpoint, 'resume');
+    const partner = restored.insertion.companions[0], recovered = { ...f, state: restored };
+    assert.equal(partner.order, order);
+    close(partner.health, member.health);
+    restored.paused = false; // The normal resume screen keeps simulation paused until the player continues.
+    restored.player.x = partner.x + 450;
+    restored.player.facing = 1;
+    const atTreatment = partner.x;
+    step(recovered, .3);
+    if (order === 'hold') {
+      close(partner.x, atTreatment);
+      assert.equal(r.commandHuntCompanion(restored, partner.id, 'follow'), true);
+      step(recovered, .3);
+    }
+    assert.ok(partner.x > atTreatment, 'an explicit follow order still resumes the physical escort');
+  }
+});
+
 test('extraction never marks a remote companion evacuated; explicit leaving has a distinct persistent consequence', () => {
   const f = arena(), [a, b] = f.state.insertion.companions;
   f.state.phase = 'extraction'; f.state.player.x = f.state.world.extraction.x - f.state.player.width / 2;

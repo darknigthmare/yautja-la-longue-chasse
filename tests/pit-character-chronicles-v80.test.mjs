@@ -31,10 +31,10 @@ function render(fighterId, run, reviewPanel) {
   return renderToStaticMarkup(React.createElement(Scene,{fighterId,run,reviewPanel,highContrast:false,onPreview:()=>{throw Error('SSR cannot decode a stage');}}));
 }
 
-test('201 explicit dossiers exactly cover runtime IDs with 8 different real opponents and 3+3 native scene compositions',()=>{
+test('201 explicit dossiers exactly cover historical IDs with 8 different real opponents and 3+3 native scene compositions',()=>{
   const routes=C.PIT_CHARACTER_CHRONICLE_ROUTES_V80;
   assert.equal(routes.length,201); assert.equal(seeds.length,201);
-  assert.deepEqual(new Set(routes.map(r=>r.fighterId)),new Set(R.PIT_VERSUS_FIGHTER_IDS));
+  assert.deepEqual(new Set(routes.map(r=>r.fighterId)),new Set(R.PIT_ARCHIVE_VERSUS_FIGHTER_IDS));
   assert.equal(new Set(routes.map(r=>r.title)).size,201);
   assert.equal(new Set(seeds.map(s=>s.premise)).size,201);
   assert.equal(new Set(seeds.map(s=>s.choice)).size,201);

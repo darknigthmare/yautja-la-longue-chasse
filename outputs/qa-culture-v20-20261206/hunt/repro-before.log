@@ -1,0 +1,120 @@
+✖ a hunter outside the guard's rear field does not hide a visible companion ahead (12.622158ms)
+✖ a Yautja selects the nearer thermal contact through cloak before a more distant escort (2.5886ms)
+✔ a visible nearby hunter remains the selected target when both bodies can be perceived (2.111233ms)
+✖ a real heavy strike cannot push an ordinary prey through a solid wall (4.817259ms)
+✖ a real heavy strike cannot push the Pariah through a solid wall (3.527131ms)
+✖ a real throw cannot launch its target through a low solid ceiling (6.665937ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2188.353279
+
+✖ failing tests:
+
+test at tests/hunt-contact-culture-v20.test.mjs:76:1
+✖ a hunter outside the guard's rear field does not hide a visible companion ahead (12.622158ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'patrol' !== 'engage'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/hunt-contact-culture-v20.test.mjs:80:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'patrol',
+    expected: 'engage',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hunt-contact-culture-v20.test.mjs:84:1
+✖ a Yautja selects the nearer thermal contact through cloak before a more distant escort (2.5886ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'regular-melee'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/hunt-contact-culture-v20.test.mjs:90:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'regular-melee',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hunt-contact-culture-v20.test.mjs:102:3
+✖ a real heavy strike cannot push an ordinary prey through a solid wall (4.817259ms)
+  AssertionError [ERR_ASSERTION]: the live hit reaction must stop at the contacted face
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/hunt-contact-culture-v20.test.mjs:113:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/hunt-contact-culture-v20.test.mjs:102:3
+✖ a real heavy strike cannot push the Pariah through a solid wall (3.527131ms)
+  AssertionError [ERR_ASSERTION]: the live hit reaction must stop at the contacted face
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/hunt-contact-culture-v20.test.mjs:113:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/hunt-contact-culture-v20.test.mjs:119:1
+✖ a real throw cannot launch its target through a low solid ceiling (6.665937ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(enemy.y >= underside - .0001)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/hunt-contact-culture-v20.test.mjs:125:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

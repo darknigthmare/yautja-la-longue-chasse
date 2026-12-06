@@ -1,0 +1,317 @@
+{
+  "version": "culture-v20",
+  "date": "2026-12-06",
+  "baseHead": "906c9baa20088103f29985ced00cda086a843984",
+  "targetBranch": "claude/bible-manquants-v204",
+  "pullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/236",
+  "verifiedAt": "2026-12-06T14:31:57.152427+00:00",
+  "scope": [
+    "Shared physical contact for enemy target selection and attacks, including existing Acheron sensors.",
+    "Melee knockback goes through existing world collisions.",
+    "Ritual observation, marking and trace removal use current physical access at admission and each tick.",
+    "Unfinished Clan Leader/Adjudicator/Philosopher trials enforce current local honor thresholds; acquired titles remain.",
+    "Successor and long-memory dossiers must be inspected and complete.",
+    "House acts/choices recheck current required company; true live voices, immediate accepted response and retained memories."
+  ],
+  "finalChecks": {
+    "native": {
+      "passed": true,
+      "tests": 249,
+      "testFiles": 24,
+      "failed": 0,
+      "skipped": 0,
+      "report": "native-verification.json",
+      "log": "native-final.log",
+      "durationSeconds": 74.305,
+      "sourceFiles": 3034
+    },
+    "typescript": {
+      "passed": true,
+      "exitCode": 0,
+      "report": "typecheck-verification.json",
+      "log": "typecheck.log",
+      "durationSeconds": 89.661,
+      "sourceFiles": 1745
+    },
+    "eslint": {
+      "passed": true,
+      "exitCode": 0,
+      "files": 26,
+      "errors": 0,
+      "warnings": 0,
+      "report": "lint-verification.json",
+      "log": "lint-final.log",
+      "durationSeconds": 10.363
+    },
+    "browser": {
+      "passed": true,
+      "checks": 64,
+      "recipes": 4,
+      "screenshots": 8,
+      "sourceFiles": 483,
+      "sourceMismatches": [],
+      "report": "browser-verification.json"
+    },
+    "whitespace": {
+      "passed": true,
+      "exitCode": 0,
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".",
+        ":(exclude,glob)outputs/**/*.log"
+      ],
+      "scope": "All staged code, tests, scripts, documentation and JSON; raw logs excluded to preserve their exact bytes."
+    },
+    "reportLinks": {
+      "passed": true,
+      "checked": 29,
+      "file": "docs/campagne/culture-yautja/CORRECTIONS_DU_JEU_20261206_GESTES_ET_PRESENCE.md"
+    }
+  },
+  "baselineReproductions": [
+    {
+      "lot": "hunt",
+      "passed": 1,
+      "failed": 5,
+      "log": "hunt/repro-before.log"
+    },
+    {
+      "lot": "acheron-additional-signals",
+      "passed": 12,
+      "failed": 2,
+      "log": "hunt/check-sensors.log"
+    },
+    {
+      "lot": "rites",
+      "passed": 1,
+      "failed": 8,
+      "log": "rites/before.log"
+    },
+    {
+      "lot": "leader",
+      "passed": 2,
+      "failed": 4,
+      "log": "leader/native-before.log"
+    },
+    {
+      "lot": "endgame",
+      "passed": 1,
+      "failed": 5,
+      "log": "endgame/native-before.log"
+    }
+  ],
+  "notes": [
+    "Targeted development runs are retained as evidence and are included, not added, in the final 249-test union.",
+    "Browser assertions are component recipes with declared prerequisites, not 64 full campaign playthroughs.",
+    "The 390px runs use browser touch emulation; Clan Leader touch coverage concerns foundation, while the pre-existing duel controls remain keyboard-only.",
+    "No dependency, save-schema, art or audio change. No full production build, whole-campaign playthrough, physical-phone trial or performance measurement is claimed.",
+    "Existing titles and archived scenes are not retrospectively rejudged.",
+    "The first global typecheck stopped on a missing tracked hosting configuration in the sparse checkout; the file was restored unchanged before the successful run."
+  ],
+  "changedFiles": {
+    "app/game/ClanLeaderPanelV212.tsx": "4237bfbe695e48ea03036a2b9759eb530653e62a3d37f95706731af48420a52f",
+    "app/game/EndgamePanelV213.tsx": "adb934ac602d2727547dd846206752288a46703100f5f57f4415ef4f9b6423c9",
+    "app/game/HouseSceneConversationV154.tsx": "01aa5e58efc2a01f66183057771bfd37441d11e4f65b09af7b6888528d8ec29a",
+    "app/game/HouseScenesPanelV154.tsx": "a539f82f08879b554c5e87e5de45123ce1b5e8c91013cdd541d445196a46b587",
+    "app/game/HuntCanvas.tsx": "16e311fe885dec0661699a7ebc3c2c79ba86c787f592f4d73c02180719030238",
+    "app/game/HuntRitesMenuV77.tsx": "a0b6b7fb391a2de7b5d5b258c563a09456e407f0682715f3afccf26a428dd962",
+    "app/game/systems/clanLeaderV212.ts": "b392c32bc27979d27feafac3a0a6ca3804ffd382f22f74bf57bbc2648801fbcb",
+    "app/game/systems/endgameCampaignV213.ts": "58a09e023fb9488092f52318ebd305f98171e6cef22aafb61d330c4132845122",
+    "app/game/systems/endgameV213.ts": "d3a0d859ac2613d4a9373ed90298730610641d34160de0afab06088ec738ec4b",
+    "app/game/systems/houseDialogueV154.ts": "508e2a6297a800267d73bb21decc9961496ecfed794fae4b791ca2b85486bfd4",
+    "app/game/systems/huntRitesRuntimeV77.ts": "f740f24d318b9e8ee8aaea21c6d3eab876e0615ce40f28e79b3037a8ebe02ffa",
+    "app/game/systems/residenceScenesV154.ts": "b2b5fc3e5d19287ea4cd2554a43dba79ce7bded3c294beb263f4e5caa6bfa707",
+    "app/game/systems/ritesOfHuntV77.ts": "e042b702b064729eb6c66b9e92f3baf84c7cbdfc798c7065a09990f7e81bac8e",
+    "docs/campagne/BIBLE_DE_CAMPAGNE.md": "b76873de7d5f05d5251a32ab1b88d952c1612c3bf051701236d936442481a1d7",
+    "docs/campagne/culture-yautja/CORRECTIONS_DU_JEU_20261206_GESTES_ET_PRESENCE.md": "3744d87236ad772c37703ac0da88e96274bba47276f464f5acfd09586e102e9a",
+    "docs/campagne/culture-yautja/README.md": "ffcd95702e6aa31c93a9ee291850f1a3699868e84edfc089d66e5fb4c5afceab",
+    "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md": "8612ddbbc27ee332b49705d0233328951f8172be150f447cb44210ba63794ff5",
+    "scripts/qa-culture-endgame-v20-20261206.mjs": "c25c253ed0b91a1ed484e42383480f4539856d9986b37862106f8d59bc08d00d",
+    "scripts/qa-culture-leader-v20-20261206.mjs": "5e82f6ba9c72d63373a2eee2a682274b3d1f4e42bc34637266fcc5838e6f6c9c",
+    "scripts/qa-culture-residence-v20-20261206.mjs": "300e54d17526218e20fbdc8e48f1fbcfaa941bd7cc72a30ad3805f0dadfeb3f7",
+    "scripts/qa-culture-rites-v20-20261206.mjs": "2f1ea3aa6173cc2e267eb65ef62c8e054c1acf9a4d50df057b01c35335c428e4",
+    "tests/clan-leader-honor-v20.test.mjs": "e405432ef8b58f5e6b02acaed2f04931b3b0a7f667d5e144d1123240877f2d0d",
+    "tests/endgame-honor-v20.test.mjs": "abe66deaffda68fbd3b30c3ed65b64bbfa3911fa9f7b888249d498dac2da7aba",
+    "tests/endgame-v213.test.mjs": "bcffdfe5175ec689312c6c0afb5c5cebbd91b23dbc753876c0702b90dc7b29f1",
+    "tests/helpers/endgame-honor-fixture-v20.mjs": "563c1bd52cef13e6c8f16d584480b17535399ec5fa9149e4ca15c5f7d6691b03",
+    "tests/helpers/residence-culture-v20.mjs": "29dc356d84d192c06dd574b3856d50682cf556301c66e9fceaf429da81364392",
+    "tests/hunt-contact-culture-v20.test.mjs": "8c60f2d4ebb151bef40deca29a6eda10a0fc80739c672240f68f683adb62cbb4",
+    "tests/residence-culture-v20.test.mjs": "f2fdeb184a1ed6ca514dadcbb1c279793b83e3a56612fd4c0481ad80cc2e5024",
+    "tests/residence-scenes-v154.test.mjs": "0c77d6d61e1a1f09a324c835e8dfc7f402591901012d725e40a4286c33ff477d",
+    "tests/rite-contact-culture-v20.test.mjs": "047110555bcd952d99856b0d092540705e9c4234a9e8834168b9f25df1419b1a"
+  },
+  "artifacts": {
+    "native-final.log": {
+      "bytes": 26051,
+      "sha256": "3b4dd5a0b5e8eb42f2b25884a6d9676f6479fa840ef94e59848ec522049e53b9"
+    },
+    "native-verification.json": {
+      "bytes": 348299,
+      "sha256": "7819b5202bb8d50b943c4bf0ccc7a04ab07d0049ebfad164e8bf6e16dd93e89b"
+    },
+    "typecheck.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck-verification.json": {
+      "bytes": 198785,
+      "sha256": "68836df170ce7f33600501389d73da0e57a0f76c410253e93d9155666375a76f"
+    },
+    "lint-final.log": {
+      "bytes": 159,
+      "sha256": "35255e4eb5357a7e70ab407369e2462591d5ce54b4e36eb1c1fb402f6e122b60"
+    },
+    "lint-verification.json": {
+      "bytes": 5814,
+      "sha256": "b2f0d0f3c234a6141e577fefcde589f471549357531d37cdb6f90352f5edb44f"
+    },
+    "browser-verification.json": {
+      "bytes": 60655,
+      "sha256": "0af361088a8f19d351e3cf80840ac0e55a342ebd38f5ed658eccb12c518960b5"
+    },
+    "hunt/repro-before.log": {
+      "bytes": 5584,
+      "sha256": "d3cb9af774ba582ee00d801beb06f8c8d88bae248c456f15a0807153f5f69b1b"
+    },
+    "hunt/check-sensors.log": {
+      "bytes": 3538,
+      "sha256": "9d8d4536f31402f2b9db8ff3f1cea55c307623f613fc49f9dfb902f64817c092"
+    },
+    "hunt/tests-final.log": {
+      "bytes": 12453,
+      "sha256": "8ab98f577ebeb04bfcd432133ead97080d1f1bfe3d5b89aae8a190fb49eb7e7e"
+    },
+    "hunt/lint-final.log": {
+      "bytes": 159,
+      "sha256": "35255e4eb5357a7e70ab407369e2462591d5ce54b4e36eb1c1fb402f6e122b60"
+    },
+    "hunt/verification.json": {
+      "bytes": 1490,
+      "sha256": "335581504858ba4b5f63a38f0e5646ac1fd5dcab5e980a60675dfa67ddf94038"
+    },
+    "leader/native-before.log": {
+      "bytes": 6820,
+      "sha256": "8ad548dec48dc83b0f778cd4943d1c42da1dddbfdecd2ca6aeb3a532a2abf277"
+    },
+    "leader/native-after.log": {
+      "bytes": 991,
+      "sha256": "1f69f2f6cad09f57fb5c08ba2268f1c8c8c0373dd74f82593cbdacf4bf46e6db"
+    },
+    "leader/lint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "leader/verification.json": {
+      "bytes": 2515,
+      "sha256": "846e6bd956d8cc31192296e6f16200918e680733cb339f2722e1dd1696674ac9"
+    },
+    "leader/browser-final-run.log": {
+      "bytes": 1358,
+      "sha256": "1350dd80dad2520371641e23594d067136773e4483f3f774aa255936b4fa4bfc"
+    },
+    "leader/browser/report.json": {
+      "bytes": 109588,
+      "sha256": "ddfe77d013d9741bb1fcb1161a23cf91adfc0db3daaf7043cf8b524b3b2b55bc"
+    },
+    "leader/browser/1100-duel-suspended.png": {
+      "bytes": 51897,
+      "sha256": "287cba0edb0b316e0a647a34036f78fe0d4213bdddb659e99d4b587d8c3a294e"
+    },
+    "leader/browser/390-foundation-suspended.png": {
+      "bytes": 60538,
+      "sha256": "db2e124352206854e7f24e88e5deff78545d9d9cd72036ec5de5b54f110a5ec2"
+    },
+    "residence/tests-final.log": {
+      "bytes": 2940,
+      "sha256": "00043f80eef27623e7458ae354b9f32b3f6eaddb9c85ed51e380308c4e3a527e"
+    },
+    "residence/lint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "residence/verification.json": {
+      "bytes": 4355,
+      "sha256": "b649931320c1cfe072ee1389c394c7eb7c3042217c786c917c475d7f7e488196"
+    },
+    "residence/browser-final-run.log": {
+      "bytes": 184,
+      "sha256": "2678e614bdd3f539444e92758e0c4dd1cec9eaf16238380493adb974311ac2f2"
+    },
+    "residence/browser/report.json": {
+      "bytes": 109429,
+      "sha256": "2ac47c59c964887386613c1f44159eaefb8e8c1f7f2a4dd3f1ded0f9bce0684b"
+    },
+    "residence/browser/residence-1100-paused.png": {
+      "bytes": 37416,
+      "sha256": "574de29c588bd2881952929f9d5b7d1744723b21e42a1ecd41741fcdaee468f0"
+    },
+    "residence/browser/residence-390-memory.png": {
+      "bytes": 27641,
+      "sha256": "6ac0789a4f98779cc55b11fbe5282ea92e9e60544d43d3f5482ae7c2e53a22bf"
+    },
+    "rites/before.log": {
+      "bytes": 10345,
+      "sha256": "7d3ce63ce0b64d0cf62f53a6cdbc98413aa54f3960ab398eff98f445dc544c46"
+    },
+    "rites/tests.log": {
+      "bytes": 6786,
+      "sha256": "18778bdb0824b7f8408f47842422cefdc532b13a205da1373548e737f11ace75"
+    },
+    "rites/lint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rites/browser-run.log": {
+      "bytes": 412,
+      "sha256": "54477990345e46f7dfe53d0fbbc3f2d42344cb6bd9ba81cb6a2baa5287f44157"
+    },
+    "rites/browser/report.json": {
+      "bytes": 5162,
+      "sha256": "a39cf15b1a508760d3def26f93be34c91520e835f9e561bc6414d4c323c12708"
+    },
+    "rites/browser/1100-blocked-rites.png": {
+      "bytes": 42747,
+      "sha256": "25fda208a8818bd70485b7ada23d3556db157f959aed6758b1785af46a77dfe5"
+    },
+    "rites/browser/390-mark-preserved.png": {
+      "bytes": 56661,
+      "sha256": "75b113077838e42d21963f3fa5cd7277a5f90abfa8dab36b44ed2570494e6f29"
+    },
+    "endgame/native-before.log": {
+      "bytes": 13165,
+      "sha256": "f83d595ea8f8166f7e93815405c72d20fff2ce24e173f27e13bf112c4b131c82"
+    },
+    "endgame/native-after.log": {
+      "bytes": 3355,
+      "sha256": "bdc2fba19f132ad7bfb334895ffb2fb84bc5611218a8b11f52d180db7cb20430"
+    },
+    "endgame/lint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "endgame/browser.log": {
+      "bytes": 1418,
+      "sha256": "846c9ec7ba6a7db2a84a70e60486e6f4821bce797d9aea66bcea229c22a77c92"
+    },
+    "endgame/verification.json": {
+      "bytes": 3491,
+      "sha256": "9a28d4ad0bca0d7c9efe89fb1eddf02ac56013f48e97700654f4d91c5458a813"
+    },
+    "endgame/browser/report.json": {
+      "bytes": 110557,
+      "sha256": "befa5eaeb84f5d30acf60901b488849d73b5674dc1af415c4ecc583dde8fd445"
+    },
+    "endgame/browser/1100-adjudicator-suspended.png": {
+      "bytes": 55793,
+      "sha256": "586963badc06fd818bda31d8ab418579f3f2e9886f5f643b8314d7e0fd93fb97"
+    },
+    "endgame/browser/390-philosopher-suspended.png": {
+      "bytes": 8877,
+      "sha256": "d4d5ead18303da8ba7e048f395a7ce3df8f8b4e9923a9f8aa9abeb3caf046174"
+    }
+  }
+}

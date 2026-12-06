@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-shaman",
+  "arenaId": "arena-dlc-user-shaman-duel",
+  "runtimeArenaId": "arena-106-predator-2-1990-trophy-ship",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/db421d1f7777950d3c73f1054417a96b69a1b20729254f43d02b19a16009b211.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/db421d1f7777950d3c73f1054417a96b69a1b20729254f43d02b19a16009b211.png",
+    "stanceSha256": "db421d1f7777950d3c73f1054417a96b69a1b20729254f43d02b19a16009b211",
+    "defaultVariantId": "shaman-avec-casque-db421d1f77"
+  },
+  "variants": [
+    {
+      "id": "shaman-avec-casque-db421d1f77",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/db421d1f7777950d3c73f1054417a96b69a1b20729254f43d02b19a16009b211.png",
+      "sha256": "db421d1f7777950d3c73f1054417a96b69a1b20729254f43d02b19a16009b211"
+    },
+    {
+      "id": "shaman-sans-casque-19fe52cff5",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/19fe52cff5f1210936656145e82fb224553b54773a0aed9ae2df2c528845134b.png",
+      "sha256": "19fe52cff5f1210936656145e82fb224553b54773a0aed9ae2df2c528845134b"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/predator-2",
+    "https://necaonline.com/2022/02/predator-7-scale-action-figure-ultimate-shaman/",
+    "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2022/02/Shaman-scaled.jpg"
+  ]
+}

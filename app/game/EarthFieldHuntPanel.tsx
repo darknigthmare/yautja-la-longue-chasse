@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import {
-  EARTH_HUNT_ACTIONS, EARTH_HUNT_HEALTH, earthFieldHuntTrophies, earthHuntActions, earthHuntCue,
+  EARTH_HUNT_HEALTH, earthFieldHuntTrophies, earthHuntActions, earthHuntActionLabel, earthHuntCue, currentHuntCue,
   type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction,
 } from "./systems/earthFieldHunts";
 import type { EarthFieldJournal } from "./systems/earthFieldJournal";
@@ -10,12 +10,14 @@ import { EARTH_GIFT_IDS, EARTH_WARRIOR_GIFTS, earthWarriorGiftStatus, type Earth
 import EarthGiftIndexV211 from "./EarthGiftIndexV211";
 import { EarthSign } from "./EarthInstrumentsV210";
 import styles from "./EarthFieldPanel.module.css";
+import EarthDuelSceneV208 from "./EarthDuelSceneV208";
 
-export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, onWithdraw, journal, onGive }: {
+export default function EarthFieldHuntPanel({ hunt, state, hasBiomask, blocked, onAction, onWithdraw, journal, onGive }: {
   journal?: EarthFieldJournal;
   onGive?(id: EarthWarriorGiftId): boolean;
   hunt: EarthFieldHunt;
   state: EarthFieldHuntView;
+  hasBiomask: boolean;
   blocked: boolean;
   onAction(action: EarthHuntAction): boolean;
   onWithdraw(): boolean;
@@ -23,11 +25,17 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
   const title = useId();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (!blocked) heading.current?.focus({ preventScroll: true }); }, [blocked, hunt.sourceId, state.phase]);
-  const actions = earthHuntActions(state);
+  const cue = state.phase === "duel" && !state.opening ? currentHuntCue(hunt, state) : null;
+  const actions = earthHuntActions(state, hunt);
   return <section className={styles.objective} aria-labelledby={title} data-earth-hunt-phase={state.phase}
     data-earth-hunt-player={state.playerHealth} data-earth-hunt-target={state.targetHealth}>
     <h3 id={title} ref={heading} tabIndex={-1}>{hunt.target}</h3>
     <p>{hunt.rule}</p>
+    {hunt.duel?.defenselessAtDecision && (state.phase === "duel" || state.phase === "decision") &&
+      <p data-earth-hunt-recording={hasBiomask ? "biomask" : "none"}>
+        {hasBiomask ? "Ton biomasque enregistre la scène, y compris les gestes après désarmement."
+          : "Tu ne portes pas de biomasque : aucun enregistrement de la scène n’est produit."}
+      </p>}
     <div className={styles.huntMeters}>
       <label>Chasseur · {state.playerHealth} / {EARTH_HUNT_HEALTH}
         <meter min={0} max={EARTH_HUNT_HEALTH} value={state.playerHealth} />
@@ -36,6 +44,9 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
         <meter min={0} max={hunt.vitality} value={state.targetHealth} />
       </label>
     </div>
+    <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={state.phase} target={hunt.target} opening={state.opening} actions={actions} blocked={blocked} onAction={action => onAction(action as EarthHuntAction)}
+      cue={cue?.kind ?? null} cueSprite={cue?.sprite} spareLabel={hunt.duel?.spareLabel}
+      finishLabel={earthHuntActionLabel(hunt, "finish")} defenselessAtDecision={hunt.duel?.defenselessAtDecision} hasBiomask={hasBiomask} />
     <p role="status" data-earth-hunt-cue>
       {state.lastEvent} {state.phase === "duel" ? earthHuntCue(hunt, state) : ""}
     </p>
@@ -45,7 +56,7 @@ export default function EarthFieldHuntPanel({ hunt, state, blocked, onAction, on
         disabled={blocked} data-earth-hunt-action={action} onClick={() => onAction(action)}>
         {action === "spare" && <EarthSign id="epargner" />}
         {action === "finish" && <EarthSign id="achever" />}
-        {action === "harvest" && !hunt.trophy ? "Sceller la preuve du duel" : EARTH_HUNT_ACTIONS[action]}
+        {earthHuntActionLabel(hunt, action)}
       </button>)}
       <button type="button" className="ghost-button" data-earth-field-withdraw disabled={blocked}
         onClick={onWithdraw}>Se replier sans débrief</button>
@@ -72,6 +83,7 @@ export function EarthFieldTrophyCollection({ journal }: { journal: EarthFieldJou
       })}
       {trophies.map(trophy => <li key={trophy.id} data-earth-field-trophy={trophy.sourceId}>
         <strong>{trophy.title}</strong> · {trophy.region} · {trophy.sourceId} · Extraction confirmée
+        {trophy.contested && <span data-earth-field-contested-trophy={trophy.sourceId}> · Mise à mort après désarmement</span>}
       </li>)}
     </ul>
   </section>;

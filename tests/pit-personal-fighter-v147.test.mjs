@@ -113,7 +113,7 @@ test("V147 the name is shown on the live J1 slot only, never in a replay", async
 
 test("V147 replays record the base fighter: no new id, validation unchanged", async () => {
   const m = await bundle;
-  assert.equal(Object.keys(m.PIT_FIGHTERS).some(id => /personal|campaign|v147/i.test(id)), false);
+  assert.equal(Object.keys(m.PIT_FIGHTERS).some(id => /personal|avatar|v147/i.test(id)), false);
   const recorder = m.createPitReplayRecorder({ fighters: [m.PIT_PERSONAL_FIGHTER_BASE_V147, "berserker"], seed: 7 });
   for (let tick = 0; tick < 120; tick++) recorder.append([tick % 20 < 10 ? { right: true } : { attack: "light" }, {}]);
   const replay = recorder.finish();

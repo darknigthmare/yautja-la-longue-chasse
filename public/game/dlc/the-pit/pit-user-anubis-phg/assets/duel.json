@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-anubis-phg",
+  "arenaId": "arena-dlc-user-anubis-phg-duel",
+  "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/7e91e55f8be40a0a41172f6ad680e45d436f7c22cec1b31c3a5e816e025aa94f.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/7e91e55f8be40a0a41172f6ad680e45d436f7c22cec1b31c3a5e816e025aa94f.png",
+    "stanceSha256": "7e91e55f8be40a0a41172f6ad680e45d436f7c22cec1b31c3a5e816e025aa94f",
+    "defaultVariantId": "anubis-phg-avec-casque-7e91e55f8b"
+  },
+  "variants": [
+    {
+      "id": "anubis-phg-avec-casque-7e91e55f8b",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/7e91e55f8be40a0a41172f6ad680e45d436f7c22cec1b31c3a5e816e025aa94f.png",
+      "sha256": "7e91e55f8be40a0a41172f6ad680e45d436f7c22cec1b31c3a5e816e025aa94f"
+    },
+    {
+      "id": "anubis-phg-sans-casque-f9d7c9f10d",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/f9d7c9f10d7c008cad16b69d046a7594976028a98e45e12e3c7a02009299d151.png",
+      "sha256": "f9d7c9f10d7c008cad16b69d046a7594976028a98e45e12e3c7a02009299d151"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+    "https://predator.illfonic.com/",
+    "https://store.steampowered.com/dlc/1556200/Predator_Hunting_Grounds/",
+    "https://www.avpcentral.com/anubis-predator",
+    "https://www.avpcentral.com/images/anubis-predator/anubis-predator-hero.webp",
+    "https://www.avpcentral.com/images/anubis-predator/anubis-predator-closeup.webp",
+    "https://www.avpcentral.com/images/anubis-predator/anubis-predator-behind.webp",
+    "https://store.steampowered.com/app/3228970/Predator_Hunting_Grounds__Anubis_Predator/",
+    "https://store.steampowered.com/app/3228970/"
+  ]
+}

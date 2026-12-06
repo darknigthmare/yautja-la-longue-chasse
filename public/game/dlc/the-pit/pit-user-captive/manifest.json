@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-captive",
+  "fighterId": "user-captive",
+  "title": "Captive Predator — Réserve de Quarantaine",
+  "stageIds": [
+    "arena-dlc-user-captive-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1734,
+      "sha256": "bf55f4b3224f3698c85bdebcf886d63fd51b4a982caa3909c7cecc9fa4fd5d3e"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 27374,
+      "sha256": "12e534c2b1ba00f46a2a79c515a0acd86c3e98985b252c8920ae7e1db973941a"
+    }
+  ],
+  "content": {
+    "id": "pit-user-captive",
+    "fighterId": "user-captive",
+    "title": "Captive Predator — Réserve de Quarantaine",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.avpcentral.com/underrated-predators",
+      "https://www.avpcentral.com/captive-predators"
+    ],
+    "continuityNote": "Exposition originale dans la Réserve de Quarantaine du projet. La notice primaire confirme le titre Captive sans localiser la scène : ce décor n’est ni la biosphère de Tyler Stern certifiée, ni une base du Nevada revendiquée.",
+    "intro": "Captive Predator entre en lice sur le terrain « Réserve de Quarantaine ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-captive-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-captive-duel",
+        "slug": "duel",
+        "name": "Réserve de Quarantaine · Captive Predator",
+        "setting": "Station d'observation sans présenter les xénomorphes comme faune locale",
+        "sector": 0,
+        "visualTheme": "Réserve de Quarantaine",
+        "landmarks": [],
+        "canonicalStatus": "Exposition originale dans la Réserve de Quarantaine du projet. La notice primaire confirme le titre Captive sans localiser la scène : ce décor n’est ni la biosphère de Tyler Stern certifiée, ni une base du Nevada revendiquée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-072-reserve-de-quarantaine",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-captive-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Captive Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-captive",
+        "role": "play-fighter",
+        "cosmeticReward": "user-captive-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-captive-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-captive-title-duel",
+        "type": "title",
+        "label": "Captive Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Réserve de Quarantaine.",
+        "exclusiveToPack": "user-captive"
+      }
+    ]
+  }
+}

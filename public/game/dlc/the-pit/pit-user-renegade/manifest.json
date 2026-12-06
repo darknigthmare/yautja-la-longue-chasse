@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-renegade",
+  "fighterId": "user-renegade",
+  "title": "Renegade Predator — Duel des Lames",
+  "stageIds": [
+    "arena-dlc-user-renegade-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1791,
+      "sha256": "8dce68934c19a8aa8aa2ee24209401b60299e41bfe67a90e968d6a2a238964f0"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 22638,
+      "sha256": "673c40a5152a12fbf6892258104dd70e3cae437724ba33c25fb5e3ee00b46aff"
+    }
+  ],
+  "content": {
+    "id": "pit-user-renegade",
+    "fighterId": "user-renegade",
+    "title": "Renegade Predator — Duel des Lames",
+    "sourceWork": "Kenner — adaptations NECA",
+    "sourceUrls": [
+      "https://necaonline.com/2014/11/predator-7-scale-action-figures-series-13-assortment/",
+      "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2014/11/590x-predator-s13-group.jpg"
+    ],
+    "continuityNote": "Terrain de duel du projet ; les mini-comics et biographies de packaging restent à dépouiller pour un lieu propre. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Renegade Predator entre en lice sur le terrain « Duel des Lames ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-renegade-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-renegade-duel",
+        "slug": "duel",
+        "name": "Duel des Lames · Renegade Predator",
+        "setting": "Salle symétrique marquée pour le corps à corps",
+        "sector": 0,
+        "visualTheme": "Duel des Lames",
+        "landmarks": [],
+        "canonicalStatus": "Terrain de duel du projet ; les mini-comics et biographies de packaging restent à dépouiller pour un lieu propre. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-091-duel-des-lames",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-renegade-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Renegade Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-renegade",
+        "role": "play-fighter",
+        "cosmeticReward": "user-renegade-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-renegade-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-renegade-title-duel",
+        "type": "title",
+        "label": "Renegade Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Duel des Lames.",
+        "exclusiveToPack": "user-renegade"
+      }
+    ]
+  }
+}

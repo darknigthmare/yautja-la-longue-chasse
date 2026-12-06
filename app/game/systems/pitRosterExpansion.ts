@@ -1,3 +1,4 @@
+import { PIT_CAMPAIGN_RIVAL_IDS, PIT_CAMPAIGN_RIVAL_FIGHTERS, isPitCampaignRivalId, type PitCampaignRivalId } from './pitCampaignRivals';
 import { PIT_USER_FIGHTER_IDS, PIT_USER_FIGHTERS, isPitUserFighterId, type PitUserFighterId } from './pitUserRoster';
 import { PIT_TRACKER_HOUND } from './pitCompanion';
 import { PIT_ORIGINAL_FIGHTER_IDS_V56, PIT_ORIGINAL_FIGHTERS_V56, isPitOriginalFighterIdV56, type PitOriginalFighterIdV56 } from './pitOriginalFightersV56';
@@ -6,12 +7,18 @@ import { getPitFirstEditionFighter, isPitFirstEditionFighterId, PIT_FIRST_EDITIO
 /** Separate duel roster: no entry is added to a first-edition progression table. */
 export const PIT_EXPANSION_FIGHTER_IDS = ['tracker', 'greyback', 'theta', 'machiko-noguchi'] as const;
 export type PitExpansionFighterId = typeof PIT_EXPANSION_FIGHTER_IDS[number];
-export type PitVersusFighterId = PitFirstEditionCombatantId | PitExpansionFighterId | PitUserFighterId | PitOriginalFighterIdV56;
-export const PIT_VERSUS_FIGHTER_IDS = [...PIT_FIRST_EDITION_FIGHTER_IDS, ...PIT_EXPANSION_FIGHTER_IDS, ...PIT_CHRONICLE_BOSS_IDS, ...PIT_ORIGINAL_FIGHTER_IDS_V56, ...PIT_USER_FIGHTER_IDS] as const;
+export type PitVersusFighterId = PitFirstEditionCombatantId | PitExpansionFighterId | PitUserFighterId | PitOriginalFighterIdV56 | PitCampaignRivalId;
+export const PIT_ARCHIVE_VERSUS_FIGHTER_IDS = [...PIT_FIRST_EDITION_FIGHTER_IDS, ...PIT_EXPANSION_FIGHTER_IDS, ...PIT_CHRONICLE_BOSS_IDS, ...PIT_ORIGINAL_FIGHTER_IDS_V56, ...PIT_USER_FIGHTER_IDS] as const;
+export const PIT_VERSUS_FIGHTER_IDS = [...PIT_ARCHIVE_VERSUS_FIGHTER_IDS, ...PIT_CAMPAIGN_RIVAL_IDS] as const;
 export type PitExpansionFighterDefinition = Omit<PitEditionFighterDefinition, 'id' | 'rivalId'> & {readonly id: PitExpansionFighterId; readonly rivalId: null; readonly variantId: string; readonly progressionAvailable: false};
 export function isPitExpansionFighterId(id: unknown): id is PitExpansionFighterId { return typeof id === 'string' && (PIT_EXPANSION_FIGHTER_IDS as readonly string[]).includes(id); }
-export function isPitVersusFighterId(id: unknown): id is PitVersusFighterId { return isPitFirstEditionFighterId(id) || isPitExpansionFighterId(id) || isPitChronicleBossId(id) || isPitUserFighterId(id) || isPitOriginalFighterIdV56(id); }
-export function canPitFighterEnterMode(id: unknown, mode: string): boolean { return isPitFirstEditionFighterId(id) || ((isPitExpansionFighterId(id) || isPitChronicleBossId(id) || isPitUserFighterId(id) || isPitOriginalFighterIdV56(id)) && ['cpu','local','training'].includes(mode)); }
+export function isPitVersusFighterId(id: unknown): id is PitVersusFighterId {
+  return isPitFirstEditionFighterId(id) || isPitExpansionFighterId(id) || isPitChronicleBossId(id)
+    || isPitUserFighterId(id) || isPitOriginalFighterIdV56(id) || isPitCampaignRivalId(id);
+}
+export function canPitFighterEnterMode(id: unknown, mode: string): boolean {
+  return isPitFirstEditionFighterId(id) || (isPitVersusFighterId(id) && ['cpu', 'local', 'training'].includes(mode));
+}
 
 const PIT_SELECTABLE_MODES = ['cpu','local','training','arcade','circuit','descent'] as const;
 type PitSelectableMode = typeof PIT_SELECTABLE_MODES[number];
@@ -59,4 +66,10 @@ export const PIT_EXPANSION_FIGHTERS: Readonly<Record<PitExpansionFighterId,PitEx
  }
 
 };
-export function getPitFighterProfile(id: PitVersusFighterId) { return isPitOriginalFighterIdV56(id) ? PIT_ORIGINAL_FIGHTERS_V56[id] : isPitUserFighterId(id) ? PIT_USER_FIGHTERS[id] : isPitExpansionFighterId(id) ? PIT_EXPANSION_FIGHTERS[id] : getPitFirstEditionFighter(id); }
+export function getPitFighterProfile(id: PitVersusFighterId) {
+  if (isPitCampaignRivalId(id)) return PIT_CAMPAIGN_RIVAL_FIGHTERS[id];
+  if (isPitOriginalFighterIdV56(id)) return PIT_ORIGINAL_FIGHTERS_V56[id];
+  if (isPitUserFighterId(id)) return PIT_USER_FIGHTERS[id];
+  if (isPitExpansionFighterId(id)) return PIT_EXPANSION_FIGHTERS[id];
+  return getPitFirstEditionFighter(id);
+}
