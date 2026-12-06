@@ -1,0 +1,115 @@
+{
+  "startedAt": "2026-12-06T05:22:32.186Z",
+  "viewport": "1100x700@2",
+  "steps": [
+    {
+      "step": "bg-chooser",
+      "modes": [
+        "action",
+        "buttons"
+      ]
+    },
+    {
+      "step": "bg-brief",
+      "levelId": "black-god-action-3999df33"
+    },
+    {
+      "step": "bg-play",
+      "died": false,
+      "hud": "TRAQUE La chasse mythique Le monde-ruche Intégrité 160/160 Endurance 93/100 Énergie 100/100 Ⅱ Emport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100 Wristcomp · Journal de terrain OBJECTIF ACTIF 3a · Retrouver ta piste 0/3 signatures — approche puis utilise le scan [V / LB]. Détails · 00:15 ◀ ⇧ ▶ ⇩ ⤒ Lames J Plasma K Scan V Interagir E Équipement et techniques Commandes clavier et manette"
+    },
+    {
+      "step": "bg-outcome",
+      "outcome": "quitte",
+      "writes": [],
+      "panel": "LEVEL 10 · BLACK GOD · HORS CANON La chasse mythique Hors canon : le canon ne prévoit pas qu’un Yautja devienne le Black Warrior. Ce rang, cette épreuve et ce sacrifice sont des inventions du projet. La proie mythique : une Ancienne déchue qui a modifié son propre ADN ; elle tient deux reines en laisse. Une ruche devenue planète vivante et télépathe est une invention du projet. Honneur cumulé : 40000 / 40000. Affronter en personne · en temps réel sur le monde-ruche Partir pour le monde-ruche · la version d’origine, en texte Épreuve quittée : rien n’est inscrit ; elle recommencera au début (proposé). Source"
+    },
+    {
+      "step": "elite-walk",
+      "post": "blades"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Tailler",
+      "key": "KeyJ"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Pas à droite",
+      "key": "ArrowRight"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Pas à gauche",
+      "key": "ArrowLeft"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Parer",
+      "key": "KeyK"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Tailler",
+      "key": "KeyJ"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Pas à droite",
+      "key": "ArrowRight"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Parer",
+      "key": "KeyK"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Tailler",
+      "key": "KeyJ"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Pas à droite",
+      "key": "ArrowRight"
+    },
+    {
+      "step": "elite-cue",
+      "cue": "Parer",
+      "key": "KeyK"
+    },
+    {
+      "step": "elite-blades",
+      "answered": 10,
+      "arenaMessage": "Le vétéran a inscrit ce résultat au registre du clan.",
+      "messages": [
+        "Le vétéran a inscrit ce résultat au registre du clan."
+      ],
+      "writes": [
+        {
+          "position": {
+            "column": 2,
+            "row": 3
+          },
+          "id": "blades",
+          "trials": [
+            [
+              "blades",
+              10
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "shots": [
+    "01-black-god-chooser.png",
+    "02-black-god-in-play.png",
+    "03-black-god-outcome.png",
+    "04-elite-rites-chooser-and-arena.png",
+    "05-elite-rites-trial-live.png",
+    "06-elite-rites-recorded.png"
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-06T05:25:41.590Z"
+}

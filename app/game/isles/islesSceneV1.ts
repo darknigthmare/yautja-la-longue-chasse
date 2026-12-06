@@ -593,7 +593,10 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     if (entity.kind === "npc") return withModel(entity, buildHuman(uniforms, entity.color ?? "#6b6b52"));
     if (entity.kind === "animal") return withModel(entity, buildPrey(uniforms));
     if (entity.kind === "decor") {
-      const stand = new Group(); const block = new Mesh(new BoxGeometry(2, 1, 1.2), lambert("#9a9078", uniforms)); block.position.y = 0.5; stand.add(block);
+      // A simple volume: `size` (length along the facing, width, height) and `color` when given (the props of the cordon).
+      const [length, width, height] = entity.size ?? [1.2, 2, 1];
+      const stand = new Group(); const block = new Mesh(new BoxGeometry(width, height, length), lambert(entity.color ?? "#9a9078", uniforms)); block.position.y = height / 2;
+      block.castShadow = !!entity.size; stand.add(block);
       return withModel(entity, stand);
     }
     if (entity.kind === "vehicle") {

@@ -9,12 +9,12 @@
       "closed": 22,
       "points": {
         "south-buoys": {
-          "x": 30521,
-          "z": 46241
+          "x": 30767,
+          "z": 46473
         },
         "dam-relay": {
-          "x": 21601,
-          "z": 8401
+          "x": 10835,
+          "z": 19853
         }
       }
     },
@@ -41,13 +41,13 @@
       "hud": {
         "place": "Calder · métropole · 4.1 Downtown, le centre d’affaires",
         "cordon": "Cordon d’ARGOS · étape 1/6 · île fermée : l’armée répond (alerte 4) · Prochaine ouverture (Redmesa, Hollowpine, Solana) : réputation 3 + saboter les bouées sonar du sud (The Shallows)",
-        "hunt": "Vie 100 % · honneur 0 · réputation 1 · alerte 4 · 45 personnes · 40 animaux · 3 véhicules · Renforts : 5 (police)"
+        "hunt": "Vie 100 % · honneur 0 · réputation 1 · alerte 4 · 53 personnes · 40 animaux · 3 véhicules · Renforts : 6 (armee)"
       },
       "log": [
-        "Renforts : 2 (police)",
-        "Renforts : 6 (police)",
-        "Renforts : 4 (police)",
-        "Renforts : 5 (police)"
+        "Renforts : 3 (armee)",
+        "Renforts : 5 (armee)",
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)"
       ]
     },
     {
@@ -55,8 +55,8 @@
       "midway": "Maintenir G : couper le relais des bouées sonar du sud ",
       "hud": "Cordon d’ARGOS · étape 2/6 · Prochaine ouverture (Calder, Eastbank, Steelwater, Ember…) : réputation 5 + saboter le relais du barrage (Hollowpine)",
       "log": [
-        "Renforts : 4 (police)",
-        "Renforts : 5 (police)",
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)",
         "Sabotage : le relais des bouées sonar du sud se tait. Une brèche dans le cordon (réputation 3 pour passer).",
         "Le cordon d'ARGOS recule : Redmesa, Hollowpine, Solana s'ouvrent."
       ],
@@ -99,11 +99,11 @@
         "lost": [],
         "spared": false
       },
-      "alert": 4,
+      "alert": 5,
       "hud": {
         "place": "Ironhook · militaire · I.4 Piste d’Ironhook",
         "cordon": "Cordon d’ARGOS · étape 6/6 · Tout l'archipel est ouvert.",
-        "hunt": "Vie 100 % · honneur 1500 · réputation 3 · alerte 4 · 36 personnes · 0 animaux · 0 véhicules · Laboratoire d'ARGOS : prendre les archives (G).",
+        "hunt": "Vie 100 % · honneur 1500 · réputation 3 · alerte 5 · 36 personnes · 0 animaux · 0 véhicules · Renforts : 5 (armee)",
         "mission": "Mission I-SG-01 Le siège d’Ironhook · Laboratoire d'ARGOS : prendre les archives (G). · 2094 m"
       }
     },
@@ -146,7 +146,7 @@
       "alert": 4
     },
     {
-      "step": "salle locale 59THMF : deux chasseurs",
+      "step": "salle locale PYKV9S : deux chasseurs",
       "hunters": [
         "Alpha",
         "Bravo"
@@ -157,13 +157,13 @@
       "alpha": {
         "siege": {
           "step": 1,
-          "seconds": 22.799999999999986,
+          "seconds": 22.05000000000003,
           "choppers": [
             {
               "id": "siege:1:0",
-              "x": 42526.49352878846,
-              "z": 17400.74463836374,
-              "until": 40.64999999999954
+              "x": 42547.994250210984,
+              "z": 17565.404406117534,
+              "until": 40.09999999999957
             }
           ],
           "hunters": 2,
@@ -193,8 +193,8 @@
           "siege:1:0:2"
         ],
         "log": [
-          "Hélicoptère de la garnison : 3 soldats déposés près de l'objectif.",
           "Signalé : alerte 5",
+          "Hélicoptère de la garnison : 3 soldats déposés près de l'objectif.",
           "Signalé : alerte 5",
           "Signalé : alerte 5"
         ]
@@ -208,9 +208,9 @@
         "choppers": [
           {
             "id": "siege:1:0",
-            "x": 42526.49352878846,
-            "z": 17400.74463836374,
-            "until": 59.299999999998484
+            "x": 42547.994250210984,
+            "z": 17565.404406117534,
+            "until": 59.54999999999847
           }
         ]
       }
@@ -242,31 +242,31 @@
   "captures": [
     {
       "file": "01-carte-iles-fermees.png",
-      "sha256": "c8a1c49461dd704c91d77b3e3df9d223e5619e23ef3ba2c6b7cd3cd14b565c11"
+      "sha256": "3d97b36472f060fe6b48c9778338fc513ece44f3579dde440e80d11bac52ff4a"
     },
     {
       "file": "02-ile-fermee-alerte-4.png",
-      "sha256": "65afe15d753cd210925f8c80a2aa7c2ed2ae6b77b8b6ce979b766042e1e15ebb"
+      "sha256": "ccac329e5f2a41839c2c6e7f3f9a1d36cc1331771f141bddd660e6844d3183aa"
     },
     {
       "file": "03-sabotage-bouees-etape-2.png",
-      "sha256": "02e13f7550a943aefe3f6e2207e8c36f15c7b27e33cec20b32f6c8b3a6e7527a"
+      "sha256": "71d671975d678cdcd0198a39adc5ed12b229007758b3686e9adf13ba757db9a8"
     },
     {
       "file": "04-siege-piste-radars.png",
-      "sha256": "28b41c1d0a271172cad5208375857b8daa8a175491006450a89634008b0b076f"
+      "sha256": "c36a098f11a21d46feb1f9189df69cc2305e268628ddd8f434df933343c99e04"
     },
     {
       "file": "05-siege-commandante-varenne.png",
-      "sha256": "dfbd5db25addbd49d9f25c67d50c8be0ab835cd0e9c56a97b5c8d5c4a73d16a1"
+      "sha256": "48dd31564264ef0e0a777763b27fdac8a42120f5a3767a785576cb8e24c62147"
     },
     {
       "file": "06-coop-alpha-vague-helicoptere.png",
-      "sha256": "c3b4c06008088d6cc931b111d6434b690b9818e4dcfb07ea0f43f6b347b05ad1"
+      "sha256": "9b57a53146acfae8e715b4fd16095c7c3e2df1c4814038348d7065c56b6c5b26"
     },
     {
       "file": "07-coop-bravo-commandante.png",
-      "sha256": "b16fb39c0690d3b69c365edbc1efc3acf1e9d9b2e839b9674736619d2889f75c"
+      "sha256": "3bb35cc278cff6693781d3afb13b8656a32968e0365c11dba38be7b7bab1bead"
     }
   ],
   "solo": {
@@ -284,7 +284,7 @@
     },
     "siege": {
       "step": 3,
-      "seconds": 9.250000000000039,
+      "seconds": 10.250000000000089,
       "choppers": [],
       "hunters": 1,
       "bossHealth": 700,
@@ -313,13 +313,13 @@
       {
         "siege": {
           "step": 1,
-          "seconds": 22.799999999999986,
+          "seconds": 22.05000000000003,
           "choppers": [
             {
               "id": "siege:1:0",
-              "x": 42526.49352878846,
-              "z": 17400.74463836374,
-              "until": 40.64999999999954
+              "x": 42547.994250210984,
+              "z": 17565.404406117534,
+              "until": 40.09999999999957
             }
           ],
           "hunters": 2,
@@ -349,8 +349,8 @@
           "siege:1:0:2"
         ],
         "log": [
-          "Hélicoptère de la garnison : 3 soldats déposés près de l'objectif.",
           "Signalé : alerte 5",
+          "Hélicoptère de la garnison : 3 soldats déposés près de l'objectif.",
           "Signalé : alerte 5",
           "Signalé : alerte 5"
         ]
@@ -358,13 +358,13 @@
       {
         "siege": {
           "step": 1,
-          "seconds": 21.983333333333366,
+          "seconds": 21.73333333333338,
           "choppers": [
             {
               "id": "siege:1:0",
-              "x": 42526.49352878846,
-              "z": 17400.74463836374,
-              "until": 59.299999999998484
+              "x": 42547.994250210984,
+              "z": 17565.404406117534,
+              "until": 59.54999999999847
             }
           ],
           "hunters": 2,

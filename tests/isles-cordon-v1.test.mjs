@@ -101,9 +101,9 @@ test('old saves are never locked out: a mission already done opens at least the 
   for (const mission of M.list) assert.ok(C.islesCordonOpenV1(R, stageOf({missions: {[mission.id]: 'done'}}), mission.island), mission.id);
 });
 
-test('entering a closed island is possible and sets the alert to 4; an open one, the same island or the sea do nothing', () => {
-  assert.deepEqual(C.islesCordonEnterV1(R, 1, 'verdant', 'calder'), {alert: 4, text: R.text.enter});
-  assert.deepEqual(C.islesCordonEnterV1(R, 1, null, 'ironhook'), {alert: 4, text: R.text.enter});
+test('entering a closed island is possible and sets the alert to 4 with the army; an open one, the same island or the sea do nothing', () => {
+  assert.deepEqual(C.islesCordonEnterV1(R, 1, 'verdant', 'calder'), {alert: 4, service: 'armee', text: R.text.enter});
+  assert.deepEqual(C.islesCordonEnterV1(R, 1, null, 'ironhook'), {alert: 4, service: 'armee', text: R.text.enter});
   assert.equal(C.islesCordonEnterV1(R, 1, 'calder', 'calder'), null);
   assert.equal(C.islesCordonEnterV1(R, 3, 'verdant', 'calder'), null);
   assert.equal(C.islesCordonEnterV1(R, 1, 'verdant', ''), null);
@@ -178,4 +178,129 @@ test('save: `cordon` is optional, survives a JSON round trip, and a damaged one 
 test('the closed-island alert is a level the people of the archipelago have (the army answers at 4)', () => {
   assert.ok(LIVING.people.alert.max >= R.closedAlert);
   assert.ok(Object.keys(LIVING.people.alert.responders.armee[String(R.closedAlert)]).length > 0);
+});
+
+// ——— Adjustments of 6 December 2026: the army on a closed island, sabotage points placed by hand with their props,
+// the host's stage in a room. ———
+const bundledWorld = await build({stdin: {contents: `export * from "./app/game/isles/islesPeopleV1";
+export * from "./app/game/isles/islesArchipelagoGenV1";
+export * from "./app/game/isles/islesMapV1";
+export * from "./app/game/isles/islesPathV1";`, resolveDir: process.cwd(), loader: 'ts'}, bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent'});
+const W = await import('data:text/javascript;base64,' + Buffer.from(bundledWorld.outputFiles[0].text).toString('base64'));
+const RT = await load('app/game/isles/islesRealtimeV1');
+const WORLD = W.createArchipelagoWorldV1(A, 900, LIVING), TILE = WORLD.map.tileMeters;
+const DRY = new Set(['sand', 'grass', 'mud', 'road', 'rock', 'savanna', 'snow', 'dirt']), WET = new Set(['ford', 'water']);
+const tileOf = (x, z) => [Math.floor(x / TILE), Math.floor(z / TILE)];
+
+test('entering a closed island forces the army as the service that answers, whatever the island\'s own service', () => {
+  assert.equal(R.responder, 'armee');
+  assert.ok(LIVING.people.alert.responders[R.responder]);
+  assert.equal(C.islesCordonEnterV1(R, 1, 'verdant', 'calder').service, 'armee');
+  assert.equal(LIVING.people.islands.calder.responder, 'police');
+  const rules = LIVING.people, calder = WORLD.sites.find(s => s.id === '4.3'), highland = WORLD.sites.find(s => WORLD.placeAt(s.x, s.z)?.islandId === 'highland');
+  assert.equal(LIVING.people.islands.highland.responder, 'aucun');
+  const answer = (site, service) => {
+    const raised = W.islesPeopleTrespassV1(W.createIslesPeopleV1(A.seed), rules, R.closedAlert, site.x, site.z, service);
+    const hunter = {x: site.x, y: Math.max(0, WORLD.tileAt(...tileOf(site.x, site.z)).height), z: site.z, cloaked: true, moving: false};
+    return {state: raised, events: W.stepIslesPeopleV1(raised, rules, WORLD, hunter, {hour: 12, day: 0}, LIVING.weatherTypes.clair, 0.1).events.filter(e => e.type === 'reinforcements')};
+  };
+  // Calder (police): with the cordon's service, every level up to 4 is answered by the army, no police officer.
+  const army = answer(calder, 'armee');
+  assert.equal(army.state.alert.service, 'armee');
+  assert.deepEqual(army.events.map(e => [e.service, e.level]), [1, 2, 3, 4].map(level => ['armee', level]));
+  // Highland has no service of its own: the army still comes on a closed island.
+  assert.ok(answer(highland, 'armee').events.reduce((n, e) => n + e.count, 0) > 0);
+  // Without the cordon (a restricted zone, an ordinary alert) the island's own service answers, as before.
+  assert.deepEqual(answer(calder, undefined).events.map(e => e.service), ['police', 'police', 'police', 'police']);
+  assert.deepEqual(answer(highland, undefined).events, []);
+  // The forced service lasts as long as the alert: back to 0 (a lair) or a death, the island's own service answers again.
+  assert.equal(W.islesPeopleClearAlertV1(army.state, rules).alert.service, undefined);
+  assert.equal(W.islesPeopleAfterDeathV1(army.state, rules).alert.service, undefined);
+  // Still on the closed island after the alert fell to 0: a new alert there is the army's again, not the police's.
+  const calm = W.islesPeopleClearAlertV1(army.state, rules), forced = W.islesPeopleForceServiceV1(calm, 'armee');
+  assert.equal(forced.alert.service, 'armee');
+  const again = {...forced, alert: {...forced.alert}};
+  const report = W.islesPeopleTrespassV1(again, rules, 1, calder.x, calder.z);
+  const hunter = {x: calder.x, y: 0, z: calder.z, cloaked: true, moving: false};
+  assert.deepEqual(W.stepIslesPeopleV1(report, rules, WORLD, hunter, {hour: 12, day: 0}, LIVING.weatherTypes.clair, 0.1).events.filter(e => e.type === 'reinforcements').map(e => e.service), ['armee']);
+  // Back on an open island with no alert, the forced service is dropped; during an alert it stays.
+  assert.equal(W.islesPeopleForceServiceV1(forced, undefined).alert.service, undefined);
+  assert.equal(W.islesPeopleForceServiceV1(army.state, undefined).alert.service, 'armee');
+});
+
+test('sabotage points are placed by hand: on dry walkable ground of their island, reachable on foot from a zone of it', () => {
+  for (const [id, s] of Object.entries(R.sabotages)) {
+    assert.ok(Array.isArray(s.point) && s.point.length === 2 && s.offset === undefined, id + ' : coordonnées explicites');
+    assert.deepEqual(C.islesCordonSabotagePointV1(R, id), {x: s.point[0], z: s.point[1]});
+    const [tx, tz] = tileOf(...s.point), tile = WORLD.tileAt(tx, tz);
+    assert.ok(DRY.has(tile.kind) && W.isWalkableV1(WORLD.map, tx, tz), id + ' : sol sec praticable (' + tile.kind + ')');
+    for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) assert.ok(DRY.has(WORLD.tileAt(tx + dx, tz + dz).kind), id + ' : pas un îlot d’une tuile');
+    assert.equal(WORLD.placeAt(...s.point)?.islandId, s.island, id);
+    // Reachable on foot (4-neighbour walk over walkable tiles) from the zone the data names.
+    const site = WORLD.sites.find(item => item.id === s.zone), start = W.nearestWalkableV1(WORLD.map, ...tileOf(site.x, site.z), 40);
+    assert.ok(start, id + ' : départ');
+    const pad = 300, minX = Math.min(start[0], tx) - pad, minZ = Math.min(start[1], tz) - pad, maxX = Math.max(start[0], tx) + pad, maxZ = Math.max(start[1], tz) + pad;
+    const width = maxX - minX + 1, seen = new Uint8Array(width * (maxZ - minZ + 1)), queue = [start];
+    seen[(start[1] - minZ) * width + start[0] - minX] = 1;
+    let reached = false;
+    while (queue.length && !reached) {
+      const [x, z] = queue.pop();
+      if (x === tx && z === tz) reached = true;
+      for (const [a, b] of [[x + 1, z], [x - 1, z], [x, z + 1], [x, z - 1]]) {
+        if (a < minX || a > maxX || b < minZ || b > maxZ || seen[(b - minZ) * width + a - minX]) continue;
+        seen[(b - minZ) * width + a - minX] = 1;
+        if (W.isWalkableV1(WORLD.map, a, b)) queue.push([a, b]);
+      }
+    }
+    assert.ok(reached, id + ' : atteignable à pied depuis la zone ' + s.zone);
+  }
+  assert.equal(C.islesCordonSabotagePointV1(R, 'nope'), null);
+});
+
+test('the props of the sabotages: a line of buoys in the water and a relay box on the shore; equipment on a dam', () => {
+  const props = C.islesCordonSabotagePropsV1(R, []);
+  for (const prop of props) {
+    const s = R.sabotages[prop.sabotage], tile = WORLD.tileAt(...tileOf(prop.x, prop.z));
+    assert.ok(Math.hypot(prop.x - s.point[0], prop.z - s.point[1]) <= 90, prop.id + ' : près du point');
+    assert.ok(prop.size.every(n => n > 0 && n <= 80) && /^#[0-9a-f]{6}$/i.test(prop.color), prop.id);
+    if (prop.kind === 'cable') continue; // A cable runs from the shore into the water.
+    if (prop.wet) assert.ok(WET.has(tile.kind), prop.id + ' : dans l’eau (' + tile.kind + ')');
+    else assert.ok(DRY.has(tile.kind), prop.id + ' : sur la terre ferme (' + tile.kind + ')');
+  }
+  const of = id => props.filter(p => p.sabotage === id);
+  const buoys = of('south-buoys').filter(p => p.kind === 'bouee');
+  assert.ok(buoys.length >= 5, 'une ligne de bouées');
+  // In a line: every buoy within 2 m of the line through the first and the last.
+  const [a, b] = [buoys[0], buoys.at(-1)], len = Math.hypot(b.x - a.x, b.z - a.z);
+  for (const p of buoys) assert.ok(Math.abs((b.x - a.x) * (a.z - p.z) - (a.x - p.x) * (b.z - a.z)) / len < 2, p.id);
+  assert.ok(of('south-buoys').some(p => p.kind === 'relais' && !p.wet));
+  assert.ok(of('dam-relay').some(p => p.kind === 'barrage') && of('dam-relay').some(p => p.kind === 'relais'));
+  // Once sabotaged, the lamps go out; the rest stays.
+  const after = C.islesCordonSabotagePropsV1(R, ['south-buoys']);
+  assert.ok(of('south-buoys').some(p => p.live) && !after.some(p => p.sabotage === 'south-buoys' && p.live));
+  assert.equal(after.filter(p => p.sabotage === 'south-buoys').length, of('south-buoys').filter(p => !p.live).length);
+  assert.deepEqual(after.filter(p => p.sabotage === 'dam-relay'), of('dam-relay'));
+});
+
+test('in a room every hunter follows the host\'s stage (the eldest of the presence, as for the clock); alone, his own', () => {
+  const hunters = [{id: 'a', name: 'A', joinedAt: 1}, {id: 'b', name: 'B', joinedAt: 2}];
+  const msg = (from, stage) => ({type: 'cordon', from, stage});
+  // The guest takes the eldest's stage, even lower than his own; a companion's message is ignored.
+  let room = C.islesCordonRoomStageV1(null, [msg('a', 2), msg('b', 5)], {self: 'b', hunters});
+  assert.deepEqual(room, {held: {from: 'a', stage: 2}, stage: 2});
+  room = C.islesCordonRoomStageV1(room.held, [], {self: 'b', hunters});
+  assert.equal(room.stage, 2);
+  room = C.islesCordonRoomStageV1(room.held, [msg('a', 4)], {self: 'b', hunters});
+  assert.equal(room.stage, 4);
+  // The host himself plays his own stage.
+  assert.equal(C.islesCordonRoomStageV1({from: 'a', stage: 3}, [msg('a', 3)], {self: 'a', hunters}).stage, null);
+  // The host left: the new eldest has not spoken yet, the guest falls back on his own stage until it does.
+  const left = C.islesCordonRoomStageV1({from: 'a', stage: 4}, [], {self: 'c', hunters: [{id: 'b', name: 'B', joinedAt: 2}, {id: 'c', name: 'C', joinedAt: 3}]});
+  assert.deepEqual(left, {held: null, stage: null});
+  assert.equal(C.islesCordonRoomStageV1(null, [], {self: 'b', hunters: []}).stage, null);
+  // A stage out of the cordon is bounded.
+  assert.equal(C.islesCordonRoomStageV1(null, [msg('a', 99)], {self: 'b', hunters}, C.islesCordonLastStageV1(R)).stage, 6);
+  // The room carries it, checked like every message.
+  assert.deepEqual(RT.islesRealtimeParseV1('cordon', {from: 'a', stage: 3}), {type: 'cordon', from: 'a', stage: 3});
+  for (const stage of [0, 2.5, -1, 33, '3', null]) assert.equal(RT.islesRealtimeParseV1('cordon', {from: 'a', stage}), null, String(stage));
 });

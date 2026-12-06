@@ -34,6 +34,7 @@ import {
   conquestOutcomeFromV114V1, conquestOutcomeFromV115V1, conquestPointSeedV1, conquestTheatreOutcomeV1,
   conquestTheatreSiteNameV1, conquestV114TemplateV1, createConquestTheatreV1, queueConquestEvacuationV1,
   conquestOutcomeFromRaidV1, conquestRaidThreatV1, resolveConquestDispatchV1, type ConquestTheatreKindV1, type ConquestTheatreV1,
+  conquestDispatchOffersCommandV1, conquestOutcomeFromDispatchCommandV1, conquestOutcomeFromTheatreFieldV1,
 } from "./systems/clanWarConquestTheatreV1";
 import { queuePreparedWarAssaultV106 } from "./systems/clanWarAssaultV106";
 import {
@@ -46,7 +47,7 @@ import type { WarMissionModeV115 } from "./systems/clanWarOperationsV115";
 import type { PitNarrativeResultInput } from "./systems/pitNarrativeTrialsV57";
 import type { PitVersusFighterId } from "./systems/pitRosterExpansion";
 import type { PitArenaId } from "./systems/pitCombat";
-import { clanWarFieldActionKindForModeV1, clanWarFieldActionRaidKindForModeV1 } from "./systems/clanWarFieldActionV1";
+import { clanWarFieldActionKindForModeV1, clanWarFieldActionRaidKindForModeV1, clanWarFieldActionTheatreKindForModeV1 } from "./systems/clanWarFieldActionV1";
 import type { MissionResult } from "./types";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
@@ -64,6 +65,13 @@ interface Run { pointId: string; outcome: ConquestOutcomeV1 | null }
 
 const OUTCOME_LABEL: Record<ConquestOutcomeV1, string> = { victory: "Victoire", defeat: "Défaite", retreat: "Repli" };
 const RTS_CHOICE_BUTTON: React.CSSProperties = { display: "grid", gap: 6, alignContent: "start", textAlign: "left", padding: "14px 16px" };
+/** What each theatre mission plays as in real time (choice button detail). */
+const THEATRE_FIELD_TEXT: Record<string, string> = {
+  "assault-v106": "Votre chasseur mène l’assaut : batteries, garnison, capitaine, puis extraction.",
+  "convoy-v105": "Ouvrez la route devant le convoi : il roule derrière vous et s’arrête sous le feu.",
+  "evacuation-v100": "Tenez les points d’embarquement pendant que les blessés partent, sous les assauts.",
+  "canyon-m037": "Escortez le convoi jusqu’au passage, puis inspectez les deux balises du canyon.",
+};
 const FAMILY_GLYPH: Record<string, string> = { operation: "◆", hunt: "✶", duel: "⚔", siege: "▣" };
 /** Wall clock read only from event handlers (campaign timestamps). */
 const wallClock = () => Date.now();
@@ -270,10 +278,17 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
   // Detached operation: « Mener le raid » (field-action raid) beside « Envoyer le détachement »; never while a detachment is en route.
   const raidKind = clanWarFieldActionRaidKindForModeV1(mode.id);
   const [raid, setRaid] = useState(false);
+  // Detached operation commanded remotely (2026-12-06): real-time squad command, same dispatch result path; same rule as the raid.
+  const offersRemote = conquestDispatchOffersCommandV1(mode.id);
+  const [remote, setRemote] = useState(false);
+  // Theatre missions (2026-12-06): played in real time on the hunt engine, or the original order-cycle version.
+  const theatreKind = mode.launcher === "theatre" ? clanWarFieldActionTheatreKindForModeV1(mode.id) : null;
+  const [theatreChoice, setTheatreChoice] = useState<"field" | "cycles" | null>(null);
   const choosingField = fieldKind !== null && fieldChoice === null && !outcome;
-  const choosing = (offersCommand && rtsChoice === null && !outcome) || choosingField;
-  const launcher: ConquestLauncherV1 = offersCommand && rtsChoice === "command" ? "command"
-    : (fieldKind !== null && fieldChoice === "field") || (raidKind !== null && raid) ? "field" : mode.launcher;
+  const choosingTheatre = theatreKind !== null && theatreChoice === null && !outcome;
+  const choosing = (offersCommand && rtsChoice === null && !outcome) || choosingField || choosingTheatre;
+  const launcher: ConquestLauncherV1 = (offersCommand && rtsChoice === "command") || (offersRemote && remote) ? "command"
+    : (fieldKind !== null && fieldChoice === "field") || (raidKind !== null && raid) || (theatreKind !== null && theatreChoice === "field") ? "field" : mode.launcher;
   const seed = conquestPointSeedV1(campaign.entropy, point);
   const fullScreen = !outcome && !choosing && (launcher === "hunt" || launcher === "pit" || launcher === "field");
   const conclusion = <div className={styles.conclusion} data-conquest-outcome={outcome ?? "pending"}>
@@ -295,6 +310,21 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
         <small>La version d’origine : ordres donnés depuis le poste, {mode.label}.</small></button>
     </div>
   </div>;
+  else if (choosingTheatre) body = <div data-conquest-theatre-choice role="group" aria-label="Façon de mener cette opération" style={{ display: "grid", gap: 12 }}>
+    <p style={{ margin: 0 }}>Deux façons de mener cette opération. Le résultat compte de la même manière sur la table de guerre.</p>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
+      <button type="button" data-conquest-theatre-mode="field" style={RTS_CHOICE_BUTTON} onClick={() => setTheatreChoice("field")}><strong>Mener sur le terrain · temps réel</strong>
+        <small>{THEATRE_FIELD_TEXT[mode.id] ?? "Votre chasseur sur le terrain, en temps réel."}</small></button>
+      <button type="button" data-conquest-theatre-mode="cycles" style={RTS_CHOICE_BUTTON} onClick={() => setTheatreChoice("cycles")}><strong>Ordres par cycles</strong>
+        <small>La version d’origine : ordres du front et cycles résolus, {mode.label}.</small></button>
+    </div>
+  </div>;
+  else if (launcher === "field" && theatreKind && theatreChoice === "field") body = <Suspense fallback={<p role="status">Insertion sur le théâtre…</p>}>
+    <ClanWarFieldActionV1 kind={theatreKind} seed={seed} regionName={region.name} enemyClanName={clan.name} biome={biome} save={save}
+      encounterRun={point.attempts} onComplete={result => onConclude(conquestOutcomeFromTheatreFieldV1(result))} onExit={() => setTheatreChoice(null)}/></Suspense>;
+  else if (launcher === "command" && remote) body = <Suspense fallback={<p role="status">Liaison avec le détachement…</p>}>
+    <ClanWarCommandV1 seed={seed} regionName={region.name} enemyClanName={clan.name}
+      onComplete={result => onConclude(conquestOutcomeFromDispatchCommandV1(result))} onExit={() => setRemote(false)}/></Suspense>;
   else if (launcher === "field" && raid && raidKind) body = <Suspense fallback={<p role="status">Le détachement embarque…</p>}>
     <ClanWarFieldActionV1 kind={raidKind} seed={seed} regionName={region.name} enemyClanName={clan.name} biome={biome} save={save}
       threat={conquestRaidThreatV1(mode.id, point.difficulty)} encounterRun={point.attempts}
@@ -316,7 +346,7 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
       onComplete={result => onConclude(conquestOutcomeFromCommandV1(result))} onExit={() => setRtsChoice(null)}/></Suspense>;
   else if (launcher === "v114") body = <V114Mission engine={mode.engine as "line" | "stealth" | "rts"} difficulty={point.difficulty} seed={seed} active={active && !outcome} onConclude={onConclude}/>;
   else if (launcher === "dispatch") body = <DispatchMission campaign={campaign} point={point} seed={seed} onConclude={onConclude} onPersist={onPersist}
-    onRaid={raidKind && !outcome ? () => setRaid(true) : undefined}/>;
+    onRaid={raidKind && !outcome ? () => setRaid(true) : undefined} onRemote={offersRemote && !outcome ? () => setRemote(true) : undefined}/>;
   else if (launcher === "v115") body = <Suspense fallback={<p role="status">Ouverture du poste d’opérations…</p>}>
     <ClanWarOperationsV115 rules={DEFAULT_WAR_RULES_V6} persist={false} offerRealtime={false} active={active && !outcome} initialMode={mode.engine as WarMissionModeV115}
       onOutcome={report => onConclude(conquestOutcomeFromV115V1(report))}/></Suspense>;
@@ -387,17 +417,19 @@ function V114Mission({ engine, difficulty, seed, active, onConclude }: { engine:
   </div>;
 }
 
-function DispatchMission({ campaign, point, seed, onConclude, onPersist, onRaid }: { campaign: ConquestCampaignV1; point: ConquestPointV1; seed: number; onConclude: (o: ConquestOutcomeV1) => void; onPersist: (next: ConquestCampaignV1) => Promise<boolean>; onRaid?: () => void }) {
+function DispatchMission({ campaign, point, seed, onConclude, onPersist, onRaid, onRemote }: { campaign: ConquestCampaignV1; point: ConquestPointV1; seed: number; onConclude: (o: ConquestOutcomeV1) => void; onPersist: (next: ConquestCampaignV1) => Promise<boolean>; onRaid?: () => void; onRemote?: () => void }) {
   const [now, setNow] = useState(0);
   useEffect(() => { const refresh = () => setNow(Date.now()); const first = window.setTimeout(refresh, 0); const timer = window.setInterval(refresh, 1000); return () => { window.clearTimeout(first); window.clearInterval(timer); }; }, []);
   const template = conquestV114TemplateV1(point.modeId, point.difficulty);
   const duration = conquestDispatchDurationV1(point.modeId, point.difficulty);
   if (!point.dispatch) return <div className={styles.panel} data-conquest-dispatch-choice role="group" aria-label="Façon de mener l’opération détachée"><p>{template?.briefing}</p>
-    <div style={{ display: "grid", gridTemplateColumns: onRaid ? "repeat(2, minmax(0, 1fr))" : "1fr", gap: 12 }}>
+    <div style={{ display: "grid", gridTemplateColumns: `repeat(${1 + (onRaid ? 1 : 0) + (onRemote ? 1 : 0)}, minmax(0, 1fr))`, gap: 12 }}>
       <button type="button" data-conquest-dispatch style={RTS_CHOICE_BUTTON} onClick={() => { const update = startConquestDispatchV1(campaign, point.id, wallClock(), duration); if (update.accepted) void onPersist(update.campaign); }}>
         <strong>Envoyer le détachement</strong><small>Il part sans vous ; son rapport arrive après {Math.ceil(duration / 1000)} s. Vous pouvez quitter la table et revenir.</small></button>
       {onRaid && <button type="button" data-conquest-raid style={RTS_CHOICE_BUTTON} onClick={onRaid}>
         <strong>Mener le raid</strong><small>Vous prenez la tête du détachement, en temps réel : reconnaître, frapper la cible, puis regagner l’extraction avant la relève.</small></button>}
+      {onRemote && <button type="button" data-conquest-dispatch-command style={RTS_CHOICE_BUTTON} onClick={onRemote}>
+        <strong>Commander le détachement à distance</strong><small>Depuis le poste, en temps réel : carte du champ, escouades et brouillard de guerre. Vous donnez les ordres sans descendre.</small></button>}
     </div></div>;
   const left = point.dispatch.dueAt - now;
   return <div className={styles.panel}><p>Détachement en route · {template?.title}</p>

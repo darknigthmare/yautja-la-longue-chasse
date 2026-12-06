@@ -8,6 +8,11 @@
  * Usage: node scripts/qa-homeworld-region-hunt-v1.mjs
  *   QA_REGION_HUNT_SEED=<int>   seed (default 60: ledges, chasm then tunnel open the trail)
  *   QA_REGION_HUNT_OUT=<dir>    write somewhere else (exploration)
+ *   QA_REGION_HUNT_REGIONS=all | <id,id,…>
+ *                               survey mode: one run per region (data order for « all »),
+ *                               ONE in-play screenshot each, default output
+ *                               production/qa/evidence/homeworld-regions-all-v1-20261206/.
+ *                               Without it: the six-step run of cold-crown (QA_REGION_HUNT_REGION=<id> to change).
  */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -21,9 +26,17 @@ import { build } from "esbuild";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicRoot = resolve(root, "public");
-const out = resolve(root, process.env.QA_REGION_HUNT_OUT ?? "production/qa/evidence/homeworld-region-hunt-v1-20261205");
+const huntData = JSON.parse(await readFile(resolve(root, "app/game/data/homeworldRegionHuntV1.json"), "utf8"));
+const authoredRegions = huntData.regions.map((item) => item.id);
+const surveyList = process.env.QA_REGION_HUNT_REGIONS?.trim();
+const surveyRegions = !surveyList ? null
+  : surveyList === "all" ? authoredRegions : surveyList.split(",").map((id) => id.trim()).filter(Boolean);
+for (const id of surveyRegions ?? []) assert.ok(authoredRegions.includes(id), `unknown region ${id}; authored: ${authoredRegions.join(", ")}`);
+const out = resolve(root, process.env.QA_REGION_HUNT_OUT ?? (surveyRegions
+  ? "production/qa/evidence/homeworld-regions-all-v1-20261206" : "production/qa/evidence/homeworld-region-hunt-v1-20261205"));
 const seed = Number(process.env.QA_REGION_HUNT_SEED ?? 60);
-const region = "cold-crown";
+const region = surveyRegions ? surveyRegions.join(",") : (process.env.QA_REGION_HUNT_REGION ?? "cold-crown");
+assert.ok(surveyRegions || authoredRegions.includes(region), `unknown region ${region}`);
 /** Exploration only: extra low-quality frames named after the runtime clock. Never set it for retained evidence. */
 const tracing = process.env.QA_REGION_HUNT_TRACE === "1";
 const imagePlugin = { name: "qa-static-next-image-only", setup(compilation) {
@@ -83,7 +96,47 @@ const hopEast = async (page, hops) => {
   await page.keyboard.up("KeyD");
 };
 const strike = async (page, blows) => { for (let index = 0; index < blows; index += 1) { await page.keyboard.press("KeyJ"); await page.waitForTimeout(1500); } };
+/**
+ * Survey of one region: briefing → start → a few runtime seconds of walking and
+ * climbing → ONE in-play screenshot (canvas centred) → close. No video or trace.
+ */
+const surveyRegion = async (regionId) => {
+  const name = `1440x900-${regionId}`;
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "fr-FR" });
+  const errorsBefore = report.errors.length;
+  try {
+    const page = await context.newPage(); page.setDefaultTimeout(45000);
+    page.on("pageerror", (error) => report.errors.push(`${name}: ${error.message} @ ${(error.stack ?? "").split("\n").slice(1, 5).join(" < ").slice(0, 500)}`));
+    page.on("response", (response) => { if (response.status() === 404) report.errors.push(`${name} 404: ${new URL(response.url()).pathname}`); });
+    await page.goto(`http://127.0.0.1:${port}/?region=${regionId}&seed=${seed}`, { waitUntil: "domcontentloaded" });
+    await page.locator('[data-homeworld-region-hunt-v1="briefing"]').waitFor();
+    const levelId = await page.locator("[data-homeworld-region-hunt-v1]").getAttribute("data-level-id");
+    await page.locator("[data-homeworld-region-hunt-start]").click();
+    const canvas = page.locator('[data-homeworld-region-hunt-v1="hunt"] canvas').first();
+    await canvas.waitFor();
+    await page.waitForTimeout(6000);
+    const begin = page.getByRole("button", { name: /commencer la chasse/i }).first();
+    if (await begin.isVisible().catch(() => false)) await begin.click();
+    await page.waitForTimeout(1500);
+    // Walk onto the head segment's danger and first ledge, so the region's own floor, cover and fauna are in frame.
+    await hold(page, "KeyD", 2);
+    await hopEast(page, 2);
+    await canvas.evaluate((node) => node.scrollIntoView({ block: "center" })); await page.waitForTimeout(300);
+    const file = `${name}-in-play.png`;
+    await page.screenshot({ path: resolve(out, file) });
+    report.runs.push({ name, region: regionId, levelId, simSeconds: await simClock(page), shots: [file],
+      errors: report.errors.slice(errorsBefore) });
+  } catch (error) {
+    report.errors.push(`fatal ${regionId}: ${error?.stack ?? error}`);
+  } finally {
+    await context.close();
+  }
+};
 try {
+  if (surveyRegions) {
+    for (const regionId of surveyRegions) await surveyRegion(regionId);
+    throw Object.assign(new Error("survey complete"), { surveyDone: true });
+  }
   const name = `1440x900-${region}`;
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "fr-FR" });
   const page = await context.newPage(); page.setDefaultTimeout(45000);
@@ -143,7 +196,7 @@ try {
   report.runs.push({ name, handoff, levelId, outcome, log, openingButtons, pauseButtons, shots });
   await context.close();
 } catch (error) {
-  report.errors.push(`fatal: ${error?.stack ?? error}`);
+  if (!error?.surveyDone) report.errors.push(`fatal: ${error?.stack ?? error}`);
 } finally {
   await browser.close(); server.close();
   report.finishedAt = new Date().toISOString();

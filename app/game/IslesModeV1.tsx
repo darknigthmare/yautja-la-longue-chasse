@@ -40,7 +40,7 @@ import {ISLES_UNDERGROUND_REACH_V1, islesUndergroundPlacesV1} from "./isles/isle
 import {islesUndergroundEntrancesV1, islesUndergroundOriginV1, islesUndergroundSpawnV1, type IslesUndergroundKindV1} from "./isles/islesUndergroundV1";
 import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEventWeatherV1, islesPeopleRulesWithEventsV1, type IslesActiveEventV1,
   type IslesEventsRulesV1} from "./isles/islesEventsV1";
-import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
   type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
@@ -60,7 +60,8 @@ import {createIslesRealtimeClientV1, islesRoomChatV1, islesRoomChatViewV1, isles
 import cordonJson from "./data/islesCordonV1.json";
 import siegeJson from "./data/islesSiegeIronhookV1.json";
 import {createIslesCordonSabotageV1, islesCordonClosedV1, islesCordonEnterV1, islesCordonLastStageV1, islesCordonMissionsV1, islesCordonNextTextV1, islesCordonOpenedTextV1,
-  islesCordonSabotagesOpenV1, islesCordonSaveV1, islesCordonStageV1, stepIslesCordonSabotageV1, type IslesCordonRulesV1} from "./isles/islesCordonV1";
+  islesCordonOpenV1, islesCordonRoomStageV1, islesCordonSabotagePointV1, islesCordonSabotagePropsV1, islesCordonSabotagesOpenV1, islesCordonSaveV1, islesCordonStageV1, stepIslesCordonSabotageV1,
+  type IslesCordonRulesV1} from "./isles/islesCordonV1";
 import {islesSiegeAcceptHitsV1, islesSiegeAlertFloorV1, islesSiegeBossRulesV1, islesSiegeMissionRulesV1, islesSiegeWavesDueV1, type IslesSiegeRemoteHitV1,
   type IslesSiegeRulesV1} from "./isles/islesSiegeIronhookV1";
 import styles from "./IslesModeV1.module.css";
@@ -372,9 +373,14 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         realtime.send({type: "state", t: seconds, state: {x: actor.x, y: actor.y, z: actor.z, facing: actor.facing, cloaked: actor.cloaked,
           health: Math.max(0, living.health), riding: living.riding, inside: inside?.placeId ?? null}});
       }
-      if (realtime.eldest() && seconds - roomClockAt >= ISLES_REALTIME_TIMING_V1.clockSeconds) { roomClockAt = seconds; realtime.send({type: "clock", seconds}); }
+      if (realtime.eldest() && seconds - roomClockAt >= ISLES_REALTIME_TIMING_V1.clockSeconds) {
+        roomClockAt = seconds; realtime.send({type: "clock", seconds});
+        // The host tells the room its stage of the cordon with the clock (islesCordonRoomStageV1).
+        if (worldProfile) realtime.send({type: "cordon", stage: cordonOwn});
+      }
       const note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
       const taken = realtime.take(), hunters = realtime.hunters();
+      roomCordon = islesCordonRoomStageV1(roomCordon.held, taken, {self: hunterId, hunters}, islesCordonLastStageV1(cordonRules));
       // The room's mission: the eldest leads, a companion can only move it forward (islesRoomMissionV1).
       const followed = islesRoomMissionV1(roomMission, taken, {self: hunterId, hunters, steps: missionSteps});
       if (followed.changed && worldProfile) {
@@ -444,19 +450,24 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const cordonMissionIslands = Object.fromEntries(missionRules.list.map(item => [item.id, item.island]));
     const cordonProgress = () => worldProfile ? {reputation: islesReputationV1(worldProfile, freeRules.reputation), missions: worldProfile.missions, lairs: worldProfile.lairs,
       cordon: worldProfile.cordon ?? null, missionIslands: cordonMissionIslands} : null;
-    let cordonStage = 1, cordonIsland: string | null = null, sabotage = createIslesCordonSabotageV1();
+    // In a room, the stage followed is the host's (the eldest, who gives the clock): `cordonOwn` is this hunter's own, kept in his profile.
+    let cordonStage = 1, cordonOwn = 1, cordonIsland: string | null = null, sabotage = createIslesCordonSabotageV1();
+    let roomCordon: {held: {from: string; stage: number} | null; stage: number | null} = {held: null, stage: null};
     let sabotageNear: {id: string; progress: number; prompt: string} | null = null;
     const sabotagePoints = new Map<string, {x: number; z: number} | null>();
     const sabotagePoint = (id: string) => {
+      // Placed by hand in the data (on dry walkable ground); a point missing falls back on the zone's centre, landed.
       if (!sabotagePoints.has(id)) { const rule = cordonRules.sabotages[id], centre = rule ? zoneAt(rule.zone) : null;
-        sabotagePoints.set(id, centre ? landing(centre.x + rule.offset[0], centre.z + rule.offset[1]) : null); }
+        sabotagePoints.set(id, islesCordonSabotagePointV1(cordonRules, id) ?? (centre ? landing(centre.x, centre.z) : null)); }
       return sabotagePoints.get(id) ?? null;
     };
     const cordonUpdate = (note?: (text: string) => void) => {
       const progress = cordonProgress();
       if (!progress || !worldProfile) return;
-      const next = islesCordonStageV1(cordonRules, progress).stage;
-      if (next > (worldProfile.cordon?.stage ?? 1)) { worldProfile.cordon = islesCordonSaveV1(worldProfile.cordon, {stage: next}); worldDirty = true; }
+      const own = islesCordonStageV1(cordonRules, progress).stage;
+      if (own > (worldProfile.cordon?.stage ?? 1)) { worldProfile.cordon = islesCordonSaveV1(worldProfile.cordon, {stage: own}); worldDirty = true; }
+      cordonOwn = own;
+      const next = realtime?.status === "open" && roomCordon.stage !== null ? roomCordon.stage : own;
       const opened = islesCordonOpenedTextV1(cordonRules, cordonStage, next, id => islandNames.get(id) ?? id);
       if (opened && note) note(opened);
       cordonStage = next;
@@ -700,10 +711,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           cordonUpdate(note);
           const entered = living.deadFor <= 0 ? islesCordonEnterV1(cordonRules, cordonStage, cordonIsland, islandId) : null;
           if (entered) {
-            living.people = islesPeopleTrespassV1(living.people, peopleRules, entered.alert, actor.x, actor.z);
+            living.people = islesPeopleTrespassV1(living.people, peopleRules, entered.alert, actor.x, actor.z, entered.service);
             note(entered.text + " · alerte " + islesPeopleAlertV1(living.people).level);
           }
           cordonIsland = islandId;
+          // On a closed island every alert, even a new one after the last fell to 0, is answered by the army.
+          living.people = islesPeopleForceServiceV1(living.people, islandId && !islesCordonOpenV1(cordonRules, cordonStage, islandId) ? cordonRules.responder : undefined);
           const floor = living.deadFor <= 0 ? islesSiegeAlertFloorV1(siegeRules, {mission: living.mission.id, islandId, level: islesPeopleAlertV1(living.people).level}) : null;
           if (floor !== null) living.people = islesPeopleTrespassV1(living.people, peopleRules, floor, actor.x, actor.z);
           // A sabotage of the cordon: hold G at its point.
@@ -930,13 +943,13 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if (zones.length) living.people = islesPeopleRepopulateZonesV1(living.people, zones);
           }
         }
-        // The siege of Ironhook played by a room: helicopters drop the waves of each step (islesSiegeIronhookV1).
+        // The siege of Ironhook, alone or by a room: helicopters drop the waves of each step (islesSiegeIronhookV1).
         if (worldProfile && living.mission.id === siegeRules.mission.id) {
           if (living.mission.step !== siegeStep) { siegeStep = living.mission.step; siegeSeconds = 0; }
           const siegeAt = siegeRules.mission.steps[siegeStep], centre = siegeAt ? zoneAt(siegeAt.zone) : null;
           for (const wave of islesSiegeWavesDueV1(siegeRules, {seed, step: siegeStep, from: siegeSeconds, to: siegeSeconds + dt, hunters: siegeHunters(), centre})) {
             for (const person of wave.people) living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, person);
-            siegeChoppers.push({id: wave.id, x: wave.at.x, z: wave.at.z, until: seconds + siegeRules.coop.waves.hoverSeconds});
+            siegeChoppers.push({id: wave.id, x: wave.at.x, z: wave.at.z, until: seconds + siegeRules.waves.hoverSeconds});
             note(wave.text);
           }
           siegeSeconds += dt;
@@ -1031,9 +1044,14 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if (!living.trophies.taken.includes(spoil.id)) list.push({id: "spoils:" + spoil.kind, kind: "piece", x: spoil.x, y: spoil.y, z: spoil.z,
           facing: 0, color: "#cca66d"});
       }
+      // The props of the sabotages of the cordon (buoys, relay boxes, the dam), near the hunter on the surface.
+      if (worldProfile && !inside) for (const prop of islesCordonSabotagePropsV1(cordonRules, worldProfile.cordon?.sabotages ?? [])) {
+        if (Math.hypot(prop.x - actor.x, prop.z - actor.z) > 600) continue;
+        list.push({id: prop.id, kind: "decor", x: prop.x, y: heightAtV1(map, ...tileAtV1(map, prop.x, prop.z)) + prop.lift, z: prop.z, facing: prop.facing, size: prop.size, color: prop.color});
+      }
       // The helicopters of the waves of the siege, hovering over their drop point.
       for (const chopper of siegeChoppers) list.push({id: "chopper:" + chopper.id, kind: "vehicle", model: livingJson.transports.helicoptere.model, x: chopper.x,
-        y: heightAtV1(map, ...tileAtV1(map, chopper.x, chopper.z)) + siegeRules.coop.waves.altitude, z: chopper.z, facing: 0, size: [14, 4, 4], color: "#4a5444"});
+        y: heightAtV1(map, ...tileAtV1(map, chopper.x, chopper.z)) + siegeRules.waves.altitude, z: chopper.z, facing: 0, size: [14, 4, 4], color: "#4a5444"});
       // The other hunters of the room, in the same place (on the surface or in the same place below or inside).
       for (const other of realtime?.remotes(performance.now()) ?? []) {
         if (other.state.inside !== (inside?.placeId ?? null)) continue;
@@ -1358,7 +1376,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         advance: (secondsToRun: number) => { for (let i = 0; i < Math.round(secondsToRun / SIM_DT); i++) simulate(SIM_DT, false); },
         save: () => persist(),
         // The cordon of ARGOS and the siege of Ironhook (recipe).
-        cordon: () => ({stage: cordonStage, island: cordonIsland, sabotage: sabotageNear, saved: worldProfile?.cordon ?? null,
+        cordon: () => ({stage: cordonStage, own: cordonOwn, host: realtime?.status === "open" ? roomCordon.stage : null, island: cordonIsland, sabotage: sabotageNear, saved: worldProfile?.cordon ?? null,
           points: Object.fromEntries(Object.keys(cordonRules.sabotages).map(id => [id, sabotagePoint(id)])), closed: islesCordonClosedV1(cordonRules, cordonStage)}),
         cordonRefresh: () => cordonUpdate(text => { if (living) { living.log.push(text); if (living.log.length > 4) living.log.shift(); } }),
         siege: () => ({step: siegeStep, seconds: siegeSeconds, choppers: siegeChoppers.slice(), hunters: siegeHunters(), bossHealth: bossRules.bosses[siegeRules.boss.id]?.health,

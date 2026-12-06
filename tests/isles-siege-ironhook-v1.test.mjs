@@ -110,30 +110,44 @@ test('the alert never falls under 4 during the siege on Ironhook, and only there
   assert.equal(G.islesSiegeAlertFloorV1(SIEGE, {mission: 'I-MP-07', islandId: 'ironhook', level: 0}), null);
 });
 
-test('helicopter waves: none alone; in a room they land at their times, the same for every hunter, with more soldiers for more hunters', () => {
-  const centre = zoneAt('I.4');
+test('helicopter waves: alone too (tuned for one hunter); in a room more soldiers per hunter; the same for every hunter', () => {
+  const centre = zoneAt('I.4'), W = SIEGE.waves;
   const due = (more) => G.islesSiegeWavesDueV1(SIEGE, {seed: SEED, step: 1, from: 0, to: 25, hunters: 2, centre, ...more});
-  assert.deepEqual(due({hunters: 1}), []);
+  // Solo: a wave lands, two soldiers, and fewer waves per step than in a room.
+  const solo = due({hunters: 1});
+  assert.equal(solo.length, 1);
+  assert.deepEqual(solo[0].people.map(p => p.type), ['militaire', 'militaire']);
+  assert.match(solo[0].text, /2 soldats/);
+  assert.ok(G.islesSiegeWavesDueV1(SIEGE, {seed: SEED, step: 3, from: 0, to: 25, hunters: 1, centre})[0].people.some(p => p.type === 'argos'));
+  assert.ok(W.maxPerStep.solo >= 1 && W.maxPerStep.solo < W.maxPerStep.room);
+  let soloAll = [];
+  for (let t = 0; t < 1000; t += 0.5) soloAll.push(...due({hunters: 1, from: t, to: t + 0.5}));
+  assert.equal(soloAll.length, W.maxPerStep.solo);
   assert.deepEqual(due({step: 0}), []);
+  assert.deepEqual(due({centre: null}), []);
+  // A room of two: three soldiers (co-op scaling kept), same ids and place on every client.
   const waves = due({});
   assert.equal(waves.length, 1);
   assert.equal(waves[0].id, 'siege:1:0');
   assert.deepEqual(waves[0].people.map(p => p.type), ['militaire', 'militaire', 'militaire']);
   assert.deepEqual(due({}), waves);
+  assert.deepEqual(solo[0].at, waves[0].at);
   const d = Math.hypot(waves[0].at.x - centre.x, waves[0].at.z - centre.z);
-  assert.ok(d >= SIEGE.coop.waves.dropMeters[0] - 1e-6 && d <= SIEGE.coop.waves.dropMeters[1] + 1e-6);
+  assert.ok(d >= W.dropMeters[0] - 1e-6 && d <= W.dropMeters[1] + 1e-6);
   assert.equal(new Set(waves[0].people.map(p => p.id)).size, 3);
   assert.match(waves[0].text, /3 soldats/);
   assert.equal(due({hunters: 4})[0].people.length, 5);
   assert.ok(G.islesSiegeWavesDueV1(SIEGE, {seed: SEED, step: 3, from: 0, to: 25, hunters: 2, centre})[0].people.some(p => p.type === 'argos'));
   assert.notDeepEqual(G.islesSiegeWavesDueV1(SIEGE, {seed: SEED + 1, step: 1, from: 0, to: 25, hunters: 2, centre})[0].at, waves[0].at);
-  // Each wave comes once: steps of time that do not cross its time give nothing; at most `maxPerStep` per step.
+  // Each wave comes once: steps of time that do not cross its time give nothing; at most `maxPerStep.room` per step.
   assert.deepEqual(due({from: 20, to: 40}), []);
   let all = [];
   for (let t = 0; t < 1000; t += 0.5) all.push(...due({from: t, to: t + 0.5}));
-  assert.equal(all.length, SIEGE.coop.waves.maxPerStep);
+  assert.equal(all.length, W.maxPerStep.room);
   assert.equal(new Set(all.map(w => w.id)).size, all.length);
   for (const type of Object.keys(G.islesSiegeWaveTableV1(SIEGE, 3, 4))) assert.ok(LIVING.people.types[type], type);
+  // The rest of the co-op is still for rooms only: the commander's health and the shared blows.
+  assert.equal(G.islesSiegeCoopV1(SIEGE, 1), false);
 });
 
 test('blows of companions: only to the boss under way, from a hunter present, capped and rate-limited', () => {

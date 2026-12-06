@@ -181,3 +181,21 @@ export function conquestOutcomeFromRaidV1(result: { outcome: unknown; dishonour?
 export function conquestRaidThreatV1(modeId: string, difficulty: number): number {
   return conquestV114TemplateV1(modeId, difficulty)?.threat ?? 1;
 }
+/** Detached operation commanded remotely (2026-12-06, « Commander le détachement à distance »): every dispatch
+ * mode offers the real-time command mode (ClanWarCommandV1) beside the send-and-wait and the raid led in person,
+ * only while no detachment is en route (the dispatch screen shows its choice only then). */
+export function conquestDispatchOffersCommandV1(modeId: string): boolean {
+  return conquestModeV1(modeId)?.launcher === "dispatch";
+}
+/** Remote command of a detachment (ClanWarCommandV1 onComplete) → unified outcome. Recorded with the same
+ * applyConquestMissionResultV1 call as « Recevoir le rapport », like the raid; squads left behind do not change it. */
+export function conquestOutcomeFromDispatchCommandV1(result: { outcome: unknown; dishonour?: number } | null | undefined): ConquestOutcomeV1 {
+  return result?.outcome === "victory" || result?.outcome === "defeat" ? result.outcome : "retreat";
+}
+/** Theatre mission played in real time (ClanWarFieldActionV1 onComplete, kinds assault / escort / extraction / canyon)
+ * → the theatre's own result shape, the ConquestOutcomeV1 the cycle version concludes with: victory when the
+ * objective is met (the field action already turns an unfinished convoy or evacuation into a defeat), defeat when
+ * it fails, retreat when the player withdraws (the cycle version's « Ordonner le repli »). */
+export function conquestOutcomeFromTheatreFieldV1(result: { outcome: unknown; dishonour?: number } | null | undefined): ConquestOutcomeV1 {
+  return result?.outcome === "victory" || result?.outcome === "defeat" ? result.outcome : "retreat";
+}

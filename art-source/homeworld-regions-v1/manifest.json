@@ -1,0 +1,134 @@
+{
+ "version": 1,
+ "doc": "Painted backdrops of the Homeworld regional hunts (custom hunt levels, app/game/huntCustomBackdropV1.ts drawImageBackdrop). Same chain as the main-menu backgrounds (OpenAI Images API, GPT Image, scripts/generate-menu-backgrounds-v2.mjs request code) driven by scripts/generate-homeworld-region-backdrops-v1.mjs. Original designs of this game only (canon-v2.json preface, yautja-prime and yautja-architecture subjects); no film or franchise design, no text.",
+ "engineContract": {
+  "drawn": "screen space, height = view height 720 (canvas 1440 device px at DPR 2), width from aspect, tiled horizontally with parallax imageParallax (default 0.12), fixed vertically (does not follow cameraY)",
+  "floorScreenY": 624,
+  "gameplayBand": "screen y ~296-624 (41%-87% of the image height): low contrast only"
+ },
+ "pipeline": {
+  "model": "gpt-image-2.6-flare",
+  "endpoint": "generations",
+  "size": "1536x1024",
+  "quality": "high",
+  "background": "opaque",
+  "output_format": "png",
+  "export": {
+   "band": {
+    "left": 0,
+    "top": 128,
+    "width": 1536,
+    "height": 768
+   },
+   "seamOverlapPx": 128,
+   "out": [
+    1408,
+    768
+   ],
+   "note": "band rows 128-896 of the 1536x1024 plate (prompt zones 12%-87.5%); the last 128 columns are cross-faded into the first 128 so the 1408 px tile wraps without a seam; PNG max compression, palette quantisation only if over maxBytes",
+   "maxBytes": 1500000
+  }
+ },
+ "promptParts": {
+  "lead": "Painted background panorama for a 2D side-scrolling action game, 3:2 landscape, one single coherent scene in strict side-on view from eye level, no perspective floor, no vanishing-point road.",
+  "layout": "Layout by frame height (top = 0%): 0-12% may be cropped. 12-42%: sky and the distant landmarks of the region as soft atmospheric silhouettes; this is the only zone with readable shapes. 42-78%: the gameplay band, where the game draws its own platforms and characters: only far, hazy, low-contrast, slightly desaturated distant terrain in mid-dark values, soft atmospheric perspective, no strong vertical shapes, no bright spots, no foreground objects, no ledges, no platforms, no paths. 78-100%: the same distant terrain continues and darkens gradually toward the bottom edge, low detail, no hard horizontal edge and no flat colour block (the game paints its own ground over the lowest part). The horizon sits at the same height on the left and right edges, both edges share tone and value, nothing important is cut by the left or right edge, and detail is spread evenly across the width with no single centred focal object, so that the image can tile horizontally.",
+  "style": "Style/medium: polished hand-painted 2D game art, painterly atmospheric depth, soft edges in the distance, muted values behind the play area.",
+  "preface": "House design of Yautja: The Long Hunt (original designs made for this game; never copy a film or franchise character, creature, costume, mask, gear, ship or prop design; original composition, no actor likeness, no logo):",
+  "world": "Yautja Prime, the Yautja homeworld: a harsh world of dark basalt, ash, red rock, glassy desert, ice and dense humid jungle under a heavy hazy sky; nothing human, no Earth plants or animals.",
+  "architecture": "Yautja architecture is monumental, tribal and martial, never human: stepped masses of dark basalt, bronze-capped ribs and buttresses, bone and stretched hide, carved abstract glyph motifs of dots and angular strokes (never letters or readable text).",
+  "avoid": "No characters, no people, no creatures, no animals, no ships, no vehicles, no weapons, no text. Avoid: text, letters, readable glyphs, numbers, logo, UI, HUD, watermark, signature, border, frame, multi-panel, collage, split screen, photograph, photorealistic 3D render, cartoon, anime, oversaturated neon, lens flare, high-contrast silhouettes or bright details in the middle band, foreground plants or rocks, reproduction of a specific film frame, franchise logo, copy of a film creature, ship or prop design, xenomorph creatures, alien hive resin.",
+  "output": "Output: one 1536x1024 PNG, opaque, fully painted, no transparency."
+ },
+ "regions": [
+  {
+   "id": "cold-crown",
+   "name": "Couronne Froide",
+   "source": "homeworld.ts HOMEWORLD_REGIONS (très hauts massifs, glace, vestiges d'expéditions); homeworldRegionsV68.ts (Halte des Hautes Neiges, Viaduc de la Couronne, chute de neige durcie)",
+   "architecture": true,
+   "scene": "Region: the Cold Crown, the highest massifs of Yautja Prime, at cold blue dusk. Palette #081522 night-blue sky, #2a4a62 far rock, #14283a near shadow, #b5dae0 ice highlight. Sky band: a long chain of jagged snow-capped basalt peaks and hanging glaciers across the whole width, thin wind-blown snow plumes streaming from the summits, a pale cold light low on the left; on one distant shoulder, very small and hazy, the broken arches of an old stone viaduct of a former expedition route. Gameplay band: snowfields and drifting spindrift haze fading into blue mist, very low contrast. Light falling snow.",
+   "file": "public/game/homeworld/regions/cold-crown-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/cold-crown.png"
+  },
+  {
+   "id": "pillar-jungle",
+   "name": "Jungle des Piliers",
+   "source": "homeworld.ts (itinéraires élevés, perchoirs); homeworldRegionsV68.ts (Terrasses des Hautes Branches, Passerelles des Piliers)",
+   "architecture": true,
+   "scene": "Region: the Pillar Jungle of Yautja Prime, humid and green-grey. Palette #0f1d17 deep green shadow, #2c4737 far foliage, #83ba79 pale green accent, warm grey-green haze. Sky band: enormous natural stone pillars, far away and pale with distance, rising out of a misty alien canopy, their flat tops crowned with alien vegetation, a few thin rope-and-bronze walkways strung between pillar tops, tiny with distance. Gameplay band: layered veils of green-grey mist and soft distant canopy masses; pillar bases dissolve into the mist, no tree trunks or vines in front.",
+   "file": "public/game/homeworld/regions/pillar-jungle-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/pillar-jungle.png"
+  },
+  {
+   "id": "luminous-marshes",
+   "name": "Marais Luminescents",
+   "source": "homeworld.ts (rides de l'eau, racines, disparitions); homeworldRegionsV68.ts (Veillée des Racines, Chaussée des Racines, montée soudaine de l'eau)",
+   "architecture": false,
+   "scene": "Region: the Luminous Marshes of Yautja Prime at dusk. Palette #0b1716 dark teal shadow, #29483e far marsh, #6cd3b3 bioluminescent teal accent. Sky band: a low teal-violet dusk sky with heavy humid haze, huge arching alien root systems far away as soft silhouettes, their undersides speckled with soft glowing teal bioluminescence, a long low stone causeway on stilts in the far distance. Gameplay band: still dark water in even mist reflecting a faint teal glow, very low contrast, no reeds or plants in front, only a few tiny dim teal lights far away.",
+   "file": "public/game/homeworld/regions/luminous-marshes-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/luminous-marshes.png"
+  },
+  {
+   "id": "storm-chain",
+   "name": "Chaîne des Orages",
+   "source": "homeworld.ts (ravins, fenêtres de vent, planeur cuirassé); homeworldRegionsV68.ts (Refuge des Trois Vents, Ponts des Trois Vents, rafale de crête)",
+   "architecture": true,
+   "scene": "Region: the Storm Chain of Yautja Prime, a range of steep jagged ridges cut by deep ravines. Palette #141a22 storm shadow, #38414b slate rock, #a7b9d2 pale storm light. Sky band: a heavy slate storm sky with wind-torn cloud streams, a faint diffuse glow of distant lightning inside the clouds (no visible bolt), knife-edge ridges in several hazy layers, two or three tiny far stone bridges spanning gaps between ridge tops. Gameplay band: the depth of the ravines filled with grey driving rain and cloud, very low contrast.",
+   "file": "public/game/homeworld/regions/storm-chain-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/storm-chain.png"
+  },
+  {
+   "id": "leviathan-coast",
+   "name": "Côte des Léviathans",
+   "source": "homeworld.ts (marées, grottes côtières, combat depuis le rivage); homeworldRegionsV68.ts (Port des Marées Longues, Corniche des Marées, déferlante)",
+   "architecture": false,
+   "scene": "Region: the Leviathan Coast of Yautja Prime, overcast and windy. Palette #0c1a24 deep sea shadow, #344b51 wet basalt, #68b5cb sea-glass accent. Sky band: an overcast teal-grey sky, tall dark basalt sea cliffs along a far shoreline with dark sea-cave mouths, great natural rock arches standing offshore, curved like enormous ribs, all softened by sea spray. Gameplay band: a grey-green ocean with long low rolling swells and drifting spray haze, very low contrast, no bright foam crests.",
+   "file": "public/game/homeworld/regions/leviathan-coast-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/leviathan-coast.png"
+  },
+  {
+   "id": "thermal-caves",
+   "name": "Grottes Thermiques",
+   "source": "homeworld.ts (vapeurs, signatures brouillées, vibrations); homeworldRegionsV68.ts (Enclave des Forges Basses, Galerie des Fumerolles, jet de vapeur)",
+   "architecture": true,
+   "scene": "Region: the Thermal Caves of Yautja Prime, a vast underground cavern seen from far away. Palette #1a1210 dark basalt, #4a3532 warm rock, #ed9562 ember-orange glow. Upper band: a dark cavern vault with a few hanging rock formations in shadow, a distant carved gallery with bronze-capped basalt ribs very small and dim, a soft warm glow far away. Gameplay band: one calm, even veil of soft steam and dim warm haze over distant dark rock, very low contrast, no bright glows, no waterfalls, no lava, no large structures. No sky.",
+   "file": "public/game/homeworld/regions/thermal-caves-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/thermal-caves.png"
+  },
+  {
+   "id": "first-city-ruins",
+   "name": "Ruines de la Première Cité",
+   "source": "homeworld.ts (site patrimonial, installations récentes suspectes, archives scellées, sentinelles); homeworldRegionsV68.ts (Camp des Archives Scellées, Voie des Stèles)",
+   "architecture": true,
+   "scene": "Region: the ruins of the First City of the Yautja, an ancient heritage site seen from far away under a hazy ochre sky. Palette #1e1a14 dark stone, #474035 weathered basalt, #c2aa7d ochre light. Sky band only: a long, low skyline of broken basalt terraces, toppled towers and a few tall leaning stelae with eroded abstract dot-and-stroke carvings, collapsed bronze-capped buttresses, a few thin recent cables strung between them, all small, far away and pale in dusty haze; no single dominant monument, no pyramid. Gameplay band: an even veil of ochre dust haze over low, faint, distant rubble, very low contrast, no tall shapes.",
+   "file": "public/game/homeworld/regions/first-city-ruins-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/first-city-ruins.png"
+  },
+  {
+   "id": "forbidden-reserve",
+   "name": "Réserve Interdite",
+   "source": "homeworld.ts (stations d'observation, confinement de créatures rapportées d'expédition); homeworldRegionsV68.ts (Poste des Gardiens de Réserve, Galerie des Observateurs, balayage de confinement)",
+   "architecture": true,
+   "scene": "Region: the Forbidden Reserve of Yautja Prime, a guarded preserve at night. Palette #141019 dark violet shadow, #3d3547 far jungle, #bd78b6 dim violet beacon light. Sky band: a dark violet night sky with heavy haze, distant slender observation towers of basalt and bronze with small dim violet beacons, the top of a long containment wall of dark stone running across the far distance. Gameplay band: dark alien jungle canopy dissolving in violet mist behind the wall, very low contrast, empty of any creature.",
+   "file": "public/game/homeworld/regions/forbidden-reserve-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/forbidden-reserve.png"
+  },
+  {
+   "id": "ash-marches",
+   "name": "Marches de Cendre",
+   "source": "homeworld.ts (cendres, pistes de convois, brouteur cuirassé territorial); homeworldRegionsV68.ts (Halte des Porte-Cendres, Corniche des convoyeurs, souffle de cendres)",
+   "architecture": true,
+   "scene": "Region: the Ash Marches of Yautja Prime. Palette #1d1514 dark ash, #443830 warm basalt, #da9a60 ember glow. Sky band: a heavy grey-brown sky with falling ash, a smouldering orange glow along the far horizon, flat-topped basalt mesas in hazy layers, a long raised convoy causeway along the far distance marked by tiny bronze beacon posts with small dim amber lights. Gameplay band: grey ash plains under drifting ash haze, very low contrast.",
+   "file": "public/game/homeworld/regions/ash-marches-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/ash-marches.png"
+  },
+  {
+   "id": "glass-desert",
+   "name": "Désert de Verre",
+   "source": "homeworld.ts (plaques vitrifiées, prédateur fouisseur sensible aux vibrations); homeworldRegionsV68.ts (Village des Citernes, Arches du Départ, salve de poussière de verre)",
+   "architecture": true,
+   "scene": "Region: the Glass Desert of Yautja Prime under a hot amber haze. Palette #2a1d12 dark sand shadow, #514537 far dune, #dbb979 hot amber light. Sky band: a pale burnt-amber sky, a dim sun disc in the haze, distant half-buried processional stone arches of dark basalt receding across the width, vitrified glassy plates catching small soft glints on far dunes. Gameplay band: rolling dunes of fine glass dust in shimmering heat haze, very low contrast, no bright glints.",
+   "file": "public/game/homeworld/regions/glass-desert-backdrop.png",
+   "sourcePng": "art-source/homeworld-regions-v1/sources/glass-desert.png"
+  }
+ ]
+}

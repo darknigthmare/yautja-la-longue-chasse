@@ -622,3 +622,266 @@ test("a broken raid deadline table is reported, never thrown", () => {
   assert.match(errors, /raid deadline lacks expiredDebrief/);
   assert.match(errors, /raid mode v114-dispatch maps to an unknown kind/);
 });
+
+// --- theatre missions in real time (2026-12-06): escort, extraction, canyon ---------------------
+
+const THEATRE_KINDS = ["escort", "extraction", "canyon"];
+/** Step the tracker with a constant reading for `seconds`, in `dt` slices; returns the state and every event. */
+const runTracker = (state, config, hunterX, combat, seconds, dt = 0.2) => {
+  const events = [];
+  let current = state;
+  for (let index = 0, steps = Math.round(seconds / dt); index < steps; index += 1) {
+    const stepped = m.stepClanWarFieldActionTrackerV1(current, config, hunterX, combat, dt);
+    current = stepped.state;
+    events.push(...stepped.events);
+  }
+  return { state: current, events };
+};
+/** Walk the hunter (and the convoy behind) from checkpoint to checkpoint with no fight, until the convoy arrives. */
+const deliverConvoy = (config) => {
+  let state = m.createClanWarFieldActionTrackerV1(config);
+  for (const x of config.convoy.xs.slice(1)) state = runTracker(state, config, x + 10, false, 60).state;
+  return state;
+};
+const WIN = { outcome: "victory", dishonour: 0, lockdown: false };
+
+test("every conquest theatre mission maps to a real-time kind; other modes map to none", () => {
+  // Arrange
+  const theatreModes = conquest.modes.filter((mode) => mode.launcher === "theatre").map((mode) => mode.id);
+
+  // Act
+  const kinds = Object.fromEntries(theatreModes.map((id) => [id, m.clanWarFieldActionTheatreKindForModeV1(id)]));
+
+  // Assert
+  assert.deepEqual(kinds, { "assault-v106": "assault", "convoy-v105": "escort", "evacuation-v100": "extraction", "canyon-m037": "canyon" });
+  for (const other of ["v114-line", "v114-dispatch", "hunt", "", "toString", "__proto__", 7, null]) {
+    assert.equal(m.clanWarFieldActionTheatreKindForModeV1(other), null, String(other));
+  }
+  for (const id of theatreModes) assert.equal(m.clanWarFieldActionKindForModeV1(id), null, "the generic field choice is unchanged");
+});
+
+test("escort, extraction and canyon are hostable levels on every host and seed, with a tracker inside the lane", () => {
+  for (const kind of THEATRE_KINDS) for (const [hostKey, biome] of Object.entries(HOST_BIOMES)) for (const seed of SEEDS) {
+    // Arrange / Act
+    const action = make(kind, seed, biome);
+    const tracker = action.tracker;
+    const lane = action.level.world.bossArena.x;
+
+    // Assert
+    assert.equal(action.hostKey, hostKey);
+    assert.deepEqual(m.validateHuntCustomLevelV1(action.level, host(action)), [], `${kind} ${hostKey} ${seed}`);
+    assert.deepEqual(action.mission.objectives.map((objective) => objective.kind), ["scan", "hunt", "boss", "extract"]);
+    assert.ok(tracker, `${kind} has a tracker`);
+    assert.equal(Boolean(tracker.convoy), kind !== "extraction", `${kind} convoy`);
+    assert.equal(Boolean(tracker.holds), kind !== "escort", `${kind} holds`);
+    const xs = [...(tracker.convoy?.xs ?? []), ...(tracker.holds?.xs ?? [])];
+    assert.ok(xs.every((x, index) => x > 0 && x <= lane && (index === 0 || x > xs[index - 1])), `${kind} positions ascend inside the lane`);
+    assert.equal(tracker.worldWidth, action.level.world.width);
+    assert.equal(action.alarm, null); assert.equal(action.deadline, null);
+    assert.doesNotMatch(JSON.stringify([action.briefing, action.mission.title]), /\{\w+\}/);
+  }
+  for (const kind of ["assault", "front", "stealth", "raid"]) assert.equal(make(kind).tracker, null, `${kind} has no tracker`);
+});
+
+test("the convoy waits for a cleared road, rolls to it, stops under fire and arrives checkpoint by checkpoint", () => {
+  // Arrange
+  const config = make("escort").tracker;
+  const [start, first] = config.convoy.xs;
+  const initial = m.createClanWarFieldActionTrackerV1(config);
+
+  // Act
+  const idle = runTracker(initial, config, start + 50, false, 5);
+  const ahead = runTracker(initial, config, first + 20, false, 1);
+  const underFire = runTracker(ahead.state, config, first + 20 + config.convoy.exposureRange * 4, true, 3);
+  const reached = runTracker(ahead.state, config, first + 20, false, 60);
+  const delivered = deliverConvoy(config);
+
+  // Assert
+  assert.equal(initial.phase, "convoy"); assert.equal(initial.convoyX, start);
+  assert.equal(idle.state.convoyX, start, "no road cleared: the convoy waits");
+  assert.equal(idle.state.convoyMotion, "waiting");
+  assert.ok(Math.abs(ahead.state.convoyX - (start + config.convoy.speed)) < 1e-6, "rolls at the data speed");
+  assert.equal(underFire.state.convoyX, ahead.state.convoyX, "a fight stops the convoy");
+  assert.equal(underFire.state.convoyMotion, "halted");
+  assert.equal(underFire.state.integrity, ahead.state.integrity, "a fight far from the convoy does not hurt it");
+  assert.equal(reached.state.convoyX, first, "never passes the furthest cleared checkpoint");
+  assert.deepEqual(reached.events, ["checkpoint"]);
+  assert.equal(delivered.phase, "complete");
+  assert.equal(delivered.convoyStage, config.convoy.xs.length - 1);
+});
+
+test("fighting near the convoy drains its integrity; losing it fails the escort terminally", () => {
+  // Arrange
+  const config = make("escort").tracker;
+  const start = config.convoy.xs[0];
+  const lethal = config.convoy.integrity / config.convoy.damagePerSecond;
+
+  // Act
+  const scratched = runTracker(m.createClanWarFieldActionTrackerV1(config), config, start, true, 2);
+  const lost = runTracker(m.createClanWarFieldActionTrackerV1(config), config, start, true, lethal + 1);
+  const after = m.stepClanWarFieldActionTrackerV1(lost.state, config, start + 9999, false, 5);
+
+  // Assert
+  assert.ok(Math.abs(scratched.state.integrity - (config.convoy.integrity - 2 * config.convoy.damagePerSecond)) < 1e-6);
+  assert.equal(lost.state.phase, "failed"); assert.equal(lost.state.failure, "convoy-lost");
+  assert.deepEqual(lost.events, ["failed"]);
+  assert.equal(after.state, lost.state, "failed is terminal");
+  assert.deepEqual(m.CLAN_WAR_FIELD_ACTION_TRACKER_TRANSITIONS_V1.failed, []);
+});
+
+test("an embarkation point is held only while the hunter stands on it; fire costs evacuees; too many losses overrun it", () => {
+  // Arrange
+  const config = make("extraction").tracker;
+  const holds = config.holds;
+  const [point] = holds.xs;
+  const initial = m.createClanWarFieldActionTrackerV1(config);
+
+  // Act
+  const away = runTracker(initial, config, point + holds.radius + 50, false, holds.holdSeconds * 2);
+  const half = runTracker(initial, config, point, false, holds.holdSeconds / 2);
+  const left = runTracker(half.state, config, point - holds.radius - 1, false, 30);
+  const held = runTracker(left.state, config, point + holds.radius, false, holds.holdSeconds / 2);
+  const underFire = runTracker(initial, config, point, true, holds.holdSeconds);
+  const calmAfterFire = runTracker(underFire.state, config, point, false, holds.holdSeconds);
+  let overrun = initial;
+  const overrunEvents = [];
+  for (const x of holds.xs) {
+    for (const [combat, seconds] of [[true, holds.casualtyEverySeconds * (holds.perPoint + 1)], [false, holds.holdSeconds]]) {
+      const run = runTracker(overrun, config, x, combat, seconds); overrun = run.state; overrunEvents.push(...run.events);
+    }
+    if (overrun.phase === "failed") break;
+  }
+
+  // Assert
+  assert.equal(initial.phase, "holds");
+  assert.equal(away.state.heldSeconds, 0, "away from the point nothing progresses");
+  assert.equal(left.state.heldSeconds, half.state.heldSeconds, "leaving pauses the hold, never resets it");
+  assert.deepEqual(held.events, ["point-held"]);
+  assert.equal(held.state.delivered, holds.perPoint); assert.equal(held.state.holdIndex, 1);
+  assert.equal(underFire.state.heldSeconds, 0, "nobody boards under fire");
+  assert.equal(underFire.state.casualties, Math.min(holds.perPoint, Math.floor(holds.holdSeconds / holds.casualtyEverySeconds)));
+  assert.equal(calmAfterFire.state.delivered, holds.perPoint - underFire.state.casualties, "the survivors leave once the fight ends");
+  assert.equal(overrun.phase, "failed"); assert.equal(overrun.failure, "overrun");
+  assert.equal(overrunEvents.filter((event) => event === "casualty").length, holds.maxCasualties + 1);
+});
+
+test("holding every point completes the evacuation with every evacuee delivered", () => {
+  // Arrange
+  const config = make("extraction").tracker;
+  let state = m.createClanWarFieldActionTrackerV1(config);
+  const events = [];
+
+  // Act
+  for (const x of config.holds.xs) { const run = runTracker(state, config, x, false, config.holds.holdSeconds + 1); state = run.state; events.push(...run.events); }
+
+  // Assert
+  assert.equal(state.phase, "complete");
+  assert.equal(state.delivered, config.holds.perPoint * config.holds.xs.length);
+  assert.deepEqual(events, [...config.holds.xs.map(() => "point-held"), "complete"]);
+});
+
+test("the canyon inspects its beacons only after the convoy reached the passage", () => {
+  // Arrange
+  const config = make("canyon").tracker;
+  const [beacon] = config.holds.xs;
+  const initial = m.createClanWarFieldActionTrackerV1(config);
+
+  // Act
+  const early = runTracker(initial, config, beacon, false, config.holds.holdSeconds * 3);
+  const delivered = deliverConvoy(config);
+  let inspected = delivered;
+  const underFire = runTracker(delivered, config, beacon, true, config.holds.holdSeconds * 2).state;
+  for (const x of config.holds.xs) inspected = runTracker(inspected, config, x, false, config.holds.holdSeconds + 0.4).state;
+
+  // Assert
+  assert.equal(early.state.holdIndex, 0, "standing on a beacon before the delivery inspects nothing");
+  assert.notEqual(early.state.phase, "complete");
+  assert.equal(delivered.phase, "holds");
+  assert.equal(inspected.phase, "complete");
+  assert.equal(underFire.heldSeconds, 0, "no beacon is read under fire");
+  assert.equal(underFire.casualties, 0, "a beacon has no evacuees to lose");
+});
+
+test("the tracker turns an unfinished or failed theatre into a defeat; a completed one keeps the victory", () => {
+  // Arrange
+  const config = make("escort").tracker;
+  const fresh = m.createClanWarFieldActionTrackerV1(config);
+  const done = deliverConvoy(config);
+  const lost = runTracker(fresh, config, config.convoy.xs[0], true, 999).state;
+
+  // Act
+  const incomplete = m.clanWarFieldActionTrackerResultV1(WIN, fresh, config);
+  const completed = m.clanWarFieldActionTrackerResultV1(WIN, done, config);
+  const failed = m.clanWarFieldActionTrackerResultV1({ outcome: "retreat", dishonour: 0, lockdown: false }, lost, config);
+  const untouched = m.clanWarFieldActionTrackerResultV1({ outcome: "defeat", dishonour: 0, lockdown: false }, fresh, config);
+
+  // Assert
+  assert.deepEqual(incomplete, { ...WIN, outcome: "defeat", theatre: "incomplete" });
+  assert.deepEqual(completed, WIN);
+  assert.deepEqual(failed, { outcome: config.consequence, dishonour: config.dishonour, lockdown: false, theatre: "convoy-lost" });
+  assert.deepEqual(untouched, { outcome: "defeat", dishonour: 0, lockdown: false });
+  assert.deepEqual(m.clanWarFieldActionTrackerResultV1(WIN, null, null), WIN);
+});
+
+test("the tracker only takes edges of its transition table, is frame-rate independent and ignores unusable steps", () => {
+  // Arrange
+  const config = make("canyon").tracker;
+  const table = m.CLAN_WAR_FIELD_ACTION_TRACKER_TRANSITIONS_V1;
+  const initial = m.createClanWarFieldActionTrackerV1(config);
+  const end = config.holds.xs.at(-1);
+
+  // Act
+  const coarse = runTracker(initial, config, config.convoy.xs[1] + 5, false, 6, 0.5).state;
+  const fine = runTracker(initial, config, config.convoy.xs[1] + 5, false, 6, 0.05).state;
+  const bad = [0, -1, Number.NaN, Number.POSITIVE_INFINITY].map((dt) => m.stepClanWarFieldActionTrackerV1(initial, config, 100, false, dt).state);
+  let state = initial;
+  const phases = [state.phase];
+  for (let x = 0; x <= end + 10; x += 40) {
+    state = runTracker(state, config, x, x % 400 === 0, 1).state;
+    if (state.phase !== phases.at(-1)) phases.push(state.phase);
+  }
+
+  // Assert
+  assert.ok(Math.abs(coarse.convoyX - fine.convoyX) < 1e-6);
+  for (const stepped of bad) assert.equal(stepped, initial);
+  for (let index = 1; index < phases.length; index += 1) assert.ok(table[phases[index - 1]].includes(phases[index]), phases.join(" → "));
+});
+
+test("the tracker HUD is French, places convoy and points on the strip and leaves no placeholder", () => {
+  for (const kind of THEATRE_KINDS) {
+    // Arrange
+    const config = make(kind).tracker;
+    const state = m.createClanWarFieldActionTrackerV1(config);
+
+    // Act
+    const hud = m.clanWarFieldActionTrackerHudV1(state, config, 300);
+
+    // Assert
+    assert.ok(hud.title && hud.detail, kind);
+    assert.doesNotMatch(`${hud.title} ${hud.detail} ${hud.status}`, /\{\w+\}/, kind);
+    assert.ok(hud.markers.every((marker) => marker.at > 0 && marker.at < 1));
+    assert.equal(hud.markers.length, (config.convoy?.xs.length ?? 0) + (config.holds?.xs.length ?? 0));
+    assert.equal(hud.integrity, config.convoy ? 100 : null);
+  }
+});
+
+test("a broken tracker or theatre table is reported, never thrown", () => {
+  // Arrange
+  const broken = structuredClone(m.CLAN_WAR_FIELD_ACTION_DATA_V1);
+  broken.kinds.escort.tracker.convoy.checkpoints = [0.5, 0.2];
+  broken.kinds.extraction.tracker.holds.holdSeconds = 0;
+  broken.kinds.canyon.tracker.holds.points = [0.1, 0.2];
+  broken.kinds.canyon.tracker.texts.lostDebrief = "";
+  broken.theatreModes = { "convoy-v105": "parade", "v114-line": "escort" };
+
+  // Act
+  const errors = m.validateClanWarFieldActionDataV1(broken).join("\n");
+
+  // Assert
+  assert.match(errors, /escort tracker convoy checkpoints/);
+  assert.match(errors, /extraction tracker hold tuning is invalid/);
+  assert.match(errors, /canyon tracker hold points must lie beyond the convoy destination/);
+  assert.match(errors, /canyon tracker lacks lostDebrief/);
+  assert.match(errors, /theatre mode convoy-v105 maps to an unknown kind/);
+  assert.match(errors, /theatre mode v114-line is not a conquest theatre/);
+});

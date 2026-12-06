@@ -11,6 +11,12 @@
   "raidModes": {
     "v114-dispatch": "raid"
   },
+  "theatreModes": {
+    "assault-v106": "assault",
+    "convoy-v105": "escort",
+    "evacuation-v100": "extraction",
+    "canyon-m037": "canyon"
+  },
   "biomeHosts": {
     "jungle": "jungle", "temperate": "jungle", "swamp": "jungle", "fungal": "jungle", "ocean": "jungle",
     "snow": "ice", "tundra": "ice", "ice": "ice", "mountain": "ice", "crystal": "ice", "salt": "ice",
@@ -223,6 +229,464 @@
       ],
       "slots": [["a-glacis-1", "f-trench-1"], ["s-gallery-1", "a-breach-1"], ["f-redoubt-1", "s-relay-1"]],
       "arenas": ["a-court-1", "f-field-1"]
+    },
+    "escort": {
+      "label": "Escorte du convoi",
+      "kicker": "CONVOI SUR ROUTE · MENER L'ESCORTE",
+      "launchLabel": "Mener l'escorte · insertion",
+      "title": "Convoi vers {region}",
+      "subtitle": "Ouvrir la route devant le convoi, sous les embuscades du clan {clan}",
+      "briefing": "Un convoi de ravitaillement doit traverser {region}, et le clan {clan} tient la route. Le convoi ne roule que sur la route que tu as ouverte : prends de l'avance, dégage chaque relais, garde les tirs loin des chariots, puis abats {bossRef} qui commande l'embuscade.",
+      "success": "Le convoi est arrivé au terme de la route de {region} : le clan {clan} n'a rien pris.",
+      "failureHint": "Reste devant le convoi : il s'arrête sous le feu et souffre quand le combat se tient près de lui. Ouvre la route relais par relais.",
+      "routeLabel": "Route du convoi",
+      "routeHint": "Route longue et basse : tranchées, carcasses et redoutes. Le convoi suit à distance quand le calme revient.",
+      "routeRequirements": [
+        "timed-hazard"
+      ],
+      "routeAdvantages": [
+        "speed",
+        "ambush"
+      ],
+      "routeRisk": 2,
+      "bossRank": "Chef d'embuscade",
+      "bossArticle": "le ",
+      "bossTitle": "Maître de la route · clan {clan}",
+      "bossHealthScale": 0.9,
+      "parTimeSeconds": 660,
+      "threatLevel": 3,
+      "objectives": [
+        {
+          "kind": "scan",
+          "count": 2,
+          "label": "Reconnaître la route",
+          "description": "Relève les deux signatures d'embuscade avant le passage du convoi."
+        },
+        {
+          "kind": "hunt",
+          "count": 6,
+          "label": "Dégager la route",
+          "description": "Abats six guerriers du clan {clan} postés le long de la route."
+        },
+        {
+          "kind": "boss",
+          "count": 1,
+          "label": "Abattre {bossRef}",
+          "description": "Le chef d'embuscade attend au bout de la route."
+        },
+        {
+          "kind": "extract",
+          "count": 1,
+          "label": "Rejoindre l'arrivée du convoi",
+          "description": "{extract}"
+        }
+      ],
+      "waves": [
+        {
+          "id": "roadblock",
+          "trigger": "start",
+          "objective": null,
+          "role": "light",
+          "count": 4,
+          "delay": 0.8,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        },
+        {
+          "id": "outrider",
+          "trigger": "start",
+          "objective": null,
+          "role": "fast",
+          "count": 1,
+          "delay": 2.5,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        },
+        {
+          "id": "ambush",
+          "trigger": "objective",
+          "objective": "scan",
+          "role": "light",
+          "count": 3,
+          "delay": 1.2,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        },
+        {
+          "id": "raiders",
+          "trigger": "objective",
+          "objective": "hunt",
+          "role": "heavy",
+          "count": 2,
+          "delay": 1.5,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        }
+      ],
+      "slots": [
+        [
+          "f-trench-1",
+          "a-glacis-1"
+        ],
+        [
+          "f-wreck-1",
+          "f-noman-1"
+        ],
+        [
+          "f-redoubt-1",
+          "a-breach-1"
+        ],
+        [
+          "f-trench-2",
+          "f-wreck-1"
+        ]
+      ],
+      "arenas": [
+        "f-field-1",
+        "a-court-1"
+      ],
+      "tracker": {
+        "convoy": {
+          "checkpoints": [
+            0.03,
+            0.32,
+            0.62,
+            0.97
+          ],
+          "speed": 95,
+          "integrity": 100,
+          "damagePerSecond": 4,
+          "exposureRange": 560
+        },
+        "consequence": "defeat",
+        "dishonour": 0,
+        "sound": "enemy-alert",
+        "texts": {
+          "convoyTitle": "Convoi",
+          "convoyDetail": "Relais {stage}/{stages} · intégrité {integrity} %",
+          "convoyWaiting": "Le convoi attend : ouvre la route jusqu'au relais suivant.",
+          "convoyHalted": "Le convoi s'arrête sous le feu.",
+          "convoyRolling": "Le convoi roule vers le relais suivant.",
+          "convoyArrived": "Convoi arrivé au terme de la route.",
+          "lostTitle": "Convoi perdu",
+          "lostDebrief": "Les chariots ont brûlé sur la route de {region} : le clan {clan} a pris le convoi. L'escorte est un échec.",
+          "incompleteDebrief": "Tu as quitté la route avant l'arrivée du convoi : sans livraison, l'escorte ne compte pas."
+        }
+      }
+    },
+    "extraction": {
+      "label": "Évacuation des blessés",
+      "kicker": "ÉVACUATION · MENER L'EXTRACTION",
+      "launchLabel": "Mener l'évacuation · insertion",
+      "title": "Évacuation de {region}",
+      "subtitle": "Tenir les points d'embarquement pendant que les blessés partent",
+      "briefing": "Des blessés du clan attendent en {region} et le clan {clan} les traque. Rejoins chaque point d'embarquement et tiens-le assez longtemps pour que les porteurs emmènent les blessés. Les combats près d'un point coûtent des vies. Puis abats {bossRef} et extrais-toi.",
+      "success": "Les blessés de {region} sont à l'abri : le clan {clan} n'a trouvé que des abris vides.",
+      "failureHint": "Tiens chaque point sans t'éloigner : l'embarquement ne progresse que si tu es là. Repousse les assaillants avant qu'ils n'atteignent les blessés.",
+      "routeLabel": "Route d'évacuation",
+      "routeHint": "Galeries, ravines et canopée : les points d'embarquement jalonnent la route vers l'est.",
+      "routeRequirements": [
+        "climb"
+      ],
+      "routeAdvantages": [
+        "high-ground",
+        "ambush"
+      ],
+      "routeRisk": 2,
+      "bossRank": "Traqueur",
+      "bossArticle": "le ",
+      "bossTitle": "Chasseur de blessés · clan {clan}",
+      "bossHealthScale": 0.85,
+      "parTimeSeconds": 600,
+      "threatLevel": 2,
+      "objectives": [
+        {
+          "kind": "scan",
+          "count": 2,
+          "label": "Localiser les blessés",
+          "description": "Relève les deux signaux de détresse des abris."
+        },
+        {
+          "kind": "hunt",
+          "count": 5,
+          "label": "Repousser les assaillants",
+          "description": "Abats cinq guerriers du clan {clan} qui montent vers les abris."
+        },
+        {
+          "kind": "boss",
+          "count": 1,
+          "label": "Abattre {bossRef}",
+          "description": "Le traqueur suit les porteurs jusqu'au dernier point."
+        },
+        {
+          "kind": "extract",
+          "count": 1,
+          "label": "Partir avec le dernier groupe",
+          "description": "{extract}"
+        }
+      ],
+      "waves": [
+        {
+          "id": "trackers",
+          "trigger": "start",
+          "objective": null,
+          "role": "light",
+          "count": 4,
+          "delay": 1,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        },
+        {
+          "id": "first-assault",
+          "trigger": "objective",
+          "objective": "scan",
+          "role": "fast",
+          "count": 3,
+          "delay": 1.4,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        },
+        {
+          "id": "second-assault",
+          "trigger": "objective",
+          "objective": "scan",
+          "role": "light",
+          "count": 3,
+          "delay": 9,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        },
+        {
+          "id": "heavy-push",
+          "trigger": "objective",
+          "objective": "hunt",
+          "role": "heavy",
+          "count": 2,
+          "delay": 1.5,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        }
+      ],
+      "slots": [
+        [
+          "s-gallery-1",
+          "s-canopy-1"
+        ],
+        [
+          "s-ravine-1",
+          "s-relay-1"
+        ],
+        [
+          "s-canopy-2",
+          "s-gallery-1"
+        ],
+        [
+          "s-relay-1",
+          "s-canopy-1"
+        ]
+      ],
+      "arenas": [
+        "s-sanctum-1",
+        "s-sanctum-2"
+      ],
+      "tracker": {
+        "holds": {
+          "points": [
+            0.3,
+            0.62,
+            0.94
+          ],
+          "radius": 170,
+          "holdSeconds": 10,
+          "perPoint": 2,
+          "casualtyEverySeconds": 6,
+          "maxCasualties": 3
+        },
+        "consequence": "defeat",
+        "dishonour": 1,
+        "sound": "enemy-alert",
+        "texts": {
+          "holdTitle": "Point d'embarquement",
+          "holdDetail": "Point {point}/{points} · tiens encore {seconds} s · évacués {delivered} · pertes {casualties}",
+          "holdAway": "Rejoins le point d'embarquement {point}/{points}.",
+          "holdUnderFire": "Les blessés sont sous le feu !",
+          "holdsDone": "Tous les blessés sont partis.",
+          "lostTitle": "Abris submergés",
+          "lostDebrief": "Trop de blessés sont tombés aux points d'embarquement de {region} : le clan {clan} a submergé les abris. L'évacuation est un échec.",
+          "incompleteDebrief": "Tu es parti avant que tous les points d'embarquement soient tenus : des blessés restent en {region}."
+        }
+      }
+    },
+    "canyon": {
+      "label": "Canyon des Deux Balises",
+      "kicker": "CANYON DES DEUX BALISES · MENER LE PASSAGE",
+      "launchLabel": "Mener le passage · insertion",
+      "title": "Passage de {region}",
+      "subtitle": "Livrer le convoi au passage, puis vérifier les deux balises du canyon",
+      "briefing": "Le passage de {region} ne s'ouvre qu'à un convoi livré et à une garde qui tient. Ouvre la route au convoi jusqu'au passage, puis inspecte les deux balises du canyon pendant que la garde tient. {bossRef} guette le débouché est : abats-le et sors par là.",
+      "success": "Le convoi est livré au passage de {region} et les deux balises sont vérifiées : le canyon est ouvert au clan.",
+      "failureHint": "Le convoi d'abord : sans livraison au passage, les balises ne s'inspectent pas. Reste près de chaque balise le temps de la vérifier.",
+      "routeLabel": "Route du canyon",
+      "routeHint": "Glacis, brèches et ravines jusqu'au passage ; les balises sont au-delà, sur la route du débouché est.",
+      "routeRequirements": [
+        "climb"
+      ],
+      "routeAdvantages": [
+        "high-ground",
+        "tracking"
+      ],
+      "routeRisk": 2,
+      "bossRank": "Guetteur du canyon",
+      "bossArticle": "le ",
+      "bossTitle": "Garde du débouché · clan {clan}",
+      "bossHealthScale": 0.9,
+      "parTimeSeconds": 720,
+      "threatLevel": 3,
+      "objectives": [
+        {
+          "kind": "scan",
+          "count": 2,
+          "label": "Sonder la route du passage",
+          "description": "Relève les deux signatures qui couvrent la route du convoi."
+        },
+        {
+          "kind": "hunt",
+          "count": 5,
+          "label": "Tenir le passage",
+          "description": "Abats cinq guerriers du clan {clan} qui disputent le passage."
+        },
+        {
+          "kind": "boss",
+          "count": 1,
+          "label": "Abattre {bossRef}",
+          "description": "Le guetteur tient le débouché est du canyon."
+        },
+        {
+          "kind": "extract",
+          "count": 1,
+          "label": "Sortir par le débouché est",
+          "description": "{extract}"
+        }
+      ],
+      "waves": [
+        {
+          "id": "canyon-pickets",
+          "trigger": "start",
+          "objective": null,
+          "role": "light",
+          "count": 4,
+          "delay": 0.8,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        },
+        {
+          "id": "canyon-runner",
+          "trigger": "start",
+          "objective": null,
+          "role": "fast",
+          "count": 1,
+          "delay": 2,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        },
+        {
+          "id": "passage-guard",
+          "trigger": "objective",
+          "objective": "scan",
+          "role": "light",
+          "count": 3,
+          "delay": 1.2,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        },
+        {
+          "id": "ridge-shooters",
+          "trigger": "objective",
+          "objective": "hunt",
+          "role": "heavy",
+          "count": 2,
+          "delay": 1.6,
+          "healthScale": 1,
+          "damageScale": 1,
+          "speedScale": 1
+        }
+      ],
+      "slots": [
+        [
+          "a-glacis-2",
+          "a-glacis-1"
+        ],
+        [
+          "a-breach-1",
+          "s-ravine-1"
+        ],
+        [
+          "f-wreck-1",
+          "s-ravine-1"
+        ],
+        [
+          "a-palisade-1",
+          "f-trench-1"
+        ]
+      ],
+      "arenas": [
+        "a-court-2",
+        "f-field-2"
+      ],
+      "tracker": {
+        "convoy": {
+          "checkpoints": [
+            0.03,
+            0.3,
+            0.56
+          ],
+          "speed": 95,
+          "integrity": 100,
+          "damagePerSecond": 4,
+          "exposureRange": 560
+        },
+        "holds": {
+          "points": [
+            0.74,
+            0.93
+          ],
+          "radius": 120,
+          "holdSeconds": 5,
+          "perPoint": 0,
+          "casualtyEverySeconds": 0,
+          "maxCasualties": 0
+        },
+        "consequence": "defeat",
+        "dishonour": 0,
+        "sound": "enemy-alert",
+        "texts": {
+          "convoyTitle": "Convoi du passage",
+          "convoyDetail": "Relais {stage}/{stages} · intégrité {integrity} %",
+          "convoyWaiting": "Le convoi attend : ouvre la route jusqu'au relais suivant.",
+          "convoyHalted": "Le convoi s'arrête sous le feu.",
+          "convoyRolling": "Le convoi roule vers le passage.",
+          "convoyArrived": "Convoi livré au passage : inspecte les balises.",
+          "holdTitle": "Balise du canyon",
+          "holdDetail": "Balise {point}/{points} · vérification {seconds} s",
+          "holdAway": "Rejoins la balise {point}/{points} et reste auprès d'elle.",
+          "holdUnderFire": "Vérification sous le feu.",
+          "holdsDone": "Les deux balises sont vérifiées : sors par le débouché est.",
+          "lostTitle": "Convoi perdu",
+          "lostDebrief": "Le convoi a brûlé avant le passage de {region} : sans livraison, le canyon reste fermé.",
+          "incompleteDebrief": "Tu as quitté le canyon avant la livraison au passage et la vérification des deux balises : le passage n'est pas ouvert."
+        }
+      }
     }
   },
   "segments": {

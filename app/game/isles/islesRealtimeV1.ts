@@ -64,7 +64,9 @@ export type IslesRealtimeMessageV1 =
   | {type: "say"; from: string; phrase: string}
   /** A blow given to a shared boss (the commander of the siege of Ironhook, islesSiegeIronhookV1): each hunter's copy of the
    * boss takes it after its own checks (boss under way, damage cap, rate). */
-  | {type: "bossHit"; from: string; boss: string; damage: number; weapon: "blade" | "plasma"; part?: string};
+  | {type: "bossHit"; from: string; boss: string; damage: number; weapon: "blade" | "plasma"; part?: string}
+  /** The host's stage of the cordon of ARGOS: the room follows it (islesCordonV1 islesCordonRoomStageV1). */
+  | {type: "cordon"; from: string; stage: number};
 
 export type IslesRoomMissionStatusV1 = "started" | "step" | "done" | "failed";
 const MISSION_STATUSES: readonly IslesRoomMissionStatusV1[] = ["started", "step", "done", "failed"];
@@ -117,8 +119,14 @@ export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: Is
     && (payload.part === undefined || text(payload.part, 32))) {
     return {type: "bossHit", from, boss: payload.boss, damage: payload.damage, weapon: payload.weapon, ...(payload.part !== undefined ? {part: payload.part as string} : {})};
   }
+  if (event === "cordon" && Number.isInteger(payload.stage) && (payload.stage as number) >= 1 && (payload.stage as number) <= ISLES_ROOM_MAX_CORDON_STAGE_V1) {
+    return {type: "cordon", from, stage: payload.stage as number};
+  }
   return null;
 }
+
+/** The highest stage of the cordon a room message may carry (the data has 6; room for more). */
+export const ISLES_ROOM_MAX_CORDON_STAGE_V1 = 32;
 
 /** The hunters present, from the presence state of the channel: id, name and the time they joined, the eldest first. */
 export interface IslesHunterPresenceV1 { id: string; name: string; joinedAt: number }

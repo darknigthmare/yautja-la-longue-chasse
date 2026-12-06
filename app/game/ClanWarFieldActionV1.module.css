@@ -52,6 +52,24 @@
 .alarm[data-field-action-deadline="running"] strong{font-size:12px;color:#9fd8f0}
 .alarm[data-field-action-deadline="warning"]{top:clamp(56px,9vh,84px);background:#33260af2;border-color:#d9b648;color:#fff7de}
 .alarm[data-field-action-deadline="warning"] strong{color:#f1d77a}
+/* Theatre tracker strip (2026-12-06): convoy and embarkation points along the level; top-right over the sky, clear of the hunter. */
+.tracker{position:fixed;z-index:40;right:clamp(8px,2vw,28px);top:clamp(200px,32vh,320px);box-sizing:border-box;
+  width:min(440px,calc(100% - 16px));padding:8px 14px 10px;display:grid;gap:3px;pointer-events:none;color:#e9f6ee;
+  background:#0a1712e6;border:1px solid #6ac79a;border-top:3px solid #6ac79a;box-shadow:0 8px 24px #0009;
+  font-family:"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif}
+.tracker strong{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9fe3c0}
+.tracker span{font-size:14px}
+.tracker small{font-size:13px;color:#f1d77a}
+.tracker[data-field-action-tracker="failed"]{background:#3a0d09f2;border-color:#ff5a47}
+.trackerStrip{position:relative;height:14px;margin-top:4px;border-bottom:2px solid #6ac79a66}
+.trackerStrip > *{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.trackerMarker{width:8px;height:8px;border:2px solid #9fe3c0;background:#0a1712}
+.trackerMarker[data-kind="hold"]{border-radius:50%;border-color:#f1d77a}
+.trackerMarker[data-done="true"]{background:#9fe3c0}
+.trackerMarker[data-kind="hold"][data-done="true"]{background:#f1d77a}
+.trackerMarker[data-current="true"]{box-shadow:0 0 0 3px #ffffff55}
+.trackerConvoy{width:16px;height:9px;background:#d9b648;border:1px solid #000}
+.trackerHunter{width:3px;height:16px;background:#ff8a6a}
 @media (max-width:520px){
   .facts{grid-template-columns:1fr 1fr}
   .ghost{flex:1 1 100%}

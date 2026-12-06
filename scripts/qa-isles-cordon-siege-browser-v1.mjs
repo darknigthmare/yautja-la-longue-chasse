@@ -2,7 +2,10 @@
 /** The Isles V1 · cordon of ARGOS and siege of Ironhook in Chromium (software WebGL, SwiftShader). Solo: the map with the
  * closed islands, a closed island entered (alert 4), the south buoys sabotaged (stage 2 opens), the siege on the four
  * zones. Co-op: two pages in one room, over a LOCAL loopback Realtime hub run by this script (routeWebSocket answers the
- * pages' sockets itself; nothing leaves the machine, no Supabase). At most 8 captures, deviceScaleFactor 2. */
+ * pages' sockets itself; nothing leaves the machine, no Supabase). At most 8 captures, deviceScaleFactor 2.
+ * `--adjust` runs the adjustments of 6 December 2026 instead (at most 6 captures, in isles-cordon-siege-adjust-20261206):
+ * the army on a closed island, the props of the two sabotages placed by hand, a solo helicopter wave, a guest following
+ * the host's stage in a room. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {once} from 'node:events';
@@ -18,7 +21,8 @@ import tailwind from '@tailwindcss/postcss';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const argv = process.argv.slice(2);
 const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
-const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-cordon-siege-20261206'));
+const ADJUST = argv.includes('--adjust');
+const out = path.resolve(root, option('--output', ADJUST ? 'production/qa/evidence/isles-cordon-siege-adjust-20261206' : 'production/qa/evidence/isles-cordon-siege-20261206'));
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
 createRoot(document.getElementById("root")).render(<CampaignFrontEnd SessionComponent={() => null}/>);`;
@@ -103,7 +107,133 @@ async function standAt(page, point) {
   await hook(page, (isles, p) => { const a = isles.actor(); isles.place(p.x, p.z, a.y); isles.advance(0.5); }, point);
 }
 
+
+async function runAdjust() {
+  const solo = await newPage();
+  await solo.goto(base + '/');
+  await solo.locator('[data-menu-section=modes]').click();
+  await solo.locator('[data-menu-action=the-isles]').click();
+  await solo.locator('[data-isles-start=world]').click();
+  await solo.waitForFunction(() => window.__islesV1?.kind === 'world', null, {timeout: 90000});
+  await solo.locator('[data-isles-place]').waitFor({timeout: 90000});
+  const start = await hook(solo, isles => isles.cordon());
+  assert.equal(start.stage, 1);
+
+  // The widest zoom (« repérage ») for every capture of this pass.
+  const zoomOut = async page => { await page.locator('canvas').first().hover(); for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 400); await page.waitForTimeout(600); };
+  /** Drops the hunter from above onto the ground of a point (not onto a tree top). */
+  const dropAt = async (page, p) => { await hook(page, (isles, q) => { isles.place(q.x, q.z, 25); isles.advance(1.5); }, p); };
+  await zoomOut(solo);
+
+  // 1. Calder (police island, closed at stage 1): the army answers, never the police. The hunter waits for them, in view.
+  const calder = await zoneOf(solo, '4.1');
+  await hook(solo, isles => isles.calm());
+  await goTo(solo, calder.x, calder.z);
+  await hook(solo, isles => isles.advance(6));
+  const army = await hook(solo, isles => ({alert: isles.alert(), island: isles.cordon().island, log: isles.living().log,
+    responders: isles.people().filter(p => /^r\d/.test(p.id) && !p.dead).map(p => ({id: p.id, type: p.type, x: p.x, z: p.z}))}));
+  assert.equal(army.island, 'calder');
+  assert.ok(army.alert.level >= 4 && army.responders.length > 0, JSON.stringify(army));
+  assert.ok(army.responders.every(p => p.type !== 'policier' && p.type !== 'swat'), JSON.stringify(army.responders));
+  // Two soldiers close to each other: the hunter stands a few metres south of their middle (in front of the camera).
+  const soldiers = army.responders.filter(p => p.type === 'militaire');
+  let pair = null;
+  for (const a of soldiers) for (const b of soldiers) if (a !== b && Math.hypot(a.x - b.x, a.z - b.z) < 18 && !pair) pair = [a, b];
+  pair ??= soldiers.slice(0, 2);
+  const mid = {x: (pair[0].x + pair[1].x) / 2, z: (pair[0].z + pair[1].z) / 2 + 9};
+  await hook(solo, (isles, p) => { isles.place(p.x, p.z, 0); isles.advance(0.3); }, mid);
+  // Downtown Calder hides the soldiers behind its towers: the capture is taken on Redmesa, another police island closed at
+  // stage 1, in the open desert, after the soldiers had time to come.
+  await hook(solo, isles => isles.calm());
+  // A Redmesa site away from its lair (back at a lair, every alert is cleared): the farthest from the island's first site.
+  const mesa = await hook(solo, isles => { const all = isles.archipelago().sites.filter(site => isles.placeAt(site.x, site.z)?.islandId === 'redmesa');
+    return all.sort((a, b) => Math.hypot(b.x - all[0].x, b.z - all[0].z) - Math.hypot(a.x - all[0].x, a.z - all[0].z))[0]; });
+  await goTo(solo, mesa.x, mesa.z);
+  await hook(solo, isles => isles.advance(14));
+  const mesaArmy = await hook(solo, isles => ({alert: isles.alert().level, island: isles.cordon().island, log: isles.living().log.slice(),
+    responders: isles.people().filter(p => /^r\d/.test(p.id) && !p.dead).map(p => ({type: p.type, x: p.x, z: p.z}))}));
+  assert.equal(mesaArmy.island, 'redmesa');
+  assert.ok(mesaArmy.responders.length > 0 && mesaArmy.responders.every(p => p.type !== 'policier' && p.type !== 'swat'), JSON.stringify(mesaArmy));
+  const close = mesaArmy.responders.filter(p => p.type === 'militaire');
+  const pair2 = close.find(a => close.some(b => b !== a && Math.hypot(a.x - b.x, a.z - b.z) < 20)) ?? close[0];
+  await hook(solo, (isles, p) => { isles.place(p.x, p.z + 10, 25); isles.advance(1.2); }, pair2);
+  const inFrame = await hook(solo, isles => { const a = isles.actor(); return isles.people().filter(p => /^r\d/.test(p.id) && !p.dead && Math.hypot(p.x - a.x, p.z - a.z) < 30).map(p => ({type: p.type, m: Math.round(Math.hypot(p.x - a.x, p.z - a.z))})); });
+  await solo.waitForTimeout(1500);
+  await shot(solo, '01-ile-fermee-armee');
+  step('Redmesa fermée : l’armée répond', {redmesa: {alert: mesaArmy.alert, types: [...new Set(mesaArmy.responders.map(p => p.type))], log: mesaArmy.log}, calderAlert: army.alert.level, types: [...new Set(army.responders.map(p => p.type))], count: army.responders.length, within30m: inFrame, hud: (await hud(solo)).cordon, log: army.log});
+
+  // 2. The south buoys: the relay box on the sand bank and the six buoys out in the lagoon, along the view (camera S-E).
+  await hook(solo, isles => isles.calm());
+  const buoys = start.points['south-buoys'];
+  await goTo(solo, buoys.x, buoys.z);
+  const lineMid = {x: buoys.x - 0.727 * 41, z: buoys.z - 0.686 * 41};
+  await hook(solo, (isles, p) => { isles.place(p.x, p.z, 0); isles.calm(); isles.advance(0.5); }, lineMid);
+  await solo.keyboard.press('KeyR');
+  // The status panel covers the left of the frame, where the relay box stands: hidden for this capture only.
+  await solo.evaluate(() => { const panel = document.querySelector('[data-isles-cordon]')?.parentElement; if (panel) panel.style.visibility = 'hidden'; });
+  await solo.waitForTimeout(1500);
+  await shot(solo, '02-bouees-sud-point-et-props');
+  await solo.evaluate(() => { const panel = document.querySelector('[data-isles-cordon]')?.parentElement; if (panel) panel.style.visibility = ''; });
+  step('bouées du sud : point et props', {point: buoys, stand: lineMid, hud: await hud(solo)});
+  // Closer, from the shore: the relay box, its mast and cable, and the first buoys.
+  await hook(solo, (isles, p) => { isles.place(p.x, p.z, 0); isles.calm(); isles.advance(0.5); }, {x: buoys.x - 0.727 * 12, z: buoys.z - 0.686 * 12});
+  await solo.waitForTimeout(1500);
+  await shot(solo, '02b-bouees-sud-relais-rivage');
+  await solo.keyboard.press('Shift+KeyR');
+
+  // 3. The dam relay (stage 2 opened: the buoys done, reputation 3). The hunter stands on the ground by the relay.
+  await hook(solo, isles => { const p = isles.profile(); p.honor = 1500; p.cordon = {stage: 2, sabotages: ['south-buoys'], flags: []}; isles.cordonRefresh(); isles.calm(); });
+  const dam = start.points['dam-relay'];
+  await goTo(solo, dam.x, dam.z);
+  await dropAt(solo, dam);
+  await hook(solo, isles => isles.calm());
+  await solo.waitForTimeout(1500);
+  await shot(solo, '03-relais-barrage-props');
+  step('relais du barrage : point et props', {point: dam, actor: await hook(solo, isles => (({x, y, z, grounded}) => ({x, y, z, grounded}))(isles.actor())), hud: await hud(solo), stage: (await hook(solo, isles => isles.cordon())).stage});
+
+  // 4. The siege alone: a helicopter wave at the airfield step; the hunter stands under the helicopter.
+  await hook(solo, isles => { const p = isles.profile(); p.cordon = {...p.cordon, flags: ['cordonDown', 'ironhookEarly', 'weaponRecovered']}; isles.cordonRefresh(); });
+  const zones = (await hook(solo, isles => isles.siege())).zones;
+  await goTo(solo, zones['I.4'].x, zones['I.4'].z);
+  await hook(solo, isles => { isles.missionStart('I-SG-01', 1); isles.calm(); isles.advance(21); });
+  const wave = await hook(solo, isles => ({siege: isles.siege(), soldiers: isles.people().filter(p => p.id.startsWith('siege:')).map(p => ({id: p.id, type: p.type})), log: isles.living().log}));
+  assert.equal(wave.siege.hunters, 1);
+  assert.ok(wave.siege.choppers.length === 1 && wave.soldiers.length === 2, JSON.stringify(wave));
+  const chopper = wave.siege.choppers[0];
+  await hook(solo, (isles, p) => { isles.place(p.x, p.z + 4, 0); isles.advance(0.3); }, chopper);
+  await solo.waitForTimeout(1500);
+  await shot(solo, '04-siege-solo-vague-helicoptere');
+  step('siège en solo : vague d’hélicoptère', wave);
+  await solo.context().close();
+
+  // 5. A room: the host (eldest) is at stage 3, the guest's own profile at stage 1; the guest shows stage 3.
+  const alpha = await newPage(), bravo = await newPage();
+  const openHub = async page => { await page.goto(base + '/'); await page.locator('[data-menu-section=modes]').click();
+    await page.locator('[data-menu-action=the-isles]').click(); await page.locator('[data-isles-room-card]').waitFor(); };
+  const inRoom = async page => { await page.waitForFunction(() => window.__islesV1?.kind === 'world' && window.__islesV1.room()?.status === 'open', null, {timeout: 90000});
+    await page.locator('[data-isles-place]').waitFor({timeout: 90000}); };
+  await openHub(alpha); await alpha.locator('[data-isles-room-name]').fill('Alpha'); await alpha.locator('[data-isles-room-create]').click(); await inRoom(alpha);
+  const code = (await hook(alpha, isles => isles.room())).code;
+  await openHub(bravo); await bravo.locator('[data-isles-room-name]').fill('Bravo'); await bravo.locator('[data-isles-room-code]').fill(code);
+  await bravo.locator('[data-isles-room-join]').click(); await inRoom(bravo);
+  await bravo.waitForFunction(() => window.__islesV1.room().hunters.length === 2, null, {timeout: 30000});
+  await hook(alpha, isles => { const p = isles.profile(); p.honor = 4000; p.cordon = {stage: 3, sabotages: ['south-buoys', 'dam-relay'], flags: []}; isles.cordonRefresh(); });
+  const before = await hook(bravo, isles => isles.cordon());
+  await hook(alpha, isles => isles.advance(5.2));
+  await bravo.waitForTimeout(800);
+  await hook(bravo, isles => isles.advance(0.3));
+  const rooms = await Promise.all([alpha, bravo].map(page => hook(page, isles => ({room: {eldest: isles.room().eldest, hunters: isles.room().hunters.map(h => h.name)},
+    cordon: (({stage, own, host, closed}) => ({stage, own, host, closed: closed.length}))(isles.cordon())}))));
+  assert.equal(rooms[0].room.eldest, true);
+  assert.deepEqual([rooms[1].cordon.stage, rooms[1].cordon.own, rooms[1].cordon.host], [3, 1, 3], JSON.stringify(rooms));
+  await bravo.waitForTimeout(1200);
+  await shot(bravo, '05-salle-invite-etape-hote');
+  step('salle : l’invité suit l’étape de l’hôte', {before: {stage: before.stage, own: before.own, host: before.host}, alpha: rooms[0], bravo: rooms[1], hud: (await hud(bravo)).cordon});
+  report.adjust = {army, wave, rooms};
+}
+
 try {
+  if (ADJUST) await runAdjust(); else {
   // ——— Solo ———
   const solo = await newPage();
   await solo.goto(base + '/');
@@ -253,6 +383,7 @@ try {
   await bravo.waitForTimeout(1200);
   await shot(bravo, '07-coop-bravo-commandante');
   report.coop = {waves, bosses};
+  }
   assert.deepEqual(errors, []);
 } finally {
   report.errors = errors;

@@ -389,7 +389,7 @@ import type {
 } from "./types";
 
 import { HOMEWORLD_REGIONS, recordGlassDesertExpedition, type HomeworldProgress, type HomeworldService } from "./systems/homeworld";
-import { homeworldRegionHuntRegionIdsV1, homeworldRegionHuntSeedV1, type HomeworldRegionHuntResultV1 } from "./systems/homeworldRegionHuntV1";
+import { homeworldRegionHuntLockedReasonV1, homeworldRegionHuntRegionIdsV1, homeworldRegionHuntSeedV1, type HomeworldRegionHuntResultV1 } from "./systems/homeworldRegionHuntV1";
 import { homeworldRegionHuntAttemptsV1, recordHomeworldRegionHuntV1 } from "./systems/homeworldRegionHuntLedgerV1";
 import type { HomeworldRegionHuntV1Props } from "./HomeworldRegionHuntV1";
 import type { GlassDesertProof } from "./systems/glassDesert";
@@ -3460,6 +3460,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy ||
         !HOMEWORLD_REGION_HUNT_IDS_V1.includes(regionId)) return false;
     if (!tribunalAccessV147(current.tribunalV147).city) { setToast("La cité est fermée pendant l’exil."); return false; }
+    const lockedReasonV1 = homeworldRegionHuntLockedReasonV1(regionId, current.homeworld.expeditions);
+    if (lockedReasonV1) { setToast(lockedReasonV1); return false; }
     if (resumableHunt || activeHuntSessionRef.current) { setToast("Reprends ou abandonne la chasse suspendue avant de prendre un sentier de chasse."); return false; }
     if (current.homeworldPassageV67 && current.homeworldPassageV67.status !== "at-city") { setToast("Reviens au départ du passage en cours avant de prendre un sentier de chasse."); return false; }
     if (current.homeworldRegionV68 && current.homeworldRegionV68.status !== "at-city") { setToast("Reviens par le sentier du village avant de prendre un sentier de chasse."); return false; }

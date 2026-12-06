@@ -30,6 +30,18 @@ import {
  *   stealth  scan sentries  → sabotage beacons (recover)  → warden    → extract
  *   raid     scan the target → strike two caches (recover) → post chief → extract before the deadline
  *            (the V114 « opération détachée » led in person — 2026-12-06 request; see raidModes)
+ *   escort     scan the road → clear it (hunt) → ambush chief → extract, while a convoy follows (tracker)
+ *   extraction scan the shelters → repel the attackers (hunt) → tracker → extract, holding embarkation points (tracker)
+ *   canyon     escort the convoy to the passage, then inspect the two beacons (tracker) → lookout → extract east
+ *            (the Conquest theatre missions convoy-v105 / evacuation-v100 / canyon-m037 played in real time —
+ *            2026-12-06 request; see theatreModes. assault-v106 plays as the assault kind.)
+ *
+ * Theatre tracker (escort / extraction / canyon — `kinds.<kind>.tracker`): the hunt runtime cannot carry an
+ * escorted entity or a hold zone without editing HuntCanvas, so the convoy and the embarkation points are a
+ * host-side state machine ({@link stepClanWarFieldActionTrackerV1}) fed with the hunter's world x
+ * (`data-hunt-native-x`), the runtime's combat signal and the simulation clock. The convoy moves between
+ * checkpoints the hunter has cleared (passed, with no fight under way); it is shown on the host HUD strip,
+ * not drawn in the canvas world.
  *
  * Pure and deterministic: no Canvas, React, clock or `Math.random`. Not
  * thread-affine. Results are memoised so the level object identity (which the
@@ -56,11 +68,11 @@ import {
  * render(<HuntCanvas mission={mission} customLevel={level} ... />);
  */
 
-export type ClanWarFieldActionKindV1 = "assault" | "front" | "stealth" | "raid";
+export type ClanWarFieldActionKindV1 = "assault" | "front" | "stealth" | "raid" | "escort" | "extraction" | "canyon";
 export type ClanWarFieldActionOutcomeV1 = "victory" | "defeat" | "retreat";
 export type ClanWarFieldActionHostKeyV1 = "jungle" | "ice" | "volcano";
 
-export const CLAN_WAR_FIELD_ACTION_KINDS_V1: readonly ClanWarFieldActionKindV1[] = ["assault", "front", "stealth", "raid"];
+export const CLAN_WAR_FIELD_ACTION_KINDS_V1: readonly ClanWarFieldActionKindV1[] = ["assault", "front", "stealth", "raid", "escort", "extraction", "canyon"];
 
 export interface ClanWarFieldActionInputV1 {
   kind: ClanWarFieldActionKindV1;
@@ -107,6 +119,72 @@ export interface ClanWarFieldActionV1 {
   alarm: ClanWarFieldActionAlarmConfigV1 | null;
   /** Extraction deadline of this action (raid only) with its texts filled in, or null. */
   deadline: ClanWarFieldActionDeadlineConfigV1 | null;
+  /** Convoy / hold-point tracker with world positions and filled texts (escort, extraction, canyon), or null. */
+  tracker: ClanWarFieldActionTrackerConfigV1 | null;
+}
+
+// --- theatre tracker types ---------------------------------------------------
+
+/** Phases of the theatre tracker. `complete` and `failed` are terminal. */
+export type ClanWarFieldActionTrackerPhaseV1 = "convoy" | "holds" | "complete" | "failed";
+export type ClanWarFieldActionTrackerEventV1 = "checkpoint" | "convoy-arrived" | "casualty" | "point-held" | "complete" | "failed";
+export type ClanWarFieldActionTrackerFailureV1 = "convoy-lost" | "overrun";
+type TrackerTextKey = "convoyTitle" | "convoyDetail" | "convoyWaiting" | "convoyHalted" | "convoyRolling" | "convoyArrived" |
+  "holdTitle" | "holdDetail" | "holdAway" | "holdUnderFire" | "holdsDone" | "lostTitle" | "lostDebrief" | "incompleteDebrief";
+/** Raw tracker table of a kind (`kinds.<kind>.tracker`); positions are fractions of the boss-arena x. */
+export interface ClanWarFieldActionTrackerDataV1 {
+  convoy?: { checkpoints: number[]; speed: number; integrity: number; damagePerSecond: number; exposureRange: number };
+  holds?: { points: number[]; radius: number; holdSeconds: number; perPoint: number; casualtyEverySeconds: number; maxCasualties: number };
+  /** War outcome forced when the convoy is lost or the points are overrun. */
+  consequence: "retreat" | "defeat";
+  dishonour: number;
+  /** `GameSfxId` the host plays on a failure or casualty; "" for none. */
+  sound: string;
+  texts: Partial<Record<TrackerTextKey, string>>;
+}
+/** Tracker of one action: the data table resolved to world x positions, texts filled. */
+export interface ClanWarFieldActionTrackerConfigV1 {
+  /** World width of the level (for the HUD strip). */
+  worldWidth: number;
+  convoy: { xs: number[]; speed: number; integrity: number; damagePerSecond: number; exposureRange: number } | null;
+  holds: { xs: number[]; radius: number; holdSeconds: number; perPoint: number; casualtyEverySeconds: number; maxCasualties: number } | null;
+  consequence: "retreat" | "defeat";
+  dishonour: number;
+  sound: string;
+  texts: Record<TrackerTextKey, string>;
+}
+/** Tracker state; plain data, safe to keep across a suspended run. Never mutated by this module. */
+export interface ClanWarFieldActionTrackerStateV1 {
+  phase: ClanWarFieldActionTrackerPhaseV1;
+  /** Furthest hunter x seen (the road the hunter has opened). */
+  frontierX: number;
+  /** Convoy world x, its last reached checkpoint index and integrity (0 when there is no convoy). */
+  convoyX: number;
+  convoyStage: number;
+  integrity: number;
+  /** "rolling" moves toward a cleared checkpoint, "halted" is stopped by a fight, "waiting" has no cleared road. */
+  convoyMotion: "waiting" | "rolling" | "halted" | "arrived";
+  holdIndex: number;
+  heldSeconds: number;
+  pressureSeconds: number;
+  casualtiesHere: number;
+  delivered: number;
+  casualties: number;
+  /** Whether the hunter stood on the current hold point at the last step, and fought there. */
+  onPoint: boolean;
+  underFire: boolean;
+  failure: ClanWarFieldActionTrackerFailureV1 | null;
+}
+/** What the HUD strip shows: positions as 0..1 fractions of the world width. */
+export interface ClanWarFieldActionTrackerHudV1 {
+  phase: ClanWarFieldActionTrackerPhaseV1;
+  title: string;
+  detail: string;
+  status: string;
+  integrity: number | null;
+  hunterAt: number;
+  convoyAt: number | null;
+  markers: readonly { kind: "checkpoint" | "hold"; at: number; done: boolean; current: boolean }[];
 }
 
 /** Phases of a raid's extraction deadline. `expired` is terminal. */
@@ -194,6 +272,8 @@ export interface ClanWarFieldActionResultV1 {
   lockdown: boolean;
   /** Present (true) only when a raid's extraction deadline, not the player, ended the run. */
   expired?: true;
+  /** Present only when the theatre tracker changed the result: convoy lost, points overrun, or a hunt won with the tracker unfinished. */
+  theatre?: ClanWarFieldActionTrackerFailureV1 | "incomplete";
 }
 
 // --- data shapes -----------------------------------------------------------
@@ -234,10 +314,11 @@ interface KindData {
   slots: string[][]; arenas: string[];
   alarm?: ClanWarFieldActionAlarmConfigV1;
   deadline?: ClanWarFieldActionDeadlineDataV1;
+  tracker?: ClanWarFieldActionTrackerDataV1;
   launchLabel?: string;
 }
 interface FieldActionData {
-  version: number; defaultHost: string; modeKinds: Record<string, string>; raidModes?: Record<string, string>; biomeHosts: Record<string, string>;
+  version: number; defaultHost: string; modeKinds: Record<string, string>; raidModes?: Record<string, string>; theatreModes?: Record<string, string>; biomeHosts: Record<string, string>;
   hosts: Record<string, HostData>;
   layout: { leadWidth: number; spawnX: number; tailWidth: number; extractionInset: number; platformHeight: number;
     coverJitter: number; trapDrop: number; scanPerch: { y: number; width: number; clearance: number } };
@@ -256,6 +337,11 @@ const ALARM_TEXT_KEYS = ["spottedTitle", "spottedDetail", "alarmTitle", "alarmDe
   "lockdownTitle", "lockdownDetail", "lockdownDebrief"] as const;
 const DEADLINE_TEXT_KEYS = ["clockTitle", "clockDetail", "warningTitle", "warningDetail", "expiredTitle", "expiredDetail",
   "expiredDebrief"] as const;
+const TRACKER_CONVOY_TEXT_KEYS = ["convoyTitle", "convoyDetail", "convoyWaiting", "convoyHalted", "convoyRolling", "convoyArrived"] as const;
+const TRACKER_HOLD_TEXT_KEYS = ["holdTitle", "holdDetail", "holdAway", "holdUnderFire", "holdsDone"] as const;
+const TRACKER_TEXT_KEYS = [...TRACKER_CONVOY_TEXT_KEYS, ...TRACKER_HOLD_TEXT_KEYS, "lostTitle", "lostDebrief", "incompleteDebrief"] as const;
+/** Conquest theatre engines a field action can play (data `theatreModes`). */
+const THEATRE_MODE_IDS: readonly string[] = ["assault-v106", "convoy-v105", "evacuation-v100", "canyon-m037"];
 const HOST_KEYS: readonly ClanWarFieldActionHostKeyV1[] = ["jungle", "ice", "volcano"];
 const num = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 const text = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
@@ -303,6 +389,12 @@ export function validateClanWarFieldActionDataV1(input: unknown): readonly strin
     }
     for (const [mode, kind] of Object.entries(data.raidModes ?? {})) {
       if (kind !== "raid") errors.push(`raid mode ${mode} maps to an unknown kind`);
+    }
+    for (const [mode, kind] of Object.entries(data.theatreModes ?? {})) {
+      if (!THEATRE_MODE_IDS.includes(mode)) errors.push(`theatre mode ${mode} is not a conquest theatre`);
+      if (!CLAN_WAR_FIELD_ACTION_KINDS_V1.includes(kind as ClanWarFieldActionKindV1) || kind === "raid") {
+        errors.push(`theatre mode ${mode} maps to an unknown kind`);
+      }
     }
     const layout = data.layout;
     if (!layout || ![layout.leadWidth, layout.spawnX, layout.tailWidth, layout.extractionInset, layout.platformHeight,
@@ -418,6 +510,7 @@ export function validateClanWarFieldActionDataV1(input: unknown): readonly strin
         for (const key of DEADLINE_TEXT_KEYS) if (!text(deadline?.texts?.[key])) errors.push(`kind ${kind} deadline lacks ${key}`);
       }
       if (entry.launchLabel !== undefined && !text(entry.launchLabel)) errors.push(`kind ${kind} launchLabel is empty`);
+      if (entry.tracker !== undefined) for (const issue of trackerIssues(entry.tracker)) errors.push(`kind ${kind} tracker ${issue}`);
       for (const id of entry.arenas ?? []) {
         if (segments[id] && segments[id].width < 640) errors.push(`kind ${kind} arena ${id} is narrower than 640`);
         if (segments[id]?.hazards?.length) errors.push(`kind ${kind} arena ${id} must not carry hazards`);
@@ -427,6 +520,35 @@ export function validateClanWarFieldActionDataV1(input: unknown): readonly strin
     errors.push("data could not be read");
   }
   return errors;
+}
+
+/** Problems of one tracker table; [] when usable. Positions must be ascending fractions in (0, 1]; holds follow the convoy. */
+function trackerIssues(tracker: ClanWarFieldActionTrackerDataV1): string[] {
+  const issues: string[] = [];
+  if (!tracker || typeof tracker !== "object") return ["must be an object"];
+  const ascending = (values: unknown): values is number[] => Array.isArray(values) && values.length > 0 &&
+    values.every((value, index) => num(value) && value > 0 && value <= 1 && (index === 0 || value > (values[index - 1] as number)));
+  const { convoy, holds } = tracker;
+  if (!convoy && !holds) issues.push("needs a convoy or holds");
+  if (convoy !== undefined) {
+    if (!convoy || !ascending(convoy.checkpoints) || convoy.checkpoints.length < 2) issues.push("convoy checkpoints must be two or more ascending fractions");
+    if (!convoy || ![convoy.speed, convoy.integrity, convoy.damagePerSecond, convoy.exposureRange].every((value) => num(value) && value > 0)) {
+      issues.push("convoy tuning is invalid");
+    }
+  }
+  if (holds !== undefined) {
+    if (!holds || !ascending(holds.points)) issues.push("hold points must be ascending fractions");
+    if (!holds || !(holds.radius > 0) || !(holds.holdSeconds > 0) || !Number.isInteger(holds.perPoint) || holds.perPoint < 0 ||
+      !(holds.casualtyEverySeconds >= 0) || !Number.isInteger(holds.maxCasualties) || holds.maxCasualties < 0 ||
+      (holds.casualtyEverySeconds > 0 && holds.perPoint === 0)) issues.push("hold tuning is invalid");
+    if (convoy && holds && ascending(convoy.checkpoints) && ascending(holds.points) &&
+      holds.points[0] <= convoy.checkpoints[convoy.checkpoints.length - 1]) issues.push("hold points must lie beyond the convoy destination");
+  }
+  if (!["retreat", "defeat"].includes(tracker.consequence)) issues.push("consequence must be retreat or defeat");
+  if (!Number.isInteger(tracker.dishonour) || tracker.dishonour < 0 || typeof tracker.sound !== "string") issues.push("dishonour or sound is invalid");
+  const needed = [...(convoy ? TRACKER_CONVOY_TEXT_KEYS : []), ...(holds ? TRACKER_HOLD_TEXT_KEYS : []), "lostTitle", "lostDebrief", "incompleteDebrief"];
+  for (const key of needed) if (!text(tracker.texts?.[key as TrackerTextKey])) issues.push(`lacks ${key}`);
+  return issues;
 }
 
 // --- helpers ---------------------------------------------------------------
@@ -442,7 +564,8 @@ function mulberry32(seed: number): () => number {
   };
 }
 const foldSeed = (seed: number): number => (Number.isFinite(seed) ? Math.floor(seed) >>> 0 : 0);
-const KIND_SALT: Record<ClanWarFieldActionKindV1, number> = { assault: 0x41a7, front: 0x9e37, stealth: 0x5bd1, raid: 0x2c6b };
+const KIND_SALT: Record<ClanWarFieldActionKindV1, number> = { assault: 0x41a7, front: 0x9e37, stealth: 0x5bd1, raid: 0x2c6b,
+  escort: 0x63f1, extraction: 0x7a29, canyon: 0x1d8f };
 const fill = (template: string, values: Record<string, string>): string =>
   template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
 const cleanName = (value: unknown, fallback: string): string => {
@@ -487,6 +610,19 @@ export function clanWarFieldActionKindForModeV1(modeId: string): ClanWarFieldAct
 export function clanWarFieldActionRaidKindForModeV1(modeId: string): "raid" | null {
   const table = CLAN_WAR_FIELD_ACTION_DATA_V1.raidModes ?? {};
   return typeof modeId === "string" && Object.prototype.hasOwnProperty.call(table, modeId) && table[modeId] === "raid" ? "raid" : null;
+}
+
+/**
+ * Field-action kind that plays a Conquest theatre mission (`data.theatreModes`, e.g. "convoy-v105") in real time,
+ * or null. The cycle version (V85 orders + « Résoudre le cycle ») stays available beside it.
+ *
+ * @example
+ * clanWarFieldActionTheatreKindForModeV1("evacuation-v100") // "extraction"
+ */
+export function clanWarFieldActionTheatreKindForModeV1(modeId: string): ClanWarFieldActionKindV1 | null {
+  const table = CLAN_WAR_FIELD_ACTION_DATA_V1.theatreModes ?? {};
+  return typeof modeId === "string" && Object.prototype.hasOwnProperty.call(table, modeId)
+    ? table[modeId] as ClanWarFieldActionKindV1 : null;
 }
 
 /**
@@ -665,6 +801,179 @@ export function clanWarFieldActionDeadlineResultV1(
 ): ClanWarFieldActionResultV1 {
   if (!config || state?.phase !== "expired" || result.outcome === "victory") return result;
   return { outcome: config.consequence, dishonour: Math.max(result.dishonour, config.dishonour), lockdown: result.lockdown, expired: true };
+}
+
+// --- theatre tracker (escort / extraction / canyon) ------------------------
+
+/** Explicit transition table of the tracker; {@link stepClanWarFieldActionTrackerV1} takes no other edge. */
+export const CLAN_WAR_FIELD_ACTION_TRACKER_TRANSITIONS_V1: Readonly<Record<ClanWarFieldActionTrackerPhaseV1,
+  readonly ClanWarFieldActionTrackerPhaseV1[]>> = {
+  convoy: ["holds", "complete", "failed"],
+  holds: ["complete", "failed"],
+  complete: [],
+  failed: [],
+};
+
+/**
+ * Initial tracker state of an action: the convoy waits at its first checkpoint, or the first hold point is open.
+ *
+ * @example
+ * const tracker = createClanWarFieldActionTrackerV1(action.tracker!);
+ */
+export function createClanWarFieldActionTrackerV1(config: ClanWarFieldActionTrackerConfigV1): ClanWarFieldActionTrackerStateV1 {
+  return {
+    phase: config.convoy ? "convoy" : config.holds ? "holds" : "complete",
+    frontierX: 0, convoyX: config.convoy?.xs[0] ?? 0, convoyStage: 0, integrity: config.convoy?.integrity ?? 0,
+    convoyMotion: "waiting", holdIndex: 0, heldSeconds: 0, pressureSeconds: 0, casualtiesHere: 0, delivered: 0, casualties: 0,
+    onPoint: false, underFire: false, failure: null,
+  };
+}
+
+/** Accumulated slices of hunt time are summed in floating point: 50 × 0.2 s must count as 10 s. */
+const TIME_EPSILON = 1e-6;
+/** Phase after the convoy (or nothing) is done. */
+const afterConvoy = (config: ClanWarFieldActionTrackerConfigV1): ClanWarFieldActionTrackerPhaseV1 => config.holds ? "holds" : "complete";
+
+/**
+ * Advance the tracker by `deltaSeconds` of hunt time. `hunterX` is the hunter's world x
+ * (`data-hunt-native-x`); `combat` is "an enemy is engaging the hunter" (`onMusicContext === "combat"`).
+ * Pure; returns the new state (or the same one) and every event of this step, in order.
+ *
+ * Convoy: the hunter clears a checkpoint by passing it; the convoy rolls at `speed` toward the furthest
+ * cleared checkpoint, stops while a fight is under way, and loses `damagePerSecond` integrity while a fight
+ * happens within `exposureRange` of it. Integrity 0 → `failed` (convoy-lost). Reaching the last checkpoint
+ * opens the hold points, or completes the tracker.
+ * Holds: the hunter must stand within `radius` of the current point for `holdSeconds` of calm (accumulated;
+ * leaving or a fight pauses it, never resets it). A fight on the point costs one of its `perPoint` evacuees every
+ * `casualtyEverySeconds` (at most `perPoint` there); more than `maxCasualties` in total → `failed` (overrun).
+ * Each held point delivers its survivors.
+ *
+ * @example
+ * const { state, events } = stepClanWarFieldActionTrackerV1(tracker, action.tracker!, hunterX, context === "combat", 0.2);
+ * if (events.includes("failed")) abortHunt();
+ */
+export function stepClanWarFieldActionTrackerV1(
+  state: ClanWarFieldActionTrackerStateV1, config: ClanWarFieldActionTrackerConfigV1,
+  hunterX: number, combat: boolean, deltaSeconds: number,
+): { state: ClanWarFieldActionTrackerStateV1; events: ClanWarFieldActionTrackerEventV1[] } {
+  if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0 || !Number.isFinite(hunterX) ||
+    state.phase === "complete" || state.phase === "failed") return { state, events: [] };
+  const events: ClanWarFieldActionTrackerEventV1[] = [];
+  const next: ClanWarFieldActionTrackerStateV1 = { ...state, frontierX: Math.max(state.frontierX, hunterX) };
+  const convoy = config.convoy;
+  if (next.phase === "convoy" && convoy) {
+    if (combat && Math.abs(hunterX - next.convoyX) <= convoy.exposureRange) {
+      next.integrity = Math.max(0, next.integrity - convoy.damagePerSecond * deltaSeconds);
+      if (next.integrity <= 0) {
+        return { state: { ...next, phase: "failed", failure: "convoy-lost", convoyMotion: "halted" }, events: ["failed"] };
+      }
+    }
+    let cleared = next.convoyStage;
+    while (cleared + 1 < convoy.xs.length && next.frontierX >= convoy.xs[cleared + 1]) cleared += 1;
+    if (cleared === next.convoyStage) next.convoyMotion = "waiting";
+    else if (combat) next.convoyMotion = "halted";
+    else {
+      next.convoyMotion = "rolling";
+      next.convoyX = Math.min(convoy.xs[cleared], next.convoyX + convoy.speed * deltaSeconds);
+      while (next.convoyStage < cleared && next.convoyX >= convoy.xs[next.convoyStage + 1]) {
+        next.convoyStage += 1;
+        events.push("checkpoint");
+      }
+      if (next.convoyStage === convoy.xs.length - 1) {
+        next.convoyMotion = "arrived";
+        next.phase = afterConvoy(config);
+        events.push("convoy-arrived");
+        if (next.phase === "complete") events.push("complete");
+      } else if (next.convoyStage === cleared) next.convoyMotion = "waiting";
+    }
+    return { state: next, events };
+  }
+  const holds = config.holds;
+  if (next.phase === "holds" && holds) {
+    const pointX = holds.xs[next.holdIndex];
+    next.onPoint = Math.abs(hunterX - pointX) <= holds.radius;
+    if (!next.onPoint) return { state: { ...next, pressureSeconds: 0, underFire: false }, events };
+    next.underFire = combat;
+    if (combat) {
+      // Nobody boards (no beacon is read) under fire; the evacuees waiting on the point pay for it.
+      if (holds.casualtyEverySeconds > 0) {
+        next.pressureSeconds += deltaSeconds;
+        while (next.pressureSeconds >= holds.casualtyEverySeconds - TIME_EPSILON && next.casualtiesHere < holds.perPoint) {
+          next.pressureSeconds -= holds.casualtyEverySeconds;
+          next.casualtiesHere += 1;
+          next.casualties += 1;
+          events.push("casualty");
+          if (next.casualties > holds.maxCasualties) {
+            events.push("failed");
+            return { state: { ...next, phase: "failed", failure: "overrun" }, events };
+          }
+        }
+      }
+      return { state: next, events };
+    }
+    next.pressureSeconds = 0;
+    next.heldSeconds += deltaSeconds;
+    if (next.heldSeconds >= holds.holdSeconds - TIME_EPSILON) {
+      next.delivered += holds.perPoint - next.casualtiesHere;
+      next.holdIndex += 1;
+      next.heldSeconds = 0; next.pressureSeconds = 0; next.casualtiesHere = 0; next.onPoint = false; next.underFire = false;
+      events.push("point-held");
+      if (next.holdIndex >= holds.xs.length) { next.phase = "complete"; events.push("complete"); }
+    }
+    return { state: next, events };
+  }
+  return { state: { ...next, phase: "complete" }, events: ["complete"] };
+}
+
+/** HUD strip of the tracker for the hunter's current x. */
+export function clanWarFieldActionTrackerHudV1(
+  state: ClanWarFieldActionTrackerStateV1, config: ClanWarFieldActionTrackerConfigV1, hunterX: number,
+): ClanWarFieldActionTrackerHudV1 {
+  const t = config.texts;
+  const at = (x: number) => Math.max(0, Math.min(1, x / Math.max(1, config.worldWidth)));
+  const markers: ClanWarFieldActionTrackerHudV1["markers"][number][] = [
+    ...(config.convoy?.xs ?? []).map((x, index) => ({ kind: "checkpoint" as const, at: at(x),
+      done: index <= state.convoyStage, current: state.phase === "convoy" && index === state.convoyStage + 1 })),
+    ...(config.holds?.xs ?? []).map((x, index) => ({ kind: "hold" as const, at: at(x),
+      done: index < state.holdIndex, current: state.phase === "holds" && index === state.holdIndex })),
+  ];
+  const convoyAt = config.convoy ? at(state.convoyX) : null;
+  const integrity = config.convoy ? Math.max(0, Math.ceil(state.integrity / config.convoy.integrity * 100)) : null;
+  const base = { phase: state.phase, integrity, hunterAt: at(Number.isFinite(hunterX) ? hunterX : 0), convoyAt, markers };
+  if (state.phase === "failed") return { ...base, title: t.lostTitle, detail: "", status: "" };
+  if (state.phase === "convoy" && config.convoy) {
+    const status = state.convoyMotion === "rolling" ? t.convoyRolling : state.convoyMotion === "halted" ? t.convoyHalted : t.convoyWaiting;
+    return { ...base, title: t.convoyTitle, status,
+      detail: fill(t.convoyDetail, { stage: String(state.convoyStage), stages: String(config.convoy.xs.length - 1), integrity: String(integrity) }) };
+  }
+  if (state.phase === "holds" && config.holds) {
+    const values = { point: String(state.holdIndex + 1), points: String(config.holds.xs.length),
+      seconds: String(Math.max(0, Math.ceil(config.holds.holdSeconds - state.heldSeconds))),
+      delivered: String(state.delivered), casualties: String(state.casualties) };
+    return { ...base, title: t.holdTitle, detail: fill(t.holdDetail, values),
+      status: !state.onPoint ? fill(t.holdAway, values) : state.underFire ? t.holdUnderFire : "" };
+  }
+  return { ...base, title: config.holds ? t.holdTitle : t.convoyTitle, detail: config.holds ? t.holdsDone : t.convoyArrived, status: "" };
+}
+
+/**
+ * Apply the tracker to a field-action result. A failed tracker (convoy lost, points overrun) replaces any
+ * result with the data consequence; a hunt won before the tracker completed is a defeat (`theatre: "incomplete"`):
+ * the theatre objective — the delivery, the evacuation — was not achieved. Otherwise the result is unchanged.
+ *
+ * @example
+ * clanWarFieldActionTrackerResultV1(result, tracker, action.tracker) // { outcome: "defeat", ..., theatre: "convoy-lost" }
+ */
+export function clanWarFieldActionTrackerResultV1(
+  result: ClanWarFieldActionResultV1, state: ClanWarFieldActionTrackerStateV1 | null | undefined,
+  config: ClanWarFieldActionTrackerConfigV1 | null | undefined,
+): ClanWarFieldActionResultV1 {
+  if (!config || !state) return result;
+  if (state.phase === "failed") {
+    return { ...result, outcome: config.consequence, dishonour: Math.max(result.dishonour, config.dishonour), theatre: state.failure ?? "convoy-lost" };
+  }
+  if (result.outcome === "victory" && state.phase !== "complete") return { ...result, outcome: "defeat", theatre: "incomplete" };
+  return result;
 }
 
 // --- level assembly --------------------------------------------------------
@@ -941,5 +1250,21 @@ export function createClanWarFieldActionV1(input: ClanWarFieldActionInputV1): Cl
     // `{seconds}` stays for clanWarFieldActionDeadlineHudV1 to fill.
     texts: Object.fromEntries(DEADLINE_TEXT_KEYS.map((key) => [key, fill(deadlineData.texts[key], values)])) as ClanWarFieldActionDeadlineConfigV1["texts"],
   } : null;
-  return remember(actionCache, cacheKey, { mission, level, briefing, hostKey, segmentIds, alarm, deadline });
+  const trackerData = kindData.tracker;
+  // Tracker positions are fractions of the approach lane (spawn → boss arena).
+  const lane = level.world.bossArena.x;
+  const toX = (fractions: readonly number[]) => fractions.map((fraction) => Math.round(fraction * lane));
+  const convoyData = trackerData?.convoy;
+  const holdsData = trackerData?.holds;
+  const tracker: ClanWarFieldActionTrackerConfigV1 | null = trackerData ? {
+    worldWidth: level.world.width,
+    convoy: convoyData ? { xs: toX(convoyData.checkpoints), speed: convoyData.speed, integrity: convoyData.integrity,
+      damagePerSecond: convoyData.damagePerSecond, exposureRange: convoyData.exposureRange } : null,
+    holds: holdsData ? { xs: toX(holdsData.points), radius: holdsData.radius, holdSeconds: holdsData.holdSeconds, perPoint: holdsData.perPoint,
+      casualtyEverySeconds: holdsData.casualtyEverySeconds, maxCasualties: holdsData.maxCasualties } : null,
+    consequence: trackerData.consequence, dishonour: trackerData.dishonour, sound: trackerData.sound,
+    // `{stage}`, `{point}`, `{seconds}`… stay for clanWarFieldActionTrackerHudV1 to fill.
+    texts: Object.fromEntries(TRACKER_TEXT_KEYS.map((key) => [key, fill(trackerData.texts[key] ?? "", values)])) as ClanWarFieldActionTrackerConfigV1["texts"],
+  } : null;
+  return remember(actionCache, cacheKey, { mission, level, briefing, hostKey, segmentIds, alarm, deadline, tracker });
 }

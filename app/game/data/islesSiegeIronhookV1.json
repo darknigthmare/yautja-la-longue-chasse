@@ -1,5 +1,5 @@
 {
- "note": "siège d'Ironhook (docs/campagne/MODE_THE_ISLES_20261121.md, sections 7.10, 11.2 et 13.2 ; décision du 6 décembre 2026) : une mission sur les quatre zones de l'îlot, en solo ou jusqu'à 4 chasseurs dans une salle. Moteur : app/game/isles/islesSiegeIronhookV1.ts ; la mission suit les règles de islesMissionsV1, la commandante celles de islesBossV1. `alertFloor` : pendant le siège, sur Ironhook, l'alerte ne descend jamais sous ce niveau. `coop` : à partir de `minHunters` chasseurs dans la salle, des hélicoptères déposent des renforts (vague `index` d'une étape à `firstSeconds + index × everySeconds` secondes de l'étape, au plus `maxPerStep` par étape, `base` + `perExtraHunter` par chasseur au-delà du premier, à `dropMeters` du point de l'étape) ; la vie de la commandante est multipliée par 1 + `bossHealthPerExtraHunter` × (chasseurs − 1) ; un coup porté par un compagnon arrive par la salle, plafonné à `hit.maxDamage` et à `hit.perSecond` coups par seconde et par chasseur. Personnage, unité et matériel originaux.",
+ "note": "siège d'Ironhook (docs/campagne/MODE_THE_ISLES_20261121.md, sections 7.10, 11.2 et 13.2 ; décision du 6 décembre 2026) : une mission sur les quatre zones de l'îlot, en solo ou jusqu'à 4 chasseurs dans une salle. Moteur : app/game/isles/islesSiegeIronhookV1.ts ; la mission suit les règles de islesMissionsV1, la commandante celles de islesBossV1. `alertFloor` : pendant le siège, sur Ironhook, l'alerte ne descend jamais sous ce niveau. `waves` : en solo comme en salle (décision du 6 décembre 2026), des hélicoptères déposent des renforts (vague `index` d'une étape à `firstSeconds + index × everySeconds` secondes de l'étape, au plus `maxPerStep.solo` par étape seul et `maxPerStep.room` en salle, `base` + `perExtraHunter` par chasseur au-delà du premier, à `dropMeters` du point de l'étape). `coop` : à partir de `minHunters` chasseurs dans la salle, la vie de la commandante est multipliée par 1 + `bossHealthPerExtraHunter` × (chasseurs − 1) ; un coup porté par un compagnon arrive par la salle, plafonné à `hit.maxDamage` et à `hit.perSecond` coups par seconde et par chasseur. Personnage, unité et matériel originaux.",
  "alertFloor": 4,
  "mission": {
   "id": "I-SG-01",
@@ -65,13 +65,13 @@
  "coop": {
   "minHunters": 2, "maxHunters": 4,
   "bossHealthPerExtraHunter": 0.6,
-  "hit": {"maxDamage": 120, "perSecond": 4},
-  "waves": {
-   "steps": [1, 2, 3, 4],
-   "firstSeconds": 20, "everySeconds": 50, "maxPerStep": 3,
-   "base": {"militaire": 2}, "perExtraHunter": {"militaire": 1}, "fromStep": {"3": {"argos": 1}},
-   "dropMeters": [60, 100], "hoverSeconds": 10, "altitude": 18,
-   "text": "Hélicoptère de la garnison : {n} soldats déposés près de l'objectif."
-  }
+  "hit": {"maxDamage": 120, "perSecond": 4}
+ },
+ "waves": {
+  "steps": [1, 2, 3, 4],
+  "firstSeconds": 20, "everySeconds": 50, "maxPerStep": {"solo": 2, "room": 3},
+  "base": {"militaire": 2}, "perExtraHunter": {"militaire": 1}, "fromStep": {"3": {"argos": 1}},
+  "dropMeters": [60, 100], "hoverSeconds": 10, "altitude": 18,
+  "text": "Hélicoptère de la garnison : {n} soldats déposés près de l'objectif."
  }
 }

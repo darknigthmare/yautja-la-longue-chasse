@@ -9,7 +9,11 @@
  * 3. the flags of the world (the end of the Hale arc: `cordonDown`, `ironhookEarly`);
  * 4. old saves: the island of each mission already done, and each lair held, opens at least its stage, so nobody who
  *    played before the cordon existed finds a mission of his own past behind it.
- * A closed island is not a wall: entering it sets the alert to `closedAlert` at once (the army answers).
+ * A closed island is not a wall: entering it sets the alert to `closedAlert` at once, and `responder` (the army) answers,
+ * whatever the island's own service (decision of 6 December 2026).
+ * Sabotage points are placed by hand in the data (`point`, metres of the world) with the simple props around them (`props`).
+ * In a room, every hunter follows the stage of the host, the eldest of the presence (the one who gives the clock); alone,
+ * his own (islesCordonRoomStageV1).
  */
 
 export interface IslesCordonStageV1 {
@@ -18,12 +22,38 @@ export interface IslesCordonStageV1 {
   opens?: {reputation?: number; sabotage?: string; mission?: string};
 }
 
+/** A simple original volume around a sabotage point: a buoy, a relay box, a mast, a dam... */
+export interface IslesCordonPropV1 {
+  id: string; kind: string;
+  /** x, z in metres of the world. */
+  at: [number, number];
+  /** Length, width, height in metres. */
+  size: [number, number, number];
+  color: string;
+  /** Radians, around the vertical (the length lies along the facing). */
+  facing?: number;
+  /** Metres above the ground (a lamp on its mast). */
+  lift?: number;
+  /** Stands in the water (a buoy), else on dry ground. */
+  wet?: boolean;
+  /** Shown only while the sabotage is not done (its warning lamp). */
+  live?: boolean;
+}
+
 export interface IslesCordonSabotageV1 {
-  label: string; island: string; zone: string; offset: [number, number]; radius: number; seconds: number; prompt: string; done: string;
+  label: string; island: string;
+  /** The zone the point belongs to (reachable on foot from it). */
+  zone: string;
+  /** Placed by hand: x, z in metres of the world, on dry walkable ground. */
+  point: [number, number];
+  radius: number; seconds: number; prompt: string; done: string;
+  props?: IslesCordonPropV1[];
 }
 
 export interface IslesCordonRulesV1 {
   closedAlert: number;
+  /** The service that answers on a closed island (islesPeopleV1 `alert.responders`). */
+  responder: string;
   stages: IslesCordonStageV1[];
   flags: Record<string, number>;
   missionFloor: boolean;
@@ -111,10 +141,11 @@ export function islesCordonNextTextV1(rules: IslesCordonRulesV1, stage: number, 
     + (next.islands.length > 4 ? "…" : "") + ") : " + parts.join(" + ");
 }
 
-/** The hunter changed island: entering a closed one (from another island, the sea or a travel) raises the alert. */
-export function islesCordonEnterV1(rules: IslesCordonRulesV1, stage: number, from: string | null, to: string): {alert: number; text: string} | null {
+/** The hunter changed island: entering a closed one (from another island, the sea or a travel) raises the alert, and the
+ * army (`responder`) answers instead of the island's own service. */
+export function islesCordonEnterV1(rules: IslesCordonRulesV1, stage: number, from: string | null, to: string): {alert: number; service: string; text: string} | null {
   if (!to || to === from || islesCordonOpenV1(rules, stage, to)) return null;
-  return {alert: rules.closedAlert, text: rules.text.enter};
+  return {alert: rules.closedAlert, service: rules.responder, text: rules.text.enter};
 }
 
 /** A stage opened: the islands it adds, joined for the log. */
@@ -168,4 +199,43 @@ export function stepIslesCordonSabotageV1(rules: IslesCordonRulesV1, state: Isle
 export function islesCordonMissionsV1<M extends {id: string; island: string}, R extends {list: M[]}>(rules: IslesCordonRulesV1, missions: R, stage: number,
   current: string | null): R {
   return {...missions, list: missions.list.filter(item => item.id === current || islesCordonOpenV1(rules, stage, item.island))};
+}
+
+/** Where a sabotage stands: its point placed by hand in the data; null for an unknown sabotage or a point that is not two numbers. */
+export function islesCordonSabotagePointV1(rules: IslesCordonRulesV1, id: string): {x: number; z: number} | null {
+  const point = rules.sabotages[id]?.point;
+  return Array.isArray(point) && point.length === 2 && point.every(Number.isFinite) ? {x: point[0], z: point[1]} : null;
+}
+
+/** A prop of a sabotage, as the mode shows it. */
+export interface IslesCordonPropViewV1 {
+  id: string; sabotage: string; kind: string; x: number; z: number; size: [number, number, number]; color: string; facing: number;
+  lift: number; wet: boolean; live: boolean;
+}
+
+/** The props of every sabotage, in the order of the data; the `live` ones (lamps) go out once their sabotage is done. */
+export function islesCordonSabotagePropsV1(rules: IslesCordonRulesV1, done: readonly string[]): IslesCordonPropViewV1[] {
+  return Object.entries(rules.sabotages).flatMap(([id, sabotage]) => (sabotage.props ?? [])
+    .filter(prop => !(prop.live && done.includes(id)))
+    .map(prop => ({id: "cordon:" + id + ":" + prop.id, sabotage: id, kind: prop.kind, x: prop.at[0], z: prop.at[1], size: prop.size, color: prop.color,
+      facing: prop.facing ?? 0, lift: prop.lift ?? 0, wet: !!prop.wet, live: !!prop.live})));
+}
+
+/** What a room says of the cordon: the host's stage (islesRealtimeV1 `cordon`). */
+export interface IslesCordonRoomMessageV1 { type: string; from: string; stage?: number }
+
+/**
+ * The stage a hunter of a room follows: the one the host (the eldest of the presence, `hunters[0]`, the one who gives the clock)
+ * last told; null when this hunter is the host, alone, or the host has not spoken yet (then his own stage). `held` is the last
+ * stage heard, kept from one call to the next; a stage heard from a hunter who is no longer the host is dropped. Pure.
+ */
+export function islesCordonRoomStageV1(held: {from: string; stage: number} | null, messages: readonly IslesCordonRoomMessageV1[],
+  ctx: {self: string; hunters: readonly {id: string}[]}, last = Infinity): {held: {from: string; stage: number} | null; stage: number | null} {
+  const host = ctx.hunters[0]?.id ?? null;
+  if (!host || host === ctx.self) return {held: null, stage: null};
+  let kept = held && held.from === host ? held : null;
+  for (const message of messages) {
+    if (message.type === "cordon" && message.from === host && Number.isInteger(message.stage)) kept = {from: host, stage: message.stage as number};
+  }
+  return {held: kept, stage: kept ? Math.min(last, Math.max(1, kept.stage)) : null};
 }

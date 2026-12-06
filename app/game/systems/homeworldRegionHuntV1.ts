@@ -156,6 +156,8 @@ interface RegionDef {
   palette: MissionDefinition["palette"]; wind: WorldBlueprint["wind"];
   backdrop?: HuntCustomBackdropV1 & { note?: string };
   pit?: { damage: number; lethal: boolean; label: string };
+  /** Save-side prerequisite: a homeworld expedition report that must exist before the trail opens. */
+  access?: { requiresExpedition: string; lockedReason: string };
   surface: { material: string; y: number; height: number; footprintPersistenceSeconds: number; scentRetention: number;
     movementMultiplier: number; baseNoise: number; mudDepth: number };
   ledge: MaterialDef; roof: MaterialDef;
@@ -262,6 +264,9 @@ export function validateHomeworldRegionHuntDataV1(data: unknown = rawData): read
       if (host && host.boss.silhouette !== "beast" && alphaSpecies === undefined) errors.push(`${at}: the host's Alpha is not a beast`);
       if (region.minY !== undefined && !(region.minY <= 0 && region.minY >= HUNT_CUSTOM_LEVEL_MIN_Y_V1)) errors.push(`${at}: minY is out of range`);
       if (region.pit && !(region.pit.damage >= 0 && typeof region.pit.lethal === "boolean" && region.pit.label?.trim())) errors.push(`${at}: pit is invalid`);
+      if (region.access !== undefined && !(HOMEWORLD_REGIONS.some((known) => known.id === region.access?.requiresExpedition) &&
+        region.access.requiresExpedition !== region.id && region.access.lockedReason?.trim())) errors.push(`${at}: access rule is invalid`);
+      if (region.backdrop?.image !== undefined && !/^\/game\/[a-z0-9][a-z0-9/_-]*\.(?:png|webp|jpg)$/.test(region.backdrop.image)) errors.push(`${at}: backdrop image must be a /game/… path`);
       if (!(region.roster.alpha.healthScale > 0) || !region.roster.alpha.name?.trim() || !region.roster.alpha.title?.trim()) errors.push(`${at}: alpha is invalid`);
       if (!ID_PATTERN.test(region.roster.trophy.id) || !region.roster.trophy.name?.trim()) errors.push(`${at}: trophy is invalid`);
       // Segments.
@@ -365,6 +370,26 @@ export function homeworldRegionHuntRegionIdsV1(): readonly string[] {
 /** True when the region has an authored hunt. Says nothing about save-side access rules. */
 export function homeworldRegionHuntAvailableV1(regionId: unknown): boolean {
   return regionFor(regionId) !== undefined;
+}
+
+/**
+ * Save-side access rule of a region's trail: `null` when it may be taken, the
+ * French refusal otherwise (for example the Forbidden Reserve needs the Glass
+ * Desert report, as its village does). `null` for a region without a hunt;
+ * use {@link homeworldRegionHuntAvailableV1} for that. Pure; never throws.
+ *
+ * @example
+ * const reason = homeworldRegionHuntLockedReasonV1("forbidden-reserve", save.homeworld.expeditions);
+ * if (reason) showRefusal(reason);
+ */
+export function homeworldRegionHuntLockedReasonV1(
+  regionId: unknown,
+  expeditions: Readonly<Record<string, unknown>> | null | undefined,
+): string | null {
+  const access = regionFor(regionId)?.access;
+  if (!access) return null;
+  const report = expeditions && typeof expeditions === "object" ? expeditions[access.requiresExpedition] : undefined;
+  return report ? null : access.lockedReason;
 }
 
 interface PlacedSegment { kind: string; variant: number; startX: number; def: SegmentDef }

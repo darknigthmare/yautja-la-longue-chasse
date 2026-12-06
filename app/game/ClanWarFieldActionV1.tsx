@@ -27,6 +27,14 @@
  * operation): same clock source and freeze rule as the alarm; the rules live in
  * `stepClanWarFieldActionDeadlineV1`. When it expires the runtime is asked to
  * abandon and the data file's consequence replaces the result.
+ *
+ * Theatre tracker (2026-12-06, Conquest theatre missions in real time — escort,
+ * extraction, canyon): same clock source and freeze rule; the host also reads the
+ * hunter's world x (`data-hunt-native-x`). The convoy / embarkation points live in
+ * `stepClanWarFieldActionTrackerV1` and are shown on a HUD strip above the hunt —
+ * the runtime itself cannot draw an escorted entity without a HuntCanvas change.
+ * A lost convoy or overrun points abort the run; an extraction before the tracker
+ * completes is turned into a defeat by `clanWarFieldActionTrackerResultV1`.
  */
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MissionResult, SaveGame } from "./types";
@@ -37,7 +45,9 @@ import { normalizeHunterAppearanceV146 } from "./save";
 import {
   clanWarFieldActionAlarmHudV1, clanWarFieldActionDeadlineHudV1, clanWarFieldActionDeadlineResultV1, clanWarFieldActionResultV1,
   createClanWarFieldActionAlarmV1, createClanWarFieldActionDeadlineV1, createClanWarFieldActionV1,
-  stepClanWarFieldActionAlarmV1, stepClanWarFieldActionDeadlineV1, type ClanWarFieldActionDeadlineHudV1, type ClanWarFieldActionDeadlineStateV1,
+  stepClanWarFieldActionAlarmV1, stepClanWarFieldActionDeadlineV1,
+  clanWarFieldActionTrackerHudV1, clanWarFieldActionTrackerResultV1, createClanWarFieldActionTrackerV1, stepClanWarFieldActionTrackerV1,
+  type ClanWarFieldActionTrackerHudV1, type ClanWarFieldActionTrackerStateV1, type ClanWarFieldActionDeadlineHudV1, type ClanWarFieldActionDeadlineStateV1,
   type ClanWarFieldActionAlarmHudV1, type ClanWarFieldActionKindV1, type ClanWarFieldActionOutcomeV1,
   type ClanWarFieldActionResultV1,
 } from "./systems/clanWarFieldActionV1";
@@ -86,6 +96,11 @@ function huntElapsedSeconds(stage: HTMLElement | null): number | null {
   const value = Number(stage?.querySelector<HTMLElement>("[data-hunt-native-elapsed]")?.dataset.huntNativeElapsed);
   return Number.isFinite(value) ? value : null;
 }
+/** Hunter world x of the mounted hunt (HuntCanvas telemetry), or null. */
+function huntHunterX(stage: HTMLElement | null): number | null {
+  const value = Number(stage?.querySelector<HTMLElement>("[data-hunt-native-x]")?.dataset.huntNativeX);
+  return Number.isFinite(value) ? value : null;
+}
 /** How long the "alarm lifted" line stays up. */
 const ALARM_CLEARED_MS = 4000;
 const minutes = (seconds: number) => `${Math.floor(seconds / 60)} min ${String(Math.floor(seconds % 60)).padStart(2, "0")} s`;
@@ -98,7 +113,7 @@ export function ClanWarFieldActionV1({
     () => createClanWarFieldActionV1({ kind, seed, enemyClanName, regionName, biome, threat }),
     [kind, seed, enemyClanName, regionName, biome, threat],
   );
-  const { mission, level, briefing, alarm: alarmConfig, deadline: deadlineConfig } = action;
+  const { mission, level, briefing, alarm: alarmConfig, deadline: deadlineConfig, tracker: trackerConfig } = action;
   const [stage, setStage] = useState<Stage>("briefing");
   const [runKey, setRunKey] = useState(0);
   const [resume, setResume] = useState<HuntPersistencePayload | null>(null);
@@ -115,7 +130,32 @@ export function ClanWarFieldActionV1({
   const [abortRequest, setAbortRequest] = useState(0);
   const deadline = useRef<ClanWarFieldActionDeadlineStateV1 | null>(deadlineConfig ? createClanWarFieldActionDeadlineV1(deadlineConfig) : null);
   const [deadlineHud, setDeadlineHud] = useState<ClanWarFieldActionDeadlineHudV1 | null>(null);
+  const tracker = useRef<ClanWarFieldActionTrackerStateV1 | null>(trackerConfig ? createClanWarFieldActionTrackerV1(trackerConfig) : null);
+  const [trackerHud, setTrackerHud] = useState<ClanWarFieldActionTrackerHudV1 | null>(null);
   useEffect(() => { soundRef.current = onSound; }, [onSound]);
+
+  // Theatre tracker (convoy / embarkation points): hunter x + combat signal on the hunt's own clock, frozen without a context.
+  useEffect(() => {
+    if (stage !== "hunt" || !trackerConfig) return;
+    let last: number | null = null;
+    const timer = window.setInterval(() => {
+      const elapsed = huntElapsedSeconds(stageRef.current);
+      const hunterX = huntHunterX(stageRef.current);
+      if (elapsed === null || hunterX === null || !tracker.current) return;
+      const delta = last === null || elapsed < last ? 0 : Math.min(ALARM_MAX_SLICE_SECONDS, elapsed - last);
+      last = elapsed;
+      if (huntContext.current !== null) {
+        const stepped = stepClanWarFieldActionTrackerV1(tracker.current, trackerConfig, hunterX, huntContext.current === "combat", delta);
+        tracker.current = stepped.state;
+        if ((stepped.events.includes("casualty") || stepped.events.includes("failed")) && trackerConfig.sound) {
+          soundRef.current?.(trackerConfig.sound as GameSfxId);
+        }
+        if (stepped.events.includes("failed")) setAbortRequest(request => request + 1);
+      }
+      setTrackerHud(clanWarFieldActionTrackerHudV1(tracker.current, trackerConfig, hunterX));
+    }, ALARM_TICK_MS);
+    return () => window.clearInterval(timer);
+  }, [stage, trackerConfig]);
 
   // Raid extraction clock: hunt simulation time, frozen while the runtime reports no context (pause, briefing, death).
   useEffect(() => {
@@ -177,10 +217,11 @@ export function ClanWarFieldActionV1({
     concluded.current = true;
     setResume(null);
     huntContext.current = null;
-    setReport({ ...clanWarFieldActionDeadlineResultV1(clanWarFieldActionResultV1(result, aborted, alarm.current, alarmConfig),
-      deadline.current, deadlineConfig), result });
+    setReport({ ...clanWarFieldActionTrackerResultV1(clanWarFieldActionDeadlineResultV1(
+      clanWarFieldActionResultV1(result, aborted, alarm.current, alarmConfig), deadline.current, deadlineConfig),
+    tracker.current, trackerConfig), result });
     setStage("debrief");
-  }, [alarmConfig, deadlineConfig]);
+  }, [alarmConfig, deadlineConfig, trackerConfig]);
   const acknowledge = () => {
     if (completed.current || !report) return;
     completed.current = true;
@@ -192,6 +233,8 @@ export function ClanWarFieldActionV1({
       alarm.current = createClanWarFieldActionAlarmV1(); setAlarmHud(null);
       deadline.current = deadlineConfig ? createClanWarFieldActionDeadlineV1(deadlineConfig) : null;
       setDeadlineHud(deadlineConfig && deadline.current ? clanWarFieldActionDeadlineHudV1(deadline.current, deadlineConfig) : null);
+      tracker.current = trackerConfig ? createClanWarFieldActionTrackerV1(trackerConfig) : null;
+      setTrackerHud(null);
     }
     huntContext.current = null;
     setAlarmCleared(false); setNotice(""); setRunKey(key => key + 1); setStage("hunt");
@@ -225,6 +268,18 @@ export function ClanWarFieldActionV1({
         <strong role={deadlineHud.phase === "running" ? undefined : "alert"}>{deadlineHud.title}</strong>
         <span>{deadlineHud.detail}</span>
       </div>}
+      {trackerHud && <div className={styles.tracker} data-field-action-tracker={trackerHud.phase}
+        data-field-action-tracker-integrity={trackerHud.integrity ?? undefined}>
+        <strong role={trackerHud.phase === "failed" ? "alert" : undefined}>{trackerHud.title}</strong>
+        <span>{trackerHud.detail}</span>
+        {trackerHud.status && <small role="status">{trackerHud.status}</small>}
+        <div className={styles.trackerStrip} aria-hidden="true">
+          {trackerHud.markers.map((marker, index) => <i key={index} className={styles.trackerMarker} data-kind={marker.kind}
+            data-done={marker.done} data-current={marker.current} style={{ left: `${marker.at * 100}%` }}/>)}
+          {trackerHud.convoyAt !== null && <b className={styles.trackerConvoy} style={{ left: `${trackerHud.convoyAt * 100}%` }}/>}
+          <b className={styles.trackerHunter} style={{ left: `${trackerHud.hunterAt * 100}%` }}/>
+        </div>
+      </div>}
     </div>;
   }
 
@@ -240,7 +295,9 @@ export function ClanWarFieldActionV1({
 
       {stage === "debrief" && report ? <>
         <p className={styles.summary} data-field-action-debrief>
-          {report.expired && deadlineConfig ? deadlineConfig.texts.expiredDebrief
+          {report.theatre === "incomplete" && trackerConfig ? trackerConfig.texts.incompleteDebrief
+            : report.theatre && trackerConfig ? trackerConfig.texts.lostDebrief
+            : report.expired && deadlineConfig ? deadlineConfig.texts.expiredDebrief
             : report.lockdown && alarmConfig ? alarmConfig.texts.lockdownDebrief
             : report.outcome === "victory" ? briefing.success : briefing.failureHint}
         </p>
@@ -276,6 +333,12 @@ export function ClanWarFieldActionV1({
           <div><dt>Opposition</dt><dd>{briefing.enemyCount} guerriers · menace {briefing.threatLevel}/4</dd></div>
           <div><dt>Temps de référence</dt><dd>{minutes(briefing.parTimeSeconds)}</dd></div>
           {deadlineConfig && <div data-field-action-deadline-limit={deadlineConfig.seconds}><dt>Délai d’extraction</dt><dd>{minutes(deadlineConfig.seconds)}</dd></div>}
+          {trackerConfig?.convoy && <div data-field-action-convoy-stages={trackerConfig.convoy.xs.length - 1}><dt>{trackerConfig.texts.convoyTitle}</dt>
+            <dd>{trackerConfig.convoy.xs.length - 1} relais<small>Il roule sur la route ouverte et s’arrête sous le feu.</small></dd></div>}
+          {trackerConfig?.holds && <div data-field-action-hold-points={trackerConfig.holds.xs.length}><dt>{trackerConfig.texts.holdTitle}</dt>
+            <dd>{trackerConfig.holds.xs.length} × {trackerConfig.holds.holdSeconds} s<small>{trackerConfig.holds.perPoint > 0
+              ? `${trackerConfig.holds.perPoint * trackerConfig.holds.xs.length} blessés · pertes tolérées ${trackerConfig.holds.maxCasualties}`
+              : "Reste auprès de chaque balise, hors combat."}</small></dd></div>}
         </dl>
         <ol className={styles.objectives}>
           {briefing.objectives.map((objective, index) => <li key={objective.kind}>

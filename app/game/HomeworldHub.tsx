@@ -124,6 +124,7 @@ import { advanceTriadCityM016, selectTriadCityRosterM016, triadCityFollowupM016,
   type TriadCityStationM016 } from "./systems/homeworldTriadM016";
 import { canVisitHomeworldVillagesV69, usesHomeworldYouthAppearanceV69, HOMEWORLD_YOUTH_PLATE_V69 } from "./systems/homeworldAccessV69";
 import { canEnterHomeworldRegionV68, isHomeworldRegionIdV68, type HomeworldRegionIdV68 } from "./systems/homeworldRegionsV68";
+import { homeworldRegionHuntLockedReasonV1 } from "./systems/homeworldRegionHuntV1";
 import HomeworldResidentConversationV75 from "./HomeworldResidentConversationV75";
 import HomeworldStreetConversationV100 from "./HomeworldStreetConversationV100";
 import {HomeworldCartographyJournalV104} from './HomeworldCartographyV104';
@@ -2346,11 +2347,15 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           {selectedRegion?.id === "glass-desert" && onExpedition && <button type="button" className={styles.primary}
             disabled={youthWelcome || !progress.expeditions["ash-marches"]}
             onClick={() => { closeDialog(); onExpedition("glass-desert"); }}>Partir vers le Désert de Verre</button>}
+          {selectedRegion && onRegionHuntV1 && regionHuntIdsV1?.includes(selectedRegion.id) && homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions) &&
+            <p data-homeworld-region-hunt-v1-locked={selectedRegion.id}>{homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions)}</p>}
           {selectedRegion && onRegionHuntV1 && regionHuntIdsV1?.includes(selectedRegion.id) && <button type="button" className={styles.primary}
-            data-homeworld-region-hunt-v1={selectedRegion.id} disabled={youthWelcome || suspended || paused || inactive}
+            data-homeworld-region-hunt-v1={selectedRegion.id}
+            disabled={youthWelcome || suspended || paused || inactive || homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions) !== null}
             onClick={() => {
               const regionId = dialogStateRef.current?.point?.regionId;
               if (suspendedRef.current || pausedRef.current || !regionId || !regionHuntIdsV1?.includes(regionId)) return;
+              if (homeworldRegionHuntLockedReasonV1(regionId, progress.expeditions) !== null) return;
               if (recordLocationV77() && onRegionHuntV1(regionId)) closeDialog();
               else setDialog(current => current ? { ...current, message: "Départ non confirmé. La position et les demandes restent conservées." } : current);
             }}>Prendre le sentier de chasse · {selectedRegion.name}</button>}

@@ -12,7 +12,7 @@ export * from './app/game/systems/clanWarConquestTheatreV1';
 export * from './app/game/systems/clanWarConquestStoreV1';
 export {queuePreparedWarAssaultV106,prepareWarAssaultV106} from './app/game/systems/clanWarAssaultV106';
 export {planWarConvoyV105,queueWarConvoyLegV105,warConvoyPathV105} from './app/game/systems/clanWarConvoyRouteV105';
-export {startCanyonPatrolM037} from './app/game/systems/clanWarM037';
+export {startCanyonPatrolM037,archiveCanyonPatrolM037,walkCanyonM037,changeCanyonLevelM037,checkCanyonSignM037} from './app/game/systems/clanWarM037';
 export {isPitVersusFighterId,canPitFighterEnterMode} from './app/game/systems/pitRosterExpansion';
 export {PIT_ARENA_IDS} from './app/game/systems/pitCombat';
 export {MISSIONS} from './app/game/data';`,
@@ -260,4 +260,104 @@ test("a raid led in person records on a dispatch point exactly like a received d
     {status:after(reported.campaign).status,dispatch:after(reported.campaign).dispatch,attempts:after(reported.campaign).attempts});
   assert.deepEqual([1,2,3].map(d=>m.conquestRaidThreatV1("v114-dispatch",d)),[1,2,3],"the raid threat is the dispatch template's");
   assert.equal(m.conquestRaidThreatV1("hunt",1),1);
+});
+
+// --- 2026-12-06: detachment commanded remotely, theatre missions in real time -----------------
+
+/** Campaign whose first open non-capital point is turned into `modeId` (the stored mode is the catalogue's own id). */
+const campaignWithMode=(modeId)=>{
+  const campaign=m.createConquestCampaignV1(RIVAL,ENTROPY_A,NOW);
+  const point=nonCapitalPoints(campaign).find(p=>m.conquestPointLaunchIssueV1(campaign,p.id)===null);
+  return {point,campaign:{...campaign,regions:campaign.regions.map(r=>({...r,points:r.points.map(p=>p.id===point.id?{...p,modeId}:p)}))}};
+};
+/** Walks the M037 inspector over both beacons to the east exit with the real canyon path helpers. */
+const walkCanyonToEastExit=(patrol)=>{
+  let p=m.changeCanyonLevelM037(patrol);                 // west ramp: up to the high path
+  while(p.x<34)p=m.walkCanyonM037(p,1);
+  p=m.checkCanyonSignM037(p);                            // beacon 1 (high path)
+  while(p.x>18)p=m.walkCanyonM037(p,-1);
+  p=m.changeCanyonLevelM037(p);                          // back down
+  while(p.x<70)p=m.walkCanyonM037(p,1);
+  p=m.checkCanyonSignM037(p);                            // beacon 2 (canyon floor)
+  while(p.x<96)p=m.walkCanyonM037(p,1);
+  return p;
+};
+/** A theatre the cycle version itself reads as a victory, built with each mission's real engine. */
+const victoriousTheatre=(kind,seed)=>{
+  let t=m.createConquestTheatreV1(kind,seed);
+  if(kind==="evacuation-v100"){
+    const queued=m.queueConquestEvacuationV1(t);
+    return m.advanceConquestTheatreV1({...t,simulation:queued.state}).theatre;
+  }
+  if(kind==="convoy-v105"||kind==="canyon-m037"){
+    const destination=kind==="convoy-v105"?"CON-T04":"CON-T09";
+    const path=m.warConvoyPathV105(t.simulation,"CON-T02",destination);
+    const carriers=t.simulation.combatants.filter(x=>x.territoryId==="CON-T02"&&x.status==="fit"&&!x.garrison).slice(0,kind==="convoy-v105"?3:2).map(x=>x.id);
+    t={...t,simulation:m.planWarConvoyV105(t.simulation,{territoryIds:path,combatantIds:carriers,cargo:{s:0,m:1,i:0}}).state};
+    for(let i=0;i<t.maxCycles&&!(t.simulation.convoyRouteV105?.completedOrderIds.length===path.length-1);i++){
+      const route=t.simulation.convoyRouteV105;
+      if(route&&!route.pendingOrderId)t={...t,simulation:m.queueWarConvoyLegV105(t.simulation).state};
+      t=m.advanceConquestTheatreV1(t).theatre;
+    }
+    if(kind==="canyon-m037"){
+      const patrol=m.startCanyonPatrolM037(t.simulation);assert.ok(patrol,"the canyon patrol can start");
+      const archived=m.archiveCanyonPatrolM037(t.simulation,walkCanyonToEastExit(patrol));assert.ok(archived.accepted,archived.message);
+      t={...t,simulation:archived.state};
+    }
+    return t;
+  }
+  // Assault V106: the target's controller is set directly (the capture roll of the V106 cycle is not forced here).
+  return {...t,simulation:{...t.simulation,territories:{...t.simulation.territories,[t.targetId]:{...t.simulation.territories[t.targetId],controller:"CON-F01"}}}};
+};
+
+test("a detachment commanded remotely records on the dispatch point exactly like a received report",()=>{
+  // Arrange
+  const {campaign,point}=campaignWithMode("v114-dispatch");
+  const after=c=>c.regions.flatMap(r=>r.points).find(p=>p.id===point.id);
+  const dispatchModes=m.CONQUEST_MODES_V1.filter(mode=>m.conquestDispatchOffersCommandV1(mode.id)).map(mode=>mode.id);
+  // Act
+  const outcomes=["victory","defeat","retreat"].map(outcome=>m.conquestOutcomeFromDispatchCommandV1({outcome,dishonour:2}));
+  const commanded=outcomes.map(outcome=>m.applyConquestMissionResultV1(campaign,{pointId:point.id,outcome},NOW));
+  const reported=["victory","defeat","retreat"].map(outcome=>m.applyConquestMissionResultV1(campaign,{pointId:point.id,outcome},NOW));
+  // Assert
+  assert.deepEqual(dispatchModes,["v114-dispatch"]);
+  assert.equal(m.conquestDispatchOffersCommandV1("v114-rts"),false);assert.equal(m.conquestDispatchOffersCommandV1("nope"),false);
+  assert.deepEqual(outcomes,["victory","defeat","retreat"],"squads left behind never change the outcome");
+  assert.equal(m.conquestOutcomeFromDispatchCommandV1({outcome:"parade"}),"retreat");
+  assert.equal(m.conquestOutcomeFromDispatchCommandV1(null),"retreat");
+  commanded.forEach((update,index)=>{
+    assert.deepEqual(update,reported[index]);
+    assert.deepEqual(after(update.campaign).dispatch,after(reported[index].campaign).dispatch);
+  });
+  const ui=read("app/game/ClanWarConquestV1.tsx");
+  assert.match(ui,/data-conquest-dispatch-command/);
+  assert.match(ui,/Commander le détachement/);
+});
+
+test("each theatre mission played in real time updates point and region control exactly like its cycle version",()=>{
+  for(const kind of m.CONQUEST_THEATRE_KINDS_V1){
+    // Arrange
+    const {campaign,point}=campaignWithMode(kind);
+    const seed=m.conquestPointSeedV1(campaign.entropy,point);
+    const won=victoriousTheatre(kind,seed);
+    const lost={...m.createConquestTheatreV1(kind,seed),cycles:m.createConquestTheatreV1(kind,seed).maxCycles};
+    const cycle={victory:m.conquestTheatreOutcomeV1(won),defeat:m.conquestTheatreOutcomeV1(lost),retreat:"retreat"};
+    // Act / Assert
+    assert.equal(cycle.victory,"victory",`${kind}: the cycle version reads a victory`);
+    assert.equal(cycle.defeat,"defeat",`${kind}: an exhausted cycle version is a defeat`);
+    for(const outcome of ["victory","defeat","retreat"]){
+      const realtime=m.conquestOutcomeFromTheatreFieldV1({outcome,dishonour:outcome==="defeat"?1:0});
+      const viaField=m.applyConquestMissionResultV1(campaign,{pointId:point.id,outcome:realtime},NOW);
+      const viaCycles=m.applyConquestMissionResultV1(campaign,{pointId:point.id,outcome:cycle[outcome]},NOW);
+      assert.equal(realtime,cycle[outcome],`${kind} ${outcome}`);
+      assert.deepEqual(viaField,viaCycles,`${kind} ${outcome}: same campaign update`);
+      const region=viaField.campaign.regions.find(r=>r.id===point.regionId);
+      if(outcome==="victory")assert.ok(region.controlPercent>0,`${kind}: a won point raises region control`);
+    }
+  }
+  assert.equal(m.conquestOutcomeFromTheatreFieldV1({outcome:"parade"}),"retreat");
+  assert.equal(m.conquestOutcomeFromTheatreFieldV1(undefined),"retreat");
+  const ui=read("app/game/ClanWarConquestV1.tsx");
+  assert.match(ui,/clanWarFieldActionTheatreKindForModeV1/);
+  assert.match(ui,/data-conquest-theatre-choice/);
 });
