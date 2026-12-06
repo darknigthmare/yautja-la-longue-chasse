@@ -207,7 +207,8 @@ test("lesson availability rejects unknown content without granting a combat abil
 test("training UI explains disabled lessons and restores combat focus after resuming", async () => {
   const canvas=await readFile(new URL("../app/game/PitCanvas.tsx",import.meta.url),"utf8");
   assert.match(canvas,/trainingLessonChoices\.filter\(\(lesson\) => lesson\.available\)\.length/);
-  assert.match(canvas,/disabled=\{!lesson\.available\} aria-describedby=\{lesson\.available \? undefined : "pit-training-unavailable-" \+ lesson\.id\}/);
+  // DLC availability check (branch): lesson buttons are also disabled while the pack check runs.
+  assert.match(canvas,/disabled=\{dlcChecking \|\| !lesson\.available\} aria-describedby=\{lesson\.available \? undefined : "pit-training-unavailable-" \+ lesson\.id\}/);
   assert.match(canvas,/id=\{"pit-training-unavailable-" \+ lesson\.id\}>\{lesson\.reason\}/);
   const pause=canvas.slice(canvas.indexOf("const toggleTrainingPause ="),canvas.indexOf("const advanceTrainingTick ="));
   assert.match(pause,/resetLiveInputs\(\)/);
