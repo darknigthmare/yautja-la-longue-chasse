@@ -1,0 +1,203 @@
+ESLint 9.39.4; 13 changed TypeScript/TSX/MJS targets; baseline f40c3fc9595a28e9b5ee9dbeb7b6247a037aa867
+
+/mnt/data/yautja-traversal-v236/app/game/HomeworldOpenWorldV225.tsx
+  118:3   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/HomeworldOpenWorldV225.tsx:118:3
+  116 |   const checkpointTick = useRef(initial.tick);
+  117 |   const checkpointCallback = useRef(onCheckpoint);
+> 118 |   checkpointCallback.current = onCheckpoint;
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  119 |   const exitCallback = useRef(onExit); exitCallback.current = onExit;
+  120 |   const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;
+  121 |   const [sessionRunId] = useState(restored?.runId ?? runId);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/refs
+  119:40  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/HomeworldOpenWorldV225.tsx:119:40
+  117 |   const checkpointCallback = useRef(onCheckpoint);
+  118 |   checkpointCallback.current = onCheckpoint;
+> 119 |   const exitCallback = useRef(onExit); exitCallback.current = onExit;
+      |                                        ^^^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  120 |   const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;
+  121 |   const [sessionRunId] = useState(restored?.runId ?? runId);
+  122 |   const [setup] = useState<OpenTravelSetupV227>(() => restored?.setup ?? ({ worldVersion: initial.worldVersion ?? 225, explorationVersion: initial.explorationVersion,                                                                                                                                                                                                                                                                                                                                                                                   react-hooks/refs
+  120:49  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/HomeworldOpenWorldV225.tsx:120:49
+  118 |   checkpointCallback.current = onCheckpoint;
+  119 |   const exitCallback = useRef(onExit); exitCallback.current = onExit;
+> 120 |   const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;
+      |                                                 ^^^^^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  121 |   const [sessionRunId] = useState(restored?.runId ?? runId);
+  122 |   const [setup] = useState<OpenTravelSetupV227>(() => restored?.setup ?? ({ worldVersion: initial.worldVersion ?? 225, explorationVersion: initial.explorationVersion,
+  123 |     ...(initial.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),                                                                                                                                                                                                                                                                                                                                  react-hooks/refs
+  188:64  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/mnt/data/yautja-traversal-v236/app/game/HomeworldOpenWorldV225.tsx:188:64
+  186 |   useEffect(() => {
+  187 |     if (!waypoint || initial.worldVersion !== 231) {
+> 188 |       plannedRoute.current = null; routeOrigin.current = null; setNavigation(null); return;
+      |                                                                ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  189 |     }
+  190 |     const key = `${hud.roadNetworkVersion ?? 236}:${hud.mode}:${waypoint.siteId ?? `${waypoint.x}:${waypoint.y}`}:${!!hud.convoy?.loaded && !hud.convoy.delivered}:${hud.condition > 0}:${hud.energy > 0}:${hud.health > 0}`;
+  191 |     const previous = routeOrigin.current, route = plannedRoute.current;  react-hooks/set-state-in-effect
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx
+  151:14  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:151:14
+  149 |      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}
+  150 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
+> 151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+      |              ^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+  153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        react-hooks/refs
+  151:14  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:151:14
+  149 |      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}
+  150 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
+> 151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+  153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-hooks/refs
+  151:14  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:151:14
+  149 |      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}
+  150 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
+> 151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+  153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/refs
+  151:14  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:151:14
+  149 |      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}
+  150 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
+> 151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+  153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/refs
+  152:14  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:152:14
+  150 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
+  151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+> 152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+      |              ^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
+  155 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        react-hooks/refs
+  152:14  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:152:14
+  150 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
+  151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+> 152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
+  155 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-hooks/refs
+  152:14  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:152:14
+  150 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
+  151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+> 152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
+  155 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/refs
+  152:14  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:152:14
+  150 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}
+  151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+> 152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
+  155 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>                                                                                                                                                                                                                                                                                                                                                                                                                 react-hooks/refs
+  153:17  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:153:17
+  151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+  152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+> 153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+      |                 ^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
+  155 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>
+  156 |   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>                                                                                                                                              react-hooks/refs
+  153:17  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:153:17
+  151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+  152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+> 153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
+  155 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>
+  156 |   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>                                                                                                                                    react-hooks/refs
+  153:17  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:153:17
+  151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+  152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+> 153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
+  155 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>
+  156 |   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>                                                                                                                          react-hooks/refs
+  153:17  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:153:17
+  151 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}
+  152 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}
+> 153 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
+      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  154 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
+  155 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>
+  156 |   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>  react-hooks/refs
+
+✖ 16 problems (16 errors, 0 warnings)

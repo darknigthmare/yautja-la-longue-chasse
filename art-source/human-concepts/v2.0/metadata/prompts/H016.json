@@ -1,0 +1,38 @@
+{
+  "id": "H016",
+  "full_body": "Use case: historical-scene. One fictional adult character Arel, 26-year-old woman, Alpine messenger and mountain guide in central Europe circa 350 BCE. Cinematic photorealistic FULL BODY casting photograph, vertical, full head-to-toes and all gear inside frame with margins. Short sturdy climber build with strong legs, fair skin flushed by wind, round freckled face, small wide nose, brown eyes, chestnut hair in a thick practical braid with escaping strands, a tiny old scar on chin. Coarse gray-green wool cloak secured by a small simple bronze pin over long-sleeve undyed wool tunic, practical woven trousers, hand-sewn ankle-high leather shoes, rope coil slung across shoulder, small iron utility knife in sheath, worn leather message case at belt. Hands naturally rest on the rope and case, wary compassionate expression. Single person on dark olive-gray studio backdrop and floor, readable soft side lighting and natural color, realistic handmade cloth and skin texture. No medieval fantasy armor, modern hardware, modern backpacks, text, logo, frame, collage, extra people or celebrity likeness.",
+  "portrait": "Use case: identity-preserve. Create one square cinematic photorealistic close-up PORTRAIT of Arel, exact same original adult 26-year-old Alpine messenger as reference. Preserve round wind-reddened freckled face, brown eyes, small wide nose, faint old chin scar, thick chestnut braid with stray hair, gray-green wool cloak with simple bronze pin and undyed tunic. Show full head, shoulders and upper chest, slight three-quarter pose, reserved compassionate expression. Same dark olive-gray studio backdrop, readable soft side light, realistic skin and coarse handmade wool. No text, logo, frame, collage, extra people, modern accessories, glamour retouching or celebrity likeness.",
+  "method": "built-in image_gen, two separate generations, portrait references full body",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Épée courte de fer",
+    "edits": [
+      {
+        "id": "H016",
+        "source": "/workspace/scratch/6ac184d37189/generated_images/exec-8cc6228b-d817-45d0-8a6b-0f45519d5752.png",
+        "prompt": "Use case: precise-object-edit, identity preservation. First reference is full-body target; second reference is fixed portrait identity and upper-chest clothing. Arel, fictional adult Alpine warrior messenger, circa 350 BCE. Add a historically simple straight short IRON SWORD in her lowered free hand on image right. Blade clearly exposed pointing diagonally down and away from her legs, modest practical size about 50cm total, simple grip and tiny guard, dark iron patina. Change this forearm and hand only as needed for a natural grip. Keep the existing small belt knife, satchel and coiled rope. Lock exact face, freckles, chin scar, hair braid, youthful adult age, body proportions, grey green wool cloak and brooch, linen tunic, trousers and shoes. Especially keep shoulder and upper-chest cloth identical to the portrait; no new straps or armor. Same olive grey studio backdrop, photographic natural side light. One full standing human with complete hair, shoes and sword within frame, no crop, no text, no watermark, no blood, no montage.",
+        "reference_images": [
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H016_full_body.png",
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H016_portrait.png"
+        ],
+        "weapon": "Épée courte de fer",
+        "output": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H016_full_body.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 2227864,
+        "sha256": "74d83d6dc29b1ed0950b7bff3652ad0c9c3e6516ea75daeda80120c7c8e82b87",
+        "mode": "built-in image_gen",
+        "status": "verified",
+        "visual_check": {
+          "passed": true,
+          "weapon_visible": "Épée courte droite en fer, entièrement visible en main basse",
+          "identity_continuity": "Tresse, cicatrice du menton, visage, broche et cape préservés",
+          "full_body": "Tête, chaussures et lame complètes",
+          "portrait_regenerated": false
+        }
+      }
+    ],
+    "full_body_current": "full_body/H016_full_body.png",
+    "portrait_current": "portraits/H016_portrait.png"
+  }
+}

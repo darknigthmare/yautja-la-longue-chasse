@@ -1,0 +1,15 @@
+ESLint 9.39.4; 9 changed implementation/test targets; baseline a12fa440dbeac14e3651873a1c0970ef12bb6803
+app/dev/campaign-exercise.tsx: 0 errors, 0 warnings
+app/dev/updates.ts: 0 errors, 0 warnings
+app/game/HomeworldOpenWorldV225.tsx: 4 errors, 0 warnings
+  132:3 error react-hooks/refs: Error: Cannot access refs during render
+  133:40 error react-hooks/refs: Error: Cannot access refs during render
+  134:49 error react-hooks/refs: Error: Cannot access refs during render
+  203:64 error react-hooks/set-state-in-effect: Error: Calling setState synchronously within an effect can trigger cascading renders
+app/game/homeworldTraversalRendererV231.ts: 0 errors, 0 warnings
+app/game/systems/homeworldExplorationKnowledgeV240.ts: 0 errors, 0 warnings
+scripts/qa-homeworld-traversal-v236.mjs: 0 errors, 0 warnings
+tests/browser/homeworld-traversal-v236.fixture.tsx: 0 errors, 0 warnings
+tests/homeworld-exploration-knowledge-v240.test.mjs: 0 errors, 0 warnings
+tests/homeworld-exploration-render-v240.test.mjs: 0 errors, 0 warnings
+Totals: 4 errors, 0 warnings; 0 added, 0 removed; source freeze unchanged=true

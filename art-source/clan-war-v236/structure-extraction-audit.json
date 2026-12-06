@@ -1,0 +1,162 @@
+{
+  "sourceFile": "art-source/clan-war-v236/structure-states-original.png",
+  "sourceSha256": "6e32c9c80ff3d4bbaa85fc350eeeb9602f2979e1bcc89ba6972a7bdc1916046a",
+  "files": [
+    {
+      "src": "/game/clan-war/v236/terrain/w3-s01-ready.png",
+      "sourceRect": [
+        0,
+        0,
+        480,
+        512
+      ],
+      "width": 480,
+      "height": 512,
+      "pivot": [
+        266,
+        484
+      ],
+      "visibleBounds": [
+        103,
+        36,
+        429,
+        484
+      ],
+      "visiblePixels": 82829,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "3deded97928cae946dacc632093ec4564c648a69522af6afa2ff2b0dc6d159ae",
+      "pixelSha256": "281b46d6ecf8f48a6cd75523a35a62106a8167a5714936ce0496025a17fc7f16"
+    },
+    {
+      "src": "/game/clan-war/v236/terrain/w3-s06-ready.png",
+      "sourceRect": [
+        480,
+        0,
+        504,
+        512
+      ],
+      "width": 504,
+      "height": 512,
+      "pivot": [
+        273,
+        484
+      ],
+      "visibleBounds": [
+        64,
+        72,
+        482,
+        484
+      ],
+      "visiblePixels": 96081,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "7b0e20fdbcac522b574baf04670b070b4424a7dff27ec9f0caa66aa91e064907",
+      "pixelSha256": "7c79c7235c288531d03ad7cf4088d54cc4fecfe160cd5c5d863697a30ba1abe6"
+    },
+    {
+      "src": "/game/clan-war/v236/terrain/w3-s07-ready.png",
+      "sourceRect": [
+        984,
+        0,
+        552,
+        512
+      ],
+      "width": 552,
+      "height": 512,
+      "pivot": [
+        287,
+        487
+      ],
+      "visibleBounds": [
+        50,
+        64,
+        524,
+        487
+      ],
+      "visiblePixels": 106792,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "7e6a6ef36f2dadae7f201db5727bfb9189d54a2905f9b483f520dea3b7634422",
+      "pixelSha256": "cc5c68ef6ae3304311d06c7c98c806bd549f377089169b9f6702adb51391774c"
+    },
+    {
+      "src": "/game/clan-war/v236/terrain/w3-s01-destroyed.png",
+      "sourceRect": [
+        0,
+        512,
+        480,
+        512
+      ],
+      "width": 480,
+      "height": 512,
+      "pivot": [
+        255,
+        431
+      ],
+      "visibleBounds": [
+        75,
+        99,
+        435,
+        431
+      ],
+      "visiblePixels": 65848,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "3f62ed8931f1f9e17c6554d933cc407ac6a94a76c8e512fcf04f9439f7e9dbd4",
+      "pixelSha256": "b095a67cbe833e1cb5f49a4887c9958df4cec4f59302d16fd6fcca747547c944"
+    },
+    {
+      "src": "/game/clan-war/v236/terrain/w3-s06-destroyed.png",
+      "sourceRect": [
+        480,
+        512,
+        504,
+        512
+      ],
+      "width": 504,
+      "height": 512,
+      "pivot": [
+        250.5,
+        448
+      ],
+      "visibleBounds": [
+        36,
+        109,
+        465,
+        448
+      ],
+      "visiblePixels": 82958,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "c68690c08efd14694ff79a6d8dc1017bbf640cfa55f14c2665ecc8902c5e6c68",
+      "pixelSha256": "2ccc20b2ce7a3de24a053c37d2a56af0454453f1a4c3c426c70202af5d212424"
+    },
+    {
+      "src": "/game/clan-war/v236/terrain/w3-s07-destroyed.png",
+      "sourceRect": [
+        984,
+        512,
+        552,
+        512
+      ],
+      "width": 552,
+      "height": 512,
+      "pivot": [
+        273,
+        448
+      ],
+      "visibleBounds": [
+        23,
+        110,
+        523,
+        448
+      ],
+      "visiblePixels": 94695,
+      "alphaUnchanged": true,
+      "originalPixelsPreserved": true,
+      "fileSha256": "13a954d80379790ab324869d48860f364881704edf77eada56232400f3bf81c7",
+      "pixelSha256": "30cdbb405f4e286101fe1e38f39a796af3195e23271ae851498ddac93cf33cd7"
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "schema": "yautja.customisation-lot10-root-verification.20261204.v1",
+  "date": "2026-12-04",
+  "baselineCommit": "c33e19e25d2ad570dd70fae141a41b4d54007833",
+  "sourceCommit": "903bd5a2167b42fe30ac7c08e08495d63a7b481b",
+  "status": "PASS",
+  "tests": {
+    "command": [
+      "node",
+      "--test",
+      "--test-concurrency=1",
+      "tests/archive-film-visuals-20261204.test.mjs",
+      "tests/avp-film-visuals-20261204.test.mjs",
+      "tests/archive-dlc-runtime.test.mjs",
+      "tests/rts-v238-source-recovery-20261204.test.mjs",
+      "tests/badlands-lighting-studies-20261204.test.mjs",
+      "tests/badlands-source-recovery-20261204.test.mjs",
+      "tests/xeno-reconstructed-states-20261204.test.mjs",
+      "tests/customisation-lot10-recovery-20261204.test.mjs"
+    ],
+    "fileCount": 8,
+    "tests": 45,
+    "pass": 45,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exitCode": 0,
+    "log": {
+      "path": "production/customisation-lot10-recovery-20261204/root-verification-logs/tests.log",
+      "bytes": 5051,
+      "sha256": "642ce5ed1b31d7d905f6e01440f348aab72e942d2e29b7b0178d9949c27bd22b"
+    }
+  },
+  "typecheck": {
+    "command": [
+      "node",
+      "--max-old-space-size=3072",
+      "--max-semi-space-size=16",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--incremental",
+      "false",
+      "--extendedDiagnostics"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 81.052,
+    "maxRssKiB": 2914000,
+    "status": "PASS",
+    "scope": "Full repository tsconfig, --noEmit --incremental false; no new exclusions.",
+    "log": {
+      "path": "production/customisation-lot10-recovery-20261204/root-verification-logs/typecheck.log",
+      "bytes": 972,
+      "sha256": "768b4eb5d699be984bb49a67230144db6d4332d6f6f0444cc6820041c6e424b6"
+    }
+  },
+  "eslint": {
+    "command": [
+      "node_modules/.bin/eslint",
+      "app/game/RecentSpriteLibraryV85.tsx",
+      "app/game/systems/recentSpriteLibraryV85.ts",
+      "scripts/qa-rts-v238-source-gallery-20261204.mjs",
+      "tests/rts-v238-source-recovery-20261204.test.mjs",
+      "tests/badlands-lighting-studies-20261204.test.mjs",
+      "tests/customisation-lot10-recovery-20261204.test.mjs"
+    ],
+    "exitCode": 0,
+    "status": "PASS",
+    "log": {
+      "path": "production/customisation-lot10-recovery-20261204/root-verification-logs/eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "diffCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "status": "PASS",
+    "log": {
+      "path": "production/customisation-lot10-recovery-20261204/root-verification-logs/diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "browser": {
+    "gallery": {
+      "checks": 73,
+      "nativeImagesDecoded": 44,
+      "executedInputs": 33,
+      "pageErrors": [],
+      "httpErrors": [],
+      "report": {
+        "path": "production/customisation-lot10-recovery-20261204/qa/gallery/result.json",
+        "bytes": 21226,
+        "sha256": "27b75ac826affead9e580a2f01f6dbebc489081747a5562f81d2d686a22bbd75"
+      },
+      "scope": "Real V85 source-library component and V238 filter plus two new Badlands lighting studies and native reference photographs plus ten LOT10 native sources, their retained LOT09 fronts and official reference links. Native images, source comparisons, pagination and previous pack counters; no external gameplay, animation playback or canonical artistic certification."
+    },
+    "filmsUnchangedSinceC33": {
+      "checksAtPreviousCheckpoint": 22,
+      "executedInputs": 393,
+      "repositoryInputsRehashed": 15,
+      "preparedPlayerInputs": 378,
+      "browserReexecutedForLot10": false,
+      "report": {
+        "path": "production/lost-assets-recovery-20261204/campaign-films/browser-static-portraits-20261204/report.json",
+        "bytes": 95691,
+        "sha256": "7908ba74c735714ac1082f570e541c45d92fceae1f635b586a24d2c29c8351be"
+      },
+      "basis": "The 15 repository inputs and the successful c33 report are unchanged. The proof for 378 prepared-player inputs is retained at that checkpoint; no new film-browser execution is claimed."
+    },
+    "sharedInputsNotSummedAsUnique": true
+  },
+  "preservation": {
+    "previousLibraryRecords": 2794,
+    "previousPacks": 66,
+    "completeValuesAndOrderPreserved": true,
+    "earlier2760RecordChecksRetained": true,
+    "newLibraryRecords": 10,
+    "historicalPublishedReportsRewritten": false,
+    "sourceNativePngsReplaced": 0,
+    "humanArtApprovalGranted": false,
+    "producerGameplayOrSaveDefaultChangesImported": false,
+    "blockedHuntressRearInvented": false
+  },
+  "publishedSourcesRehashedByRoot": {
+    "paths": 39,
+    "knownTree": {
+      "path": "production/customisation-lot10-recovery-20261204/known-tree.json",
+      "bytes": 7259,
+      "sha256": "060d8eaecc4b36c11e9052fc981113d2174bfbda7a30708d926a17315d695d8d"
+    }
+  },
+  "nativeSelectedImagesRehashedByRoot": [
+    {
+      "id": "archive-20261204:ahab-wrist-blades-neca",
+      "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "bytes": 758295,
+      "sha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f"
+    },
+    {
+      "id": "archive-20261204:exiled-hook-war-club-phg",
+      "path": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+      "bytes": 1120800,
+      "sha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4"
+    },
+    {
+      "id": "archive-20261204:elder-balanced-training-profile-left-lot10",
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+      "bytes": 546576,
+      "sha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685"
+    },
+    {
+      "id": "archive-20261204:elder-balanced-training-profile-right-lot10",
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+      "bytes": 517110,
+      "sha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f"
+    },
+    {
+      "id": "archive-20261204:elder-balanced-training-rear-lot10",
+      "path": "public/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+      "bytes": 866617,
+      "sha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1"
+    },
+    {
+      "id": "archive-20261204:huntress-balanced-training-profile-left-lot10",
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+      "bytes": 1217995,
+      "sha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4"
+    },
+    {
+      "id": "archive-20261204:huntress-balanced-training-profile-right-lot10",
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+      "bytes": 1216682,
+      "sha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71"
+    },
+    {
+      "id": "archive-20261204:young-lean-training-profile-left-lot10",
+      "path": "public/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+      "bytes": 1271173,
+      "sha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6"
+    },
+    {
+      "id": "archive-20261204:young-lean-training-profile-right-lot10",
+      "path": "public/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+      "bytes": 1275421,
+      "sha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14"
+    },
+    {
+      "id": "archive-20261204:young-lean-training-rear-lot10",
+      "path": "public/assets/produced-bodies/young-lean-training-rear-lot10.png",
+      "bytes": 1603179,
+      "sha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820"
+    }
+  ],
+  "repositoryInputsRehashedByRoot": [
+    {
+      "path": "app/game/RecentSpriteLibraryV85.module.css",
+      "bytes": 4559,
+      "sha256": "6c9eb32b7d6a2855b203d495b3ce7b32803b10a4497986a9dcb8b7d3aaeb8e55"
+    },
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "bytes": 15931,
+      "sha256": "c48695d79026f10996af3499a548c87072515309c4abb765b9d845fd183e664f"
+    },
+    {
+      "path": "app/game/data/archiveDlcCatalogue.json",
+      "bytes": 1650,
+      "sha256": "0f841d8cf734a37508e9156a1e7c42d4d97d05de2c2627378d907428b0c42ebc"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257.json",
+      "bytes": 16453,
+      "sha256": "e81eae4939c259ffbf5bdccf54cd51d7e6c931dc8aa6125bbe277db8e923dba5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "bytes": 30954,
+      "sha256": "05b44f5da46aeb571ef260befaeb459d29d69626c345c7d718de5ee42b51154a"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "bytes": 46842,
+      "sha256": "9a38a967e7c4542e5d42dda212fb83fada40ee7e425ed0af3bd578c444619487"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredPitReferences20261204.json",
+      "bytes": 30275,
+      "sha256": "e43577ca7d85d840d139e0380d2c4d02960f055f52c372582ac6d258945933f5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredSprites20261204.json",
+      "bytes": 512329,
+      "sha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredTrophySources20261204.json",
+      "bytes": 294832,
+      "sha256": "22435d1458992edd9da25e1c3e86c53042a06fde0653634a429f7d7a3ebb5442"
+    },
+    {
+      "path": "app/game/data/badlandsLatestSpritesV85.json",
+      "bytes": 173136,
+      "sha256": "9042016ffca3d0eb2fbe5d1ba2337f0707626268e3fa074f01b946363a5b6fdd"
+    },
+    {
+      "path": "app/game/data/badlandsLightingStudies20261204.json",
+      "bytes": 8691,
+      "sha256": "6e1bcb06288418cfcbf4f4f6834cb2879725c920998ab927a63ae9a576babc53"
+    },
+    {
+      "path": "app/game/data/badlandsNativeV15Sources20261204.json",
+      "bytes": 9829,
+      "sha256": "fc87279148368ab2c6eeddc7dca2f40eba23206d15c78dd67bb896b2c56d67e9"
+    },
+    {
+      "path": "app/game/data/badlandsSourceRecovery20261204.json",
+      "bytes": 18975,
+      "sha256": "ce9af146d49a94dadf630e96cd4cff997483c682feec271259b298dbc9d455c4"
+    },
+    {
+      "path": "app/game/data/buriedCradleRecoveredStates20261204.json",
+      "bytes": 30717,
+      "sha256": "6e30ed5c83cfe022af23e6cd895734e4d0690317eb602c915eac83d2dd6e6237"
+    },
+    {
+      "path": "app/game/data/driveArchiveAuditSpritesV87.json",
+      "bytes": 716841,
+      "sha256": "be7fbfcc05d74e438be13a07b75293f1b14fe72c34ba8d0a0930df8eadfe065b"
+    },
+    {
+      "path": "app/game/data/driveCompletionSpritesV87.json",
+      "bytes": 369095,
+      "sha256": "7267498250b468ffcebaf4f7569be46ba7a65e67289d08747d51b8a634ef096f"
+    },
+    {
+      "path": "app/game/data/driveGarrisonsV86.json",
+      "bytes": 190614,
+      "sha256": "5aa39786925f13e9b1ae5534c024d4639b1468f98f927f83d46411ac211653d6"
+    },
+    {
+      "path": "app/game/data/driveLatestSpritesV85.json",
+      "bytes": 47664,
+      "sha256": "1d6a02cddccc0c670f0e97d5a54afc69f5c0e6887026049d54aabac318cf788a"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV87.json",
+      "bytes": 654894,
+      "sha256": "46fa01616c3e2d0c221665d2aa924f5bb8362cf55db3512c49ef9035c0ac7f05"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV88.json",
+      "bytes": 9276,
+      "sha256": "bfd18989a6b8ec0bf2f0d18127888033b0c1bbb7f45593db19b6ae0c26075258"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV89.json",
+      "bytes": 32698,
+      "sha256": "0d4db0124038354d2ded44bfc3eda6ac244d085de3527c39b4d9c54fd612cfb8"
+    },
+    {
+      "path": "app/game/data/enforcerAlternativesV107.json",
+      "bytes": 40589,
+      "sha256": "ce86ab0eac7dbfdad443319b2b7f5f818a3877c3952895de5dad274bc5057372"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV611.json",
+      "bytes": 86145,
+      "sha256": "8498df70b2079b2abc9b1a27894a99cd7ef86b453eb1bcacbf08f2babc0fc00b"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV612.json",
+      "bytes": 87629,
+      "sha256": "2b393e3a7d07f6b6a894af348ddc0e779846ee25e3377d35e8e74754afd259b2"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV613.json",
+      "bytes": 81966,
+      "sha256": "9222cf9561dd47538d75c903f50829205513147a65ecfea50f398f5ab85e0e52"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV614.json",
+      "bytes": 49256,
+      "sha256": "721bf64fce4b7c88e98b139b690123f70e05e402c853e50032cca8ff43ad412a"
+    },
+    {
+      "path": "app/game/data/npcProductionV615.json",
+      "bytes": 52512,
+      "sha256": "3d3c2a15d29f9877ad5ceb8ff7cf135c6dbca4bf9235f3f922179b7eb18e0733"
+    },
+    {
+      "path": "app/game/data/recentApprovedHuntersV85.json",
+      "bytes": 15058,
+      "sha256": "0f2b0a279210cde6b29be259313e761f71355f8eb6b824ac81589756dec1d4e3"
+    },
+    {
+      "path": "app/game/data/recentNpcSourceMetadataV85.json",
+      "bytes": 656669,
+      "sha256": "3af8c3bbf341ea87918dfedbce5f725e3af3177f42f294cb7bcc78601460710f"
+    },
+    {
+      "path": "app/game/data/recentSpriteLibraryV85.json",
+      "bytes": 2570627,
+      "sha256": "27815ceda24e8698f43c2f8d6b6a52d7a02ce6c632527bdeab612c2e78cf6b6e"
+    },
+    {
+      "path": "app/game/data/rtsV238SourceRecovery20261204.json",
+      "bytes": 124248,
+      "sha256": "984959533eccb1d1e8f0eefd8f10b0eae0875d5da20aa4e3829f7f8ad85af237"
+    },
+    {
+      "path": "app/game/systems/recentSpriteCodexV85.ts",
+      "bytes": 3868,
+      "sha256": "c4c903a36a949fa6af8913edc66f2ce4e3c8d84882ebaf1e40dc1dab8b46d0eb"
+    },
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "bytes": 21120,
+      "sha256": "d5e089dde4264642f3f01fe5acc6ece385769a2ff5bb44747b193d5db5b78783"
+    },
+    {
+      "path": "desktop/protocol.mjs",
+      "bytes": 5605,
+      "sha256": "9b87b89b653bc07b56ff49a4433ebd614963ea2f1d13e3757b12f6dbbae9011a"
+    },
+    {
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/provenance.json",
+      "bytes": 76381,
+      "sha256": "2d5693660f6a97fabedd30ebb805a9361d73cd0050a5e0d0a7198d1d4462fad6"
+    },
+    {
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/semantic-selection.json",
+      "bytes": 62510,
+      "sha256": "75f0b85642a6c38cc1ba83a0bfaa24a44e0fb9f08d03844efe3c6ab5ff6473a5"
+    },
+    {
+      "path": "dlc/predator-2-1990/recovered-art-v0.2.0/provenance.json",
+      "bytes": 18932,
+      "sha256": "a7cfbf7d4d4273d56580a2babbeb6c11e00685a53591852f0e2bb0dfd5048942"
+    },
+    {
+      "path": "package.json",
+      "bytes": 8761,
+      "sha256": "bb28b0fe026a8157c55da0a315de98ca24d54b17a434753f6116688e4d6f9e7c"
+    },
+    {
+      "path": "production/customisation-lot10-recovery-20261204/manifest.json",
+      "bytes": 37770,
+      "sha256": "52e18d9b9d8abd06827512867901665eab54794cd19ffdf4556e0178fc469352"
+    },
+    {
+      "path": "production/lost-assets-recovery-20261204/campaign-films/portrait-reuse.json",
+      "bytes": 5304,
+      "sha256": "2c5e815e061e4e370c878b19a955646389c02d03ba2fbbf0de9efb6749731235"
+    },
+    {
+      "path": "production/lost-assets-recovery-20261204/neca-original61-reconciliation.json",
+      "bytes": 206147,
+      "sha256": "39d7d3cde82504b6df93c44c7fdeb0428d7b6116db507ec356bfdcbaed28b107"
+    },
+    {
+      "path": "public/game/sprites/v44/user-hunters/12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d.png",
+      "bytes": 2400843,
+      "sha256": "12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d"
+    },
+    {
+      "path": "public/game/sprites/v5/film-plates/kok-oni.png",
+      "bytes": 1317776,
+      "sha256": "968d395dbb32031759e656a2cef99e159bea67086100244a3da0772079bacb55"
+    },
+    {
+      "path": "public/game/sprites/v5/film-plates/kok-warlord.png",
+      "bytes": 1443068,
+      "sha256": "5c9c973184e52fe425c5548ab1e93a0d83a685ba19440449bb3da2b519d92e8d"
+    },
+    {
+      "path": "public/game/sprites/v5/film-plates/manifest.json",
+      "bytes": 69222,
+      "sha256": "256271e673f6edbb0a1ebc67a4d81900a0a60582c5660b6482f0c01fe6e3b116"
+    },
+    {
+      "path": "scripts/lib/archive-film-visuals-20261204.mjs",
+      "bytes": 26883,
+      "sha256": "92f9d79e59f64209bd47a60eecc549b1e5ffe1d266f2b6eb5dc05a940e65fa70"
+    },
+    {
+      "path": "scripts/lib/avp-film-visuals-20261204.mjs",
+      "bytes": 9311,
+      "sha256": "a337a13671cdaea4c1e413499a72599c7d6e87a78f8d33febfc261a8afa3d5f9"
+    },
+    {
+      "path": "scripts/prepare-archive-dlc-runtime.mjs",
+      "bytes": 18357,
+      "sha256": "95f0acc966250ec89d66d67ac92d27fcf157ebf3ce3e244b7b04f5ae1698f855"
+    },
+    {
+      "path": "scripts/qa-film-visuals-20261204.mjs",
+      "bytes": 17631,
+      "sha256": "35632b642b11937acc41de1773e73e58b96a9b2c46eabf69ceaa3535bef58269"
+    },
+    {
+      "path": "scripts/qa-rts-v238-source-gallery-20261204.mjs",
+      "bytes": 21897,
+      "sha256": "992a5bf234bd777342e913d8ae2f0d217c332a0b384b5bf24a2f7f71026cd8de"
+    },
+    {
+      "path": "tests/archive-dlc-runtime.test.mjs",
+      "bytes": 10734,
+      "sha256": "d66b5f193550770d2449ed09f7f67fe62223c4ba3812d9603fd54761f219cb5e"
+    },
+    {
+      "path": "tests/archive-film-visuals-20261204.test.mjs",
+      "bytes": 14125,
+      "sha256": "0ea3f4fbdb8f6644e6b10e740c803f0a229b2a3cff752e68b28c12a98f84ecf7"
+    },
+    {
+      "path": "tests/avp-film-visuals-20261204.test.mjs",
+      "bytes": 2469,
+      "sha256": "ff7adca6ae201848ca035d6ff924cf41f809b5c6de8482e5d5c164600c449556"
+    },
+    {
+      "path": "tests/badlands-lighting-studies-20261204.test.mjs",
+      "bytes": 5801,
+      "sha256": "3e812e0f45f7bd613e767d66ad5271c2754e151a82c5c6e39bc59c94420081f0"
+    },
+    {
+      "path": "tests/badlands-source-recovery-20261204.test.mjs",
+      "bytes": 8443,
+      "sha256": "111aa4489fc797e2d47c5f53b36e0f2690d09f0690317281babac78e98245941"
+    },
+    {
+      "path": "tests/customisation-lot10-recovery-20261204.test.mjs",
+      "bytes": 8180,
+      "sha256": "b370522b77f345819ab63724a684f3c18dc6847aea34ce173f12cf6ca6ad6f7d"
+    },
+    {
+      "path": "tests/rts-v238-source-recovery-20261204.test.mjs",
+      "bytes": 6331,
+      "sha256": "9335fb956a42d78a2c9f7809814156a9222edd358a2ccf4a10c5689f481b9742"
+    },
+    {
+      "path": "tests/xeno-reconstructed-states-20261204.test.mjs",
+      "bytes": 6505,
+      "sha256": "2c2b49aa8d5876492fc0a3617707880be997d25225196da9b522b0e7eb989bd0"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 887,
+      "sha256": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d"
+    }
+  ],
+  "independentReview": {
+    "path": "production/customisation-lot10-recovery-20261204/independent-review.json",
+    "bytes": 57587,
+    "sha256": "dc483b2b1fc0a23ae3169889823c42ee416e3f700070aa156686c7a346c69255"
+  },
+  "report": {
+    "path": "dlc/CUSTOMISATION_LOT10_20261204.md",
+    "bytes": 5875,
+    "sha256": "cbf65641674bff5c943649150ca389914e66cc520ff91fd0d49ec2c935044a74"
+  },
+  "limits": [
+    "The ten PNGs are exact copies from the published producer commit, with no new generation in this follow-up.",
+    "Eight body views belong to three existing studies; the two equipment images are two models, including one blade pair.",
+    "The producer rejection of the Huntress rear view is retained without an invented replacement.",
+    "Source-library consultation does not import the producer gameplay, save defaults or equipable rigs.",
+    "No human art approval, animation approval or canonical 1:1 certification is inferred from tests.",
+    "No complete Next/Vinext build, Windows distribution or campaign completion is claimed by this local verification."
+  ]
+}

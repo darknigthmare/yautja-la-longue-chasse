@@ -1,0 +1,365 @@
+{
+  "scope": "22 runtime WebP sprites only; does not include forthcoming opaque ground textures",
+  "date": "2026-12-04",
+  "contact_sheet": "contact-sprites22.png",
+  "contact_dimensions": [
+    1536,
+    2144
+  ],
+  "visual_review": "Contact sheet inspected. No baked rectangular backgrounds or visibly cropped strong silhouettes detected. No common world scale is implied by contact-sheet sizing. Oblique environmental sprites and overhead transports have intentionally distinct camera roles. Some fine edges have narrow margins; preserve native image bounds. Water/lava modules are overlays, not certified seamless tiles.",
+  "human_canonical_approval": false,
+  "assets": [
+    {
+      "id": "ice-crevasse",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "7b8d0a1bfe15adef6d63b0560cdb1ce8737cf094159b4bf5fd6e5e407e96c0c7",
+      "transparent_ratio": 0.726245,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 260386,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "storm-basalt-ridge",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "c0d60530ad322317e5d741b33dfc616bfe2c2fd7f8193813dc21a82e00b11aee",
+      "transparent_ratio": 0.559918,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 445431,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "coast-tidal-rock",
+      "runtime_dimensions": [
+        1024,
+        683
+      ],
+      "sha256": "04bf6554e75a2e91af05781dbe7154abb7d8caed6535a394c926aa1190d971ab",
+      "transparent_ratio": 0.360018,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 431472,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "reserve-stone-arch",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "c935616639359fa06d21ce335bcac0d8f1134387e29d91497fbf9bc1777b8592",
+      "transparent_ratio": 0.482047,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 505882,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "marsh-root-island",
+      "runtime_dimensions": [
+        1024,
+        512
+      ],
+      "sha256": "1b7ab0aa2fe6c46be934603c56ba000e1b7d94dcc19c6a5229de2cd352737f91",
+      "transparent_ratio": 0.499868,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 244198,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "jungle-pillar-tree",
+      "runtime_dimensions": [
+        936,
+        1024
+      ],
+      "sha256": "293bea2ed2c8548b21c66cb9e875e1cdd05c50263853dca6fe27685a580ded93",
+      "transparent_ratio": 0.64685,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 270643,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "glass-spire-cluster",
+      "runtime_dimensions": [
+        1024,
+        936
+      ],
+      "sha256": "0ca96fc7e62272232c048a7abb220c057e3323fc51a029fa70804bba7d3200ea",
+      "transparent_ratio": 0.607624,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 357365,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "thermal-vent",
+      "runtime_dimensions": [
+        1024,
+        683
+      ],
+      "sha256": "7341d1e03e65c56e734c2656197e841b8498e5133d281938cd83182576e77f3d",
+      "transparent_ratio": 0.530396,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 309813,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "ash-lava-fissure",
+      "runtime_dimensions": [
+        1024,
+        341
+      ],
+      "sha256": "868b34231b9dcf8ae275bd7f7b2be8728f016a5d714f41ab27b334ed07e88e77",
+      "transparent_ratio": 0.706178,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 96795,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "ancient-hunt-obelisk",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "4427ef21c94c1b975dbe25b886d11dd316250c7dbb0349d64810e4e9e49825de",
+      "transparent_ratio": 0.643558,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 356910,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "basalt-bridge",
+      "runtime_dimensions": [
+        936,
+        1024
+      ],
+      "sha256": "38022b18028bd6c04123c2c22fe81576b4ad60155c4df8b813a145fff54d6745",
+      "transparent_ratio": 0.596076,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 369627,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "mountain-ramp",
+      "runtime_dimensions": [
+        713,
+        1024
+      ],
+      "sha256": "80b013a329b526b984f1d74f2a1e8e3a8d35fe4b57065b038c1a5301fac885bb",
+      "transparent_ratio": 0.377309,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 442026,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "alien-stream-bend",
+      "runtime_dimensions": [
+        1024,
+        683
+      ],
+      "sha256": "b262072d7d81a8e06d5edd15335f2f72538719b7f287f0aae0b250451bfb7827",
+      "transparent_ratio": 0.460531,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 358061,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "stream-ford",
+      "runtime_dimensions": [
+        1024,
+        683
+      ],
+      "sha256": "d1bad181ba0b54b262562885e3c98638723bb04fdf89b3e3b71fc5d3566706e2",
+      "transparent_ratio": 0.222715,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 478599,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "basalt-waterfall",
+      "runtime_dimensions": [
+        960,
+        1024
+      ],
+      "sha256": "6e750b178bfd45118326bb9c49023f452b8bff0f4cd7a05818f763777f107872",
+      "transparent_ratio": 0.28315,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 692537,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "jungle-canopy-crown",
+      "runtime_dimensions": [
+        1024,
+        683
+      ],
+      "sha256": "28e197a392077b92b4f0fec247f2d9ff539a00fcb2d476a07e6c25e8561f16fa",
+      "transparent_ratio": 0.324387,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 411372,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "bioluminescent-fungi",
+      "runtime_dimensions": [
+        1024,
+        683
+      ],
+      "sha256": "887e509be7cc3466e9f56a94b98e4fc6aedc16b790ea45ef83e356ac50c430e2",
+      "transparent_ratio": 0.523726,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 308218,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "lava-crust-island",
+      "runtime_dimensions": [
+        1024,
+        683
+      ],
+      "sha256": "629725eac5a93cfc742ef9c1d8b0a12ec07c7364e5a8b1cd3badc875779072c4",
+      "transparent_ratio": 0.339382,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 452712,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "talus-slope",
+      "runtime_dimensions": [
+        1024,
+        683
+      ],
+      "sha256": "8814fc06404d8f9dc7c68a66bde14e8ff46e55753fdeeecbbfa9f0cc52bf996f",
+      "transparent_ratio": 0.377372,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 422293,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "ceremonial-waystone",
+      "runtime_dimensions": [
+        1024,
+        936
+      ],
+      "sha256": "791091992ff9155121282e5438b2c426f0f3a927159857f1ee64437104be44e2",
+      "transparent_ratio": 0.378598,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 584119,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "sand-skimmer-traversal",
+      "runtime_dimensions": [
+        960,
+        1024
+      ],
+      "sha256": "04f76cc6a9cfebf39532626bde3425bd0fa2fb59e2b146a7c4ddc85b91e5e03d",
+      "transparent_ratio": 0.571437,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 407710,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    },
+    {
+      "id": "kha-rha-traversal",
+      "runtime_dimensions": [
+        683,
+        1024
+      ],
+      "sha256": "6628ca4d9d7d151eee967b6fc5eb75b1303808147c0a774af1fd9d991e97ec89",
+      "transparent_ratio": 0.689543,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "pixels_alpha_gt192": 195436,
+      "edge_pixels_alpha_gt192": 0,
+      "max_edge_le1024": true
+    }
+  ]
+}

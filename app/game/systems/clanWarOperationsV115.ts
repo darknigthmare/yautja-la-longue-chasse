@@ -1,3 +1,6 @@
+import { fireWarAssaultArsenalV243, warAssaultArsenalReserveReadyV243 } from "./clanWarAssaultDiversionV243";
+import { warAssaultLocalActorsV242 } from "./clanWarAssaultLiaisonV242";
+import { warAssaultCarriedCargoV241, warAssaultReserveEntryV241 } from "./clanWarAssaultLogisticsV241";
 import {
   applyWarResultV6, createWarTeamV6, planWarRouteV6, DEFAULT_WAR_RULES_V6,
   type WarRulesV6, type WarTeamStateV6,
@@ -8,6 +11,25 @@ import { warRtsScriptedEligibilityV119, createWarRtsScriptedObjectiveV119, resol
 } from "./clanWarRtsScenariosV119";
 import {planWarAssaultWavesV140,planWarOuterIncidentsV140,type WarAssaultWaveV140} from "./clanWarOpenBacklogV140";
 import {nextWarAssaultWaveV115} from "./clanWarAssaultWaveQueueV115";
+import { WAR_ASSAULT_LIMIT_V235, warAssaultApCapacityV235, warAssaultApIncomeV235,
+  warAssaultArrivalClearV235, warAssaultDeploymentCostV235, warAssaultWaveLimitV235,
+} from "./clanWarAssaultTacticsV235";
+import { createWarAssaultTacticsV236, prepareWarAssaultTerrainV236, resolveWarAssaultTerrainHitV236,
+  validWarAssaultTacticsV236, type WarAssaultTacticsV236, type WarAssaultTerrainEventV236,
+} from "./clanWarAssaultTerrainV236";
+import { warAssaultReadinessV237, warAssaultActorDamageV237, validWarAssaultReadinessV237,
+  type WarAssaultReadinessV237 } from "./clanWarAssaultReadinessV237";
+import { createWarAssaultSupportV237, requestWarAssaultRetreatV237, warAssaultSupportBusyV237,
+  warAssaultSupportIntentV237, stepWarAssaultCareV237, settleWarAssaultPatientsV237,
+  validWarAssaultSupportV237, validWarStrandedPatientsV237, markWarAssaultThreatV237,
+  type WarAssaultSupportV237, type WarAssaultPatientV237, type WarAssaultCareEventV237,
+} from "./clanWarAssaultCareV237";
+import { withdrawWarAssaultSquadV137 } from "./clanWarParallelModesV137";
+import { warAssaultLayoutV238, warAssaultNodePositionV238, warAssaultAtExitV238, warAssaultDistanceV238, warAssaultTargetableV238,
+  type WarAssaultPositionV238, type WarAssaultMapStateV238, type WarAssaultStrandedFormationV238, type WarAssaultStrandedSiteV238, type WarAssaultMapEventV238, type WarAssaultScenarioIdV238 } from "./clanWarAssaultMapsV238";
+import { createWarAssaultMapV238, warAssaultScenarioIssueV238, stepWarAssaultMissionV238, warAssaultObjectivesDoneV238, fireWarAssaultPostsV239, warAssaultContractFailureV240 } from "./clanWarAssaultMissionsV238";
+import { prepareWarAssaultNavigationV238 } from "./clanWarAssaultNavigationV238";
+import { validWarStrandedAssaultV238, validWarAssaultMapV238, validRecoveredAssaultActorV238, settleWarAssaultRegistryV238 } from "./clanWarAssaultRegistryV238";
 import { warMissionTerrainV116, warTerrainCellBlockedV116, warTerrainLineOfSightV116,
   warTerrainPathLengthV116, type WarMissionTerrainV116 } from "./clanWarMissionTerrainV116";
 import { warRtsNextPathStepV118 } from "./clanWarTacticalNavigationV118";
@@ -41,11 +63,22 @@ export interface WarMissionActorV115 {
   id: string; teamId: string | null; unitId: string; side: Side; x: number; hp: number;
   /** An assault-only device. Older actors have a full, inactive reserve. */
   assaultCloak?: { active: boolean; energy: number };
+  /** Real initial HP of a PC-bounded rival detachment, for wounded AI intent. */
+  assaultSpawnHpV236?: number;
+  /** Optional deployment snapshot; legacy live actors are never rescaled. */
+  assaultReadinessV237?: WarAssaultReadinessV237;
+  assaultPositionV238?: WarAssaultPositionV238;
 }
 export interface WarRtsActorV115 extends WarMissionActorV115 { y: number }
 export interface WarAssaultV115 {
   ap: number; ownBase: number; rivalBase: number;
   actors: WarMissionActorV115[]; launched: string[]; fallen: string[];
+  /** Existing reserved teams; AP are spent only when the entrance admits one. */
+  deploymentQueue?: string[];
+  /** New mandates use real cover/position orders; existing archives stay valid. */
+  tacticsV236?: WarAssaultTacticsV236;
+  supportV237?: WarAssaultSupportV237;
+  mapV238?: WarAssaultMapStateV238;
   apLevel?: 1 | 2 | 3; usedSpecials?: string[]; fortifiedIds?: string[];
   holdIssuedIds?: string[]; heldUntil?: Record<string,number>;
   /** V137 live retreat: a withdrawn participant cannot redeploy in this match. */
@@ -152,12 +185,21 @@ export interface WarOperationsStateV115 {
   pressure: Record<string, number>; reports: WarMissionReportV115[];
   pendingRecruits?: WarRecruitmentV115[]; recruitedTeamIds?: string[];
   pendingTreatments?: WarTreatmentV116[]; treatmentReceipts?: string[];
+  /** Identified light casualties still physically outside the camp. */
+  strandedPatientsV237?: WarAssaultPatientV237[];
+  strandedFormationsV238?: WarAssaultStrandedFormationV238[];
+  strandedAssaultSitesV238?: WarAssaultStrandedSiteV238[];
 }
 export interface WarOperationsUpdateV115 { state: WarOperationsStateV115; accepted: boolean; message: string; listenCue?: WarStealthListenCueV115; assaultStep?: WarAssaultStepV115 }
 export interface WarAssaultStepV115 {
   field: WarPlayableMissionV115;
   shots: ReturnType<typeof warAssaultContactV141>["shots"];
   defeated: WarMissionActorV115[];
+  mapEventsV238?: WarAssaultMapEventV238[];
+  baseDamage?: { own: number; rival: number };
+  deployedTeamIds?: string[];
+  terrainEvents?: WarAssaultTerrainEventV236[];
+  careEvents?: WarAssaultCareEventV237[];
 }
 const MAX_REPORTS = 120;
 
@@ -254,6 +296,8 @@ export function queueWarTreatmentV116(
     return reject(state,"La prise en charge exige l'unité source W3-U18, soigneur de terrain.");
   if(patient.members.find(person=>person.id===memberId)?.status!=="wounded")
     return reject(state,"Le membre choisi n'est pas un blessé léger connu de l'exercice.");
+  if(state.strandedPatientsV237?.some(item=>item.memberId===memberId))
+    return reject(state,"Ce blessé est encore sur le terrain. Une équipe W3-U17 doit le ramener avant les soins au camp.");
   if(!medic.members.some(person=>person.status==="fit"))
     return reject(state,"L'équipe de soins n'a plus de membre apte.");
   if(state.assignments[teamId]||state.assignments[medicTeamId])
@@ -339,6 +383,7 @@ export function beginWarOperationV115(
   teamIds:string[], rules:WarRulesV6, now:number, focus:OuterFocusV115 = "recon",
   rtsScenarioId: WarSourceRtsScenarioIdV119 | null = null,
   selectedOuterPassageIds?:readonly string[],
+  assaultScenarioId?: string | null, assaultRecoveryLayoutId?: string, assaultRecoveryTeamIds?:readonly string[],
 ): WarOperationsUpdateV115 {
   if (!["assault","outer","stealth","rts"].includes(mode) || !Number.isSafeInteger(now) || now < 0) return reject(state,"Ordre ou horodatage invalide.");
   const issue = warMissionEligibleV115(state,rules,targetId,teamIds);
@@ -348,6 +393,11 @@ export function beginWarOperationV115(
   if (mode !== "outer" && state.active) return reject(state,"Une mission jouable est déjà en cours.");
   if (mode === "outer" && (state.outer.length >= 3 || !["recon","intercept","escort"].includes(focus))) return reject(state,"Trois opérations déléguées au maximum, avec un mandat valide.");
   if (mode === "stealth" && teamIds.length > 2) return reject(state,"Une infiltration mobilise au plus deux équipes.");
+  if(assaultScenarioId){
+    if(mode!=="assault")return reject(state,"Les terrains V238 demandent un assaut latéral.");
+    const scenarioIssue=warAssaultScenarioIssueV238(state,targetId,teamIds,assaultScenarioId,rules,assaultRecoveryLayoutId,assaultRecoveryTeamIds);
+    if(scenarioIssue)return reject(state,scenarioIssue);
+  }
   if(rtsScenarioId!==null){
     if(mode!=="rts")return reject(state,"Les scénarios W3-RTS demandent le mode de guerre RTS.");
     const issue=warRtsScriptedEligibilityV119(rtsScenarioId,rules,targetId,
@@ -380,7 +430,24 @@ export function beginWarOperationV115(
   if (mode === "assault") active.assault = { ap:state.intelIds.includes(targetId)?36:24,ownBase:80,
     rivalBase:Math.max(45,80-(state.weakenedIds.includes(targetId)?12:0)-Math.min(20,(state.pressure[targetId]??0)*3)),
     actors:[],launched:[],fallen:[],apLevel:1,usedSpecials:[],
-    rivalRosterIds:warAssaultWaveProfileV140(targetId,rules).unitIds,wavesIssued:0 };
+    rivalRosterIds:warAssaultWaveProfileV140(targetId,rules).unitIds,wavesIssued:0,
+    tacticsV236:createWarAssaultTacticsV236(targetId,rules),supportV237:createWarAssaultSupportV237(state,targetId) };
+  if(mode==="assault"&&assaultScenarioId){
+    const mapV238=createWarAssaultMapV238(state,targetId,assaultScenarioId as WarAssaultScenarioIdV238,assaultRecoveryLayoutId,assaultRecoveryTeamIds,rules,teamIds);
+    const recoveredIds=mapV238.origins.map(origin=>origin.actor.teamId!);
+    active.teamIds=[...teamIds,...recoveredIds];
+    recoveredIds.forEach(teamId=>{reserved.assignments[teamId]=id;});
+    const tactics=createWarAssaultTacticsV236(targetId,rules,mapV238.layoutId);
+    const site=assaultScenarioId==="CW120-A-OR-019"?state.strandedAssaultSitesV238?.find(item=>item.territoryId===targetId&&item.layoutId===mapV238.layoutId):undefined;
+    if(site)tactics.covers=site.covers.map(cover=>({...cover}));
+    for(const origin of mapV238.origins)if(origin.skill)tactics.skillUses[origin.actor.teamId!]={kind:origin.skill,issuedAtTick:0};
+    const support=createWarAssaultSupportV237(state,targetId,mapV238.layoutId,recoveredIds);
+    support.medicalUsedIds=mapV238.origins.filter(origin=>origin.medicalSpent).map(origin=>origin.actor.teamId!);
+    active.assault={...active.assault!,mapV238,tacticsV236:tactics,supportV237:support,
+      actors:mapV238.origins.map(origin=>({...origin.actor,assaultPositionV238:{...origin.actor.assaultPositionV238!},...(origin.actor.assaultCloak?{assaultCloak:{...origin.actor.assaultCloak}}:{})})),
+      launched:recoveredIds,usedSpecials:mapV238.origins.filter(origin=>origin.specialSpent).map(origin=>origin.actor.teamId!)};
+    active.assault.mapV238!.objectiveDone=warAssaultObjectivesDoneV238(active.assault);
+  }
   if (mode === "stealth") active.stealth = {x:1,y:4,
     ...warStealthPatrolSpawnV140(warMissionTerrainV116(targetId,rules)),
     alarm:0,cloaked:false,energy:5,sabotaged:false,decoyTurns:0,decoyUsed:false,reinforcementMode:"manual"};
@@ -405,7 +472,10 @@ function recordOutcome(
   const appliedIds = mode === "assault" ? state.active?.assault?.launched ?? [] : mode === "stealth" ? teamIds.slice(0,1) : teamIds;
   // No free XP by queuing and immediately recalling an Outer Ops mission or
   // withdrawing from a playable operation before its first simulated action.
-  const experiencedIds = outcome==="retreat" && (mode==="outer" || (state.active?.tick??0)===0) ? [] : appliedIds;
+  const support=mode==="assault"?state.active?.assault?.supportV237:undefined;
+  const fieldMap=mode==="assault"?state.active?.assault?.mapV238:undefined;
+  const experiencedIds = support && (outcome!=="victory"||fieldMap) ? support.extractedThreatIds :
+    outcome==="retreat" && (mode==="outer" || (state.active?.tick??0)===0) ? [] : appliedIds;
   const casualties:string[]=[];
   const teams = state.teams.map(team => {
     if (!teamIds.includes(team.id)) return team;
@@ -418,11 +488,17 @@ function recordOutcome(
         participantIds:participants,final:true as const,
       };
       changed = applyWarResultV6(changed,receipt,rules).state;
+    }else if(support?.threatTeamIds.includes(team.id)){
+      // Real exposure still costs fatigue even when no extraction objective
+      // was completed and therefore no XP is earned.
+      changed={...changed,fatigue:Math.min(rules.parameters.fatigue_max,changed.fatigue+rules.parameters.battle_fatigue)};
     }
     // A lost objective is not a wound on every surviving soldier.
     // Only identified fallen teams receive a light casualty in this exercise.
     if (fallenIds.includes(team.id)) {
-      const first = changed.members.find(member => member.status==="fit");
+      const fieldPatient=support?.patients.find(patient=>patient.teamId===team.id&&patient.originMissionId===id);
+      const first = fieldPatient?changed.members.find(member=>member.id===fieldPatient.memberId&&member.status==="fit"):
+        changed.members.find(member => member.status==="fit");
       if (first) {
         casualties.push(first.id);
         changed={...changed,members:changed.members.map(member => member.id===first.id ? {...member,status:"wounded" as const}:member)};
@@ -436,14 +512,43 @@ function recordOutcome(
   const weakenedIds = outcome==="victory" && (mode==="stealth") ? unique([...state.weakenedIds,targetId]) : state.weakenedIds;
   const escortedIds = outcome==="victory" && focus==="escort" ? unique([...state.escortedIds,targetId]) : state.escortedIds;
   const pressure={...state.pressure};
-  if(outcome==="victory" && (mode==="rts" || mode==="assault" || focus==="intercept")) pressure[targetId]=clamp((pressure[targetId]??0)+(mode==="rts"?2:1),0,20);
+  if(outcome==="victory" && !fieldMap?.liaisonV242 && !fieldMap?.crossingV242 && !fieldMap?.diversionV243 && !fieldMap?.arsenalV243 && (mode==="rts" || mode==="assault" || focus==="intercept")) pressure[targetId]=clamp((pressure[targetId]??0)+(mode==="rts"?2:1),0,20);
   const report:WarMissionReportV115 = {
     id,mode,focus,targetId,outcome,clock:state.clock,
     teamIds:[...teamIds],woundedIds:casualties,
     sourceIds:["W3-V6", "V115-EXERCISE",
+      ...(support?["W3-R15","W3-R20","W3-U17","W3-U18","V237-EXERCISE"]:[]),
+      ...(fieldMap?[fieldMap.scenarioId,fieldMap.layoutId,"W3-R06","W3-R09","V238-EXERCISE"]:[]),
+      ...(fieldMap?.cargoV241||fieldMap?.interdictV241?["V241-EXERCISE"]:[]),
+      ...(fieldMap?.liaisonV242||fieldMap?.crossingV242?["V242-EXERCISE"]:[]),
+      ...(fieldMap?.diversionV243||fieldMap?.arsenalV243?["V243-EXERCISE"]:[]),
       ...(mode==="rts"&&state.active?.rts?.scripted?[state.active.rts.scripted.scenarioId]:[])], summary, engagementLog,
   };
+  if(support)report.engagementLog=[...engagementLog,
+    `Formations extraites après exposition réelle : ${support.extractedThreatIds.join(", ")||"aucune"}.`,
+    ...support.patients.map(patient=>`${patient.memberId} : ${patient.phase==="evacuated"?"évacué vivant, reste blessé":"reste sur le terrain, récupération W3-U17 nécessaire"}.`)].slice(-100);
+  const strandedPatientsV237=mode==="assault"&&state.active?.assault?settleWarAssaultPatientsV237(state,state.active.assault):state.strandedPatientsV237;
+  const registry=fieldMap?settleWarAssaultRegistryV238(state,state.active!,strandedPatientsV237):undefined;
+  if(registry){
+    for(const record of registry.survivors)assignments[record.actor.teamId!]=record.id;
+    report.engagementLog=[...(report.engagementLog??[]),...registry.survivors.map(record=>
+      `${record.actor.teamId} reste localisée sur ${record.layoutId}, ${record.actor.assaultPositionV238!.edgeId} à ${record.actor.assaultPositionV238!.offset.toFixed(1)} ; ${record.actor.hp} PV, retour non constaté.`)].slice(-100);
+  }
+  if(fieldMap?.liaisonV242)report.engagementLog=[...(report.engagementLog??[]),
+    `Guet local ${fieldMap.liaisonV242.garrisonId} : groupe indépendant, aucun recrutement. Contact ${fieldMap.liaisonV242.contactedAtElapsed??"non confirmé"} ; émission ${fieldMap.liaisonV242.emittedAtElapsed??"absente"} ; réception ${fieldMap.liaisonV242.receivedAtElapsed??"non confirmée"}.`].slice(-100);
+  if(fieldMap?.crossingV242)report.engagementLog=[...(report.engagementLog??[]),
+    `Fenêtre unique : ouverture ${fieldMap.crossingV242.openedAtElapsed??"non réalisée"}, fermeture ${fieldMap.crossingV242.closedAtElapsed??"non atteinte"}. Retours attendus : ${fieldMap.crossingV242.requiredTeamIds.join(", ")}.`].slice(-100);
+  if(fieldMap?.diversionV243)report.engagementLog=[...(report.engagementLog??[]),
+    `Piste artificielle posée à ${fieldMap.diversionV243.placedAtElapsed??"non réalisée"} ; déplacement ${fieldMap.diversionV243.observedDisplacement?`vu par ${fieldMap.diversionV243.observedDisplacement.observerTeamId} à ${fieldMap.diversionV243.observedDisplacement.elapsed}`:"non constaté"}. Aucun éclaireur supplémentaire créé.`].slice(-100);
+  if(fieldMap?.arsenalV243)report.engagementLog=[...(report.engagementLog??[]),
+    `Dépôt : raccord inspecté à ${fieldMap.arsenalV243.inspectedAtElapsed??"non confirmé"} ; distribution coupée à ${fieldMap.arsenalV243.distributionStoppedAtElapsed??"non confirmé"} ; surveillance confirmée à ${fieldMap.arsenalV243.guardedAtElapsed??"non confirmé"}. Aucune arme prélevée ou créditée ; provenance et propriétaire non établis.`].slice(-100);
+  if(fieldMap?.cargoV241)report.engagementLog=[...(report.engagementLog??[]),...fieldMap.cargoV241.lots.map(lot=>
+    `${lot.id} : ${lot.phase==="returned"?`revenu avec ${lot.returnedByTeamId}`:lot.phase==="lost"?`perdu avec ${lot.lostWithTeamId}`:`conservé sur ${lot.position.edgeId} à ${lot.position.offset.toFixed(1)}${lot.carrierTeamId?`, porté par ${lot.carrierTeamId}`:""}`} ; ${lot.checkedAtElapsed===null?"palier non confirmé":`palier confirmé à l’échange ${lot.checkedAtElapsed}`}.`)].slice(-100);
+  if(fieldMap?.interdictV241)report.engagementLog=[...(report.engagementLog??[]),
+    `Réserve ${fieldMap.interdictV241.observed?`observée par ${fieldMap.interdictV241.observed.observerTeamId} à l’échange ${fieldMap.interdictV241.observed.elapsed}`:"non observée"} ; portes ${fieldMap.interdictV241.closedAtElapsed===null?"non condamnées ensemble":`fermées à l’échange ${fieldMap.interdictV241.closedAtElapsed}`}.`].slice(-100);
   return {...state,teams,assignments,intelIds,weakenedIds,escortedIds,pressure,
+    ...(strandedPatientsV237?{strandedPatientsV237}:{}),
+    ...(registry?{strandedFormationsV238:registry.formations,strandedAssaultSitesV238:registry.sites}:{}),
     active:state.active?.id===id?null:state.active,
     outer:state.outer.filter(item=>item.id!==id),
     reports:[...state.reports,report].slice(-MAX_REPORTS)};
@@ -452,18 +557,53 @@ export {recordOutcome as recordWarOperationOutcomeV116};
 export function leaveWarOperationV115(state:WarOperationsStateV115, rules:WarRulesV6):WarOperationsUpdateV115 {
   const mission=state.active;
   if(!mission) return reject(state,"Aucune mission jouable à interrompre.");
-  const next=recordOutcome(state,mission.id,mission.mode,null,mission.targetId,mission.teamIds,"retreat",[],rules,"Repli ordonné : aucun territoire annexé.",mission.rts?.history??[]);
+  if(mission.mode==="assault"&&mission.assault?.supportV237&&mission.assault.actors.some(actor=>actor.side==="ally"&&actor.hp>0))
+    return requestWarAssaultRetreatV237(state,rules);
+  const next=recordOutcome(state,mission.id,mission.mode,null,mission.targetId,mission.teamIds,"retreat",
+    mission.mode==="assault"?mission.assault?.fallen??[]:[],rules,"Repli ordonné : aucun territoire annexé.",mission.rts?.history??[]);
   return accept(next,"Repli enregistré une seule fois.");
 }
 export function deployAssaultUnitV115(state:WarOperationsStateV115,teamId:string,rules:WarRulesV6):WarOperationsUpdateV115 {
   const mission=state.active, arena=mission?.assault;
-  if(mission?.mode!=="assault" || !arena || !mission.teamIds.includes(teamId) || arena.launched.includes(teamId)) return reject(state,"Détachement indisponible pour cette sortie.");
-  const team=ownTeam(state,teamId)!;
-  const cost=clamp((unitFor(rules,team.unitId)?.commandPoints??1)*8,8,72);
+  if(mission?.mode!=="assault" || !arena || state.sourceSha!==rules.metadata.sha256 || !mission.teamIds.includes(teamId) || arena.launched.includes(teamId)) return reject(state,"Détachement indisponible pour cette sortie.");
+  const team=ownTeam(state,teamId),unit=team?unitFor(rules,team.unitId):undefined;
+  if(!team||!unit)return reject(state,"La formation réservée manque dans la source V6.");
+  if(arena.supportV237?.retreatRequestedAtTick!==undefined&&arena.supportV237.retreatRequestedAtTick!==null)
+    return reject(state,"Le mandat est en repli ; aucun nouveau déploiement n’est admis.");
+  const queue=arena.deploymentQueue??[];
+  if(queue.length&&queue[0]!==teamId)return reject(state,"Une formation attend déjà en tête de la file de renforts.");
+  const cost=warAssaultDeploymentCostV235(unit.commandPoints);
   if(arena.ap<cost) return reject(state,"Points de déploiement insuffisants.");
-  const actor:WarMissionActorV115={id:teamId,teamId,unitId:team.unitId,side:"ally",x:5,hp:lifeFor(team.unitId,rules)};
-  const active={...mission,assault:{...arena,ap:arena.ap-cost,launched:[...arena.launched,teamId],actors:[...arena.actors,actor]}};
-  return accept({...state,active},"Renfort déployé : coût "+cost+" AP (valeur d'exercice, pas PC/RAV).");
+  if(!warAssaultArrivalClearV235(arena))return reject(state,"L’entrée du bastion est occupée. Préparez le renfort dans la file.");
+  const readiness=arena.supportV237?warAssaultReadinessV237(team,rules):null;
+  if(arena.supportV237&&!readiness)return reject(state,"La formation ne possède aucun effectif apte cohérent pour ce départ.");
+  const actor:WarMissionActorV115={id:teamId,teamId,unitId:team.unitId,side:"ally",x:arena.mapV238?6:5,hp:readiness?.maxHp??lifeFor(team.unitId,rules),
+    ...(arena.mapV238?{assaultPositionV238:warAssaultNodePositionV238(warAssaultLayoutV238(arena.mapV238.layoutId)!,"entry")}:{}),
+    ...(readiness?{assaultReadinessV237:readiness}:{})};
+  const active={...mission,assault:{...arena,ap:arena.ap-cost,launched:[...arena.launched,teamId],actors:[...arena.actors,actor],
+    ...(arena.deploymentQueue?{deploymentQueue:queue.filter(id=>id!==teamId)}:{})}};
+  return {...accept({...state,active},"Renfort déployé : coût "+cost+" AP (valeur d'exercice, pas PC/RAV)."),
+    assaultStep:{field:active,shots:[],defeated:[],deployedTeamIds:[teamId]}};
+}
+/** Planning reserves no new campaign team and spends nothing until actual deployment. */
+export function queueWarAssaultDeploymentV235(state:WarOperationsStateV115,teamId:string,rules:WarRulesV6):WarOperationsUpdateV115 {
+  const mission=state.active,arena=mission?.assault;
+  if(mission?.mode!=="assault"||!arena||state.sourceSha!==rules.metadata.sha256||
+    !mission.teamIds.includes(teamId)||arena.launched.includes(teamId)||!ownTeam(state,teamId))
+    return reject(state,"Seule une formation réservée et non déployée peut rejoindre la file.");
+  const queue=arena.deploymentQueue??[];
+  if(arena.supportV237?.retreatRequestedAtTick!==undefined&&arena.supportV237.retreatRequestedAtTick!==null)
+    return reject(state,"La file de renforts est fermée pendant le repli général.");
+  if(queue.includes(teamId))return reject(state,"Cette formation attend déjà son déploiement.");
+  return accept({...state,active:{...mission,assault:{...arena,deploymentQueue:[...queue,teamId]}}},
+    "Renfort préparé. Ses AP seront débités à son arrivée, dès que l’entrée sera libre.");
+}
+export function cancelWarAssaultDeploymentV235(state:WarOperationsStateV115,teamId:string,rules:WarRulesV6):WarOperationsUpdateV115 {
+  const mission=state.active,arena=mission?.assault;
+  if(mission?.mode!=="assault"||!arena||state.sourceSha!==rules.metadata.sha256||!(arena.deploymentQueue??[]).includes(teamId))
+    return reject(state,"Cette formation n’attend pas dans la file de déploiement.");
+  return accept({...state,active:{...mission,assault:{...arena,deploymentQueue:arena.deploymentQueue!.filter(id=>id!==teamId)}}},
+    "Déploiement annulé. La formation reste en réserve ; aucun AP n’avait été débité.");
 }
 export function toggleWarAssaultCloakV115(
   state: WarOperationsStateV115, teamId: string, rules: WarRulesV6,
@@ -474,6 +614,8 @@ export function toggleWarAssaultCloakV115(
   const actor = arena.actors.find(item => item.side === "ally" && item.teamId === teamId && item.hp > 0);
   if (!mission.teamIds.includes(teamId) || !arena.launched.includes(teamId) || !actor)
     return reject(state, "Le camouflage requiert un détachement vivant déjà déployé.");
+  if(warAssaultSupportBusyV237(arena,teamId))return reject(state,"Interrompez la prise en charge avant le camouflage ; un patient ne disparaît pas avec son porteur.");
+  if(warAssaultCarriedCargoV241(arena,teamId)||arena.mapV238?.isolatedTeamIds.includes(teamId)||arena.mapV238?.work[teamId])return reject(state,"Rejoignez le groupe isolé ou interrompez son travail sur le poste avant de changer son camouflage.");
   const cloak = actor.assaultCloak ?? { active: false, energy: WAR_ASSAULT_CLOAK_CAPACITY_V115 };
   if (!cloak.active && cloak.energy === 0)
     return reject(state, "Réserve vide. Repliez le détachement au bastion pour la recharger.");
@@ -511,19 +653,30 @@ export function issueWarAssaultSpecialV117(
   if(arena.ap<20) return reject(state,"Cette coordination exige 20 AP.");
   const actor=arena.actors.find(item=>item.side==="ally"&&item.teamId===teamId&&item.hp>0);
   if(!actor) return reject(state,"Cette équipe n'est plus en position pour concentrer son attaque.");
+  if(warAssaultSupportBusyV237(arena,teamId)||arena.supportV237?.retreatRequestedAtTick!=null)
+    return reject(state,"Les mains de cette formation sont mobilisées par le soutien ou le repli.");
+  if(warAssaultCarriedCargoV241(arena,teamId)||arena.mapV238?.isolatedTeamIds.includes(teamId)||arena.mapV238?.work[teamId]||(arena.mapV238?.shotUntil[teamId]??0)>mission.tick)return reject(state,"La formation doit être rejointe, libre et disponible pour tirer à cette cadence.");
   if(actor.assaultCloak?.active) return reject(state,"Désactivez le camouflage avant le feu concentré.");
+  if((arena.tacticsV236?.recoveringUntil[teamId]??0)>mission.tick)
+    return reject(state,"Le tireur doit terminer sa récupération avant une nouvelle attaque.");
   const unit=unitFor(rules,actor.unitId);
   if(!unit) return reject(state,"La fiche de cette équipe est manquante.");
   const range=clamp(unit.range*2+3,5,22);
   const hostile=arena.actors
-    .filter(other=>other.side==="rival"&&other.hp>0&&Math.abs(other.x-actor.x)<=range)
-    .sort((a,b)=>Math.abs(a.x-actor.x)-Math.abs(b.x-actor.x)||a.id.localeCompare(b.id))[0];
+    .filter(other=>other.side==="rival"&&other.hp>0&&warAssaultDistanceV238(actor,other,arena.mapV238?.layoutId)<=range&&(!arena.mapV238||warAssaultTargetableV238(arena,actor,other,rules)))
+    .sort((a,b)=>warAssaultDistanceV238(actor,a,arena.mapV238?.layoutId)-warAssaultDistanceV238(actor,b,arena.mapV238?.layoutId)||a.id.localeCompare(b.id))[0];
   if(!hostile) return reject(state,"Aucune cible visible dans la portée réellement définie pour cette équipe.");
+  const hit=resolveWarAssaultTerrainHitV236(arena,actor,hostile,warAssaultActorDamageV237(actor,rules)*2,rules,mission.tick);
   const actors=arena.actors.map(item=>item.id===hostile.id?
-    {...item,hp:Math.max(0,item.hp-damageFor(actor.unitId,rules)*2)}:{...item});
-  return accept({...state,active:{...mission,assault:{...arena,ap:arena.ap-20,
-    usedSpecials:[...(arena.usedSpecials??[]),teamId],actors}}},
-    "Concentration de tir V6 : "+actor.unitId+" engage une cible en portée. Manœuvre déjà consommée pour ce mandat.");
+    {...item,hp:Math.max(0,item.hp-hit.damage)}:{...item});
+  const active={...mission,assault:{...arena,ap:arena.ap-20,
+    usedSpecials:[...(arena.usedSpecials??[]),teamId],actors,
+    ...(hit.tactics?{tacticsV236:hit.tactics}:{}),
+    ...(arena.supportV237?{supportV237:markWarAssaultThreatV237(arena,[actor.id,hostile.id])}:{})}};
+  return {...accept({...state,active},
+    "Concentration de tir V6 : "+actor.unitId+" engage une cible en portée. Manœuvre déjà consommée pour ce mandat."),
+    assaultStep:{field:active,shots:[{attackerId:actor.id,targetId:hostile.id,damage:Math.min(hostile.hp,hit.damage)}],
+      defeated:actors.filter(item=>item.hp<=0),terrainEvents:hit.events}};
 }
 
 /**
@@ -558,14 +711,25 @@ export function warAssaultWaveProfileV140(targetId:string,rules:WarRulesV6):WarA
  }
  for(const u of rotated){if(picked.length>=4)break;if(!taken.has(u.id)){picked.push(u.id);taken.add(u.id);}}
  return {territoryId:territory.id,regionId:territory.region,regionalSeed:hash,unitIds:picked,
-  maximumWaves:Math.min(9,6+Math.floor(Math.max(0,territory.terrainDefense)/12))};
+  maximumWaves:warAssaultWaveLimitV235(territory.terrainDefense)};
 }
 
 export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):WarOperationsUpdateV115 {
-  const mission=state.active, arena=mission?.assault;
+  let mission=state.active, arena=mission?.assault;
   if(mission?.mode!=="assault" || !arena) return reject(state,"Aucune bataille latérale en cours.");
+  const deployedTeamIds:string[]=[];
+  const firstQueued=arena.deploymentQueue?.[0];
+  if(firstQueued){
+    const deployment=deployAssaultUnitV115(state,firstQueued,rules);
+    if(deployment.accepted){
+      state=deployment.state;mission=state.active!;arena=mission.assault!;
+      deployedTeamIds.push(firstQueued);
+    }
+  }
   const tick=mission.tick+1;
-  const actors=arena.actors.map(actor=>({...actor}));
+  const localsV242=warAssaultLocalActorsV242(arena);
+  const localIdsV242=new Set(localsV242.map(actor=>actor.id));
+  const actors=[...arena.actors.map(actor=>({...actor})),...localsV242];
   const profile=warAssaultWaveProfileV140(mission.targetId,rules);
   const roster=profile.unitIds;
   let wavesIssued=arena.wavesIssued??0;
@@ -576,39 +740,52 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
     notBeforeTick:reinforcementsSinceTick,wavesIssued,maximumWaves:profile.maximumWaves,
   });
   const spawnedWaves=[...(arena.spawnedWaves??[])];
-  if(wave&&wavesIssued<profile.maximumWaves&&
+  const reserveEntryV241=warAssaultReserveEntryV241(arena);
+  if(reserveEntryV241&&warAssaultArsenalReserveReadyV243(arena)&&wave&&wavesIssued<profile.maximumWaves&&
      actors.filter(actor=>actor.side==="rival"&&actor.hp>0).length<7&&
      !actors.some(actor=>actor.hp>0&&actor.x>=95)&&
      !spawnedWaves.some(w=>w.id===wave.id)){
     const hp=Math.max(1,Math.ceil(lifeFor(wave.unitId,rules)*
       wave.effectiveMembers/wave.sourceFullMembers));
-    actors.push({id:"rival-"+tick,teamId:null,unitId:wave.unitId,side:"rival",x:95,hp});
+    actors.push({id:"rival-"+tick,teamId:null,unitId:wave.unitId,side:"rival",x:95,hp,
+      ...(arena.mapV238?{assaultPositionV238:warAssaultNodePositionV238(warAssaultLayoutV238(arena.mapV238.layoutId)!,reserveEntryV241)}:{}),
+      ...(arena.tacticsV236?{assaultSpawnHpV236:hp}:{})});
     spawnedWaves.push(wave);wavesIssued++;
   }
   // Damage is a simultaneous exchange: array processing order no longer
   // changes who was able to strike during this same tactical second.
+  const terrain=arena.tacticsV236?prepareWarAssaultTerrainV236({...arena,actors},rules,tick,
+    arena.supportV237?actor=>warAssaultSupportIntentV237(actor,{...arena,actors}):undefined):undefined;
   const exchange=warAssaultContactV141(actors,rules,arena.heldUntil??{},tick,
-    arena.focusOrders??{},arena.bracedUntil??{},arena.interposeOrders??{});
+    arena.focusOrders??{},arena.bracedUntil??{},arena.interposeOrders??{},
+    arena.mapV238&&terrain?prepareWarAssaultNavigationV238({...arena,actors},rules,tick,terrain.policy):terrain?.policy);
+  const battery=arena.mapV238&&terrain?fireWarAssaultPostsV239({...arena,actors},exchange.actors,tick,rules,terrain.policy.damageFor):undefined;
+  if(battery){exchange.actors=battery.actors;exchange.shots.push(...battery.shots);}
+  const arsenalBlast=fireWarAssaultArsenalV243(arena,exchange.actors);
+  exchange.actors=arsenalBlast.actors;exchange.shots.push(...arsenalBlast.shots);
   const screen=arena.baseScreen&&arena.baseScreen.expiresAtTick>=tick&&
     actors.some(a=>a.side==="ally"&&a.teamId===arena.baseScreen?.teamId&&
-      a.hp>0&&a.x>=0&&a.x<=18)?arena.baseScreen:undefined;
+      a.hp>0&&warAssaultAtExitV238(arena,a))?arena.baseScreen:undefined;
   const absorbed=screen?Math.min(6,exchange.ownBaseDamage):0;
   const ownBase=arena.ownBase-exchange.ownBaseDamage+absorbed;
   const rivalBase=arena.rivalBase-exchange.rivalBaseDamage;
   const wounds=unique([...arena.fallen,...exchange.actors
     .filter(actor=>actor.hp<=0&&actor.teamId).map(actor=>actor.teamId!)]);
   const hits = new Set(exchange.shots.map(shot => shot.targetId));
-  const survivors = exchange.actors.filter(actor => actor.hp > 0).map(actor => {
+  const survivors = exchange.actors.filter(actor => actor.hp > 0 && !localIdsV242.has(actor.id)).map(actor => {
     const cloak = actor.assaultCloak;
     if (!cloak) return actor;
     const struck = hits.has(actor.id);
-    const recharge = !struck && actor.x <= WAR_ASSAULT_CLOAK_RECHARGE_EDGE_V115 ? 1 : 0;
+    const recharge = !struck && (arena.mapV238?warAssaultAtExitV238(arena,actor):actor.x <= WAR_ASSAULT_CLOAK_RECHARGE_EDGE_V115) ? 1 : 0;
     const energy = clamp(cloak.energy + (cloak.active ? (struck ? -2 : -1) : recharge), 0, WAR_ASSAULT_CLOAK_CAPACITY_V115);
     return { ...actor, assaultCloak: { energy, active: cloak.active && !struck && energy > 0 } };
   });
-  const level=arena.apLevel??1;
-  const nextArena={...arena,ap:clamp(arena.ap+9+(level-1)*4,0,100+(level-1)*35),ownBase:Math.max(0,ownBase),rivalBase:Math.max(0,rivalBase),
+  const terrainResult=terrain?.finish(survivors);
+  let nextArena:WarAssaultV115={...arena,ap:clamp(arena.ap+warAssaultApIncomeV235(arena),0,warAssaultApCapacityV235(arena)),ownBase:Math.max(0,ownBase),rivalBase:Math.max(0,rivalBase),
     actors:survivors,fallen:wounds,
+    ...(arena.mapV238?.liaisonV242 ? { mapV238: { ...arena.mapV238, liaisonV242: { ...arena.mapV238.liaisonV242,
+      hp: exchange.actors.find(actor=>actor.id===arena.mapV238!.liaisonV242!.garrisonId)?.hp ?? arena.mapV238.liaisonV242.hp } } } : {}),
+    ...(terrainResult?{tacticsV236:terrainResult.tactics}:{}),
     rivalRosterIds:[...roster],wavesIssued,spawnedWaves,reinforcementsSinceTick,
     ...(arena.baseScreen?{baseScreen:screen&&absorbed===0&&screen.expiresAtTick>tick?screen:undefined}:{}),
     bracedUntil:Object.fromEntries(Object.entries(arena.bracedUntil??{})
@@ -620,10 +797,46 @@ export function stepAssaultV115(state:WarOperationsStateV115,rules:WarRulesV6):W
       .filter(([teamId,order])=>!exchange.focusedTeamIds.includes(teamId)&&
         order.expiresAtTick>tick)),
     heldUntil:Object.fromEntries(Object.entries(arena.heldUntil??{}).filter(([,until])=>until>tick))};
-  const advanced={...state,clock:state.clock+1,active:{...mission,tick,assault:nextArena}};
-  const assaultStep = {field:advanced.active,shots:exchange.shots,defeated:exchange.actors.filter(actor=>actor.hp<=0)};
-  if(rivalBase<=0 || ownBase<=0 || tick>=95) {
-    const outcome = rivalBase<=0 && ownBase>0 ? "victory" : "defeat";
+  const defeated=exchange.actors.filter(actor=>actor.hp<=0);
+  const care=arena.supportV237?stepWarAssaultCareV237(state,arena,nextArena,defeated,exchange.shots,rules):undefined;
+  if(care)nextArena={...nextArena,actors:care.actors,supportV237:care.support};
+  const mapResult=arena.mapV238?stepWarAssaultMissionV238(arena,nextArena,exchange.shots,tick,rules,defeated):undefined;
+  if(mapResult)nextArena={...nextArena,mapV238:mapResult.map};
+  let advanced:WarOperationsStateV115={...state,clock:state.clock+1,active:{...mission,tick,assault:nextArena}};
+  const careEvents=care?.events??[];
+  if(nextArena.supportV237?.retreatRequestedAtTick!=null){
+    // Admission into the exit is physical; AP are still paid by the native
+    // extraction reducer, in front-to-back order, never by a teleport.
+    for(const actor of nextArena.actors.filter(actor=>actor.side==="ally"&&actor.hp>0&&warAssaultAtExitV238(nextArena,actor)).sort((a,b)=>a.x-b.x||a.id.localeCompare(b.id))){
+      const extraction=withdrawWarAssaultSquadV137(advanced,actor.teamId!,rules);
+      if(extraction.accepted){
+        advanced=extraction.state;
+        const carried=nextArena.supportV237.patients.find(patient=>patient.carrierTeamId===actor.teamId&&patient.phase==="carried");
+        if(carried)careEvents.push({kind:"evacuated",actorId:actor.id,patientId:carried.id,x:actor.x});
+      }
+    }
+    nextArena=advanced.active!.assault!;
+  }
+  const assaultStep:WarAssaultStepV115 = {field:advanced.active!,shots:exchange.shots,defeated,
+    baseDamage:{own:Math.max(0,arena.ownBase-nextArena.ownBase),rival:Math.max(0,arena.rivalBase-nextArena.rivalBase)},deployedTeamIds,
+    terrainEvents:terrainResult?.events,careEvents,mapEventsV238:mapResult?[...(battery?.events??[]),...mapResult.events]:undefined};
+  const contractFailure = warAssaultContractFailureV240(nextArena);
+  if (contractFailure) {
+    const result = accept(recordOutcome(advanced,mission.id,"assault",null,mission.targetId,mission.teamIds,"defeat",nextArena.fallen,rules,contractFailure),contractFailure);
+    return {...result,assaultStep};
+  }
+  const controlledAlive=nextArena.actors.some(actor=>actor.side==="ally"&&actor.hp>0&&!nextArena.mapV238?.isolatedTeamIds.includes(actor.teamId!));
+  const mapReturned=!!nextArena.mapV238&&nextArena.ownBase>0&&nextArena.mapV238.objectiveDone&&!controlledAlive&&(nextArena.extractedIds??[]).length>0;
+  if(mapReturned||nextArena.supportV237?.retreatRequestedAtTick!=null&&!controlledAlive&&(!nextArena.mapV238||nextArena.ownBase>0)){
+    const won=mapReturned;
+    const result=accept(recordOutcome(advanced,mission.id,"assault",null,mission.targetId,mission.teamIds,won?"victory":"retreat",nextArena.fallen,rules,
+      won?"Contrat de terrain réalisé et retour physique constaté. Aucun retour n’est inventé pour une personne restée sur place.":
+      "Repli terminé pour les formations commandées. Les personnes non évacuées restent localisées sur leur terrain."),"Retour physique terminé ; rapport unique consigné.");
+    return {...result,assaultStep};
+  }
+  const limit=arena.mapV238?warAssaultLayoutV238(arena.mapV238.layoutId)!.limit:WAR_ASSAULT_LIMIT_V235;
+  if(!arena.mapV238&&rivalBase<=0 || ownBase<=0 || tick>=limit) {
+    const outcome = !arena.mapV238&&rivalBase<=0 && ownBase>0 ? "victory" : "defeat";
     const result = accept(recordOutcome(advanced,mission.id,"assault",null,mission.targetId,mission.teamIds,outcome,nextArena.fallen,rules,
       outcome==="victory"?"Bastion adverse neutralisé dans la simulation latérale.":"Sortie repoussée dans l'exercice."),"Bataille terminée : rapport consigné.");
     return {...result, assaultStep};
@@ -1209,6 +1422,7 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
       unique(care.map(item=>item.id)).length!==care.length) return null;
     const allMemberIds=v.teams.flatMap(team=>team.members.map(member=>member.id));
     if(unique(allMemberIds).length!==allMemberIds.length) return null;
+    if(!validWarStrandedPatientsV237(v,rules)||!validWarStrandedAssaultV238(v,rules))return null;
     if(!v.assignments||typeof v.assignments!=="object"||Array.isArray(v.assignments)||Object.keys(v.assignments).length>16) return null;
     if(!Array.isArray(v.outer)||v.outer.length>3 || !Array.isArray(v.reports)||v.reports.length>MAX_REPORTS ||
       !Array.isArray(v.intelIds)||!Array.isArray(v.weakenedIds)||!Array.isArray(v.escortedIds) ||
@@ -1334,6 +1548,11 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
       (actor.side==="ally" ? typeof actor.teamId==="string"&&!!ownTeam(v,actor.teamId) : actor.side==="rival"&&actor.teamId===null)&&
       Number.isFinite(actor.x)&&actor.x>=0&&actor.x<=(mode==="assault"?100:8)&&
       Number.isFinite(actor.hp)&&actor.hp>=0&&actor.hp<=100&&
+      (actor.assaultReadinessV237===undefined||(mode==="assault"&&(validWarAssaultReadinessV237(actor,
+        actor.teamId?ownTeam(v,actor.teamId):undefined,rules)||validRecoveredAssaultActorV238(actor,v,rules))))&&
+      (actor.assaultSpawnHpV236===undefined||(mode==="assault"&&actor.side==="rival"&&
+        Number.isInteger(actor.assaultSpawnHpV236)&&actor.assaultSpawnHpV236>=1&&
+        actor.assaultSpawnHpV236<=45&&actor.hp<=actor.assaultSpawnHpV236))&&
       (actor.assaultCloak===undefined||(mode==="assault"&&actor.side==="ally"&&actor.hp>0&&
         actor.assaultCloak&&typeof actor.assaultCloak.active==="boolean"&&
         Number.isInteger(actor.assaultCloak.energy)&&actor.assaultCloak.energy>=0&&
@@ -1343,7 +1562,7 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
        (actor as WarRtsActorV115).y>=0&&(actor as WarRtsActorV115).y<=5);
     const active=v.active;
     if(active && (!isTextId(active.id)||!sites.has(active.targetId)||!["assault","stealth","rts"].includes(active.mode)||
-      !Number.isInteger(active.tick)||active.tick<0||active.tick>100||!Array.isArray(active.teamIds)||
+      !Number.isInteger(active.tick)||active.tick<0||active.tick>(active.mode==="assault"?warAssaultLayoutV238(active.assault?.mapV238?.layoutId)?.limit??100:100)||!Array.isArray(active.teamIds)||
       !active.teamIds.length||active.teamIds.some(id=>!ownTeam(v,id))||
       (active.mode==="assault" && (!active.assault||!Array.isArray(active.assault.actors)))||
       (active.mode==="stealth" && (!active.stealth||!Number.isInteger(active.stealth.x)))||
@@ -1351,8 +1570,13 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
     if(active?.hero!==undefined&&!validWarHeroStateV116(v,rules))return null;
     if(active?.mode==="assault"){
       const a=active.assault!;
+      if(a.mapV238!==undefined&&!validWarAssaultMapV238(a.mapV238,v,active,rules))return null;
+      if(!a.mapV238&&a.actors.some(actor=>actor.assaultPositionV238!==undefined))return null;
       const apLevel=a.apLevel??1;
       if(!Number.isInteger(apLevel)||apLevel<1||apLevel>3||
+        (a.deploymentQueue!==undefined&&(!Array.isArray(a.deploymentQueue)||
+          a.deploymentQueue.length>4||new Set(a.deploymentQueue).size!==a.deploymentQueue.length||
+          a.deploymentQueue.some(id=>!active.teamIds.includes(id)||a.launched.includes(id))))||
         !Array.isArray(a.usedSpecials??[])||
         !Array.isArray(a.fortifiedIds??[])||
         !Array.isArray(a.regroupUsedIds??[])||
@@ -1460,7 +1684,10 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
         !Array.isArray(a.launched)||!Array.isArray(a.fallen)||a.launched.length>4||
         unique(a.launched).length!==a.launched.length||a.launched.some(id=>!active.teamIds.includes(id))||
         a.fallen.some(id=>!active.teamIds.includes(id))||a.actors.length>20||
-        a.actors.some(actor=>!validActor(actor,"assault"))) return null;
+        a.actors.some(actor=>!validActor(actor,"assault"))||
+        (a.supportV237!==undefined&&(!a.tacticsV236||!validWarAssaultSupportV237(a.supportV237,v,active,rules)||
+          a.actors.some(actor=>actor.side==="ally"&&!actor.assaultReadinessV237)))||
+        (a.tacticsV236!==undefined&&!validWarAssaultTacticsV236(a.tacticsV236,active,rules,v.teams))) return null;
     }
     if(active?.mode==="stealth"){
       const v1=active.stealth!;
@@ -1562,6 +1789,12 @@ export function readWarOperationsV115(raw:string,rules:WarRulesV6):WarOperations
     const live=[...(active?[active]:[]),...v.outer,...care.map(item=>({id:item.id,teamIds:[item.teamId,item.medicTeamId]}))];
     const expected:Record<string,string>={};
     for(const op of live) for(const id of op.teamIds) {if(expected[id]) return null;expected[id]=op.id;}
+    for(const record of v.strandedFormationsV238??[]){
+      const teamId=record.actor.teamId!;
+      if(active?.assault?.mapV238?.origins.some(origin=>origin.id===record.id)){
+        if(expected[teamId]!==active.id)return null;
+      }else{if(expected[teamId])return null;expected[teamId]=record.id;}
+    }
     if(JSON.stringify(Object.keys(expected).sort().map(id=>[id,expected[id]])) !==
       JSON.stringify(Object.keys(v.assignments).sort().map(id=>[id,v.assignments[id]]))) return null;
     if(v.reports.some(item=>!isTextId(item.id)||!sites.has(item.targetId)||

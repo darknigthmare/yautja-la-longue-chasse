@@ -99,6 +99,7 @@ import { CLAN_SHIP_CREW_NAMES } from "./systems/clanShipCrewNames";
 import { gainBondV147, woundHoundV147 } from "./systems/huntingHoundsV147";
 import { OPEN_FOOT_ID_V227, replayOpenTravelV227, validTravelSegmentsV227, validTravelSetupV227 } from "./systems/homeworldOpenWorldV225";
 import { settleWildsV229 } from "./systems/homeworldWildsV229";
+import { ownsTraversalCheckpointV236, planTraversalReturnV236, type TraversalCheckpointV236, type TraversalReceiptV236, type TraversalSettlementUpdateV236 } from "./systems/homeworldTraversalCheckpointV236";
 import type { OpenWorldExitV225 } from "./HomeworldOpenWorldV225";
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
@@ -2281,7 +2282,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "lastLooks" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "lastLooks" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (pendingTrophyCommitRef.current) {
@@ -2291,7 +2292,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, lastLooks: update.lastLooks, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, lastLooks: update.lastLooks, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (pending) {
       const recovered = reconcileSaveWrite(pending.attempt, current.createdAt);
@@ -3429,7 +3430,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setScreen("homeworld");
   }, [entry.ownerCreatedAt, regionalLoopSuspendedM014, screen]);
 
-  const openHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09): boolean => {
+  const openHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09, traversalUpdate?: TraversalSettlementUpdateV236): boolean => {
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || current.homeworldPassageV67) return false;
     if (!tribunalAccessV147(current.tribunalV147).city) { setToast("La cité est fermée pendant l’exil."); return false; }
@@ -3448,7 +3449,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const binding = bindContractsVillageRunV68(current.homeworld.contractsV68, regionId, state.runId);
     // V160 : la même sortie est liée aux épreuves de mini-arc suivies, dans la même écriture.
     const arcsBinding = bindMinorArcsRunV160(current.minorArcsV160, current.createdAt, regionId, state.runId);
-    if (!binding.ok || !arcsBinding.ok || !persistSocialProgress({ homeworldRegionV68: state, homeworld: { ...current.homeworld, contractsV68: binding.state },
+    if (!binding.ok || !arcsBinding.ok || !persistSocialProgress({ ...traversalUpdate, homeworldRegionV68: state, homeworld: { ...current.homeworld, contractsV68: binding.state },
       ...(arcsBinding.changed && arcsBinding.state ? { minorArcsV160: arcsBinding.state } : {}) })) return false;
     if (arrival) acknowledgeSkiffReceiptW3S09(arrival);
     setHubLocation("homeworld"); setScreen("homeworld-region-v68"); return true;
@@ -3457,7 +3458,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const onWildsReportV229 = useCallback((exit: OpenWorldExitV225, travel: { modelId: string; isMount: boolean }): string[] => {
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !exit.segments.length) return [];
-    if (!validTravelSetupV227(exit.setup) || !validTravelSegmentsV227(exit.segments)) return ["Relevé de traversée invalide : rien n’est réglé."];
+    if (!validTravelSetupV227(exit.setup) || !validTravelSegmentsV227(exit.segments, exit.setup)) return ["Relevé de traversée invalide : rien n’est réglé."];
     const owned = current.mobilityV1?.owned.find(v => v.id === travel.modelId);
     const mount = current.mountsV153?.mounts.find(m => m.id === travel.modelId);
     const start = travel.modelId === OPEN_FOOT_ID_V227 ? { energy: 100, condition: 100 }
@@ -3465,7 +3466,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       : owned ? { energy: owned.energy, condition: owned.condition } : null;
     if (!start) return ["Engin ou monture introuvable : rien n’est réglé."];
     const end = replayOpenTravelV227(travel.modelId, start, exit.setup, exit.segments, owned?.upgrades);
-    const runId = globalThis.crypto.randomUUID();
+    const runId = exit.runId ?? globalThis.crypto.randomUUID();
     const settled = settleWildsV229(current.homeworldWildsV229, current.createdAt, runId, end, { reserveCeded: !!current.clanLeaderV212?.reserveCeded });
     if (!settled) return [];
     let hounds = current.houndsV147 ?? undefined;
@@ -3481,6 +3482,21 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       ...(hounds !== current.houndsV147 && hounds ? { houndsV147: hounds } : {}), ...(endgame ? { endgameV213: endgame } : {}) });
     return ok ? settled.lines : ["Sauvegarde refusée : rien n’est réglé."];
   }, [entry.ownerCreatedAt, persistSocialProgress]);
+  // V236: same replay, one durable transaction for rewards and transport wear, with stable run identity.
+  const onTraversalReturnV236 = useCallback((exit: OpenWorldExitV225, checkpoint: TraversalCheckpointV236, regionId?: HomeworldRegionIdV68): TraversalReceiptV236 => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || checkpoint.baseline.ownerCreatedAt !== current.createdAt ||
+        exit.runId !== checkpoint.runId || JSON.stringify(exit.setup) !== JSON.stringify(checkpoint.baseline.setup) ||
+        JSON.stringify(exit.segments) !== JSON.stringify(checkpoint.segments) || !ownsTraversalCheckpointV236(checkpoint)) {
+      return { accepted: false, lines: ['Le relevé a changé ou appartient à une autre session. Il reste conservé.'] };
+    }
+    const plan = planTraversalReturnV236(current, checkpoint);
+    if (!plan.accepted) return plan;
+    // Gate checks and the return share the existing entry transaction. A refused gate settles nothing.
+    const accepted = regionId ? openHomeworldRegionV68(regionId, undefined, plan.update ?? undefined)
+      : !plan.update || persistSocialProgress(plan.update);
+    return accepted ? { accepted: true, lines: plan.lines } : { accepted: false, lines: ['Retour non confirmé. Le relevé est conservé ; réessaie sans quitter la traversée.'] };
+  }, [entry.ownerCreatedAt, openHomeworldRegionV68, persistSocialProgress]);
   // V225 : traversée du monde natal depuis les Forges ; les portes ouvrent la vraie région.
   const activeHoundForTravel = activeHoundV147(save.houndsV147);
   const mobilityOpenWorldV225 = useMemo(() => ({
@@ -3492,9 +3508,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     expeditions: save.homeworld.expeditions as Readonly<Record<string, unknown>>,
     onEnterRegion: (regionId: HomeworldRegionIdV68) => openHomeworldRegionV68(regionId),
     onWildsReport: onWildsReportV229,
+    onTraversalReturnV236,
     net: save.inventory.unlockedGearIds.includes("netgun" as never),
     wilds: save.homeworldWildsV229,
-  }), [activeHoundForTravel, save.clanShipOperations?.recruitedNpcIds, save.homeworld.expeditions, openHomeworldRegionV68, onWildsReportV229, save.inventory.unlockedGearIds, save.homeworldWildsV229]);
+  }), [activeHoundForTravel, save.clanShipOperations?.recruitedNpcIds, save.homeworld.expeditions, openHomeworldRegionV68, onWildsReportV229, onTraversalReturnV236, save.inventory.unlockedGearIds, save.homeworldWildsV229]);
   /** V150: guests set out / go home and absence is counted with each region checkpoint (same write). */
   const settleResidenceLifeForRegionV150 = useCallback((current: SaveGame, state: HomeworldRegionStateV68): { residenceLifeV150?: SaveGame["residenceLifeV150"] } => {
     if (isFutureResidenceLifeV150(current.residenceLifeV150) || isFutureResidenceV149(current.residenceV149)) return {};

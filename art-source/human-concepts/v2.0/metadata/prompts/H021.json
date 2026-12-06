@@ -1,0 +1,13 @@
+{
+  "id": "H021",
+  "full_body": "Use case: historical-scene. One original fictional adult male Lucianus, 36-year-old Roman legionary from Campania circa 70 CE. Cinematic photorealistic FULL BODY vertical casting photograph, entire head and feet in frame with margin, all equipment visible. Compact robust fit soldier build, tan olive skin, oval face, strong aquiline nose, dark brown eyes, very short black curls, clean-shaven jaw with faint stubble, small healed scar at temple, disciplined ambitious gaze. Authentic Roman segmented iron cuirass over dull red short tunic, military leather belt, Roman caligae sandals. Curved rectangular scutum shield resting on ground beside one leg, pilum held upright within full frame with space above its tip, gladius sheathed at hip, plain Roman helmet hanging from belt instead of on head so face and hair visible. Small wood token on belt. Quiet prepared stance. Dark olive-gray studio background and ground, soft readable side light, natural colors, realistic iron leather and linen textures and skin. One person, no text, legible shield lettering, logos, frame, collage, fantasy armor, modern equipment, blood or celebrity likeness.",
+  "portrait": "Use case: identity-preserve. Create a distinct square cinematic photorealistic head-and-shoulders portrait of Lucianus, exact adult 36-year-old Roman legionary in reference. Preserve his olive tan skin, oval face, aquiline nose, short black curls, brown eyes, close stubble, faint healed temple scar, red tunic neckline and segmented iron cuirass shoulder sections. Face fully uncovered without helmet, slight three-quarter angle and disciplined ambitious expression. Whole head and shoulders plus upper chest visible with margin. Same dark olive-gray studio backdrop, soft readable side light, natural color, realistic skin pores and iron wear. One man, no text, logos, frame, collage, modern objects, fantasy armor or celebrity likeness.",
+  "method": "built-in image_gen, two separate generations, portrait references full body",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Épée courte",
+    "edits": [],
+    "full_body_current": "full_body/H021_full_body.png",
+    "portrait_current": "portraits/H021_portrait.png"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "archives": {
+    "dlc": {
+      "archiveShaMatches": true,
+      "archiveEntriesCompared": 263,
+      "sameGitBlobs": 263,
+      "missingGitPaths": [],
+      "differentGitBlobs": [],
+      "filename": "Le-Serment-des-Trois-Cendres-DLC.zip",
+      "libraryModifiedAt": "2026-12-02T12:47:38.835219Z",
+      "sizeBytes": 21432422,
+      "sha256": "42c2fc9b757e81c440f5c7811aeaa3af23a7aa8324a16c59b3fac96124c59a95"
+    },
+    "sprites": {
+      "archiveShaMatches": true,
+      "archiveEntriesCompared": 321,
+      "sameGitBlobs": 321,
+      "missingGitPaths": [],
+      "differentGitBlobs": [],
+      "filename": "Le-Serment-des-Trois-Cendres-Sprites.zip",
+      "libraryModifiedAt": "2026-12-02T12:47:40.269545Z",
+      "sizeBytes": 69125693,
+      "sha256": "0d5b06a9a11e7eee4c58f631668c63e6c112a710fa99a8104823fe252d2d9857",
+      "checkedSourcePngs": 318,
+      "checkedMetadataAndPreviewFiles": 3
+    }
+  },
+  "checkout": "Sparse checkout; source byte availability is checked through Git tree identity, not local file existence.",
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baselineCommit": "aa40d5039fa6d96a8cece63963ddfe8d84945886",
+  "method": "Download latest located Library source ZIPs through the authorized helper; verify whole-archive SHA-256; compute Git blob SHA-1 over each declared archive member and compare to the pinned HEAD tree. No checkout absence is treated as a loss.",
+  "scope": "Independent recheck of the two Le Serment des Trois Cendres archives, requested when resuming DLC integration.",
+  "sourceReference": "production/archive-recovery-20261204/serment-des-trois-cendres.json",
+  "result": "No import needed: all 584 checked runtime and source entries are already byte-identical in the repository.",
+  "newlyGeneratedImages": 0,
+  "oneToOneCertification": false
+}

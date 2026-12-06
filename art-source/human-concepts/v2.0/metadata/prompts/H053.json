@@ -1,0 +1,13 @@
+{
+  "id": "H053",
+  "name": "Mariam Darvishi",
+  "full_body": "Image photographique individuelle de casting pour un jeu de chasse de science-fiction. Photoréalisme cinématographique sobre, personnage humain original, anatomie naturelle, peau et matières détaillées, vêtements pratiques historiquement crédibles usés, palette naturelle. Fond studio uni sombre gris olive, lumière latérale douce illuminant clairement le visage, léger contour lumineux, pas de décor narratif. Personnage adulte unique, aucun sosie de célébrité. Aucun texte, logo, cadre, collage, planche, gore, trophée humain ou accessoire futuriste. Une seule image par appel. EN PIED vertical2:3 tête et pieds entièrement visibles avec marge. Mariam Darvishi,femme persane d'Ispahan1640,35ans,escorte caravane. Taille haute,épaules fortes silhouette endurante,visage ovale nez aquilin fin,sourcils épais,yeux noisette,peau olive bronzée,cheveux noirs ondulés attachés derrière sous petit foulard bleu nuit visage dégagé. Caftan de voyage persan coton matelassé vert sombre usé,sous-tunique écrue à col haut,pantalon ample brun,bottes cuir solides,manteau brun roulé accroché dans dos. Ceinture large textile avec sabre courbe gainé,gourde cuir en bandoulière et anneau cuivre discret. Main reposant sur poignée du sabre,autre sur sangle,geste vigilant protecteur. Costume safavide pratique et modeste,pas de bijoux luxueux,d'or fantasy,ni accessoires modernes.",
+  "portrait": "Use case identity-preserve. Nouvelle photo PORTRAIT CARRÉ1:1 tête et épaules de Mariam Darvishi35ans,exactement même escorte persane que référence en pied. Préserver visage ovale,nez aquilin,sourcils épais,yeux noisette,peau olive,cheveux ondulés sombres et foulard bleu nuit,caftan vert sombre,col écru et sangle cuir. Tête entière petite marge,visage grand et net,regard caméra vigilant protecteur,épaules trois-quarts. Même studio gris olive sombre,lumière latérale douce,photoréalisme cinéma sobre,aucun texte/logo/cadre.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Sabre",
+    "edits": [],
+    "full_body_current": "full_body/H053_full_body.png",
+    "portrait_current": "portraits/H053_portrait.png"
+  }
+}

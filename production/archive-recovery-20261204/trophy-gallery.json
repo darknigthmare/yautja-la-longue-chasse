@@ -1,0 +1,5578 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "sourceArchive": "Yautja_Galerie_Trophees_128_Sprites_Independants_V1.zip",
+  "archiveSha256": "b1cf6f15c39475a2e0692831e74337eb35e45f1e6d32910b3d74e2b2795f3aee",
+  "libraryFileId": "libfile_ee76527fe2748191985397f395583efe",
+  "sourceModifiedAt": "2026-10-05T07:39:37.523965Z",
+  "importedPngFiles": 128,
+  "importedPngBytes": 1587595,
+  "runtimeUse": "source-library-review",
+  "productionReady": false,
+  "selected": [
+    {
+      "source": {
+        "id": "cabinet_petit_01",
+        "name_fr": "Petit cabinet rectangulaire nervuré",
+        "category": "01_cabinets_petits",
+        "file": "01_cabinets_petits/cabinet_petit_01.png",
+        "width": 54,
+        "height": 134,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9552238805970149
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          14,
+          275,
+          72,
+          414
+        ],
+        "trimRectPx": [
+          8,
+          9,
+          50,
+          131
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "f9739ac6296fd9aaf0e13d2921b9b41316d2982d71f539c7fc60c3df4d859908",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_01.png",
+        "sha256": "f9739ac6296fd9aaf0e13d2921b9b41316d2982d71f539c7fc60c3df4d859908",
+        "bytes": 11442
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_petit_02",
+        "name_fr": "Petit cabinet à traverse courbe",
+        "category": "01_cabinets_petits",
+        "file": "01_cabinets_petits/cabinet_petit_02.png",
+        "width": 50,
+        "height": 128,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.953125
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          70,
+          274,
+          115,
+          414
+        ],
+        "trimRectPx": [
+          0,
+          16,
+          38,
+          132
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "df1b5cc2360f3daf68c98e431285d00a617de7edbef99c94bfcb2a1c77f21204",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_02.png",
+        "sha256": "df1b5cc2360f3daf68c98e431285d00a617de7edbef99c94bfcb2a1c77f21204",
+        "bytes": 9813
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_petit_03",
+        "name_fr": "Petit cabinet à attaches croisées",
+        "category": "01_cabinets_petits",
+        "file": "01_cabinets_petits/cabinet_petit_03.png",
+        "width": 56,
+        "height": 135,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9555555555555556
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          113,
+          276,
+          161,
+          411
+        ],
+        "trimRectPx": [
+          0,
+          7,
+          44,
+          130
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "0608a5e81bcdd260306b05f301d5e23b2e085bde1a68ad1b7efa60d3dbeb0a47",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_03.png",
+        "sha256": "0608a5e81bcdd260306b05f301d5e23b2e085bde1a68ad1b7efa60d3dbeb0a47",
+        "bytes": 11921
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_petit_04",
+        "name_fr": "Petit cabinet à fond sombre",
+        "category": "01_cabinets_petits",
+        "file": "01_cabinets_petits/cabinet_petit_04.png",
+        "width": 52,
+        "height": 131,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9541984732824428
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          161,
+          277,
+          210,
+          411
+        ],
+        "trimRectPx": [
+          4,
+          11,
+          44,
+          130
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "c172da923826c922f91ee98369b225ce0923b7da98b754434299032946dff0f6",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_04.png",
+        "sha256": "c172da923826c922f91ee98369b225ce0923b7da98b754434299032946dff0f6",
+        "bytes": 10753
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_petit_05",
+        "name_fr": "Petit cabinet à glyphes latéraux",
+        "category": "01_cabinets_petits",
+        "file": "01_cabinets_petits/cabinet_petit_05.png",
+        "width": 58,
+        "height": 142,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9577464788732394
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          210,
+          267,
+          260,
+          411
+        ],
+        "trimRectPx": [
+          4,
+          5,
+          50,
+          135
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "0ff454d93413b6aa625a021f1dccc9dbad25928e4d036f09389cf7d4df7fc7d6",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_05.png",
+        "sha256": "0ff454d93413b6aa625a021f1dccc9dbad25928e4d036f09389cf7d4df7fc7d6",
+        "bytes": 12656
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_petit_06",
+        "name_fr": "Petit cabinet arrondi à tablette",
+        "category": "01_cabinets_petits",
+        "file": "01_cabinets_petits/cabinet_petit_06.png",
+        "width": 66,
+        "height": 108,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9444444444444444
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          733,
+          25,
+          795,
+          131
+        ],
+        "trimRectPx": [
+          4,
+          7,
+          58,
+          103
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "2c82f3a1cd94558fc336c20d8bb004a1cd61bbe0bf88c162bed2e7016db2d561",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_06.png",
+        "sha256": "2c82f3a1cd94558fc336c20d8bb004a1cd61bbe0bf88c162bed2e7016db2d561",
+        "bytes": 11188
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_petit_07",
+        "name_fr": "Petit cabinet ogival à attaches",
+        "category": "01_cabinets_petits",
+        "file": "01_cabinets_petits/cabinet_petit_07.png",
+        "width": 60,
+        "height": 110,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9454545454545454
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          799,
+          25,
+          866,
+          132
+        ],
+        "trimRectPx": [
+          10,
+          9,
+          58,
+          107
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "b2e1a7e338d5441f1bcbe73e140a728878f75ce0103a3c341a09744e469f2e96",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_07.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_07.png",
+        "sha256": "b2e1a7e338d5441f1bcbe73e140a728878f75ce0103a3c341a09744e469f2e96",
+        "bytes": 10070
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_petit_08",
+        "name_fr": "Petit cabinet à fronton trapézoïdal",
+        "category": "01_cabinets_petits",
+        "file": "01_cabinets_petits/cabinet_petit_08.png",
+        "width": 62,
+        "height": 111,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9459459459459459
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          868,
+          25,
+          935,
+          132
+        ],
+        "trimRectPx": [
+          8,
+          8,
+          58,
+          107
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "9229f34f57e84ba98966037c86b9259b36ca28783a15feb777f87fd1c2e4de79",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_08.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/01_cabinets_petits/cabinet_petit_08.png",
+        "sha256": "9229f34f57e84ba98966037c86b9259b36ca28783a15feb777f87fd1c2e4de79",
+        "bytes": 11235
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_moyen_01",
+        "name_fr": "Cabinet moyen suspendu ogival",
+        "category": "02_cabinets_moyens",
+        "file": "02_cabinets_moyens/cabinet_moyen_01.png",
+        "width": 74,
+        "height": 181,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9668508287292817
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          1115,
+          25,
+          1195,
+          205
+        ],
+        "trimRectPx": [
+          7,
+          5,
+          69,
+          174
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "3c2ce596bb8c881050b7b285d4e979f53139801b94468b780d3d48a8468e6ae4",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_01.png",
+        "sha256": "3c2ce596bb8c881050b7b285d4e979f53139801b94468b780d3d48a8468e6ae4",
+        "bytes": 18887
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_moyen_02",
+        "name_fr": "Cabinet moyen à montants serrés",
+        "category": "02_cabinets_moyens",
+        "file": "02_cabinets_moyens/cabinet_moyen_02.png",
+        "width": 67,
+        "height": 182,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.967032967032967
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          1196,
+          23,
+          1267,
+          205
+        ],
+        "trimRectPx": [
+          6,
+          6,
+          61,
+          176
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "36e5faa09166565916db9ddff3baf1dba01d06d86b2ae600118ad552bd86dcf3",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_02.png",
+        "sha256": "36e5faa09166565916db9ddff3baf1dba01d06d86b2ae600118ad552bd86dcf3",
+        "bytes": 18049
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_moyen_03",
+        "name_fr": "Cabinet moyen à large arcade",
+        "category": "02_cabinets_moyens",
+        "file": "02_cabinets_moyens/cabinet_moyen_03.png",
+        "width": 98,
+        "height": 180,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9666666666666667
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          1268,
+          20,
+          1367,
+          207
+        ],
+        "trimRectPx": [
+          4,
+          11,
+          90,
+          179
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "3f1a601bfb90009d798cabe933b45fa6c62fba37ef3bd785e1a0832008c1b19b",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_03.png",
+        "sha256": "3f1a601bfb90009d798cabe933b45fa6c62fba37ef3bd785e1a0832008c1b19b",
+        "bytes": 24471
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_moyen_04",
+        "name_fr": "Cabinet moyen ovale",
+        "category": "02_cabinets_moyens",
+        "file": "02_cabinets_moyens/cabinet_moyen_04.png",
+        "width": 67,
+        "height": 184,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.967391304347826
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          1367,
+          22,
+          1445,
+          205
+        ],
+        "trimRectPx": [
+          8,
+          5,
+          63,
+          177
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "58c099f501ba2efa75eb38dc45c29685adb54c721ebfaf336ddf2568a41646fe",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_04.png",
+        "sha256": "58c099f501ba2efa75eb38dc45c29685adb54c721ebfaf336ddf2568a41646fe",
+        "bytes": 18242
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_moyen_05",
+        "name_fr": "Cabinet moyen à couronne nervurée",
+        "category": "02_cabinets_moyens",
+        "file": "02_cabinets_moyens/cabinet_moyen_05.png",
+        "width": 85,
+        "height": 182,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.967032967032967
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          1445,
+          18,
+          1535,
+          207
+        ],
+        "trimRectPx": [
+          7,
+          10,
+          80,
+          180
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "4f6b1061d64c5ddfc9b009c55fe73069919ce4742febf575a5db60fb756db212",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_05.png",
+        "sha256": "4f6b1061d64c5ddfc9b009c55fe73069919ce4742febf575a5db60fb756db212",
+        "bytes": 22445
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_moyen_06",
+        "name_fr": "Cabinet moyen à fronton pointu",
+        "category": "02_cabinets_moyens",
+        "file": "02_cabinets_moyens/cabinet_moyen_06.png",
+        "width": 71,
+        "height": 150,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.96
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          263,
+          267,
+          325,
+          416
+        ],
+        "trimRectPx": [
+          1,
+          9,
+          60,
+          147
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "0c661aaff912209e2f9ce31cb56f08f288900c8dfe38d8694d978daca04ba43d",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_06.png",
+        "sha256": "0c661aaff912209e2f9ce31cb56f08f288900c8dfe38d8694d978daca04ba43d",
+        "bytes": 16472
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_moyen_07",
+        "name_fr": "Cabinet moyen à lueur ambrée",
+        "category": "02_cabinets_moyens",
+        "file": "02_cabinets_moyens/cabinet_moyen_07.png",
+        "width": 70,
+        "height": 143,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.958041958041958
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          326,
+          265,
+          389,
+          416
+        ],
+        "trimRectPx": [
+          2,
+          7,
+          60,
+          138
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "082c7cea25386606f610e1629547661980fc5abd688be6ffcef6a818af98fd0d",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_07.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_07.png",
+        "sha256": "082c7cea25386606f610e1629547661980fc5abd688be6ffcef6a818af98fd0d",
+        "bytes": 16279
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_moyen_08",
+        "name_fr": "Cabinet moyen large à tablette",
+        "category": "02_cabinets_moyens",
+        "file": "02_cabinets_moyens/cabinet_moyen_08.png",
+        "width": 87,
+        "height": 147,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9591836734693877
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          390,
+          268,
+          474,
+          418
+        ],
+        "trimRectPx": [
+          3,
+          6,
+          78,
+          141
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "b99a510050371e6ed0d2b666829aef0c4fe8605468e36d82ec6e2c09cb1759ec",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_08.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/02_cabinets_moyens/cabinet_moyen_08.png",
+        "sha256": "b99a510050371e6ed0d2b666829aef0c4fe8605468e36d82ec6e2c09cb1759ec",
+        "bytes": 19714
+      }
+    },
+    {
+      "source": {
+        "id": "niche_grande_01",
+        "name_fr": "Grande niche ogivale",
+        "category": "03_grandes_niches",
+        "file": "03_grandes_niches/niche_grande_01.png",
+        "width": 83,
+        "height": 164,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9634146341463414
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          556,
+          253,
+          640,
+          420
+        ],
+        "trimRectPx": [
+          4,
+          9,
+          75,
+          161
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "1ffaa77c158ee2bb97a5f79d63ed80b9402c1bb5b0fe9b839b44eb692240f3a2",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_01.png",
+        "sha256": "1ffaa77c158ee2bb97a5f79d63ed80b9402c1bb5b0fe9b839b44eb692240f3a2",
+        "bytes": 20823
+      }
+    },
+    {
+      "source": {
+        "id": "niche_grande_02",
+        "name_fr": "Grande niche à montants sculptés",
+        "category": "03_grandes_niches",
+        "file": "03_grandes_niches/niche_grande_02.png",
+        "width": 90,
+        "height": 162,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9629629629629629
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          636,
+          250,
+          731,
+          419
+        ],
+        "trimRectPx": [
+          5,
+          14,
+          83,
+          164
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "df21f90f990b4091f01534813e7c8bc534a44a25f4aafcd102e1365f121c13a9",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_02.png",
+        "sha256": "df21f90f990b4091f01534813e7c8bc534a44a25f4aafcd102e1365f121c13a9",
+        "bytes": 24306
+      }
+    },
+    {
+      "source": {
+        "id": "niche_grande_03",
+        "name_fr": "Grande niche à couronne pointue",
+        "category": "03_grandes_niches",
+        "file": "03_grandes_niches/niche_grande_03.png",
+        "width": 82,
+        "height": 164,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9634146341463414
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          726,
+          250,
+          805,
+          419
+        ],
+        "trimRectPx": [
+          0,
+          12,
+          70,
+          164
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "8c03e47f2085604f2deae41d1cbf302f3a1cd65e61bf9dc04ec7c7054c1edf93",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_03.png",
+        "sha256": "8c03e47f2085604f2deae41d1cbf302f3a1cd65e61bf9dc04ec7c7054c1edf93",
+        "bytes": 20459
+      }
+    },
+    {
+      "source": {
+        "id": "niche_grande_04",
+        "name_fr": "Grande niche à arcade circulaire",
+        "category": "03_grandes_niches",
+        "file": "03_grandes_niches/niche_grande_04.png",
+        "width": 141,
+        "height": 178,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9662921348314607
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          0,
+          235,
+          137,
+          410
+        ],
+        "trimRectPx": [
+          6,
+          4,
+          135,
+          170
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "f49783d33110ebbfacab984ef056f1a02f348a30530721747136c6bd2761687a",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_04.png",
+        "sha256": "f49783d33110ebbfacab984ef056f1a02f348a30530721747136c6bd2761687a",
+        "bytes": 41757
+      }
+    },
+    {
+      "source": {
+        "id": "niche_grande_05",
+        "name_fr": "Grande niche à double arcade",
+        "category": "03_grandes_niches",
+        "file": "03_grandes_niches/niche_grande_05.png",
+        "width": 130,
+        "height": 135,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9555555555555556
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S3",
+        "sourceRectPx": [
+          764,
+          266,
+          899,
+          397
+        ],
+        "trimRectPx": [
+          3,
+          8,
+          121,
+          131
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "d77a247eeaf6cbe312443a1d96a7ad2715ad51e03857837647e83246f1559996",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_05.png",
+        "sha256": "d77a247eeaf6cbe312443a1d96a7ad2715ad51e03857837647e83246f1559996",
+        "bytes": 28556
+      }
+    },
+    {
+      "source": {
+        "id": "niche_grande_06",
+        "name_fr": "Grande niche à nervures rayonnantes",
+        "category": "03_grandes_niches",
+        "file": "03_grandes_niches/niche_grande_06.png",
+        "width": 97,
+        "height": 138,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9565217391304348
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          881,
+          342,
+          979,
+          472
+        ],
+        "trimRectPx": [
+          6,
+          4,
+          91,
+          130
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "3c59196b363aa9c81fbf82cf4bcada14f91a6fbad38a30b5d46836a652ced65d",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/03_grandes_niches/niche_grande_06.png",
+        "sha256": "3c59196b363aa9c81fbf82cf4bcada14f91a6fbad38a30b5d46836a652ced65d",
+        "bytes": 24199
+      }
+    },
+    {
+      "source": {
+        "id": "niche_verticale_01",
+        "name_fr": "Niche verticale à montants droits",
+        "category": "04_niches_verticales",
+        "file": "04_niches_verticales/niche_verticale_01.png",
+        "width": 53,
+        "height": 156,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9615384615384616
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          809,
+          262,
+          852,
+          419
+        ],
+        "trimRectPx": [
+          0,
+          5,
+          41,
+          149
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "bfd9f27812723eef290d7b82977a08b8b474abc8aec43150df55579907136de7",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_01.png",
+        "sha256": "bfd9f27812723eef290d7b82977a08b8b474abc8aec43150df55579907136de7",
+        "bytes": 12261
+      }
+    },
+    {
+      "source": {
+        "id": "niche_verticale_02",
+        "name_fr": "Niche verticale ogivale étroite",
+        "category": "04_niches_verticales",
+        "file": "04_niches_verticales/niche_verticale_02.png",
+        "width": 46,
+        "height": 142,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9577464788732394
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          852,
+          278,
+          892,
+          419
+        ],
+        "trimRectPx": [
+          2,
+          4,
+          36,
+          134
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "653fdb1293c745f465d32c25f2b553cb3691c37fb7a250bf7661e74b0c9e4065",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_02.png",
+        "sha256": "653fdb1293c745f465d32c25f2b553cb3691c37fb7a250bf7661e74b0c9e4065",
+        "bytes": 9647
+      }
+    },
+    {
+      "source": {
+        "id": "niche_verticale_03",
+        "name_fr": "Niche verticale à pinces croisées",
+        "category": "04_niches_verticales",
+        "file": "04_niches_verticales/niche_verticale_03.png",
+        "width": 56,
+        "height": 157,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9617834394904459
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          892,
+          261,
+          936,
+          419
+        ],
+        "trimRectPx": [
+          0,
+          6,
+          44,
+          151
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "5ff3f66b191676490a4a9836c237f0a4652b27a27b565027afb24fd89241bec5",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_03.png",
+        "sha256": "5ff3f66b191676490a4a9836c237f0a4652b27a27b565027afb24fd89241bec5",
+        "bytes": 12818
+      }
+    },
+    {
+      "source": {
+        "id": "niche_verticale_04",
+        "name_fr": "Niche verticale à double fixation",
+        "category": "04_niches_verticales",
+        "file": "04_niches_verticales/niche_verticale_04.png",
+        "width": 47,
+        "height": 142,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9577464788732394
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          938,
+          278,
+          979,
+          419
+        ],
+        "trimRectPx": [
+          2,
+          4,
+          37,
+          134
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "11f18eb40a892824eaf52d5a18288efe14948b8f0cc61a1fdc3178104d4efc50",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_04.png",
+        "sha256": "11f18eb40a892824eaf52d5a18288efe14948b8f0cc61a1fdc3178104d4efc50",
+        "bytes": 9798
+      }
+    },
+    {
+      "source": {
+        "id": "niche_verticale_05",
+        "name_fr": "Niche verticale à rail rouge",
+        "category": "04_niches_verticales",
+        "file": "04_niches_verticales/niche_verticale_05.png",
+        "width": 56,
+        "height": 157,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9617834394904459
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          979,
+          263,
+          1027,
+          419
+        ],
+        "trimRectPx": [
+          1,
+          4,
+          45,
+          149
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "8e49bb588d34cee88863d6cb5180caac4d210d1b4835bfd1738f1287753833a7",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_05.png",
+        "sha256": "8e49bb588d34cee88863d6cb5180caac4d210d1b4835bfd1738f1287753833a7",
+        "bytes": 12302
+      }
+    },
+    {
+      "source": {
+        "id": "niche_verticale_06",
+        "name_fr": "Niche verticale fuselée",
+        "category": "04_niches_verticales",
+        "file": "04_niches_verticales/niche_verticale_06.png",
+        "width": 52,
+        "height": 130,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9538461538461539
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S3",
+        "sourceRectPx": [
+          890,
+          270,
+          944,
+          397
+        ],
+        "trimRectPx": [
+          6,
+          5,
+          46,
+          123
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "c23699084fb266daea037907b9d5e1ed0b44d5b0d04bf71cc3f39c5ef832f968",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/04_niches_verticales/niche_verticale_06.png",
+        "sha256": "c23699084fb266daea037907b9d5e1ed0b44d5b0d04bf71cc3f39c5ef832f968",
+        "bytes": 9693
+      }
+    },
+    {
+      "source": {
+        "id": "piedestal_01",
+        "name_fr": "Piédestal à tige de fixation",
+        "category": "05_piedestaux",
+        "file": "05_piedestaux/piedestal_01.png",
+        "width": 86,
+        "height": 176,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9659090909090909
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          465,
+          235,
+          559,
+          410
+        ],
+        "trimRectPx": [
+          10,
+          8,
+          84,
+          172
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "e3fec06bc1a4f812872c0eb7221f300e1b529d680e59c0d3316e8ae32cfc6375",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/05_piedestaux/piedestal_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/05_piedestaux/piedestal_01.png",
+        "sha256": "e3fec06bc1a4f812872c0eb7221f300e1b529d680e59c0d3316e8ae32cfc6375",
+        "bytes": 14436
+      }
+    },
+    {
+      "source": {
+        "id": "piedestal_02",
+        "name_fr": "Piédestal à tablette étagée",
+        "category": "05_piedestaux",
+        "file": "05_piedestaux/piedestal_02.png",
+        "width": 72,
+        "height": 146,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.958904109589041
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          566,
+          268,
+          641,
+          410
+        ],
+        "trimRectPx": [
+          7,
+          5,
+          67,
+          139
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "60bd3baf94c55cb95955c3cbaee961a7aa7699c29b29f423bdb39e4e4774857b",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/05_piedestaux/piedestal_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/05_piedestaux/piedestal_02.png",
+        "sha256": "60bd3baf94c55cb95955c3cbaee961a7aa7699c29b29f423bdb39e4e4774857b",
+        "bytes": 16778
+      }
+    },
+    {
+      "source": {
+        "id": "piedestal_03",
+        "name_fr": "Piédestal à berceau ouvert",
+        "category": "05_piedestaux",
+        "file": "05_piedestaux/piedestal_03.png",
+        "width": 98,
+        "height": 172,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9651162790697675
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          647,
+          235,
+          753,
+          410
+        ],
+        "trimRectPx": [
+          9,
+          4,
+          95,
+          164
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "a0b55051f11f8438ad18b87b6b42306dd0492bb0be32f6c7239ae06b15bdd0ba",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/05_piedestaux/piedestal_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/05_piedestaux/piedestal_03.png",
+        "sha256": "a0b55051f11f8438ad18b87b6b42306dd0492bb0be32f6c7239ae06b15bdd0ba",
+        "bytes": 21716
+      }
+    },
+    {
+      "source": {
+        "id": "piedestal_04",
+        "name_fr": "Piédestal cérémoniel à couronne",
+        "category": "05_piedestaux",
+        "file": "05_piedestaux/piedestal_04.png",
+        "width": 104,
+        "height": 147,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9591836734693877
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1039,
+          269,
+          1145,
+          419
+        ],
+        "trimRectPx": [
+          9,
+          10,
+          101,
+          145
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "425be3040c3c395f6581a563322fe76e5583525fc30c51ef8db3a88258c3c3f2",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/05_piedestaux/piedestal_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/05_piedestaux/piedestal_04.png",
+        "sha256": "425be3040c3c395f6581a563322fe76e5583525fc30c51ef8db3a88258c3c3f2",
+        "bytes": 21316
+      }
+    },
+    {
+      "source": {
+        "id": "support_suspendu_01",
+        "name_fr": "Support suspendu rectangulaire",
+        "category": "06_supports_suspendus",
+        "file": "06_supports_suspendus/support_suspendu_01.png",
+        "width": 59,
+        "height": 129,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.046511627906976744
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          270,
+          526,
+          325,
+          646
+        ],
+        "trimRectPx": [
+          4,
+          1,
+          51,
+          118
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "47d7f3dc98068df7ed8350c77834d1d9de2f856359f8562f733c13839c114a49",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/06_supports_suspendus/support_suspendu_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/06_supports_suspendus/support_suspendu_01.png",
+        "sha256": "47d7f3dc98068df7ed8350c77834d1d9de2f856359f8562f733c13839c114a49",
+        "bytes": 8287
+      }
+    },
+    {
+      "source": {
+        "id": "support_suspendu_02",
+        "name_fr": "Support suspendu triangulaire",
+        "category": "06_supports_suspendus",
+        "file": "06_supports_suspendus/support_suspendu_02.png",
+        "width": 71,
+        "height": 129,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.046511627906976744
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          333,
+          526,
+          405,
+          646
+        ],
+        "trimRectPx": [
+          5,
+          1,
+          64,
+          118
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "4e6333d1d7fc73605bc1c851ce7c8c2402eae08e4d488d370f2635d80f84003a",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/06_supports_suspendus/support_suspendu_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/06_supports_suspendus/support_suspendu_02.png",
+        "sha256": "4e6333d1d7fc73605bc1c851ce7c8c2402eae08e4d488d370f2635d80f84003a",
+        "bytes": 9801
+      }
+    },
+    {
+      "source": {
+        "id": "support_suspendu_03",
+        "name_fr": "Support suspendu à arceau",
+        "category": "06_supports_suspendus",
+        "file": "06_supports_suspendus/support_suspendu_03.png",
+        "width": 60,
+        "height": 125,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.048
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          411,
+          526,
+          467,
+          646
+        ],
+        "trimRectPx": [
+          4,
+          1,
+          52,
+          114
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "e842272bca28bbb0789cacab85ae917551a5e258feaa424190d71508819f8cbe",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/06_supports_suspendus/support_suspendu_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/06_supports_suspendus/support_suspendu_03.png",
+        "sha256": "e842272bca28bbb0789cacab85ae917551a5e258feaa424190d71508819f8cbe",
+        "bytes": 11282
+      }
+    },
+    {
+      "source": {
+        "id": "support_suspendu_04",
+        "name_fr": "Support suspendu en berceau",
+        "category": "06_supports_suspendus",
+        "file": "06_supports_suspendus/support_suspendu_04.png",
+        "width": 68,
+        "height": 128,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.046875
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          474,
+          526,
+          542,
+          646
+        ],
+        "trimRectPx": [
+          5,
+          1,
+          61,
+          117
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "8ceaa17b4a81b3d29a48ba6b3b0bcf991024d9e0e629203db8f1c0bfd0e72285",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/06_supports_suspendus/support_suspendu_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/06_supports_suspendus/support_suspendu_04.png",
+        "sha256": "8ceaa17b4a81b3d29a48ba6b3b0bcf991024d9e0e629203db8f1c0bfd0e72285",
+        "bytes": 12323
+      }
+    },
+    {
+      "source": {
+        "id": "ratelier_vide_01",
+        "name_fr": "Râtelier vertical étroit",
+        "category": "07_rateliers",
+        "file": "07_rateliers/ratelier_vide_01.png",
+        "width": 46,
+        "height": 113,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9469026548672567
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          12,
+          530,
+          57,
+          643
+        ],
+        "trimRectPx": [
+          7,
+          7,
+          41,
+          108
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "8c6292874a0ab927451b374e6e6da9e650805dd29493217137c98b5132d1ae5d",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/07_rateliers/ratelier_vide_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/07_rateliers/ratelier_vide_01.png",
+        "sha256": "8c6292874a0ab927451b374e6e6da9e650805dd29493217137c98b5132d1ae5d",
+        "bytes": 8860
+      }
+    },
+    {
+      "source": {
+        "id": "ratelier_vide_02",
+        "name_fr": "Râtelier vertical renforcé",
+        "category": "07_rateliers",
+        "file": "07_rateliers/ratelier_vide_02.png",
+        "width": 41,
+        "height": 113,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9469026548672567
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          57,
+          530,
+          98,
+          643
+        ],
+        "trimRectPx": [
+          6,
+          7,
+          35,
+          108
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "702f6cede4c418176f58827df0c346c682dcdf60ca2c2dcc82bc55d60cae9184",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/07_rateliers/ratelier_vide_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/07_rateliers/ratelier_vide_02.png",
+        "sha256": "702f6cede4c418176f58827df0c346c682dcdf60ca2c2dcc82bc55d60cae9184",
+        "bytes": 7503
+      }
+    },
+    {
+      "source": {
+        "id": "ratelier_vide_03",
+        "name_fr": "Râtelier horizontal à deux attaches",
+        "category": "07_rateliers",
+        "file": "07_rateliers/ratelier_vide_03.png",
+        "width": 139,
+        "height": 67,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9104477611940298
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          738,
+          445,
+          893,
+          507
+        ],
+        "trimRectPx": [
+          9,
+          7,
+          136,
+          62
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "f04c23940ffdddd2869628706dbe66381ce7fdb777a6b968d7b26c4365f07c45",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/07_rateliers/ratelier_vide_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/07_rateliers/ratelier_vide_03.png",
+        "sha256": "f04c23940ffdddd2869628706dbe66381ce7fdb777a6b968d7b26c4365f07c45",
+        "bytes": 8515
+      }
+    },
+    {
+      "source": {
+        "id": "ratelier_vide_04",
+        "name_fr": "Râtelier horizontal à chaînes",
+        "category": "07_rateliers",
+        "file": "07_rateliers/ratelier_vide_04.png",
+        "width": 152,
+        "height": 63,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9047619047619048
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          726,
+          507,
+          890,
+          558
+        ],
+        "trimRectPx": [
+          8,
+          0,
+          148,
+          51
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "79aa0cf5bcb9721ee6207fa510c213cc15ee93a65774e13080af779053ed1077",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/07_rateliers/ratelier_vide_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/07_rateliers/ratelier_vide_04.png",
+        "sha256": "79aa0cf5bcb9721ee6207fa510c213cc15ee93a65774e13080af779053ed1077",
+        "bytes": 9391
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_monumental_01",
+        "name_fr": "Cabinet cérémoniel à trois alcôves",
+        "category": "08_cabinets_monumentaux",
+        "file": "08_cabinets_monumentaux/cabinet_monumental_01.png",
+        "width": 212,
+        "height": 161,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9627329192546584
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1313,
+          257,
+          1534,
+          419
+        ],
+        "trimRectPx": [
+          10,
+          5,
+          210,
+          154
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "fcb9426fafdc6300ec8b985b5301130a1bde9758247eb7b29d1fbf99a61d5828",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/08_cabinets_monumentaux/cabinet_monumental_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/08_cabinets_monumentaux/cabinet_monumental_01.png",
+        "sha256": "fcb9426fafdc6300ec8b985b5301130a1bde9758247eb7b29d1fbf99a61d5828",
+        "bytes": 54496
+      }
+    },
+    {
+      "source": {
+        "id": "cabinet_monumental_02",
+        "name_fr": "Cabinet cérémoniel à haute couronne",
+        "category": "08_cabinets_monumentaux",
+        "file": "08_cabinets_monumentaux/cabinet_monumental_02.png",
+        "width": 119,
+        "height": 155,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "interactive_mount",
+        "pivotNormalized": [
+          0.5,
+          0.9612903225806452
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S3",
+        "sourceRectPx": [
+          941,
+          252,
+          1065,
+          402
+        ],
+        "trimRectPx": [
+          9,
+          6,
+          116,
+          149
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "3288e52ccd0a24c4cb2a102581940ac3d599b1d9bf622233a96112a8c4b7c06a",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/08_cabinets_monumentaux/cabinet_monumental_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/08_cabinets_monumentaux/cabinet_monumental_02.png",
+        "sha256": "3288e52ccd0a24c4cb2a102581940ac3d599b1d9bf622233a96112a8c4b7c06a",
+        "bytes": 29098
+      }
+    },
+    {
+      "source": {
+        "id": "pilier_01",
+        "name_fr": "Pilier métallique 01",
+        "category": "09_piliers",
+        "file": "09_piliers/pilier_01.png",
+        "width": 48,
+        "height": 160,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9625
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          13,
+          81,
+          61,
+          241
+        ],
+        "trimRectPx": [
+          6,
+          6,
+          42,
+          154
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "f998ba2fbed75c6e0e3194980a59a41fd13be84c86b8cb99a5169621a054cf60"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_01.png",
+        "sha256": "f998ba2fbed75c6e0e3194980a59a41fd13be84c86b8cb99a5169621a054cf60",
+        "bytes": 11408
+      }
+    },
+    {
+      "source": {
+        "id": "pilier_02",
+        "name_fr": "Pilier métallique 02",
+        "category": "09_piliers",
+        "file": "09_piliers/pilier_02.png",
+        "width": 48,
+        "height": 161,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9627329192546584
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          60,
+          78,
+          107,
+          243
+        ],
+        "trimRectPx": [
+          0,
+          9,
+          36,
+          158
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "23404144f532255b78662cb9065da265ce1dd28d13584149100038c994002641"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_02.png",
+        "sha256": "23404144f532255b78662cb9065da265ce1dd28d13584149100038c994002641",
+        "bytes": 11507
+      }
+    },
+    {
+      "source": {
+        "id": "pilier_03",
+        "name_fr": "Pilier métallique 03",
+        "category": "09_piliers",
+        "file": "09_piliers/pilier_03.png",
+        "width": 49,
+        "height": 160,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9625
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          104,
+          78,
+          151,
+          243
+        ],
+        "trimRectPx": [
+          1,
+          9,
+          38,
+          157
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "c7367dd382c7555b15238a430beddcb889dbd520f8352b390c063f52c05de154"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_03.png",
+        "sha256": "c7367dd382c7555b15238a430beddcb889dbd520f8352b390c063f52c05de154",
+        "bytes": 11983
+      }
+    },
+    {
+      "source": {
+        "id": "pilier_04",
+        "name_fr": "Pilier métallique 04",
+        "category": "09_piliers",
+        "file": "09_piliers/pilier_04.png",
+        "width": 46,
+        "height": 161,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9627329192546584
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          150,
+          79,
+          195,
+          241
+        ],
+        "trimRectPx": [
+          2,
+          7,
+          36,
+          156
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "73b845344afe9a70f5a51338561a0f8f9c9b4040bed7249863af1facba4633b6"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_04.png",
+        "sha256": "73b845344afe9a70f5a51338561a0f8f9c9b4040bed7249863af1facba4633b6",
+        "bytes": 11728
+      }
+    },
+    {
+      "source": {
+        "id": "pilier_05",
+        "name_fr": "Pilier métallique 05",
+        "category": "09_piliers",
+        "file": "09_piliers/pilier_05.png",
+        "width": 57,
+        "height": 161,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9627329192546584
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          196,
+          79,
+          247,
+          241
+        ],
+        "trimRectPx": [
+          3,
+          8,
+          48,
+          157
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "cd980b720599a7f23b0a33d9cfed1bbf97d61fcbf9a0dee63a8e41c9f58ad717"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_05.png",
+        "sha256": "cd980b720599a7f23b0a33d9cfed1bbf97d61fcbf9a0dee63a8e41c9f58ad717",
+        "bytes": 14712
+      }
+    },
+    {
+      "source": {
+        "id": "pilier_06",
+        "name_fr": "Pilier métallique 06",
+        "category": "09_piliers",
+        "file": "09_piliers/pilier_06.png",
+        "width": 50,
+        "height": 160,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9625
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          247,
+          79,
+          299,
+          241
+        ],
+        "trimRectPx": [
+          9,
+          8,
+          47,
+          156
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "3cd89d65cc0503826e87765242efdbd20eac29b612c4ceff1aa9c5e64a7fa53d"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_06.png",
+        "sha256": "3cd89d65cc0503826e87765242efdbd20eac29b612c4ceff1aa9c5e64a7fa53d",
+        "bytes": 12556
+      }
+    },
+    {
+      "source": {
+        "id": "pilier_07",
+        "name_fr": "Pilier massif à glyphes",
+        "category": "09_piliers",
+        "file": "09_piliers/pilier_07.png",
+        "width": 71,
+        "height": 185,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9675675675675676
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          344,
+          22,
+          411,
+          207
+        ],
+        "trimRectPx": [
+          2,
+          7,
+          61,
+          180
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "f8f0419d02b59b5c8f175585d05aa1bd6439315e88b8c9c5e4108044b0b8fe98"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_07.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_07.png",
+        "sha256": "f8f0419d02b59b5c8f175585d05aa1bd6439315e88b8c9c5e4108044b0b8fe98",
+        "bytes": 19959
+      }
+    },
+    {
+      "source": {
+        "id": "pilier_08",
+        "name_fr": "Pilier technique étroit",
+        "category": "09_piliers",
+        "file": "09_piliers/pilier_08.png",
+        "width": 52,
+        "height": 187,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9679144385026738
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          1173,
+          96,
+          1224,
+          280
+        ],
+        "trimRectPx": [
+          5,
+          4,
+          45,
+          179
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "1700fdaf4a43df8e3f6130114d956cacb8635a8423975761fb437651a6e8399e"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_08.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/09_piliers/pilier_08.png",
+        "sha256": "1700fdaf4a43df8e3f6130114d956cacb8635a8423975761fb437651a6e8399e",
+        "bytes": 11034
+      }
+    },
+    {
+      "source": {
+        "id": "porte_fermee_01",
+        "name_fr": "Porte fermée nervurée",
+        "category": "10_portes",
+        "file": "10_portes/porte_fermee_01.png",
+        "width": 154,
+        "height": 133,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "door_visual",
+        "pivotNormalized": [
+          0.5,
+          0.9548872180451128
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S3",
+        "sourceRectPx": [
+          9,
+          93,
+          168,
+          229
+        ],
+        "trimRectPx": [
+          9,
+          10,
+          151,
+          131
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "c103ed979e60b0da656d9f036ae05330de6b340652eb5526e6bf9e1d762216c0"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/10_portes/porte_fermee_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/10_portes/porte_fermee_01.png",
+        "sha256": "c103ed979e60b0da656d9f036ae05330de6b340652eb5526e6bf9e1d762216c0",
+        "bytes": 41228
+      }
+    },
+    {
+      "source": {
+        "id": "passage_ouvert_01",
+        "name_fr": "Passage ouvert étroit",
+        "category": "10_portes",
+        "file": "10_portes/passage_ouvert_01.png",
+        "width": 115,
+        "height": 138,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "door_visual",
+        "pivotNormalized": [
+          0.5,
+          0.9565217391304348
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S3",
+        "sourceRectPx": [
+          171,
+          91,
+          282,
+          229
+        ],
+        "trimRectPx": [
+          4,
+          8,
+          107,
+          134
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "05b22ca84965ab4606d57b842679ee5998de0f12a8751a2b9297486bd5c703b9"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/10_portes/passage_ouvert_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/10_portes/passage_ouvert_01.png",
+        "sha256": "05b22ca84965ab4606d57b842679ee5998de0f12a8751a2b9297486bd5c703b9",
+        "bytes": 24735
+      }
+    },
+    {
+      "source": {
+        "id": "passage_ouvert_02",
+        "name_fr": "Passage ouvert monumental",
+        "category": "10_portes",
+        "file": "10_portes/passage_ouvert_02.png",
+        "width": 190,
+        "height": 195,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "door_visual",
+        "pivotNormalized": [
+          0.5,
+          0.9692307692307692
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          41,
+          15,
+          246,
+          209
+        ],
+        "trimRectPx": [
+          18,
+          11,
+          196,
+          194
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "45a7258d9cdd0bcf9a7f5895c6aaeb1e6c902fe33e85803c99430c074238b44a"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/10_portes/passage_ouvert_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/10_portes/passage_ouvert_02.png",
+        "sha256": "45a7258d9cdd0bcf9a7f5895c6aaeb1e6c902fe33e85803c99430c074238b44a",
+        "bytes": 63511
+      }
+    },
+    {
+      "source": {
+        "id": "passage_ouvert_03",
+        "name_fr": "Passage ouvert ogival",
+        "category": "10_portes",
+        "file": "10_portes/passage_ouvert_03.png",
+        "width": 137,
+        "height": 170,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "door_visual",
+        "pivotNormalized": [
+          0.5,
+          0.9647058823529412
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          413,
+          79,
+          542,
+          241
+        ],
+        "trimRectPx": [
+          2,
+          1,
+          127,
+          159
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "1ea73a6aaca5333aec5fce537babc94f18b9b47d55f5ca7ded6c81c71505372e"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/10_portes/passage_ouvert_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/10_portes/passage_ouvert_03.png",
+        "sha256": "1ea73a6aaca5333aec5fce537babc94f18b9b47d55f5ca7ded6c81c71505372e",
+        "bytes": 38250
+      }
+    },
+    {
+      "source": {
+        "id": "arche_rectangulaire_01",
+        "name_fr": "Arche rectangulaire à fronton",
+        "category": "11_arches_modulaires",
+        "file": "11_arches_modulaires/arche_rectangulaire_01.png",
+        "width": 102,
+        "height": 166,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.963855421686747
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          307,
+          77,
+          406,
+          242
+        ],
+        "trimRectPx": [
+          5,
+          7,
+          95,
+          161
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "9a76f55db41166c27a4f79a4ce553c1f50e340a36b4bf014336c4a4bea048cf6"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/11_arches_modulaires/arche_rectangulaire_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/11_arches_modulaires/arche_rectangulaire_01.png",
+        "sha256": "9a76f55db41166c27a4f79a4ce553c1f50e340a36b4bf014336c4a4bea048cf6",
+        "bytes": 24055
+      }
+    },
+    {
+      "source": {
+        "id": "arche_rectangulaire_02",
+        "name_fr": "Arche rectangulaire à traverse",
+        "category": "11_arches_modulaires",
+        "file": "11_arches_modulaires/arche_rectangulaire_02.png",
+        "width": 106,
+        "height": 168,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9642857142857143
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          548,
+          77,
+          652,
+          242
+        ],
+        "trimRectPx": [
+          7,
+          5,
+          101,
+          161
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "3d9d1a16a8f79ae2aea88b8514c160c7ac4a365d1cbfdc862e0b427b0d1719c1"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/11_arches_modulaires/arche_rectangulaire_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/11_arches_modulaires/arche_rectangulaire_02.png",
+        "sha256": "3d9d1a16a8f79ae2aea88b8514c160c7ac4a365d1cbfdc862e0b427b0d1719c1",
+        "bytes": 20712
+      }
+    },
+    {
+      "source": {
+        "id": "arche_segment_gauche",
+        "name_fr": "Demi-arche gauche",
+        "category": "11_arches_modulaires",
+        "file": "11_arches_modulaires/arche_segment_gauche.png",
+        "width": 65,
+        "height": 173,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9653179190751445
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          550,
+          103,
+          615,
+          280
+        ],
+        "trimRectPx": [
+          1,
+          11,
+          54,
+          172
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "f3978d7794d26253cc5537bee3d4fa61fefea07fb6ef082810304d075df359fd"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/11_arches_modulaires/arche_segment_gauche.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/11_arches_modulaires/arche_segment_gauche.png",
+        "sha256": "f3978d7794d26253cc5537bee3d4fa61fefea07fb6ef082810304d075df359fd",
+        "bytes": 14626
+      }
+    },
+    {
+      "source": {
+        "id": "arche_segment_droit",
+        "name_fr": "Demi-arche droite",
+        "category": "11_arches_modulaires",
+        "file": "11_arches_modulaires/arche_segment_droit.png",
+        "width": 63,
+        "height": 173,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9653179190751445
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          616,
+          105,
+          682,
+          280
+        ],
+        "trimRectPx": [
+          6,
+          9,
+          57,
+          170
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "adfe44ad00307c9b2f1a6459ec536dd3968a8f3b4eca6c2338b6d3cd7a6e0b0a"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/11_arches_modulaires/arche_segment_droit.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/11_arches_modulaires/arche_segment_droit.png",
+        "sha256": "adfe44ad00307c9b2f1a6459ec536dd3968a8f3b4eca6c2338b6d3cd7a6e0b0a",
+        "bytes": 14560
+      }
+    },
+    {
+      "source": {
+        "id": "echelle_01",
+        "name_fr": "Échelle métallique à montants renforcés",
+        "category": "12_echelles",
+        "file": "12_echelles/echelle_01.png",
+        "width": 57,
+        "height": 187,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9679144385026738
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          1111,
+          98,
+          1177,
+          281
+        ],
+        "trimRectPx": [
+          11,
+          2,
+          56,
+          177
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "e7a3dac2885ec3653bf6e28022a17caef871d47f6069e0ef64c92eddfb26f800"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/12_echelles/echelle_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/12_echelles/echelle_01.png",
+        "sha256": "e7a3dac2885ec3653bf6e28022a17caef871d47f6069e0ef64c92eddfb26f800",
+        "bytes": 14136
+      }
+    },
+    {
+      "source": {
+        "id": "echelle_02",
+        "name_fr": "Échelle large",
+        "category": "12_echelles",
+        "file": "12_echelles/echelle_02.png",
+        "width": 67,
+        "height": 134,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9552238805970149
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S3",
+        "sourceRectPx": [
+          1446,
+          742,
+          1519,
+          869
+        ],
+        "trimRectPx": [
+          2,
+          0,
+          57,
+          122
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "94971bfa1bf638960e9f479433a5ff083f2af0fc1f0a6a9f90cea39b3e5b0a90"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/12_echelles/echelle_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/12_echelles/echelle_02.png",
+        "sha256": "94971bfa1bf638960e9f479433a5ff083f2af0fc1f0a6a9f90cea39b3e5b0a90",
+        "bytes": 15653
+      }
+    },
+    {
+      "source": {
+        "id": "passerelle_01",
+        "name_fr": "Passerelle suspendue à garde-corps",
+        "category": "13_passerelles",
+        "file": "13_passerelles/passerelle_01.png",
+        "width": 174,
+        "height": 69,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9130434782608695
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          940,
+          99,
+          1110,
+          175
+        ],
+        "trimRectPx": [
+          5,
+          8,
+          167,
+          65
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "eef120cb8afb935c36906324404fac0a86a96d695df4a870b71b49c2662a7e7c"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/13_passerelles/passerelle_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/13_passerelles/passerelle_01.png",
+        "sha256": "eef120cb8afb935c36906324404fac0a86a96d695df4a870b71b49c2662a7e7c",
+        "bytes": 20152
+      }
+    },
+    {
+      "source": {
+        "id": "passerelle_02",
+        "name_fr": "Passerelle à consoles obliques",
+        "category": "13_passerelles",
+        "file": "13_passerelles/passerelle_02.png",
+        "width": 171,
+        "height": 111,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9459459459459459
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          940,
+          174,
+          1110,
+          275
+        ],
+        "trimRectPx": [
+          7,
+          2,
+          166,
+          101
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "bc26cab2a870809f0362c2c2070e2292cdac51d906fcf9d73590ae0565aa8c88"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/13_passerelles/passerelle_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/13_passerelles/passerelle_02.png",
+        "sha256": "bc26cab2a870809f0362c2c2070e2292cdac51d906fcf9d73590ae0565aa8c88",
+        "bytes": 23574
+      }
+    },
+    {
+      "source": {
+        "id": "plateforme_01",
+        "name_fr": "Plateforme haute à console",
+        "category": "13_passerelles",
+        "file": "13_passerelles/plateforme_01.png",
+        "width": 81,
+        "height": 90,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9333333333333333
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          523,
+          768,
+          605,
+          864
+        ],
+        "trimRectPx": [
+          8,
+          11,
+          77,
+          89
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "4616ae52bcb96139c403deb89bdabe3ec750ac9408ab90f6b08734eb190df02d"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/13_passerelles/plateforme_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/13_passerelles/plateforme_01.png",
+        "sha256": "4616ae52bcb96139c403deb89bdabe3ec750ac9408ab90f6b08734eb190df02d",
+        "bytes": 7728
+      }
+    },
+    {
+      "source": {
+        "id": "plateforme_02",
+        "name_fr": "Plateforme basse à deux pieds",
+        "category": "13_passerelles",
+        "file": "13_passerelles/plateforme_02.png",
+        "width": 98,
+        "height": 66,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9090909090909091
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          606,
+          789,
+          705,
+          866
+        ],
+        "trimRectPx": [
+          6,
+          11,
+          92,
+          65
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "6b4f2555c91ddc6f47612ea378ea674576c03366e234efadab3cb70761ed607f"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/13_passerelles/plateforme_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/13_passerelles/plateforme_02.png",
+        "sha256": "6b4f2555c91ddc6f47612ea378ea674576c03366e234efadab3cb70761ed607f",
+        "bytes": 7452
+      }
+    },
+    {
+      "source": {
+        "id": "escalier_01",
+        "name_fr": "Escalier large à trois marches",
+        "category": "14_escaliers",
+        "file": "14_escaliers/escalier_01.png",
+        "width": 115,
+        "height": 61,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9016393442622951
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          411,
+          781,
+          520,
+          836
+        ],
+        "trimRectPx": [
+          5,
+          3,
+          108,
+          52
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "324b7bc389ac485de650a24a20df17a3bf5769b7a967189d59e67630182e9840"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/14_escaliers/escalier_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/14_escaliers/escalier_01.png",
+        "sha256": "324b7bc389ac485de650a24a20df17a3bf5769b7a967189d59e67630182e9840",
+        "bytes": 9862
+      }
+    },
+    {
+      "source": {
+        "id": "escalier_02",
+        "name_fr": "Petite volée de marches",
+        "category": "14_escaliers",
+        "file": "14_escaliers/escalier_02.png",
+        "width": 114,
+        "height": 32,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.8125
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          410,
+          837,
+          521,
+          866
+        ],
+        "trimRectPx": [
+          8,
+          4,
+          110,
+          24
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "eaec14a8f459a99dfd11b4423f26f7bff84619401f271348dde8c6fa1c99d153"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/14_escaliers/escalier_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/14_escaliers/escalier_02.png",
+        "sha256": "eaec14a8f459a99dfd11b4423f26f7bff84619401f271348dde8c6fa1c99d153",
+        "bytes": 4338
+      }
+    },
+    {
+      "source": {
+        "id": "escalier_03",
+        "name_fr": "Escalier latéral avec rampe",
+        "category": "14_escaliers",
+        "file": "14_escaliers/escalier_03.png",
+        "width": 108,
+        "height": 113,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9469026548672567
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          723,
+          435,
+          835,
+          545
+        ],
+        "trimRectPx": [
+          3,
+          3,
+          99,
+          104
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "dd2c11265af7b4b4785f8b4c23db47025891941274b88c6bffd2f4a3c51c5ec6"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/14_escaliers/escalier_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/14_escaliers/escalier_03.png",
+        "sha256": "dd2c11265af7b4b4785f8b4c23db47025891941274b88c6bffd2f4a3c51c5ec6",
+        "bytes": 18901
+      }
+    },
+    {
+      "source": {
+        "id": "garde_corps_01",
+        "name_fr": "Garde-corps à deux traverses",
+        "category": "15_garde_corps",
+        "file": "15_garde_corps/garde_corps_01.png",
+        "width": 93,
+        "height": 69,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9130434782608695
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          210,
+          791,
+          306,
+          865
+        ],
+        "trimRectPx": [
+          5,
+          5,
+          86,
+          62
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "78c2769517531baf15ac8ab02e7510504aacf98f32b40a440baadab149a07238"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/15_garde_corps/garde_corps_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/15_garde_corps/garde_corps_01.png",
+        "sha256": "78c2769517531baf15ac8ab02e7510504aacf98f32b40a440baadab149a07238",
+        "bytes": 9786
+      }
+    },
+    {
+      "source": {
+        "id": "garde_corps_02",
+        "name_fr": "Garde-corps à trois traverses",
+        "category": "15_garde_corps",
+        "file": "15_garde_corps/garde_corps_02.png",
+        "width": 101,
+        "height": 82,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.926829268292683
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          307,
+          787,
+          410,
+          865
+        ],
+        "trimRectPx": [
+          3,
+          1,
+          92,
+          71
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "0ba6e6534a4513d4d2d7a19843dc22804b2219f360a07ef3deed760d9f1fd415"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/15_garde_corps/garde_corps_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/15_garde_corps/garde_corps_02.png",
+        "sha256": "0ba6e6534a4513d4d2d7a19843dc22804b2219f360a07ef3deed760d9f1fd415",
+        "bytes": 12131
+      }
+    },
+    {
+      "source": {
+        "id": "garde_corps_03",
+        "name_fr": "Balustrade à arches",
+        "category": "15_garde_corps",
+        "file": "15_garde_corps/garde_corps_03.png",
+        "width": 165,
+        "height": 91,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9340659340659341
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          409,
+          442,
+          572,
+          544
+        ],
+        "trimRectPx": [
+          4,
+          10,
+          157,
+          89
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "198a17a4fa8d6ac14e6f531c69c3caeb6112a72ecd0ffa9cf5105de7d0c15d9b"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/15_garde_corps/garde_corps_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/15_garde_corps/garde_corps_03.png",
+        "sha256": "198a17a4fa8d6ac14e6f531c69c3caeb6112a72ecd0ffa9cf5105de7d0c15d9b",
+        "bytes": 17276
+      }
+    },
+    {
+      "source": {
+        "id": "panneau_sol_01",
+        "name_fr": "Plaque métallique de sol 01",
+        "category": "16_panneaux_sol",
+        "file": "16_panneaux_sol/panneau_sol_01.png",
+        "width": 67,
+        "height": 54,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.8888888888888888
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          844,
+          870,
+          905,
+          926
+        ],
+        "trimRectPx": [
+          3,
+          6,
+          58,
+          48
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "fea774ad90e081e56c57604cf3fb7beaea3f2c3734978b5a046ea6352cd19459"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_01.png",
+        "sha256": "fea774ad90e081e56c57604cf3fb7beaea3f2c3734978b5a046ea6352cd19459",
+        "bytes": 6133
+      }
+    },
+    {
+      "source": {
+        "id": "panneau_sol_02",
+        "name_fr": "Plaque métallique de sol 02",
+        "category": "16_panneaux_sol",
+        "file": "16_panneaux_sol/panneau_sol_02.png",
+        "width": 67,
+        "height": 62,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9032258064516129
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          844,
+          927,
+          905,
+          991
+        ],
+        "trimRectPx": [
+          3,
+          0,
+          58,
+          50
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "1ef219282768c38a238ad3ec4c8fceb715d429c9a461109bfa884691fec419ea"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_02.png",
+        "sha256": "1ef219282768c38a238ad3ec4c8fceb715d429c9a461109bfa884691fec419ea",
+        "bytes": 7265
+      }
+    },
+    {
+      "source": {
+        "id": "panneau_sol_03",
+        "name_fr": "Plaque métallique de sol 03",
+        "category": "16_panneaux_sol",
+        "file": "16_panneaux_sol/panneau_sol_03.png",
+        "width": 53,
+        "height": 113,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9469026548672567
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          909,
+          871,
+          965,
+          991
+        ],
+        "trimRectPx": [
+          6,
+          5,
+          47,
+          106
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "fa09bc18e552cf7b5a08de0ed13da96aaa73ba45b437a60274e1695ab52fc0d5"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_03.png",
+        "sha256": "fa09bc18e552cf7b5a08de0ed13da96aaa73ba45b437a60274e1695ab52fc0d5",
+        "bytes": 10450
+      }
+    },
+    {
+      "source": {
+        "id": "panneau_sol_04",
+        "name_fr": "Plaque métallique de sol 04",
+        "category": "16_panneaux_sol",
+        "file": "16_panneaux_sol/panneau_sol_04.png",
+        "width": 76,
+        "height": 104,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9423076923076923
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          967,
+          873,
+          1035,
+          980
+        ],
+        "trimRectPx": [
+          3,
+          7,
+          67,
+          99
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "688b3704a9f5bc46661d9657d96889f8629b8ccf6ef5c8d9e9de72b726d2d718"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_04.png",
+        "sha256": "688b3704a9f5bc46661d9657d96889f8629b8ccf6ef5c8d9e9de72b726d2d718",
+        "bytes": 14722
+      }
+    },
+    {
+      "source": {
+        "id": "panneau_sol_05",
+        "name_fr": "Plaque métallique de sol 05",
+        "category": "16_panneaux_sol",
+        "file": "16_panneaux_sol/panneau_sol_05.png",
+        "width": 55,
+        "height": 116,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9482758620689655
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          1035,
+          873,
+          1097,
+          992
+        ],
+        "trimRectPx": [
+          12,
+          2,
+          55,
+          106
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "acd8f3b50dae268dfeef06dc5d9f1348a43efb67906aef67e9861c2db0b15786"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_05.png",
+        "sha256": "acd8f3b50dae268dfeef06dc5d9f1348a43efb67906aef67e9861c2db0b15786",
+        "bytes": 11552
+      }
+    },
+    {
+      "source": {
+        "id": "panneau_sol_06",
+        "name_fr": "Plaque métallique de sol 06",
+        "category": "16_panneaux_sol",
+        "file": "16_panneaux_sol/panneau_sol_06.png",
+        "width": 57,
+        "height": 112,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9464285714285714
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          1100,
+          873,
+          1165,
+          992
+        ],
+        "trimRectPx": [
+          5,
+          1,
+          50,
+          101
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "913a45669cbdcb7d48e0f87ac5cf8ba7ab4c47c4139372c510ef388e405e1016"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/16_panneaux_sol/panneau_sol_06.png",
+        "sha256": "913a45669cbdcb7d48e0f87ac5cf8ba7ab4c47c4139372c510ef388e405e1016",
+        "bytes": 11263
+      }
+    },
+    {
+      "source": {
+        "id": "conduit_01",
+        "name_fr": "Conduit sur socle à glyphes",
+        "category": "17_conduits",
+        "file": "17_conduits/conduit_01.png",
+        "width": 58,
+        "height": 125,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.952
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          633,
+          844,
+          689,
+          969
+        ],
+        "trimRectPx": [
+          5,
+          8,
+          51,
+          121
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "4f867ac61d1d0e29d1143338dd656d671da908d38ca5d70d958ec1fc105bc17e"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_01.png",
+        "sha256": "4f867ac61d1d0e29d1143338dd656d671da908d38ca5d70d958ec1fc105bc17e",
+        "bytes": 11271
+      }
+    },
+    {
+      "source": {
+        "id": "conduit_02",
+        "name_fr": "Conduit coudé avec pilier",
+        "category": "17_conduits",
+        "file": "17_conduits/conduit_02.png",
+        "width": 81,
+        "height": 132,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9545454545454546
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          689,
+          843,
+          765,
+          969
+        ],
+        "trimRectPx": [
+          1,
+          2,
+          70,
+          122
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "79c5df378e2acac07557790ea1851ab93822a6acb1737192199ad62961c50e9b"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_02.png",
+        "sha256": "79c5df378e2acac07557790ea1851ab93822a6acb1737192199ad62961c50e9b",
+        "bytes": 12320
+      }
+    },
+    {
+      "source": {
+        "id": "conduit_03",
+        "name_fr": "Gaine verticale nervurée",
+        "category": "17_conduits",
+        "file": "17_conduits/conduit_03.png",
+        "width": 48,
+        "height": 125,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.952
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          763,
+          838,
+          809,
+          969
+        ],
+        "trimRectPx": [
+          1,
+          14,
+          37,
+          127
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "365ee0e2e196125f7dcbb9a1dbda9c0dd014c2aa30d74e33705b816e1aff368a"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_03.png",
+        "sha256": "365ee0e2e196125f7dcbb9a1dbda9c0dd014c2aa30d74e33705b816e1aff368a",
+        "bytes": 9335
+      }
+    },
+    {
+      "source": {
+        "id": "conduit_04",
+        "name_fr": "Panneau vertical à câbles",
+        "category": "17_conduits",
+        "file": "17_conduits/conduit_04.png",
+        "width": 44,
+        "height": 131,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9541984732824428
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          807,
+          838,
+          853,
+          969
+        ],
+        "trimRectPx": [
+          4,
+          8,
+          36,
+          127
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "1dab9d49f24da247a4cd823ea79089bc524ef18a99e705e982d6f133f7192942"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_04.png",
+        "sha256": "1dab9d49f24da247a4cd823ea79089bc524ef18a99e705e982d6f133f7192942",
+        "bytes": 9028
+      }
+    },
+    {
+      "source": {
+        "id": "conduit_05",
+        "name_fr": "Petit panneau technique",
+        "category": "17_conduits",
+        "file": "17_conduits/conduit_05.png",
+        "width": 34,
+        "height": 97,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9381443298969072
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          848,
+          880,
+          880,
+          969
+        ],
+        "trimRectPx": [
+          1,
+          0,
+          23,
+          85
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "67b5187738db6106798e4882512acc6c831aa31479155ef47576045611ea9ae8"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_05.png",
+        "sha256": "67b5187738db6106798e4882512acc6c831aa31479155ef47576045611ea9ae8",
+        "bytes": 4934
+      }
+    },
+    {
+      "source": {
+        "id": "conduit_06",
+        "name_fr": "Grand conduit blindé",
+        "category": "17_conduits",
+        "file": "17_conduits/conduit_06.png",
+        "width": 52,
+        "height": 165,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9636363636363636
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          878,
+          810,
+          931,
+          969
+        ],
+        "trimRectPx": [
+          1,
+          6,
+          41,
+          159
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "7c5795d1358b4872e7782968de1e1d316e38ec81b988dffef83fae474ab043b2"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/17_conduits/conduit_06.png",
+        "sha256": "7c5795d1358b4872e7782968de1e1d316e38ec81b988dffef83fae474ab043b2",
+        "bytes": 12748
+      }
+    },
+    {
+      "source": {
+        "id": "chaine_crochet_01",
+        "name_fr": "Chaîne et attache 01",
+        "category": "18_chaines_crochets",
+        "file": "18_chaines_crochets/chaine_crochet_01.png",
+        "width": 43,
+        "height": 117,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.05128205128205128
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          893,
+          448,
+          936,
+          564
+        ],
+        "trimRectPx": [
+          8,
+          9,
+          39,
+          114
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "13cc96dda9f55bb2040d8e6ad56e15283bfd7a62b6560fa6be9ab6390323861e"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_01.png",
+        "sha256": "13cc96dda9f55bb2040d8e6ad56e15283bfd7a62b6560fa6be9ab6390323861e",
+        "bytes": 5087
+      }
+    },
+    {
+      "source": {
+        "id": "chaine_crochet_02",
+        "name_fr": "Chaîne et attache 02",
+        "category": "18_chaines_crochets",
+        "file": "18_chaines_crochets/chaine_crochet_02.png",
+        "width": 36,
+        "height": 103,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.05825242718446602
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          926,
+          448,
+          972,
+          560
+        ],
+        "trimRectPx": [
+          16,
+          9,
+          40,
+          100
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "0a2beaa4ec83d4140c37e948438d0563041bb8dad2e18b9a1861390d08b26ccc"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_02.png",
+        "sha256": "0a2beaa4ec83d4140c37e948438d0563041bb8dad2e18b9a1861390d08b26ccc",
+        "bytes": 3732
+      }
+    },
+    {
+      "source": {
+        "id": "chaine_crochet_03",
+        "name_fr": "Chaîne et attache 03",
+        "category": "18_chaines_crochets",
+        "file": "18_chaines_crochets/chaine_crochet_03.png",
+        "width": 33,
+        "height": 102,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.058823529411764705
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          970,
+          449,
+          1011,
+          562
+        ],
+        "trimRectPx": [
+          12,
+          7,
+          33,
+          97
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "dc8e7bb50cf683d17db27caf58f82f41da30713d96d70114b4d6f8cdf553496c"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_03.png",
+        "sha256": "dc8e7bb50cf683d17db27caf58f82f41da30713d96d70114b4d6f8cdf553496c",
+        "bytes": 3253
+      }
+    },
+    {
+      "source": {
+        "id": "chaine_crochet_04",
+        "name_fr": "Chaîne et attache 04",
+        "category": "18_chaines_crochets",
+        "file": "18_chaines_crochets/chaine_crochet_04.png",
+        "width": 29,
+        "height": 108,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.05555555555555555
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1011,
+          449,
+          1043,
+          562
+        ],
+        "trimRectPx": [
+          13,
+          7,
+          30,
+          103
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "6b397c73a0fdaef1ee4475930c3223a898f41a1b8eb06429ce9c0c61d3cfa1f2"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_04.png",
+        "sha256": "6b397c73a0fdaef1ee4475930c3223a898f41a1b8eb06429ce9c0c61d3cfa1f2",
+        "bytes": 3655
+      }
+    },
+    {
+      "source": {
+        "id": "chaine_crochet_05",
+        "name_fr": "Chaîne et attache 05",
+        "category": "18_chaines_crochets",
+        "file": "18_chaines_crochets/chaine_crochet_05.png",
+        "width": 37,
+        "height": 102,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.058823529411764705
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1043,
+          449,
+          1084,
+          562
+        ],
+        "trimRectPx": [
+          12,
+          7,
+          37,
+          97
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "52e219dd38c4e4ddeda804f34174451767a5848a5a233f9f4b222d5cde5d5a3b"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_05.png",
+        "sha256": "52e219dd38c4e4ddeda804f34174451767a5848a5a233f9f4b222d5cde5d5a3b",
+        "bytes": 4284
+      }
+    },
+    {
+      "source": {
+        "id": "chaine_crochet_06",
+        "name_fr": "Chaîne et attache 06",
+        "category": "18_chaines_crochets",
+        "file": "18_chaines_crochets/chaine_crochet_06.png",
+        "width": 33,
+        "height": 129,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.046511627906976744
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1084,
+          449,
+          1127,
+          579
+        ],
+        "trimRectPx": [
+          11,
+          7,
+          32,
+          124
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "a4afa4c83133e266a54723e40e64437512ae15c271c90ac645712fd54f3b9747"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_06.png",
+        "sha256": "a4afa4c83133e266a54723e40e64437512ae15c271c90ac645712fd54f3b9747",
+        "bytes": 4230
+      }
+    },
+    {
+      "source": {
+        "id": "chaine_crochet_07",
+        "name_fr": "Grande chaîne à crochet courbe",
+        "category": "18_chaines_crochets",
+        "file": "18_chaines_crochets/chaine_crochet_07.png",
+        "width": 55,
+        "height": 187,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.03208556149732621
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          1287,
+          94,
+          1354,
+          278
+        ],
+        "trimRectPx": [
+          8,
+          4,
+          51,
+          179
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "91630d9db4990047d926b801134c31380f2a552d4421df3a241dfaf59be2874e"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_07.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_07.png",
+        "sha256": "91630d9db4990047d926b801134c31380f2a552d4421df3a241dfaf59be2874e",
+        "bytes": 7523
+      }
+    },
+    {
+      "source": {
+        "id": "chaine_crochet_08",
+        "name_fr": "Grande chaîne à anneau",
+        "category": "18_chaines_crochets",
+        "file": "18_chaines_crochets/chaine_crochet_08.png",
+        "width": 32,
+        "height": 159,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.03773584905660377
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          1287,
+          94,
+          1354,
+          278
+        ],
+        "trimRectPx": [
+          41,
+          4,
+          61,
+          151
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "b49549d1eb895a0f31ee06f7fa2a5596f94a473a397d80264b5f09c6961a3a5e"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_08.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/18_chaines_crochets/chaine_crochet_08.png",
+        "sha256": "b49549d1eb895a0f31ee06f7fa2a5596f94a473a397d80264b5f09c6961a3a5e",
+        "bytes": 5615
+      }
+    },
+    {
+      "source": {
+        "id": "fixation_vide_01",
+        "name_fr": "Berceau à deux bras",
+        "category": "19_fixations",
+        "file": "19_fixations/fixation_vide_01.png",
+        "width": 91,
+        "height": 115,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "mount_component",
+        "pivotNormalized": [
+          0.5,
+          0.9478260869565217
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          16,
+          442,
+          114,
+          551
+        ],
+        "trimRectPx": [
+          13,
+          5,
+          92,
+          108
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "a1182fc632977493b361fc0cf8cbf21325d40d6482eabde50215a26e9ffb3c4b",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/19_fixations/fixation_vide_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/19_fixations/fixation_vide_01.png",
+        "sha256": "a1182fc632977493b361fc0cf8cbf21325d40d6482eabde50215a26e9ffb3c4b",
+        "bytes": 9667
+      }
+    },
+    {
+      "source": {
+        "id": "fixation_vide_02",
+        "name_fr": "Berceau à trois pinces",
+        "category": "19_fixations",
+        "file": "19_fixations/fixation_vide_02.png",
+        "width": 87,
+        "height": 100,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "mount_component",
+        "pivotNormalized": [
+          0.5,
+          0.94
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          116,
+          447,
+          215,
+          551
+        ],
+        "trimRectPx": [
+          7,
+          15,
+          82,
+          103
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "b4941bd0371955eb309d187a59dbcb686ac88a6a6b726f92dafa01359013a7b6",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/19_fixations/fixation_vide_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/19_fixations/fixation_vide_02.png",
+        "sha256": "b4941bd0371955eb309d187a59dbcb686ac88a6a6b726f92dafa01359013a7b6",
+        "bytes": 10009
+      }
+    },
+    {
+      "source": {
+        "id": "fixation_vide_03",
+        "name_fr": "Grand berceau à plusieurs pinces",
+        "category": "19_fixations",
+        "file": "19_fixations/fixation_vide_03.png",
+        "width": 183,
+        "height": 110,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "mount_component",
+        "pivotNormalized": [
+          0.5,
+          0.9454545454545454
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          216,
+          441,
+          392,
+          552
+        ],
+        "trimRectPx": [
+          0,
+          11,
+          171,
+          109
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "55051406ebc36a10069057351aa696281bedd0676b5ea6726b896b594d11fa6c",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/19_fixations/fixation_vide_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/19_fixations/fixation_vide_03.png",
+        "sha256": "55051406ebc36a10069057351aa696281bedd0676b5ea6726b896b594d11fa6c",
+        "bytes": 19451
+      }
+    },
+    {
+      "source": {
+        "id": "fixation_vide_04",
+        "name_fr": "Support de fixation sur pied",
+        "category": "19_fixations",
+        "file": "19_fixations/fixation_vide_04.png",
+        "width": 75,
+        "height": 174,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": true,
+        "role": "mount_component",
+        "pivotNormalized": [
+          0.5,
+          0.9655172413793104
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          755,
+          249,
+          837,
+          411
+        ],
+        "trimRectPx": [
+          9,
+          0,
+          72,
+          162
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "5b40fabd5bd53f3cb1444bd7fe0c4afdd77cc26ed78343f99260312f4913d176",
+        "trophyAssetIncluded": false,
+        "trophyAttachmentAnchor": null,
+        "attachmentAuthoringRequired": true
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/19_fixations/fixation_vide_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/19_fixations/fixation_vide_04.png",
+        "sha256": "5b40fabd5bd53f3cb1444bd7fe0c4afdd77cc26ed78343f99260312f4913d176",
+        "bytes": 15715
+      }
+    },
+    {
+      "source": {
+        "id": "banniere_01",
+        "name_fr": "Bannière rouge usée 01",
+        "category": "20_bannieres",
+        "file": "20_bannieres/banniere_01.png",
+        "width": 60,
+        "height": 136,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.04411764705882353
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          6,
+          831,
+          64,
+          971
+        ],
+        "trimRectPx": [
+          3,
+          6,
+          51,
+          130
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "8ed6644d235e516b6302e8d597cbec3d2716aa9b63689a46b601d2b1fc9abc6b"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/20_bannieres/banniere_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/20_bannieres/banniere_01.png",
+        "sha256": "8ed6644d235e516b6302e8d597cbec3d2716aa9b63689a46b601d2b1fc9abc6b",
+        "bytes": 9930
+      }
+    },
+    {
+      "source": {
+        "id": "banniere_02",
+        "name_fr": "Bannière rouge usée 02",
+        "category": "20_bannieres",
+        "file": "20_bannieres/banniere_02.png",
+        "width": 55,
+        "height": 135,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.044444444444444446
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          65,
+          831,
+          117,
+          971
+        ],
+        "trimRectPx": [
+          0,
+          5,
+          43,
+          128
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "a410680eacac2f3bf3f0456781a403d874b81367108e20a9cee44b9f395ce575"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/20_bannieres/banniere_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/20_bannieres/banniere_02.png",
+        "sha256": "a410680eacac2f3bf3f0456781a403d874b81367108e20a9cee44b9f395ce575",
+        "bytes": 8303
+      }
+    },
+    {
+      "source": {
+        "id": "banniere_03",
+        "name_fr": "Bannière rouge usée 03",
+        "category": "20_bannieres",
+        "file": "20_bannieres/banniere_03.png",
+        "width": 70,
+        "height": 141,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.0425531914893617
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          117,
+          830,
+          185,
+          971
+        ],
+        "trimRectPx": [
+          0,
+          5,
+          58,
+          134
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "cd73d70a38154162925cba41251ab4f5da1f59eb2821b4c1519e4b0da4b2bb7b"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/20_bannieres/banniere_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/20_bannieres/banniere_03.png",
+        "sha256": "cd73d70a38154162925cba41251ab4f5da1f59eb2821b4c1519e4b0da4b2bb7b",
+        "bytes": 14703
+      }
+    },
+    {
+      "source": {
+        "id": "banniere_04",
+        "name_fr": "Bannière rouge usée 04",
+        "category": "20_bannieres",
+        "file": "20_bannieres/banniere_04.png",
+        "width": 58,
+        "height": 137,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "hanging_decor",
+        "pivotNormalized": [
+          0.5,
+          0.043795620437956206
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          186,
+          830,
+          242,
+          971
+        ],
+        "trimRectPx": [
+          7,
+          5,
+          53,
+          130
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "62ac562007485f6c202813cd45112788e8055df0a60f504bc9a104a47b1abd49"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/20_bannieres/banniere_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/20_bannieres/banniere_04.png",
+        "sha256": "62ac562007485f6c202813cd45112788e8055df0a60f504bc9a104a47b1abd49",
+        "bytes": 11126
+      }
+    },
+    {
+      "source": {
+        "id": "luminaire_01",
+        "name_fr": "Luminaire technique 01",
+        "category": "21_luminaires",
+        "file": "21_luminaires/luminaire_01.png",
+        "width": 36,
+        "height": 116,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "light_fixture",
+        "pivotNormalized": [
+          0.5,
+          0.9482758620689655
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          225,
+          870,
+          257,
+          985
+        ],
+        "trimRectPx": [
+          4,
+          7,
+          28,
+          111
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "343dde3c29b68101cee35d0d830081a6fd8bb07e00360438bab8cdae11191247"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_01.png",
+        "sha256": "343dde3c29b68101cee35d0d830081a6fd8bb07e00360438bab8cdae11191247",
+        "bytes": 5038
+      }
+    },
+    {
+      "source": {
+        "id": "luminaire_02",
+        "name_fr": "Luminaire technique 02",
+        "category": "21_luminaires",
+        "file": "21_luminaires/luminaire_02.png",
+        "width": 34,
+        "height": 119,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "light_fixture",
+        "pivotNormalized": [
+          0.5,
+          0.9495798319327731
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          257,
+          869,
+          288,
+          985
+        ],
+        "trimRectPx": [
+          0,
+          6,
+          22,
+          113
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "9a5e4b466cb0a22e53d415a1712d974cf37b1331ceacee5d3ceea866821cfda8"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_02.png",
+        "sha256": "9a5e4b466cb0a22e53d415a1712d974cf37b1331ceacee5d3ceea866821cfda8",
+        "bytes": 4929
+      }
+    },
+    {
+      "source": {
+        "id": "luminaire_03",
+        "name_fr": "Luminaire technique 03",
+        "category": "21_luminaires",
+        "file": "21_luminaires/luminaire_03.png",
+        "width": 33,
+        "height": 119,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "light_fixture",
+        "pivotNormalized": [
+          0.5,
+          0.9495798319327731
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          288,
+          870,
+          316,
+          985
+        ],
+        "trimRectPx": [
+          0,
+          5,
+          21,
+          112
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "d26d0dcc9a70ae321bed79cd4d916d7ec808c6805c361e8fca3de248a5ecb997"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_03.png",
+        "sha256": "d26d0dcc9a70ae321bed79cd4d916d7ec808c6805c361e8fca3de248a5ecb997",
+        "bytes": 5198
+      }
+    },
+    {
+      "source": {
+        "id": "luminaire_04",
+        "name_fr": "Luminaire technique 04",
+        "category": "21_luminaires",
+        "file": "21_luminaires/luminaire_04.png",
+        "width": 39,
+        "height": 123,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "light_fixture",
+        "pivotNormalized": [
+          0.5,
+          0.9512195121951219
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          316,
+          870,
+          349,
+          985
+        ],
+        "trimRectPx": [
+          2,
+          2,
+          29,
+          113
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "f1f89b61a19c59d82ad4c230b4d4a104c66f15f1ca82502a27cbe38654100f97"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_04.png",
+        "sha256": "f1f89b61a19c59d82ad4c230b4d4a104c66f15f1ca82502a27cbe38654100f97",
+        "bytes": 5262
+      }
+    },
+    {
+      "source": {
+        "id": "luminaire_05",
+        "name_fr": "Luminaire technique 05",
+        "category": "21_luminaires",
+        "file": "21_luminaires/luminaire_05.png",
+        "width": 28,
+        "height": 124,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "light_fixture",
+        "pivotNormalized": [
+          0.5,
+          0.9516129032258065
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          349,
+          870,
+          379,
+          985
+        ],
+        "trimRectPx": [
+          5,
+          3,
+          21,
+          115
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "08e84bf122f573ccf00967a5058ebcab5584e433a51fb4d395c30aba639d3e94"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_05.png",
+        "sha256": "08e84bf122f573ccf00967a5058ebcab5584e433a51fb4d395c30aba639d3e94",
+        "bytes": 2963
+      }
+    },
+    {
+      "source": {
+        "id": "luminaire_06",
+        "name_fr": "Luminaire technique 06",
+        "category": "21_luminaires",
+        "file": "21_luminaires/luminaire_06.png",
+        "width": 27,
+        "height": 124,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "light_fixture",
+        "pivotNormalized": [
+          0.5,
+          0.9516129032258065
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S1",
+        "sourceRectPx": [
+          379,
+          870,
+          400,
+          985
+        ],
+        "trimRectPx": [
+          2,
+          3,
+          17,
+          115
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "063047dc7d8abe56ceb98d11fb94600a4ceb44d7f91828eed5fdda13d991a2f8"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/21_luminaires/luminaire_06.png",
+        "sha256": "063047dc7d8abe56ceb98d11fb94600a4ceb44d7f91828eed5fdda13d991a2f8",
+        "bytes": 2983
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_01",
+        "name_fr": "Glyphe décoratif original 01",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_01.png",
+        "width": 40,
+        "height": 39,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          405,
+          902,
+          446,
+          946
+        ],
+        "trimRectPx": [
+          5,
+          6,
+          33,
+          33
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "2853ca655bda84423cc714d06840d35bee573823b92e66f8cf637e19165f9919",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_01.png",
+        "sha256": "2853ca655bda84423cc714d06840d35bee573823b92e66f8cf637e19165f9919",
+        "bytes": 1890
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_02",
+        "name_fr": "Glyphe décoratif original 02",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_02.png",
+        "width": 28,
+        "height": 41,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          446,
+          902,
+          487,
+          946
+        ],
+        "trimRectPx": [
+          11,
+          7,
+          27,
+          36
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "118cf5967dc9ce4c68fefe2a59417f7f15e35418d5f35dd1a7c5631490aa4d02",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_02.png",
+        "sha256": "118cf5967dc9ce4c68fefe2a59417f7f15e35418d5f35dd1a7c5631490aa4d02",
+        "bytes": 1368
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_03",
+        "name_fr": "Glyphe décoratif original 03",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_03.png",
+        "width": 29,
+        "height": 42,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          488,
+          902,
+          531,
+          946
+        ],
+        "trimRectPx": [
+          8,
+          6,
+          25,
+          36
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "0fecbd84fcbff4f70f4892fb349c5c8cba0be98ba3f54a73fd8ad4883cb9ca51",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_03.png",
+        "sha256": "0fecbd84fcbff4f70f4892fb349c5c8cba0be98ba3f54a73fd8ad4883cb9ca51",
+        "bytes": 1414
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_04",
+        "name_fr": "Glyphe décoratif original 04",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_04.png",
+        "width": 34,
+        "height": 40,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          532,
+          902,
+          574,
+          946
+        ],
+        "trimRectPx": [
+          1,
+          6,
+          23,
+          34
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "6667db2641181f1d0a464c5913ef4ad105761f87a1203fd06cc70b260a6a4f31",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_04.png",
+        "sha256": "6667db2641181f1d0a464c5913ef4ad105761f87a1203fd06cc70b260a6a4f31",
+        "bytes": 1635
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_05",
+        "name_fr": "Glyphe décoratif original 05",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_05.png",
+        "width": 38,
+        "height": 51,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          574,
+          902,
+          617,
+          946
+        ],
+        "trimRectPx": [
+          2,
+          5,
+          28,
+          44
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "88276fde626a0ab336b66c4b18907e3ebf088f06508b7ed3e0576dc85f4c9d6f",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_05.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_05.png",
+        "sha256": "88276fde626a0ab336b66c4b18907e3ebf088f06508b7ed3e0576dc85f4c9d6f",
+        "bytes": 1769
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_06",
+        "name_fr": "Glyphe décoratif original 06",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_06.png",
+        "width": 40,
+        "height": 51,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          619,
+          902,
+          665,
+          946
+        ],
+        "trimRectPx": [
+          3,
+          5,
+          31,
+          44
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "337e72438090b1a061baa76c78a9d66bb70d81e004d7c81a773f7657f5b344a3",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_06.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_06.png",
+        "sha256": "337e72438090b1a061baa76c78a9d66bb70d81e004d7c81a773f7657f5b344a3",
+        "bytes": 1611
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_07",
+        "name_fr": "Glyphe décoratif original 07",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_07.png",
+        "width": 53,
+        "height": 50,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          405,
+          947,
+          446,
+          986
+        ],
+        "trimRectPx": [
+          0,
+          1,
+          41,
+          39
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "1f20d9a781a018d38487b3aff2311b7b6b89a27207baef71d8469b1914e7a396",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_07.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_07.png",
+        "sha256": "1f20d9a781a018d38487b3aff2311b7b6b89a27207baef71d8469b1914e7a396",
+        "bytes": 2064
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_08",
+        "name_fr": "Glyphe décoratif original 08",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_08.png",
+        "width": 53,
+        "height": 51,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          446,
+          947,
+          487,
+          986
+        ],
+        "trimRectPx": [
+          0,
+          0,
+          41,
+          39
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "1da2e6d2750cf50ca084d1e80156e8cb050aee1979997e229a74a17cba01ea5a",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_08.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_08.png",
+        "sha256": "1da2e6d2750cf50ca084d1e80156e8cb050aee1979997e229a74a17cba01ea5a",
+        "bytes": 1674
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_09",
+        "name_fr": "Glyphe décoratif original 09",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_09.png",
+        "width": 55,
+        "height": 51,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          488,
+          947,
+          531,
+          986
+        ],
+        "trimRectPx": [
+          0,
+          0,
+          43,
+          39
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "afcf40420f861286117a0e5cb349465f3710d74e4e66393aee3c1495e2525cb5",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_09.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_09.png",
+        "sha256": "afcf40420f861286117a0e5cb349465f3710d74e4e66393aee3c1495e2525cb5",
+        "bytes": 1648
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_10",
+        "name_fr": "Glyphe décoratif original 10",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_10.png",
+        "width": 54,
+        "height": 51,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          532,
+          947,
+          574,
+          986
+        ],
+        "trimRectPx": [
+          0,
+          0,
+          42,
+          39
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "461cdb58cfc73afb8e2c7bbead44ce0f0470f54c6c1b1e6ef907480a2dc775f4",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_10.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_10.png",
+        "sha256": "461cdb58cfc73afb8e2c7bbead44ce0f0470f54c6c1b1e6ef907480a2dc775f4",
+        "bytes": 1667
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_11",
+        "name_fr": "Glyphe décoratif original 11",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_11.png",
+        "width": 55,
+        "height": 51,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          574,
+          947,
+          617,
+          986
+        ],
+        "trimRectPx": [
+          0,
+          0,
+          43,
+          39
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "620aa2c48e946b2300a1417b73dc7b63d6a9117658243c59fa55cfa151bcb3d3",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_11.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_11.png",
+        "sha256": "620aa2c48e946b2300a1417b73dc7b63d6a9117658243c59fa55cfa151bcb3d3",
+        "bytes": 1324
+      }
+    },
+    {
+      "source": {
+        "id": "glyphe_decoratif_12",
+        "name_fr": "Glyphe décoratif original 12",
+        "category": "22_glyphes",
+        "file": "22_glyphes/glyphe_decoratif_12.png",
+        "width": 58,
+        "height": 51,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "emissive_decal",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          619,
+          947,
+          665,
+          986
+        ],
+        "trimRectPx": [
+          0,
+          0,
+          46,
+          39
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "a588b5616d6fa52ed0ceae2d02f3f4ea277d999e40a16763e6767e6e6450300d",
+        "loreNote": "Motif décoratif original ; aucune traduction canonique revendiquée."
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_12.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/22_glyphes/glyphe_decoratif_12.png",
+        "sha256": "a588b5616d6fa52ed0ceae2d02f3f4ea277d999e40a16763e6767e6e6450300d",
+        "bytes": 1936
+      }
+    },
+    {
+      "source": {
+        "id": "plaque_glyphes_01",
+        "name_fr": "Plaque de glyphes rouges 01",
+        "category": "23_plaques_glyphes",
+        "file": "23_plaques_glyphes/plaque_glyphes_01.png",
+        "width": 46,
+        "height": 103,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "wall_decor",
+        "pivotNormalized": [
+          0.5,
+          0.941747572815534
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1323,
+          449,
+          1367,
+          552
+        ],
+        "trimRectPx": [
+          7,
+          9,
+          41,
+          100
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "33486492f4a91d8a40748cc59252f188d783b0e65dcdb3fc2a189dfc435b8c32"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/23_plaques_glyphes/plaque_glyphes_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/23_plaques_glyphes/plaque_glyphes_01.png",
+        "sha256": "33486492f4a91d8a40748cc59252f188d783b0e65dcdb3fc2a189dfc435b8c32",
+        "bytes": 6957
+      }
+    },
+    {
+      "source": {
+        "id": "plaque_glyphes_02",
+        "name_fr": "Plaque de glyphes rouges 02",
+        "category": "23_plaques_glyphes",
+        "file": "23_plaques_glyphes/plaque_glyphes_02.png",
+        "width": 47,
+        "height": 104,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "wall_decor",
+        "pivotNormalized": [
+          0.5,
+          0.9423076923076923
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1370,
+          449,
+          1420,
+          552
+        ],
+        "trimRectPx": [
+          8,
+          9,
+          43,
+          101
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "5344590b89a4fdaa859a34d543b6c5bc07b63ea4dfa5a373e10390256b63ff03"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/23_plaques_glyphes/plaque_glyphes_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/23_plaques_glyphes/plaque_glyphes_02.png",
+        "sha256": "5344590b89a4fdaa859a34d543b6c5bc07b63ea4dfa5a373e10390256b63ff03",
+        "bytes": 7094
+      }
+    },
+    {
+      "source": {
+        "id": "plaque_glyphes_03",
+        "name_fr": "Plaque de glyphes rouges 03",
+        "category": "23_plaques_glyphes",
+        "file": "23_plaques_glyphes/plaque_glyphes_03.png",
+        "width": 47,
+        "height": 103,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "wall_decor",
+        "pivotNormalized": [
+          0.5,
+          0.941747572815534
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1421,
+          449,
+          1470,
+          552
+        ],
+        "trimRectPx": [
+          5,
+          9,
+          40,
+          100
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "13aab75722b6fadf9f6f7db1ad4f557c9e1cbca4b01a8ba50d41336fa0301f9f"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/23_plaques_glyphes/plaque_glyphes_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/23_plaques_glyphes/plaque_glyphes_03.png",
+        "sha256": "13aab75722b6fadf9f6f7db1ad4f557c9e1cbca4b01a8ba50d41336fa0301f9f",
+        "bytes": 7159
+      }
+    },
+    {
+      "source": {
+        "id": "plaque_glyphes_04",
+        "name_fr": "Plaque de glyphes rouges 04",
+        "category": "23_plaques_glyphes",
+        "file": "23_plaques_glyphes/plaque_glyphes_04.png",
+        "width": 47,
+        "height": 103,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "wall_decor",
+        "pivotNormalized": [
+          0.5,
+          0.941747572815534
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1470,
+          449,
+          1523,
+          552
+        ],
+        "trimRectPx": [
+          6,
+          9,
+          41,
+          100
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "5cdf222cac1fa3ba8cdb09f14cd5df2589613dce3bd2d0d7cfc46948998728b5"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/23_plaques_glyphes/plaque_glyphes_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/23_plaques_glyphes/plaque_glyphes_04.png",
+        "sha256": "5cdf222cac1fa3ba8cdb09f14cd5df2589613dce3bd2d0d7cfc46948998728b5",
+        "bytes": 7273
+      }
+    },
+    {
+      "source": {
+        "id": "accessoire_technique_01",
+        "name_fr": "Petit réceptacle fermé",
+        "category": "24_accessoires_techniques",
+        "file": "24_accessoires_techniques/accessoire_technique_01.png",
+        "width": 52,
+        "height": 79,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9240506329113924
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          704,
+          786,
+          752,
+          868
+        ],
+        "trimRectPx": [
+          5,
+          10,
+          45,
+          77
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "2b8fb13870b345700146ce3cf646ee075036699d579a8d1f360b61d6f81a15a5"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/24_accessoires_techniques/accessoire_technique_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/24_accessoires_techniques/accessoire_technique_01.png",
+        "sha256": "2b8fb13870b345700146ce3cf646ee075036699d579a8d1f360b61d6f81a15a5",
+        "bytes": 6159
+      }
+    },
+    {
+      "source": {
+        "id": "accessoire_technique_02",
+        "name_fr": "Borne technique étroite",
+        "category": "24_accessoires_techniques",
+        "file": "24_accessoires_techniques/accessoire_technique_02.png",
+        "width": 41,
+        "height": 97,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9381443298969072
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          752,
+          770,
+          800,
+          868
+        ],
+        "trimRectPx": [
+          7,
+          8,
+          36,
+          93
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "7b28e608a367ae434a39e2e06b1cd975460da68a78db65791c3182fd1957c217"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/24_accessoires_techniques/accessoire_technique_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/24_accessoires_techniques/accessoire_technique_02.png",
+        "sha256": "7b28e608a367ae434a39e2e06b1cd975460da68a78db65791c3182fd1957c217",
+        "bytes": 5368
+      }
+    },
+    {
+      "source": {
+        "id": "accessoire_technique_03",
+        "name_fr": "Tambour technique bas",
+        "category": "24_accessoires_techniques",
+        "file": "24_accessoires_techniques/accessoire_technique_03.png",
+        "width": 59,
+        "height": 77,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.922077922077922
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          799,
+          790,
+          852,
+          868
+        ],
+        "trimRectPx": [
+          1,
+          6,
+          48,
+          71
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "89a1404c3052d5232c926c58a41e77d99606dea7872297f65280fb3aa7db78b7"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/24_accessoires_techniques/accessoire_technique_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/24_accessoires_techniques/accessoire_technique_03.png",
+        "sha256": "89a1404c3052d5232c926c58a41e77d99606dea7872297f65280fb3aa7db78b7",
+        "bytes": 6170
+      }
+    },
+    {
+      "source": {
+        "id": "accessoire_technique_04",
+        "name_fr": "Borne mécanique avec collier",
+        "category": "24_accessoires_techniques",
+        "file": "24_accessoires_techniques/accessoire_technique_04.png",
+        "width": 55,
+        "height": 95,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "decor",
+        "pivotNormalized": [
+          0.5,
+          0.9368421052631579
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S4",
+        "sourceRectPx": [
+          1022,
+          769,
+          1077,
+          869
+        ],
+        "trimRectPx": [
+          9,
+          11,
+          52,
+          94
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": true,
+        "sha256": "21154ff23fe8d7a06f56773ce58910ed658d2f6b93c17828ba8bf462c34abe3d"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/24_accessoires_techniques/accessoire_technique_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/24_accessoires_techniques/accessoire_technique_04.png",
+        "sha256": "21154ff23fe8d7a06f56773ce58910ed658d2f6b93c17828ba8bf462c34abe3d",
+        "bytes": 6645
+      }
+    },
+    {
+      "source": {
+        "id": "icone_01",
+        "name_fr": "Symbole d’interaction",
+        "category": "25_icones",
+        "file": "25_icones/icone_01.png",
+        "width": 35,
+        "height": 56,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "ui",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          947,
+          846,
+          989,
+          901
+        ],
+        "trimRectPx": [
+          8,
+          6,
+          31,
+          50
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "02ea17b4962d63a6007c008cb5cc945e54f11eb162dcdf8192bda333803018f8"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/25_icones/icone_01.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/25_icones/icone_01.png",
+        "sha256": "02ea17b4962d63a6007c008cb5cc945e54f11eb162dcdf8192bda333803018f8",
+        "bytes": 2260
+      }
+    },
+    {
+      "source": {
+        "id": "icone_02",
+        "name_fr": "Icône de main",
+        "category": "25_icones",
+        "file": "25_icones/icone_02.png",
+        "width": 59,
+        "height": 57,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "ui",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          1011,
+          846,
+          1068,
+          901
+        ],
+        "trimRectPx": [
+          5,
+          5,
+          52,
+          50
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "8c70152d7c90c1954a345b8e6c0ddf4fa94f4f94f1e844ac33ace513d720073d"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/25_icones/icone_02.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/25_icones/icone_02.png",
+        "sha256": "8c70152d7c90c1954a345b8e6c0ddf4fa94f4f94f1e844ac33ace513d720073d",
+        "bytes": 5708
+      }
+    },
+    {
+      "source": {
+        "id": "icone_03",
+        "name_fr": "Icône de support",
+        "category": "25_icones",
+        "file": "25_icones/icone_03.png",
+        "width": 60,
+        "height": 57,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "ui",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          1081,
+          846,
+          1138,
+          901
+        ],
+        "trimRectPx": [
+          0,
+          5,
+          48,
+          50
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "7fa3b9b881c9bd49b90598f58777c6369e2889b229f7bc3af8f42e6bcb98f13d"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/25_icones/icone_03.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/25_icones/icone_03.png",
+        "sha256": "7fa3b9b881c9bd49b90598f58777c6369e2889b229f7bc3af8f42e6bcb98f13d",
+        "bytes": 5717
+      }
+    },
+    {
+      "source": {
+        "id": "icone_04",
+        "name_fr": "Icône de fixation",
+        "category": "25_icones",
+        "file": "25_icones/icone_04.png",
+        "width": 59,
+        "height": 57,
+        "format": "PNG_RGBA",
+        "transparentBackground": true,
+        "emptyDisplay": false,
+        "role": "ui",
+        "pivotNormalized": [
+          0.5,
+          0.5
+        ],
+        "paddingPx": 6,
+        "sourceResolution": "native_crop_no_upscale",
+        "sourceSheet": "S2",
+        "sourceRectPx": [
+          1141,
+          846,
+          1201,
+          902
+        ],
+        "trimRectPx": [
+          6,
+          5,
+          53,
+          50
+        ],
+        "collision": null,
+        "collisionAuthoringRequired": false,
+        "sha256": "20df9ed88c202093c1a873c725056c9d07eed1db5ab8c5b54e10fec6fe477984"
+      },
+      "installed": {
+        "path": "public/game/imports/archive-recovery-20261204/trophy-gallery/25_icones/icone_04.png",
+        "src": "/game/imports/archive-recovery-20261204/trophy-gallery/25_icones/icone_04.png",
+        "sha256": "20df9ed88c202093c1a873c725056c9d07eed1db5ab8c5b54e10fec6fe477984",
+        "bytes": 5797
+      }
+    }
+  ],
+  "sourceDocuments": [
+    {
+      "archivePath": "Yautja_Galerie_Trophees_Sprites_Independants_V1/INTEGRATION_CODEX.md",
+      "path": "production/archive-recovery-20261204/trophy-gallery-source/INTEGRATION_CODEX.md",
+      "sha256": "1a7fcf58e1c28ea7a6f4e06b6834f98233437d18af3d2ae6a8381fb1a37a828a",
+      "bytes": 4285
+    },
+    {
+      "archivePath": "Yautja_Galerie_Trophees_Sprites_Independants_V1/LISEZ_MOI.md",
+      "path": "production/archive-recovery-20261204/trophy-gallery-source/LISEZ_MOI.md",
+      "sha256": "93e9e7b79f4c31c3d088dbe766d177c989390391fb175cf3d9eb8b49ea37ec19",
+      "bytes": 4212
+    },
+    {
+      "archivePath": "Yautja_Galerie_Trophees_Sprites_Independants_V1/QA_ASSETS.json",
+      "path": "production/archive-recovery-20261204/trophy-gallery-source/QA_ASSETS.json",
+      "sha256": "a2be9a4ab53c3c82e9fb95187d4fe39bb5d8808956f51513281e1a368d7a0f86",
+      "bytes": 39717
+    },
+    {
+      "archivePath": "Yautja_Galerie_Trophees_Sprites_Independants_V1/SHA256SUMS.txt",
+      "path": "production/archive-recovery-20261204/trophy-gallery-source/SHA256SUMS.txt",
+      "sha256": "89c101960fd540633f864c79557d76da8a79a6eec0561ec5eceb9346c91f3056",
+      "bytes": 13458
+    },
+    {
+      "archivePath": "Yautja_Galerie_Trophees_Sprites_Independants_V1/catalogue.html",
+      "path": "production/archive-recovery-20261204/trophy-gallery-source/catalogue.html",
+      "sha256": "309c9371fb60f473b75973fac244537646ae4d024e5df959ecb802bcd8fa4581",
+      "bytes": 70250
+    },
+    {
+      "archivePath": "Yautja_Galerie_Trophees_Sprites_Independants_V1/manifest.json",
+      "path": "production/archive-recovery-20261204/trophy-gallery-source/manifest.json",
+      "sha256": "dd1bfabbb3e6f18e0b3aad29889873092721da8de10af1bf372a6ba1bbb82499",
+      "bytes": 112922
+    }
+  ]
+}

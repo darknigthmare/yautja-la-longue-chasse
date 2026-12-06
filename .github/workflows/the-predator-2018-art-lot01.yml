@@ -7,6 +7,9 @@ on:
     paths:
       - 'dlc/the-predator-2018/**'
       - '.github/workflows/the-predator-2018-art-lot01.yml'
+      - 'docs/qa/current-integration-20261103/runtime-inputs.json'
+      - '.vercelignore'
+      - 'tsconfig.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -69,14 +72,29 @@ jobs:
           for asset in missing['priorityLot']:
               assert asset['status'] == 'draft-generated-not-approved'
               assert (root/'production'/asset['file']).is_file()
-          pinned = json.loads(pathlib.Path('docs/qa/current-integration-20261103/runtime-inputs.json').read_text())
+          inventory_path = pathlib.Path('docs/qa/current-integration-20261103/runtime-inputs.json')
+          inventory_raw = inventory_path.read_bytes()
+          pinned = json.loads(inventory_raw)
           by_path = {entry['path']: entry for entry in pinned['entries']}
           assert len(by_path) == len(pinned['entries']) == pinned['files'], 'Runtime input inventory count or path uniqueness mismatch'
+          transition = json.loads((root/'production/integration-20261204/runtime-config-pin.json').read_text())
+          assert transition['schema'] == 'yautja.the-predator-2018.runtime-config-pin.v1', 'Unexpected runtime config pin schema'
+          assert transition['path'] == '.vercelignore', 'Only the dated .vercelignore pin may differ from the historical inventory'
+          inventory_pin = transition['historicalInventory']
+          assert inventory_pin['path'] == inventory_path.as_posix(), 'Historical inventory path mismatch'
+          assert inventory_pin['bytes'] == len(inventory_raw) and inventory_pin['sha256'] == hashlib.sha256(inventory_raw).hexdigest(), 'Historical runtime inventory changed'
+          assert inventory_pin['gitBlobSha1'] == hashlib.sha1(b'blob '+str(len(inventory_raw)).encode()+b'\0'+inventory_raw).hexdigest(), 'Historical inventory Git blob mismatch'
+          assert transition['historicalPin'] == by_path['.vercelignore'], 'Historical .vercelignore pin changed'
+          assert transition['currentPin']['path'] == '.vercelignore', 'Current config pin path mismatch'
           for name in ('.vercelignore','tsconfig.json'):
               assert name in by_path, f'Runtime input absent from inventory: {name}'
-              entry = by_path[name]
-              raw = pathlib.Path(name).read_bytes()
+              entry = transition['currentPin'] if name == '.vercelignore' else by_path[name]
+              path = pathlib.Path(name)
+              assert path.is_file() and not path.is_symlink(), f'Runtime input must be a regular file: {name}'
+              raw = path.read_bytes()
               assert entry['bytes'] == len(raw) and entry['sha256'] == hashlib.sha256(raw).hexdigest(), f'Runtime input pin mismatch: {name}'
+              if name == '.vercelignore':
+                  assert entry['gitBlobSha1'] == hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(), 'Current .vercelignore Git blob mismatch'
           for name in ('verify_recovery.py','run_recovery_qa.py'):
               ast.parse((root/'tools'/name).read_text(),filename=name)
-          print('PASS: 63 recovered files, 51 unchanged v0.5 members, 4 decoded PNGs, 2 individual candidate sprites, 2 updated config inventory entries. No 1:1 or runtime integration certification.')
+          print('PASS: 4 decoded PNGs, 2 individual candidate sprites, 2 exact current config pins, historical inventory preserved. No 1:1 or runtime integration certification.')

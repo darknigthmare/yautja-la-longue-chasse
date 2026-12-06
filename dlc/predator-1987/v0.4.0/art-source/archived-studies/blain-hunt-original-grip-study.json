@@ -1,0 +1,27 @@
+{
+  "id": "blain-hunt-original-grip-study",
+  "status": "superseded-visual-study",
+  "runtimeIntegrated": false,
+  "countedInAssetManifest": false,
+  "reason": "Étude antérieure de Blain en tenue de traque, retrouvée parmi les sorties générées. La main de soutien repose sur les canons du minigun; la provenance de blain-hunt documente sa correction vers la poignée inférieure. Conservée pour récupération complète, hors chargement du jeu.",
+  "generator": "image_gen.imagegen (attested by the input path in the succeeding sprite edit history)",
+  "provenanceEvidence": "../blain-hunt.json",
+  "sourceBasename": "exec-0535c034-f691-4f4c-ac77-bdd02f099fd2.png",
+  "output": "blain-hunt-original-grip-study.png",
+  "replacedBy": "../../assets/blain-hunt.png",
+  "sha256": "46f97682cf13b63b84417077b7a6493cf3287fa6692c034c1e0f92781b2e6972",
+  "bytes": 2194699,
+  "technicalObservation": {
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      254
+    ]
+  },
+  "sourcePromptStatus": "The preceding generation request is recorded in ../blain-hunt.json; exact independent receipt for this intermediate output was not recovered.",
+  "pixelEdits": [],
+  "humanArtisticValidation": false,
+  "canonical1to1Validated": false
+}

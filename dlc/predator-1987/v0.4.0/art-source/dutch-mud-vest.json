@@ -1,0 +1,40 @@
+{
+  "id": "dutch-mud-vest",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create ONE isolated full-body 2D game character sprite of Arnold Schwarzenegger as Dutch during his FIRST mud camouflage after the waterfall, from Predator (1987). Match the attached real film frames precisely on the critical costume: DUTCH IS STILL WEARING HIS UTILITY VEST with front flap pockets over his bare chest. The thick grey-brown river mud covers vest, flap pockets, face, neck and bare muscular arms. Do not remove the vest or replace it with a naked sculpted chest. Mud obscures most of the dark vest color but its rectangular pockets and open V front remain visibly shaped as in frame525. Original short wet hair, recognizable original Dutch face, muscular shoulders and arms, olive/camouflage military trousers and combat boots also very muddy. No weapon, no shirt beneath vest, no modern tactical additions. One calm alert standing survival pose, shallow three-quarter view facing screen right, bare muddy hands, complete body and both feet visible with transparent margin. The full standing lower body is conservatively reconstructed from his film uniform. Detailed faithful hand-painted semi-realistic 2D game sprite with restrained fine pixel texture, crisp silhouette, soft neutral light revealing thick lumpy mud. Transparent alpha background only. No roots, river, bank, floor, shadow, black halo, fog, text, border, second pose or animation strip. A single static pose.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-499.jpg",
+      "filename": "predator1-bluray-499.jpg",
+      "sha256": "49c98a6fd6972c65f29730e4ea4755307a4acdda368b0e6c733f4eeef822acfb"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-525.jpg",
+      "filename": "predator1-bluray-525.jpg",
+      "sha256": "2764a9e8fdf4b870f3ce727d3877e028ef80d04164370d8f80e237d0c55ca51c"
+    }
+  ],
+  "file": "assets/dutch-mud-vest.png",
+  "generatedSourceBasename": "exec-c2a7d74d-07e5-4d3b-b598-90d3451e04eb.png",
+  "sha256": "75a0af0908a156953e8984acc65b7945b38cd11e24dac44842b14a5952af7e48",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 220,
+    "y": 16,
+    "width": 564,
+    "height": 1511
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": []
+}

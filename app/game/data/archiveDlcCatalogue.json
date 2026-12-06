@@ -1,0 +1,9 @@
+[
+  { "id": "predator-1987", "chronicleId": "predator", "version": "0.4.0-candidate.6", "sourceRoot": "dlc/predator-1987/v0.4.0", "entry": "JOUER_PREDATOR_1987.html", "include": [] },
+  { "id": "predator-2-1990", "chronicleId": "predator-2", "version": "0.3.0", "sourceRoot": "dlc/predator-2-1990/v0.3.0", "entry": "JOUER_PREDATOR_2_V0_3.html", "include": ["assets"], "assetOverlays": [{ "sourceRoot": "dlc/predator-2-1990/recovered-art-v0.2.0", "include": ["assets"] }], "delegatedActions": true },
+  { "id": "avp-2004-predator", "chronicleId": "avp", "version": "0.5.0", "sourceRoot": "dlc/avp-2004-predator/v0.5.0", "entry": "JOUER_AVP_PREDATOR_V0_5.html", "include": ["src", "assets"] },
+  { "id": "avpr-wolf", "chronicleId": "avp-requiem", "version": "0.7.0-candidate.1", "sourceRoot": "dlc/avpr-wolf/v0.7.0-candidate.1/src/dlc/avpr-wolf", "entry": "index.html", "include": ["data.js", "game.js", "style.css", "assets"] },
+  { "id": "the-predator-2018", "chronicleId": "the-predator", "version": "0.5.0-candidate.1", "sourceRoot": "dlc/the-predator-2018/web", "entry": "index.html", "include": ["data.js", "game.js", "style.css"] },
+  { "id": "jim-hopper", "chronicleId": "jim-hopper", "version": "0.5.0", "sourceRoot": "dlc/jim-hopper/v0.5.0/src", "entry": "index.html", "include": ["data.js", "game.js", "style.css"], "virtualDateNow": true },
+  { "id": "killer-of-killers", "chronicleId": "killer-of-killers", "version": "0.5.0", "sourceRoot": "dlc/killer-of-killers/v0.5.0/runtime", "entry": "index.html", "include": ["src", "assets"], "assetOverlays": [{ "sourceRoot": "dlc/killer-of-killers/recovered-art-through-v0.4.0", "include": ["assets"] }] }
+]

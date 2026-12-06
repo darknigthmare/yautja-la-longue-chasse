@@ -1,0 +1,20 @@
+Valkyrie — Les rivages de la gloire
+
+Installer ce dossier dans DLC/ThePIT/pit-valkyrie/. Nécessite la mise à jour PIT DLC v1 du jeu.
+
+Les boucliers frappent les pieux du rivage. Valkyrie vient éprouver ceux qui ont voulu transformer une chasse en légende.
+
+SCÈNES
+Grève des drakkars — Rivage nordique original, époque des raids évoqués par la biographie.
+Parvis du grand hall — Parvis d’un hall de bois relié à la grève par le même chemin.
+
+DÉFIS
+Épreuve du rivage : Remporter un match complet avec Valkyrie.
+Tenir le passage : Remporter le match complet après trois touches de technique confirmées.
+Gloire sans faille : Remporter le match entier sans perdre de vie ni concéder de manche.
+
+La biographie officielle d’IllFonic lie Valkyrie aux guerriers nordiques et à un marteau à deux mains. Les deux lieux sont entièrement originaux d’après cette biographie, pas des cartes officielles de Hunting Grounds. Le kit actuel de THE PIT à lance reste une adaptation et ne doit pas être présenté comme son arsenal canonique.
+
+Les dessins et mouvements du combattant reprennent le lot V42 existant. Les états sans animation complète conservent sa pose de repli. Les scènes sont des adaptations originales pour le combat latéral, pas des relevés 1:1.
+
+Retirer le pack rend son contenu indisponible ; la progression sauvegardée reste conservée.

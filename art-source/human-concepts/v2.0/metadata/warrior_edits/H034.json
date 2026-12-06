@@ -1,0 +1,19 @@
+{
+  "id": "H034",
+  "edit_type": "weapon_added_full_body",
+  "mode": "builtin_image_gen",
+  "prompt": "Use case: precise-object-edit, identity-preserve. Image 1 is the full-body edit target Sira du Grenier H034. Image 2 is the exact face and upper-clothing reference portrait. Produce ONE revised full-body photograph. Replace ONLY her plain walking staff with a clearly recognizable practical iron spear: wooden shaft held in the same hand, butt resting on the ground, simple dark iron leaf-shaped spearhead rising to about the height of her head and entirely contained in the image. Plausible weapon of a Sahelian caravan guard circa 990, no ornate fantasy decoration. Preserve exactly her face, age, skin tone, expression, mustard head wrap, striped blue and rust clothing, belt pouches and dagger, sandals, body build, pose, clothing neckline and shoulders. No extra chest strap, no armour, no new accessories. Keep the muted olive studio backdrop, soft natural side lighting, realistic texture, vertical full-body composition, entire head and feet and spear with generous margin. Natural grip; no blood, action violence, text, logos, frames, collages or additional people.\n",
+  "reference_images": [
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H034_full_body.png",
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H034_portrait.png"
+  ],
+  "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-22d05f46-b84d-49b7-9fe2-5149960bf4c1.png",
+  "output_file": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H034_full_body.png",
+  "width": 1024,
+  "height": 1536,
+  "bytes": 2065870,
+  "sha256": "d2d6543ce0b7f858feb2f1e8224dafefd0d8e51c4e81a30a4daadd8edf29019b",
+  "portrait_preserved": true,
+  "portrait_sha256": "26861ec3af650ea18b0c39adad997dcecb28b0961936277b97c9e95f77a82ac6",
+  "visual_check": "passed: staff replaced by iron spear, full spearhead and feet visible with margin; exact face, head wrap, clothing, belt and background preserved; portrait consistent."
+}

@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "checks": [
+    "customisation-filter-66-native-image-loaded",
+    "homeworld-filter-150",
+    "kennels-sector-50",
+    "pagination-next",
+    "identity-search",
+    "shortcut-clears-previous-filters",
+    "trophy-gallery-128-native-small-png",
+    "pit-12-static-references-native-png",
+    "escape-closes-panel"
+  ],
+  "pageErrors": [],
+  "scope": "Actual existing library component and selected public PNGs in an isolated browser harness; full game navigation not exercised.",
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "date": "2026-12-04",
+  "selectedRecords": 356,
+  "packs": {
+    "customisation": 66,
+    "homeworld": 150,
+    "trophyGallery": 128,
+    "pitReferences": 12
+  },
+  "runner": "scripts/qa-archive-recovery-gallery-20261204.mjs",
+  "browser": "Chromium executable supplied by CHROMIUM_EXECUTABLE",
+  "tests": {
+    "sourceLibrary": {
+      "file": "tests/archive-recovery-20261204.test.mjs",
+      "passed": 8,
+      "failed": 0
+    },
+    "troisCendres": {
+      "files": [
+        "tests/trois-cendres-campaign.test.mjs",
+        "tests/trois-cendres-contracts.test.mjs",
+        "tests/trois-cendres-archive-recovery-20261204.test.mjs"
+      ],
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "browserScenarios": 2
+    }
+  },
+  "scopedTypeScript": {
+    "diagnostics": 0,
+    "files": [
+      "app/game/systems/recentSpriteLibraryV85.ts",
+      "app/game/systems/recentSpriteCodexV85.ts",
+      "app/game/RecentSpriteLibraryV85.tsx"
+    ],
+    "nextGlobalCssTypes": true
+  },
+  "scopedEslint": {
+    "exitCode": 0,
+    "files": [
+      "app/game/RecentSpriteLibraryV85.tsx",
+      "app/game/systems/recentSpriteLibraryV85.ts",
+      "app/game/systems/recentSpriteCodexV85.ts"
+    ]
+  },
+  "visualReview": {
+    "screensOpened": [
+      "customisation",
+      "homeworld",
+      "trophy-gallery",
+      "pit-references"
+    ],
+    "scope": "Native originals visible with metadata in the actual isolated library panel; no artistic or rig validation."
+  }
+}

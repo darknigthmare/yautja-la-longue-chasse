@@ -1,0 +1,32 @@
+{
+  "id": "H033",
+  "full_body_prompt": "Use case: historical-scene. Asset type: standalone individual full-body photographic character reference for a science-fiction hunting game. Create ONE photorealistic original adult human, entire figure visible from top of head to soles of feet, including hands and period equipment. Vertical 2:3 composition with generous empty margins above head and below feet, no cropping of body or equipment. Dark muted olive-gray seamless studio background, subtle grounding shadow, soft readable cinematic side lighting, natural colors, exceptionally real skin and textile detail, no beauty retouching. Outfit and carried equipment plausible to the date and region in the dossier. This person has been abducted in ordinary period clothes: no futuristic devices, no alien armor. Distinctive believable facial anatomy, practical hairstyle, natural imperfections, expressive alert gaze. No celebrities, text, writing, watermark, logos, frame, grid, collage, gore, additional people. Dossier: {\"age\":34,\"alliance\":\"Il accorde sa confiance par services successifs et refuse de promettre un trajet non vérifié.\",\"behavior\":\"Il privilégie les boucles discrètes, mais ses charges l’obligent à s’arrêter avant les grandes remontées.\",\"era\":\"Vers 960\",\"escape\":\"Il teste les chemins avec une charge avant le déplacement des composants.\",\"gear\":\"Bandeau de portage, couteau de pierre, gourde\",\"id\":\"H033\",\"name\":\"Yax le Porteur\",\"origin\":\"Basses terres mayas, péninsule du Yucatán\",\"role\":\"Porteur entre communautés\",\"story\":\"Il connaît des chemins délaissés depuis plusieurs générations. Il veut rentrer avant que sa sœur ne parte sans ses nouvelles.\",\"trophy\":\"Figurine d’argile enveloppée dans un tissu\"}. Specific appearance: 34-year-old Maya man from Yucatán, compact powerful shoulders and strong legs, brown skin, broad cheekbones, deep-set brown eyes, straight black hair tied back. Modest practical undyed cotton tunic and knee-length wrap, woven belt, simple sandals, traditional forehead carrying strap attached to a woven pack frame, stone knife in a fiber sheath and gourd water vessel. No royal feathers or ceremonial crown.",
+  "portrait_prompt": "Use case: identity-preserve. Input image is the identity and outfit reference. Create ONE separate square photorealistic head-and-shoulders portrait of this exact adult character. Preserve exactly face shape, age, skin tone, eyes, hair, facial hair, scars, costume neck and upper shoulders from the reference. Dark muted olive-gray seamless studio background, same soft readable cinematic side lighting and natural colors, highly detailed natural skin, realistic photographic proportions. Head fully visible with margin above hair, both shoulders visible, direct attentive gaze. Frame as square close portrait, head occupying about 55 percent image height. No text, labels, logos, collage, border, additional people, or invented costume. Character: Yax le Porteur, age 34.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Massue de guerre en bois dur",
+    "edits": [
+      {
+        "id": "H033",
+        "edit_type": "weapon_added_full_body",
+        "mode": "builtin_image_gen",
+        "prompt": "Use case: identity-preserve, precise-object-edit. Image 1 is the full-body edit target, Yax le Porteur H033; Image 2 is his exact portrait identity reference. Make ONE revised full-body studio photograph of this same fictional adult Maya man, circa 960. Lower one of the hands currently holding a pack strap so it naturally holds a compact heavy hardwood war club beside his thigh, club head lowered and fully visible. The club is a plain practical solid wood weapon with a distinct widened striking head, period-plausible, not a modern baton, not a stone-age caricature, no metal studs. Keep the other hand on his original carrying strap. Preserve his precise face, hair bun, woven forehead band, skin texture, build, beige sleeveless tunic, woven sash, sandals, stone belt knife, gourd, pack, existing straps, upper neckline and shoulders. No new chest strap, armour, jewellery or other props. Preserve olive studio background, subdued colours and soft realistic lighting. Entire head, feet and club stay within the original vertical composition with margin. Anatomically natural single weapon grip; no action violence, blood, text, logo, collage or duplicate person.\n",
+        "reference_images": [
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H033_full_body.png",
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H033_portrait.png"
+        ],
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-7f3479de-85e6-46d5-81fe-e7ae9400bce6.png",
+        "output_file": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H033_full_body.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1873684,
+        "sha256": "8478a52c384a3fc2c062829e5c324161d05a836071640987669138238a6124c3",
+        "portrait_preserved": true,
+        "portrait_sha256": "38ee170b43c7a9f5fff683f8e1fe422334f94a3ea364da5de3dae25a05909e17",
+        "visual_check": "passed: solid hardwood war club visible, lowered grip natural; full figure; face, hair, forehead band, pack straps and tunic remain consistent with portrait; no extra chest strap."
+      }
+    ],
+    "full_body_current": "full_body/H033_full_body.png",
+    "portrait_current": "portraits/H033_portrait.png"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "guerrilla-pickup",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create ONE isolated complete 2D game vehicle sprite of the battered vintage WILLYS PICKUP used in the guerrilla camp in Predator (1987), guided closely by the three attached actual film captures. This is the old pickup with a faded turquoise/aqua cab door and fenders, dull rust-red areas around grille and bed, rusted paint, old split windscreen, rounded fenders, narrow vertical-bar grille and round headlights, open rear load bed with rough low timber boards. NOT an olive military canvas truck and NOT a modern Jeep. Show a readable shallow front-left three-quarter / side view, nose pointing screen left, full cab and open cargo bed, all four vintage wheels plausible and visible as perspective permits. Turquoise side door slightly open as in the scene. The hidden rear and full silhouette must be conservatively reconstructed from these limited film views, without inventing markings, brand logos, weapons, armor or a canvas roof. No attached belt pump in this sprite, that is a separate prop. Entire vehicle fits wide frame with 5% padding. Detailed faithful hand-painted semi-realistic 2D sprite with restrained pixel texture, crisp contour, neutral soft lighting. TRANSPARENT alpha background, no vegetation, people, road, floor, cast shadow, smoke, fire, border, vignette, text or extra views. One static intact vehicle.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.imcdb.org/i062601.jpg",
+      "filename": "imcdb-willys-pickup.jpg",
+      "sha256": "50281a63d03bcab32bb3e007ff50c0257d26d64f6a085aaf3d4ed2424e056d57"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+      "filename": "predator1-bluray-137.jpg",
+      "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-131.jpg",
+      "filename": "predator1-bluray-131.jpg",
+      "sha256": "3b82ca88f0d467d93954a6f9cd9f1f4657eea8a94ee358660636450273182ace"
+    }
+  ],
+  "file": "assets/guerrilla-pickup.png",
+  "generatedSourceBasename": "exec-922ad69d-05db-4a59-a9a9-6e942ab7baa6.png",
+  "sha256": "5d337aaf0c631f68222bb1ea2f9cc4e0c3291d39fac99fabb87c06066dfbbe76",
+  "width": 1774,
+  "height": 887,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 30,
+    "y": 24,
+    "width": 1706,
+    "height": 849
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": []
+}

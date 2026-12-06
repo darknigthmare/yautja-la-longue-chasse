@@ -1,0 +1,646 @@
+{
+  "human": [
+    {
+      "id": "h01",
+      "title": "ORDRE DE RÉCUPÉRATION",
+      "target": "r02",
+      "action": "formation",
+      "event": "INSERT-01",
+      "eventTitle": "Insertion clandestine",
+      "canon": "mixed",
+      "text": "Établir la formation de marche avant d’entrer dans le couloir nord."
+    },
+    {
+      "id": "h02",
+      "title": "L’OISEAU BRISÉ",
+      "target": "r08",
+      "action": "inspect",
+      "event": "WRECK-01",
+      "eventTitle": "Approche de l’épave",
+      "canon": "mixed",
+      "text": "Atteindre le bassin du crash et sécuriser l’approche."
+    },
+    {
+      "id": "h03",
+      "title": "CE QU’IL RESTE",
+      "target": "r11",
+      "action": "inspect",
+      "event": "WRECK-02",
+      "eventTitle": "Lecture du crash",
+      "canon": "canon",
+      "text": "Lire les signes montrant que les occupants ont été emmenés."
+    },
+    {
+      "id": "h04",
+      "title": "SIX PAIRES DE BOTTES",
+      "target": "r14",
+      "action": "track",
+      "event": "TRACK-01",
+      "eventTitle": "Six Américains",
+      "canon": "canon",
+      "text": "Confirmer la trace d’une autre équipe américaine dans la même zone."
+    },
+    {
+      "id": "h05",
+      "title": "DOUZE ET DEUX",
+      "target": "r18",
+      "action": "track",
+      "event": "TRACK-02",
+      "eventTitle": "Guérilleros et captifs",
+      "canon": "canon",
+      "text": "Suivre la piste des guérilleros et des deux captifs sans la perdre."
+    },
+    {
+      "id": "h06",
+      "title": "NE PAS SE FAIRE VOIR",
+      "target": "r21",
+      "action": "stealth",
+      "event": "BORDER-01",
+      "eventTitle": "Patrouille périphérique",
+      "canon": "original",
+      "text": "Contourner une patrouille périphérique sans déclencher un combat inutile."
+    },
+    {
+      "id": "h07",
+      "title": "À PORTÉE DU CAMP",
+      "target": "r24",
+      "action": "observe",
+      "event": "BORDER-02",
+      "eventTitle": "Camp hors de portée",
+      "canon": "mixed",
+      "text": "Observer la direction prise par les guérilleros sans rompre la mission de récupération."
+    },
+    {
+      "id": "h08",
+      "title": "LES OISEAUX SE TAISENT",
+      "target": "r27",
+      "action": "listen",
+      "event": "HUNT-01",
+      "eventTitle": "Silence dans les arbres",
+      "canon": "original",
+      "text": "Ralentir l’équipe et écouter la jungle devenue anormalement silencieuse."
+    },
+    {
+      "id": "h09",
+      "title": "QUELQUE CHOSE BOUGE",
+      "target": "r30",
+      "action": "scan",
+      "event": "HUNT-02",
+      "eventTitle": "Réfraction impossible",
+      "canon": "original",
+      "text": "Identifier une anomalie de lumière au-dessus de la ligne de marche."
+    },
+    {
+      "id": "h10",
+      "title": "LE GUÉ",
+      "target": "r33",
+      "action": "regroup",
+      "event": "RIVER-01",
+      "eventTitle": "Gué chaud",
+      "canon": "original",
+      "text": "Faire traverser le ravin au groupe sans casser la cohésion."
+    },
+    {
+      "id": "h11",
+      "title": "PREMIÈRE PRESSION",
+      "target": "r36",
+      "action": "listen",
+      "event": "CONTACT-01",
+      "eventTitle": "Première pression",
+      "canon": "mixed",
+      "text": "Le groupe comprend qu’une menace se déplace hors de la lecture normale du terrain."
+    },
+    {
+      "id": "h12",
+      "title": "TOUS LES AXES",
+      "target": "r41",
+      "action": "firefight",
+      "event": "CONTACT-02",
+      "eventTitle": "Feu dans tous les axes",
+      "canon": "canon-lock",
+      "text": "Produire la fusillade future : tirs désordonnés dans plusieurs directions contre une cible impossible à fixer."
+    },
+    {
+      "id": "h13",
+      "title": "RIEN AU SOL",
+      "target": "r44",
+      "action": "track",
+      "event": "TRACE-01",
+      "eventTitle": "Aucune piste",
+      "canon": "canon-lock",
+      "text": "Chercher l’assaillant. Le résultat doit rester : aucune piste cohérente."
+    },
+    {
+      "id": "h14",
+      "title": "SPARROW",
+      "target": "r47",
+      "action": "regroup",
+      "event": "MISSING-01",
+      "eventTitle": "Sparrow disparaît",
+      "canon": "mixed",
+      "text": "Constater la disparition du premier homme sans trajectoire de sortie."
+    },
+    {
+      "id": "h15",
+      "title": "LE PLAFOND VERT",
+      "target": "r48",
+      "action": "observe",
+      "event": "CANOPY-01",
+      "eventTitle": "Première prise",
+      "canon": "original",
+      "text": "Comprendre trop tard que la menace utilise la hauteur comme route."
+    },
+    {
+      "id": "h16",
+      "title": "UN BURST VERS LE NORD",
+      "target": "r76",
+      "action": "radio",
+      "event": "RADIO-01",
+      "eventTitle": "Transmission condamnée",
+      "canon": "original",
+      "text": "Faire émettre Wire depuis la crête. Le relief et l’interférence empêchent toute réponse exploitable."
+    },
+    {
+      "id": "h17",
+      "title": "WIRE",
+      "target": "r78",
+      "action": "regroup",
+      "event": "MISSING-02",
+      "eventTitle": "Wire disparaît",
+      "canon": "mixed",
+      "text": "Le radio disparaît pendant le décrochage. La tentative de transmission n’a créé aucune extraction."
+    },
+    {
+      "id": "h18",
+      "title": "RETOURNER LA PISTE",
+      "target": "r81",
+      "action": "spiral",
+      "event": "SPIRAL-01",
+      "eventTitle": "Contre-pistage",
+      "canon": "original",
+      "text": "Changer l’axe de marche, croiser ses propres traces et tenter de forcer le poursuivant à révéler une route."
+    },
+    {
+      "id": "h19",
+      "title": "LE CERCLE SE REFERME",
+      "target": "r84",
+      "action": "spiral",
+      "event": "SPIRAL-02",
+      "eventTitle": "Spirale de chasse",
+      "canon": "original",
+      "text": "La colonne revient sur des signes déjà vus : quelqu’un rabat méthodiquement les survivants."
+    },
+    {
+      "id": "h20",
+      "title": "DOC TIENT LA COLONNE",
+      "target": "r87",
+      "action": "treat",
+      "event": "WOUND-01",
+      "eventTitle": "Triage sous pression",
+      "canon": "original",
+      "text": "Utiliser le dernier créneau de soin pour réduire une blessure d’escouade avant le prochain repli."
+    },
+    {
+      "id": "h21",
+      "title": "DOC",
+      "target": "r90",
+      "action": "regroup",
+      "event": "MISSING-03",
+      "eventTitle": "Doc disparaît",
+      "canon": "mixed",
+      "text": "Le médic disparaît à son tour. Trois hommes manquent désormais à la lecture du terrain."
+    },
+    {
+      "id": "h22",
+      "title": "PÉRIMÈTRE MOBILE",
+      "target": "r93",
+      "action": "mobileperimeter",
+      "event": "MOBILE-01",
+      "eventTitle": "Repli par bonds",
+      "canon": "original",
+      "text": "Alterner couvert, déplacement et feu pour faire progresser les trois derniers hommes sans se figer."
+    },
+    {
+      "id": "h23",
+      "title": "LE SON REVIENT MAL",
+      "target": "r99",
+      "action": "listenhard",
+      "event": "ECHO-01",
+      "eventTitle": "Couloir des échos",
+      "canon": "original",
+      "text": "Couper la cadence et écouter les retours : les voix et les tirs semblent revenir depuis de faux axes."
+    },
+    {
+      "id": "h24",
+      "title": "MARCHER SANS DONNER D’AXE",
+      "target": "r102",
+      "action": "silentadvance",
+      "event": "ECHO-02",
+      "eventTitle": "Axe fantôme",
+      "canon": "original",
+      "text": "Traverser la sortie des voix en maintenant le bruit de la colonne sous contrôle."
+    },
+    {
+      "id": "h25",
+      "title": "LE RIDEAU TOMBE",
+      "target": "r105",
+      "action": "rainmask",
+      "event": "RAIN-01",
+      "eventTitle": "Pluie chaude",
+      "canon": "original",
+      "text": "Utiliser la pluie pour masquer le déplacement sans perdre la cohésion des trois derniers hommes."
+    },
+    {
+      "id": "h26",
+      "title": "NE PAS SE DISLOQUER",
+      "target": "r108",
+      "action": "rally",
+      "event": "RAIN-02",
+      "eventTitle": "Regroupement sous pluie",
+      "canon": "original",
+      "text": "Rallier Mace et Rook pendant que la visibilité chute et que les sons se mélangent."
+    },
+    {
+      "id": "h27",
+      "title": "LE CERCLE N’EST PAS NATUREL",
+      "target": "r111",
+      "action": "fallback",
+      "event": "RING-01",
+      "eventTitle": "Anneau de rabattage",
+      "canon": "original",
+      "text": "Comprendre que les routes libres se referment et choisir un axe de repli sans offrir de ligne droite."
+    },
+    {
+      "id": "h28",
+      "title": "DERNIER ORDRE DE HOPPER",
+      "target": "r114",
+      "action": "rallylast",
+      "event": "RING-02",
+      "eventTitle": "Dernier regroupement",
+      "canon": "original",
+      "text": "Rassembler les trois derniers hommes une dernière fois avant le périmètre brisé."
+    },
+    {
+      "id": "h29",
+      "title": "DEUX DERNIERS ANGLES",
+      "target": "r59",
+      "action": "laststand",
+      "event": "LAST-01",
+      "eventTitle": "Mace et Rook",
+      "canon": "mixed",
+      "text": "Mace et Rook tiennent les derniers angles avec Hopper avant l’effondrement du périmètre."
+    },
+    {
+      "id": "h30",
+      "title": "JIM HOPPER",
+      "target": "r65",
+      "action": "duelhuman",
+      "event": "LAST-02",
+      "eventTitle": "Hopper",
+      "canon": "canon-lock",
+      "text": "Hopper reste seul face à une menace qu’il ne peut ni identifier ni vaincre."
+    },
+    {
+      "id": "h31",
+      "title": "APRÈS LE DERNIER TIR",
+      "target": "r67",
+      "action": "aftermath",
+      "event": "STAGE-01",
+      "eventTitle": "Préparer le tableau",
+      "canon": "canon-lock",
+      "text": "La perception se réduit à la clairière. Aucune branche de survie n’est possible."
+    },
+    {
+      "id": "h32",
+      "title": "CE QUE DUTCH TROUVERA",
+      "target": "r68",
+      "action": "fate",
+      "event": "AFTERMATH",
+      "eventTitle": "Trois corps",
+      "canon": "canon-lock",
+      "text": "Fin obligatoire : Hopper et deux hommes sont laissés écorchés et suspendus; les trois autres ne sont pas visibles."
+    }
+  ],
+  "predator": [
+    {
+      "id": "p01",
+      "title": "SIX DANS LA CHALEUR",
+      "target": "r03",
+      "action": "observe",
+      "event": "INSERT-01",
+      "eventTitle": "Insertion clandestine",
+      "canon": "original",
+      "text": "Observer la nouvelle unité armée entrant dans le territoire de chasse."
+    },
+    {
+      "id": "p02",
+      "title": "L’ÉPAVE",
+      "target": "r09",
+      "action": "observe",
+      "event": "WRECK-01",
+      "eventTitle": "Approche de l’épave",
+      "canon": "original",
+      "text": "Suivre le mouvement autour du crash sans révéler sa présence."
+    },
+    {
+      "id": "p03",
+      "title": "LES OCCUPANTS SONT PARTIS",
+      "target": "r11",
+      "action": "thermal",
+      "event": "WRECK-02",
+      "eventTitle": "Lecture du crash",
+      "canon": "mixed",
+      "text": "Lire les signatures résiduelles et la route des hommes emmenés."
+    },
+    {
+      "id": "p04",
+      "title": "MARQUER LES SIX",
+      "target": "r14",
+      "action": "mark",
+      "event": "TRACK-01",
+      "eventTitle": "Six Américains",
+      "canon": "mixed",
+      "text": "Distinguer six combattants américains de la piste des guérilleros."
+    },
+    {
+      "id": "p05",
+      "title": "DOUZE ET DEUX",
+      "target": "r18",
+      "action": "thermal",
+      "event": "TRACK-02",
+      "eventTitle": "Guérilleros et captifs",
+      "canon": "mixed",
+      "text": "Séparer douze guérilleros, deux captifs et les six poursuivants."
+    },
+    {
+      "id": "p06",
+      "title": "PROIES ARMÉES SEULEMENT",
+      "target": "r21",
+      "action": "honor",
+      "event": "BORDER-01",
+      "eventTitle": "Patrouille périphérique",
+      "canon": "original",
+      "text": "Observer la patrouille et ne pas détourner la chasse vers les captifs non armés."
+    },
+    {
+      "id": "p07",
+      "title": "LAISSER PASSER",
+      "target": "r24",
+      "action": "observe",
+      "event": "BORDER-02",
+      "eventTitle": "Camp hors de portée",
+      "canon": "original",
+      "text": "Ne pas engager le camp : maintenir la priorité sur l’unité de Hopper."
+    },
+    {
+      "id": "p08",
+      "title": "IMITATION",
+      "target": "r27",
+      "action": "mimic",
+      "event": "HUNT-01",
+      "eventTitle": "Silence dans les arbres",
+      "canon": "original",
+      "text": "Créer un doute sonore dans la colonne sans attaquer."
+    },
+    {
+      "id": "p09",
+      "title": "MIROITEMENT",
+      "target": "r30",
+      "action": "cloak",
+      "event": "HUNT-02",
+      "eventTitle": "Réfraction impossible",
+      "canon": "original",
+      "text": "Laisser une brève réfraction puis rompre immédiatement la ligne de vue."
+    },
+    {
+      "id": "p10",
+      "title": "EAU ET CHALEUR",
+      "target": "r33",
+      "action": "cloakriver",
+      "event": "RIVER-01",
+      "eventTitle": "Gué chaud",
+      "canon": "original",
+      "text": "Traverser le gué en gérant une perte temporaire de stabilité du camouflage."
+    },
+    {
+      "id": "p11",
+      "title": "PRESSION",
+      "target": "r36",
+      "action": "stalk",
+      "event": "CONTACT-01",
+      "eventTitle": "Première pression",
+      "canon": "mixed",
+      "text": "Approcher suffisamment pour forcer le groupe à rompre sa cadence."
+    },
+    {
+      "id": "p12",
+      "title": "CASSER LA FORMATION",
+      "target": "r41",
+      "action": "ambush",
+      "event": "CONTACT-02",
+      "eventTitle": "Feu dans tous les axes",
+      "canon": "canon-lock",
+      "text": "Faire tirer les soldats dans plusieurs axes sans offrir de cible fixe."
+    },
+    {
+      "id": "p13",
+      "title": "ROUTE HAUTE",
+      "target": "r44",
+      "action": "cloaktrack",
+      "event": "TRACE-01",
+      "eventTitle": "Aucune piste",
+      "canon": "canon-lock",
+      "text": "Quitter la zone par le haut afin qu’aucune piste terrestre exploitable ne reste."
+    },
+    {
+      "id": "p14",
+      "title": "PREMIÈRE PRISE",
+      "target": "r49",
+      "action": "carry",
+      "event": "MISSING-01",
+      "eventTitle": "Sparrow disparaît",
+      "canon": "original",
+      "text": "Retirer Sparrow de la lecture au sol par la canopée."
+    },
+    {
+      "id": "p15",
+      "title": "CACHE HAUTE",
+      "target": "r52",
+      "action": "cache",
+      "event": "CANOPY-01",
+      "eventTitle": "Première prise",
+      "canon": "original",
+      "text": "Installer la première prise hors de la clairière finale."
+    },
+    {
+      "id": "p16",
+      "title": "LE BURST",
+      "target": "r75",
+      "action": "intercept",
+      "event": "RADIO-01",
+      "eventTitle": "Transmission condamnée",
+      "canon": "original",
+      "text": "Repérer la tentative radio et exploiter le relief sans laisser une fenêtre d’extraction."
+    },
+    {
+      "id": "p17",
+      "title": "DEUXIÈME PRISE",
+      "target": "r78",
+      "action": "focuswire",
+      "event": "MISSING-02",
+      "eventTitle": "Wire disparaît",
+      "canon": "mixed",
+      "text": "Isoler Wire après sa tentative de transmission puis le retirer de la lecture terrestre."
+    },
+    {
+      "id": "p18",
+      "title": "RAMENER VERS LE CENTRE",
+      "target": "r81",
+      "action": "herd",
+      "event": "SPIRAL-01",
+      "eventTitle": "Contre-pistage",
+      "canon": "original",
+      "text": "Utiliser hauteur et mimétisme pour pousser les survivants vers leur propre contre-piste."
+    },
+    {
+      "id": "p19",
+      "title": "FERMER LA SPIRALE",
+      "target": "r84",
+      "action": "stalkchain",
+      "event": "SPIRAL-02",
+      "eventTitle": "Spirale de chasse",
+      "canon": "original",
+      "text": "Maintenir la chasse sans offrir de trace terrestre cohérente."
+    },
+    {
+      "id": "p20",
+      "title": "LAISSER LE MÉDIC TRAVAILLER",
+      "target": "r87",
+      "action": "observewounded",
+      "event": "WOUND-01",
+      "eventTitle": "Triage sous pression",
+      "canon": "original",
+      "text": "Observer Doc stabiliser le groupe : prolonger la chasse sans modifier les prises destinées à disparaître."
+    },
+    {
+      "id": "p21",
+      "title": "TROISIÈME PRISE",
+      "target": "r90",
+      "action": "focusdoc",
+      "event": "MISSING-03",
+      "eventTitle": "Doc disparaît",
+      "canon": "mixed",
+      "text": "Marquer Doc, casser sa protection puis le retirer par une route haute."
+    },
+    {
+      "id": "p22",
+      "title": "BRISER LE PÉRIMÈTRE MOBILE",
+      "target": "r93",
+      "action": "mobilehunt",
+      "event": "MOBILE-01",
+      "eventTitle": "Repli par bonds",
+      "canon": "original",
+      "text": "Forcer les trois derniers hommes à consommer leur espace de repli sans perdre le contrôle de l’alerte."
+    },
+    {
+      "id": "p23",
+      "title": "LIRE LE SON DES PROIES",
+      "target": "r99",
+      "action": "acoustics",
+      "event": "ECHO-01",
+      "eventTitle": "Couloir des échos",
+      "canon": "original",
+      "text": "Lire les signatures biologiques malgré les retours sonores du ravin et conserver la hauteur."
+    },
+    {
+      "id": "p24",
+      "title": "CRÉER UN FAUX AXE",
+      "target": "r102",
+      "action": "echobait",
+      "event": "ECHO-02",
+      "eventTitle": "Axe fantôme",
+      "canon": "original",
+      "text": "Utiliser le mimétisme et le cloak pour faire chercher la colonne dans la mauvaise direction."
+    },
+    {
+      "id": "p25",
+      "title": "PLUIE CONTRE CAMOUFLAGE",
+      "target": "r105",
+      "action": "raincloak",
+      "event": "RAIN-01",
+      "eventTitle": "Pluie chaude",
+      "canon": "original",
+      "text": "Traverser le rideau d’eau, accepter une coupure de camouflage et éviter que la chaleur résiduelle devienne une cible."
+    },
+    {
+      "id": "p26",
+      "title": "REFROIDIR LA SIGNATURE",
+      "target": "r108",
+      "action": "heatmanage",
+      "event": "RAIN-02",
+      "eventTitle": "Regroupement sous pluie",
+      "canon": "original",
+      "text": "Utiliser la pluie et le biomask pour ramener la signature thermique sous contrôle avant le rabattage final."
+    },
+    {
+      "id": "p27",
+      "title": "FERMER L’ANNEAU",
+      "target": "r111",
+      "action": "ringherd",
+      "event": "RING-01",
+      "eventTitle": "Anneau de rabattage",
+      "canon": "original",
+      "text": "Forcer les trois survivants à converger vers les mêmes sorties sans offrir de piste terrestre continue."
+    },
+    {
+      "id": "p28",
+      "title": "MARQUER LE CHEF",
+      "target": "r114",
+      "action": "isolateleader",
+      "event": "RING-02",
+      "eventTitle": "Dernier regroupement",
+      "canon": "original",
+      "text": "Ramener le focus sur Hopper et laisser Mace et Rook former les deux derniers angles autour de lui."
+    },
+    {
+      "id": "p29",
+      "title": "LES DEUX DERNIERS",
+      "target": "r59",
+      "action": "finishpair",
+      "event": "LAST-01",
+      "eventTitle": "Mace et Rook",
+      "canon": "mixed",
+      "text": "Neutraliser Mace et Rook sans toucher au résultat final de la clairière."
+    },
+    {
+      "id": "p30",
+      "title": "HOPPER",
+      "target": "r65",
+      "action": "duel",
+      "event": "LAST-02",
+      "eventTitle": "Hopper",
+      "canon": "canon-lock",
+      "text": "Affronter la dernière proie armée de l’unité."
+    },
+    {
+      "id": "p31",
+      "title": "PRÉPARER LA CLAIRIÈRE",
+      "target": "r67",
+      "action": "stagebodies",
+      "event": "STAGE-01",
+      "eventTitle": "Préparer le tableau",
+      "canon": "original",
+      "text": "Préparer les trois corps qui resteront visibles et conserver les trois prises hors de la scène."
+    },
+    {
+      "id": "p32",
+      "title": "TROIS SILHOUETTES",
+      "target": "r68",
+      "action": "ritual",
+      "event": "AFTERMATH",
+      "eventTitle": "Trois corps",
+      "canon": "canon-lock",
+      "text": "Quitter la zone en laissant le puzzle que Billy interprétera ensuite."
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "schema": "clan-war-native-canvas-review.v244",
+  "renderer": "app/game/clanWarRts25dRendererV234.ts",
+  "runtime": "@napi-rs/canvas",
+  "browserUsed": false,
+  "domEventsTested": false,
+  "nodeVersion": "v24.22.3",
+  "generatedAt": "2026-12-05T08:34:22.672Z",
+  "scope": "Actual RTS mission, command handlers, simulation and Canvas renderer. No browser interaction or full production build is asserted.",
+  "mission": "W3-RTS02",
+  "actorId": "W234-W3-RTS02-ALLY-1-M1",
+  "role": "W3-U07",
+  "commandAccepted": true,
+  "samples": [
+    {
+      "time": 0.1,
+      "x": 243.3632130871395,
+      "y": 1255.795269099832,
+      "facing": -1.1593888311301754,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-00.png"
+      ]
+    },
+    {
+      "time": 0.19999999999999998,
+      "x": 245.6826317897323,
+      "y": 1250.4792276325313,
+      "facing": -1.1593888311301788,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-01.png"
+      ]
+    },
+    {
+      "time": 0.3,
+      "x": 248.0020504923251,
+      "y": 1245.1631861652306,
+      "facing": -1.1593888311301854,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-01.png"
+      ]
+    },
+    {
+      "time": 0.39999999999999997,
+      "x": 250.32146919491782,
+      "y": 1239.84714469793,
+      "facing": -1.159388831130196,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-02.png"
+      ]
+    },
+    {
+      "time": 0.49999999999999994,
+      "x": 253.7626937435401,
+      "y": 1235.9197638772528,
+      "facing": -0.19960901615326995,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-03.png"
+      ]
+    },
+    {
+      "time": 0.6,
+      "x": 259.4475299842216,
+      "y": 1234.7697043498226,
+      "facing": -0.19960901615327245,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-03.png"
+      ]
+    },
+    {
+      "time": 0.7,
+      "x": 265.1323662249031,
+      "y": 1233.6196448223925,
+      "facing": -0.1996090161532751,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-00.png"
+      ]
+    },
+    {
+      "time": 0.7999999999999999,
+      "x": 270.81720246558456,
+      "y": 1232.4695852949621,
+      "facing": -0.19960901615327592,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-01.png"
+      ]
+    },
+    {
+      "time": 0.8999999999999999,
+      "x": 276.50203870626603,
+      "y": 1231.3195257675316,
+      "facing": -0.19960901615327684,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-01.png"
+      ]
+    },
+    {
+      "time": 0.9999999999999999,
+      "x": 282.1868749469475,
+      "y": 1230.1694662401012,
+      "facing": -0.19960901615327548,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-02.png"
+      ]
+    },
+    {
+      "time": 1.1,
+      "x": 287.871711187629,
+      "y": 1229.0194067126708,
+      "facing": -0.1996090161532765,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-02.png"
+      ]
+    },
+    {
+      "time": 1.2000000000000004,
+      "x": 293.55654742831047,
+      "y": 1227.8693471852403,
+      "facing": -0.19960901615327764,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-03.png"
+      ]
+    },
+    {
+      "time": 1.3000000000000007,
+      "x": 299.24138366899194,
+      "y": 1226.71928765781,
+      "facing": -0.1996090161532761,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-00.png"
+      ]
+    },
+    {
+      "time": 1.400000000000001,
+      "x": 304.9262199096734,
+      "y": 1225.5692281303793,
+      "facing": -0.1996090161532774,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-00.png"
+      ]
+    },
+    {
+      "time": 1.5000000000000013,
+      "x": 310.6110561503549,
+      "y": 1224.419168602949,
+      "facing": -0.19960901615327548,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-01.png"
+      ]
+    },
+    {
+      "time": 1.6000000000000016,
+      "x": 316.2958923910364,
+      "y": 1223.2691090755184,
+      "facing": -0.19960901615327697,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-02.png"
+      ]
+    },
+    {
+      "time": 1.700000000000002,
+      "x": 321.98072863171785,
+      "y": 1222.119049548088,
+      "facing": -0.19960901615327464,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-02.png"
+      ]
+    },
+    {
+      "time": 1.8000000000000023,
+      "x": 327.66556487239933,
+      "y": 1220.9689900206577,
+      "facing": -0.1996090161532764,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-03.png"
+      ]
+    },
+    {
+      "time": 1.9000000000000026,
+      "x": 333.3504011130808,
+      "y": 1219.818930493227,
+      "facing": -0.1996090161532787,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-00.png"
+      ]
+    },
+    {
+      "time": 2.0000000000000027,
+      "x": 339.0352373537623,
+      "y": 1218.6688709657967,
+      "facing": -0.19960901615327542,
+      "sprites": [
+        "/game/clan-war/v244/directions/u07/e/walk-00.png"
+      ]
+    }
+  ],
+  "usedWalkFrames": [
+    "/game/clan-war/v244/directions/u07/e/walk-00.png",
+    "/game/clan-war/v244/directions/u07/e/walk-01.png",
+    "/game/clan-war/v244/directions/u07/e/walk-02.png",
+    "/game/clan-war/v244/directions/u07/e/walk-03.png"
+  ],
+  "stoppedFrames": [],
+  "imageFailures": [],
+  "decoderCompatibility": {
+    "inMemoryC2paChunkOmission": [
+      "/game/p0-sprites-20261113/props/relay-active.png"
+    ],
+    "sourceFilesModified": false,
+    "compressedPixelDataModified": false
+  },
+  "reviewedFiles": {
+    "app/game/clanWarRts25dRendererV234.ts": "800668c2f015d049f5e1d32d719a31146fa23f5b937b6b13a77d85416ad368da",
+    "app/game/systems/clanWarDirectionalArtV236.ts": "8f81e4d57a91767f35bd165f8633e3aba8f9c7d46f9d4d6fd726d2486fbc89e6",
+    "app/game/data/clanWarDirectionalMotionV244.json": "533a702b39205960d6ea6934bbffb01a3a49dacfaae9150a214b2bbea512a9b1"
+  }
+}

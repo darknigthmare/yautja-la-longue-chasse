@@ -1,0 +1,92 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "id": "camp-water-pump",
+  "asset_id": "camp-water-pump",
+  "created_on": "2026-12-05",
+  "createdAt": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparentRequested": true,
+  "transparent_background_requested": true,
+  "prompt": "Use case: style-transfer. Asset type: ONE independent game prop sprite for the Predator (1987) guerrilla-camp scene. Image 1 is the exact film object reference: reproduce that weathered engine-driven water pump as one isolated complete object; image 2 is ONLY the established game's restrained realistic hand-painted texture/rendering reference. Follow image 1's machinery, not a generic modern pump: large dark multiple-groove belt pulley at far left, mottled gray and green compact engine block in the middle with rectangular metal cover and small round bolts, dark horizontal starter-like cylinder low across the middle, tall ribbed finned green cylinder at upper right, bulky green cast pump housing at right with a large short circular pipe outlet facing viewer and slightly right, side elbow pipe on far right, and the low rectangular rusted gray sheet-metal skid with a brown mounting board and open horizontal slot. Preserve the observed attachment relationships, bulky proportions, heavily worn chipped paint, old oxidized metal and grime. Full object entirely in frame, mostly lateral with the same slight front-right depth as the reference, soft neutral illumination and readable silhouette, approximately 8% clear margin. Inactive static state: no flowing water, no detached belt extending outside frame, no hoses trailing away, no vegetation, rock, soil, people or scene. Reconstruct only tiny hidden lower portions conservatively. Native transparent alpha background, including the open spaces inside the skid and around the parts. No opaque canvas, grid, halo, shadow rectangle, text, label, invented logo, extra object, multiple view, collage, frame or watermark. One complete transparent PNG sprite, detailed realistic painted game art consistent with image 2.",
+  "reference_images": [
+    "predator1-bluray-133.jpg",
+    "guerrilla-hut.png"
+  ],
+  "references": [
+    {
+      "file": "predator1-bluray-133.jpg",
+      "role": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-133.jpg",
+      "sha256": "6528845a9dbec66695716a6fc78b78441afed4670ecbc58d80e3fd2e4ccb9cb6"
+    },
+    {
+      "file": "guerrilla-hut.png",
+      "role": "rendering-style-only",
+      "url": null,
+      "sha256": "63a32174e5505843d9dac1750fe1af132b7d4f50202333656df5f187900b7449",
+      "repositoryPath": "dlc/predator-1987/v0.4.0/assets/guerrilla-hut.png"
+    }
+  ],
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-133.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-133.jpg"
+  ],
+  "generatedSourceBasename": "exec-67acded8-2301-46e5-bbce-3caa043c8c01.png",
+  "generated_source": "/workspace/scratch/10018636996b/generated_images/exec-67acded8-2301-46e5-bbce-3caa043c8c01.png",
+  "file": "assets/camp-water-pump.png",
+  "output": "assets/camp-water-pump.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "sha256": "7d11d9972b3ee1410648dfdc95269f98650f86b0837e3e63a8401a2440a8cb0e",
+  "width": 1536,
+  "height": 1024,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 120,
+    "y": 15,
+    "width": 1323,
+    "height": 992
+  },
+  "frames": 1,
+  "pixelEdits": [],
+  "humanValidated": false,
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "status": "generated-candidate",
+  "reviewStatus": "reference-guided-candidate",
+  "limitations": [
+    "Vue adaptée au sprite à partir du photogramme 133 ; dessous et faces masquées reconstruits avec retenue.",
+    "État statique inactif : écoulement, tuyau prolongé et courroie externe demandent des couches ou états distincts.",
+    "Fidélité visuelle guidée par la référence, sans validation artistique humaine ni certification 1:1."
+  ],
+  "inferences": [
+    "Vue adaptée au sprite à partir du photogramme 133 ; dessous et faces masquées reconstruits avec retenue.",
+    "État statique inactif : écoulement, tuyau prolongé et courroie externe demandent des couches ou états distincts.",
+    "Fidélité visuelle guidée par la référence, sans validation artistique humaine ni certification 1:1."
+  ],
+  "file_verification": {
+    "id": "camp-water-pump",
+    "pixelSize": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "visibleBBoxAlphaGt16": [
+      120,
+      15,
+      1443,
+      1007
+    ],
+    "sha256": "7d11d9972b3ee1410648dfdc95269f98650f86b0837e3e63a8401a2440a8cb0e",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  }
+}

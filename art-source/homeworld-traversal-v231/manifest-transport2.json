@@ -1,0 +1,119 @@
+{
+  "schema": "yautja-traversal-art-v231/1",
+  "batch": "transport2",
+  "asset_count": 2,
+  "production_status": "generated static overhead adaptations of existing local design references; no complete animation or canonical1:1 approval",
+  "processing": {
+    "library": "Pillow13.0.0",
+    "runtime": "WebP max1024 long edge, Lanczos, quality90, method6, exact alpha; originals unchanged",
+    "alpha_editing": "None"
+  },
+  "assets": [
+    {
+      "id": "sand-skimmer-traversal",
+      "png": "/game/homeworld/traversal-v231/sand-skimmer-traversal.png",
+      "webp": "/game/homeworld/traversal-v231/sand-skimmer-traversal.webp",
+      "source": "sources/sand-skimmer-traversal.png",
+      "dimensions": [
+        1214,
+        1295
+      ],
+      "runtime_dimensions": [
+        960,
+        1024
+      ],
+      "sha256_png": "ecb65a2d2be0b9b6a5ceac67502523acd5bfa2e9e1468c90a96e5a298be5bec8",
+      "sha256_webp": "04f76cc6a9cfebf39532626bde3425bd0fa2fb59e2b146a7c4ddc85b91e5e03d",
+      "bytes_webp": 237466,
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "facing": "north / screen top / heading -pi/2",
+      "runtime_rotation": "canvas rotate(heading + Math.PI/2) for east-zero headings",
+      "animation": "single static idle silhouette; no new animation rig",
+      "art_status": "generated",
+      "canonical_1to1_validated": false,
+      "generation": {
+        "tool": "built-in image_gen.imagegen",
+        "date": "2026-12-04",
+        "transparent_background": true,
+        "submitted_prompt": "Use case: precise-object-edit. Image1 is the exact design reference and edit target. Produce the SAME Yautja sand-skimmer vehicle as a SINGLE static gameplay sprite seen from STRICT DIRECTLY OVERHEAD orthographic camera at90degrees. Nose points toward the TOP center of image; tail toward bottom. Only change the camera from the reference; faithfully preserve its manta-shaped broad bronze and charcoal hull, exact angular panel shapes, pointed claw-like prow, dual seating cockpit arrangement, brown leather seats, grips and display, central green equipment cylinder, blue translucent lateral energy fins/panels, amber/orange front vent, weathered bronze details. Entire vehicle visible including both fin tips and rear surfaces, no pilot or passenger, empty seats. No perspective/oblique view, no ground, no atmosphere, no halo background, no text, no labels, no duplicate views, no shadows outside the object. Genuine transparent alpha all around the object with clear8% margins. Preserve the reference material detail and realistic painted game-art quality; topdown sprite for planar rotation.",
+        "reference_local_filename": "sand_skimmer-reference.png",
+        "reference_sha256": "b3eb867d37355b6ea1f79f4f69e391981481431bee21dd9243abc97e04499dea",
+        "reference_repository_path": "public/game/mobility/v1/08_sand_skimmer__3q_left.png",
+        "reference_git_blob": "f889496eee1de02d0eaac95abedba6eb0660c677",
+        "reference_identity": "Exact local reference matches repository Git blob"
+      },
+      "technical_qa": {
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_ratio": 0.571404,
+        "alpha_bounds_gt24": [
+          85,
+          36,
+          1129,
+          1258
+        ],
+        "edge_pixels_alpha_gt192": 0,
+        "technical_status": "pass",
+        "visual_review": "Generated output and checkerboard preview inspected; game integration reviewed separately"
+      }
+    },
+    {
+      "id": "kha-rha-traversal",
+      "png": "/game/homeworld/traversal-v231/kha-rha-traversal.png",
+      "webp": "/game/homeworld/traversal-v231/kha-rha-traversal.webp",
+      "source": "sources/kha-rha-traversal.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "runtime_dimensions": [
+        683,
+        1024
+      ],
+      "sha256_png": "cb58a82d385c7f313f7dd61748eeb1c120f535ca2fca3a859a29a4d2c91d330f",
+      "sha256_webp": "6628ca4d9d7d151eee967b6fc5eb75b1303808147c0a774af1fd9d991e97ec89",
+      "bytes_webp": 150142,
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "facing": "north / screen top / heading -pi/2",
+      "runtime_rotation": "canvas rotate(heading + Math.PI/2) for east-zero headings",
+      "animation": "single static idle silhouette; no new animation rig",
+      "art_status": "generated",
+      "canonical_1to1_validated": false,
+      "generation": {
+        "tool": "built-in image_gen.imagegen",
+        "date": "2026-12-04",
+        "transparent_background": true,
+        "submitted_prompt": "Use case: precise-object-edit. Image1 is the exact creature design reference and edit target. Produce the SAME Kha’Rha saddled alien mount as ONE static idle gameplay sprite seen from STRICT DIRECTLY OVERHEAD orthographic90degree camera. Head points toward TOP center, long tail curves toward bottom, all four clawed feet grounded in a natural relaxed standing stance and visible around the body. Only change camera and idle stance for overhead readability. Precisely preserve its muscular feline-reptilian body proportions, tan-grey scaly skin with dark tiger-like stripe pattern, broad feline reptilian muzzle, yellow eyes, black armored dorsal scutes, long black filament/dread mane with bronze bands and tiny red beads, exactly the same dark brown leather saddle and bronze harness with red inset lights, straps, tooth ornaments and geometric Yautja marks. No rider, no humanoid body, no added horns, no change of species or armor. Full silhouette with mane, tail and all feet fully inside transparent canvas with8% clear margins. Direct overhead view only, no sideview, no perspective, no ground, no scene, no text or labels. Genuine transparent alpha. Same realistic detailed game-art finish.",
+        "reference_local_filename": "kha_rha-reference.png",
+        "reference_sha256": "d28942498b701a72ff56fbfafb6957f420e70ab4d6b67fc105a75cbb201e6381",
+        "reference_repository_path": "public/game/mobility/mounts/35_kha_rha__3q_left.png",
+        "reference_git_blob": "2b625b1f9a349bf13554dfdbf0f42169a47fd012",
+        "reference_identity": "Exact local reference matches repository Git blob"
+      },
+      "technical_qa": {
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_ratio": 0.688896,
+        "alpha_bounds_gt24": [
+          227,
+          28,
+          798,
+          1493
+        ],
+        "edge_pixels_alpha_gt192": 0,
+        "technical_status": "pass",
+        "visual_review": "Generated output and checkerboard preview inspected; game integration reviewed separately"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "dutch-insertion-seated",
+  "label": "Dutch — assis pendant le vol d’insertion",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Use case: historical-scene. Create one independent full-body transparent 2D game character sprite of Dutch as Arnold Schwarzenegger during the RED-LIT INSERTION HELICOPTER flight in Predator (1987). Reference images 1 and 2 establish the film appearance and actual scene: short brown hair, strong angular face, dark diagonal camouflage streaks, bulky military communications headset with boom microphone, olive jungle shirt with rolled sleeves, dark webbing, fingerless gloves; composed attentive expression. Image 3 establishes ONLY our realistic hand-painted game rendering style and lower-body costume consistency, not its standing pose or neutral lighting. Dutch is seated naturally, pelvis supported by an invisible bench, thighs almost horizontal, knees bent about ninety degrees and both boot soles planted, torso upright; three-quarter frontal view turned slightly toward image-left, as if listening to Hawkins seated to his left. Preserve the visible upright dark rifle beside his shoulder, held safely by the receiver/stock and fore-end in relaxed gloved hands, barrel up, no firing. Use the modest film-specific gear, not added futuristic gear. Render deep red overhead cabin light on face and clothes, with restrained shadow detail so the silhouette remains readable. Show the ENTIRE single person, all headset, hair, weapon, fingers, knees and boots, safe transparent margins. The unseen seated hips and legs are a conservative reconstruction, not an assertion of an exact film frame. No bench, seat, cabin, floor, other person, background, halo, shadow disc, UI, text or border. Actual transparent alpha background; detailed realistic painted 2D art matching the third reference.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-047.jpg",
+      "sha256": "18689bb0234d9a43223d42ce3b05eb0b42c8126733623a39f63462834d995ef3"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-055.jpg",
+      "sha256": "019a5908b4b4c712fa717eb0818ddff3e8951d77bafa07d9f77683917e7b8402"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/dutch-combat.png",
+      "sha256": "886b9b07bf452d4f939a5cc5d21137fadae1867a18d45c7e2fe84237bb707d8a"
+    }
+  ],
+  "file": "assets/dutch-insertion-seated.png",
+  "generatedSourceBasename": "exec-7c1b1fc9-51e6-47f2-8d3c-0e95a784822d.png",
+  "sha256": "02874a35fd9548f65230dfd42ad34edd8362e7bb423bb56963c7705cf6a047a2",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 120,
+    "y": 15,
+    "width": 806,
+    "height": 1512
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Les captures 047 et 055 ne montrent pas les jambes; le bassin, les genoux et les bottes assis sont reconstruits pour le jeu.",
+    "La pose entière et l’éclairage peint restent des candidats guidés par référence, sans validation canonique humaine 1:1.",
+    "Une pose fixe; aucun cycle animé complet."
+  ],
+  "visualReview": {
+    "pose": "seated",
+    "facing": "slightly-image-left",
+    "pelvisNative": {
+      "x": 531,
+      "y": 1035
+    },
+    "notesFr": [
+      "Silhouette complète, casque et micro, fusil vertical, jambes assises visibles.",
+      "L’angle, la répartition des bandes de camouflage et les détails du fusil restent une adaptation; aucun contrôle canonique 1:1."
+    ]
+  },
+  "seatedPelvisAnchor": {
+    "x": 531,
+    "y": 1035,
+    "selfU": 0.509926,
+    "selfV": 0.674603,
+    "method": "manual visual estimate of lower pelvis contact, relative to alpha>16 visible bounds; validate in runtime"
+  }
+}

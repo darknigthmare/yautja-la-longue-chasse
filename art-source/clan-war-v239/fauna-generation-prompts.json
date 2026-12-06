@@ -1,0 +1,75 @@
+{
+  "schema": "yautja.clan-war-fauna-generation.v239",
+  "sourceCommit": "a4c2465094c94d9a7f627a4132e1e8fd25a2a6cb",
+  "generator": "image_gen.imagegen built-in",
+  "classification": "original-unspecified-understory-prey",
+  "speciesClaim": "None. W3-RTS09 and W3-MAP05 specify a prey event, not an animal species.",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "jobs": [
+    {
+      "id": "understory-prey-right",
+      "idInManifest": "understory-prey",
+      "label": "Proie de sous-bois — création originale",
+      "facing": "right",
+      "motion": "walk",
+      "semantic": "ground-crossing",
+      "provenance": "generated-v239-original-fauna",
+      "sourceIds": [
+        "W3-RTS09:I14",
+        "W3-MAP05:I10"
+      ],
+      "references": [],
+      "styleReferencesInspected": [
+        "public/game/hounds/v147/field-hound.webp",
+        "public/game/clan-war/v238/terrain/mission-root-bridge.png"
+      ],
+      "source": "art-source/clan-war-v239/understory-prey-right-original.png",
+      "status": "retained-runtime",
+      "prompt": "Use case: stylized-concept.\nAsset type: transparent game locomotion spritesheet for an ORIGINAL unnamed wild understory prey animal in a 2.5D RTS.\nThis is one natural animal, not a soldier, trained hound, companion, known franchise creature or canonical species. A stout wild quadruped with a broad low head, short deep muzzle, small rounded triangular ears, powerful forequarters, a deep chest and muscular haunches. Exactly FOUR animal legs ending in sturdy three-toed feet with short blunt claws, and ONE tapering medium-short tail. Natural pebbled hide with sparse coarse hair. Restrained earthy palette: dark warm-brown back, muted olive-brown flanks, ochre highlights, lighter tan throat/belly, dark lower legs. Subtle natural mottling. No horns, antlers, tusks, spines, armour, metal, harness, saddle, packs, person, technology or glowing markings.\nDetailed painterly 3D game sprite with readable silhouette and restrained texture density. Orthographic 2.5D camera slightly elevated about25degrees, showing some top of the back and the near side; keep the same camera and body scale in every phase. Entire muzzle, ears, all four feet and tail must be inside each cell. Neutral closed mouth, alert forward gaze; no wound, blood, victim or attack.\nExactly FOUR CLEARLY DIFFERENT grounded trotting phases on ONE square spritesheet, TWO columns by TWO rows, read left-to-right top-to-bottom. Aim1536x1536. At least15% empty alpha margin around each complete animal, wide spacing, same ground baseline in all cells. Slow vigorous ground crossing, not a flying leap.\nPhase1: near foreleg extended forward and far hindleg forward, opposite diagonal pair back.\nPhase2: near foreleg bearing weight near vertically, far hindleg under the rump, opposite pair lifting and passing forward.\nPhase3: opposite diagonal pair advanced: near foreleg BACK and near hindleg FORWARD, with the far foreleg reaching forward. The legs must visibly alternate, not repeat phase1.\nPhase4: near foreleg lifted and flexed passing forward, far foreleg supports the chest while the rear pair pushes off, preparing phase1.\nNatural coherent joints and paws, no extra/doubled legs, no merged legs. The body remains the same individual and volume; natural small torso bob, stable tail identity.\nTrue RGBA transparent background. No floor, shadow, landscape, grass, checkerboard, colour backdrop, haze, text, frame lines, labels or detached visual effects.\nAll FOUR poses face SCREEN RIGHT. No mirrored or opposing animal in the sheet. This first sheet establishes the original animal's identity; no existing species design is being certified.",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "toolOutput": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-79ea0b70-8dd1-440a-9146-0340b81cb058.png",
+      "sourceSha256": "4ee7cef18f9df6374de0dde0f304a62b4e0fcada24e99b0bdfca093fb65558f9",
+      "sourceMatchesToolOutput": true,
+      "width": 1254,
+      "height": 1254,
+      "bytes": 982563,
+      "retainedForRuntime": true,
+      "sourceBytes": 982563,
+      "sourceWidth": 1254,
+      "sourceHeight": 1254
+    },
+    {
+      "id": "understory-prey-left",
+      "idInManifest": "understory-prey",
+      "label": "Proie de sous-bois — création originale",
+      "facing": "left",
+      "motion": "walk",
+      "semantic": "ground-crossing",
+      "provenance": "generated-v239-original-fauna",
+      "sourceIds": [
+        "W3-RTS09:I14",
+        "W3-MAP05:I10"
+      ],
+      "references": [
+        "/workspace/scratch/1ffe98eaa7f7/yautja/art-source/clan-war-v239/understory-prey-right-original.png"
+      ],
+      "source": "art-source/clan-war-v239/understory-prey-left-original.png",
+      "status": "retained-runtime",
+      "prompt": "Use case: stylized-concept.\nAsset type: transparent game locomotion spritesheet for an ORIGINAL unnamed wild understory prey animal in a 2.5D RTS.\nThis is one natural animal, not a soldier, trained hound, companion, known franchise creature or canonical species. A stout wild quadruped with a broad low head, short deep muzzle, small rounded triangular ears, powerful forequarters, a deep chest and muscular haunches. Exactly FOUR animal legs ending in sturdy three-toed feet with short blunt claws, and ONE tapering medium-short tail. Natural pebbled hide with sparse coarse hair. Restrained earthy palette: dark warm-brown back, muted olive-brown flanks, ochre highlights, lighter tan throat/belly, dark lower legs. Subtle natural mottling. No horns, antlers, tusks, spines, armour, metal, harness, saddle, packs, person, technology or glowing markings.\nDetailed painterly 3D game sprite with readable silhouette and restrained texture density. Orthographic 2.5D camera slightly elevated about25degrees, showing some top of the back and the near side; keep the same camera and body scale in every phase. Entire muzzle, ears, all four feet and tail must be inside each cell. Neutral closed mouth, alert forward gaze; no wound, blood, victim or attack.\nExactly FOUR CLEARLY DIFFERENT grounded trotting phases on ONE square spritesheet, TWO columns by TWO rows, read left-to-right top-to-bottom. Aim1536x1536. At least15% empty alpha margin around each complete animal, wide spacing, same ground baseline in all cells. Slow vigorous ground crossing, not a flying leap.\nPhase1: near foreleg extended forward and far hindleg forward, opposite diagonal pair back.\nPhase2: near foreleg bearing weight near vertically, far hindleg under the rump, opposite pair lifting and passing forward.\nPhase3: opposite diagonal pair advanced: near foreleg BACK and near hindleg FORWARD, with the far foreleg reaching forward. The legs must visibly alternate, not repeat phase1.\nPhase4: near foreleg lifted and flexed passing forward, far foreleg supports the chest while the rear pair pushes off, preparing phase1.\nNatural coherent joints and paws, no extra/doubled legs, no merged legs. The body remains the same individual and volume; natural small torso bob, stable tail identity.\nTrue RGBA transparent background. No floor, shadow, landscape, grass, checkerboard, colour backdrop, haze, text, frame lines, labels or detached visual effects.\nInput image1 is the exact SAME newly created animal on its right-facing sheet. Preserve its body proportions, head/ears/muzzle, tail, hide texture and coat colours. Draw FOUR NEW opposite-side poses facing SCREEN LEFT from the same elevated camera. This is a genuine opposite view, never a horizontal mirror. Show the real other side with naturally corresponding limb phases. Keep exactly four legs and one tail.",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "toolOutput": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-482d9089-ec77-4771-8e1d-f7c55e680743.png",
+      "sourceSha256": "fb509835ceeb7e94df034d959eace74db6f26bca14b65dab600661457a5555cf",
+      "sourceMatchesToolOutput": true,
+      "width": 1254,
+      "height": 1254,
+      "bytes": 958058,
+      "retainedForRuntime": true,
+      "sourceBytes": 958058,
+      "sourceWidth": 1254,
+      "sourceHeight": 1254
+    }
+  ]
+}

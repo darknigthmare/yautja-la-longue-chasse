@@ -1,0 +1,13 @@
+{
+  "id": "H014",
+  "full_body": "Use case: historical-scene. Cinematic photorealistic individual FULL BODY casting photograph of Satra, fictional 31-year-old female war archer from the Scythian steppes north of the Black Sea circa 450 BCE. Tall sinewy athletic body, fair windburned freckled complexion, wide cheekbones, slightly tilted green-gray eyes, reddish-brown hair in two practical braids, small healed notch in right eyebrow, proud restrained expression. Ancient steppe practical rust-red belted wool jacket, patterned woven trousers, soft leather calf boots, narrow leather belt, compact recurved bow held downward, arrow quiver at hip, iron knife in plain sheath, tiny carved wooden horse charm. No horse. Full head-to-toes entirely visible with ample top and bottom margin, natural standing three-quarter pose, feet unobstructed. Dark olive-gray studio background and ground, soft readable side light, natural colors, authentic coarse wool and leather, realistic skin. One person, no writing, no logos, no collage, no modern technology, no fantasy armor, no glamour or celebrity resemblance.",
+  "portrait": "Use case: identity-preserve. Create a new square cinematic photorealistic head-and-shoulders portrait of Satra, exactly the adult 31-year-old steppe archer in reference image. Preserve her broad cheekbones, fair windburned freckled skin, green-gray eyes, faint healed eyebrow notch, red-brown twin braids, rust-red wool jacket neckline and patterned trim. Slight three-quarter angle with proud cautious expression, entire head and shoulders visible with margin. Same dark olive-gray studio setting, readable soft side light, natural colors, realistic pores and unretouched skin. One person only, no bow across face, no text, logos, frame, collage, fantasy accessories or modern objects.",
+  "method": "built-in image_gen, two separate generations, portrait references full body",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Arc",
+    "edits": [],
+    "full_body_current": "full_body/H014_full_body.png",
+    "portrait_current": "portraits/H014_portrait.png"
+  }
+}

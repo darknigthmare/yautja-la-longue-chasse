@@ -1,0 +1,90 @@
+{
+  "id": "insertion-pilot-back",
+  "sha256": "509e927e519ada7ffb9b44202f6c1853d9287882bee6ce857af2191d53384a3b",
+  "width": 1407,
+  "height": 1118,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 18,
+    "y": 12,
+    "width": 1377,
+    "height": 1106
+  },
+  "label": "Pilote d’insertion de dos — insert casque et épaules",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Use case: historical-scene\nAsset type: transparent foreground character insert for a 2D game cinematic.\nInput images: image 1 is the actual Predator (1987) film cockpit screencap039 and defines the pilot silhouette, pose and clothing evidence. Image 2 is our empty game cockpit background and defines the intended view, scale, low-light palette and painted texture.\nPrimary request: generate only the insertion pilot seen from directly behind and a little to his left, as in the actual frame. Rounded dark olive flight helmet with ear cups, small dark communication cable, broad shoulders in a plain dark olive flight jacket, back of neck mostly obscured, facing forward into the windscreen. No identifiable face is visible.\nComposition: a single helmet-and-upper-torso foreground insert. Keep the entire helmet and both shoulder silhouettes visible with a small transparent margin at top and sides. The bottom of the torso ends at the lower image edge as an intentional waist/foreground cinematic crop, to be hidden by the bottom of the game frame. No legs or detached arms. Both arms are down-forward and largely obscured by the torso from this rear view. Match the near-rear viewpoint of the empty right-hand seat in image 2; the neck/helmet center should be slightly to the right of torso center.\nStyle: highly detailed painted 2D cinematic game sprite; dark, restrained values with a thin cool dusk highlight on the left helmet edge and shoulder, no bright studio illumination. Preserve the nearly silhouetted film reading.\nConstraints: actual transparent background, isolated person only. Do not include seat, cockpit, weapon, windshield reflections, jungle, shadow rectangle, scenery, lettering or watermark. No red lamp reflection. Avoid invented face, insignia, goggles facing the viewer or elaborate modern tactical equipment. This is intentionally a close foreground insert, not a full-body sprite.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-039.jpg",
+      "sha256": "c41d91d8927cb6c3ef6d489e455c84a40abd2b0363d9dd3715a76abb2d5f5cfd"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/insertion-cockpit-background.png",
+      "sha256": "566abee243e354f8c63dd9ab318ee4ed5cf5a61cccd9245ab46ca7cf53f0c220"
+    }
+  ],
+  "file": "assets/insertion-pilot-back.png",
+  "generatedSourceBasename": "exec-24a34bdc-7057-44da-857d-d7e91d162675.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "copyPolicy": "byte-identical native image_gen PNG; no crop, rescale, recoloring or alpha repair",
+  "limitations": [
+    "Insert rapproché: le buste s’arrête au bord inférieur de l’image, comme le cadrage de la capture039; ce sprite ne représente pas un personnage entier.",
+    "Le casque et l’uniforme sont presque en silhouette dans le film: coutures, câble et usure constituent une interprétation peinte.",
+    "Aucun visage identifiable établi; ce personnage ne remplace pas le pilote d’extraction."
+  ],
+  "visualReview": {
+    "pose": "rear helmet-and-shoulders foreground crop",
+    "facing": "forward, back to camera",
+    "notesFr": [
+      "Casque et épaules lisibles; alpha natif présent autour de la silhouette.",
+      "Bord inférieur du buste volontairement recadré par le bord du plan."
+    ]
+  },
+  "compositionAnchors": {
+    "coordinateSpace": "native pixels; alpha>16 bounds x18 y12 w1377 h1106",
+    "helmetCenter": {
+      "x": 885,
+      "y": 286,
+      "boundsNormalizedX": 0.62963,
+      "boundsNormalizedY": 0.24774
+    },
+    "helmetCrown": {
+      "x": 886,
+      "y": 14,
+      "boundsNormalizedX": 0.630356,
+      "boundsNormalizedY": 0.001808
+    },
+    "seatBackContact": {
+      "x": 867,
+      "y": 725,
+      "boundsNormalizedX": 0.616558,
+      "boundsNormalizedY": 0.644665
+    },
+    "bustBottom": {
+      "x": 867,
+      "y": 1117,
+      "boundsNormalizedX": 0.616558,
+      "boundsNormalizedY": 0.999096
+    },
+    "cropPolicy": "foreground insert; bottom and right can be hidden by cinematic viewport; no full-body use"
+  },
+  "alphaNonzeroBounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1399,
+    "height": 1118
+  },
+  "alphaMeasurementThreshold": 16
+}

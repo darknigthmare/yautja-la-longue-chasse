@@ -1,5 +1,7 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
+import {warAssaultSupportBlocksCombatV237} from "./clanWarAssaultCareV237";
+import {warAssaultDistanceV238,warAssaultTargetableV238} from "./clanWarAssaultMapsV238";
 
 /**
  * V142: paid fire control over an EXISTING, physically seen rival.
@@ -15,6 +17,8 @@ export function issueWarAssaultFocusV142(
   ({state,accepted:false,message});
  if(mission?.mode!=="assault"||!arena||state.sourceSha!==rules.metadata.sha256)
   return fail("Le contrôle du tir réclame un assaut actif avec les vraies données V6.");
+ if(warAssaultSupportBlocksCombatV237(arena,teamId))
+  return fail("La formation a suspendu son tir pour le soutien ou le repli général.");
  if(!mission.teamIds.includes(teamId)||!arena.launched.includes(teamId)||
   (arena.extractedIds??[]).includes(teamId)||
   (arena.focusUsedIds??[]).includes(teamId))
@@ -28,10 +32,9 @@ export function issueWarAssaultFocusV142(
  const unit=rules.units.find(u=>u.id===actor.unitId);
  if(!unit) return fail("Le détachement est absent de la Bible V6.");
  const range=Math.max(5,Math.min(22,unit.range*2+3));
- const distance=Math.abs(actor.x-target.x);
+ const distance=warAssaultDistanceV238(actor,target,arena.mapV238?.layoutId);
  if(distance>range)return fail("Cet adversaire est physiquement hors de la portée V6.");
- if(arena.actors.some(u=>u.side==="rival"&&u.hp>0&&u.id!==target.id&&
-   Math.abs(u.x-actor.x)<distance))
+ if(!warAssaultTargetableV238(arena,actor,target,rules))
   return fail("Une autre formation adverse fait obstacle à cette cible.");
  const focusOrders={...(arena.focusOrders??{}),
   [teamId]:{targetId:target.id,expiresAtTick:mission.tick+2}};

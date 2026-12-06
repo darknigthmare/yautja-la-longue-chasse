@@ -1,0 +1,3390 @@
+[
+  {
+    "id": "cold-crown-q01",
+    "regionId": "cold-crown",
+    "number": 1,
+    "title": "La piste avant les portes",
+    "tier": "surface",
+    "arc": {
+      "id": "cold-crown-arc-a",
+      "title": "Le retour sous la neige",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Ish’ta décrit les deux passages qu’elle a quittés au retour."
+    },
+    "premise": "Ish’ta te propose les abords du retour enneigé, où les Pisteurs croisent les chasseurs qui pensent déjà au hall. Tu affrontes les deux occupations qui lui ont fait reprendre un détour.",
+    "giver": {
+      "name": "Ish’ta",
+      "role": "Pisteuse du clan",
+      "motive": "Elle veut transmettre une vigilance née de son propre retour.",
+      "limitedKnowledge": "Elle connaît le détour, pas l’occupation actuelle de chaque appui."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "hall",
+        "activity": "talk",
+        "title": "Le froid laissé dehors",
+        "objective": "Écouter Ish’ta au hall avant le départ.",
+        "revelation": "Ish’ta décrit les deux passages qu’elle a quittés au retour.",
+        "commentary": "Elle regarde la porte en parlant, comme si elle y était encore.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Les portes se voient depuis la corniche. C’est le piège du retour."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Les bêtes le savent ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Je sais seulement où je les ai rencontrées."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ce sera assez pour commencer ma chasse."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "observe",
+        "title": "La neige tassée",
+        "objective": "Observer les traces sous la corniche supérieure.",
+        "revelation": "Les appuis des Pisteurs traversent le trajet des chasseurs.",
+        "commentary": "Ils ont choisi l’endroit où l’on pense déjà à s’asseoir."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Avant le premier abri",
+        "objective": "Abattre le Pisteur du givre noir près du premier abri de galerie.",
+        "revelation": "Le Pisteur affronté est tombé.",
+        "commentary": "Je comprends son détour.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le dernier passage",
+        "objective": "Choisir la préparation du passage profond.",
+        "revelation": "Les traces rejoignent une seconde occupation.",
+        "commentary": "Je ne suis pas encore rentré.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Examiner les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis dégagés autour du passage profond.",
+            "consequence": "Tu privilégies ta place pour bouger.",
+            "nextCommentary": "La neige garde assez de mes pas.",
+            "flag": "cold-crown-q01:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer les traces de passage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis le retrait accessible.",
+            "consequence": "Tu privilégies la lecture des proies.",
+            "nextCommentary": "Je distingue mieux les appuis qui m’attendent.",
+            "flag": "cold-crown-q01:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La marge dans la neige",
+        "objective": "Examiner les appuis dégagés autour du passage profond.",
+        "revelation": "Le groupe reste à affronter au-delà des appuis.",
+        "commentary": "Je garde cet espace dans mon regard."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "L’abri des deux",
+        "objective": "Abattre les deux Pisteurs du givre noir près de l’abri profond.",
+        "revelation": "Les proies du passage sont vaincues.",
+        "commentary": "Maintenant, je peux penser au hall.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Ish’ta au hall et achever la conversation.",
+        "revelation": "Ish’ta te propose ensuite de suivre les pistes au-delà du pare-neige.",
+        "commentary": "Maintenant, je peux penser au hall.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as pensé au hall avant la fin ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. Puis j’ai vu le second groupe."
+          },
+          {
+            "speaker": "contact",
+            "text": "Cela m’arrive encore."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je garderai ton détour en tête la prochaine fois."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Ish’ta te propose ensuite de suivre les pistes au-delà du pare-neige.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Ish’ta te propose ensuite de suivre les pistes au-delà du pare-neige."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : on prépare le dernier passage autant que le départ.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Ish’ta se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as pensé au hall avant la fin ?",
+      "environmentalCue": "Ish’ta décrit les deux passages qu’elle a quittés au retour."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ish’ta",
+      "role": "Pisteuse du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "cold-crown-q02",
+    "regionId": "cold-crown",
+    "number": 2,
+    "title": "Les bêtes du pare-neige",
+    "tier": "surface",
+    "arc": {
+      "id": "cold-crown-arc-a",
+      "title": "Le retour sous la neige",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "cold-crown-q01"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Deux pistes quittent le pare-neige vers la galerie."
+    },
+    "premise": "Kel’nor a vu des Pisteurs utiliser les abords du pare-neige comme passages de chasse. Tu poursuis leurs traces dans deux portions souterraines, là où le contraste des appuis compte plus que la masse blanche autour.",
+    "giver": {
+      "name": "Kel’nor",
+      "role": "Veilleur",
+      "motive": "Il veut comprendre ce qu’il observe depuis son poste en entendant une chasse réelle.",
+      "limitedKnowledge": "Il connaît les passages aperçus, pas l’approche de près."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Au pied du pare-neige",
+        "objective": "Examiner les traces qui disparaissent sous le bord protégé.",
+        "revelation": "Deux pistes quittent le pare-neige vers la galerie.",
+        "commentary": "Ils sont passés tout près sans laisser une grande silhouette."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier couvert",
+        "objective": "Abattre les deux Pisteurs du givre noir dans le couvert supérieur.",
+        "revelation": "Les deux Pisteurs du couvert ont été abattus.",
+        "commentary": "Je les avais d’abord pris pour la même ombre.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le fil du poste",
+        "objective": "Recueillir le fil de fixation libre près de l’appui.",
+        "revelation": "Le fil rejoint les objets de la conversation avec Kel’nor.",
+        "commentary": "Il saura à quel point je suis venu près du poste."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Au-delà du blanc",
+        "objective": "Choisir la préparation de la dernière proie.",
+        "revelation": "La piste continue après le dernier dépôt de neige.",
+        "commentary": "Je dois regarder autre chose que la couleur.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer la place",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dernier emplacement depuis l’appui profond.",
+            "consequence": "Tu privilégies le contact visuel.",
+            "nextCommentary": "Je ne cherche plus seulement une tache chaude.",
+            "flag": "cold-crown-q02:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques sur la pierre du détour profond.",
+            "consequence": "Tu privilégies la continuité de la piste.",
+            "nextCommentary": "La pierre garde ce que la neige cachait.",
+            "flag": "cold-crown-q02:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "La place retrouvée",
+        "objective": "Observer le dernier emplacement depuis l’appui profond.",
+        "revelation": "Le dernier Pisteur reste à affronter.",
+        "commentary": "Voilà sa piste, enfin séparée des marques de la roche."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le détour aperçu",
+        "objective": "Abattre le Pisteur du givre noir au dernier détour profond.",
+        "revelation": "La poursuite atteint la proie du détour.",
+        "commentary": "Kel’nor avait bien vu quelque chose là-haut.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kel’nor au hall et achever la conversation.",
+        "revelation": "Kel’nor signale le dernier détour qui rejoint les feux du village.",
+        "commentary": "Kel’nor avait bien vu quelque chose là-haut.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "J’en voyais une ombre près du pare-neige."
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai dû regarder de beaucoup plus près."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu me montreras ce qui t’a aidé ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. Tu verras encore des choses que je manquerai."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kel’nor signale le dernier détour qui rejoint les feux du village.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Kel’nor signale le dernier détour qui rejoint les feux du village."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : la veille et la chasse peuvent se renseigner sans se voler leur mérite.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kel’nor se tourne vers le chasseur avant de répondre.",
+      "line": "J’en voyais une ombre près du pare-neige.",
+      "environmentalCue": "Deux pistes quittent le pare-neige vers la galerie."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kel’nor",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "cold-crown-q03",
+    "regionId": "cold-crown",
+    "number": 3,
+    "title": "Le dernier abri avant les feux",
+    "tier": "surface",
+    "arc": {
+      "id": "cold-crown-arc-a",
+      "title": "Le retour sous la neige",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "cold-crown-q02"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "L’abri visible ne termine pas les pistes des prédateurs."
+    },
+    "premise": "Tu termines la route du retour par les trois occupations qui bordent le dernier abri. Ish’ta veut entendre comment tu as gardé ton attention lorsque le village semblait déjà tout proche.",
+    "giver": {
+      "name": "Ish’ta",
+      "role": "Pisteuse du clan",
+      "motive": "Elle veut connaître le chasseur au moment où la fatigue appelle le repos.",
+      "limitedKnowledge": "Elle connaît l’abri et ses accès, pas ton état pendant la chasse."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "observe",
+        "title": "Les feux entre les pierres",
+        "objective": "Observer l’abri depuis le départ du dernier détour.",
+        "revelation": "L’abri visible ne termine pas les pistes des prédateurs.",
+        "commentary": "Je peux voir où me poser. Il faut encore y revenir."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La voie de l’abri",
+        "objective": "Abattre le Pisteur du givre noir sur la voie supérieure de l’abri.",
+        "revelation": "La première proie est vaincue.",
+        "commentary": "Une part de moi voulait déjà s’arrêter.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les pas au fond",
+        "objective": "Abattre les deux Pisteurs du givre noir près du poste profond de l’abri.",
+        "revelation": "Le groupe du poste est tombé.",
+        "commentary": "Je reprends le temps de regarder autour de moi.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La dernière piste",
+        "objective": "Choisir l’engagement qui terminera le détour.",
+        "revelation": "Les pistes se séparent au dernier retrait.",
+        "commentary": "Je veux choisir la fin sans me précipiter.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Le Pisteur du retrait",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Pisteur du givre noir au dernier retrait profond.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Je termine là où j’avais décidé.",
+            "flag": "cold-crown-q03:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire du fond",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Pisteurs du givre noir dans le fond du dernier retrait.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Je leur donne toute mon attention, puis je rentre.",
+            "flag": "cold-crown-q03:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Ce qui reste avant le retour",
+        "objective": "Abattre le Pisteur du givre noir au dernier retrait profond.",
+        "revelation": "Les adversaires choisis ont été abattus.",
+        "commentary": "Cette fois, je peux tourner vers les feux.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "upper",
+        "activity": "recover",
+        "title": "La marque de l’abri",
+        "objective": "Recueillir la petite marque libre sur l’appui de remontée.",
+        "revelation": "La marque accompagne le récit du dernier détour.",
+        "commentary": "Elle tient dans la main, tout ce chemin aussi."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Ish’ta au hall et achever la conversation.",
+        "revelation": "Ish’ta reconnaît une route menée jusqu’au retour sans promettre une sécurité permanente.",
+        "commentary": "Elle tient dans la main, tout ce chemin aussi.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Quand as-tu pensé pour la dernière fois aux feux ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Avant le dernier retrait. J’ai dû me rappeler pourquoi j’étais encore dehors."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu te le rappelleras mieux la prochaine fois."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Et je rentrerai avec plaisir malgré tout."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Ish’ta reconnaît une route menée jusqu’au retour sans promettre une sécurité permanente.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 60,
+      "recognition": "Ish’ta reconnaît une route menée jusqu’au retour sans promettre une sécurité permanente."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : la fin d’une sortie mérite encore un choix lucide.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Ish’ta se tourne vers le chasseur avant de répondre.",
+      "line": "Quand as-tu pensé pour la dernière fois aux feux ?",
+      "environmentalCue": "L’abri visible ne termine pas les pistes des prédateurs."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ish’ta",
+      "role": "Pisteuse du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "cold-crown-q04",
+    "regionId": "cold-crown",
+    "number": 4,
+    "title": "La proie sans éclat chaud",
+    "tier": "surface",
+    "arc": {
+      "id": "cold-crown-arc-c",
+      "title": "Le manteau blanc",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des pas lourds traversent une neige presque uniforme."
+    },
+    "premise": "Ishar’va te propose de chercher les Pisteurs dont le pelage se confond avec le froid. Tu affrontes leurs deux occupations en suivant leurs appuis, puis reviens lui dire ce que ton regard avait oublié.",
+    "giver": {
+      "name": "Ishar’va",
+      "role": "Chasseuse",
+      "motive": "Elle veut partager le plaisir de lire une proie autrement qu’au premier coup d’œil.",
+      "limitedKnowledge": "Elle connaît leur discrétion thermique, pas leur position actuelle."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les pas sans silhouette",
+        "objective": "Examiner les empreintes tassées sous la corniche.",
+        "revelation": "Des pas lourds traversent une neige presque uniforme.",
+        "commentary": "J’avais cherché une chaleur avant de regarder le sol."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La première tache sombre",
+        "objective": "Abattre le Pisteur du givre noir dans le retrait supérieur sous la corniche.",
+        "revelation": "Le premier Pisteur est vaincu.",
+        "commentary": "Il avait toujours eu un corps. C’est moi qui le cherchais mal.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "observe",
+        "title": "La suite sous la neige",
+        "objective": "Observer les appuis qui rejoignent le niveau profond.",
+        "revelation": "Une autre piste quitte le couvert supérieur.",
+        "commentary": "Je vais garder les yeux plus bas."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le regard que je choisis",
+        "objective": "Choisir une préparation pour le groupe profond.",
+        "revelation": "Les traces restent lisibles sur deux supports différents.",
+        "commentary": "Je peux apprendre sans cesser de chasser.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire la jonction",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis à la jonction de neige et de roche.",
+            "consequence": "Tu privilégies les marques laissées au sol.",
+            "nextCommentary": "La pierre me donne la suite.",
+            "flag": "cold-crown-q04:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer le retrait",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis le point latéral accessible.",
+            "consequence": "Tu privilégies la séparation des silhouettes.",
+            "nextCommentary": "Je distingue bien les deux pistes.",
+            "flag": "cold-crown-q04:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La neige et la pierre",
+        "objective": "Examiner les appuis à la jonction de neige et de roche.",
+        "revelation": "Le groupe profond reste devant toi.",
+        "commentary": "Ce passage n’a pas besoin de briller pour parler."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux du couvert froid",
+        "objective": "Abattre les deux Pisteurs du givre noir dans le couvert profond.",
+        "revelation": "Les proies du couvert ont été vaincues.",
+        "commentary": "Je les ai mieux vues quand j’ai cessé d’attendre le masque.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Ishar’va au hall et achever la conversation.",
+        "revelation": "Ishar’va propose ensuite la chasse sur la pierre profonde.",
+        "commentary": "Je les ai mieux vues quand j’ai cessé d’attendre le masque.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’as-tu vu en premier ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "La place où le pied avait tassé la neige."
+          },
+          {
+            "speaker": "contact",
+            "text": "Le corps est venu après ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. J’aurais dû regarder ainsi plus tôt."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Ishar’va propose ensuite la chasse sur la pierre profonde.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Ishar’va propose ensuite la chasse sur la pierre profonde."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : le masque prolonge le jugement sans le remplacer.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Ishar’va se tourne vers le chasseur avant de répondre.",
+      "line": "Qu’as-tu vu en premier ?",
+      "environmentalCue": "Des pas lourds traversent une neige presque uniforme."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ishar’va",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "cold-crown-q05",
+    "regionId": "cold-crown",
+    "number": 5,
+    "title": "Les pas de celui qui est revenu",
+    "tier": "surface",
+    "arc": {
+      "id": "cold-crown-arc-d",
+      "title": "Celui qui a choisi de rentrer",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le détour quitte une piste de chasse pour rejoindre le retour."
+    },
+    "premise": "Skel’nor te montre le trajet où il avait interrompu sa chasse pour garder assez de forces au retour. Tu affrontes les occupations présentes et reviens discuter de ce qu’il a gagné en rentrant.",
+    "giver": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "motive": "Il veut raconter son choix sans demander qu’on l’excuse.",
+      "limitedKnowledge": "Il connaît son ancien trajet, pas les bêtes qui l’occupent maintenant."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le pas tourné vers le hall",
+        "objective": "Examiner les marques du détour indiqué par Skel’nor.",
+        "revelation": "Le détour quitte une piste de chasse pour rejoindre le retour.",
+        "commentary": "Il avait choisi à cet endroit, pas au hasard."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les bêtes du détour",
+        "objective": "Abattre les deux Pisteurs du givre noir près du détour supérieur.",
+        "revelation": "Les Pisteurs affrontés sont vaincus.",
+        "commentary": "Je ne porte pas la fatigue qu’il portait ce jour-là.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que je prépare",
+        "objective": "Choisir la préparation de la dernière proie.",
+        "revelation": "Le trajet rejoint encore un appui occupé.",
+        "commentary": "Je ne suis pas venu lui donner tort.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer le passage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le passage profond depuis l’appui dégagé.",
+            "consequence": "Tu privilégies la lecture de la proie.",
+            "nextCommentary": "Je prends le temps qu’il n’avait peut-être plus.",
+            "flag": "cold-crown-q05:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner mon retour",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis qui rejoignent la remontée.",
+            "consequence": "Tu privilégies aussi ton retour.",
+            "nextCommentary": "Je veux savoir par où je repartirai.",
+            "flag": "cold-crown-q05:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Avant de poursuivre",
+        "objective": "Observer le passage profond depuis l’appui dégagé.",
+        "revelation": "La dernière proie reste à atteindre.",
+        "commentary": "Je continue parce que je le peux aujourd’hui."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Au bout de mon trajet",
+        "objective": "Abattre le Pisteur du givre noir sur l’appui profond du détour.",
+        "revelation": "La chasse présente est menée jusqu’au bout.",
+        "commentary": "Son retour et ma chasse peuvent tenir ensemble.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Skel’nor au hall et achever la conversation.",
+        "revelation": "Skel’nor accepte de poursuivre le récit dans les passages profonds.",
+        "commentary": "Son retour et ma chasse peuvent tenir ensemble.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu es allé plus loin que moi."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Aujourd’hui, oui. Je n’étais pas dans ta sortie."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je n’ai pas honte d’être revenu."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je voulais l’entendre dans ta voix."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Skel’nor accepte de poursuivre le récit dans les passages profonds.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Skel’nor accepte de poursuivre le récit dans les passages profonds."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : choisir de rentrer peut appartenir à la fierté d’un chasseur.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Skel’nor se tourne vers le chasseur avant de répondre.",
+      "line": "Tu es allé plus loin que moi.",
+      "environmentalCue": "Le détour quitte une piste de chasse pour rejoindre le retour."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "cold-crown-q06",
+    "regionId": "cold-crown",
+    "number": 6,
+    "title": "Le souffle du vestibule",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un sifflement rejoint le vestibule depuis la garniture."
+    },
+    "premise": "Jha’len a entendu changer le souffle près du vestibule. Tu compares l’écoute depuis l’approche froide et depuis l’abri, puis reviens lui raconter ce que ressent celui qui attend dehors.",
+    "giver": {
+      "name": "Jha’len",
+      "role": "Veilleuse",
+      "motive": "Elle veut accueillir les retours avec autre chose qu’un signal mal compris.",
+      "limitedKnowledge": "Elle connaît l’intérieur du poste, pas toutes les écoutes extérieures."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "observe",
+        "title": "Avant l’abri",
+        "objective": "Observer le seuil depuis le côté exposé.",
+        "revelation": "Un sifflement rejoint le vestibule depuis la garniture.",
+        "commentary": "Vu d’ici, on a surtout envie d’entrer."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le souffle à travers la roche",
+        "objective": "Examiner les marques de givre près du poste abrité.",
+        "revelation": "Le givre manque autour d’un bord de garniture.",
+        "commentary": "Ce petit passage fait un grand bruit."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce qu’elle entendra de moi",
+        "objective": "Choisir la comparaison à rapporter au hall.",
+        "revelation": "Deux positions donnent des écoutes différentes.",
+        "commentary": "Je peux lui faire voir la place de celui qui attend.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Écouter depuis le retrait",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le seuil depuis le retrait accessible.",
+            "consequence": "Tu retiens une seconde position d’écoute.",
+            "nextCommentary": "Le bruit n’a plus la même direction.",
+            "flag": "cold-crown-q06:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner la garniture",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le bord dégagé de la garniture.",
+            "consequence": "Tu retiens le détail visible du seuil.",
+            "nextCommentary": "Il y a quelque chose de concret à lui montrer.",
+            "flag": "cold-crown-q06:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "observe",
+        "title": "Depuis le retrait",
+        "objective": "Observer le seuil depuis le retrait accessible.",
+        "revelation": "L’abri change la façon de recevoir le souffle.",
+        "commentary": "Elle ne pouvait pas entendre ma place depuis la sienne."
+      },
+      {
+        "id": "s5",
+        "location": "surface",
+        "activity": "recover",
+        "title": "La bande détachée",
+        "objective": "Recueillir la bande déjà libre près du seuil.",
+        "revelation": "La pièce peut accompagner la conversation.",
+        "commentary": "Je lui montrerai cela avant de lui expliquer."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Jha’len au hall et achever la conversation.",
+        "revelation": "Jha’len reçoit une description de l’approche ; aucun mécanisme n’est réparé.",
+        "commentary": "Je lui montrerai cela avant de lui expliquer.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "On entend si mal depuis dehors ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "On entend surtout le souffle. Et on attend ta voix."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je laisserai davantage de place entre mes appels."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ce sera plus facile de te répondre."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Jha’len reçoit une description de l’approche ; aucun mécanisme n’est réparé.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 25,
+      "recognition": "Jha’len reçoit une description de l’approche ; aucun mécanisme n’est réparé."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : l’attention au retour peut commencer par la place laissée à l’autre.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Jha’len se tourne vers le chasseur avant de répondre.",
+      "line": "On entend si mal depuis dehors ?",
+      "environmentalCue": "Un sifflement rejoint le vestibule depuis la garniture."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Jha’len",
+      "role": "Veilleuse",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "cold-crown-q07",
+    "regionId": "cold-crown",
+    "number": 7,
+    "title": "Le nom qu’elle touchait du doigt",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une ancienne marque de chasse reste coupée par une cassure."
+    },
+    "premise": "Kesh’ar se souvient d’une proche qui montrait toujours la même marque sous le pare-neige. Tu retrouves ce qui reste visible et viens écouter ce qu’il n’avait jamais raconté de leurs sorties.",
+    "giver": {
+      "name": "Kesh’ar",
+      "role": "Gardien des récits",
+      "motive": "Il veut revoir une mémoire sans la compléter par orgueil.",
+      "limitedKnowledge": "Il connaît le geste de sa proche, pas l’état actuel de la pierre."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Sous le givre ancien",
+        "objective": "Examiner la marque visible au bord du pare-neige.",
+        "revelation": "Une ancienne marque de chasse reste coupée par une cassure.",
+        "commentary": "On a posé beaucoup de doigts à cet endroit."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "observe",
+        "title": "La pierre depuis le bas",
+        "objective": "Observer le fragment depuis l’appui inférieur.",
+        "revelation": "La cassure laisse une partie du signe hors de vue.",
+        "commentary": "Je n’essaierai pas de finir le trait pour lui."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que je ramène au récit",
+        "objective": "Choisir le témoin de cette visite.",
+        "revelation": "Un éclat libre repose sous la marque incomplète.",
+        "commentary": "Il retrouvera peut-être un geste dans ce peu de chose.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire la surface polie",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la partie polie de la marque.",
+            "consequence": "Tu retiens le contact ancien avec la pierre.",
+            "nextCommentary": "Ce creux doit bien tenir sous le doigt.",
+            "flag": "cold-crown-q07:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer la marque",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le signe depuis le point où la cassure est visible.",
+            "consequence": "Tu retiens le signe avec sa partie manquante.",
+            "nextCommentary": "Je lui montrerai aussi ce qui manque.",
+            "flag": "cold-crown-q07:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La place du doigt",
+        "objective": "Examiner la partie polie de la marque.",
+        "revelation": "Le signe conserve les traces d’un contact répété.",
+        "commentary": "Elle revenait poser la main au même endroit."
+      },
+      {
+        "id": "s5",
+        "location": "surface",
+        "activity": "recover",
+        "title": "L’éclat déjà tombé",
+        "objective": "Recueillir l’éclat libre sans toucher à la pierre en place.",
+        "revelation": "L’éclat accompagne la mémoire du lieu.",
+        "commentary": "Je peux le porter sans emporter tout le souvenir."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kesh’ar au hall et achever la conversation.",
+        "revelation": "Kesh’ar partage un souvenir personnel lié à la marque retrouvée.",
+        "commentary": "Je peux le porter sans emporter tout le souvenir.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Elle disait que je regardais toujours trop haut."
+          },
+          {
+            "speaker": "hunter",
+            "text": "La marque est presque à hauteur de la main."
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle gagnait encore cette dispute au retour."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Raconte-moi une de ces disputes."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kesh’ar partage un souvenir personnel lié à la marque retrouvée.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Kesh’ar partage un souvenir personnel lié à la marque retrouvée."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : une mémoire peut garder ses manques et rester précieuse.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kesh’ar se tourne vers le chasseur avant de répondre.",
+      "line": "Elle disait que je regardais toujours trop haut.",
+      "environmentalCue": "Une ancienne marque de chasse reste coupée par une cassure."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Kesh’ar",
+      "role": "Gardien des récits",
+      "visualRole": "archivist"
+    }
+  },
+  {
+    "id": "cold-crown-q08",
+    "regionId": "cold-crown",
+    "number": 8,
+    "title": "La ration de ceux qui suivent",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une réserve du retour a été ouverte par son lien prévu."
+    },
+    "premise": "Jha’ek avait laissé une réserve pour les derniers chasseurs. Tu reprends un paquet libre et observes sa place sur le retour, puis viens lui parler de l’attention qu’elle y avait mise.",
+    "giver": {
+      "name": "Jha’ek",
+      "role": "Soigneuse",
+      "motive": "Elle veut que le dernier arrivé puisse aussi se reposer.",
+      "limitedKnowledge": "Elle connaît le dépôt initial, pas tous ses usages depuis."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le paquet ouvert",
+        "objective": "Examiner les liens au poste de réserve.",
+        "revelation": "Une réserve du retour a été ouverte par son lien prévu.",
+        "commentary": "Elle l’avait laissée pour être prise."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "observe",
+        "title": "La place où s’asseoir",
+        "objective": "Observer l’appui abrité près du dépôt.",
+        "revelation": "Le dépôt rejoint un appui où le passage reste libre.",
+        "commentary": "Quelqu’un pouvait s’arrêter sans demander de place."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "choose",
+        "title": "L’attention dans le dépôt",
+        "objective": "Choisir le détail à rapporter à Jha’ek.",
+        "revelation": "Le poste garde un lien d’urgence et une place abritée.",
+        "commentary": "Je préfère comprendre avant de compter ce qui manque.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Examiner le lien",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le lien resté au bord du paquet.",
+            "consequence": "Tu retiens la facilité d’usage prévue.",
+            "nextCommentary": "Cela s’ouvrait sans chercher longtemps.",
+            "flag": "cold-crown-q08:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer l’abri",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dépôt depuis l’appui abrité.",
+            "consequence": "Tu retiens le repos prévu pour le retour.",
+            "nextCommentary": "Le paquet était à portée de la main.",
+            "flag": "cold-crown-q08:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le lien de retour",
+        "objective": "Examiner le lien resté au bord du paquet.",
+        "revelation": "Le lien permettait d’ouvrir le paquet sans l’emporter entier.",
+        "commentary": "Elle avait pensé aux mains qui tremblent."
+      },
+      {
+        "id": "s5",
+        "location": "surface",
+        "activity": "recover",
+        "title": "Ce qui reste disponible",
+        "objective": "Recueillir le paquet libre au poste de réserve.",
+        "revelation": "Le paquet revient au hall avec ton récit.",
+        "commentary": "Je lui demanderai ce qu’elle veut en faire maintenant."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Jha’ek au hall et achever la conversation.",
+        "revelation": "Jha’ek reçoit le paquet et explique à qui elle pensait en le laissant.",
+        "commentary": "Je lui demanderai ce qu’elle veut en faire maintenant.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu crois que quelqu’un a pris ma réserve ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je crois que quelqu’un l’a trouvée comme tu le souhaitais."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est ainsi que je préfère l’entendre."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu peux me dire pour qui tu l’avais laissée."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Jha’ek reçoit le paquet et explique à qui elle pensait en le laissant.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Jha’ek reçoit le paquet et explique à qui elle pensait en le laissant."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : les réserves du retour servent à ceux qui en ont besoin.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Jha’ek se tourne vers le chasseur avant de répondre.",
+      "line": "Tu crois que quelqu’un a pris ma réserve ?",
+      "environmentalCue": "Une réserve du retour a été ouverte par son lien prévu."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Jha’ek",
+      "role": "Soigneuse",
+      "visualRole": "healer"
+    }
+  },
+  {
+    "id": "cold-crown-q09",
+    "regionId": "cold-crown",
+    "number": 9,
+    "title": "La corde que Skel’nor a lâchée",
+    "tier": "depths",
+    "arc": {
+      "id": "cold-crown-arc-b",
+      "title": "La corde de Skel’nor",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Skel’nor situe la corde au-delà de deux passages occupés."
+    },
+    "premise": "Skel’nor a laissé une corde sur une route profonde pendant un retour difficile. Tu en reprends la portion libre après avoir chassé les deux occupations du trajet, puis reviens l’écouter sans lui demander de recommencer son épreuve.",
+    "giver": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "motive": "Il veut revoir l’objet qu’il avait enfin accepté de lâcher.",
+      "limitedKnowledge": "Il connaît son trajet, pas la tenue actuelle des appuis."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "hall",
+        "activity": "talk",
+        "title": "La main qui s’est ouverte",
+        "objective": "Parler avec Skel’nor de la corde laissée dans la glace.",
+        "revelation": "Skel’nor situe la corde au-delà de deux passages occupés.",
+        "commentary": "Il regarde encore sa paume quand il en parle.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Je l’ai lâchée là où je pensais ne jamais rien lâcher."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu veux la reprendre ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Je veux la revoir. Tu décideras si tu peux la chercher."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je peux au moins écouter tout le trajet."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le fil dans la roche",
+        "objective": "Examiner les marques de corde au premier appui.",
+        "revelation": "Le fil quitte la galerie vers les appuis profonds.",
+        "commentary": "Il a tiré longtemps avant de lâcher."
+      },
+      {
+        "id": "s3",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier appui de corde",
+        "objective": "Abattre le Pisteur du givre noir au premier appui de la corde.",
+        "revelation": "Le premier Pisteur est abattu.",
+        "commentary": "Je n’ai rien à tirer derrière moi.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Avant le nœud profond",
+        "objective": "Choisir la préparation du groupe qui borde la corde.",
+        "revelation": "Le nœud libre reste au-delà du passage occupé.",
+        "commentary": "Je garderai ma main libre pour cette rencontre.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer les traces de passage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces autour du nœud depuis l’appui profond.",
+            "consequence": "Tu privilégies les proies avant la corde.",
+            "nextCommentary": "Les marques rejoignent bien la corde.",
+            "flag": "cold-crown-q09:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner le retrait",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le retrait praticable autour du nœud profond.",
+            "consequence": "Tu privilégies ta place pour agir.",
+            "nextCommentary": "Le nœud ne m’oblige pas à me coincer.",
+            "flag": "cold-crown-q09:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "La place autour du nœud",
+        "objective": "Observer les traces autour du nœud depuis l’appui profond.",
+        "revelation": "Les traces convergent autour de la corde laissée sur l’appui.",
+        "commentary": "La corde peut attendre quelques instants de plus."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les bêtes du nœud",
+        "objective": "Abattre les deux Pisteurs du givre noir près du nœud profond.",
+        "revelation": "Les proies affrontées sont vaincues.",
+        "commentary": "C’est maintenant que je peux la reprendre.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "deep",
+        "activity": "recover",
+        "title": "La portion laissée",
+        "objective": "Recueillir la portion de corde déjà libre sur l’appui.",
+        "revelation": "La corde revient comme objet de cette histoire.",
+        "commentary": "Je n’ai pas à la serrer comme il l’avait serrée."
+      },
+      {
+        "id": "s8",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Skel’nor au hall et achever la conversation.",
+        "revelation": "La corde retrouvée ouvre la suite du récit de Skel’nor.",
+        "commentary": "Je n’ai pas à la serrer comme il l’avait serrée.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as vu la marque que mes mains ont laissée ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. Je l’ai rapportée sans devoir tirer dessus."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je ne savais plus quand ouvrir les doigts."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu les as ouverts assez tôt pour me le raconter."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "La corde retrouvée ouvre la suite du récit de Skel’nor.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 45,
+      "recognition": "La corde retrouvée ouvre la suite du récit de Skel’nor."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : laisser un objet peut être le choix qui permet de revenir.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Skel’nor se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as vu la marque que mes mains ont laissée ?",
+      "environmentalCue": "Skel’nor situe la corde au-delà de deux passages occupés."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "cold-crown-q10",
+    "regionId": "cold-crown",
+    "number": 10,
+    "title": "L’appui où l’on se retourne",
+    "tier": "depths",
+    "arc": {
+      "id": "cold-crown-arc-b",
+      "title": "La corde de Skel’nor",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "cold-crown-q09"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une voie de retour se sépare de la piste profonde."
+    },
+    "premise": "La corde retrouvée rappelle à Skel’nor l’appui où il avait cessé de poursuivre. Tu chasses les deux occupations présentes pour éprouver ce passage avec tes propres forces, puis lui parler du moment où tu as regardé derrière toi.",
+    "giver": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "motive": "Il veut partager un choix difficile sans en faire une loi pour tous.",
+      "limitedKnowledge": "Il connaît son ancien état, pas le tien pendant cette chasse."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "observe",
+        "title": "L’appui du demi-tour",
+        "objective": "Observer le passage depuis l’endroit décrit par Skel’nor.",
+        "revelation": "Une voie de retour se sépare de la piste profonde.",
+        "commentary": "On peut voir les deux décisions depuis ici."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La piste qu’il avait quittée",
+        "objective": "Abattre les deux Pisteurs du givre noir sur la piste profonde.",
+        "revelation": "Les proies actuelles sont vaincues.",
+        "commentary": "Ce ne sont pas ses forces que je viens d’éprouver.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La place de mon repos",
+        "objective": "Examiner le retrait avant l’autre piste.",
+        "revelation": "Un appui permet de préparer la dernière rencontre.",
+        "commentary": "Je peux m’arrêter sans renoncer à tout."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Quand reprendre le regard",
+        "objective": "Choisir la préparation de la dernière proie.",
+        "revelation": "La dernière piste quitte le retrait par deux appuis lisibles.",
+        "commentary": "Je décide avec ce que j’ai encore en moi.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer la piste",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dernier emplacement depuis le retrait.",
+            "consequence": "Tu privilégies la lecture de la proie.",
+            "nextCommentary": "Je retrouve sa piste. Je sais pourquoi je continue.",
+            "flag": "cold-crown-q10:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire les appuis de retour",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis qui rejoignent la remontée.",
+            "consequence": "Tu prépares aussi ta voie de retour.",
+            "nextCommentary": "Continuer ne m’oblige pas à oublier le hall.",
+            "flag": "cold-crown-q10:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "La proie devant moi",
+        "objective": "Observer le dernier emplacement depuis le retrait.",
+        "revelation": "Le dernier Pisteur reste à affronter.",
+        "commentary": "Je ne continue pas pour lui prouver quelque chose."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La suite de mon choix",
+        "objective": "Abattre le Pisteur du givre noir au dernier emplacement profond.",
+        "revelation": "La chasse présente est accomplie.",
+        "commentary": "Je regarderai encore derrière moi en rentrant.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Skel’nor au hall et achever la conversation.",
+        "revelation": "Skel’nor accepte que la suite appartienne au jugement du chasseur revenu.",
+        "commentary": "Je regarderai encore derrière moi en rentrant.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu t’es retourné à mon appui ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Oui. J’ai vu ce que je pouvais choisir."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et tu as continué."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Cette fois. Je ne ferai pas de cela une promesse pour toujours."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Skel’nor accepte que la suite appartienne au jugement du chasseur revenu.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Skel’nor accepte que la suite appartienne au jugement du chasseur revenu."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : le récit d’un repli n’oblige pas tous les chasseurs à la même décision.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Skel’nor se tourne vers le chasseur avant de répondre.",
+      "line": "Tu t’es retourné à mon appui ?",
+      "environmentalCue": "Une voie de retour se sépare de la piste profonde."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "cold-crown-q11",
+    "regionId": "cold-crown",
+    "number": 11,
+    "title": "La corde ne choisit plus pour moi",
+    "tier": "depths",
+    "arc": {
+      "id": "cold-crown-arc-b",
+      "title": "La corde de Skel’nor",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "cold-crown-q10"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les marques du lien rejoignent les voies du dernier prolongement."
+    },
+    "premise": "Skel’nor te confie le dernier prolongement de son ancien trajet. Tu y chasses les proies de trois appuis, puis reviens lui dire où tu as décidé que ta sortie était complète.",
+    "giver": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "motive": "Il veut transmettre une liberté de jugement plutôt qu’une épreuve à imiter.",
+      "limitedKnowledge": "Il connaît le trajet ancien, pas tes forces du jour."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La marque du lien",
+        "objective": "Examiner les appuis où la corde avait frotté.",
+        "revelation": "Les marques du lien rejoignent les voies du dernier prolongement.",
+        "commentary": "Je n’ai plus besoin de serrer son histoire dans ma main."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier appui repris",
+        "objective": "Abattre le Pisteur du givre noir au premier appui de la corde.",
+        "revelation": "Le Pisteur affronté est abattu.",
+        "commentary": "Ce qui commence ici m’appartient.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les bêtes de la remontée",
+        "objective": "Abattre les deux Pisteurs du givre noir près de la remontée profonde.",
+        "revelation": "Le groupe de la remontée est vaincu.",
+        "commentary": "Je peux regarder le retour sans y voir une défaite.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le terme de ma chasse",
+        "objective": "Choisir le dernier engagement du trajet.",
+        "revelation": "Deux pistes quittent le dernier appui.",
+        "commentary": "Je sais ce que je suis encore prêt à faire.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La proie du dernier appui",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Pisteur du givre noir au dernier appui profond.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Je termine là où je l’ai voulu.",
+            "flag": "cold-crown-q11:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire du retrait",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Pisteurs du givre noir dans le retrait du dernier appui.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "J’ai choisi cette paire avant de m’engager.",
+            "flag": "cold-crown-q11:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La dernière proie choisie",
+        "objective": "Abattre le Pisteur du givre noir au dernier appui profond.",
+        "revelation": "Les proies choisies sont tombées.",
+        "commentary": "C’est assez. Je n’ai pas besoin d’en avoir honte.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le lien de cette visite",
+        "objective": "Recueillir le lien libre près de la remontée.",
+        "revelation": "Le lien rejoint le récit de ta propre sortie.",
+        "commentary": "Je peux le tenir sans qu’il me retienne."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Skel’nor au hall et achever la conversation.",
+        "revelation": "Skel’nor clôt le récit de la corde en reconnaissant ton propre choix.",
+        "commentary": "Je peux le tenir sans qu’il me retienne.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’est-ce qui t’a fait rentrer ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’avais fini ce que j’avais décidé."
+          },
+          {
+            "speaker": "contact",
+            "text": "Même avec d’autres traces devant toi ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elles pourront attendre un autre départ."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Skel’nor clôt le récit de la corde en reconnaissant ton propre choix.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Skel’nor clôt le récit de la corde en reconnaissant ton propre choix."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : une chasse assumée comprend le droit d’en choisir le terme.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Skel’nor se tourne vers le chasseur avant de répondre.",
+      "line": "Qu’est-ce qui t’a fait rentrer ?",
+      "environmentalCue": "Les marques du lien rejoignent les voies du dernier prolongement."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "cold-crown-q12",
+    "regionId": "cold-crown",
+    "number": 12,
+    "title": "La chaleur derrière le pelage",
+    "tier": "depths",
+    "arc": {
+      "id": "cold-crown-arc-c",
+      "title": "Le manteau blanc",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "cold-crown-q04"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des marques poursuivent la piste après le dernier dépôt blanc."
+    },
+    "premise": "Ishar’va t’envoie sur la pierre profonde où les traces remplacent le manteau blanc du premier chapitre. Tu affrontes deux groupes de Pisteurs pour apprendre à retrouver une proie quand un signe familier disparaît.",
+    "giver": {
+      "name": "Ishar’va",
+      "role": "Chasseuse",
+      "motive": "Elle veut partager un plaisir de chasse qui exige plusieurs regards.",
+      "limitedKnowledge": "Elle connaît les supports de piste, pas les déplacements actuels."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La neige finit ici",
+        "objective": "Examiner la jonction entre la neige et la pierre.",
+        "revelation": "Des marques poursuivent la piste après le dernier dépôt blanc.",
+        "commentary": "Je ne peux plus attendre l’empreinte parfaite."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La proie sur pierre",
+        "objective": "Abattre le Pisteur du givre noir dans le premier retrait profond.",
+        "revelation": "Le premier Pisteur a été abattu.",
+        "commentary": "Je l’ai trouvé sans ce que je cherchais au début.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "observe",
+        "title": "Un autre corps dans l’ombre",
+        "objective": "Observer les marques du retrait depuis l’appui profond.",
+        "revelation": "Des traces se poursuivent vers un appui dégagé.",
+        "commentary": "La piste continue malgré le changement de terrain."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que je suis maintenant",
+        "objective": "Choisir la préparation du groupe profond.",
+        "revelation": "Les pistes restent lisibles sur deux portions de roche.",
+        "commentary": "Je peux changer de signe sans perdre la chasse.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire les marques basses",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques au pied du retrait profond.",
+            "consequence": "Tu privilégies les appuis laissés sur la roche.",
+            "nextCommentary": "La piste est mince, mais elle continue.",
+            "flag": "cold-crown-q12:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer depuis le côté",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les marques du retrait depuis le point latéral accessible.",
+            "consequence": "Tu privilégies la séparation des silhouettes.",
+            "nextCommentary": "Je retrouve la piste depuis ce côté.",
+            "flag": "cold-crown-q12:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Les appuis retrouvés",
+        "objective": "Examiner les marques au pied du retrait profond.",
+        "revelation": "Les traces gagnent le fond du retrait.",
+        "commentary": "Ces quelques traits me suffisent pour avancer."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux sous la voûte",
+        "objective": "Abattre les deux Pisteurs du givre noir sous la voûte profonde.",
+        "revelation": "Les deux proies ont été vaincues.",
+        "commentary": "Je peux laisser le masque m’aider sans lui demander de tout faire.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s7",
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le poil libre sur la pierre",
+        "objective": "Recueillir le petit fragment de pelage déjà libre sur l’appui.",
+        "revelation": "L’objet accompagne une chasse menée sur deux supports.",
+        "commentary": "Il paraît bien ordinaire dans ma paume."
+      },
+      {
+        "id": "s8",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Ishar’va au hall et achever la conversation.",
+        "revelation": "Ishar’va te propose la poursuite Élite après cette chasse souterraine.",
+        "commentary": "Il paraît bien ordinaire dans ma paume.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Quel signe t’a manqué le plus ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Celui que j’attendais. Il m’empêchait de voir les autres."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu es prêt à chercher plus loin."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je suis surtout curieux de ce que je vais encore manquer."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Ishar’va te propose la poursuite Élite après cette chasse souterraine.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Ishar’va te propose la poursuite Élite après cette chasse souterraine."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : un signe utile n’épuise pas toute la présence d’une proie.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Ishar’va se tourne vers le chasseur avant de répondre.",
+      "line": "Quel signe t’a manqué le plus ?",
+      "environmentalCue": "Des marques poursuivent la piste après le dernier dépôt blanc."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ishar’va",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "cold-crown-q13",
+    "regionId": "cold-crown",
+    "number": 13,
+    "title": "Le poids repris sous la voûte",
+    "tier": "depths",
+    "arc": {
+      "id": "cold-crown-arc-d",
+      "title": "Celui qui a choisi de rentrer",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "cold-crown-q05"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le retrait sépare une piste de chasse de la remontée."
+    },
+    "premise": "Skel’nor te raconte le passage où il avait dû reprendre appui après son repli. Tu y chasses les occupations actuelles et comprends ce que signifie choisir un retour assez tôt pour pouvoir encore le faire.",
+    "giver": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "motive": "Il veut transmettre un détail vécu plutôt qu’une leçon de courage.",
+      "limitedKnowledge": "Il connaît sa fatigue passée, pas celle que tu ressentiras."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "observe",
+        "title": "La voûte du repos",
+        "objective": "Observer le retrait où Skel’nor avait repris appui.",
+        "revelation": "Le retrait sépare une piste de chasse de la remontée.",
+        "commentary": "On peut presque s’y asseoir avec le regard."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La piste sous la voûte",
+        "objective": "Abattre les deux Pisteurs du givre noir sous la première voûte profonde.",
+        "revelation": "Les Pisteurs engagés sont vaincus.",
+        "commentary": "Je comprends l’envie de rester un moment ici.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le second appui",
+        "objective": "Examiner la place qui rejoint la suite praticable.",
+        "revelation": "La roche offre un autre retrait avant la dernière proie.",
+        "commentary": "Il avait encore de quoi choisir sa place."
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que je garde pour rentrer",
+        "objective": "Choisir la préparation avant la dernière confrontation.",
+        "revelation": "Le retour demeure accessible depuis le retrait.",
+        "commentary": "Je ne gagnerai rien à l’oublier.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer la piste",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la piste depuis le retrait profond.",
+            "consequence": "Tu privilégies la prochaine rencontre.",
+            "nextCommentary": "Je peux encore la regarder calmement.",
+            "flag": "cold-crown-q13:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner la remontée",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis de remontée depuis le retrait.",
+            "consequence": "Tu privilégies la préparation du retour.",
+            "nextCommentary": "Je n’aurai pas à improviser toute la sortie.",
+            "flag": "cold-crown-q13:b"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le dernier regard avant l’effort",
+        "objective": "Observer la piste depuis le retrait profond.",
+        "revelation": "Le dernier Pisteur reste à affronter.",
+        "commentary": "Je vais terminer sans me précipiter vers la fin."
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La prise au-delà du repos",
+        "objective": "Abattre le Pisteur du givre noir au-delà du retrait profond.",
+        "revelation": "La dernière proie est abattue.",
+        "commentary": "Je rentrerai par l’appui que j’ai regardé.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Skel’nor au hall et achever la conversation.",
+        "revelation": "Skel’nor propose ensuite les appuis Élite qu’il avait gardés pour une autre sortie.",
+        "commentary": "Je rentrerai par l’appui que j’ai regardé.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu t’es arrêté sous ma voûte ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Assez pour comprendre pourquoi tu l’avais choisie."
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle me paraissait immense ce jour-là."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Un bon appui prend parfois beaucoup de place dans le souvenir."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Skel’nor propose ensuite les appuis Élite qu’il avait gardés pour une autre sortie.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Skel’nor propose ensuite les appuis Élite qu’il avait gardés pour une autre sortie."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : les détails d’un retour peuvent enseigner sans imposer une faiblesse à tous.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Skel’nor se tourne vers le chasseur avant de répondre.",
+      "line": "Tu t’es arrêté sous ma voûte ?",
+      "environmentalCue": "Le retrait sépare une piste de chasse de la remontée."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "cold-crown-q14",
+    "regionId": "cold-crown",
+    "number": 14,
+    "title": "Le givre qui tombe avant le pas",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des marques de Pisteur passent sous les éclats tombés."
+    },
+    "premise": "Kel’nor a remarqué des fragments de givre sous des passages de Pisteurs. Tu suis ce signe discret dans deux portions de galerie pour mettre des proies réelles derrière son observation.",
+    "giver": {
+      "name": "Kel’nor",
+      "role": "Veilleur",
+      "motive": "Il veut savoir si son attention peut aider une chasse.",
+      "limitedKnowledge": "Il connaît les chutes de givre observées, pas leurs auteurs à chaque endroit."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Les éclats sous la corniche",
+        "objective": "Examiner les éclats de givre et les traces au même appui.",
+        "revelation": "Des marques de Pisteur passent sous les éclats tombés.",
+        "commentary": "Il fallait regarder petit pour remarquer cela."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le corps derrière le signe",
+        "objective": "Abattre le Pisteur du givre noir au premier retrait de la corniche.",
+        "revelation": "La première proie est abattue.",
+        "commentary": "Le signe était mince. Le corps beaucoup moins.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le signe suivant",
+        "objective": "Choisir une préparation pour le groupe profond.",
+        "revelation": "La piste continue après le premier retrait.",
+        "commentary": "Je ne vais pas suivre chaque éclat aveuglément.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis qui rejoignent le groupe profond.",
+            "consequence": "Tu complètes le signe de givre par le terrain.",
+            "nextCommentary": "La piste ne dépend pas d’un seul éclat.",
+            "flag": "cold-crown-q14:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer le couvert",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les traces de passage depuis le point latéral de la corniche.",
+            "consequence": "Tu complètes le signe par la vue des proies.",
+            "nextCommentary": "Je préfère voir ce qui se tient derrière.",
+            "flag": "cold-crown-q14:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La trace complète",
+        "objective": "Examiner les appuis qui rejoignent le groupe profond.",
+        "revelation": "Le passage donne une suite aux traces.",
+        "commentary": "La pierre me donne autre chose que du givre."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les bêtes de la seconde corniche",
+        "objective": "Abattre les deux Pisteurs du givre noir près de la corniche profonde.",
+        "revelation": "Les proies de la seconde portion sont vaincues.",
+        "commentary": "Kel’nor avait trouvé un début utile.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "recover",
+        "title": "L’éclat à montrer",
+        "objective": "Recueillir le fragment libre sur l’appui du retour.",
+        "revelation": "L’objet peut accompagner le récit au hall.",
+        "commentary": "Il comprendra pourquoi je l’ai choisi."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kel’nor au hall et achever la conversation.",
+        "revelation": "Kel’nor reçoit le récit de la piste qu’il avait remarquée.",
+        "commentary": "Il comprendra pourquoi je l’ai choisi.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as suivi mon petit signe ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai commencé avec lui. J’ai poursuivi avec d’autres."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est déjà beaucoup pour quelques morceaux de glace."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu avais regardé là où je n’aurais pas regardé."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kel’nor reçoit le récit de la piste qu’il avait remarquée.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Kel’nor reçoit le récit de la piste qu’il avait remarquée."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : un veilleur peut apporter un signe sans revendiquer la prise.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kel’nor se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as suivi mon petit signe ?",
+      "environmentalCue": "Des marques de Pisteur passent sous les éclats tombés."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kel’nor",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "cold-crown-q15",
+    "regionId": "cold-crown",
+    "number": 15,
+    "title": "L’abri que l’on n’atteignait plus",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des pistes fraîches traversent l’ancien trajet de repos."
+    },
+    "premise": "Jha’ek connaît un ancien poste de repos bordé de deux occupations de Pisteurs. Tu prends cette chasse et récupères la poignée d’un boîtier laissé sur place, pour revenir lui raconter le trajet jusque sous l’abri.",
+    "giver": {
+      "name": "Jha’ek",
+      "role": "Soigneuse",
+      "motive": "Elle pense à un poste où elle s’était elle-même reposée autrefois.",
+      "limitedKnowledge": "Elle connaît l’abri, pas l’état présent de ses abords."
+    },
+    "estimatedMinutes": [
+      30,
+      60
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le signe de l’ancien repos",
+        "objective": "Examiner la marque qui pointe vers l’abri de galerie.",
+        "revelation": "Des pistes fraîches traversent l’ancien trajet de repos.",
+        "commentary": "Elle en a parlé comme d’un endroit très familier."
+      },
+      {
+        "id": "s2",
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les bêtes du premier couvert",
+        "objective": "Abattre les deux Pisteurs du givre noir dans le couvert supérieur de l’abri.",
+        "revelation": "Le premier groupe est vaincu.",
+        "commentary": "L’abri paraît moins proche qu’au départ.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "Avant le poste",
+        "objective": "Choisir la préparation de la dernière rencontre.",
+        "revelation": "Le poste reste au-delà d’un appui occupé.",
+        "commentary": "Je comprends pourquoi elle voulait entendre ce trajet.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer le poste",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le poste depuis le point accessible.",
+            "consequence": "Tu privilégies la lecture de l’approche.",
+            "nextCommentary": "Le voilà, derrière la dernière place occupée.",
+            "flag": "cold-crown-q15:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner le retrait",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le retrait disponible devant le poste.",
+            "consequence": "Tu privilégies ta place pour affronter la proie.",
+            "nextCommentary": "Je ne vais pas chercher l’abri dans son dos.",
+            "flag": "cold-crown-q15:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le poste depuis le retrait",
+        "objective": "Observer le poste depuis le point accessible.",
+        "revelation": "La dernière proie se tient sur l’approche du poste.",
+        "commentary": "J’y arriverai sans baisser le regard trop tôt."
+      },
+      {
+        "id": "s5",
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le dernier couvert",
+        "objective": "Abattre le Pisteur du givre noir sur l’approche profonde du poste.",
+        "revelation": "Le dernier Pisteur est abattu.",
+        "commentary": "Je peux maintenant regarder l’abri pour lui-même.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "deep",
+        "activity": "recover",
+        "title": "La poignée du boîtier",
+        "objective": "Recueillir la poignée libre près du poste.",
+        "revelation": "La poignée accompagne le retour au hall.",
+        "commentary": "Elle saura exactement où je l’ai trouvée."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Jha’ek au hall et achever la conversation.",
+        "revelation": "Jha’ek retrouve l’abri dans le récit du chasseur revenu.",
+        "commentary": "Elle saura exactement où je l’ai trouvée.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "L’appui est toujours aussi creux ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "On dirait qu’il attend encore une épaule."
+          },
+          {
+            "speaker": "contact",
+            "text": "J’y avais dormi plus longtemps que je ne l’avais prévu."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu peux me raconter ce sommeil sans me parler de défaite."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Jha’ek retrouve l’abri dans le récit du chasseur revenu.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Jha’ek retrouve l’abri dans le récit du chasseur revenu."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : un lieu de repos peut motiver une chasse sans devenir un territoire définitivement acquis.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Jha’ek se tourne vers le chasseur avant de répondre.",
+      "line": "L’appui est toujours aussi creux ?",
+      "environmentalCue": "Des pistes fraîches traversent l’ancien trajet de repos."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Jha’ek",
+      "role": "Soigneuse",
+      "visualRole": "healer"
+    }
+  },
+  {
+    "id": "cold-crown-q16",
+    "regionId": "cold-crown",
+    "number": 16,
+    "title": "Le fil pris dans la glace",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un fil de capteur rejoint une fixation ancienne."
+    },
+    "premise": "Khe’ur reconnaît un ancien fil de capteur gelé dans la galerie. Tu reprends sa portion libre et reviens entendre pourquoi elle se souvient si bien de l’équipement auquel il appartenait.",
+    "giver": {
+      "name": "Khe’ur",
+      "role": "Artisane",
+      "motive": "Elle veut revoir une pièce qu’elle avait conçue pour un proche.",
+      "limitedKnowledge": "Elle connaît le montage, pas la fin de son usage sur le terrain."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le fil familier",
+        "objective": "Examiner le fil visible dans la fissure de galerie.",
+        "revelation": "Un fil de capteur rejoint une fixation ancienne.",
+        "commentary": "Elle l’a reconnu avant même que je finisse ma phrase."
+      },
+      {
+        "id": "s2",
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’appui de l’ancien montage",
+        "objective": "Observer l’appui depuis la voie profonde accessible.",
+        "revelation": "L’ancien montage regardait une portion limitée du passage.",
+        "commentary": "Il ne pouvait pas voir toute la montagne."
+      },
+      {
+        "id": "s3",
+        "location": "deep",
+        "activity": "choose",
+        "title": "La pièce et sa place",
+        "objective": "Choisir ce qui accompagnera le retour du fil.",
+        "revelation": "Le poste garde une fixation et un fragment libre.",
+        "commentary": "Je peux lui apporter quelque chose de plus que ma supposition.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Lire la fixation",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la fixation sur l’appui profond.",
+            "consequence": "Tu retiens la place de l’ancien montage.",
+            "nextCommentary": "Je vois où elle avait dû poser ses mains.",
+            "flag": "cold-crown-q16:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer l’ancien regard",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la portion de passage visible depuis le montage.",
+            "consequence": "Tu retiens ce que l’outil pouvait regarder.",
+            "nextCommentary": "Ce n’était qu’un morceau du chemin.",
+            "flag": "cold-crown-q16:b"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La fixation restée",
+        "objective": "Examiner la fixation sur l’appui profond.",
+        "revelation": "La fixation conserve une partie du geste de montage.",
+        "commentary": "Elle a dû travailler dans une mauvaise position."
+      },
+      {
+        "id": "s5",
+        "location": "upper",
+        "activity": "recover",
+        "title": "La portion déjà libre",
+        "objective": "Recueillir le fil déjà détaché près de la fissure.",
+        "revelation": "Le fil est rapporté sans arrachement de la glace.",
+        "commentary": "Je lui laisserai raconter le reste."
+      },
+      {
+        "id": "s6",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Khe’ur au hall et achever la conversation.",
+        "revelation": "Khe’ur reçoit le fil et choisit de raconter sa relation au porteur.",
+        "commentary": "Je lui laisserai raconter le reste.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Je l’avais fait pour quelqu’un qui regardait trop loin."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu voulais qu’il voie aussi le passage sous ses pieds ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Je voulais surtout qu’il rentre me dire que cela fonctionnait."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu peux me raconter ce qu’il t’a répondu."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Khe’ur reçoit le fil et choisit de raconter sa relation au porteur.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Khe’ur reçoit le fil et choisit de raconter sa relation au porteur."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : la panne d’un outil ne raconte pas à elle seule le destin de son porteur.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Khe’ur se tourne vers le chasseur avant de répondre.",
+      "line": "Je l’avais fait pour quelqu’un qui regardait trop loin.",
+      "environmentalCue": "Un fil de capteur rejoint une fixation ancienne."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Khe’ur",
+      "role": "Artisane",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "cold-crown-q17",
+    "regionId": "cold-crown",
+    "number": 17,
+    "title": "La chasse sans chaleur",
+    "tier": "elite",
+    "arc": {
+      "id": "cold-crown-arc-c",
+      "title": "Le manteau blanc",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "cold-crown-q12"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Ishar’va propose les replats où neige et roche mêlent leurs signes."
+    },
+    "premise": "Ishar’va t’invite à poursuivre sur les replats Élite. Tu y affrontes les Pisteurs avec les lectures apprises sur neige puis sur pierre, avant de revenir lui raconter ce que tu vois maintenant autrement.",
+    "giver": {
+      "name": "Ishar’va",
+      "role": "Chasseuse",
+      "motive": "Elle veut partager l’aboutissement d’un apprentissage vivant.",
+      "limitedKnowledge": "Elle connaît les signes appris ensemble, pas les places actuelles des proies."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "hall",
+        "activity": "talk",
+        "title": "Le regard avant la neige",
+        "objective": "Parler avec Ishar’va avant la poursuite Élite.",
+        "revelation": "Ishar’va propose les replats où neige et roche mêlent leurs signes.",
+        "commentary": "Elle a l’air aussi curieuse que moi.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu cherches encore la tache chaude en premier ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Moins souvent. Je n’oserai pas dire jamais."
+          },
+          {
+            "speaker": "contact",
+            "text": "Alors nous avons encore de quoi nous raconter des chasses."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je vais commencer par celle des replats."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les ombres du premier replat",
+        "objective": "Abattre les deux Pisteurs du givre noir sur le premier replat Élite.",
+        "revelation": "Les premières proies ont été vaincues.",
+        "commentary": "J’ai regardé leurs appuis avant leur chaleur.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "La piste entre deux couleurs",
+        "objective": "Examiner les marques à la jonction du replat suivant.",
+        "revelation": "Des marques continuent là où le blanc s’interrompt.",
+        "commentary": "Le terrain change. Le corps a toujours dû passer."
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "choose",
+        "title": "Le groupe que j’engage",
+        "objective": "Choisir les proies du second replat.",
+        "revelation": "Les pistes se séparent devant le retrait.",
+        "commentary": "Je veux regarder mon choix jusqu’au bout.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La paire du replat",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Pisteurs du givre noir sur le second replat Élite.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Deux corps à garder distincts dans mon regard.",
+            "flag": "cold-crown-q17:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          },
+          {
+            "id": "b",
+            "label": "Les trois du retrait",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les trois Pisteurs du givre noir dans le retrait du second replat Élite.",
+            "consequence": "Tu choisis d’affronter ce groupe de trois pour poursuivre ta chasse.",
+            "nextCommentary": "Je sais que mon attention devra rester large.",
+            "flag": "cold-crown-q17:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les corps du retrait",
+        "objective": "Abattre les deux Pisteurs du givre noir sur le second replat Élite.",
+        "revelation": "Le groupe choisi est vaincu.",
+        "commentary": "Je ne les ai pas trouvés avec une seule idée.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le dernier appui sombre",
+        "objective": "Abattre le Pisteur du givre noir près du dernier appui Élite du trajet.",
+        "revelation": "Le dernier Pisteur est abattu.",
+        "commentary": "Celui-là m’avait encore fait chercher trop haut.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s7",
+        "location": "elite",
+        "activity": "recover",
+        "title": "La trace dans la main",
+        "objective": "Recueillir le fragment de pelage libre au dernier appui.",
+        "revelation": "Le fragment accompagne une chasse présente.",
+        "commentary": "Cela ne ressemble pas à tout ce que j’y ai appris."
+      },
+      {
+        "id": "s8",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Ishar’va au hall et achever la conversation.",
+        "revelation": "Ishar’va reconnaît une chasse menée avec un regard devenu personnel.",
+        "commentary": "Cela ne ressemble pas à tout ce que j’y ai appris.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’as-tu vu que tu ne regardais pas avant ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "L’endroit où la neige cesse. Je perdais la chasse à cette limite."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et maintenant ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Maintenant, j’ai envie de voir ce qui me manque encore."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Ishar’va reconnaît une chasse menée avec un regard devenu personnel.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Ishar’va reconnaît une chasse menée avec un regard devenu personnel."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : le savoir acquis donne envie de regarder encore, pas de tout croire acquis.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Ishar’va se tourne vers le chasseur avant de répondre.",
+      "line": "Qu’as-tu vu que tu ne regardais pas avant ?",
+      "environmentalCue": "Ishar’va propose les replats où neige et roche mêlent leurs signes."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ishar’va",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "cold-crown-q18",
+    "regionId": "cold-crown",
+    "number": 18,
+    "title": "La force de revenir",
+    "tier": "elite",
+    "arc": {
+      "id": "cold-crown-arc-d",
+      "title": "Celui qui a choisi de rentrer",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "cold-crown-q13"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les traces rejoignent les replats décrits par Skel’nor."
+    },
+    "premise": "Skel’nor avait gardé les replats Élite pour une autre sortie. Tu acceptes d’y mener ta chasse, puis de revenir lui parler de la force employée et de celle que tu as voulu garder pour le retour.",
+    "giver": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "motive": "Il veut entendre une ambition qui laisse aussi une place au retour.",
+      "limitedKnowledge": "Il connaît les accès anciens, pas ton endurance pendant cette chasse."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "observe",
+        "title": "Les replats qu’il avait gardés",
+        "objective": "Observer les pistes depuis l’accès Élite.",
+        "revelation": "Les traces rejoignent les replats décrits par Skel’nor.",
+        "commentary": "Il n’avait pas renoncé à cet endroit. Il l’avait laissé pour plus tard."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La première place gardée",
+        "objective": "Abattre le Pisteur du givre noir sur le premier replat Élite.",
+        "revelation": "La première proie est abattue.",
+        "commentary": "Je comprends pourquoi il avait envie de revenir.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les bêtes du grand appui",
+        "objective": "Abattre les deux Pisteurs du givre noir sur le grand appui Élite.",
+        "revelation": "Le groupe du grand appui est vaincu.",
+        "commentary": "Je prends le temps de regarder la remontée.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que je garde pour la fin",
+        "objective": "Choisir le dernier engagement du trajet.",
+        "revelation": "Une dernière piste s’écarte du grand appui.",
+        "commentary": "Je veux savoir pourquoi je continue.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La proie du dernier appui",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Pisteur du givre noir au dernier appui Élite.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Je m’en tiens à ce que je suis venu faire.",
+            "flag": "cold-crown-q18:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire du détour",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Pisteurs du givre noir dans le détour du dernier appui Élite.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Je veux encore cette paire, et je sais pourquoi.",
+            "flag": "cold-crown-q18:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La fin assumée",
+        "objective": "Abattre le Pisteur du givre noir au dernier appui Élite.",
+        "revelation": "Les proies choisies ont été abattues.",
+        "commentary": "Je peux rentrer avec cette décision entière.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le lien du dernier appui",
+        "objective": "Recueillir le lien libre au bord du dernier appui.",
+        "revelation": "Le lien rejoint ton récit de retour.",
+        "commentary": "Il saura où j’ai décidé de terminer."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Skel’nor au hall et achever la conversation.",
+        "revelation": "Skel’nor reconnaît une chasse ambitieuse sans effacer le choix de rentrer.",
+        "commentary": "Il saura où j’ai décidé de terminer.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as gardé quelque chose pour revenir ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "L’envie de te raconter la chasse, déjà."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est une réserve que je connais."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle ne m’a pas fait chasser moins loin."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Skel’nor reconnaît une chasse ambitieuse sans effacer le choix de rentrer.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 75,
+      "recognition": "Skel’nor reconnaît une chasse ambitieuse sans effacer le choix de rentrer."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : la fierté d’une prise et celle d’un retour peuvent se tenir ensemble.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Skel’nor se tourne vers le chasseur avant de répondre.",
+      "line": "Tu as gardé quelque chose pour revenir ?",
+      "environmentalCue": "Les traces rejoignent les replats décrits par Skel’nor."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Skel’nor",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "cold-crown-q19",
+    "regionId": "cold-crown",
+    "number": 19,
+    "title": "Le grondement de la corniche",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les marques rejoignent deux portions distinctes de la corniche."
+    },
+    "premise": "Kel’nor entend les Pisteurs avant de les distinguer sur la corniche Élite. Tu acceptes les deux engagements de ce trajet, pour revenir avec une expérience que sa veille ne pouvait lui donner.",
+    "giver": {
+      "name": "Kel’nor",
+      "role": "Veilleur",
+      "motive": "Il veut entendre les corps derrière les sons familiers.",
+      "limitedKnowledge": "Il connaît les directions du bruit, pas les proies de près."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le grondement sous le pas",
+        "objective": "Observer les pistes autour du premier appui Élite.",
+        "revelation": "Les marques rejoignent deux portions distinctes de la corniche.",
+        "commentary": "Je l’entends avant de savoir où regarder."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "choose",
+        "title": "La première présence",
+        "objective": "Choisir le premier engagement sur la corniche.",
+        "revelation": "Deux traces se séparent autour de l’appui.",
+        "commentary": "Je vais donner un corps à ce bruit.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La proie de l’appui",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Pisteur du givre noir au premier appui de la corniche Élite.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Celle-là suffit à commencer.",
+            "flag": "cold-crown-q19:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire du retrait",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Pisteurs du givre noir dans le retrait du premier appui Élite.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "Je vois maintenant pourquoi le bruit se mélangeait.",
+            "flag": "cold-crown-q19:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La présence choisie",
+        "objective": "Abattre le Pisteur du givre noir au premier appui de la corniche Élite.",
+        "revelation": "Les adversaires choisis ont été abattus.",
+        "commentary": "Le grondement m’avait paru plus lointain.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’appui de la suite",
+        "objective": "Examiner les marques qui rejoignent la seconde portion.",
+        "revelation": "La piste continue vers un groupe distinct.",
+        "commentary": "Je ne vais pas confondre tout le bruit avec ma première prise."
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les bêtes du second appui",
+        "objective": "Abattre les deux Pisteurs du givre noir au second appui de la corniche Élite.",
+        "revelation": "Les deux Pisteurs du groupe sont vaincus.",
+        "commentary": "Kel’nor reconnaîtra peut-être ce que je vais lui décrire.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le terrain après les prises",
+        "objective": "Observer la corniche depuis le retrait du retour.",
+        "revelation": "La roche conserve ses risques au-delà des prises.",
+        "commentary": "Je n’ai pas gagné la montagne."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Kel’nor au hall et achever la conversation.",
+        "revelation": "Kel’nor relie ses écoutes à la chasse que tu lui racontes.",
+        "commentary": "Je n’ai pas gagné la montagne.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Le grondement venait bien de la corniche ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’y ai rencontré des corps que tu n’avais pas vus."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je voudrais entendre le moment où tu les as distingués."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Cela a commencé quand j’ai cessé de chercher au loin."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Kel’nor relie ses écoutes à la chasse que tu lui racontes.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Kel’nor relie ses écoutes à la chasse que tu lui racontes."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : le son peut commencer une chasse sans devenir un savoir omniscient.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Kel’nor se tourne vers le chasseur avant de répondre.",
+      "line": "Le grondement venait bien de la corniche ?",
+      "environmentalCue": "Les marques rejoignent deux portions distinctes de la corniche."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kel’nor",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "cold-crown-q20",
+    "regionId": "cold-crown",
+    "number": 20,
+    "title": "Le défi des trois pistes",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Trois pistes distinctes traversent les replats accessibles."
+    },
+    "premise": "Ish’ta te propose un défi personnel sur les replats Élite : suivre trois pistes distinctes jusqu’à leurs proies, sans appeler toute la neige ton territoire après les avoir vaincues.",
+    "giver": {
+      "name": "Ish’ta",
+      "role": "Pisteuse du clan",
+      "motive": "Elle veut éprouver ta constance plutôt que ton envie de posséder un lieu.",
+      "limitedKnowledge": "Elle connaît les départs de piste, pas les rencontres qui t’attendent."
+    },
+    "estimatedMinutes": [
+      40,
+      70
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Trois départs de piste",
+        "objective": "Examiner les pistes qui quittent le premier repère Élite.",
+        "revelation": "Trois pistes distinctes traversent les replats accessibles.",
+        "commentary": "Elle aurait pu me montrer une montagne. Elle a choisi ces traces."
+      },
+      {
+        "id": "s2",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La piste courte",
+        "objective": "Abattre le Pisteur du givre noir au premier replat Élite.",
+        "revelation": "La première proie est abattue.",
+        "commentary": "La plus courte n’était pas la plus facile.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s3",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La piste sous le couvert",
+        "objective": "Abattre le Pisteur du givre noir sous le couvert du second replat Élite.",
+        "revelation": "La seconde proie est vaincue.",
+        "commentary": "Je garde encore les deux poursuites séparées dans ma tête.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s4",
+        "location": "elite",
+        "activity": "choose",
+        "title": "La piste que je termine",
+        "objective": "Choisir le dernier engagement du défi.",
+        "revelation": "La troisième piste se partage au bord du retrait.",
+        "commentary": "Je vais choisir une fin plutôt qu’un territoire.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "La proie du retrait",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre le Pisteur du givre noir au dernier retrait Élite.",
+            "consequence": "Tu choisis d’affronter cette proie pour poursuivre ta chasse.",
+            "nextCommentary": "Trois pistes suivies jusqu’au bout.",
+            "flag": "cold-crown-q20:a",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 1
+            }
+          },
+          {
+            "id": "b",
+            "label": "La paire du bord",
+            "nextActivity": "hunt",
+            "nextObjective": "Abattre les deux Pisteurs du givre noir sur le bord du dernier retrait Élite.",
+            "consequence": "Tu choisis d’affronter cette paire pour poursuivre ta chasse.",
+            "nextCommentary": "La dernière piste me demande ce choix supplémentaire.",
+            "flag": "cold-crown-q20:b",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le terme du défi",
+        "objective": "Abattre le Pisteur du givre noir au dernier retrait Élite.",
+        "revelation": "Les proies choisies sont tombées.",
+        "commentary": "Je peux raconter ces pistes sans donner mon nom à la neige.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        }
+      },
+      {
+        "id": "s6",
+        "location": "elite",
+        "activity": "recover",
+        "title": "Un signe de la dernière piste",
+        "objective": "Recueillir le fragment libre au bord du retrait.",
+        "revelation": "Le fragment rejoint le récit du défi.",
+        "commentary": "Il me rappellera surtout la dernière décision."
+      },
+      {
+        "id": "s7",
+        "location": "hall",
+        "activity": "return",
+        "title": "La voix au retour",
+        "objective": "Rejoindre Ish’ta au hall et achever la conversation.",
+        "revelation": "Ish’ta reconnaît le défi accompli et ta manière d’en choisir la fin.",
+        "commentary": "J’ai envie de revoir cette neige.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qu’as-tu gagné dans cette neige ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Les prises que j’ai rencontrées. Et l’envie de revenir."
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle sera peut-être différente quand tu reviendras."
+          },
+          {
+            "speaker": "hunter",
+            "text": "C’est aussi pour cela que j’en ai envie."
+          }
+        ]
+      }
+    ],
+    "delayedConsequence": "Ish’ta reconnaît le défi accompli et ta manière d’en choisir la fin.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les rencontres non consignées devront être rejouées.",
+    "reward": {
+      "marks": 70,
+      "recognition": "Ish’ta reconnaît le défi accompli et ta manière d’en choisir la fin."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Maisons du Givre : un défi local mesure un engagement sans attribuer tout un territoire.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-swtor-chapters",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Au hall, Ish’ta se tourne vers le chasseur avant de répondre.",
+      "line": "Qu’as-tu gagné dans cette neige ?",
+      "environmentalCue": "Trois pistes distinctes traversent les replats accessibles."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ish’ta",
+      "role": "Pisteuse du clan",
+      "visualRole": "guide"
+    }
+  }
+]

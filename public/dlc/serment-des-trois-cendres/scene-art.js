@@ -80,12 +80,22 @@ window.CinderSceneArt = (() => {
     ['keshra-hilt','Sabre de Keshra','Sabre court de l’apprentie.',9],
     ['oath-ring','Anneau des trois cendres','Remis au chasseur après son verdict.',10]
   ];
+  function gesture(box,id) {
+    const source=field.get(id);
+    if(!source) return;
+    const img=document.createElement('img');
+    img.src=source.src;img.alt='';img.className='cinder-detail';img.width=100;img.height=82;
+    box.append(img);
+  }
   function equipment(box,q,s,ending) {
     const details=document.createElement('details'),summary=document.createElement('summary');
     summary.textContent='Armes et objets rencontrés';details.append(summary);details.className='cinder-collection';
     const list=document.createElement('div');list.className='cinder-items';
     const known=ending?10:q===8&&s===4?9:q;
-    for (const [id,title,description,threshold] of kit) if (known>=threshold) {
+    const keepsakes=ending?[ending==='mercy'
+      ?['keshra-deposition','Déposition de Keshra','Le témoignage placé sous la garde de Sa’ren.',10]
+      :['summons-seal','Sceau de comparution','Le sceau remis pour la comparution devant les Enforcers.',10]]:[];
+    for (const [id,title,description,threshold] of [...kit,...keepsakes]) if (known>=threshold) {
       const row=document.createElement('figure'),caption=document.createElement('figcaption'),name=document.createElement('strong'),text=document.createElement('span');
       const image=document.createElement('img');image.alt='';image.width=62;image.height=62;image.loading='lazy';image.src=field.get(id).src;
       name.textContent=title;text.textContent=description;caption.append(name,text);row.append(image,caption);
@@ -99,5 +109,5 @@ window.CinderSceneArt = (() => {
   function portrait(contract) {
     const img=document.createElement('img');img.src='art/clans/'+contract.id.toLowerCase()+'.webp';img.alt=contract.giver+' · '+contract.clan;img.width=140;img.height=140;img.className='cinder-speaker';return img;
   }
-  return {portrait,landscape,objective,cache,echo,shot,effects,effect,effectIds,equipment};
+  return {gesture,portrait,landscape,objective,cache,echo,shot,effects,effect,effectIds,equipment};
 })();

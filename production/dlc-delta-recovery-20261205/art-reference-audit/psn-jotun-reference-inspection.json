@@ -1,0 +1,64 @@
+{
+  "schema": "yautja.primary-art-reference-inspection.v1",
+  "scope": "Three official PHG references retained for the documented Jotun attempt; generation blocked without output; no new Jotun gallery asset.",
+  "images": [
+    {
+      "url": "https://image.api.playstation.com/vulcan/ap/rnd/202512/1820/a078a2a6cbdff3057e6f4108870d33054ee3ae2a179b5d6d.jpg",
+      "bytes": 279903,
+      "sha256": "7f337f2fee3aa5b31ef77c3dddbf6f57d07fec7eed1a818cfffaee18b912e133",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "role": "Jotun masqué : corps complet, pieds nus visibles",
+      "publisher": "IllFonic via PlayStation Store",
+      "sourcePage": "https://store.playstation.com/en-us/product/UP3095-PPSA24179_00-PHGDLCJOUTON0001",
+      "recommendedForMaskedGeneration": true,
+      "visuallyInspected": true,
+      "sourcePath": "production/dlc-delta-recovery-20261205/art-reference-audit/references/psn-jotun-4.jpg",
+      "nativeBytesUnmodified": true
+    },
+    {
+      "url": "https://image.api.playstation.com/vulcan/ap/rnd/202512/1820/8a48396b1420db8e3384b83b9b279ab45df8cb70a28123e8.jpg",
+      "bytes": 464029,
+      "sha256": "236f0c6ef03b45923f0c73cc18b91fafeb71c82a4cecc7682e9b94cb9d829ded",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "role": "Jotun masqué : tête, buste, ceinture et jambes partielles",
+      "publisher": "IllFonic via PlayStation Store",
+      "sourcePage": "https://store.playstation.com/en-us/product/UP3095-PPSA24179_00-PHGDLCJOUTON0001",
+      "recommendedForMaskedGeneration": true,
+      "visuallyInspected": true,
+      "sourcePath": "production/dlc-delta-recovery-20261205/art-reference-audit/references/psn-jotun-3.jpg",
+      "nativeBytesUnmodified": true
+    },
+    {
+      "url": "https://image.api.playstation.com/vulcan/ap/rnd/202512/1820/0b5706beb00927c2a8da221f5e0b95f19f0588764e199d52.jpg",
+      "bytes": 632280,
+      "sha256": "ab681b2814d40c98ce54169a3c524eecb866f31f934e5bf90fd5da113cf43f18",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "role": "Shock Gauntlet : gros plan de la prothèse et de son émetteur",
+      "publisher": "IllFonic via PlayStation Store",
+      "sourcePage": "https://store.playstation.com/en-us/product/UP3095-PPSA24179_00-PHGDLCJOUTON0001",
+      "recommendedForMaskedGeneration": true,
+      "visuallyInspected": true,
+      "sourcePath": "production/dlc-delta-recovery-20261205/art-reference-audit/references/psn-jotun-0.jpg",
+      "nativeBytesUnmodified": true
+    }
+  ],
+  "keyDecisions": [
+    "Use PHG identity explicitly; final animated film morphology differs.",
+    "Right forearm terminates in mechanical sonic emitter, no organic right palm or fingers.",
+    "Use photo 4 for full-body proportions and bare feet.",
+    "Use photo 3 for biomask, left shoulder equipment, diagonal strap, waist and front segmented apron.",
+    "Use photo 0 for prosthesis mechanics.",
+    "Do not use old kok-jotun.png as anatomical authority: it visibly retains organic right fingers.",
+    "Image availability is not film-fidelity certification."
+  ],
+  "date": "2026-12-05"
+}

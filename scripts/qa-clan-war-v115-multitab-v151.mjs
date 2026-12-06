@@ -268,6 +268,12 @@ try{
     window.timerLockHeld=true;return new Promise(resolve=>{window.releaseTimerLock=resolve;});
   });});
   await b.waitForFunction(()=>window.timerLockHeld===true);
+  // The field intentionally opens in tactical pause. Start it through its
+  // native command while B owns the lock, so the following wait exercises
+  // blocked timer writes rather than merely observing a paused simulation.
+  await a.bringToFront();
+  await op(a).getByRole("button",{name:"Lancer l’assaut",exact:true}).click();
+  await op(a).getByRole("button",{name:"Pause",exact:true}).waitFor();
   const frozenTick=(await read(a)).active.tick;
   await a.waitForTimeout(1800);
   assert.equal((await read(a)).active.tick,frozenTick);

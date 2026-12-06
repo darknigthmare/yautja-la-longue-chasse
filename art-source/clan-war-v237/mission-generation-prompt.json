@@ -1,0 +1,27 @@
+{
+  "generator": "built-in image_gen.imagegen",
+  "baseCommit": "f1cc311988636e1b923e1d47f80bdf977df32328",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "source": "art-source/clan-war-v237/mission-objects-original.png",
+  "toolOutput": "/workspace/scratch/1ffe98eaa7f7/generated_images/exec-b12b7b81-dbd7-47e6-807b-10c79253b8fe.png",
+  "references": [
+    "public/game/clan-war/v235/terrain/core-active.png",
+    "public/game/clan-war/v235/terrain/beacon-disabled.png",
+    "public/game/clan-war/v235/terrain/supply-sealed.png"
+  ],
+  "sourceIds": [
+    "W3-RTS03:I8",
+    "W3-RTS03:L8",
+    "W3-RTS05:I10",
+    "W3-RTS05:L10"
+  ],
+  "prompt": "Use case: stylized-concept.\nAsset type: six transparent 2.5D mission-object sprites for the existing original game Yautja — La Longue Chasse, W3-RTS01–06.\nThe three input images are MATERIAL, PALETTE and CAMERA references only: worn dark blue-grey metal, bronze edging and restrained amber indicators, polished painterly 3D game-art finish. They are original project designs, not film-certified devices. Use the same orthographic isometric camera, approximately 30-degree elevation and visible top/front/right faces.\nCreate exactly SIX isolated objects on one atlas, THREE equal columns by TWO equal rows. Each object complete and centered inside its cell with generous empty transparent gutters. Top row from left to right:\n1. Portable pressure regulator: compact robust bronze/blue-grey mechanical canister, two practical side carry handles, protected small amber status window, two capped hose ports; clearly movable cargo, not a tower.\n2. Closed valve assembly: waist-high short pipe-and-valve module on a small bolted bracket. A visible physical shutoff gate is closed across the pipe opening; sturdy lever lies horizontal and blocking latch engaged. No lettering.\n3. The EXACT SAME valve module, scale and viewpoint, mechanically OPEN: lever rotated upward, latch released and shutoff gate visibly retracted so the pipe opening reads clear. Other material, bolts, body and geometry unchanged.\nBottom row from left to right:\n4. Intact circuit-and-lever console: compact angled standing pedestal with bronze manual lever, protected narrow amber strip, enclosed cable conduits and two connected terminals. It can operate a nearby mission circuit but has no remote labels.\n5. The EXACT SAME console in DESTROYED state, identical base and viewpoint: lever bent, dark dead status strip, cracked open upper housing and disconnected short cable ends, localized blackened damage. No explosion, no smoke plume, no loose debris outside its cell.\n6. Portable signal beacon: compact hand-carried blue-grey and bronze oval box with a solid carry handle, small folded antenna, guarded neutral amber lens and two securing straps. No floating signal rings, no green/red truth coding. This one visually ambiguous design is shared by the real beacon and an unexamined decoy; do not make a second beacon or truth/false variant.\nNo people, no figures, no scenic ground tiles, no background. True transparent RGBA outside the six objects, no floor-shadow plane, no opaque backdrop, no grid, no separator lines, no checkerboard, no labels, no text, no numbers. Consistent light from upper left, subtle surface wear, crisp readable silhouettes at RTS scale. Requested landscape atlas about 2048x1536. Keep every bracket, handle and cable fully within its isolated cell with at least 12 percent margin.",
+  "status": "retained-runtime",
+  "retainedForRuntime": true,
+  "sourceMatchesToolOutput": true,
+  "sourceSha256": "e4aa55b8fdc42678cbad696999558d7f1f44c8a471912c7d5492ca0f50eac7ac",
+  "sourceBytes": 1749988,
+  "sourceWidth": 1448,
+  "sourceHeight": 1086
+}

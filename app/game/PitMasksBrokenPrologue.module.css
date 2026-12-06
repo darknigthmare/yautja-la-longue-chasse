@@ -31,6 +31,7 @@
 }
 .rack { display: grid; gap: .65rem; }
 .rack p, .rack h3 { margin: 0; }
+.practice { display: grid; gap: .65rem; padding-top: .75rem; border-top: 1px solid #735747; }
 .root button {
   min-height: 44px;
   padding: .5rem .9rem;

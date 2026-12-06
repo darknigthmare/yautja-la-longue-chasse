@@ -1,0 +1,136 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "id": "camp-fire-smoke",
+  "asset_id": "camp-fire-smoke",
+  "created_on": "2026-12-06",
+  "createdAt": "2026-12-06",
+  "continuation": "20261206B",
+  "generator": "image_gen.imagegen",
+  "transparentRequested": true,
+  "transparent_background_requested": true,
+  "prompt": "Create ONE isolated fire-and-smoke visual-effect sprite for a realistic 2D side-scrolling jungle action game, TRUE transparent alpha background. Match the restrained painterly realism and natural smoky orange, soot gray and brown palette of the attached burned-hut game asset. Use the attached film frames 145 and 170 only to study the color, irregular flame tongues and dense dusty smoke of the guerrilla camp fires. Depict a single compact upright plume: irregular hot orange/yellow flames concentrated in the lower third, growing into a lumpy dark charcoal-gray smoke core that rises and disperses into softer pale gray-brown wisps at the top. Smoke must have genuine graded semi-transparent edges so existing scenery can show through, with fully transparent empty space outside the plume. Soft glow only within the alpha flame plume, no opaque black rectangle, no scenic backdrop, no circle of light on a floor. No person, body, weapon, building, tree, debris, firewood or ground. Keep the entire wispy plume and the bottom flame tips inside the image with generous clear margins of at least 8 percent. Upright effect suitable to overlay a damaged wooden hut or camp area. This is one static native VFX frame, not multiple animation cells, not a sprite sheet, not a collage. No text, logo, border or UI.",
+  "reference_images": [
+    "predator1-bluray-145.jpg",
+    "predator1-bluray-170.jpg",
+    "guerrilla-hut-burned.png"
+  ],
+  "references": [
+    {
+      "file": "predator1-bluray-145.jpg",
+      "role": "film-frame-object-or-material-reference",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-145.jpg",
+      "sha256": "66cf03425fa55af88201af126f5bf5e523b939d87d25d2b8cec6bd8c471fcfa2"
+    },
+    {
+      "file": "predator1-bluray-170.jpg",
+      "role": "film-frame-object-or-material-reference",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-170.jpg",
+      "sha256": "8a8207d2d6292867392a846dcc2b072cfd0b33f5b3db847846c56f2e54dd9a19"
+    },
+    {
+      "file": "guerrilla-hut-burned.png",
+      "role": "existing-dlc-art-direction-reference",
+      "repositoryPath": "dlc/predator-1987/v0.4.0/assets/guerrilla-hut-burned.png",
+      "sha256": "34edb5454c956a71613020c8a53f714cde61ba5f5614be5d3af4d087aa342f6d"
+    }
+  ],
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-145.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-170.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-145.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-170.jpg"
+  ],
+  "generatedSourceBasename": "exec-7b839509-9353-4bb1-a56f-4d6c0cf84d1f.png",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-7b839509-9353-4bb1-a56f-4d6c0cf84d1f.png",
+  "file": "assets/camp-fire-smoke.png",
+  "output": "assets/camp-fire-smoke.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "sha256": "dafb8007a9af0e35f938de147c23b0540ba70727c795929b5b1bd32462bfe2a2",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 143,
+    "y": 129,
+    "width": 721,
+    "height": 1295
+  },
+  "frames": 1,
+  "pixelEdits": [],
+  "humanValidated": false,
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "status": "generated-candidate",
+  "reviewStatus": "reference-guided-candidate",
+  "limitations": [
+    "Les plans 145 et 170 attestent les couleurs chaudes, flammes irrégulières et fumées du camp en feu, mais ne fixent pas la silhouette complète de ce panache isolé.",
+    "La distribution des flammes et de la fumée est une reconstruction visuelle pour la superposition au décor ; aucune correspondance image par image avec le film n'est certifiée.",
+    "Une seule image native statique est livrée : aucune séquence d'animation des volutes ni simulation de propagation du feu n'est produite.",
+    "L'alpha doux, les couleurs des pixels transparents et les faibles franges lumineuses du PNG natif sont conservés sans nettoyage."
+  ],
+  "inferences": [
+    "Les plans 145 et 170 attestent les couleurs chaudes, flammes irrégulières et fumées du camp en feu, mais ne fixent pas la silhouette complète de ce panache isolé.",
+    "La distribution des flammes et de la fumée est une reconstruction visuelle pour la superposition au décor ; aucune correspondance image par image avec le film n'est certifiée.",
+    "Une seule image native statique est livrée : aucune séquence d'animation des volutes ni simulation de propagation du feu n'est produite.",
+    "L'alpha doux, les couleurs des pixels transparents et les faibles franges lumineuses du PNG natif sont conservés sans nettoyage."
+  ],
+  "suggestedIntegration": {
+    "filmScenes": [
+      "p87_09_camp_assault"
+    ],
+    "type": "vfx-prop",
+    "layer": "middle-ground-over-burned-hut",
+    "anchor": "bottom-center-visible-flames",
+    "candidateConcepts": [
+      "fire_smoke"
+    ],
+    "placement": "only after camp attack/damage state near affected hut; avoid covering actor faces",
+    "relationship": "reference-guided static fire/smoke overlay, not an animated film-matched explosion",
+    "visibleBottomCenterPx": [
+      503.5,
+      1424
+    ],
+    "flameBaseAnchorPx": [
+      504,
+      1408
+    ]
+  },
+  "file_verification": {
+    "id": "camp-fire-smoke",
+    "pixelSize": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "visibleBBoxAlphaGt16": [
+      143,
+      129,
+      864,
+      1424
+    ],
+    "rawAlphaBBox": [
+      0,
+      0,
+      1024,
+      1536
+    ],
+    "sha256": "dafb8007a9af0e35f938de147c23b0540ba70727c795929b5b1bd32462bfe2a2",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": false,
+    "visibleContentHasClearMarginAtAlphaGt16": true,
+    "transparentPixelCount": 724078,
+    "nearTransparentPixelCountAlpha1To16": 176211,
+    "semiTransparentPixelCountAlpha1To254": 848786,
+    "opaquePixelCountAlpha255": 0,
+    "canvasEdgeBehavior": "Weak native alpha fringes may reach the canvas edge; all content above alpha16 has a clear margin. No pixel cleanup."
+  }
+}

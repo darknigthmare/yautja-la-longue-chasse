@@ -1,0 +1,13 @@
+{
+  "id": "H025",
+  "full_body": "Use case: historical-scene. One original fictional adult female Minae,30-year-old local retainer fighter on Japanese archipelago coast during Kofun period circa450 CE. Cinematic photorealistic FULL BODY vertical casting photograph, complete head-to-toes with feet and all equipment inside frame with generous margin. Short athletic compact body, light-medium warm skin, angular face with prominent cheekbones, dark narrow attentive eyes, straight brows, black hair tied in a simple low knot, a few loose straight strands and small old chin scar, intensely self-possessed expression. Early Kofun plausible muted moss-green coarse woven wrapped tunic, loose brown trousers tied at ankles, simple leather torso and forearm protections without later samurai ornament, woven fiber and leather sandals. Straight iron single-edged sword with simple hilt and no elaborate guard in hand pointed safely down, small knife sheathed at waist, plain small notched wooden ring on cord. No curved katana, later samurai helmet, modern armor or fantasy accessories. Head bare, face clear, relaxed guarded stance. Dark olive-gray studio backdrop and floor, readable soft side light, natural colors, realistic skin and handmade materials. One person, no text, logo, frame, collage, other people, gore or celebrity resemblance.",
+  "portrait": "Use case: identity-preserve. Create one distinct square cinematic photorealistic head-and-shoulders portrait of Minae, the exact original adult30-year-old Japanese Kofun-period fighter in reference. Preserve her angular cheekbones, light-medium warm skin tone, narrow dark eyes, straight brows, black hair in low knot with loose strands, small healed chin scar, self-possessed skeptical expression, moss-green coarse wrapped tunic and simple dark leather protective vest neckline and small wooden ring pendant. Slight three-quarter angle, full head and shoulders visible with breathing room. Same dark olive-gray studio backdrop, readable soft side light, natural colors, realistic skin pores and handmade fabrics. One woman, face unobstructed, no helmet, text, logos, border, collage, modern accessories, fantasy armor, extra people, glamour retouching or celebrity likeness.",
+  "method": "built-in image_gen, two separate generations, portrait references full body",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Épée droite de fer",
+    "edits": [],
+    "full_body_current": "full_body/H025_full_body.png",
+    "portrait_current": "portraits/H025_portrait.png"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "H061",
+  "mode": "built-in image_gen",
+  "full_body": "Use case: historical-scene. ONE individual vertical2:3 full-body character casting photograph of Bakari Mbele, original adult man age34, former bodyguard now paid assassin from the Swahili coast circa1759. Tall slender athletic East African man, very dark brown skin, long elegant face, defined cheekbones, deep-set warm brown eyes, close tightly curled black hair, short neat beard, reserved courteous calculating expression. Historically plausible coastal merchant retainer clothing of eighteenth century: dark charcoal ankle-length outer cloak open over an off-white cotton tunic, practical wrapped waistcloth and sash, simple weathered leather sandals. Period curved sword sheathed at one hip, small sheathed dagger at other, modest worn metal ring without readable inscription. Hands relaxed and visible, neutral three-quarter stance, no action violence. Full person from hair to both feet clearly shown with generous margins and all equipment inside. Cinematic photographic realism, individual features, real skin pores, natural hands and textured worn fabrics. Plain dark olive-gray studio backdrop, soft readable side lighting and grounded shadow. No exotic caricature, no fantasy armor, no celebrity resemblance, no modern items, no text/logo/watermark/border/collage, no other people, no gore.",
+  "portrait": "Use case: identity-preserve. ONE individual square1:1 head-and-shoulders portrait of the exact Bakari Mbele from the reference, original East African man age34, Swahili coast circa1759. Preserve long elegant face, defined cheekbones, dark brown skin tone, close tightly curled black hair, short neat beard, deep-set brown eyes, charcoal cloak and cream cotton tunic. Reserved courteous calculating expression, slight three-quarter eye-level gaze, natural skin pores and visible woven fibers. Entire hair and head within frame with comfortable margin, upper chest crop, shoulders present. Same cinematic photorealistic style, plain dark olive-gray background and soft readable side light. Do not change identity or age, no celebrity, no modern accessories, no text/logo/watermark/border/collage, no second person.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Sabre",
+    "edits": [],
+    "full_body_current": "full_body/H061_full_body.png",
+    "portrait_current": "portraits/H061_portrait.png"
+  }
+}

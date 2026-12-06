@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "baselineCommit": "94ad9f3acb31019c7f137a23d1da52a05fb186c3",
+  "status": "PASS",
+  "scope": "Resolve the three local reference links shown in the new candidate details to exact tracked public files. This is a repository/source check, not an external-site availability claim.",
+  "localReferenceLinks": [
+    {
+      "url": "/game/dlc-recovery/kok-ursa-20261205/references/20cs-kok-ursa-still-11.jpeg",
+      "path": "public/game/dlc-recovery/kok-ursa-20261205/references/20cs-kok-ursa-still-11.jpeg",
+      "gitBlob": "7de93328039afc5984426f98dd975e6d41cf5832",
+      "sha256": "c6826e067b71796d1610a06ed14e409a2d7dc79882096bf8d8110cfb66cedec2",
+      "bytes": 158698,
+      "trackedAtBaseline": true
+    },
+    {
+      "url": "/game/dlc-recovery/kok-ursa-20261205/references/20cs-kok-ursa-still-7.jpeg",
+      "path": "public/game/dlc-recovery/kok-ursa-20261205/references/20cs-kok-ursa-still-7.jpeg",
+      "gitBlob": "162496b76c946942b879092596eeb3f794d00307",
+      "sha256": "f086310383a1d20848c9cd86ad4acf023e3f2323febf9b9fc7c9be9f853779c9",
+      "bytes": 69331,
+      "trackedAtBaseline": true
+    },
+    {
+      "url": "/game/biomasks-lots40-20261113/references/neca-fugitive-ultimate-2018/01-edition-attachment-64417-photo.jpg",
+      "path": "public/game/biomasks-lots40-20261113/references/neca-fugitive-ultimate-2018/01-edition-attachment-64417-photo.jpg",
+      "gitBlob": "29c01d3a946434e9d2915c7b5345c798dcec3dc3",
+      "sha256": "308ca41360b9895819652fa3f45501d8dcf5e8e015c72075df2e17657852d712",
+      "bytes": 501823,
+      "trackedAtBaseline": true
+    }
+  ]
+}

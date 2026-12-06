@@ -1,0 +1,14 @@
+{
+  "id": "H095",
+  "full_body_prompt": "Use case: photorealistic-natural. One original fictional adult Argentinian woman Rosario Viedma, age44, from Ushuaia in imagined2058, former armed prison guard. Heavyset broad-shouldered physically imposing build, fair-medium wind-reddened skin, round square-jawed face, brown eyes, straight auburn-brown hair cut chin length and tucked behind ears with visible grey strands, skeptical guarded expression. Practical near-future slate-blue padded duty jacket with subtle quilted composite inserts, charcoal reinforced trousers, heavy black boots. Carries a waist-high curved dark composite protective shield at one side with modest metal handle and small clear viewing slit; plain baton and safely holstered compact service pistol at belt, small scratched circular metal medal without words at chest. Clearly human ordinary functional equipment, no superhero or alien armour. Entire body head to both soles inside image with generous margins, vertical2:3 standing casting photo, slight three-quarter stance facing camera, shield not hiding torso completely. Dark olive-grey neutral studio backdrop and floor, soft side light with clear fill, cinematic photorealistic skin texture and material wear. No text, logos, watermark, frame, collage, extra person or gore.",
+  "tool": "builtin image_gen",
+  "portrait_prompt": "Use case: identity-preserve. Create new individual square head-and-shoulders portrait of EXACT SAME original fictional Argentinian woman Rosario Viedma age44 in reference. Preserve broad square-jawed face, wind-reddened fair-medium skin, brown eyes, chin-length auburn-brown hair with grey streaks and same parting, stern doubtful look, heavyset shoulders. Same slate-blue padded jacket with quilted composite shoulder inserts, raised collar and scratched plain round metal medal. Full hair and head inside frame with clear upper margin, shoulders and upper chest, eyes to viewer. Match dark olive-grey studio background and soft cinematic side light with readable fill. Natural skin pores and age, no beautification, no text or logos or border or collage or watermark or gore.",
+  "reference_for_portrait": "/workspace/scratch/6ac184d37189/output/human_images/full_body/H095_full_body.png",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Pistolet de service fictif",
+    "edits": [],
+    "full_body_current": "full_body/H095_full_body.png",
+    "portrait_current": "portraits/H095_portrait.png"
+  }
+}

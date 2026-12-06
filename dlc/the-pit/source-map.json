@@ -1,0 +1,1921 @@
+{
+  "schemaVersion": 1,
+  "archive": "THE_PIT_DLC_V1_18_PACKS.zip",
+  "archiveBytes": 230834604,
+  "archiveSha256": "8cf818c10bb4049ebcf3546d985a74f080c2dc4eaa5e30a256b58af1a3991241",
+  "sourceVersion": "pit-dlc-v1",
+  "comparedCommit": "15c78e760604a2af57b90310f29e41d69f6d9ea1",
+  "files": [
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-jungle-hunter/LIRE-MOI.txt",
+      "bytes": 1400,
+      "sha256": "2df5a7d0da6cc22493093f705a208305d86ea23392ca2f627e72802ae73fe17e",
+      "gitBlob": "57517585be6559a30b0fbf269684e517e3250cc4",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-jungle-hunter/assets/data/animations.json",
+      "bytes": 20016,
+      "sha256": "25366303a17e43e7a7d3dcc08b3c20dbd33d38eebd34b1df8be2212e626b7b1e",
+      "gitBlob": "f1e80699453f962999fe771177f37d782a0fa8c0",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-jungle-hunter/assets/data/challenges.json",
+      "bytes": 2361,
+      "sha256": "e7cd83af0d959056570aebe71f9f4c958bc39ddc08a094865d07b1f800516070",
+      "gitBlob": "80f89e328f87e6d7bb678a41eb4402dfd288e1b6",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-jungle-hunter/assets/data/fighter.json",
+      "bytes": 3027,
+      "sha256": "fbb5b1623dc3e77d992c95b33c0b8111e0ed8b51ba8572c18aa4d6df6dbc2ff8",
+      "gitBlob": "26de804191fa2a5d8a4bf262ff0f073e036fc63b",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-jungle-hunter/assets/data/stages.json",
+      "bytes": 1548,
+      "sha256": "964951680cc0f8c6d847c7b0b9710d34e95e1ff7a28bb42bc26e8b7d9128e458",
+      "gitBlob": "71fd5a675355f0b96e0769c60a84da96c8c2e41f",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/game/assets/v23/pit/fighters/jungle-hunter-key-art.webp",
+      "repositoryPath": "public/game/assets/v23/pit/fighters/jungle-hunter-key-art.webp",
+      "bytes": 251422,
+      "sha256": "b16541a2244902606b690b71faad0dc2f992f645345e5cea69376804a011d200",
+      "gitBlob": "e17e9eb182e87a9e0b150f3f502b26aaa38e4443",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/game/sprites/v32/pit/jungle-hunter-idle.png",
+      "repositoryPath": "public/game/sprites/v32/pit/jungle-hunter-idle.png",
+      "bytes": 1895251,
+      "sha256": "89d2bd9132cbe381e90ec08fd873d20e78d43e0fc88b0b79e84e2228893238ae",
+      "gitBlob": "3b6e05b398c4f8916f6d64ee27a481a7919edac2",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/game/sprites/v32/pit/jungle-hunter-light.png",
+      "repositoryPath": "public/game/sprites/v32/pit/jungle-hunter-light.png",
+      "bytes": 1839985,
+      "sha256": "1f8b188b0efbcbadd12afd70003717eaab74ae64fac176eb2578a4a876c44867",
+      "gitBlob": "cf3e801948013fd73fda472d7e602cf8cc53e1a1",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/game/sprites/v34/pit/jungle-hunter/jungle-hunter-hurt-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-hurt-v34.png",
+      "bytes": 2396886,
+      "sha256": "92d1487daffcb26ffbc570472202e6d3e9f9d6ecb0d8b8f6bc5b0b949286d712",
+      "gitBlob": "acc363ae311ed3012b0fd4f91bd188b368562d56",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-crouch-planted-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-crouch-planted-v34.png",
+      "bytes": 2062019,
+      "sha256": "4a37c009da8e45e5cd48d9c47ca1aeefd47e0c508f43bb4238bcc9e61cedc898",
+      "gitBlob": "deb0799da4ece325586c01b1aec82bcb4d6c7a8f",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-walk-forward-alternation-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-walk-forward-alternation-v34.png",
+      "bytes": 2136880,
+      "sha256": "7f5e012aaf83713344e0bd46fbde6a7f21c17f00b9978cf8b1296cfeeb5457ac",
+      "gitBlob": "c02a7935757731545a620f35f6c4162d01c8a727",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/game/sprites/v5/film-plates/jungle-hunter.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/jungle-hunter.png",
+      "bytes": 1408845,
+      "sha256": "af639ab27d298a99f993f6f328a8f0544cdc831bb0b2e55d9ada9624a6b0c44f",
+      "gitBlob": "3f83d7f82a6285a0764971f2ca32e0b5842b0f26",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-jungle-hunter/assets/stages/panorama.png",
+      "bytes": 3265276,
+      "sha256": "ce6139b19eea729851c9eb24c7101b2bdb67c650cdf4b4135285fc088a772658",
+      "gitBlob": "9e29c438b0c55a6a0515048a8ec5a4cd10f1f6ef",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-jungle-hunter/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-jungle-hunter/manifest.json",
+      "bytes": 9772,
+      "sha256": "7dea1d2fba102db1c26ac3df4ad986fd307da9c1c2aa2bc5d2078cfb49aef7bd",
+      "gitBlob": "c0c0fba03f529f36791a5adfa4e0b0baefc6fcf3",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-city-hunter/LIRE-MOI.txt",
+      "bytes": 1250,
+      "sha256": "66b35448ecd94ab3b1d8daacdf2ddf105bbddba9f6f399ccd17e118f1d7bda9d",
+      "gitBlob": "6b75808480f8ce9d25b98059d76883d5c1014980",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-city-hunter/assets/data/animations.json",
+      "bytes": 11345,
+      "sha256": "0889982137fb62bd641041d10a2ae096bd04dc3045a5184fbf34f9f41ed962d1",
+      "gitBlob": "387437aaadf4cf7ead55db4013e9b1e5795e533b",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-city-hunter/assets/data/challenges.json",
+      "bytes": 2366,
+      "sha256": "b740bc2088b087bb5f82402966a7f653dd2d936e5402cfb9059e9c2821644486",
+      "gitBlob": "69e2f9baa4b9d8235c4dd33bebf1e0a4145b0d62",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-city-hunter/assets/data/fighter.json",
+      "bytes": 3008,
+      "sha256": "59e7301e42d873a58574b943e1323de88d40cccb7d898e79ae97825655c1a903",
+      "gitBlob": "5ba09809fdca3248f00716abec28f9d0cf17da98",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-city-hunter/assets/data/stages.json",
+      "bytes": 1453,
+      "sha256": "7be7d357fc13f5f3dcdf2540920920f90e420932d7121a67eb4bb5e2799005a4",
+      "gitBlob": "fbc4a48f307d35965611d60c2a6fd35d64937bd7",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/game/sprites/v31/film-plates/city-hunter-left.png",
+      "repositoryPath": "public/game/sprites/v31/film-plates/city-hunter-left.png",
+      "bytes": 1573094,
+      "sha256": "9e519b332b93d83050f197261f6f270346709bee16d9743c905f90f94e0a5f1a",
+      "gitBlob": "dffc60861c668fd534321b6832c8e50b17cd063a",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/game/sprites/v31/film-plates/city-hunter.png",
+      "repositoryPath": "public/game/sprites/v31/film-plates/city-hunter.png",
+      "bytes": 1489126,
+      "sha256": "790960999113935af3f2f147cdf2cff5e93eb1fdeb805d9d165fb714e3dde668",
+      "gitBlob": "6946e84239491bdc02a01e5cebb2ab114b2f7e44",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/game/sprites/v32/pit/city-hunter-idle.png",
+      "repositoryPath": "public/game/sprites/v32/pit/city-hunter-idle.png",
+      "bytes": 2163987,
+      "sha256": "569f85110fa1b326732365d3bb9e5af0462597d49412ab9edf7c3a106679f2d0",
+      "gitBlob": "d8f3514eaac84d791e9d71001957684339c3e9b3",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/game/sprites/v32/pit/city-hunter-light.png",
+      "repositoryPath": "public/game/sprites/v32/pit/city-hunter-light.png",
+      "bytes": 2059186,
+      "sha256": "703bfbc4fceb20af425f53301cbb50aef4ae0b0d964ddcdba5f8f00f59b3699d",
+      "gitBlob": "5c8ef520ae2010971507c644b2e61d43746180e3",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/game/sprites/v37/pit/city-hunter/high-guard-right.png",
+      "repositoryPath": "public/game/sprites/v37/pit/city-hunter/high-guard-right.png",
+      "bytes": 1768829,
+      "sha256": "3d1cfd804a182ccee1c89cd50ef42118390504adaf15b8792a701a020d3f626a",
+      "gitBlob": "9ef61b849e466fa5a6912af8eecc288ec6e34705",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/game/sprites/v38/pit/city-hunter/high-guard-left.png",
+      "repositoryPath": "public/game/sprites/v38/pit/city-hunter/high-guard-left.png",
+      "bytes": 1952849,
+      "sha256": "cb581407eb92306b4d1b3e9afec0b03f4f5960e6c6dd0736b2adaa52048666b6",
+      "gitBlob": "21de3b0de771a3c138b8d13d48a11c051ef15412",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-city-hunter/assets/stages/panorama.png",
+      "bytes": 2294658,
+      "sha256": "cb0cfa484df628c711a8b5e2feb2d8b4928ee4554ef9183d06971b2051960a9b",
+      "gitBlob": "ff2755fccfddaaaeee11beea5288c8db84b47b3b",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-city-hunter/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-city-hunter/manifest.json",
+      "bytes": 9235,
+      "sha256": "adc6d820ba8eb9f580e9ba22e5e8d9a77a51312b5478a69939f30ae43bd4f83c",
+      "gitBlob": "3af2aaf5000c6e057da22092b208d10e19a7efe0",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-scar/LIRE-MOI.txt",
+      "bytes": 1255,
+      "sha256": "1dc8f843593c085540b641ae81187a2875f2a63feb448d27678c218e6f6102fa",
+      "gitBlob": "72b2118f0623cc8ef616fe56df679ea3162951c4",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scar/assets/data/animations.json",
+      "bytes": 34442,
+      "sha256": "40b117e0f0c3237a5656664e269a8680a3166d4809662e74b273daeb9b16074c",
+      "gitBlob": "c04f5649f2137789c3f8b258384b4a115a34e5de",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scar/assets/data/challenges.json",
+      "bytes": 2201,
+      "sha256": "b401ba69eb1cce789b251f80ad1d183a6047221fbe33533019afcb71290b0aa3",
+      "gitBlob": "fe51d79c0d78e3fe731d49d3cc3dc432975badbe",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scar/assets/data/fighter.json",
+      "bytes": 2994,
+      "sha256": "fafc99d5873cec18805d36db9fa39acb553f426aa26366de50fabb5096d45ae2",
+      "gitBlob": "b043cc8f4cc9c4306fca6bc24a90ad4c76af912b",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scar/assets/data/stages.json",
+      "bytes": 1412,
+      "sha256": "ed52b43d3f3d0833e01eab8d05186ef76e0e6b86d391dfd2515f4908e215e068",
+      "gitBlob": "ef1dbd0422908b2080132203e2f72318b235eec6",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/game/sprites/v34/pit/scar/scar-crouch-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/scar/scar-crouch-v34.png",
+      "bytes": 2062567,
+      "sha256": "7b4a04c23132c2f89ddbfebed5fb715ddf5c0f266d0eae3ea8858d815f5a703e",
+      "gitBlob": "0325db9e4c5a7755d7a3575bb4ae8c325a957df9",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/game/sprites/v34/pit/scar/scar-guard-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/scar/scar-guard-v34.png",
+      "bytes": 2174399,
+      "sha256": "220d62176002c2695ce57f51179cbe11c324f8e0708ba47442ac979cd590d590",
+      "gitBlob": "24896232148cc9a72c1042524921d9e2d4d25057",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/game/sprites/v34/pit/scar/scar-heavy-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/scar/scar-heavy-v34.png",
+      "bytes": 2232291,
+      "sha256": "3bd289a8ddcb5dfd483f4e5dc5eaaf028b5dca02c565d1cb85f54bfbf5e498e3",
+      "gitBlob": "95e23e9aa60a972f4e2e3b5c823751466a8b9561",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/game/sprites/v34/pit/scar/scar-hurt-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/scar/scar-hurt-v34.png",
+      "bytes": 2126041,
+      "sha256": "7090d329fd96402ff5b73079345ed52dadb2effda04e3c5a74ad05e5ea5ea8de",
+      "gitBlob": "9d84bf768a1394fce08b26edbee3b464fa966c87",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/game/sprites/v34/pit/scar/scar-idle-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/scar/scar-idle-v34.png",
+      "bytes": 2216119,
+      "sha256": "725a14de4bf905122f4585663b2654d7925f57089fdbdae383e06da1290ec8c4",
+      "gitBlob": "36e8fb6d68380ed0fd6f44fd9e7c78f99ca11204",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/game/sprites/v34/pit/scar/scar-medium-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/scar/scar-medium-v34.png",
+      "bytes": 1981066,
+      "sha256": "caa475bb7001a6795bdd677ce1d97b94f1078ccd1679f2d2961ea2498a5e1919",
+      "gitBlob": "4f3b55116fdc05fbfc49e3281bc83ed5d052623d",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/game/sprites/v34/pit/scar/scar-repair-light-mount-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/scar/scar-repair-light-mount-v34.png",
+      "bytes": 2036690,
+      "sha256": "2c52131d1721389e910d3c48d90445d73fb833495ed38d7b173ca3d6a8b66486",
+      "gitBlob": "5b37742ff4870dc1c3d21776369c1aaf0870457e",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/game/sprites/v34/pit/scar/scar-repair-walk-backward-support-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/scar/scar-repair-walk-backward-support-v34.png",
+      "bytes": 2147132,
+      "sha256": "a235f315b4e00bdfabec9d49830d039a153a4e8b23d6743965fe99d4af838599",
+      "gitBlob": "78c315c05b9d5c0666f8063106661989128ad645",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/game/sprites/v5/film-plates/scar.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/scar.png",
+      "bytes": 1495780,
+      "sha256": "48f58c97db62db42746398e6ae45e8a63f098283cc032e346dfd1c8aff608e08",
+      "gitBlob": "2ee0aa1161635882f132203e0fac0f1db21d4881",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-scar/assets/stages/panorama.png",
+      "bytes": 2757483,
+      "sha256": "b13d97ddffff0c4b0b5b943d0cae46e027cc1c1985d68bd01654e0ca93d42ccd",
+      "gitBlob": "b303505d6a38d14d4b9e648fef1bf78c9e8b1d30",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scar/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scar/manifest.json",
+      "bytes": 9258,
+      "sha256": "0a642b00b6e66d3b21e98d1bd1aad5736808213a374d4389c2cc2f17d5a1d53d",
+      "gitBlob": "87fa3f25b63fcfaf787a9bf3c0a554e7a1ee4127",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-celtic/LIRE-MOI.txt",
+      "bytes": 1209,
+      "sha256": "604762bfb98160780a4ccc512468aedc9e3a6337d8faba51c35ba88d7b76ad81",
+      "gitBlob": "37bc467fdf98cc3423e169b36fb9fcec34073fb0",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-celtic/assets/data/animations.json",
+      "bytes": 29412,
+      "sha256": "1fed4631b38eb2bb5c6715d7edb3ab9a8c82b42b89f867dabdaa453f42249b81",
+      "gitBlob": "dffb205349b3e9743a42f6a7b4f4067018d6db66",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-celtic/assets/data/challenges.json",
+      "bytes": 2252,
+      "sha256": "338831f9b2df0ef8c94fef47372d4b83fbcace0c084ec28a8b8af911d54778e3",
+      "gitBlob": "30776defae3b50eaa5ca56ace0c12926950b8d7b",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-celtic/assets/data/fighter.json",
+      "bytes": 3003,
+      "sha256": "1b62dad2f4588583c58b647b78b06a81a2c17560ffd41171686e4f463bde884e",
+      "gitBlob": "8d92851e1f9400b3de163c611242f66dfdcccc1d",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-celtic/assets/data/stages.json",
+      "bytes": 1428,
+      "sha256": "25f4c3880fd739e7ed4437857710c894609ae64f3cd4d8b526c46da976ac38d9",
+      "gitBlob": "98708726d655c43b6c6f5204d533fbc442a807f0",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/game/sprites/v34/pit/celtic/celtic-crouch-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/celtic/celtic-crouch-v34.png",
+      "bytes": 2036870,
+      "sha256": "8cc00162aa5ebe58903e96d192cb358f38887b29a9d03f5b88a25d444ef02701",
+      "gitBlob": "69e51d0c10bf54b4420f5a1208194f0afee102a8",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/game/sprites/v34/pit/celtic/celtic-heavy-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/celtic/celtic-heavy-v34.png",
+      "bytes": 2177891,
+      "sha256": "7d6c07d9541c6e2db274dc0b099cc921c99c1120d3491c163a6f7d1d55907ee8",
+      "gitBlob": "e48b2531b7015fdc26b55349efb42a3182dc36dc",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/game/sprites/v34/pit/celtic/celtic-medium-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/celtic/celtic-medium-v34.png",
+      "bytes": 2108863,
+      "sha256": "ec8412bc6ef7a6d1980013c82eefa897cff18dca21396a307a91b9d2df69873e",
+      "gitBlob": "3de33cde25f9956fad8217e1be9b70917b704666",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/game/sprites/v34/pit/celtic/celtic-repair-guard-hand-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/celtic/celtic-repair-guard-hand-v34.png",
+      "bytes": 2006735,
+      "sha256": "fad6035ecd6add8303e8620dae88e35502bc7d32c1663f3d4a07969dc1b19e88",
+      "gitBlob": "b897bce7f46a980f4cc796cd06bee879e6f3ff45",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/game/sprites/v34/pit/celtic/celtic-repair-hurt-armor-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/celtic/celtic-repair-hurt-armor-v34.png",
+      "bytes": 2093027,
+      "sha256": "907171ab768f17bfcee7432ccdfaf0918bc9a46862f7fc1859d4a70e43967360",
+      "gitBlob": "fcd88cc9ee59a6b3293c9a59e5fff40dc88854ac",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/game/sprites/v34/pit/celtic/celtic-repair-light-recovery-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/celtic/celtic-repair-light-recovery-v34.png",
+      "bytes": 1949657,
+      "sha256": "c8fc9fec4f955741ded382ea62186623b217c342d605c308efe0670ab9f4ef86",
+      "gitBlob": "411224f31b2c3ac689de5645cf70aebaad1101c5",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/game/sprites/v34/pit/celtic/celtic-repair-walk-backward-support-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/celtic/celtic-repair-walk-backward-support-v34.png",
+      "bytes": 2012309,
+      "sha256": "51df4e386987eb418c003df1c52fa13fe0b9d4454133de1b67d1467be84b8591",
+      "gitBlob": "6da19aced9f44c153ae8f0df5c953bb4327aa218",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/game/sprites/v41/pit/celtic/idle.png",
+      "repositoryPath": "public/game/sprites/v41/pit/celtic/idle.png",
+      "bytes": 1877882,
+      "sha256": "ae762952428477584d4c23be05b4b15cef55ea0fe0f734ee12d4171c828d9341",
+      "gitBlob": "d89daf91a61e1e4cf51db94df6d55997d20640fa",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/game/sprites/v5/film-plates/celtic.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/celtic.png",
+      "bytes": 1154706,
+      "sha256": "daf6110f7a2241d2f2169530be905da848d02ea796fac07e3661c2ce28ca9f4a",
+      "gitBlob": "740c2d2a86df24e16e86daf8ab040f703eb9d82e",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-celtic/assets/stages/panorama.png",
+      "bytes": 2639918,
+      "sha256": "35a4d0252118dd17830a90a5c8cd8c50deca333926072becf9c7416da747335d",
+      "gitBlob": "b1b11fe7dcd14dc5469178a39a7fd0fb557f1cc3",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-celtic/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-celtic/manifest.json",
+      "bytes": 9284,
+      "sha256": "61ab698b4c3043e2aafef16b67bd2fd1e613d3cf2ba1bf049c5d8a64f18e548b",
+      "gitBlob": "c4e2b6f9b45cb7c02cf40974df20b2acd3fd570f",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-wolf/LIRE-MOI.txt",
+      "bytes": 1254,
+      "sha256": "72770ea75605399eab46fd27c310202793bf634e74f63634246778bbdb10b996",
+      "gitBlob": "7691ac04395c18ffdb5e1d8208804c55f09dfd8f",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-wolf/assets/data/animations.json",
+      "bytes": 21036,
+      "sha256": "22343a648668de6360f42fa0e4375845e65267185ac170a4418d99f9514538c2",
+      "gitBlob": "c9e84c41303456db57ca9053ad77c4a7ff6574ea",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-wolf/assets/data/challenges.json",
+      "bytes": 2261,
+      "sha256": "63c87c6f39c9ec178f7c351785ecf0253d3d565893aeb7e5614bde655b94c46c",
+      "gitBlob": "01317a74565196879e45e4cee23b6701933f8003",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-wolf/assets/data/fighter.json",
+      "bytes": 3032,
+      "sha256": "fe4a208de364f69d2dddebf381584a7c7951bdf6a9f9725c04782dd66c317623",
+      "gitBlob": "44219d96c708f56e61d658765c0ebea4f68439f2",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-wolf/assets/data/stages.json",
+      "bytes": 1370,
+      "sha256": "862a9b89d073892d49035f93dff08961c0b95a5663b15c836aa9577f0b9b6975",
+      "gitBlob": "9d87c66c8e8cf634802d4c41f87f299e68348d24",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/game/assets/v23/pit/fighters/wolf-key-art.webp",
+      "repositoryPath": "public/game/assets/v23/pit/fighters/wolf-key-art.webp",
+      "bytes": 326792,
+      "sha256": "540fdda50e347ba305e474bec0a53f14b99f24881cbc9a42621868b295618fa1",
+      "gitBlob": "bb2aafe443487fd63f5edac73b5e7496faecce08",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/game/sprites/v34/pit/wolf/wolf-hurt-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/wolf/wolf-hurt-v34.png",
+      "bytes": 2303054,
+      "sha256": "0ea36a0bb1526899631eb52f9062aeb920172c895700aa08f0a87b4d0f492f2a",
+      "gitBlob": "214bf8ccc91bbddca3f46ff9e9e9c85b22bfc265",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/game/sprites/v34/pit/wolf/wolf-repair-crouch-cannons-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/wolf/wolf-repair-crouch-cannons-v34.png",
+      "bytes": 2207423,
+      "sha256": "d17a6db3c672db2806583cebf0fe36638e85770dbf086b6f70b465e69a1d2cf2",
+      "gitBlob": "f126b35c64c667cce776f6b8e5e7133443b9c4d0",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/game/sprites/v34/pit/wolf/wolf-repair-guard-blades-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/wolf/wolf-repair-guard-blades-v34.png",
+      "bytes": 2187113,
+      "sha256": "dfa820e2f3cfa4438f5c7ab2b8f9dad6f37a2c169938aeb599afccb3acee409e",
+      "gitBlob": "9bd9b6b34b277cedb03d953c792be1660d49880d",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/game/sprites/v34/pit/wolf/wolf-repair-heavy-hand-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/wolf/wolf-repair-heavy-hand-v34.png",
+      "bytes": 2244957,
+      "sha256": "bf0d3242f2968b50d9c3c8454648a7213c5a916fee86b1bc68cfbeafb3735ea3",
+      "gitBlob": "743dccf0d33c5f4ea3547564d95721d19789d84d",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/game/sprites/v34/pit/wolf/wolf-repair-idle-cannons-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/wolf/wolf-repair-idle-cannons-v34.png",
+      "bytes": 2268960,
+      "sha256": "c8e870b7e8a38f4f7b3979767213e858355536ab95ec0c2a634dc72210f672ba",
+      "gitBlob": "dcf737f4e86684e4f8d936f407b9fd97464417b5",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/game/sprites/v34/pit/wolf/wolf-repair-light-spacing-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/wolf/wolf-repair-light-spacing-v34.png",
+      "bytes": 1698307,
+      "sha256": "dcdeb3758969669423af2c451c08588fe918df637b31baf876783dd37f8329d6",
+      "gitBlob": "0eafd9cdbf28ff14036f5bdf11e2882c050342b6",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/game/sprites/v5/film-plates/wolf.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/wolf.png",
+      "bytes": 975955,
+      "sha256": "80a36e62fa0c0595499dd3877f5a9d3e85cae1f3858f6843b09c3df281096296",
+      "gitBlob": "5903cf9e44474d353b3152abfbb36f8a27e3efb5",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-wolf/assets/stages/panorama.png",
+      "bytes": 2599048,
+      "sha256": "d17edb5670bdd343cf49db960420dacd1c1b3a15d9d670862a97cc6c4c2c374e",
+      "gitBlob": "b3cb220b3a6a849f844e50dc5535745910441681",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-wolf/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-wolf/manifest.json",
+      "bytes": 9089,
+      "sha256": "534604ef3b4890b53dc5e10f988b1f712c60b90c25689ebb5a9db4db0f3b5382",
+      "gitBlob": "0dc65b7a34f1cecd70174c67aafc1acc052fc43b",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-feral-hunter/LIRE-MOI.txt",
+      "bytes": 1314,
+      "sha256": "2eacf82498378c918a439a23bbc26ce29c9584dbc2ba4bba332ddff669f47d10",
+      "gitBlob": "64d3ca604d3370b6f21ed4ac113ad1a7811a5a2f",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-feral-hunter/assets/data/animations.json",
+      "bytes": 34962,
+      "sha256": "bb36cfeea349f2607626750b149095adcacb3050bd61898b1f6a5701ebe95a5c",
+      "gitBlob": "b240121469628fcb7157da3311f3f6d3d114bfd9",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-feral-hunter/assets/data/challenges.json",
+      "bytes": 2362,
+      "sha256": "e3c0dbcbc838e5ded4b78ae4d8d6a373fef93387b14c1250b01d1e0279d7ca7a",
+      "gitBlob": "9a2992baeb69238cb5b7fd6b271d9bfacd462617",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-feral-hunter/assets/data/fighter.json",
+      "bytes": 3017,
+      "sha256": "2e7a8b9dc97a1c1940d7d08822386748a1651a048b1d3b5b7ec553a1f452129b",
+      "gitBlob": "a85fd279ef02a18f6d5b7a75545ef72bf5085cdb",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-feral-hunter/assets/data/stages.json",
+      "bytes": 1440,
+      "sha256": "a41fbd427554d64f45f8f2ef1bc492471fa21e5425e877b714529592eabde22a",
+      "gitBlob": "c59e25abc688e1946080f28ab427574171d2aea6",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v34/pit/feral-hunter/feral-hunter-crouch-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/feral-hunter/feral-hunter-crouch-v34.png",
+      "bytes": 2112400,
+      "sha256": "b4d325c71e9ff6b8b799f4b7d3681b40dc1fb58db759cd51fc0ae51c92ff88f3",
+      "gitBlob": "c16733b94b3d490031f6c482d0bcfb7955079775",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v34/pit/feral-hunter/feral-hunter-guard-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/feral-hunter/feral-hunter-guard-v34.png",
+      "bytes": 2236911,
+      "sha256": "e9ff3cd206cdb3751bcad44ae116f8c9b9fc0ecc528a7fd75917dd4293226806",
+      "gitBlob": "431a3a6b08864437db81ca5810abfdffe5f1fd51",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v34/pit/feral-hunter/feral-hunter-heavy-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/feral-hunter/feral-hunter-heavy-v34.png",
+      "bytes": 2035554,
+      "sha256": "03fee1b3831d6191818f48411d92c248a19b30a0a93882811ebb2e771bc621dc",
+      "gitBlob": "18582128878e39503af8580c0ede4fef4e6a1699",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v34/pit/feral-hunter/feral-hunter-hurt-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/feral-hunter/feral-hunter-hurt-v34.png",
+      "bytes": 2056250,
+      "sha256": "779612a2564d8823582d2ff12f8f969947f33b8212113107c3bbef0907a14e0b",
+      "gitBlob": "1f106f78aa052adef55de7a63e669ecbf446270b",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v34/pit/feral-hunter/feral-hunter-idle-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/feral-hunter/feral-hunter-idle-v34.png",
+      "bytes": 2100765,
+      "sha256": "db5aebcd23175ce3efec94cb6bcebf9e4bb3d099f02fb20d49224d7b36f57f33",
+      "gitBlob": "acb51c3aa39b6c39c8101c0fc102ca7ee4005168",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v34/pit/feral-hunter/feral-hunter-light-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/feral-hunter/feral-hunter-light-v34.png",
+      "bytes": 2107382,
+      "sha256": "35a34210df4018ab0b6140f1985e1144a90a652e5fb96e6742a5ef6aeb7324fb",
+      "gitBlob": "842633df7ec33faa69bf408a96e9f602aa0352fe",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-medium-spacing-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-medium-spacing-v34.png",
+      "bytes": 1749435,
+      "sha256": "85d86cd6297f251ae21bf2c2862ff796b8c59edac87aaddbd6ccd402970d0a23",
+      "gitBlob": "6daf67bcf52bf969953968b53a61a60cf09ae9c5",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-walk-backward-contacts-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-walk-backward-contacts-v34.png",
+      "bytes": 2020691,
+      "sha256": "7c74e35203814a394f1790eb34b378ff4bba62ee3e20494392baeea6a4009507",
+      "gitBlob": "165061e99a2dbb586ee3d7ee8cdd18be6fad1e3f",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-walk-forward-cycle-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-walk-forward-cycle-v34.png",
+      "bytes": 2064810,
+      "sha256": "71374a2cff78917a4944e21e0fe5df6e35a0c1821af69fac41e755b94e53e5e1",
+      "gitBlob": "5c006ccb4b9b2648dc2536039cea3793c9025981",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/game/sprites/v5/film-plates/feral-hunter.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/feral-hunter.png",
+      "bytes": 1470399,
+      "sha256": "846d3b0874af7ea298ef7fc84ebad04602e2bbdddc7b96d8fcad8d69b8cb5b8d",
+      "gitBlob": "f48f1e078448f0969dc5023e03dea71ea995d2a2",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-feral-hunter/assets/stages/panorama.png",
+      "bytes": 3143855,
+      "sha256": "f70b1ecbfb18214e219ca81f135341144b392b3c14e14cbeb99e9fd246c5c89e",
+      "gitBlob": "aa4512aebca40467f6dad7239b5daede06a51a2a",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-feral-hunter/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-feral-hunter/manifest.json",
+      "bytes": 9846,
+      "sha256": "9c9f34f41b8118730c7f935ef6b7d27ec7f251f497f37768ccf54ff627bc73db",
+      "gitBlob": "6ff56f2583c4661b36cd39f7c2ebc19889d9c7e2",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-berserker/LIRE-MOI.txt",
+      "bytes": 1247,
+      "sha256": "a66a290e60624068b4b2470ebea8b2a0716e644324b0315886ef5d2c0529fe24",
+      "gitBlob": "0f844d0c4dbeee0791100101001ca0e1a5e7ec97",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-berserker/assets/data/animations.json",
+      "bytes": 31078,
+      "sha256": "a2702cf45e097571b5f185a9c104d318388c750b66bca29bd87dd5750de3ca78",
+      "gitBlob": "92d8b1a0f2fc56b952b6e0d2665f8f7148c32c37",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-berserker/assets/data/challenges.json",
+      "bytes": 2307,
+      "sha256": "ff0b6333bab118320774047e34e82e2f608493c8bec60771b97c672ad7367902",
+      "gitBlob": "4a42de16c2b3ed3b5c344f55fcb56122e848bed7",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-berserker/assets/data/fighter.json",
+      "bytes": 3025,
+      "sha256": "2e74d8e139df4804b12945451e1973a225cb9387fb158b460b3f1d5f43fb4fbd",
+      "gitBlob": "c8377c0335ca967603c850b2a88b38cfaa1a37a6",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-berserker/assets/data/stages.json",
+      "bytes": 1364,
+      "sha256": "8c2d9cf47fdc2c7f3336d54bc86324b6b377608caf5b07fe961cae46b8479e7f",
+      "gitBlob": "82f6a94b3e7214efd1795fbc41b76774ff1f5e8d",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/assets/v23/pit/fighters/berserker-key-art.webp",
+      "repositoryPath": "public/game/assets/v23/pit/fighters/berserker-key-art.webp",
+      "bytes": 271308,
+      "sha256": "5e38dcd86cc58b353502e4363c71e818b1a6b20cd5babc18505c8daf0b3021d1",
+      "gitBlob": "0d362f89907e0c1398a7843d8156eef9c72586f0",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/sprites/v33/pit/berserker/berserker-crouch-v33.png",
+      "repositoryPath": "public/game/sprites/v33/pit/berserker/berserker-crouch-v33.png",
+      "bytes": 2485973,
+      "sha256": "64439e5650533ac0e2c84415dbc80cbed34bafea1e2b859b9a58cf2a1097a314",
+      "gitBlob": "02c08ea6d2e31bc41fce3bbfcbbcb67f65644346",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/sprites/v33/pit/berserker/berserker-hurt-v33.png",
+      "repositoryPath": "public/game/sprites/v33/pit/berserker/berserker-hurt-v33.png",
+      "bytes": 2416746,
+      "sha256": "f5430784fc4bd4ea40ded6095db75689b278a577a16be303a4c7cd64d4b0993b",
+      "gitBlob": "cde20d45f93367afccbd2d8547f38e70f579d90f",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/sprites/v33/pit/berserker/berserker-idle-v33.png",
+      "repositoryPath": "public/game/sprites/v33/pit/berserker/berserker-idle-v33.png",
+      "bytes": 2476188,
+      "sha256": "b5428a52f4efde8877abb8d77b01d2e27f208c8f0c6241ce54a8373a763869ac",
+      "gitBlob": "fddc541c1a1a3a6cae5a3d1635dd6661c4bbef82",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/sprites/v33/pit/berserker/repairs/berserker-guard-repair-v33.png",
+      "repositoryPath": "public/game/sprites/v33/pit/berserker/repairs/berserker-guard-repair-v33.png",
+      "bytes": 2012884,
+      "sha256": "3c40aa306cff4dbac44dec00fa4f5cad6e08b087976b9091f0ffacdc817f4d23",
+      "gitBlob": "050d3db7c51c8fbf38621dac345813364178d071",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/sprites/v33/pit/berserker/repairs/berserker-heavy-repair-v33.png",
+      "repositoryPath": "public/game/sprites/v33/pit/berserker/repairs/berserker-heavy-repair-v33.png",
+      "bytes": 1913983,
+      "sha256": "7e89d5388bf6e557036a008775d647aedc0764be1d165d9f1a84eac02b94f46c",
+      "gitBlob": "89557f8fc50777786f17efe434cffe60d8991f68",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/sprites/v33/pit/berserker/repairs/berserker-light-spacing-repair-v33.png",
+      "repositoryPath": "public/game/sprites/v33/pit/berserker/repairs/berserker-light-spacing-repair-v33.png",
+      "bytes": 1863602,
+      "sha256": "5dc30ecb07491d53accddabb07bfc1547630b9b00c383f8860143d8a539860f0",
+      "gitBlob": "8e6373dad14b1398f73cfa87e3afb9fd39258142",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/sprites/v33/pit/berserker/repairs/berserker-medium-repair-v33.png",
+      "repositoryPath": "public/game/sprites/v33/pit/berserker/repairs/berserker-medium-repair-v33.png",
+      "bytes": 1818540,
+      "sha256": "fcb5c4df3390f9781dc2ce9047b8cf6f5031adc04dadd30ad7fb2d59b0d5669a",
+      "gitBlob": "eacb6eb2579b4c139934b0a808515b20770861d0",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/sprites/v33/pit/berserker/repairs/berserker-walk-backward-joints-repair-v33.png",
+      "repositoryPath": "public/game/sprites/v33/pit/berserker/repairs/berserker-walk-backward-joints-repair-v33.png",
+      "bytes": 2310573,
+      "sha256": "e95a3ead046973dd703e862d4f329c9f3fe449bb8b7f450d33e8ed6b027c8b62",
+      "gitBlob": "dfb52c94259b521c7e32ddeff3cfbdc19ab91058",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/game/sprites/v5/film-plates/berserker.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/berserker.png",
+      "bytes": 1600658,
+      "sha256": "c0f07515c318dd0d99d3ac9aa771165109cac45b97dbf2dd8e077c5c901d214f",
+      "gitBlob": "35fb16545ab811c97de135fd4dac634e6111e7a3",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-berserker/assets/stages/panorama.png",
+      "bytes": 2990238,
+      "sha256": "c1a0f52699b82da964b875c4d69f26d428ff60530639fb7e0f709a74f204cf05",
+      "gitBlob": "be3c73289622112ad817c1f5ab794f44549a8bba",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-berserker/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-berserker/manifest.json",
+      "bytes": 9582,
+      "sha256": "e1d095fc0743db0a071b87e9bd2508c1603226f4cfa0429108c712e8b234b142",
+      "gitBlob": "227b94edeb30c0652832bc86e953ae0088b6b11f",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-falconer/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-falconer/LIRE-MOI.txt",
+      "bytes": 1198,
+      "sha256": "d527b933b990705012a506c879ceab1073f3f50a61de21db2727d7de1c1e7b52",
+      "gitBlob": "a0395433b021c4d1502f709c442d1e199998a086",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-falconer/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-falconer/assets/data/animations.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "gitBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "disposition": "extracted-pack-metadata",
+      "identicalPriorPath": "art-source/v100/pit/feral/specials-presentations/intake/generation-history-collisions.json"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-falconer/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-falconer/assets/data/challenges.json",
+      "bytes": 2268,
+      "sha256": "11e8e762f9bffc0a97e4e7d5718b5eee5d9c815b0d52c342ecaf796044e8403c",
+      "gitBlob": "7b3230fbd0e7f5a0ab702daa89931c6e462b0f21",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-falconer/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-falconer/assets/data/fighter.json",
+      "bytes": 2992,
+      "sha256": "3da39271bbb8cf6b0e447bfc813417fd9601aef4949a1e28f462732543d98b6e",
+      "gitBlob": "10dad4859ae3686483c341086fa9261488ab8ef6",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-falconer/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-falconer/assets/data/stages.json",
+      "bytes": 1420,
+      "sha256": "84919684b708ef5748d7e518980cef008dad097210b86c2d07f348b542f1fdb8",
+      "gitBlob": "e3e852a5c36ec3c495228b34d7063795f24ca10e",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-falconer/assets/game/sprites/v5/film-plates/falconer.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/falconer.png",
+      "bytes": 823446,
+      "sha256": "7e4ba9c28474f7fd5d13f1d23fbef186f2c26c54edbdf6f9faacb65396c912f3",
+      "gitBlob": "f3d342fea11ebf997aa438a6031863072477d73a",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-falconer/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-falconer/assets/stages/panorama.png",
+      "bytes": 2698587,
+      "sha256": "8b2e09ad382b7623ff2ab3ee0a35da41916ac66592a5e9b1b74f1b38f1f356f8",
+      "gitBlob": "09c0331976bcb31304590a5d3dbc5836ced29ae7",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-falconer/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-falconer/manifest.json",
+      "bytes": 8137,
+      "sha256": "5eddabcf32b10e143a0aa56800ad87689895cf8a979f663e9240a9bc98a3d40d",
+      "gitBlob": "76555fc6f91c73fec60c659e2527821727045b2b",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scarface/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-scarface/LIRE-MOI.txt",
+      "bytes": 1357,
+      "sha256": "bf24106a7eb16bd7bd9a5b3964b8d6755e602adbd5d5261f6b154597195e1ede",
+      "gitBlob": "956f0af2d36e503068b4c6b79be2e4bc99b987eb",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scarface/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scarface/assets/data/animations.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "gitBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "disposition": "extracted-pack-metadata",
+      "identicalPriorPath": "art-source/v100/pit/feral/specials-presentations/intake/generation-history-collisions.json"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scarface/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scarface/assets/data/challenges.json",
+      "bytes": 2334,
+      "sha256": "9ef065ce123a5f28e260cd64c5f5e9ffc18898896e876d1210d681ffbdebfec1",
+      "gitBlob": "4301a9e74d86d9ae265968a287cdb7d98b65d8a6",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scarface/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scarface/assets/data/fighter.json",
+      "bytes": 3033,
+      "sha256": "23919473c56a679121b41161afa5067049ae9f38b6f4b6a45beea5466eb7cf8a",
+      "gitBlob": "74064288b42e2853f4130021c8fe0a46c29c95e7",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scarface/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scarface/assets/data/stages.json",
+      "bytes": 1463,
+      "sha256": "b18bec18a22f481eaa00b4dd16161124a2670cb1faf25fc4c1af58dea1d68433",
+      "gitBlob": "830a04ef6b788d37761df7b860d46c8168c515e5",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scarface/assets/game/sprites/v31/film-plates/scarface.png",
+      "repositoryPath": "public/game/sprites/v31/film-plates/scarface.png",
+      "bytes": 1786696,
+      "sha256": "db1e0e6cfa7bda03921b64fe20358b696241057c59f50cc90585fa554bac85c5",
+      "gitBlob": "2d67c312f15ff5c90cbf04a81cb2940e0a8e351c",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scarface/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-scarface/assets/stages/panorama.png",
+      "bytes": 2529802,
+      "sha256": "03841b5c1993418e110dbc799a639117c5c498a53ed161b5d872eebfda62a08c",
+      "gitBlob": "2948f859eba3c7bfd8036ccb90a974bb1bd97a33",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-scarface/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-scarface/manifest.json",
+      "bytes": 9087,
+      "sha256": "3e4d29275e375375ba686e5905bfb12566ce753b662453261c44d7ddd7546be4",
+      "gitBlob": "8e7aa44817a91c8fa2b30115cf867ce8739e0295",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-valkyrie/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-valkyrie/LIRE-MOI.txt",
+      "bytes": 1382,
+      "sha256": "c44b64f5b960ecf7cfb36f7b8d924120a6ed671f8053ad535ecb09c9fc2c5e3e",
+      "gitBlob": "0eb3bf4b83d1dda811d39f6023128114e1c987f8",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-valkyrie/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-valkyrie/assets/data/animations.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "gitBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "disposition": "extracted-pack-metadata",
+      "identicalPriorPath": "art-source/v100/pit/feral/specials-presentations/intake/generation-history-collisions.json"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-valkyrie/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-valkyrie/assets/data/challenges.json",
+      "bytes": 2263,
+      "sha256": "2bcd4c390baa90182fc52d0fdecf31bb9528e9186ed488125fd7b49f34ccc5b2",
+      "gitBlob": "27fb9a903430d2750c680673d653ba89f9faf116",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-valkyrie/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-valkyrie/assets/data/fighter.json",
+      "bytes": 3025,
+      "sha256": "aecac92da98c9c9a0caa40639d101141fc530ab497eeb218daab28b440841d29",
+      "gitBlob": "bb138da18a204204ede4cd0a96c90728496db09a",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-valkyrie/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-valkyrie/assets/data/stages.json",
+      "bytes": 1505,
+      "sha256": "c9582bd34f5c5ec44cbc186adcb5c51a6b49dc6b19f0a3badae0b57a28663ea3",
+      "gitBlob": "83fa6705f50c3e402cffe9c7681d68fe73eed4ab",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-valkyrie/assets/game/sprites/v31/film-plates/valkyrie.png",
+      "repositoryPath": "public/game/sprites/v31/film-plates/valkyrie.png",
+      "bytes": 1369723,
+      "sha256": "1188e38aea42f070a58b38f57161ab1e52a3df3d9cc73d48d9324bca1a530e93",
+      "gitBlob": "80e7ef497834b0c5b2fbe6e7d7e11dce183de1bb",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-valkyrie/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-valkyrie/assets/stages/panorama.png",
+      "bytes": 2998666,
+      "sha256": "4bcb893092114bd08e519c35cc87c86fce15589434acad4957eb5a6c69bd57d4",
+      "gitBlob": "9545bd478acc21e7416bd3b0727318b978d42c5e",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-valkyrie/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-valkyrie/manifest.json",
+      "bytes": 8233,
+      "sha256": "4af7789fa948ab37899dce523711fd25c8e39c98c919a606e3891ee0a671df59",
+      "gitBlob": "66e1ff5cceca0544eaafec7f6381493350f288fb",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-witch/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-witch/LIRE-MOI.txt",
+      "bytes": 1390,
+      "sha256": "1c46a43e6949879abb4485b992e013f6ad233e95d5677715f54854e515f12b1f",
+      "gitBlob": "15a8cfea6b71e7d39b07c0c8a016ac808146d90d",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-witch/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-witch/assets/data/animations.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "gitBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "disposition": "extracted-pack-metadata",
+      "identicalPriorPath": "art-source/v100/pit/feral/specials-presentations/intake/generation-history-collisions.json"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-witch/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-witch/assets/data/challenges.json",
+      "bytes": 2235,
+      "sha256": "2e87ff90e727508624c9fff053ccf026a9111cb6a830a0f1b3cc9bff237e5b69",
+      "gitBlob": "7fa87c36bcc6056ac3e80ed773683be0771e68ca",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-witch/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-witch/assets/data/fighter.json",
+      "bytes": 3005,
+      "sha256": "bea69d2144d0ac20a5e66357f7cdcd64d28046470f07980369f030e4e0637bcd",
+      "gitBlob": "0a4ae467a382f9cbcfb6b847d90530e635d9155a",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-witch/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-witch/assets/data/stages.json",
+      "bytes": 1498,
+      "sha256": "75961db4ae0acb011ef3d82dbd77b799ce8cc0be4f1d0a28791fe1ada65debcd",
+      "gitBlob": "d261acb1dcf340bcf5533ea5702ba750579032e1",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-witch/assets/game/sprites/v31/film-plates/witch.png",
+      "repositoryPath": "public/game/sprites/v31/film-plates/witch.png",
+      "bytes": 1501701,
+      "sha256": "a7ec3f48cee5f21243ab5e864c48a1d5ea6488fc4ca7180abbb2a0986efdf232",
+      "gitBlob": "bed1980a10bd4229626d794921a7e315ef32bf46",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-witch/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-witch/assets/stages/panorama.png",
+      "bytes": 2825312,
+      "sha256": "16a75fa0fe55f1a686d4c7cedbf91953ec6f46e217af12badb0e6471de8ccd01",
+      "gitBlob": "7decabc7ab66f5f100f913fb0083faf5b4932ff2",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-witch/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-witch/manifest.json",
+      "bytes": 8177,
+      "sha256": "c9afe77651f3353f3adb2d24bb524bebd468e8542b8d06c2218b5cec72c507f2",
+      "gitBlob": "703efe928849ff69f1b096d05da7aaaa30c8c330",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-enforcer/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-enforcer/LIRE-MOI.txt",
+      "bytes": 1390,
+      "sha256": "fc77f0289bc58691ddf09b3a487f27555409ecd345679b3b978f9c4d6b63ac2d",
+      "gitBlob": "6b7dbb440029bb28af79d70cbcbebae2b85437ac",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-enforcer/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-enforcer/assets/data/animations.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "gitBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "disposition": "extracted-pack-metadata",
+      "identicalPriorPath": "art-source/v100/pit/feral/specials-presentations/intake/generation-history-collisions.json"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-enforcer/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-enforcer/assets/data/challenges.json",
+      "bytes": 2282,
+      "sha256": "b08fa2b801527c8e47e73a51597561fbeb7a6b8262c386a1961605bd58665e7e",
+      "gitBlob": "7120af8c5ba5dea11b7961848b555b8f0688a38b",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-enforcer/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-enforcer/assets/data/fighter.json",
+      "bytes": 3001,
+      "sha256": "1f8d232467876bcca325eee2f7d91beb42e8b85390eade98dc1300effda5dbf2",
+      "gitBlob": "0ae2169ea192ef7126b332622c59539361e45bf6",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-enforcer/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-enforcer/assets/data/stages.json",
+      "bytes": 1455,
+      "sha256": "e47d9865ff4a8bcfbda1509c070905819db46d0a0810e8e06309c0c7cdc5a852",
+      "gitBlob": "a7716697b4785ce4e21a201b1aa8e511f3bb708f",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-enforcer/assets/game/sprites/v31/film-plates/enforcer.png",
+      "repositoryPath": "public/game/sprites/v31/film-plates/enforcer.png",
+      "bytes": 1519157,
+      "sha256": "3e5296ee60a90bcadb314b2ae900f2444f57479792456617ed3d04bc25801069",
+      "gitBlob": "4b168bc4bd81113ac87b72d21ba8d792db2c5289",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-enforcer/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-enforcer/assets/stages/panorama.png",
+      "bytes": 3078384,
+      "sha256": "2160f8392876ce74b21a4191f0e3f42888f246d168d1fe75ce64f6e271eddf8d",
+      "gitBlob": "022466f4398e065ef24762d9b57023220d82d4c2",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-enforcer/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-enforcer/manifest.json",
+      "bytes": 8344,
+      "sha256": "046023747ec2681416c7cf9195aeb3c924da0b4b2c62bcd140b06aa6c0d27857",
+      "gitBlob": "6ab9f61273abba3fb549cc26792039ebab0530ca",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-tracker/LIRE-MOI.txt",
+      "bytes": 1329,
+      "sha256": "87df8f14c4e38eede8b6c84a9f067a5b1554ea9ce810da78466b9b910fb45f38",
+      "gitBlob": "d2d4e1268c95d89be7119df755da2cec758ddde2",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-tracker/assets/data/animations.json",
+      "bytes": 33683,
+      "sha256": "627202f41646cafd7e6a5841616f799358abc681efc7f8b196b584a895e463b7",
+      "gitBlob": "76aa5bef922b621d713e8aa919b1aea8d62b8122",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-tracker/assets/data/challenges.json",
+      "bytes": 2260,
+      "sha256": "434142ab6abadbf43d8936538e7a6ffbaf5e865341780b11bbf9794c14f4e169",
+      "gitBlob": "661dd405726237244e7269352ea60976149006f0",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-tracker/assets/data/fighter.json",
+      "bytes": 3266,
+      "sha256": "8af1167852472f9577e99b33d8dbb67e6da1f331d6e08c7e822c8deb742bb45e",
+      "gitBlob": "6f0746bada7a7da3b47d34dcb3e8b9f9d535327e",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-tracker/assets/data/stages.json",
+      "bytes": 1439,
+      "sha256": "ecaa4e53e4a8022838e4d9caef7590734b4e4e153d9fc2ad4be8fdefee329b18",
+      "gitBlob": "fef019ab605d5785cad9e2d8baf187bcbc8dac22",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/game/sprites/v34/pit/tracker/tracker-crouch-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/tracker/tracker-crouch-v34.png",
+      "bytes": 2173406,
+      "sha256": "7e8acdd1ecaf0d8cf8ef303f82c786601b2bfce4a15a5185d1ecb72375af80a8",
+      "gitBlob": "62cb093d57af3c8d73224c008a9c36a27b95462e",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/game/sprites/v34/pit/tracker/tracker-heavy-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/tracker/tracker-heavy-v34.png",
+      "bytes": 2134374,
+      "sha256": "58ebce960f55086b71288ae5dfe46c25ec31d1df9f185f1b6c4d0377b3dac04f",
+      "gitBlob": "199645049bd06bda87be17fa128388f1a08fcb7b",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/game/sprites/v34/pit/tracker/tracker-hurt-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/tracker/tracker-hurt-v34.png",
+      "bytes": 2302348,
+      "sha256": "b32b6e13c5370acf81e5cafd7423712042338f376194c5d3482b8f331a0d5836",
+      "gitBlob": "01eb4579d12d0363b938a6969cd4e2f06da9ca89",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/game/sprites/v34/pit/tracker/tracker-idle-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/tracker/tracker-idle-v34.png",
+      "bytes": 2230213,
+      "sha256": "7fa295e991e8c2c1d3a1b1d73ff13f6e03a410c98795900cd7203b33bfeb5399",
+      "gitBlob": "a115be0df7e4ccc20d2f493152d19fbe1a667f95",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/game/sprites/v34/pit/tracker/tracker-light-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/tracker/tracker-light-v34.png",
+      "bytes": 2141579,
+      "sha256": "fdbcc00a266894ad1d7bf532958583af1033e41f411298f26084d0747da05c1e",
+      "gitBlob": "ee0b64ff44723a816c1ad71f1d95d117c69df2b2",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/game/sprites/v34/pit/tracker/tracker-repair-guard-hand-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/tracker/tracker-repair-guard-hand-v34.png",
+      "bytes": 2214763,
+      "sha256": "df57147c987968b9d9ed232e24ef9059c4ee0d0710e501d7a448d10fcff3f2ac",
+      "gitBlob": "6bcb7c2acf92928c2c3cf5c4435a0497f69979cb",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/game/sprites/v34/pit/tracker/tracker-repair-medium-spacing-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/tracker/tracker-repair-medium-spacing-v34.png",
+      "bytes": 1765606,
+      "sha256": "f920e649b41bbd4468842012edcbeedb880504aef65822d38e1f43a25a528410",
+      "gitBlob": "42fa739ef4a847fa0cf906ce2053b931c6f3129d",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/game/sprites/v34/pit/tracker/tracker-repair-walk-backward-contact-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/tracker/tracker-repair-walk-backward-contact-v34.png",
+      "bytes": 2079285,
+      "sha256": "4f720315955814926d4e20d758ed9f6f3740e8f249556545cc9d73ad6cc99602",
+      "gitBlob": "357993ecc035d668b1e28efc7281787330896de4",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/game/sprites/v5/film-plates/tracker.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/tracker.png",
+      "bytes": 854908,
+      "sha256": "7517ab3c94be6197029bd7c7b510f4689b69a2d86fba2dc4262e1f9e3b9efa2d",
+      "gitBlob": "5af9a1da61b26f54702bc5715ca9ecc8b0429034",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-tracker/assets/stages/panorama.png",
+      "bytes": 3020693,
+      "sha256": "36d15c10ed728169c54a85402ef6eadc96b2b9e65b1c4d4220976e7a8c45268f",
+      "gitBlob": "cd6d4e753b656f97d456fa0babb0e8a1e731b08c",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-tracker/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-tracker/manifest.json",
+      "bytes": 9513,
+      "sha256": "31ef67c83d32559507a1e64ab9d0797c4de4b5362322c0f9a18f1557d41ab7b1",
+      "gitBlob": "f79ac47c610491c6ae0d7aa2051e25e479515800",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-greyback/LIRE-MOI.txt",
+      "bytes": 1334,
+      "sha256": "e1e99ef8f37542eb1e4f32fb1caebabd62f5016fa1e92db3ebb2708a66d47b40",
+      "gitBlob": "e0314e47f160ba4c52ac790847be6dfc0cb07a25",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-greyback/assets/data/animations.json",
+      "bytes": 30637,
+      "sha256": "66b84fff644907ba3a25e0fb31f7da92f0ceab9ea1c91c0eb07baa510ab7f3e6",
+      "gitBlob": "c62472e7c9627a2a5d2cf6a8f1d6b4ff9d6a13d2",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-greyback/assets/data/challenges.json",
+      "bytes": 2261,
+      "sha256": "67b08f726e23b4b0b01f78c10287fa812e8ffdfe9f7a508dc356ca156ab351ce",
+      "gitBlob": "d9f3ecb425e3620808bb1f7b4afd4e639d0a9333",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-greyback/assets/data/fighter.json",
+      "bytes": 3337,
+      "sha256": "194220aa3e5bb6c21bfe793fc067febae4ced84fa557be033d877651e613d48b",
+      "gitBlob": "c1b2e41e92d4abc65d9edef4a18335098c893958",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-greyback/assets/data/stages.json",
+      "bytes": 1476,
+      "sha256": "22844d925dc158063138226ffec8de4c442e2c2854df453b37396c0737180a65",
+      "gitBlob": "3fba1dbaeae5bc3456663d0ce1aabbedf5a9c443",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/game/sprites/v34/pit/greyback/greyback-crouch-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/greyback/greyback-crouch-v34.png",
+      "bytes": 2068273,
+      "sha256": "71fe74ef6dc41d80860fbb2959ff054c48eaf103b7f83441694bd49ac3931ce3",
+      "gitBlob": "50b1c5ac3f86e014158639e0bb7fc4834b6e3fc9",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/game/sprites/v34/pit/greyback/greyback-guard-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/greyback/greyback-guard-v34.png",
+      "bytes": 2183229,
+      "sha256": "12a8d2d2d97f09ff32a30c68ace8ea75a24d1d0dfdb43ae3b876da25c04a448d",
+      "gitBlob": "3b543d6b685faf131255d071d0739859e080bff9",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/game/sprites/v34/pit/greyback/greyback-heavy-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/greyback/greyback-heavy-v34.png",
+      "bytes": 2324056,
+      "sha256": "a06002d4d15a73a10f9edc97726efb5f36303447d155ff3999c7dcb00e4de0d5",
+      "gitBlob": "d582e9d1a4e595d264fe15e05865dfc4b4ff2ccb",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/game/sprites/v34/pit/greyback/greyback-hurt-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/greyback/greyback-hurt-v34.png",
+      "bytes": 2219873,
+      "sha256": "2c0c53fae0bb0c01fca5cb4bf05685c6c03b5735e8845b16a8f118b4ebc5953a",
+      "gitBlob": "a1926890e6843f08e8ddf0ae0289d8f30bb4ec3f",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/game/sprites/v34/pit/greyback/greyback-idle-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/greyback/greyback-idle-v34.png",
+      "bytes": 2175540,
+      "sha256": "8fcc9308dc12f668f6ba2cae5c235eaf78ddc7c120eb5d3ca15893395deaa7fd",
+      "gitBlob": "1da79d71593e8cc88df15ec161e7c90efed0f14b",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/game/sprites/v34/pit/greyback/greyback-repair-light-cross-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/greyback/greyback-repair-light-cross-v34.png",
+      "bytes": 2231625,
+      "sha256": "5d51b5d9e38b454d5db3241401d68f4195b4618196fc4a87719a4920d8e2834d",
+      "gitBlob": "327d61ef4262cf989ef2304bdbaf1137f17a9b31",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/game/sprites/v34/pit/greyback/greyback-repair-medium-pistol-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/greyback/greyback-repair-medium-pistol-v34.png",
+      "bytes": 2072350,
+      "sha256": "42ac22317256dc456ae99905ebe1d9102728e00bb16e840450f9cb5dc0d4194c",
+      "gitBlob": "1e269366d8df75e9776ad6eb39e4b2113ccdca66",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/game/sprites/v34/pit/greyback/greyback-repair-walk-backward-armor-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/greyback/greyback-repair-walk-backward-armor-v34.png",
+      "bytes": 2025821,
+      "sha256": "e679ba819c79c64648205dc3df04d36ebed2389a19708700ed0713ec6574527e",
+      "gitBlob": "7bdc492b91eea4cf109951991985e586adc40470",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/game/sprites/v5/film-plates/greyback.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/greyback.png",
+      "bytes": 1543501,
+      "sha256": "16608adf4bc243ea39e137f309d1b4c011af6556aeca438d540f391cef9e2007",
+      "gitBlob": "7cc50cf9c09d7386880e83516ca90f83f2fd605d",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-greyback/assets/stages/panorama.png",
+      "bytes": 2264951,
+      "sha256": "d03c08e0aaebbd4e84d518a9883398dfe50a36e9f6d4e1765a0d39c9debd7849",
+      "gitBlob": "7fc9c704d3bf8b1f68738b232ac0aac7e6c6b663",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-greyback/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-greyback/manifest.json",
+      "bytes": 10388,
+      "sha256": "bde5524e990b66e71b5de395be6e1ebd6057552b7c03b7c2b48509dd6b615e83",
+      "gitBlob": "638a91be4276e57db0c7b2eff1992258fa587972",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-theta/LIRE-MOI.txt",
+      "bytes": 1419,
+      "sha256": "46c82ad27493d468564e0c0c14580e1869a604819f87ca63d9a49ff87353127c",
+      "gitBlob": "48e120415c3e302ba61857a999e3f17c81e536da",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-theta/assets/data/animations.json",
+      "bytes": 26947,
+      "sha256": "e664e07518919f3307cf66c1eac535de58e13579e12fd21b745fbdacf95f8795",
+      "gitBlob": "5cd0cc045f6b38eedf376ba5ba89433e4647e6a4",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-theta/assets/data/challenges.json",
+      "bytes": 2204,
+      "sha256": "5b00ec8ed7539408f104a925fb3a27203d9cc8b59ac0c2c6ac14b913f182392f",
+      "gitBlob": "f788dcaf931ef5ff6974b1c5e00f00c9aeecf775",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-theta/assets/data/fighter.json",
+      "bytes": 3310,
+      "sha256": "fe63fd4f96b8d150864b2be4e4e0763048b917986f6f5af944734cda1d020d99",
+      "gitBlob": "d02271c899c42ec3407ed58666101275fb74fe18",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-theta/assets/data/stages.json",
+      "bytes": 1524,
+      "sha256": "896b670622fba1eab4ccbf88b1d9638d297add5db5627c8c97fbe7f0925c6a25",
+      "gitBlob": "ca4d09484b099bda9f9879909932f04db1b01189",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/game/sprites/v34/pit/theta/theta-crouch-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/theta/theta-crouch-v34.png",
+      "bytes": 1878758,
+      "sha256": "7963593c876f003e37f1ea7d07039544d51a11c8175421b344724cd6abaaa020",
+      "gitBlob": "6031d4c3b4d921afaac8735cbd8339adcaba50ea",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/game/sprites/v34/pit/theta/theta-guard-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/theta/theta-guard-v34.png",
+      "bytes": 1754269,
+      "sha256": "2560a5dc546d58dd5f91dc7099c09b34732ee4e8981e85bee34203d288c9ee8a",
+      "gitBlob": "2c921caced449b832dcbdc80f88647d645125a27",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/game/sprites/v34/pit/theta/theta-heavy-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/theta/theta-heavy-v34.png",
+      "bytes": 1874521,
+      "sha256": "20acbb12ab83db3a9df1ce53ad42ba5d4de942464b5195701ded14e6c6097ecc",
+      "gitBlob": "0b1b0decd8b30b7d08c2eaef6958b6a4652365a8",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/game/sprites/v34/pit/theta/theta-hurt-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/theta/theta-hurt-v34.png",
+      "bytes": 1962544,
+      "sha256": "8b30a0cdd883bec937d3e38eaf8cd8805f89a44c7d7512300fef86e39e1e2f6d",
+      "gitBlob": "b92245c758d83fad4e1d49d368e931ce358e6ee4",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/game/sprites/v34/pit/theta/theta-idle-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/theta/theta-idle-v34.png",
+      "bytes": 1832135,
+      "sha256": "d602cfc25fa345314472e6e6fe10f6f06ea35c2cb3bc42b7e339639a902d9fcf",
+      "gitBlob": "b2415962ef26d70779c4bea8058e8bdef94ed849",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/game/sprites/v34/pit/theta/theta-light-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/theta/theta-light-v34.png",
+      "bytes": 1813757,
+      "sha256": "d3dde5b4975668431d826f68a1313229b1859e95fa72a489c1af96a7f069d665",
+      "gitBlob": "e5f5f01bc6430f476df391b53188431f18dadc50",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/game/sprites/v34/pit/theta/theta-medium-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/theta/theta-medium-v34.png",
+      "bytes": 1903373,
+      "sha256": "cf1bf28ab0483c280b3c3598e2150567fab7688b9f5edc9f27d2037651a08857",
+      "gitBlob": "83b1aeecf8d166fa864656c9e9221b7cede22c4b",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-theta/assets/stages/panorama.png",
+      "bytes": 2768853,
+      "sha256": "329296a95df25ad83b5137bbbcc2ef4b9971974ff07978945725af149dbbd5e0",
+      "gitBlob": "6fabe4da639c0ea1f723272d5e86f10045a6d5c4",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-theta/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-theta/manifest.json",
+      "bytes": 9779,
+      "sha256": "9f57451d7f54b61f923295165e3b86462e09a44dc622a3b70b2a92adce760fde",
+      "gitBlob": "5155c9980367983e87623ce3dc788cce82fa3e9a",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-machiko-noguchi/LIRE-MOI.txt",
+      "bytes": 1357,
+      "sha256": "5bf2931b2e23481b290a41237be1649032f91a981b7d6189623b77040ff7e66a",
+      "gitBlob": "4d01545e527d9cac120b94ea0d75421eaa48bdfd",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-machiko-noguchi/assets/data/animations.json",
+      "bytes": 25880,
+      "sha256": "b70bb83a40d01d4885a6f141cbf4d7ae5784d50e4e350e3b2ad5031a832b90ed",
+      "gitBlob": "32f5366ae2dc870310b4b01257bef56aee0db1b7",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-machiko-noguchi/assets/data/challenges.json",
+      "bytes": 2406,
+      "sha256": "68fb9674bd9144dc079f3b0044de25b5744850f0488a456403b8594dbebbf17d",
+      "gitBlob": "a6842a9343c2bbc935f3ef202ab5429e482f3aa9",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-machiko-noguchi/assets/data/fighter.json",
+      "bytes": 3355,
+      "sha256": "495ab47ee1d361179c7821c718c1feb057fddd303d8b5f5b70322b4359725461",
+      "gitBlob": "61fd7a63e1fa5efc391a11c3e50e5dae55451e9d",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-machiko-noguchi/assets/data/stages.json",
+      "bytes": 1404,
+      "sha256": "1c1736f2569cabddfe18749e24dacb8e697b0df3c6ac2f2fdcd428f733150f8e",
+      "gitBlob": "5397138e47ab6a085595fb966d126e5bbe66895f",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-crouch-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-crouch-v34.png",
+      "bytes": 1861082,
+      "sha256": "68f1271e63b08765ec35a7515047b148fcb329bf3cd9ce3ae4bea83fedbc6022",
+      "gitBlob": "8b9fde8c8b186febd9ac41df8191526ed436ca17",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-heavy-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-heavy-v34.png",
+      "bytes": 1884847,
+      "sha256": "a468147d2677c6a28278da8541e9ba5a356e99d6a0b6c8d728601009ab903037",
+      "gitBlob": "a17d6262a4585282ba3f5804dad20eb4c75de1a2",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-hurt-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-hurt-v34.png",
+      "bytes": 1889095,
+      "sha256": "f561c9010676b2fa3c6da141de6bafe0906d2d8fbea3c0cc8f34fa2b36124dd5",
+      "gitBlob": "d43a634ea5e3e6952d31dea9b73a0691e413a218",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-light-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-light-v34.png",
+      "bytes": 1775690,
+      "sha256": "c5cff0205e757f54a61c97622d9fa6e81844d775bbcfee77eb5369b7cb37c141",
+      "gitBlob": "55eca577e05dceeb83c4d08bbf0168554ee55df0",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-medium-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-medium-v34.png",
+      "bytes": 1827985,
+      "sha256": "ce8c95535416e6182fe3349e40b377f861d64e7854ee14fd60bb4e9d7d983895",
+      "gitBlob": "c7b1f5719822653c83addbeb7d403e761e0c981d",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-repair-idle-cannon-v34.png",
+      "repositoryPath": "public/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-repair-idle-cannon-v34.png",
+      "bytes": 1813441,
+      "sha256": "c9a288ba1dc97c8463922afe73363ccfa93fe9b21eabfc783f62f2ebe6f94e56",
+      "gitBlob": "bbeac46ffdad6285b1e7acc3c0db77054ec98e98",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/game/sprites/v40/pit/machiko-noguchi/high-guard.png",
+      "repositoryPath": "public/game/sprites/v40/pit/machiko-noguchi/high-guard.png",
+      "bytes": 1586420,
+      "sha256": "cb1039609eb409aa1237cd1e59dd7f36e8a322ca9fe553cf37ec0d661267a51b",
+      "gitBlob": "8e700f114e66d0b09fd05560b3a2ab51b1e664b5",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-machiko-noguchi/assets/stages/panorama.png",
+      "bytes": 2697861,
+      "sha256": "7f120271bc4146ac2c2476941e72ecdc7bc6f7e57504606ff9c99b670a858de5",
+      "gitBlob": "28cfce30a1aa0b978f958cd9f8b24cc4f2854c29",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-machiko-noguchi/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-machiko-noguchi/manifest.json",
+      "bytes": 10070,
+      "sha256": "b41bbef84988b6da236d2d101962813b06b1e8467cbc82b461c6bf80510e76c3",
+      "gitBlob": "7216e6bbd5087118a037e248613947ae34335279",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-kok-warlord/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-kok-warlord/LIRE-MOI.txt",
+      "bytes": 1433,
+      "sha256": "3ab7e71ca59128d45421cc6a7a2396b108f118823d9e5b0bac03d5bc60ef08b7",
+      "gitBlob": "3faf06b02631e8159b0728e15b99b2ad0af267eb",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-kok-warlord/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-kok-warlord/assets/data/animations.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "gitBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "disposition": "extracted-pack-metadata",
+      "identicalPriorPath": "art-source/v100/pit/feral/specials-presentations/intake/generation-history-collisions.json"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-kok-warlord/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-kok-warlord/assets/data/challenges.json",
+      "bytes": 2365,
+      "sha256": "d362ee3588400c6028db204af5e5a1842d715e6e66e5e2b3809c9a2b94d0306a",
+      "gitBlob": "2a6038615b6cef85e34b6f799bda7d6d05b79ef9",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-kok-warlord/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-kok-warlord/assets/data/fighter.json",
+      "bytes": 2965,
+      "sha256": "254e575c3b9e5bcffbe221b653caacfa497cc38304b5dd7a18fd2ac8f3aa63b2",
+      "gitBlob": "6ea8ca651ca1ced0fb5137d36a7aa0bb9fec4766",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-kok-warlord/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-kok-warlord/assets/data/stages.json",
+      "bytes": 1464,
+      "sha256": "73389b7a502ee438e515845b338abcf3827938c6815edd74d95fae40e442fe51",
+      "gitBlob": "2ef7eee9e76d36299a9d1b4e5cef685f279b194a",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-kok-warlord/assets/game/sprites/v5/film-plates/kok-warlord.png",
+      "repositoryPath": "public/game/sprites/v5/film-plates/kok-warlord.png",
+      "bytes": 1443068,
+      "sha256": "5c9c973184e52fe425c5548ab1e93a0d83a685ba19440449bb3da2b519d92e8d",
+      "gitBlob": "281af593842394a5c51761e83d998847406b45aa",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-kok-warlord/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-kok-warlord/assets/stages/panorama.png",
+      "bytes": 2733031,
+      "sha256": "00e9bcc76db24dc403c155fd1a46bd906e2c524a366a4cf25d23e9b334afbc36",
+      "gitBlob": "cbd28939d8bf799603908e401da3aec70de9857e",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-kok-warlord/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-kok-warlord/manifest.json",
+      "bytes": 8380,
+      "sha256": "3b47a37d92b9bf26cb239e371113f3c2bf81725b98e843f47483d015381c8a60",
+      "gitBlob": "647bb60e1c8d346b66897ea6da99d26dfc309384",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-stone-heart/LIRE-MOI.txt",
+      "repositoryPath": "dlc/the-pit/packs/pit-stone-heart/LIRE-MOI.txt",
+      "bytes": 1442,
+      "sha256": "5796dcf184e17c421ad95fca5437be266a6702f4682f19f756dc04f6f62a1e11",
+      "gitBlob": "887c85f84f2ec687a453390283d979b5e21873bf",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-stone-heart/assets/data/animations.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-stone-heart/assets/data/animations.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "gitBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "disposition": "extracted-pack-metadata",
+      "identicalPriorPath": "art-source/v100/pit/feral/specials-presentations/intake/generation-history-collisions.json"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-stone-heart/assets/data/challenges.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-stone-heart/assets/data/challenges.json",
+      "bytes": 2430,
+      "sha256": "2eda6237c6640926f94ae1a6efe816be67041418308531f5b92362f9ed7daeaf",
+      "gitBlob": "f9917e7562c0260e5aded2d526847de4ea7cae8f",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-stone-heart/assets/data/fighter.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-stone-heart/assets/data/fighter.json",
+      "bytes": 3011,
+      "sha256": "264faf003ec077f2e500dd66c51c9bbe50bc3059b683f3ef485d87539de4b2f6",
+      "gitBlob": "e00f4c8b518ec8648bcb62c7d3d0527dff2a1979",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-stone-heart/assets/data/stages.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-stone-heart/assets/data/stages.json",
+      "bytes": 1487,
+      "sha256": "287b8f9998b34d18c0138d4ca3df46f50e10ad53e4cab7eac061b1bfd92d3197",
+      "gitBlob": "56db073b4d18332fe18c6af9637694266305d431",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-stone-heart/assets/game/sprites/v31/film-plates/stone-heart.png",
+      "repositoryPath": "public/game/sprites/v31/film-plates/stone-heart.png",
+      "bytes": 1870714,
+      "sha256": "3bc40905110d31d3a631a19e1ef81ec3fe478e588067b4550918e4ad5a9e6c4f",
+      "gitBlob": "960418e7a571f130467b21700b5d2029b58914a9",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-stone-heart/assets/stages/panorama.png",
+      "repositoryPath": "public/game/dlc/the-pit/pit-stone-heart/assets/stages/panorama.png",
+      "bytes": 2651931,
+      "sha256": "bb4c086e3c05e93aaffdc02fb7ad20101f748843b96870d033bcc82c59c7e452",
+      "gitBlob": "f5f324bad161ff7587584636400e79a55ac20258",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "DLC/ThePIT/pit-stone-heart/manifest.json",
+      "repositoryPath": "dlc/the-pit/packs/pit-stone-heart/manifest.json",
+      "bytes": 8400,
+      "sha256": "b69e058dc5bfb2f54f475dcb48302de1c85ec6acb063968ba1ec626ca8a5d1ae",
+      "gitBlob": "19886a3597d62822aeeabd78f9fa1d2b228a88f8",
+      "disposition": "extracted"
+    },
+    {
+      "archivePath": "GUIDE_THE_PIT_DLC_V43.md",
+      "repositoryPath": "dlc/the-pit/source-v1/GUIDE_THE_PIT_DLC_V43.md",
+      "bytes": 13652,
+      "sha256": "5dd1efc39638ec5ba569919881ee6993f7bb059c852580450064d0f0545e66e6",
+      "gitBlob": "4ba28d270f47e039ec05490661dbd78231920bcf",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "VERIFICATIONS_THE_PIT_V43.md",
+      "repositoryPath": "dlc/the-pit/source-v1/VERIFICATIONS_THE_PIT_V43.md",
+      "bytes": 3339,
+      "sha256": "b9202fc5753abe4389c43670cde46e334b6d895de3ac2b5d31adc4b3be30139a",
+      "gitBlob": "cbb0824f298c22c946e07a9bfa447f0a4ba2365a",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "APERCU_18_DECORS_THE_PIT.jpg",
+      "repositoryPath": "dlc/the-pit/source-v1/APERCU_18_DECORS_THE_PIT.jpg",
+      "bytes": 1677009,
+      "sha256": "233ee0d3abb02acffbdeea8bedc76d294dc4ae5138d870ab9101f8db0ff15358",
+      "gitBlob": "6b4277a81f55e2baed1d0f13bcd55f978beef3d2",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "APERCUS_MOTEUR/city-hunter-secteur-01-rendu-canvas.png",
+      "repositoryPath": "dlc/the-pit/source-v1/APERCUS_MOTEUR/city-hunter-secteur-01-rendu-canvas.png",
+      "bytes": 764381,
+      "sha256": "a6095bbeb3bcb6f01c7e382005dcc4b959408f67b5e51a4feea1568bd576eceb",
+      "gitBlob": "d5aba6df67cdcf49e620ec8af6f7efd535f25c18",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "APERCUS_MOTEUR/city-hunter-secteur-02-rendu-canvas.png",
+      "repositoryPath": "dlc/the-pit/source-v1/APERCUS_MOTEUR/city-hunter-secteur-02-rendu-canvas.png",
+      "bytes": 844722,
+      "sha256": "a56424c488304300f1f6dc250b12e95dcd1155e4d64fe57697f22b5e3f1f4f18",
+      "gitBlob": "ab306fe5683446ae48421d86a39cbeafac078398",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "APERCUS_MOTEUR/jungle-hunter-secteur-01-rendu-canvas.png",
+      "repositoryPath": "dlc/the-pit/source-v1/APERCUS_MOTEUR/jungle-hunter-secteur-01-rendu-canvas.png",
+      "bytes": 1049437,
+      "sha256": "5916271274ea6f3faac732b8d44cf27f546b698e9e7e6139ff509dc02f5264a0",
+      "gitBlob": "6a64e266c868ca20f3e658691d04eadbaf2ae131",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "APERCUS_MOTEUR/jungle-hunter-secteur-02-rendu-canvas.png",
+      "repositoryPath": "dlc/the-pit/source-v1/APERCUS_MOTEUR/jungle-hunter-secteur-02-rendu-canvas.png",
+      "bytes": 1051330,
+      "sha256": "1767bd7160d86234388449865f9ca2f38f0bc0dd3bb52c538fb672883b636e70",
+      "gitBlob": "c7b2a116f74afd265b680fc84f23263ace393331",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "APERCUS_MOTEUR/render-report.json",
+      "repositoryPath": "dlc/the-pit/source-v1/APERCUS_MOTEUR/render-report.json",
+      "bytes": 10935,
+      "sha256": "f359079d810cd31692ac5975cce9fa0d9f2ff31d77ed2cf067331404cf396913",
+      "gitBlob": "652093e66c49a63bedbd55b5ac32884cce880371",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "APERCUS_MOTEUR/wolf-secteur-01-rendu-canvas.png",
+      "repositoryPath": "dlc/the-pit/source-v1/APERCUS_MOTEUR/wolf-secteur-01-rendu-canvas.png",
+      "bytes": 829028,
+      "sha256": "5eaf9b0d98e1e3a5557a0c0645b7a2835bc3913df5a328ffced897d3855f36e7",
+      "gitBlob": "78685847c8c34e85b66b4ba88bba10c7e9b3234c",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "APERCUS_MOTEUR/wolf-secteur-02-rendu-canvas.png",
+      "repositoryPath": "dlc/the-pit/source-v1/APERCUS_MOTEUR/wolf-secteur-02-rendu-canvas.png",
+      "bytes": 873921,
+      "sha256": "e89d1502c4ab98ceab404b383fad77489416d97c5a23a68a400398fba29230c2",
+      "gitBlob": "2685e69357422aa5da67df934d7bd1a73217ed06",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "CONTROLES/actual-dlc-integration.json",
+      "repositoryPath": "dlc/the-pit/source-v1/CONTROLES/actual-dlc-integration.json",
+      "bytes": 1824,
+      "sha256": "94bd938e5a310df36978bebf0898c377bdcee853c15bca128f2e898973959297",
+      "gitBlob": "bee2194110e76aa2446ce85ed6293a184f8bf32b",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "CONTROLES/final-dlc-tests.log",
+      "repositoryPath": "dlc/the-pit/source-v1/CONTROLES/final-dlc-tests.log",
+      "bytes": 7315,
+      "sha256": "6e552d6d29abe673d60a8030cebfc06190856c600ac440cbec692a73b2c15201",
+      "gitBlob": "00705bdedc3c324c9717aef16dfeb8c3ac010604",
+      "disposition": "source-evidence"
+    },
+    {
+      "archivePath": "CONTROLES/final-typecheck.log",
+      "repositoryPath": "art-source/v84/npc-variants/verification/npc-final-typecheck.log",
+      "bytes": 158,
+      "sha256": "47d3893bcae7bf8c9cc220e4e4e3e92979a3f8f596cddaee97fba7409251a69b",
+      "gitBlob": "ea9d6f47eaa027c3a411da817eecd28c26ec1366",
+      "disposition": "existing-identical"
+    },
+    {
+      "archivePath": "CONTROLES/verification-mise-a-jour-PC.json",
+      "repositoryPath": "dlc/the-pit/source-v1/CONTROLES/verification-mise-a-jour-PC.json",
+      "bytes": 1218,
+      "sha256": "2f06f672ae553a48c406deb4a24eac68fb06c9653a7ccbd46a3e93e5c340a5a6",
+      "gitBlob": "6c382fb9177c1f7746b42ae99d3e2cf52d2307f9",
+      "disposition": "source-evidence"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+ESLint 9.39.4; 23 changed implementation/test targets; baseline 730bf15ae36594d05bce5d698f5c85f273a2fde0
+app/dev/campaign-exercise.tsx: 0 errors, 0 warnings
+app/dev/updates.ts: 0 errors, 0 warnings
+app/game/HomeworldInstancePanelV241.tsx: 0 errors, 0 warnings
+app/game/HomeworldOpenWorldV225.tsx: 4 errors, 0 warnings
+  152:3 error react-hooks/refs: Error: Cannot access refs during render
+  153:40 error react-hooks/refs: Error: Cannot access refs during render
+  154:49 error react-hooks/refs: Error: Cannot access refs during render
+  241:64 error react-hooks/set-state-in-effect: Error: Calling setState synchronously within an effect can trigger cascading renders
+app/game/MobilityGarage.tsx: 12 errors, 0 warnings
+  158:14 error react-hooks/refs: Error: Cannot access refs during render
+  158:14 error react-hooks/refs: Error: Cannot access refs during render
+  158:14 error react-hooks/refs: Error: Cannot access refs during render
+  158:14 error react-hooks/refs: Error: Cannot access refs during render
+  159:14 error react-hooks/refs: Error: Cannot access refs during render
+  159:14 error react-hooks/refs: Error: Cannot access refs during render
+  159:14 error react-hooks/refs: Error: Cannot access refs during render
+  159:14 error react-hooks/refs: Error: Cannot access refs during render
+  160:17 error react-hooks/refs: Error: Cannot access refs during render
+  160:17 error react-hooks/refs: Error: Cannot access refs during render
+  160:17 error react-hooks/refs: Error: Cannot access refs during render
+  160:17 error react-hooks/refs: Error: Cannot access refs during render
+app/game/homeworldInstanceAssetsV241.ts: 0 errors, 0 warnings
+app/game/homeworldInstanceRendererV241.ts: 0 errors, 0 warnings
+app/game/homeworldTraversalRendererV231.ts: 0 errors, 0 warnings
+app/game/systems/homeworldInstanceNavigationV241.ts: 0 errors, 0 warnings
+app/game/systems/homeworldInstancesV241.ts: 0 errors, 0 warnings
+app/game/systems/homeworldLandmarkAssembliesV241.ts: 0 errors, 0 warnings
+app/game/systems/homeworldLandmarkLayoutV241.ts: 0 errors, 0 warnings
+app/game/systems/homeworldOpenWorldV225.ts: 0 errors, 0 warnings
+app/game/systems/homeworldTraversalCheckpointV236.ts: 0 errors, 0 warnings
+scripts/qa-homeworld-traversal-v236.mjs: 0 errors, 0 warnings
+tests/browser/homeworld-traversal-v236.fixture.tsx: 0 errors, 0 warnings
+tests/homeworld-instance-assets-v241.test.mjs: 0 errors, 0 warnings
+tests/homeworld-instance-navigation-v241.test.mjs: 0 errors, 0 warnings
+tests/homeworld-instance-render-v241.test.mjs: 0 errors, 0 warnings
+tests/homeworld-instances-v241.test.mjs: 0 errors, 0 warnings
+tests/homeworld-landmark-assemblies-v241.test.mjs: 0 errors, 0 warnings
+tools/build-homeworld-instance-art-v241.mjs: 0 errors, 0 warnings
+tools/compose-homeworld-landmarks-v241.mjs: 0 errors, 0 warnings
+Totals: 16 errors, 0 warnings; 0 added, 0 removed; source freeze unchanged=true

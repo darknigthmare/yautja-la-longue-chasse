@@ -15,7 +15,7 @@ window.CinderContracts = (() => {
     const m=T.build(29+index,leg,{kind:'recover',target:1,layout:spec.layout},quest.world);
     m.q=quest.unlock;m.s=leg;m.contractId=quest.id;m.contractPhase=leg;m.echo=null;m.clanMarks=[];m.boss=false;m.enemies=[];m.caches=[];m.hazards=[];
     const sites=candidateSites(m,spec.places.length);
-    m.nodes=sites.map((r,i)=>({x:r.x,y:r.y,id:i,done:false,label:spec.places[i],artId:window.CinderFieldArt?.contract?.(quest.id,leg)||null,orientation:0}));
+    m.nodes=sites.map((r,i)=>({x:r.x,y:r.y,id:i,done:false,label:spec.places[i],artId:window.CinderFieldArt?.contract?.(quest.id,leg,i)||null,orientation:0}));
     m.center={x:(m.w-1)/2+.5,y:(m.h-1)/2+.5};
     if(!T.floor(m,m.center.x,m.center.y)){const center=m.rooms.slice().sort((a,b)=>dist(a,m.center)-dist(b,m.center))[0];m.center={x:center.x,y:center.y};}
     if(['parry','duel'].includes(spec.method)){
@@ -75,7 +75,7 @@ window.CinderContracts = (() => {
       heading(T.names[q.world]+' · '+q.clan,q.title);
       if(complete){
         const end=q.endings[row.ending],dossier=el('div',null,'cc-offer'),copy=el('div');
-        copy.append(el('h3',end.mark),el('p',end.reply));if(q.voice?.replies?.[row.ending])copy.append(el('blockquote',q.giver+' — « '+q.voice.replies[row.ending]+' »'));dossier.append(portrait(q),copy);page.append(dossier);
+        copy.append(el('h3',end.mark));window.CinderSceneArt?.gesture(copy,window.CinderFieldArt.outcome(q.id,row.ending));copy.append(el('p',end.reply));if(q.voice?.replies?.[row.ending])copy.append(el('blockquote',q.giver+' — « '+q.voice.replies[row.ending]+' »'));dossier.append(portrait(q),copy);page.append(dossier);
         if(practice)page.append(el('p','Issue de la reconstitution. La marque conservée par la maison reste « '+q.endings[records[q.id].ending].mark+' ».'));
         else{
           page.append(el('p','Le signe du contrat est visible près du point d’insertion des secteurs de ce monde. Le cercle peut aussi rejouer les trois épreuves et leur autre issue.'));

@@ -1,0 +1,47 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "night-jungle-background",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": false,
+  "prompt": "Use case: stylized-concept. Asset type: one opaque panoramic 2D game stage background for the Predator (1987) final night hunt. Image 1 is the exact visual reference: keep the dark broad buttressed tree on the left, its branching roots and sinuous boughs, hanging vines and wet leaf clusters, blue-gray fog receding through the dark jungle, tangled forest silhouettes and muted night lighting. Remove the Predator, every human and all active props completely. Image 2 gives the fine vine and branch texture only. Image 3 sets the game's refined hand-painted 2D illustrative rendering only, never its character, armor, layout, glows or backdrop. Compose one full-width lateral environment, approximately 16:9 landscape, readable traversable earth/roots lower band, rich canopy and depth; no obvious road, spotlight, glowing plants, invented structures or oversized moon. Preserve the 1987 film's deep olive-black shadows, cold desaturated blue atmosphere and small natural leaf highlights. The stage must remain readable but convincingly nocturnal. Single opaque image, edge-to-edge environment, no black border, vignette, text, interface, sprite sheet or watermark. New painted lateral reconstruction of the reference scene, not a literal photographic copy.",
+  "reference_images": [
+    "predator1-bluray-585.jpg",
+    "predator1-bluray-250.jpg",
+    "game-art-style.png"
+  ],
+  "reference_role": "Inspected film captures identify vegetation, scene mood and topology; game-art-style.png is rendering style only.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-e193739d-d721-4bd4-9d37-c9575c764e5e.png",
+  "output": "assets/night-jungle-background.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "Perspective reconstructed for lateral 2D gameplay.",
+    "Traversable lower ground band extends terrain partly outside the source camera.",
+    "Characters and active props intentionally absent from this static environment layer."
+  ],
+  "file_verification": {
+    "id": "night-jungle-background",
+    "pixelSize": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "visibleBBoxAlphaGt16": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "35b4e0340de7f300e3fc5dfd7fd9e8942511ce2bff9b1a7f4f32635c5731e90b",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": null
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-585.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-250.jpg"
+  ]
+}

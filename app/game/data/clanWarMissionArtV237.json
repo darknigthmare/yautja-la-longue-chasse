@@ -1,0 +1,77 @@
+{
+  "schema": "yautja.clan-war-mission-art.v237",
+  "sourceCommit": "f1cc311988636e1b923e1d47f80bdf977df32328",
+  "classification": "original-project-mission-props",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "pixelProcessing": "geometric-crops-only",
+  "beaconAppearanceSharedBeforeIdentification": true,
+  "terrain": [
+    {
+      "id": "mission-regulator",
+      "label": "Régulateur portable",
+      "src": "/game/clan-war/v237/terrain/mission-regulator.png",
+      "width": 372,
+      "height": 447,
+      "pivot": [
+        186,
+        437
+      ]
+    },
+    {
+      "id": "mission-valve-closed",
+      "label": "Vanne fermée",
+      "src": "/game/clan-war/v237/terrain/mission-valve-closed.png",
+      "width": 397,
+      "height": 396,
+      "pivot": [
+        198.5,
+        386
+      ]
+    },
+    {
+      "id": "mission-valve-open",
+      "label": "Vanne ouverte",
+      "src": "/game/clan-war/v237/terrain/mission-valve-open.png",
+      "width": 365,
+      "height": 494,
+      "pivot": [
+        182.5,
+        484
+      ]
+    },
+    {
+      "id": "mission-circuit-intact",
+      "label": "Circuit et levier intacts",
+      "src": "/game/clan-war/v237/terrain/mission-circuit-intact.png",
+      "width": 392,
+      "height": 458,
+      "pivot": [
+        196,
+        448
+      ]
+    },
+    {
+      "id": "mission-circuit-destroyed",
+      "label": "Circuit et levier détruits",
+      "src": "/game/clan-war/v237/terrain/mission-circuit-destroyed.png",
+      "width": 390,
+      "height": 464,
+      "pivot": [
+        195,
+        454
+      ]
+    },
+    {
+      "id": "mission-portable-beacon",
+      "label": "Balise portable non identifiée",
+      "src": "/game/clan-war/v237/terrain/mission-portable-beacon.png",
+      "width": 453,
+      "height": 447,
+      "pivot": [
+        226.5,
+        437
+      ]
+    }
+  ]
+}

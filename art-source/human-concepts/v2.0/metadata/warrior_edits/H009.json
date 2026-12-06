@@ -1,0 +1,24 @@
+{
+  "id": "H009",
+  "source": "/workspace/scratch/6ac184d37189/generated_images/exec-b0b8e1e0-d2e7-4285-b80d-8fd0e0c72b5f.png",
+  "prompt": "Use case: precise-object-edit, preserve identity. Image 1 is the full-body edit target; image 2 fixes the face and upper chest. Davi, fictional 34-year-old caravan guard leader in the ancient Indus Valley. Replace only the small stone weight held in her raised left hand with a straight wooden spear shaft gripped naturally at about waist height, the spear standing beside her on image right. Spear has a modest clearly visible leaf-shaped COPPER point, reddish aged copper, historically simple, and total length slightly shorter than her height so the entire tip and butt are inside the frame. Her stone weights remain in the waist pouch, rope remains on her other arm. Preserve exact face, expression, braid, body, white linen and muted red wrap, bracelets, belt knife, cloth folds across shoulders and chest. No new shoulder strap, quiver or armor. Whole figure head to sandals, olive grey studio background, natural cinematic light, faithful photorealistic surface detail. Only one character, no text, no watermark, no blood, no collage.",
+  "reference_images": [
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H009_full_body.png",
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H009_portrait.png"
+  ],
+  "weapon": "Lance à pointe de cuivre",
+  "output": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H009_full_body.png",
+  "width": 1086,
+  "height": 1448,
+  "bytes": 1900160,
+  "sha256": "f038909ad574ebb5858fa6c82bfc277bddab34fe5323c3eb2cef4de46159571d",
+  "mode": "built-in image_gen",
+  "status": "verified",
+  "visual_check": {
+    "passed": true,
+    "weapon_visible": "Lance entière à pointe de cuivre, tenue naturelle",
+    "identity_continuity": "Visage, tresse, tissus, poitrine et bracelets préservés",
+    "full_body": "Tête et deux sandales visibles",
+    "portrait_regenerated": false
+  }
+}

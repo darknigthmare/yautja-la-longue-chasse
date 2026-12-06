@@ -1,0 +1,13 @@
+{
+  "id": "H056",
+  "mode": "built-in image_gen",
+  "full_body": "Use case: historical-scene. Create ONE individual vertical full-body character casting photograph, 2:3 aspect ratio, single original adult person. Lucía Varela, 31, pirate and former salvage diver from Cartagena in New Granada, circa 1689. Athletic compact woman with olive-brown skin, distinctive broad cheekbones, deep brown eyes, dark wavy hair tied with plain weathered indigo cloth, small scar across one eyebrow, confident calculating expression. Historically plausible practical Caribbean sailor clothing of late seventeenth century: loose cream linen shirt with modest closed neckline, worn dark ochre waistcoat, wide cloth sash, weathered loose trousers and simple leather shoes. Short naval sword sheathed at hip, one period flintlock pistol safely tucked in sash, coil of rope and small pendant. Standing neutral three-quarter stance, hands relaxed, whole head and both feet completely visible with generous margin above and below, all equipment inside image. Cinematic photorealistic survival game casting, physically realistic anatomy, natural pores and fabric wear. Simple dark olive-gray studio backdrop, soft readable lateral light and subtle ground shadow. No modern items, no fantasy costume, no celebrity likeness, no text, labels, watermark, UI, border, collage, or other person. No gore.",
+  "portrait": "Use case: identity-preserve. Reference image is the exact character identity and clothing to preserve. Generate ONE individual SQUARE 1:1 cinematic photorealistic head-and-shoulders portrait of this same Lucía Varela, 31-year-old original pirate, Cartagena circa 1689. Keep her exact face, brown skin, bone structure, brown eyes, dark tied hair, indigo headcloth, eyebrow scar, linen shirt, worn waistcoat and pendant. Face unobstructed, head fully visible, eye-level camera, direct thoughtful wary gaze, natural pores and subtle wear. Crop below shoulders to upper chest, ample breathing room around hair. Identical simple dark olive-gray studio background, soft lateral lighting, no other people, no text/logo/border/collage, no modernization, no beautification or age change. Output a standalone portrait, not the full-body image.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Sabre court",
+    "edits": [],
+    "full_body_current": "full_body/H056_full_body.png",
+    "portrait_current": "portraits/H056_portrait.png"
+  }
+}

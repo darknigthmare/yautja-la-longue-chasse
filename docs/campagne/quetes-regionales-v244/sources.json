@@ -1,0 +1,91 @@
+{
+  "version": 244,
+  "consultedOn": "2026-12-05",
+  "scope": "Références de structure RPG et de comportement. Aucune source ne rend canoniques les régions, intrigues ou usages locaux originaux du jeu.",
+  "sources": [
+    {
+      "id": "rpg-far-harbor",
+      "title": "Bethesda — Exploring Fallout 4’s Far Harbor",
+      "url": "https://bethesda.net/en-US/news/exploring-fallout-4%27s-far-harbor",
+      "kind": "developer-interview",
+      "finding": "De nouvelles informations permettent de réviser sa position ; le conflit accepte plusieurs règlements. La source ne fixe aucune durée moyenne de quête."
+    },
+    {
+      "id": "rpg-new-vegas",
+      "title": "Joshua Sawyer, GDC — Do (Say) The Right Thing",
+      "url": "https://gdcvault.com/play/1015758/Do-(Say)-The-Right-Thing",
+      "kind": "conference-abstract",
+      "finding": "Le résumé officiel traite des conversations ramifiées, des objectifs narratifs et de la capacité de décision du joueur. Pas de transcription intégrale consultée."
+    },
+    {
+      "id": "rpg-swtor-story",
+      "title": "SWTOR — Story Missions",
+      "url": "https://www.swtor.com/fr/holonet/story-missions",
+      "kind": "official-game-guide",
+      "finding": "Histoires personnelles, missions planétaires et exploration sont emboîtées. Une mission et un objectif ne sont pas la même unité de contenu."
+    },
+    {
+      "id": "rpg-swtor-core",
+      "title": "Brian Audette — Core World Changes",
+      "url": "https://www.swtor.com/info/news/blog/20151005",
+      "kind": "developer-blog",
+      "finding": "Réduire les missions obligatoires évite la fatigue tout en conservant les missions d’exploration facultatives."
+    },
+    {
+      "id": "rpg-swtor-alliance",
+      "title": "Matt Pucevich — Introducing the Alliance System",
+      "url": "https://www.swtor.com/info/news/blog/20151020-0",
+      "kind": "developer-blog",
+      "finding": "Des histoires locales et des soutiens acquis préparent une confrontation ultérieure. Le modèle narratif peut informer la conception sans importer son système de recrutement."
+    },
+    {
+      "id": "rpg-swtor-chapters",
+      "title": "SWTOR — Crafting the Next Story",
+      "url": "https://www.swtor.com/info/news/news-article/20150709",
+      "kind": "developer-interview",
+      "finding": "Histoire continue, décisions rappelées ultérieurement et volonté d’éviter les déplacements répétitifs sans intérêt."
+    },
+    {
+      "id": "lore-phg",
+      "title": "IllFonic — Predator: Hunting Grounds",
+      "url": "https://predator.illfonic.com/",
+      "kind": "licensed-game",
+      "finding": "Étudier et sélectionner ses proies ; biographies individuelles d’Exiled, Cleopatra, Wolf et Emissary. Leur portée reste celle des personnages et du jeu."
+    },
+    {
+      "id": "lore-badlands",
+      "title": "Disney — How Predator: Badlands Expands the Franchise",
+      "url": "https://thewaltdisneycompany.com/news/predator-badlands/",
+      "kind": "studio-interview",
+      "finding": "Dek cherche à prouver sa valeur, forme une alliance et conserve son altérité. Son parcours n’est pas une loi générale applicable à tous les clans."
+    },
+    {
+      "id": "lore-enforcer",
+      "title": "NECA — Closer Look: Enforcer Predator, Series 12",
+      "url": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-enforcer-predator-action-figure-from-series-12",
+      "kind": "licensed-comic-extension",
+      "finding": "Enforcer chasse les Bad Bloods dans cette continuité. Ne soutient ni justice centrale universelle, ni assimilation de tout rival ou exilé à un criminel."
+    },
+    {
+      "id": "lore-snake",
+      "title": "NECA — Predator 2 Ultimate Snake",
+      "url": "https://store.necaonline.com/products/predator-2-ultimate-snake-7-inch-action-figure",
+      "kind": "licensed-figure-extension",
+      "finding": "Affiliation au Serpent Clan et spécialisation de combat. Cette biographie licenciée doit rester distincte de ce que montre le film."
+    },
+    {
+      "id": "lore-jotun",
+      "title": "PlayStation — Predator: Hunting Grounds, Jotun",
+      "url": "https://store.playstation.com/en-us/product/UP3095-PPSA24179_00-PHGDLCJOUTON0001",
+      "kind": "licensed-game-character",
+      "finding": "Un personnage peut être considéré comme aberrant par son clan et privilégier une technique particulière sans être explicitement qualifié de Bad Blood."
+    },
+    {
+      "id": "lore-project",
+      "title": "Bible du projet — Culture et comportement des Yautja",
+      "url": "../culture-yautja/README.md",
+      "kind": "project-design",
+      "finding": "Attribuer chaque usage à une œuvre ou à un clan original ; préciser motifs, témoins, limites du savoir, provenance des prises et conséquences réellement prises en charge."
+    }
+  ]
+}
