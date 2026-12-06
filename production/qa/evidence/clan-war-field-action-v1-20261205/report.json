@@ -1,0 +1,270 @@
+{
+  "startedAt": "2026-12-05T20:26:20.192Z",
+  "runs": [
+    {
+      "viewport": "1440x900",
+      "kind": "assault",
+      "biome": "volcanic",
+      "seed": 7,
+      "region": "Crête des Cendres",
+      "clan": "Korthas",
+      "levelId": "cwfa-assault-volcano-00000007",
+      "start": {
+        "x": 216,
+        "y": 566,
+        "elapsed": 0.6500000000000004,
+        "health": 160
+      },
+      "mid": {
+        "x": 2695.641619688276,
+        "y": 464,
+        "elapsed": 10.950000000000124,
+        "health": 145.64000000000001
+      },
+      "far": {
+        "x": 4306,
+        "y": 272,
+        "elapsed": 23.59999999999994,
+        "health": 130.06333333333336
+      },
+      "highestY": 144,
+      "platformRestHeights": [
+        438,
+        470,
+        378,
+        476,
+        464,
+        372,
+        336,
+        366,
+        272,
+        144,
+        182
+      ],
+      "shots": [
+        "1440x900-assault-01-briefing.png",
+        "1440x900-assault-02-insertion-brief.png",
+        "1440x900-assault-02b-insertion.png",
+        "1440x900-assault-03-approach.png",
+        "1440x900-assault-04-deeper.png",
+        "1440x900-assault-05-pause.png",
+        "1440x900-assault-06-debrief.png"
+      ],
+      "debriefOutcome": "retreat",
+      "completed": [
+        "retreat"
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "kind": "front",
+      "biome": "tundra",
+      "seed": 19,
+      "region": "Plaine de Sel",
+      "clan": "Vaelk",
+      "levelId": "cwfa-front-ice-00000013",
+      "start": {
+        "x": 216,
+        "y": 566,
+        "elapsed": 0.6500000000000004,
+        "health": 160
+      },
+      "mid": {
+        "x": 2547.1042703917296,
+        "y": 566,
+        "elapsed": 10.950000000000124,
+        "health": 159
+      },
+      "far": {
+        "x": 5453.394407189679,
+        "y": 476,
+        "elapsed": 23.649999999999938,
+        "health": 142.54999999999998
+      },
+      "highestY": 322,
+      "platformRestHeights": [
+        438,
+        476,
+        450
+      ],
+      "shots": [
+        "1440x900-front-01-briefing.png",
+        "1440x900-front-02-insertion-brief.png",
+        "1440x900-front-02b-insertion.png",
+        "1440x900-front-03-approach.png",
+        "1440x900-front-04-deeper.png"
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "kind": "stealth",
+      "biome": "jungle",
+      "seed": 42,
+      "region": "Canopée d'Oseris",
+      "clan": "Maisons du Givre",
+      "levelId": "cwfa-stealth-jungle-0000002a",
+      "start": {
+        "x": 216,
+        "y": 566,
+        "elapsed": 0.6500000000000004,
+        "health": 160
+      },
+      "mid": {
+        "x": 2621.2527629402657,
+        "y": 566,
+        "elapsed": 10.850000000000119,
+        "health": 158.95
+      },
+      "far": {
+        "x": 4526,
+        "y": 566,
+        "elapsed": 23.59999999999994,
+        "health": 154.34999999999997
+      },
+      "highestY": 338,
+      "platformRestHeights": [
+        438,
+        476,
+        466
+      ],
+      "shots": [
+        "1440x900-stealth-01-briefing.png",
+        "1440x900-stealth-02-insertion-brief.png",
+        "1440x900-stealth-02b-insertion.png",
+        "1440x900-stealth-03-approach.png",
+        "1440x900-stealth-04-deeper.png"
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "kind": "assault",
+      "biome": "volcanic",
+      "seed": 7,
+      "region": "Crête des Cendres",
+      "clan": "Korthas",
+      "levelId": "cwfa-assault-volcano-00000007",
+      "start": {
+        "x": 216,
+        "y": 566,
+        "elapsed": 0.6500000000000004,
+        "health": 160
+      },
+      "mid": {
+        "x": 2655.0325490083264,
+        "y": 464,
+        "elapsed": 10.750000000000114,
+        "health": 145.64000000000001
+      },
+      "far": {
+        "x": 4306,
+        "y": 566,
+        "elapsed": 23.399999999999952,
+        "health": 128.66333333333336
+      },
+      "highestY": 244,
+      "platformRestHeights": [
+        438,
+        470,
+        378,
+        476,
+        464,
+        372
+      ],
+      "shots": [
+        "390x844-assault-01-briefing.png",
+        "390x844-assault-02-insertion-brief.png",
+        "390x844-assault-02b-insertion.png",
+        "390x844-assault-03-approach.png",
+        "390x844-assault-04-deeper.png",
+        "390x844-assault-05-pause.png",
+        "390x844-assault-06-debrief.png"
+      ],
+      "debriefOutcome": "retreat",
+      "completed": [
+        "retreat"
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "kind": "front",
+      "biome": "tundra",
+      "seed": 19,
+      "region": "Plaine de Sel",
+      "clan": "Vaelk",
+      "levelId": "cwfa-front-ice-00000013",
+      "start": {
+        "x": 216,
+        "y": 566,
+        "elapsed": 0.6500000000000004,
+        "health": 160
+      },
+      "mid": {
+        "x": 2538.289821114081,
+        "y": 566,
+        "elapsed": 10.750000000000114,
+        "health": 159
+      },
+      "far": {
+        "x": 5441.503185285791,
+        "y": 476,
+        "elapsed": 23.399999999999952,
+        "health": 144.39999999999998
+      },
+      "highestY": 322,
+      "platformRestHeights": [
+        438,
+        476,
+        450
+      ],
+      "shots": [
+        "390x844-front-01-briefing.png",
+        "390x844-front-02-insertion-brief.png",
+        "390x844-front-02b-insertion.png",
+        "390x844-front-03-approach.png",
+        "390x844-front-04-deeper.png"
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "kind": "stealth",
+      "biome": "jungle",
+      "seed": 42,
+      "region": "Canopée d'Oseris",
+      "clan": "Maisons du Givre",
+      "levelId": "cwfa-stealth-jungle-0000002a",
+      "start": {
+        "x": 216,
+        "y": 566,
+        "elapsed": 0.6500000000000004,
+        "health": 160
+      },
+      "mid": {
+        "x": 2613.6087615463566,
+        "y": 566,
+        "elapsed": 10.750000000000114,
+        "health": 157.39999999999998
+      },
+      "far": {
+        "x": 4526,
+        "y": 566,
+        "elapsed": 23.399999999999952,
+        "health": 153.19999999999996
+      },
+      "highestY": 246,
+      "platformRestHeights": [
+        438,
+        476,
+        466
+      ],
+      "shots": [
+        "390x844-stealth-01-briefing.png",
+        "390x844-stealth-02-insertion-brief.png",
+        "390x844-stealth-02b-insertion.png",
+        "390x844-stealth-03-approach.png",
+        "390x844-stealth-04-deeper.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-05T20:54:19.775Z"
+}

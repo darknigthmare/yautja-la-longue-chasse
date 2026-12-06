@@ -95,7 +95,8 @@ export interface IslesBossDefV1 {
   choice?: IslesBossChoiceRulesV1;
 }
 
-export interface IslesHeatSourceRuleV1 { zone: string; offset: [number, number]; radius: number; label: string }
+/** A source of heat; `model` (islesModelsV1) shows a parked vehicle there, e.g. Hale's helicopter. */
+export interface IslesHeatSourceRuleV1 { zone: string; offset: [number, number]; radius: number; label: string; model?: string; facing?: number }
 
 export interface IslesHeatRulesV1 {
   island: string; zones: string[]; blizzardWeather: string[];
@@ -369,10 +370,11 @@ export function islesHeatBlizzardV1(rules: IslesHeatRulesV1, weatherType: string
 
 /** The sources of heat of the data, in metres (`zoneAt` gives a zone centre); unknown zones are left out. */
 export function islesHeatSourcesV1(rules: IslesHeatRulesV1, zoneAt: (zoneId: string) => {x: number; z: number} | null):
-  {x: number; z: number; radius: number; label: string}[] {
+  {x: number; z: number; radius: number; label: string; model?: string; facing: number}[] {
   return rules.sources.flatMap(source => {
     const at = zoneAt(source.zone);
-    return at ? [{x: at.x + source.offset[0], z: at.z + source.offset[1], radius: source.radius, label: source.label}] : [];
+    return at ? [{x: at.x + source.offset[0], z: at.z + source.offset[1], radius: source.radius, label: source.label,
+      ...(source.model ? {model: source.model} : {}), facing: source.facing ?? 0}] : [];
   });
 }
 

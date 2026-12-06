@@ -121,6 +121,77 @@ export function clanShipInteriorCrewPoint(roomId: ClanShipRoomId): ClanShipInter
   return { x: roomId === 'soins' ? 1160 : roomId === 'conseil' ? 1120 : Math.min(1160, room.servicePoint.x + 180), y: 500 };
 }
 
+/** Tuning for the interior camera's conversation framing. World units unless
+ * noted. `crewLabelWidth` and `actorWidth` mirror the rendered talk button
+ * (`.crewLabel`, 200 units) and hunter rig (122 units) so the framed span is
+ * the span whose controls are reported in view. */
+export const CLAN_SHIP_INTERIOR_CAMERA = Object.freeze({
+  /** Horizontal anchor of the hunter in the viewport when following (0..1). */
+  followAnchorX: 0.5,
+  /** Vertical anchor of the hunter's feet in the viewport (0..1). */
+  followAnchorY: 0.82,
+  /** Rendered width of a stationary crew member's talk button. */
+  crewLabelWidth: 200,
+  /** Rendered width of the hunter rig. */
+  actorWidth: 122,
+  /** Clear space kept between each framed control and the viewport edge. */
+  framingMargin: 24,
+  /** Beyond interaction reach, the framing fades out over this walking
+   * distance. The camera therefore only moves while the hunter moves: no
+   * autonomous easing, so reduced-motion players see no extra animation. */
+  framingBlendDistance: 160,
+});
+
+export interface ClanShipInteriorCameraInput {
+  roomId: ClanShipRoomId;
+  actor: ClanShipInteriorPoint;
+  viewport: { width: number; height: number };
+  /** True when at least one stationary crew member stands at this room's crew post. */
+  crewPresent: boolean;
+}
+export interface ClanShipInteriorCamera {
+  scale: number;
+  /** CSS translation of the world layer, in viewport pixels. */
+  x: number;
+  y: number;
+  /** World x placed at the follow anchor before edge clamping. */
+  focusX: number;
+  /** 0 = plain hunter follow, 1 = hunter and crew talk target fully framed. */
+  framing: number;
+}
+
+/** Interior camera (bug fix for the 2bc8a2da8 medical spacing; the attendant
+ * stays at her authored post). The camera follows the hunter. When a crew
+ * member is the talk target — the hunter is within interaction reach of the
+ * room's service point and crew stand at the post — the focus shifts by the
+ * smallest amount that keeps both the hunter and the crew talk button inside
+ * the viewport. If both cannot fit (very narrow viewports) the hunter keeps
+ * priority and plain follow is used. Edge clamping is unchanged. */
+export function clanShipInteriorCamera(input: ClanShipInteriorCameraInput): ClanShipInteriorCamera {
+  const M = CLAN_SHIP_INTERIOR_METRICS, C = CLAN_SHIP_INTERIOR_CAMERA;
+  const { width, height } = input.viewport;
+  const scale = Math.max(width / M.width, height / M.height);
+  let focusX = input.actor.x, framing = 0;
+  if (input.crewPresent && validRoom(input.roomId) && scale > 0) {
+    const room = CLAN_SHIP_INTERIOR_ROOMS[input.roomId];
+    const crew = clanShipInteriorCrewPoint(input.roomId);
+    const away = distance(input.actor, room.servicePoint) - M.interactionReach;
+    const weight = away <= 0 ? 1 : C.framingBlendDistance > 0 ? Math.max(0, 1 - away / C.framingBlendDistance) : 0;
+    const visible = width / scale;
+    const left = Math.min(input.actor.x - C.actorWidth / 2, crew.x - C.crewLabelWidth / 2) - C.framingMargin;
+    const right = Math.max(input.actor.x + C.actorWidth / 2, crew.x + C.crewLabelWidth / 2) + C.framingMargin;
+    if (weight > 0 && right - left <= visible) {
+      const anchor = visible * C.followAnchorX;
+      const target = Math.min(left + anchor, Math.max(right - (visible - anchor), input.actor.x));
+      focusX = input.actor.x + (target - input.actor.x) * weight;
+      framing = weight;
+    }
+  }
+  const x = Math.min(0, Math.max(width - M.width * scale, width * C.followAnchorX - focusX * scale));
+  const y = Math.min(0, Math.max(height - M.height * scale, height * C.followAnchorY - input.actor.y * scale));
+  return { scale, x, y, focusX, framing };
+}
+
 const finitePoint = (point: ClanShipInteriorPoint): boolean => Number.isFinite(point?.x) && Number.isFinite(point?.y);
 const validRoom = (roomId: ClanShipRoomId): boolean => Object.prototype.hasOwnProperty.call(CLAN_SHIP_INTERIOR_ROOMS, roomId);
 const distance = (a: ClanShipInteriorPoint, b: ClanShipInteriorPoint): number => Math.hypot(a.x - b.x, a.y - b.y);

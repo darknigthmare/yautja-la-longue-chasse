@@ -6,13 +6,19 @@ import {
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, OrthographicCamera, PCFSoftShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
-  BackSide, DoubleSide, Fog, PointLight,
+  BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
 import {BODY_ABOVE_CHEST_V1, BODY_BELOW_CHEST_V1, type IslesCameraTuningV1} from "./islesCameraV1";
 import {heightAtV1, isShrubKindV1, isTreeKindV1, kindAtV1, type IslesMapV1, type IslesTileKindV1} from "./islesMapV1";
 import undergroundLook from "../data/islesUndergroundLookV1.json";
+import ambientJson from "../data/islesAmbientV1.json";
+import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
+
+/** Night lights and level of detail (app/game/data/islesAmbientV1.json, decisions of 6 December 2026). */
+const NIGHT = ambientJson.night;
+const LOD = ambientJson.lod as IslesLodRulesV1;
 
 export const ISLES_ZONE_TILES_V1 = 32;
 
@@ -50,6 +56,8 @@ export interface IslesViewStateV1 {
   thermal: boolean;
   /** Night lowers the light (the reverse hunt draws day or night at the start). */
   night?: boolean;
+  /** 0 day … 1 night, with the twilights (islesAmbientV1.islesNightFactorV1); `night` alone stands for 0 or 1. */
+  nightFactor?: number;
   seconds: number;
   /** Below or inside (islesUndergroundV1): the kind of the place and the floor under the hunter in metres. Dark sky and fog,
    * low light, a lamp over the hunter, and every wall above the floor + capAboveFloor (islesUndergroundLookV1.json) cut at
@@ -124,9 +132,13 @@ export interface IslesSceneV1 {
   resize(width: number, height: number, pixelRatio: number): void;
   /** Screen position (CSS pixels) of a world point after the last render. */
   project(x: number, y: number, z: number): {x: number; y: number; visible: boolean};
-  stats(): {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number};
+  stats(): {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number;
+    /** Zones built far (merged terrain, crowns only), triangles of everything loaded and of the last frame drawn. */
+    lodZones: number; loadedTriangles: number; renderTriangles: number; nightLights: number};
   /** Turns the cut-away off (browser QA compares both renders). */
   setCutaway(enabled: boolean): void;
+  /** Turns the distant level of detail off (browser QA measures both). */
+  setLod(enabled: boolean): void;
   dispose(): void;
 }
 
@@ -255,29 +267,43 @@ function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKi
     return isTreeKindV1(t.kind) || isShrubKindV1(t.kind) || t.kind === "crate" ? {kind: t.ground ?? "grass", top: t.base ?? 0} : {kind: t.kind, top: t.height};
   }
   const kind = kindAtV1(map, tx, tz);
+  // A map with its own grounds (islesMapV1 `bases`): the level and the kind of what a tree, a shrub or a crate stands on.
+  if (map.bases && map.grounds && (isTreeKindV1(kind) || isShrubKindV1(kind) || kind === "crate")) {
+    return {kind: map.grounds[tz * map.width + tx], top: map.bases[tz * map.width + tx]};
+  }
   if (isTreeKindV1(kind) || kind === "bush") return {kind: map.id.includes("verdant") ? "jungle" : "grass", top: 0};
   if (kind === "crate") return {kind: "grass", top: 0};
   return {kind, top: heightAtV1(map, tx, tz)};
 }
 
 /** Merged columns of one zone, with faces only where the neighbour is lower. */
-function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number): BufferGeometry | null {
-  const t = map.tileMeters;
+function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): BufferGeometry | null {
+  // step > 1 (a far zone): step × step tiles merge into one column, the top of the highest and its kind.
+  const t = map.tileMeters * step;
   const positions: number[] = [], normals: number[] = [], colors: number[] = [], glows: number[] = [];
   const color = new Color();
   const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], shade: number, glow = 0) => {
     for (const p of [a, b, c, a, c, d]) { positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]); colors.push(color.r * shade, color.g * shade, color.b * shade); glows.push(glow); }
   };
-  const groundOf = (tx: number, tz: number) => groundOfV1(map, tx, tz);
+  const groundOf = (tx: number, tz: number) => {
+    if (step === 1) return groundOfV1(map, tx, tz);
+    let best = groundOfV1(map, tx, tz);
+    for (let dz = 0; dz < step; dz++) for (let dx = 0; dx < step; dx++) {
+      if (!dx && !dz) continue;
+      const other = groundOfV1(map, Math.min(map.width - 1, tx + dx), Math.min(map.depth - 1, tz + dz));
+      if (other.top > best.top) best = other;
+    }
+    return best;
+  };
   const columnTop = (tx: number, tz: number) => groundOf(tx, tz).top;
-  for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) {
-    for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
+  for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz += step) {
+    for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx += step) {
       const {kind: groundKind, top} = groundOf(tx, tz);
       color.set(KIND_COLORS[groundKind]);
       const jitter = 0.92 + hash(tx, tz) * 0.12;
-      const x = tx * t, z = tz * t;
+      const x = tx * map.tileMeters, z = tz * map.tileMeters;
       quad([x, top, z], [x, top, z + t], [x + t, top, z + t], [x + t, top, z], [0, 1, 0], jitter, groundKind === "lava" ? 1 : 0);
-      if (top > 0.6) {
+      if (top > 0.6 && step === 1) {
         // Ground inside a tall column, seen only through the cut-away.
         const inner = color.clone();
         color.set(KIND_COLORS[map.sample ? "road" : map.id.includes("verdant") ? "jungle" : "grass"]);
@@ -291,7 +317,8 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number): BufferGeome
         [0, -1, [0, 0, -1], b => [[x + t, top, z], [x + t, b, z], [x, b, z], [x, top, z]]],
       ];
       for (const [dx, dz, n, corners] of sides) {
-        const neighbour = tx + dx < 0 || tz + dz < 0 || tx + dx >= map.width || tz + dz >= map.depth ? -1.2 : columnTop(tx + dx, tz + dz);
+        const nx = tx + dx * step, nz = tz + dz * step;
+        const neighbour = nx < 0 || nz < 0 || nx >= map.width || nz >= map.depth ? -1.2 : columnTop(nx, nz);
         if (neighbour >= top) continue;
         const [a, b, c, d] = corners(neighbour);
         quad(a, b, c, d, n, jitter * (dx !== 0 ? 0.78 : 0.88));
@@ -380,7 +407,11 @@ function buildPrey(uniforms: Uniforms): Group {
 }
 
 /** One runtime model: GLB url, height in metres, yaw correction, optional run clip. */
-export interface IslesModelSpecV1 { url: string; height?: number; length?: number; yaw?: number; runUrl?: string }
+export interface IslesModelSpecV1 { url: string; height?: number; length?: number; yaw?: number; runUrl?: string;
+  /** A colour variant of the same model: its texture read as light and dark, recoloured with this tint (the military helicopters). */
+  tint?: string;
+  /** Small original additions over the model: `militaire` (side pods, a pale band, a tail stripe), `argos` (pods, a dark band). */
+  kit?: string }
 
 /** Options of the scene: zone streaming radius (in zones of 32 tiles) and runtime models. `undergroundStartTz`: first tile row
  * of the band of places below and inside (islesArchipelagoGenV1 `surfaceDepth`); with it, the surface north of the band is
@@ -428,17 +459,32 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const crownColors = [new Color("#2f5d2a"), new Color("#3b6e30"), new Color("#28502a")], bushColors = [new Color("#4c7a37"), new Color("#3e6a30")];
   const unitBox = new BoxGeometry(1, 1, 1), unitCylinder = new CylinderGeometry(0.5, 0.5, 1, 8), unitCone = new ConeGeometry(0.5, 1, 6), unitRock = new DodecahedronGeometry(0.5, 0);
   const propMaterial = lambert("#ffffff", uniforms);
-  interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number }
+  interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[] }
+  // Night: lit windows, lamp heads and lighthouse beams, shown when the night factor passes `lightsOn`.
+  const windowMaterial = new MeshBasicMaterial({color: NIGHT.windowColor}), lampMaterial = new MeshBasicMaterial({color: NIGHT.lampColor});
+  // Soft-edged pool: a radial alpha falloff (generated, no file) on the disc, bright under the lamp and fading to nothing.
+  const poolSize = 64, poolPixels = new Uint8Array(poolSize * poolSize * 4);
+  for (let py = 0; py < poolSize; py += 1) for (let px = 0; px < poolSize; px += 1) {
+    const r = Math.hypot(px + 0.5 - poolSize / 2, py + 0.5 - poolSize / 2) / (poolSize / 2), a = Math.max(0, 1 - r) ** 1.8;
+    poolPixels.set([255, 255, 255, Math.round(255 * a)], (py * poolSize + px) * 4);
+  }
+  const poolTexture = new DataTexture(poolPixels, poolSize, poolSize, RGBAFormat); poolTexture.needsUpdate = true;
+  const poolMaterial = new MeshBasicMaterial({color: NIGHT.lampColor, map: poolTexture, transparent: true, opacity: NIGHT.poolOpacity, depthWrite: false, blending: AdditiveBlending});
+  const beamMaterial = new MeshBasicMaterial({color: NIGHT.beamColor, transparent: true, opacity: 0.3, depthWrite: false, blending: AdditiveBlending, side: DoubleSide});
+  const windowGeometry = new BoxGeometry(1, 1, 1), lampGeometry = new OctahedronGeometry(0.45, 0), poolGeometry = new CylinderGeometry(NIGHT.poolRadius, NIGHT.poolRadius, 0.05, 12, 1, false);
+  const beamGeometry = new ConeGeometry(9, NIGHT.beamLength, 12, 1, true); beamGeometry.rotateZ(Math.PI / 2); beamGeometry.translate(NIGHT.beamLength / 2, 0, 0);
+  const farCrownGeometry = new OctahedronGeometry(1, LOD.crownDetail);
+  let lightsShown = false;
   const loaded = new Map<string, ZoneV1>();
   const zoneCountX = Math.ceil(map.width / ISLES_ZONE_TILES_V1), zoneCountZ = Math.ceil(map.depth / ISLES_ZONE_TILES_V1);
   const streamRadius = options.streamRadius ?? 3;
 
-  function buildZone(zx: number, zz: number): ZoneV1 {
-    const x0 = zx * ISLES_ZONE_TILES_V1, z0 = zz * ISLES_ZONE_TILES_V1;
-    const zone: ZoneV1 = {objects: [], triangles: 0, instances: 0};
-    const geometry = buildZoneGeometry(map, x0, z0);
+  function buildZone(zx: number, zz: number, lod: 0 | 1 = 0): ZoneV1 {
+    const x0 = zx * ISLES_ZONE_TILES_V1, z0 = zz * ISLES_ZONE_TILES_V1, far = lod === 1;
+    const zone: ZoneV1 = {objects: [], triangles: 0, instances: 0, lod, loadedTriangles: 0, lights: [], beams: []};
+    const geometry = buildZoneGeometry(map, x0, z0, far ? LOD.terrainStep : 1);
     if (geometry) {
-      const mesh = new Mesh(geometry, terrain); mesh.castShadow = true; mesh.receiveShadow = true; mesh.name = "zone-" + x0 + "-" + z0;
+      const mesh = new Mesh(geometry, terrain); mesh.castShadow = !far; mesh.receiveShadow = true; mesh.name = "zone-" + x0 + "-" + z0;
       zone.objects.push(mesh); zone.triangles = geometry.getAttribute("position").count / 3;
     }
     const cells: Record<"tree" | "bush" | "crate", [number, number][]> = {tree: [], bush: [], crate: []};
@@ -455,12 +501,14 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         p.set(x, y, z); s.set(sx, sy, sz); q.setFromAxisAngle(up, rot); matrix.compose(p, q, s); mesh.setMatrixAt(i, matrix);
         if (tint) mesh.setColorAt(i, tint(tx, tz));
       });
-      mesh.castShadow = true; mesh.receiveShadow = true; zone.objects.push(mesh); zone.instances += list.length;
+      mesh.castShadow = !far; mesh.receiveShadow = true; zone.objects.push(mesh); zone.instances += list.length;
+      zone.loadedTriangles += list.length * triangleCount(shape);
     };
+    const triangleCount = (shape: BufferGeometry) => (shape.index ? shape.index.count : shape.getAttribute("position").count) / 3;
     const base = (tx: number, tz: number) => groundOfV1(map, tx, tz).top;
     const tall = (tx: number, tz: number) => heightAtV1(map, tx, tz) - base(tx, tz);
-    instance(trunkGeometry, trunkMaterial, cells.tree, (tx, tz) => [(tx + .5) * t, base(tx, tz) + tall(tx, tz) * 0.3, (tz + .5) * t, 1, tall(tx, tz) * 0.6, 1, 0]);
-    instance(crownGeometry, crownMaterial, cells.tree, (tx, tz) => {
+    if (!far) instance(trunkGeometry, trunkMaterial, cells.tree, (tx, tz) => [(tx + .5) * t, base(tx, tz) + tall(tx, tz) * 0.3, (tz + .5) * t, 1, tall(tx, tz) * 0.6, 1, 0]);
+    instance(far ? farCrownGeometry : crownGeometry, crownMaterial, cells.tree, (tx, tz) => {
       const kind = kindAtV1(map, tx, tz), h = tall(tx, tz);
       // Pines are narrow and tall, palms a small tuft, broadleaves a wide crown.
       // A cactus is a green column, a burnt tree keeps only a stump of crown.
@@ -470,11 +518,48 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         : kind === "palm" ? [(tx + .5) * t, base(tx, tz) + h - 0.8, (tz + .5) * t, 1.25, 0.8, 1.25, hash(tx, tz) * 6]
         : [(tx + .5) * t, base(tx, tz) + h - 1.7, (tz + .5) * t, 1.15, 1.7, 1.15, hash(tx, tz) * 6];
     }, (tx, tz) => { const kind = kindAtV1(map, tx, tz); return kind === "cactus" ? cactusColor : kind === "deadtree" ? burntColor : kind === "pine" ? pineColors[Math.floor(hash(tz, tx) * 2)] : kind === "palm" ? palmColor : crownColors[Math.floor(hash(tz, tx) * 3)]; });
-    instance(bushGeometry, leafMaterial, cells.bush, (tx, tz) => [(tx + .5) * t, base(tx, tz) + 0.35, (tz + .5) * t, 1.3, 0.8, 1.3, hash(tx, tz) * 6],
+    if (!far) instance(bushGeometry, leafMaterial, cells.bush, (tx, tz) => [(tx + .5) * t, base(tx, tz) + 0.35, (tz + .5) * t, 1.3, 0.8, 1.3, hash(tx, tz) * 6],
       (tx, tz) => { const kind = kindAtV1(map, tx, tz); return kind === "reed" ? reedColor : kind === "crop" ? cropColor : bushColors[Math.floor(hash(tz, tx) * 2)]; });
-    instance(crateGeometry, crateMaterial, cells.crate, (tx, tz) => [(tx + .5) * t, base(tx, tz) + 0.5, (tz + .5) * t, 1, 1, 1, hash(tx, tz) * 0.6]);
+    if (!far) instance(crateGeometry, crateMaterial, cells.crate, (tx, tz) => [(tx + .5) * t, base(tx, tz) + 0.5, (tz + .5) * t, 1, 1, 1, hash(tx, tz) * 0.6]);
     // Small props of the streamed world (islesPropsV1.ts): one instanced volume per kind and per zone.
-    if (map.sample) {
+    // Night lights of the zone: lamp posts, windows on the faces of tall buildings, the lantern of a lighthouse.
+    const lamps: [number, number][] = [], windows: [number, number, number, number, number][] = [], towers: [number, number, number][] = [];
+    for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
+      const kind = kindAtV1(map, tx, tz);
+      if (map.sample && (map.sample(tx, tz) as {prop?: string}).prop === "lamp") lamps.push([tx, tz]);
+      // A lighthouse: a pillar standing `lighthouseMinHeight` over the ground four tiles around (a lookout tower stays dark).
+      if (kind === "pillar" && heightAtV1(map, tx, tz) - Math.min(...[[4, 0], [-4, 0], [0, 4], [0, -4]].map(([dx, dz]) => base(Math.max(0, Math.min(map.width - 1, tx + dx)), Math.max(0, Math.min(map.depth - 1, tz + dz))))) >= NIGHT.lighthouseMinHeight
+        && !towers.some(([ax, az]) => Math.abs(ax - tx) < 6 && Math.abs(az - tz) < 6)) towers.push([tx, tz, heightAtV1(map, tx, tz)]);
+      if (kind !== "building" && kind !== "roof") continue;
+      // A facade: the face over a lower neighbour (a street, a yard), from the neighbour's ground up to under the roof.
+      const top = heightAtV1(map, tx, tz);
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = tx + dx, nz = tz + dz;
+        if (nx < 0 || nz < 0 || nx >= map.width || nz >= map.depth) continue;
+        const low = base(nx, nz);
+        if (low >= top - 3) continue;
+        for (let y = low + 1.6; y < top - 0.8; y += 3.2) if (hash(tx * 7 + dx + Math.round(y), tz * 5 + dz) < NIGHT.windowShare) windows.push([tx, tz, dx, dz, y]);
+      }
+    }
+    const lit = (shape: BufferGeometry, material: MeshBasicMaterial, count: number, place: (i: number) => void) => {
+      if (!count) return;
+      const mesh = new InstancedMesh(shape, material, count);
+      for (let i = 0; i < count; i++) { place(i); mesh.setMatrixAt(i, matrix); }
+      mesh.visible = lightsShown; mesh.frustumCulled = false; zone.lights.push(mesh); zone.objects.push(mesh);
+      zone.loadedTriangles += count * triangleCount(shape);
+    };
+    lit(windowGeometry, windowMaterial, windows.length, i => {
+      const [tx, tz, dx, dz, y] = windows[i];
+      p.set((tx + .5 + dx * .52) * t, y, (tz + .5 + dz * .52) * t); q.setFromAxisAngle(up, dx ? Math.PI / 2 : 0); s.set(1.1, 1.3, 0.08); matrix.compose(p, q, s);
+    });
+    lit(lampGeometry, lampMaterial, lamps.length, i => { const [tx, tz] = lamps[i]; p.set((tx + .5) * t, base(tx, tz) + 6.1, (tz + .5) * t); q.identity(); s.set(1, 1, 1); matrix.compose(p, q, s); });
+    lit(poolGeometry, poolMaterial, lamps.length, i => { const [tx, tz] = lamps[i]; p.set((tx + .5) * t, base(tx, tz) + 0.06, (tz + .5) * t); q.identity(); s.set(1, 1, 1); matrix.compose(p, q, s); });
+    for (const [tx, tz, top] of towers) {
+      const beam = new Mesh(beamGeometry, beamMaterial); beam.position.set((tx + .5) * t, top - 1.5, (tz + .5) * t); beam.visible = lightsShown;
+      const lantern = new Mesh(lampGeometry, lampMaterial); lantern.position.copy(beam.position); lantern.scale.setScalar(3); lantern.visible = lightsShown;
+      zone.beams.push(beam); zone.lights.push(lantern); zone.objects.push(beam, lantern);
+    }
+    if (map.sample && !far) {
       const props = new Map<string, [number, number][]>();
       for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
         const prop = (map.sample(tx, tz) as {prop?: string}).prop;
@@ -490,33 +575,41 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         }, (tx, tz) => colors[Math.floor(hash(tz, tx) * colors.length)]);
       }
     }
+    zone.loadedTriangles += zone.triangles;
     for (const object of zone.objects) scene.add(object);
     return zone;
   }
+  const shared = new Set<BufferGeometry>([trunkGeometry, crownGeometry, bushGeometry, crateGeometry, unitBox, unitCylinder, unitCone, unitRock, windowGeometry, lampGeometry, poolGeometry, beamGeometry, farCrownGeometry]);
   function dropZone(zone: ZoneV1) {
     for (const object of zone.objects) {
       scene.remove(object);
-      if (object.geometry !== trunkGeometry && object.geometry !== crownGeometry && object.geometry !== bushGeometry && object.geometry !== crateGeometry) object.geometry.dispose();
+      if (!shared.has(object.geometry)) object.geometry.dispose();
       if (object instanceof InstancedMesh) object.dispose();
     }
   }
   /** Loads the zones within the radius (nearest first, `budget` per call) and drops the far ones. */
   function stream(x: number, z: number, budget: number) {
     const cx = Math.floor(x / t / ISLES_ZONE_TILES_V1), cz = Math.floor(z / t / ISLES_ZONE_TILES_V1);
-    const wanted: [number, number, number][] = [];
+    const wanted: [number, number, number, 0 | 1][] = [];
     for (let zz = Math.max(0, cz - streamRadius); zz <= Math.min(zoneCountZ - 1, cz + streamRadius); zz++) {
       for (let zx = Math.max(0, cx - streamRadius); zx <= Math.min(zoneCountX - 1, cx + streamRadius); zx++) {
-        if (!loaded.has(zx + ":" + zz)) wanted.push([zx, zz, Math.hypot(zx - cx, zz - cz)]);
+        // Level of detail by ring (islesZoneLodV1): a zone built at another level is rebuilt, nearest first, within the budget.
+        const have = loaded.get(zx + ":" + zz), lod = lodEnabled ? islesZoneLodV1(Math.max(Math.abs(zx - cx), Math.abs(zz - cz)), have?.lod ?? null, LOD) : 0;
+        if (!have || have.lod !== lod) wanted.push([zx, zz, Math.hypot(zx - cx, zz - cz), lod]);
       }
     }
     wanted.sort((a, b) => a[2] - b[2]);
-    for (const [zx, zz] of wanted.slice(0, budget)) loaded.set(zx + ":" + zz, buildZone(zx, zz));
+    for (const [zx, zz, , lod] of wanted.slice(0, budget)) {
+      const old = loaded.get(zx + ":" + zz);
+      if (old) dropZone(old);
+      loaded.set(zx + ":" + zz, buildZone(zx, zz, lod));
+    }
     for (const [key, zone] of loaded) {
       const [zx, zz] = key.split(":").map(Number);
       if (Math.max(Math.abs(zx - cx), Math.abs(zz - cz)) > streamRadius + 1) { dropZone(zone); loaded.delete(key); }
     }
   }
-  let streamedOnce = false;
+  let streamedOnce = false, lodEnabled = true;
 
   // Runtime models (Meshy, public/game/isles/models), loaded once and cloned per entity.
   const loader = new GLTFLoader();
@@ -526,6 +619,37 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     return gltfCache.get(url)!;
   };
   const hotMaterials = new WeakMap<Material, Material>();
+  const tintedMaterials = new Map<string, Material>();
+  /** A recoloured copy of a model material: its colour read as light and dark (luminance), times the tint. */
+  function tinted(material: Material, tint: string): Material {
+    const key = material.uuid + tint;
+    if (!tintedMaterials.has(key)) {
+      const copy = material.clone(), color = new Color(tint), before = material.onBeforeCompile, cacheKey = material.customProgramCacheKey();
+      copy.onBeforeCompile = (shader, renderer) => {
+        before.call(copy, shader, renderer);
+        shader.uniforms.uIslesTint = {value: color};
+        shader.fragmentShader = "uniform vec3 uIslesTint;\n" + shader.fragmentShader.replace("#include <map_fragment>",
+          "#include <map_fragment>\n  diffuseColor.rgb = uIslesTint * (0.35 + 1.3 * dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)));");
+      };
+      copy.customProgramCacheKey = () => cacheKey + "-tint";
+      tintedMaterials.set(key, copy);
+    }
+    return tintedMaterials.get(key)!;
+  }
+  /** Original small additions of a helicopter variant, along the facing (z): side pods, a band, a stripe on the tail. */
+  function buildKit(kit: string, length: number): Group {
+    const group = new Group(), argos = kit === "argos";
+    const pod = lambert(argos ? "#3b3f44" : "#3d4630", uniforms), band = lambert(argos ? "#1d2024" : "#d8d2b8", uniforms);
+    for (const side of [-1, 1]) {
+      const body = new Mesh(new CylinderGeometry(0.32, 0.32, length * 0.2, 8), pod); body.rotation.x = Math.PI / 2; body.position.set(side * 1.55, 1.15, length * 0.05);
+      const arm = new Mesh(new BoxGeometry(1.1, 0.12, 0.5), pod); arm.position.set(side * 1.05, 1.3, length * 0.05);
+      group.add(body, arm);
+    }
+    const stripe = new Mesh(new BoxGeometry(0.5, 0.9, 0.35), band); stripe.position.set(0, 2.4, -length * 0.38); group.add(stripe);
+    const belly = new Mesh(new BoxGeometry(2.05, 0.18, length * 0.12), band); belly.position.set(0, 1.9, length * 0.12); group.add(belly);
+    group.name = "kit-" + kit;
+    return group;
+  }
   let modelsReady = 0;
   /** Puts the model into `fallback` once loaded; the fallback volume is hidden then. */
   function withModel(entity: IslesViewEntityV1, fallback: Group): Slot {
@@ -548,12 +672,14 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         mesh.castShadow = true;
         const swap = (material: Material) => {
           if (!hotMaterials.has(material)) hotMaterials.set(material, withCutaway(material.clone(), uniforms, true));
-          return hotMaterials.get(material)!;
+          const hot = hotMaterials.get(material)!;
+          return spec.tint ? tinted(hot, spec.tint) : hot;
         };
         mesh.material = Array.isArray(mesh.material) ? mesh.material.map(swap) : swap(mesh.material);
       });
       fallback.visible = false;
       slot.object.add(holder);
+      if (spec.kit) slot.object.add(buildKit(spec.kit, spec.length ?? 13));
       const clips: AnimationClip[] = gltf.animations ?? [];
       if (clips.length) {
         slot.mixer = new AnimationMixer(model);
@@ -567,13 +693,32 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   }
 
   // Entity pool.
-  interface Slot { object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction }
+  interface Slot { object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const cloakMaterial = new MeshBasicMaterial({color: "#7fe3ff", transparent: true, opacity: 0.12, depthWrite: false, side: DoubleSide});
   const original = new WeakMap<Mesh, Material | Material[]>();
   const pieceMaterial = new MeshBasicMaterial({color: "#ffb547"});
   const beaconMaterial = new MeshBasicMaterial({color: "#ff5a3c", transparent: true, opacity: 0.35, depthWrite: false});
+  const headMaterial = new MeshBasicMaterial({color: NIGHT.headlightColor}), tailMaterial = new MeshBasicMaterial({color: NIGHT.taillightColor});
+  const throwMaterial = new MeshBasicMaterial({color: NIGHT.headlightColor, transparent: true, opacity: 0.18, depthWrite: false, blending: AdditiveBlending, side: DoubleSide});
+  const searchMaterial = new MeshBasicMaterial({color: NIGHT.searchlightColor, transparent: true, opacity: 0.16, depthWrite: false, blending: AdditiveBlending, side: DoubleSide});
+  /** Lights of a vehicle by night: headlights, tail lights and their throw on the road; a helicopter carries a searchlight. */
+  function buildVehicleLights(model: string, length: number, width: number, height: number): Group {
+    const group = new Group(); group.name = "lights";
+    if (model.startsWith("helicoptere")) {
+      const cone = new Mesh(new ConeGeometry(6, 22, 14, 1, true), searchMaterial); cone.position.set(0, -10, length * 0.25); group.add(cone);
+      const lamp = new Mesh(new OctahedronGeometry(0.4, 0), headMaterial); lamp.position.set(0, 0.6, length * 0.3); group.add(lamp);
+      return group;
+    }
+    for (const side of [-1, 1]) {
+      const head = new Mesh(new BoxGeometry(0.4, 0.25, 0.1), headMaterial); head.position.set(side * width * 0.32, height * 0.32, length / 2 + 0.05);
+      const tail = new Mesh(new BoxGeometry(0.35, 0.2, 0.1), tailMaterial); tail.position.set(side * width * 0.34, height * 0.34, -length / 2 - 0.05);
+      group.add(head, tail);
+    }
+    const throwOf = new Mesh(new PlaneGeometry(width * 1.4, 12), throwMaterial); throwOf.rotation.x = -Math.PI / 2; throwOf.position.set(0, 0.08, length / 2 + 6); group.add(throwOf);
+    return group;
+  }
   const make = (entity: IslesViewEntityV1): Slot => {
     if (entity.kind === "yautja") {
       const hunter = buildHunter(uniforms, entity.color ?? (entity.kind === "yautja" ? "#8c7f5a" : "#5a6f8c"));
@@ -589,7 +734,10 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     if (entity.kind === "npc") return withModel(entity, buildHuman(uniforms, entity.color ?? "#6b6b52"));
     if (entity.kind === "animal") return withModel(entity, buildPrey(uniforms));
     if (entity.kind === "decor") {
-      const stand = new Group(); const block = new Mesh(new BoxGeometry(2, 1, 1.2), lambert("#9a9078", uniforms)); block.position.y = 0.5; stand.add(block);
+      // A simple volume: `size` (length along the facing, width, height) and `color` when given (the props of the cordon).
+      const [length, width, height] = entity.size ?? [1.2, 2, 1];
+      const stand = new Group(); const block = new Mesh(new BoxGeometry(width, height, length), lambert(entity.color ?? "#9a9078", uniforms)); block.position.y = height / 2;
+      block.castShadow = !!entity.size; stand.add(block);
       return withModel(entity, stand);
     }
     if (entity.kind === "vehicle") {
@@ -598,7 +746,10 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       const hull = new Mesh(new BoxGeometry(width, height * 0.72, length), lambert(entity.color ?? "#8d949c", uniforms)); hull.position.y = height * 0.36; hull.castShadow = true; group.add(hull);
       const band = new Mesh(new BoxGeometry(width * 1.02, height * 0.2, length * 0.94), lambert("#1f2a33", uniforms)); band.position.y = height * 0.72; group.add(band);
       const roof = new Mesh(new BoxGeometry(width * 0.96, height * 0.12, length * 0.98), lambert("#d9dde0", uniforms)); roof.position.y = height * 0.94; group.add(roof);
-      return withModel(entity, group);
+      const slot = withModel(entity, group);
+      slot.lights = buildVehicleLights(entity.model ?? "", length, width, height);
+      slot.lights.visible = lightsShown; slot.object.add(slot.lights);
+      return slot;
     }
     if (entity.kind === "marker") {
       const group = new Group();
@@ -622,10 +773,12 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     // and the sea is hidden.
     renderer.shadowMap.autoUpdate = !look || !sun.shadow.map;
     sea.visible = !look;
-    hemi.color.set(look ? look.hemiSky : "#dfeee6");
-    hemi.groundColor.set(look ? look.hemiGround : "#3b4a32");
-    ambient.color.set(look ? look.ambient : "#ffffff");
-    ambient.intensity = look ? look.ambientIntensity : 0.15;
+    // On the surface the fill lights drift to a deep moonlit blue by night, so the scene reads blue-black instead of grey.
+    const nf = state.nightFactor ?? (state.night ? 1 : 0);
+    if (look) hemi.color.set(look.hemiSky); else hemi.color.set("#dfeee6").lerp(nightTint.set(NIGHT.hemiSkyNight), nf);
+    if (look) hemi.groundColor.set(look.hemiGround); else hemi.groundColor.set("#3b4a32").lerp(nightTint.set(NIGHT.hemiGroundNight), nf);
+    if (look) ambient.color.set(look.ambient); else ambient.color.set("#ffffff").lerp(nightTint.set(NIGHT.ambientNight), nf);
+    ambient.intensity = look ? look.ambientIntensity : 0.15 + (NIGHT.ambientNightIntensity - 0.15) * nf;
     if (!under || !look) {
       lamp.intensity = 0; lavaGlow.intensity = 0; fog.near = 1e6; fog.far = 2e6;
       uniforms.uIslesUnder.value = [0, 0, 0, 0];
@@ -662,6 +815,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   }
 
   let cssWidth = 1, cssHeight = 1, cutEnabled = true;
+  const moonColor = new Color(), skyColor = new Color(), nightSky = new Color(), nightTint = new Color();
   const toCam = new Vector3(), right = new Vector3(), screenUp = new Vector3();
 
   function render(state: IslesViewStateV1) {
@@ -686,10 +840,20 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     // On the ground the canopy opens in a 14 m circle; on the canopy itself it stays whole.
     uniforms.uIslesCanopy.value = state.feet.y < 4 ? [14, 3] : [0, 0];
     sea.material.color.set(state.thermal ? "#0a1a4a" : "#2a6f86");
-    hemi.intensity = state.night ? 0.32 : 1.1;
-    sun.intensity = state.night ? 0.35 : 1.8;
-    sun.color.set(state.night ? "#9fb6ff" : "#fff1d6");
-    renderer.setClearColor(state.night ? "#070d14" : "#1d3a40");
+    // Day to night through the twilights: the sun gives way to a pale blue moon, the lights come on past `lightsOn`.
+    const nightFactor = state.nightFactor ?? (state.night ? 1 : 0);
+    hemi.intensity = 1.1 + (NIGHT.hemiNightIntensity - 1.1) * nightFactor;
+    sun.intensity = 1.8 + (NIGHT.moonIntensity - 1.8) * nightFactor;
+    sun.color.set("#fff1d6").lerp(moonColor.set(NIGHT.moonColor), nightFactor);
+    renderer.setClearColor(skyColor.set(NIGHT.skyDay).lerp(nightSky.set(NIGHT.skyNight), nightFactor));
+    const lightsOn = nightFactor >= NIGHT.lightsOn && !state.underground;
+    if (lightsOn !== lightsShown) {
+      lightsShown = lightsOn;
+      for (const zone of loaded.values()) for (const light of zone.lights) light.visible = lightsOn;
+      for (const zone of loaded.values()) for (const beam of zone.beams) beam.visible = lightsOn;
+      for (const slot of pool.values()) if (slot.lights) slot.lights.visible = lightsOn;
+    }
+    if (lightsOn) for (const zone of loaded.values()) for (const beam of zone.beams) beam.rotation.y = state.seconds / NIGHT.beamTurnSeconds * Math.PI * 2;
     applyUnderground(state);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
@@ -752,10 +916,15 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       return {x: (v.x + 1) / 2 * cssWidth, y: (1 - v.y) / 2 * cssHeight, visible: Math.abs(v.x) <= 1.1 && Math.abs(v.y) <= 1.1 && v.z < 1};
     },
     setCutaway(enabled) { cutEnabled = enabled; },
+    setLod(enabled) { lodEnabled = enabled; },
     stats() {
-      let triangles = 0, instances = 0;
-      for (const zone of loaded.values()) { triangles += zone.triangles; instances += zone.instances; }
-      return {zones: loaded.size, terrainTriangles: triangles, instances, drawCalls: renderer.info.render.calls, modelsReady};
+      let triangles = 0, instances = 0, lodZones = 0, loadedTriangles = 0, nightLights = 0;
+      for (const zone of loaded.values()) {
+        triangles += zone.triangles; instances += zone.instances; loadedTriangles += zone.loadedTriangles; lodZones += zone.lod;
+        for (const light of zone.lights) nightLights += light instanceof InstancedMesh ? light.count : 1;
+      }
+      return {zones: loaded.size, terrainTriangles: triangles, instances, drawCalls: renderer.info.render.calls, modelsReady,
+        lodZones, loadedTriangles, renderTriangles: renderer.info.render.triangles, nightLights};
     },
     dispose() {
       disposed = true;

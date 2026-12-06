@@ -17,6 +17,19 @@ test('R7 retains the nine assertions, 1894 publication files and the original V1
  assert.equal(manifest.sourceCommit,R7_PUBLICATION_COMMIT_V113);assert.equal(manifest.sourceTree,R7_PUBLICATION_TREE_V113);
  assert.equal(manifest.originalTest.bytes,9389);assert.equal(manifest.originalTest.gitBlobSha,'8716293c200408c46fbec3d5f8251ded05ef5f19');
  const result=await verifyR7PublicationV113(context);
+  // Historical packages may predate newer runtime dependencies. A changed
+  // lockfile requires a real private npm ci, never reuse of current modules.
+  const frozenLock=await fs.readFile(path.join(context.root,'package-lock.json'));
+  const currentLock=await fs.readFile('package-lock.json');
+  const equalLock=frozenLock.equals(currentLock);
+  assert.equal(result.dependencyMode,equalLock?'shared-exact-lock':'private-frozen-lock');
+  const dependencyPath=path.join(context.root,'node_modules');
+  if(equalLock) assert.equal(await fs.realpath(dependencyPath),await fs.realpath('node_modules'));
+  else {
+    const installed=await fs.lstat(dependencyPath);
+    assert.ok(installed.isDirectory()&&!installed.isSymbolicLink());
+    assert.equal(await fs.realpath(dependencyPath),path.join(await fs.realpath(context.root),'node_modules'));
+  }
  assert.equal(result.privateRegularFiles,1895);assert.equal(result.publicationRegularFiles,1894);assert.equal(result.originalTestFixtureFiles,1);
  assert.equal(result.frozenInputs,1649);assert.equal(result.publicationInputs,1891);
  assert.ok(result.copiedMatchingCurrentFiles>0);assert.ok(result.restoredPinnedGitFiles>0,'Changed current hunting sources must be restored from their real Git preimages');

@@ -30,6 +30,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /app/game/
+            /public/game/assets/v15/trophies/manifest.json
             /tests/clan-war-mission-modes-v114.test.mjs
             /tests/helpers/homeworld-scene-ssr-v78.mjs
             /package.json

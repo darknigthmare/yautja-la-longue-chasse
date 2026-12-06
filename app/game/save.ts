@@ -2931,7 +2931,7 @@ export function applyMissionResult(
     // V155: a death report in a Hardcore chronicle inscribes the final death (closure stays a player choice).
     const hardcoreDeath = result.outcome === "failed" && hardcoreStatusV155(save) === "alive"
       ? recordHardcoreDeathV155(save, mission.id, /^\d{4}-\d{2}-\d{2}T/.test(completedAt) ? completedAt : now) : null;
-    return withHoundAfterMissionV147(withCustomizationAfterMissionV146({
+    return withDefenselessInfractionsV147(withHoundAfterMissionV147(withCustomizationAfterMissionV146({
       ...save,
       ...(hardcoreDeath?.ok ? { hardcoreV155: hardcoreDeath.hardcore } : {}),
       updatedAt: now,
@@ -2956,7 +2956,7 @@ export function applyMissionResult(
           (result.outcome === "failed" ? 1 : 0),
         currentHuntStreak: 0,
       },
-    }, rawResult), rawResult);
+    }, rawResult), rawResult), result);
   }
 
   const firstCompletion = previous.completions === 0;
@@ -3087,7 +3087,7 @@ export function applyMissionResult(
   // le champ n'est écrit que s'il existe déjà dans la sauvegarde.
   const minorArcs = save.minorArcsV160 === undefined || save.minorArcsV160 === null
     ? null : recordMinorArcsHuntResultV160(save.minorArcsV160, save.createdAt, result);
-  return withHoundAfterMissionV147(withCustomizationAfterMissionV146({
+  return withDefenselessInfractionsV147(withHoundAfterMissionV147(withCustomizationAfterMissionV146({
     ...progressedSave,
     ...(minorArcs?.changed && minorArcs.state ? { minorArcsV160: minorArcs.state } : {}),
     inventory: unlockContent(
@@ -3095,7 +3095,40 @@ export function applyMissionResult(
       nextHonor,
       missionProgress,
     ),
-  }, rawResult), rawResult);
+  }, rawResult), rawResult), result);
+}
+
+/** Prefix of the hunt-code violation recorded when a defenceless human is killed (huntCodeV1). */
+const DEFENSELESS_INFRACTION_EVENT_PREFIX_V147 = "infraction:kill-defenseless-or-unworthy:";
+
+/**
+ * Bible, « Les infractions » : tuer une proie sans défense mène au jugement du clan.
+ * Each such kill reported by the hunt is entered in the tribunal register, with the
+ * mask recording as its trace; the honour penalty itself is already in the result.
+ */
+function withDefenselessInfractionsV147(next: SaveGame, result: MissionResult): SaveGame {
+  const events = result.honorEvents.filter(event => event.id.startsWith(DEFENSELESS_INFRACTION_EVENT_PREFIX_V147));
+  if (!events.length) return next;
+  let tribunal = next.tribunalV147 ?? null;
+  const missionName = MISSION_BY_ID[result.missionId]?.title ?? result.missionId;
+  for (const event of events) {
+    const target = event.id.slice(DEFENSELESS_INFRACTION_EVENT_PREFIX_V147.length) || "inconnu";
+    const recorded = recordInfractionV147(tribunal, {
+      kind: "kill-defenseless-or-unworthy",
+      jurisdiction: "internal",
+      witnesses: [],
+      traces: [{
+        id: `mask-${result.missionId}-${target}`.slice(0, 64),
+        kind: "mask-recording",
+        label: `Masque : humain sans défense abattu (${missionName})`.slice(0, 120),
+        shows: "act",
+      }],
+      recordedAt: result.completedAt,
+    });
+    if (!recorded) break;
+    tribunal = recorded.tribunal;
+  }
+  return tribunal === (next.tribunalV147 ?? null) ? next : { ...next, tribunalV147: tribunal };
 }
 
 /**

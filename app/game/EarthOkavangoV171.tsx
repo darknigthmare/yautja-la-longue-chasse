@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { drawEarthReferenceV147, EARTH_REFERENCE_SOURCE_V147, validEarthLandGeoJsonV147 } from "./earthGeoReferenceV147";
 import {
   canPreparePantanal, canPrepareSundarbans, earthFieldAvailableAtRegistry, earthPriorSurveyIds, earthOkavangoCanExtractV171, earthOkavangoMoveV171, earthOkavangoTraceAtV171, earthOkavangoTraceLocationsV171,
@@ -32,6 +32,14 @@ import { SHIP_ACQUISITION_BINDING_V89 } from "./systems/shipAcquisitionV89";
 import { resolveShipFlightKeyboardV87 } from "./systems/shipFlightV87";
 import type { SaveGame } from "./types";
 import styles from "./EarthOkavangoV171.module.css";
+import type { EarthRealtimeHunterV1 } from "./EarthRealtimeHandoffV1";
+import type { EarthRealtimeRequestV1 } from "./EarthRealtimeV1";
+import { earthArgosActionAvailableV1, earthOkavangoActionAvailableV1, type EarthRealtimeResultV1 } from "./systems/earthRealtimeV1";
+
+const EarthRealtimeHandoffV1 = lazy(() => import("./EarthRealtimeHandoffV1"));
+
+/** Real-time play offered next to the buttons (V1). The owner settles the receipt into `save.earthV171`. */
+export type EarthRealtimeOfferV1 = { hunter: EarthRealtimeHunterV1; onSettle(receipt: EarthRealtimeResultV1): boolean };
 
 const globeView = { projection: "globe", width: 320, height: 320, longitude: 22.8, latitude: -19.4 } as const;
 
@@ -469,11 +477,16 @@ function PantanalSurveyPanel({ survey, appearance, loadout, blocked, onOrder }: 
 }
 
 export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmission = BLOODED_FIELD_ADMISSION,
-  blocked, notice, onOrder, onClose, onSettings }: {
+  blocked: blockedByOwner, notice, onOrder, onClose, onSettings, inPerson }: {
   view: EarthOkavangoViewV171; appearance: SaveGame["appearance"]; loadout: SaveGame["loadout"]; blocked: boolean; notice: string;
   fieldAdmission?: EarthFieldAdmission;
   onOrder(order: EarthOkavangoOrderV171): boolean; onClose(): void; onSettings(): void;
+  /** When given, each Earth mission also offers its real-time version (launch-time choice, never stored). */
+  inPerson?: EarthRealtimeOfferV1;
 }) {
+  const [realtime, setRealtime] = useState<EarthRealtimeRequestV1 | null>(null);
+  // While a real-time mission runs, the button panels are frozen (the ARGOS clock does not tick under it).
+  const blocked = blockedByOwner || realtime !== null;
   const terrain = useRef<HTMLDivElement>(null);
   const activeField = view.field.active;
   const activeContract = activeField && earthFieldContract(activeField.contractId, activeField.view.argosDuel);
@@ -523,6 +536,16 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
         </button>}
       </div>
     </header>
+    {inPerson && argosOperation && earthArgosActionAvailableV1(view) && <div className={styles.log} role="group"
+      aria-label="Façon de mener l’évasion" data-earth-realtime-choice="argos">
+      <p>Deux façons de t’évader. Le débrief ARGOS est inscrit de la même manière au registre.</p>
+      <div className={styles.actions}>
+        <button type="button" className="alien-button" data-earth-realtime-mode="action" disabled={blocked}
+          onClick={() => setRealtime({ mission: "argos", priorSeconds: argosOperation.kind === "escape" ? argosOperation.seconds : 0 })}>
+          S’évader soi-même · en temps réel</button>
+        <span>ou la version d’origine ci-dessous, salle par salle.</span>
+      </div>
+    </div>}
     {argosOperation && <EarthArgosEscape journal={view.field.argos} blocked={blocked} onOrder={onOrder} />}
     {activeField && activeContract
       ? <>
@@ -532,7 +555,8 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
         <EarthFieldPanel contract={activeContract} view={activeField.view} appearance={appearance} loadout={loadout} blocked={blocked} onOrder={onOrder} />
       </>
       : earthFieldAvailableAtRegistry(view) && <EarthFieldRegistry journal={view.field} admission={fieldAdmission}
-        priorSurveys={earthPriorSurveyIds(view)} blocked={blocked} onOrder={onOrder} />}
+        priorSurveys={earthPriorSurveyIds(view)} blocked={blocked} onOrder={onOrder}
+        onRealtime={inPerson ? (contractId) => setRealtime({ mission: "contract", contractId }) : undefined} />}
     {!activeContract && !argosOperation && <>
     {earthFieldAvailableAtRegistry(view) && <EarthArgosReportPanel journal={view.field.argos} blocked={blocked} onOrder={onOrder} />}
     {view.sundarbans && <SundarbansSurveyPanel survey={view.sundarbans} appearance={appearance} loadout={loadout}
@@ -570,7 +594,14 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
           </button>,
         )}
         {site && <button className="alien-button" type="button" data-okavango-insert disabled={blocked}
-          onClick={() => onOrder({ kind: "insert" })}>Descendre · {site.name}</button>}
+          onClick={() => onOrder({ kind: "insert" })}>Descendre · {site.name}{inPerson ? " · version d’origine" : ""}</button>}
+        {inPerson && earthOkavangoActionAvailableV1(view) && <div role="group" aria-label="Repérage en temps réel" data-earth-realtime-choice="okavango">
+          <p>Ou repère le delta toi-même, en temps réel : mêmes trois traces, même relevé au registre.</p>
+          {Object.entries(OKAVANGO_ZONES_V171).map(([id, zone]) => <button key={id} type="button" className="ghost-button"
+            data-earth-realtime-mode="action" data-earth-realtime-zone={id} disabled={blocked}
+            onClick={() => setRealtime({ mission: "okavango", zone: id as keyof typeof OKAVANGO_ZONES_V171 })}>
+            Repérer soi-même · {zone.name}</button>)}
+        </div>}
       </div>
     </div>}
     {ground && <>
@@ -630,5 +661,9 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
     </>}
     </>}
     {notice && <p role="status">{notice}</p>}
+    {inPerson && realtime && <Suspense fallback={<p role="status">Insertion en cours…</p>}>
+      <EarthRealtimeHandoffV1 key={JSON.stringify(realtime)} request={realtime} hunter={inPerson.hunter}
+        onConclude={(receipt) => { setRealtime(null); inPerson.onSettle(receipt); }} onExit={() => setRealtime(null)} />
+    </Suspense>}
   </section>;
 }

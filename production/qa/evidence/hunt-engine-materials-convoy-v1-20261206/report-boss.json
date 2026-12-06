@@ -1,0 +1,156 @@
+{
+  "part": "boss",
+  "at": "2026-12-06T10:21:01.115Z",
+  "steps": [
+    {
+      "name": "storm-chain-flying",
+      "errs": [],
+      "seen": {
+        "t": 2.2,
+        "phase": "air",
+        "by": 293,
+        "bx": 6033,
+        "mult": 0.35,
+        "hp": 160
+      },
+      "trace": [
+        {
+          "t": 1,
+          "phase": "air",
+          "by": 268,
+          "bx": 6172,
+          "mult": 0.35,
+          "hp": 160
+        },
+        {
+          "t": 1.3,
+          "phase": "air",
+          "by": 269,
+          "bx": 6128,
+          "mult": 0.35,
+          "hp": 160
+        },
+        {
+          "t": 1.5,
+          "phase": "air",
+          "by": 274,
+          "bx": 6084,
+          "mult": 0.35,
+          "hp": 160
+        },
+        {
+          "t": 1.7,
+          "phase": "air",
+          "by": 281,
+          "bx": 6041,
+          "mult": 0.35,
+          "hp": 160
+        },
+        {
+          "t": 1.9,
+          "phase": "air",
+          "by": 287,
+          "bx": 6034,
+          "mult": 0.35,
+          "hp": 160
+        },
+        {
+          "t": 2.2,
+          "phase": "air",
+          "by": 293,
+          "bx": 6033,
+          "mult": 0.35,
+          "hp": 160
+        }
+      ]
+    },
+    {
+      "name": "shot",
+      "file": "06-boss-glider-flying.png"
+    },
+    {
+      "name": "storm-chain-after-shot",
+      "phase": "air",
+      "by": 272,
+      "floorY": 624,
+      "h": 142
+    },
+    {
+      "name": "leviathan-coast-swimming",
+      "errs": [],
+      "seen": {
+        "t": 4.8,
+        "phase": "surfaced",
+        "by": 482,
+        "bx": 5838,
+        "mult": 1.4,
+        "hp": 160
+      },
+      "trace": [
+        {
+          "t": 3.5,
+          "phase": "submerged",
+          "by": 604,
+          "bx": 5838,
+          "mult": 0,
+          "hp": 160
+        },
+        {
+          "t": 3.8,
+          "phase": "surfacing",
+          "by": 604,
+          "bx": 5838,
+          "mult": 0.5,
+          "hp": 160
+        },
+        {
+          "t": 4,
+          "phase": "surfacing",
+          "by": 569,
+          "bx": 5838,
+          "mult": 0.5,
+          "hp": 160
+        },
+        {
+          "t": 4.3,
+          "phase": "surfacing",
+          "by": 514,
+          "bx": 5838,
+          "mult": 0.5,
+          "hp": 160
+        },
+        {
+          "t": 4.5,
+          "phase": "surfacing",
+          "by": 482,
+          "bx": 5838,
+          "mult": 0.5,
+          "hp": 160
+        },
+        {
+          "t": 4.8,
+          "phase": "surfaced",
+          "by": 482,
+          "bx": 5838,
+          "mult": 1.4,
+          "hp": 160
+        }
+      ]
+    },
+    {
+      "name": "shot",
+      "file": "07-boss-leviathan-surfacing.png"
+    },
+    {
+      "name": "leviathan-coast-after-shot",
+      "phase": "surfaced",
+      "by": 482,
+      "floorY": 624,
+      "h": 142
+    },
+    {
+      "name": "pageerrors",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+/* Clan war field action V1 — briefing/debrief slate and hunt stage. */
+.stage{position:relative;width:100%;min-height:100%;background:#020605;overflow:auto}
+.loading{margin:0;padding:32px;color:#cfe9df;font:600 15px/1.4 "Arial Narrow","Roboto Condensed",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.slate{box-sizing:border-box;width:100%;min-height:100%;padding:clamp(12px,3vw,40px);display:grid;place-items:center;overflow:auto;
+  color:#e8f7f1;font-family:"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif;
+  background:radial-gradient(120% 90% at 50% 0%,#12302b 0%,#071311 55%,#020605 100%)}
+.slate[data-field-action="assault"]{--accent:#e2793a;--accent-soft:#e2793a33}
+.slate[data-field-action="front"]{--accent:#d9b648;--accent-soft:#d9b64833}
+.slate[data-field-action="stealth"]{--accent:#57d6c0;--accent-soft:#57d6c033}
+.frame{box-sizing:border-box;width:min(100%,880px);padding:clamp(16px,3vw,32px);display:grid;gap:clamp(12px,2vw,18px);
+  background:linear-gradient(180deg,#0b1a18f2,#050c0bf5);border:1px solid var(--accent-soft);border-top:3px solid var(--accent);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+  box-shadow:0 24px 60px #000a}
+.header h3{margin:4px 0 6px;font-size:clamp(22px,4.2vw,36px);line-height:1.08;letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.kicker{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.22em}
+.subtitle{margin:0;color:#a9c9bf;font-size:15px}
+.summary{margin:0;font-size:clamp(15px,1.9vw,17px);line-height:1.5;color:#dcefe8}
+.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.facts div{padding:8px 10px;background:#0f2420;border-left:2px solid var(--accent)}
+.facts dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8fb3a8}
+.facts dd{margin:2px 0 0;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.facts dd small{display:block;font-weight:400;font-size:12px;color:#a9c9bf}
+.objectives{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.objectives li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 10px;background:#0a1816;border:1px solid #ffffff12}
+.objectives li[data-done="true"]{border-color:var(--accent-soft)}
+.objectives li[data-done="false"]{opacity:.62}
+.objectives strong{display:block;font-size:15px}
+.objectives small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:#a9c9bf}
+.glyph{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--accent);color:var(--accent);font-size:17px;font-weight:700}
+.route{margin:0;padding:8px 12px;border-left:2px dashed var(--accent);color:#c7e0d8;font-size:14px;line-height:1.45}
+.notice{margin:0;padding:8px 12px;background:#3a1d12;border:1px solid #e2793a66;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.primary,.ghost{min-height:48px;padding:10px 20px;font:700 15px/1.2 inherit;font-family:inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.primary{flex:1 1 240px;color:#06100e;background:var(--accent);border:1px solid var(--accent)}
+.ghost{flex:0 1 auto;color:#e8f7f1;background:transparent;border:1px solid #ffffff3d}
+.primary:hover{filter:brightness(1.1)}
+.ghost:hover{border-color:var(--accent)}
+.primary:focus-visible,.ghost:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Detection alarm warning (infiltration): above the playfield, never intercepts input. */
+.alarm{position:fixed;z-index:40;top:clamp(84px,14vh,132px);left:50%;transform:translateX(-50%);box-sizing:border-box;
+  width:max-content;max-width:calc(100% - 24px);padding:10px 18px;display:grid;gap:2px;justify-items:center;text-align:center;
+  pointer-events:none;color:#fff3ee;background:#3a0d09f2;border:1px solid #ff5a47;border-top:3px solid #ff5a47;
+  font-family:"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif;box-shadow:0 10px 30px #000a}
+.alarm strong{font-size:clamp(15px,2.2vw,19px);letter-spacing:.2em;text-transform:uppercase;color:#ffb3a6}
+.alarm span{font-size:clamp(13px,1.8vw,15px);line-height:1.35}
+.alarm[data-field-action-alarm="spotted"]{background:#33260af2;border-color:#d9b648;color:#fff7de}
+.alarm[data-field-action-alarm="spotted"] strong{color:#f1d77a}
+.alarm[data-field-action-alarm-contact="false"]{background:#2a1a0cf2;border-color:#e2793a}
+.alarm[data-field-action-alarm="cleared"]{background:#0b1f1bf2;border-color:#57d6c0;color:#dff7f1}
+/* Raid extraction clock (2026-12-06): calm while running, alarm colours once the relief approaches. */
+.alarm[data-field-action-deadline="running"]{top:clamp(56px,9vh,84px);padding:5px 14px;background:#0b1a22e0;border-color:#6fb7d6;color:#e6f6ff;box-shadow:none}
+.alarm[data-field-action-deadline="running"] strong{font-size:12px;color:#9fd8f0}
+.alarm[data-field-action-deadline="warning"]{top:clamp(56px,9vh,84px);background:#33260af2;border-color:#d9b648;color:#fff7de}
+.alarm[data-field-action-deadline="warning"] strong{color:#f1d77a}
+/* Theatre tracker strip (2026-12-06): convoy and embarkation points along the level; top-right over the sky, clear of the hunter. */
+.tracker{position:fixed;z-index:40;right:clamp(8px,2vw,28px);top:clamp(200px,32vh,320px);box-sizing:border-box;
+  width:min(440px,calc(100% - 16px));padding:8px 14px 10px;display:grid;gap:3px;pointer-events:none;color:#e9f6ee;
+  background:#0a1712e6;border:1px solid #6ac79a;border-top:3px solid #6ac79a;box-shadow:0 8px 24px #0009;
+  font-family:"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif}
+.tracker strong{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9fe3c0}
+.tracker span{font-size:14px}
+.tracker small{font-size:13px;color:#f1d77a}
+.tracker[data-field-action-tracker="failed"]{background:#3a0d09f2;border-color:#ff5a47}
+.trackerStrip{position:relative;height:14px;margin-top:4px;border-bottom:2px solid #6ac79a66}
+.trackerStrip > *{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.trackerMarker{width:8px;height:8px;border:2px solid #9fe3c0;background:#0a1712}
+.trackerMarker[data-kind="hold"]{border-radius:50%;border-color:#f1d77a}
+.trackerMarker[data-done="true"]{background:#9fe3c0}
+.trackerMarker[data-kind="hold"][data-done="true"]{background:#f1d77a}
+.trackerMarker[data-current="true"]{box-shadow:0 0 0 3px #ffffff55}
+.trackerConvoy{width:16px;height:9px;background:#d9b648;border:1px solid #000}
+.trackerHunter{width:3px;height:16px;background:#ff8a6a}
+@media (max-width:520px){
+  .facts{grid-template-columns:1fr 1fr}
+  .ghost{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .frame{animation:fieldActionRise .28s ease-out both}
+  @keyframes fieldActionRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}

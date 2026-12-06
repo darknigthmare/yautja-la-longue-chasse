@@ -51,7 +51,7 @@ function carryWalk(point) {
     assert(ticks < 12000, 'bounded native walking');
   }
   f.restore({actor, ledger});
-  return {ticks, walked};
+  return {ticks, walked, distance: route.distance, routePointCount: route.points.length};
 }
 
 let played;
@@ -145,12 +145,18 @@ function follow(save, origin, destinationId, station = lifts.createHomeworldLift
   return {plan, origin: originAt(actor, levelId, interiorId), station, arrivals, ticks, walked, rideTicks, planMs};
 }
 
-test('current V113 connector obstruction comes from an actual 1,394-step carry and park, with no invented placement', () => {
+test('current V113 connector obstruction comes from an actual native carry and park, with no invented placement', t => {
   const fixture = occupiedCouncil();
-  // Thirteen additive physical ground joints change the native route. The
-  // original 1,421-step/>7,100 assertion is replayed on exact 03cf sources by
+  // Additive ground joints and relocated scenery (#238) change the current
+  // native route, as in homeworld-transitions-v110. The original
+  // 1,421-step/>7,100 assertion is replayed on exact 03cf sources by
   // homeworld-connector-detour-history-v113.test.mjs; no counters are relabelled.
-  assert.equal(fixture.ticks, 1394); assert(fixture.walked > 7000);
+  const metrics = city.HOMEWORLD_ACTOR, slowestPace = Math.min(metrics.walkSpeed, metrics.depthSpeed);
+  assert(Number.isInteger(fixture.ticks) && fixture.ticks > 0); assert(fixture.walked > 7000);
+  assert(fixture.walked <= fixture.distance + 1e-6 * fixture.ticks + fixture.routePointCount, 'the played carry follows the planned route');
+  assert(fixture.ticks <= Math.ceil(fixture.distance / slowestPace * 60) + fixture.routePointCount * 2,
+    'played carry stays within native walking speed and waypoint settling budget');
+  t.diagnostic(JSON.stringify({ticks: fixture.ticks, walked: fixture.walked, distance: fixture.distance, routePointCount: fixture.routePointCount}));
   assert.equal(fixture.parked.ledger.receipt.carrier, null);
   assert.equal(fixture.parked.ledger.receipt.phase, 'interrupted');
   assert.equal(f.api.cargoCaseCollisionV108(fixture.parked.ledger, council.from.point), 'cargo-lot-wide-v108');

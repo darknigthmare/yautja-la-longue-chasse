@@ -1,0 +1,457 @@
+{
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "httpErrors": [],
+ "rankPath": "bloodedTempleAdmissionV174 + Temple of the Three Shadows played to blooding-mark; getChronicleRank === blooded asserted in node",
+ "scope": "Declared normalized checkpoint at the First City Ruins gate; real UI afterwards. Not browser travel, not a played First Tracks, not a completed hunt.",
+ "gate": {
+  "id": "region-first-city-ruins",
+  "levelId": "0",
+  "x": 720,
+  "y": 230
+ },
+ "checks": [
+  {
+   "name": "Hub shows the act panel at the seeded step",
+   "passed": true,
+   "detail": {
+    "step0": "act3-accusation",
+    "act": "forged-blood"
+   }
+  },
+  {
+   "name": "Choice persisted through the real save path",
+   "passed": true,
+   "detail": {
+    "at": "2026-12-06T11:22:00.848Z",
+    "choice": "galeries"
+   }
+  },
+  {
+   "name": "Panel advanced past the choice",
+   "passed": true,
+   "detail": {
+    "step1": "act3-archives-scellees"
+   }
+  },
+  {
+   "name": "Region dialog shows the campaign-step hint",
+   "passed": true,
+   "detail": {
+    "step": "act3-archives-scellees",
+    "text": "Étape de campagne · Le Sang falsifié — Les archives scellées. Prendre le trophée sans aucune marque de déshonneur."
+   }
+  },
+  {
+   "name": "Briefing carries the campaign line",
+   "passed": true,
+   "detail": "Acte de campagne · Le Sang falsifié — Les archives scellées. Condition : Prendre le trophée sans aucune marque de déshonneur."
+  },
+  {
+   "name": "Debrief shows the campaign step result",
+   "passed": true,
+   "detail": "Le Sang falsifié\nLes archives scellées : étape encore ouverte"
+  },
+  {
+   "name": "Toast mentions the campaign step after withdrawal",
+   "passed": true,
+   "detail": [
+    "Les archives scellées : le trophée n’a pas été pris ; l’étape reste ouverte."
+   ]
+  },
+  {
+   "name": "Withdrawal did not complete the campaign step",
+   "passed": true,
+   "detail": {
+    "step1": "act3-archives-scellees"
+   }
+  }
+ ],
+ "observations": {
+  "fixture": {
+   "prologue": {
+    "version": 1,
+    "status": "completed",
+    "checkpoint": {
+     "version": 1,
+     "readyMode": "press",
+     "phase": "complete",
+     "tick": 1628,
+     "phaseTick": 0,
+     "readyTicks": 0,
+     "inputArmed": false,
+     "previousButtons": {
+      "confirm": false,
+      "ready": false,
+      "light": false,
+      "blade": false,
+      "dodge": false,
+      "throw": false,
+      "pickup": false,
+      "retry": false
+     },
+     "player": {
+      "id": "player",
+      "x": 483.317621671765,
+      "y": 414,
+      "vx": 0,
+      "vy": 0,
+      "facing": 1,
+      "composure": 88,
+      "action": "idle",
+      "actionTick": 0,
+      "actionHitResolved": true
+     },
+     "rival": {
+      "id": "rival",
+      "x": 570.395518161208,
+      "y": 414,
+      "vx": 0,
+      "vy": 0,
+      "facing": -1,
+      "composure": 0,
+      "action": "ko",
+      "actionTick": 90,
+      "actionHitResolved": false
+     },
+     "blade": {
+      "holder": null,
+      "x": 454
+     },
+     "rivalDecisionTicks": 40,
+     "winner": "player",
+     "duelStartedAt": 725,
+     "knockoutAt": 1118,
+     "titleStartedAt": 1448,
+     "attempt": 1
+    },
+    "chronicle": {
+     "version": 1,
+     "evidence": [
+      {
+       "id": "intro-begun",
+       "sourceId": "chronicle.intro.started"
+      },
+      {
+       "id": "intro-completed",
+       "sourceId": "chronicle.intro.completed"
+      },
+      {
+       "id": "first-tracks",
+       "sourceId": "chronicle.first-tracks.completed"
+      },
+      {
+       "id": "training-completed",
+       "sourceId": "chronicle.training.completed"
+      },
+      {
+       "id": "unguided-hunt",
+       "sourceId": "chronicle.unguided-hunt.completed"
+      },
+      {
+       "id": "quatza-rij-triad-hunt",
+       "sourceId": "chronicle.quatza-rij.triad-completed"
+      },
+      {
+       "id": "temple-three-shadows-triad",
+       "sourceId": "chronicle.temple-three-shadows.triad-completed"
+      },
+      {
+       "id": "temple-three-shadows-changing-layout",
+       "sourceId": "chronicle.temple-three-shadows.changing-layout-completed"
+      },
+      {
+       "id": "temple-three-shadows-no-energy",
+       "sourceId": "chronicle.temple-three-shadows.no-energy-completed"
+      },
+      {
+       "id": "initiation-return",
+       "sourceId": "chronicle.initiation.return-completed"
+      }
+     ],
+     "rites": [
+      {
+       "id": "nursery-recognition",
+       "sourceId": "chronicle.rite.nursery"
+      },
+      {
+       "id": "unguided-hunt-recognition",
+       "sourceId": "chronicle.rite.unguided-hunt"
+      },
+      {
+       "id": "blooding-mark",
+       "sourceId": "chronicle.rite.blooding"
+      }
+     ],
+     "legacyRecognition": null
+    },
+    "completedAt": "2026-09-20T10:00:00.000Z"
+   },
+   "audience": "protected-witness",
+   "inquiry": {
+    "version": 1,
+    "convoyReviewed": true,
+    "archiveReviewed": false,
+    "approach": null,
+    "followupVerified": false,
+    "audienceFiled": false
+   },
+   "acts": {
+    "version": 1,
+    "steps": {
+     "act1-flanc-marque": {
+      "at": "2026-09-20T10:00:00.000Z",
+      "seed": 7,
+      "dishonour": 0
+     },
+     "act2-rides": {
+      "at": "2026-09-20T10:00:00.000Z",
+      "seed": 7,
+      "dishonour": 0
+     },
+     "act2-enclos-detournes": {
+      "at": "2026-09-20T10:00:00.000Z",
+      "seed": 7,
+      "dishonour": 0
+     }
+    }
+   },
+   "evidence": [
+    "suspect-trophy",
+    "memory-register",
+    "undercity-testimony"
+   ]
+  },
+  "folded": {
+   "panel": [
+    907,
+    64,
+    300,
+    60
+   ],
+   "viewport": [
+    1440,
+    900
+   ],
+   "hits": []
+  },
+  "geometryFolded": {
+   "panel": [
+    907,
+    64,
+    300,
+    60
+   ],
+   "offsetParent": [
+    0,
+    0,
+    1440,
+    900
+   ],
+   "header": [
+    0,
+    0,
+    1440,
+    57
+   ],
+   "controls": [
+    {
+     "text": "Repères",
+     "rect": [
+      1079,
+      10,
+      65,
+      36
+     ]
+    },
+    {
+     "text": "Navigation",
+     "rect": [
+      1150,
+      10,
+      77,
+      36
+     ]
+    },
+    {
+     "text": "Pause",
+     "rect": [
+      1233,
+      10,
+      54,
+      36
+     ]
+    },
+    {
+     "text": "Enregistrer la position",
+     "rect": [
+      1293,
+      10,
+      135,
+      36
+     ]
+    }
+   ],
+   "atlas": [
+    [
+     1304,
+     185,
+     118,
+     44
+    ]
+   ],
+   "mini": [
+    {
+     "cls": "_minimap_1mza4_534",
+     "rect": [
+      1217,
+      75,
+      205,
+      102
+     ]
+    }
+   ],
+   "coveredHeaderButtons": []
+  },
+  "openRect": [
+   1068,
+   64,
+   360,
+   559
+  ],
+  "geometryOpen": {
+   "panel": [
+    1068,
+    64,
+    360,
+    559
+   ],
+   "offsetParent": [
+    0,
+    0,
+    1440,
+    900
+   ],
+   "header": [
+    0,
+    0,
+    1440,
+    57
+   ],
+   "controls": [
+    {
+     "text": "Repères",
+     "rect": [
+      1079,
+      10,
+      65,
+      36
+     ]
+    },
+    {
+     "text": "Navigation",
+     "rect": [
+      1150,
+      10,
+      77,
+      36
+     ]
+    },
+    {
+     "text": "Pause",
+     "rect": [
+      1233,
+      10,
+      54,
+      36
+     ]
+    },
+    {
+     "text": "Enregistrer la position",
+     "rect": [
+      1293,
+      10,
+      135,
+      36
+     ]
+    }
+   ],
+   "atlas": [
+    [
+     1304,
+     185,
+     118,
+     44
+    ]
+   ],
+   "mini": [
+    {
+     "cls": "_minimap_1mza4_534",
+     "rect": [
+      1217,
+      75,
+      205,
+      102
+     ]
+    }
+   ],
+   "coveredHeaderButtons": []
+  },
+  "toastWaitMs": 124,
+  "toastCandidates": [
+   "Les archives scellées : le trophée n’a pas été pris ; l’étape reste ouverte."
+  ],
+  "finalLedger": {
+   "acts": {
+    "version": 1,
+    "steps": {
+     "act1-flanc-marque": {
+      "at": "2026-09-20T10:00:00.000Z",
+      "seed": 7,
+      "dishonour": 0
+     },
+     "act2-rides": {
+      "at": "2026-09-20T10:00:00.000Z",
+      "seed": 7,
+      "dishonour": 0
+     },
+     "act2-enclos-detournes": {
+      "at": "2026-09-20T10:00:00.000Z",
+      "seed": 7,
+      "dishonour": 0
+     },
+     "act3-accusation": {
+      "at": "2026-12-06T11:22:00.848Z",
+      "choice": "galeries"
+     }
+    }
+   },
+   "regionHunt": {
+    "outcome": "withdrawn",
+    "lastOutcome": "withdrawn",
+    "trophyId": null,
+    "dishonour": 0,
+    "seed": 2302549839,
+    "attempts": 1,
+    "lastPlayedAt": "2026-12-06T11:22:19.468Z"
+   }
+  }
+ },
+ "captures": [
+  "h1-hub-panel-folded.png",
+  "h2-hub-panel-open-act3.png",
+  "h3-hub-after-choice.png",
+  "h4-region-dialog-hint.png",
+  "h5-campaign-briefing.png",
+  "h6a-hunt-insertion-briefing.png",
+  "h6-campaign-hunt-in-play.png",
+  "h7-debrief-withdrawn.png",
+  "h8-hub-after-withdrawal.png"
+ ],
+ "errors": [],
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

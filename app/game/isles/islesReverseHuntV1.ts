@@ -1,13 +1,53 @@
-/** The Isles V1 · Chasse inversée on Verdant, solo (MODE_THE_ISLES section 13.3).
+/** The Isles V1 · Chasse inversée, solo (MODE_THE_ISLES section 13.3).
  * One Yautja (the player) against 4 to 6 humans driven by the AI. Rules come from
- * app/game/data/islesReverseHuntV1.json. The state advances in place and deterministically
- * from its seed: the same seed and inputs give the same match. */
-import {heightAtV1, isWalkableV1, kindAtV1, markerV1, tileAtV1, tileCenterV1, type IslesMapV1} from "./islesMapV1";
+ * app/game/data/islesReverseHuntV1.json, which is the match on Verdant; the other islands change them through
+ * app/game/data/islesReverseHuntMapsV1.json (islesReverseHuntMapsV1.ts). Every rule a map adds is optional here, so
+ * Verdant plays as it always did. The state advances in place and deterministically from its seed: the same seed
+ * and inputs give the same match. */
+import {canStepV1, groundAtV1, heightAtV1, isWalkableV1, kindAtV1, markerV1, tileAtV1, tileCenterV1, type IslesMapV1} from "./islesMapV1";
 import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloakTuningV1, type IslesMoveInputV1, type IslesMovementTuningV1} from "./islesMovementV1";
 import {findPathV1, nearestWalkableV1} from "./islesPathV1";
+import {createIslesPeopleV1, damageIslesPeopleV1, stepIslesPeopleV1, type IslesPeopleRulesV1, type IslesPeopleStateV1, type IslesPeopleWorldV1,
+  type IslesPersonV1} from "./islesPeopleV1";
 
 export type ReverseRoleIdV1 = "tracker" | "marksman" | "demolition" | "medic" | "radio" | "warden";
-export type ReversePieceIdV1 = "radio" | "battery" | "flares";
+/** Id of a piece of the way out; each map names its own three (section 13.3, « Les pièces de la sortie »). */
+export type ReversePieceIdV1 = string;
+
+/** Words of the journal and of the HUD that change with the island. The defaults are those of Verdant. */
+export interface ReverseLabelsV1 {
+  island: string;
+  /** « L’équipe débarque au village » : the list of roles follows. */
+  arrival: string;
+  /** One sentence per entry when the map has several `humanArrival` markers (same order); `arrival` otherwise. */
+  arrivals?: string[];
+  /** Name of the extraction on the HUD, lower case (« hydravion »). */
+  vehicle: string;
+  /** After the name of the caller. */
+  call: string;
+  /** Before the seconds of the arrival. */
+  inbound: string;
+  landed: string;
+  /** After the name of a human who leaves. */
+  board: string;
+  repelled: string;
+  /** The beast of the island, bare and with its article. */
+  beast: string; beastWithArticle: string;
+  hud: {none: string; calling: string; inbound: string; landed: string; gone: string};
+}
+
+/** Labels of Verdant, used wherever a map gives none. */
+export const REVERSE_LABELS_V1: ReverseLabelsV1 = {
+  island: "Verdant", arrival: "L’équipe débarque au village", vehicle: "hydravion", call: "appelle l’extraction.",
+  inbound: "L’hydravion arrive dans", landed: "L’hydravion se pose sur le fleuve.", board: "embarque dans l’hydravion.",
+  repelled: "L’hydravion redécolle sous le feu : il faut le rappeler.", beast: "jaguar", beastWithArticle: "un jaguar",
+  hud: {none: "Extraction pas appelée", calling: "Appel radio en cours", inbound: "Hydravion dans", landed: "Hydravion posé sur le fleuve", gone: "Hydravion reparti"},
+};
+
+/** Labels of a match: those of the map over those of Verdant. */
+export function reverseLabelsV1(rules: ReverseHuntRulesV1): ReverseLabelsV1 {
+  return {...REVERSE_LABELS_V1, ...rules.labels, hud: {...REVERSE_LABELS_V1.hud, ...rules.labels?.hud}};
+}
 
 export interface ReverseRoleRulesV1 {
   name: string; weapon: string; color: string; damage: number; range: number; fireSeconds: number; accuracy: number; speed: number;
@@ -31,17 +71,56 @@ export interface ReverseHuntRulesV1 {
   selfDestruct: {countdownSeconds: number; radius: number; offerSeconds: number};
   duel: {offerSeconds: number; humanDamage: number; humanStrikeSeconds: number; humanHealth: number};
   yautja: {health: number; strikeDamage: number; strikeRange: number; strikeArcDot: number; strikeSeconds: number; plasmaDamage: number;
-    plasmaRange: number; plasmaConeDot: number; plasmaHeat: number; plasmaCoolPerSecond: number; plasmaOverheat: number; plasmaSeconds: number};
+    plasmaRange: number; plasmaConeDot: number; plasmaHeat: number; plasmaCoolPerSecond: number; plasmaOverheat: number; plasmaSeconds: number;
+    /** Relief: the blades reach a human only when his ground is within this height of the hunter's feet. */
+    strikeHeight?: number};
   perception: {coneDot: number; range: number; cloakedStillRange: number; cloakedMovingRange: number; revealedRange: number; nightFactor: number;
     rainCloakFactor: number; memorySeconds: number; eyeHeight: number; bushCover: number; shareRange: number; cloakedHitFactor: number};
   extraction: {callSeconds: number; arrivalSeconds: number; boardRadius: number; callRadius: number; piecesRadius: number; planeHits: number};
   pieces: {id: ReversePieceIdV1; name: string; marker: string}[];
   pickupRadius: number;
-  wildlife: {count: number; health: number; damage: number; attackSeconds: number; aggroRange: number; speed: number; fleeRange: number};
-  weather: {nightChance: number; rainChance: number};
+  wildlife: {count: number; health: number; damage: number; attackSeconds: number; aggroRange: number; speed: number; fleeRange: number;
+    /** Tile kinds the beast is born on and never leaves (the alligators of Saltmarsh keep to the water and the mud). */
+    habitat?: string[]};
+  weather: {nightChance: number; rainChance: number; fogChance?: number};
+  /** Fog: what humans see without the cloak is multiplied by `rangeFactor`; with `liftSeconds` it lifts at that time of the match. */
+  fog?: {rangeFactor: number; liftSeconds?: number};
+  /** Roles of the island's factions, in every team; the other places are drawn from the seed. */
+  team?: {required: ReverseRoleIdV1[]};
+  /** Plants that hide a body. `kinds`: cover height in metres above the ground, per tile kind. Within `closeRange` nothing hides.
+   * A hunter running on a `concealKinds` tile bends the grass and is seen (`runningReveals`). A human standing on one is hidden
+   * from the hunter too, beyond `closeRange`: no plasma lock without the thermal view. */
+  cover?: {kinds: Record<string, number>; closeRange: number; concealKinds: string[]; runningReveals: boolean};
+  /** Herds that bolt when the hunter runs within `fleeRange`, or walks uncloaked within `walkRange`: the team learns where he
+   * is for `revealSeconds`. `size` is the number of animals drawn. */
+  herds?: {name: string; count: number; size: number; fleeRange: number; walkRange: number; fleeSeconds: number; speed: number; revealSeconds: number};
+  labels?: Partial<Omit<ReverseLabelsV1, "hud">> & {hud?: Partial<ReverseLabelsV1["hud"]>};
+  /** A city map (Calder, Dustwater): the people of the zone and the alert of the archipelago (islesPeopleV1, `people` of
+   * islesLivingWorldV1.json) live in the match. Civilian witnesses report the hunter, the alert rises level by level and the
+   * service of the island sends its reinforcements (police, tactical unit, army, ARGOS); every report gives the team where the
+   * hunter was seen (police radio) for `reportRevealSeconds`. Needs `tuning.people`. */
+  city?: ReverseCityRulesV1;
   honor: {armedKill: number; trophy: number; perfect: number};
   score: {escaped: number; held: number};
 }
+
+/** The city of a map: the island and the zone of the archipelago whose people and service answer (people.islands), the stamp
+ * of the zone (people.stamps), the hour of the day and of the night given to the people, and the words of each alert level. */
+export interface ReverseCityRulesV1 {
+  island: string; zone: string; zoneName: string; stamp: string;
+  dayHour: number; nightHour: number;
+  reportRevealSeconds: number;
+  /** Daytime heat that blurs thermal sights (Redmesa); 1 when absent. */
+  dayThermalContrast?: number;
+  /** Factor on what people see at night: the neons of Calder light the streets (1 when absent). Without it, the night sight
+   * of the data (12 m) is under the panic range of a civilian (14 m): nobody would watch the hunter long enough to call. */
+  nightSight?: number;
+  /** Words of the alert levels, 0 to the highest of the data. */
+  alertNames: string[];
+}
+
+/** People and alert of a city match (rules.city). `level` is the alert last written to the journal. */
+export interface ReverseCityStateV1 { people: IslesPeopleStateV1; level: number; faults: number }
 
 export type HumanStatusV1 = "active" | "downed" | "dead" | "trophy" | "escaped";
 
@@ -76,6 +155,9 @@ export interface ReversePieceV1 { id: ReversePieceIdV1; name: string; x: number;
 
 export interface ReverseWildV1 { id: string; x: number; z: number; facing: number; health: number; attackTimer: number; wanderX: number; wanderZ: number; fleeing: number; repelled: boolean }
 
+/** A herd of the island (rules.herds): harmless, it runs from the hunter and gives him away. */
+export interface ReverseHerdV1 { id: string; x: number; z: number; facing: number; fleeing: number; fromX: number; fromZ: number }
+
 export type ReverseOutcomeKindV1 = "fuite" | "tenir" | "abattu" | "autodestruction" | "autodestruction-parfaite" | "chasse" | "chasse-parfaite" | "faute" | "duel";
 
 export interface ReverseOutcomeV1 { winner: "humans" | "yautja"; kind: ReverseOutcomeKindV1; humanScore: number; honor: number; escaped: number; alive: number }
@@ -86,6 +168,8 @@ export interface ReverseHuntStateV1 {
   time: number;
   night: boolean;
   rain: boolean;
+  /** Fog on the island now (rules.fog); always false where the map has none. */
+  fog: boolean;
   yautja: {
     actor: IslesActorV1;
     health: number;
@@ -108,6 +192,11 @@ export interface ReverseHuntStateV1 {
   traps: {x: number; z: number; armed: boolean}[];
   flares: {x: number; z: number; until: number}[];
   wildlife: ReverseWildV1[];
+  herds: ReverseHerdV1[];
+  /** Index of the `humanArrival` marker drawn, only on maps with several entries. */
+  arrival?: number;
+  /** Only on city maps (rules.city). */
+  city?: ReverseCityStateV1;
   log: {at: number; text: string}[];
   outcome: ReverseOutcomeV1 | null;
 }
@@ -118,9 +207,12 @@ export interface ReverseHuntInputV1 extends IslesMoveInputV1 {
   trophyHeld: boolean;
   selfDestruct: boolean;
   acceptDuel: boolean;
+  /** Thermal view of the biomask on: the plasma finds a human hidden in tall grass (rules.cover). */
+  thermal?: boolean;
 }
 
-export interface ReverseTuningV1 { movement: IslesMovementTuningV1; cloak: IslesCloakTuningV1 }
+/** `people`: the `people` section of islesLivingWorldV1.json, read on city maps only (rules.city). */
+export interface ReverseTuningV1 { movement: IslesMovementTuningV1; cloak: IslesCloakTuningV1; people?: IslesPeopleRulesV1 }
 
 function nextRandom(state: {rng: number}): number {
   let t = (state.rng = (state.rng + 0x6d2b79f5) >>> 0);
@@ -136,10 +228,15 @@ const say = (state: ReverseHuntStateV1, text: string) => { state.log.push({at: s
 export function createReverseHuntV1(map: IslesMapV1, rules: ReverseHuntRulesV1, tuning: ReverseTuningV1, seed: number, teamSize = rules.teamSize): ReverseHuntStateV1 {
   const size = Math.min(rules.teamSizeRange[1], Math.max(rules.teamSizeRange[0], teamSize));
   const state = {rng: seed >>> 0} as ReverseHuntStateV1;
+  // Several entries (Calder, Dustwater): the seed picks one. A map with one entry draws nothing here.
+  const entries = map.markers.humanArrival ?? [];
+  const arrivalIndex = entries.length > 1 ? Math.floor(nextRandom(state) * entries.length) : 0;
   const roles = [...rules.roleOrder];
   for (let i = roles.length - 1; i > 0; i--) { const j = Math.floor(nextRandom(state) * (i + 1)); [roles[i], roles[j]] = [roles[j], roles[i]]; }
-  const team = roles.slice(0, size);
-  const arrival = markerV1(map, "humanArrival");
+  // The roles of the island's factions come first, in the order of the draw; the draw fills the other places.
+  const required = rules.team?.required ?? [];
+  const team = [...roles.filter(role => required.includes(role)), ...roles.filter(role => !required.includes(role))].slice(0, size);
+  const arrival = markerV1(map, "humanArrival", arrivalIndex);
   const humans: ReverseHumanV1[] = team.map((role, i) => {
     const angle = (i / size) * Math.PI * 2;
     const spot = nearestWalkableV1(map, ...tileAtV1(map, arrival.x + Math.cos(angle) * 2.5, arrival.z - 2 + Math.sin(angle) * 2)) ?? tileAtV1(map, arrival.x, arrival.z);
@@ -159,34 +256,60 @@ export function createReverseHuntV1(map: IslesMapV1, rules: ReverseHuntRulesV1, 
   const drop = markerV1(map, "yautjaDrop");
   const night = nextRandom(state) < rules.weather.nightChance;
   const rain = nextRandom(state) < rules.weather.rainChance;
+  const fog = rules.weather.fogChance && rules.fog ? nextRandom(state) < rules.weather.fogChance : false;
+  const labels = reverseLabelsV1(rules);
+  const habitat = rules.wildlife.habitat;
   const wildlife: ReverseWildV1[] = [];
   for (let i = 0; i < rules.wildlife.count; i++) {
     for (let attempt = 0; attempt < 50; attempt++) {
       const tx = 8 + Math.floor(nextRandom(state) * (map.width - 16)), tz = 8 + Math.floor(nextRandom(state) * (map.depth - 16));
       const at = tileCenterV1(map, tx, tz);
-      if (isWalkableV1(map, tx, tz) && distance(at, arrival) > 40 && distance(at, drop) > 30) {
-        wildlife.push({id: "jaguar-" + i, ...at, facing: 0, health: rules.wildlife.health, attackTimer: 0, wanderX: at.x, wanderZ: at.z, fleeing: 0, repelled: false});
+      if (isWalkableV1(map, tx, tz) && distance(at, arrival) > 40 && distance(at, drop) > 30 && (!habitat || habitat.includes(kindAtV1(map, tx, tz)))) {
+        wildlife.push({id: labels.beast + "-" + i, ...at, facing: 0, health: rules.wildlife.health, attackTimer: 0, wanderX: at.x, wanderZ: at.z, fleeing: 0, repelled: false});
+        break;
+      }
+    }
+  }
+  const herds: ReverseHerdV1[] = [];
+  for (let i = 0; i < (rules.herds?.count ?? 0); i++) {
+    for (let attempt = 0; attempt < 50; attempt++) {
+      const tx = 8 + Math.floor(nextRandom(state) * (map.width - 16)), tz = 8 + Math.floor(nextRandom(state) * (map.depth - 16));
+      const at = tileCenterV1(map, tx, tz);
+      if (isWalkableV1(map, tx, tz) && kindAtV1(map, tx, tz) !== "ford" && distance(at, arrival) > 30 && distance(at, drop) > rules.herds!.fleeRange + 10 &&
+          !herds.some(other => distance(other, at) < 24)) {
+        herds.push({id: "herd-" + i, ...at, facing: 0, fleeing: 0, fromX: at.x, fromZ: at.z});
         break;
       }
     }
   }
   const extraction = markerV1(map, "extraction");
   Object.assign(state, {
-    seed, time: 0, night, rain,
+    seed, time: 0, night, rain, fog,
     yautja: {actor: createIslesActorV1(map, drop.x, drop.z, tuning.cloak), health: rules.yautja.health, heat: 0, overheated: false,
       strikeTimer: 0, plasmaTimer: 0, trophy: null, honor: 0, jammedFor: 0,
       selfDestruct: {phase: "none", timer: 0}, duel: {phase: "none", humanId: null, timer: 0}},
     humans, pieces, mast: markerV1(map, "radioMast"),
     extraction: {phase: "none", progress: 0, callerId: null, eta: 0, planeHits: 0, x: extraction.x, z: extraction.z},
-    known: null, traps: [], flares: [], wildlife, log: [], outcome: null,
+    known: null, traps: [], flares: [], wildlife, herds, log: [], outcome: null,
   } satisfies Omit<ReverseHuntStateV1, "rng">);
-  say(state, "L’équipe débarque au village : " + humans.map(h => rules.roles[h.role].name).join(", ") + ".");
-  say(state, (night ? "Nuit" : "Jour") + (rain ? " de pluie" : " sans pluie") + " sur Verdant.");
+  if (entries.length > 1) state.arrival = arrivalIndex;
+  if (rules.city && tuning.people) state.city = {people: createIslesPeopleV1((seed ^ 0x2c1b3c6d) >>> 0), level: 0, faults: 0};
+  say(state, (labels.arrivals?.[arrivalIndex] ?? labels.arrival) + " : " + humans.map(h => rules.roles[h.role].name).join(", ") + ".");
+  say(state, (night ? "Nuit" : "Jour") + (rain ? " de pluie" : " sans pluie") + " sur " + labels.island + ".");
+  if (fog) say(state, "Brouillard sur " + labels.island + (rules.fog?.liftSeconds ? " : il se lèvera." : "."));
+  if (state.city && rules.city) say(state, "Alerte 0 à " + rules.city.zoneName + " : " + rules.city.alertNames[0] + ". Les témoins appellent la police.");
   return state;
 }
 
-/** Line of sight on the tile columns, from a human's eye to a point; bushes hide what is below their cover. */
-export function lineOfSightV1(map: IslesMapV1, from: {x: number; y: number; z: number}, to: {x: number; y: number; z: number}, bushCover: number): boolean {
+/** Height of the ground under a point for a body on foot: 0 on the flat maps, the level of the tile where a map has relief. */
+function groundUnder(map: IslesMapV1, x: number, z: number): number {
+  return map.bases ? groundAtV1(map, ...tileAtV1(map, x, z)) : 0;
+}
+
+/** Line of sight on the tile columns, from a human's eye to a point; bushes hide what is below their cover.
+ * `cover` gives the cover height of other plants per tile kind (rules.cover.kinds); `bare` reads them all as flat. */
+export function lineOfSightV1(map: IslesMapV1, from: {x: number; y: number; z: number}, to: {x: number; y: number; z: number}, bushCover: number,
+  cover?: Record<string, number>, bare = false): boolean {
   const length = Math.hypot(to.x - from.x, to.z - from.z);
   const steps = Math.max(1, Math.ceil(length / 0.5));
   for (let i = 1; i < steps; i++) {
@@ -194,7 +317,8 @@ export function lineOfSightV1(map: IslesMapV1, from: {x: number; y: number; z: n
     const x = from.x + (to.x - from.x) * k, y = from.y + (to.y - from.y) * k, z = from.z + (to.z - from.z) * k;
     const [tx, tz] = tileAtV1(map, x, z);
     const kind = kindAtV1(map, tx, tz);
-    const top = kind === "bush" ? bushCover : heightAtV1(map, tx, tz);
+    const plant = cover && kind in cover ? (bare ? 0 : cover[kind]) : kind === "bush" ? bushCover : undefined;
+    const top = plant === undefined ? heightAtV1(map, tx, tz) : plant + (map.bases ? groundAtV1(map, tx, tz) : 0);
     if (y < top) return false;
   }
   return true;
@@ -207,19 +331,34 @@ export function detectionRangeV1(state: ReverseHuntStateV1, rules: ReverseHuntRu
   let range = a.revealSeconds > 0 || a.swimming || a.wading ? p.revealedRange : a.cloaked ? (moving ? p.cloakedMovingRange : p.cloakedStillRange) : p.range;
   if (a.cloaked && state.rain) range *= p.rainCloakFactor;
   if (state.night && !a.cloaked) range *= p.nightFactor;
+  // Fog shortens what the eye sees; the short ranges of an intact cloak are not shortened further.
+  if (state.fog && rules.fog && !(a.cloaked && a.revealSeconds <= 0)) range *= rules.fog.rangeFactor;
   const lit = state.flares.some(flare => flare.until > state.time && distance(flare, a) < (rules.roles.medic.flareRadius ?? 0));
   if (lit) range = Math.max(range, p.range);
   return range;
 }
 
-function canSee(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHuntRulesV1, human: ReverseHumanV1): boolean {
+/** Whether this human sees the hunter now: range, cone of vision, relief and plants between them. */
+export function reverseSeesHunterV1(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHuntRulesV1, human: ReverseHumanV1): boolean {
   const a = state.yautja.actor;
   const d = distance(human, a);
   if (d > detectionRangeV1(state, rules)) return false;
   const dx = (a.x - human.x) / (d || 1), dz = (a.z - human.z) / (d || 1);
   const ahead = Math.sin(human.facing) * dx + Math.cos(human.facing) * dz;
   if (d > 3 && ahead < rules.perception.coneDot) return false;
-  return lineOfSightV1(map, {x: human.x, y: rules.perception.eyeHeight, z: human.z}, {x: a.x, y: a.y + 1.2, z: a.z}, rules.perception.bushCover);
+  const cover = rules.cover;
+  // Tall grass hides nothing from very near, and nothing of a hunter who runs through it.
+  const bare = !!cover && (d <= cover.closeRange || (cover.runningReveals && a.running && cover.concealKinds.includes(kindAtV1(map, ...tileAtV1(map, a.x, a.z)))));
+  return lineOfSightV1(map, {x: human.x, y: groundUnder(map, human.x, human.z) + rules.perception.eyeHeight, z: human.z}, {x: a.x, y: a.y + 1.2, z: a.z},
+    rules.perception.bushCover, cover?.kinds, bare);
+}
+const canSee = reverseSeesHunterV1;
+
+/** Whether tall grass hides this human from the hunter (rules.cover): he stands in it, farther than `closeRange`. */
+export function reverseHumanConcealedV1(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHuntRulesV1, human: ReverseHumanV1): boolean {
+  const cover = rules.cover;
+  if (!cover || (human.status !== "active" && human.status !== "downed")) return false;
+  return cover.concealKinds.includes(kindAtV1(map, ...tileAtV1(map, human.x, human.z))) && distance(human, state.yautja.actor) > cover.closeRange;
 }
 
 const alive = (h: ReverseHumanV1) => h.status === "active" || h.status === "downed";
@@ -298,7 +437,9 @@ function walk(map: IslesMapV1, human: ReverseHumanV1, speed: number, dt: number,
     const d = distance(human, target);
     if (d > 0.05 && d < 3) {
       const k = Math.min(1, budget / d), nx = human.x + (target.x - human.x) * k, nz = human.z + (target.z - human.z) * k;
-      if (isWalkableV1(map, ...tileAtV1(map, nx, nz))) { human.facing = Math.atan2(target.x - human.x, target.z - human.z); human.x = nx; human.z = nz; }
+      if (isWalkableV1(map, ...tileAtV1(map, nx, nz)) && canStepV1(map, ...tileAtV1(map, human.x, human.z), ...tileAtV1(map, nx, nz))) {
+        human.facing = Math.atan2(target.x - human.x, target.z - human.z); human.x = nx; human.z = nz;
+      }
     }
     return;
   }
@@ -450,7 +591,7 @@ function stepHumans(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHu
     // Board the plane.
     if (landed && distance(human, state.extraction) < rules.extraction.boardRadius) {
       human.status = "escaped"; human.escapedUnarmed = !human.armed; dropPiece(state, human);
-      say(state, human.name + " embarque dans l’hydravion.");
+      say(state, human.name + " " + reverseLabelsV1(rules).board);
     }
   }
 }
@@ -493,11 +634,11 @@ function stepExtraction(state: ReverseHuntStateV1, rules: ReverseHuntRulesV1, dt
     const valid = caller && armedActive(caller) && distance(caller, state.mast) < rules.extraction.callRadius &&
       state.pieces.every(p => p.carrier && distance(state.humans.find(h => h.id === p.carrier)!, state.mast) < rules.extraction.piecesRadius);
     if (valid) {
-      if (ext.phase === "none") say(state, caller.name + " appelle l’extraction.");
+      if (ext.phase === "none") say(state, caller.name + " " + reverseLabelsV1(rules).call);
       ext.phase = "calling";
       ext.progress += dt * (caller.role === "radio" ? rules.roles.radio.callFactor ?? 1 : 1);
       if (ext.progress >= rules.extraction.callSeconds) {
-        ext.phase = "inbound"; ext.eta = rules.extraction.arrivalSeconds; say(state, "L’hydravion arrive dans " + rules.extraction.arrivalSeconds + " s.");
+        ext.phase = "inbound"; ext.eta = rules.extraction.arrivalSeconds; say(state, reverseLabelsV1(rules).inbound + " " + rules.extraction.arrivalSeconds + " s.");
       }
     } else {
       ext.callerId = null;
@@ -505,23 +646,23 @@ function stepExtraction(state: ReverseHuntStateV1, rules: ReverseHuntRulesV1, dt
     }
   } else if (ext.phase === "inbound") {
     ext.eta -= dt;
-    if (ext.eta <= 0) { ext.phase = "landed"; say(state, "L’hydravion se pose sur le fleuve."); }
+    if (ext.eta <= 0) { ext.phase = "landed"; say(state, reverseLabelsV1(rules).landed); }
   }
 }
 
 function stepWildlife(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHuntRulesV1, dt: number) {
-  const w = rules.wildlife, a = state.yautja.actor;
+  const w = rules.wildlife, a = state.yautja.actor, labels = reverseLabelsV1(rules);
   for (const beast of state.wildlife) {
     if (beast.health <= 0) continue;
     beast.attackTimer = Math.max(0, beast.attackTimer - dt);
     beast.fleeing = Math.max(0, beast.fleeing - dt);
     const warden = state.humans.find(h => h.role === "warden" && h.status === "active" && distance(h, beast) < (rules.roles.warden.repelRange ?? 0));
     if (warden && beast.fleeing <= 0) {
-      if (!beast.repelled) say(state, warden.name + " fait fuir un jaguar.");
+      if (!beast.repelled) say(state, warden.name + " fait fuir " + labels.beastWithArticle + ".");
       beast.fleeing = 6; beast.repelled = true;
     }
     const targets: {x: number; z: number; hit: () => void}[] = [];
-    if (state.yautja.health > 0) targets.push({x: a.x, z: a.z, hit: () => damageYautja(state, w.damage, "jaguar")});
+    if (state.yautja.health > 0) targets.push({x: a.x, z: a.z, hit: () => damageYautja(state, w.damage, labels.beast)});
     for (const h of state.humans) if (h.status === "active") targets.push({x: h.x, z: h.z, hit: () => hurtByBeast(state, rules, h, w.damage)});
     const nearest = targets.sort((p, q) => distance(p, beast) - distance(q, beast))[0];
     let goal = {x: beast.wanderX, z: beast.wanderZ};
@@ -536,7 +677,9 @@ function stepWildlife(state: ReverseHuntStateV1, map: IslesMapV1, rules: Reverse
     const d = distance(goal, beast);
     if (d > 0.5) {
       const nx = beast.x + (goal.x - beast.x) / d * w.speed * dt, nz = beast.z + (goal.z - beast.z) / d * w.speed * dt;
-      if (isWalkableV1(map, ...tileAtV1(map, nx, nz))) { beast.x = nx; beast.z = nz; beast.facing = Math.atan2(goal.x - beast.x, goal.z - beast.z); }
+      const [tx, tz] = tileAtV1(map, nx, nz);
+      const open = isWalkableV1(map, tx, tz) && (!w.habitat || w.habitat.includes(kindAtV1(map, tx, tz))) && canStepV1(map, ...tileAtV1(map, beast.x, beast.z), tx, tz);
+      if (open) { beast.x = nx; beast.z = nz; beast.facing = Math.atan2(goal.x - beast.x, goal.z - beast.z); }
       else { beast.wanderX = beast.x; beast.wanderZ = beast.z; }
     }
   }
@@ -544,7 +687,29 @@ function stepWildlife(state: ReverseHuntStateV1, map: IslesMapV1, rules: Reverse
 
 function hurtByBeast(state: ReverseHuntStateV1, rules: ReverseHuntRulesV1, human: ReverseHumanV1, amount: number) {
   human.health -= amount;
-  if (human.health <= 0) { human.health = 0; human.status = "downed"; human.bleed = rules.downed.bleedSeconds; dropPiece(state, human); say(state, human.name + " est à terre (jaguar)."); }
+  if (human.health <= 0) { human.health = 0; human.status = "downed"; human.bleed = rules.downed.bleedSeconds; dropPiece(state, human); say(state, human.name + " est à terre (" + reverseLabelsV1(rules).beast + ")."); }
+}
+
+/** Herds of the island (rules.herds): they bolt from a hunter who runs near them, or walks to them uncloaked, and the team
+ * learns where he is. They hurt nobody. */
+function stepHerds(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHuntRulesV1, dt: number) {
+  const r = rules.herds, a = state.yautja.actor;
+  if (!r) return;
+  for (const herd of state.herds) {
+    const d = distance(herd, a);
+    if (herd.fleeing <= 0 && state.yautja.health > 0 && ((a.running && d < r.fleeRange) || (!a.cloaked && d < r.walkRange))) {
+      herd.fleeing = r.fleeSeconds; herd.fromX = a.x; herd.fromZ = a.z;
+      state.known = {x: a.x, z: a.z, at: state.time, marked: state.time + r.revealSeconds};
+      say(state, "Un " + r.name + " s’enfuit : l’équipe sait où est le chasseur.");
+    }
+    if (herd.fleeing > 0) {
+      herd.fleeing = Math.max(0, herd.fleeing - dt);
+      const away = Math.hypot(herd.x - herd.fromX, herd.z - herd.fromZ) || 1;
+      const nx = herd.x + (herd.x - herd.fromX) / away * r.speed * dt, nz = herd.z + (herd.z - herd.fromZ) / away * r.speed * dt;
+      const [tx, tz] = tileAtV1(map, nx, nz);
+      if (isWalkableV1(map, tx, tz) && kindAtV1(map, tx, tz) !== "ford") { herd.facing = Math.atan2(nx - herd.x, nz - herd.z); herd.x = nx; herd.z = nz; }
+    }
+  }
 }
 
 /** Nearest human in front of the Yautja within a range and a cone. */
@@ -562,6 +727,78 @@ function targetAhead(state: ReverseHuntStateV1, range: number, coneDot: number, 
   return best;
 }
 
+const cityWorlds = new WeakMap<IslesMapV1, Map<string, IslesPeopleWorldV1>>();
+
+/** The archipelago as the people module needs it, reduced to the map of the match: one zone, the one of rules.city, whose
+ * anchor is the centre of the map, on the island of rules.city. */
+export function reverseCityWorldV1(map: IslesMapV1, city: ReverseCityRulesV1): IslesPeopleWorldV1 {
+  const key = city.island + "/" + city.zone + "/" + city.stamp;
+  let byKey = cityWorlds.get(map);
+  if (!byKey) { byKey = new Map(); cityWorlds.set(map, byKey); }
+  let world = byKey.get(key);
+  if (!world) {
+    const width = map.width * map.tileMeters, depth = map.depth * map.tileMeters;
+    world = {map, sites: [{id: city.zone, x: width / 2, z: depth / 2, island: city.island, stamp: city.stamp}],
+      placeAt: (x, z) => x >= 0 && z >= 0 && x < width && z < depth ? {islandId: city.island, island: city.island, zone: city.zone + " " + city.zoneName} : null};
+    byKey.set(key, world);
+  }
+  return world;
+}
+
+/** Nearest living person of the city in front of the hunter, within a range and a cone; armed people first, as for the team. */
+function cityTargetAhead(state: ReverseHuntStateV1, people: IslesPeopleRulesV1, range: number, coneDot: number, filter: (p: IslesPersonV1) => boolean): IslesPersonV1 | null {
+  const a = state.yautja.actor;
+  const pick = (armedOnly: boolean) => {
+    let best: IslesPersonV1 | null = null, bestD = Infinity;
+    for (const p of state.city?.people.people ?? []) {
+      if (p.dead || p.aboard || (armedOnly && !p.armed) || !people.types[p.type]) continue;
+      const d = Math.hypot(p.x - a.x, p.z - a.z);
+      if (d > range || d >= bestD) continue;
+      const ahead = d < 0.6 ? 1 : (Math.sin(a.facing) * (p.x - a.x) + Math.cos(a.facing) * (p.z - a.z)) / d;
+      if (ahead < coneDot || !filter(p)) continue;
+      best = p; bestD = d;
+    }
+    return best;
+  };
+  return pick(true) ?? pick(false);
+}
+
+/** The hunter wounds a person of the city: the people module keeps its code (honour of the type, or the fault of killing an
+ * unarmed person: honour and alert levels of `people.code`). The match goes on after a fault in the city. */
+function hurtCityPerson(state: ReverseHuntStateV1, people: IslesPeopleRulesV1, person: IslesPersonV1, amount: number, blade: boolean) {
+  const city = state.city!;
+  const result = damageIslesPeopleV1(city.people, people, person.id, amount, {blade});
+  city.people = result.state;
+  if (!result.killed) return;
+  state.yautja.honor += result.honor;
+  if (result.fault) {
+    city.faults++;
+    say(state, "Faute : " + person.label + " n’était pas armé. Honneur " + result.honor + ", alerte +" + people.code.faultAlert + ".");
+  } else say(state, "Le Yautja abat " + (result.label ?? person.label) + (result.honor ? " (+" + result.honor + " d’honneur)." : "."));
+}
+
+/** People and alert of a city match (rules.city): one step of islesPeopleV1 around the hunter. Their shots hurt him, their
+ * reports give the team his position, and the journal follows the alert level by level. */
+function stepCity(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHuntRulesV1, tuning: ReverseTuningV1, dt: number, plasmaFired: boolean) {
+  const city = state.city, people = tuning.people, c = rules.city;
+  if (!city || !people || !c) return;
+  const a = state.yautja.actor;
+  const weather = {humanSight: (state.fog && rules.fog ? rules.fog.rangeFactor : 1) * (state.night ? c.nightSight ?? 1 : 1), noiseCover: state.rain ? 0.3 : 0,
+    cloakSight: state.rain ? rules.perception.rainCloakFactor : 1, thermalContrast: state.night ? 1 : c.dayThermalContrast ?? 1};
+  const player = {x: a.x, y: a.y, z: a.z, cloaked: a.cloaked, moving: Math.hypot(a.vx, a.vz) > 0.6, noise: plasmaFired ? people.perception.hearPlasma : 0};
+  const {state: next, events} = stepIslesPeopleV1(city.people, people, reverseCityWorldV1(map, c), player, {hour: state.night ? c.nightHour : c.dayHour}, weather, dt);
+  city.people = next;
+  for (const event of events) {
+    if (event.type === "shot" && event.hit) damageYautja(state, event.damage, next.people.find(p => p.id === event.by)?.label ?? "tir");
+    else if (event.type === "report" && state.yautja.health > 0) state.known = {x: next.alert.x, z: next.alert.z, at: state.time, marked: state.time + c.reportRevealSeconds};
+    else if (event.type === "reinforcements") say(state, "Renforts (" + event.service + ") : " + event.count + " arrivent sur la zone de recherche.");
+  }
+  if (next.alert.level !== city.level) {
+    say(state, "Alerte " + next.alert.level + " à " + c.zoneName + " : " + (c.alertNames[next.alert.level] ?? "") + ".");
+    city.level = next.alert.level;
+  }
+}
+
 /** Advances the match by dt seconds with the player's input. */
 export function stepReverseHuntV1(state: ReverseHuntStateV1, input: ReverseHuntInputV1, map: IslesMapV1, rules: ReverseHuntRulesV1,
   tuning: ReverseTuningV1, rawDt: number): ReverseHuntStateV1 {
@@ -573,7 +810,11 @@ export function stepReverseHuntV1(state: ReverseHuntStateV1, input: ReverseHuntI
   y.plasmaTimer = Math.max(0, y.plasmaTimer - dt);
   y.jammedFor = Math.max(0, y.jammedFor - dt);
   y.heat = Math.max(0, y.heat - Y.plasmaCoolPerSecond * dt);
+  let plasmaFired = false;
   if (y.overheated && y.heat <= 0) y.overheated = false;
+  if (state.fog && rules.fog?.liftSeconds && state.time >= rules.fog.liftSeconds) {
+    state.fog = false; say(state, "Le brouillard se lève sur " + reverseLabelsV1(rules).island + ".");
+  }
 
   if (y.health > 0) {
     const taking = y.trophy !== null;
@@ -584,7 +825,7 @@ export function stepReverseHuntV1(state: ReverseHuntStateV1, input: ReverseHuntI
     const a = y.actor;
     // Traps.
     for (const trap of state.traps) {
-      if (trap.armed && Math.hypot(trap.x - a.x, trap.z - a.z) < (rules.roles.demolition.trapRadius ?? 1) && a.y < 0.5) {
+      if (trap.armed && Math.hypot(trap.x - a.x, trap.z - a.z) < (rules.roles.demolition.trapRadius ?? 1) && a.y - groundUnder(map, trap.x, trap.z) < 0.5) {
         trap.armed = false; damageYautja(state, rules.roles.demolition.trapDamage ?? 0, "piège");
         y.actor = {...y.actor, cloaked: false, revealSeconds: 3};
         state.known = {x: a.x, z: a.z, at: state.time, marked: state.time + 4};
@@ -611,26 +852,38 @@ export function stepReverseHuntV1(state: ReverseHuntStateV1, input: ReverseHuntI
     // Strike.
     if (input.strike && y.strikeTimer <= 0 && !taking) {
       y.strikeTimer = Y.strikeSeconds;
-      const reachable = (h: ReverseHumanV1) => h.status === "active" || h.status === "downed";
+      // With relief, a human on another level is out of reach of the blades.
+      const reachable = (h: ReverseHumanV1) => (h.status === "active" || h.status === "downed") &&
+        (Y.strikeHeight === undefined || Math.abs(a.y - groundUnder(map, h.x, h.z)) <= Y.strikeHeight);
       // Aim goes to fighters first; a surrendered human is struck only when nobody else is in reach.
       const target = targetAhead(state, Y.strikeRange, Y.strikeArcDot, h => reachable(h) && h.disarmedFor <= 0) ??
         targetAhead(state, Y.strikeRange, Y.strikeArcDot, reachable);
       if (target && (!dueling || target.id === y.duel.humanId)) hurtHuman(state, rules, target, Y.strikeDamage);
+      else if (!target && !dueling && state.city && tuning.people) {
+        const person = cityTargetAhead(state, tuning.people, Y.strikeRange, Y.strikeArcDot, p => Y.strikeHeight === undefined || Math.abs(a.y - p.y) <= Y.strikeHeight);
+        if (person) hurtCityPerson(state, tuning.people, person, Y.strikeDamage, true);
+      }
       const beast = state.wildlife.find(b => b.health > 0 && Math.hypot(b.x - a.x, b.z - a.z) < Y.strikeRange);
-      if (beast) { beast.health -= Y.strikeDamage; if (beast.health <= 0) say(state, "Le Yautja abat un jaguar."); }
+      if (beast) { beast.health -= Y.strikeDamage; if (beast.health <= 0) say(state, "Le Yautja abat " + reverseLabelsV1(rules).beastWithArticle + "."); }
     }
     // Plasma (overheats).
     if (input.plasma && !dueling && y.plasmaTimer <= 0 && !y.overheated && !taking) {
+      plasmaFired = true;
       y.plasmaTimer = Y.plasmaSeconds; y.heat += Y.plasmaHeat;
       if (y.heat >= Y.plasmaOverheat) { y.overheated = true; say(state, "Le canon plasma surchauffe."); }
       state.known = {x: a.x, z: a.z, at: state.time, marked: state.known?.marked ?? 0};
-      const target = targetAhead(state, Y.plasmaRange, Y.plasmaConeDot, h => (h.status === "active" || h.status === "downed") && h.disarmedFor <= 0);
-      if (target && lineOfSightV1(map, {x: a.x, y: a.y + 1.8, z: a.z}, {x: target.x, y: 1.2, z: target.z}, 0)) hurtHuman(state, rules, target, Y.plasmaDamage);
+      // A human hidden in tall grass is found by the thermal view only (rules.cover).
+      const target = targetAhead(state, Y.plasmaRange, Y.plasmaConeDot, h => (h.status === "active" || h.status === "downed") && h.disarmedFor <= 0 &&
+        (input.thermal || !reverseHumanConcealedV1(state, map, rules, h)));
+      const person = state.city && tuning.people && !(target && lineOfSightV1(map, {x: a.x, y: a.y + 1.8, z: a.z}, {x: target.x, y: groundUnder(map, target.x, target.z) + 1.2, z: target.z}, 0))
+        ? cityTargetAhead(state, tuning.people, Y.plasmaRange, Y.plasmaConeDot, p => lineOfSightV1(map, {x: a.x, y: a.y + 1.8, z: a.z}, {x: p.x, y: p.y + 1.2, z: p.z}, 0)) : null;
+      if (target && lineOfSightV1(map, {x: a.x, y: a.y + 1.8, z: a.z}, {x: target.x, y: groundUnder(map, target.x, target.z) + 1.2, z: target.z}, 0)) hurtHuman(state, rules, target, Y.plasmaDamage);
+      else if (person && tuning.people) hurtCityPerson(state, tuning.people, person, Y.plasmaDamage, false);
       else if (state.extraction.phase === "landed" && Math.hypot(state.extraction.x - a.x, state.extraction.z - a.z) < Y.plasmaRange) {
         state.extraction.planeHits++;
         if (state.extraction.planeHits >= rules.extraction.planeHits) {
           state.extraction = {...state.extraction, phase: "none", progress: 0, callerId: null, planeHits: 0};
-          say(state, "L’hydravion redécolle sous le feu : il faut le rappeler.");
+          say(state, reverseLabelsV1(rules).repelled);
         }
       }
     }
@@ -679,6 +932,8 @@ export function stepReverseHuntV1(state: ReverseHuntStateV1, input: ReverseHuntI
   if (state.outcome) return state;
   stepExtraction(state, rules, dt);
   stepWildlife(state, map, rules, dt);
+  stepHerds(state, map, rules, dt);
+  stepCity(state, map, rules, tuning, dt, plasmaFired);
 
   // Self-destruct: the AI runs out of the blast radius.
   if (y.selfDestruct.phase === "counting") {

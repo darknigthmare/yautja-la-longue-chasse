@@ -269,7 +269,7 @@ export function evaluateClanShipAccess(campaign: Pick<ClanShipCampaignEvidence, 
   if (campaign.prologue == null) return access(true, 'Accès adulte existant conservé.');
   if (!record(campaign.prologue)) return access(false, 'La chronique de campagne est incompatible.');
   const rank = getChronicleRank(campaign.prologue.chronicle);
-  return ['blooded', 'elite', 'elder', 'ancient'].includes(rank ?? '')
+  return ['blooded', 'adjutant', 'elite', 'elder', 'ancient'].includes(rank ?? '')
     ? access(true, 'Rite Blooded reconnu dans la chronique.')
     : access(false, 'Le rite Blooded doit être reconnu avant les opérations autonomes.');
 }

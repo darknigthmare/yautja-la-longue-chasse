@@ -22,10 +22,10 @@ export interface CanonStorySettingV148 {
 export const PLANET_CANON_STORY_SETTINGS_V148: readonly CanonStorySettingV148[] = Object.freeze([
   {
     id:"predator-1987", film:"Predator", releaseYear:1987,
-    world:"earth",precision:"unspecified",setting:"Jungle de Val Verde, pays fictif d'Amérique centrale",
+    world:"earth",precision:"unspecified",setting:"Jungle d'Amérique centrale (Val Verde, nom repris par le projet)",
     earthAnchor:null,markerAccuracy:null,
     sourceUrl:"https://www.20thcenturystudios.com/movies/predator/",
-    evidence:"Le synopsis officiel mentionne la jungle et un Predator venu sur Terre. Le film nomme Val Verde, pays fictif : aucune position GPS.",
+    evidence:"Le synopsis officiel mentionne la jungle et un Predator venu sur Terre. Le film montre une jungle d'Amérique centrale ; Val Verde est le nom repris par le projet, non confirmé à l'écran : aucune position GPS.",
   },
   {
     id:"predator-2-1990",film:"Predator 2",releaseYear:1990,

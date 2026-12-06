@@ -17,6 +17,7 @@ export { getChronicleRank } from './app/game/systems/clanChronicle';
 export { emptyResidenceV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149 } from './app/game/systems/residenceV149';
 export { emptyResidenceLifeV150, guestsInSceneV150, isFutureResidenceLifeV150, normalizeResidenceLifeV150, settleResidenceLifeV150 } from './app/game/systems/residenceLifeV150';
 export * from './app/game/systems/homeworldRegionsV68';
+export * from './app/game/systems/homeworldSkiffProofW3S09';
 export * from './app/game/systems/homeworldAccessV69';
 export {createNurseryCampaign} from './app/game/systems/nurseryCampaign';
 export * from './app/game/save';
@@ -50,7 +51,8 @@ function fixture(initialOverrides = {}) {
   const storage = { getItem(name) { if (name === key && failNextRead) { failNextRead = false; throw new Error('QA readback failure after committed primary'); } return values.get(name) ?? null; }, removeItem: name => values.delete(name),
     setItem(name, value) { if (reject && name === key) throw new DOMException('QA refusal', 'QuotaExceededError'); values.set(name, value); if (rejectReadback && name === key) { rejectReadback = false; failNextRead = true; } } };
   const initial = api.writeSaveWithStatus({ ...api.defaultSave('2026-10-01T00:00:00.000Z'), ...initialOverrides }, storage, key).save;
-  const environment = { ...api, structuredClone, crypto: { randomUUID: () => 'v68-new-run' },
+  let nextRun = 0;
+  const environment = { ...api, structuredClone, crypto: { randomUUID: () => '00000000-0000-4000-8000-' + String(++nextRun).padStart(12, '0') },
     save: initial, saveRef: { current: initial }, entry: { ownerCreatedAt: initial.createdAt }, progressRef: { current: initial.homeworld },
     sessionAliveRef: { current: true }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null }, activeHuntSessionRef: { current: null },
     actorRef: { current: api.createHomeworldWorldActorV77() }, interiorRef: { current: null }, dialogStateRef: { current: null }, levelRefV77: { current: '0' },
@@ -78,7 +80,9 @@ function fixture(initialOverrides = {}) {
     environment.dialogStateRef.current = dialog = { point: actualPoint };
   };
   const installTrackCheckpoint = () => {
-    const state = api.createHomeworldRegionV68('ash-marches', 'v68-new-run', true);
+    const opened = environment.saveRef.current.homeworldRegionV68;
+    assert.equal(opened?.regionId, 'ash-marches');
+    const state = api.createHomeworldRegionV68('ash-marches', opened.runId, true);
     // Declared valid mid-route unit fixture. The separate browser recipe walks
     // the entire connector and all traces; no browser coordinates are injected.
     state.tick = 12000; state.walked = 24000; state.actor = { ...state.actor, x: 7140, y: 2050 };
@@ -110,14 +114,33 @@ function fixture(initialOverrides = {}) {
   const prepareCircuitDelivery = () => {
     select('market-service'); environment.submitContractV68({ kind: 'accept', contractId: 'v69-return-1' });
     for (const regionId of ['ash-marches', 'thermal-caves']) {
-      assert(environment.openHomeworldRegionV68(regionId));
-      const runId = environment.saveRef.current.homeworldRegionV68.runId;
+      let arrival;
+      if (regionId === 'thermal-caves') {
+        // The extracted callback still uses the real W3S09 proof issuer and
+        // its one-use WeakSet. This is a declared landing fixture, not a
+        // claim of a played browser crossing. Missing/copied proofs must fail.
+        const before = values.get(key), writeCount = writes.length;
+        assert.equal(environment.openHomeworldRegionV68(regionId), false);
+        const skiff = api.HOMEWORLD_SKIFF_W3_S09;
+        arrival = api.recordSkiffLandingW3S09(skiff.shore, skiff.seconds);
+        assert(arrival);
+        assert.equal(environment.openHomeworldRegionV68(regionId, structuredClone(arrival)), false);
+        assert.equal(values.get(key), before);
+        assert.equal(writes.length, writeCount);
+      }
+      assert(environment.openHomeworldRegionV68(regionId, arrival));
+      const opened = environment.saveRef.current.homeworldRegionV68;
+      const runId = opened.runId;
+      if (arrival) {
+        assert.deepEqual(opened.skiffArrivalW3S09, api.normalizeSkiffReceiptW3S09({...arrival, runId}, runId));
+        assert.equal(api.skiffArrivalReceiptW3S09(arrival, runId), null, 'successful durable entry consumes the native proof');
+      }
       // Declared valid mid-route callback fixture; the separate V69 browser
       // recipe walks both connectors and the traces without injected positions.
       let pending;
       if (regionId === 'ash-marches') pending = installTrackCheckpoint();
       else {
-        const state = api.createHomeworldRegionV68(regionId, runId, true), trace = api.HOMEWORLD_REGION_TRACES_V68[2];
+        const state = api.createHomeworldRegionV68(regionId, runId, true, opened.skiffArrivalW3S09), trace = api.HOMEWORLD_REGION_TRACES_V68[2];
         state.tick = 12000; state.walked = 24000; state.actor = { ...state.actor, x: trace.x, y: trace.y };
         state.greeted = ['guide']; state.traces = ['trail-1', 'trail-2'];
         assert(api.normalizeHomeworldRegionV68(state)); assert(environment.persistSocialProgress({ homeworldRegionV68: state }));

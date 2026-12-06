@@ -202,7 +202,7 @@ export function normalizeShipAcquisitionV89(raw: unknown, owner?: string): ShipA
 }
 export function shipAcquisitionEligibleV89(save: ShipAcquisitionContextV89['save']): boolean {
   const rank = save.prologue ? getChronicleRank(save.prologue.chronicle) : save.profile.rankId;
-  return ['blooded','elite','elder','ancient'].includes(rank ?? '');
+  return ['blooded','adjutant','elite','elder','ancient'].includes(rank ?? '');
 }
 /** The scene uses these same dedicated actors when it is actually mounted.
  * This helper creates staging facts, not authority or ownership. */

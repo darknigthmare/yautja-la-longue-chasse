@@ -1,0 +1,138 @@
+{
+  "startedAt": "2026-12-06T11:20:35.087Z",
+  "region": "cold-crown",
+  "mount": "ice_fang",
+  "viewport": "1280x720, interaction at DPR 1, shots at DPR 2",
+  "steps": [
+    {
+      "step": "boot",
+      "elapsed": 0,
+      "paused": false,
+      "phase": "tracking",
+      "text": "TRAQUE\nLa Couronne Froide\nYautja Prime · Couronne Froide\nIntégrité\n160/160\nEndurance\n100/100\nÉnergie\n100/100\nⅡ\nEmport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100\nWristcomp · Journal de terrain\nOBJECTIF ACTIF\nLire trois traces du carnivore\n0/3 signatures — approche puis utilise le scan [V / LB].\nD"
+    },
+    {
+      "step": "at-post",
+      "phase": "on-foot",
+      "forced": null,
+      "x": 3740,
+      "height": 116,
+      "velocityX": 0,
+      "cloaked": false,
+      "message": "Relais de chasse 1/1 synchronisé.",
+      "image": true
+    },
+    {
+      "step": "mounting",
+      "phase": "mounting",
+      "forced": null,
+      "x": 3740,
+      "height": 116,
+      "velocityX": 0,
+      "cloaked": false,
+      "message": "Tu montes Ice Fang.",
+      "image": true
+    },
+    {
+      "step": "mounted",
+      "phase": "mounted",
+      "forced": null,
+      "x": 3740,
+      "height": 208,
+      "velocityX": 0,
+      "cloaked": false,
+      "message": "Ice Fang : en selle. [Mêlée] charge, [E] pied à terre.",
+      "image": true
+    },
+    {
+      "step": "riding",
+      "phase": "mounted",
+      "forced": null,
+      "x": 3910,
+      "height": 208,
+      "velocityX": 437,
+      "cloaked": false,
+      "message": "Ice Fang : en selle. [Mêlée] charge, [E] pied à terre.",
+      "image": true
+    },
+    {
+      "step": "charge",
+      "phase": "charging",
+      "forced": null,
+      "x": 3749,
+      "height": 208,
+      "velocityX": 408,
+      "cloaked": false,
+      "message": "Ice Fang charge !",
+      "image": true,
+      "target": {
+        "health": 22.69999999999999,
+        "alive": true,
+        "x": 3792,
+        "y": 535,
+        "h": 89,
+        "playerY": 416,
+        "hits": [
+          "couronne-meute-0"
+        ]
+      }
+    },
+    {
+      "step": "before-cloak",
+      "phase": "mounted",
+      "forced": null,
+      "x": 3908,
+      "height": 208,
+      "velocityX": 0,
+      "cloaked": false,
+      "message": "Impact subi : -13 intégrité",
+      "image": true
+    },
+    {
+      "step": "forced",
+      "phase": "on-foot",
+      "forced": "cloak",
+      "x": 3908,
+      "height": 116,
+      "velocityX": 0,
+      "cloaked": true,
+      "message": "Ice Fang ne supporte pas le camouflage : pied à terre.",
+      "image": true
+    },
+    {
+      "step": "on-foot",
+      "phase": "on-foot",
+      "forced": "cloak",
+      "x": 3908,
+      "height": 116,
+      "velocityX": 0,
+      "cloaked": false,
+      "message": "Impact subi : -13 intégrité",
+      "image": true
+    }
+  ],
+  "shots": [
+    "01-at-post-before-mounting.png",
+    "02-riding.png",
+    "03-charge-hit.png",
+    "04-forced-dismount-cloak.png"
+  ],
+  "errors": [],
+  "zone": {
+    "id": "homeworld-hunt-cold-crown-1352956-s4-mount",
+    "x0": 3540,
+    "x1": 4360,
+    "postX": 3680
+  },
+  "rider": {
+    "mountId": "ice_fang",
+    "name": "Ice Fang",
+    "sprite": "/game/mobility/mounts/40_ice_fang__3q_left.png",
+    "bond": 60
+  },
+  "target": {
+    "id": "couronne-meute-0",
+    "health": 77.69999999999999,
+    "x": 3792
+  }
+}

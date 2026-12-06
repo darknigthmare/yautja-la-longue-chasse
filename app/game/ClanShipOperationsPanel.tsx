@@ -12,6 +12,7 @@ import {
   type ClanShipNpcId, type ClanShipOperationsAction, type ClanShipOperationsState,
 } from './systems/clanShipOperations';
 import ClanShipSpaceEncounter from './ClanShipSpaceEncounter';
+import { spaceBattleSeedFromTextV1, type SpaceBattleBoardingResultV1 } from './systems/clanShipSpaceBattleV1';
 import ClanShipCrewDialogue from './ClanShipCrewDialogue';
 import HomeworldNpcSpriteV84 from './HomeworldNpcSpriteV84';
 import { CLAN_SHIP_CREW_ART_ROLES, clanShipCrewArtIdentity } from './clanShipCrew';
@@ -47,6 +48,8 @@ interface Props {
   onClose: () => void;
   onNavigate: (roomId: ClanShipRoomId) => void;
   onClanWar: () => void;
+  /** Boarding hand-off of the piloted space battle. Absent: boarding outcomes are resolved by `resolveBoardingPlaceholderV1`. */
+  onSpaceBoarding?: (result: SpaceBattleBoardingResultV1) => void;
 }
 type Tab = 'post' | 'contracts' | 'crew' | 'journal' | 'project' | 'war-return' | 'oseris-return' | 'successor-trial' | 'long-memory' | 'ancient-hearing' | 'war-command-intro';
 const TABS: { id: Tab; label: string }[] = [
@@ -72,7 +75,7 @@ const CREW_DIALOGUE_CONTEXTS: Record<ClanShipCrewDialogueContext, string> = {
 
 /** Controlled campaign terminal. Only the parent can acknowledge a durable
  * command; closing, tabbing or looking at a card never grants progression. */
-export default function ClanShipOperationsPanel({ state, save, roomId, suspended, crewFocus, temporarySession = false, elderWorkshop, onAction, onHullProject, onClose, onNavigate, onClanWar }: Props) {
+export default function ClanShipOperationsPanel({ state, save, roomId, suspended, crewFocus, temporarySession = false, elderWorkshop, onAction, onHullProject, onClose, onNavigate, onClanWar, onSpaceBoarding }: Props) {
   const projectAvailable = !!onHullProject && !temporarySession && canReviewClanHullProject(save);
   const rootRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -80,6 +83,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
   const [selectedId, setSelectedId] = useState(state.activeContract?.contractId ?? 'space-screening');
   const [feedback, setFeedback] = useState('');
   const [heardDialogue, setHeardDialogue] = useState<string | null>(null);
+  const [piloting, setPiloting] = useState(false);
   const phase = evaluateClanShipOperationsPhase(save, state);
   const currentOnboarding = CLAN_SHIP_ONBOARDING_STEPS[state.onboardingStep];
   const activeContract = state.activeContract ? clanShipContract(state.activeContract.contractId) : null;
@@ -105,7 +109,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
     clanResidenceCrewPostRooms(save)['iron-claw'] === 'armurerie';
   const availableCrew = availableClanResidenceCrew(save);
   const collectivePosts = collective ? clanResidenceCrewPostRooms(save) : null;
-  useMenuGamepad(rootRef, !suspended, 'clan-ship-operations', onClose);
+  useMenuGamepad(rootRef, !suspended && !piloting, 'clan-ship-operations', onClose);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const crew = crewFocus ? rootRef.current?.querySelector<HTMLElement>(`[data-clan-recruit="${crewFocus}"]`) : null;
@@ -198,6 +202,11 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
     </section>}
     {state.spaceEncounter && (roomId === collectiveStation ? <ClanShipSpaceEncounter encounter={state.spaceEncounter} suspended={suspended} campaign={save}
       allowedOrders={collective?.role === 'field' ? CLAN_SHIP_COLLECTIVE_FIELD_ORDERS : undefined}
+      pilot={activeContract ? { seed: spaceBattleSeedFromTextV1(`${state.ownerCreatedAt}:${activeContract.id}:${state.revision}`), encounterId: activeContract.id } : undefined}
+      onPilotingChange={setPiloting} onBoarding={onSpaceBoarding}
+      boardingHunter={{ loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
+        controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
+        reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake, highContrastVision: save.settings.highContrastVision }}
       onCommand={command => act({ type: 'space-command', command, expectedRevision: state.revision })} />
       : <div className={styles.step}><p>L’engagement reste à son dernier ordre enregistré.</p>{routeButton(collectiveStation, 'Rejoindre le poste de commandement')}</div>)}
     {atCouncil && <button type="button" className={styles.quiet} disabled={suspended}
