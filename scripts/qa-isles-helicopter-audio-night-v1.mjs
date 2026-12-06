@@ -145,11 +145,14 @@ try {
   const town = await zoneOf('2.4');
   await goTo(town.x, town.z);
   const hourNight = await hook(isles => isles.setHour(22.5));
+  // Same weather as the reference shot (fog), so night darkness is compared like for like.
+  await hook(isles => isles.forceWeather?.('brouillard'));
   await hook(isles => { isles.advance(0.5); isles.calm(); }); await page.waitForTimeout(3000);
   const night = await measure('nuit à Maple Hollow');
   const traffic = await hook(isles => { const v = isles.living().vehicles; return {hour: isles.living().hour % 24, total: v.length, kinds: v.map(x => x.kind)}; });
   audioReport.samples.push({at: 'Maple Hollow la nuit', mode: await hook(isles => isles.audio()), alert: await hook(isles => isles.alert().level)});
   await shot('04-maple-hollow-nuit-fenetres-lampadaires-phares');
+  await hook(isles => isles.forceWeather?.(null));
   step('nuit : Maple Hollow', {hourNight, night, traffic});
   report.night = {hour: hourNight, stats: night, traffic};
 

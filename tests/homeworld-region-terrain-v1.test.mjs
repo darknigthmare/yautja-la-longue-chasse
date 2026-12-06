@@ -190,3 +190,14 @@ test("the tuning file refuses broken terrain hooks, waters, materials and motion
   }
   assert.deepEqual(m.validateHomeworldRegionHuntDataV1(), []);
 });
+
+test("no authored text keeps an unfilled placeholder (regression: « { alpha } » after the V1.1 data rewrite)", () => {
+  for (const regionId of REGIONS) {
+    // Arrange
+    const hunt = m.createHomeworldRegionHuntV1({ regionId, seed: 7 });
+    // Act
+    const text = JSON.stringify([hunt.briefing, hunt.mission.objectives, hunt.mission.honorRules, hunt.mission.debrief, hunt.mission.briefing]);
+    // Assert
+    assert.ok(!/\{\s*(?:alpha|region)\s*\}/.test(text), `${regionId}: ${text.match(/.{40}\{\s*(?:alpha|region)\s*\}.{10}/)?.[0]}`);
+  }
+});

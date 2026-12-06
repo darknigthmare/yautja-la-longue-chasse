@@ -223,15 +223,92 @@ function drawCliffDuel(ctx: CanvasRenderingContext2D, plan: WarpActionPlanV1, si
   if (plan.threat) ctx.fillText(cue[plan.threat], W / 2, 62);
 }
 
+/**
+ * Ground duel floor in perspective: lane 0 is the far strip, lane 2 the near one.
+ * Strip edges widen toward the viewer; feet sit mid-strip; figures scale with
+ * their distance below the vanishing point (FIGHT_VP_Y).
+ */
+const FIGHT_EDGES = [0.55, 0.675, 0.815, 0.985].map(f => H * f);
+const FIGHT_VP_X = W / 2, FIGHT_VP_Y = H * 0.1;
 /** Lane rows of the encounter duel (y of the feet for ground, of the craft for air). */
 function fightRowsV1(air: boolean): number[] {
-  return [0, 1, 2].map(l => air ? H * (0.78 - l * 0.27) : H * (0.56 + l * 0.15));
+  return [0, 1, 2].map(l => air ? H * (0.78 - l * 0.27) : (FIGHT_EDGES[l] + FIGHT_EDGES[l + 1]) / 2);
+}
+/** Perspective scale of a ground lane (near lane = 1). */
+function laneScaleV1(lane: number): number {
+  const rows = fightRowsV1(false);
+  return (rows[lane] - FIGHT_VP_Y) / (rows[2] - FIGHT_VP_Y);
+}
+/** Screen x of a point placed at `xNear` on the near lane, pulled toward the vanishing point on farther lanes. */
+function laneXV1(xNear: number, lane: number): number {
+  return FIGHT_VP_X + (xNear - FIGHT_VP_X) * laneScaleV1(lane);
+}
+const HUNTER_FIGHT_X = 210, OPPONENT_FIGHT_X = W - 170;
+
+/** Soft contact shadow on the ground, scaled by depth. */
+function groundShadow(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, k: number) {
+  const g = ctx.createRadialGradient(x, y, 1, x, y, rx * k);
+  g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.24); ctx.translate(-x, -y);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rx * k, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+
+/** Ground plane of the duel: quay deck (harbour) or trodden grass (plains), with rails converging on the vanishing point. */
+function drawFightFloor(ctx: CanvasRenderingContext2D, setting: "harbor" | "plains", t: number) {
+  const top = FIGHT_EDGES[0];
+  const toward = (xBottom: number, y: number) => FIGHT_VP_X + (xBottom - FIGHT_VP_X) * (y - FIGHT_VP_Y) / (H - FIGHT_VP_Y);
+  ctx.save();
+  if (setting === "harbor") {
+    const deck = ctx.createLinearGradient(0, top, 0, H);
+    deck.addColorStop(0, "#1d150f"); deck.addColorStop(1, "#4a3424");
+    ctx.fillStyle = deck; ctx.fillRect(0, top, W, H - top);
+    // Plank seams converge on the vanishing point; butt joints get denser with distance.
+    ctx.strokeStyle = "rgba(12,8,5,.75)"; ctx.lineWidth = 1;
+    for (let xb = -W; xb <= 2 * W; xb += 44) { ctx.beginPath(); ctx.moveTo(toward(xb, top), top); ctx.lineTo(xb, H); ctx.stroke(); }
+    for (let i = 1; i < 14; i += 1) {
+      const y = top + (H - top) * Math.pow(i / 14, 1.6);
+      ctx.strokeStyle = `rgba(12,8,5,${0.25 + 0.35 * i / 14})`; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    // Stone curb on the far quay edge, bollards and lanterns standing on it.
+    ctx.fillStyle = "#3d3a36"; ctx.fillRect(0, top - 5, W, 6);
+    ctx.fillStyle = "rgba(220,210,190,.18)"; ctx.fillRect(0, top - 5, W, 1.5);
+    for (const bx of [W * 0.3, W * 0.62]) { ctx.fillStyle = "#15120f"; ctx.fillRect(bx - 5, top - 14, 10, 12); ctx.fillRect(bx - 7, top - 16, 14, 4); }
+    for (const lx of [W * 0.12, W * 0.46, W * 0.88]) {
+      const f = 0.8 + 0.2 * Math.sin(t * 7 + lx);
+      ctx.fillStyle = "#17100b"; ctx.fillRect(lx - 2, top - 62, 4, 60);
+      ctx.fillStyle = `rgba(255,205,120,${f})`; ctx.fillRect(lx - 4, top - 70, 8, 9);
+      const glow = ctx.createRadialGradient(lx, top - 66, 2, lx, top - 66, 52);
+      glow.addColorStop(0, `rgba(255,200,110,${0.6 * f})`); glow.addColorStop(1, "rgba(255,200,110,0)");
+      ctx.fillStyle = glow; ctx.fillRect(lx - 52, top - 118, 104, 104);
+      // Warm pool on the deck under each lantern (flattened ellipse).
+      const pool = ctx.createRadialGradient(lx, top + 10, 2, lx, top + 10, 90);
+      pool.addColorStop(0, `rgba(255,190,100,${0.22 * f})`); pool.addColorStop(1, "rgba(255,190,100,0)");
+      ctx.save(); ctx.translate(lx, top + 10); ctx.scale(1, 0.35); ctx.translate(-lx, -(top + 10));
+      ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(lx, top + 10, 90, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+  } else {
+    const field = ctx.createLinearGradient(0, top, 0, H);
+    field.addColorStop(0, "rgba(96,104,64,.55)"); field.addColorStop(1, "rgba(74,66,40,.92)");
+    ctx.fillStyle = field; ctx.fillRect(0, top, W, H - top);
+    ctx.strokeStyle = "rgba(60,48,28,.35)"; ctx.lineWidth = 1;
+    for (let xb = -W; xb <= 2 * W; xb += 90) { ctx.beginPath(); ctx.moveTo(toward(xb, top), top); ctx.lineTo(xb, H); ctx.stroke(); }
+  }
+  // Distance haze over the far strip.
+  const haze = ctx.createLinearGradient(0, top, 0, FIGHT_EDGES[1]);
+  haze.addColorStop(0, setting === "harbor" ? "rgba(20,36,52,.45)" : "rgba(200,200,170,.32)"); haze.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = haze; ctx.fillRect(0, top, W, FIGHT_EDGES[1] - top);
+  ctx.restore();
+}
+
+/** Grass tufts along a lane's front edge, sized by depth (plains duel). */
+function drawGrassEdge(ctx: CanvasRenderingContext2D, y: number, k: number) {
+  ctx.fillStyle = `rgba(${Math.round(120 + 60 * k)},${Math.round(120 + 40 * k)},60,.85)`;
+  for (let i = 0; i < 70; i += 1) { const x = (i * 14.3 + (y * 7) % 11) % W; const h = (8 + (i * 37 % 13)) * k; ctx.fillRect(x, y - h, 2.2 * k + 0.6, h); }
 }
 
 /** Original silhouettes facing left: 1715 quay captain, 1719 plains scout, 1942 patrol monoplane. */
 function drawOpponent(ctx: CanvasRenderingContext2D, branch: string, x: number, y: number, k: number, t: number) {
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
-  ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(0, 2, 30, 6, 0, 0, Math.PI * 2); ctx.fill();
   if (branch === "W-05") {
     ctx.translate(0, -10 + Math.sin(t * 3) * 3);
     ctx.fillStyle = "#4d5a3a"; ctx.strokeStyle = "#1d2416"; ctx.lineWidth = 2;
@@ -265,27 +342,56 @@ function drawFight(ctx: CanvasRenderingContext2D, scene: Extract<WarpActionScene
   const air = !!plan.air;
   const rows = fightRowsV1(air);
   const labels = air ? ["Altitude basse", "Altitude médiane", "Altitude haute"] : ["Flanc gauche", "Voie centrale", "Flanc droit"];
+  if (!air) drawFightFloor(ctx, scene.branch === "W-04" ? "plains" : "harbor", sim.t);
   for (const lane of [0, 1, 2] as const) {
-    const y = air ? rows[lane] : rows[lane] - 30;
     const danger = view.warning && view.danger.includes(lane);
     const target = !view.warning && view.target === lane;
-    ctx.fillStyle = danger ? "rgba(255,80,60,.26)" : target ? "rgba(160,255,200,.16)" : "rgba(10,14,20,.16)";
-    ctx.fillRect(0, y - 30, W, 60);
-    ctx.strokeStyle = danger ? "rgba(255,120,90,.8)" : target ? "rgba(160,255,200,.7)" : "rgba(230,235,240,.25)"; ctx.setLineDash([10, 8]); ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(0, y + 30); ctx.lineTo(W, y + 30); ctx.stroke(); ctx.setLineDash([]);
-    label(ctx, labels[lane] + (danger ? " · menacé" : target ? " · ouverture" : ""), 90, y - 12, danger ? "#ffb39a" : target ? "#bfffe0" : "#e6eef4", "12px system-ui");
+    const fill = danger ? "rgba(255,80,60,.26)" : target ? "rgba(160,255,200,.16)" : "rgba(10,14,20,.16)";
+    const edge = danger ? "rgba(255,120,90,.8)" : target ? "rgba(160,255,200,.7)" : "rgba(230,235,240,.25)";
+    const tag = labels[lane] + (danger ? " · menacé" : target ? " · ouverture" : "");
+    const tagColor = danger ? "#ffb39a" : target ? "#bfffe0" : "#e6eef4";
+    if (air) {
+      const y = rows[lane];
+      ctx.fillStyle = fill; ctx.fillRect(0, y - 30, W, 60);
+      ctx.strokeStyle = edge; ctx.setLineDash([10, 8]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, y + 30); ctx.lineTo(W, y + 30); ctx.stroke(); ctx.setLineDash([]);
+      label(ctx, tag, 90, y - 12, tagColor, "12px system-ui");
+    } else {
+      // Floor strip of this lane: bounded by its far and near edges, front edge drawn heavier.
+      const k = laneScaleV1(lane), y0 = FIGHT_EDGES[lane], y1 = FIGHT_EDGES[lane + 1];
+      ctx.fillStyle = fill; ctx.fillRect(0, y0, W, y1 - y0);
+      ctx.strokeStyle = edge; ctx.setLineDash([12 * k, 9 * k]); ctx.lineWidth = 1 + k;
+      ctx.beginPath(); ctx.moveTo(0, y1); ctx.lineTo(W, y1); ctx.stroke(); ctx.setLineDash([]);
+      // The near lane's front edge runs under the status line: no tufts there.
+      if (scene.branch === "W-04" && lane < 2) drawGrassEdge(ctx, y1, k);
+      label(ctx, tag, 90, y0 + 16, tagColor, `${Math.round(10 + 2 * k)}px system-ui`);
+    }
     if (danger) {
-      const k = 1 - warpActionWindowLeftV1(sim, plan);
-      ctx.strokeStyle = "rgba(255,140,90,.95)"; ctx.lineWidth = 3;
-      for (let i = 0; i < 3; i += 1) { const x = W - 220 - k * (W - 460) - i * 40; ctx.beginPath(); ctx.moveTo(x, y - 6 + i * 6); ctx.lineTo(x - 34, y - 6 + i * 6); ctx.stroke(); }
+      const k = 1 - warpActionWindowLeftV1(sim, plan), s = air ? 1 : laneScaleV1(lane);
+      const y = air ? rows[lane] : rows[lane] - 48 * s;
+      ctx.strokeStyle = "rgba(255,140,90,.95)"; ctx.lineWidth = 3 * s;
+      for (let i = 0; i < 3; i += 1) { const x = W - 220 - k * (W - 460) - i * 40; ctx.beginPath(); ctx.moveTo(x, y - 6 + i * 6); ctx.lineTo(x - 34 * s, y - 6 + i * 6); ctx.stroke(); }
     }
   }
-  const depth = (lane: number) => air ? 1 : 0.85 + lane * 0.12;
-  drawOpponent(ctx, scene.branch, W - 170, rows[view.target], depth(view.target) * 1.15, sim.t);
   if (air) {
+    // Altitude cue: both craft cast a shadow on the coast below, smaller and fainter the higher they fly.
+    // A dashed plumb line ties each craft to its shadow; the line length is the altitude.
+    const sea = H * 0.88;
+    for (const [x, lane] of [[210, view.lane], [W - 170, view.target]] as const) {
+      ctx.strokeStyle = "rgba(230,240,250,.35)"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]);
+      ctx.beginPath(); ctx.moveTo(x, rows[lane] + 20); ctx.lineTo(x, sea); ctx.stroke(); ctx.setLineDash([]);
+      ctx.save(); ctx.globalAlpha = 1 - lane * 0.25; groundShadow(ctx, x, sea, 54 - lane * 14, 1); groundShadow(ctx, x, sea, 30 - lane * 8, 1); ctx.restore();
+    }
+    drawOpponent(ctx, scene.branch, W - 170, rows[view.target], 1.15, sim.t);
     const py = rows[view.lane], px = 210;
     ctx.fillStyle = "#9ef0d0"; ctx.strokeStyle = "#0b1512"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(px + 42, py); ctx.lineTo(px - 30, py - 18); ctx.lineTo(px - 16, py); ctx.lineTo(px - 30, py + 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else {
+    // Contact shadows anchor both figures on their own lane's ground line.
+    groundShadow(ctx, laneXV1(HUNTER_FIGHT_X, view.lane), rows[view.lane], 34, laneScaleV1(view.lane));
+    const ok = laneScaleV1(view.target);
+    groundShadow(ctx, laneXV1(OPPONENT_FIGHT_X, view.target), rows[view.target], 36, ok);
+    drawOpponent(ctx, scene.branch, laneXV1(OPPONENT_FIGHT_X, view.target), rows[view.target], ok * 1.2, sim.t);
   }
   const left = warpActionWindowLeftV1(sim, plan);
   ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillRect(W / 2 - 160, 14, 320, 10);
@@ -402,10 +508,13 @@ export default function WarpBranchActionV1({ scene, identity, onEmit, onExit, tr
         walkerRef.current.style.left = `${100 * sx(sim.x, plan.limit) / W}%`;
         walkerRef.current.style.bottom = `${100 * fl}%`;
         const groundFight = plan.mode === "fight" && !plan.air && current.kind === "encounter";
+        walkerRef.current.style.transform = "";
         if (groundFight) {
           const lane = warpEncounterView(current.branch, current.record).lane;
-          walkerRef.current.style.left = `${100 * 210 / W}%`;
+          walkerRef.current.style.left = `${100 * laneXV1(HUNTER_FIGHT_X, lane) / W}%`;
           walkerRef.current.style.bottom = `${100 * (1 - fightRowsV1(false)[lane] / H)}%`;
+          // The walker box is 0×0 at the feet, so scaling about its origin keeps the feet on the lane's ground line.
+          walkerRef.current.style.transform = `scale(${(1.15 * laneScaleV1(lane)).toFixed(3)})`;
         }
         walkerRef.current.style.display = plan.mode === "walk" || plan.mode === "duel" || groundFight ? "block" : "none";
       }
@@ -436,7 +545,7 @@ export default function WarpBranchActionV1({ scene, identity, onEmit, onExit, tr
     <p data-warp-action-prompt style={{ margin: "6px 0" }}>{tripOpen ? hud.prompt : "Voyage terminé."}</p>
     <div style={{ position: "relative", width: "100%", aspectRatio: `${W} / ${H}`, overflow: "hidden", borderRadius: 4 }}>
       <canvas ref={canvasRef} width={W} height={H} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-      <div ref={walkerRef} style={{ position: "absolute", width: 0, height: 0, left: 0, bottom: "18%" }}>
+      <div ref={walkerRef} style={{ position: "absolute", width: 0, height: 0, left: 0, bottom: "18%", transformOrigin: "0 0" }}>
         <div style={{ position: "relative", transform: hud.crouched ? "scale(1.06, .68)" : undefined, transformOrigin: "0 0" }}>
           <WarpWalker identity={identity} position={0} facing={hud.facing} limit={1} inset={0} floor="0" crouched={hud.crouched}
             lightLoadout={scene.kind === "plains" || scene.kind === "airfield"} />

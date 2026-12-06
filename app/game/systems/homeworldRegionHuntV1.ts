@@ -7,11 +7,13 @@ import type {
 } from "../types";
 import { CONTROL_ACTION_IDS } from "./controlBindings";
 import { HOMEWORLD_REGIONS } from "./homeworld";
+import { homeworldCampaignHuntBriefingV1 } from "./homeworldCampaignActsV1";
 import {
   HUNT_CUSTOM_LEVEL_MIN_Y_V1, HUNT_CUSTOM_MATERIAL_THEMES_V1, validateHuntCustomLevelV1, type HuntCustomBackdropV1,
   type HuntCustomBossMotionV1, type HuntCustomLevelHostV1, type HuntCustomLevelV1, type HuntCustomMaterialsV1,
-  type HuntCustomRosterV1, type HuntCustomWaterV1,
+  type HuntCustomRosterV1, type HuntCustomWaterV1, type HuntCustomMountRiderV1, type HuntTerrainPrimitiveV1,
 } from "./huntCustomLevelV1";
+import { homeworldHuntMountZoneV1 } from "./homeworldHuntMountV1";
 import type {
   ClimbableKind, CoverNode, HazardKind, SurfaceMaterial, TrapSocket, WorldBlueprint, WorldClimbable,
   WorldHazard, WorldPit, WorldPlatform,
@@ -78,6 +80,25 @@ export interface HomeworldRegionHuntRequestV1 {
   regionId: unknown;
   /** Any number; folded to an unsigned 32-bit seed (non-finite → 0). */
   seed: number;
+  /**
+   * A campaign hunt step (`homeworldCampaignActsV1`). When it names a hunt step of
+   * this region, the briefing, Alpha title and campaign condition change; the
+   * terrain never does. Any other value is ignored.
+   */
+  campaignStepId?: unknown;
+  /**
+   * The mount that may carry the hunter (`homeworldHuntRiderForRegionV1`: recruited,
+   * BOND ≥ 50, riding licence). When given, every `mountTrail` segment becomes a
+   * mount zone with a post (`level.mounts`); absent or null → no mounts (no default animal).
+   */
+  rider?: HuntCustomMountRiderV1 | null;
+}
+
+/** Campaign framing of a regional hunt (Homeworld acts V1); null outside the campaign. */
+export interface HomeworldRegionHuntCampaignV1 {
+  stepId: string; actId: string; actTitle: string; stepTitle: string; objective: string;
+  /** Most dishonour marks the step accepts for the trophy to count. */
+  maxDishonour: number;
 }
 
 export interface HomeworldRegionHuntSegmentV1 {
@@ -107,6 +128,8 @@ export interface HomeworldRegionHuntBriefingV1 {
   terrain: readonly HomeworldRegionHuntSegmentV1[];
   controlActionIds: readonly string[];
   debrief: Readonly<Record<HomeworldRegionHuntOutcomeIdV1, { title: string; body: string }>>;
+  /** Campaign act step framing this hunt, or null. */
+  campaign: HomeworldRegionHuntCampaignV1 | null;
 }
 
 export interface HomeworldRegionHuntV1 {
@@ -211,7 +234,11 @@ interface RegionHuntData {
       minTunnelClearance: number; maxSummitY?: number; minPitWidth?: number };
   };
   regions: RegionDef[];
+  /** V1.2 terrain primitives per "region/segment" (dx relative to the segment; see the JSON note). */
+  segmentPrimitives?: Record<string, PrimitiveSpec[]>;
 }
+/** A primitive as authored on a segment: the level primitive minus id/x, plus placement helpers. */
+type PrimitiveSpec = Record<string, unknown> & { kind: string; dx?: number; width?: number; pit?: number; key?: string; plateKey?: string };
 
 /** Parsed tuning data (`app/game/data/homeworldRegionHuntV1.json`). Treat as read-only. */
 export const HOMEWORLD_REGION_HUNT_DATA_V1 = rawData as unknown as RegionHuntData;
@@ -568,6 +595,28 @@ function buildWaters(levelId: string, segments: readonly PlacedSegment[]): HuntC
   })));
 }
 
+/**
+ * The level terrain primitives of the placed segments (`segmentPrimitives`, V1.2): each segment's
+ * `wantsPrimitive` hooks become concrete entries with level-unique ids. A spec with `pit: n` spans
+ * the variant's pit n (skipped when the variant has none); `plateKey` names the plate's `key`.
+ */
+function buildPrimitives(levelId: string, region: RegionDef, segments: readonly PlacedSegment[]): HuntTerrainPrimitiveV1[] {
+  const primitives: HuntTerrainPrimitiveV1[] = [];
+  for (const [index, segment] of segments.entries()) {
+    const specs = D.segmentPrimitives?.[`${region.id}/${segment.kind}`] ?? [];
+    const pits = segment.def.variants[segment.variant].pits ?? [];
+    const idOf = (key: string) => `${levelId}-s${index}-${key}`;
+    for (const [n, spec] of specs.entries()) {
+      const { dx, width, pit, key, plateKey, ...rule } = spec;
+      const span = pit !== undefined ? pits[pit] : dx !== undefined && width !== undefined ? { dx, width } : undefined;
+      if (!span) continue;
+      primitives.push({ ...rule, id: idOf(key ?? `${spec.kind}-${n}`), x: segment.startX + span.dx, width: span.width,
+        ...(plateKey ? { plateId: idOf(plateKey) } : {}) } as unknown as HuntTerrainPrimitiveV1);
+    }
+  }
+  return primitives;
+}
+
 /** The region's Alpha motion; a swimmer lives in the widest water strip that overlaps the arena. */
 function buildBossMotion(region: RegionDef, world: WorldBlueprint, waters: readonly HuntCustomWaterV1[]): HuntCustomBossMotionV1 | undefined {
   const motion = region.bossMotion;
@@ -691,9 +740,28 @@ export function createHomeworldRegionHuntV1(request: HomeworldRegionHuntRequestV
   const region = regionFor(request?.regionId);
   if (!region) return null;
   const seed = normaliseSeed(request.seed);
-  const key = `${region.id}|${seed}`;
+  const step = homeworldCampaignHuntBriefingV1(request.campaignStepId);
+  const campaign = step && step.regionId === region.id ? step : null;
+  const rider = request.rider && typeof request.rider === "object" ? request.rider : null;
+  const key = `${region.id}|${seed}${campaign ? `|${campaign.stepId}` : ""}${rider ? `|${rider.mountId}:${rider.bond}:${rider.sprite}:${rider.name}` : ""}`;
   const cached = cache.get(key);
   if (cached) return cached;
+  if (campaign) {
+    // Same terrain (and level identity) as the plain hunt; only the framing changes.
+    const plain = createHomeworldRegionHuntV1({ regionId: region.id, seed })!;
+    const text = `${campaign.lead}\n\n${plain.mission.briefing}`;
+    const framed: HomeworldRegionHuntV1 = {
+      ...plain,
+      mission: { ...plain.mission, subtitle: `${campaign.actTitle} · ${campaign.stepTitle}`, briefing: text,
+        boss: { ...plain.mission.boss, title: campaign.alphaTitle } },
+      briefing: { ...plain.briefing, subtitle: `${campaign.actTitle} · ${campaign.stepTitle}`, text, alphaTitle: campaign.alphaTitle,
+        campaign: { stepId: campaign.stepId, actId: campaign.actId, actTitle: campaign.actTitle, stepTitle: campaign.stepTitle,
+          objective: campaign.objective, maxDishonour: campaign.maxDishonour } },
+    };
+    if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value as string);
+    cache.set(key, framed);
+    return framed;
+  }
 
   const mission = buildMission(region);
   const host: Required<HuntCustomLevelHostV1> = {
@@ -722,12 +790,17 @@ export function createHomeworldRegionHuntV1(request: HomeworldRegionHuntRequestV
     const id = attempt === 0 ? baseId : `${baseId}-r${attempt}`;
     const world = buildWorld(id, region, segments, !finalAttempt);
     const waters = buildWaters(id, segments);
+    const primitives = buildPrimitives(id, region, segments);
     const bossMotion = buildBossMotion(region, world, waters);
     level = { id, world,
       ...(backdrop ? { backdrop } : {}), ...(roster ? { roster } : {}),
       ...(region.materials ? { materials: { ...region.materials } } : {}),
-      ...(waters.length > 0 ? { terrain: { waters } } : {}),
+      ...(waters.length > 0 || primitives.length > 0 ? { terrain: {
+        ...(waters.length > 0 ? { waters } : {}), ...(primitives.length > 0 ? { primitives } : {}) } } : {}),
       ...(bossMotion ? { bossMotion } : {}) };
+    const mountZones = rider ? segments.flatMap((segment, index) => segment.def.mountTrail
+      ? [homeworldHuntMountZoneV1(`${id}-s${index}-mount`, segment.startX, segment.def.width)] : []) : [];
+    if (rider && mountZones.length > 0) level.mounts = { rider: { ...rider }, zones: mountZones };
     errors = [...validateHuntCustomLevelV1(level, { ...host, waveIds }), ...terrainErrors(level.world)];
     if (errors.length === 0) break;
   }
@@ -748,6 +821,7 @@ export function createHomeworldRegionHuntV1(request: HomeworldRegionHuntRequestV
       const entry = region.text.debrief[outcome] ?? { title: "Chasse terminée", body: "" };
       return [outcome, { title: f(entry.title), body: f(entry.body) }];
     })) as HomeworldRegionHuntBriefingV1["debrief"],
+    campaign: null,
   };
   const hunt: HomeworldRegionHuntV1 = { regionId: region.id, seed, mission, level: level!, briefing, host,
     encounterRun: D.encounterRun, errors };

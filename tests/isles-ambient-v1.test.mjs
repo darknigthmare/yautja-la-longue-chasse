@@ -93,6 +93,9 @@ test('audio: every biome of the archipelago names an existing recorded ambience;
   const biomes = [...new Set([...ARCHIPELAGO.islands.map(i => i.biome), ARCHIPELAGO.chain.biome])];
   for (const biome of biomes) assert.ok(ambiences.has(U.islesAudioAmbienceV1(R.audio, biome, false)), biome);
   assert.equal(U.islesAudioAmbienceV1(R.audio, 'jungle', true), R.audio.ambienceUnderground);
+  // The pine forest has its own cold-forest bed, not the tropical jungle recording.
+  assert.equal(U.islesAudioAmbienceV1(R.audio, 'forêt de pins', false), 'ice');
+  assert.notEqual(U.islesAudioAmbienceV1(R.audio, 'forêt de pins', false), U.islesAudioAmbienceV1(R.audio, 'jungle', false));
   assert.ok(ambiences.has(R.audio.ambienceUnderground) && ambiences.has(R.audio.ambienceDefault));
   assert.equal(U.islesAudioAmbienceV1(R.audio, 'inconnu', false), R.audio.ambienceDefault);
   // The music contexts are entries of the manifest; without a file yet, the mode synthesizes its layer for each.
@@ -118,7 +121,7 @@ test('audio beds: surf by water, jungle louder at night, city quieter at night, 
   assert.ok(at({weather: 'tempete'}).wind > at().wind && at({altitude: 200}).wind > at().wind);
   assert.ok(at({weather: 'pluie'}).rain > 0 && at().rain === 0);
   for (const value of Object.values(at({weather: 'blizzard', altitude: 9999, surround: {water: 9, forest: 9, built: 9}, night: 1}))) assert.ok(value <= 0.25);
-  assert.deepEqual(at({underground: true, weather: 'orage', surround: {water: 1, forest: 1, built: 1}}), {wind: 0, surf: 0, jungle: 0, city: 0, rain: 0});
+  assert.deepEqual(at({underground: true, weather: 'orage', surround: {water: 1, forest: 1, built: 1}}), {wind: 0, surf: 0, jungle: 0, city: 0, rain: 0, pines: 0});
 });
 
 test('audio loops: gain by distance, rounded to steps; pan by side; music by alert with no flapping; gunfire from its alert', () => {
@@ -144,4 +147,15 @@ test('audio loops: gain by distance, rounded to steps; pan by side; music by ale
   assert.equal(U.islesAudioGunfireDelayV1(r, r.gunfire.fromAlert - 1, 0.5), null);
   const delay = U.islesAudioGunfireDelayV1(r, 5, 0.5);
   assert.ok(delay >= r.gunfire.everySeconds[0] && delay <= r.gunfire.everySeconds[1]);
+});
+
+test('audio beds: the pine forest has its own synthesized bed and silences the jungle one', () => {
+  const frame = {surround: {water: 0, forest: 1, built: 0}, weather: 'clair', night: 0, altitude: 0, underground: false};
+  const pine = U.islesAudioBedsV1(R.audio, {...frame, biome: 'forêt de pins'});
+  const jungle = U.islesAudioBedsV1(R.audio, {...frame, biome: 'jungle'});
+  assert.equal(pine.jungle, 0);
+  assert.ok(pine.pines > 0 && pine.pines <= R.audio.beds.pines.max);
+  assert.equal(jungle.pines, 0);
+  assert.ok(jungle.jungle > 0);
+  assert.ok(R.audio.beds.pines.biomes.includes('forêt de pins'));
 });

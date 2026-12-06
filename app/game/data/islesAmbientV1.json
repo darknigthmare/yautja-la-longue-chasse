@@ -25,14 +25,14 @@
   "beamLength": 140,
   "lighthouseMinHeight": 30,
   "moonColor": "#9fb6ff",
-  "moonIntensity": 0.45,
+  "moonIntensity": 0.3, "hemiNightIntensity": 0.16, "hemiSkyNight": "#2a3e70", "hemiGroundNight": "#04060c", "ambientNight": "#3a4f8c", "ambientNightIntensity": 0.06, "poolOpacity": 0.85, "poolRadius": 6, "fogNight": "#0e1422",
   "skyNight": "#070d14",
   "skyDay": "#1d3a40"
  },
  "lod": {"fullRing": 1, "hysteresis": 1, "terrainStep": 2, "crownDetail": 0},
  "audio": {
   "ambienceByBiome": {"jungle": "jungle", "tropical": "jungle", "mangroves et récifs": "ocean", "marais": "swamp", "désert": "desert", "savane": "desert",
-   "toundra": "ice", "volcan": "volcano", "forêt de pins": "jungle", "lande": "swamp", "méditerranéen": "ocean", "quarantaine": "ruins",
+   "toundra": "ice", "volcan": "volcano", "forêt de pins": "ice", "lande": "swamp", "méditerranéen": "ocean", "quarantaine": "ruins",
    "industriel": "ruins", "commercial": "ruins", "métropole": "ruins"},
   "ambienceDefault": "ocean",
   "ambienceUnderground": "fungal",
@@ -41,7 +41,7 @@
    "surf": {"perWater": 0.22, "max": 0.2},
    "jungle": {"perForest": 0.12, "night": 1.25, "max": 0.14},
    "city": {"perBuilt": 0.16, "night": 0.6, "max": 0.14},
-   "rain": {"weather": {"pluie": 0.12, "orage": 0.18, "tempete": 0.16}, "max": 0.18}
+   "pines": {"base": 0.02, "perForest": 0.14, "night": 0.8, "max": 0.14, "biomes": ["for\u00eat de pins"]}, "rain": {"weather": {"pluie": 0.12, "orage": 0.18, "tempete": 0.16}, "max": 0.18}
   },
   "steps": 5,
   "loops": {

@@ -4,6 +4,55 @@
   "encounterRun": 2,
   "encounterRunNote": "Un indice ≡ 2 (mod 3) coupe le paquet écologique de la planète hôte (qui mêle faune, humains et créatures importées) : le moteur joue alors exactement l’archétype nommé par chaque vague, tant que l’identifiant de vague n’appartient à aucune liste de campagne.",
   "maxGenerationAttempts": 12,
+  "segmentPrimitivesNote": "Primitives de terrain (V1.2) posées par segment, clé « région/segment » ; dx relatif au segment. « pit »: n pose la primitive sur la fosse n de la variante (ignorée si elle n’existe pas) ; « key » / « plateKey » relient une porte à sa plaque.",
+  "segmentPrimitives": {
+    "ash-marches/ravine": [{ "kind": "lava-flow", "dx": 640, "width": 140, "damagePerSecond": 22, "cycle": { "periodSeconds": 6, "activeSeconds": 2.5 } }],
+    "ash-marches/coulee": [{ "kind": "lava-flow", "dx": 880, "width": 150, "damagePerSecond": 22, "cycle": { "periodSeconds": 7, "activeSeconds": 3, "phase": 2 } }],
+    "glass-desert/dalles": [{ "kind": "dune-slope", "dx": 200, "width": 500, "rise": 90 }],
+    "glass-desert/conduit": [{ "kind": "sinking-sand", "dx": 300, "width": 260, "sinkPerSecond": 30, "maxSink": 40, "damagePerSecond": 6 }],
+    "glass-desert/erg": [
+      { "kind": "sinking-sand", "dx": 300, "width": 200, "sinkPerSecond": 35, "maxSink": 44, "damagePerSecond": 6 },
+      { "kind": "dune-slope", "dx": 700, "width": 300, "rise": -80 }
+    ],
+    "pillar-jungle/perchoirs": [
+      { "kind": "pillar-column", "dx": 440, "width": 70, "height": 100 },
+      { "kind": "canopy-sway", "dx": 420, "width": 160, "y": 330, "amplitude": 14, "periodSeconds": 5 }
+    ],
+    "pillar-jungle/passerelle": [{ "kind": "canopy-sway", "dx": 60, "width": 160, "y": 290, "amplitude": 18, "periodSeconds": 4 }],
+    "luminous-marshes/chaussee": [{ "kind": "mud-depth-floor", "dx": 40, "width": 230, "depth": 0.6 }],
+    "luminous-marshes/chenal": [{ "kind": "swim-channel", "dx": 20, "width": 200, "depth": 110 }],
+    "storm-chain/cretes": [{ "kind": "wind-gust-zone", "dx": 0, "width": 900, "force": 280, "cycle": { "periodSeconds": 7, "activeSeconds": 2.5 } }],
+    "storm-chain/ravin": [
+      { "kind": "rope-bridge", "pit": 0, "y": 624, "sag": 18 },
+      { "kind": "rope-bridge", "pit": 1, "y": 624, "sag": 18 }
+    ],
+    "leviathan-coast/grotte": [{ "kind": "rising-tide", "dx": 100, "width": 760, "lowDepth": 0, "highDepth": 130, "periodSeconds": 18, "damagePerSecond": 5 }],
+    "leviathan-coast/estran": [{ "kind": "tide-pool", "dx": 380, "width": 160, "depth": 26 }],
+    "thermal-caves/fumerolles": [{ "kind": "low-ceiling", "dx": 360, "width": 360, "clearance": 330 }],
+    "thermal-caves/cheminee": [{ "kind": "steam-updraft", "dx": 240, "width": 60, "lift": 650, "height": 520, "cycle": { "periodSeconds": 5, "activeSeconds": 3 } }],
+    "thermal-caves/puits": [
+      { "kind": "low-ceiling", "dx": 0, "width": 90, "clearance": 300 },
+      { "kind": "steam-updraft", "dx": 600, "width": 60, "lift": 620, "height": 360, "cycle": { "periodSeconds": 5, "activeSeconds": 3 } }
+    ],
+    "thermal-caves/conduite": [{ "kind": "low-ceiling", "dx": 100, "width": 300, "clearance": 150 }],
+    "thermal-caves/salle": [
+      { "kind": "steam-updraft", "dx": 300, "width": 80, "lift": 700, "height": 300, "cycle": { "periodSeconds": 4, "activeSeconds": 2 } },
+      { "kind": "steam-updraft", "dx": 560, "width": 60, "lift": 700, "height": 300, "cycle": { "periodSeconds": 4, "activeSeconds": 2, "phase": 2 } }
+    ],
+    "first-city-ruins/galerie-scellee": [
+      { "kind": "pressure-plate", "key": "plaque", "dx": 20, "width": 60 },
+      { "kind": "sealed-door", "dx": 600, "width": 40, "height": 170, "plateKey": "plaque" }
+    ],
+    "forbidden-reserve/sas": [
+      { "kind": "enclosure-gate", "dx": 300, "width": 30, "height": 220, "liftSeconds": 1.2 },
+      { "kind": "enclosure-gate", "dx": 720, "width": 30, "height": 220, "liftSeconds": 1.2 }
+    ],
+    "forbidden-reserve/enclos": [
+      { "kind": "observation-glass", "dx": 160, "width": 100, "height": 80 },
+      { "kind": "enclosure-gate", "dx": 460, "width": 30, "height": 240, "liftSeconds": 1.5 },
+      { "kind": "observation-glass", "dx": 640, "width": 100, "height": 80 }
+    ]
+  },
   "dishonourPerViolation": 1,
   "allowedHostMissionIds": ["jungle-vey", "ice-cryostalker", "volcano-bad-blood"],
   "allowedHostNote": "Seuls ces trois terrains historiques ont une liste V7 (donc un bestiaire maîtrisable) et aucune branche propre dans le moteur (caméra verticale, gardien).",
@@ -473,12 +522,12 @@
         "failureHint": "Prends de la hauteur sur les corniches, traverse la crevasse par ses saillies et garde la galerie pour rompre une poursuite.",
         "objectives": {
           "scan": { "label": "Lire trois traces du carnivore", "description": "Relève au biomask les trois empreintes froides laissées sur le sentier." },
-          "hunt": { "label": "Disperser la meute", "description": "Abats quatre bêtes du givre avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins le cirque et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser la meute", "description": "Abats quatre bêtes du givre avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins le cirque et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre le seuil du passage", "description": "Traverse le cirque jusqu’à la borne qui marque la sortie du massif." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre un pilier de glace." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -489,7 +538,7 @@
         ],
         "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
         "debrief": {
-          "trophy-taken": { "title": "Trophée de la Couronne", "body": "{ alpha } est tombé et tu as atteint le seuil. Le passage de la { region } est franchi." },
+          "trophy-taken": { "title": "Trophée de la Couronne", "body": "{alpha} est tombé et tu as atteint le seuil. Le passage de la {region} est franchi." },
           "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant le seuil. Le massif garde sa bête ; le sentier reste ouvert." },
           "fallen": {
             "title": "Ramené à la halte",
@@ -1011,12 +1060,12 @@
         "failureHint": "Prends les talus pour voir venir la charge, attends l’accalmie du souffle de cendres et attire {alpha} contre une colonne de basalte.",
         "objectives": {
           "scan": { "label": "Lire trois ornières de la bête", "description": "Relève au biomask les trois empreintes que la cendre protège encore." },
-          "hunt": { "label": "Disperser les fouisseurs", "description": "Abats quatre bêtes des retombées avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins la plaine et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser les fouisseurs", "description": "Abats quatre bêtes des retombées avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins la plaine et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre la borne des Porte-Cendres", "description": "Traverse la plaine jusqu’à la borne qui marque la fin de la piste." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois ornières avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois ornières avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre une colonne de basalte." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -1027,7 +1076,7 @@
         ],
         "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
         "debrief": {
-          "trophy-taken": { "title": "Trophée des Marches", "body": "{ alpha } est tombé et tu as atteint la borne. La piste des convois est sûre jusqu’à la prochaine saison." },
+          "trophy-taken": { "title": "Trophée des Marches", "body": "{alpha} est tombé et tu as atteint la borne. La piste des convois est sûre jusqu’à la prochaine saison." },
           "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant la borne. La cendre recouvrira tes traces ; la piste reste ouverte." },
           "fallen": {
             "title": "Ramené à la halte",
@@ -1493,12 +1542,12 @@
         "failureHint": "Marche sur le sable plutôt que sur le verre, abrite-toi des salves derrière les dalles et attire {alpha} contre un bloc de verre.",
         "objectives": {
           "scan": { "label": "Lire trois traces abritées", "description": "Relève au biomask les trois empreintes que le vent a laissées du côté abrité des dalles." },
-          "hunt": { "label": "Disperser les embusqués", "description": "Abats quatre bêtes des dalles avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins la cuvette et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser les embusqués", "description": "Abats quatre bêtes des dalles avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins la cuvette et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre la citerne du retour", "description": "Traverse la cuvette jusqu’à la citerne qui marque la fin du sentier." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre un bloc de verre." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -1509,9 +1558,9 @@
         ],
         "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
         "debrief": {
-          "trophy-taken": { "title": "Trophée du Désert", "body": "{ alpha } est tombé et tu as atteint la citerne. Le sentier du { region } est franchi." },
+          "trophy-taken": { "title": "Trophée du Désert", "body": "{alpha} est tombé et tu as atteint la citerne. Le sentier du {region} est franchi." },
           "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant la citerne. Le vent effacera tes traces ; le sentier reste ouvert." },
-          "fallen": { "title": "Ramené aux citernes", "body": "Le { region } a eu le dessus. Le Peuple des Citernes t’a ramené au Village des Citernes." }
+          "fallen": { "title": "Ramené aux citernes", "body": "Le {region} a eu le dessus. Le Peuple des Citernes t’a ramené au Village des Citernes." }
         }
       },
       "pit": { "damage": 30, "lethal": false, "label": "la faille vitrifiée" },
@@ -1996,12 +2045,12 @@
         "failureHint": "Garde la hauteur, attends la fin de la rafale avant de sauter et attire {alpha} contre un tronc.",
         "objectives": {
           "scan": { "label": "Lire trois marques de griffes", "description": "Relève au biomask les trois entailles laissées sur les racines et les perchoirs." },
-          "hunt": { "label": "Disperser les bondisseurs", "description": "Abats quatre bêtes des perchoirs avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins la clairière et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser les bondisseurs", "description": "Abats quatre bêtes des perchoirs avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins la clairière et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre le dernier ancrage", "description": "Traverse la clairière jusqu’à l’ancrage qui marque la fin des passerelles." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois marques avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois marques avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre un tronc." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -2012,9 +2061,9 @@
         ],
         "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
         "debrief": {
-          "trophy-taken": { "title": "Trophée des Piliers", "body": "{ alpha } est tombé et tu as atteint le dernier ancrage. Ses perchoirs sont libres pour une saison." },
+          "trophy-taken": { "title": "Trophée des Piliers", "body": "{alpha} est tombé et tu as atteint le dernier ancrage. Ses perchoirs sont libres pour une saison." },
           "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant l’ancrage. Le traqueur garde ses perchoirs ; les passerelles restent ouvertes." },
-          "fallen": { "title": "Ramené aux terrasses", "body": "La { region } a eu le dessus. Les Gardiens des Hautes Branches t’ont hissé jusqu’aux Terrasses." }
+          "fallen": { "title": "Ramené aux terrasses", "body": "La {region} a eu le dessus. Les Gardiens des Hautes Branches t’ont hissé jusqu’aux Terrasses." }
         }
       },
       "pit": { "damage": 34, "lethal": false, "label": "le vide entre les piliers" },
@@ -2505,12 +2554,12 @@
         "failureHint": "Monte sur les racines quand l’eau gonfle, fuis la brume des lucioles qui colle à ta cape et attire {alpha} contre une souche.",
         "objectives": {
           "scan": { "label": "Lire trois rides de l’eau", "description": "Relève au biomask les trois sillages que la bête a laissés entre les racines." },
-          "hunt": { "label": "Disperser les fauves des roseaux", "description": "Abats quatre bêtes des roseaux avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins la mare et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser les fauves des roseaux", "description": "Abats quatre bêtes des roseaux avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins la mare et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre le poste aval", "description": "Traverse la mare jusqu’au poste qui marque la fin de la chaussée." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois rides avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois rides avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre une souche." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -2521,9 +2570,9 @@
         ],
         "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
         "debrief": {
-          "trophy-taken": { "title": "Trophée des Marais", "body": "{ alpha } est tombé et tu as atteint le poste aval. Les Veilleurs ont une disparition de moins à expliquer." },
+          "trophy-taken": { "title": "Trophée des Marais", "body": "{alpha} est tombé et tu as atteint le poste aval. Les Veilleurs ont une disparition de moins à expliquer." },
           "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant le poste aval. L’eau a refermé tes traces ; la chaussée reste ouverte." },
-          "fallen": { "title": "Ramené à la veillée", "body": "Les { region } ont eu le dessus. Les Veilleurs des Eaux Calmes t’ont ramené à la Veillée des Racines." }
+          "fallen": { "title": "Ramené à la veillée", "body": "Les {region} ont eu le dessus. Les Veilleurs des Eaux Calmes t’ont ramené à la Veillée des Racines." }
         }
       },
       "pit": { "damage": 26, "lethal": false, "label": "le chenal profond" },
@@ -2998,12 +3047,12 @@
         "failureHint": "Attends l’accalmie avant chaque saut, quitte les crêtes quand la foudre s’annonce et attire {alpha} contre un rocher.",
         "objectives": {
           "scan": { "label": "Lire trois traces du planeur", "description": "Relève au biomask les trois marques que ses atterrissages ont laissées sur la roche." },
-          "hunt": { "label": "Disperser la meute des crêtes", "description": "Abats quatre bêtes des crêtes avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins l’aire et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser la meute des crêtes", "description": "Abats quatre bêtes des crêtes avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins l’aire et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre la girouette du poste", "description": "Traverse l’aire jusqu’à la girouette qui marque la fin des ponts." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre un rocher." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -3014,9 +3063,9 @@
         ],
         "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
         "debrief": {
-          "trophy-taken": { "title": "Trophée des Orages", "body": "{ alpha } est tombé et tu as atteint la girouette. Les ponts de la { region } sont franchis." },
+          "trophy-taken": { "title": "Trophée des Orages", "body": "{alpha} est tombé et tu as atteint la girouette. Les ponts de la {region} sont franchis." },
           "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant la girouette. Le vent garde son planeur ; les ponts restent ouverts." },
-          "fallen": { "title": "Ramené au refuge", "body": "La { region } a eu le dessus. Les Veilleurs des Crêtes t’ont ramené au Refuge des Trois Vents." }
+          "fallen": { "title": "Ramené au refuge", "body": "La {region} a eu le dessus. Les Veilleurs des Crêtes t’ont ramené au Refuge des Trois Vents." }
         }
       },
       "pit": { "damage": 36, "lethal": false, "label": "le ravin" },
@@ -3511,12 +3560,12 @@
             "label": "Lire trois traces au-dessus du ressac",
             "description": "Relève au biomask les trois marques laissées entre la laisse d’algues et la falaise."
           },
-          "hunt": { "label": "Disperser les traqueurs des récifs", "description": "Abats quatre bêtes du ressac avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins la grève et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser les traqueurs des récifs", "description": "Abats quatre bêtes du ressac avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins la grève et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre le poste côtier", "description": "Traverse la grève jusqu’au poste qui marque la fin de la corniche." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre un rocher du rivage." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -3527,9 +3576,9 @@
         ],
         "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
         "debrief": {
-          "trophy-taken": { "title": "Trophée de la Côte", "body": "{ alpha } est tombé et tu as atteint le poste côtier. Le rivage a vu un chasseur tenir face à la marée." },
+          "trophy-taken": { "title": "Trophée de la Côte", "body": "{alpha} est tombé et tu as atteint le poste côtier. Le rivage a vu un chasseur tenir face à la marée." },
           "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant le poste côtier. La marée a couvert tes traces ; la corniche reste ouverte." },
-          "fallen": { "title": "Ramené au port", "body": "La { region } a eu le dessus. Les Maisons du Rivage t’ont ramené au Port des Marées Longues." }
+          "fallen": { "title": "Ramené au port", "body": "La {region} a eu le dessus. Les Maisons du Rivage t’ont ramené au Port des Marées Longues." }
         }
       },
       "pit": { "damage": 28, "lethal": false, "label": "la crique" },
@@ -4006,12 +4055,12 @@
         "failureHint": "Compte les cycles des évents avant de passer, guette la vibration qui précède chaque jet et attire {alpha} contre une colonne de basalte.",
         "objectives": {
           "scan": { "label": "Lire trois dépôts de la bête", "description": "Relève au biomask les trois dépôts et vibrations qu’elle a laissés le long des conduites." },
-          "hunt": { "label": "Disperser les tiques des conduites", "description": "Abats quatre bêtes des conduites avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins la caverne et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser les tiques des conduites", "description": "Abats quatre bêtes des conduites avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins la caverne et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre la poche fraîche", "description": "Traverse la caverne jusqu’à la poche fraîche qui marque la sortie de la galerie." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois dépôts avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois dépôts avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre une colonne de basalte." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -4022,9 +4071,9 @@
         ],
         "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
         "debrief": {
-          "trophy-taken": { "title": "Trophée des Grottes", "body": "{ alpha } est tombé et tu as atteint la poche fraîche. La galerie des { region } est franchie." },
+          "trophy-taken": { "title": "Trophée des Grottes", "body": "{alpha} est tombé et tu as atteint la poche fraîche. La galerie des {region} est franchie." },
           "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant la poche fraîche. Les vapeurs gardent leur bête ; la galerie reste ouverte." },
-          "fallen": { "title": "Ramené à l’enclave", "body": "Les { region } ont eu le dessus. Les Artisans de la Roche Chaude t’ont ramené à l’Enclave des Forges Basses." }
+          "fallen": { "title": "Ramené à l’enclave", "body": "Les {region} ont eu le dessus. Les Artisans de la Roche Chaude t’ont ramené à l’Enclave des Forges Basses." }
         }
       },
       "pit": { "damage": 34, "lethal": false, "label": "le puits de fumerolle" },
@@ -4487,12 +4536,12 @@
         "failureHint": "Passe entre deux balayages de sentinelle, évite les dalles descellées et attire {alpha} contre un bloc de maçonnerie.",
         "objectives": {
           "scan": { "label": "Lire trois traces dans les gravats", "description": "Relève au biomask les trois empreintes que la bête a laissées entre les stèles." },
-          "hunt": { "label": "Disperser les rampants de pierre", "description": "Abats quatre bêtes des gravats avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins le parvis et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser les rampants de pierre", "description": "Abats quatre bêtes des gravats avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins le parvis et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre le seuil du camp", "description": "Traverse le parvis jusqu’au seuil qui marque le retour au camp." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre un bloc de maçonnerie." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -4974,12 +5023,12 @@
         "failureHint": "Traverse entre deux balayages, garde tes distances avec la flore échappée et attire {alpha} contre un bloc de l’enceinte.",
         "objectives": {
           "scan": { "label": "Lire trois traces de l’évasion", "description": "Relève au biomask les trois traces laissées entre l’enclos et les passerelles." },
-          "hunt": { "label": "Disperser les évadés", "description": "Abats quatre créatures évadées avant qu’elles ne rejoignent { alpha }." },
-          "boss": { "label": "Affronter { alpha }", "description": "Rejoins l’enclos et prends le trophée de la région sur son maître." },
+          "hunt": { "label": "Disperser les évadés", "description": "Abats quatre créatures évadées avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins l’enclos et prends le trophée de la région sur son maître." },
           "extract": { "label": "Atteindre le poste des Gardiens", "description": "Traverse l’enclos jusqu’au poste qui marque la fin de la galerie." }
         },
         "honourRules": {
-          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer { alpha }." },
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer {alpha}." },
           "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre un bloc de l’enceinte." },
           "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
         },
@@ -4990,9 +5039,9 @@
         ],
         "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
         "debrief": {
-          "trophy-taken": { "title": "Trophée de la Réserve", "body": "{ alpha } est tombé et tu as atteint le poste. Les Gardiens du Confinement consignent sa fin." },
-          "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant le poste. L’évadé reste dans la { region } ; la galerie reste ouverte." },
-          "fallen": { "title": "Ramené au poste", "body": "La { region } a eu le dessus. Les Gardiens du Confinement t’ont ramené au Poste des Gardiens de Réserve." }
+          "trophy-taken": { "title": "Trophée de la Réserve", "body": "{alpha} est tombé et tu as atteint le poste. Les Gardiens du Confinement consignent sa fin." },
+          "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant le poste. L’évadé reste dans la {region} ; la galerie reste ouverte." },
+          "fallen": { "title": "Ramené au poste", "body": "La {region} a eu le dessus. Les Gardiens du Confinement t’ont ramené au Poste des Gardiens de Réserve." }
         }
       },
       "pit": { "damage": 30, "lethal": false, "label": "la fosse d’enclos" },

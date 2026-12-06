@@ -32,6 +32,10 @@ export interface HomeworldRegionHuntV1Props {
   /** A region with an authored hunt (`homeworldRegionHuntRegionIdsV1()`); others show a refusal plate. */
   regionId: string;
   seed: number;
+  /** Campaign hunt step (Homeworld acts V1) framing this hunt; absent outside the campaign. */
+  campaignStepId?: string | null;
+  /** Mount for the region's mount trail (`homeworldHuntRiderForRegionV1`); null/absent → on foot only. */
+  rider?: import("./systems/huntCustomLevelV1").HuntCustomMountRiderV1 | null;
   loadout: Loadout;
   inventory: PlayerInventory;
   appearance: HunterAppearance;
@@ -72,8 +76,8 @@ type Phase = "briefing" | "hunt" | "debrief";
 
 /** See {@link HomeworldRegionHuntV1Props}. */
 export function HomeworldRegionHuntV1(props: HomeworldRegionHuntV1Props) {
-  const { regionId, seed, onComplete, onExit } = props;
-  const hunt = useMemo(() => createHomeworldRegionHuntV1({ regionId, seed }), [regionId, seed]);
+  const { regionId, seed, onComplete, onExit, campaignStepId, rider } = props;
+  const hunt = useMemo(() => createHomeworldRegionHuntV1({ regionId, seed, campaignStepId, rider }), [regionId, seed, campaignStepId, rider]);
   const [phase, setPhase] = useState<Phase>("briefing");
   const [result, setResult] = useState<HomeworldRegionHuntResultV1 | null>(null);
   const settled = useRef(false);
@@ -145,6 +149,9 @@ export function HomeworldRegionHuntV1(props: HomeworldRegionHuntV1Props) {
             <dd>{result.trophyId ? briefing.trophyName : "Non pris"}</dd></div>
           <div data-dishonour={result.dishonour}><dt>Marques de déshonneur</dt>
             <dd>{result.dishonour === 0 ? "Aucune" : result.dishonour}</dd></div>
+          {briefing.campaign && <div data-homeworld-campaign-result={briefing.campaign.stepId}><dt>{briefing.campaign.actTitle}</dt>
+            <dd>{result.outcome === "trophy-taken" && result.dishonour <= briefing.campaign.maxDishonour
+              ? `${briefing.campaign.stepTitle} : condition remplie` : `${briefing.campaign.stepTitle} : étape encore ouverte`}</dd></div>}
         </dl>
         <div className={styles.actions}>
           <button type="button" className={styles.primary} data-homeworld-region-hunt-continue onClick={report} autoFocus>Reprendre le sentier</button>
@@ -160,7 +167,9 @@ export function HomeworldRegionHuntV1(props: HomeworldRegionHuntV1Props) {
         <h2 className={styles.title}>{briefing.title}</h2>
         <p className={styles.subtitle}>{briefing.subtitle}</p>
       </header>
-      <p className={styles.lead}>{briefing.text}</p>
+      {briefing.campaign && <p className={styles.lead} data-homeworld-campaign-hunt={briefing.campaign.stepId}>
+        <strong>Acte de campagne · {briefing.campaign.actTitle}</strong> — {briefing.campaign.stepTitle}. Condition : {briefing.campaign.objective}</p>}
+      <p className={styles.lead} style={{ whiteSpace: "pre-line" }}>{briefing.text}</p>
       <div className={styles.trail} role="img"
         aria-label={`Relevé du sentier : ${briefing.terrain.map((segment) => segment.label).join(", ")}`}>
         {briefing.terrain.map((segment, index) => <div key={index} className={styles.section} data-section={segment.kind}

@@ -5,13 +5,15 @@
 export interface IslesAudioBedRuleV1 {
   base?: number; perAltitude?: number; perWater?: number; perForest?: number; perBuilt?: number;
   weather?: Record<string, number>; night?: number; max: number;
+  /** Biomes where this bed plays (and the jungle bed is silenced): the pine forest bed. */
+  biomes?: string[];
 }
 
 export interface IslesAudioRulesV1 {
   ambienceByBiome: Record<string, string>;
   ambienceDefault: string;
   ambienceUnderground: string;
-  beds: {wind: IslesAudioBedRuleV1; surf: IslesAudioBedRuleV1; jungle: IslesAudioBedRuleV1; city: IslesAudioBedRuleV1; rain: IslesAudioBedRuleV1};
+  beds: {wind: IslesAudioBedRuleV1; surf: IslesAudioBedRuleV1; jungle: IslesAudioBedRuleV1; city: IslesAudioBedRuleV1; rain: IslesAudioBedRuleV1; pines: IslesAudioBedRuleV1};
   /** Loop gains are rounded to this many steps (a step change cross-fades the loop). */
   steps: number;
   loops: Record<"vehicle" | "helicopter", {near: number; far: number; gain: number}>;
@@ -25,7 +27,7 @@ export interface IslesAudioRulesV1 {
 /** Shares 0..1 of the tiles sampled around the hunter. */
 export interface IslesAudioSurroundV1 { water: number; forest: number; built: number }
 
-export interface IslesAudioBedsV1 { wind: number; surf: number; jungle: number; city: number; rain: number }
+export interface IslesAudioBedsV1 { wind: number; surf: number; jungle: number; city: number; rain: number; pines: number }
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, Number.isFinite(n) ? n : 0));
 
@@ -36,17 +38,20 @@ export function islesAudioAmbienceV1(rules: IslesAudioRulesV1, biome: string, un
 }
 
 /** Gains of the synthesized beds: wind by altitude and weather, surf by water nearby, jungle by forest (louder at night),
- * city by buildings (quieter at night), rain by weather. Below or inside: silence. */
-export function islesAudioBedsV1(rules: IslesAudioRulesV1, at: {surround: IslesAudioSurroundV1; weather: string; night: number; altitude: number; underground: boolean}): IslesAudioBedsV1 {
-  if (at.underground) return {wind: 0, surf: 0, jungle: 0, city: 0, rain: 0};
+ * city by buildings (quieter at night), rain by weather; in a pine biome (beds.pines.biomes) the forest share feeds the
+ * pines bed (wind in needles) instead of the jungle one. Below or inside: silence. */
+export function islesAudioBedsV1(rules: IslesAudioRulesV1, at: {surround: IslesAudioSurroundV1; weather: string; night: number; altitude: number; underground: boolean; biome?: string}): IslesAudioBedsV1 {
+  if (at.underground) return {wind: 0, surf: 0, jungle: 0, city: 0, rain: 0, pines: 0};
   const b = rules.beds, s = at.surround, night = clamp01(at.night);
   const cap = (rule: IslesAudioBedRuleV1, value: number) => Math.max(0, Math.min(rule.max, value));
   const wind = cap(b.wind, (b.wind.base ?? 0) + (b.wind.perAltitude ?? 0) * Math.max(0, at.altitude) + (b.wind.weather?.[at.weather] ?? 0));
   const surf = cap(b.surf, (b.surf.perWater ?? 0) * clamp01(s.water));
-  const jungle = cap(b.jungle, (b.jungle.perForest ?? 0) * clamp01(s.forest) * (1 + ((b.jungle.night ?? 1) - 1) * night));
+  const piny = !!at.biome && !!b.pines?.biomes?.includes(at.biome);
+  const jungle = piny ? 0 : cap(b.jungle, (b.jungle.perForest ?? 0) * clamp01(s.forest) * (1 + ((b.jungle.night ?? 1) - 1) * night));
+  const pines = piny ? cap(b.pines, (b.pines.base ?? 0) + (b.pines.perForest ?? 0) * clamp01(s.forest) * (1 + ((b.pines.night ?? 1) - 1) * night)) : 0;
   const city = cap(b.city, (b.city.perBuilt ?? 0) * clamp01(s.built) * (1 + ((b.city.night ?? 1) - 1) * night));
   const rain = cap(b.rain, b.rain.weather?.[at.weather] ?? 0);
-  return {wind, surf, jungle, city, rain};
+  return {wind, surf, jungle, city, rain, pines};
 }
 
 /** Gain of a loop at a distance: full under `near`, linear down to zero at `far`. */

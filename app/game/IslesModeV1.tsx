@@ -535,6 +535,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let rotation = 0, zoom = cameraTuning.defaultZoom, yaw = viewBasisV1(0, cameraTuning).yaw, zoomShown = cameraTuning.zoomHalfHeights[zoom];
     let lead = {x: 0, z: 0}, thermal = false, frames = 0, fps = 0, fpsAt = performance.now(), lastHud = 0;
     let acc = 0, last = performance.now(), raf = 0, stopped = false, seconds = 0;
+    /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
+    let qaWeather: string | null = null;
 
     const down = (event: KeyboardEvent) => {
       sound.gesture();
@@ -618,7 +620,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         living.weather = islesWeatherAtV1(weatherRules, climates.get(islandId) ?? "", worldHour(), seed,
           {altitude: actor.y, snowLine: livingJson.relief.islands[islandId as keyof typeof livingJson.relief.islands]?.snowLine,
             // Below or inside, no rain nor wind: the air is still.
-            forceType: inside ? "clair" : islesEventWeatherV1(living.events, islandId)});
+            forceType: inside ? "clair" : qaWeather ?? islesEventWeatherV1(living.events, islandId)});
         const w = living.weather;
         const before = living.vehicles;
         // Drivers who saw the hunter: a frightened one speeds away, one who fights or lies dead at the wheel stops (an aircraft flies on).
@@ -1367,6 +1369,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         kind, actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(),
         audio: () => sound.report(), setLod: (on: boolean) => scene.setLod(on),
         // Forward only: jumps the clock of the world to the next `hour` (the night captures of scripts/qa-isles-helicopter-audio-night-v1.mjs).
+        forceWeather: (type: string | null) => { qaWeather = type; return type; },
         setHour: (hour: number) => { seconds += (((hour - worldHour()) % 24) + 24) % 24 * freeRules.clock.realSecondsPerHour; return worldHour() % 24; },
         timing: (reset = false) => { const copy = {...timing}; if (reset) for (const key of Object.keys(timing)) delete timing[key]; return copy; }, rotation: () => rotation,
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},
@@ -1452,7 +1455,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   const ariaLabel = kind === "reverse" ? reverseDef.island + ", vue isométrique de la Chasse inversée" : kind === "free" ? "Verdant en chasse libre, vue isométrique" : kind === "world" ? "Archipel entier, vue isométrique" : "Île de test, vue isométrique";
   return <div className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-thermal={hud?.thermal ? "on" : "off"}>
     <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel} />
-    {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
+    {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
       style={{"--isles-fog": String(hud.world.fog)} as CSSProperties} /> : null}
     <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
     {r?.rain ? <div className={styles.rain} aria-hidden="true" /> : null}

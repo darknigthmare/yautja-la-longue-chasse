@@ -6,7 +6,7 @@ import {
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, OrthographicCamera, PCFSoftShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
-  BackSide, DoubleSide, Fog, PointLight, AdditiveBlending, OctahedronGeometry,
+  BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -462,9 +462,16 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[] }
   // Night: lit windows, lamp heads and lighthouse beams, shown when the night factor passes `lightsOn`.
   const windowMaterial = new MeshBasicMaterial({color: NIGHT.windowColor}), lampMaterial = new MeshBasicMaterial({color: NIGHT.lampColor});
-  const poolMaterial = new MeshBasicMaterial({color: NIGHT.lampColor, transparent: true, opacity: 0.22, depthWrite: false, blending: AdditiveBlending});
+  // Soft-edged pool: a radial alpha falloff (generated, no file) on the disc, bright under the lamp and fading to nothing.
+  const poolSize = 64, poolPixels = new Uint8Array(poolSize * poolSize * 4);
+  for (let py = 0; py < poolSize; py += 1) for (let px = 0; px < poolSize; px += 1) {
+    const r = Math.hypot(px + 0.5 - poolSize / 2, py + 0.5 - poolSize / 2) / (poolSize / 2), a = Math.max(0, 1 - r) ** 1.8;
+    poolPixels.set([255, 255, 255, Math.round(255 * a)], (py * poolSize + px) * 4);
+  }
+  const poolTexture = new DataTexture(poolPixels, poolSize, poolSize, RGBAFormat); poolTexture.needsUpdate = true;
+  const poolMaterial = new MeshBasicMaterial({color: NIGHT.lampColor, map: poolTexture, transparent: true, opacity: NIGHT.poolOpacity, depthWrite: false, blending: AdditiveBlending});
   const beamMaterial = new MeshBasicMaterial({color: NIGHT.beamColor, transparent: true, opacity: 0.3, depthWrite: false, blending: AdditiveBlending, side: DoubleSide});
-  const windowGeometry = new BoxGeometry(1, 1, 1), lampGeometry = new OctahedronGeometry(0.45, 0), poolGeometry = new CylinderGeometry(4, 4, 0.05, 10, 1, true);
+  const windowGeometry = new BoxGeometry(1, 1, 1), lampGeometry = new OctahedronGeometry(0.45, 0), poolGeometry = new CylinderGeometry(NIGHT.poolRadius, NIGHT.poolRadius, 0.05, 12, 1, false);
   const beamGeometry = new ConeGeometry(9, NIGHT.beamLength, 12, 1, true); beamGeometry.rotateZ(Math.PI / 2); beamGeometry.translate(NIGHT.beamLength / 2, 0, 0);
   const farCrownGeometry = new OctahedronGeometry(1, LOD.crownDetail);
   let lightsShown = false;
@@ -766,10 +773,12 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     // and the sea is hidden.
     renderer.shadowMap.autoUpdate = !look || !sun.shadow.map;
     sea.visible = !look;
-    hemi.color.set(look ? look.hemiSky : "#dfeee6");
-    hemi.groundColor.set(look ? look.hemiGround : "#3b4a32");
-    ambient.color.set(look ? look.ambient : "#ffffff");
-    ambient.intensity = look ? look.ambientIntensity : 0.15;
+    // On the surface the fill lights drift to a deep moonlit blue by night, so the scene reads blue-black instead of grey.
+    const nf = state.nightFactor ?? (state.night ? 1 : 0);
+    if (look) hemi.color.set(look.hemiSky); else hemi.color.set("#dfeee6").lerp(nightTint.set(NIGHT.hemiSkyNight), nf);
+    if (look) hemi.groundColor.set(look.hemiGround); else hemi.groundColor.set("#3b4a32").lerp(nightTint.set(NIGHT.hemiGroundNight), nf);
+    if (look) ambient.color.set(look.ambient); else ambient.color.set("#ffffff").lerp(nightTint.set(NIGHT.ambientNight), nf);
+    ambient.intensity = look ? look.ambientIntensity : 0.15 + (NIGHT.ambientNightIntensity - 0.15) * nf;
     if (!under || !look) {
       lamp.intensity = 0; lavaGlow.intensity = 0; fog.near = 1e6; fog.far = 2e6;
       uniforms.uIslesUnder.value = [0, 0, 0, 0];
@@ -806,7 +815,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   }
 
   let cssWidth = 1, cssHeight = 1, cutEnabled = true;
-  const moonColor = new Color(), skyColor = new Color(), nightSky = new Color();
+  const moonColor = new Color(), skyColor = new Color(), nightSky = new Color(), nightTint = new Color();
   const toCam = new Vector3(), right = new Vector3(), screenUp = new Vector3();
 
   function render(state: IslesViewStateV1) {
@@ -833,7 +842,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     sea.material.color.set(state.thermal ? "#0a1a4a" : "#2a6f86");
     // Day to night through the twilights: the sun gives way to a pale blue moon, the lights come on past `lightsOn`.
     const nightFactor = state.nightFactor ?? (state.night ? 1 : 0);
-    hemi.intensity = 1.1 + (0.3 - 1.1) * nightFactor;
+    hemi.intensity = 1.1 + (NIGHT.hemiNightIntensity - 1.1) * nightFactor;
     sun.intensity = 1.8 + (NIGHT.moonIntensity - 1.8) * nightFactor;
     sun.color.set("#fff1d6").lerp(moonColor.set(NIGHT.moonColor), nightFactor);
     renderer.setClearColor(skyColor.set(NIGHT.skyDay).lerp(nightSky.set(NIGHT.skyNight), nightFactor));

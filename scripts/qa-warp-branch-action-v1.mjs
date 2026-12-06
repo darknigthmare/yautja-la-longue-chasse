@@ -3,7 +3,7 @@
  * (WarpEpochsPanelV165 → WarpBranchActionChooserV1 → lazy WarpBranchActionHandoffV1 →
  * WarpBranchActionV1 canvas → writes through the button reducers), served from an
  * esbuild bundle of tests/browser/warp-branch-action-v1.fixture.tsx.
- * Keyboard only. At most 7 screenshots in production/qa/evidence/warp-realtime-v1-20261206/.
+ * Keyboard only. At most 9 screenshots in production/qa/evidence/warp-realtime-v1-20261206/ (QA_OUT overrides the folder).
  * Usage: node scripts/qa-warp-branch-action-v1.mjs   (QA_SHOTS=03,04 re-shoots only those files)
  */
 import assert from "node:assert/strict";
@@ -18,7 +18,7 @@ import { build } from "esbuild";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicRoot = resolve(root, "public");
-const out = resolve(root, "production/qa/evidence/warp-realtime-v1-20261206");
+const out = resolve(root, process.env.QA_OUT ?? "production/qa/evidence/warp-realtime-v1-20261206");
 const bundle = await build({ absWorkingDir: root, entryPoints: ["tests/browser/warp-branch-action-v1.fixture.tsx"], bundle: true,
   platform: "browser", format: "iife", jsx: "automatic", outfile: "warp-action.js", write: false, logLevel: "warning",
   define: { "process.env.NODE_ENV": '"development"' },
@@ -140,6 +140,26 @@ try {
   await shot("07-w03-duel.png", "[data-warp-action-v1]");
   report.steps.push({ step: "w03-duel", mode: await live.getAttribute("data-warp-action-mode-live"),
     encounter: await page.evaluate(() => window.__warpActionQa.writes.at(-1)?.branchVisitState["W-03"]?.branchEncounter) });
+
+  // 8. W-04 plains duel: the hunter steps to the far flank so both depths show.
+  if (!only.length || only.some((prefix) => "08-w04-duel.png".startsWith(prefix))) {
+    await open("w04-duel", "encounter"); await start("encounter");
+    await walkTo(8, { label: "Engager" }); await page.keyboard.press("KeyE"); await page.waitForTimeout(1500);
+    await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(900);
+    await shot("08-w04-duel.png", "[data-warp-action-v1]");
+    report.steps.push({ step: "w04-duel", mode: await live.getAttribute("data-warp-action-mode-live"),
+      encounter: await page.evaluate(() => window.__warpActionQa.writes.at(-1)?.branchVisitState["W-04"]?.branchEncounter) });
+  }
+
+  // 9. W-05 air duel (altitude lanes).
+  if (!only.length || only.some((prefix) => "09-w05-duel.png".startsWith(prefix))) {
+    await open("w05-duel", "encounter"); await start("encounter");
+    await walkTo(8, { label: "Décoller" }); await page.keyboard.press("KeyE"); await page.waitForTimeout(1500);
+    await page.keyboard.press("ArrowUp"); await page.waitForTimeout(900);
+    await shot("09-w05-duel.png", "[data-warp-action-v1]");
+    report.steps.push({ step: "w05-duel", mode: await live.getAttribute("data-warp-action-mode-live"),
+      encounter: await page.evaluate(() => window.__warpActionQa.writes.at(-1)?.branchVisitState["W-05"]?.branchEncounter) });
+  }
   await context.close();
 } catch (error) {
   report.errors.push(`fatal: ${error?.stack ?? error}`);

@@ -88,6 +88,8 @@
 .weather[data-weather="tempete-de-sable"] { background-color: rgb(196 160 96 / calc(var(--isles-fog, 0) * 0.6)); }
 .weather[data-weather="cendres"] { background-color: rgb(90 86 84 / calc(var(--isles-fog, 0) * 0.55)); }
 .weather[data-weather="canicule"] { background-color: rgb(255 214 150 / 0.08); }
+/* By night the fog and precipitation veil is a deep blue-black, not a pale grey wash. */
+.weather[data-night="1"] { background-color: rgb(14 20 34 / calc(var(--isles-fog, 0) * 0.6)); }
 .weather[data-flash="1"] { background-color: rgb(255 255 255 / 0.45); transition: none; }
 @keyframes islesRain { to { background-position: -60px 220px; } }
 @keyframes islesSnow { to { background-position: 20px 46px; } }

@@ -1,4 +1,4 @@
-import type { HuntCustomBossMotionV1, HuntCustomEscortV1 } from "./huntCustomLevelV1";
+import type { HuntCustomBossMotionV1, HuntCustomEscortV1, HuntTerrainCycleV1, HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
 
 /**
  * Pure state machines of the hosted-level V1.1 gameplay extensions, stepped by
@@ -283,4 +283,254 @@ export function stepHuntBossMotionV1(
   if (state.phase === "surfaced" && !state.struck) { strike = true; state = { ...state, struck: true }; }
   const phase = state.phase as keyof typeof t.vulnerability;
   return { state, lift, vulnerability: t.vulnerability[phase], steerToX: null, hold: state.phase === "surfaced", strike, events };
+}
+
+// --- terrain primitives (V1.2) ------------------------------------------------
+
+/**
+ * Terrain state of a hosted level; plain data, never mutated. Doors and gates latch open:
+ * once triggered they never close again, so a level cannot lock the hunter out.
+ */
+export interface HuntTerrainStateV1 {
+  /** Door/gate id → `elapsed` when it started opening. */
+  openedAt: Readonly<Record<string, number>>;
+  /** Plates already pressed (each announces once). */
+  pressedPlateIds: readonly string[];
+  /** How deep the hunter's feet are in sinking sand, px. */
+  sink: number;
+  sinkZoneId: string | null;
+}
+
+export type HuntTerrainEventV1 = "plate-pressed" | "door-opened" | "gate-opened" | "sink-max" | "gust";
+
+/** The hunter body as the step sees it (world px; `grounded` from the host's collision sweep). */
+export interface HuntTerrainBodyV1 { x: number; y: number; width: number; height: number; grounded: boolean; velocityX: number }
+
+/** A closed barrier: the hunter may not overlap `[x, x + width]` below `topY`. */
+export interface HuntTerrainBarrierV1 { id: string; x: number; width: number; topY: number }
+
+/** What the host applies to the hunter this step. Multipliers are 1 and the rest null/0 when nothing applies. */
+export interface HuntTerrainFrameV1 {
+  state: HuntTerrainStateV1;
+  /** Scale of this step's own horizontal displacement (≤ 1). */
+  movementMultiplier: number;
+  /** Scale of a jump that starts this step. */
+  jumpMultiplier: number;
+  /** Wind, px/s, added to the horizontal displacement. */
+  pushX: number;
+  /** Updraft: the hunter rises at least this fast (px/s); null outside a live column. */
+  liftSpeed: number | null;
+  /** Water: the hunter falls at most this fast (px/s); null outside deep water. */
+  fallCap: number | null;
+  /** Lowest ceiling y over the hunter; null when none. */
+  ceilingY: number | null;
+  damagePerSecond: number;
+  barriers: HuntTerrainBarrierV1[];
+  /** px the swaying canopy under the hunter moved this step. */
+  carryX: number;
+  /** Drawn depth of the hunter's feet in sand or mud, px. */
+  footDepth: number;
+  events: HuntTerrainEventV1[];
+}
+
+/** Tuning of the primitive rules, gathered so balance changes stay in one place. */
+export const HUNT_TERRAIN_TUNING_V1 = {
+  /** Feet within this many px of the floor line count as "on the floor". */
+  floorContact: 4,
+  sandMaxSlow: 0.65, sandMaxJumpLoss: 0.5, sandReleasePerSecondFactor: 3,
+  mudSlowPerDepth: 0.55, mudJumpLossPerDepth: 0.35, mudFootDepthPerDepth: 28,
+  windGroundFactor: 0.45,
+  tideMaxSlow: 0.5, tideDrownAt: 0.8,
+  tidePoolMultiplier: 0.72,
+  swimMultiplier: 0.75, swimFallCap: 140,
+  duneMaxSlow: 0.35,
+  gateTriggerReach: 180,
+  doorOpenSeconds: 0.6,
+} as const;
+
+/**
+ * A fresh terrain state.
+ *
+ * @example
+ * let terrain = createHuntTerrainStateV1();
+ */
+export function createHuntTerrainStateV1(): HuntTerrainStateV1 {
+  return { openedAt: {}, pressedPlateIds: [], sink: 0, sinkZoneId: null };
+}
+
+/**
+ * True while a cycle's active window is on (always true without a cycle).
+ *
+ * @example
+ * huntTerrainCycleActiveV1({ periodSeconds: 6, activeSeconds: 2 }, 1) // true
+ */
+export function huntTerrainCycleActiveV1(cycle: HuntTerrainCycleV1 | undefined, elapsed: number): boolean {
+  if (!cycle) return true;
+  const t = ((elapsed + (cycle.phase ?? 0)) % cycle.periodSeconds + cycle.periodSeconds) % cycle.periodSeconds;
+  return t < cycle.activeSeconds;
+}
+
+/**
+ * Water height of a rising tide above the floor at `elapsed` (low at 0, high at half a period).
+ *
+ * @example
+ * huntTerrainTideLevelV1(tide, tide.periodSeconds / 2) === tide.highDepth // true
+ */
+export function huntTerrainTideLevelV1(tide: { lowDepth: number; highDepth: number; periodSeconds: number }, elapsed: number): number {
+  const wave = 0.5 - 0.5 * Math.cos((2 * Math.PI * elapsed) / tide.periodSeconds);
+  return Math.round((tide.lowDepth + (tide.highDepth - tide.lowDepth) * wave) * 1000) / 1000;
+}
+
+/**
+ * Horizontal sway offset of a canopy walk at `elapsed`, px.
+ *
+ * @example
+ * const dx = huntTerrainCanopyOffsetV1(canopy, state.elapsed);
+ */
+export function huntTerrainCanopyOffsetV1(canopy: { amplitude: number; periodSeconds: number }, elapsed: number): number {
+  return canopy.amplitude * Math.sin((2 * Math.PI * elapsed) / canopy.periodSeconds);
+}
+
+/**
+ * How far a door or gate has opened, 0 (closed) to 1 (open), at `elapsed`.
+ *
+ * @example
+ * const lifted = huntTerrainOpenProgressV1(terrain, gate, state.elapsed) * gate.height;
+ */
+export function huntTerrainOpenProgressV1(state: HuntTerrainStateV1, primitive: HuntTerrainPrimitiveV1, elapsed: number): number {
+  const at = state.openedAt[primitive.id];
+  if (at === undefined) return 0;
+  const seconds = primitive.kind === "enclosure-gate" ? primitive.liftSeconds : HUNT_TERRAIN_TUNING_V1.doorOpenSeconds;
+  return clamp01((elapsed - at) / seconds);
+}
+
+/**
+ * One fixed step of every terrain primitive against the hunter. Pure: the host applies the frame
+ * (scales the step's displacement, adds wind and canopy carry, lifts, caps falls and the head,
+ * pushes the hunter out of closed barriers, accumulates damage).
+ *
+ * @example
+ * const frame = stepHuntTerrainV1(terrain, level.terrain.primitives, { body, floorY, elapsed, deltaSeconds: 1 / 60 });
+ * terrain = frame.state;
+ */
+export function stepHuntTerrainV1(
+  previous: HuntTerrainStateV1,
+  primitives: readonly HuntTerrainPrimitiveV1[],
+  input: { body: HuntTerrainBodyV1; floorY: number; elapsed: number; deltaSeconds: number },
+): HuntTerrainFrameV1 {
+  const t = HUNT_TERRAIN_TUNING_V1;
+  const { body, floorY, elapsed, deltaSeconds } = input;
+  const cx = body.x + body.width / 2;
+  const feetY = body.y + body.height;
+  const onFloor = body.grounded && Math.abs(feetY - floorY) <= t.floorContact;
+  const inside = (p: { x: number; width: number }) => cx >= p.x && cx <= p.x + p.width;
+  const overlapping = (p: { x: number; width: number }) => body.x < p.x + p.width && body.x + body.width > p.x;
+  const events: HuntTerrainEventV1[] = [];
+  let openedAt = previous.openedAt;
+  let pressed = previous.pressedPlateIds;
+  let movement = 1; let jump = 1; let pushX = 0; let damage = 0; let carryX = 0; let footDepth = 0;
+  let liftSpeed: number | null = null; let fallCap: number | null = null; let ceilingY: number | null = null;
+  let sink = previous.sink; let sinkZoneId: string | null = null;
+  const open = (id: string, event: HuntTerrainEventV1) => {
+    if (openedAt[id] !== undefined) return;
+    openedAt = { ...openedAt, [id]: elapsed };
+    events.push(event);
+  };
+  for (const p of primitives) {
+    if (p.kind !== "pressure-plate" || !onFloor || !overlapping(p)) continue;
+    if (!pressed.includes(p.id)) { pressed = [...pressed, p.id]; events.push("plate-pressed"); }
+    for (const door of primitives) {
+      if ((door.kind === "sealed-door" || door.kind === "enclosure-gate") && door.plateId === p.id) {
+        open(door.id, door.kind === "sealed-door" ? "door-opened" : "gate-opened");
+      }
+    }
+  }
+  for (const p of primitives) {
+    switch (p.kind) {
+      case "lava-flow":
+        if (onFloor && inside(p) && huntTerrainCycleActiveV1(p.cycle, elapsed)) damage += p.damagePerSecond;
+        break;
+      case "sinking-sand":
+        if (onFloor && inside(p)) {
+          sinkZoneId = p.id;
+          const before = previous.sinkZoneId === p.id ? previous.sink : 0;
+          sink = Math.min(p.maxSink, before + p.sinkPerSecond * deltaSeconds);
+          if (sink >= p.maxSink && before < p.maxSink) events.push("sink-max");
+          const depth = sink / p.maxSink;
+          movement *= 1 - t.sandMaxSlow * depth;
+          jump *= 1 - t.sandMaxJumpLoss * depth;
+          if (sink >= p.maxSink) damage += p.damagePerSecond ?? 0;
+          footDepth = Math.max(footDepth, sink);
+        } else if (inside(p) && previous.sinkZoneId === p.id) {
+          sinkZoneId = p.id;
+          sink = Math.max(0, previous.sink - p.sinkPerSecond * t.sandReleasePerSecondFactor * deltaSeconds);
+        }
+        break;
+      case "mud-depth-floor":
+        if (onFloor && inside(p)) {
+          movement *= 1 - t.mudSlowPerDepth * p.depth;
+          jump *= 1 - t.mudJumpLossPerDepth * p.depth;
+          footDepth = Math.max(footDepth, p.depth * t.mudFootDepthPerDepth);
+        }
+        break;
+      case "wind-gust-zone":
+        if (inside(p) && huntTerrainCycleActiveV1(p.cycle, elapsed)) {
+          pushX += p.force * (body.grounded ? t.windGroundFactor : 1);
+          if (!huntTerrainCycleActiveV1(p.cycle, elapsed - deltaSeconds) || elapsed < deltaSeconds) events.push("gust");
+        }
+        break;
+      case "rising-tide": {
+        if (!inside(p)) break;
+        const level = huntTerrainTideLevelV1(p, elapsed);
+        const submerged = clamp01((feetY - (floorY - level)) / body.height);
+        if (submerged > 0) movement *= 1 - t.tideMaxSlow * clamp01(level / body.height);
+        if (level >= body.height * t.tideDrownAt && submerged > 0) damage += p.damagePerSecond ?? 0;
+        break;
+      }
+      case "tide-pool":
+        if (onFloor && inside(p)) movement *= t.tidePoolMultiplier;
+        break;
+      case "swim-channel":
+        if (inside(p) && feetY > floorY - p.depth) {
+          movement *= t.swimMultiplier;
+          fallCap = fallCap === null ? t.swimFallCap : Math.min(fallCap, t.swimFallCap);
+        }
+        break;
+      case "steam-updraft":
+        if (inside(p) && feetY > floorY - p.height && huntTerrainCycleActiveV1(p.cycle, elapsed)) liftSpeed = Math.max(liftSpeed ?? 0, p.lift);
+        break;
+      case "low-ceiling":
+        if (overlapping(p)) ceilingY = Math.max(ceilingY ?? -Infinity, floorY - p.clearance);
+        break;
+      case "enclosure-gate":
+        if (p.plateId === undefined && Math.abs(cx - (p.x + p.width / 2)) <= t.gateTriggerReach) open(p.id, "gate-opened");
+        break;
+      case "canopy-sway":
+        if (body.grounded && Math.abs(feetY - p.y) <= t.floorContact) {
+          const offset = huntTerrainCanopyOffsetV1(p, elapsed);
+          if (cx >= p.x + offset && cx <= p.x + p.width + offset) carryX += offset - huntTerrainCanopyOffsetV1(p, elapsed - deltaSeconds);
+        }
+        break;
+      case "dune-slope":
+        if (onFloor && inside(p) && body.velocityX !== 0 && Math.sign(body.velocityX) === Math.sign(p.rise)) {
+          movement *= 1 - t.duneMaxSlow * Math.min(1, Math.abs(p.rise) / 160);
+        }
+        break;
+      default:
+        break;
+    }
+  }
+  const barriers: HuntTerrainBarrierV1[] = [];
+  for (const p of primitives) {
+    if (p.kind === "observation-glass") barriers.push({ id: p.id, x: p.x, width: p.width, topY: floorY - p.height });
+    else if ((p.kind === "sealed-door" || p.kind === "enclosure-gate") && huntTerrainOpenProgressV1({ openedAt } as HuntTerrainStateV1, p, elapsed) < 1 &&
+      !(p.kind === "sealed-door" && openedAt[p.id] !== undefined)) {
+      barriers.push({ id: p.id, x: p.x, width: p.width, topY: floorY - p.height });
+    }
+  }
+  if (sinkZoneId === null) sink = 0;
+  const state = openedAt === previous.openedAt && pressed === previous.pressedPlateIds && sink === previous.sink &&
+    sinkZoneId === previous.sinkZoneId ? previous : { openedAt, pressedPlateIds: pressed, sink, sinkZoneId };
+  return { state, movementMultiplier: movement, jumpMultiplier: jump, pushX, liftSpeed, fallCap, ceilingY,
+    damagePerSecond: damage, barriers, carryX, footDepth, events };
 }

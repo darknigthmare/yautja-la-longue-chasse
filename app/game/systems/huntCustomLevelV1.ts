@@ -163,7 +163,71 @@ export interface HuntCustomWaterV1 {
 /** Extra terrain primitives of a hosted level (beyond the WorldBlueprint). */
 export interface HuntCustomTerrainV1 {
   waters?: readonly HuntCustomWaterV1[];
+  /** V1.2 terrain primitives (lava, sand, wind, tide, steam, doors, bridges…); see {@link HuntTerrainPrimitiveV1}. */
+  primitives?: readonly HuntTerrainPrimitiveV1[];
 }
+
+/** Every terrain primitive kind (V1.2), in the order the Homeworld regions asked for them. */
+export const HUNT_TERRAIN_PRIMITIVE_KINDS_V1 = [
+  "lava-flow", "sinking-sand", "wind-gust-zone", "rising-tide", "steam-updraft", "sealed-door", "pressure-plate",
+  "rope-bridge", "low-ceiling", "dune-slope", "canopy-sway", "mud-depth-floor", "swim-channel", "tide-pool",
+  "pillar-column", "enclosure-gate", "observation-glass",
+] as const;
+export type HuntTerrainPrimitiveKindV1 = typeof HUNT_TERRAIN_PRIMITIVE_KINDS_V1[number];
+
+/** On/off rhythm of a timed primitive: active for `activeSeconds` at the start of each period, shifted by `phase`. */
+export interface HuntTerrainCycleV1 { periodSeconds: number; activeSeconds: number; phase?: number }
+
+interface HuntTerrainSpanV1 { id: string; x: number; width: number }
+
+/**
+ * A terrain primitive of a hosted level: a horizontal span `[x, x + width]` of the world with one rule.
+ * Floor zones act on a hunter standing on the floor line; barriers block the hunter (never enemies);
+ * `rope-bridge`, `canopy-sway` and `pillar-column` also become platforms of the resolved world.
+ * Rules are stepped by `stepHuntTerrainV1` (huntCustomRuntimeV1).
+ *
+ * @example
+ * const lava: HuntTerrainPrimitiveV1 = { kind: "lava-flow", id: "ash-channel", x: 1400, width: 200,
+ *   damagePerSecond: 30, cycle: { periodSeconds: 6, activeSeconds: 2 } };
+ */
+export type HuntTerrainPrimitiveV1 =
+  /** Molten channel on the floor: burns (4–80/s) while its cycle is active (always without a cycle). */
+  | HuntTerrainSpanV1 & { kind: "lava-flow"; damagePerSecond: number; cycle?: HuntTerrainCycleV1 }
+  /** Loose sand: a standing hunter sinks (10–120 px/s, to 16–60 px), slows, jumps lower, and is hurt at full depth. */
+  | HuntTerrainSpanV1 & { kind: "sinking-sand"; sinkPerSecond: number; maxSink: number; damagePerSecond?: number }
+  /** Deep mud floor, depth 0.1–1: slower walk, lower jump, no damage. */
+  | HuntTerrainSpanV1 & { kind: "mud-depth-floor"; depth: number }
+  /** Gusts pushing at `force` px/s (−600…600, sign = direction) during the cycle's active window. */
+  | HuntTerrainSpanV1 & { kind: "wind-gust-zone"; force: number; cycle: HuntTerrainCycleV1 }
+  /** Water rising from `lowDepth` to `highDepth` px (0–200) and back over `periodSeconds`; may drown at high water. */
+  | HuntTerrainSpanV1 & { kind: "rising-tide"; lowDepth: number; highDepth: number; periodSeconds: number; damagePerSecond?: number }
+  /** Shallow rock pool, depth 12–60 px: slower walk. */
+  | HuntTerrainSpanV1 & { kind: "tide-pool"; depth: number }
+  /** Deep channel, depth 60–260 px: slower walk and a slow, buoyant fall. */
+  | HuntTerrainSpanV1 & { kind: "swim-channel"; depth: number }
+  /** Vent column `height` px tall (100–600) lifting at `lift` px/s (200–1000) while its cycle is active. */
+  | HuntTerrainSpanV1 & { kind: "steam-updraft"; lift: number; height: number; cycle?: HuntTerrainCycleV1 }
+  /** Rock ceiling `clearance` px above the floor (140–360); no one-way ledge may sit under it. */
+  | HuntTerrainSpanV1 & { kind: "low-ceiling"; clearance: number }
+  /** Full door (height 120–420) opened for good by the pressure plate `plateId`, which lies before it. */
+  | HuntTerrainSpanV1 & { kind: "sealed-door"; height: number; plateId: string }
+  /** Floor plate opening every door or gate naming it. */
+  | HuntTerrainSpanV1 & { kind: "pressure-plate" }
+  /** Enclosure gate (height 120–420) lifting over `liftSeconds` once its plate is pressed, or when the hunter comes near. */
+  | HuntTerrainSpanV1 & { kind: "enclosure-gate"; height: number; liftSeconds: number; plateId?: string }
+  /** See-through low wall (height 40–110, vaultable): blocks the hunter, never sight. */
+  | HuntTerrainSpanV1 & { kind: "observation-glass"; height: number }
+  /** Stone column (height 40–110, vaultable): a solid platform of the resolved world. */
+  | HuntTerrainSpanV1 & { kind: "pillar-column"; height: number }
+  /** Rope bridge deck at `y` (a one-way platform), drawn sagging by `sag` px (0–40). */
+  | HuntTerrainSpanV1 & { kind: "rope-bridge"; y: number; sag: number }
+  /** Branch walk at `y` (a one-way platform) swaying ±`amplitude` px (2–40) over `periodSeconds`; carries the hunter. */
+  | HuntTerrainSpanV1 & { kind: "canopy-sway"; y: number; amplitude: number; periodSeconds: number }
+  /** Sand drift rising `rise` px over its width (−160…160, positive = uphill to the right): drags an uphill walk. */
+  | HuntTerrainSpanV1 & { kind: "dune-slope"; rise: number };
+
+/** Suffixes of the platforms the resolved world derives from primitives. */
+export const HUNT_TERRAIN_PLATFORM_SUFFIXES_V1 = { "rope-bridge": "--bridge", "canopy-sway": "--canopy", "pillar-column": "--pillar" } as const;
 
 /**
  * Convoy drawn in the world. The hunter clears a checkpoint by passing it; the convoy
@@ -246,6 +310,38 @@ export interface HuntCustomLevelV1 {
   terrain?: HuntCustomTerrainV1;
   escort?: HuntCustomEscortV1;
   bossMotion?: HuntCustomBossMotionV1;
+  /** Mounted sections (V1.2): a rider and the zones it may be ridden in. */
+  mounts?: HuntCustomMountsV1;
+}
+
+/** The recruited mount that carries the hunter in a level's mount zones (see homeworldHuntMountV1.ts). */
+export interface HuntCustomMountRiderV1 {
+  /** V153 mount id (catalogue id, e.g. `ice_fang`). */
+  mountId: string;
+  /** French name shown in announcements. */
+  name: string;
+  /** `/game/mobility/mounts/…` .png or .webp, drawn facing left. */
+  sprite: string;
+  /** V153 BOND at the start of the hunt, 0 to 100 (drives hazard reactions). */
+  bond: number;
+}
+
+/** Open ground the hunter may ride through; the mount waits at `postX` (inside x0..x1). */
+export interface HuntCustomMountZoneV1 {
+  id: string;
+  x0: number;
+  x1: number;
+  postX: number;
+}
+
+/**
+ * Mounted sections of a hosted level (V1.2). Zones are at least 400 wide, apart from one
+ * another, clear of pits, solid roofs and the boss arena. Not part of the level fingerprint:
+ * riding is not saved, a resumed hunt restarts on foot with the mount at its post.
+ */
+export interface HuntCustomMountsV1 {
+  rider: HuntCustomMountRiderV1;
+  zones: readonly HuntCustomMountZoneV1[];
 }
 
 /** What the validator may know about the hosting mission and difficulty. */
@@ -345,12 +441,162 @@ function materialsErrors(materials: unknown): string[] {
   return [];
 }
 
+/** Errors of the optional `mounts` extension (V1.2); see {@link HuntCustomMountsV1}. */
+function mountsErrors(mounts: unknown, world: WorldBlueprint): string[] {
+  if (mounts === undefined) return [];
+  const rider = isRecord(mounts) ? mounts.rider : undefined;
+  if (!isRecord(mounts) || Object.keys(mounts).some((key) => key !== "rider" && key !== "zones") || !isRecord(rider) ||
+    typeof rider.mountId !== "string" || !/^[a-z0-9_]{2,40}$/.test(rider.mountId) || !nonEmptyText(rider.name, 48) ||
+    typeof rider.sprite !== "string" || !/^\/game\/mobility\/mounts\/[a-z0-9_]+\.(?:png|webp)$/.test(rider.sprite) ||
+    !(Number.isInteger(rider.bond) && (rider.bond as number) >= 0 && (rider.bond as number) <= 100) ||
+    !Array.isArray(mounts.zones) || mounts.zones.length === 0 || mounts.zones.length > 8 || !mounts.zones.every((zone) => isRecord(zone) &&
+      typeof zone.id === "string" && ID_PATTERN.test(zone.id) && finiteIn(zone.x0, 0, world.width) &&
+      finiteIn(zone.x1, 0, world.width) && (zone.x1 as number) - (zone.x0 as number) >= 400 &&
+      finiteIn(zone.postX, zone.x0 as number, zone.x1 as number))) {
+    return ["mounts needs rider { mountId, name, sprite /game/mobility/mounts/…, bond 0–100 } and 1–8 zones [{ id, x0, x1 ≥ x0 + 400, postX in x0..x1 }] inside the world"];
+  }
+  const errors: string[] = [];
+  const zones = [...(mounts.zones as HuntCustomMountZoneV1[])].sort((a, b) => a.x0 - b.x0);
+  zones.forEach((zone, index) => {
+    const over = (x: number, width: number) => x < zone.x1 && x + width > zone.x0;
+    if (index > 0 && zones[index - 1].x1 > zone.x0) errors.push(`mount zone ${zone.id} overlaps another zone`);
+    if ((world.pits ?? []).some((pit) => over(pit.x, pit.width))) errors.push(`mount zone ${zone.id} overlaps a pit`);
+    if (world.platforms.some((platform) => platform.collision === "solid" && over(platform.x, platform.width))) {
+      errors.push(`mount zone ${zone.id} lies under a solid roof`);
+    }
+    if (over(world.bossArena.x, world.bossArena.width)) errors.push(`mount zone ${zone.id} lies in the boss arena`);
+  });
+  return errors;
+}
+
+/** Required numeric fields of each primitive kind, with their bounds (optional ones are checked separately). */
+const PRIMITIVE_FIELDS: Readonly<Record<HuntTerrainPrimitiveKindV1, Readonly<Record<string, readonly [number, number]>>>> = {
+  "lava-flow": { damagePerSecond: [4, 80] },
+  "sinking-sand": { sinkPerSecond: [10, 120], maxSink: [16, 60] },
+  "mud-depth-floor": { depth: [0.1, 1] },
+  "wind-gust-zone": { force: [-600, 600] },
+  "rising-tide": { lowDepth: [0, 200], highDepth: [20, 200], periodSeconds: [6, 90] },
+  "tide-pool": { depth: [12, 60] },
+  "swim-channel": { depth: [60, 260] },
+  "steam-updraft": { lift: [200, 1000], height: [100, 600] },
+  "low-ceiling": { clearance: [140, 360] },
+  "sealed-door": { height: [120, 420] },
+  "pressure-plate": {},
+  "enclosure-gate": { height: [120, 420], liftSeconds: [0.3, 6] },
+  "observation-glass": { height: [40, 110] },
+  "pillar-column": { height: [40, 110] },
+  "rope-bridge": { y: [0, 0], sag: [0, 40] },
+  "canopy-sway": { y: [0, 0], amplitude: [2, 40], periodSeconds: [2, 12] },
+  "dune-slope": { rise: [-160, 160] },
+};
+/** Floor zones: they lie on the floor line, so they may not cover a pit. */
+const FLOOR_PRIMITIVES: readonly string[] = ["lava-flow", "sinking-sand", "mud-depth-floor", "rising-tide", "tide-pool",
+  "swim-channel", "pressure-plate", "dune-slope", "sealed-door", "enclosure-gate", "observation-glass", "pillar-column"];
+/** Width bounds per kind (default 40 to the world width). */
+const PRIMITIVE_WIDTHS: Partial<Record<HuntTerrainPrimitiveKindV1, readonly [number, number]>> = {
+  "sealed-door": [16, 80], "enclosure-gate": [16, 80], "pressure-plate": [30, 200],
+  "observation-glass": [16, 160], "pillar-column": [30, 160],
+};
+
+/** Errors of `terrain.primitives` (V1.2). Never throws. */
+function terrainPrimitiveErrors(value: unknown, world: WorldBlueprint): string[] {
+  if (!Array.isArray(value)) return ["terrain primitives must be a list"];
+  const errors: string[] = [];
+  const ids = new Set<string>();
+  const floorTop = world.floorY - 60;
+  const ceilingTop = (world.minY ?? 0) + 160;
+  const cycleOk = (cycle: unknown) => isRecord(cycle) && finiteIn(cycle.periodSeconds, 1, 60) &&
+    finiteIn(cycle.activeSeconds, 0.2, cycle.periodSeconds as number) &&
+    (cycle.phase === undefined || finiteIn(cycle.phase, 0, cycle.periodSeconds as number));
+  for (const [index, primitive] of value.entries()) {
+    const kinds = HUNT_TERRAIN_PRIMITIVE_KINDS_V1 as readonly unknown[];
+    if (!isRecord(primitive) || !kinds.includes(primitive.kind) || typeof primitive.id !== "string" || !ID_PATTERN.test(primitive.id)) {
+      errors.push(`terrain primitive #${index} needs a kind among ${HUNT_TERRAIN_PRIMITIVE_KINDS_V1.join(", ")} and a kebab-case id`);
+      continue;
+    }
+    const kind = primitive.kind as HuntTerrainPrimitiveKindV1;
+    const at = `${kind}/${primitive.id}`;
+    if (ids.has(primitive.id)) errors.push(`${at}: duplicate primitive id`);
+    ids.add(primitive.id);
+    const [minWidth, maxWidth] = PRIMITIVE_WIDTHS[kind] ?? [40, world.width];
+    if (!finiteIn(primitive.x, 0, world.width) || !finiteIn(primitive.width, minWidth, maxWidth) ||
+      (primitive.x as number) + (primitive.width as number) > world.width) {
+      errors.push(`${at}: needs x and width ${minWidth}–${maxWidth} inside the world`);
+      continue;
+    }
+    const x = primitive.x as number;
+    const width = primitive.width as number;
+    const bad = Object.entries(PRIMITIVE_FIELDS[kind]).find(([key, [min, max]]) => key === "y"
+      ? !finiteIn(primitive.y, kind === "rope-bridge" ? world.floorY - 260 : ceilingTop, kind === "rope-bridge" ? world.floorY : floorTop)
+      : !finiteIn(primitive[key], min, max));
+    if (bad) { errors.push(`${at}: ${bad[0]} is out of range`); continue; }
+    if (kind === "wind-gust-zone" && (primitive.force === 0 || !cycleOk(primitive.cycle))) errors.push(`${at}: needs a non-zero force and a cycle`);
+    if ((kind === "lava-flow" || kind === "steam-updraft") && primitive.cycle !== undefined && !cycleOk(primitive.cycle)) errors.push(`${at}: cycle is malformed`);
+    if (kind === "rising-tide" && !((primitive.highDepth as number) > (primitive.lowDepth as number))) errors.push(`${at}: highDepth must exceed lowDepth`);
+    if ((kind === "sinking-sand" || kind === "rising-tide") && primitive.damagePerSecond !== undefined && !finiteIn(primitive.damagePerSecond, 0, 40)) {
+      errors.push(`${at}: damagePerSecond is out of range`);
+    }
+    const hurts = kind === "lava-flow" || kind === "sinking-sand" || kind === "rising-tide" || kind === "sealed-door" ||
+      kind === "enclosure-gate" || kind === "observation-glass" || kind === "pillar-column";
+    if (hurts && x < world.spawn.x + SPAWN_BODY.width + HUNT_CUSTOM_LEVEL_PIT_CLEARANCE_V1 && x + width > world.spawn.x - HUNT_CUSTOM_LEVEL_PIT_CLEARANCE_V1) {
+      errors.push(`${at} is too close to the spawn`);
+    }
+    if (FLOOR_PRIMITIVES.includes(kind) && (world.pits ?? []).some((pit) => pit.x < x + width && pit.x + pit.width > x)) {
+      errors.push(`${at} overlaps a pit`);
+    }
+    if (kind === "low-ceiling") {
+      const ceilingY = world.floorY - (primitive.clearance as number);
+      // A one-way ledge under the ceiling must leave a standing hunter room (head + 8 px), or the hunter is pinned.
+      if (world.platforms.some((platform) => platform.collision !== "solid" && platform.x < x + width && platform.x + platform.width > x &&
+        platform.y > ceilingY && platform.y - SPAWN_BODY.height - 8 < ceilingY)) {
+        errors.push(`${at}: a ledge under it leaves no headroom`);
+      }
+    }
+  }
+  // Plates: every door names a plate that lies wholly before it (the hunter comes from the spawn side).
+  for (const primitive of value) {
+    if (!isRecord(primitive) || (primitive.kind !== "sealed-door" && !(primitive.kind === "enclosure-gate" && primitive.plateId !== undefined))) continue;
+    const plate = value.find((other) => isRecord(other) && other.kind === "pressure-plate" && other.id === primitive.plateId);
+    if (!isRecord(plate) || !((plate.x as number) + (plate.width as number) <= (primitive.x as number))) {
+      errors.push(`${primitive.kind}/${String(primitive.id)}: needs a pressure plate (plateId) lying before it`);
+    }
+  }
+  return errors;
+}
+
+/**
+ * The platforms the resolved world derives from a level's primitives: a one-way deck per
+ * `rope-bridge` and `canopy-sway`, a solid block per `pillar-column` (empty otherwise).
+ * The renderer draws the primitive, never these platforms.
+ *
+ * @example
+ * huntTerrainPrimitivePlatformsV1(level).map((p) => p.id) // ["gorge-bridge--bridge"]
+ */
+export function huntTerrainPrimitivePlatformsV1(level: HuntCustomLevelV1): WorldPlatform[] {
+  const floorY = level.world.floorY;
+  const routeId = level.world.routes[0]?.id ?? "ground";
+  const platforms: WorldPlatform[] = [];
+  for (const primitive of level.terrain?.primitives ?? []) {
+    if (primitive.kind === "rope-bridge" || primitive.kind === "canopy-sway") {
+      platforms.push({ id: `${primitive.id}${HUNT_TERRAIN_PLATFORM_SUFFIXES_V1[primitive.kind]}`, x: primitive.x, y: primitive.y,
+        width: primitive.width, height: 14, material: "root", routeId,
+        collision: "one-way", noiseMultiplier: 1.3, trackPersistence: 0.3 });
+    } else if (primitive.kind === "pillar-column") {
+      platforms.push({ id: `${primitive.id}${HUNT_TERRAIN_PLATFORM_SUFFIXES_V1["pillar-column"]}`, x: primitive.x,
+        y: floorY - primitive.height, width: primitive.width, height: primitive.height, material: "stone", routeId,
+        collision: "solid", noiseMultiplier: 1, trackPersistence: 0 });
+    }
+  }
+  return platforms;
+}
+
 /** Errors of the V1.1 extensions that need the world (terrain, escort, boss motion). */
 function extensionErrors(level: Record<string, unknown>, world: WorldBlueprint): string[] {
   const errors: string[] = [];
   const terrain = level.terrain;
   if (terrain !== undefined) {
-    if (!isRecord(terrain) || Object.keys(terrain).some((key) => key !== "waters") ||
+    if (isRecord(terrain) && terrain.primitives !== undefined) errors.push(...terrainPrimitiveErrors(terrain.primitives, world));
+    if (!isRecord(terrain) || Object.keys(terrain).some((key) => key !== "waters" && key !== "primitives") ||
       (terrain.waters !== undefined && (!Array.isArray(terrain.waters) || !terrain.waters.every((water) => isRecord(water) &&
         typeof water.id === "string" && ID_PATTERN.test(water.id) && finiteIn(water.x, 0, world.width) &&
         finiteIn(water.width, 60, world.width) && (water.x as number) + (water.width as number) <= world.width &&
@@ -493,6 +739,7 @@ export function validateHuntCustomLevelV1(
   errors.push(...blueprintErrors);
   if (errors.length > 0) return errors;
   errors.push(...extensionErrors(level, world));
+  errors.push(...mountsErrors(level.mounts, world));
 
   const campaignIds = campaignGeometryIds();
   for (const feature of [...world.platforms, ...world.climbables, ...world.hazards,
@@ -595,6 +842,8 @@ export function resolveHuntWorldV1(
       : { ...customLevel.world, missionId, biome, platforms: [...customLevel.world.platforms, ...coverBlocks] };
     // Appended last: the runtime reads the last surface containing an x, so a strip wins over the deck under it.
     if (waterSurfaces.length > 0) world = { ...world, surfaces: [...world.surfaces, ...waterSurfaces] };
+    const primitivePlatforms = huntTerrainPrimitivePlatformsV1(customLevel);
+    if (primitivePlatforms.length > 0) world = { ...world, platforms: [...world.platforms, ...primitivePlatforms] };
     byMission.set(missionId, world);
   }
   return world;

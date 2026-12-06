@@ -23,8 +23,8 @@ export interface IslesAudioFrameV1 {
   helicopters: {x: number; z: number}[];
 }
 
-type LoopName = "wind" | "surf" | "jungle" | "city" | "rain" | "engine" | "rotor" | "pad";
-const LOOPS: LoopName[] = ["wind", "surf", "jungle", "city", "rain", "engine", "rotor", "pad"];
+type LoopName = "wind" | "surf" | "jungle" | "city" | "rain" | "pines" | "engine" | "rotor" | "pad";
+const LOOPS: LoopName[] = ["wind", "surf", "jungle", "city", "rain", "pines", "engine", "rotor", "pad"];
 
 /** Original synthesized loops, built at a gain (no recording). */
 const LOOP_SOUNDS: Record<Exclude<LoopName, "pad">, (gain: number) => SceneAudioSound> = {
@@ -33,6 +33,9 @@ const LOOP_SOUNDS: Record<Exclude<LoopName, "pad">, (gain: number) => SceneAudio
   jungle: gain => ({noises: [{gain: gain * 0.6, filterType: "bandpass", filterFrequency: 4300}], tones: [{frequency: 3150, gain: gain * 0.08, type: "sine", filterFrequency: 6000},
     {frequency: 3420, gain: gain * 0.06, type: "sine", filterFrequency: 6000}]}),
   city: gain => ({noises: [{gain, filterType: "lowpass", filterFrequency: 190}], tones: [{frequency: 62, gain: gain * 0.25, type: "triangle", filterFrequency: 240}]}),
+  // Wind in pine needles: a soft high hiss over a low sough, two thin tones a few hertz apart for the slow swell of the gusts.
+  pines: gain => ({noises: [{gain: gain * 0.55, filterType: "bandpass", filterFrequency: 2100}, {gain, filterType: "lowpass", filterFrequency: 300}],
+    tones: [{frequency: 174, gain: gain * 0.05, type: "sine", filterFrequency: 400}, {frequency: 177, gain: gain * 0.05, type: "sine", filterFrequency: 400}]}),
   rain: gain => ({noises: [{gain, filterType: "highpass", filterFrequency: 2600}, {gain: gain * 0.4, filterType: "bandpass", filterFrequency: 1200}]}),
   engine: gain => ({tones: [{frequency: 47, gain, type: "sawtooth", filterFrequency: 320}, {frequency: 94, gain: gain * 0.4, type: "triangle", filterFrequency: 500}],
     noises: [{gain: gain * 0.3, filterType: "lowpass", filterFrequency: 380}]}),
@@ -128,6 +131,7 @@ export class IslesAudioV1 {
     this.loop("jungle", beds.jungle, r.beds.jungle.max, LOOP_SOUNDS.jungle);
     this.loop("city", beds.city, r.beds.city.max, LOOP_SOUNDS.city);
     this.loop("rain", beds.rain, r.beds.rain.max, LOOP_SOUNDS.rain);
+    this.loop("pines", beds.pines, r.beds.pines.max, LOOP_SOUNDS.pines);
 
     const nearest = (list: {x: number; z: number}[]) => list.reduce<{d: number; x: number; z: number} | null>((best, item) => {
       const d = Math.hypot(item.x - h.x, item.z - h.z);

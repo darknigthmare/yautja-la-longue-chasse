@@ -73,6 +73,11 @@ import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
 import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
   stepHuntEscortV1, type HuntBossMotionPhaseV1, type HuntBossMotionStateV1, type HuntEscortEventV1,
   type HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
+import { createHuntTerrainStateV1, stepHuntTerrainV1, type HuntTerrainStateV1 } from "./systems/huntCustomRuntimeV1";
+import { drawHuntTerrainPrimitivesBackV1, drawHuntTerrainPrimitivesFrontV1 } from "./huntTerrainPrimitivesDrawV1";
+import { HOMEWORLD_HUNT_MOUNT_TUNING_V1, createHomeworldHuntMountStateV1, homeworldHuntChargeHitsV1,
+  homeworldHuntMountMessageV1, homeworldHuntMountPoseV1, homeworldHuntMountZoneAtV1, stepHomeworldHuntMountV1,
+  type HomeworldHuntMountStateV1 } from "./systems/homeworldHuntMountV1";
 import { drawHuntCustomBossUnderlayV1, drawHuntCustomBossWaterOverlayV1, drawHuntCustomConvoyV1, drawHuntCustomCoverV1,
   drawHuntCustomGroundV1, drawHuntCustomHazardBedV1, drawHuntCustomHoldZoneV1, drawHuntCustomLedgeV1,
   drawHuntCustomWaterV1 } from "./huntCustomMaterialsV1";
@@ -884,6 +889,8 @@ interface InputHub {
 interface GameState {
   /** Hosted custom terrain, or null on the mission's campaign world. Never serialized. */
   customLevel: HuntCustomLevelV1 | null;
+  /** Hosted-level mount ride (homeworldHuntMountV1.ts); only with `customLevel.mounts`. Not serialized: resume starts on foot. */
+  mountV1?: { state: HomeworldHuntMountStateV1; baseHeight: number; image?: HTMLImageElement | null };
   /** Hosted-level V1.1 runtime (escort, boss motion); created on the first step that needs it. Not serialized. */
   customRuntimeV1?: {
     escort: HuntEscortStateV1 | null;
@@ -891,6 +898,8 @@ interface GameState {
     bossMotion: HuntBossMotionStateV1 | null;
     bossPhase: HuntBossMotionPhaseV1 | null;
   };
+  /** Hosted-level V1.2 terrain primitives (doors opened, sand depth); only with `customLevel.terrain.primitives`. Not serialized. */
+  customTerrainV1?: { state: HuntTerrainStateV1; footDepth: number };
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
   houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
@@ -1049,6 +1058,8 @@ interface UiSnapshot {
   customEscortV1?: HuntEscortStateV1 | null;
   /** Hosted level boss motion phase (null without one). */
   customBossPhaseV1?: HuntBossMotionPhaseV1 | null;
+  /** Hosted level terrain primitives: opened door/gate ids, comma-separated (null without primitives). */
+  customTerrainOpenV1?: string | null;
   exploration: ExplorationProgress;
   pilotHint: string | null;
   pilotHintInteractive: boolean;
@@ -3495,6 +3506,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     playerY: state.player.y + state.player.height / 2,
     customEscortV1: state.customRuntimeV1?.escort ?? null,
     customBossPhaseV1: state.customRuntimeV1?.bossPhase ?? null,
+    customTerrainOpenV1: state.customTerrainV1 ? Object.keys(state.customTerrainV1.state.openedAt).sort().join(",") : null,
     exploration: normalizeExplorationProgress(state.exploration),
     pilotHint: Boolean(state.customLevel) ? null : mission.id === ICE_MISSION_ID
       ? icePrompt?.text ?? null : explorationRegionHint(mission.id, state.exploration, state.player),
@@ -5741,8 +5753,19 @@ function renderGame(
         surface.x + surface.width > (state.customLevel.bossMotion.waterBand?.x ?? state.world.bossArena.x))) {
       // (A swimming boss's strip is drawn once, in front of the actors, by its overlay below.)
       // Hosted water strip (terrain.waters): a translucent body with ripples and foamed banks.
+      // Inside a rising tide's span the tide is the water: the strip is clipped out there (no double surface).
+      context.save();
+      const tideSpans = (state.customLevel.terrain?.primitives ?? []).filter((tide) => tide.kind === "rising-tide" &&
+        tide.x < surface.x + surface.width && tide.x + tide.width > surface.x);
+      if (tideSpans.length > 0) {
+        context.beginPath();
+        context.rect(surface.x - 60, state.world.floorY - 400, surface.width + 120, 800);
+        for (const tide of tideSpans) context.rect(tide.x, state.world.floorY - 400, tide.width, 800);
+        context.clip("evenodd");
+      }
       drawHuntCustomWaterV1(context, surface, state.customLevel.terrain?.waters?.find((water) =>
         `${water.id}--water` === surface.id)?.depth ?? 44, state.world.floorY, state.elapsed, reducedMotion);
+      context.restore();
     } else if (state.customLevel) {
       // Hosted terrain: an opaque ground seam of the surface material, not a translucent band.
       context.fillStyle = surfaceColor(surface.material);
@@ -5778,6 +5801,9 @@ function renderGame(
     context.fillRect(pit.x + pit.width - 4, pitTop - 2, 18, 4);
     context.fillStyle = palette.platform;
     for (let tooth = pit.x + 4; tooth < pit.x + pit.width - 12; tooth += 26) {
+      // Under a rope bridge the pit stays a dark void: no teeth beneath the deck.
+      if (state.customLevel?.terrain?.primitives?.some((bridge) => bridge.kind === "rope-bridge" &&
+        tooth + 12 > bridge.x && tooth < bridge.x + bridge.width)) continue;
       context.beginPath();
       context.moveTo(tooth, pitTop);
       context.lineTo(tooth + 12, pitTop);
@@ -5826,6 +5852,8 @@ function renderGame(
     const platform = state.world.platforms[index];
     // A solid cover's collision block: the cover pass draws it.
     if (state.customLevel && platform.id.endsWith("--cover-block")) continue;
+    // A terrain primitive's platform: the primitive pass draws the bridge, canopy walk or pillar.
+    if (state.customLevel?.terrain?.primitives && /--(bridge|canopy|pillar)$/.test(platform.id)) continue;
     if (platform.id.startsWith("ice-region-") || platform.id === "ice-mine-relay" || platform.id === "ice-return-hatch") {
       drawIceRegionPlatform(context, platform, assets.iceRegionTextures);
       continue;
@@ -6290,6 +6318,49 @@ function renderGame(
     context.restore();
   }
 
+  // Hosted-level mount (homeworldHuntMountV1.ts), drawn before enemies so a charged hostile stays readable:
+  // post stake, then the animal at its post or under the rider, sized from the hunter's standing height.
+  if (state.customLevel?.mounts && state.mountV1) {
+    const mountRide = state.mountV1;
+    const rider = state.customLevel.mounts.rider;
+    const look = HOMEWORLD_HUNT_MOUNT_TUNING_V1.sprite;
+    if (mountRide.image === undefined) {
+      mountRide.image = null;
+      void loadImage(rider.sprite).then(image => { mountRide.image = image; if (state.mountV1) state.mountV1.image = image; });
+    }
+    const zone = state.customLevel.mounts.zones.find(item => item.id === mountRide.state.zoneId);
+    const ridden = mountRide.state.phase !== "on-foot";
+    if (zone) {
+      context.save();
+      context.fillStyle = "#3a2a1c";
+      context.fillRect(zone.postX - 4, state.world.floorY - 96, 8, 96);
+      context.fillStyle = "#c9a15a";
+      context.fillRect(zone.postX - 14, state.world.floorY - 96, 28, 6);
+      if (!ridden && Math.abs(state.player.x + state.player.width / 2 - mountRide.state.mountX) <= HOMEWORLD_HUNT_MOUNT_TUNING_V1.postReach) {
+        context.font = "700 17px system-ui, sans-serif";
+        context.textAlign = "center";
+        context.fillStyle = "rgba(8, 12, 16, 0.72)";
+        context.fillRect(mountRide.state.mountX - 92, state.world.floorY - look.promptHeight - 20, 184, 28);
+        context.fillStyle = "#f3e2b8";
+        context.fillText(`[E] Monter ${rider.name}`, mountRide.state.mountX, state.world.floorY - look.promptHeight);
+      }
+      context.restore();
+    }
+    const image = mountRide.image;
+    const facing = ridden ? state.player.facing : -1;
+    const { bodyWidth, bodyHeight } = homeworldHuntMountPoseV1(rider.mountId, { baseHeight: mountRide.baseHeight,
+      hunterWidth: state.player.width, aspect: image && image.naturalWidth > 0 ? image.naturalHeight / image.naturalWidth : null,
+      centreX: 0, groundY: 0, facing });
+    context.save();
+    context.translate(ridden ? state.player.x + state.player.width / 2 : mountRide.state.mountX,
+      ridden ? state.player.y + state.player.height : state.world.floorY);
+    if (mountRide.state.phase === "charging") context.rotate(facing * 0.05);
+    context.scale(facing === 1 ? -1 : 1, 1);
+    if (image) context.drawImage(image, -bodyWidth / 2, -bodyHeight, bodyWidth, bodyHeight);
+    else { context.fillStyle = "#4b3a2a"; context.fillRect(-bodyWidth / 2, -bodyHeight * 0.7, bodyWidth, bodyHeight * 0.5); }
+    context.restore();
+  }
+
   if (state.phase === "extraction") {
     drawDropShipExtraction(context, state, mission, palette, assets);
   }
@@ -6452,6 +6523,11 @@ function renderGame(
       drawHuntCustomConvoyV1(context, customEscortStateV1.convoyX, state.world.floorY, customEscortStateV1,
         convoy.integrity, convoy.label, reducedMotion ? 0 : state.elapsed);
     }
+  }
+  if (state.customLevel?.terrain?.primitives) {
+    drawHuntTerrainPrimitivesBackV1(context, state.customLevel.terrain.primitives, state.customTerrainV1?.state ?? null,
+      state.world.floorY, state.elapsed, reducedMotion, cameraX, cameraX + VIEW_WIDTH,
+      state.customLevel.materials?.roof ?? state.customLevel.materials?.ledge ?? null);
   }
   const customBossMotionV1 = state.customLevel?.bossMotion;
   if (customBossMotionV1 && state.customRuntimeV1?.bossPhase && state.boss.active && state.boss.alive) {
@@ -6674,6 +6750,11 @@ function renderGame(
         liveBoss ? state.customRuntimeV1?.bossPhase ?? null : null, state.world.floorY, state.elapsed, reducedMotion);
     }
   }
+  if (state.customLevel?.terrain?.primitives) {
+    drawHuntTerrainPrimitivesFrontV1(context, state.customLevel.terrain.primitives, state.world.floorY, state.elapsed,
+      reducedMotion, cameraX, cameraX + VIEW_WIDTH, state.player.x + state.player.width / 2, state.customTerrainV1?.footDepth ?? 0,
+      state.world.platforms);
+  }
   for (const projectile of state.projectiles) {
     context.save();
     context.shadowColor = projectile.color;
@@ -6748,9 +6829,28 @@ function renderGame(
     (state.dropShip?.phase === "boarding" &&
       (boardingVisual?.boardingProgress ?? 0) > 0.93);
   if (!hunterInsideShip) {
+    // A rider sits on the saddle anchor (homeworldHuntMountV1.json `saddles`), drawn at standing height and
+    // clipped just below the seat so the legs hang behind the mount's near flank.
+    const seatedRiderV1 = state.customLevel?.mounts && state.mountV1 && state.player.height > state.mountV1.baseHeight
+      ? state.mountV1 : undefined;
+    const riderPoseV1 = seatedRiderV1 && state.customLevel?.mounts
+      ? homeworldHuntMountPoseV1(state.customLevel.mounts.rider.mountId, { baseHeight: seatedRiderV1.baseHeight,
+        hunterWidth: state.player.width,
+        aspect: seatedRiderV1.image && seatedRiderV1.image.naturalWidth > 0
+          ? seatedRiderV1.image.naturalHeight / seatedRiderV1.image.naturalWidth : null,
+        centreX: state.player.x + state.player.width / 2, groundY: state.player.y + state.player.height,
+        facing: state.player.facing })
+      : null;
+    if (riderPoseV1) {
+      context.save();
+      context.beginPath();
+      context.rect(riderPoseV1.riderX - 600, riderPoseV1.clipY - 4000, 1200 + state.player.width, 4000);
+      context.clip();
+    }
     drawHunterLayered(
       context,
-      state,
+      riderPoseV1 && seatedRiderV1 ? { ...state, player: { ...state.player, height: seatedRiderV1.baseHeight,
+        x: riderPoseV1.riderX, y: riderPoseV1.riderY } } : state,
       loadout,
       appearance,
       assets,
@@ -6758,6 +6858,7 @@ function renderGame(
       reducedMotion,
       heavyWearV146,
     );
+    if (riderPoseV1) context.restore();
     drawAimAssist(context, state, loadout, appearance);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
@@ -9617,6 +9718,62 @@ function updatePlayer(
   const actionLocked = state.trophyExtracting || victoryLocked;
   const previousClimbSupport = player.climbing ? player.climbZoneId : null;
   if (!player.climbing || actionLocked) player.canopySwing = null;
+  // Hosted-level mounts (homeworldHuntMountV1.ts): E at the mount to ride / anywhere to dismount,
+  // melee while riding charges; climb, cloak, leaving the zone or a V153 panic force a dismount.
+  let mountSpeedV1 = 1;
+  let mountAxisV1 = 0;
+  if (state.customLevel?.mounts && state.customLevel.mounts.zones.length > 0) {
+    const mounts = state.customLevel.mounts;
+    const centreX = player.x + player.width / 2;
+    const ride = state.mountV1;
+    const zone = ride && ride.state.phase !== "on-foot"
+      ? mounts.zones.find(item => item.id === ride.state.zoneId) ?? mounts.zones[0]
+      : homeworldHuntMountZoneAtV1(mounts.zones, centreX) ??
+        mounts.zones.find(item => item.id === ride?.state.zoneId) ??
+        mounts.zones.find(item => item.x1 >= centreX) ?? mounts.zones[mounts.zones.length - 1];
+    const prior = ride && ride.state.zoneId === zone.id ? ride.state : createHomeworldHuntMountStateV1(zone);
+    const baseHeight = ride?.baseHeight ?? player.height;
+    const inSaddle = prior.phase === "mounted" || prior.phase === "charging";
+    const atMount = prior.phase === "on-foot" && !actionLocked &&
+      Math.abs(centreX - prior.mountX) <= HOMEWORLD_HUNT_MOUNT_TUNING_V1.postReach;
+    const frame = stepHomeworldHuntMountV1(prior, zone, mounts.rider, {
+      deltaSeconds: delta,
+      interact: (atMount || prior.phase === "mounted") && consume(input, "interact"),
+      charge: inSaddle && !actionLocked && consume(input, "melee"),
+      hunterX: centreX, facing: player.facing, climbing: player.climbing, cloaked: player.cloaked,
+      hazardKinds: state.world.hazards.filter(hazard => isHazardActive(hazard, state.elapsed) && overlaps(player, hazard))
+        .map(hazard => hazard.kind),
+    });
+    let rideState = frame.state;
+    if (rideState.phase === "charging") {
+      const struck = homeworldHuntChargeHitsV1(rideState,
+        { x: player.x, y: player.y, width: player.width, height: player.height, facing: player.facing },
+        state.enemies.filter(enemy => enemy.active && enemy.alive)
+          .map(enemy => ({ id: enemy.id, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height })));
+      rideState = struck.state;
+      for (const id of struck.hits) {
+        const enemy = state.enemies.find(item => item.id === id);
+        if (enemy) damageEnemy(state, mission, enemy, struck.damage, "melee");
+      }
+      if (struck.hits.length > 0 && state.screenShakeEnabled) state.screenShake = Math.max(state.screenShake, 6);
+    }
+    state.mountV1 = { state: rideState, baseHeight, image: ride?.image };
+    for (const event of frame.events) {
+      const line = homeworldHuntMountMessageV1(event, mounts.rider);
+      if (line) announce(state, line, 2.4, "tactical");
+    }
+    if (frame.hunterDamage > 0) hurtPlayer(state, frame.hunterDamage, mission);
+    // Taller rider body for collision, feet kept where they are.
+    const riderHeight = baseHeight + frame.heightBonus;
+    if (player.height !== riderHeight) {
+      player.y += player.height - riderHeight;
+      player.previousY = player.y;
+      player.height = riderHeight;
+    }
+    mountSpeedV1 = frame.blockedDirection !== 0 && Math.sign(moveAxis || frame.chargeDirection) === frame.blockedDirection
+      ? 0 : frame.speedMultiplier;
+    mountAxisV1 = frame.blockedDirection !== 0 ? 0 : frame.chargeDirection;
+  }
   updatePlayerMeleeCombat(state, mission, delta, actionLocked);
 
   state.fieldLoadV112 = huntFieldLoadV112(state);
@@ -9628,8 +9785,8 @@ function updatePlayer(
         armor.moveSpeedMultiplier *
         surfaceMovementMultiplier *
         hazardMovementMultiplier * fieldLoad.movementMultiplier
-      : (actionLocked ? 0 : moveAxis) *
-        300 *
+      : (actionLocked ? 0 : mountAxisV1 || moveAxis) *
+        300 * mountSpeedV1 *
         huntMeleeMovementMultiplier(player.melee) *
         armor.moveSpeedMultiplier *
         surfaceMovementMultiplier *
@@ -12040,6 +12197,60 @@ function drawHoundV147(
 }
 
 /**
+ * Hosted-level V1.2 terrain primitives, right after the player update. Applies the pure
+ * `stepHuntTerrainV1` frame: scales this step's own walk (sand, mud, tide, dune), weakens a jump
+ * that started this step, adds wind and canopy carry (never into a solid platform), lifts in steam,
+ * caps falls in deep water and the head under a low ceiling, pushes the hunter back out of closed
+ * doors, gates and glass (to the side it came from), and accumulates floor damage like hazards do.
+ * Barriers block the hunter only; enemies keep their own collision.
+ */
+function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, delta: number, xBefore: number, groundedBefore: boolean): void {
+  const primitives = state.customLevel?.terrain?.primitives;
+  if (!primitives) return;
+  const player = state.player;
+  const runtime = state.customTerrainV1 ??= { state: createHuntTerrainStateV1(), footDepth: 0 };
+  const frame = stepHuntTerrainV1(runtime.state, primitives, {
+    body: { x: player.x, y: player.y, width: player.width, height: player.height, grounded: player.grounded, velocityX: player.velocityX },
+    floorY: state.world.floorY, elapsed: state.elapsed, deltaSeconds: delta });
+  runtime.state = frame.state;
+  runtime.footDepth = frame.footDepth;
+  if (!player.climbing) {
+    if (frame.movementMultiplier < 1) player.x = xBefore + (player.x - xBefore) * frame.movementMultiplier;
+    if (groundedBefore && !player.grounded && player.velocityY < 0 && frame.jumpMultiplier < 1) player.velocityY *= frame.jumpMultiplier;
+    const shove = frame.pushX * delta + frame.carryX;
+    if (shove !== 0 && !state.world.platforms.some(platform => platform.collision === "solid" &&
+      player.x + shove < platform.x + platform.width && player.x + shove + player.width > platform.x &&
+      player.y < platform.y + platform.height && player.y + player.height > platform.y + 1)) player.x += shove;
+    if (frame.liftSpeed !== null) { player.velocityY = Math.min(player.velocityY, -frame.liftSpeed); player.grounded = false; }
+    if (frame.fallCap !== null) player.velocityY = Math.min(player.velocityY, frame.fallCap);
+  }
+  if (frame.ceilingY !== null && player.y < frame.ceilingY && player.y + player.height > frame.ceilingY + 8) {
+    player.y = frame.ceilingY;
+    player.velocityY = Math.max(0, player.velocityY);
+  }
+  for (const barrier of frame.barriers) {
+    if (player.x < barrier.x + barrier.width && player.x + player.width > barrier.x && player.y + player.height > barrier.topY + 2) {
+      player.x = xBefore + player.width / 2 <= barrier.x + barrier.width / 2 ? barrier.x - player.width : barrier.x + barrier.width;
+      player.velocityX = 0;
+    }
+  }
+  player.x = clamp(player.x, 0, state.world.width - player.width);
+  if (frame.damagePerSecond > 0 && !trophyExtractionProtected(state)) {
+    state.environmentDamage += frame.damagePerSecond * delta;
+    if (state.environmentDamage >= 1 && player.invulnerability <= 0) {
+      const damage = state.environmentDamage;
+      state.environmentDamage = 0;
+      hurtPlayer(state, damage, mission);
+    }
+  }
+  if (frame.events.includes("plate-pressed")) queueSound(state, "enemy-alert");
+  if (frame.events.includes("door-opened")) announce(state, "Plaque enfoncée : la porte scellée s’ouvre.", 2.6, "tactical");
+  if (frame.events.includes("gate-opened")) announce(state, "La grille de l’enclos se lève.", 2.4, "tactical");
+  if (frame.events.includes("sink-max")) announce(state, "Le sable t’avale : saute pour t’en arracher.", 2.4, "tactical");
+  if (frame.events.includes("gust")) announce(state, "Rafale : tiens-toi au sol.", 1.4, "routine");
+}
+
+/**
  * Hosted-level V1.1 runtime step (escort and boss motion), after the boss update.
  * Escort: hostiles are every alive, active enemy and the boss (centre x). Boss motion moves
  * the body vertically (and steers a swoop), freezes it in its grounded/surfaced window,
@@ -12184,6 +12395,8 @@ function stepGame(
   state.arsenal = tickArsenalRuntime(state.arsenal, delta);
   updateRevealEffects(state);
 
+  const terrainXBeforeV1 = state.player.x;
+  const terrainGroundedBeforeV1 = state.player.grounded;
   updatePlayer(
     state,
     mission,
@@ -12196,6 +12409,7 @@ function stepGame(
     finish,
   );
   if (state.paused) return;
+  if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
   if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
@@ -13793,6 +14007,7 @@ export default function HuntCanvas({
       data-hunt-escort-held-seconds={ui.customEscortV1 && Math.round(ui.customEscortV1.heldSeconds * 10) / 10}
       data-hunt-escort-casualties={ui.customEscortV1?.casualties}
       data-hunt-boss-motion={ui.customBossPhaseV1 ?? undefined}
+      data-hunt-terrain-open={ui.customTerrainOpenV1 ?? undefined}
       data-screen-focus
       tabIndex={-1}
       aria-label={`Mission ${mission.title} sur ${mission.planetName}`}

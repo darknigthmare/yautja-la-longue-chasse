@@ -10,7 +10,7 @@ import type { WarpEpochsStateV165, WarpUpdateV165 } from "../../app/game/systems
  * A synthetic default save carries a Warp state prepared with the real
  * reducers (no shortcut written by hand); the panel, the chooser, the lazy
  * hand-off, the canvas scene and every write go through the real code.
- * Query: ?scenario=w01-cliff | w02-survey | w03-harbor | w03-duel | w04-plains | w05-flight
+ * Query: ?scenario=w01-cliff | w02-survey | w03-harbor | w03-duel | w04-plains | w04-duel | w05-flight | w05-duel
  */
 const OWNER = "2026-12-06T10:00:00.000Z";
 const FULL = { blooded: true, personalShip: true, adjutant: true };
@@ -40,6 +40,19 @@ function scenario(name: string): WarpEpochsStateV165 {
       return depart(s);
     }
     case "w04-plains": return ok(W.advanceWarpPlainsW04(ready("W-04"), { kind: "observed", at: 4, crouched: false }));
+    case "w04-duel": {
+      let s = ready("W-04");
+      s = ok(W.advanceWarpPlainsW04(s, { kind: "observed", at: 4, crouched: false }));
+      s = ok(W.advanceWarpPlainsW04(s, { kind: "tracked", at: 12, crouched: true }));
+      return depart(ok(W.advanceWarpPlainsW04(s, { kind: "returned", at: 0, crouched: false })));
+    }
+    case "w05-duel": {
+      let s = ready("W-05");
+      for (const a of [{ kind: "observed", at: 4 }, { kind: "powered", at: 8 }, { kind: "logged", at: 12, dial: "anneau" }, { kind: "launched", at: 18 },
+        { kind: "cloud", at: 18, lane: "bas" }, { kind: "wake", at: 18, lane: "haut" }, { kind: "ridge", at: 18, lane: "milieu" },
+        { kind: "landed", at: 18, lane: "bas" }, { kind: "returned", at: 0 }] as const) s = ok(W.advanceWarpAirfieldW05(s, a));
+      return depart(s);
+    }
     case "w05-flight": {
       let s = ready("W-05");
       for (const a of [{ kind: "observed", at: 4 }, { kind: "powered", at: 8 }, { kind: "logged", at: 12, dial: "anneau" }, { kind: "launched", at: 18 }] as const) s = ok(W.advanceWarpAirfieldW05(s, a));

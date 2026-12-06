@@ -125,6 +125,8 @@ import { advanceTriadCityM016, selectTriadCityRosterM016, triadCityFollowupM016,
 import { canVisitHomeworldVillagesV69, usesHomeworldYouthAppearanceV69, HOMEWORLD_YOUTH_PLATE_V69 } from "./systems/homeworldAccessV69";
 import { canEnterHomeworldRegionV68, isHomeworldRegionIdV68, type HomeworldRegionIdV68 } from "./systems/homeworldRegionsV68";
 import { homeworldRegionHuntLockedReasonV1 } from "./systems/homeworldRegionHuntV1";
+import HomeworldCampaignActsPanelV1 from "./HomeworldCampaignActsPanelV1";
+import { homeworldCampaignHuntBriefingV1, homeworldCampaignHuntStepForRegionV1 } from "./systems/homeworldCampaignActsV1";
 import HomeworldResidentConversationV75 from "./HomeworldResidentConversationV75";
 import HomeworldStreetConversationV100 from "./HomeworldStreetConversationV100";
 import {HomeworldCartographyJournalV104} from './HomeworldCartographyV104';
@@ -2066,6 +2068,9 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     {!dialog && returnM039 && (
       <HomeworldReturnJournalM039 receipt={returnM039} disabled={blocked} onGuide={requestLandmarkV75} />
     )}
+    {/* Five-act campaign (V1): folded panel; choices are written through the same durable homeworld write. */}
+    {!dialog && !youthWelcome && <HomeworldCampaignActsPanelV1 progress={progress} disabled={blocked}
+      onCommit={ledger => persistProgress({ ...progress, campaignActsV1: ledger })} />}
     {!youthWelcome && inquiryJournal.step !== "locked" && <div className={styles.help} data-homeworld-inquiry-step={inquiryJournal.step}><strong>{inquiryJournal.label}</strong> · {inquiryJournal.objective}</div>}
     {pendingVisitCount > 0 && <div className={styles.notice} role="status">
       <p>{pendingVisitCount} {pendingVisitCount === 1 ? "visite de quartier non enregistrée" : "visites de quartiers non enregistrées"}. Ces visites restent en attente tant que la cité reste ouverte.</p>
@@ -2349,6 +2354,12 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
             onClick={() => { closeDialog(); onExpedition("glass-desert"); }}>Partir vers le Désert de Verre</button>}
           {selectedRegion && onRegionHuntV1 && regionHuntIdsV1?.includes(selectedRegion.id) && homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions) &&
             <p data-homeworld-region-hunt-v1-locked={selectedRegion.id}>{homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions)}</p>}
+          {selectedRegion && onRegionHuntV1 && regionHuntIdsV1?.includes(selectedRegion.id) && (() => {
+            // Five-act campaign: say when this trail is the current campaign step (the hunt then carries its briefing).
+            const campaignHunt = homeworldCampaignHuntBriefingV1(homeworldCampaignHuntStepForRegionV1(progress, selectedRegion.id));
+            return campaignHunt && <p data-homeworld-campaign-gate={campaignHunt.stepId}>
+              <strong>Étape de campagne · {campaignHunt.actTitle}</strong> — {campaignHunt.stepTitle}. {campaignHunt.objective}</p>;
+          })()}
           {selectedRegion && onRegionHuntV1 && regionHuntIdsV1?.includes(selectedRegion.id) && <button type="button" className={styles.primary}
             data-homeworld-region-hunt-v1={selectedRegion.id}
             disabled={youthWelcome || suspended || paused || inactive || homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions) !== null}

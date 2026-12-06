@@ -28,7 +28,7 @@ export const HUNT_CUSTOM_MATERIAL_PALETTES_V1: Readonly<Record<HuntCustomMateria
   "sandstone": { lip: "#f0cf8e", body: "#c8955a", deep: "#7c5531", seam: "#a8763f", accent: "#ffe2a6" },
   "volcanic-glass": { lip: "#a7b8c9", body: "#1d2430", deep: "#0a0d13", seam: "#5d7287", accent: "#9fd8ff" },
   "wet-rock": { lip: "#9fb3ad", body: "#3e4e4c", deep: "#1b2423", seam: "#6c817c", accent: "#d8f4ec" },
-  "cave-basalt": { lip: "#5a5560", body: "#2a262e", deep: "#121015", seam: "#46404c", accent: "#ff8a3d" },
+  "cave-basalt": { lip: "#7a6c62", body: "#3b322d", deep: "#161110", seam: "#1d1714", accent: "#ff9442" },
   "carved-stone": { lip: "#d6cdb6", body: "#9b9079", deep: "#5a5243", seam: "#7c725f", accent: "#c9a85b" },
   "marsh-root": { lip: "#6f7f3c", body: "#3f3424", deep: "#1e1913", seam: "#5d4c33", accent: "#b6f07a" },
   "ash-basalt": { lip: "#8a8079", body: "#3b3432", deep: "#1a1615", seam: "#5d5450", accent: "#ff6a2c" },
@@ -81,7 +81,47 @@ function texture(context: CanvasRenderingContext2D, rect: Rect, theme: HuntCusto
       context.globalAlpha = 1;
       break;
     }
-    case "cave-basalt":
+    case "cave-basalt": {
+      // Natural columnar basalt: columns of uneven width and tone, slanted joints,
+      // broken cross-fractures, and warm vents glowing out of the cracks.
+      let column = x;
+      for (let i = 0; column < x + width - 4; i += 1) {
+        const w = Math.min(x + width - column, (height > 60 ? 18 : 13) + noise(column, 7) * (height > 60 ? 26 : 19));
+        const lean = (noise(column, 8) - 0.5) * 5;
+        const shade = noise(column, 9);
+        context.globalAlpha = 0.16 + shade * 0.2;
+        context.fillStyle = shade > 0.5 ? "#8a7a6e" : "#0c0908";
+        context.beginPath(); context.moveTo(column, y + 3); context.lineTo(column + w, y + 3);
+        context.lineTo(column + w + lean, y + height); context.lineTo(column + lean, y + height); context.closePath(); context.fill();
+        context.globalAlpha = 0.85; context.strokeStyle = p.seam; context.lineWidth = 1.5;
+        context.beginPath(); context.moveTo(column + w, y + 2); context.lineTo(column + w + lean, y + height); context.stroke();
+        // Cross-fractures: one on a thin ledge, one every ~45 px down a tall mass.
+        const breaks = height > 14 ? Math.max(1, Math.floor(height / 45)) : 0;
+        for (let b = 0; b < breaks; b += 1) {
+          if (noise(column, 10 + b * 3) < 0.45) continue;
+          const fy = y + height * (b + 0.3 + noise(column, 11 + b * 3) * 0.5) / breaks;
+          context.globalAlpha = 0.6; context.beginPath(); context.moveTo(column + lean * 0.5, fy); context.lineTo(column + w + lean * 0.5, fy + (noise(column, 12 + b * 3) - 0.5) * 4); context.stroke();
+        }
+        column += w;
+      }
+      // Tall masses (walls, low ceilings) get vents on several rows, so the glow reads at slab scale too.
+      const rows = Math.max(1, Math.floor(height / 70));
+      for (let vent = x + 30 + noise(x) * 40; vent < x + width - 24; vent += (rows > 1 ? 70 : 90) + noise(vent) * 70) {
+        const pulse = 0.75 + 0.25 * Math.sin(elapsed * 2.4 + vent);
+        const row = Math.floor(noise(vent, 31) * rows);
+        const vy = rows > 1 ? y + height * (row + 0.35 + noise(vent, 32) * 0.4) / rows : y + height * 0.55, vw = (rows > 1 ? 26 : 18) + noise(vent, 3) * 22;
+        const glow = context.createRadialGradient(vent + vw / 2, vy, 1, vent + vw / 2, vy, vw * 0.9 + 6);
+        glow.addColorStop(0, "#ffb15c"); glow.addColorStop(0.4, "#ff6a1f88"); glow.addColorStop(1, "#ff6a1f00");
+        context.globalAlpha = 0.85 * pulse; context.fillStyle = glow;
+        context.fillRect(vent - 8, vy - vw, vw + 16, vw * 2);
+        context.globalAlpha = pulse; context.strokeStyle = "#ffd08a"; context.lineWidth = 1.6;
+        context.beginPath(); context.moveTo(vent, vy);
+        for (let k = 1; k <= 4; k += 1) context.lineTo(vent + vw * k / 4, vy + (noise(vent, 20 + k) - 0.5) * 6);
+        context.stroke();
+      }
+      context.globalAlpha = 1;
+      break;
+    }
     case "ash-basalt": {
       for (let column = x + 18; column < x + width - 8; column += 22) {
         context.globalAlpha = 0.55; context.fillRect(column, y + 4, 2, height - 6);
@@ -205,10 +245,21 @@ export function drawHuntCustomLedgeV1(
   context.fill();
   texture(context, { x, y, width, height }, theme, elapsed);
   context.fillStyle = p.lip;
-  context.fillRect(x - 2, y - 1, width + 4, Math.min(5, height * 0.25));
-  context.strokeStyle = "#05070a";
-  context.lineWidth = 2;
-  context.strokeRect(x + 1, y + 1, width - 2, height - 2);
+  if (theme === "cave-basalt") {
+    // Column tops step up and down a little: a broken natural lip instead of a machined edge.
+    const lip = Math.min(5, height * 0.25);
+    for (let cx = x - 2; cx < x + width + 2; cx += 11) {
+      const step = (noise(cx, 13) - 0.5) * 3;
+      context.globalAlpha = 0.7 + noise(cx, 14) * 0.3;
+      context.fillRect(cx, y - 1 + step, Math.min(11, x + width + 2 - cx), lip - step);
+    }
+    context.globalAlpha = 1;
+  } else {
+    context.fillRect(x - 2, y - 1, width + 4, Math.min(5, height * 0.25));
+    context.strokeStyle = "#05070a";
+    context.lineWidth = 2;
+    context.strokeRect(x + 1, y + 1, width - 2, height - 2);
+  }
   context.restore();
 }
 
@@ -283,7 +334,8 @@ export function drawHuntCustomHazardBedV1(
     case "ash-basalt": {
       const glow = context.createLinearGradient(0, bedTop - 30, 0, bedTop + 8);
       glow.addColorStop(0, "#ff8a3d00"); glow.addColorStop(1, p.accent);
-      context.globalAlpha = 0.35 + 0.45 * live * (0.8 + 0.2 * Math.sin(elapsed * 5));
+      const warm = theme === "cave-basalt" ? 0.2 : 0;
+      context.globalAlpha = Math.min(1, 0.35 + warm + (0.45 + warm) * live * (0.8 + 0.2 * Math.sin(elapsed * 5)));
       context.fillStyle = glow; context.fillRect(hazard.x, bedTop - 30, hazard.width, 38);
       context.globalAlpha = 1; context.strokeStyle = p.accent; context.lineWidth = 3;
       context.beginPath();
@@ -594,4 +646,17 @@ export function drawHuntCustomBossWaterOverlayV1(
     }
     context.restore();
   }
+}
+
+/**
+ * The columnar basalt face (columns, fractures, glowing vents) over any rect already filled by the caller,
+ * for large masses drawn outside the ledge path (low ceilings, walls). Restores the context state.
+ *
+ * @example
+ * drawHuntCustomBasaltFaceV1(context, ceilingRect, state.elapsed);
+ */
+export function drawHuntCustomBasaltFaceV1(context: CanvasRenderingContext2D, rect: Rect, elapsed: number): void {
+  context.save();
+  texture(context, rect, "cave-basalt", elapsed);
+  context.restore();
 }

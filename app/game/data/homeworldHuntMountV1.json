@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "note": "Tuning of mounted sections in Homeworld region hunts (homeworldHuntMountV1.ts). Every number here is PROPOSED (2026-12-06) unless the V153 registry fixes it; minBond 50 = V6 tier 'circuit monté'.",
+  "minBond": 50,
+  "mountSeconds": 0.6,
+  "dismountSeconds": 0.45,
+  "speedMultiplier": 1.55,
+  "postReach": 110,
+  "postInset": 140,
+  "minZoneWidth": 400,
+  "returnSpeed": 260,
+  "riderHeightBonus": 92,
+  "sprite": {
+    "note": "Drawn size from the hunter's standing height (116 px ≈ 2.2 m): a 5 m mount with head and tail ≈ 2.3 hunter heights wide. The rider's hips sit on the saddle anchor; below the seat only thighShowFraction of the legs is drawn (the rest hangs behind the near flank).",
+    "widthPerHunterHeight": 2.3,
+    "riderHipFraction": 0.5,
+    "thighShowFraction": 0.1,
+    "promptHeight": 206
+  },
+  "saddlesNote": "Seat as fractions of the drawn sprite: x from the left of the left-facing source, y from the bottom. ice_fang measured on screen (QA 2026-12-06); others use default until measured.",
+  "saddles": {
+    "default": { "x": 0.62, "y": 0.78 },
+    "ice_fang": { "x": 0.64, "y": 0.86 }
+  },
+  "charge": {
+    "seconds": 0.6,
+    "speedMultiplier": 2.3,
+    "damage": 55,
+    "cooldownSeconds": 3.5,
+    "reach": 70,
+    "maxHits": 3
+  },
+  "panicDamage": 8,
+  "hazardConditions": {
+    "lava": "fire",
+    "heat-burst": "fire",
+    "steam-vent": "fire",
+    "spore-cloud": "toxic",
+    "ash-squall": "toxic",
+    "electrical-surge": "explosions",
+    "gravity-pulse": "explosions",
+    "laser-grid": "intense-light"
+  },
+  "regions": {
+    "cold-crown": { "biomes": ["glacier", "toundra", "grotte de glace", "montagne"], "conditions": [] },
+    "ash-marches": { "biomes": ["volcan", "mer de cendres", "forge naturelle", "plaine volcanique"], "conditions": ["fire", "toxic"] },
+    "glass-desert": { "biomes": ["désert", "salines", "désert rocheux", "désert magnétique", "sol meuble"], "conditions": ["fire", "intense-light"] },
+    "pillar-jungle": { "biomes": ["jungle", "canopée", "forêt tropicale", "forêt"], "conditions": ["toxic"] },
+    "luminous-marshes": { "biomes": ["marais", "mangrove", "delta toxique"], "conditions": ["toxic", "intense-light"] },
+    "storm-chain": { "biomes": ["plaine orageuse", "plateau", "montagne", "canyon"], "conditions": ["explosions"] },
+    "leviathan-coast": { "biomes": ["mangrove", "marais", "plaine", "savane"], "conditions": [] },
+    "thermal-caves": { "biomes": ["caverne", "volcan", "forge naturelle", "grotte de glace"], "conditions": ["fire", "enclosed"] },
+    "first-city-ruins": { "biomes": ["ruines envahies", "ruine verticale", "ville basse", "cité en guerre"], "conditions": ["intense-light", "explosions"] },
+    "forbidden-reserve": { "biomes": ["Homeworld extérieur", "plaine rituelle", "montagne sacrée", "arène"], "conditions": ["toxic", "intense-light", "explosions"] }
+  },
+  "sprites": {
+    "kha_rha": "/game/mobility/mounts/35_kha_rha__3q_left.png",
+    "war_kha_rha": "/game/mobility/mounts/36_war_kha_rha__3q_left.png",
+    "forest_stalker_mount": "/game/mobility/mounts/37_forest_stalker_mount__3q_left.png",
+    "sand_mauler": "/game/mobility/mounts/38_sand_mauler__3q_left.png",
+    "stoneback": "/game/mobility/mounts/39_stoneback__3q_left.png",
+    "ice_fang": "/game/mobility/mounts/40_ice_fang__3q_left.png",
+    "swamp_strider_mount": "/game/mobility/mounts/41_swamp_strider_mount.webp",
+    "night_stalker_mount": "/game/mobility/mounts/42_night_stalker_mount.webp",
+    "blood_beast": "/game/mobility/mounts/43_blood_beast.webp",
+    "elder_great_beast": "/game/mobility/mounts/44_elder_great_beast.webp",
+    "bone_bison_war_mount": "/game/mobility/mounts/45_bone_bison_war_mount.webp",
+    "razorwing": "/game/mobility/mounts/46_razorwing.webp",
+    "cliff_leaper": "/game/mobility/mounts/47_cliff_leaper.webp",
+    "burrow_wyrm_mount": "/game/mobility/mounts/48_burrow_wyrm_mount.webp",
+    "ash_horn": "/game/mobility/mounts/49_ash_horn.webp",
+    "storm_runner": "/game/mobility/mounts/50_storm_runner.webp"
+  }
+}

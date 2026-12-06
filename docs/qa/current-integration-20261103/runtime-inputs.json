@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3210,
-  "bytes": 1352563476,
+  "files": 3217,
+  "bytes": 1352721690,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1115,8 +1115,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 518745,
-      "sha256": "9ff972adf76f6f8194e33db9bec8c803387e562cac71793467d2399211f6968d"
+      "bytes": 520180,
+      "sha256": "8f42d1c583bcae268f97864b204ed916e02fbca7421a86d28576b52a4dc1b9f9"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1334,6 +1334,16 @@
       "sha256": "3cd1b86da7cb4c9db1fb8fed278967f1e059ccbc2d6253d76760e0b7859c89c8"
     },
     {
+      "path": "app/game/HomeworldCampaignActsPanelV1.module.css",
+      "bytes": 3217,
+      "sha256": "cbd3bebfac823de6d55dc0622b160284ff410be38431ed03ebc9d4653c09a807"
+    },
+    {
+      "path": "app/game/HomeworldCampaignActsPanelV1.tsx",
+      "bytes": 5142,
+      "sha256": "7a6dbfec2fb6171073df12dec22ca4dc621fa209de3a06114d978eb1d337f3c0"
+    },
+    {
       "path": "app/game/HomeworldCargoV108.module.css",
       "bytes": 2281,
       "sha256": "b8379022e2024e3c184206662c22ab55f5e9615c8d09f31634b50583599d6cb1"
@@ -1505,8 +1515,8 @@
     },
     {
       "path": "app/game/HomeworldHub.tsx",
-      "bytes": 245770,
-      "sha256": "c2b90fc023b939c85f56e94fc2d5b4980209e9b36f6b849d5271e53dfce340a0"
+      "bytes": 246871,
+      "sha256": "14365b517ba9d0f49470a4392681524159dac9adb875388378d67229f9fd200a"
     },
     {
       "path": "app/game/HomeworldInteriorDecorV76.tsx",
@@ -1620,8 +1630,8 @@
     },
     {
       "path": "app/game/HomeworldRegionHuntV1.tsx",
-      "bytes": 11254,
-      "sha256": "ce71ce75dc88a2fc5a2cbbd61364e418299583e19ce01fe86db189614cb620da"
+      "bytes": 12323,
+      "sha256": "21f0bec54ec9e3791dfc5e2d6d6e43ff32262624db4a30c6f84e2d6bed115595"
     },
     {
       "path": "app/game/HomeworldRegionV68.module.css",
@@ -1890,8 +1900,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 579428,
-      "sha256": "eab0b6c61ba61bfd19429d9d0627e0de796aaa7ee758819a7b1edb44eed10843"
+      "bytes": 593634,
+      "sha256": "a5d5ed714a192d577f22fb79dd43075352427b7480866838e830b9ffb529256a"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -2000,13 +2010,13 @@
     },
     {
       "path": "app/game/IslesModeV1.module.css",
-      "bytes": 9097,
-      "sha256": "7edad69155c33d6dc1631f60a5b2c0042441a138b64c3abe006d0cab724423f6"
+      "bytes": 9283,
+      "sha256": "9f25fd855fe579904567a6bccad4c9cf5a093b0eef6120672d4954be33ccec98"
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 144427,
-      "sha256": "66ec5a5c4f4ff4abeb62d311722d79e15d4c8c292f1ddb6924d27b213099c34c"
+      "bytes": 144722,
+      "sha256": "13630b8ccab3b23e86a28bfeb82f70ac66ff5cfed6279e40cd0ca21cf67ed915"
     },
     {
       "path": "app/game/JungleHunterLayeredV134.module.css",
@@ -2865,8 +2875,8 @@
     },
     {
       "path": "app/game/WarpBranchActionV1.tsx",
-      "bytes": 31346,
-      "sha256": "55deb16fac27f9fc37a584b51311ca98f74b7b016c6fb58873e8a168eb188fbe"
+      "bytes": 38536,
+      "sha256": "e5a270293edf58f848dda40164cc52a6392b03ad67050db24368dfd4ff39b30a"
     },
     {
       "path": "app/game/WarpBranchEncounterV165.module.css",
@@ -3419,6 +3429,11 @@
       "sha256": "58a7cc0739614a2094d6d34dd70729f2a00740b6cfae3eb591a73490145760fd"
     },
     {
+      "path": "app/game/data/homeworldCampaignActsV1.json",
+      "bytes": 12604,
+      "sha256": "704cb75659b4f4afbfb2462d8c5a451012021b45957bf2a053aede8801f7c7ee"
+    },
+    {
       "path": "app/game/data/homeworldCharacterGroundV64.json",
       "bytes": 20160,
       "sha256": "7808c962ea3f8c6816f36b8ab09eaccdb60c42791a251c9b72687d069f505b36"
@@ -3497,6 +3512,11 @@
       "path": "app/game/data/homeworldGatewayArtV72.json",
       "bytes": 2857,
       "sha256": "320a27eb15864d8472f1e7d8bbfe0368b2940474ba0c33caac03db36676c7e5b"
+    },
+    {
+      "path": "app/game/data/homeworldHuntMountV1.json",
+      "bytes": 4070,
+      "sha256": "aa2bd5823bca1b598e7f6f76e8e2cf9ef5c88e41585c5356d62aea459adfe324"
     },
     {
       "path": "app/game/data/homeworldIdentityArtV72.json",
@@ -3595,8 +3615,8 @@
     },
     {
       "path": "app/game/data/homeworldRegionHuntV1.json",
-      "bytes": 199171,
-      "sha256": "7905d406a5e498d1079e90e52aa34d39664871f72ef15578c7ec0e34d4882995"
+      "bytes": 202962,
+      "sha256": "41178a0ce5b81298943b10a760cc734cfb6a9acf864134be29162ca7bca96e49"
     },
     {
       "path": "app/game/data/homeworldRegionalWatchArtV86.json",
@@ -3660,8 +3680,8 @@
     },
     {
       "path": "app/game/data/islesAmbientV1.json",
-      "bytes": 3025,
-      "sha256": "b559c744e34f51da1244f31a68b10c9f5fb076d5795626ffcff1e64150d32426"
+      "bytes": 3330,
+      "sha256": "b50e82ba6e07b65e2debb241fea55b75f8261a11970aa6bcf0ff6f11cce58d87"
     },
     {
       "path": "app/game/data/islesArchipelagoHuntV1.json",
@@ -4360,13 +4380,18 @@
     },
     {
       "path": "app/game/huntCustomMaterialsV1.ts",
-      "bytes": 29226,
-      "sha256": "c26db57d5ec284df5a92b5837e60786e312c98f5d071479b0804b15a672b2d90"
+      "bytes": 33163,
+      "sha256": "74928b64c0cdc6dc232278906de4d1d5a7fbd0965ef537d5f07aa204d2356fa3"
     },
     {
       "path": "app/game/huntHeldControls.ts",
       "bytes": 988,
       "sha256": "05129c3a0b274f07820bd0f522492cd100d8dd001fea829e4233db4d222ac066"
+    },
+    {
+      "path": "app/game/huntTerrainPrimitivesDrawV1.ts",
+      "bytes": 20876,
+      "sha256": "06542acd317b2133f8ee94b2dba1f28798148d78691fbfaa4cfe41c94bfe6b14"
     },
     {
       "path": "app/game/hunterAppearanceControlsV178.ts",
@@ -4515,13 +4540,13 @@
     },
     {
       "path": "app/game/isles/islesAudioEngineV1.ts",
-      "bytes": 11382,
-      "sha256": "ed9fb9cf9d589c56e8b32c6af958b837cb2cbdafcfaa180dc5e0a813f4093db3"
+      "bytes": 11913,
+      "sha256": "0a9caf463275ee6a1d5cbc0ccc0f33bc809f84e05718a226e14df23455721f92"
     },
     {
       "path": "app/game/isles/islesAudioV1.ts",
-      "bytes": 5733,
-      "sha256": "51aba527fbf52c71f3b85df7bb074579c7edc091513664e749d27dd00d46787e"
+      "bytes": 6274,
+      "sha256": "e910c64065ee31cfb56f464ab92cbd869ab1ae8b16c777aba0ee93e042c5722c"
     },
     {
       "path": "app/game/isles/islesBossSpoilsV1.ts",
@@ -4625,8 +4650,8 @@
     },
     {
       "path": "app/game/isles/islesSceneV1.ts",
-      "bytes": 61106,
-      "sha256": "8eef2e453e9b2f38d97da49a100f5556e3a3d01a158993252ce40ad635b89068"
+      "bytes": 62293,
+      "sha256": "38efabe170590ac339cdb650d4c36ab87608262bde541207875a56844a6ef430"
     },
     {
       "path": "app/game/isles/islesSiegeIronhookV1.ts",
@@ -6475,8 +6500,8 @@
     },
     {
       "path": "app/game/systems/homeworld.ts",
-      "bytes": 34396,
-      "sha256": "5527f67e363d8ace608e2ed4e14bcdda89149c8c8429d885fc64ce7480eaedbe"
+      "bytes": 34950,
+      "sha256": "965135e2e055afd9fda4900908c8303f53ed7fe21ea16dc5461cc34728d459d2"
     },
     {
       "path": "app/game/systems/homeworldAccessV69.ts",
@@ -6662,6 +6687,11 @@
       "path": "app/game/systems/homeworldCameraV72.ts",
       "bytes": 2260,
       "sha256": "eb556e7ef12c64df52b09bbacae42472091f9a1b0e41cead2d024f27ea6b452e"
+    },
+    {
+      "path": "app/game/systems/homeworldCampaignActsV1.ts",
+      "bytes": 19016,
+      "sha256": "4497f96c6ca069e05df695b09fd19ef01de923de150f765fc88333801c589a17"
     },
     {
       "path": "app/game/systems/homeworldCapitalPopulationV115.ts",
@@ -6989,6 +7019,11 @@
       "sha256": "99aedb32f5ceebd1d39e32eb787747f031620fdeb4c37f312691547a8fbb5040"
     },
     {
+      "path": "app/game/systems/homeworldHuntMountV1.ts",
+      "bytes": 24530,
+      "sha256": "39f386c8a7763cc22a761c815537a9b289928bf81765f96950c8dc7ddcb930ea"
+    },
+    {
       "path": "app/game/systems/homeworldIdentityCodexV72.ts",
       "bytes": 3761,
       "sha256": "f0207718ba972642f764dce54a88b8edefc295cd22e3b629e75f91327dbb3a33"
@@ -7240,8 +7275,8 @@
     },
     {
       "path": "app/game/systems/homeworldRegionHuntV1.ts",
-      "bytes": 46387,
-      "sha256": "8cd07eb4e577b5d6ab77b9d0a548351b483e510c3b34b06b2515b0587cb66dd0"
+      "bytes": 51077,
+      "sha256": "de979437ab39612afb019e67eceed2dc0da001f14ed2c3538832c71506473a7f"
     },
     {
       "path": "app/game/systems/homeworldRegionalLoopM014.ts",
@@ -7555,13 +7590,13 @@
     },
     {
       "path": "app/game/systems/huntCustomLevelV1.ts",
-      "bytes": 34657,
-      "sha256": "5af1692e2869af1df62fcefd24d89e1a28743f010749ae29742d6e9bbf521278"
+      "bytes": 50956,
+      "sha256": "d0d25c6d103a35f4b1c548b2555b19b6593bfd267beca159d1aba95669f68b65"
     },
     {
       "path": "app/game/systems/huntCustomRuntimeV1.ts",
-      "bytes": 14578,
-      "sha256": "0bf2ee55d9be9edb8215f08295eb0ac001cc0152e9041dc0b1ef92655d5d793c"
+      "bytes": 26020,
+      "sha256": "341ecfeeae1f184800f16a6223645a4c4b80711359025dc1c378338e64e0678e"
     },
     {
       "path": "app/game/systems/huntExpansionLayoutsV157.ts",

@@ -1,4 +1,5 @@
 import { normalizeHomeworldRegionHuntsV1, type HomeworldRegionHuntsV1 } from "./homeworldRegionHuntLedgerV1";
+import { normalizeHomeworldCampaignActsV1, type HomeworldCampaignActsV1 } from "./homeworldCampaignActsV1";
 import { normalizeYouthCityErrandV172, type YouthCityErrandV172 } from "./youthCityErrandV172";
 import { normalizeChildhoodV175, type ChildhoodLedgerV175 } from "./homeworldChildhoodV175";
 import {normalizeHomeworldArrivalRecoveryV111,type HomeworldArrivalRecoveryV111} from './homeworldArrivalRecoveryLedgerV111';
@@ -119,14 +120,18 @@ export const HOMEWORLD_REGIONS = [
   { id: "forbidden-reserve", name: "Réserve Interdite", description: "Stations d'observation et confinement de créatures rapportées d'expédition. Les éventuels xénomorphes ne sont pas la faune ordinaire du monde natal.", sourceCompleteness: "complete-description" },
 ].map((region) => ({ ...region, status: (region.id === "ash-marches" || region.id === "glass-desert") ? "playable-introduction" as const : "playable-village" as const }));
 
-/** Complete recovered outline, explicitly separate from the playable introductory dossier. */
+/**
+ * Complete recovered outline of the five acts. Since the 2026-12-06 campaign
+ * layer (`homeworldCampaignActsV1.ts`) every act is playable as ordered steps
+ * over the city scenes and the regional hunts (`status: "playable-v1"`).
+ */
 export const HOMEWORLD_CAMPAIGN_ACTS = [
   { id: "impossible-trophy", title: "Le Trophée impossible", description: "Examiner la cargaison, interroger les habitants et chercher le transport d'origine dans les Marches de Cendre." },
   { id: "silent-reserves", title: "Les Réserves silencieuses", description: "Enquêter sur les disparitions, les proies détournées et la traçabilité clandestine pour obtenir une audience personnelle." },
   { id: "forged-blood", title: "Le Sang falsifié", description: "Défendre un dossier contre une accusation falsifiée ; être accusé ne rend pas automatiquement Bad Blood." },
   { id: "fractured-throne", title: "Le Trône fracturé", description: "Le Porte-Cendres provoque une crise. Les alliances déterminent les soutiens et la priorité de protection d'un quartier." },
   { id: "last-hunt", title: "La Dernière Chasse", description: "Déjouer une chasse royale piégée, conserver les preuves et choisir affrontement, capture ou exposition publique. Aucun couronnement universel automatique." },
-].map((act) => ({ ...act, status: "not-playable" as const }));
+].map((act) => ({ ...act, status: "playable-v1" as const }));
 
 export interface HomeworldPoint { id: string; label: string; kind: "ship" | "service" | "npc" | "evidence" | "audience" | "region"; districtId: string; x: number; y: number; description: string; service?: HomeworldService; npcId?: string; evidenceId?: HomeworldEvidenceId; regionId?: string }
 const servicePoint = (id: string, label: string, districtId: string, x: number, y: number, service: HomeworldService, npcId: string): HomeworldPoint => ({ id, label, districtId, x, y, service, npcId, kind: "service", description: "Service partagé avec ton vaisseau : ton équipement et ta progression sont conservés." });
@@ -167,7 +172,7 @@ export const HOMEWORLD_POINTS: readonly HomeworldPoint[] = HOMEWORLD_POINT_BLUEP
   return { ...point, ...position };
 });
 
-export interface HomeworldProgress { version: 1; regionHuntsV1?: HomeworldRegionHuntsV1; triadCityM016?: TriadCityM016; youthCityErrandV172?: YouthCityErrandV172; childhoodV175?: ChildhoodLedgerV175; returnM039?: HomeworldReturnM039; coordinationM028?: HomeworldCoordinationM028; nextRouteM034?: HomeworldRouteM034; regionalLoopM014?: HomeworldRegionalLoopM014; packTrialM029?: HomeworldPackTrialM029; adjutantM029?: HomeworldAdjutantM029; cntlipV77:CntlipLedgerV77; locationV77?:HomeworldCheckpointV77; bibleScenesV86?:BibleSceneLedgerV86; archiveV106?:HomeworldArchiveLedgerV106; archiveComparisonV107?:HomeworldArchiveComparisonV107; cargoV108?:HomeworldCargoV108; archivePlaqueV109?:HomeworldArchivePlaqueV109; archiveContinuationV111?:HomeworldArchiveContinuationV111; arrivalRecoveryV111?:HomeworldArrivalRecoveryV111; cartographyV104?:HomeworldCartographyLedgerV104; cartographyV105?:HomeworldCartographyLedgerV105; contractsV68: HomeworldContractsV68; sideStoryV66: HomeworldSideStoryV66Progress; npcMissionsV66: NpcMissionsV66; mausoleum: MausoleumProgress; inquiry: HomeworldInquiryProgress; expeditions: { "ash-marches": HomeworldExpeditionProof | null; "glass-desert": GlassDesertProof | null }; visitedDistrictIds: string[]; evidenceIds: HomeworldEvidenceId[]; greetedNpcIds: string[]; witnessChoice: HomeworldWitnessChoice | null; audienceOutcome: HomeworldAudienceOutcome | null; relations: Record<string, number> }
+export interface HomeworldProgress { version: 1; regionHuntsV1?: HomeworldRegionHuntsV1; campaignActsV1?: HomeworldCampaignActsV1;triadCityM016?: TriadCityM016; youthCityErrandV172?: YouthCityErrandV172; childhoodV175?: ChildhoodLedgerV175; returnM039?: HomeworldReturnM039; coordinationM028?: HomeworldCoordinationM028; nextRouteM034?: HomeworldRouteM034; regionalLoopM014?: HomeworldRegionalLoopM014; packTrialM029?: HomeworldPackTrialM029; adjutantM029?: HomeworldAdjutantM029; cntlipV77:CntlipLedgerV77; locationV77?:HomeworldCheckpointV77; bibleScenesV86?:BibleSceneLedgerV86; archiveV106?:HomeworldArchiveLedgerV106; archiveComparisonV107?:HomeworldArchiveComparisonV107; cargoV108?:HomeworldCargoV108; archivePlaqueV109?:HomeworldArchivePlaqueV109; archiveContinuationV111?:HomeworldArchiveContinuationV111; arrivalRecoveryV111?:HomeworldArrivalRecoveryV111; cartographyV104?:HomeworldCartographyLedgerV104; cartographyV105?:HomeworldCartographyLedgerV105; contractsV68: HomeworldContractsV68; sideStoryV66: HomeworldSideStoryV66Progress; npcMissionsV66: NpcMissionsV66; mausoleum: MausoleumProgress; inquiry: HomeworldInquiryProgress; expeditions: { "ash-marches": HomeworldExpeditionProof | null; "glass-desert": GlassDesertProof | null }; visitedDistrictIds: string[]; evidenceIds: HomeworldEvidenceId[]; greetedNpcIds: string[]; witnessChoice: HomeworldWitnessChoice | null; audienceOutcome: HomeworldAudienceOutcome | null; relations: Record<string, number> }
 const record = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 const finite = (value: unknown, fallback = 0) => typeof value === "number" && Number.isFinite(value) ? value : fallback;
@@ -182,6 +187,8 @@ export function normalizeHomeworldProgress(value: unknown): HomeworldProgress {
   clean.cntlipV77=normalizeCntlipLedgerV77(value.cntlipV77)??defaultCntlipLedgerV77();
   // Optional regional-hunt ledger (V1): invalid entries and unknown regions are dropped; absent stays absent.
   if(value.regionHuntsV1!==undefined){const ledger=normalizeHomeworldRegionHuntsV1(value.regionHuntsV1,HOMEWORLD_REGIONS.map(region=>region.id));if(ledger)clean.regionHuntsV1=ledger;}
+  // Optional five-act campaign ledger (V1): unknown steps and malformed entries are dropped; absent stays absent.
+  if(value.campaignActsV1!==undefined){const ledger=normalizeHomeworldCampaignActsV1(value.campaignActsV1);if(ledger)clean.campaignActsV1=ledger;}
   if(value.locationV77!==undefined)clean.locationV77=normalizeHomeworldCheckpointV77(value.locationV77);
   if(value.bibleScenesV86!==undefined){const ledger=normalizeBibleSceneLedgerV86(value.bibleScenesV86);if(ledger)clean.bibleScenesV86=ledger;}
   if(value.archivePlaqueV109!==undefined){const ledger=normalizeHomeworldArchivePlaqueV109(value.archivePlaqueV109);if(ledger)clean.archivePlaqueV109=ledger;}

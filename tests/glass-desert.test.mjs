@@ -94,5 +94,6 @@ test("revisits preserve choices, merge secrets, keep the best trace and remain i
 test("all region interaction points have a physical landing and unpublished acts remain unpublished",()=>{
  for(const p of g.GLASS_POINTS)assert.ok(g.GLASS_PLATFORMS.some(f=>p.x>=f.x&&p.x<=f.x+f.width&&p.y===f.y),p.id);
  assert.equal(h.HOMEWORLD_REGIONS.filter(r=>r.status==="playable-introduction").length,2);
- assert.ok(h.HOMEWORLD_CAMPAIGN_ACTS.every(a=>a.status==="not-playable"));
+ // The acts are playable through the V1 campaign layer, not through this region's dossier.
+ assert.ok(h.HOMEWORLD_CAMPAIGN_ACTS.every(a=>a.status==="playable-v1"));
 });
