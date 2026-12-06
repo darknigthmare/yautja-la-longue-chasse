@@ -156,6 +156,10 @@ import { commitEarthOkavangoV171, earthOkavangoAccessV171, inspectEarthOkavangoV
 import { actShipAcquisitionV89, normalizeShipAcquisitionV89, shipAcquisitionEligibleV89, shipAcquisitionSceneFactsV89, type ShipAcquisitionContextV89, type ShipAcquisitionActionV89, type ShipAcquisitionResultV89 } from './systems/shipAcquisitionV89';
 import { withNurseryCheckpoint, withNurseryCompletion } from "./systems/nurseryCampaign";
 import type { NurseryState, NurseryCompletionReceipt } from "./systems/nurseryPrologue";
+import { TrainingPortraitV214 } from "./TrainingBodyChoiceV214";
+import { usesHomeworldYouthAppearanceV69 } from "./systems/homeworldAccessV69";
+import { trainingCityAtlasV214 } from "./systems/trainingCityArtV214";
+import { trainingArchetypeV214, trainingSpritePathV214 } from "./trainingArchetypesV214";
 import { getChronicleRank, CHRONICLE_RANK_LABELS, recordChronicleEvidence, CHRONICLE_EVIDENCE, chronicleRankLabelV211 } from "./systems/clanChronicle";
 import campaignMenuStyles from "./CampaignMainMenu.module.css";
 import CampaignFrontEnd, { type CampaignSessionEntry } from "./CampaignFrontEnd";
@@ -1100,6 +1104,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   );
   // Runtime discoveries and terminal callbacks may occur before React commits.
   // Update this ref alongside every local save so their unions never use stale state.
+  const trainingKey = trainingArchetypeV214(save.appearance).key;
   const saveRef = useRef(save);
   const hunterGauntlet = useHunterGauntletV133(save.createdAt,save.profile.rankId,save.gauntletV134);
   const expeditionOwnerRef = useRef<string | null>(null);
@@ -1383,7 +1388,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void Promise.all([import("./HomeworldHub"), import("./systems/homeworld")]).then(async ([, world]) => {
       if (cancelled || settled) return;
       const sources = [...new Set([
-        "/game/prologue/v47/unblooded-player.png",
+        trainingSpritePathV214(trainingKey, "youth", "right"),
+        ...(trainingCityAtlasV214(trainingKey) ? [trainingCityAtlasV214(trainingKey)!.src] : []),
         ...world.HOMEWORLD_PROPS.map(prop => prop.asset),
         ...world.HOMEWORLD_NPCS.flatMap(npc => {
           const body = world.homeworldNpcPlate(npc.id);
@@ -1420,7 +1426,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       cancelled = true; settled = true; window.clearTimeout(deadline);
       for (const cancel of cancelLoads) cancel();
     };
-  }, [hydrated, nurseryChapterLoadAttempt, screen]);
+  }, [hydrated, nurseryChapterLoadAttempt, screen, trainingKey]);
 
   useEffect(() => {
     const archiveChanged = (event: StorageEvent) => {
@@ -5576,7 +5582,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v90" && hydrated && save.soloV90 && <section inert={settingsOpen} data-solo-v90-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV90 key={save.createdAt} checkpoint={save.soloV90.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV90 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV90.checkpoint} bindings={save.settings.controlBindings}
             reducedMotion={reducedMotionV90}
             templeBeforeCombat={save.prologue?.templeTriadFirstM017 === true && save.soloV70?.status !== "completed"}
             onEnterTemple={enterSoloV70}
@@ -5590,7 +5596,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v70" && hydrated && save.soloV70 && <section inert={settingsOpen} data-solo-v70-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV70 key={save.createdAt} checkpoint={save.soloV70.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV70 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV70.checkpoint} bindings={save.settings.controlBindings}
             reducedMotion={reducedMotionV90}
             continueTriad={save.prologue?.templeTriadFirstM017 === true && soloV90NeedsScene(save.soloV90)}
             soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
@@ -5603,7 +5609,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v69" && hydrated && save.soloV69 && <section inert={settingsOpen} data-solo-v69-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV69 key={save.createdAt} checkpoint={save.soloV69.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV69 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV69.checkpoint} bindings={save.settings.controlBindings}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} persistenceError={nurseryPersistenceError}
             onOpenSettings={() => setSettingsOpen(true)} onCheckpoint={checkpointSoloV69} onProgress={progressSoloV69}
             onExit={returnToMainMenu} onReturnToCity={returnFromSoloV69} />
@@ -5612,7 +5618,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v68" && hydrated && save.soloV68 && <section inert={settingsOpen} data-solo-v68-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV68 key={save.createdAt} checkpoint={save.soloV68.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV68 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV68.checkpoint} bindings={save.settings.controlBindings}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} persistenceError={nurseryPersistenceError}
             onOpenSettings={() => setSettingsOpen(true)} onCheckpoint={checkpointSoloV68} onProgress={progressSoloV68}
             onExit={returnToMainMenu} onReturnToCity={returnFromSoloV68} onRecognitionAudio={setRecognitionAudio} />
@@ -5621,7 +5627,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v67" && hydrated && save.soloV67 && <section inert={settingsOpen} data-solo-v67-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV67 key={save.createdAt} checkpoint={save.soloV67.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV67 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV67.checkpoint} bindings={save.settings.controlBindings}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} persistenceError={nurseryPersistenceError}
             onOpenSettings={() => setSettingsOpen(true)} onCheckpoint={checkpointSoloV67} onProgress={progressSoloV67}
             onExit={returnToMainMenu} onReturnToCity={returnFromSoloV67} />
@@ -5630,7 +5636,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v66" && hydrated && save.soloV66 && <section inert={settingsOpen} data-solo-v66-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstTracksSoloV66 key={save.createdAt} checkpoint={save.soloV66.checkpoint} bindings={save.settings.controlBindings}
+          <FirstTracksSoloV66 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV66.checkpoint} bindings={save.settings.controlBindings}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} persistenceError={nurseryPersistenceError}
             onOpenSettings={() => setSettingsOpen(true)} onCheckpoint={checkpointSoloV66} onProgress={progressSoloV66}
             onExit={returnToMainMenu} onReturnToCity={returnFromSoloV66} />
@@ -5639,7 +5645,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "youth-training" && hydrated && save.youthTraining && <section inert={settingsOpen} data-youth-campaign>
           <Suspense fallback={<DeferredGameScreen />}>
-            <YouthTrainingScreen key={save.createdAt} checkpoint={save.youthTraining.checkpoint}
+            <YouthTrainingScreen key={save.createdAt} trainingKey={trainingKey} checkpoint={save.youthTraining.checkpoint}
               bindings={save.settings.controlBindings} externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
               persistenceError={nurseryPersistenceError} soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
               masterVolume={save.settings.masterVolume} effectsVolume={save.settings.effectsVolume}
@@ -5652,7 +5658,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <div className="physical-deck-toolbar"><button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button></div>
           {nurseryChapterError && <div role="status" className="save-transfer"><p>{nurseryChapterError}</p><button type="button" onClick={() => { setNurseryChapterError(null); setNurseryChapterLoadAttempt(value => value + 1); }}>Réessayer le chargement de la cité</button></div>}
           <Suspense fallback={<DeferredGameScreen />}>
-            <NurseryPrologueScreen key={save.createdAt} hunterName={save.profile.hunterName} checkpoint={save.prologue.checkpoint}
+            <NurseryPrologueScreen key={save.createdAt} trainingKey={trainingKey} hunterName={save.profile.hunterName} checkpoint={save.prologue.checkpoint}
               bindings={save.settings.controlBindings} nextChapterReady={nurseryNextChapterReady}
               externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
               persistenceError={nurseryPersistenceError} soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
@@ -5815,7 +5821,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <div className="screen-safe">
           <div className="physical-deck-toolbar"><button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button><button type="button" className="ghost-button" onClick={() => void returnToMainMenu()}>Menu principal</button></div>
           <Suspense fallback={<DeferredGameScreen />}>
-            <OriginFirstShockO6 key={save.createdAt} record={firstShock} checkpoint={save.prologue.checkpoint}
+            <OriginFirstShockO6 key={save.createdAt} trainingKey={trainingKey} record={firstShock} checkpoint={save.prologue.checkpoint}
               bindings={save.settings.controlBindings} paused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
               persistenceError={nurseryPersistenceError} onOrder={advanceFirstShock} />
           </Suspense>
@@ -5826,7 +5832,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <div className="screen-safe">
           <div className="physical-deck-toolbar"><button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button><button type="button" className="ghost-button" onClick={() => void returnToMainMenu()}>Menu principal</button></div>
           <Suspense fallback={<DeferredGameScreen />}>
-            <OriginCohortRaceO6 key={save.createdAt} record={cohortRace} checkpoint={save.prologue.checkpoint}
+            <OriginCohortRaceO6 key={save.createdAt} trainingKey={trainingKey} record={cohortRace} checkpoint={save.prologue.checkpoint}
               bindings={save.settings.controlBindings} paused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
               persistenceError={nurseryPersistenceError} onOrder={advanceCohortRace} />
           </Suspense>
@@ -5840,7 +5846,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             <button type="button" className="ghost-button" onClick={() => void returnToMainMenu()}>Menu principal</button>
           </div>
           <Suspense fallback={<DeferredGameScreen />}>
-            <OriginRivalRaceO6 key={save.createdAt} record={rivalRace} bindings={save.settings.controlBindings}
+            <OriginRivalRaceO6 key={save.createdAt} trainingKey={trainingKey} record={rivalRace} bindings={save.settings.controlBindings}
               paused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} onOrder={advanceRivalRace} />
           </Suspense>
         </div>
@@ -5853,7 +5859,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             <button type="button" className="ghost-button" onClick={() => void returnToMainMenu()}>Menu principal</button>
           </div>
           <Suspense fallback={<DeferredGameScreen />}>
-            <OriginLittleTrailO6 key={save.createdAt} record={littleTrail} bindings={save.settings.controlBindings}
+            <OriginLittleTrailO6 key={save.createdAt} trainingKey={trainingKey} record={littleTrail} bindings={save.settings.controlBindings}
               paused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} onOrder={advanceLittleTrail} onCue={playLittleTrailCue} />
           </Suspense>
         </div>
@@ -5885,6 +5891,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <button type="button" className="ghost-button" onClick={() => { setArchiveReturnV85("homeworld"); setScreen("sprite-library"); }}>Archives visuelles</button>
                 </>}
                 welcome={save.prologue?.status === "completed" && <section className="save-transfer" aria-label="Accueil Unblooded" data-unblooded-welcome>
+                  {usesHomeworldYouthAppearanceV69(save) && <TrainingPortraitV214 appearance={save.appearance} />}
                 <h2>{campaignWelcomeV69(save).title}</h2>
                 <p>{save.profile.hunterName}, {campaignWelcomeV69(save).intro}</p>
                 <p>{campaignWelcomeV69(save).next}</p>
@@ -5961,7 +5968,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "homeworld-regional-loop-m014" && hydrated && save.homeworld.regionalLoopM014 && (
         <section className="screen panel-screen" inert={settingsOpen}>
           <Suspense fallback={<DeferredGameScreen />}>
-            <HomeworldRegionalLoopM014 loop={save.homeworld.regionalLoopM014} suspended={regionalLoopSuspendedM014}
+            <HomeworldRegionalLoopM014 trainingKey={trainingKey} loop={save.homeworld.regionalLoopM014} suspended={regionalLoopSuspendedM014}
               notice={regionalLoopNoticeM014} onCommand={commandRegionalLoopM014} onCity={reachCityRegionalLoopM014}
               onSettings={() => setSettingsOpen(true)} />
           </Suspense>
@@ -6974,7 +6981,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <button type="button" className="alien-button" onClick={() => { setSelectedMission(MISSIONS.find(mission => mission.id === "jungle-vey")!); setBriefingAtAirlock(true); setNewGamePhase("briefing"); setScreen("briefing"); }}>Confirmer le chasseur et ouvrir le premier briefing</button>
               <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button>
             </section>}
-            <HunterLookBasics
+            <HunterLookBasics trainingPreview={usesHomeworldYouthAppearanceV69(save)}
               appearance={save.appearance}
               skinOptions={SKIN_OPTIONS}
               armorName={selectedArmor.name}

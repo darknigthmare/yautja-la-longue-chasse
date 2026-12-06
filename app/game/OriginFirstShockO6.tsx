@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { controlActionShortcut } from "./controlBindingLabels";
-import { NURSERY_ART_MANIFEST } from "./nurseryArtManifest";
+import { trainingNurseryArtV214, trainingYouthArtV214 } from "./trainingActorArtV214";
+import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
 import { drawFirstShockCourtyardO6, loadNurseryArt, loadNurseryContinuityArtV72, type NurseryArtBank } from "./nurseryRendering";
 import { controlKeyCodeFromInput, type ControlBindings } from "./systems/controlBindings";
 import { NURSERY_CONTROL_ACTIONS, sampleNurseryControls } from "./systems/nurseryControls";
@@ -39,6 +40,7 @@ function guidance(record: FirstShockRecordO6, stage: ReturnType<typeof firstShoc
 }
 
 interface Props {
+  trainingKey?: TrainingArchetypeKeyV214;
   record: FirstShockRecordO6;
   checkpoint: NurseryState;
   bindings: ControlBindings;
@@ -47,7 +49,7 @@ interface Props {
   onOrder(order: FirstShockOrderO6, x: number): { retryAt: number | null } | null;
 }
 
-export default function OriginFirstShockO6({ record, checkpoint, bindings, paused, persistenceError, onOrder }: Props) {
+export default function OriginFirstShockO6({ record, checkpoint, bindings, paused, persistenceError, onOrder, trainingKey }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [bank, setBank] = useState<NurseryArtBank | null>(null);
   const [artError, setArtError] = useState("");
@@ -62,13 +64,13 @@ export default function OriginFirstShockO6({ record, checkpoint, bindings, pause
 
   useEffect(() => {
     let live = true;
-    Promise.all([loadNurseryArt(NURSERY_ART_MANIFEST), loadNurseryContinuityArtV72()]).then(([nursery, continuity]) => {
+    Promise.all([loadNurseryArt(trainingNurseryArtV214(trainingKey)), loadNurseryContinuityArtV72(trainingYouthArtV214(trainingKey).actors.player)]).then(([nursery, continuity]) => {
       if (live) setBank({ ...nursery, ...continuity });
     }, (error: unknown) => {
       if (live) setArtError(error instanceof Error ? error.message : "L’image de la cour n’a pas pu être chargée.");
     });
     return () => { live = false; };
-  }, [attempt]);
+  }, [attempt, trainingKey]);
 
   useEffect(() => {
     const ctx = canvas.current?.getContext("2d");

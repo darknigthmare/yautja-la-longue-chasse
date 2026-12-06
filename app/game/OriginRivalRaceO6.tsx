@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { controlActionShortcut } from "./controlBindingLabels";
 import HomeworldCivilianV72 from "./HomeworldCivilianV72";
+import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
 import HomeworldYouthMotionV72 from "./HomeworldYouthMotionV72";
 import { controlKeyCodeFromInput, type ControlBindings } from "./systems/controlBindings";
 import { NURSERY_CONTROL_ACTIONS, sampleNurseryControls } from "./systems/nurseryControls";
@@ -13,6 +14,7 @@ import { RIVAL_FLAG_O6, RIVAL_HAREK_POST_O6, RIVAL_LADDER_O6, RIVAL_ROOF_O6, RIV
 import styles from "./OriginRivalRaceO6.module.css";
 
 interface Props {
+  trainingKey?: TrainingArchetypeKeyV214;
   record: RivalRaceRecordO6;
   bindings: ControlBindings;
   paused: boolean;
@@ -40,13 +42,13 @@ function getCue(view: ReturnType<typeof rivalRaceViewO6>, prior: RivalRaceRecord
   }
 }
 
-export default function OriginRivalRaceO6({ record, bindings, paused, onOrder }: Props) {
+export default function OriginRivalRaceO6({ trainingKey, record, bindings, paused, onOrder }: Props) {
   const focus = useRef<HTMLElement>(null);
   const [facing, setFacing] = useState<RivalDirectionO6>(1);
   const [clock, setClock] = useState(0);
   const [draft, setDraft] = useState({ entry: -1, x: 0, movedAt: -10 });
   const [flight, setFlight] = useState<Flight | null>(null);
-  const [air, setAir] = useState<RivalFrameO6 | null>(null);
+  const [air, setAir] = useState<(RivalFrameO6 & { jump?: 'rise' | 'fall'; tick: number }) | null>(null);
   const [error, setError] = useState(false);
   const view = rivalRaceViewO6(record);
   const entry = record.journal.length;
@@ -117,7 +119,8 @@ export default function OriginRivalRaceO6({ record, bindings, paused, onOrder }:
       const index = Math.floor((now - started) / frameTime);
       const frame = flight!.frames[index];
       if (!frame) { land(flight!); return; }
-      setAir(frame);
+      const previousY = flight!.frames[Math.max(0, index - 1)].y;
+      setAir({ ...frame, jump: flight!.order?.type === 'climb' ? undefined : frame.y > previousY ? 'fall' : 'rise', tick: index });
       request = requestAnimationFrame(animate);
     }
     request = requestAnimationFrame(animate);
@@ -195,7 +198,7 @@ export default function OriginRivalRaceO6({ record, bindings, paused, onOrder }:
         <span>Harek</span>
       </div>
       <div className={styles.character} style={{ left: pctX(position.x), top: pctY(position.y) }}>
-        <HomeworldYouthMotionV72 seconds={clock * .042} moving={ready && draft.entry === entry && clock - draft.movedAt < 5} facing={facing} height={63} />
+        <HomeworldYouthMotionV72 trainingKey={trainingKey} jump={air?.jump} seconds={air ? air.tick / 60 : clock * .042} moving={Boolean(air) || ready && draft.entry === entry && clock - draft.movedAt < 5} facing={facing} height={63} />
       </div>
     </div>
     <div className={styles.instructions}>
