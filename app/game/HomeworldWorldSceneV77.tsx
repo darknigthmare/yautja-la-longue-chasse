@@ -61,7 +61,7 @@ import {HOMEWORLD_DRESSING_FACADES_BUILT_V113} from './systems/homeworldDressing
 import {HOMEWORLD_DRESSING_FIXTURES_V113,HOMEWORLD_DRESSING_PLACES_V113} from './systems/homeworldDressingV113';
 import {homeworldNaturalRockFacesV112} from './systems/homeworldNaturalRockFacesV112';
 import {homeworldFoundationPaintV90} from './systems/homeworldFoundationPaintV90';
-import {homeworldCityBuildingSwapV1,HOMEWORLD_CITY_PROPS_V1,homeworldCityPropCellV1} from './systems/homeworldCityArtV1';
+import {homeworldCityBuildingSwapV1,HOMEWORLD_CITY_PROPS_V1,homeworldCityDressingCellV1,homeworldCityDressingTransformV1} from './systems/homeworldCityArtV1';
 type Camera={x:number;y:number;viewWidth:number;viewHeight:number};
 const paintedBuildings=[...HOMEWORLD_BUILDINGS_V77,...HOMEWORLD_URBAN_FACADES_V78,...HOMEWORLD_DRESSING_FACADES_BUILT_V113];
 const publicNaturalGround=HOMEWORLD_NATURAL_PUBLIC_GROUND_V112;
@@ -175,7 +175,11 @@ export default memo(function HomeworldWorldSceneV77({actor,levelId,elevation=hom
   {HOMEWORLD_STREET_DECOR_PROPS_V83.filter(item=>painted(item.levelId)).map(item=>{const art=HOMEWORLD_STREET_DECOR_ART_V83[item.artId];return prop(item.id,'street-native-v83:'+item.artId,art,item,item.levelId,art.heightWorld*item.scale);})}
   {HOMEWORLD_STREET_DECOR_PROPS_V84.filter(item=>painted(item.levelId)).map(item=>{const art=HOMEWORLD_STREET_DECOR_ART_V84[item.artId];return prop(item.id,'street-native-v84:'+item.artId,art,item,item.levelId,art.heightWorld*item.scale);})}
   {HOMEWORLD_STREET_COMPOSITION_PROPS_V92.filter(item=>painted(item.levelId)).map(item=>{const art=HOMEWORLD_STREET_COMPOSITION_ART_V92[item.artId];return prop(item.id,'street-composition-v92:'+item.artId,art,item,item.levelId,art.heightWorld*item.scale,homeworldStreetCompositionOpacityV92(item,actor,levelId));})}
-  {HOMEWORLD_CITY_PROPS_V1.filter(item=>painted(item.levelId)).map(item=>prop(item.id,'city-v1:'+item.artId,homeworldCityPropCellV1(item.artId,item.heightWorld),item,item.levelId,item.heightWorld))}
+  {/* City art V1 dressing: curbs (straight and skewed along diagonal lips) and spanning bridges; visual only. */}
+  {HOMEWORLD_CITY_PROPS_V1.filter(item=>painted(item.levelId)).map(item=>{const art=homeworldCityDressingCellV1(item),p=homeworldProjectGroundV64(item,homeworldLevelV77(item.levelId).elevation),
+   scale=item.heightWorld/art.alphaBounds.height,w=art.sourceRect.width*scale*(item.widthScale??1),h=art.sourceRect.height*scale;
+   if(!visible({left:p.x-w,top:p.y-h-w/2,width:2*w,height:h+w},camera))return null;
+   return <HomeworldNativePropV64 key={item.id} id={item.id} artId={'city-v1:'+item.artId} art={art} x={p.x} y={p.y} depth={depth(item.levelId,item.depthY??item.y)} heightWorld={item.heightWorld} style={homeworldCityDressingTransformV1(item)}/>;})}
   <HomeworldPublicPlacesV112 actor={actor} levelId={levelId} paintedLevels={paintedLevels} camera={camera}/>
   {HOMEWORLD_DRESSING_FIXTURES_V113.filter(item=>painted(item.levelId)).map(item=>{const art=HOMEWORLD_COURT_ART_V80[item.artId];return prop(item.id,'dressing-v113:'+item.artId,art,item,item.levelId,art.heightWorld*item.scale);})}
   {HOMEWORLD_DRESSING_PLACES_V113.filter(item=>painted(item.levelId)).map(item=>{const art=HOMEWORLD_STREET_COMPOSITION_ART_V92[item.artId];return prop(item.id,'dressing-v113:'+item.artId,art,item,item.levelId,art.heightWorld*item.scale,homeworldStreetCompositionOpacityV92(item,actor,levelId));})}

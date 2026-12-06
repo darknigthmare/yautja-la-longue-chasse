@@ -9,6 +9,7 @@ import {homeworldSceneSsrV78} from './helpers/homeworld-scene-ssr-v78.mjs';
  * dressing and the SSR mount. Visual quality is reviewed in REVIEW.md, not here. */
 const qa=homeworldSceneSsrV78(),load=id=>qa.load('app/game/systems/'+id+'.ts');
 const city=load('homeworldCityArtV1'),world=load('homeworldWorldV77'),geometry=load('homeworldGeometryV64');
+const civic=load('homeworldCivicWorldV80'),navigation=load('homeworldNavigationV77');
 const facades=load('homeworldUrbanFacadesV78'),dressing=load('homeworldDressingMountV113');
 const manifest=JSON.parse(fs.readFileSync('art-source/homeworld-city-v1/manifest.json','utf8'));
 const provenance=JSON.parse(fs.readFileSync('art-source/homeworld-city-v1/provenance.json','utf8'));
@@ -56,7 +57,7 @@ test('edge dressing is deterministic, bounded, and keeps doors, connectors and g
  assert.deepEqual(a,b);assert.deepEqual(a,[...city.HOMEWORLD_CITY_PROPS_V1]);
  const t=city.HOMEWORLD_CITY_EDGE_TUNING_V1;
  assert(a.length>0&&a.length<=t.maxProps);assert.equal(new Set(a.map(p=>p.id)).size,a.length);
- assert(!a.some(p=>p.artId==='edge-bridge'),'no bridge without a real crossing');
+ assert(a.filter(p=>p.artId==='edge-bridge').every(p=>p.purpose==='span-bridge'),'a bridge only marks a measured span');
  for(const p of a){
   for(const building of allBuildings.filter(x=>x.levelId===p.levelId)){
    const door=geometry.homeworldBuildingDoorwayV64(building).threshold;
@@ -77,4 +78,62 @@ test('SSR mounts the repainted Council, the dressing and the new skiff without c
  assert.match(ground,/data-homeworld-art-id="city-v1:edge-curb"/);
  const lava=qa.render('app/game/HomeworldLavaSceneV77.tsx',{actor:{x:483,y:3575},floor:'0',camera:{x:-300,y:1800,viewWidth:1440,viewHeight:900}});
  assert.match(lava,/data-homeworld-prop-id="lava-skiff-v77" data-homeworld-art-id="city-v1:lava-skiff"/);
+});
+
+const sample=(span,n=8)=>Array.from({length:n+1},(_,i)=>({x:span.a.x+(span.b.x-span.a.x)*i/n,y:span.a.y+(span.b.y-span.a.y)*i/n}));
+const segmentDistance=(p,span)=>{const dx=span.b.x-span.a.x,dy=span.b.y-span.a.y,l=dx*dx+dy*dy||1,f=Math.max(0,Math.min(1,((p.x-span.a.x)*dx+(p.y-span.a.y)*dy)/l));return Math.hypot(span.a.x+dx*f-p.x,span.a.y+dy*f-p.y);};
+
+test('diagonal viewer-facing lips carry skewed curbs that follow the edge and drop onto a real void',()=>{
+ const t=city.HOMEWORLD_CITY_EDGE_TUNING_V1,diagonal=city.HOMEWORLD_CITY_PROPS_V1.filter(p=>p.purpose==='edge-curb-diagonal');
+ assert(diagonal.length>=5,`diagonal curbs ${diagonal.length}`);
+ assert(diagonal.some(p=>p.levelId==='0'&&Math.abs(p.skewDegrees)>=15),'a real diagonal on the city floor');
+ const backdrop=load('homeworldBackdropV81');
+ for(const p of diagonal){
+  assert.equal(p.artId,'edge-curb');assert(p.span,'span '+p.id);
+  assert(Math.abs(p.skewDegrees)<=t.maxDiagonalDegrees&&Math.abs(p.skewDegrees-city.homeworldCityScreenSlopeV1(p.span.a,p.span.b))<1e-9,'skew follows the lip '+p.id);
+  assert(p.widthScale>=t.minSegmentFill*.99&&p.widthScale<=1.6,'width '+p.id);
+  // The segment lies on an exposed (viewer-facing) edge of its level.
+  const onEdge=backdrop.HOMEWORLD_EXPOSED_EDGES_V81[p.levelId].some(e=>segmentDistance(p.span.a,e)<1e-6&&segmentDistance(p.span.b,e)<1e-6);
+  assert(onEdge,'on an exposed lip '+p.id);
+  const css=city.homeworldCityDressingTransformV1(p);assert.match(css.transform,/^skewY\(-?\d+\.\d+deg\) scaleX\(\d+\.\d+\)$/);
+ }
+});
+
+test('no curb, diagonal curb or bridge is painted over street furniture, lava monuments, or another curb',()=>{
+ const t=city.HOMEWORLD_CITY_EDGE_TUNING_V1,items=city.HOMEWORLD_CITY_PROPS_V1.filter(p=>p.span&&p.purpose!=='connector-stair');
+ const lava=load('homeworldLavaPlacementV77');
+ for(const p of items){
+  const reserve=city.homeworldCityFurnitureReserveV1(p.levelId);assert(reserve.length>0);
+  for(const r of reserve){
+   assert(r.r>=t.furnitureClearance);
+   for(const q of sample(p.span))assert(Math.hypot(q.x-r.x,q.y-r.y)>r.r||p.purpose==='span-bridge'&&segmentDistance(r,p.span)>0,`${p.id} over ${r.id}`);
+   if(p.purpose!=='span-bridge')assert(segmentDistance(r,p.span)>t.furnitureClearance,`${p.id} touches ${r.id}`);
+  }
+  if(p.levelId==='0')for(const base of [...lava.HOMEWORLD_LAVA_BASES_V77,...lava.HOMEWORLD_LAVA_ROCKS_V77])assert(segmentDistance(base,p.span)>150,`${p.id} over ${base.id}`);
+  for(const other of items)if(other!==p&&other.levelId===p.levelId&&p.purpose!=='span-bridge'&&other.purpose!=='span-bridge'){
+   const gap=Math.min(...sample(p.span).map(q=>segmentDistance(q,other.span)));
+   assert(gap>8||Math.hypot(p.x-other.x,p.y-other.y)>t.curbLength*.9,`${p.id} overlaps ${other.id}`);
+  }
+ }
+});
+
+test('every bridge and stair joins two walkable points that the walk graph connects',()=>{
+ const linked=city.HOMEWORLD_CITY_PROPS_V1.filter(p=>p.artId==='edge-bridge'||p.artId==='stair-flight');
+ assert(linked.some(p=>p.purpose==='span-bridge'),'the stored bridge art is placed');
+ for(const p of linked){
+  assert(p.links?.length===2,'links '+p.id);
+  for(const end of p.links)assert(civic.homeworldCivicWalkableV80(end.levelId,end.point),`${p.id} end not walkable ${end.levelId} ${end.point.x},${end.point.y}`);
+  const [a,b]=p.links;
+  if(p.purpose==='span-bridge'){
+   assert.equal(a.levelId,b.levelId);assert.equal(a.levelId,p.levelId);
+   assert(navigation.homeworldRouteSegmentV77(a.levelId,a.point,b.point),`${p.id} deck is not a straight walk`);
+   // A real span: both sides of the deck drop away at mid-run.
+   assert(Math.hypot(b.point.x-a.point.x,b.point.y-a.point.y)>=city.HOMEWORLD_CITY_EDGE_TUNING_V1.bridgeMinRun);
+  }else{
+   assert.notEqual(a.levelId,b.levelId,'a stair is a real level change');
+   assert(world.HOMEWORLD_CONNECTORS_V77.some(c=>c.kind==='stairs'&&[c.from,c.to].every(end=>p.links.some(l=>l.levelId===end.levelId&&l.point.x===end.point.x&&l.point.y===end.point.y))),`${p.id} has no connector`);
+  }
+ }
+ // No stair on a scenery lip: stair art only rides a stair connector.
+ assert(!city.HOMEWORLD_CITY_PROPS_V1.some(p=>p.purpose==='terrace-stair'));
 });
