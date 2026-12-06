@@ -133,7 +133,7 @@ function provenChronicle(warp = false) {
     const result = chronicleApi.recordChronicleEvidence(state, { id, sourceId: definition.sourceId }); assert.equal(result.accepted, true); state = result.state; } };
   prove(["intro-begun"]);
   for (const definition of chronicleApi.CHRONICLE_RITES) {
-    if (!definition.grantsRankId) continue;
+    if (!definition.grantsRankId || definition.legacyOnly) continue;
     prove(definition.requiredEvidenceIds); const result = chronicleApi.performChronicleRite(state, { id: definition.id, sourceId: definition.sourceId });
     assert.equal(result.accepted, true); state = result.state; if (definition.grantsRankId === "blooded") break;
   }

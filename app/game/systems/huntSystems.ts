@@ -443,6 +443,12 @@ export interface AiObservation {
   alliesInRange: readonly string[];
   alliesEngaged: number;
   nearbyCovers: readonly AiCoverChoice[];
+  /**
+   * Close-range sense of a predator species (0..1), compared unweighted with the contact and engage
+   * thresholds — a role's `visionWeight` does not scale it. Absent or 0 for every other agent, whose
+   * behaviour is unchanged. Example: the hive's xenomorphs at 120 px → ≈ 0.71 → engage.
+   */
+  predatorContact?: number;
 }
 
 export type AiAction =
@@ -1557,13 +1563,17 @@ export function stepAiBrain(
     (observation.heardNoise?.strength ?? 0) * config.hearingWeight;
   const scentSignal = observation.scentStrength * config.scentWeight;
   const trackSignal = observation.trackStrength * config.trackWeight;
+  const predatorSignal = Number.isFinite(observation.predatorContact)
+    ? clamp(observation.predatorContact ?? 0) : 0;
   const strongestSignal = Math.max(
     visualSignal,
     hearingSignal,
     scentSignal,
     trackSignal,
+    predatorSignal,
   );
-  const hasContact = visualSignal >= 0.34;
+  const hasContact = visualSignal >= 0.34 || predatorSignal >= 0.34;
+  const contactSignal = Math.max(visualSignal, predatorSignal);
   const scentPosition =
     observation.scentDirection
       ? {
@@ -1607,7 +1617,7 @@ export function stepAiBrain(
     previous.role !== "yautja"
   ) {
     brain = setAiMode(brain, "flee");
-  } else if (hasContact && visualSignal >= 0.46) {
+  } else if (hasContact && contactSignal >= 0.46) {
     if (
       observation.underRangedThreat &&
       previous.role === "human" &&

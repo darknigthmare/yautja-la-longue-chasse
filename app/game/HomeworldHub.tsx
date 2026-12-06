@@ -32,7 +32,7 @@ import HomeworldArchiveV106, {HomeworldArchiveJournalV106} from './HomeworldArch
 import {HOMEWORLD_ARCHIVE_V106} from './systems/homeworldArchiveDefinitionV106';
 import {defaultHomeworldArchiveV106,normalizeHomeworldArchiveV106} from './systems/homeworldArchiveLedgerV106';
 import {archiveActiveV106,archiveNearbyActionV106,archivePostReachedV106,createArchiveTransactionV106,sampleArchiveWalkV106,type ArchiveActionV106} from './systems/homeworldArchiveV106';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { controlActionShortcut } from "./controlBindingLabels";
 import {
   acknowledgeYouthCityStopV172, actYouthCityStreetM003, advanceYouthCityGuideM003, completeYouthCityEncounterM003, nextYouthCityStopV172, startYouthCityErrandV172,
@@ -62,7 +62,7 @@ import { youthCampaignObjective, youthEquipmentSummary } from "./systems/youthCa
 import HomeworldChildhoodV175, { type ChildhoodCeremonyAudioV175 } from "./HomeworldChildhoodV175";
 import { CHILDHOOD_POST_V175, actChildhoodV175, canEnterYouthAfterChildhoodV175, childhoodViewV175, hasChildhoodFoundationV175,
   type ChildhoodCommandV175, type ChildhoodCueV175 } from "./systems/homeworldChildhoodV175";
-import { getChronicleRank } from "./systems/clanChronicle";
+import { chronicleUsesLegacyRiteOrder, getChronicleRank } from "./systems/clanChronicle";
 import { matchesControlAction, type ControlActionId } from "./systems/controlBindings";
 import { shipForId, type ShipId } from "./shipCatalogue";
 import type { SaveGame } from "./types";
@@ -124,6 +124,9 @@ import { advanceTriadCityM016, selectTriadCityRosterM016, triadCityFollowupM016,
   type TriadCityStationM016 } from "./systems/homeworldTriadM016";
 import { canVisitHomeworldVillagesV69, usesHomeworldYouthAppearanceV69, HOMEWORLD_YOUTH_PLATE_V69 } from "./systems/homeworldAccessV69";
 import { canEnterHomeworldRegionV68, isHomeworldRegionIdV68, type HomeworldRegionIdV68 } from "./systems/homeworldRegionsV68";
+import { homeworldRegionHuntLockedReasonV1 } from "./systems/homeworldRegionHuntV1";
+import HomeworldCampaignActsPanelV1 from "./HomeworldCampaignActsPanelV1";
+import { homeworldCampaignHuntBriefingV1, homeworldCampaignHuntStepForRegionV1 } from "./systems/homeworldCampaignActsV1";
 import HomeworldResidentConversationV75 from "./HomeworldResidentConversationV75";
 import HomeworldStreetConversationV100 from "./HomeworldStreetConversationV100";
 import {HomeworldCartographyJournalV104} from './HomeworldCartographyV104';
@@ -153,6 +156,9 @@ import { actHomeworldRouteM034, homeworldRouteChoicesM034, homeworldRouteStateM0
 import { COORDINATION_OFFICER_M028, actHomeworldCoordinationM028, homeworldCoordinationOpenM028,
   homeworldCoordinationWorkshopReachedM028, type HomeworldCoordinationActionM028 } from "./systems/homeworldCoordinationM028";
 import { actHomeworldReturnM039, homeworldReturnContactM039, homeworldReturnHuntsM039, type HomeworldReturnActionM039 } from "./systems/homeworldReturnM039";
+import { homeworldReturnActionLaunchM039V1, settleHomeworldReturnActionM039V1, type HomeworldReturnActionResultM039V1 } from "./systems/homeworldReturnRealtimeM039";
+/** R2-M039 real-time run: lazy so the hub loads the hunt runtime only when it is chosen. */
+const HomeworldReturnRealtimeM039 = lazy(() => import("./HomeworldReturnRealtimeM039"));
 import HomeworldYouthMotionV74 from "./HomeworldYouthMotionV74";
 import HomeworldYouthMotionV72 from "./HomeworldYouthMotionV72";
 import { useHomeworldMotionAssetsV74 } from "./useHomeworldMotionAssetsV74";
@@ -209,6 +215,11 @@ export interface HomeworldHubProps {
    * request is pending. Ordinary city reloads use the existing Port spawn. */
   arrivalV67?: { pointId: string; requestId: string } | null;
   onExpedition?(id: HomeworldPlayableRegionId): void;
+  /** Regional hunt V1 (HuntCanvas level of the region). The owner mounts the hunt and records its
+   * result, like `onExpedition`; false means the departure was refused. Absent: no hunt is offered. */
+  onRegionHuntV1?(regionId: string): boolean;
+  /** Regions the owner can open a hunt in (`homeworldRegionHuntRegionIdsV1()`). */
+  regionHuntIdsV1?: readonly string[];
   onNotify(message: string): void;
 }
 const sceneSourcesV77=[...HOMEWORLD_ARCHIVIST_SCENE_SOURCES_V111.map(source=>({...source,kind:'scene' as const})),...(archivePlaqueArtAdmittedV109()?[{src:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.src,sourceWidth:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.width,sourceHeight:HOMEWORLD_ARCHIVE_PLAQUE_ART_V109.height,kind:'scene' as const}]:[]),...HOMEWORLD_SCENE_ASSETS_V76,...HOMEWORLD_CONNECTOR_SCENE_SOURCES_V82,...HOMEWORLD_LIFT_CABIN_SCENE_SOURCES_V82,...HOMEWORLD_BACKDROP_SCENE_SOURCES_V82,...HOMEWORLD_CNTLIP_HOST_ASSETS_V77,...HOMEWORLD_CITY_NATIVE_SCENE_SOURCES_V78,...HOMEWORLD_CIVIC_SCENE_SOURCES_V80,...HOMEWORLD_NATIVE_SCENE_SOURCES_V81,...HOMEWORLD_STREET_DECOR_SCENE_SOURCES_V83,...HOMEWORLD_STREET_DECOR_SCENE_SOURCES_V84,...HOMEWORLD_LAVA_NATIVE_SOURCES_V77.map(source=>({src:source.src,sourceWidth:source.width,sourceHeight:source.height,kind:'scene' as const}))];
@@ -221,7 +232,7 @@ function pointInCurrentSpace(actor: { x: number; y: number }, room: HomeworldInt
   return original ? { ...original, ...target.position } : null;
 }
 
-export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, suspended, navigation, welcome, onProgress: persistProgress, onAdjutantAppointment, recoveryStorage, ephemeralSession = false, onService, kennelLockedByHunt = false, onKennelActionV147, onReturnShip, onExpedition, onNotify, onYouthTraining, onChildhoodSound, onChildhoodCeremonyAudio, onSoloV66, onSoloV67, onRegionalLoopM014, regionalLoopM014Admission, onSoloV68, onSoloV69, onSoloV70, onSoloV90, onRegionV68, onMinorArcsV160, arrivalV67 }: HomeworldHubProps) {
+export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, suspended, navigation, welcome, onProgress: persistProgress, onAdjutantAppointment, recoveryStorage, ephemeralSession = false, onService, kennelLockedByHunt = false, onKennelActionV147, onReturnShip, onExpedition, onNotify, onYouthTraining, onChildhoodSound, onChildhoodCeremonyAudio, onSoloV66, onSoloV67, onRegionalLoopM014, regionalLoopM014Admission, onSoloV68, onSoloV69, onSoloV70, onSoloV90, onRegionV68, onMinorArcsV160, arrivalV67, onRegionHuntV1, regionHuntIdsV1 }: HomeworldHubProps) {
   const [initialLocationV77] = useState(() => resolveCargoArrivalV108(save.homeworld.locationV77,save.createdAt,save.homeworld.cargoV108,{cartographyV104:save.homeworld.cartographyV104,cartographyV105:save.homeworld.cartographyV105,archiveV106:save.homeworld.archiveV106,archiveComparisonV107:save.homeworld.archiveComparisonV107}));
   const [upgradeRecoveryPendingV112,setUpgradeRecoveryPendingV112]=useState(()=>!initialLocationV77.migrationBackup&&homeworldGeometryRecoveryRequiredV112(save.homeworld.locationV77,save.createdAt,homeworldGeometryRecoveryLedgersV112(save.homeworld)));
   const upgradeRecoveryPendingRefV112=useRef(upgradeRecoveryPendingV112);
@@ -311,6 +322,8 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
   const [recoveryWriteRefusedV111,setRecoveryWriteRefusedV111]=useState(false);
   const saveRef = useRef(save);
   const suspendedRef = useRef(suspended);
+  // R2-M039 real-time run chosen at the dock officer (places of the commented hunts). Never stored.
+  const [realtimeM039, setRealtimeM039] = useState<{ places: string[] } | null>(null);
   const pausedRef = useRef(paused || inactive || spatialCodexOpen || wayfindingOpenV75 || cargoMigrationPendingV108);
   const dialogStateRef = useRef(dialog);
   const cityClockV68 = useRef(0);
@@ -343,7 +356,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     residentAdmissionRefV110.current={owner:save.createdAt,active:!cargoMigrationPendingV108&&!suspended&&!paused&&!inactive&&!spatialCodexOpen&&!wayfindingOpenV75&&motionAssetsV74.ready};
   },[save.createdAt,cargoMigrationPendingV108,suspended,paused,inactive,spatialCodexOpen,wayfindingOpenV75,motionAssetsV74.ready]);
   const villagesOpenV69 = canVisitHomeworldVillagesV69(save);
-  const blocked = cargoMigrationPendingV108 || suspended || paused || inactive || !!dialog || spatialCodexOpen || wayfindingOpenV75 || !!transitV77 || !!skiffV77 || !motionAssetsV74.ready || liftSessionOwnerV83 !== save.createdAt || cartographyWritePausedV104 || cartographyWritePausedV105 || archiveWritePausedV106 || (archiveViewV106.receipt?.phase==='interrupted'&&!!archiveViewV106.receipt.carrier) || comparisonWritePausedV107 || (comparisonViewV107.receipt?.phase==='interrupted'&&comparisonViewV107.receipt.evidence.place==='carried') || cargoWritePausedV108 || (cargoViewV108.receipt?.phase==='interrupted'&&!!cargoViewV108.receipt.carrier) || plaqueWritePausedV109 || (plaqueEffectiveViewV111.receipt?.phase==='interrupted'&&!!plaqueEffectiveViewV111.receipt.carrier);
+  const blocked = cargoMigrationPendingV108 || suspended || !!realtimeM039 || paused || inactive || !!dialog || spatialCodexOpen || wayfindingOpenV75 || !!transitV77 || !!skiffV77 || !motionAssetsV74.ready || liftSessionOwnerV83 !== save.createdAt || cartographyWritePausedV104 || cartographyWritePausedV105 || archiveWritePausedV106 || (archiveViewV106.receipt?.phase==='interrupted'&&!!archiveViewV106.receipt.carrier) || comparisonWritePausedV107 || (comparisonViewV107.receipt?.phase==='interrupted'&&comparisonViewV107.receipt.evidence.place==='carried') || cargoWritePausedV108 || (cargoViewV108.receipt?.phase==='interrupted'&&!!cargoViewV108.receipt.carrier) || plaqueWritePausedV109 || (plaqueEffectiveViewV111.receipt?.phase==='interrupted'&&!!plaqueEffectiveViewV111.receipt.carrier);
   const appliedArrivalV67 = useRef<string | null>(null);
   useEffect(() => {
     if (upgradeRecoveryPendingV112 || !arrivalV67 || appliedArrivalV67.current === arrivalV67.requestId) return;
@@ -458,7 +471,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     liftRefV83.current = next; setLiftStateV83(next);
     if (!ephemeralSession) rememberHomeworldLiftStationV83(next);
   }, [ephemeralSession]);
-  useEffect(() => { suspendedRef.current = suspended; }, [suspended]);
+  useEffect(() => { suspendedRef.current = suspended || !!realtimeM039; }, [suspended, realtimeM039]);
   useEffect(() => { pausedRef.current = paused || inactive || spatialCodexOpen || wayfindingOpenV75 || !motionAssetsV74.ready || cargoMigrationPendingV108; }, [paused, inactive, spatialCodexOpen, wayfindingOpenV75, motionAssetsV74.ready,cargoMigrationPendingV108]);
   useEffect(() => { dialogStateRef.current = dialog; }, [dialog]);
 
@@ -1471,7 +1484,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
       return { ok: false, message: "Rejoins ton interlocuteur avant de poursuivre cet échange." };
     }
     const current = saveRef.current;
-    const eligible = !current.prologue || ["blooded", "elite", "elder", "ancient"].includes(getChronicleRank(current.prologue.chronicle) ?? "");
+    const eligible = !current.prologue || ["blooded", "adjutant", "elite", "elder", "ancient"].includes(getChronicleRank(current.prologue.chronicle) ?? "");
     const result = kind === "side"
       ? applyHomeworldSideStoryV66(progressRef.current.sideStoryV66, action as HomeworldSideStoryV66Action, { pointId: point.id, eligible })
       : applyNpcMissionsV66(progressRef.current.npcMissionsV66, action as NpcMissionActionV66, {
@@ -1524,6 +1537,28 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
       : result.message;
     clearInputs();
     setAnnouncement(message);
+    setDialog(current => current ? { ...current, message } : current);
+  };
+  /** R2-M039: the real-time run is offered at the dock officer only; nothing about the choice is saved. */
+  const launchHomeworldReturnRealtimeM039 = () => {
+    const current = saveRef.current;
+    if (save.createdAt !== current.createdAt || suspendedRef.current || pausedRef.current) return;
+    const launch = homeworldReturnActionLaunchM039V1(homeworldReturnContactM039(interiorRef.current?.buildingId ?? null, dialogStateRef.current?.point?.id ?? null),
+      progressRef.current.returnM039, current.createdAt, homeworldReturnHuntsM039(current));
+    if (!launch) return;
+    clearInputs();
+    setRealtimeM039(launch);
+  };
+  /** The receipt replays the remaining dock actions through `actHomeworldReturnM039` (same save contract). */
+  const completeHomeworldReturnRealtimeM039 = (receipt: HomeworldReturnActionResultM039V1) => {
+    setRealtimeM039(null);
+    const current = saveRef.current;
+    if (save.createdAt !== current.createdAt) return;
+    const settled = settleHomeworldReturnActionM039V1(progressRef.current.returnM039, current, receipt);
+    const message = settled.state && !onProgress({ ...progressRef.current, returnM039: settled.state })
+      ? "La remise en service n’a pas été enregistrée. Le registre du quai reste à l’étape précédente."
+      : settled.message;
+    setAnnouncement(message); onNotify(message);
     setDialog(current => current ? { ...current, message } : current);
   };
   const selectedPoint = dialog?.point;
@@ -1747,7 +1782,19 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
   const youthChiefMet = progress.greetedNpcIds.includes("hunt-king");
   const youthMentorMet = progress.greetedNpcIds.includes("terrace-instructor");
   const childhoodAdmission = canEnterYouthAfterChildhoodV175({ ...save, homeworld: progress }, childhoodView);
-  const youthObjective = !youthChiefMet ? "Rejoins le chef du clan à la Citadelle, au nord-est de la cité, et parle-lui."
+  // Bible order (5 December 2026): cohort without rank → thresholds → trio
+  // preparation → Quatza-Rij in trio + mask ceremony (Young Blood) → temple → Blooded.
+  // Journeys already on the legacy order keep the former wording below.
+  const bibleRiteOrder = !!save.prologue && !chronicleUsesLegacyRiteOrder(save.prologue.chronicle);
+  const maskCeremonyHeld = !!save.prologue && save.prologue.chronicle.rites.some(rite => rite.id === "quatza-rij-mask-ceremony");
+  const bibleObjective = !bibleRiteOrder ? null
+    : save.soloV70?.status === "completed" ? "Le premier acte du Temple des Trois Ombres et ses profondeurs sont rapportés. Ouvre le dossier de campagne : le rite de la pyramide attend ta triade."
+    : maskCeremonyHeld ? "Les Anciens t’ont nommé Young Blood sous le masque cérémoniel. Rejoins le maître pour ouvrir le Temple des Trois Ombres avec ta triade."
+    : save.soloV90?.status === "completed" ? "La préparation de triade est rapportée. Ouvre le dossier de campagne · Quatza-Rij : chassez-le à trois, puis présentez la peau, le crâne et les deux partenaires aux témoins avant la cérémonie du masque."
+    : save.soloV69?.status === "completed" ? "Les Seuils du Premier Sang sont attestés. Rejoins Saar et Vek pour la préparation de triade avant le Quatza-Rij."
+    : save.soloV68?.status === "completed" ? "Le clan a reconnu ta cohorte, sans rang. Rejoins le maître pour préparer Les Seuils du Premier Sang ; le Quatza-Rij en trio donnera Young Blood."
+    : null;
+  const youthObjective = youthChiefMet && youthMentorMet && bibleObjective ? bibleObjective : !youthChiefMet ? "Rejoins le chef du clan à la Citadelle, au nord-est de la cité, et parle-lui."
     : !youthMentorMet ? "Rejoins l’instructeur des terrasses, au centre de la cité, et parle-lui."
     : save.soloV90?.status === "completed" ? "La préparation de triade est rapportée. Le clan conserve les observations et les blessures de cet entraînement ; l’épreuve Quatza-Rij et le rite Blooded restent à accomplir."
     : save.soloV70?.status === "completed" ? save.prologue?.templeTriadFirstM017
@@ -1766,7 +1813,13 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     : !childhoodAdmission && save.prologue?.ceremonyM006
       ? "Rejoins la salle des maîtres aux terrasses. Termine les exercices et la passation de Saar avant le dojo."
     : youthCampaignObjective(save.youthTraining);
-  const youthProgressTitle = save.soloV90?.status === "completed" ? "Young Blood · Préparation de triade rapportée"
+  const youthProgressTitle = bibleRiteOrder && save.soloV68?.status === "completed"
+    ? save.soloV70?.status === "completed" ? "Young Blood · Temple, acte I rapporté"
+      : maskCeremonyHeld ? "Young Blood · Cérémonie du masque"
+      : save.soloV90?.status === "completed" ? "Unblooded · Préparation de triade rapportée"
+      : save.soloV69?.status === "completed" ? "Unblooded · Seuils maîtrisés"
+      : "Unblooded · Cohorte reconnue"
+    : save.soloV90?.status === "completed" ? "Young Blood · Préparation de triade rapportée"
     : save.soloV70?.status === "completed" ? "Young Blood · Temple, acte I rapporté"
     : save.soloV69?.status === "completed" ? "Young Blood · Seuils maîtrisés"
     : save.soloV68?.status === "completed" ? "Young Blood · Cohorte reconnue"
@@ -1776,7 +1829,9 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     : "Apprentissage Unblooded · Auprès du clan";
   const youthGreeting: Record<string, string> = {
     "hunt-king": `${save.profile.hunterName}, ton arrivée a été annoncée. La force seule ne suffit pas à servir le clan. Observe, écoute, puis rends-toi auprès de l’instructeur des terrasses. Ton apprentissage commence.`,
-    "terrace-instructor": save.soloV68?.status === "completed" ? "Tu as rapporté la piste et ramené tes compagnons. Cette reconnaissance Young Blood appartient à ton parcours. Elle ne remplace pas la chasse de Premier Sang ; garde ta maîtrise et écoute les récits de la gardienne." : save.youthTraining?.status === "completed" ? "Les gestes, le parcours et le duel sont accomplis. Garde la maîtrise que tu as apprise. Nous pouvons reprendre les sorties du clan. Observe le terrain, franchis les roches et reviens avec le groupe." : youthChiefMet ? "Le chef t’a accueilli. Avant de chasser, tu apprendras à te placer, à retenir un coup et à reconnaître une proie digne. Entre dans le dojo et exécute mes démonstrations. Ta première lame se mérite par les gestes ; l’armurerie et les épreuves du camp suivront." : "Présente-toi d’abord au chef du clan, dans la Citadelle au nord-est. Reviens me voir après cet accueil : nous parlerons de ta formation.",
+    "terrace-instructor": bibleRiteOrder && save.soloV68?.status === "completed" ? maskCeremonyHeld
+      ? "Les Anciens ont tracé les trois cercles sur ton armure. Tu es Young Blood ; la pyramide décidera du Premier Sang."
+      : "Tu as rapporté la piste et ramené tes compagnons. Ta cohorte est reconnue, mais tu restes Unblooded : le Quatza-Rij, chassé à trois, décidera de ton nom." : save.soloV68?.status === "completed" ? "Tu as rapporté la piste et ramené tes compagnons. Cette reconnaissance Young Blood appartient à ton parcours. Elle ne remplace pas la chasse de Premier Sang ; garde ta maîtrise et écoute les récits de la gardienne." : save.youthTraining?.status === "completed" ? "Les gestes, le parcours et le duel sont accomplis. Garde la maîtrise que tu as apprise. Nous pouvons reprendre les sorties du clan. Observe le terrain, franchis les roches et reviens avec le groupe." : youthChiefMet ? "Le chef t’a accueilli. Avant de chasser, tu apprendras à te placer, à retenir un coup et à reconnaître une proie digne. Entre dans le dojo et exécute mes démonstrations. Ta première lame se mérite par les gestes ; l’armurerie et les épreuves du camp suivront." : "Présente-toi d’abord au chef du clan, dans la Citadelle au nord-est. Reviens me voir après cet accueil : nous parlerons de ta formation.",
     "dock-officer": "Ces appareils appartiennent au clan. Ta route commence dans la cité : le chef t’attend à la Citadelle, au nord-est.",
     "market-artisan": save.youthTraining?.equipment.biomask ? "Ton premier biomask est conservé pour la sortie. Le lien porte la teinte choisie ; les exercices du clan se font encore à visage découvert." : "Ton premier équipement viendra avec la formation. Observe les outils ; ils ne deviennent pas tiens par une simple visite.",
     "forge-artisan": "Une parure ne remplace pas l’apprentissage. Les commandes attendront les étapes de ta formation.",
@@ -2040,6 +2095,9 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     {!dialog && returnM039 && (
       <HomeworldReturnJournalM039 receipt={returnM039} disabled={blocked} onGuide={requestLandmarkV75} />
     )}
+    {/* Five-act campaign (V1): folded panel; choices are written through the same durable homeworld write. */}
+    {!dialog && !youthWelcome && <HomeworldCampaignActsPanelV1 progress={progress} disabled={blocked}
+      onCommit={ledger => persistProgress({ ...progress, campaignActsV1: ledger })} />}
     {!youthWelcome && inquiryJournal.step !== "locked" && <div className={styles.help} data-homeworld-inquiry-step={inquiryJournal.step}><strong>{inquiryJournal.label}</strong> · {inquiryJournal.objective}</div>}
     {pendingVisitCount > 0 && <div className={styles.notice} role="status">
       <p>{pendingVisitCount} {pendingVisitCount === 1 ? "visite de quartier non enregistrée" : "visites de quartiers non enregistrées"}. Ces visites restent en attente tant que la cité reste ouverte.</p>
@@ -2160,7 +2218,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
             if (pendingVisitsRef.current.size > 0) { setDialog(current => current ? { ...current, message: "Enregistre les visites de quartier en attente avant de partir avec la cohorte." } : current); return; }
             if (!onSoloV68()) setDialog(current => current ? { ...current, message: "Départ non enregistré. Réessaie auprès du maître." } : current);
           }}>{save.soloV68 ? "Reprendre La Cohorte des Aspirants" : "Rejoindre La Cohorte des Aspirants"}</button>}
-          {selectedNpc?.id === "terrace-instructor" && save.soloV68?.status === "completed" && <p data-solo-v68-complete>La cohorte est rentrée avec ses deux compagnons. Le clan a reconnu ton parcours Young Blood. Le rite Blooded demeure une chasse distincte.</p>}
+          {selectedNpc?.id === "terrace-instructor" && save.soloV68?.status === "completed" && <p data-solo-v68-complete>{bibleRiteOrder ? "La cohorte est rentrée avec ses deux compagnons. Le clan la reconnaît sans te donner de rang : Young Blood viendra du Quatza-Rij chassé en trio." : "La cohorte est rentrée avec ses deux compagnons. Le clan a reconnu ton parcours Young Blood. Le rite Blooded demeure une chasse distincte."}</p>}
           {youthWelcome && selectedNpc?.id === "terrace-instructor" && onSoloV69 && canStartSoloV69(save) && save.soloV69?.status !== "completed" && <button type="button" data-solo-v69-enter disabled={suspended || paused || inactive} onClick={() => {
             if (suspendedRef.current || pausedRef.current || saveRef.current.createdAt !== save.createdAt || pointInCurrentSpace(actorRef.current, interiorRef.current, levelRefV77.current)?.id !== "training-service") return;
             clearInputs();
@@ -2191,7 +2249,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
             ? "Rejoindre Yena et Tov dans la galerie" : triadCityConfirmed
               ? "Rejoindre Saar et Vek dans la galerie" : "Préparation de triade · Combat de seuil"}</button>}
           {selectedNpc?.id === "terrace-instructor" && save.soloV90?.status === "completed" && <p data-solo-v90-complete>La triade a rapporté son entraînement et ses blessures. Cet exercice ne remplace ni l’épreuve Quatza-Rij, ni le marquage Blooded.</p>}
-          {selectedNpc?.id === "terrace-instructor" && save.soloV69?.status === "completed" && <p data-solo-v69-complete>Les douze étapes de préparation sont attestées. Le jeune a rejoint le refuge et tu es revenu au maître. Ton rang reste Young Blood ; le Premier Sang attend sa propre expédition.</p>}
+          {selectedNpc?.id === "terrace-instructor" && save.soloV69?.status === "completed" && <p data-solo-v69-complete>{bibleRiteOrder ? "Les douze étapes de préparation sont attestées. Le jeune a rejoint le refuge et tu es revenu au maître. Tu restes Unblooded jusqu’au Quatza-Rij en trio." : "Les douze étapes de préparation sont attestées. Le jeune a rejoint le refuge et tu es revenu au maître. Ton rang reste Young Blood ; le Premier Sang attend sa propre expédition."}</p>}
           {youthWelcome && selectedNpc?.id === "terrace-instructor" && <p data-youth-equipment>{youthEquipmentSummary(save.youthTraining)}</p>}
           <p>{youthWelcome && selectedPoint.kind === "ship" ? "Appareils et transports du clan." : youthWelcome && selectedPoint.service ? "Lieu public du clan : les équipements et exercices sont remis aux étapes prévues de la formation." : youthWelcome && selectedPoint.npcId === "hunt-king" ? "Présente-toi au chef avant de rejoindre ton instructeur." : selectedPoint.evidenceId ? <YautjaTranslationV67 text={selectedPoint.description} paused={suspended || paused || inactive} /> : selectedPoint.description}</p>
           {selectedPoint.id === "forge-service" && <section aria-label="Comptoir des convois" data-mobility-forge-entry>
@@ -2206,7 +2264,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           </section>}
           {selectedPoint.service === "customization" && <p data-homeworld-chromatic-station-v113>Ce comptoir donne accès à quatre travaux distincts : étude des chromatophores, ligatures des dreadlocks, teinturerie de l’étoffe et patine de l’armure. Les pigments et les échantillons sont une adaptation originale du clan, sans modifier ton rang ni accorder des équipements.</p>}
           {selectedPoint.kind === "ship" && <p>{youthWelcome ? "La navette de desserte relie les quais aux appareils du clan. Ton propre vaisseau sera acquis après le rite Blooded ; l’accueil et la formation sur le Homeworld viennent d’abord." : <>Le {shipForId(selectedShipId).name} reste en amarrage orbital. Cette console donne accès au transfert par la navette de desserte. L’armurerie, les trophées et les pièces de ton vaisseau personnel restent accessibles.</>}</p>}
-          {selectedRegion && <><p>{selectedRegion.description}</p>{youthWelcome && <p>{villagesOpenV69 ? "Ta formation et les Premières Pistes sont attestées. Tu peux rejoindre les villages ordinaires à pied et réaliser leurs relevés. Les enquêtes sensibles et la Réserve conservent leurs conditions ; aucun départ orbital personnel n’est ouvert." : "La formation, le premier biomask et le repos aux baraquements précèdent les sorties de jeunesse. Après la formation et les Premières Pistes, les villages ordinaires ouvrent leurs routes."}</p>}<div className={styles.notice}>
+          {selectedRegion && <>{youthWelcome && <p>{villagesOpenV69 ? "Ta formation et les Premières Pistes sont attestées. Tu peux rejoindre les villages ordinaires à pied et réaliser leurs relevés. Les enquêtes sensibles et la Réserve conservent leurs conditions ; aucun départ orbital personnel n’est ouvert." : "La formation, le premier biomask et le repos aux baraquements précèdent les sorties de jeunesse. Après la formation et les Premières Pistes, les villages ordinaires ouvrent leurs routes."}</p>}<div className={styles.notice}>
             {selectedRegion.status === "playable-introduction"
               ? selectedRegion.id === "glass-desert"
                 ? "Les plaques vitrifiées transmettent les vibrations. Rejoins le village des Citernes ou poursuis le dossier du convoi jusqu’au site abandonné et à sa balise de rabattage."
@@ -2248,7 +2306,8 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           )}
           {returnContactM039 && (
             <HomeworldReturnM039 contact={returnContactM039} receipt={returnM039} hunts={returnHuntsM039}
-              disabled={suspended || paused || inactive} onAction={submitHomeworldReturnM039} />
+              disabled={suspended || paused || inactive} onAction={submitHomeworldReturnM039}
+              onRealtime={homeworldReturnActionLaunchM039V1(returnContactM039, returnM039, save.createdAt, returnHuntsM039) ? launchHomeworldReturnRealtimeM039 : undefined} />
           )}
           <HomeworldSideStoryV66 progress={progress.sideStoryV66} pointId={selectedPoint.id} eligible={!youthWelcome} disabled={suspended || paused || inactive} onAction={action => submitNarrativeV66("side", action)} />
           <HomeworldNpcMissionsV66 value={progress.npcMissionsV66} npcId={selectedPoint.npcId} autonomousHunter={!youthWelcome} disabled={suspended || paused || inactive} onAction={action => { submitNarrativeV66("npc", action); }} />
@@ -2321,6 +2380,24 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           {selectedRegion?.id === "glass-desert" && onExpedition && <button type="button" className={styles.primary}
             disabled={youthWelcome || !progress.expeditions["ash-marches"]}
             onClick={() => { closeDialog(); onExpedition("glass-desert"); }}>Partir vers le Désert de Verre</button>}
+          {selectedRegion && onRegionHuntV1 && regionHuntIdsV1?.includes(selectedRegion.id) && homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions) &&
+            <p data-homeworld-region-hunt-v1-locked={selectedRegion.id}>{homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions)}</p>}
+          {selectedRegion && onRegionHuntV1 && regionHuntIdsV1?.includes(selectedRegion.id) && (() => {
+            // Five-act campaign: say when this trail is the current campaign step (the hunt then carries its briefing).
+            const campaignHunt = homeworldCampaignHuntBriefingV1(homeworldCampaignHuntStepForRegionV1(progress, selectedRegion.id));
+            return campaignHunt && <p data-homeworld-campaign-gate={campaignHunt.stepId}>
+              <strong>Étape de campagne · {campaignHunt.actTitle}</strong> — {campaignHunt.stepTitle}. {campaignHunt.objective}</p>;
+          })()}
+          {selectedRegion && onRegionHuntV1 && regionHuntIdsV1?.includes(selectedRegion.id) && <button type="button" className={styles.primary}
+            data-homeworld-region-hunt-v1={selectedRegion.id}
+            disabled={youthWelcome || suspended || paused || inactive || homeworldRegionHuntLockedReasonV1(selectedRegion.id, progress.expeditions) !== null}
+            onClick={() => {
+              const regionId = dialogStateRef.current?.point?.regionId;
+              if (suspendedRef.current || pausedRef.current || !regionId || !regionHuntIdsV1?.includes(regionId)) return;
+              if (homeworldRegionHuntLockedReasonV1(regionId, progress.expeditions) !== null) return;
+              if (recordLocationV77() && onRegionHuntV1(regionId)) closeDialog();
+              else setDialog(current => current ? { ...current, message: "Départ non confirmé. La position et les demandes restent conservées." } : current);
+            }}>Prendre le sentier de chasse · {selectedRegion.name}</button>}
           {selectedPoint?.kind === "ship" && <button type="button" className={styles.primary} disabled={youthWelcome} onClick={() => { if (recordLocationV77()) onReturnShip(); }}>{youthWelcome ? "Vaisseau personnel : rite Blooded requis" : "Monter à bord"}</button>}
           {selectedPoint?.service && <button type="button" className={styles.primary} disabled={youthServiceLocked} onClick={() => { const service = selectedPoint.service; if (service) { closeDialog(); onService(service); } }}>{youthServiceLocked ? "Formation préalable requise" : "Accéder au service"}</button>}
           {!youthWelcome && selectedPoint?.kind === "audience" && !progress.audienceOutcome && <button type="button" className={styles.primary} onClick={() => { const result = persistAction({ type: "audience" }); setDialog(current => current ? { ...current, message: result.message } : current); }}>Présenter mon dossier</button>}
@@ -2329,5 +2406,11 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
         </>}
       </div>
     </div>}
+    {realtimeM039 && <Suspense fallback={<p role="status">Le quai se prépare…</p>}>
+      <HomeworldReturnRealtimeM039 places={realtimeM039.places} loadout={save.loadout} inventory={save.inventory} appearance={save.appearance}
+        difficulty={save.settings.difficultyId} controlBindings={save.settings.controlBindings} huntAccessibility={save.settings.huntAccessibility}
+        reducedGore={save.settings.reducedGore} screenShake={save.settings.screenShake} highContrastVision={save.settings.highContrastVision}
+        onComplete={completeHomeworldReturnRealtimeM039} onExit={() => setRealtimeM039(null)} />
+    </Suspense>}
   </section>;
 }

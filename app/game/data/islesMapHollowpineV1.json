@@ -1,0 +1,330 @@
+{
+ "id": "isles-hollowpine-reverse-v1",
+ "name": "Hollowpine · Chasse inversée",
+ "seed": 1620,
+ "relief": true,
+ "legend": {
+  "0": {
+   "kind": "road",
+   "height": 5.5
+  },
+  "1": {
+   "kind": "road",
+   "height": 0.5
+  },
+  "2": {
+   "kind": "road",
+   "height": 1
+  },
+  "3": {
+   "kind": "road",
+   "height": 1.5
+  },
+  "4": {
+   "kind": "road",
+   "height": 2
+  },
+  "5": {
+   "kind": "road",
+   "height": 2.5
+  },
+  "6": {
+   "kind": "road",
+   "height": 3.5
+  },
+  "7": {
+   "kind": "road",
+   "height": 4
+  },
+  "8": {
+   "kind": "road",
+   "height": 4.5
+  },
+  "9": {
+   "kind": "road",
+   "height": 5
+  },
+  "~": {
+   "kind": "water",
+   "height": -1.2
+  },
+  "f": {
+   "kind": "ford",
+   "height": -0.35
+  },
+  ".": {
+   "kind": "sand",
+   "height": 0
+  },
+  ",": {
+   "kind": "grass",
+   "height": 0
+  },
+  "=": {
+   "kind": "road",
+   "height": 0
+  },
+  "b": {
+   "kind": "bush",
+   "height": 0
+  },
+  "c": {
+   "kind": "crate",
+   "height": 1
+  },
+  "r": {
+   "kind": "rock",
+   "height": 3
+  },
+  "#": {
+   "kind": "wall",
+   "height": 5
+  },
+  "H": {
+   "kind": "roof",
+   "height": 3.5
+  },
+  "u": {
+   "kind": "grass",
+   "height": 3
+  },
+  "U": {
+   "kind": "grass",
+   "height": 6
+  },
+  "n": {
+   "kind": "snow",
+   "height": 6
+  },
+  "v": {
+   "kind": "road",
+   "height": 3
+  },
+  "V": {
+   "kind": "road",
+   "height": 6
+  },
+  "i": {
+   "kind": "pine",
+   "height": 9,
+   "base": 0,
+   "ground": "grass"
+  },
+  "I": {
+   "kind": "pine",
+   "height": 12,
+   "base": 3,
+   "ground": "grass"
+  },
+  "J": {
+   "kind": "pine",
+   "height": 15,
+   "base": 6,
+   "ground": "grass"
+  },
+  "h": {
+   "kind": "roof",
+   "height": 6.5,
+   "base": 3,
+   "ground": "road"
+  },
+  "G": {
+   "kind": "roof",
+   "height": 9.5,
+   "base": 6,
+   "ground": "road"
+  },
+  "L": {
+   "kind": "pillar",
+   "height": 13,
+   "base": 3,
+   "ground": "road"
+  },
+  "M": {
+   "kind": "pillar",
+   "height": 16,
+   "base": 6,
+   "ground": "road"
+  },
+  "o": {
+   "kind": "rock",
+   "height": 5
+  },
+  "O": {
+   "kind": "rock",
+   "height": 8
+  }
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnGGGGnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnGGGGnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnGGGGnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnVVVVVnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~UUUUUUUUUUUJUUJUUUJUJUUVVVVVVVVVUUJUUUJUUJUUJUUJUUJUJU~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~UUUUUUUUUUUUUJUUUUJUJUUVVVVUUVVVVVUUUUJJUJJJJUVVUUUUUUUU~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~UUUUUUUJUUUUUUUUUUUJUUVVVVVUUUUUVVVVVUJUJUUUUUVVVUJUUUUUJJ~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~UJUUJUUOOOJUUUUUUUJUJJVVVVUUUUUUJUUVVVVVUUJUJJUVVVUJJUJUUUUUU~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~UJUJJUJOOUOOUUUUJUUUUUVVVVUUUUUJJUUUUUVVVVVUUJJVVVUUUUUUUUUUUUU~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~UUUUUUJUUUUUUJUUUUUUUVVVVVJJUUJUUJUMUUUUJVVVVVUUVVVUJUUUUJUJUUUUU~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~JUUUUUUUUUUVVVVVVJUUVVVVUUJUUUUUUJUUUUUJJUUVVVVVVVJUUUUUUUUUUUUUUJ~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~UUUUUJUUUUUUVVVVVVVVVVVVUUUUUUUUUUJUJUUJUUUUUVVVVVVUJJUJJJUUUUUUUUUU~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~UUUUUUUUUJUUUUUJUVVVVVVUJJUJUUUUUUJUUUUUUUJUUJJJVVVUJUUUUJUUUUUUUUUUU~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~UUJUUUUUuuuIuIuuIUUUVVVUUUJUUUUJUUUJUUUUUUUUUUUUVVVUIuIIIuIuuUUJJUUUUU~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~UUUUJIuuIuuIuuuuuuuIu000UJUUJUUUUUUUUJUUUJUUUUUJJ000uuuIuuIuIuuIuIUUUUUU~~~~~~~~~~~",
+  "~~~~~~~~~~~~~JJIuuuuuuIuIuuuuIuIIu999UJUUJUJUUUJUUUUUJUUUUUuuI999uuuIIuuuIIuuuuIuUUUU~~~~~~~~~~~",
+  "~~~~~~~~~~~~UuIuuuuuuuuuuIuIuuuuuu888uuIUUUUUUUUUUJUUUJUUuIuuu888uuuuuuIuIuuuIuuuIuuUU~~~~~~~~~~",
+  "~~~~~~~~~~~~uuuuuuuIuuuuIuIIuIuuuu777uuuuuIuUUUUJUUJUIuIuIuuIu777IuuuIuuuuuuIuuuIuuuuII~~~~~~~~~",
+  "~~~~~~~~~~~IuIuuuIuuIuuIuIuuuuuuuu666uIuuIuuuuuuIuIuIuuuuuIuuu666IuIIuIuIuuIuuuuuIuIuuu~~~~~~~~~",
+  "~~~~~~~~~~uIuIIuuIIIuuuuuIIuIuuuuIvvvuuuuuuIuuIuuuuuuLuuuIuuuuvvvuuuuIuuuuuuuuuIuuIuIuII~~~~~~~~",
+  "~~~~~~~~~~uuuuuuuuIuIuuIuIIIuIIuuuvvvuuuuuuIIuuIIuuuuuuIuuIIIuvvvuIuuuuIuIIuIuuIuIuuuIuI~~~~~~~~",
+  "~~~~~~~~~~IuuuIuuuuIuIuIuuIuIuuuuuvvvvuIuuuuIIIIIuuIIIuIuuIuuuvvvuuuuuuIuuuuIuuIIuIIuIuII~~~~~~~",
+  "~~~~~~~~~uIuIuuuIIIuuIIIIuuuuuuuuIuvvvvuuuuuuuuhhhhuuuuuIuIIIvvvvIuuuuuuuIIuuIIuuuIIuuuIu~~~~~~~",
+  "~~~~~~~~~uuuuuuuuuIIuIuuuIuuuIuuuuuuvvvvvIuuIuIhhhhuuuuIuuIuvvvvuuuuuuuuuuuuIIuuuIuuuuIuu~~~~~~~",
+  "~~~~~~~~uuuuuuIuIooouuIIuIuuIIuIuuuIuuvvvvvIuuIhhhhIuuIuIuvvvvvuuIuuuIIuIuuuuIIIIuIuuuuuuI~~~~~~",
+  "~~~~~~~~uuuuIuuuuooouuuuuIuuIIIuIIvvvvvvvvvvIIuuuuuIuuuuuvvvvuuuuuuuuIuuuuIuuuuuuuIuuuIuuu~~~~~~",
+  "~~~~~~~IuuuuuuuuuooouIIuIuuIIuuuvvvvvvvvvvvvvvvvvvIuuuuuvvvvIuuuuuuuuIhhuuuuuuIuuIuuuooouII~~~~~",
+  "~~~~~~~uuuIuuuuuuuuIuIuuuuuIIuvvvvvIuIuuuvvvvvvvvvvvIIvvvvvIIuIuuIIuIuhhIIIuuuIuuuuuuooouuu~~~~~",
+  "~~~~~~IuuIuuIuuIuuuuIuuuuuuuvooovIuuuuuIuuuIIIuuIvvvvvvvvuuuuIIuuuIIuuuuuuuuuIuIuIuuuooouII~~~~~",
+  "~~~~~~uuuuuuuuuuuuIIIIuuuuuvvooouuuIIuuIuIuuIuuuIuvvvvvvvvvvvvvvvvvvvvvuuIuuuuIIuuIuuuuuuIuI~~~~",
+  "~~~~~~uIuuuuIuuuuuIIuuIuuvvvvooouIuuIuuuuuuuuIIuuIuIvvvvvvvvvvvvvvvvvvvvvuuuIuuIuuIIIuuuuIuu~~~~",
+  "~~~~~uuuuIIuuIuuIuIIIuuvvvvvIIIIuIuuuuuIuuuuuuuIuuuuIuuuIuuuuIuuIuuIIvvvvvvuuIuIuuuIIuuuuuIu~~~~",
+  "~~~~~uuuuuuIuuuIuuuuuvvvvvvIuuIuuuuuIuuuuuuIuuuuuuuuuuIuuIuIuIuuuIIIuIuuvvvvvIuIIuuIuuuIIIIu~~~~",
+  "~~~~~IuuIuuuuuuuuuIuvvvvvuuIIIuuIIIuIuIuuuuuuuuuuIIuuIIuuuIuuuIIIuuuuuIIIIvvvvvvuuuuuuuIuuuII~~~",
+  "~~~~~uuIuuIuIIuIuuvvvvvIIIuuuuuIuuuuuIuIIIIIuuIuuuIuuIuIuuuIIuuuuuIuIuuuuuuIvvvvvuIIIuuuuuuIu~~~",
+  "~~~~IuuuuuuuuuIuvvvvvuuIIuIIuIuuIIui,,,,i,,i,,,,,,IuuIuuuuIuuuuuuuIuuuuuuuuuuuvvvuIuuuuIuuII.~~~",
+  "~~~~IuIuuuuuuIvvvvvvuIIIuuuuuuuu,,,,ii,i,,,i,i,,ii,,,iuuuuIuuuuIuuuIuuuuuuuuuIvvvuuIuIIIi,,..~~~",
+  "~~~~uuuuuuIIIuvvvvIIuuuIuIuuI,,,,ii,,,,,,i,,,,,,i,,,i,ii,uIIIuuIIIIuIuIIIuuIIu555uIuu,,i,,,..~~~",
+  "~~~~IuuuuuIIuuvvvuIIIIuIuubi,,i,,,,,i,i,,,,,,i,i,,,,,,iii,,,uIuuuuuuuuuuuIIIuu444u,,,,,,i,,..~~~",
+  "~~~~..iuuIuuuu555uIIuu,,,i,i,ibi,,i,,,,,i,,b,,i,ii,,ii,i,,i,ii,,IuuIuuIuuIuuuu333i,ii,,,,,i..~~~",
+  "~~~~..,,i,,,,,444,,,,,i,i,,,i,,,,iiii,,,,,,,,i,,,i,,ii,,,i,,,,,,,,,,,,i,,,,,ii222,,,,,,,,ii..~~~",
+  "~~~~..,i,,,,,,333ii,i,,,,,,,iii,,,i,,,,,i,,,,,i,,,i,,,i,,,i,,i,,,,,,i,,i,,,,b,111,ii,,ii,ii..~~~",
+  "~~~~..,,i,,,i,222,,i,i,,iii,,,,,,i,,i,i,,b,,,,b,,,i,,i,i,,ii,iii,,ii,,,ii,,,i,===,,ii,,i,,b..~~~",
+  "~~~~~..,,i,,,,111,ii,i,,,ii,i,i,,,,,,i,bii,ii,,i,i,,i,,,,,,,i,,,,,,,b,ii,,i,i,===i,i,,,,,,,..~~~",
+  "~~~~~..i,,i,,,===,i,,i,,ii,,,ii,,ii,,,i,,,i,,,i,,,,,i,ii,i,i,b,,,,,,,,,,,i,i,i===,,,,,i,,i,..~~~",
+  "~~~~~..,i,i,ii===,,i,,,,,i,,,,,,,bi,i,i,,,,ii,i,,i,i,,,,,,,i,,,,,,b,i,,,,ii,,,===,,,,,,,,i..~~~~",
+  "~~~~~..iii,i,i===,i,i,,,,b,ii,ii,bi,,i,i,,i,,,iii,i,i,,,,,,i,,,,i,,,,i,i,,,b=====,,i,,,i,,..~~~~",
+  "~~~~~~..i,ii,,,===i,i,,i,i,,,,~,,,i,,,,,,,i,,,,,,,,i,ii,,,ii,ii,,,,iii,,,i======,,,,bi,i,i..~~~~",
+  "~~~~~~..,,,i,,,i==,i,,i,,,~~~~~~~~~,,,,,ibi,,,i,,,,,,i,,,i,,,,,,i,,,b,,,=====ib,ii,,,ii,,,..~~~~",
+  "~~~~~~..,ii,,i,i===,,,,i~~~~~~~~~~~~~,,,#,,,,,,ii,i,,,,,,,,i,,,,i,,,,,=====,i,,i,i,,ii,,,..~~~~~",
+  "~~~~~~~..i,,,i,,,rrr,,,~~~~~~~~~~~~~~~i,#i,,,iii,i,,ii,,,ii,,,,rrri======b,,i,,,,,i,,,,,,..~~~~~",
+  "~~~~~~~..,i,,,,i,rrr,,~~~~~~~~~~~~~~~~~,#,,,HHHii,,,i,iiiiiii,,rrr=====i,,,,,,i,,,i,,,,,,..~~~~~",
+  "~~~~~~~..,,,,,,iirrr=,~~~~~~~~~~~~~~~~~,#,,iHHH,i,,,,,,i,ii,,i,rrr===,,i,,ii,,,b,i,,ii,i...~~~~~",
+  "~~~~~~~~..,,iii,,,===~~~~~~~~~~~~~~~~~~~#,,,HHHi,,,,,,,,,,,,,,,====,,i,,ii,,,i,,,,ii,,,,..~~~~~~",
+  "~~~~~~~~..,,,,,i,,i===~~~~~~~~~~~~~~~~~,#,,,==i,ii,,,,ii,,ii,=====,b,,,i,,,,,,,,i,,,i,ii..~~~~~~",
+  "~~~~~~~~...,ii,,i,,i==~~~~~~~~~~~~~~~~~i#fi,==ii,,i,ibii,,i,====iii,,,iii,,,ii,,,,,,,,,...~~~~~~",
+  "~~~~~~~~~..bi,,,i,,,===~~~~~~~~~~~~~~~,,#fii==iii,i,i,,,,,=====i,i,,,,,i,,,,,i,i,,,,,,i..~~~~~~~",
+  "~~~~~~~~~..i,,,i,,,i,===~~~~~~~~~~~~~,,i#fi===,ii,ii,,i,,=====,b,,,,,,,i,,,iii,ii,,ii,i..~~~~~~~",
+  "~~~~~~~~~~..ii,i,,i,i===i,~~~~~~~~~,,,,=ff=====ii,,,ib,i====,,biii,,,,,ii,,,b,,,,ibii,..~~~~~~~~",
+  "~~~~~~~~~~..,iii,,ii,i===,,,,,~i,ii=====ff==,===,,,,i,=====,,i,,,,,,,i,,bbii,,,,,,,,,,..~~~~~~~~",
+  "~~~~~~~~~~...i,,,,ii,,,==ibi,,i,========ff,,,====,i,,====i,,i,i,,ii,,,,,,,,,,,,,,,i,i,..~~~~~~~~",
+  "~~~~~~~~~~~..i,ii,,,,,,===,,=========,,,ff,,,,===iii====i,,ii,,iii,,,,i,,i,,i,,,,i,i,..~~~~~~~~~",
+  "~~~~~~~~~~~..,,,,,,i,i,,=========i,,,,,,ffi,,,i===,,==i,,ii,,,i,,,i,,,,,i,,,,i,,ii,,,..~~~~~~~~~",
+  "~~~~~~~~~~~~..,i,,,,,,,b,,===,iii,,,,,i,ff,i,,i,===,==,iiiiii,i,,,,ii,,,,i,,i,,ii,,,..~~~~~~~~~~",
+  "~~~~~~~~~~~~..,ii,,HHHHHicc=,,i,i,,,ibiiffi,,,,,,=====i,,ii,,i,,i,,,i,,,,,ii,,ib,,i...~~~~~~~~~~",
+  "~~~~~~~~~~~~~..i,i,HHHHHic=i,,,,iii,,,b,f,i,,,,i,=====i,,,ii,i,ii,ib,,,i,,i,,,,i,,,..~~~~~~~~~~~",
+  "~~~~~~~~~~~~~...,,iHHHHH,==i,,,,i,ii,i,bf,,i,,i,,i====i,,,i,i,i,,,i,,iirrr,,i,,i,,..~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~..i,ib,i,,===i,,i,i,,,,,,bf,,,,,i,,,i===,,i,,,,b,,i,i,i,,rrr,,,,,,i...~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~...,,,i,i,==ii,i,,i,,,,,iff,i,,,ii,,,,==,,,ii,,i,,,,,iii,rrr,,,iii...~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~...,,cc,,==,,,ii,,,,,,,,ffibi,,b,,HHH==,,,,i,,i,,,ii,,i,,,,,,,,,...~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~...,iiiiii,i,i,,,,i,,,,fiii,ii,,iHHH==i,,,,,,,i,,i,,,,,,iii,,....~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~...,,,i,i,i,,,,,,i,,,,f,,,iHHH,,,b,==,,,,i,,ii,i,i,,ib,,,,i...~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~...,,,,,i,,,,,ibii,,ff,,,,HHH,ii,i==,HHHi,,i,i,,,,,,,b,i....~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~...i,,,i,i,,,,,,,,,ff,,i,HHH===,,==,HHH,,,b,,iiii,ii.....~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~....,,,i,i,,,,,,,if,i,,ib,,=======,HHHi,,,,,,,,,......~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~....i,i,i,,,i,,ff,ii,,,,,,======ii,,,,i,,,.......~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~.....i,,,,,,,ff,,i,ii,b,,ii===,,,i,,i.......~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~.....,ii,,,f,,,b,,i,iii,,,iiiii........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......,,fi,,ii,i,,,,i,,ib.......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....ff...i,ii,,,i.........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.ff................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "markers": {
+  "humanArrival": [
+   [
+    52,
+    84
+   ]
+  ],
+  "yautjaDrop": [
+   [
+    66,
+    14
+   ]
+  ],
+  "piece:power": [
+   [
+    42,
+    59
+   ],
+   [
+    45,
+    63
+   ],
+   [
+    69,
+    38
+   ]
+  ],
+  "piece:cabinKey": [
+   [
+    48,
+    35
+   ],
+   [
+    24,
+    77
+   ],
+   [
+    47,
+    83
+   ]
+  ],
+  "piece:radio": [
+   [
+    26,
+    70
+   ],
+   [
+    46,
+    12
+   ],
+   [
+    26,
+    18
+   ]
+  ],
+  "extraction": [
+   [
+    54,
+    35
+   ]
+  ],
+  "radioMast": [
+   [
+    52,
+    37
+   ]
+  ],
+  "upperStation": [
+   [
+    46,
+    12
+   ]
+  ]
+ }
+}

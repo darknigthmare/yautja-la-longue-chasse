@@ -1,5 +1,6 @@
 /** Original game balancing. Neither prices nor derived units are canon measurements. */
 import first from './catalogue-source/01-10.json';
+import {mobilitySourceArt} from './sourceArt';
 import second from './catalogue-source/11-20.json';
 import third from './catalogue-source/21-30.json';
 import fourth from './catalogue-source/31-40.json';
@@ -25,7 +26,7 @@ export const MOBILITY_CATALOGUE: readonly MobilityDefinition[] = [...first,...se
   const n=i+1, acquisitionMode=acquisitionPolicies[i]??'quest';
   return {...item,index:n,kind:n>=35?'mount':'machine',acquisitionMode,purchasePrice:n===3?420:null,
     minimumRank:item.tier<=3?'blooded':item.tier===4?'elite':'elder',shopEnabled:n===3,trialEnabled:[3,5,8,19].includes(n),
-    artStatus:n<=40?'source-review':'missing-hd',previewPath:[3,5,8,19].includes(n)?`/game/mobility/v1/${String(n).padStart(2,'0')}_${item.id}__3q_left.png`:null,
+    artStatus:n<=40?'source-review':'missing-hd',previewPath:mobilitySourceArt(item.id)?.src??null,
     sourcePath:n<=40?`art-source/mobilite/vehicules-montures/v0.2-individual-hd/${String(n).padStart(2,'0')}_${item.id}__3q_left.png`:null,
     artValidated:false,canonValidated:false,npcPolicy:n>=35?'species-biome':n>=29?'faction-enforcer':n>=25?'outlaw':[16,17,18,20,21,22].includes(n)?'clan-service':'licensed-route',
     productionStatus:[3,5,8].includes(n)?'playable-yard':n===19?'playable-service-yard':'catalogue-only'} as MobilityDefinition;

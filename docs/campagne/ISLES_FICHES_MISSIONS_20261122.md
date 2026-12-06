@@ -138,7 +138,7 @@ Suite de l'[Inventaire complet de production](ISLES_PRODUCTION_COMPLETE_20261121
   - **L'armure brisée :** le joueur détruit l'arme ; Hale combat avec des armes humaines.
   - **Le vieil homme :** l'armure tombe ; Hale, 75 ans, seul dans la neige, sans arme.
 - **Choix final :**
-  - **L'achever** : faute grave (désarmé) ; réputation – 3 ; statut Bad Blood des Îles.
+  - **L'achever** : faute grave (désarmé) ; réputation – 3 ; le conseil juge le geste (blâme, épreuve de réparation ou exil), comme la Bible le prévoit pour une proie sans défense.
   - **Le laisser au froid** : neutre ; il meurt seul.
   - **Le laisser à ARGOS** : ARGOS arrive en hélicoptère ; il est arrêté ; le cordon tombe ; Ironhook s'ouvre plus vite.
 - **Répliques :**
@@ -409,7 +409,7 @@ Morte, elle donne son trophée et de l'honneur.
 - Enfin, l'armure tombe : il n'attaque plus.
 
 On choisit alors :
-- **L'achever** (<kbd>E</kbd>) : faute grave, réputation −3, statut Bad Blood.
+- **L'achever** (<kbd>E</kbd>) : faute grave, réputation −3, et jugement du conseil. Le statut Bad Blood n'est pas donné d'office : la Bible réserve l'exil immédiat aux enfants, aux femmes enceintes et aux Yautja tués hors duel.
 - **Partir** : s'éloigner le laisse au froid. C'est neutre.
 - **Appeler ARGOS** (<kbd>G</kbd>) : il est arrêté, le cordon tombe et Ironhook s'ouvre plus tôt.
 
@@ -417,7 +417,7 @@ Quel que soit le choix, l'arme yautja revient à l'autel et le masque de Hale de
 
 **Points à trancher.**
 - La récompense de I-MP-08 est versée quel que soit le choix, même « l'achever ».
-- Le profil n'a pas encore de champ pour le statut Bad Blood ; l'ajouter touche au contrat de sauvegarde.
+- Le jugement est noté par un drapeau `tribunal` ; le profil des Îles n'a pas encore de tribunal qui le traite. L'y relier touche au contrat de sauvegarde.
 - I-MP-07 s'ouvre au rang 8, selon la fiche, sans exiger I-MP-06.
 - La source de chaleur « moteur de l'hélicoptère de Hale » est inventée.
 - Kost et Hale sont dessinés comme des personnes de couleur vive en attendant leurs modèles.

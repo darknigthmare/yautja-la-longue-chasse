@@ -1,0 +1,200 @@
+/* Main menu scenery V1: decorative layers behind the menu, never interactive. */
+.root {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: #120d0b;
+}
+.root [hidden] { display: none !important; }
+
+/* Today's image, kept until a layer loads (and for good when none does). */
+.fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 46%;
+}
+
+/* 16:9 frame covering the viewport. On narrow screens it is anchored so that
+   the manifest's mobileVisibleBandX (55-78 %, centre 66.5 %) stays visible. */
+.frame {
+  --frame-w: max(100vw, calc(100vh * 16 / 9));
+  --frame-h: max(100vh, calc(100vw * 9 / 16));
+  position: absolute;
+  top: calc((100vh - var(--frame-h)) / 2);
+  left: clamp(calc(100vw - var(--frame-w)), calc(50vw - var(--frame-w) * 0.665), 0px);
+  width: var(--frame-w);
+  height: var(--frame-h);
+}
+
+.layer {
+  position: absolute;
+  transform:
+    translate3d(calc(var(--pointer-x, 0) * var(--depth, 0) * var(--parallax-px, 48px) * -1),
+                calc(var(--pointer-y, 0) * var(--depth, 0) * var(--parallax-px, 48px) * -0.5), 0)
+    scale(var(--scale, 1));
+  transition: transform 220ms ease-out;
+  will-change: transform;
+}
+
+/* mover: walks, flock travel, pulses, events (Web Animations). content: mirror/scale, clipping, shaders.
+   strip: the art itself; sheets and atlases are several boxes wide and step through their frames. */
+.mover {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+.content {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--pivot, 50% 100%);
+}
+.content[data-clip] { overflow: hidden; }
+.strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  transform-origin: var(--pivot, 50% 100%);
+}
+.strip[data-frames] { width: calc(var(--frames, 1) * 100%); }
+.strip[data-grid] { width: calc(var(--cols, 1) * 100%); height: calc(var(--rows, 1) * 100%); }
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+/* Scroll layers draw their art as a repeating background; the hidden image only reports loading. */
+.probe { display: none; }
+
+/* tint / tints: the art multiplied by a colour, inside its own silhouette. */
+.tint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Sheets: frames boxes wide, stepping through them (pingpong alternates). Walkers are driven from script. */
+.layer[data-scene-animation="sheet"]:not([data-scene-driven]) .strip {
+  animation: sceneSheet var(--duration, 1s) steps(var(--frames, 1), jump-end) var(--delay, 0s) infinite;
+}
+.layer[data-scene-loop="pingpong"] .strip { animation-direction: alternate; }
+
+/* Drift: slow slide, or a sway around the pivot (searchlights, sentinels). */
+.layer[data-scene-animation="drift"][data-scene-axis="x"]:not([data-scene-sway]) .strip { animation: sceneDriftX var(--duration, 60s) ease-in-out infinite alternate; }
+.layer[data-scene-animation="drift"][data-scene-axis="y"]:not([data-scene-sway]) .strip { animation: sceneDriftY var(--duration, 60s) ease-in-out infinite alternate; }
+.layer[data-scene-animation="drift"][data-scene-sway] .strip { animation: sceneSway var(--duration, 8s) ease-in-out infinite alternate; }
+
+/* Scroll: the inner element is one tile longer than its wrapper and slides by exactly one tile. */
+.scrollWrap {
+  position: absolute;
+  overflow: hidden;
+}
+.scrollInner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-repeat: repeat;
+  background-position: 0 0;
+  transform: translate(var(--from-x, 0%), var(--from-y, 0%));
+  will-change: transform;
+}
+.scrollInner[data-scene-scrolling] { animation: sceneScroll var(--duration, 10s) linear infinite; }
+.layer[data-scene-animation="scroll"][data-scene-sway] .mover { animation: sceneSwayX 7s ease-in-out infinite alternate; }
+
+/* Pulse extras: spin (holograms), a light running along the layer (sequential pad lights). */
+.layer[data-scene-spin] .strip { transform-origin: 50% 50%; animation: sceneSpin var(--spin-duration, 60s) linear infinite; }
+.layer[data-scene-spin="ccw"] .strip { animation-direction: reverse; }
+.layer[data-scene-sweep] .content {
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--sweep-min, 0.3)) 0 40%, #000 50%, rgb(0 0 0 / var(--sweep-min, 0.3)) 60% 100%);
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--sweep-min, 0.3)) 0 40%, #000 50%, rgb(0 0 0 / var(--sweep-min, 0.3)) 60% 100%);
+  mask-size: 300% 100%;
+  -webkit-mask-size: 300% 100%;
+  animation: sceneSweep var(--duration, 3s) linear infinite;
+}
+
+/* Overlay (holo scan lines) scrolling inside the layer's silhouette. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+/* Cloak: the faint hunter's outline wavers and refracts colour. */
+.content[data-scene-fx="cloak"] { animation: sceneCloak 1.6s steps(8, jump-none) infinite; }
+
+/* Particles: one small canvas per emitter, drawn by the scene's single loop. */
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* heat-haze shader: two feathered bands blurring what lies behind, wavering out of phase.
+   Browsers without backdrop-filter draw nothing. */
+.haze {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(1.2px);
+  backdrop-filter: blur(1.2px);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  animation: sceneHaze 2.8s ease-in-out infinite alternate;
+}
+.haze + .haze {
+  -webkit-backdrop-filter: blur(0.6px);
+  backdrop-filter: blur(0.6px);
+  animation-duration: 3.7s;
+  animation-direction: alternate-reverse;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .haze { display: none; }
+}
+
+@keyframes sceneSheet { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes sceneDriftX { from { transform: translateX(0); } to { transform: translateX(calc(var(--drift, 0%) * -1)); } }
+@keyframes sceneDriftY { from { transform: translateY(0); } to { transform: translateY(calc(var(--drift, 0%) * -1)); } }
+@keyframes sceneSway { from { transform: rotate(calc(var(--rot, 0deg) * -1)); } to { transform: rotate(var(--rot, 0deg)); } }
+@keyframes sceneSwayX { from { transform: translateX(-1.5%); } to { transform: translateX(1.5%); } }
+@keyframes sceneScroll { from { transform: translate(var(--from-x, 0%), var(--from-y, 0%)); } to { transform: translate(var(--to-x, 0%), var(--to-y, 0%)); } }
+@keyframes sceneSpin { to { transform: rotate(360deg); } }
+@keyframes sceneSweep { from { mask-position: 100% 0; -webkit-mask-position: 100% 0; } to { mask-position: 0% 0; -webkit-mask-position: 0% 0; } }
+@keyframes sceneCloak {
+  0% { filter: hue-rotate(0deg) contrast(1.3) brightness(1.2); transform: translateX(0); }
+  25% { filter: hue-rotate(40deg) contrast(1.5) brightness(1.35); transform: translateX(1.5%); }
+  50% { filter: hue-rotate(-30deg) contrast(1.2) brightness(1.1); transform: translateX(-1%); }
+  75% { filter: hue-rotate(20deg) contrast(1.6) brightness(1.4); transform: translateX(0.5%); }
+  100% { filter: hue-rotate(0deg) contrast(1.3) brightness(1.2); transform: translateX(0); }
+}
+@keyframes sceneHaze {
+  from { transform: translateY(0) scaleY(1); opacity: 0.35; }
+  to { transform: translateY(-1.5%) scaleY(1.05); opacity: 1; }
+}
+
+/* Reduced motion: every animation frozen on frame 0, no parallax (script adds no walk, particle or event). */
+@media (prefers-reduced-motion: reduce) {
+  .layer { transform: scale(var(--scale, 1)); transition: none; }
+  .root * { animation: none !important; }
+}

@@ -1,0 +1,51 @@
+{
+  "startedAt": "2026-12-05T19:57:10.768Z",
+  "seed": 7,
+  "rtsPoint": {
+    "id": "CON-REG03-P03",
+    "modeId": "v114-rts"
+  },
+  "viewports": [
+    {
+      "label": "390x844",
+      "touch": true,
+      "shots": [
+        "390x844-01-opening-briefing.png",
+        "390x844-02-battle-start-all-selected.png",
+        "390x844-03-mid-battle-selection-fog-zoomed-out.png",
+        "390x844-04-mid-battle-close-view.png",
+        "390x844-05-late-battle-objectives.png",
+        "390x844-06-end-victory.png",
+        "390x844-07-end-defeat.png",
+        "390x844-08-retreat-confirm.png",
+        "390x844-09-end-retreat-dishonour.png",
+        "390x844-10-conquest-rts-two-button-choice.png",
+        "390x844-11-conquest-cycles-version-unchanged.png",
+        "390x844-12-conquest-command-briefing.png",
+        "390x844-13-conquest-command-result-mapped.png"
+      ],
+      "notes": {
+        "pauseHolds": true,
+        "selectedMid": "2",
+        "planOutcome": "victory",
+        "planTime": "227",
+        "planResult": "{\"outcome\":\"victory\",\"dishonour\":0}",
+        "onCompleteCalls": "1",
+        "idleOutcome": "defeat",
+        "idleResult": "{\"outcome\":\"defeat\",\"dishonour\":0}",
+        "retreatOutcome": "retreat",
+        "retreatResult": "{\"outcome\":\"retreat\",\"dishonour\":4}",
+        "cyclesLauncher": "v114",
+        "commandLauncher": "command",
+        "savedPoint": {
+          "modeId": "v114-rts",
+          "attempts": 2,
+          "version": 1
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "timeAcceleration": "requestAnimationFrame timestamps ×30 in the page (QA only) to reach end states; orders are real UI inputs",
+  "finishedAt": "2026-12-05T19:58:33.092Z"
+}

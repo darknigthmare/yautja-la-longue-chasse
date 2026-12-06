@@ -1,0 +1,6 @@
+# ClanWarSiegeV1 sprite offset — 2026-12-05 (UI story evidence, BLOCKING gate)
+Finding: REAL. `drawSprite` subtracted the sheet-cell origin from `groundPivot`, which is already cell-relative, so every unit outside cell (0,0) was drawn away from its ring, bar and hit point: W3-U10 +50 px down, W3-U11 +50 px right and down, guard W3-U08 +52 px right (960x540 canvas units).
+Not a devicePixelRatio or viewport fault: the offsets are identical at 1440x900 and 390x844, DPR 1 and 2 (`before-report.json`); the backing store stays 960x540 and is only CSS-scaled.
+Fix: `app/game/ClanWarSiegeV1.tsx` `drawSprite` now anchors with `pivot * scale`, as `clanWarUnitSpriteGeometry` and `ClanWarCommandV1` do. After: feet-to-ground offset <= 0.1 px for all five drawn units in all four configurations, and clicking the drawn W3-U10 selects it (`after-report.json`).
+Files: `before-*` / `after-*` PNGs (canvas only; `dpr2` are the retained captures, `dpr1` the measuring ones), the two reports, and `capture.mjs <before|after>` which produced them.
+Not observed: counter-wave hostiles (W3-U09, cell 1024,0 — expected +104 px before the fix, by the same arithmetic) never spawned in the captured states; cloaked squads; the debrief screen.

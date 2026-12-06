@@ -61,7 +61,7 @@ export function normalizeHomeworldReturnM039(raw: unknown): HomeworldReturnM039 
 
 export function homeworldReturnHuntsM039(save: HomeworldReturnSaveM039) {
   const rank = save.prologue ? getChronicleRank(save.prologue.chronicle) : save.profile.rankId;
-  if (rank !== "blooded" && rank !== "elite" && rank !== "elder" && rank !== "ancient") return [];
+  if (rank !== "blooded" && rank !== "adjutant" && rank !== "elite" && rank !== "elder" && rank !== "ancient") return [];
   return MISSIONS.filter(mission => {
     const progress = save.missionProgress[mission.id];
     return progress?.status === "completed" && progress.completions > 0;

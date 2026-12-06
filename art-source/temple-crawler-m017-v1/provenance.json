@@ -1,0 +1,117 @@
+{
+ "doc": "Selected master and poses of the R2-M017 crawler with their rejected attempts. modelRequested is the model sent in the request.",
+ "master": {
+  "rejected": [],
+  "endpoint": "generations",
+  "prompt": "Single game sprite of one original creature for a 2D side-scrolling action game, strict side profile view, the creature faces RIGHT, whole body visible from head to tail tip, standing on an invisible ground line, nothing cropped.\nCreature: a « duct crawler », a low, broad, heavy scavenger that lives in the ventilation ducts of an ancient basalt temple. It looks like a giant armoured woodlouse crossed with a short centipede, about three times longer than it is tall. Head: a short, wide, flat shovel-shaped head shield held LOW, lower than the back, rounded front edge, with a row of four small glowing ember-orange eye pits along its side, and two short curved mandible hooks under the front of the shield. Body: seven overlapping segmented dorsal plates of dark basalt-grey and black resinous chitin, each plate rimmed with a thin band of tarnished bronze, a slight hump in the middle of the back, pale dusty underside. Legs: three pairs of short, thick, hooked legs under the body, bent outward like a crab's. Tail: a short blunt tail fan of three overlapping plates, close to the ground. Body low to the ground, calm walking stance.\nPainterly semi-realistic dark-fantasy game art matching hand-painted side-view character sprites: hand-painted texture, firm dark outline, warm rim light from the upper left, muted palette of basalt black, ash grey and tarnished bronze, only the small eyes glow ember orange.\nNot a xenomorph, not an alien from any film, not a facehugger, not a known monster or franchise design: no elongated or domed head, no long skull, no finger-like legs, no long whip tail, no inner jaw, no ribs or tubes, no biomechanical details, no wings, no human features. No background, no ground, no shadow, no text, no logo, no frame.\nFully transparent background, the creature centred and filling about 85% of the image width.",
+  "modelRequested": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "quality": "high",
+  "background": "transparent",
+  "created": "2026-12-06T14:16:01.598Z",
+  "file": "art-source/temple-crawler-m017-v1/sources/master.png",
+  "sha256": "e4832ee9db4f02acad57c174466523285136559a9978b7f2f47a41b97880d97a",
+  "bytes": 1759716
+ },
+ "poses": {
+  "move-a": {
+   "rejected": [],
+   "endpoint": "edits",
+   "input": "art-source/temple-crawler-m017-v1/sources/master.png",
+   "inputSha256": "e4832ee9db4f02acad57c174466523285136559a9978b7f2f47a41b97880d97a",
+   "prompt": "Same exact creature, same individual, same colours, plates, eyes, painting style and lighting, same scale, strict side view facing RIGHT, whole body visible, fully transparent background, no ground, no shadow, no text. Change only the pose: walking, mid-stride: the front and rear legs on the near side reach forward, the middle leg pushes back, body level and low, tail fan slightly raised.\nNot a xenomorph, not an alien from any film, not a facehugger, not a known monster or franchise design: no elongated or domed head, no long skull, no finger-like legs, no long whip tail, no inner jaw, no ribs or tubes, no biomechanical details, no wings, no human features. No background, no ground, no shadow, no text, no logo, no frame.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "created": "2026-12-06T14:16:22.042Z",
+   "file": "art-source/temple-crawler-m017-v1/sources/move-a.png",
+   "sha256": "525f230deb2600c97ebba31c5efc0d61aaebd01da1890ff0c0c6c857ef87be68",
+   "bytes": 1781916
+  },
+  "windup": {
+   "rejected": [],
+   "endpoint": "edits",
+   "input": "art-source/temple-crawler-m017-v1/sources/master.png",
+   "inputSha256": "e4832ee9db4f02acad57c174466523285136559a9978b7f2f47a41b97880d97a",
+   "prompt": "Same exact creature, same individual, same colours, plates, eyes, painting style and lighting, same scale, strict side view facing RIGHT, whole body visible, fully transparent background, no ground, no shadow, no text. Change only the pose: coiled to spring: body bunched up and shortened, back plates arched high into a hump, the head shield lowered almost to the ground, all legs deeply bent and gathered under the body, tail fan pressed down, eyes glowing brighter orange.\nNot a xenomorph, not an alien from any film, not a facehugger, not a known monster or franchise design: no elongated or domed head, no long skull, no finger-like legs, no long whip tail, no inner jaw, no ribs or tubes, no biomechanical details, no wings, no human features. No background, no ground, no shadow, no text, no logo, no frame.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "created": "2026-12-06T14:16:22.161Z",
+   "file": "art-source/temple-crawler-m017-v1/sources/windup.png",
+   "sha256": "8b464832adf6cc79594ecf800e03c9739fdf6e95736f6d2b165a7f83a0381989",
+   "bytes": 2055030
+  },
+  "move-b": {
+   "rejected": [],
+   "endpoint": "edits",
+   "input": "art-source/temple-crawler-m017-v1/sources/master.png",
+   "inputSha256": "e4832ee9db4f02acad57c174466523285136559a9978b7f2f47a41b97880d97a",
+   "prompt": "Same exact creature, same individual, same colours, plates, eyes, painting style and lighting, same scale, strict side view facing RIGHT, whole body visible, fully transparent background, no ground, no shadow, no text. Change only the pose: walking, the opposite mid-stride: the front and rear legs on the near side push back, the middle leg reaches forward, body level and low, head shield dipped slightly.\nNot a xenomorph, not an alien from any film, not a facehugger, not a known monster or franchise design: no elongated or domed head, no long skull, no finger-like legs, no long whip tail, no inner jaw, no ribs or tubes, no biomechanical details, no wings, no human features. No background, no ground, no shadow, no text, no logo, no frame.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "created": "2026-12-06T14:16:22.595Z",
+   "file": "art-source/temple-crawler-m017-v1/sources/move-b.png",
+   "sha256": "5a9d23ffae0d789fa7eccc322687e95a1502b9edb2f4295b081dd4662220f652",
+   "bytes": 1808387
+  },
+  "hit": {
+   "rejected": [],
+   "endpoint": "edits",
+   "input": "art-source/temple-crawler-m017-v1/sources/master.png",
+   "inputSha256": "e4832ee9db4f02acad57c174466523285136559a9978b7f2f47a41b97880d97a",
+   "prompt": "Same exact creature, same individual, same colours, plates, eyes, painting style and lighting, same scale, strict side view facing RIGHT, whole body visible, fully transparent background, no ground, no shadow, no text. Change only the pose: flinching from a blow: body recoiling backward to the left and curled slightly, plates flared apart, legs splayed, head shield jerked up, mandibles open.\nNot a xenomorph, not an alien from any film, not a facehugger, not a known monster or franchise design: no elongated or domed head, no long skull, no finger-like legs, no long whip tail, no inner jaw, no ribs or tubes, no biomechanical details, no wings, no human features. No background, no ground, no shadow, no text, no logo, no frame.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "created": "2026-12-06T14:16:23.005Z",
+   "file": "art-source/temple-crawler-m017-v1/sources/hit.png",
+   "sha256": "e865245cbe5b625996a948ae929295b65e9d1c6b89b08bb37a35bfcc056340cf",
+   "bytes": 2035876
+  },
+  "lunge": {
+   "rejected": [],
+   "endpoint": "edits",
+   "input": "art-source/temple-crawler-m017-v1/sources/master.png",
+   "inputSha256": "e4832ee9db4f02acad57c174466523285136559a9978b7f2f47a41b97880d97a",
+   "prompt": "Same exact creature, same individual, same colours, plates, eyes, painting style and lighting, same scale, strict side view facing RIGHT, whole body visible, fully transparent background, no ground, no shadow, no text. Change only the pose: leaping forward to bite: body stretched out long and straight, launched slightly off the ground and angled upward toward the right, all legs extended forward and backward, mandible hooks spread wide open, tail fan trailing.\nNot a xenomorph, not an alien from any film, not a facehugger, not a known monster or franchise design: no elongated or domed head, no long skull, no finger-like legs, no long whip tail, no inner jaw, no ribs or tubes, no biomechanical details, no wings, no human features. No background, no ground, no shadow, no text, no logo, no frame.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "created": "2026-12-06T14:16:23.727Z",
+   "file": "art-source/temple-crawler-m017-v1/sources/lunge.png",
+   "sha256": "1fa75dc1700dec46af186bb809439fbd9fd342306d7115991cd1816ef0fd97bb",
+   "bytes": 1771040
+  },
+  "death": {
+   "rejected": [],
+   "endpoint": "edits",
+   "input": "art-source/temple-crawler-m017-v1/sources/master.png",
+   "inputSha256": "e4832ee9db4f02acad57c174466523285136559a9978b7f2f47a41b97880d97a",
+   "prompt": "Same exact creature, same individual, same colours, plates, eyes, painting style and lighting, same scale, strict side view facing RIGHT, whole body visible, fully transparent background, no ground, no shadow, no text. Change only the pose: dead, rolled over on its back, pale segmented underside up, the six legs curled up and limp in the air, eyes dark and no longer glowing, lying flat on the ground.\nNot a xenomorph, not an alien from any film, not a facehugger, not a known monster or franchise design: no elongated or domed head, no long skull, no finger-like legs, no long whip tail, no inner jaw, no ribs or tubes, no biomechanical details, no wings, no human features. No background, no ground, no shadow, no text, no logo, no frame.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "created": "2026-12-06T14:16:25.282Z",
+   "file": "art-source/temple-crawler-m017-v1/sources/death.png",
+   "sha256": "1ad3176c864cf1dc97ad8b4ecb047254ad43c5a7f882f86d452668791b4db363",
+   "bytes": 1830988
+  }
+ },
+ "sheet": {
+  "file": "public/game/sprites/temple/crawler-m017-sheet.webp",
+  "sha256": "c5f4f0141487d3d117cf5a0635a16789e7ea8c7b624ec2aeb0e3627be4c5cc69",
+  "bytes": 196462,
+  "size": [
+   1792,
+   128
+  ],
+  "frames": [
+   "idle",
+   "move-a",
+   "move-b",
+   "windup",
+   "lunge",
+   "hit",
+   "death"
+  ],
+  "builtFrom": {
+   "idle": "e4832ee9db4f02acad57c174466523285136559a9978b7f2f47a41b97880d97a",
+   "move-a": "525f230deb2600c97ebba31c5efc0d61aaebd01da1890ff0c0c6c857ef87be68",
+   "move-b": "5a9d23ffae0d789fa7eccc322687e95a1502b9edb2f4295b081dd4662220f652",
+   "windup": "8b464832adf6cc79594ecf800e03c9739fdf6e95736f6d2b165a7f83a0381989",
+   "lunge": "1fa75dc1700dec46af186bb809439fbd9fd342306d7115991cd1816ef0fd97bb",
+   "hit": "e865245cbe5b625996a948ae929295b65e9d1c6b89b08bb37a35bfcc056340cf",
+   "death": "1ad3176c864cf1dc97ad8b4ecb047254ad43c5a7f882f86d452668791b4db363"
+  }
+ }
+}

@@ -83,3 +83,113 @@
    Standalone council previews and fixtures have no top bar to clear. */
 :global(.screen.panel-screen) > .panel.commandShell[data-clan-war-v85]{padding-top:clamp(74px,8vh,104px)}
 @media(max-width:760px){:global(.screen.panel-screen) > .panel.commandShell[data-clan-war-v85]{padding-top:80px}}
+
+/* Council console: physical frame and task-based command posts.
+   Source imagery is existing project art; the reticle is a control icon, not script. */
+.panel.commandShell[data-clan-war-v85]{
+  --command-gold:#e6b572;--command-line:#75604465;
+  color:#e8d9b9;border-color:#786249;background:
+    linear-gradient(90deg,#0d0c0af5,#0d0c0aed 65%,#17130ff2),
+    var(--clan-war-council-art, none) center top/cover no-repeat;
+  box-shadow:inset 0 0 0 4px #090807,0 25px 100px #0008;
+}
+.commandShell .commandHeader{position:relative;border-bottom-color:#8e67435c;background:linear-gradient(100deg,#4030215e,#17120f8f);padding:16px 22px;min-height:88px}
+.commandHeader::after{position:absolute;content:"";height:2px;inset:auto 20px -1px;background:linear-gradient(90deg,#db754a 0 48px,#b18a4d66 48px 130px,transparent 130px)}
+.commandIdentity h2{color:#f2e5ca!important;font-weight:600;letter-spacing:.015em}
+.commandIdentity .eyebrow{color:#c89963;letter-spacing:.13em}
+.commandSigil{border:0;border-inline:1px solid #98643a6b;padding:9px;color:#df9b62;transform:none;text-shadow:none}
+.commandSigil svg{width:30px;height:30px;stroke-width:1.1}
+.commandOperator strong{color:#dcccaa}.commandOperator span{color:#b79a76}
+.commandShell button:not(:disabled){touch-action:manipulation}
+.commandShell .exitCommand{background:#17130f;border-color:#76624866;color:#cfbfa0}
+.commandShell .exitCommand:hover{background:#32251b;border-color:#bd8454}
+.commandShell .stationTrigger{display:flex;align-items:center;gap:10px;flex:none;text-align:left;background:linear-gradient(130deg,#44302380,#211810);border:1px solid #ac754b80;border-radius:0;padding:9px 12px;color:#f1d5ac;font-size:12px;min-height:46px}
+.stationTrigger>svg{color:#db8059;flex:none}.stationTrigger>span{display:flex;flex-direction:column;gap:2px}.stationTrigger small{font-size:9px;letter-spacing:.025em;color:#bd9e7b}
+.commandShell .stationTrigger:hover,.commandShell .stationTrigger[aria-expanded=true]{background:#56362675;border-color:#e49a61}
+.commandLayout{grid-template-columns:108px minmax(0,1fr);min-height:720px}
+.commandRail{padding:18px 8px;gap:8px;background:linear-gradient(90deg,#17130fe8,#0d0c0ab8);border-color:var(--command-line)}
+.railCaption{font-size:8px;letter-spacing:.12em;color:#a68b68;text-align:center;margin-inline:0!important}
+.commandShell .commandRail button{flex-direction:column;justify-content:center;gap:9px;text-align:center;font-size:11px;padding:13px 7px;min-height:83px;color:#b6a58a;border-color:#6b533b38;background:linear-gradient(140deg,#30251b55,#17120d44)}
+.commandRail button>span{gap:3px}.commandRail button>svg{color:#b5956f}.commandRail button small{font-size:9px;color:#947858;letter-spacing:.08em}
+.commandShell .commandRail button[aria-pressed=true]{color:#f2d5ae!important;background:linear-gradient(90deg,#9b4c2b35,#36231948)!important;border-color:#bd765286!important}
+.commandRail button[aria-pressed=true]::before{left:-9px;width:2px;top:10px;bottom:10px;background:#e18559;box-shadow:0 0 12px #d8634540}
+.commandRail button[aria-pressed=true] svg{color:#eea06a}
+.commandShell .commandRail button:hover{color:#f1d3a9;border-color:#9d764e;background:#4b322348}
+.railSecondary{border-color:#7760444d;gap:6px;padding-top:14px;margin-top:16px}
+.commandShell .railSecondary button{font-size:10px;min-height:66px;gap:6px}.railSecondary button small{display:none}
+.railSettingIcon{color:#bc9b72;font-size:20px}.railSignal{font-size:8px;color:#ac9471;margin:16px 3px 0;padding-top:18px;letter-spacing:0;gap:6px}.railSignal small{font-size:8px;color:#897556}.railSignal i{background:#d39962;box-shadow:0 0 8px #d3996233}
+.commandViewport{padding:0 23px 20px;background:linear-gradient(180deg,#15120e55,transparent 240px)}
+.instrumentBar{display:flex;align-items:center;gap:18px;min-height:70px;border-bottom:1px solid #80613e50;margin-bottom:20px}
+.instrumentCaption{display:flex;flex-direction:column;gap:4px;min-width:110px}
+.instrumentCaption>span{font:8px/1.4 ui-monospace,monospace;letter-spacing:.14em;color:#b78556}.instrumentCaption strong{font-size:12px;font-weight:500;color:#dfc9a4}
+.instrumentTheater{display:flex;flex-direction:column;gap:3px;margin:0!important;padding-left:18px;border-left:1px solid #71533366;font-size:11px;color:#c6b08c}.instrumentTheater>span{font:9px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:#a88760}
+.instrumentActions{margin-left:auto;display:flex;align-items:center;gap:5px}
+.commandShell .instrumentActions button{min-height:38px;font-size:10px;border:0;border-bottom:1px solid #73533180;border-radius:0;background:#2a211757;padding:8px 10px;color:#ccb592}
+.commandShell .instrumentActions button:hover{background:#49302066;color:#f5d4a8;border-color:#cf8957}
+.instrumentActions strong{display:inline-block;font:11px/1.2 ui-monospace,monospace;margin-left:4px;color:#e8b77c}
+.frontHeading h3{color:#eadcc2;letter-spacing:.015em}.frontHeading p{color:#b19a78}.frontHeading .eyebrow{color:#ba8d5d}
+.commandViewport .metrics{background:#261e154f;border-color:#7a5d3f66}.commandViewport .metrics>p{color:#b69c76;border-color:#7a5d3f44}.commandViewport .metrics strong{color:#efd6ab}
+.commandViewport .metrics .stockReadout{color:#bfa47d}.commandViewport .metrics .stockReadout strong{color:#f0cf9e}
+.commandShell .changeTheater{background:#2e231a80;border-color:#b2875366;color:#e7cba1}.changeTheater>span{color:#df9b62}.changeTheater small{color:#bc9b6f}
+.commandShell .frontActionBar button{background:#31231980;color:#dfc6a0;border-color:#9b6f484f}
+.commandShell .frontActionBar>button{background:linear-gradient(110deg,#9e5835,#744027);border-color:#d6935c;color:#fff0d2}
+.frontActionBar{border-color:#77553c5c}.contextTarget>span{color:#b78b60}.contextTarget strong{color:#e5d1ad}.contextTarget small{color:#ac9372}
+.contextActions strong{background:#cc8d56;color:#1d120a}.commandShell .frontUtilities button{color:#b79d76}.commandShell .frontUtilities button:hover{color:#f2c997;border-color:#c88b57}
+.commandViewport>.status{background:#3525194f;border-color:#ce9668;color:#d4bb95}
+.commandViewport>.storage,.commandViewport>.warning{background:#3b271855;color:#ebc58d;border-color:#d49a5e}
+.commandShell .councilHeader h3{color:#e8d7b7}.commandShell .councilHeader p{color:#b29c7a}
+.commandShell .councilGroups{background:#19140f;border-color:#73523266}.commandShell .councilGroups button{border-color:#73523255;color:#c1a781}
+.commandShell .councilGroups button[aria-pressed=true]{background:#af6b3321;color:#eed3a5}.councilGroups button[aria-pressed=true]::after{background:#d48c55}.councilGroups button small{color:#ab865e}
+.commandShell .councilSubmenu{border-color:#73523255}.commandShell .councilTools button{border-color:#8c693e66;background:#3023186b;color:#c7ad87}
+.commandShell .councilTools button[aria-pressed=true]{background:#a6663c;color:#fff0d0;border-color:#d39c64}.commandShell .councilTools button[aria-pressed=true]>span{color:#f3cf9a}
+.commandShell .archiveChoices button{background:#2b201780;border-color:#956a405c;color:#e3c79e}.archiveChoices small{color:#b89e77}
+.commandShell .resetFront{background:#49271866;color:#efba82;border-color:#be795a66}
+.commandShell .commandStations{margin:0}
+.stationLead{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:20px;align-items:center;padding-bottom:18px}
+.stationLead .eyebrow{color:#b58754;font:9px/1.5 ui-monospace,monospace;letter-spacing:.12em;margin:0 0 7px}
+.stationLead h4{font-size:23px;font-weight:500;color:#f3ddba;margin:0 0 8px}.stationLead p{font-size:12px;color:#bea47e;margin:0 0 10px;line-height:1.6}
+.stationArchiveState{display:inline-flex;align-items:center;gap:7px;font-size:10px;color:#d5b98a}.stationArchiveState::before{content:"";width:4px;height:4px;background:#d2aa69;flex:none}
+.stationArt{inline-size:140px;max-inline-size:140px;opacity:.85;justify-self:end}
+.stationSelectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #8f69445e;margin-bottom:15px}
+.commandShell .stationSelectors button{display:flex;align-items:center;gap:9px;text-align:left;border:0;border-right:1px solid #7054374d;border-bottom:2px solid transparent;background:#241a1240;min-height:51px;border-radius:0;padding:12px;color:#b99a72;font-size:12px}
+.stationSelectors button:last-child{border-right:0}.stationSelectors small{font:10px/1 ui-monospace,monospace;color:#a67c50}
+.commandShell .stationSelectors button[aria-pressed=true]{background:#a65e2e21;color:#f2d2a4;border-bottom-color:#e19059}.stationSelectors button[aria-pressed=true] small{color:#df9760}
+.stationEntries{display:flex;flex-direction:column;gap:0}
+.stationBrief{font-size:11px;color:#b49b77;line-height:1.6;margin:0 0 12px!important}
+.commandShell .stationEntries>button{display:flex;align-items:center;text-align:left;gap:16px;width:100%;min-height:72px;border:0;border-bottom:1px solid #78563859;border-radius:0;padding:13px 9px;background:transparent;color:#c7aa7e}
+.stationEntries>button>svg{color:#c48352;flex:none;width:23px;height:23px}.stationEntries>button>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.stationEntries strong{font-size:14px;color:#ead2aa;font-weight:500}.stationEntries small{font-size:11px;color:#af9570;line-height:1.5}.stationEntries>button>span:last-child{font:24px/1 ui-monospace,monospace;color:#ba7c4c;flex:none}
+.commandShell .stationEntries>button:hover{background:linear-gradient(90deg,#a2643029,transparent);color:#f4d0a1;border-bottom-color:#b78150}
+.commandShell button:focus-visible,.commandShell input:focus-visible,.commandShell select:focus-visible,.commandShell summary:focus-visible{outline:2px solid #f4c38a;outline-offset:3px}
+@media(max-width:1100px){
+  .commandLayout{grid-template-columns:92px minmax(0,1fr)}.commandShell .commandHeader{padding-inline:16px}.commandShell .commandRail button{font-size:10px;padding:12px 5px;gap:8px}.commandViewport{padding-inline:17px}
+  .commandOperator{display:none}.instrumentBar{gap:12px}.instrumentTheater{padding-left:12px}
+}
+@media(max-width:760px){
+  .commandShell .commandHeader{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:13px 14px;gap:12px 10px}
+  .commandIdentity{gap:0}.commandIdentity h2{font-size:21px}.commandIdentity .eyebrow{font-size:8px;letter-spacing:.08em}
+  .commandShell .exitCommand{grid-column:2;grid-row:1;max-width:100px;font-size:10px;line-height:1.4;padding:7px 9px}
+  .commandShell .stationTrigger{grid-column:1/-1;grid-row:2;width:100%;min-height:42px;padding:7px 10px;gap:10px;font-size:11px}
+  .stationTrigger>svg{width:20px;height:20px}.stationTrigger>span{display:flex;flex:1;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.stationTrigger small{font-size:9px}
+  .commandLayout{grid-template-columns:1fr;min-height:0}.commandRail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 10px;gap:5px;background:#17120ed9;border-bottom:1px solid var(--command-line);border-right:0}
+  .railCaption,.railSecondary,.railSignal{display:none}.commandShell .commandRail>button{flex-direction:row;min-height:49px;padding:8px 6px;gap:9px;font-size:11px}.commandRail>button svg{width:20px;height:20px}.commandRail button small{font-size:8px;letter-spacing:.06em}
+  .commandRail button[aria-pressed=true]::before{left:10px;right:10px;top:auto;bottom:-4px;width:auto;height:2px}
+  .commandViewport{padding:0 13px 16px}.instrumentBar{min-height:0;padding:11px 0;margin-bottom:15px;display:grid;grid-template-columns:1fr auto;gap:10px}
+  .instrumentCaption{min-width:0}.instrumentCaption>span{font-size:8px}.instrumentCaption strong{font-size:12px}.instrumentTheater{border:0;padding:0;text-align:right;font-size:10px;gap:2px}.instrumentTheater>span{font-size:9px}
+  .instrumentActions{grid-column:1/-1;margin-left:0;justify-content:flex-end;gap:6px}.commandShell .instrumentActions button{min-height:38px;font-size:10px;padding:7px 11px;flex:1}
+  .frontHeading h3{font-size:27px}.frontHeading p{font-size:11px}.frontHeading .eyebrow{font-size:9px}
+  .commandViewport .metrics>p{font-size:9px;padding:9px 7px}.commandViewport .metrics strong{font-size:16px}.commandViewport .metrics .stockReadout{font-size:9px;gap:3px 5px}.commandViewport .metrics .stockReadout strong{font-size:11px}
+  .commandShell .changeTheater{font-size:11px;max-width:none}.changeTheater small{font-size:9px}
+  .commandShell .frontActionBar button,.commandShell .frontUtilities button{font-size:11px}
+  .stationLead{grid-template-columns:minmax(0,1fr) 100px;gap:12px}.stationArt{inline-size:100px;max-inline-size:100px}.stationLead h4{font-size:21px}.stationLead p{font-size:11px}
+  .commandShell .stationSelectors button{font-size:11px;padding:11px 8px;gap:7px;min-height:47px}.stationSelectors small{font-size:9px}
+}
+@media(max-width:420px){
+  .commandIdentity h2{font-size:19px}.commandIdentity .eyebrow{font-size:8px;letter-spacing:.035em}.commandShell .exitCommand{font-size:10px;max-width:85px}
+  .stationTrigger small{display:none}.commandShell .commandRail>button{font-size:10px;gap:6px}.commandRail>button svg{width:18px;height:18px}
+  .commandViewport{padding-inline:10px}.commandShell .instrumentActions button{font-size:10px;padding-inline:8px}.frontHeading h3{font-size:25px}
+  .commandViewport .metrics>p{font-size:8px;min-width:25%}.commandViewport .metrics .stockReadout{font-size:8px}.commandViewport .metrics .stockReadout strong{font-size:10px}
+  .stationLead{grid-template-columns:minmax(0,1fr) 78px;gap:10px}.stationArt{inline-size:78px;max-inline-size:78px}.stationLead h4{font-size:20px}
+  .commandShell .stationSelectors button{flex-direction:column;align-items:flex-start;gap:6px;font-size:11px;padding:10px 8px}
+  .commandShell .stationEntries>button{gap:11px;padding-inline:5px;min-height:77px}.stationEntries strong{font-size:13px}.stationEntries small{font-size:11px}
+}

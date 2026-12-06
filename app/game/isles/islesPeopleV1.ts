@@ -246,7 +246,12 @@ export interface IslesPersonV1 {
 
 /** The alert of the humans. `quiet`: seconds toward the next step down; `hold`: seconds before a report may raise it again;
  * `reinforced`: highest level whose reinforcements were sent; `searchRadius`: metres searched around (x, z) at this level. */
-export interface IslesPeopleAlertStateV1 { level: number; x: number; z: number; quiet: number; hold: number; reinforced: number; searchRadius: number }
+export interface IslesPeopleAlertStateV1 {
+  level: number; x: number; z: number; quiet: number; hold: number; reinforced: number; searchRadius: number;
+  /** The service that answers instead of the island's own (the army on an island closed by the cordon of ARGOS,
+   * islesCordonV1); absent: the service of the island the alert is on. Cleared when the alert falls to 0 or the hunter dies. */
+  service?: string;
+}
 
 /** Everything the module remembers. Plain data: it can be saved or sent as it is. */
 export interface IslesPeopleStateV1 {
@@ -555,6 +560,7 @@ function setLevel(rules: IslesPeopleRulesV1, alert: IslesPeopleAlertStateV1, lev
   alert.level = Math.max(0, Math.min(rules.alert.max, level));
   alert.searchRadius = radiusOf(rules, alert.level);
   alert.reinforced = Math.min(alert.reinforced, alert.level);
+  if (alert.level === 0) delete alert.service;
 }
 
 /** The person gives the alarm: the alert moves to where they know the hunter to be, and rises one level
@@ -738,12 +744,13 @@ function populate(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, world: I
   return more;
 }
 
-/** Sends the reinforcements of one alert level: the service is the one of the island the alert is on (none at sea or for "aucun").
+/** Sends the reinforcements of one alert level: the service forced on the alert (the army on a closed island), else the one of
+ * the island the alert is on (none at sea or for "aucun").
  * They appear 60 to 90 m from the last known point, out of the hunter's sight when such a tile is found, and converge on it. */
 function reinforce(c: StepContext, state: IslesPeopleStateV1, world: IslesPeopleWorldV1, level: number): void {
   const {t, rules, player, alert} = c, tile = c.map.tileMeters;
   const place = world.placeAt(alert.x, alert.z) ?? world.placeAt(player.x, player.z);
-  const service = place ? rules.islands[place.islandId]?.responder ?? "" : "";
+  const service = alert.service ?? (place ? rules.islands[place.islandId]?.responder ?? "" : "");
   let count = 0;
   for (const [type, n] of Object.entries(rules.alert.responders[service]?.[String(level)] ?? {})) {
     if (!rules.types[type]) continue;
@@ -998,14 +1005,27 @@ export function islesPeopleAfterDeathV1(state: IslesPeopleStateV1, rules: IslesP
   const alert = {...state.alert, quiet: 0, hold: 0};
   setLevel(rules, alert, back);
   alert.reinforced = Math.min(alert.reinforced, back);
+  delete alert.service;
+  return {...state, alert};
+}
+
+/** Who answers the alerts while the hunter is where he is: `service` forces it (the army, on an island closed by the cordon),
+ * even before any alert; without it, a forced service is dropped once the alert is back to 0 (the island's own service again). */
+export function islesPeopleForceServiceV1(state: IslesPeopleStateV1, service?: string): IslesPeopleStateV1 {
+  if (service) return state.alert.service === service ? state : {...state, alert: {...state.alert, service}};
+  if (state.alert.level > 0 || state.alert.service === undefined) return state;
+  const alert = {...state.alert};
+  delete alert.service;
   return {...state, alert};
 }
 
 /** The hunter entered a restricted zone (the quarantine wall, a military zone, Ironhook): the alert rises at once
  * to at least its level, centred where he crossed, even without a witness. */
-export function islesPeopleTrespassV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, level: number, x: number, z: number): IslesPeopleStateV1 {
-  if (state.alert.level >= level) return state;
-  const alert = {...state.alert, x, z, quiet: 0};
+export function islesPeopleTrespassV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, level: number, x: number, z: number,
+  service?: string): IslesPeopleStateV1 {
+  // `service`: who answers from now on (the cordon of ARGOS sends the army), even when the alert is already that high.
+  if (state.alert.level >= level) return service && state.alert.service !== service ? {...state, alert: {...state.alert, service}} : state;
+  const alert = {...state.alert, x, z, quiet: 0, ...(service ? {service} : {})};
   setLevel(rules, alert, level);
   return {...state, alert};
 }

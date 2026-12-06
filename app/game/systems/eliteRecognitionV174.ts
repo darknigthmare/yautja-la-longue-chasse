@@ -1,6 +1,6 @@
 import type { SaveGame } from "../types";
 import { inspectBuriedCradleCampaign } from "./buriedCradleCampaign";
-import { CHRONICLE_EVIDENCE, CHRONICLE_RITES, getChronicleRank, performChronicleRite, recordChronicleEvidence } from "./clanChronicle";
+import { CHRONICLE_EVIDENCE, CHRONICLE_RITES, chronicleEliteStartingRankAllowed, chronicleRankAtLeast, getChronicleRank, performChronicleRite, recordChronicleEvidence } from "./clanChronicle";
 import {
   canEnterEliteClanRites, canWalkEliteClanRites, completedEliteClanRites, ELITE_CLAN_RITES_POSTS, ELITE_CLAN_TRIALS, hasEliteClanHuntHistory,
   inspectEliteClanRites, verifyEliteClanTrial, type EliteClanTrialId, type EliteClanTrialReceipt,
@@ -137,13 +137,18 @@ export function eliteRecognitionEvidence(save: SaveGame) {
 
 export function canEnterEliteRecognition(save: SaveGame): boolean {
   const { crown, hunt, mastery, rank, honor } = eliteRecognitionEvidence(save);
-  return (rank === "blooded" || rank === "elite" || rank === "elder" || rank === "ancient") &&
+  // Échelle des rangs: Elite (Level 5) follows Adjutant (Level 4). Legacy-order
+  // journeys keep their former Blooded → Elite path; reached ranks stay valid.
+  const rankReady = save.prologue
+    ? chronicleRankAtLeast(rank, "elite") || chronicleEliteStartingRankAllowed(save.prologue.chronicle)
+    : chronicleRankAtLeast(rank, "blooded");
+  return rankReady &&
     crown && hunt && mastery && honor >= HONOR_RANK_THRESHOLDS_V166.elite && !rankTrialsBlockedV147(save.tribunalV147);
 }
 
 export function canAffirmEliteRecognition(save: EliteRecognitionSave, state: EliteRecognitionV174 | null): boolean {
   return !!state?.prepared && !state.recognized && completedEliteClanRites(state.trials) &&
-    !!save.prologue && getChronicleRank(save.prologue.chronicle) === "blooded" && canEnterEliteRecognition(save);
+    !!save.prologue && chronicleEliteStartingRankAllowed(save.prologue.chronicle) && canEnterEliteRecognition(save);
 }
 
 /** A later loss of career honor or freeze does not erase an established receipt. */
@@ -158,7 +163,7 @@ export function eliteRecognitionMatchesSave(save: EliteRecognitionSave): boolean
   if (!state || (state.trials && !hasEliteClanHuntHistory(save))) return false;
   if (save.prologue) {
     const rank = getChronicleRank(save.prologue.chronicle);
-    if (rank !== "blooded" && rank !== "elite" && rank !== "elder" && rank !== "ancient") return false;
+    if (rank !== "blooded" && rank !== "adjutant" && rank !== "elite" && rank !== "elder" && rank !== "ancient") return false;
   }
   if (!state.audience) return true;
   const { crown, hunt, mastery } = eliteRecognitionEvidence(save);

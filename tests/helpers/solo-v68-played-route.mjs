@@ -26,7 +26,20 @@ export function playCohort({ initial = cohort.createSoloV68State(), stop = 'comp
   }
   assert.equal(state.phase, stop, JSON.stringify(state)); return { state, receipts, snapshots, transitions, walked };
 }
-export function cohortCampaignRoute({ origin = huntCampaignRoute().save, ...options } = {}) {
+/** Receipt written by V68 before the 5 December 2026 alignment on the Bible (Young Blood by the unguided hunt). */
+export const LEGACY_COHORT_RITE = Object.freeze({ id: 'unguided-hunt-recognition', sourceId: 'chronicle.rite.unguided-hunt' });
+/** Reproduces a save completed before the alignment: its cohort recognition granted Young Blood. */
+export function withLegacyCohortRite(save) {
+  const copy = structuredClone(save);
+  copy.prologue.chronicle.rites.push({ ...LEGACY_COHORT_RITE });
+  return copy;
+}
+/**
+ * `riteOrder: 'legacy'` (default) reproduces an existing save, which keeps the
+ * former chapter order; `riteOrder: 'bible'` is a journey on the Bible order
+ * (cohort without rank, Young Blood by the Quatza-Rij in trio).
+ */
+export function cohortCampaignRoute({ origin = huntCampaignRoute().save, riteOrder = 'legacy', ...options } = {}) {
   let save = cohort.startSoloV68Campaign(origin, stamp); assert(save); const commits = [];
   const run = playCohort({ ...options, onStep(out) {
     const before = save;
@@ -34,5 +47,10 @@ export function cohortCampaignRoute({ origin = huntCampaignRoute().save, ...opti
     assert(save, `save refused ${out.state.phase}:${out.state.tick}`); assert(cohort.soloV68MatchesSave(save));
     if (out.receipts.length) commits.push({ before, after: save, state: out.state, receipts: out.receipts });
   } });
+  if (riteOrder === 'legacy') {
+    save = withLegacyCohortRite(save);
+    const last = commits.at(-1); if (last) last.after = save;
+    assert(cohort.soloV68MatchesSave(save));
+  }
   return { ...run, save, commits, origin };
 }

@@ -3,7 +3,6 @@ import { normalizeNurseryCampaign } from "./nurseryCampaign";
 import { normalizeYouthCampaign } from "./youthCampaign";
 import { normalizeSoloV66Campaign } from "./campaignSoloV66";
 import { normalizeSoloV67Campaign } from "./campaignSoloV67";
-import { performChronicleRite } from "./clanChronicle";
 import { createSoloV68State, normalizeSoloV68State, soloV68Receipts, soloV68ProofCount, type SoloV68Receipt, type SoloV68State } from "./firstHuntSoloV68";
 
 export interface SoloV68Campaign { version: 1; status: "active" | "completed"; checkpoint: SoloV68State; receipts: SoloV68Receipt[]; startedAt: string; completedAt: string | null }
@@ -29,11 +28,15 @@ function prerequisites(v: Record<string, unknown>) {
 export function soloV68MatchesSave(v: unknown): boolean {
   if (!record(v)) return false;
   const chronicle = normalizeNurseryCampaign(v.prologue)?.chronicle;
+  // Legacy order: completion recorded `unguided-hunt-recognition` (Young Blood).
+  // Bible order (5 December 2026): the cohort is recognized without a rank; the
+  // trio earns Young Blood later with the Quatza-Rij and the mask ceremony.
   const recognized = chronicle?.rites.some(r => r.id === "unguided-hunt-recognition") ?? false;
   if (v.soloV68 === undefined || v.soloV68 === null) return !recognized;
   const progress = normalizeSoloV68Campaign(v.soloV68);
-  return !!progress && !!prerequisites(v) && recognized === (progress.status === "completed") && !!chronicle && (progress.status === "completed" ? chronicle.rites.length === 2 || chronicle.rites.some(rite => rite.id === "blooding-mark")
-      : chronicle.rites.length === 1) && chronicle.rites[0].id === "nursery-recognition";
+  if (!progress || !prerequisites(v) || !chronicle || chronicle.rites[0]?.id !== "nursery-recognition") return false;
+  if (progress.status !== "completed") return !recognized && chronicle.rites.length === 1;
+  return recognized ? chronicle.rites.length === 2 || chronicle.rites.some(rite => rite.id === "blooding-mark") : true;
 }
 export const canStartSoloV68 = (v: unknown) => record(v) && !!prerequisites(v) && soloV68MatchesSave(v);
 export function startSoloV68Campaign(save: SoloV68Save, now = new Date().toISOString()): SoloV68Save | null {
@@ -64,9 +67,8 @@ function advance(save: SoloV68Save, raw: SoloV68State, incoming: readonly SoloV6
   }
   const completed = next.phase === "complete", soloV68: SoloV68Campaign = { ...before, checkpoint: next, receipts, status: completed ? "completed" : "active", completedAt: completed ? before.completedAt ?? now : null };
   if (!normalizeSoloV68Campaign(soloV68) || soloV68ProofCount(next) !== receipts.length) return null;
-  const rite = completed ? performChronicleRite(save.prologue!.chronicle, { id: "unguided-hunt-recognition", sourceId: "chronicle.rite.unguided-hunt" }) : null;
-  if (rite && !rite.accepted) return null;
-  return { ...save, soloV68, profile: { ...save.profile, playTimeSeconds: save.profile.playTimeSeconds + Math.max(0, Math.floor(next.tick / 60) - Math.floor(old.tick / 60)) }, prologue: rite ? { ...save.prologue!, chronicle: rite.state } : save.prologue };
+  // The cohort recognition is local and grants no rank (Bible, « Campagne révisée lore 1:1 »).
+  return { ...save, soloV68, profile: { ...save.profile, playTimeSeconds: save.profile.playTimeSeconds + Math.max(0, Math.floor(next.tick / 60) - Math.floor(old.tick / 60)) } };
 }
 export const withSoloV68Checkpoint = (save: SoloV68Save, state: SoloV68State, now = new Date().toISOString()) => advance(save, state, [], now);
 export const withSoloV68Progress = (save: SoloV68Save, receipts: readonly SoloV68Receipt[], state: SoloV68State, now = new Date().toISOString()) => advance(save, state, receipts, now);

@@ -1,0 +1,280 @@
+{
+  "mission": "Outer Ops · sortie menée en personne jouée jusqu'au bout",
+  "case": "reload",
+  "target": "W3-K02",
+  "staging": [
+    "S0 fixture production/crew-dialogue-20261109/qa/native/attempt-1/initial-agreement.json seeded at yautja-long-hunt.save with settings.huntAccessibility.ritualTiming = \"unlimited\" (player accessibility option); no V115 archive.",
+    "S1 browser clock (page.clock) paused between the order dispatch and the lead click, resumed for the hunt."
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "One outer recon order dispatched, 40 s to its report",
+      "passed": true,
+      "detail": {
+        "id": "W115-OPS-0001",
+        "focus": "recon",
+        "targetId": "W3-K02",
+        "teamIds": [
+          "W115-TEAM-01"
+        ],
+        "startedAt": 1796573992698,
+        "dueAt": 1796574032698
+      }
+    },
+    {
+      "name": "Order still open and no report while the sortie runs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "After reload: the order is still stored once, no report written by the reload",
+      "passed": true,
+      "detail": {
+        "outer": [
+          {
+            "id": "W115-OPS-0001",
+            "dueAt": 1796574032698
+          }
+        ],
+        "reports": 0
+      }
+    },
+    {
+      "name": "After reload: the dossier shows the order again with its timer and the lead button",
+      "passed": true,
+      "detail": {
+        "nowBefore": 1796574000920,
+        "dueAt": 1796574032698,
+        "msLeftBeforeReload": 31778,
+        "nowAfterReload": 1796574003719,
+        "archiveAfterReload": {
+          "outer": [
+            {
+              "id": "W115-OPS-0001",
+              "dueAt": 1796574032698
+            }
+          ],
+          "reports": 0
+        },
+        "dossierVisible": 1,
+        "leadOffered": 1,
+        "dossierText": "W115-OPS-0001 · Reconnaissance\nEscalier des Lames\n\nPisteurs de lisière\n\nMener la sortie en personne Le chasseur prend la tête du détachement sur le terrain ; le délai de transmission s'arrête et ce mandat ne sera pas résolu à distance.\nRapport de mission dans\n00:22\n\nAller · 46 % du trajet courant · passage actuel : 46 %\n\nDébarcadère du Premier Écho ↔ Escalier des Lames\nDÉCISION ATTENDUE\nDébarcadèr",
+        "now": 1796574011513,
+        "fastForwardMs": 21864
+      }
+    },
+    {
+      "name": "After reload: the timer settles the order once (delegated report, no in-person source)",
+      "passed": true,
+      "detail": {
+        "outer": 0,
+        "count": 1,
+        "outcome": "victory",
+        "sourceIds": [
+          "W3-V6",
+          "V115-EXERCISE"
+        ]
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "outer-reload-01-sortie-en-cours.png",
+      "note": "Sortie en cours juste avant le rechargement.",
+      "phase": "tracking",
+      "paused": false,
+      "elapsed": 0.6,
+      "boss": {
+        "x": 4989,
+        "y": 470,
+        "w": 106,
+        "h": 154,
+        "active": false,
+        "alive": true,
+        "health": 510,
+        "scanned": false
+      },
+      "player": {
+        "x": 180,
+        "y": 508,
+        "w": 72,
+        "h": 116,
+        "health": 160,
+        "medicomps": 3
+      },
+      "extraction": {
+        "x": 5770,
+        "y": 624
+      },
+      "ritual": null,
+      "extracting": false,
+      "dropShip": null,
+      "scans": [
+        false,
+        false,
+        false
+      ],
+      "completed": [],
+      "kills": 0,
+      "honorEvents": []
+    },
+    {
+      "file": "outer-reload-02-transmissions-apres-rechargement.png",
+      "note": "Transmissions après rechargement : l'ordre est redevenu un ordre chronométré.",
+      "now": 1796574011513,
+      "dueAt": 1796574032698
+    },
+    {
+      "file": "outer-reload-03-compte-rendu-delegue.png",
+      "note": "Comptes rendus : l'ordre réglé par le minuteur après le rechargement."
+    }
+  ],
+  "errors": [],
+  "order": {
+    "id": "W115-OPS-0001",
+    "focus": "recon",
+    "targetId": "W3-K02",
+    "teamIds": [
+      "W115-TEAM-01"
+    ],
+    "startedAt": 1796573992698,
+    "dueAt": 1796574032698
+  },
+  "before": {
+    "reports": 0,
+    "intelIds": [],
+    "teams": [
+      {
+        "id": "W115-TEAM-01",
+        "xp": null,
+        "members": [
+          {
+            "id": "W115-TEAM-01-member-1",
+            "status": "fit",
+            "xp": 0,
+            "rank": null
+          },
+          {
+            "id": "W115-TEAM-01-member-2",
+            "status": "fit",
+            "xp": 0,
+            "rank": null
+          }
+        ]
+      }
+    ]
+  },
+  "ledAt": 1796573992870,
+  "fieldKind": "stealth",
+  "huntStart": {
+    "phase": "tracking",
+    "paused": false,
+    "elapsed": 0.1,
+    "boss": {
+      "x": 4989,
+      "y": 470,
+      "w": 106,
+      "h": 154,
+      "active": false,
+      "alive": true,
+      "health": 510,
+      "scanned": false
+    },
+    "player": {
+      "x": 180,
+      "y": 508,
+      "w": 72,
+      "h": 116,
+      "health": 160,
+      "medicomps": 3
+    },
+    "extraction": {
+      "x": 5770,
+      "y": 624
+    },
+    "ritual": null,
+    "extracting": false,
+    "dropShip": null,
+    "scans": [
+      false,
+      false,
+      false
+    ],
+    "completed": [],
+    "kills": 0,
+    "honorEvents": []
+  },
+  "reload": {
+    "nowBefore": 1796574000920,
+    "dueAt": 1796574032698,
+    "msLeftBeforeReload": 31778,
+    "nowAfterReload": 1796574003719,
+    "archiveAfterReload": {
+      "outer": [
+        {
+          "id": "W115-OPS-0001",
+          "dueAt": 1796574032698
+        }
+      ],
+      "reports": 0
+    },
+    "dossierVisible": 1,
+    "leadOffered": 1,
+    "dossierText": "W115-OPS-0001 · Reconnaissance\nEscalier des Lames\n\nPisteurs de lisière\n\nMener la sortie en personne Le chasseur prend la tête du détachement sur le terrain ; le délai de transmission s'arrête et ce mandat ne sera pas résolu à distance.\nRapport de mission dans\n00:22\n\nAller · 46 % du trajet courant · passage actuel : 46 %\n\nDébarcadère du Premier Écho ↔ Escalier des Lames\nDÉCISION ATTENDUE\nDébarcadèr",
+    "now": 1796574011513,
+    "fastForwardMs": 21864
+  },
+  "settledReport": {
+    "id": "W115-OPS-0001",
+    "mode": "outer",
+    "focus": "recon",
+    "targetId": "W3-K02",
+    "outcome": "victory",
+    "clock": 1,
+    "teamIds": [
+      "W115-TEAM-01"
+    ],
+    "woundedIds": [],
+    "sourceIds": [
+      "W3-V6",
+      "V115-EXERCISE"
+    ],
+    "summary": "Mandat abouti. Rapport de piste. Capacité 18, résistance 13 ; aucun butin ou vaisseau inventé.",
+    "engagementLog": [
+      "Briefing V139 figé au départ : aucun bonus stratégique rétroactif.",
+      "Mandat W115-OPS-0001 : 1 équipe(s), 1 passage(s) validés ; aléas V140 source : W3-L01(niveau 1).",
+      "Préparation : observation non confirmée, relais intact, escorte non reconnue.",
+      "Échange 1/3 : capacité relative 22, résistance d'exercice 13 ; position tenue.",
+      "Échange 2/3 : capacité relative 16, résistance d'exercice 13 ; position tenue.",
+      "Échange 3/3 : capacité relative 17, résistance d'exercice 15 ; position tenue.",
+      "Résultat : mandat accompli ; les détachements reçoivent un compte rendu signé."
+    ]
+  },
+  "after": {
+    "reports": 1,
+    "intelIds": [
+      "W3-K02"
+    ],
+    "teams": [
+      {
+        "id": "W115-TEAM-01",
+        "xp": null,
+        "members": [
+          {
+            "id": "W115-TEAM-01-member-1",
+            "status": "fit",
+            "xp": 4,
+            "rank": null
+          },
+          {
+            "id": "W115-TEAM-01-member-2",
+            "status": "fit",
+            "xp": 4,
+            "rank": null
+          }
+        ]
+      }
+    ]
+  }
+}

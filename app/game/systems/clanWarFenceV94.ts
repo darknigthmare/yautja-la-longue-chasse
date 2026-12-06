@@ -13,6 +13,8 @@ const allowedKeys = new Set([
   "yautja.clan-war.v115.operations.free.v1",
   "yautja.clan-war.v115.operations.fenced.v2",
 ]);
+/** Battle campaign slots (one per enemy clan, clanWarConquestV1) share this fence. */
+const CONQUEST_FENCE_KEY_V1 = /^yautja\.clan-war\.conquest\.v1\.[a-z0-9-]{1,64}$/;
 export interface WarFenceRecordV94 {
   version: 1; token: string; before: string | null; after: string; phase: "intent" | "confirmed";
 }
@@ -43,7 +45,7 @@ export function createWarFencePortV94(factory?: IDBFactory, timeoutMs = 2500): W
   function execute<T>(key: string, mode: IDBTransactionMode,
     operation: (current: WarFenceRecordV94 | null, store: IDBObjectStore) => T): Promise<T> {
     return new Promise((resolve, reject) => {
-      if (!allowedKeys.has(key) && !warPlanetIdForStorageKeyV96(key)) { reject(new WarFenceErrorV94("incompatible")); return; }
+      if (!allowedKeys.has(key) && !warPlanetIdForStorageKeyV96(key) && !CONQUEST_FENCE_KEY_V1.test(key)) { reject(new WarFenceErrorV94("incompatible")); return; }
       let done = false, db: IDBDatabase | undefined, tx: IDBTransaction | undefined, result: T;
       const fail = (error: unknown = new WarFenceErrorV94("unavailable")) => {
         if (done) return;
