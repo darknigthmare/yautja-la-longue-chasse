@@ -9,7 +9,7 @@ import { defaultSave, loadSave, writeSaveWithStatus } from "../../app/game/save"
 import { selectUserHunterPart, selectUserHunterVariant } from "../../app/game/userHunterVariants";
 import { actMountsV153, type MountCommandV153 } from "../../app/game/systems/mobility/mountsV153";
 import { actMountRideV156, type MountRideCommandV156 } from "../../app/game/systems/mobility/mountRidingV156";
-import type { SaveGame } from "../../app/game/types";
+import type { SaveGame, WeaponId } from "../../app/game/types";
 
 const KEY = "yautja-mounted-animations-review-20261206";
 function seed(): SaveGame {
@@ -46,6 +46,9 @@ function Fixture() {
   const current = useRef(save);
   const [mode, setMode] = useState<"workbench" | "ride" | "editor">("workbench");
   const [message, setMessage] = useState("");
+  const [suspended, setSuspended] = useState(false);
+  const [rejectFinish, setRejectFinish] = useState(false);
+  const [commandLog, setCommandLog] = useState<{ type: string; accepted: boolean }[]>([]);
   const persist = (next: SaveGame): boolean => {
     const result = writeSaveWithStatus(next, localStorage, KEY);
     if (!result.persisted) { setMessage(String(result.failure)); return false; }
@@ -62,12 +65,25 @@ function Fixture() {
     return { accepted, message: result.message, state: accepted ? current.current.mountsV153 ?? null : null };
   };
   const rideCommand = (command: MountRideCommandV156) => {
+    if (rejectFinish && (command.type === "return" || command.type === "dismount")) {
+      setRejectFinish(false);
+      setCommandLog(log => [...log, { type: command.type, accepted: false }]);
+      setMessage("Écriture de fin refusée pour le contrôle de reprise.");
+      return { accepted: false, message: "Écriture de fin refusée pour le contrôle de reprise.", state: null };
+    }
     const result = actMountRideV156(current.current, command);
     const accepted = result.accepted && !!result.rides && persist({ ...current.current, mountRidesV156: result.rides,
       ...(result.mounts ? { mountsV153: result.mounts } : {}) });
     setMessage(result.message);
+    setCommandLog(log => [...log, { type: command.type, accepted }]);
     return { accepted, message: result.message, state: accepted ? current.current.mountRidesV156 ?? null : null };
   };
+  const equip = (weaponIds: [WeaponId, WeaponId], selections: NonNullable<SaveGame["appearance"]["producedArsenalSelections"]> = {}) =>
+    persist({ ...save, inventory: { ...save.inventory,
+      unlockedWeaponIds: [...new Set([...save.inventory.unlockedWeaponIds, ...weaponIds])],
+      unlockedArmorIds: [...new Set([...save.inventory.unlockedArmorIds, "berserker" as const])],
+    }, loadout: { ...save.loadout, armorId: weaponIds.includes("energy-rifle") ? "berserker" : "hunter", weaponIds }, appearance: { ...save.appearance,
+      producedArsenalSelections: { ...save.appearance.producedArsenalSelections, ...selections } } });
   const mount = save.mountsV153!.mounts.find(entry => entry.id === "kha_rha")!;
   return <main style={{ maxWidth: 820, margin: "0 auto" }}>
     <h1>Contrôle des montures et cavaliers modulaires</h1>
@@ -80,16 +96,23 @@ function Fixture() {
       <button type="button" data-qa-remove-mask onClick={() => persist({ ...save, appearance: selectUserHunterPart(save.appearance, "mask", null) })}>Retirer le biomask du cavalier</button>
       <button type="button" data-qa-rider="rhino" onClick={() => persist({ ...save, appearance: selectUserHunterVariant(save.appearance, "series02-rhino-rider") })}>Cavalier rhino</button>
       <button type="button" data-qa-rider="biomech" onClick={() => persist({ ...save, appearance: selectUserHunterVariant(save.appearance, "series02-biomech-rider") })}>Cavalier biomécanique</button>
+      <button type="button" data-qa-carry="stick-disc" onClick={() => equip(["combistick", "smart-disc"], { combistick: "city-combistick", "smart-disc": "city-smart-disc" })}>Bâton City et disque</button>
+      <button type="button" data-qa-carry="feral-disc" onClick={() => equip(["combistick", "smart-disc"], { combistick: "feral-combistick", "smart-disc": "city-smart-disc" })}>Bâton Feral et disque</button>
+      <button type="button" data-qa-carry="bow-whip" onClick={() => equip(["yautja-bow", "whip"], { "yautja-bow": "yautja-bow-phg", whip: "dek-whip-neca" })}>Arc et fouet</button>
+      <button type="button" data-qa-carry="rifles" onClick={() => equip(["rifle", "energy-rifle"])}>Deux armes longues</button>
+      <button type="button" data-qa-carry="none" onClick={() => equip(["wristblades", "plasma-caster"])}>Équipement de poignet et d’épaule</button>
+      <button type="button" data-qa-reject-finish onClick={() => setRejectFinish(true)}>Refuser la prochaine écriture de fin</button>
+      <button type="button" data-qa-suspend onClick={() => setSuspended(value => !value)}>Basculer la suspension</button>
     </nav>
     {mode === "workbench" ? <UserMountedAnimationWorkbench appearance={save.appearance} loadout={save.loadout} />
       : mode === "editor" ? <UserHunterVariantEditor appearance={save.appearance} loadout={save.loadout}
         onChange={appearance => persist({ ...save, appearance })} />
       : save.mountRidesV156?.active ? <MountRidingYardV156 key={save.mountRidesV156.active.id} state={save.mountRidesV156}
         appearance={mount.appearance} riderAppearance={save.appearance} riderArmorId={save.loadout.armorId} riderWeaponIds={save.loadout.weaponIds} riderGearIds={save.loadout.gearIds}
-        bindings={save.settings.controlBindings} suspended={false} onCommand={rideCommand} />
+        bindings={save.settings.controlBindings} suspended={suspended} onCommand={rideCommand} />
         : <MobilityMountsV153 save={save} mountId="kha_rha" allowed onCommand={mountCommand} onRideCommand={rideCommand} onMessage={setMessage} />}
     <p role="status" data-qa-message>{message}</p>
-    <output data-mounted-review-state hidden>{JSON.stringify({ appearance: save.appearance, mount, rides: save.mountRidesV156, revision: save.mountsV153?.revision })}</output>
+    <output data-mounted-review-state hidden>{JSON.stringify({ appearance: save.appearance, loadout: save.loadout, mount, rides: save.mountRidesV156, revision: save.mountsV153?.revision, suspended, commandLog })}</output>
   </main>;
 }
 createRoot(document.getElementById("root")!).render(<Fixture />);

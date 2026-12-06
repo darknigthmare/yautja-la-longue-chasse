@@ -5,12 +5,21 @@ import MountedHunterPreview, { useMountedReducedMotion } from "./MountedHunterPr
 import { HUNTER_BODY_OPTIONS_V178 } from "./hunterAppearanceControlsV178";
 import { advanceMountedFrame, advanceMountedPlayback, createMountedPlayback, requestMountedAction, userHunterMountAnimation,
   USER_HUNTER_MOUNT_ANIMATIONS, MOUNTED_RIDER_HURT_MS, MOUNTED_RIDER_TRANSITION_MS,
-  type MountedRiderAction, type UserMountClipId } from "./userHunterMountAnimations";
+  type MountedPlayback, type MountedRiderAction, type UserMountClipId } from "./userHunterMountAnimations";
 import type { HunterAppearance, HunterBodyMorphId, Loadout } from "./types";
 import styles from "./MountedHunterPreview.module.css";
 
 const labels: Record<MountedRiderAction, string> = { idle: "Au repos", walk: "Au pas", run: "Course",
   mount: "Montée en selle", dismount: "Descente", hurt: "Réaction au choc" };
+
+/** An instant action is finished, so enabling animation later cannot resume a half-mounted pose. */
+function finishReducedMotionAction(state: MountedPlayback): MountedPlayback {
+  const seatAmount = state.action === "dismount" ? 0 : 1;
+  const duration = state.action === "mount" || state.action === "dismount" ? MOUNTED_RIDER_TRANSITION_MS
+    : state.action === "hurt" ? MOUNTED_RIDER_HURT_MS : 0;
+  if (state.seatAmount === seatAmount && state.elapsedMs >= duration) return state;
+  return { ...state, seatAmount, transitionFrom: seatAmount, elapsedMs: Math.max(state.elapsedMs, duration) };
+}
 
 /** Inspection uses the exact production composition without writing the hunter or a mount ledger. */
 export default function UserMountedAnimationWorkbench({ appearance, initialMountId, loadout }: {
@@ -26,6 +35,14 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
   const queued = useRef<UserMountClipId>("idle");
   const reduced = useMountedReducedMotion();
   const frozen = paused || reduced;
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Settle on the external preference event, including while the playback is paused.
+    // The initial state is already seated; requests made in reduced motion settle below.
+    const finish = () => { if (query.matches) setState(finishReducedMotionAction); };
+    query.addEventListener("change", finish);
+    return () => query.removeEventListener("change", finish);
+  }, []);
   useEffect(() => {
     if (frozen) return;
     let frame = 0, last = 0, accumulated = 0;
@@ -53,7 +70,7 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
   const chooseAction = (action: MountedRiderAction) => {
     if (action === "idle" || action === "walk" || action === "run") queued.current = action;
     setState(current => {
-      if (reduced) return { ...requestMountedAction(current, action), seatAmount: action === "dismount" ? 0 : 1 };
+      if (reduced) return finishReducedMotionAction(requestMountedAction(current, action));
       return requestMountedAction(current, action !== "mount" && action !== "dismount" && action !== "hurt" && current.seatAmount < 1 ? "mount" : action);
     });
   };

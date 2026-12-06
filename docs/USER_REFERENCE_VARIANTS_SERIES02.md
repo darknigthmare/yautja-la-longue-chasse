@@ -73,7 +73,7 @@ Le rhinocéros blindé et la monture biomécanique ont chacun **six poses de rep
 
 Chaque frame porte les repères du sol, de l’assise, des deux mains et des deux pieds. Le cavalier conserve son squelette et ses pièces modulaires ; les rotations des membres suivent ces appuis sans étirer les segments. Le rendu sépare les membres éloignés et proches autour de la monture et des pixels visibles de la selle. Les deux orientations reflètent le même assemblage enregistré.
 
-La montée, la descente et la réaction au choc du cavalier sont des poses calculées sur le rig, pas trois nouvelles planches dessinées de la monture. La chevauchée existante conserve ses transactions de sauvegarde, sa fatigue, ses blessures et ses règles. L’atelier permet de vérifier les transitions ; aucune nouvelle IA ou animation de combat propre aux montures n’est ajoutée.
+La montée, la descente et la réaction au choc du cavalier sont des poses calculées sur le rig, pas trois nouvelles planches dessinées de la monture. La chevauchée existante conserve ses transactions de sauvegarde, sa fatigue, ses blessures et ses règles. La continuation raccorde les gestes de montée/descente au parcours V156 : les ticks sont gelés pendant le geste et la sortie est clôturée une fois au sol. Les armes réellement équipées suivent le dos ou la hanche, avec leur état replié/enroulé quand il existe, et les mains restent sur la selle. L’option de mouvement réduit ne bloque plus la remontée dans l’atelier. Aucune nouvelle IA ou animation de combat propre aux montures n’est ajoutée. Voir [le rapport de cette continuation](qa/mounted-carry-transitions-20261206/README.md).
 
 ## Fidélité et reconstructions
 

@@ -55,6 +55,7 @@ import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV1
 import { hunterBuildPreviewAxesV186, HUNTER_BUILD_PREVIEW_FIDELITY_V186 } from "./hunterRigBodyBuildV186";
 import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from "./hunterMountedPose";
+import { mountedHunterCarryLayers } from "./hunterMountedCarry";
 import {
   HUNTER_RIG_CANVAS,
   multiplyAffine,
@@ -103,6 +104,8 @@ export interface HunterRigPreviewProps {
   layerVisibility?: HunterMountedLayerVisibility;
   /** Only for a mount whose projected far stirrup is visible in front of its body. */
   mountedFarFootInFront?: boolean;
+  /** Keep hand weapons stowed on their own rig, freeing both hands for the saddle. */
+  mountedCarry?: boolean;
 }
 
 const ARMOR_LABEL: Record<ArmorId, string> = {
@@ -376,6 +379,7 @@ export function HunterRigPreview({
   rigFrame,
   layerVisibility = "all",
   mountedFarFootInFront = false,
+  mountedCarry = false,
 }: HunterRigPreviewProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState<HunterPreviewViewport | null>(null);
@@ -429,7 +433,7 @@ export function HunterRigPreview({
       : aiming
         ? Math.PI + 0.24
         : Math.PI);
-  const carriedWeaponId = weaponIds.find(hunterWeaponIsCarried);
+  const carriedWeaponId = mountedCarry ? undefined : weaponIds.find(hunterWeaponIsCarried);
   const showsWristCannon = weaponIds.includes("wrist-cannon");
   const wristCannonReady = showsWristCannon && !carriedWeaponId && aiming && pose !== "climb" && pose !== "extract";
   const carriedState = pose === "climb" || pose === "extract"
@@ -469,6 +473,7 @@ export function HunterRigPreview({
   const userVariantFailed = userLayers.some(layer => failedUserAssets[layer.part.src]);
   const userVariantActive = !!selectedUserVariant && !userVariantFailed;
   if (userVariantActive) frame = retargetUserHunterRigFrame(appearance, frame);
+  const stowedWeapons = mountedCarry ? mountedHunterCarryLayers(appearance, weaponIds, frame) : [];
 
   const previewBodyBuildAxesV186 = userVariantActive ? null : hunterBuildPreviewAxesV186(appearance, previewBodyBuildV186);
   const showsCaster = weaponIds.includes("plasma-caster");
@@ -950,6 +955,23 @@ export function HunterRigPreview({
         )}
       {showsWristblades && hunterMountedBoneVisible("armBackLower", layerVisibility, mountedFarFootInFront) && producedBlades.map(visual =>
         producedLayer(visual, bladeMatrix, 31, `produced-wristblades-${visual.id}`, bladesExtended ? 1 : 0))}
+
+      {layerVisibility !== "far" && stowedWeapons.map(layer => {
+        const slot = `weapon-mounted-carry-${layer.equipmentId}`;
+        // The near pass sits over the mount. Its own depth puts a back weapon
+        // behind the torso, or a belt weapon over the pelvis, without duplication.
+        const z = layer.position === "back" ? 17 : 43;
+        const image = layer.produced
+          ? registeredLayerBase(layer.src, layer.matrix, z, slot, undefined, undefined, layer.placement)
+          : registeredLayer(layer.src, layer.matrix, z, slot, undefined, undefined, layer.placement);
+        includeFrameLayer(layer.matrix, layer.placement);
+        return <span key={layer.equipmentId} style={{ display: "contents" }} data-mounted-carry={layer.position}
+          data-equipment-id={layer.equipmentId} data-asset-id={layer.assetId} data-carry-state={layer.state}
+          data-carry-owner={layer.ownerBone} data-carry-matrix={JSON.stringify(layer.matrix)}
+          data-carry-source-bounds={JSON.stringify(layer.sourceBounds)}>
+          {image}
+        </span>;
+      })}
 
       {hunterMountedBoneVisible("handFront", layerVisibility, mountedFarFootInFront) && producedHand && producedLayer(producedHand, handWeaponMatrix, 49, `produced-weapon-${carriedWeaponId}`)}
       {hunterMountedBoneVisible("handFront", layerVisibility, mountedFarFootInFront) && !producedHand && carriedWeaponId === "combistick" &&

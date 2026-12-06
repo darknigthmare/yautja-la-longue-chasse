@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve, extname, sep } from 'node:path';
+import { resolve, extname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const output = resolve(root, 'production/mount-animations-20261206/browser');
+const output = resolve(root, process.env.MOUNT_QA_REPORT_DIR ?? 'production/mounted-carry-transitions-20261206/browser');
 mkdirSync(output, { recursive: true });
 const catalogue = JSON.parse(readFileSync(resolve(root, 'app/game/data/userHunterMountAnimations.json'), 'utf8'));
 assert.equal(catalogue.mounts.length, 2, 'Both complete animation packs must be exported before browser QA');
@@ -21,6 +22,12 @@ const js = buildResult.outputFiles.find(file => file.path.endsWith('.js')).conte
 const css = buildResult.outputFiles.find(file => file.path.endsWith('.css'))?.contents ?? '';
 const publicRoot = resolve(root, 'public');
 const missing = new Set(), errors = [], checks = [];
+const gitAssets = new Map();
+const sourceHashes = Object.fromEntries([
+  'app/game/MountedHunterPreview.tsx', 'app/game/HunterRigPreview.tsx', 'app/game/hunterMountedCarry.ts',
+  'app/game/MountRidingYardV156.tsx', 'app/game/UserMountedAnimationWorkbench.tsx',
+  'tests/browser/mounted-hunter-animations.fixture.tsx', 'scripts/qa-mounted-hunter-animations.mjs',
+].filter(path => existsSync(resolve(root, path))).map(path => [path, createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex')]));
 const server = createServer((request, response) => {
   const pathname = new URL(request.url || '/', 'http://localhost').pathname;
   if (pathname === '/') {
@@ -33,9 +40,22 @@ const server = createServer((request, response) => {
   }
   if (pathname === '/favicon.ico') { response.writeHead(204); response.end(); return; }
   const path = resolve(publicRoot, '.' + decodeURIComponent(pathname));
-  if (path.startsWith(publicRoot + sep) && existsSync(path)) {
+  let bytes = path.startsWith(publicRoot + sep) && existsSync(path) ? readFileSync(path) : null;
+  if (!bytes && path.startsWith(publicRoot + sep)) {
+    // Sparse checkout: serve only immutable blobs from this repository's tested base.
+    // Current working-tree files above always win; no substitutions from another branch.
+    if (gitAssets.has(pathname)) bytes = gitAssets.get(pathname);
+    else try {
+      bytes = execFileSync('git', ['show', `HEAD:public/${relative(publicRoot, path)}`], {
+        cwd: root, maxBuffer: 24 * 1024 * 1024, timeout: 2000, stdio: ['ignore', 'pipe', 'ignore'],
+        env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' },
+      });
+      gitAssets.set(pathname, bytes);
+    } catch { /* A genuinely absent asset remains a failed request below. */ }
+  }
+  if (bytes) {
     response.writeHead(200, { 'Content-Type': { '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' }[extname(path)] ?? 'application/octet-stream' });
-    response.end(readFileSync(path)); return;
+    response.end(bytes); return;
   }
   missing.add(pathname); response.writeHead(404); response.end();
 });
@@ -55,6 +75,7 @@ try {
   await page.locator('[data-mounted-status="ready"]').waitFor();
   await page.locator('[data-mounted-pause]').click();
   await page.clock.install();
+  await page.locator('[data-qa-carry="stick-disc"]').click();
   const preview = () => page.locator('[data-mounted-preview]').first();
   const state = async () => JSON.parse(await page.locator('[data-mounted-review-state]').textContent());
   const waitImages = async () => {
@@ -64,6 +85,13 @@ try {
       return images.filter(image => !image.naturalWidth).map(image => image.getAttribute('src'));
     });
   };
+  const carried = () => preview().locator('img[data-rig-slot^="weapon-mounted-carry-"]');
+  const carryAssets = () => carried().evaluateAll(images => images.map(image => ({
+    equipment: image.closest('[data-mounted-carry]').getAttribute('data-equipment-id'),
+    asset: image.closest('[data-mounted-carry]').getAttribute('data-asset-id'),
+    state: image.closest('[data-mounted-carry]').getAttribute('data-carry-state'),
+    src: image.getAttribute('src'),
+  })));
   for (const mount of catalogue.mounts) {
     await page.locator(`[data-qa-rider="${mount.id.includes('biomech') ? 'biomech' : 'rhino'}"]`).click();
     await page.locator('[data-mounted-select]').selectOption(mount.id);
@@ -79,6 +107,7 @@ try {
         if (Number(await preview().getAttribute('data-mounted-facing')) !== facing) await page.locator('[data-mounted-direction]').click();
         const error = Number(await preview().getAttribute('data-mounted-contact-error'));
         assert.ok(error < .05, `${mount.id}/${body}/${facing}: fitting error ${error}`);
+        assert.equal(await carried().count(), 2, 'each equipped hand weapon is rendered once across both depth passes');
         await preview().screenshot({ path: resolve(output, `${mount.id}-${body}-${facing === 1 ? 'right' : 'left'}.png`) });
         check('Body, modular equipment and all seated contacts render', { mount: mount.id, body, facing, contactError: error });
       }
@@ -112,6 +141,35 @@ try {
     assert.equal(Number(await preview().getAttribute('data-mounted-seat')), 1);
     check('Pause holds pose; mount and dismount reach their endpoints', { mount: mount.id });
   }
+  for (const mount of catalogue.mounts) {
+    await page.locator('[data-mounted-select]').selectOption(mount.id);
+    await page.locator(`[data-qa-rider="${mount.id.includes('biomech') ? 'biomech' : 'rhino'}"]`).click();
+    for (const kit of ['stick-disc', 'feral-disc', 'bow-whip', 'rifles']) {
+      await page.locator(`[data-qa-carry="${kit}"]`).click();
+      assert.deepEqual(await waitImages(), []);
+      const assets = await carryAssets();
+      assert.equal(assets.length, 2);
+      assert.equal(new Set(assets.map(asset => asset.equipment)).size, 2);
+      if (kit === 'stick-disc') assert.ok(assets.some(asset => asset.asset === 'city-combistick-collapsed' && asset.state === 'folded'));
+      if (kit === 'feral-disc') assert.ok(assets.some(asset => asset.asset === 'feral-combistick-collapsed' && asset.state === 'folded'));
+      if (kit === 'bow-whip') assert.ok(assets.some(asset => asset.asset === 'dek-razor-grass-whip-coiled-neca' && asset.state === 'coiled'));
+      assert.ok(Number(await preview().getAttribute('data-mounted-contact-error')) < .05);
+      await preview().screenshot({ path: resolve(output, `${mount.id}-carry-${kit}.png`) });
+      check('Actual selected weapons remain stowed with hands on saddle contacts', { mount: mount.id, kit, assets });
+    }
+  }
+  await page.locator('[data-qa-carry="feral-disc"]').click();
+  const persistedCarry = await carryAssets();
+  await page.reload();
+  await waitImages();
+  assert.deepEqual(await carryAssets(), persistedCarry);
+  check('Stowed model identity survives a real save reload');
+  await page.locator('[data-mounted-pause]').click();
+  await page.locator('[data-qa-carry="none"]').click();
+  assert.equal(await carried().count(), 0);
+  await page.locator('[data-qa-carry="stick-disc"]').click();
+  assert.equal(await carried().count(), 2);
+  check('Removing hand weapons removes their carry layers and re-equipping restores only the selected pair');
   await page.locator('[data-qa-remove-mask]').click();
   assert.equal(await page.locator('[data-rig-slot="user-variant-mask"]').count(), 0);
   assert.equal((await state()).appearance.userVariant.partOverrides.mask, null);
@@ -132,10 +190,33 @@ try {
   assert.equal((await state()).mount.id, 'kha_rha');
   await page.locator('[data-mount-ride-start="ready"]').click();
   await page.locator('[data-mounted-live-actor] [data-mounted-status="ready"]').waitFor();
+  const yard = page.locator('[data-mount-ride-yard]');
+  assert.equal(await yard.getAttribute('data-rider-phase'), 'grounded');
+  const startTick = await yard.getAttribute('data-tick');
+  const startFatigue = await yard.getAttribute('data-fatigue');
   await page.getByRole('button', { name: 'Reprendre la chevauchée', exact: true }).click();
   await page.keyboard.down('ArrowUp');
+  await page.clock.runFor(400);
+  await page.keyboard.up('ArrowUp');
+  assert.equal(await yard.getAttribute('data-rider-phase'), 'mounting');
+  const middleSeat = Number(await yard.getAttribute('data-rider-seat'));
+  assert.ok(middleSeat > 0 && middleSeat < 1, `expected in-progress mount, got ${middleSeat}`);
+  assert.equal(await yard.getAttribute('data-tick'), startTick);
+  assert.equal(await yard.getAttribute('data-fatigue'), startFatigue);
+  await page.getByRole('button', { name: 'Pause et enregistrer', exact: true }).click();
+  const pausedMountSeat = Number(await yard.getAttribute('data-rider-seat'));
+  await page.clock.runFor(500);
+  assert.equal(Number(await yard.getAttribute('data-rider-seat')), pausedMountSeat);
+  await page.locator('[data-mounted-live-review] summary').click();
+  await page.locator('[data-mounted-live-review] [data-mounted-status="ready"]').waitFor();
+  await page.screenshot({ path: resolve(output, 'live-v156-mounting-paused.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Reprendre la chevauchée', exact: true }).click();
+  await page.clock.runFor(850);
+  assert.equal(await yard.getAttribute('data-rider-phase'), 'seated');
+  assert.equal(Number(await yard.getAttribute('data-speed')), 0, 'held input during mounting cannot leak into riding');
+  check('Live mounting reaches the saddle, ignores movement and freezes ticks/fatigue while paused');
+  await page.keyboard.down('ArrowUp');
   await page.clock.runFor(1600);
-  const yard = page.locator('[data-mount-ride-yard]');
   assert.ok(Number(await yard.getAttribute('data-speed')) > 15);
   assert.equal(await preview().getAttribute('data-mounted-action'), 'walk');
   await page.keyboard.down('ShiftLeft');
@@ -150,15 +231,58 @@ try {
   assert.equal(await yard.getAttribute('data-tick'), tick);
   assert.equal(await preview().getAttribute('data-mounted-frame'), frame);
   assert.equal((await state()).rides.active.course.tick, Number(tick));
-  await page.locator('[data-mounted-live-review] summary').click();
   await page.screenshot({ path: resolve(output, 'live-v156-ride.png'), fullPage: true });
   check('Chosen visual persists and actual riding speed, sprint and pause drive animation', { canonicalMountId: (await state()).mount.id, tick: Number(tick) });
   await page.getByRole('button', { name: 'Descendre et ramener en main', exact: true }).click();
   await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
+  await page.clock.runFor(350);
+  assert.equal(await yard.getAttribute('data-rider-phase'), 'dismounting');
+  const exitSeat = await yard.getAttribute('data-rider-seat');
+  assert.ok(Number(exitSeat) > 0 && Number(exitSeat) < 1);
+  assert.equal(await yard.getAttribute('data-tick'), tick);
+  assert.equal((await state()).commandLog.filter(command => command.type === 'dismount').length, 0);
+  await page.locator('[data-qa-suspend]').click();
+  await page.clock.runFor(40);
+  const suspendedSeat = await yard.getAttribute('data-rider-seat');
+  await page.clock.runFor(500);
+  assert.equal(await yard.getAttribute('data-rider-seat'), suspendedSeat);
+  await page.locator('[data-qa-suspend]').click();
+  await page.getByRole('button', { name: 'Rester en selle', exact: true }).click();
+  assert.equal(await yard.getAttribute('data-rider-phase'), 'seated');
+  assert.equal((await state()).commandLog.filter(command => command.type === 'dismount').length, 0);
+  check('Suspended dismount freezes pose and can be cancelled without sending a transaction');
+  await page.locator('[data-qa-reject-finish]').click();
+  await page.getByRole('button', { name: 'Descendre et ramener en main', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
+  await page.clock.runFor(1250);
+  assert.ok((await state()).rides.active);
+  assert.equal(await yard.getAttribute('data-rider-phase'), 'seated');
+  assert.equal((await state()).commandLog.filter(command => command.type === 'dismount').length, 1);
+  assert.match(await page.locator('[data-qa-message]').textContent(), /refusée/);
+  await page.clock.runFor(600);
+  assert.equal((await state()).commandLog.filter(command => command.type === 'dismount').length, 1, 'rejected finish cannot be repeated by animation frames');
+  check('Rejected final save keeps the ride and permits retry without repeated transactions');
+  await page.getByRole('button', { name: 'Descendre et ramener en main', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
+  await page.clock.runFor(450);
+  await page.screenshot({ path: resolve(output, 'live-v156-dismounting.png'), fullPage: true });
+  await page.clock.runFor(800);
   assert.equal((await state()).rides.active, null);
+  assert.equal((await state()).commandLog.filter(command => command.type === 'dismount' && command.accepted).length, 1);
   assert.equal((await state()).mount.appearance.ridingVisual, 'series02-rhino-rider');
   assert.ok((await state()).mount.fatigue > 0);
   check('Existing dismount transaction retains fatigue and visual selection');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('[data-mount-ride-start="ready"]').click();
+  await page.locator('[data-mounted-live-actor] [data-mounted-status="ready"]').waitFor();
+  await page.getByRole('button', { name: 'Reprendre la chevauchée', exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('[data-mount-ride-yard]').getAttribute('data-rider-phase') === 'seated');
+  assert.equal(Number(await yard.getAttribute('data-rider-seat')), 1);
+  await page.getByRole('button', { name: 'Mettre pied à terre au sas', exact: true }).click();
+  assert.equal((await state()).rides.active, null);
+  assert.equal((await state()).commandLog.filter(command => command.type === 'return' && command.accepted).length, 1);
+  check('Reduced-motion live mounting and depot return complete without animation locks or duplicate writes');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('[data-qa-native-rider]').click();
   await page.locator('[data-qa-view="editor"]').click();
   await page.getByRole('button', { name: 'Animations montées', exact: true }).click();
@@ -168,13 +292,38 @@ try {
   check('Collection animation view keeps the actual native body when no user variant is selected');
   await page.locator('[data-qa-view="workbench"]').click();
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.clock.runFor(100);
+  await page.waitForFunction(() => document.querySelector('[data-mounted-pause]').disabled);
   assert.equal(await page.locator('[data-mounted-pause]').isDisabled(), true);
   const reducedFrame = await preview().getAttribute('data-mounted-frame');
   await page.clock.runFor(1000);
   assert.equal(await preview().getAttribute('data-mounted-frame'), reducedFrame);
   await page.locator('[data-mounted-next-frame]').click();
   assert.notEqual(await preview().getAttribute('data-mounted-frame'), reducedFrame);
+  await page.locator('[data-mounted-action-control="dismount"]').click();
+  assert.equal(Number(await preview().getAttribute('data-mounted-seat')), 0);
+  assert.equal(await page.locator('[data-mounted-action-control="mount"]').isEnabled(), true);
+  await page.locator('[data-mounted-action-control="mount"]').click();
+  assert.equal(Number(await preview().getAttribute('data-mounted-seat')), 1);
+  assert.equal(await page.locator('[data-mounted-action-control="dismount"]').isEnabled(), true);
+  check('Reduced-motion dismount and remount complete instantly without disabling the next action');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForFunction(() => !document.querySelector('[data-mounted-pause]').disabled);
+  await page.locator('[data-mounted-action-control="dismount"]').click();
+  if (await page.locator('[data-mounted-pause]').textContent() === 'Reprendre') await page.locator('[data-mounted-pause]').click();
+  await page.clock.runFor(350);
+  assert.ok(Number(await preview().getAttribute('data-mounted-seat')) < 1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForFunction(() => Number(document.querySelector('[data-mounted-preview]').getAttribute('data-mounted-seat')) === 0);
+  assert.equal(Number(await preview().getAttribute('data-mounted-seat')), 0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForFunction(() => !document.querySelector('[data-mounted-pause]').disabled);
+  await page.clock.runFor(60);
+  assert.equal(Number(await preview().getAttribute('data-mounted-seat')), 0);
+  assert.equal(await page.locator('[data-mounted-action-control="mount"]').isEnabled(), true);
+  check('Enabling reduced motion during a transition finishes it and cannot restore an intermediate pose');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForFunction(() => document.querySelector('[data-mounted-pause]').disabled);
+  await page.locator('[data-mounted-action-control="mount"]').click();
   await page.setViewportSize({ width: 390, height: 900 });
   await page.screenshot({ path: resolve(output, 'mobile-reduced-motion.png'), fullPage: true });
   check('Reduced motion holds poses and permits explicit frame inspection on mobile');
@@ -204,7 +353,8 @@ try {
       check('Captured loop shows the production mount, rider and selected equipment', { mount: mount.id, frames: walk.frames.length });
     }
   }
-  writeFileSync(resolve(output, 'report.json'), JSON.stringify({ status: 'PASS', checks, errors, missing: [...missing],
+  writeFileSync(resolve(output, 'report.json'), JSON.stringify({ status: 'PASS', checks, errors, missing: [...missing], sourceHashes,
+    gitServedAssets: [...gitAssets].map(([path, bytes]) => ({ path, sha256: createHash('sha256').update(bytes).digest('hex') })),
     limitation: 'Behavior and contact geometry verified. Artistic 1:1 fidelity still requires human review.' }, null, 2) + '\n');
   console.log(JSON.stringify({ status: 'PASS', checks: checks.length, output }));
 } catch (error) {

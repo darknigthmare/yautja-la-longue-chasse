@@ -1,0 +1,697 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "One manual step advances an authored image",
+      "status": "PASS",
+      "mount": "series02-rhino-rider"
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "classic",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "classic",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "elder",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "elder",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "super",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "super",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "feral",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "feral",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "huntress",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "huntress",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "young",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "young",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "selected",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "selected",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Real raster cycle advances while playing",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "clip": "walk"
+    },
+    {
+      "name": "Real raster cycle advances while playing",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "clip": "run"
+    },
+    {
+      "name": "Pause holds pose; mount and dismount reach their endpoints",
+      "status": "PASS",
+      "mount": "series02-rhino-rider"
+    },
+    {
+      "name": "One manual step advances an authored image",
+      "status": "PASS",
+      "mount": "series02-biomech-rider"
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "classic",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "classic",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "elder",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "elder",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "super",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "super",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "feral",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "feral",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "huntress",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "huntress",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "young",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "young",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "selected",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "selected",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Real raster cycle advances while playing",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "clip": "walk"
+    },
+    {
+      "name": "Real raster cycle advances while playing",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "clip": "run"
+    },
+    {
+      "name": "Pause holds pose; mount and dismount reach their endpoints",
+      "status": "PASS",
+      "mount": "series02-biomech-rider"
+    },
+    {
+      "name": "Actual selected weapons remain stowed with hands on saddle contacts",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "kit": "stick-disc",
+      "assets": [
+        {
+          "equipment": "combistick",
+          "asset": "city-combistick-collapsed",
+          "state": "folded",
+          "src": "/assets/produced-arsenal/city-combistick-collapsed.png"
+        },
+        {
+          "equipment": "smart-disc",
+          "asset": "city-smart-disc-front",
+          "state": "default",
+          "src": "/assets/produced-arsenal/city-smart-disc-front.png"
+        }
+      ]
+    },
+    {
+      "name": "Actual selected weapons remain stowed with hands on saddle contacts",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "kit": "feral-disc",
+      "assets": [
+        {
+          "equipment": "combistick",
+          "asset": "feral-combistick-collapsed",
+          "state": "folded",
+          "src": "/assets/produced-arsenal/feral-combistick-collapsed.png"
+        },
+        {
+          "equipment": "smart-disc",
+          "asset": "city-smart-disc-front",
+          "state": "default",
+          "src": "/assets/produced-arsenal/city-smart-disc-front.png"
+        }
+      ]
+    },
+    {
+      "name": "Actual selected weapons remain stowed with hands on saddle contacts",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "kit": "bow-whip",
+      "assets": [
+        {
+          "equipment": "yautja-bow",
+          "asset": "yautja-bow-phg",
+          "state": "default",
+          "src": "/assets/produced-arsenal/yautja-bow-phg.png"
+        },
+        {
+          "equipment": "whip",
+          "asset": "dek-razor-grass-whip-coiled-neca",
+          "state": "coiled",
+          "src": "/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png"
+        }
+      ]
+    },
+    {
+      "name": "Actual selected weapons remain stowed with hands on saddle contacts",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "kit": "rifles",
+      "assets": [
+        {
+          "equipment": "rifle",
+          "asset": "broken-tusk-rifle-neca",
+          "state": "default",
+          "src": "/assets/produced-arsenal/broken-tusk-rifle-neca.png"
+        },
+        {
+          "equipment": "energy-rifle",
+          "asset": "ahab-engineer-gun",
+          "state": "default",
+          "src": "/assets/produced-arsenal/ahab-engineer-gun.png"
+        }
+      ]
+    },
+    {
+      "name": "Actual selected weapons remain stowed with hands on saddle contacts",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "kit": "stick-disc",
+      "assets": [
+        {
+          "equipment": "combistick",
+          "asset": "city-combistick-collapsed",
+          "state": "folded",
+          "src": "/assets/produced-arsenal/city-combistick-collapsed.png"
+        },
+        {
+          "equipment": "smart-disc",
+          "asset": "city-smart-disc-front",
+          "state": "default",
+          "src": "/assets/produced-arsenal/city-smart-disc-front.png"
+        }
+      ]
+    },
+    {
+      "name": "Actual selected weapons remain stowed with hands on saddle contacts",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "kit": "feral-disc",
+      "assets": [
+        {
+          "equipment": "combistick",
+          "asset": "feral-combistick-collapsed",
+          "state": "folded",
+          "src": "/assets/produced-arsenal/feral-combistick-collapsed.png"
+        },
+        {
+          "equipment": "smart-disc",
+          "asset": "city-smart-disc-front",
+          "state": "default",
+          "src": "/assets/produced-arsenal/city-smart-disc-front.png"
+        }
+      ]
+    },
+    {
+      "name": "Actual selected weapons remain stowed with hands on saddle contacts",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "kit": "bow-whip",
+      "assets": [
+        {
+          "equipment": "yautja-bow",
+          "asset": "yautja-bow-phg",
+          "state": "default",
+          "src": "/assets/produced-arsenal/yautja-bow-phg.png"
+        },
+        {
+          "equipment": "whip",
+          "asset": "dek-razor-grass-whip-coiled-neca",
+          "state": "coiled",
+          "src": "/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png"
+        }
+      ]
+    },
+    {
+      "name": "Actual selected weapons remain stowed with hands on saddle contacts",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "kit": "rifles",
+      "assets": [
+        {
+          "equipment": "rifle",
+          "asset": "broken-tusk-rifle-neca",
+          "state": "default",
+          "src": "/assets/produced-arsenal/broken-tusk-rifle-neca.png"
+        },
+        {
+          "equipment": "energy-rifle",
+          "asset": "ahab-engineer-gun",
+          "state": "default",
+          "src": "/assets/produced-arsenal/ahab-engineer-gun.png"
+        }
+      ]
+    },
+    {
+      "name": "Stowed model identity survives a real save reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Removing hand weapons removes their carry layers and re-equipping restores only the selected pair",
+      "status": "PASS"
+    },
+    {
+      "name": "Removed equipment survives real save reload and remains removed in mounted rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "Live mounting reaches the saddle, ignores movement and freezes ticks/fatigue while paused",
+      "status": "PASS"
+    },
+    {
+      "name": "Chosen visual persists and actual riding speed, sprint and pause drive animation",
+      "status": "PASS",
+      "canonicalMountId": "kha_rha",
+      "tick": 194
+    },
+    {
+      "name": "Suspended dismount freezes pose and can be cancelled without sending a transaction",
+      "status": "PASS"
+    },
+    {
+      "name": "Rejected final save keeps the ride and permits retry without repeated transactions",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing dismount transaction retains fatigue and visual selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced-motion live mounting and depot return complete without animation locks or duplicate writes",
+      "status": "PASS"
+    },
+    {
+      "name": "Collection animation view keeps the actual native body when no user variant is selected",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced-motion dismount and remount complete instantly without disabling the next action",
+      "status": "PASS"
+    },
+    {
+      "name": "Enabling reduced motion during a transition finishes it and cannot restore an intermediate pose",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion holds poses and permits explicit frame inspection on mobile",
+      "status": "PASS"
+    },
+    {
+      "name": "Captured loop shows the production mount, rider and selected equipment",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "frames": 6
+    },
+    {
+      "name": "Captured loop shows the production mount, rider and selected equipment",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "frames": 6
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "sourceHashes": {
+    "app/game/MountedHunterPreview.tsx": "201b69606986fc14f5d80534c16216e0620dd868e24d62cc693a06cc782596ea",
+    "app/game/HunterRigPreview.tsx": "018e46585a7d3ddfa842ac25a9d4b55ed9ba45eef0f1bc92204138e7e83f343f",
+    "app/game/hunterMountedCarry.ts": "bd766d2a2c48d0a72d7efa0dba2f60790f16f41191a02178c16a3753cbf12319",
+    "app/game/MountRidingYardV156.tsx": "28b263676a2db9cd4eb175a906c3372c71abfacaabea93c8e006dfa5273eccee",
+    "app/game/UserMountedAnimationWorkbench.tsx": "243cc43a660fec2515bb6d2057baedb922681820c2e85ef51d33f9070c0c61dd",
+    "tests/browser/mounted-hunter-animations.fixture.tsx": "9fc1fecc68349b3482cb30077938c6748b81bcb23be305c9de222de4adeae736",
+    "scripts/qa-mounted-hunter-animations.mjs": "786938d46b737396863880d1d4d2d5c1d6ef5a7d0e46887dc94e8a73037b5c39"
+  },
+  "gitServedAssets": [
+    {
+      "path": "/assets/produced-arsenal/city-combistick-collapsed.png",
+      "sha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec"
+    },
+    {
+      "path": "/assets/produced-arsenal/city-smart-disc-front.png",
+      "sha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07"
+    },
+    {
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+      "sha256": "ca11ff160f69a58b4faaf8a106489520003f147277f0e50f2c11d515cb91575d"
+    },
+    {
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+      "sha256": "b3355956706d4896c45f2cc03c69051e8fd904bd4042ff066304b244342494e5"
+    },
+    {
+      "path": "/game/sprites/v62/masks/jungle.png",
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/elder-reference.webp",
+      "sha256": "10d157b53786b42ca0a1823a5ea81fed03a726b05e1623a5a09394af5f5c0ab4"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "sha256": "bc2e6a696fa9278a1780206edc67906450ab10cb48b4dd1269d3bfe4f9a7df15"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/feral-reference.webp",
+      "sha256": "0526c823f8636ff8b7c668125d03c7aeb7236e38c792b0b9e657332609ad0ca2"
+    },
+    {
+      "path": "/assets/produced-arsenal/feral-combistick-collapsed.png",
+      "sha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f"
+    },
+    {
+      "path": "/assets/produced-arsenal/yautja-bow-phg.png",
+      "sha256": "0a32fda2e5bc702afa4410ea7c4706ce525fc9bb3bc37879cfd369f92983db52"
+    },
+    {
+      "path": "/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png",
+      "sha256": "745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f"
+    },
+    {
+      "path": "/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+      "sha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab"
+    },
+    {
+      "path": "/assets/produced-arsenal/ahab-engineer-gun.png",
+      "sha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7"
+    },
+    {
+      "path": "/game/mobility/mounts/35_kha_rha__3q_left.png",
+      "sha256": "d28942498b701a72ff56fbfafb6957f420e70ab4d6b67fc105a75cbb201e6381"
+    },
+    {
+      "path": "/game/mobility/v1/19_trophy_carrier__3q_left.png",
+      "sha256": "9138a40528770b21e6a216f56bbcf12065e0045cb9e44dc1912dbac6cc48fcb4"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/thigh-back.png",
+      "sha256": "386dca9099dc5347a9ed49e962ecc92c9a6512e1f0d6745bf52af401c597012a"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/shin-back.png",
+      "sha256": "675828f9896b0c6a698fc4778209ee0310e2721aa10ba0381033d72a0b0895fb"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/foot-back.png",
+      "sha256": "575f520b7f962f9a5600bc9fa0c43e6cd49f8dcd1476da6b356e0504ff9fc2ae"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/upper-arm-back.png",
+      "sha256": "d08d2f7cef24378497541aeacd76ab57cc380b39dc442a865adf0f3087758993"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/forearm-back.png",
+      "sha256": "6dd4f6595507456b92b381a4e3e7ae6661029b10cd75146b9594754f9e14fd09"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/torso.png",
+      "sha256": "9d47f636217aa8ace267c7826a69d6b5d8f2f705eaa9f85501f8ef377aa38ffc"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/pelvis.png",
+      "sha256": "6fe5a95ba4370a9cee07a5d8cb2f3396236ead4f0fe42ac3ac92468972be2882"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/mask.png",
+      "sha256": "fda3d04dfdb81e3ef52f2018139932f229fc3f65c59c30ed55556d5bc5a341e1"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/shin-front.png",
+      "sha256": "f6094fddd242eecc4e81c8254bcc1d8253a309af117f4e1d6cf4b81549d8da6f"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/forearm-front.png",
+      "sha256": "5d4cb2447b2b58e94c683bafb421f95c5feeac18c0f8775024d422239c2e572c"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/belt.png",
+      "sha256": "76e3790a102cdc044839485b1d767248d29ea10f889c867e708efdeef88c9322"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/gauntlet-front.png",
+      "sha256": "78d9f1d283440ee51dd516a0f6ba18d752476486b8ceceb86292fb231b95d8a0"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/shoulder-front.png",
+      "sha256": "4e3b013003b5fe705e0aa7f0f0270d0a875a88f24a8ec9534d322fa8dd9f910e"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/thigh-armor-front.png",
+      "sha256": "8eb7a85b723dd7ab7e444c80ce11adf0f1493865bf1f2a56cf6e8689adbd937a"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/trophies.png",
+      "sha256": "9017ec845e050c35039a17dde088918a27ece8f1818432f57ef19024be1317d6"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/upper-arm-front.png",
+      "sha256": "392e808a3488dd57fcf6b86ddefbf8ab65419b7982ea2b1b333e8dc834f97cd5"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/foot-front.png",
+      "sha256": "c464c7a3ce67f01335ab29900815e1eac904341fbfd41014611f3beb2eaadd85"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/hand-front.png",
+      "sha256": "ed803785f89e865ab3f3fad5a4a1ffac0e61ba7893d3b6d2de426ac683a14e12"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/hand-back.png",
+      "sha256": "dd18e96d86f5f82f1703cf8831c766de221741dc1d4920ffead3b036f972ef29"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/dreads.png",
+      "sha256": "ff04b2c7058e702ea4d06e84b3e782ec7f0d261296fe991d6b513de7366d11e8"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/foot-armor-front.png",
+      "sha256": "c81f87030a4c26a76ecd8535aa1a335b94fc6948d9cf53d9fba4cb09c64ed34a"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/head.png",
+      "sha256": "970cfac1a9163b19f29b7408610ec8060c8a157975ddcb61b865267a60cfa624"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/greave-front.png",
+      "sha256": "a8d770902389afec92e449b821e8841bfdbeab3d47b1ff6f2931970fa990cb01"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/greave-back.png",
+      "sha256": "68ddc6ed27b6ac3d0cca7dfa0302d718c895c045307417fee96895258424cb34"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/gauntlet-back.png",
+      "sha256": "56895751fa084907dad3355393e0d14a110c11a8648fee96eeee1fad26cfb056"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/thigh-front.png",
+      "sha256": "9b68a9ff21901e47e6ecd5415c14d6f018caa1aa1bbf139e996791d81f9d8037"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/chest.png",
+      "sha256": "a7cb264700facf86fe1822678c22747e38d3f38a95a5f51c0cbb6a4c1fb52639"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/shoulder-back.png",
+      "sha256": "29419de612a7b07a7455c55a900b080b0c7829e4f2a04af7756bd14b46f7b2b8"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/thigh-armor-back.png",
+      "sha256": "c21c069f5f20053f7135237deb80f8b1875112ac768c1258781e18d3ffc24c99"
+    },
+    {
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/foot-armor-back.png",
+      "sha256": "aeb20a5cabf0eb27bfdd9f72856f748aa37a3a20a907ec22f72807abedf0b553"
+    }
+  ],
+  "limitation": "Behavior and contact geometry verified. Artistic 1:1 fidelity still requires human review."
+}

@@ -112,7 +112,11 @@ export function mountedCompositionBounds(mount: UserMountAnimation, facing: -1 |
   if (mount.contentBounds) {
     const content = mount.contentBounds;
     const contentLeft = mount.sourceFacing === "right" ? content.x : mount.frameWidth - content.x - content.width;
-    const minX = Math.min(contentLeft, Math.min(...allSaddles.map(point => point.x)) - 230 * mount.riderScale);
+    // Two legal loadout slots may both contain hand weapons. Their unchanged
+    // back-mounted pixels need room beside the rider at the on-foot endpoint.
+    // The diagonal Broken Tusk spear is the limiting existing silhouette.
+    // Keep this allowance fixed through gaits/transitions and mirror it together.
+    const minX = Math.min(contentLeft, Math.min(...allSaddles.map(point => point.x)) - 310 * mount.riderScale);
     const maxX = Math.max(contentLeft + content.width, Math.max(...allSaddles.map(point => point.x)) + 155 * mount.riderScale);
     const minY = Math.min(content.y, Math.min(...allSaddles.map(point => point.y)) - 230 * mount.riderScale);
     const maxY = Math.max(content.y + content.height, mount.registration.ground.y + 20 * mount.riderScale);
@@ -122,7 +126,7 @@ export function mountedCompositionBounds(mount: UserMountAnimation, facing: -1 |
     return { width: maxX - minX + margin * 2, height: maxY - minY + margin * 2, padX, padTop,
       ground: { x: padX + (facing === 1 ? groundX : mount.frameWidth - groundX), y: padTop + mount.registration.ground.y } };
   }
-  const padLeft = Math.max(20 * mount.riderScale, 270 * mount.riderScale - Math.min(...allSaddles.map(point => point.x)));
+  const padLeft = Math.max(20 * mount.riderScale, 350 * mount.riderScale - Math.min(...allSaddles.map(point => point.x)));
   const padRight = Math.max(20 * mount.riderScale, Math.max(...allSaddles.map(point => point.x)) + 150 * mount.riderScale - mount.frameWidth);
   const padTop = Math.max(20 * mount.riderScale, 205 * mount.riderScale - Math.min(...allSaddles.map(point => point.y)));
   const padX = facing === 1 ? padLeft : padRight;

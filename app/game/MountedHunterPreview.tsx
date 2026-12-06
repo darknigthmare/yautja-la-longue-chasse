@@ -61,9 +61,8 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
     transform: `scaleX(${facing * (mount.sourceFacing === "right" ? 1 : -1)})`, objectFit: "fill" };
   const status = load.key === assetKey ? load.status : "loading";
   const contactError = Math.max(...Object.values(pose.contactError));
-  // Hands hold the reins. Existing shoulder/wrist equipment and belt gadgets keep their actual registrations;
-  // hand-carried weapons need authored mounted carry placements before they can be shown here.
-  const mountedWeapons = weaponIds.filter(id => id === "plasma-caster" || id === "wrist-cannon" || id === "wristblades");
+  // Hands hold the saddle; the shared rig stows its actual selected weapons on
+  // the torso/hip while shoulder and wrist equipment retain their registrations.
   // The biomechanical mount shows two real stirrups. The rhinoceros' far flank
   // hides that boot, so it must not float over an unrelated visible armor plate.
   const farFootInFront = mount.id === "series02-biomech-rider";
@@ -75,12 +74,12 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
     data-mounted-rider={appearance.userVariant?.variantId ?? appearance.bodyMorphId} data-art-status="generated-unvalidated">
     {status === "ready" ? <div className={styles.layers} role="img" aria-label={label ?? `${mount.name}, ${action}, cavalier équipé`}>
       <div style={{ ...compositionStyle, zIndex: 1 }} aria-hidden="true" data-mounted-pass="far">
-        <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={mountedWeapons} gearIds={gearIds} rigFrame={pose.frame}
+        <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
           layerVisibility="far" mountedFarFootInFront={farFootInFront} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>
       <img src={sample.frame.src} alt="" draggable={false} style={{ ...imageStyle, zIndex: 2 }} data-mounted-raster="base" />
       <div style={{ ...compositionStyle, zIndex: 3 }} aria-hidden="true" data-mounted-pass="near">
-        <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={mountedWeapons} gearIds={gearIds} rigFrame={pose.frame}
+        <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
           layerVisibility="near" mountedFarFootInFront={farFootInFront} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>
       {sample.frame.foregroundSrc && <img src={sample.frame.foregroundSrc} alt="" draggable={false}
