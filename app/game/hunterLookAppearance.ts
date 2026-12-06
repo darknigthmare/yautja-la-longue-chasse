@@ -1,10 +1,11 @@
 import { maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
 import { HUNTER_PIECES_V146 } from "./hunterPiecesV146";
-import type { HunterAppearance, HunterBodyMorphId } from "./types";
-import { hunterBuildAllowedV180 } from "./hunterCustomizationV180";
-import { applyHunterMorphologyProfileV185, compatibleMorphologyReferenceV185 } from "./hunterMorphologyProfilesV185";
+import type { HunterAppearance } from "./types";
+import { selectHunterBodyV178 } from "./hunterAppearanceControlsV178";
+import { applyHunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 
 export type HunterLookField =
+  | "userVariant"
   | "bodyMorphId"
   | "headStyleId"
   | "morphologyProfileIdV185"
@@ -50,20 +51,12 @@ export function applyHunterLookChoice<Key extends HunterLookField>(
 ): HunterAppearance {
   const chromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
   chromatics.maskOriginId = maskOriginForCustomizationV135(appearance);
+  if (field === "bodyMorphId") {
+    return { ...selectHunterBodyV178(appearance, value), chromaticsV113: chromatics };
+  }
   const next = { ...appearance, [field]: value, presetId: "custom" as const, chromaticsV113: chromatics };
   if (field === "morphologyProfileIdV185") {
     return applyHunterMorphologyProfileV185(next, value as HunterAppearance["morphologyProfileIdV185"]);
-  }
-  if (field === "bodyMorphId") {
-    // An explicit choice of installed anatomy is not a named PHG reference.
-    delete next.phgBodyReferenceIdV177;
-    next.morphologyProfileIdV185 = compatibleMorphologyReferenceV185(
-      appearance.morphologyProfileIdV185, value as HunterBodyMorphId,
-    );
-  }
-  if (field === "bodyMorphId" && next.bodyBuildIdV180 &&
-      !hunterBuildAllowedV180(value as HunterBodyMorphId, next.bodyBuildIdV180)) {
-    delete next.bodyBuildIdV180;
   }
   const tone = toneForLookField(field);
   if (!tone) return next;

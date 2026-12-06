@@ -1,0 +1,9 @@
+{
+  "tool": "image_gen",
+  "prompt": "Use case: precise-object-edit. Edit this existing transparent game sprite kit. Change ONLY the MIDDLE standalone rhinoceros: remove the small metallic ring/cuff surrounding the base of its long nose horn and its tiny surrounding metal trims. Fill that exact affected area with the creature's natural dark horn/root and pebbled gray skin matching immediately surrounding anatomy. This middle creature must wear absolutely no detachable metal, strap or jewelry. Preserve the horn itself, its length, orientation, color and surface texture. Preserve the entire LEFT armored mount with rider and spear, every separated armor and saddle item in RIGHT column, all silhouettes, proportions, poses, composition, dimensions, lighting, texture and colors. Do not remove the cuff from LEFT mounted armored reference. Keep original actual alpha transparency and all transparent gaps; no added backgrounds or shadows. This is a highly localized underlayer cleanup, not a redesign.",
+  "input": "series02-rhino-rider-mount-kit-v1.png",
+  "output": "series02-rhino-rider-mount-kit.png",
+  "generatedPath": "/workspace/scratch/ad29897732af/generated_images/exec-ca225ec2-5283-429f-bf52-76acc504cf0d.png",
+  "reason": "Remove residual horn cuff from unmounted study using built-in image editor.",
+  "artStatus": "generated-unvalidated"
+}

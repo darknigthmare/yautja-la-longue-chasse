@@ -6,6 +6,7 @@ import { SHIP_INTERIOR_KIT, SHIP_LEVEL_ART } from "./shipInteriorKit";
 import { SHIP_LEVEL_ART_V22 } from "./shipInteriorV22";
 import type { PhysicalShipTrophyDisplay } from "./PhysicalShipDeck";
 import type { HunterAppearance, Loadout, WeaponId } from "./types";
+import { producedArsenalVisualFor } from "./producedArsenal";
 import { V6_ATLASES, getV6Visual, type V6VisualId } from "./v6Visuals";
 import type { PhysicalShipMotion } from "./systems/physicalShipMotion";
 import {
@@ -39,7 +40,7 @@ interface ShipLevelSceneProps {
   onStationRequest: (station: PhysicalShipStationDefinition) => void;
 }
 
-const WEAPON_PROP_URLS: Record<WeaponId, string> = {
+const WEAPON_PROP_URLS: Partial<Record<WeaponId, string>> = {
   wristblades: "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp",
   combistick: "/game/assets/v3/actors/yautja/hunter/weapons/combistick.webp",
   "plasma-caster": "/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp",
@@ -182,7 +183,7 @@ export default function ShipLevelScene({ player, camera, doors, appearance, load
     </g>
 
     <g data-ship-layer="fixtures">
-      {rooms.map((room) => <RoomFixtures key={room.id} room={room} loadout={loadout} trophyDisplays={trophyDisplays} accent={accent} />)}
+      {rooms.map((room) => <RoomFixtures key={room.id} room={room} loadout={loadout} appearance={appearance} trophyDisplays={trophyDisplays} accent={accent} />)}
     </g>
 
     <g data-ship-layer="structure" aria-hidden="true">
@@ -258,8 +259,8 @@ function AtlasProp({ visualId, x, y, width, height }: { visualId: V6VisualId; x:
   </svg>;
 }
 
-function RoomFixtures({ room, loadout, trophyDisplays, accent }: {
-  room: ShipRoomDefinition; loadout: Loadout; trophyDisplays: readonly PhysicalShipTrophyDisplay[]; accent: string;
+function RoomFixtures({ room, loadout, appearance, trophyDisplays, accent }: {
+  room: ShipRoomDefinition; loadout: Loadout; appearance: HunterAppearance; trophyDisplays: readonly PhysicalShipTrophyDisplay[]; accent: string;
 }) {
   const station = SHIP_LEVEL_STATIONS.find((entry) => entry.id === room.id)!;
   const x = station.x;
@@ -270,7 +271,7 @@ function RoomFixtures({ room, loadout, trophyDisplays, accent }: {
     return <g data-room-fixture="owned-armory">
       <ShipArtSprite asset={SHIP_LEVEL_ART_V22.armoryRack} centerX={x} bottomY={y - 72} width={548} height={216} />
       {weapons.map((weaponId, index) => <g key={weaponId} data-owned-weapon={weaponId}>
-        <image href={WEAPON_PROP_URLS[weaponId]} x={x - weapons.length * 98 + index * 196 + 8} y={y - 236} width="180" height="136" preserveAspectRatio="xMidYMid meet"><title>{weaponId}</title></image>
+        <image href={producedArsenalVisualFor(appearance, weaponId)?.src ?? WEAPON_PROP_URLS[weaponId]} x={x - weapons.length * 98 + index * 196 + 8} y={y - 236} width="180" height="136" preserveAspectRatio="xMidYMid meet"><title>{weaponId}</title></image>
       </g>)}
       <text x={x} y={y - 302} textAnchor="middle" fontSize="13" letterSpacing="2" fill={accent}>ARMES ÉQUIPÉES</text>
       <ShipArtSprite asset={SHIP_LEVEL_ART.navigationConsole} centerX={x} bottomY={y} width={136} height={100} />

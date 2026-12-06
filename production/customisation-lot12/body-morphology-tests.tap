@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: V185 has 17 sourced morphology references and none creates a new certified biological species
+ok 1 - V185 has 17 sourced morphology references and none creates a new certified biological species
+  ---
+  duration_ms: 1.055452
+  type: 'test'
+  ...
+# Subtest: V185 lore semantics: no biological tail, no Hornhead race, Amengi is other species, Feral is an individual
+ok 2 - V185 lore semantics: no biological tail, no Hornhead race, Amengi is other species, Feral is an individual
+  ---
+  duration_ms: 0.385087
+  type: 'test'
+  ...
+# Subtest: V185 applies existing Feral or Super rig only, keeps masks, chromatics, backpack and cyber arms
+ok 3 - V185 applies existing Feral or Super rig only, keeps masks, chromatics, backpack and cyber arms
+  ---
+  duration_ms: 1.918351
+  type: 'test'
+  ...
+# Subtest: V185 source profile survives save/outfit normalization, and old saves remain untouched
+ok 4 - V185 source profile survives save/outfit normalization, and old saves remain untouched
+  ---
+  duration_ms: 7.119893
+  type: 'test'
+  ...
+# Subtest: V185 manually changing the actual rig invalidates a mismatched morphology reference
+ok 5 - V185 manually changing the actual rig invalidates a mismatched morphology reference
+  ---
+  duration_ms: 0.267554
+  type: 'test'
+  ...
+# Subtest: V185 adds 37 individually sourced NECA parts and preserves the 362 earlier IDs
+ok 6 - V185 adds 37 individually sourced NECA parts and preserves the 362 earlier IDs
+  ---
+  duration_ms: 0.309315
+  type: 'test'
+  ...
+# Subtest: V185 morphology filter includes the earlier compatible NECA gear, not just duplicate new entries
+ok 7 - V185 morphology filter includes the earlier compatible NECA gear, not just duplicate new entries
+  ---
+  duration_ms: 4.540398
+  type: 'test'
+  ...
+# Subtest: V185 UI and 399-source CSV are present, without claiming completed 1:1 art
+ok 8 - V185 UI and 399-source CSV are present, without claiming completed 1:1 art
+  ---
+  duration_ms: 2.525314
+  type: 'test'
+  ...
+# Subtest: V186 adds Wasp and armored Lost as character or gear variants, never as hereditary species
+ok 9 - V186 adds Wasp and armored Lost as character or gear variants, never as hereditary species
+  ---
+  duration_ms: 1.505565
+  type: 'test'
+  ...
+# Subtest: V186 NECA Series11 parts keep two independently referenced equipment identities
+ok 10 - V186 NECA Series11 parts keep two independently referenced equipment identities
+  ---
+  duration_ms: 0.377505
+  type: 'test'
+  ...
+# Subtest: V186 reference saves do not transform Wasp to a new rig or change actual weapons
+ok 11 - V186 reference saves do not transform Wasp to a new rig or change actual weapons
+  ---
+  duration_ms: 3.484896
+  type: 'test'
+  ...
+# Subtest: V186 opt-in build comparison leaves game rig, hitboxes and legacy saves intact
+ok 12 - V186 opt-in build comparison leaves game rig, hitboxes and legacy saves intact
+  ---
+  duration_ms: 0.451133
+  type: 'test'
+  ...
+# Subtest: V186 only customization calls body-build transform, all other rig usages are opt-out
+ok 13 - V186 only customization calls body-build transform, all other rig usages are opt-out
+  ---
+  duration_ms: 4.448603
+  type: 'test'
+  ...
+# Subtest: V186 19 profiles, 406 source parts and 260 art-angle tasks retain unique IDs
+ok 14 - V186 19 profiles, 406 source parts and 260 art-angle tasks retain unique IDs
+  ---
+  duration_ms: 3.591542
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2150.188418

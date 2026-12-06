@@ -124,6 +124,31 @@
       "rigReady": false,
       "humanArtValidated": false,
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "referenceId": "v183-city-main-alternative-city-hunter-cinq-mains-alternatives",
+      "label": "City Hunter — main alternative ouverte à cinq doigts",
+      "slot": "main-alternative",
+      "src": "/assets/produced-customisation/city-hand-open-lot08-r2.png",
+      "sourceWidth": 1199,
+      "sourceHeight": 1312,
+      "sourceGitBlob": "81d252ac56a2cc5a72a0efa475780ee984169a98",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1199,
+        "height": 1312
+      },
+      "previewPivot": {
+        "x": 599.5,
+        "y": 656.0
+      },
+      "sourceUrl": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+      "status": "generated-study",
+      "rigReady": false,
+      "humanArtValidated": false,
+      "canonicalFidelity": "not-certified-1-to-1",
+      "studyNote": "Une pose de main ouverte illustrée parmi les cinq alternatives de la fiche. Correction anatomique à cinq doigts : un pouce et quatre doigts, avec quatre plots aux articulations. Pose et textures réinterprétées ; côté, verso, échelle et raccord au poignet à valider. Aperçu du composant uniquement ; les autres poses restent à produire."
     }
   ],
   "revision": 2,
@@ -308,5 +333,15 @@
       "bytesUnmodified": true
     }
   ],
-  "nativeAssetAdmission": "HOLD_PREVIEW_ONLY"
+  "nativeAssetAdmission": "HOLD_PREVIEW_ONLY",
+  "additionalStudyReviews": [
+    {
+      "referenceId": "v183-city-main-alternative-city-hunter-cinq-mains-alternatives",
+      "productionBatch": "lot08",
+      "reviewPath": "production/customisation-lot08/city-hand-open-r2-review.json",
+      "sha256": "dfe6c51bcbd0efed315b6d037735783cb80153e27367e1ed0b6fe7f46e353cd9",
+      "sourceGitBlob": "81d252ac56a2cc5a72a0efa475780ee984169a98",
+      "nativePixelsUnmodified": true
+    }
+  ]
 }

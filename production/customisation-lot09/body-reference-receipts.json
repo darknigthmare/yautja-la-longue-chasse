@@ -1,0 +1,20 @@
+[
+  {
+    "source": "https://necaonline.com/wp-content/uploads/2015/12/1300x-Scar.jpg",
+    "path": "/workspace/scratch/4dc85fec7c5a/references/lot09/neca-series14-1300x-Scar.jpg",
+    "bytes": 184521,
+    "sha256": "81a7fba9f9e16ee93b593823862a2f1b8035b3c9297cb306ae1e56daf2217df0"
+  },
+  {
+    "source": "https://necaonline.com/wp-content/uploads/2015/12/1300x-Scar1.jpg",
+    "path": "/workspace/scratch/4dc85fec7c5a/references/lot09/neca-series14-1300x-Scar1.jpg",
+    "bytes": 259019,
+    "sha256": "ce0681c846213d98cb3b5092f1134f8ec7d4c09346e598b3dfa80d2a049551dd"
+  },
+  {
+    "source": "https://necaonline.com/wp-content/uploads/2015/12/1300x-Scar2.jpg",
+    "path": "/workspace/scratch/4dc85fec7c5a/references/lot09/neca-series14-1300x-Scar2.jpg",
+    "bytes": 290136,
+    "sha256": "312ec3fd7519128095a8ad4e83b1bdfb891a3e7962f63b9f301a0f04eaff1899"
+  }
+]

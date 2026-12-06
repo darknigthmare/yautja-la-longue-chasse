@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baseCommit": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+  "scope": "Source review and native generated-body inspection; excludes runtime and human artistic certification.",
+  "reviewer": "body_sources_lot14",
+  "humanArtValidated": false,
+  "guidanceRead": [
+    "AGENTS.md",
+    "docs/GAMEDEV_AGENT_GUIDE.md",
+    "docs/gamedev-skill-sources.json",
+    "create-game-assets at 19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "imagegen built-in skill"
+  ],
+  "sourcePolicy": "Primary production/official toy-maker references, complete observed views. Original third-party reference images remain temporary research files; their URLs and hashes are recorded. No third-party redistribution license is asserted.",
+  "assets": [
+    {
+      "id": "huntress-balanced-valkyrie-equipped-three-quarter-lot14",
+      "identity": {
+        "phgReferenceIds": [
+          "valkyrie"
+        ],
+        "profileIds": [],
+        "bodyMorphId": "huntress",
+        "buildId": "balanced",
+        "view": "three-quarter"
+      },
+      "primaryPage": "https://headhoppersstudios.artstation.com/projects/L3Wxev",
+      "productionCredit": "Final game-res renders produced at Head Hoppers for Predator: Hunting Grounds / IllFonic; asset artist Bhuvan Shrivastava, internal direction Tushank Jaiswal.",
+      "sourceInspection": [
+        {
+          "path": "/tmp/lot14-body-sources/hex-hoppers-studios-predatorvalkyrie-tex-1.jpg",
+          "url": "https://cdna.artstation.com/p/assets/images/images/035/094/114/large/hex-hoppers-studios-predatorvalkyrie-tex-1.jpg?1614092192",
+          "bytes": 399352,
+          "size": [
+            1920,
+            1168
+          ],
+          "sha256": "2e7449f0f71d20e5419c25a980a4ba2ed8faf83be89eb897df31bb419f4a881c",
+          "role": "Sole generation reference: left-hand complete near-front figure; rear figure not copied into output.",
+          "visuallyInspected": true
+        },
+        {
+          "path": "/tmp/lot14-body-sources/hex-hoppers-studios-predatorvalkyrie-tex-2.jpg",
+          "url": "https://cdnb.artstation.com/p/assets/images/images/035/094/119/large/hex-hoppers-studios-predatorvalkyrie-tex-2.jpg?1614092199",
+          "bytes": 365710,
+          "size": [
+            1920,
+            1168
+          ],
+          "sha256": "fd1800d987e1169000fba0035231f87ae925d44221956a7da18ef334097d2d26",
+          "role": "Cross-check of limbs, folded back ornaments, wrist equipment, hammer and feet from another angle.",
+          "visuallyInspected": true
+        },
+        {
+          "path": "/tmp/lot14-body-sources/hex-hoppers-studios-predatorvalkyrie-tex-3.jpg",
+          "url": "https://cdnb.artstation.com/p/assets/images/images/035/094/125/large/hex-hoppers-studios-predatorvalkyrie-tex-3.jpg?1614092206",
+          "bytes": 368422,
+          "size": [
+            1920,
+            1168
+          ],
+          "sha256": "6cff23e8da511aa377919914c2cdf0ffdbb4c53448db63e954a799df319b5e43",
+          "role": "Close-up cross-check of mask, dreadlocks, shoulder pads and documented chainmail.",
+          "visuallyInspected": true
+        }
+      ],
+      "conceptConsultedButNotUsedForFinalDesign": "https://bardofsky.artstation.com/projects/ykm0Z8",
+      "observedLocks": [
+        "Complete original head-to-feet silhouette and held hammer",
+        "Wing shapes are helmet/back equipment, not biological anatomy",
+        "Documented chainmail and exposed mottled skin; no invented human sweater",
+        "Asymmetric gauntlets and one visible right wrist blade",
+        "No generic huntress association or film profile inferred"
+      ],
+      "visibleDeviations": [
+        "Helmet and lateral ornament volume amplified",
+        "Knee guards and engravings recomposed",
+        "Chainmail more regular and thicker",
+        "Top framing margin shorter than requested"
+      ],
+      "metrology": {
+        "id": "huntress-balanced-valkyrie-equipped-three-quarter-lot14",
+        "studyId": "valkyrie-phg-equipped-lot14",
+        "originalPath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-fadbcf8c-7c00-4241-a16a-f09333d456cf.png",
+        "assetPath": "public/assets/produced-bodies/huntress-balanced-valkyrie-equipped-three-quarter-lot14.png",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "bytes": 2450165,
+        "sha256": "9bffd2c7475baee1f56a1f7292a0794e068fac05ffd09d30a61f0de0493c3e4e",
+        "gitBlobSha": "b4a3e7cc56f7c4074e5a6e61a7fb5c61f215f43d",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1011515,
+        "alphaNonzeroPixels": 561349,
+        "alphaCorePixels": 496290,
+        "borderAlphaMax": 1,
+        "boundsAtAlphaThreshold": {
+          "1": [
+            0,
+            13,
+            1004,
+            1502
+          ],
+          "8": [
+            132,
+            15,
+            889,
+            1494
+          ],
+          "128": [
+            133,
+            16,
+            888,
+            1493
+          ],
+          "250": [
+            135,
+            24,
+            887,
+            1492
+          ]
+        },
+        "nativePixelsModified": false,
+        "originalBytesEqual": true,
+        "rgbaProbes": [
+          {
+            "point": [
+              0,
+              0
+            ],
+            "rgba": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "point": [
+              512,
+              0
+            ],
+            "rgba": [
+              108,
+              100,
+              87,
+              0
+            ]
+          },
+          {
+            "point": [
+              30,
+              768
+            ],
+            "rgba": [
+              40,
+              40,
+              40,
+              0
+            ]
+          },
+          {
+            "point": [
+              994,
+              768
+            ],
+            "rgba": [
+              26,
+              22,
+              21,
+              0
+            ]
+          },
+          {
+            "point": [
+              512,
+              1526
+            ],
+            "rgba": [
+              34,
+              31,
+              28,
+              0
+            ]
+          }
+        ]
+      },
+      "recommendation": "retain as generated-unvalidated exact-identity equipped study; parent independently reviews and checks compositing"
+    },
+    {
+      "id": "feral-balanced-prey-equipped-front-lot14",
+      "identity": {
+        "profileIds": [
+          "feral-prey-screen"
+        ],
+        "phgReferenceIds": [],
+        "bodyMorphId": "feral",
+        "buildId": "balanced",
+        "view": "front"
+      },
+      "primaryPage": "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator",
+      "sourceInspection": [
+        {
+          "path": "/tmp/lot14-body-sources/Prey-FeralPredator2.jpg",
+          "url": "https://store.necaonline.com/cdn/shop/files/Prey-FeralPredator2.jpg?v=1722014153&width=1500",
+          "bytes": 393926,
+          "size": [
+            1500,
+            1875
+          ],
+          "sha256": "bc307043196408a05145cbd9b53313c7ff7f0d1535155c6c5d480224ecdeb38e",
+          "role": "Sole generation reference: complete masked figure in forest, raised right wrist blades and open left radial shield.",
+          "visuallyInspected": true
+        },
+        {
+          "path": "/tmp/lot14-body-sources/Prey-FeralPredator1.jpg",
+          "url": "https://store.necaonline.com/cdn/shop/files/Prey-FeralPredator1.jpg?v=1722014153&width=1500",
+          "bytes": 278442,
+          "size": [
+            1500,
+            1875
+          ],
+          "sha256": "dc63f3c5785ca3c1d3ff314bf985464dcabfea4fc2b3bf1352f32b9b93b8877e",
+          "role": "Cross-check of costume, mask, wrist housing, armor segmentation and shield; alternate head/accessories not included in output.",
+          "visuallyInspected": true
+        }
+      ],
+      "observedLocks": [
+        "Complete masked figure, feet, fingers, wrist-blade tips and shield",
+        "Bony mask, thin dark dreadlocks and exposed ochre patterned torso",
+        "Two wrist blades attach to gauntlet rather than fingers",
+        "Shield remains a radial forearm mechanism",
+        "No generic feral or PHG association inferred"
+      ],
+      "visibleDeviations": [
+        "Texture and saturation recomposed",
+        "Mask perimeter and engraved detail simplified",
+        "Toy articulation seam lines remain visible",
+        "Top and bottom framing margins shorter than requested"
+      ],
+      "metrology": {
+        "id": "feral-balanced-prey-equipped-front-lot14",
+        "studyId": "feral-neca-equipped-lot14",
+        "originalPath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-79c60a9d-6379-4d6c-a92d-33d9c068072f.png",
+        "assetPath": "public/assets/produced-bodies/feral-balanced-prey-equipped-front-lot14.png",
+        "width": 1121,
+        "height": 1403,
+        "mode": "RGBA",
+        "bytes": 1399261,
+        "sha256": "d18eacdc59917f4b1dbe97a0a0df574f7ee2ba601711551e6ea0f96c1395de96",
+        "gitBlobSha": "3e26e77abd86774fc047f3a9e61445e0f30d2708",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 1076438,
+        "alphaNonzeroPixels": 496325,
+        "alphaCorePixels": 457925,
+        "borderAlphaMax": 1,
+        "boundsAtAlphaThreshold": {
+          "1": [
+            0,
+            17,
+            1093,
+            1403
+          ],
+          "8": [
+            158,
+            22,
+            957,
+            1377
+          ],
+          "128": [
+            159,
+            23,
+            954,
+            1376
+          ],
+          "250": [
+            160,
+            24,
+            953,
+            1373
+          ]
+        },
+        "nativePixelsModified": false,
+        "originalBytesEqual": true,
+        "rgbaProbes": [
+          {
+            "point": [
+              0,
+              0
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "point": [
+              560,
+              0
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "point": [
+              30,
+              701
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "point": [
+              1091,
+              701
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "point": [
+              560,
+              1393
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "recommendation": "retain as generated-unvalidated exact-profile equipped study; parent independently reviews and checks compositing"
+    }
+  ],
+  "nonClaims": [
+    "No new biological species",
+    "No directional or animation rig delivered",
+    "No certified 1:1 result",
+    "No human art approval",
+    "No pixel edits or image postprocessing",
+    "No retries of any prior blocked subjects"
+  ]
+}

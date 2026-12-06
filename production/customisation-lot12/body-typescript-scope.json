@@ -1,0 +1,45 @@
+{
+  "scope": [
+    "app/game/producedBodyStudies.ts",
+    "app/game/ProducedBodyStudy.tsx",
+    "app/game/HunterLookBasics.tsx",
+    "types/clan-war-v120-css.d.ts"
+  ],
+  "configuration": "Installed TypeScript with repository tsconfig compilerOptions; scoped roots and reachable dependencies",
+  "diagnosticCount": 0,
+  "diagnostics": "",
+  "sourceInputs": [
+    {
+      "file": "app/game/producedBodyStudies.ts",
+      "sha256": "d16d2024f21e67ee394551e11d028f52d3488321df2418508aa1b563a51e4b96"
+    },
+    {
+      "file": "app/game/ProducedBodyStudy.tsx",
+      "sha256": "2e3902dab07c4c9b32964f84ba03de829e41524e7f974d1b25412f0c426c8612"
+    },
+    {
+      "file": "app/game/HunterLookBasics.tsx",
+      "sha256": "9f7607e689db12ea86cd358d260d4d8b5b8b199f377a831e9a94549df0a01510"
+    },
+    {
+      "file": "types/clan-war-v120-css.d.ts",
+      "sha256": "8c55e3a1451a8dce764607b62700191fdec821ba444861c74e54a7d669b8d466"
+    },
+    {
+      "file": "app/game/hunterMorphologyProfilesV185.ts",
+      "sha256": "9d96318601b3638b7f992cf04ac71ab4be9eea24d0f7a0c3fd24610777712e61"
+    },
+    {
+      "file": "app/game/phgCustomizationReferencesV177.ts",
+      "sha256": "a4452b71dc1c2b3d0463c98cb0a010a968e2ad5a46a1cb1bf914e6fd8c00c993"
+    },
+    {
+      "file": "app/game/types.ts",
+      "sha256": "e30bef7302d7136cbd6210eb79b0e5ab0b81384033a333e97d50413beebf599c"
+    },
+    {
+      "file": "app/game/data/producedBodyStudies.json",
+      "sha256": "e9585296c9c5ef2ca952d64b01455fa8f58ae8aa0a483292428c57e4039fd8ec"
+    }
+  ]
+}

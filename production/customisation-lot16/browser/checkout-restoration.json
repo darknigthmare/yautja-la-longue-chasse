@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "completedAtUtc": "2026-12-05T08:11:09.185059+00:00",
+  "baseCommit": "45845eb08af6ce519908d1ceaf51d68af15e278c",
+  "reason": "The existing nocked-arrow image was omitted from the sparse working tree. Restore its exact committed bytes for real browser verification of the produced bow.",
+  "indexOrReferencesChanged": false,
+  "nativePixelsModified": false,
+  "files": [
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/arrow.webp",
+      "existedBefore": false,
+      "bytes": 3102,
+      "sha256": "6937c8dd8d5661506a3cbd8f65b281d096f3951828cfe24640b5c548dec5e16d",
+      "gitBlobSha": "fe64b014eb304dd79f6de0431fd0a021f2d70924",
+      "restoredByteIdentical": true
+    }
+  ]
+}

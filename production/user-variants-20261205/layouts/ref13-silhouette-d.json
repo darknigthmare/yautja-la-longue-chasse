@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 1,
+  "id": "ref13-silhouette-d",
+  "full": [
+    15,
+    16,
+    468,
+    940
+  ],
+  "body": [
+    490,
+    31,
+    461,
+    923
+  ],
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Masque rond argent à grille rouge",
+      "crop": [
+        989,
+        19,
+        181,
+        203
+      ],
+      "target": [
+        0.375862,
+        0.03139,
+        0.25977,
+        0.169283
+      ],
+      "nativePlacementRect": [
+        204,
+        70,
+        113,
+        151
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noirs",
+      "crop": [
+        1165,
+        17,
+        352,
+        218
+      ],
+      "target": [
+        0.037931,
+        0.012332,
+        0.914943,
+        0.311659
+      ],
+      "nativePlacementRect": [
+        57,
+        53,
+        398,
+        278
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière verte gauche image",
+      "crop": [
+        978,
+        235,
+        142,
+        146
+      ],
+      "target": [
+        0.104598,
+        0.169283,
+        0.28046,
+        0.14574
+      ],
+      "nativePlacementRect": [
+        86,
+        193,
+        122,
+        130
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière verte droite image",
+      "crop": [
+        1333,
+        235,
+        167,
+        154
+      ],
+      "target": [
+        0.614943,
+        0.165919,
+        0.289655,
+        0.149103
+      ],
+      "nativePlacementRect": [
+        308,
+        190,
+        126,
+        133
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron vert gris",
+      "crop": [
+        1115,
+        218,
+        216,
+        243
+      ],
+      "target": [
+        0.295402,
+        0.197309,
+        0.43908,
+        0.207399
+      ],
+      "nativePlacementRect": [
+        169,
+        218,
+        191,
+        185
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche image",
+      "crop": [
+        979,
+        395,
+        121,
+        160
+      ],
+      "target": [
+        0.027766,
+        0.346085,
+        0.155962,
+        0.136305
+      ],
+      "nativePlacementRect": [
+        38,
+        344,
+        97,
+        135
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit image",
+      "crop": [
+        1338,
+        393,
+        119,
+        160
+      ],
+      "target": [
+        0.803298,
+        0.349152,
+        0.152024,
+        0.13914
+      ],
+      "nativePlacementRect": [
+        375,
+        347,
+        96,
+        137
+      ]
+    },
+    {
+      "slot": "loincloth",
+      "name": "Pagne olive",
+      "crop": [
+        1138,
+        459,
+        164,
+        203
+      ],
+      "target": [
+        0.403448,
+        0.455157,
+        0.209195,
+        0.176009
+      ],
+      "nativePlacementRect": [
+        216,
+        448,
+        91,
+        157
+      ]
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère argent gauche image",
+      "crop": [
+        1058,
+        551,
+        109,
+        105
+      ],
+      "target": [
+        0.21954,
+        0.640135,
+        0.193103,
+        0.105381
+      ],
+      "nativePlacementRect": [
+        136,
+        613,
+        84,
+        94
+      ]
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère argent droite image",
+      "crop": [
+        1276,
+        551,
+        110,
+        105
+      ],
+      "target": [
+        0.591954,
+        0.640135,
+        0.195402,
+        0.105381
+      ],
+      "nativePlacementRect": [
+        298,
+        613,
+        85,
+        94
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière verte gauche image",
+      "crop": [
+        1047,
+        652,
+        123,
+        193
+      ],
+      "target": [
+        0.200985,
+        0.724944,
+        0.163547,
+        0.205941
+      ],
+      "nativePlacementRect": [
+        117,
+        685,
+        93,
+        191
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière verte droite image",
+      "crop": [
+        1269,
+        651,
+        126,
+        194
+      ],
+      "target": [
+        0.630765,
+        0.725226,
+        0.172953,
+        0.205377
+      ],
+      "nativePlacementRect": [
+        304,
+        685,
+        97,
+        191
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinturon blindé vert visible",
+      "crop": [
+        170,
+        390,
+        185,
+        65
+      ],
+      "polygon": [
+        [
+          176,
+          391
+        ],
+        [
+          208,
+          400
+        ],
+        [
+          233,
+          403
+        ],
+        [
+          250,
+          396
+        ],
+        [
+          281,
+          398
+        ],
+        [
+          295,
+          405
+        ],
+        [
+          323,
+          398
+        ],
+        [
+          341,
+          391
+        ],
+        [
+          351,
+          425
+        ],
+        [
+          350,
+          436
+        ],
+        [
+          324,
+          431
+        ],
+        [
+          305,
+          444
+        ],
+        [
+          279,
+          449
+        ],
+        [
+          261,
+          454
+        ],
+        [
+          244,
+          451
+        ],
+        [
+          222,
+          439
+        ],
+        [
+          204,
+          436
+        ],
+        [
+          173,
+          437
+        ],
+        [
+          171,
+          425
+        ]
+      ],
+      "rotationDegrees": 0,
+      "target": [
+        0.297701,
+        0.390135,
+        0.425287,
+        0.070628
+      ],
+      "nativePlacementRect": [
+        170,
+        390,
+        185,
+        63
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Plaques de hanche vertes gauche image",
+      "crop": [
+        130,
+        434,
+        86,
+        180
+      ],
+      "polygon": [
+        [
+          184,
+          435
+        ],
+        [
+          204,
+          436
+        ],
+        [
+          199,
+          450
+        ],
+        [
+          189,
+          465
+        ],
+        [
+          184,
+          472
+        ],
+        [
+          192,
+          485
+        ],
+        [
+          185,
+          498
+        ],
+        [
+          179,
+          510
+        ],
+        [
+          173,
+          520
+        ],
+        [
+          185,
+          536
+        ],
+        [
+          180,
+          548
+        ],
+        [
+          173,
+          558
+        ],
+        [
+          164,
+          565
+        ],
+        [
+          155,
+          574
+        ],
+        [
+          146,
+          586
+        ],
+        [
+          140,
+          600
+        ],
+        [
+          138,
+          583
+        ],
+        [
+          140,
+          564
+        ],
+        [
+          137,
+          547
+        ],
+        [
+          136,
+          536
+        ],
+        [
+          146,
+          511
+        ],
+        [
+          150,
+          500
+        ],
+        [
+          136,
+          500
+        ],
+        [
+          147,
+          479
+        ],
+        [
+          160,
+          457
+        ],
+        [
+          143,
+          454
+        ]
+      ],
+      "rotationDegrees": 0,
+      "target": [
+        0.217241,
+        0.442825,
+        0.17931,
+        0.195067
+      ],
+      "nativePlacementRect": [
+        135,
+        437,
+        78,
+        174
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Plaques de hanche vertes droite image",
+      "crop": [
+        300,
+        434,
+        86,
+        180
+      ],
+      "polygon": [
+        [
+          332,
+          435
+        ],
+        [
+          312,
+          436
+        ],
+        [
+          317,
+          450
+        ],
+        [
+          327,
+          465
+        ],
+        [
+          332,
+          472
+        ],
+        [
+          324,
+          485
+        ],
+        [
+          331,
+          498
+        ],
+        [
+          337,
+          510
+        ],
+        [
+          343,
+          520
+        ],
+        [
+          331,
+          536
+        ],
+        [
+          336,
+          548
+        ],
+        [
+          343,
+          558
+        ],
+        [
+          352,
+          565
+        ],
+        [
+          361,
+          574
+        ],
+        [
+          370,
+          586
+        ],
+        [
+          376,
+          600
+        ],
+        [
+          378,
+          583
+        ],
+        [
+          376,
+          564
+        ],
+        [
+          379,
+          547
+        ],
+        [
+          380,
+          536
+        ],
+        [
+          370,
+          511
+        ],
+        [
+          366,
+          500
+        ],
+        [
+          380,
+          500
+        ],
+        [
+          369,
+          479
+        ],
+        [
+          356,
+          457
+        ],
+        [
+          373,
+          454
+        ]
+      ],
+      "rotationDegrees": 0,
+      "target": [
+        0.612644,
+        0.442825,
+        0.17931,
+        0.195067
+      ],
+      "nativePlacementRect": [
+        307,
+        437,
+        78,
+        174
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Canon dorsal unique",
+      "type": "plasma-caster",
+      "crop": [
+        1033,
+        848,
+        174,
+        166
+      ],
+      "pivot": [
+        0.4,
+        0.8
+      ],
+      "rotationDegrees": 0,
+      "muzzle": [
+        0.94,
+        0.22
+      ],
+      "flipX": false
+    },
+    {
+      "name": "Petite lame de poignet",
+      "type": "wristblades",
+      "crop": [
+        1268,
+        917,
+        171,
+        62
+      ],
+      "pivot": [
+        0.16,
+        0.53
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "notes": [
+    "Pieds et bas des jambes reconstruits, absents du cadrage source.",
+    "La petite arme de poignet est peu lisible dans source; forme reconstruite.",
+    "Ceinturon et flancs ajoutés par détourage polygonal des pixels visibles du personnage équipé; aucun pixel caché reconstitué. Pagne désormais indépendant."
+  ],
+  "sourceSheet": "generated/ref13-silhouette-d-kit.png",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "cropCoordinateSystem": "absolute sheet pixels; polygon vertices also absolute",
+  "targetCoordinateSystem": "normalized to underlying body content bounds",
+  "reviewed": true,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "placementReview": "2026-12-05: bounded to observed equipped native positions; source artwork unchanged."
+}

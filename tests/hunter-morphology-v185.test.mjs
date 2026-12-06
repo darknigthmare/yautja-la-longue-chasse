@@ -128,9 +128,17 @@ test("V185 adds 37 individually sourced NECA parts and preserves the 362 earlier
 
 test("V185 morphology filter includes the earlier compatible NECA gear, not just duplicate new entries", () => {
   const all = api.HUNTER_OFFICIAL_VARIANTS_V181;
-  for (const p of api.HUNTER_MORPHOLOGY_PROFILES_V185) {
+  const historicalProfileIds = new Set(readFileSync(root + "docs/customisation-yautja-v185-morphology-profiles.csv", "utf8")
+    .trimEnd().split(/\r?\n/).slice(1).map(row => row.match(/^"([^"]+)"/)?.[1]));
+  assert.equal(historicalProfileIds.size, 19, "the historical V185/V186 source ledger remains intact");
+  const historicalProfiles = api.HUNTER_MORPHOLOGY_PROFILES_V185.filter(profile => historicalProfileIds.has(profile.id));
+  assert.deepEqual(historicalProfiles.map(profile => profile.id).sort(), [...historicalProfileIds].sort(),
+    "all 19 historical identities remain present, not only the surviving subset");
+  for (const p of historicalProfiles) {
     assert(all.some(part => api.hunterPartMatchesMorphologyV185(part, p.id)), p.id);
   }
+  assert(!all.some(part => api.hunterPartMatchesMorphologyV185(part, "elder-greyback-screen")),
+    "a new dedicated body study does not invent an identity for old generic Elder or PHG parts");
   const oldViper = all.find(p => p.id === "v182-viper-bras-gauche-viper-gauntlet-lame-gauche");
   assert(oldViper);
   assert(api.hunterPartMatchesMorphologyV185(oldViper, "viper-serpent-clan"));

@@ -18,6 +18,8 @@ import { DECAL_FIELDS_V133, DECAL_ZONES_V133, yautjaDecalV133 } from "./yautjaDe
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import BiomaskEditions from "./BiomaskEditions";
 import BiomaskArchive from "./BiomaskArchive";
+import ProducedBodyStudy from "./ProducedBodyStudy";
+import UserHunterVariantEditor from "./UserHunterVariantEditor";
 import styles from "./HunterLookBasics.module.css";
 
 interface LookOption<Id> {
@@ -28,6 +30,7 @@ interface LookOption<Id> {
 
 interface HunterLookBasicsProps {
   appearance: HunterAppearance;
+  loadout?: import("./types").Loadout;
   trainingPreview?: boolean;
   skinOptions: readonly LookOption<HunterAppearance["skinId"]>[];
   onChange: (appearance: HunterAppearance, field: HunterLookField) => void;
@@ -74,8 +77,9 @@ function LookSelect<Id extends string | null>({
 }
 
 
-type DrawerId = "body" | "lineage" | "dreads" | "skin" | "face" | "mask" | "armor" | "back" | "cyber" | "assemblies";
+type DrawerId = "body" | "lineage" | "dreads" | "skin" | "face" | "mask" | "armor" | "back" | "cyber" | "assemblies" | "variants";
 const DRAWERS: readonly { id: DrawerId; glyph: string; label: string }[] = [
+  { id: "variants", glyph: "⌘", label: "Variantes" },
   { id: "body", glyph: "⟟", label: "Corps" },
   { id: "lineage", glyph: "⌬", label: "Lignée" },
   { id: "dreads", glyph: "⫶", label: "Dreads" },
@@ -99,7 +103,7 @@ function Hint({ children, label = "Aide" }: { children: ReactNode; label?: strin
 
 export default function HunterLookBasics({
   appearance, trainingPreview = false, skinOptions, onChange, armorName, disabled = false, assemblyProgressV188,
-  onInspectFace, onInspectRear, editorLinks,
+  onInspectFace, onInspectRear, editorLinks, loadout,
 }: HunterLookBasicsProps) {
   const headingId = useId();
   const choose = <Key extends HunterLookField>(field: Key, value: HunterAppearance[Key]) => {
@@ -132,6 +136,7 @@ export default function HunterLookBasics({
   const [drawer, setDrawer] = useState<DrawerId>("body");
   const tabIds = useId();
   const modified: Partial<Record<DrawerId, boolean>> = {
+    variants: Boolean(appearance.userVariant),
     body: Boolean(appearance.bodyBuildIdV180),
     lineage: Boolean(appearance.morphologyProfileIdV185),
     dreads: Boolean(appearance.dreadAdornmentIdV180) || hunterLookToneOverridden(appearance, "dreadTintId"),
@@ -181,6 +186,8 @@ export default function HunterLookBasics({
         </button>)}
       </nav>
       <div className={styles.drawerHost}>
+        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance} loadout={loadout}
+          disabled={disabled} onChange={next => onChange(next, "userVariant")} />)}
         {panel("body", "Anatomie et corpulence", <>
           {trainingPreview && <TrainingPortraitV214 appearance={appearance} />}
           <LookSelect label="Gabarit anatomique" value={appearance.bodyMorphId}
@@ -191,6 +198,7 @@ export default function HunterLookBasics({
             ? appearance.bodyBuildIdV180 : "balanced"}
             options={selectedBuild}
             onSelect={value => choose("bodyBuildIdV180", value)} />
+          <ProducedBodyStudy appearance={appearance} />
         </>, <Hint><p>Jeune sang, ancien et chasseresse désignent des silhouettes, pas des sous-espèces biologiques.
           Les nouvelles corpulences demandent des volumes de rig et armures adaptés.</p></Hint>)}
 

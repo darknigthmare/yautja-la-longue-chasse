@@ -1,0 +1,1110 @@
+{
+  "variant": {
+    "id": "ref19-ancient",
+    "name": "Ancient Predator — légende de la planche",
+    "referenceId": "ref-19",
+    "description": "Longs brins/dreadlocks blancs; Tête claire à crête de pointes; Plastron et pagne clairs, nombreux trophées.",
+    "fullBodySrc": "/assets/user-variants/ref19-ancient/full.png",
+    "referenceSrc": "/assets/user-variants/ref-19.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 92.09371,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 74.14056,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 59.45163,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 163.90629,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 181.85944,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 196.54837,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 108.41475,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 95.35792,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 88.8295,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 147.58525,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 160.64208,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 167.1705,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 414 : cinq personnages de 200–250 px de haut ; silhouettes lisibles, détails d’équipement très réduits. Parties cachées/reconstituées : Pointes d’armes au bord droit, Détails des trophées et du casque, Dos. La tête et la disposition de trophées sont reconstruites depuis une vignette de faible résolution.; Correction visuelle finale 2026-12-05 : dreadlocks blanches régénérées en module séparé à ouverture faciale large, tête et crête lisibles ; ordre avant élimine le raccord horizontal au cou. Source historique conservée.; Segmentation finale : les bords externes des cuisses restent liés aux cuisses, frontière latérale des mains bornée à 0,20 ; aucun pixel source supprimé.",
+    "defaultPartIds": [
+      "ref19-ancient-head",
+      "ref19-ancient-torso",
+      "ref19-ancient-pelvis",
+      "ref19-ancient-upper-arm-back",
+      "ref19-ancient-upper-arm-front",
+      "ref19-ancient-forearm-back",
+      "ref19-ancient-forearm-front",
+      "ref19-ancient-hand-back",
+      "ref19-ancient-hand-front",
+      "ref19-ancient-thigh-back",
+      "ref19-ancient-thigh-front",
+      "ref19-ancient-shin-back",
+      "ref19-ancient-shin-front",
+      "ref19-ancient-foot-back",
+      "ref19-ancient-foot-front",
+      "ref19-ancient-dreads",
+      "ref19-ancient-shoulder-back",
+      "ref19-ancient-shoulder-front",
+      "ref19-ancient-chest",
+      "ref19-ancient-gauntlet-back",
+      "ref19-ancient-gauntlet-front",
+      "ref19-ancient-belt",
+      "ref19-ancient-thigh-armor-back",
+      "ref19-ancient-thigh-armor-front",
+      "ref19-ancient-knee-back",
+      "ref19-ancient-knee-front",
+      "ref19-ancient-greave-back",
+      "ref19-ancient-greave-front"
+    ],
+    "weaponEntryIds": [
+      "user-ref19-ancient-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref19-ancient-head",
+      "variantId": "ref19-ancient",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref19-ancient/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 85.71367,
+        "y": 24.0,
+        "width": 86.79826,
+        "height": 77.52495
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-torso",
+      "variantId": "ref19-ancient",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref19-ancient/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 80.14967,
+        "y": 77.04338,
+        "width": 96.07158,
+        "height": 117.95662
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-pelvis",
+      "variantId": "ref19-ancient",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref19-ancient/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 90.53579,
+        "y": 156.79393,
+        "width": 77.15401,
+        "height": 148.00217
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-upper-arm-back",
+      "variantId": "ref19-ancient",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref19-ancient/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 60.49024,
+        "y": 88.91323,
+        "width": 44.141,
+        "height": 70.84816
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-upper-arm-front",
+      "variantId": "ref19-ancient",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref19-ancient/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 151.7397,
+        "y": 88.91323,
+        "width": 44.88286,
+        "height": 70.84816
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-forearm-back",
+      "variantId": "ref19-ancient",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref19-ancient/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 49.36226,
+        "y": 138.24729,
+        "width": 37.83514,
+        "height": 64.17137
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-forearm-front",
+      "variantId": "ref19-ancient",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref19-ancient/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 169.9154,
+        "y": 138.24729,
+        "width": 36.72234,
+        "height": 64.17137
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-hand-back",
+      "variantId": "ref19-ancient",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref19-ancient/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 46.39479,
+        "y": 187.95228,
+        "width": 28.19089,
+        "height": 40.43167
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-hand-front",
+      "variantId": "ref19-ancient",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref19-ancient/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 181.41432,
+        "y": 187.95228,
+        "width": 28.19089,
+        "height": 40.8026
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-thigh-back",
+      "variantId": "ref19-ancient",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref19-ancient/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 82.7462,
+        "y": 179.79176,
+        "width": 32.27115,
+        "height": 96.81345
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-thigh-front",
+      "variantId": "ref19-ancient",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref19-ancient/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.98265,
+        "y": 179.79176,
+        "width": 33.38395,
+        "height": 96.81345
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-shin-back",
+      "variantId": "ref19-ancient",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref19-ancient/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 73.10195,
+        "y": 250.63991,
+        "width": 41.9154,
+        "height": 100.52278
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-shin-front",
+      "variantId": "ref19-ancient",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref19-ancient/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 140.98265,
+        "y": 250.63991,
+        "width": 43.77007,
+        "height": 100.52278
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-foot-back",
+      "variantId": "ref19-ancient",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref19-ancient/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 57.15184,
+        "y": 333.35792,
+        "width": 41.54447,
+        "height": 32.64208
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-foot-front",
+      "variantId": "ref19-ancient",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref19-ancient/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 158.78742,
+        "y": 333.35792,
+        "width": 41.9154,
+        "height": 32.64208
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-ancient-dreads",
+      "variantId": "ref19-ancient",
+      "slot": "dreads",
+      "name": "Dreadlocks blanches à ouverture faciale dégagée",
+      "src": "/assets/user-variants/ref19-ancient/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 74.14056,
+        "y": 28.104,
+        "width": 107.71887,
+        "height": 119.7
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-shoulder-back",
+      "variantId": "ref19-ancient",
+      "slot": "shoulder-back",
+      "name": "Épaulière et trophée arrière",
+      "src": "/assets/user-variants/ref19-ancient/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 65.98004,
+        "y": 88.98,
+        "width": 40.8026,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-shoulder-front",
+      "variantId": "ref19-ancient",
+      "slot": "shoulder-front",
+      "name": "Épaulière et trophée avant",
+      "src": "/assets/user-variants/ref19-ancient/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 149.21735,
+        "y": 88.98,
+        "width": 40.8026,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-chest",
+      "variantId": "ref19-ancient",
+      "slot": "chest",
+      "name": "Plastron ancien",
+      "src": "/assets/user-variants/ref19-ancient/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 90.46161,
+        "y": 92.4,
+        "width": 75.07679,
+        "height": 87.21
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-gauntlet-back",
+      "variantId": "ref19-ancient",
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "src": "/assets/user-variants/ref19-ancient/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 42.78817,
+        "y": 145.2686,
+        "width": 46.38374,
+        "height": 58.42281
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-gauntlet-front",
+      "variantId": "ref19-ancient",
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "src": "/assets/user-variants/ref19-ancient/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 166.82809,
+        "y": 145.2686,
+        "width": 46.38374,
+        "height": 58.42281
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-belt",
+      "variantId": "ref19-ancient",
+      "slot": "belt",
+      "name": "Ceinture crânes et pagne",
+      "src": "/assets/user-variants/ref19-ancient/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 85.56529,
+        "y": 171.06,
+        "width": 84.86941,
+        "height": 136.8
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-thigh-armor-back",
+      "variantId": "ref19-ancient",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard arrière",
+      "src": "/assets/user-variants/ref19-ancient/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 79.03688,
+        "y": 191.58,
+        "width": 34.27419,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-thigh-armor-front",
+      "variantId": "ref19-ancient",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard avant",
+      "src": "/assets/user-variants/ref19-ancient/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 142.68894,
+        "y": 191.58,
+        "width": 34.27419,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-knee-back",
+      "variantId": "ref19-ancient",
+      "slot": "knee-back",
+      "name": "Genouillère arrière",
+      "src": "/assets/user-variants/ref19-ancient/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 79.85293,
+        "y": 256.56,
+        "width": 32.64208,
+        "height": 34.2
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-knee-front",
+      "variantId": "ref19-ancient",
+      "slot": "knee-front",
+      "name": "Genouillère avant",
+      "src": "/assets/user-variants/ref19-ancient/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 143.50499,
+        "y": 256.56,
+        "width": 32.64208,
+        "height": 34.2
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-greave-back",
+      "variantId": "ref19-ancient",
+      "slot": "greave-back",
+      "name": "Grève arrière",
+      "src": "/assets/user-variants/ref19-ancient/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 72.16752,
+        "y": 280.05259,
+        "width": 46.3808,
+        "height": 65.87482
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-ancient-greave-front",
+      "variantId": "ref19-ancient",
+      "slot": "greave-front",
+      "name": "Grève avant",
+      "src": "/assets/user-variants/ref19-ancient/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 137.45168,
+        "y": 280.05259,
+        "width": 46.3808,
+        "height": 65.87482
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref19-ancient-weapon-1",
+      "label": "Longues doubles lames Ancient · Ancient Predator — légende de la planche",
+      "family": "wristblades",
+      "character": "Ancient Predator — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-ancient-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref19-ancient-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref19-ancient-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-ancient-weapon-1.png",
+      "width": 370,
+      "height": 61,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 367,
+        "height": 60
+      },
+      "pivot": {
+        "x": 40.7,
+        "y": 30.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 110,
+        "rotationDegrees": 68,
+        "status": "working-placement"
+      },
+      "sha256": "4c758f30245ae62905ef629a7f9b6c1382c7ed429fa1750fd7637db0d73d39aa",
+      "bytes": 39203,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "ref19-ancient",
+    "sourceKitSha256": "6af701784e2aa34c24b5bd62f0e05c25cc1432a78504b70b1c95758c17fbe799",
+    "equipmentSources": {
+      "generated/ref19-ancient-dreads-v2.png": "49575516f8f15ada6bed1328800865c9951774dc8ea48cdb0be44f2abf34b732"
+    },
+    "fullCrop": [
+      23,
+      19,
+      434,
+      925
+    ],
+    "bodyCrop": [
+      482,
+      21,
+      440,
+      922
+    ],
+    "sourceBodySize": [
+      440,
+      922
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 13,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref19-ancient/head.png",
+        "width": 234,
+        "height": 209,
+        "sha256": "72ec68178cc65adb850fb41b59d5c3f5625c6be96ae2289fea03c06602a97bf6",
+        "bytes": 59211,
+        "visiblePixels": 20107,
+        "transparentPixels": 28799,
+        "bounds": [
+          0,
+          0,
+          234,
+          209
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/torso.png",
+        "width": 259,
+        "height": 318,
+        "sha256": "9f0cef108e1bbf012381fe070eb43630002e3d45bd7df313b564660a242473dd",
+        "bytes": 129571,
+        "visiblePixels": 48436,
+        "transparentPixels": 33926,
+        "bounds": [
+          0,
+          0,
+          259,
+          318
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/pelvis.png",
+        "width": 208,
+        "height": 399,
+        "sha256": "7f243b54ac731dafe09839dc800d2ec8274e364a7318e8344944f81325b0b990",
+        "bytes": 91806,
+        "visiblePixels": 34983,
+        "transparentPixels": 48009,
+        "bounds": [
+          0,
+          0,
+          208,
+          399
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/upper-arm-back.png",
+        "width": 119,
+        "height": 191,
+        "sha256": "8e64f72f28986e20023f2f521375c1646cb8a9f699a4b4e2736cdf2cc958d7a6",
+        "bytes": 29978,
+        "visiblePixels": 10433,
+        "transparentPixels": 12296,
+        "bounds": [
+          0,
+          0,
+          119,
+          191
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/upper-arm-front.png",
+        "width": 121,
+        "height": 191,
+        "sha256": "5cdc39a6ebe7bb20004437ab10a35a8be9573620cb7b1dcb6aaf774ffe6df9c5",
+        "bytes": 32424,
+        "visiblePixels": 11047,
+        "transparentPixels": 12064,
+        "bounds": [
+          0,
+          0,
+          121,
+          191
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/forearm-back.png",
+        "width": 102,
+        "height": 173,
+        "sha256": "6638e7f90cddcc847f7e895717c675b1f6641fe6f007783992e8a2f4bead2709",
+        "bytes": 25106,
+        "visiblePixels": 8465,
+        "transparentPixels": 9181,
+        "bounds": [
+          0,
+          0,
+          102,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/forearm-front.png",
+        "width": 99,
+        "height": 173,
+        "sha256": "c2ca486410417bd454be2aa850004e65c72ca24be9572e72018061e5379e584f",
+        "bytes": 25078,
+        "visiblePixels": 8427,
+        "transparentPixels": 8700,
+        "bounds": [
+          0,
+          0,
+          99,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/hand-back.png",
+        "width": 76,
+        "height": 109,
+        "sha256": "fec6a64ddea2d551afbb7805640df5c636a9f3a4ec9f9f7d6dcfd9ae27d5c031",
+        "bytes": 14110,
+        "visiblePixels": 4385,
+        "transparentPixels": 3899,
+        "bounds": [
+          0,
+          0,
+          76,
+          109
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/hand-front.png",
+        "width": 76,
+        "height": 110,
+        "sha256": "764616788945b1af7b21d3269fe3c9f403205f2a9efb2db7a349b823b91cc8e2",
+        "bytes": 14041,
+        "visiblePixels": 4399,
+        "transparentPixels": 3961,
+        "bounds": [
+          0,
+          0,
+          76,
+          110
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/thigh-back.png",
+        "width": 87,
+        "height": 261,
+        "sha256": "ff37d6a993d78b02ac26405b9f1e75dd09a46cb7a53b496d2b3a6b99e4d9918a",
+        "bytes": 46585,
+        "visiblePixels": 18013,
+        "transparentPixels": 4694,
+        "bounds": [
+          0,
+          0,
+          87,
+          261
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/thigh-front.png",
+        "width": 90,
+        "height": 261,
+        "sha256": "fa20fcfe7d46d1d3c0f692e6f5b86cb2e3add1db7e802359aedad1906205359c",
+        "bytes": 48708,
+        "visiblePixels": 19214,
+        "transparentPixels": 4276,
+        "bounds": [
+          0,
+          0,
+          90,
+          261
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/shin-back.png",
+        "width": 113,
+        "height": 271,
+        "sha256": "2094a0b520a33eddb08071565bfe559d9ad1ee19cd1bb81e3df0f4689e35e1ff",
+        "bytes": 47664,
+        "visiblePixels": 17461,
+        "transparentPixels": 13162,
+        "bounds": [
+          0,
+          0,
+          113,
+          271
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/shin-front.png",
+        "width": 118,
+        "height": 271,
+        "sha256": "111e66011e5b875f709da15710254971da72372a7e18bebb5c79a272406ec5e0",
+        "bytes": 48467,
+        "visiblePixels": 17723,
+        "transparentPixels": 14255,
+        "bounds": [
+          0,
+          0,
+          118,
+          271
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/foot-back.png",
+        "width": 112,
+        "height": 88,
+        "sha256": "890d4b60eef2a110ce22de884c216d3d934dbd557a69ed028ae6ea139b1cb304",
+        "bytes": 18716,
+        "visiblePixels": 6346,
+        "transparentPixels": 3510,
+        "bounds": [
+          0,
+          0,
+          112,
+          88
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/foot-front.png",
+        "width": 113,
+        "height": 88,
+        "sha256": "ae8c94029e05af2ddaa8145ab33c0ccf0916c88e0f80699bf4cb2f871d61012b",
+        "bytes": 18995,
+        "visiblePixels": 6354,
+        "transparentPixels": 3590,
+        "bounds": [
+          0,
+          0,
+          113,
+          88
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/dreads.png",
+        "width": 1330,
+        "height": 1160,
+        "sha256": "b82668cec306981450146a49e35032fbde6b80aeda0e2ed043f541c9be055ff6",
+        "bytes": 1155783,
+        "visiblePixels": 482416,
+        "transparentPixels": 1060384,
+        "bounds": [
+          0,
+          0,
+          1330,
+          1160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/shoulder-back.png",
+        "width": 137,
+        "height": 222,
+        "sha256": "9db0eab664dc1a1746bd8d248bba56850b8a7d037a2611f875ffbbc863a4e31d",
+        "bytes": 53013,
+        "visiblePixels": 17766,
+        "transparentPixels": 12648,
+        "bounds": [
+          0,
+          0,
+          137,
+          222
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/shoulder-front.png",
+        "width": 142,
+        "height": 221,
+        "sha256": "5805508bfb90a8149b80f8f5888fad90a02d689fb7a155ffdf558cb0344bde80",
+        "bytes": 55307,
+        "visiblePixels": 18193,
+        "transparentPixels": 13189,
+        "bounds": [
+          0,
+          0,
+          142,
+          221
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/chest.png",
+        "width": 190,
+        "height": 207,
+        "sha256": "a84b7737a1b4c5f2691e6bba8006d2bf2048ecb9320730f792f032febaac3397",
+        "bytes": 86440,
+        "visiblePixels": 31395,
+        "transparentPixels": 7935,
+        "bounds": [
+          0,
+          0,
+          190,
+          207
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/gauntlet-back.png",
+        "width": 133,
+        "height": 179,
+        "sha256": "eeb4775f81da81084d7ebcc46ec4a210b48d76082ab8b2a9e793d8a8551fd7a0",
+        "bytes": 33151,
+        "visiblePixels": 10856,
+        "transparentPixels": 12951,
+        "bounds": [
+          8,
+          10,
+          124,
+          166
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/gauntlet-front.png",
+        "width": 135,
+        "height": 180,
+        "sha256": "0ec837efaa7bfc81ad0f3ac289b115ff2563930c0c6cca8ed2ade73e21829cc2",
+        "bytes": 33385,
+        "visiblePixels": 10921,
+        "transparentPixels": 13379,
+        "bounds": [
+          10,
+          10,
+          126,
+          166
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/belt.png",
+        "width": 210,
+        "height": 414,
+        "sha256": "9345b7359cd5b04e40e5f10031ff6a7a49404f74bcba44eb9f3a086e037712e7",
+        "bytes": 129929,
+        "visiblePixels": 47625,
+        "transparentPixels": 39315,
+        "bounds": [
+          0,
+          0,
+          210,
+          414
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/thigh-armor-back.png",
+        "width": 84,
+        "height": 128,
+        "sha256": "18a83a4169e1673929c29cee38c598975f29fa1e7478bed7f10248052c6f3d88",
+        "bytes": 22136,
+        "visiblePixels": 7744,
+        "transparentPixels": 3008,
+        "bounds": [
+          0,
+          0,
+          84,
+          128
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/thigh-armor-front.png",
+        "width": 82,
+        "height": 128,
+        "sha256": "2ae8fd6b28e4a388921ca982290f2de67b240007573adc28acd8fcdc87d95e1f",
+        "bytes": 21991,
+        "visiblePixels": 7521,
+        "transparentPixels": 2975,
+        "bounds": [
+          0,
+          0,
+          82,
+          128
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/knee-back.png",
+        "width": 95,
+        "height": 94,
+        "sha256": "e53267ca74f8c67fa3f153e2a7ed3c51d47826612e4497d3b5b7d36e93b024dc",
+        "bytes": 19031,
+        "visiblePixels": 6458,
+        "transparentPixels": 2472,
+        "bounds": [
+          0,
+          0,
+          95,
+          94
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/knee-front.png",
+        "width": 95,
+        "height": 94,
+        "sha256": "5b886d2a81b0d38f1e18a3bd7259efe2618f426db9ad11dd361cffdc354f1687",
+        "bytes": 18996,
+        "visiblePixels": 6494,
+        "transparentPixels": 2436,
+        "bounds": [
+          0,
+          0,
+          95,
+          94
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/greave-back.png",
+        "width": 128,
+        "height": 198,
+        "sha256": "f4f396c13e5f8d77235cd2acbcb61eeca269a5020506fd6cb181c4f7379c472a",
+        "bytes": 38957,
+        "visiblePixels": 14061,
+        "transparentPixels": 11283,
+        "bounds": [
+          13,
+          3,
+          125,
+          193
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/greave-front.png",
+        "width": 129,
+        "height": 199,
+        "sha256": "354ba63e18c8058958cc1444a3564c8022a22934a7cc3f74cbce21569742b92a",
+        "bytes": 39178,
+        "visiblePixels": 14085,
+        "transparentPixels": 11586,
+        "bounds": [
+          4,
+          3,
+          114,
+          194
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-ancient/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "17ca0a3cb191271e204f76b4fdb8a8386ed68cc3496827b14bf41a3e044c7e80",
+        "bytes": 1334761,
+        "visiblePixels": 523482,
+        "transparentPixels": 1049382,
+        "bounds": [
+          180,
+          96,
+          844,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref19-ancient-weapon-1.png",
+        "width": 370,
+        "height": 61,
+        "sha256": "4c758f30245ae62905ef629a7f9b6c1382c7ed429fa1750fd7637db0d73d39aa",
+        "bytes": 39203,
+        "visiblePixels": 14307,
+        "transparentPixels": 8263,
+        "bounds": [
+          0,
+          0,
+          370,
+          61
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.2
+  }
+}

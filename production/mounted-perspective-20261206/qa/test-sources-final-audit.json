@@ -1,0 +1,298 @@
+{
+  "status": "PASS",
+  "baseline": "6233a9b826bc65370723bf92f56c7c5144b37f87",
+  "scope": "Final source audit after the complete rerun required by the isolated per-part mounted-profile crossfade. This file records evidence; it does not run or add tests.",
+  "authoritativeGate": "production/mounted-perspective-20261206/qa/tests.json",
+  "authoritativeGateSha256": "64d50c44c8758454c1166ff9634843f78352607fb404e0806dc6a9767f4cd237",
+  "testCommand": "production/mounted-perspective-20261206/qa/test-command.json",
+  "testCommandSha256": "a3b62969c8a8f69e8625c11e7aa01ecf3352336ee4f023c296f32d1be92d9ddc",
+  "testCounts": {
+    "tests": 172,
+    "suites": 0,
+    "pass": 172,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "uniqueTestFiles": 22,
+  "sourceUniverse": {
+    "snapshot": "production/mounted-perspective-20261206/qa/test-sources-final.json",
+    "files": 4477,
+    "categories": {
+      "appGame": 1933,
+      "tests": 1432,
+      "scripts": 1021,
+      "runtimePngs": 86,
+      "accessoryPngs": 78,
+      "profilePngs": 8
+    },
+    "definition": "production/mounted-perspective-20261206/qa/test-hash-scope.json",
+    "definitionSha256": "45d942c8a54499f95d5f09dcccbbd5512ade4d2085f9401e658192644eed7c3e",
+    "sha256": "1b4d923196082e159daf5eadaa1d68287c08b88619152e508feb80a6c2aea119"
+  },
+  "changesDuringAuthoritativeSuite": [],
+  "changesSinceAuthoritativeSuite": [],
+  "exceptions": [],
+  "criticalInvariant": "Every app/game source and data file, every test/fixture, and all 86 runtime PNGs remain equal to the latest successful test snapshot. There are no permitted exceptions in these groups.",
+  "finalChecks": {
+    "tests": {
+      "status": "PASS",
+      "passed": 172,
+      "total": 172,
+      "uniqueFiles": 22
+    },
+    "eslint": {
+      "status": "PASS",
+      "checkedFiles": 23,
+      "errors": 0,
+      "warnings": 0,
+      "ignored": []
+    },
+    "typescript": {
+      "status": "PASS",
+      "sourceFiles": 1239,
+      "diagnostics": 0,
+      "roots": 9
+    },
+    "nativeBrowser": {
+      "status": "PASS",
+      "observations": 14,
+      "captures": 11
+    },
+    "mountedProfileBrowser": {
+      "status": "PASS",
+      "checks": 9,
+      "frameCases": 120,
+      "captures": 20
+    },
+    "mountedAnimationBrowser": {
+      "status": "PASS",
+      "checks": 47
+    }
+  },
+  "evidenceSourceAudits": [
+    {
+      "path": "production/mounted-perspective-20261206/qa/typescript.json",
+      "sha256": "ef4c0178b5c5c87c60ee99dc492e47dcc338a01949e6f6c56defa75e331d42b9",
+      "status": "PASS",
+      "hashMaps": [
+        "sourceHashes"
+      ],
+      "checkedEntries": 9,
+      "mismatches": []
+    },
+    {
+      "path": "production/mounted-perspective-20261206/native-accessories/browser/report.json",
+      "sha256": "d189337b97abf1b287843d5986bda5a55f5f04ccb5c672ccdd53e98d588af033",
+      "status": "PASS",
+      "hashMaps": [
+        "sourceHashesAtStart",
+        "sourceHashesAtEnd"
+      ],
+      "checkedEntries": 22,
+      "mismatches": []
+    },
+    {
+      "path": "production/mounted-perspective-20261206/native-accessories/validation.json",
+      "sha256": "09e155fac5b3b15b1ca716a39b8f7cb43bd59e9b072206df32d5dc292b0f7935",
+      "status": "PASS_TARGETED_CHECKS",
+      "hashMaps": [
+        "sourceHashes"
+      ],
+      "checkedEntries": 15,
+      "mismatches": []
+    },
+    {
+      "path": "production/mounted-perspective-20261206/pose/final-profile/profile-report.json",
+      "sha256": "c8680f9e6e52a8fe40c105eb62f71b77f5a65699317c75ff971749ac24633e11",
+      "status": "PASS",
+      "hashMaps": [
+        "sourceHashes",
+        "finalSourceHashes"
+      ],
+      "checkedEntries": 44,
+      "mismatches": []
+    },
+    {
+      "path": "production/mounted-perspective-20261206/pose/final-animation/report.json",
+      "sha256": "b73d08b1ab2ade1a210a2e51b4c574153df55be766c3883ae3b297d7c91ef250",
+      "status": "PASS",
+      "hashMaps": [
+        "sourceHashes",
+        "finalSourceHashes"
+      ],
+      "checkedEntries": 48,
+      "mismatches": []
+    },
+    {
+      "path": "production/mounted-perspective-20261206/qa/eslint-sources-before.json",
+      "sha256": "80f18db2202707ec8e844716e49886d401465bf2af78908e2004f2e1e0ccd805",
+      "status": "HASH_SNAPSHOT",
+      "hashMaps": [
+        "root"
+      ],
+      "checkedEntries": 26,
+      "mismatches": []
+    },
+    {
+      "path": "production/mounted-perspective-20261206/qa/eslint-sources-after.json",
+      "sha256": "80f18db2202707ec8e844716e49886d401465bf2af78908e2004f2e1e0ccd805",
+      "status": "HASH_SNAPSHOT",
+      "hashMaps": [
+        "root"
+      ],
+      "checkedEntries": 26,
+      "mismatches": []
+    }
+  ],
+  "historicalGate": {
+    "path": "production/mounted-perspective-20261206/qa/before-profile-crossfade/",
+    "status": "Superseded by the full successful rerun; preserved byte-for-byte as intermediate evidence.",
+    "changesSinceHistoricalSnapshot": [
+      {
+        "path": "app/game/HunterRigPreview.tsx",
+        "before": "9a6557b5fc8976d49fc1e111f7f14aa56f75922504912f6005ff14ae51eec10d",
+        "after": "e32a986578a66909f6c06175f710c4b6e559178a93d06090d64a49925d74f1ee",
+        "classification": "runtime compositor correction; complete 22-file test suite, native browser, mounted browser, lint and TypeScript rerun"
+      },
+      {
+        "path": "production/mounted-perspective-20261206/qa/typecheck.cjs",
+        "before": "4de08d32569490709274778bc357f20b72918cc217f8ebae3e23dccc97ca85cd",
+        "after": null,
+        "classification": "verification runner rename from CommonJS to ESM; final TypeScript and lint rerun"
+      },
+      {
+        "path": "scripts/qa-mounted-body-profiles.mjs",
+        "before": "8a5c18ff431d2719238a1e91f850314b570d30c31a991e2a1017587b1f4e1afb",
+        "after": "b293e335a5996f05b21584bcc3ead7de0ecd0f1417211e6c2b1fe6c827074ee1",
+        "classification": "browser capture/verification script; final corresponding browser report and lint rerun"
+      },
+      {
+        "path": "scripts/qa-mounted-hunter-animations.mjs",
+        "before": "fb0ca92ce7e58cd8622b5cd91a8ea75e0347ff3febd4954d7fb5dc2bb82d5c93",
+        "after": "2c99f47b2bac3303e364640040598c6eb5921a7ece535456f294aaa0e5d737c1",
+        "classification": "browser capture/verification script; final corresponding browser report and lint rerun"
+      },
+      {
+        "path": "tests/browser/mounted-body-profiles.fixture.tsx",
+        "before": "d745222ae235d41e47097153f8e35b87e88f72cf4f3ab664cedacfc0edcce845",
+        "after": "bc2251a878e71639a25a253ae56aaafa54391d1d48968a440972951402ea2a40",
+        "classification": "browser-only fixture; mounted profile browser and TypeScript rerun"
+      },
+      {
+        "path": "production/mounted-perspective-20261206/qa/typecheck.mjs",
+        "before": null,
+        "after": "cec18298dfac1598bf6297a16de58aa3c33bfeef7c60a138267460500bf932b7",
+        "classification": "verification runner rename from CommonJS to ESM; final TypeScript and lint rerun"
+      }
+    ],
+    "note": "The renderer change is not treated as an exception. It caused the full 172-test rerun and native browser recheck. Browser-only scripts, fixture and ESM runner are covered by final browser, lint and TypeScript checks."
+  },
+  "initialLintDiagnostic": {
+    "path": "production/mounted-perspective-20261206/qa/intermediate-eslint/",
+    "status": "Preserved initial five CommonJS import-rule errors; runner replaced by typecheck.mjs and final lint passed."
+  },
+  "nativeCaptureRecheck": {
+    "archive": "production/mounted-perspective-20261206/native-accessories/browser-before-profile-crossfade/",
+    "current": "production/mounted-perspective-20261206/native-accessories/browser/",
+    "unchangedCaptures": 9,
+    "unchangedCapturesByteIdentical": true,
+    "inspected": [
+      "production/mounted-perspective-20261206/native-accessories/browser-before-profile-crossfade/classic-native-idle.png",
+      "production/mounted-perspective-20261206/native-accessories/browser/classic-native-idle.png",
+      "production/mounted-perspective-20261206/native-accessories/browser-before-profile-crossfade/classic-climbing-left-retracted.png",
+      "production/mounted-perspective-20261206/native-accessories/browser/classic-climbing-left-retracted.png"
+    ],
+    "differences": [
+      {
+        "path": "classic-native-idle.png",
+        "width": 1132,
+        "height": 428,
+        "changedPixels": 2139,
+        "totalPixels": 484496,
+        "changedFraction": 0.0044148971302136655,
+        "maximumChannelDelta": 50,
+        "bounds": [
+          108,
+          126,
+          727,
+          299
+        ],
+        "regions": [
+          {
+            "column": "articulated preview",
+            "changedPixels": 765,
+            "bounds": [
+              108,
+              126,
+              179,
+              299
+            ],
+            "maximumChannelDelta": 46
+          },
+          {
+            "column": "equipped Homeworld",
+            "changedPixels": 765,
+            "bounds": [
+              384,
+              126,
+              455,
+              299
+            ],
+            "maximumChannelDelta": 46
+          },
+          {
+            "column": "static reference",
+            "changedPixels": 609,
+            "bounds": [
+              661,
+              126,
+              727,
+              147
+            ],
+            "maximumChannelDelta": 50
+          },
+          {
+            "column": "Canvas accessories",
+            "changedPixels": 0
+          }
+        ]
+      },
+      {
+        "path": "classic-climbing-left-retracted.png",
+        "width": 1132,
+        "height": 428,
+        "changedPixels": 2066,
+        "totalPixels": 484496,
+        "changedFraction": 0.004264225091641623,
+        "maximumChannelDelta": 4,
+        "bounds": [
+          0,
+          110,
+          193,
+          290
+        ],
+        "regions": [
+          {
+            "column": "articulated preview",
+            "changedPixels": 2066,
+            "bounds": [
+              0,
+              110,
+              193,
+              290
+            ],
+            "maximumChannelDelta": 4
+          },
+          {
+            "column": "equipped Homeworld/static reference/Canvas accessories",
+            "changedPixels": 0
+          }
+        ]
+      }
+    ],
+    "visualReview": "Both before/after pairs were viewed directly. Framing, feet and visible equipment placement are consistent. The idle differences are localized on the same armor/torso surfaces in the preview and equipped world plus the static shoulder; climbing differences are low-amplitude RGB changes in the first column. No missing or visibly displaced piece was found. All pixels at or below y=300 are identical in both pairs, and the six-body foot-registration checks pass.",
+    "limitation": "The exact timing/rasterization origin of these RGB differences was not isolated. These captures are not declared pixel-identical and are not an artistic 1:1 certification. Immutable source PNG hashes and measured geometric registrations remain equal."
+  }
+}

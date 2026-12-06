@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "reviewer": "body_sources_lot13",
+  "producer": "body_sources_lot13",
+  "independentOfGeneration": false,
+  "humanArtValidated": false,
+  "scope": "Inspection des références primaires complètes et comparaison visuelle de la sortie native ; mesures des canaux alpha et empreintes sans modifier les pixels. Ni essai navigateur, ni animation, ni validation humaine.",
+  "sourceBase": {
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "commit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a"
+  },
+  "guidesRead": [
+    "AGENTS.md",
+    "docs/GAMEDEV_AGENT_GUIDE.md",
+    "docs/gamedev-skill-sources.json"
+  ],
+  "upstreamGuidance": {
+    "repository": "gamedev-skills/awesome-gamedev-agent-skills",
+    "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "paths": [
+      "skills/disciplines/create-game-assets/SKILL.md",
+      "router/references/custom-engines.md"
+    ]
+  },
+  "imageGenerationSkill": "e0/.system/imagegen",
+  "styleReference": {
+    "path": "public/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+    "visuallyInspected": true,
+    "usedAsGenerationInput": false,
+    "role": "Rendu de jeu réaliste, matériaux lisibles, étude équipée ; aucune pièce Greyback transférée aux deux sujets."
+  },
+  "assets": [
+    {
+      "id": "classic-balanced-jungle-equipped-three-quarter-lot13",
+      "studyId": "jungle-hunter-equipped-lot13",
+      "profileIds": [
+        "classic-jungle-screen"
+      ],
+      "sourcePage": "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure",
+      "sourceImage": "https://store.necaonline.com/cdn/shop/files/UltimateJH7.jpg?v=1773857407&width=1500",
+      "reference": {
+        "path": "/tmp/yautja-lot13-body-sources/UltimateJH7.jpg",
+        "sha256": "82af0a1737c8873cf2f331780d4b01770a03bcd64300e2c3320490c34527a225",
+        "bytes": 483108,
+        "dimensions": [
+          1500,
+          2265
+        ],
+        "visuallyInspected": true,
+        "coverage": "Corps entier masqué, canon, gantelets/lames, doigts et pieds visibles ; avant légèrement trois-quarts.",
+        "nature": "Photographie officielle NECA d’une figurine sous licence, pas une planche orthographique du film."
+      },
+      "sourceSuitability": "suitable-complete-equipped-reference",
+      "coverageGap": "Aucune étude dédiée active pour classic-jungle-screen au SHA de base.",
+      "sourceObservations": [
+        "Masque lisse argent, dreadlocks sombres à petits anneaux, peau ocre mouchetée et filet apparent.",
+        "Armure thoracique et canon d’épaule à gauche anatomique, gantelet à lames à droite ; pagne, protections de jambes et pieds complets.",
+        "Aucun vêtement humain inventé dans la référence ; aucune vue arrière attestée par cette photo."
+      ],
+      "generatedOriginal": null,
+      "assetPath": null,
+      "reviewVerdict": "not-reviewable-no-output",
+      "visuallyInspected": false,
+      "error": {
+        "code": "moderation_blocked",
+        "stage": "output",
+        "categories": [
+          "other"
+        ],
+        "requestId": "7bcaf4c4-5223-41b3-9369-648d861983fb",
+        "message": "Your request was rejected by the safety system."
+      },
+      "retryCount": 0,
+      "reason": "Le service a refusé la génération en sortie ; aucun PNG reçu et aucune activation runtime."
+    },
+    {
+      "id": "classic-balanced-alpha-equipped-front-lot13",
+      "studyId": "alpha-neca-equipped-lot13",
+      "profileIds": [
+        "alpha-neca-founder"
+      ],
+      "sourcePage": "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/",
+      "sourceImage": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515754.jpg",
+      "reference": {
+        "path": "/tmp/yautja-lot13-body-sources/515754.jpg",
+        "sha256": "c516066fa5ac661597c67aab31512ce50c8bb73ade6bc984ec22f5bb12b6fcb0",
+        "bytes": 822629,
+        "dimensions": [
+          867,
+          1300
+        ],
+        "visuallyInspected": true,
+        "coverage": "Personnage complet démasqué, arme osseuse tenue verticalement, jambes et pieds visibles.",
+        "nature": "Photographie officielle du fabricant NECA ; l’URL CDN est extraite de la fiche primaire.",
+        "primaryPageAccess": "HTTP200 obtenu par HTTPS depuis l’exécuteur ; la recherche web retourne une erreur d’accès.",
+        "primaryPageSnapshot": "/tmp/yautja-lot13-body-sources/alpha-neca-official-page.html",
+        "primaryPageSnapshotSha256": "4520d6cd4a3bd63688474ef0cf0d1cd733b8a167894a2d011237d019f0eb6871"
+      },
+      "sourceSuitability": "suitable-complete-equipped-reference",
+      "coverageGap": "Aucune étude dédiée active pour alpha-neca-founder au SHA de base.",
+      "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-07383fd3-8dd5-40b0-8364-c6c4fa64cee8.png",
+      "assetPath": "public/assets/produced-bodies/classic-balanced-alpha-equipped-front-lot13.png",
+      "sha256": "e620d169ecc70f2ef4c51294d2fd2b6b669c08f3391bc1b035d138063487fb3a",
+      "visuallyInspected": true,
+      "reviewVerdict": "retained-study-after-independent-review",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "findings": {
+        "outfit": "Peau claire exposée, carapace rouge-brun à ouvertures sur le torse, sangles de bras, pièces de ceinture, pagne et grèves sont lisibles ; aucun pull, chemise ou pantalon humain.",
+        "identity": "Tête haute nervurée démasquée, mandibules/tusques, dreadlocks pâles, carapace sombre et équipement osseux rendent Alpha reconnaissable.",
+        "asymmetry": "Grand gantelet osseux et griffes au bras droit anatomique (gauche de l’image), arme tenue par la main gauche (droite de l’image).",
+        "equipment": "Arme verticale, gantelet, ceinture à crâne/dents, protections de cuisses et jambes présents dans les mêmes zones générales. Le masque posé au sol et les rochers de la photo sont absents.",
+        "completeness": "Un personnage entier de la crête aux orteils, avec l’arme entière. Aucun membre surnuméraire manifeste. La main tenant l’arme reste en contact avec sa poignée.",
+        "proportions": "La tête et la largeur du torse paraissent augmentées par rapport à la source ; pose légèrement redressée et face plus symétrique. Proportions à confirmer lors de la revue croisée.",
+        "details": "Dreadlocks, contours des mandibules, plaques/côtes de carapace, petits ornements, attaches et pieds sont recréés. Le crochet inférieur de l’arme est redessiné ; sa teinte sombre et son contour ne sont pas reproduits exactement.",
+        "palette": "Lumière bleue de la photographie neutralisée ; surfaces plus chaudes et plus uniformément lisibles. Ce choix ne prouve pas une palette canonique mesurée.",
+        "framing": "Alpha≥8 occupe x46–969/y80–1509 ; marges gauche 46, haut 80, droite 54 et bas 26 pixels, sous les 8 % demandés.",
+        "alpha": "Le PNG est RGBA avec 963 218 pixels exactement transparents. Des résidus alpha 1 atteignent le bord haut et gauche. Le contrôle indépendant root dans Chromium 141 sur damier confirme une transparence correcte et aucun halo visible. Aucun nettoyage logiciel."
+      },
+      "nativeChecks": {
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "bytes": 2371695,
+        "sha256": "e620d169ecc70f2ef4c51294d2fd2b6b669c08f3391bc1b035d138063487fb3a",
+        "nativeGitBlobSha": "a88c75bb5450a151a05a08b762d87f458fed3b18",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 963218,
+        "alphaBoundsAboveZero": [
+          0,
+          0,
+          1018,
+          1518
+        ],
+        "alphaBoundsAtLeast8": [
+          46,
+          80,
+          970,
+          1510
+        ],
+        "alphaBoundsAtLeast128": [
+          47,
+          81,
+          969,
+          1509
+        ],
+        "alphaBorderMax": 1,
+        "copyMatchesNative": true,
+        "softwarePixelEdits": 0,
+        "nativePixelsModified": false,
+        "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-07383fd3-8dd5-40b0-8364-c6c4fa64cee8.png"
+      },
+      "intendedMapping": {
+        "bodyMorphId": "classic",
+        "buildId": "balanced",
+        "profileIds": [
+          "alpha-neca-founder"
+        ],
+        "matchWithoutProfile": false,
+        "view": "front",
+        "bodyRole": "equipped-study"
+      },
+      "limits": [
+        "Aucune fidélité 1:1 certifiée ni validation humaine.",
+        "Une étude fixe équipée, sans rig ou animation démontrés.",
+        "Aucune vue arrière ou latérale produite.",
+        "La carapace insectoïde est portée par Alpha ; elle ne crée pas une nouvelle morphologie biologique.",
+        "Étude retenue après revue indépendante root ; maintenir strictement alpha-neca-founder et ne pas généraliser à la morphologie classique."
+      ],
+      "retryCount": 0,
+      "independentReview": "production/customisation-lot13/body-source-cross-review.json"
+    }
+  ]
+}

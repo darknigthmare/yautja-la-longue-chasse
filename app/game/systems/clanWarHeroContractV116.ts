@@ -1,6 +1,6 @@
 import { ARMORS, GEAR, WEAPONS } from "../data";
 import { normalizeHunterAppearanceV146 } from "../save";
-import type { DifficultyId, HunterAppearance, Loadout, PlayerInventory, SaveGame } from "../types";
+import type { DifficultyId, HunterAppearance, Loadout, PlayerInventory, SaveGame, WeaponId } from "../types";
 import { gauntletByIdV132 } from "./clanWarGauntletCatalogV132";
 import { emptyHarvestInventoryV112, normalizeHarvestInventoryV112 } from "./harvestInventoryV112";
 import { normalizeControlBindings, type ControlBindings } from "./controlBindings";
@@ -52,8 +52,14 @@ const only = (value:Record<string,unknown>, keys:readonly string[]) =>
 const arrayIds = (value:unknown, allowed:readonly string[], maximum=100):value is string[] =>
   Array.isArray(value) && value.length<=maximum && value.every(item=>typeof item==="string"&&allowed.includes(item)) &&
   new Set(value).size===value.length;
-function upgrades(value:unknown, ids:readonly string[]):boolean {
-  return object(value) && only(value,ids) && ids.every(key=>counter(value[key],2));
+// V116 freezes an imported hunter. Older snapshots predate produced families:
+// accept their original five keys without adding any new keys to that snapshot.
+const HISTORICAL_WEAPON_UPGRADES_V116 = [
+  "wristblades", "combistick", "plasma-caster", "smart-disc", "yautja-bow",
+] as const satisfies readonly WeaponId[];
+function upgrades(value:unknown, requiredIds:readonly string[], allowedIds=requiredIds):boolean {
+  return object(value) && requiredIds.every(key=>Object.hasOwn(value,key)) &&
+    Object.entries(value).every(([key,level])=>allowedIds.includes(key)&&counter(level,2));
 }
 export function normalizeWarHeroHunterV116(value:unknown):WarHeroHunterV116|null {
   try {
@@ -77,7 +83,7 @@ export function normalizeWarHeroHunterV116(value:unknown):WarHeroHunterV116|null
       !arrayIds(inventory.unlockedArmorIds,armor)||
       !Array.isArray(inventory.fieldToolIds)||inventory.fieldToolIds.length>20||
       inventory.fieldToolIds.some(item=>typeof item!=="string"||!id(item))||
-      !upgrades(inventory.weaponUpgrades,weapons)||!upgrades(inventory.gearUpgrades,gear)||
+      !upgrades(inventory.weaponUpgrades,HISTORICAL_WEAPON_UPGRADES_V116,weapons)||!upgrades(inventory.gearUpgrades,gear)||
       !upgrades(inventory.armorUpgrades,armor)||
       typeof loadout.armorId!=="string"||!(inventory.unlockedArmorIds as string[]).includes(loadout.armorId)||
       !Array.isArray(loadout.weaponIds)||loadout.weaponIds.length!==2||

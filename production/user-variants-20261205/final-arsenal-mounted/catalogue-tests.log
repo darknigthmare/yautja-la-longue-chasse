@@ -1,0 +1,29 @@
+$ node --test --test-concurrency=1 tests/produced-arsenal-pipeline.test.mjs tests/produced-arsenal.test.mjs
+
+✔ the repository sources regenerate the exact runtime catalogue and verify every native PNG (20743.228071ms)
+✔ a standard rebuild preserves compiled variant weapons and every historical entry exactly (73.325295ms)
+✔ missing variant sources, orphan weapons and conflicting identities fail before a rebuild can erase them (42.701963ms)
+✔ missing, duplicate and unassigned produced images stop the build instead of silently vanishing (33.144713ms)
+✔ an unmapped gameplay family or an image relabelled as an auxiliary cannot hide a weapon (37.228108ms)
+✔ all rendered firearm models require a finite native launch point inside their source image (63.803975ms)
+✔ PNG alpha is decoded for all five scanline filters and opaque or empty cutouts are rejected (32.177265ms)
+✔ an extra PNG, altered bytes or a symlink is rejected before publication (34.890625ms)
+✔ retained generation handoffs cannot omit an equipment binding or promote an incomplete component (39.895486ms)
+✔ every declared produced model and preferred image is admitted once, with native PNG bytes (169.785428ms)
+✔ states, paired components and Emissary views do not create extra inventory weapons (0.887687ms)
+✔ all models equip their own functional family without granting or mutating inventory (1.594753ms)
+✔ locked families and malformed selection IDs fail closed (0.834497ms)
+✔ bad asset identity, duplicate models and invalid family bindings are not compiled (4.458119ms)
+✔ a firearm without its native launch point is not exposed as an equipable model (12.643546ms)
+✔ native grip maps exactly to the same rig pivot under scale and rotation (0.437009ms)
+✔ inspected left-facing firearm profiles point along rig +X without inverting their grip (0.302917ms)
+✔ new ranged profiles have distinct resources, firing behavior and recovery (0.61755ms)
+✔ each new melee family drives real combo state with its own reach and cadence (1.056893ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21566.343325

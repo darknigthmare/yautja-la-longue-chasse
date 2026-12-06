@@ -1,0 +1,22 @@
+{"scenario":"Installed presets are admitted and reviewed native PNGs load correctly","status":"PASS"}
+{"scenario":"Six poses and both directions render matching DOM and Canvas component counts","status":"PASS"}
+{"scenario":"The real Homeworld actor renders selected native parts, a grounded scale and the saved equipment","status":"PASS"}
+{"scenario":"A complete preset survives the real save writer and a browser reload","status":"PASS"}
+{"scenario":"Removing the independent mask preserves the head and persists on reload","status":"PASS"}
+{"scenario":"A piece from another real reference replaces only its own slot","status":"PASS"}
+{"scenario":"Independent equipment uses the real editor, both scene renderers and durable saves without adding bodies","status":"PASS"}
+AssertionError [ERR_ASSERTION]: Every displayed rig image must decode
+
+1 !== 0
+
+    at ready (file:///home/agent/yautja-series02/scripts/qa-user-hunter-variants.mjs:91:10)
+    at async file:///home/agent/yautja-series02/scripts/qa-user-hunter-variants.mjs:239:62
+    at async scenario (file:///home/agent/yautja-series02/scripts/qa-user-hunter-variants.mjs:80:9)
+    at async file:///home/agent/yautja-series02/scripts/qa-user-hunter-variants.mjs:233:36 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

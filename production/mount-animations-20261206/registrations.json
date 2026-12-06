@@ -1,0 +1,4646 @@
+{
+  "schemaVersion": 1,
+  "artStatus": "generated-unvalidated",
+  "coordinateSpace": "source-cell-local-pixels",
+  "mounts": [
+    {
+      "id": "series02-rhino-rider",
+      "name": "Rhinocéros blindé",
+      "fidelityNote": "Les plaques blanches usées, la corne et la sellerie reprennent la référence originale. Les phases de locomotion, les prises de mains et les appuis de bottes non visibles sont interprétés. Fidélité artistique en attente de validation humaine.",
+      "sourceFacing": "right",
+      "frameWidth": 640,
+      "frameHeight": 768,
+      "riderScale": 1.12,
+      "ground": {
+        "x": 320,
+        "y": 736
+      },
+      "references": [
+        {
+          "path": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+          "sha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+          "role": "original-user-reference"
+        },
+        {
+          "path": "public/assets/user-variants/series02-rhino-rider/mount-parts/mounted-study.png",
+          "sha256": "8ae99d40f0c79afd3e922288888648d43b55b6c7a9236d02cf0524c8458a017a",
+          "role": "preserved-mounted-study"
+        },
+        {
+          "path": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+          "sha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+          "role": "preserved-equipment-kit"
+        }
+      ],
+      "clips": [
+        {
+          "id": "idle",
+          "loop": true,
+          "fps": 5,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-rhino-rider-idle.png",
+            "sha256": "a542f20d5217b63cb3282c7eb2b7daa0da441abc042929c8c45fd6a0836ff87e",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-rhino-rider-idle.txt",
+            "sha256": "0ea77fbc91a84910c5552bdeedc3d1c09e7e9a0409f26e8e9342a0644aece1d4",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 115
+                },
+                "handBack": {
+                  "x": 285,
+                  "y": 97
+                },
+                "handFront": {
+                  "x": 262,
+                  "y": 102
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 275
+                },
+                "footFront": {
+                  "x": 175,
+                  "y": 281
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    124
+                  ],
+                  [
+                    257,
+                    99
+                  ],
+                  [
+                    273,
+                    84
+                  ],
+                  [
+                    294,
+                    84
+                  ],
+                  [
+                    312,
+                    100
+                  ],
+                  [
+                    321,
+                    113
+                  ],
+                  [
+                    291,
+                    115
+                  ],
+                  [
+                    263,
+                    128
+                  ]
+                ]
+              ],
+              "poseNote": "Appui complet, tête basse et selle au repos."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 108
+                },
+                "handBack": {
+                  "x": 285,
+                  "y": 90
+                },
+                "handFront": {
+                  "x": 262,
+                  "y": 95
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 268
+                },
+                "footFront": {
+                  "x": 175,
+                  "y": 274
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    117
+                  ],
+                  [
+                    257,
+                    92
+                  ],
+                  [
+                    273,
+                    77
+                  ],
+                  [
+                    294,
+                    77
+                  ],
+                  [
+                    312,
+                    93
+                  ],
+                  [
+                    321,
+                    106
+                  ],
+                  [
+                    291,
+                    108
+                  ],
+                  [
+                    263,
+                    121
+                  ]
+                ]
+              ],
+              "poseNote": "Tête relevée, légère expansion de la poitrine."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 100
+                },
+                "handBack": {
+                  "x": 285,
+                  "y": 82
+                },
+                "handFront": {
+                  "x": 262,
+                  "y": 87
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 260
+                },
+                "footFront": {
+                  "x": 175,
+                  "y": 266
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    109
+                  ],
+                  [
+                    257,
+                    84
+                  ],
+                  [
+                    273,
+                    69
+                  ],
+                  [
+                    294,
+                    69
+                  ],
+                  [
+                    312,
+                    85
+                  ],
+                  [
+                    321,
+                    98
+                  ],
+                  [
+                    291,
+                    100
+                  ],
+                  [
+                    263,
+                    113
+                  ]
+                ]
+              ],
+              "poseNote": "Sommet de respiration, corne plus haute."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 106
+                },
+                "handBack": {
+                  "x": 285,
+                  "y": 88
+                },
+                "handFront": {
+                  "x": 262,
+                  "y": 93
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 266
+                },
+                "footFront": {
+                  "x": 175,
+                  "y": 272
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    115
+                  ],
+                  [
+                    257,
+                    90
+                  ],
+                  [
+                    273,
+                    75
+                  ],
+                  [
+                    294,
+                    75
+                  ],
+                  [
+                    312,
+                    91
+                  ],
+                  [
+                    321,
+                    104
+                  ],
+                  [
+                    291,
+                    106
+                  ],
+                  [
+                    263,
+                    119
+                  ]
+                ]
+              ],
+              "poseNote": "Retour de respiration, tête intermédiaire."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 483
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 113
+                },
+                "handBack": {
+                  "x": 285,
+                  "y": 95
+                },
+                "handFront": {
+                  "x": 262,
+                  "y": 100
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 273
+                },
+                "footFront": {
+                  "x": 175,
+                  "y": 279
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    122
+                  ],
+                  [
+                    257,
+                    97
+                  ],
+                  [
+                    273,
+                    82
+                  ],
+                  [
+                    294,
+                    82
+                  ],
+                  [
+                    312,
+                    98
+                  ],
+                  [
+                    321,
+                    111
+                  ],
+                  [
+                    291,
+                    113
+                  ],
+                  [
+                    263,
+                    126
+                  ]
+                ]
+              ],
+              "poseNote": "Épaules abaissées et selle plus basse."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 120
+                },
+                "handBack": {
+                  "x": 285,
+                  "y": 102
+                },
+                "handFront": {
+                  "x": 262,
+                  "y": 107
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 280
+                },
+                "footFront": {
+                  "x": 175,
+                  "y": 286
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    129
+                  ],
+                  [
+                    257,
+                    104
+                  ],
+                  [
+                    273,
+                    89
+                  ],
+                  [
+                    294,
+                    89
+                  ],
+                  [
+                    312,
+                    105
+                  ],
+                  [
+                    321,
+                    118
+                  ],
+                  [
+                    291,
+                    120
+                  ],
+                  [
+                    263,
+                    133
+                  ]
+                ]
+              ],
+              "poseNote": "Fin de respiration, retour vers le premier appui."
+            }
+          ],
+          "registrationNote": "Échelle native conservée. Translation entière vers le sol partagé ; repère du sol pris sur un appui visible de chaque pose.",
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review"
+        },
+        {
+          "id": "walk",
+          "loop": true,
+          "fps": 7.5,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-rhino-rider-walk.png",
+            "sha256": "e890abcdc674281030f38107608cc2005ad263e96ef844fb38cacf51b4e19bbc",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-rhino-rider-walk.txt",
+            "sha256": "0dbe11ee9588610fdb378f0663280e0f9eba44c5af88ee7312e852757caba815",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 478
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 109
+                },
+                "handBack": {
+                  "x": 285,
+                  "y": 91
+                },
+                "handFront": {
+                  "x": 262,
+                  "y": 96
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 269
+                },
+                "footFront": {
+                  "x": 175,
+                  "y": 275
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    118
+                  ],
+                  [
+                    257,
+                    93
+                  ],
+                  [
+                    273,
+                    78
+                  ],
+                  [
+                    294,
+                    78
+                  ],
+                  [
+                    312,
+                    94
+                  ],
+                  [
+                    321,
+                    107
+                  ],
+                  [
+                    291,
+                    109
+                  ],
+                  [
+                    263,
+                    122
+                  ]
+                ]
+              ],
+              "poseNote": "Appui antérieur proche, postérieur proche levé."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 476
+                },
+                "saddle": {
+                  "x": 226,
+                  "y": 111
+                },
+                "handBack": {
+                  "x": 286,
+                  "y": 93
+                },
+                "handFront": {
+                  "x": 263,
+                  "y": 98
+                },
+                "footBack": {
+                  "x": 268,
+                  "y": 271
+                },
+                "footFront": {
+                  "x": 176,
+                  "y": 277
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    250,
+                    120
+                  ],
+                  [
+                    258,
+                    95
+                  ],
+                  [
+                    274,
+                    80
+                  ],
+                  [
+                    295,
+                    80
+                  ],
+                  [
+                    313,
+                    96
+                  ],
+                  [
+                    322,
+                    109
+                  ],
+                  [
+                    292,
+                    111
+                  ],
+                  [
+                    264,
+                    124
+                  ]
+                ]
+              ],
+              "poseNote": "Antérieur proche fléchi et relevé."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 483
+                },
+                "saddle": {
+                  "x": 226,
+                  "y": 108
+                },
+                "handBack": {
+                  "x": 286,
+                  "y": 90
+                },
+                "handFront": {
+                  "x": 263,
+                  "y": 95
+                },
+                "footBack": {
+                  "x": 268,
+                  "y": 268
+                },
+                "footFront": {
+                  "x": 176,
+                  "y": 274
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    250,
+                    117
+                  ],
+                  [
+                    258,
+                    92
+                  ],
+                  [
+                    274,
+                    77
+                  ],
+                  [
+                    295,
+                    77
+                  ],
+                  [
+                    313,
+                    93
+                  ],
+                  [
+                    322,
+                    106
+                  ],
+                  [
+                    292,
+                    108
+                  ],
+                  [
+                    264,
+                    121
+                  ]
+                ]
+              ],
+              "poseNote": "Antérieur proche tendu vers le prochain contact."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 228,
+                  "y": 111
+                },
+                "handBack": {
+                  "x": 288,
+                  "y": 93
+                },
+                "handFront": {
+                  "x": 265,
+                  "y": 98
+                },
+                "footBack": {
+                  "x": 270,
+                  "y": 271
+                },
+                "footFront": {
+                  "x": 178,
+                  "y": 277
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    252,
+                    120
+                  ],
+                  [
+                    260,
+                    95
+                  ],
+                  [
+                    276,
+                    80
+                  ],
+                  [
+                    297,
+                    80
+                  ],
+                  [
+                    315,
+                    96
+                  ],
+                  [
+                    324,
+                    109
+                  ],
+                  [
+                    294,
+                    111
+                  ],
+                  [
+                    266,
+                    124
+                  ]
+                ]
+              ],
+              "poseNote": "Transfert du poids, antérieur éloigné relevé."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 480
+                },
+                "saddle": {
+                  "x": 229,
+                  "y": 118
+                },
+                "handBack": {
+                  "x": 289,
+                  "y": 100
+                },
+                "handFront": {
+                  "x": 266,
+                  "y": 105
+                },
+                "footBack": {
+                  "x": 271,
+                  "y": 278
+                },
+                "footFront": {
+                  "x": 179,
+                  "y": 284
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    253,
+                    127
+                  ],
+                  [
+                    261,
+                    102
+                  ],
+                  [
+                    277,
+                    87
+                  ],
+                  [
+                    298,
+                    87
+                  ],
+                  [
+                    316,
+                    103
+                  ],
+                  [
+                    325,
+                    116
+                  ],
+                  [
+                    295,
+                    118
+                  ],
+                  [
+                    267,
+                    131
+                  ]
+                ]
+              ],
+              "poseNote": "Antérieur éloigné étendu, proche en appui."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 483
+                },
+                "saddle": {
+                  "x": 227,
+                  "y": 119
+                },
+                "handBack": {
+                  "x": 287,
+                  "y": 101
+                },
+                "handFront": {
+                  "x": 264,
+                  "y": 106
+                },
+                "footBack": {
+                  "x": 269,
+                  "y": 279
+                },
+                "footFront": {
+                  "x": 177,
+                  "y": 285
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    251,
+                    128
+                  ],
+                  [
+                    259,
+                    103
+                  ],
+                  [
+                    275,
+                    88
+                  ],
+                  [
+                    296,
+                    88
+                  ],
+                  [
+                    314,
+                    104
+                  ],
+                  [
+                    323,
+                    117
+                  ],
+                  [
+                    293,
+                    119
+                  ],
+                  [
+                    265,
+                    132
+                  ]
+                ]
+              ],
+              "poseNote": "Poussée de fin de cycle, retour des membres."
+            }
+          ],
+          "registrationNote": "Échelle native conservée. Translation entière vers le sol partagé ; repère du sol pris sur un appui visible de chaque pose.",
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review"
+        },
+        {
+          "id": "run",
+          "loop": true,
+          "fps": 10,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-rhino-rider-run.png",
+            "sha256": "4d00780a53d6cd0c1e5ecad031d6288d85ef626062081b73c2f2e3990d0e1624",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-rhino-rider-run.txt",
+            "sha256": "72b4ecff124a4f63c043a0de1beea283e688c54964b082837582cf26cee491db",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Sol fixé pendant les phases de suspension : aucun rabat des pieds levés vers le bas. Décalage horizontal commun au clip pour rapprocher le cadrage de l’assise des allures idle/walk. Aucune rotation, déformation ou mise à l’échelle.",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 241,
+                  "y": 119
+                },
+                "handBack": {
+                  "x": 301,
+                  "y": 101
+                },
+                "handFront": {
+                  "x": 278,
+                  "y": 106
+                },
+                "footBack": {
+                  "x": 283,
+                  "y": 279
+                },
+                "footFront": {
+                  "x": 191,
+                  "y": 285
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    265,
+                    128
+                  ],
+                  [
+                    273,
+                    103
+                  ],
+                  [
+                    289,
+                    88
+                  ],
+                  [
+                    310,
+                    88
+                  ],
+                  [
+                    328,
+                    104
+                  ],
+                  [
+                    337,
+                    117
+                  ],
+                  [
+                    307,
+                    119
+                  ],
+                  [
+                    279,
+                    132
+                  ]
+                ]
+              ],
+              "poseNote": "Déploiement des membres, appui antérieur proche et poussée du train arrière."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 236,
+                  "y": 119
+                },
+                "handBack": {
+                  "x": 296,
+                  "y": 101
+                },
+                "handFront": {
+                  "x": 273,
+                  "y": 106
+                },
+                "footBack": {
+                  "x": 278,
+                  "y": 279
+                },
+                "footFront": {
+                  "x": 186,
+                  "y": 285
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    260,
+                    128
+                  ],
+                  [
+                    268,
+                    103
+                  ],
+                  [
+                    284,
+                    88
+                  ],
+                  [
+                    305,
+                    88
+                  ],
+                  [
+                    323,
+                    104
+                  ],
+                  [
+                    332,
+                    117
+                  ],
+                  [
+                    302,
+                    119
+                  ],
+                  [
+                    274,
+                    132
+                  ]
+                ]
+              ],
+              "poseNote": "Compression des membres, antérieur proche sous le corps."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 233,
+                  "y": 108
+                },
+                "handBack": {
+                  "x": 293,
+                  "y": 90
+                },
+                "handFront": {
+                  "x": 270,
+                  "y": 95
+                },
+                "footBack": {
+                  "x": 275,
+                  "y": 268
+                },
+                "footFront": {
+                  "x": 183,
+                  "y": 274
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    257,
+                    117
+                  ],
+                  [
+                    265,
+                    92
+                  ],
+                  [
+                    281,
+                    77
+                  ],
+                  [
+                    302,
+                    77
+                  ],
+                  [
+                    320,
+                    93
+                  ],
+                  [
+                    329,
+                    106
+                  ],
+                  [
+                    299,
+                    108
+                  ],
+                  [
+                    271,
+                    121
+                  ]
+                ]
+              ],
+              "poseNote": "Suspension avec quatre membres ramenés ; le sol reste à la même hauteur."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 233,
+                  "y": 111
+                },
+                "handBack": {
+                  "x": 293,
+                  "y": 93
+                },
+                "handFront": {
+                  "x": 270,
+                  "y": 98
+                },
+                "footBack": {
+                  "x": 275,
+                  "y": 271
+                },
+                "footFront": {
+                  "x": 183,
+                  "y": 277
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    257,
+                    120
+                  ],
+                  [
+                    265,
+                    95
+                  ],
+                  [
+                    281,
+                    80
+                  ],
+                  [
+                    302,
+                    80
+                  ],
+                  [
+                    320,
+                    96
+                  ],
+                  [
+                    329,
+                    109
+                  ],
+                  [
+                    299,
+                    111
+                  ],
+                  [
+                    271,
+                    124
+                  ]
+                ]
+              ],
+              "poseNote": "Suspension groupée maximale, jambes dégagées du sol."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 232,
+                  "y": 121
+                },
+                "handBack": {
+                  "x": 292,
+                  "y": 103
+                },
+                "handFront": {
+                  "x": 269,
+                  "y": 108
+                },
+                "footBack": {
+                  "x": 274,
+                  "y": 281
+                },
+                "footFront": {
+                  "x": 182,
+                  "y": 287
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    256,
+                    130
+                  ],
+                  [
+                    264,
+                    105
+                  ],
+                  [
+                    280,
+                    90
+                  ],
+                  [
+                    301,
+                    90
+                  ],
+                  [
+                    319,
+                    106
+                  ],
+                  [
+                    328,
+                    119
+                  ],
+                  [
+                    298,
+                    121
+                  ],
+                  [
+                    270,
+                    134
+                  ]
+                ]
+              ],
+              "poseNote": "Retour d’appui et extension de l’antérieur éloigné."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 233,
+                  "y": 123
+                },
+                "handBack": {
+                  "x": 293,
+                  "y": 105
+                },
+                "handFront": {
+                  "x": 270,
+                  "y": 110
+                },
+                "footBack": {
+                  "x": 275,
+                  "y": 283
+                },
+                "footFront": {
+                  "x": 183,
+                  "y": 289
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    257,
+                    132
+                  ],
+                  [
+                    265,
+                    107
+                  ],
+                  [
+                    281,
+                    92
+                  ],
+                  [
+                    302,
+                    92
+                  ],
+                  [
+                    320,
+                    108
+                  ],
+                  [
+                    329,
+                    121
+                  ],
+                  [
+                    299,
+                    123
+                  ],
+                  [
+                    271,
+                    136
+                  ]
+                ]
+              ],
+              "poseNote": "Déploiement final, antérieur proche en appui."
+            }
+          ],
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review"
+        },
+        {
+          "id": "attack",
+          "loop": false,
+          "fps": 10,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mounted-refinement-20261206/actions/raw/series02-rhino-rider-attack.png",
+            "sha256": "e494b9748c82750fb0a5d169a4eda6d9982fd456c342542867e9aa9f7cc091c4",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mounted-refinement-20261206/actions/prompts/series02-rhino-rider-attack.txt",
+            "sha256": "6997dca0b7abd856cc753bc33b213c663e450da97421d33290462e07e77cc0eb",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Translations entières uniquement. Sol pris sous les appuis visibles. Assise enregistrée dans un mouvement bref continu pour éliminer les écarts de mise en page de la planche ; aucun pixel rescalé, tourné ou repeint. Les mains sont repérées sur le pommeau ; les appuis rhinocéros restent interprétés.",
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review",
+          "previewDirectory": "production/mounted-refinement-20261206/actions/review",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                480,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 246,
+                  "y": 468
+                },
+                "saddle": {
+                  "x": 215,
+                  "y": 110
+                },
+                "handBack": {
+                  "x": 275,
+                  "y": 92
+                },
+                "handFront": {
+                  "x": 252,
+                  "y": 102
+                },
+                "footBack": {
+                  "x": 257,
+                  "y": 270
+                },
+                "footFront": {
+                  "x": 165,
+                  "y": 276
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    243,
+                    123
+                  ],
+                  [
+                    247,
+                    106
+                  ],
+                  [
+                    261,
+                    92
+                  ],
+                  [
+                    277,
+                    82
+                  ],
+                  [
+                    288,
+                    82
+                  ],
+                  [
+                    304,
+                    96
+                  ],
+                  [
+                    308,
+                    108
+                  ],
+                  [
+                    279,
+                    109
+                  ],
+                  [
+                    253,
+                    129
+                  ]
+                ]
+              ],
+              "poseNote": "Anticipation basse, quatre appuis, corne déjà légèrement inclinée."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                480,
+                0,
+                520,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 277,
+                  "y": 468
+                },
+                "saddle": {
+                  "x": 253,
+                  "y": 136
+                },
+                "handBack": {
+                  "x": 313,
+                  "y": 121
+                },
+                "handFront": {
+                  "x": 290,
+                  "y": 131
+                },
+                "footBack": {
+                  "x": 295,
+                  "y": 296
+                },
+                "footFront": {
+                  "x": 203,
+                  "y": 302
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    278,
+                    148
+                  ],
+                  [
+                    283,
+                    132
+                  ],
+                  [
+                    299,
+                    119
+                  ],
+                  [
+                    312,
+                    111
+                  ],
+                  [
+                    326,
+                    116
+                  ],
+                  [
+                    334,
+                    130
+                  ],
+                  [
+                    334,
+                    140
+                  ],
+                  [
+                    307,
+                    141
+                  ],
+                  [
+                    286,
+                    155
+                  ]
+                ]
+              ],
+              "poseNote": "Poussée brève du train arrière, tête et corne abaissées vers l’avant."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1000,
+                0,
+                536,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 269,
+                  "y": 469
+                },
+                "saddle": {
+                  "x": 254,
+                  "y": 145
+                },
+                "handBack": {
+                  "x": 314,
+                  "y": 137
+                },
+                "handFront": {
+                  "x": 291,
+                  "y": 145
+                },
+                "footBack": {
+                  "x": 296,
+                  "y": 305
+                },
+                "footFront": {
+                  "x": 204,
+                  "y": 311
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    277,
+                    161
+                  ],
+                  [
+                    289,
+                    146
+                  ],
+                  [
+                    308,
+                    134
+                  ],
+                  [
+                    322,
+                    132
+                  ],
+                  [
+                    334,
+                    142
+                  ],
+                  [
+                    336,
+                    153
+                  ],
+                  [
+                    313,
+                    156
+                  ],
+                  [
+                    291,
+                    169
+                  ]
+                ]
+              ],
+              "poseNote": "Extension maximale de la poussée de corne, antérieurs bracés."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 255,
+                  "y": 469
+                },
+                "saddle": {
+                  "x": 235,
+                  "y": 126
+                },
+                "handBack": {
+                  "x": 294,
+                  "y": 110
+                },
+                "handFront": {
+                  "x": 273,
+                  "y": 121
+                },
+                "footBack": {
+                  "x": 277,
+                  "y": 286
+                },
+                "footFront": {
+                  "x": 185,
+                  "y": 292
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    259,
+                    139
+                  ],
+                  [
+                    269,
+                    119
+                  ],
+                  [
+                    286,
+                    104
+                  ],
+                  [
+                    300,
+                    104
+                  ],
+                  [
+                    313,
+                    113
+                  ],
+                  [
+                    317,
+                    127
+                  ],
+                  [
+                    291,
+                    130
+                  ],
+                  [
+                    272,
+                    145
+                  ]
+                ]
+              ],
+              "poseNote": "Retour du cou, corne relevée et réception sur les antérieurs."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 243,
+                  "y": 471
+                },
+                "saddle": {
+                  "x": 215,
+                  "y": 113
+                },
+                "handBack": {
+                  "x": 276,
+                  "y": 92
+                },
+                "handFront": {
+                  "x": 252,
+                  "y": 102
+                },
+                "footBack": {
+                  "x": 257,
+                  "y": 273
+                },
+                "footFront": {
+                  "x": 165,
+                  "y": 279
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    239,
+                    122
+                  ],
+                  [
+                    247,
+                    97
+                  ],
+                  [
+                    263,
+                    82
+                  ],
+                  [
+                    284,
+                    82
+                  ],
+                  [
+                    302,
+                    98
+                  ],
+                  [
+                    311,
+                    111
+                  ],
+                  [
+                    281,
+                    113
+                  ],
+                  [
+                    253,
+                    126
+                  ]
+                ]
+              ],
+              "poseNote": "Rééquilibrage, appui antérieur éloigné momentanément relevé."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 243,
+                  "y": 472
+                },
+                "saddle": {
+                  "x": 212,
+                  "y": 111
+                },
+                "handBack": {
+                  "x": 273,
+                  "y": 91
+                },
+                "handFront": {
+                  "x": 249,
+                  "y": 101
+                },
+                "footBack": {
+                  "x": 254,
+                  "y": 271
+                },
+                "footFront": {
+                  "x": 162,
+                  "y": 277
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    236,
+                    120
+                  ],
+                  [
+                    244,
+                    95
+                  ],
+                  [
+                    260,
+                    80
+                  ],
+                  [
+                    281,
+                    80
+                  ],
+                  [
+                    299,
+                    96
+                  ],
+                  [
+                    308,
+                    109
+                  ],
+                  [
+                    278,
+                    111
+                  ],
+                  [
+                    250,
+                    124
+                  ]
+                ]
+              ],
+              "poseNote": "Reprise de la garde, retour des quatre appuis."
+            }
+          ]
+        },
+        {
+          "id": "hurt",
+          "loop": false,
+          "fps": 10,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mounted-refinement-20261206/actions/raw/series02-rhino-rider-hurt.png",
+            "sha256": "0292fba4251d11bce4e9f32ef9f6a6a614878abac94475dc0ffd161827c900ff",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mounted-refinement-20261206/actions/prompts/series02-rhino-rider-hurt.txt",
+            "sha256": "95208b9d2fcf8493ef7f36cb01882f0f189117d6b4a89c7694e4627d73710ee4",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Translations entières uniquement. Sol pris sous les appuis visibles. Assise enregistrée dans un mouvement bref continu pour éliminer les écarts de mise en page de la planche ; aucun pixel rescalé, tourné ou repeint. Les mains sont repérées sur le pommeau ; les appuis rhinocéros restent interprétés.",
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review",
+          "previewDirectory": "production/mounted-refinement-20261206/actions/review",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 269,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 238,
+                  "y": 117
+                },
+                "handBack": {
+                  "x": 296,
+                  "y": 97
+                },
+                "handFront": {
+                  "x": 275,
+                  "y": 106
+                },
+                "footBack": {
+                  "x": 280,
+                  "y": 277
+                },
+                "footFront": {
+                  "x": 188,
+                  "y": 283
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    262,
+                    126
+                  ],
+                  [
+                    270,
+                    101
+                  ],
+                  [
+                    286,
+                    86
+                  ],
+                  [
+                    307,
+                    86
+                  ],
+                  [
+                    325,
+                    102
+                  ],
+                  [
+                    334,
+                    115
+                  ],
+                  [
+                    304,
+                    117
+                  ],
+                  [
+                    276,
+                    130
+                  ]
+                ]
+              ],
+              "poseNote": "Tension avant le choc, quatre appuis."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 240,
+                  "y": 479
+                },
+                "saddle": {
+                  "x": 205,
+                  "y": 104
+                },
+                "handBack": {
+                  "x": 265,
+                  "y": 75
+                },
+                "handFront": {
+                  "x": 242,
+                  "y": 89
+                },
+                "footBack": {
+                  "x": 247,
+                  "y": 264
+                },
+                "footFront": {
+                  "x": 155,
+                  "y": 270
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    230,
+                    118
+                  ],
+                  [
+                    239,
+                    89
+                  ],
+                  [
+                    253,
+                    72
+                  ],
+                  [
+                    270,
+                    64
+                  ],
+                  [
+                    284,
+                    72
+                  ],
+                  [
+                    291,
+                    87
+                  ],
+                  [
+                    269,
+                    102
+                  ],
+                  [
+                    246,
+                    122
+                  ]
+                ]
+              ],
+              "poseNote": "Recul des épaules, tête et corne redressées."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 240,
+                  "y": 478
+                },
+                "saddle": {
+                  "x": 202,
+                  "y": 145
+                },
+                "handBack": {
+                  "x": 261,
+                  "y": 121
+                },
+                "handFront": {
+                  "x": 239,
+                  "y": 138
+                },
+                "footBack": {
+                  "x": 244,
+                  "y": 305
+                },
+                "footFront": {
+                  "x": 152,
+                  "y": 311
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    226,
+                    159
+                  ],
+                  [
+                    236,
+                    138
+                  ],
+                  [
+                    250,
+                    119
+                  ],
+                  [
+                    268,
+                    109
+                  ],
+                  [
+                    281,
+                    115
+                  ],
+                  [
+                    291,
+                    129
+                  ],
+                  [
+                    267,
+                    147
+                  ],
+                  [
+                    243,
+                    164
+                  ]
+                ]
+              ],
+              "poseNote": "Fléchissement maximal, antérieur éloigné levé, antérieur proche en appui."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 260,
+                  "y": 479
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 142
+                },
+                "handBack": {
+                  "x": 283,
+                  "y": 119
+                },
+                "handFront": {
+                  "x": 262,
+                  "y": 134
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 302
+                },
+                "footFront": {
+                  "x": 175,
+                  "y": 308
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    156
+                  ],
+                  [
+                    260,
+                    134
+                  ],
+                  [
+                    275,
+                    116
+                  ],
+                  [
+                    287,
+                    108
+                  ],
+                  [
+                    302,
+                    114
+                  ],
+                  [
+                    311,
+                    128
+                  ],
+                  [
+                    287,
+                    144
+                  ],
+                  [
+                    267,
+                    160
+                  ]
+                ]
+              ],
+              "poseNote": "Repose du membre éloigné et absorption du poids par les genoux."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 255,
+                  "y": 478
+                },
+                "saddle": {
+                  "x": 222,
+                  "y": 119
+                },
+                "handBack": {
+                  "x": 280,
+                  "y": 101
+                },
+                "handFront": {
+                  "x": 259,
+                  "y": 111
+                },
+                "footBack": {
+                  "x": 264,
+                  "y": 279
+                },
+                "footFront": {
+                  "x": 172,
+                  "y": 285
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    246,
+                    128
+                  ],
+                  [
+                    254,
+                    103
+                  ],
+                  [
+                    270,
+                    88
+                  ],
+                  [
+                    291,
+                    88
+                  ],
+                  [
+                    309,
+                    104
+                  ],
+                  [
+                    318,
+                    117
+                  ],
+                  [
+                    288,
+                    119
+                  ],
+                  [
+                    260,
+                    132
+                  ]
+                ]
+              ],
+              "poseNote": "Redressement progressif et retour du museau vers l’avant."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 247,
+                  "y": 479
+                },
+                "saddle": {
+                  "x": 216,
+                  "y": 117
+                },
+                "handBack": {
+                  "x": 274,
+                  "y": 98
+                },
+                "handFront": {
+                  "x": 253,
+                  "y": 106
+                },
+                "footBack": {
+                  "x": 258,
+                  "y": 277
+                },
+                "footFront": {
+                  "x": 166,
+                  "y": 283
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    240,
+                    126
+                  ],
+                  [
+                    248,
+                    101
+                  ],
+                  [
+                    264,
+                    86
+                  ],
+                  [
+                    285,
+                    86
+                  ],
+                  [
+                    303,
+                    102
+                  ],
+                  [
+                    312,
+                    115
+                  ],
+                  [
+                    282,
+                    117
+                  ],
+                  [
+                    254,
+                    130
+                  ]
+                ]
+              ],
+              "poseNote": "Appuis et garde rétablis."
+            }
+          ]
+        }
+      ],
+      "calibrationNote": "Après comparaison des premières captures du vrai lecteur à l’étude montée : riderScale réduit de 1.50 à 1.12. Appuis de flanc rapprochés proportionnellement autour de l’assise. Positions de la selle et des pommeaux visibles conservées. Aucun sprite anatomique ni pixel de monture modifié. Nouvelle revue montée : labels des mains proche/éloignée corrigés ; appui de flanc proche déplacé à saddle+(-50,+166) pour une descente naturelle du tibia, sans étirement du rig. Appui éloigné corrigé à saddle+(42,+160) après mesure des pixels peints de la genouillère : elle reste occultée par la silhouette sur les 30 poses, sans déplacer le sol ni la selle.",
+      "handContactConvention": "front = visible near-hand grip on the left/lower side of the pommel; back = far-hand grip on the right/upper side; corrected after actual modular rider review"
+    },
+    {
+      "id": "series02-biomech-rider",
+      "name": "Monture biomécanique",
+      "fidelityNote": "La tête allongée, le cou, les quatre membres, la queue et le bardage bronze reprennent la sculpture originale. Les phases de locomotion, les revers et certaines prises sont interprétés. Fidélité artistique en attente de validation humaine.",
+      "sourceFacing": "right",
+      "frameWidth": 640,
+      "frameHeight": 768,
+      "riderScale": 1.05,
+      "ground": {
+        "x": 320,
+        "y": 736
+      },
+      "references": [
+        {
+          "path": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+          "sha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+          "role": "original-user-reference"
+        },
+        {
+          "path": "public/assets/user-variants/series02-biomech-rider/mount-parts/mounted-study.png",
+          "sha256": "27482385b3e35b24884beefcf4a63bae95b741fc9285a878c833b8fe84a76686",
+          "role": "preserved-mounted-study"
+        },
+        {
+          "path": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+          "sha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+          "role": "preserved-equipment-kit"
+        }
+      ],
+      "clips": [
+        {
+          "id": "idle",
+          "loop": true,
+          "fps": 5,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-biomech-rider-idle.png",
+            "sha256": "73c08eec00e576df6fea5b35a78b2217f2101da554bafbe05ba7b927b82fd655",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-biomech-rider-idle.txt",
+            "sha256": "f2430aa70fe71d269fa30cf84ccbe8f610f508e52ac198cfffe7ec3e5a5a4cc5",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 211,
+                  "y": 209
+                },
+                "handBack": {
+                  "x": 259,
+                  "y": 182
+                },
+                "handFront": {
+                  "x": 247,
+                  "y": 191
+                },
+                "footBack": {
+                  "x": 232,
+                  "y": 341
+                },
+                "footFront": {
+                  "x": 176,
+                  "y": 341
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    236,
+                    220
+                  ],
+                  [
+                    241,
+                    194
+                  ],
+                  [
+                    251,
+                    175
+                  ],
+                  [
+                    268,
+                    169
+                  ],
+                  [
+                    274,
+                    180
+                  ],
+                  [
+                    264,
+                    202
+                  ],
+                  [
+                    266,
+                    215
+                  ],
+                  [
+                    253,
+                    226
+                  ]
+                ]
+              ],
+              "poseNote": "Quatre appuis, queue basse et cou au repos."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 214,
+                  "y": 207
+                },
+                "handBack": {
+                  "x": 262,
+                  "y": 180
+                },
+                "handFront": {
+                  "x": 250,
+                  "y": 189
+                },
+                "footBack": {
+                  "x": 237,
+                  "y": 338
+                },
+                "footFront": {
+                  "x": 185,
+                  "y": 336
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    239,
+                    218
+                  ],
+                  [
+                    244,
+                    192
+                  ],
+                  [
+                    254,
+                    173
+                  ],
+                  [
+                    271,
+                    167
+                  ],
+                  [
+                    277,
+                    178
+                  ],
+                  [
+                    267,
+                    200
+                  ],
+                  [
+                    269,
+                    213
+                  ],
+                  [
+                    256,
+                    224
+                  ]
+                ]
+              ],
+              "poseNote": "Queue remontée et assise légèrement relevée."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 218,
+                  "y": 201
+                },
+                "handBack": {
+                  "x": 266,
+                  "y": 174
+                },
+                "handFront": {
+                  "x": 254,
+                  "y": 183
+                },
+                "footBack": {
+                  "x": 239,
+                  "y": 336
+                },
+                "footFront": {
+                  "x": 187,
+                  "y": 331
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    243,
+                    212
+                  ],
+                  [
+                    248,
+                    186
+                  ],
+                  [
+                    258,
+                    167
+                  ],
+                  [
+                    275,
+                    161
+                  ],
+                  [
+                    281,
+                    172
+                  ],
+                  [
+                    271,
+                    194
+                  ],
+                  [
+                    273,
+                    207
+                  ],
+                  [
+                    260,
+                    218
+                  ]
+                ]
+              ],
+              "poseNote": "Tête et cou relevés, queue incurvée."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 217,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 265,
+                  "y": 177
+                },
+                "handFront": {
+                  "x": 253,
+                  "y": 186
+                },
+                "footBack": {
+                  "x": 245,
+                  "y": 338
+                },
+                "footFront": {
+                  "x": 187,
+                  "y": 336
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    242,
+                    215
+                  ],
+                  [
+                    247,
+                    189
+                  ],
+                  [
+                    257,
+                    170
+                  ],
+                  [
+                    274,
+                    164
+                  ],
+                  [
+                    280,
+                    175
+                  ],
+                  [
+                    270,
+                    197
+                  ],
+                  [
+                    272,
+                    210
+                  ],
+                  [
+                    259,
+                    221
+                  ]
+                ]
+              ],
+              "poseNote": "Retour du cou, balancement de la queue."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 216,
+                  "y": 218
+                },
+                "handBack": {
+                  "x": 264,
+                  "y": 191
+                },
+                "handFront": {
+                  "x": 252,
+                  "y": 200
+                },
+                "footBack": {
+                  "x": 234,
+                  "y": 345
+                },
+                "footFront": {
+                  "x": 179,
+                  "y": 343
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    241,
+                    229
+                  ],
+                  [
+                    246,
+                    203
+                  ],
+                  [
+                    256,
+                    184
+                  ],
+                  [
+                    273,
+                    178
+                  ],
+                  [
+                    279,
+                    189
+                  ],
+                  [
+                    269,
+                    211
+                  ],
+                  [
+                    271,
+                    224
+                  ],
+                  [
+                    258,
+                    235
+                  ]
+                ]
+              ],
+              "poseNote": "Assise abaissée et queue allongée vers le bas."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 215,
+                  "y": 219
+                },
+                "handBack": {
+                  "x": 263,
+                  "y": 192
+                },
+                "handFront": {
+                  "x": 251,
+                  "y": 201
+                },
+                "footBack": {
+                  "x": 231,
+                  "y": 345
+                },
+                "footFront": {
+                  "x": 177,
+                  "y": 344
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    240,
+                    230
+                  ],
+                  [
+                    245,
+                    204
+                  ],
+                  [
+                    255,
+                    185
+                  ],
+                  [
+                    272,
+                    179
+                  ],
+                  [
+                    278,
+                    190
+                  ],
+                  [
+                    268,
+                    212
+                  ],
+                  [
+                    270,
+                    225
+                  ],
+                  [
+                    257,
+                    236
+                  ]
+                ]
+              ],
+              "poseNote": "Fin de respiration et retour des contacts."
+            }
+          ],
+          "registrationNote": "Échelle native conservée. Translation entière vers le sol partagé ; repère du sol pris sur un appui visible de chaque pose.",
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review"
+        },
+        {
+          "id": "walk",
+          "loop": true,
+          "fps": 7.5,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-biomech-rider-walk.png",
+            "sha256": "eb7e1cf64ce17514d5259d5463de329adac5b4acbafc56223126da7645a9a50c",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-biomech-rider-walk.txt",
+            "sha256": "0d5d8d11116be72c99bf1eba2fb70d4df10c95abfa610cbd4404d0283b051000",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 490
+                },
+                "saddle": {
+                  "x": 220,
+                  "y": 205
+                },
+                "handBack": {
+                  "x": 268,
+                  "y": 178
+                },
+                "handFront": {
+                  "x": 256,
+                  "y": 187
+                },
+                "footBack": {
+                  "x": 244,
+                  "y": 337
+                },
+                "footFront": {
+                  "x": 187,
+                  "y": 337
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    245,
+                    216
+                  ],
+                  [
+                    250,
+                    190
+                  ],
+                  [
+                    260,
+                    171
+                  ],
+                  [
+                    277,
+                    165
+                  ],
+                  [
+                    283,
+                    176
+                  ],
+                  [
+                    273,
+                    198
+                  ],
+                  [
+                    275,
+                    211
+                  ],
+                  [
+                    262,
+                    222
+                  ]
+                ]
+              ],
+              "poseNote": "Postérieur éloigné relevé, antérieur proche en appui."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 490
+                },
+                "saddle": {
+                  "x": 219,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 267,
+                  "y": 177
+                },
+                "handFront": {
+                  "x": 255,
+                  "y": 186
+                },
+                "footBack": {
+                  "x": 245,
+                  "y": 335
+                },
+                "footFront": {
+                  "x": 188,
+                  "y": 335
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    244,
+                    215
+                  ],
+                  [
+                    249,
+                    189
+                  ],
+                  [
+                    259,
+                    170
+                  ],
+                  [
+                    276,
+                    164
+                  ],
+                  [
+                    282,
+                    175
+                  ],
+                  [
+                    272,
+                    197
+                  ],
+                  [
+                    274,
+                    210
+                  ],
+                  [
+                    261,
+                    221
+                  ]
+                ]
+              ],
+              "poseNote": "Antérieur proche fléchi pendant le passage."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 490
+                },
+                "saddle": {
+                  "x": 221,
+                  "y": 202
+                },
+                "handBack": {
+                  "x": 269,
+                  "y": 175
+                },
+                "handFront": {
+                  "x": 257,
+                  "y": 184
+                },
+                "footBack": {
+                  "x": 247,
+                  "y": 340
+                },
+                "footFront": {
+                  "x": 190,
+                  "y": 336
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    246,
+                    213
+                  ],
+                  [
+                    251,
+                    187
+                  ],
+                  [
+                    261,
+                    168
+                  ],
+                  [
+                    278,
+                    162
+                  ],
+                  [
+                    284,
+                    173
+                  ],
+                  [
+                    274,
+                    195
+                  ],
+                  [
+                    276,
+                    208
+                  ],
+                  [
+                    263,
+                    219
+                  ]
+                ]
+              ],
+              "poseNote": "Antérieur proche étendu vers le prochain contact."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 491
+                },
+                "saddle": {
+                  "x": 218,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 266,
+                  "y": 177
+                },
+                "handFront": {
+                  "x": 254,
+                  "y": 186
+                },
+                "footBack": {
+                  "x": 247,
+                  "y": 342
+                },
+                "footFront": {
+                  "x": 188,
+                  "y": 337
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    243,
+                    215
+                  ],
+                  [
+                    248,
+                    189
+                  ],
+                  [
+                    258,
+                    170
+                  ],
+                  [
+                    275,
+                    164
+                  ],
+                  [
+                    281,
+                    175
+                  ],
+                  [
+                    271,
+                    197
+                  ],
+                  [
+                    273,
+                    210
+                  ],
+                  [
+                    260,
+                    221
+                  ]
+                ]
+              ],
+              "poseNote": "Transfert des appuis et flexion du membre éloigné."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 490
+                },
+                "saddle": {
+                  "x": 219,
+                  "y": 206
+                },
+                "handBack": {
+                  "x": 267,
+                  "y": 179
+                },
+                "handFront": {
+                  "x": 255,
+                  "y": 188
+                },
+                "footBack": {
+                  "x": 242,
+                  "y": 344
+                },
+                "footFront": {
+                  "x": 184,
+                  "y": 342
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    244,
+                    217
+                  ],
+                  [
+                    249,
+                    191
+                  ],
+                  [
+                    259,
+                    172
+                  ],
+                  [
+                    276,
+                    166
+                  ],
+                  [
+                    282,
+                    177
+                  ],
+                  [
+                    272,
+                    199
+                  ],
+                  [
+                    274,
+                    212
+                  ],
+                  [
+                    261,
+                    223
+                  ]
+                ]
+              ],
+              "poseNote": "Postérieur proche ramené sous le corps."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 256,
+                  "y": 493
+                },
+                "saddle": {
+                  "x": 220,
+                  "y": 207
+                },
+                "handBack": {
+                  "x": 268,
+                  "y": 180
+                },
+                "handFront": {
+                  "x": 256,
+                  "y": 189
+                },
+                "footBack": {
+                  "x": 246,
+                  "y": 339
+                },
+                "footFront": {
+                  "x": 188,
+                  "y": 339
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    245,
+                    218
+                  ],
+                  [
+                    250,
+                    192
+                  ],
+                  [
+                    260,
+                    173
+                  ],
+                  [
+                    277,
+                    167
+                  ],
+                  [
+                    283,
+                    178
+                  ],
+                  [
+                    273,
+                    200
+                  ],
+                  [
+                    275,
+                    213
+                  ],
+                  [
+                    262,
+                    224
+                  ]
+                ]
+              ],
+              "poseNote": "Allongement des membres et retour vers le cycle initial."
+            }
+          ],
+          "registrationNote": "Échelle native conservée. Translation entière vers le sol partagé ; repère du sol pris sur un appui visible de chaque pose.",
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review"
+        },
+        {
+          "id": "run",
+          "loop": true,
+          "fps": 10,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-biomech-rider-run.png",
+            "sha256": "ce0975a741d825884d7c0064c8b29ecaec7fefe8fe69f214dba7eecc14b37910",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-biomech-rider-run.txt",
+            "sha256": "7e1c0167524cc65ea9241a7a73dae197115e2c6bf4d976ded0a7772768f7e25b",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Sol fixé pendant les phases de suspension : aucun rabat des pieds levés vers le bas. Décalage horizontal commun au clip pour rapprocher le cadrage de l’assise des allures idle/walk. Aucune rotation, déformation ou mise à l’échelle.",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 248,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 296,
+                  "y": 177
+                },
+                "handFront": {
+                  "x": 284,
+                  "y": 186
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 333
+                },
+                "footFront": {
+                  "x": 209,
+                  "y": 335
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    273,
+                    215
+                  ],
+                  [
+                    278,
+                    189
+                  ],
+                  [
+                    288,
+                    170
+                  ],
+                  [
+                    305,
+                    164
+                  ],
+                  [
+                    311,
+                    175
+                  ],
+                  [
+                    301,
+                    197
+                  ],
+                  [
+                    303,
+                    210
+                  ],
+                  [
+                    290,
+                    221
+                  ]
+                ]
+              ],
+              "poseNote": "Grande extension des membres, queue étendue et appui antérieur proche."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 252,
+                  "y": 209
+                },
+                "handBack": {
+                  "x": 300,
+                  "y": 182
+                },
+                "handFront": {
+                  "x": 288,
+                  "y": 191
+                },
+                "footBack": {
+                  "x": 264,
+                  "y": 335
+                },
+                "footFront": {
+                  "x": 209,
+                  "y": 335
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    277,
+                    220
+                  ],
+                  [
+                    282,
+                    194
+                  ],
+                  [
+                    292,
+                    175
+                  ],
+                  [
+                    309,
+                    169
+                  ],
+                  [
+                    315,
+                    180
+                  ],
+                  [
+                    305,
+                    202
+                  ],
+                  [
+                    307,
+                    215
+                  ],
+                  [
+                    294,
+                    226
+                  ]
+                ]
+              ],
+              "poseNote": "Compression des membres pendant le retour d’appui."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 250,
+                  "y": 201
+                },
+                "handBack": {
+                  "x": 298,
+                  "y": 174
+                },
+                "handFront": {
+                  "x": 286,
+                  "y": 183
+                },
+                "footBack": {
+                  "x": 266,
+                  "y": 325
+                },
+                "footFront": {
+                  "x": 214,
+                  "y": 324
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    275,
+                    212
+                  ],
+                  [
+                    280,
+                    186
+                  ],
+                  [
+                    290,
+                    167
+                  ],
+                  [
+                    307,
+                    161
+                  ],
+                  [
+                    313,
+                    172
+                  ],
+                  [
+                    303,
+                    194
+                  ],
+                  [
+                    305,
+                    207
+                  ],
+                  [
+                    292,
+                    218
+                  ]
+                ]
+              ],
+              "poseNote": "Membres proches regroupés, appui sur l’antérieur éloigné."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 247,
+                  "y": 185
+                },
+                "handBack": {
+                  "x": 295,
+                  "y": 158
+                },
+                "handFront": {
+                  "x": 283,
+                  "y": 167
+                },
+                "footBack": {
+                  "x": 263,
+                  "y": 304
+                },
+                "footFront": {
+                  "x": 218,
+                  "y": 306
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    272,
+                    196
+                  ],
+                  [
+                    277,
+                    170
+                  ],
+                  [
+                    287,
+                    151
+                  ],
+                  [
+                    304,
+                    145
+                  ],
+                  [
+                    310,
+                    156
+                  ],
+                  [
+                    300,
+                    178
+                  ],
+                  [
+                    302,
+                    191
+                  ],
+                  [
+                    289,
+                    202
+                  ]
+                ]
+              ],
+              "poseNote": "Suspension complète, quatre membres fléchis et queue relevée."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 244,
+                  "y": 200
+                },
+                "handBack": {
+                  "x": 292,
+                  "y": 173
+                },
+                "handFront": {
+                  "x": 280,
+                  "y": 182
+                },
+                "footBack": {
+                  "x": 265,
+                  "y": 329
+                },
+                "footFront": {
+                  "x": 211,
+                  "y": 326
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    269,
+                    211
+                  ],
+                  [
+                    274,
+                    185
+                  ],
+                  [
+                    284,
+                    166
+                  ],
+                  [
+                    301,
+                    160
+                  ],
+                  [
+                    307,
+                    171
+                  ],
+                  [
+                    297,
+                    193
+                  ],
+                  [
+                    299,
+                    206
+                  ],
+                  [
+                    286,
+                    217
+                  ]
+                ]
+              ],
+              "poseNote": "Déploiement des membres postérieurs, préparation de l’appui suivant."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 248,
+                  "y": 210
+                },
+                "handBack": {
+                  "x": 296,
+                  "y": 183
+                },
+                "handFront": {
+                  "x": 284,
+                  "y": 192
+                },
+                "footBack": {
+                  "x": 263,
+                  "y": 332
+                },
+                "footFront": {
+                  "x": 207,
+                  "y": 335
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    273,
+                    221
+                  ],
+                  [
+                    278,
+                    195
+                  ],
+                  [
+                    288,
+                    176
+                  ],
+                  [
+                    305,
+                    170
+                  ],
+                  [
+                    311,
+                    181
+                  ],
+                  [
+                    301,
+                    203
+                  ],
+                  [
+                    303,
+                    216
+                  ],
+                  [
+                    290,
+                    227
+                  ]
+                ]
+              ],
+              "poseNote": "Extension finale et retour de la pose de poussée."
+            }
+          ],
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review"
+        },
+        {
+          "id": "attack",
+          "loop": false,
+          "fps": 10,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mounted-refinement-20261206/actions/raw/series02-biomech-rider-attack.png",
+            "sha256": "bc4b52d5d95f338b9146f84c8c8df3bf2ea4e741525248d76b061a1196e160a0",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mounted-refinement-20261206/actions/prompts/series02-biomech-rider-attack.txt",
+            "sha256": "b4b104978ec434e583fbda94e21218ba9d1b2debb69c7090d2a1edb1ce938d5c",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Translations entières uniquement. Sol pris sous les appuis visibles. Assise enregistrée dans un mouvement bref continu pour éliminer les écarts de mise en page de la planche ; aucun pixel rescalé, tourné ou repeint. Les mains sont repérées sur le pommeau ; les appuis rhinocéros restent interprétés.",
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review",
+          "previewDirectory": "production/mounted-refinement-20261206/actions/review",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 265,
+                  "y": 478
+                },
+                "saddle": {
+                  "x": 220,
+                  "y": 205
+                },
+                "handBack": {
+                  "x": 268,
+                  "y": 178
+                },
+                "handFront": {
+                  "x": 256,
+                  "y": 187
+                },
+                "footBack": {
+                  "x": 254,
+                  "y": 335
+                },
+                "footFront": {
+                  "x": 202,
+                  "y": 335
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    245,
+                    216
+                  ],
+                  [
+                    250,
+                    190
+                  ],
+                  [
+                    260,
+                    171
+                  ],
+                  [
+                    277,
+                    165
+                  ],
+                  [
+                    283,
+                    176
+                  ],
+                  [
+                    273,
+                    198
+                  ],
+                  [
+                    275,
+                    211
+                  ],
+                  [
+                    262,
+                    222
+                  ]
+                ]
+              ],
+              "poseNote": "Anticipation : cou incurvé vers l’arrière et postérieurs bracés."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 246,
+                  "y": 476
+                },
+                "saddle": {
+                  "x": 208,
+                  "y": 212
+                },
+                "handBack": {
+                  "x": 256,
+                  "y": 185
+                },
+                "handFront": {
+                  "x": 244,
+                  "y": 194
+                },
+                "footBack": {
+                  "x": 233,
+                  "y": 339
+                },
+                "footFront": {
+                  "x": 176,
+                  "y": 338
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    233,
+                    223
+                  ],
+                  [
+                    238,
+                    197
+                  ],
+                  [
+                    248,
+                    178
+                  ],
+                  [
+                    265,
+                    172
+                  ],
+                  [
+                    271,
+                    183
+                  ],
+                  [
+                    261,
+                    205
+                  ],
+                  [
+                    263,
+                    218
+                  ],
+                  [
+                    250,
+                    229
+                  ]
+                ]
+              ],
+              "poseNote": "Ouverture de la mâchoire pendant l’avance du cou."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 245,
+                  "y": 478
+                },
+                "saddle": {
+                  "x": 216,
+                  "y": 214
+                },
+                "handBack": {
+                  "x": 264,
+                  "y": 187
+                },
+                "handFront": {
+                  "x": 252,
+                  "y": 196
+                },
+                "footBack": {
+                  "x": 227,
+                  "y": 339
+                },
+                "footFront": {
+                  "x": 173,
+                  "y": 338
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    241,
+                    225
+                  ],
+                  [
+                    246,
+                    199
+                  ],
+                  [
+                    256,
+                    180
+                  ],
+                  [
+                    273,
+                    174
+                  ],
+                  [
+                    279,
+                    185
+                  ],
+                  [
+                    269,
+                    207
+                  ],
+                  [
+                    271,
+                    220
+                  ],
+                  [
+                    258,
+                    231
+                  ]
+                ]
+              ],
+              "poseNote": "Morsure : tête allongée vers l’avant, mâchoire refermée, antérieurs en appui."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 247,
+                  "y": 476
+                },
+                "saddle": {
+                  "x": 211,
+                  "y": 205
+                },
+                "handBack": {
+                  "x": 259,
+                  "y": 178
+                },
+                "handFront": {
+                  "x": 247,
+                  "y": 187
+                },
+                "footBack": {
+                  "x": 241,
+                  "y": 337
+                },
+                "footFront": {
+                  "x": 187,
+                  "y": 338
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    236,
+                    216
+                  ],
+                  [
+                    241,
+                    190
+                  ],
+                  [
+                    251,
+                    171
+                  ],
+                  [
+                    268,
+                    165
+                  ],
+                  [
+                    274,
+                    176
+                  ],
+                  [
+                    264,
+                    198
+                  ],
+                  [
+                    266,
+                    211
+                  ],
+                  [
+                    253,
+                    222
+                  ]
+                ]
+              ],
+              "poseNote": "Retrait de la tête, antérieur proche fléchi et pied relevé."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 252,
+                  "y": 480
+                },
+                "saddle": {
+                  "x": 210,
+                  "y": 205
+                },
+                "handBack": {
+                  "x": 258,
+                  "y": 178
+                },
+                "handFront": {
+                  "x": 246,
+                  "y": 187
+                },
+                "footBack": {
+                  "x": 245,
+                  "y": 334
+                },
+                "footFront": {
+                  "x": 188,
+                  "y": 335
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    235,
+                    216
+                  ],
+                  [
+                    240,
+                    190
+                  ],
+                  [
+                    250,
+                    171
+                  ],
+                  [
+                    267,
+                    165
+                  ],
+                  [
+                    273,
+                    176
+                  ],
+                  [
+                    263,
+                    198
+                  ],
+                  [
+                    265,
+                    211
+                  ],
+                  [
+                    252,
+                    222
+                  ]
+                ]
+              ],
+              "poseNote": "Cou redressé, reprise des appuis."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 252,
+                  "y": 488
+                },
+                "saddle": {
+                  "x": 207,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 255,
+                  "y": 177
+                },
+                "handFront": {
+                  "x": 243,
+                  "y": 186
+                },
+                "footBack": {
+                  "x": 239,
+                  "y": 335
+                },
+                "footFront": {
+                  "x": 181,
+                  "y": 336
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    232,
+                    215
+                  ],
+                  [
+                    237,
+                    189
+                  ],
+                  [
+                    247,
+                    170
+                  ],
+                  [
+                    264,
+                    164
+                  ],
+                  [
+                    270,
+                    175
+                  ],
+                  [
+                    260,
+                    197
+                  ],
+                  [
+                    262,
+                    210
+                  ],
+                  [
+                    249,
+                    221
+                  ]
+                ]
+              ],
+              "poseNote": "Retour à la garde et aux quatre appuis."
+            }
+          ]
+        },
+        {
+          "id": "hurt",
+          "loop": false,
+          "fps": 10,
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mounted-refinement-20261206/actions/raw/series02-biomech-rider-hurt.png",
+            "sha256": "0d6b872484ae644ec8806e2a07b92ddbdbe8d727b3e4f6277e7c9a3f63d3833b",
+            "role": "native-imagegen-output"
+          },
+          "prompt": {
+            "path": "production/mounted-refinement-20261206/actions/prompts/series02-biomech-rider-hurt.txt",
+            "sha256": "b5b6309e03d61a37ada10e734a51b7303900dc9cedce9d6bd9d741817fbac331",
+            "role": "exact-generation-prompt"
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Translations entières uniquement. Sol pris sous les appuis visibles. Assise enregistrée dans un mouvement bref continu pour éliminer les écarts de mise en page de la planche ; aucun pixel rescalé, tourné ou repeint. Les mains sont repérées sur le pommeau ; les appuis rhinocéros restent interprétés.",
+          "contactReviewDirectory": "production/mounted-refinement-20261206/actions/review",
+          "previewDirectory": "production/mounted-refinement-20261206/actions/review",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 292,
+                  "y": 483
+                },
+                "saddle": {
+                  "x": 247,
+                  "y": 205
+                },
+                "handBack": {
+                  "x": 295,
+                  "y": 178
+                },
+                "handFront": {
+                  "x": 283,
+                  "y": 187
+                },
+                "footBack": {
+                  "x": 273,
+                  "y": 340
+                },
+                "footFront": {
+                  "x": 216,
+                  "y": 338
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    272,
+                    216
+                  ],
+                  [
+                    277,
+                    190
+                  ],
+                  [
+                    287,
+                    171
+                  ],
+                  [
+                    304,
+                    165
+                  ],
+                  [
+                    310,
+                    176
+                  ],
+                  [
+                    300,
+                    198
+                  ],
+                  [
+                    302,
+                    211
+                  ],
+                  [
+                    289,
+                    222
+                  ]
+                ]
+              ],
+              "poseNote": "Appuis écartés et cou en tension."
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 297,
+                  "y": 483
+                },
+                "saddle": {
+                  "x": 248,
+                  "y": 203
+                },
+                "handBack": {
+                  "x": 296,
+                  "y": 176
+                },
+                "handFront": {
+                  "x": 284,
+                  "y": 185
+                },
+                "footBack": {
+                  "x": 270,
+                  "y": 337
+                },
+                "footFront": {
+                  "x": 216,
+                  "y": 333
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    273,
+                    214
+                  ],
+                  [
+                    278,
+                    188
+                  ],
+                  [
+                    288,
+                    169
+                  ],
+                  [
+                    305,
+                    163
+                  ],
+                  [
+                    311,
+                    174
+                  ],
+                  [
+                    301,
+                    196
+                  ],
+                  [
+                    303,
+                    209
+                  ],
+                  [
+                    290,
+                    220
+                  ]
+                ]
+              ],
+              "poseNote": "Recul du cou et flexion des antérieurs."
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 308,
+                  "y": 483
+                },
+                "saddle": {
+                  "x": 255,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 303,
+                  "y": 177
+                },
+                "handFront": {
+                  "x": 291,
+                  "y": 186
+                },
+                "footBack": {
+                  "x": 280,
+                  "y": 338
+                },
+                "footFront": {
+                  "x": 224,
+                  "y": 338
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    280,
+                    215
+                  ],
+                  [
+                    285,
+                    189
+                  ],
+                  [
+                    295,
+                    170
+                  ],
+                  [
+                    312,
+                    164
+                  ],
+                  [
+                    318,
+                    175
+                  ],
+                  [
+                    308,
+                    197
+                  ],
+                  [
+                    310,
+                    210
+                  ],
+                  [
+                    297,
+                    221
+                  ]
+                ]
+              ],
+              "poseNote": "Recul maximal, antérieur éloigné levé, queue en contrepoids."
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 305,
+                  "y": 488
+                },
+                "saddle": {
+                  "x": 255,
+                  "y": 205
+                },
+                "handBack": {
+                  "x": 303,
+                  "y": 178
+                },
+                "handFront": {
+                  "x": 291,
+                  "y": 187
+                },
+                "footBack": {
+                  "x": 279,
+                  "y": 341
+                },
+                "footFront": {
+                  "x": 225,
+                  "y": 340
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    280,
+                    216
+                  ],
+                  [
+                    285,
+                    190
+                  ],
+                  [
+                    295,
+                    171
+                  ],
+                  [
+                    312,
+                    165
+                  ],
+                  [
+                    318,
+                    176
+                  ],
+                  [
+                    308,
+                    198
+                  ],
+                  [
+                    310,
+                    211
+                  ],
+                  [
+                    297,
+                    222
+                  ]
+                ]
+              ],
+              "poseNote": "Repose des appuis et absorption de la charge."
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 281,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 234,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 282,
+                  "y": 177
+                },
+                "handFront": {
+                  "x": 270,
+                  "y": 186
+                },
+                "footBack": {
+                  "x": 262,
+                  "y": 341
+                },
+                "footFront": {
+                  "x": 206,
+                  "y": 340
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    259,
+                    215
+                  ],
+                  [
+                    264,
+                    189
+                  ],
+                  [
+                    274,
+                    170
+                  ],
+                  [
+                    291,
+                    164
+                  ],
+                  [
+                    297,
+                    175
+                  ],
+                  [
+                    287,
+                    197
+                  ],
+                  [
+                    289,
+                    210
+                  ],
+                  [
+                    276,
+                    221
+                  ]
+                ]
+              ],
+              "poseNote": "Redressement du cou et stabilisation du corps."
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "anchors": {
+                "ground": {
+                  "x": 278,
+                  "y": 487
+                },
+                "saddle": {
+                  "x": 233,
+                  "y": 205
+                },
+                "handBack": {
+                  "x": 281,
+                  "y": 178
+                },
+                "handFront": {
+                  "x": 269,
+                  "y": 187
+                },
+                "footBack": {
+                  "x": 265,
+                  "y": 341
+                },
+                "footFront": {
+                  "x": 204,
+                  "y": 340
+                }
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    258,
+                    216
+                  ],
+                  [
+                    263,
+                    190
+                  ],
+                  [
+                    273,
+                    171
+                  ],
+                  [
+                    290,
+                    165
+                  ],
+                  [
+                    296,
+                    176
+                  ],
+                  [
+                    286,
+                    198
+                  ],
+                  [
+                    288,
+                    211
+                  ],
+                  [
+                    275,
+                    222
+                  ]
+                ]
+              ],
+              "poseNote": "Garde rétablie, quatre pieds au sol."
+            }
+          ]
+        }
+      ],
+      "handContactConvention": "front = visible near-hand grip on the left/lower side of the pommel; back = far-hand grip on the right/upper side; corrected after actual modular rider review"
+    }
+  ]
+}

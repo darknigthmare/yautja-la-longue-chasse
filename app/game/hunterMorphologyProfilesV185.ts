@@ -58,6 +58,20 @@ export const HUNTER_MORPHOLOGY_PROFILES_V185: readonly HunterMorphProfileV185[] 
     "assetStatus": "reference-only-no-certified-1to1-rig"
   },
   {
+    "id": "elder-greyback-screen",
+    "label": "Ancien • Greyback (Predator 2)",
+    "classType": "screen-individual",
+    "bodyMorphId": "elder",
+    "origin": "film-with-neca-reference",
+    "notes": "Greyback est l'individu de Predator 2 représenté par la figurine NECA Ultimate Elder. Son équipement ne définit pas tous les anciens ; le gabarit local reste une approximation non certifiée 1:1.",
+    "missingParts": ["greyback-unmasked-head", "greyback-armor", "greyback-dreads-rear", "greyback-directional-rig"],
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator-2",
+      "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+    ],
+    "assetStatus": "reference-only-no-certified-1to1-rig"
+  },
+  {
     "id": "super-berserker-screen",
     "label": "Super Predator • Berserker (2010)",
     "classType": "screen-family",
@@ -365,6 +379,8 @@ export function applyHunterMorphologyProfileV185(
     ...appearance,presetId:"custom",morphologyProfileIdV185:profile.id,
     bodyMorphId:profile.bodyMorphId,
   };
+  // An explicit film / figure profile replaces a previously selected PHG identity.
+  delete next.phgBodyReferenceIdV177;
   if(next.bodyBuildIdV180&&!hunterBuildAllowedV180(next.bodyMorphId,next.bodyBuildIdV180))
     delete next.bodyBuildIdV180;
   return next;

@@ -1,0 +1,48 @@
+✔ Samurai armor pigment keeps both shin overlays and both limb wraps inside the existing source keep region (652.56354ms)
+✔ all six morphologies keep clipped shin and shoulder recoloring registered in both facings and resting/moving poses (505.542601ms)
+✔ an integrated armor material obeys the same keep region with or without a pigment (9.791935ms)
+✔ adding pigment preserves all native art paths, transforms, clips and limb-owner masks (12.274446ms)
+✔ the armor decal remains attached to the chest rather than either shin or the detached pixels (4.752181ms)
+✔ LOT14 caster layers share their DOM and Canvas pigments while retaining authored detail zones (3.655989ms)
+✔ LOT14 assembly pigment preserves a finish even when the inherited piece had no colour (0.402776ms)
+✔ LOT14 missing, invalid and unsupported caster pigments fall back to existing piece colours (0.601777ms)
+✔ LOT14 the real DOM preview supplies the three pigments to its seven native caster layers (31.249791ms)
+✔ LOT14 the DOM renderer keeps produced monobloc PNGs outside caster recolouring (10.695938ms)
+✔ LOT14 the actual Canvas layer painter consumes caster pigments without changing bone transforms (18.90584ms)
+✔ LOT14 the Canvas painter falls back normally and never recolours produced monoblocs (3.016226ms)
+✔ LOT15 long equipped native weapons remain whole in narrow and short preview frames on both sides (35.249439ms)
+✔ LOT15 resizing the actual preview recalculates its camera instead of clipping the native weapon (2.020595ms)
+✔ LOT15 every selected native model and paired piece fits, including belt gear and aimed firearms (429.296831ms)
+✔ LOT15 a folded or coiled carried model is measured from the actual displayed state (4.908827ms)
+✔ LOT15 framing composes the optional body study without stretching the camera or losing equipment (2.895474ms)
+✔ LOT15 default scene actors retain raw registration, dimensions and ground origin without an observer (16.465843ms)
+✔ LOT15 zero-sized or hidden frames stay unready, recover on resize and never emit invalid transforms (2.321718ms)
+✔ LOT15 the pure camera contains negative bounds with one uniform scale and rejects unusable sizes (0.339211ms)
+✔ native aim compensates real articulated hand rotation while preserving grip, scale and reflection (3.660727ms)
+✔ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (180.360094ms)
+✔ each produced rifle fires from its visible native launch point across aim, facing and body scale (14.584008ms)
+✔ the grappling hook still launches from the rendered hand (0.600735ms)
+✔ rifle targeting agrees with the native muzzle rendered after the aim update (4.236995ms)
+✔ a newly aimed rifle shot reaches the pointer after a nearby angle or facing change (20.451199ms)
+ℹ 96 final trajectories; maximum pointer-ray error 0.00024430475092231064 px (broken-tusk-rifle-neca:from1:to-1:range90:y30)
+✔ the authored legacy bow aim convention remains unchanged in both renderers (20.04693ms)
+✔ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (52.769712ms)
+✔ wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged (1.267711ms)
+✔ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (11.10851ms)
+✔ the actual arsenal section exposes every logical model once with its native default image (37.988813ms)
+✔ Feral's separated blade is available for inspection but never replaces the complete equipped weapon (14.243234ms)
+✔ the Assassin blade equips the existing wrist housing and follows its deployment state (11.515783ms)
+✔ each equipped model is present in the real hunter DOM, including paired blades and gear (302.811874ms)
+✔ stored models follow the real climbing/extraction pose state without adding inventory items (22.38277ms)
+✔ legacy art stays visible until selected and inactive saved models stay off the rig (4.27981ms)
+✔ a source containing the complete Boar caster arm does not duplicate the legacy articulation (2.166665ms)
+✔ the actual field HUD resolves all sixteen weapon families to existing artwork sources (0.903952ms)
+✔ the field HUD uses each explicitly selected weapon model and retains the shot lock state (1.927875ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9690.785368

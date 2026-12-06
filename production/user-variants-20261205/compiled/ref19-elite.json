@@ -1,0 +1,1110 @@
+{
+  "variant": {
+    "id": "ref19-elite",
+    "name": "Elite — légende de la planche",
+    "referenceId": "ref-19",
+    "description": "Tête brun clair; Longs brins pâles; Armure thoracique et abdominale grise.",
+    "fullBodySrc": "/assets/user-variants/ref19-elite/full.png",
+    "referenceSrc": "/assets/user-variants/ref-19.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 92.26203,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 74.39305,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 59.77297,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 163.73797,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 181.60695,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 196.22703,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 108.50656,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 95.51094,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 89.01313,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 147.49344,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 160.48906,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 166.98687,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 414 : cinq personnages de 200–250 px de haut ; silhouettes lisibles, détails d’équipement très réduits. Parties cachées/reconstituées : Détails cuissards/genoux et pointes, Dos, attaches sous les plaques. Sous-couche corrigée séparément pour retirer les dreadlocks au cou. Gravures et anatomie sous armure reconstituées.; Correction visuelle finale 2026-12-05 : dreadlocks générées séparément avec ouverture faciale élargie, source historique conservée ; contour supérieur et cou lisibles dans assemblage.; Segmentation finale : les bords externes des cuisses restent liés aux cuisses, frontière latérale des mains bornée à 0,20 ; aucun pixel source supprimé.",
+    "defaultPartIds": [
+      "ref19-elite-head",
+      "ref19-elite-torso",
+      "ref19-elite-pelvis",
+      "ref19-elite-upper-arm-back",
+      "ref19-elite-upper-arm-front",
+      "ref19-elite-forearm-back",
+      "ref19-elite-forearm-front",
+      "ref19-elite-hand-back",
+      "ref19-elite-hand-front",
+      "ref19-elite-thigh-back",
+      "ref19-elite-thigh-front",
+      "ref19-elite-shin-back",
+      "ref19-elite-shin-front",
+      "ref19-elite-foot-back",
+      "ref19-elite-foot-front",
+      "ref19-elite-dreads",
+      "ref19-elite-shoulder-back",
+      "ref19-elite-shoulder-front",
+      "ref19-elite-chest",
+      "ref19-elite-gauntlet-back",
+      "ref19-elite-gauntlet-front",
+      "ref19-elite-belt",
+      "ref19-elite-thigh-armor-back",
+      "ref19-elite-thigh-armor-front",
+      "ref19-elite-knee-back",
+      "ref19-elite-knee-front",
+      "ref19-elite-greave-back",
+      "ref19-elite-greave-front"
+    ],
+    "weaponEntryIds": [
+      "user-ref19-elite-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref19-elite-head",
+      "variantId": "ref19-elite",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref19-elite/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 87.95272,
+        "y": 24.0,
+        "width": 80.09456,
+        "height": 77.27433
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-torso",
+      "variantId": "ref19-elite",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref19-elite/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 80.24409,
+        "y": 76.83233,
+        "width": 95.69984,
+        "height": 117.88565
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-pelvis",
+      "variantId": "ref19-elite",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref19-elite/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 88.32875,
+        "y": 156.92688,
+        "width": 79.3425,
+        "height": 152.10445
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-upper-arm-back",
+      "variantId": "ref19-elite",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref19-elite/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 61.81858,
+        "y": 89.05333,
+        "width": 42.67949,
+        "height": 70.50577
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-upper-arm-front",
+      "variantId": "ref19-elite",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref19-elite/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 151.68994,
+        "y": 89.05333,
+        "width": 42.67949,
+        "height": 70.50577
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-forearm-back",
+      "variantId": "ref19-elite",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref19-elite/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 49.59758,
+        "y": 138.31336,
+        "width": 36.663,
+        "height": 64.11325
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-forearm-front",
+      "variantId": "ref19-elite",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref19-elite/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 169.73942,
+        "y": 138.31336,
+        "width": 36.47499,
+        "height": 64.11325
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-hand-back",
+      "variantId": "ref19-elite",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref19-elite/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 46.77735,
+        "y": 187.76141,
+        "width": 28.01429,
+        "height": 43.61957
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-hand-front",
+      "variantId": "ref19-elite",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref19-elite/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 181.02034,
+        "y": 187.76141,
+        "width": 28.20231,
+        "height": 43.61957
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-thigh-back",
+      "variantId": "ref19-elite",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref19-elite/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 81.74821,
+        "y": 179.67675,
+        "width": 33.27872,
+        "height": 96.82793
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-thigh-front",
+      "variantId": "ref19-elite",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref19-elite/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.97306,
+        "y": 179.67675,
+        "width": 32.90269,
+        "height": 96.82793
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-shin-back",
+      "variantId": "ref19-elite",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref19-elite/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 72.53546,
+        "y": 250.55855,
+        "width": 42.49148,
+        "height": 100.58824
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-shin-front",
+      "variantId": "ref19-elite",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref19-elite/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 140.97306,
+        "y": 250.55855,
+        "width": 42.86751,
+        "height": 100.58824
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-foot-back",
+      "variantId": "ref19-elite",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref19-elite/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 59.75041,
+        "y": 333.28532,
+        "width": 36.47499,
+        "height": 32.71468
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-foot-front",
+      "variantId": "ref19-elite",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref19-elite/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 159.58659,
+        "y": 333.28532,
+        "width": 39.48323,
+        "height": 32.71468
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-elite-dreads",
+      "variantId": "ref19-elite",
+      "slot": "dreads",
+      "name": "Dreadlocks à ouverture faciale dégagée",
+      "src": "/assets/user-variants/ref19-elite/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 74.39305,
+        "y": 26.736,
+        "width": 107.2139,
+        "height": 119.7
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-shoulder-back",
+      "variantId": "ref19-elite",
+      "slot": "shoulder-back",
+      "name": "Épaulière lourde arrière",
+      "src": "/assets/user-variants/ref19-elite/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 66.27079,
+        "y": 88.98,
+        "width": 40.61132,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-shoulder-front",
+      "variantId": "ref19-elite",
+      "slot": "shoulder-front",
+      "name": "Épaulière lourde avant",
+      "src": "/assets/user-variants/ref19-elite/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 149.11789,
+        "y": 88.98,
+        "width": 40.61132,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-chest",
+      "variantId": "ref19-elite",
+      "slot": "chest",
+      "name": "Plastron et abdomen blindés",
+      "src": "/assets/user-variants/ref19-elite/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 87.38868,
+        "y": 88.98,
+        "width": 81.22265,
+        "height": 99.18
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-gauntlet-back",
+      "variantId": "ref19-elite",
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "src": "/assets/user-variants/ref19-elite/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 43.15652,
+        "y": 145.28939,
+        "width": 46.22854,
+        "height": 58.38122
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-gauntlet-front",
+      "variantId": "ref19-elite",
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "src": "/assets/user-variants/ref19-elite/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 166.61494,
+        "y": 145.28939,
+        "width": 46.22854,
+        "height": 58.38122
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-belt",
+      "variantId": "ref19-elite",
+      "slot": "belt",
+      "name": "Ceinture crâne",
+      "src": "/assets/user-variants/ref19-elite/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 87.38868,
+        "y": 171.06,
+        "width": 81.22265,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-thigh-armor-back",
+      "variantId": "ref19-elite",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard lourd arrière",
+      "src": "/assets/user-variants/ref19-elite/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 77.64196,
+        "y": 191.58,
+        "width": 40.61132,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-thigh-armor-front",
+      "variantId": "ref19-elite",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard lourd avant",
+      "src": "/assets/user-variants/ref19-elite/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 137.74672,
+        "y": 191.58,
+        "width": 40.61132,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-knee-back",
+      "variantId": "ref19-elite",
+      "slot": "knee-back",
+      "name": "Genouillère arrière",
+      "src": "/assets/user-variants/ref19-elite/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 80.07864,
+        "y": 256.56,
+        "width": 32.48906,
+        "height": 34.2
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-knee-front",
+      "variantId": "ref19-elite",
+      "slot": "knee-front",
+      "name": "Genouillère avant",
+      "src": "/assets/user-variants/ref19-elite/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 143.4323,
+        "y": 256.56,
+        "width": 32.48906,
+        "height": 34.2
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-greave-back",
+      "variantId": "ref19-elite",
+      "slot": "greave-back",
+      "name": "Grève arrière",
+      "src": "/assets/user-variants/ref19-elite/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 72.41167,
+        "y": 280.06378,
+        "width": 46.19855,
+        "height": 65.85245
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-elite-greave-front",
+      "variantId": "ref19-elite",
+      "slot": "greave-front",
+      "name": "Grève avant",
+      "src": "/assets/user-variants/ref19-elite/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 137.38979,
+        "y": 280.06378,
+        "width": 46.19855,
+        "height": 65.85245
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref19-elite-weapon-1",
+      "label": "Doubles lames longues Elite · Elite — légende de la planche",
+      "family": "wristblades",
+      "character": "Elite — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-elite-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref19-elite-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref19-elite-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-elite-weapon-1.png",
+      "width": 422,
+      "height": 44,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 419,
+        "height": 42
+      },
+      "pivot": {
+        "x": 42.2,
+        "y": 22.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 110,
+        "rotationDegrees": 68,
+        "status": "working-placement"
+      },
+      "sha256": "aa241f4df56c64d3ea0c1850f56182c298fd4656c1412e072caa95441f23f0b0",
+      "bytes": 33065,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "ref19-elite",
+    "sourceKitSha256": "d86da47094e47c2f95ef23fab1438a95ace8a8a65b6143786b6dadda33f98f1f",
+    "equipmentSources": {
+      "generated/ref19-elite-dreads-v2.png": "8ad10fb377b5713162e94a27245d7444fef65f451dcc97e4a3d5d244ab5dff6e"
+    },
+    "fullCrop": [
+      22,
+      18,
+      482,
+      930
+    ],
+    "bodyCrop": [
+      540,
+      21,
+      440,
+      926
+    ],
+    "sourceBodySize": [
+      864,
+      1819
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 13,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref19-elite/head.png",
+        "width": 426,
+        "height": 411,
+        "sha256": "9bfc8e3acb9f6454bbc5eeada86e3400bab3e18cbd07de2e9b5e33d5b6f0c8a8",
+        "bytes": 182270,
+        "visiblePixels": 75118,
+        "transparentPixels": 99968,
+        "bounds": [
+          0,
+          0,
+          426,
+          411
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/torso.png",
+        "width": 509,
+        "height": 627,
+        "sha256": "ab576899f72983647cd610cb518cca0053de7bdbabd23b6a47e7a6c341429ea5",
+        "bytes": 423677,
+        "visiblePixels": 187906,
+        "transparentPixels": 131237,
+        "bounds": [
+          0,
+          0,
+          509,
+          627
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/pelvis.png",
+        "width": 422,
+        "height": 809,
+        "sha256": "da7a20dfac73608f3781118507e65b9a1752893e9b2b8a66f5ff8bbf7d83716e",
+        "bytes": 315268,
+        "visiblePixels": 142449,
+        "transparentPixels": 198949,
+        "bounds": [
+          0,
+          0,
+          422,
+          809
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/upper-arm-back.png",
+        "width": 227,
+        "height": 375,
+        "sha256": "51e9054604b3dc62a4daa2776a556f86882984df12a5dbe59e01438d09785d7d",
+        "bytes": 91426,
+        "visiblePixels": 38377,
+        "transparentPixels": 46748,
+        "bounds": [
+          0,
+          0,
+          227,
+          375
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/upper-arm-front.png",
+        "width": 227,
+        "height": 375,
+        "sha256": "85d0ed6a89b3185d0aede73a46030c57c4e61b370ca49c1aff907669abe939d6",
+        "bytes": 94109,
+        "visiblePixels": 38693,
+        "transparentPixels": 46432,
+        "bounds": [
+          0,
+          0,
+          227,
+          375
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/forearm-back.png",
+        "width": 195,
+        "height": 341,
+        "sha256": "be6656efc04f619981fdfaadafb1f780d0404a0ef6eb122b96a8ebe8dd58f0f6",
+        "bytes": 80414,
+        "visiblePixels": 32956,
+        "transparentPixels": 33539,
+        "bounds": [
+          0,
+          0,
+          195,
+          341
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/forearm-front.png",
+        "width": 194,
+        "height": 341,
+        "sha256": "2796b4cfc05b62f37163f5f23a574447f6ff4079f7d776cec5ea1c7df7e0a4df",
+        "bytes": 81823,
+        "visiblePixels": 33064,
+        "transparentPixels": 33090,
+        "bounds": [
+          0,
+          0,
+          194,
+          341
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/hand-back.png",
+        "width": 149,
+        "height": 232,
+        "sha256": "6b48667092af2f9e3d0cddd53a181d07287612eb0deabcd5fcd582db81647577",
+        "bytes": 44997,
+        "visiblePixels": 17075,
+        "transparentPixels": 17493,
+        "bounds": [
+          0,
+          0,
+          149,
+          232
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/hand-front.png",
+        "width": 150,
+        "height": 232,
+        "sha256": "404f4e644f409cb459478e2c8ded80194da43d757056de5d31fec0534fcdc779",
+        "bytes": 44655,
+        "visiblePixels": 17226,
+        "transparentPixels": 17574,
+        "bounds": [
+          0,
+          0,
+          150,
+          232
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/thigh-back.png",
+        "width": 177,
+        "height": 515,
+        "sha256": "fdb58ac02ccc5db5e34bdec15da1cdc09a0274a83a6a260215212e15deb58123",
+        "bytes": 161833,
+        "visiblePixels": 74083,
+        "transparentPixels": 17072,
+        "bounds": [
+          0,
+          0,
+          177,
+          515
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/thigh-front.png",
+        "width": 175,
+        "height": 515,
+        "sha256": "a8e3f4fa79a1c9fe42ba89e4a081f3be755d1015805c670f7f45b34daf5e5bc2",
+        "bytes": 161548,
+        "visiblePixels": 74375,
+        "transparentPixels": 15750,
+        "bounds": [
+          0,
+          0,
+          175,
+          515
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/shin-back.png",
+        "width": 226,
+        "height": 535,
+        "sha256": "a765673ee556f9d7c4e5dfc619e437b3e48ab6cf4b6f7f43419bdbd243dbd835",
+        "bytes": 146893,
+        "visiblePixels": 64124,
+        "transparentPixels": 56786,
+        "bounds": [
+          0,
+          0,
+          226,
+          535
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/shin-front.png",
+        "width": 228,
+        "height": 535,
+        "sha256": "a11514044882e3f8ffb0e1d3b6ef5e225024c20102527d05df75d822fa6f2d22",
+        "bytes": 151519,
+        "visiblePixels": 65959,
+        "transparentPixels": 56021,
+        "bounds": [
+          0,
+          0,
+          228,
+          535
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/foot-back.png",
+        "width": 194,
+        "height": 174,
+        "sha256": "e61b52a7a3cde40d3d1ec777c47e44ea28a6e379eb8bdb2237c787f72beeaa54",
+        "bytes": 53119,
+        "visiblePixels": 22034,
+        "transparentPixels": 11722,
+        "bounds": [
+          0,
+          0,
+          194,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/foot-front.png",
+        "width": 210,
+        "height": 174,
+        "sha256": "a72fd1e6160147ea8068e519f04316d55029a0876beb8ae3b65656fd316f3ad5",
+        "bytes": 57524,
+        "visiblePixels": 23457,
+        "transparentPixels": 13083,
+        "bounds": [
+          0,
+          0,
+          210,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/dreads.png",
+        "width": 1484,
+        "height": 1010,
+        "sha256": "36a19435aeea86aa60fbc96d3cda498694a32a2dcdf43bd5fd78040f4b7b1b1e",
+        "bytes": 1326280,
+        "visiblePixels": 520294,
+        "transparentPixels": 978546,
+        "bounds": [
+          0,
+          0,
+          1484,
+          1010
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/shoulder-back.png",
+        "width": 128,
+        "height": 174,
+        "sha256": "be3eec88fad751dd9cb51c0a4f78203b19eb3f7439204f276ce01656f205675d",
+        "bytes": 36763,
+        "visiblePixels": 11601,
+        "transparentPixels": 10671,
+        "bounds": [
+          0,
+          0,
+          128,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/shoulder-front.png",
+        "width": 128,
+        "height": 172,
+        "sha256": "b329a38fda93c3ed3b09b559f2c3d14ee5105257cc9cef845eb0ff5d563a516f",
+        "bytes": 37314,
+        "visiblePixels": 11963,
+        "transparentPixels": 10053,
+        "bounds": [
+          0,
+          0,
+          128,
+          172
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/chest.png",
+        "width": 203,
+        "height": 242,
+        "sha256": "c8b00fb1e296a119ec157bb2340725b339ef8f4ddde078090abd1d52b15938ca",
+        "bytes": 102307,
+        "visiblePixels": 36430,
+        "transparentPixels": 12696,
+        "bounds": [
+          0,
+          0,
+          203,
+          242
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/gauntlet-back.png",
+        "width": 128,
+        "height": 171,
+        "sha256": "fc1c54f79d4d22a2313475589e4d46c5bc2c93ec6a44661c380175103de4423c",
+        "bytes": 31235,
+        "visiblePixels": 9828,
+        "transparentPixels": 12060,
+        "bounds": [
+          7,
+          11,
+          121,
+          157
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/gauntlet-front.png",
+        "width": 132,
+        "height": 172,
+        "sha256": "ef71bbfe0f259af297ab6259cfff40908a099e91372884b46aa2477f91092982",
+        "bytes": 31836,
+        "visiblePixels": 10035,
+        "transparentPixels": 12669,
+        "bounds": [
+          8,
+          11,
+          123,
+          158
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/belt.png",
+        "width": 224,
+        "height": 151,
+        "sha256": "3e1f0d9fec6379225252d6f63c8934ce8de740e4e3783678c447419ad64f4834",
+        "bytes": 67514,
+        "visiblePixels": 22376,
+        "transparentPixels": 11448,
+        "bounds": [
+          0,
+          0,
+          224,
+          151
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/thigh-armor-back.png",
+        "width": 111,
+        "height": 168,
+        "sha256": "0dbea26b9047a6943a5fcb33de37f384ae4378bd3269d5d4e9c1c1e955b972ce",
+        "bytes": 38770,
+        "visiblePixels": 13713,
+        "transparentPixels": 4935,
+        "bounds": [
+          0,
+          0,
+          111,
+          168
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/thigh-armor-front.png",
+        "width": 108,
+        "height": 166,
+        "sha256": "a573d14090c1f910e6178e7715b457caf6dc85a46c4995f67d4578003fee673f",
+        "bytes": 39229,
+        "visiblePixels": 13632,
+        "transparentPixels": 4296,
+        "bounds": [
+          0,
+          0,
+          108,
+          166
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/knee-back.png",
+        "width": 89,
+        "height": 90,
+        "sha256": "06f633b38aaeb093009af4265fba15e4037fbfd41504b259f00ac5a1301563c2",
+        "bytes": 16585,
+        "visiblePixels": 5610,
+        "transparentPixels": 2400,
+        "bounds": [
+          0,
+          0,
+          89,
+          90
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/knee-front.png",
+        "width": 88,
+        "height": 89,
+        "sha256": "deb4aa20cd9a604ac54cc22c82bccbfaf94ef83d8ed3633745a895d6347ede59",
+        "bytes": 16241,
+        "visiblePixels": 5493,
+        "transparentPixels": 2339,
+        "bounds": [
+          0,
+          0,
+          88,
+          89
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/greave-back.png",
+        "width": 115,
+        "height": 225,
+        "sha256": "37074c524081a5fca504934bf55b07110807d30fa30b2d36ae1ab195145f8ce8",
+        "bytes": 40108,
+        "visiblePixels": 14115,
+        "transparentPixels": 11760,
+        "bounds": [
+          16,
+          2,
+          111,
+          223
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/greave-front.png",
+        "width": 119,
+        "height": 226,
+        "sha256": "f4e9f9998ae08e4f25ca4eab7cfc0a547bf33634588ed3c24975d350e1147bea",
+        "bytes": 41843,
+        "visiblePixels": 14656,
+        "transparentPixels": 12238,
+        "bounds": [
+          5,
+          3,
+          102,
+          224
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-elite/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "36b7e6b7db5fe420b732d0c47ec79a47589aad1aac8175f038a6d4abaef30e43",
+        "bytes": 1331707,
+        "visiblePixels": 520829,
+        "transparentPixels": 1052035,
+        "bounds": [
+          180,
+          96,
+          840,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref19-elite-weapon-1.png",
+        "width": 422,
+        "height": 44,
+        "sha256": "aa241f4df56c64d3ea0c1850f56182c298fd4656c1412e072caa95441f23f0b0",
+        "bytes": 33065,
+        "visiblePixels": 11322,
+        "transparentPixels": 7246,
+        "bounds": [
+          0,
+          0,
+          422,
+          44
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.2
+  }
+}

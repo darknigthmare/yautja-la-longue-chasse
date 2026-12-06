@@ -196,7 +196,7 @@ export default function HunterPieceForgeV146({
     {tab === "anatomy" && <div className={styles.panel} data-hunter-anatomy-v178>
       <fieldset className={styles.group}>
         <legend>Corpulence et tête — véritables sprites disponibles</legend>
-        <p className={styles.note}>Seuls les six corps existants sont réellement dessinés. Choisir une morphologie PHG plus précise se fait dans « Corpulences PHG » avec un aperçu temporaire : son sprite dédié reste à réaliser.</p>
+        <p className={styles.note}>Les six gabarits existants servent au chasseur animé. Choisissez un personnage dans « Corpulences PHG » pour consulter son étude équipée lorsqu&apos;elle est disponible ; cette vue fixe reste distincte de l&apos;aperçu de vos équipements.</p>
         <label className={styles.zone}><span>Corpulence</span>
           <select data-anatomy-morph disabled={disabled} value={draft.bodyMorphId}
             onChange={event => setDraft(current => selectHunterBodyV178(current, event.target.value))}>
@@ -251,10 +251,10 @@ export default function HunterPieceForgeV146({
             {DREAD_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </label>
-        <p className={styles.note}>Les motifs supplémentaires, l'intensité et les couleurs locales se règlent dans les onglets « Motifs et marques » et « Pièces ».</p>
+        <p className={styles.note}>Les motifs supplémentaires, l&apos;intensité et les couleurs locales se règlent dans les onglets « Motifs et marques » et « Pièces ».</p>
       </fieldset>
       <fieldset className={styles.group}>
-        <legend>Famille générale d'armure</legend>
+        <legend>Famille générale d&apos;armure</legend>
         <label className={styles.zone}><span>Armure</span>
           <select data-anatomy-armor disabled={disabled} value={draft.armorStyleId}
             onChange={event => {
@@ -273,14 +273,14 @@ export default function HunterPieceForgeV146({
             {ARMOR_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </label>
-        <p className={styles.note}>La famille remplace les plaques de poitrine et d'épaule précédemment forcées. Dans « Pièces », les silhouettes de plastron et d'épaulette sont réglables séparément.</p>
+        <p className={styles.note}>La famille remplace les plaques de poitrine et d&apos;épaule précédemment forcées. Dans « Pièces », les silhouettes de plastron et d&apos;épaulette sont réglables séparément.</p>
       </fieldset>
       <fieldset className={styles.group}>
         <legend>Ordinateur de poignet et wristblades</legend>
-        <p className={styles.note}>Le gauntlet et ses modèles à débloquer restent gérés par l'armurerie et les preuves de chasse V134. Dans « Pièces », tu peux personnaliser sa couleur, son affichage et les lames indépendamment.</p>
+        <p className={styles.note}>Le gauntlet et ses modèles à débloquer restent gérés par l&apos;armurerie et les preuves de chasse V134. Dans « Pièces », tu peux personnaliser sa couleur, son affichage et les lames indépendamment.</p>
         {onOpenGauntletLocker && <button type="button" className={styles.link} disabled={disabled || dirty}
-          onClick={onOpenGauntletLocker}>Ouvrir les modèles de gauntlets dans l'armurerie</button>}
-        {onOpenGauntletLocker && dirty && <p className={styles.note}>Enregistre ou annule d'abord ton apparence en cours.</p>}
+          onClick={onOpenGauntletLocker}>Ouvrir les modèles de gauntlets dans l&apos;armurerie</button>}
+        {onOpenGauntletLocker && dirty && <p className={styles.note}>Enregistre ou annule d&apos;abord ton apparence en cours.</p>}
       </fieldset>
     </div>}
 
@@ -414,7 +414,7 @@ export default function HunterPieceForgeV146({
     {tab === "phg" && <div className={styles.panel} data-phg-reference-v177>
       <fieldset className={styles.group}>
         <legend>Corpulence : catalogue de références Hunting Grounds</legend>
-        <p className={styles.note}>Choisissez le gabarit à étudier : l'aperçu utilise la morphologie existante la plus proche, sans prétendre être une reproduction PHG 1:1. Les proportions, têtes et sprites spécifiques restent à produire. Ce choix ne modifie ni les statistiques de combat ni la classe de chasse.</p>
+        <p className={styles.note}>Choisissez le personnage à étudier. L&apos;aperçu du chasseur conserve le gabarit jouable existant ; les études équipées disponibles sont affichées séparément. Ces vues fixes ne remplacent pas le corps animé et leur fidélité 1:1 reste à vérifier. Ce choix conserve vos statistiques de combat et votre classe de chasse.</p>
         <label className={styles.zone}>
           <span>Classe ou personnage de référence</span>
           <select data-phg-body-reference disabled={disabled} value={draft.phgBodyReferenceIdV177 ?? ""}
@@ -444,19 +444,19 @@ export default function HunterPieceForgeV146({
       </fieldset>
       <fieldset className={styles.group} data-phg-v182-shock-gauntlet-candidate>
         <legend>Jotun — Shock Gauntlet V182 (concept non validé)</legend>
-        <p className={styles.note}>Le dessin individuel est une proposition artistique produite pour cette bible, et non une capture extraite de Hunting Grounds. La coque, les manivelles et le cône émetteur devront être reconstruits en pièces animables après comparaison aux vues officielles. Aucun changement d'arme ou de gameplay n'est appliqué ici.</p>
+        <p className={styles.note}>Le dessin individuel est une proposition artistique produite pour cette bible, et non une capture extraite de Hunting Grounds. La coque, les manivelles et le cône émetteur devront être reconstruits en pièces animables après comparaison aux vues officielles. Aucun changement d&apos;arme ou de gameplay n&apos;est appliqué ici.</p>
         <figure className={styles.draftFigure}>
           <img src="/game/assets/v182/draft/jotun-shock-gauntlet-3q.png"
             width={384} height={256} loading="lazy"
             alt="Étude Jotun Shock Gauntlet en trois quarts ; carcasse avec deux leviers et émetteur rouge, non certifiée 1:1" />
-          <figcaption>V182 · étude d'arme seule · non équipable · non certifiée PHG 1:1</figcaption>
+          <figcaption>V182 · étude d&apos;arme seule · non équipable · non certifiée PHG 1:1</figcaption>
         </figure>
         <p className={styles.note}><a href="https://drive.google.com/file/d/1TERQNhhIvuJfabIj5ug3CJvf9fDxA67U/view?usp=drivesdk"
-          target="_blank" rel="noopener noreferrer">Voir les 10 PNG V182 sur Drive</a> — une illustration source, des découpes de travail et des masques d'émission, pas dix armes finies.</p>
+          target="_blank" rel="noopener noreferrer">Voir les 10 PNG V182 sur Drive</a> — une illustration source, des découpes de travail et des masques d&apos;émission, pas dix armes finies.</p>
       </fieldset>
       <fieldset className={styles.group}>
         <legend>Couverture des autres personnalisations</legend>
-        <p className={styles.note}>Les couleurs et certaines pièces fonctionnent déjà dans l'onglet Pièces. Les variantes listées ci-dessous restent des travaux graphiques ou des systèmes à créer. « Extension du jeu » désigne une séparation plus fine que les menus PHG officiels.</p>
+        <p className={styles.note}>Les couleurs et certaines pièces fonctionnent déjà dans l&apos;onglet Pièces. Les variantes listées ci-dessous restent des travaux graphiques ou des systèmes à créer. « Extension du jeu » désigne une séparation plus fine que les menus PHG officiels.</p>
         <ul data-phg-gap-list>
           {PHG_COSMETIC_GAPS_V177.map(item => <li key={item.id} data-gap-status={item.status}>
             <strong>{item.label}</strong> — {item.status === "existing-partial" ? "Partiel" : "À produire"}

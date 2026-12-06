@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "loadedLayers": 8,
+  "errors": [],
+  "missing": [],
+  "meaning": "Source-master and cutout registration inspection only. Actual mounted renderer and fallback behavior are verified separately."
+}

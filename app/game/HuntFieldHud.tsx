@@ -4,7 +4,8 @@ import { referenceBiomaskV62 } from "./biomaskCatalogueV62";
 import { findBiomaskEdition } from "./biomaskEditions.ts";
 import editionCells from "./data/fieldBiomaskCellsV214.json";
 import { hunterMaskThumbnailPath } from "./hunterVisuals";
-import type { BiomaskId, MissionId, WeaponId } from "./types";
+import { producedArsenalVisualFor } from "./producedArsenal";
+import type { BiomaskId, HunterAppearance, MissionId, WeaponId } from "./types";
 import type { AcheronSignalKind } from "./systems/acheronVacuum";
 import type { TrophyRitualAction } from "./systems/trophyRitual";
 import type { FieldEdgeHazard } from "./systems/worldBlueprints";
@@ -98,7 +99,17 @@ export function HuntFieldEdge({ kind, highContrast }: { kind: FieldEdgeHazard; h
     style={{ backgroundImage: `url(/game/interface/v210/climat/${edgeArt[kind]}.webp)` }} />;
 }
 
-export function HuntWeaponIcon({ id, shotLocked }: { id: WeaponId; shotLocked: boolean }) {
+const HISTORICAL_HUNT_WEAPON_ICON_IDS: readonly WeaponId[] = [
+  "wristblades", "combistick", "plasma-caster", "smart-disc", "yautja-bow",
+];
+
+export function HuntWeaponIcon({ id, shotLocked, appearance }: {
+  id: WeaponId; shotLocked: boolean; appearance?: Pick<HunterAppearance, "producedArsenalSelections">;
+}) {
+  const produced = producedArsenalVisualFor(appearance ?? {}, id);
+  const source = produced?.src ?? (HISTORICAL_HUNT_WEAPON_ICON_IDS.includes(id)
+    ? `/game/interface/v209/climat/arme-${id}.webp` : undefined);
   return <span aria-hidden="true" data-hunt-weapon-icon={id} data-launch-locked={shotLocked}
-    className={styles.weaponIcon} style={{ backgroundImage: `url(/game/interface/v209/climat/arme-${id}.webp)` }} />;
+    data-produced-asset={produced?.id} className={styles.weaponIcon}
+    style={{ backgroundImage: source ? `url(${source})` : undefined }} />;
 }

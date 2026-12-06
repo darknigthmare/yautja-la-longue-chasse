@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "headAtStart": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+  "runtime": {
+    "node": "v24.22.3",
+    "python": "3.12.16",
+    "next": "16.3.5"
+  },
+  "documentationRead": [
+    "AGENTS.md",
+    "docs/GAMEDEV_AGENT_GUIDE.md",
+    "docs/gamedev-skill-sources.json",
+    "node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/public-folder.md",
+    "node_modules/next/dist/docs/01-app/01-getting-started/12-images.md"
+  ],
+  "tests": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/produced-arsenal.test.mjs tests/produced-arsenal-save.test.mjs tests/produced-arsenal-render.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs tests/produced-arsenal-aim.test.mjs tests/produced-arsenal-pipeline.test.mjs",
+    "exitCode": 0,
+    "testFiles": 6,
+    "tests": 55,
+    "passed": 55,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 26736.121508,
+    "output": "production/produced-arsenal/lot13-tests.txt",
+    "outputSha256": "0514ddbe9a72d6f3b5bdd9222ca27d057705e212c40901d95c7ad42018f91ac6"
+  },
+  "catalogue": {
+    "entries": 40,
+    "weapons": 39,
+    "gear": 1,
+    "assets": 59,
+    "boundVisuals": 50,
+    "auxiliaryAssets": 9,
+    "nativeBytes": 63116662
+  },
+  "nativeVerification": {
+    "method": "scripts/build-produced-arsenal-manifest.py --check invoked by produced-arsenal-pipeline.test.mjs",
+    "passed": true,
+    "allDeclaredPngsDecodedAndSha256Checked": true,
+    "retainedGenerationHandoffsChecked": true,
+    "retainedNewImages": 2
+  },
+  "integrationBehaviorVerified": [
+    "new models load only their selected native image",
+    "heavy-melee selection drives the actual melee runtime and hits a target",
+    "no additional gameplay statistics or inventory grant",
+    "all model selections survive campaign serialize and reload",
+    "arsenal cards and real hunter DOM resolve native selected images",
+    "LOT12 rifle aiming and mounted wrist cannon behavior preserved"
+  ],
+  "browserReview": {
+    "status": "root-reported-and-image-inspected",
+    "scope": "native images on checkerboard with actual Chromium 141 compositing",
+    "screenshotAtReview": "/tmp/lot13-browser-alpha.png",
+    "norseHaloVisible": false,
+    "uiInteractionReviewOwner": "root"
+  },
+  "nativePixelEdits": false,
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "preservationAudit": "production/produced-arsenal/lot13-integration-audit.json",
+  "whitespaceDiffCheck": "passed",
+  "commitOrRefMutationByAgent": false
+}

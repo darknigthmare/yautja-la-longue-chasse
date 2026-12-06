@@ -73,7 +73,9 @@ test("preview, hunt canvas, PIT and Homeworld share the same arm assignment and 
   const home=read("app/game/HomeworldModularHunter.tsx");
   for(const source of [preview,hunt,pit,home]){
     assert.match(source,/gauntletFrontArmMatrixV145\(/);
-    assert.match(source,/hunterWristbladeRegistrationMatrix\((appearance\.bodyMorphId|morph|morphId)\)/);
+    // User-reference rigs retarget their own anatomy and use the classic
+    // equipment registration. Native morphologies still pass their real ID.
+    assert.match(source,/hunterWristbladeRegistrationMatrix\((?:userVariantActive \? "classic" : )?(appearance\.bodyMorphId|morph|morphId)\)/);
   }
   assert.match(preview,/data-rig-armor-wrap/);
   assert.match(hunt,/drawWrappedLayerV145\(/);

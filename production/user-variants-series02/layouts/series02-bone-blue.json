@@ -1,0 +1,286 @@
+{
+  "id": "series02-bone-blue",
+  "full": [
+    16,
+    13,
+    446,
+    964
+  ],
+  "body": [
+    477,
+    67,
+    439,
+    910
+  ],
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomask osseux cornu ivoire et bleu",
+      "crop": [
+        936,
+        13,
+        225,
+        219
+      ],
+      "target": [
+        0.245,
+        -0.06,
+        0.51,
+        0.24
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noirs à bagues bronze",
+      "crop": [
+        1172,
+        31,
+        184,
+        206
+      ],
+      "target": [
+        0.255,
+        -0.005,
+        0.49,
+        0.24
+      ],
+      "keepDisconnected": false
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière osseuse arrière à pointes bleues",
+      "crop": [
+        936,
+        223,
+        163,
+        172
+      ],
+      "target": [
+        0.02,
+        0.13,
+        0.36,
+        0.195
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière osseuse avant à pointes bleues",
+      "crop": [
+        1317,
+        216,
+        185,
+        169
+      ],
+      "target": [
+        0.62,
+        0.13,
+        0.36,
+        0.195
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron os et pointes bleues",
+      "crop": [
+        1109,
+        235,
+        194,
+        198
+      ],
+      "target": [
+        0.25,
+        0.195,
+        0.5,
+        0.24
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard osseux arrière",
+      "crop": [
+        983,
+        377,
+        108,
+        189
+      ],
+      "target": [
+        0.015,
+        0.34,
+        0.235,
+        0.2
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard osseux avant",
+      "crop": [
+        1308,
+        379,
+        100,
+        188
+      ],
+      "target": [
+        0.75,
+        0.34,
+        0.235,
+        0.2
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture à trois crânes et pagne",
+      "crop": [
+        1088,
+        462,
+        219,
+        277
+      ],
+      "target": [
+        0.21,
+        0.39,
+        0.58,
+        0.31
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Plaque de hanche osseuse arrière",
+      "crop": [
+        976,
+        564,
+        97,
+        137
+      ],
+      "target": [
+        0.19,
+        0.49,
+        0.22,
+        0.16
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Plaque de hanche osseuse avant",
+      "crop": [
+        1319,
+        564,
+        95,
+        136
+      ],
+      "target": [
+        0.59,
+        0.49,
+        0.22,
+        0.16
+      ]
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère crânienne arrière",
+      "crop": [
+        1047,
+        656,
+        98,
+        119
+      ],
+      "target": [
+        0.19,
+        0.615,
+        0.24,
+        0.13
+      ]
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère crânienne avant",
+      "crop": [
+        1249,
+        656,
+        97,
+        120
+      ],
+      "target": [
+        0.57,
+        0.615,
+        0.24,
+        0.13
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève osseuse arrière reconstituée",
+      "crop": [
+        1042,
+        765,
+        105,
+        213
+      ],
+      "target": [
+        0.18,
+        0.73,
+        0.25,
+        0.235
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève osseuse avant reconstituée",
+      "crop": [
+        1254,
+        765,
+        108,
+        212
+      ],
+      "target": [
+        0.57,
+        0.73,
+        0.25,
+        0.235
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Canon d’épaule bronze articulé",
+      "type": "plasma-caster",
+      "crop": [
+        1373,
+        45,
+        121,
+        170
+      ],
+      "pivot": [
+        0.52,
+        0.69
+      ],
+      "muzzle": [
+        0.03,
+        0.3
+      ],
+      "rotationDegrees": -10,
+      "longSideRigPx": 84,
+      "flipX": true
+    },
+    {
+      "name": "Lames courbes de poignet osseuses",
+      "type": "wristblades",
+      "crop": [
+        1421,
+        436,
+        99,
+        217
+      ],
+      "pivot": [
+        0.46,
+        0.17
+      ],
+      "rotationDegrees": -18,
+      "longSideRigPx": 80
+    }
+  ],
+  "notes": [
+    "Bas des jambes/pieds, visage sous masque, sous-corps et dos reconstitués. Pointes bleu nuit distinctes des plaques ivoire.",
+    "Première génération avait un fond semi-opaque ; le kit final provient d’une correction imagegen de transparence. Original conservé sous -original-opaque.png.",
+    "Canon d’épaule et lames de poignet sont des armes indépendantes."
+  ]
+}

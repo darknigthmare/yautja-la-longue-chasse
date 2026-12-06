@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "baseCommit": "51e5bed1471a7146a91556999534c06c7056f65e",
+  "bodyHistoricalRowsUnchanged": 23,
+  "arsenalEntriesUnchanged": 38,
+  "historicalNativePngsUnchanged": 80,
+  "arsenalNativePngsUnchanged": 57,
+  "bodyNativePngsUnchanged": 23,
+  "arsenalMetadataChanges": [
+    {
+      "id": "ahab-engineer-gun",
+      "changedFields": [
+        "muzzle"
+      ],
+      "newMuzzle": {
+        "x": 480,
+        "y": 60
+      }
+    },
+    {
+      "id": "broken-tusk-rifle-neca",
+      "changedFields": [
+        "muzzle"
+      ],
+      "newMuzzle": {
+        "x": 1335,
+        "y": 255
+      }
+    },
+    {
+      "id": "emissary1-rifle-packout-view-neca",
+      "changedFields": [
+        "muzzle"
+      ],
+      "newMuzzle": {
+        "x": 364,
+        "y": 24
+      }
+    },
+    {
+      "id": "feral-spear-gun-neca-r2",
+      "changedFields": [
+        "muzzle"
+      ],
+      "newMuzzle": {
+        "x": 561,
+        "y": 115
+      }
+    },
+    {
+      "id": "fugitive-lab-rifle-neca",
+      "changedFields": [
+        "muzzle"
+      ],
+      "newMuzzle": {
+        "x": 116,
+        "y": 355
+      }
+    },
+    {
+      "id": "scarface-spear-gun-r2",
+      "changedFields": [
+        "muzzle"
+      ],
+      "newMuzzle": {
+        "x": 455,
+        "y": 30
+      }
+    }
+  ],
+  "arsenalIdentityBindingBalanceRowsUnchanged": true,
+  "historicalGenerationProofChanges": [],
+  "nativePngChecks": [
+    {
+      "path": "public/assets/produced-bodies/classic-balanced-city-reference-body.png",
+      "sha256": "313b2dcb7351ac37c991a37f57f9e8abb10a75280bc4d033838b9bf3f5177c20",
+      "bytes": 2100673,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/super-balanced-berserker-reference-body.png",
+      "sha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a",
+      "bytes": 2097604,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-greyback-reference-body-lot08.png",
+      "sha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+      "bytes": 2327667,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+      "sha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+      "bytes": 1737725,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-balanced-training-front-lot09.png",
+      "sha256": "3d12283a8f4ae928187c2cd16c0951588df04e6842ba2bb3330741de78f0760e",
+      "bytes": 1504823,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+      "sha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+      "bytes": 1469854,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-training-front-lot09.png",
+      "sha256": "1ef7fdb2f18d9fac881628dfbc3ded7fedb10604dab296cc106de71d18e48da0",
+      "bytes": 845698,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-powerful-training-front-lot09.png",
+      "sha256": "0a6d5ac56b3e306e27e7f2ecf0b027e700403bf051c4946d3c0677d43e481cb2",
+      "bytes": 984219,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/young-lean-training-front-lot09.png",
+      "sha256": "a3905d09542304c698bf200d1da5b1ae542ee7a0a70ef6d729ea4a965eec04b1",
+      "bytes": 1564562,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+      "sha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685",
+      "bytes": 546576,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+      "sha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f",
+      "bytes": 517110,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+      "sha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1",
+      "bytes": 866617,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+      "sha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4",
+      "bytes": 1217995,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+      "sha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71",
+      "bytes": 1216682,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+      "sha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6",
+      "bytes": 1271173,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+      "sha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14",
+      "bytes": 1275421,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/young-lean-training-rear-lot10.png",
+      "sha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820",
+      "bytes": 1603179,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-powerful-training-profile-left-lot11.png",
+      "sha256": "1341ade4a501685e6614a716b7d7d76a1129a28063723fa37e9225c2789331a6",
+      "bytes": 618091,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-powerful-training-profile-right-lot11.png",
+      "sha256": "02bf962b4f7f10f518e5da404c164a9bb0618cc55d77e63043897101f92767f4",
+      "bytes": 623301,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-powerful-training-rear-lot11.png",
+      "sha256": "7a4fb157dbdda0669ba21fe840fe6f6eea96fbd4d032c88537f94ae2cb2a6ac9",
+      "bytes": 977666,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-lean-training-profile-left-lot11.png",
+      "sha256": "e0008a2279892fad4d5ad1fb755f37f7c1addb5bfd05228ad9ad90cdf5c1d423",
+      "bytes": 1370011,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-lean-training-profile-right-lot11.png",
+      "sha256": "9bc521fc792de47b9c6a88d3a8d2e23cfdb597bc31004696f081100fea6de53b",
+      "bytes": 1223249,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-bodies/super-balanced-training-profile-left-lot11.png",
+      "sha256": "5339cd51cbd25fd164371c40bb0fb32b607ac8fbbfafd76fbfa9e79bb0832739",
+      "bytes": 1401281,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/ahab-engineer-gun.png",
+      "sha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7",
+      "bytes": 968186,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/ahab-spear-r2.png",
+      "sha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
+      "bytes": 265208,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "sha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f",
+      "bytes": 758295,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-bone-shuriken.png",
+      "sha256": "076b47a8ce61e985aabaafe8470daad40d653a8db30adf285cb8226a6083ae41",
+      "bytes": 555804,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-hook-r3.png",
+      "sha256": "83a159cf3ff14611bdbfb4461b5b380c9e0b9474d10965e0bd90f651f9935249",
+      "bytes": 1502779,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-hunting-staff.png",
+      "sha256": "bd47733d8b36585f5077aca3f437bac09af5036f8daabcb85cd2080dedae5309",
+      "bytes": 347189,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-wrist-blade-long-r3.png",
+      "sha256": "d8858eaa9d076f32788c9b6ac7228f0d65a3260df908ed61d120409917bfba0a",
+      "bytes": 515732,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-wrist-blade-short.png",
+      "sha256": "a99af576bd5a21d893fcfcc5410cce9878d138c883a037088f45e88151bc88e5",
+      "bytes": 1083881,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "bytes": 981622,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "sha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+      "bytes": 611674,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/boar-removable-shoulder-cannon-neca.png",
+      "sha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+      "bytes": 1925300,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/broken-tusk-double-bladed-spear-neca.png",
+      "sha256": "bb0721821320652771b76e29b962881bac4428f93111a1ccef36acf9aedf2ca7",
+      "bytes": 265078,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+      "sha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+      "bytes": 1765795,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-combistick-collapsed.png",
+      "sha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+      "bytes": 1105548,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-combistick-extended.png",
+      "sha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+      "bytes": 322563,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-net-launcher-r2.png",
+      "sha256": "dceffdc7902fa8603afdf9b168dfd9cec89e81789b06ec6823016609cf0e13c8",
+      "bytes": 1331849,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-plasmacaster-blast-effect.png",
+      "sha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
+      "bytes": 993849,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-smart-disc-front.png",
+      "sha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+      "bytes": 2375238,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-wrist-computer-open.png",
+      "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+      "bytes": 2140063,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/clan-leader-staff-neca-r2.png",
+      "sha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
+      "bytes": 515556,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png",
+      "sha256": "745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f",
+      "bytes": 875153,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png",
+      "sha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+      "bytes": 1052627,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/emissary1-rifle-packout-view-neca.png",
+      "sha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+      "bytes": 763610,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/emissary2-rifle-packout-view-neca.png",
+      "sha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+      "bytes": 621816,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+      "sha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4",
+      "bytes": 1120800,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-backpack-camo-r2.png",
+      "sha256": "d51a8e462186f275f84829fc8787f23b57539b5d5b1b4f26e622216cd586e6d7",
+      "bytes": 2510189,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-camo-medical-device.png",
+      "sha256": "b75942cef966d533ff78bf092fc8dfcc35f79646b09bb8a4ef6bf1f8529736dd",
+      "bytes": 366505,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+      "sha256": "b581881cbe5c036462e6276096f67f8a54796a5242157ad562422bc43d26029b",
+      "bytes": 455221,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-combistick-collapsed.png",
+      "sha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+      "bytes": 860406,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-shield-cuff-folded.png",
+      "sha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "bytes": 1324352,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-shield-deployed.png",
+      "sha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "bytes": 2548757,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+      "sha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+      "bytes": 346587,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/fugitive-lab-rifle-neca.png",
+      "sha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
+      "bytes": 1199034,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/fugitive-lab-shuriken-neca.png",
+      "sha256": "0be904029b7a27f374b6f706e7711fd03c4ad28fd7c203bd5b6ba7f6ccb24e98",
+      "bytes": 879604,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/golden-angel-back-scabbard.png",
+      "sha256": "95eef44dfcebcf1baadfa663369ce0c651c65d89fbb7623723a79f03d4d68b4f",
+      "bytes": 1958578,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/golden-angel-sword-r2.png",
+      "sha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+      "bytes": 1110569,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/hornhead-back-sheath-neca.png",
+      "sha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
+      "bytes": 1290916,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/hornhead-champion-sword-neca.png",
+      "sha256": "2f17ceab06ac84b0b337efb8975e38e03aad39c9bf78fe49865fc049fc0e304b",
+      "bytes": 597139,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+      "sha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "bytes": 1650515,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-blast.png",
+      "sha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+      "bytes": 981043,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-support.png",
+      "sha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+      "bytes": 669084,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-wrist-computer-closed-r2.png",
+      "sha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+      "bytes": 2421596,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+      "sha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+      "bytes": 2592476,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/kwei-yautja-sword-collapsed-neca.png",
+      "sha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
+      "bytes": 1900216,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/kwei-yautja-sword-extended-neca.png",
+      "sha256": "e5b85bee945c375502118e4208e9fb79c4a6b5602e1e9f9bda23becca5fafe4d",
+      "bytes": 1227336,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+      "sha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+      "bytes": 1058031,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-grappling-hook-neca-r2.png",
+      "sha256": "1ee9a1824e4b91aca91b4a62c37b151532b02a4a24d176c5d82c9042f5e8829d",
+      "bytes": 275167,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/samurai-katana-neca.png",
+      "sha256": "481ffec430c229efe4add0c497f8dcfe0a2c45aa0e75b52ce87e2cbf516cf437",
+      "bytes": 534756,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/scarface-maul.png",
+      "sha256": "3e213b532a4759f0f6c0107c4a81137a729486a7d801ceb40acc8b853a43ac07",
+      "bytes": 665448,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/scarface-spear-gun-r2.png",
+      "sha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
+      "bytes": 1915215,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/shaman-ritual-staff-neca-r2.png",
+      "sha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
+      "bytes": 272442,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/sinestro-corps-spear-neca.png",
+      "sha256": "d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0",
+      "bytes": 206675,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/sinestro-corps-sword-neca.png",
+      "sha256": "52ae561489354aaf63626b0451a286f2abc9e8137ce2dcf918f7e376a95c14e7",
+      "bytes": 607142,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/snake-double-bladed-scythe-neca.png",
+      "sha256": "587a8fbfd8653e0070cff94a835b58660ad7418d5f94696f24560644eb3b255e",
+      "bytes": 711873,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png",
+      "sha256": "beb97b79e5dc0e6505414d670d8f5f1d36909eea80d69309bae53f472805f4cb",
+      "bytes": 403824,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/warrior-battle-axe-neca.png",
+      "sha256": "32e69589e7098899ebe93e9353c8d2130b8cc0bb53c46b05313c45294eb81bae",
+      "bytes": 1318851,
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "sha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+      "bytes": 1310970,
+      "unchanged": true
+    }
+  ],
+  "scope": "Data/native-byte preservation; selection policies intentionally archive20 historical body PNGs. This does not claim graphical/browser validation."
+}

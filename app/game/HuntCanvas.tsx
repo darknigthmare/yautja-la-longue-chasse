@@ -1,6 +1,12 @@
 "use client";
 
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
+import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
+  producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration,
+  producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint,
+  selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
+import { drawUserHunterVariantLayer, hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
+  userHunterVariantParts } from "./userHunterVariants";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
@@ -87,6 +93,7 @@ import { freshJumpAssistState, stepJumpAssist, predictLandingWithinBuffer, type 
 import { discoverWorldScreen, normalizeVisitedScreenIds } from "./systems/explorationMap";
 import {
   HUNTER_RIG_CANVAS,
+  multiplyAffine,
   relativeBoneMatrix,
   solveHunterRig,
   type AffineMatrix,
@@ -102,7 +109,6 @@ import {
   HUNTER_BODY_PART_IDS,
   HUNTER_EQUIPMENT_V3,
   HUNTER_GAUNTLET_HINGE,
-  hunterArmorPath,
   hunterBodyPartHasNet,
   hunterBodyFullPath,
   hunterBodyPartPath,
@@ -112,11 +118,11 @@ import {
   hunterMaskRigPlacement,
   hunterNetPartPath,
   hunterWristbladeRegistrationMatrix,
-  hunterShoulderPlateMatrixV145,
-  hunterGreaveMatrixV145,
-  HUNTER_ARMOR_KEEP_CLIP_V145,
   type HunterBodyPartId,
 } from "./hunterVisuals";
+import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
+import { hunterNativeAccessoryForCutSource, hunterNativeAccessorySourceTransform,
+  hunterNativeAccessoryTransform, loadHunterNativeAccessory } from "./hunterNativeAccessories";
 import { hunterBodyPartColorV62, hunterBodyPartClipV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_SOURCE_ROOT as HUNTER_DREAD_ROOT, solveHunterDreadsV63, solveHunterSideDreadsV145, stepHunterDreadsV63 } from "./hunterDreadsV63";
 import { chromaticCanvasSourceV113 } from "./hunterChromaticCanvasV113";
@@ -151,6 +157,11 @@ import {
   stepSmartDiscFlight,
   sweptProjectileImpactTime,
   hunterWeaponChargeRatio,
+  hunterMeleeWeaponFor,
+  hunterWeaponIsCarried,
+  hunterWeaponUsesHandAim,
+  hunterWeaponUsesWristAim,
+  hunterWeaponImpactControl,
   type AiBrain,
   type AiCoordinationGroup,
   type BossEffectKind,
@@ -341,6 +352,7 @@ import {
 import { BRECHE_HOUND_ID_V147, FIELD_HOUND_SPRITE_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
 import { renderAnimalAppearance } from "./animalAppearanceCanvas";
 import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { casterZoneColorsV188 } from "./hunterCasterColorsV188";
 import { HuntWristcomp } from "./HuntWristcomp";
 import {
   EMPTY_WRISTCOMP, WRISTCOMP_SCAN, changeWristcompPin, isWristcompState, recordWristcompReading,
@@ -523,6 +535,8 @@ interface PlayerState extends Vec2 {
   meleeCooldown: number;
   weaponCooldown: number;
   weaponChargeSeconds: number;
+  /** Brief arm presentation after a wrist-cannon shot; absent in older checkpoints. */
+  wristCannonFirePoseSeconds?: number;
   scanCooldown: number;
   healCooldown: number;
   medicompTreatment?: MedicompTreatment;
@@ -718,7 +732,9 @@ type HunterArmorAssetId =
   | "thigh"
   | "knee"
   | "thighLower"
-  | "shin";
+  | "shin"
+  | "thighLowerBack"
+  | "shinBack";
 
 type HunterPlasmaAssetId = Exclude<keyof typeof HUNTER_EQUIPMENT_V3.plasma, "laser">;
 type HunterGauntletAssetId = keyof typeof HUNTER_EQUIPMENT_V3.gauntlet;
@@ -754,10 +770,7 @@ const ENEMY_V4_SPRITE_IDS = [
   "commandante-vey",
 ] as const;
 type EnemyV4SpriteId = (typeof ENEMY_V4_SPRITE_IDS)[number];
-type HunterHandWeaponId = Extract<
-  WeaponId,
-  "combistick" | "smart-disc" | "yautja-bow"
->;
+type HunterHandWeaponId = Exclude<WeaponId, "wristblades" | "plasma-caster" | "wrist-cannon">;
 
 function hunterRegisteredAssetPath(
   category: "weapons" | "gear" | "trophies",
@@ -771,11 +784,79 @@ function selectedHandWeapon(
   slotIndex: 0 | 1,
 ): HunterHandWeaponId | null {
   const weaponId = loadout.weaponIds[slotIndex];
-  return weaponId === "combistick" ||
-    weaponId === "smart-disc" ||
-    weaponId === "yautja-bow"
-    ? weaponId
-    : null;
+  return hunterWeaponIsCarried(weaponId) ? weaponId as HunterHandWeaponId : null;
+}
+
+/** Load the equipped models and their usable states, never the entire catalogue. */
+function producedArsenalRuntimeVisuals(
+  appearance: HunterAppearance,
+  loadout: Loadout,
+): readonly ProducedArsenalVisual[] {
+  const visuals = new Map<string, ProducedArsenalVisual>();
+  for (const equipmentId of [...loadout.weaponIds, ...loadout.gearIds]) {
+    const entry = selectedProducedArsenal(appearance, equipmentId);
+    for (const visual of entry?.visuals ?? []) {
+      // Supports without a calibrated mount, sheaths and alternate photo views
+      // stay in the catalogue. They are not layers drawn by this scene.
+      if (visual.role === "main" || visual.role === "paired" || visual.role === "effect") {
+        visuals.set(visual.id, visual);
+      }
+    }
+  }
+  return [...visuals.values()];
+}
+
+function queueProducedArsenalRuntime(
+  appearance: HunterAppearance,
+  loadout: Loadout,
+  bank: AssetBank,
+  queueImage: (path: string, assign: (image: HTMLImageElement | null) => void) => void,
+): void {
+  for (const visual of producedArsenalRuntimeVisuals(appearance, loadout)) {
+    queueImage(visual.src, image => {
+      bank.hunterProducedArsenal[visual.id] = image?.naturalWidth === visual.width &&
+        image.naturalHeight === visual.height ? image : null;
+    });
+  }
+}
+
+/** Load the chosen anatomy and equipment only; unselected variants do not consume mission textures. */
+function queueUserHunterVariantRuntime(
+  appearance: HunterAppearance,
+  bank: AssetBank,
+  queueImage: (path: string, assign: (image: HTMLImageElement | null) => void) => void,
+): void {
+  for (const part of userHunterVariantParts(appearance)) {
+    queueImage(part.src, image => {
+      bank.hunterUserVariants[part.id] = image && image.naturalWidth > 0 && image.naturalHeight > 0 ? image : null;
+    });
+  }
+}
+
+/** Use one appearance for rendering and shot anchors when a source fails to load. The saved choice stays untouched. */
+function hunterAppearanceForLoadedVariant(appearance: HunterAppearance, bank: AssetBank): HunterAppearance {
+  const parts = userHunterVariantParts(appearance);
+  if (!parts.length || parts.every(part => bank.hunterUserVariants[part.id])) return appearance;
+  const fallback = { ...appearance };
+  delete fallback.userVariant;
+  return fallback;
+}
+
+/** A new hunt wears the selected preset's actual mask; restored checkpoints keep their diegetic state. */
+function hunterInitialMaskState(appearance: HunterAppearance): boolean {
+  return hunterAppearanceHasMask(appearance);
+}
+
+/** A native mask and a historical mask have the same diegetic controls. */
+function toggleHunterMask(state: GameState, appearance: HunterAppearance): void {
+  if (!hunterAppearanceHasMask(appearance)) {
+    state.player.maskOn = false;
+    announce(state, "Aucun biomask dans cette apparence.", 1.8, "routine");
+    return;
+  }
+  state.player.maskOn = !state.player.maskOn;
+  announce(state, state.player.maskOn ? "Biomask verrouillé." : "Biomask retiré.", 1.4, "routine");
+  queueSound(state, state.player.maskOn ? "mask-on" : "mask-off");
 }
 
 interface AssetBank {
@@ -802,6 +883,8 @@ interface AssetBank {
   hunterGauntlet: Record<HunterGauntletAssetId, HTMLImageElement | null>;
   hunterWristblades: Record<HunterWristbladeAssetId, HTMLImageElement | null>;
   hunterWeapons: Record<HunterWeaponVisualId, HTMLImageElement | null>;
+  hunterProducedArsenal: Partial<Record<string, HTMLImageElement | null>>;
+  hunterUserVariants: Partial<Record<string, HTMLImageElement | null>>;
   hunterGear: Record<GearId, HTMLImageElement | null>;
   hunterTrophies: Record<HunterTrophyVisualId, HTMLImageElement | null>;
   treeTrunk: HTMLImageElement | null;
@@ -1259,6 +1342,8 @@ function solvePlayerRigFrame(
   state: GameState,
   player: PlayerState = state.player,
   handAimAngle?: number,
+  wristAimAngle?: number,
+  appearance?: HunterAppearance,
 ): HunterRigFrame {
   let pose: HunterRigPose;
   let phase: number;
@@ -1299,6 +1384,7 @@ function solvePlayerRigFrame(
     verticalVelocity: player.velocityY,
     aimAngle: player.aiming ? player.aimAngle : undefined,
     handAimAngle,
+    wristAimAngle,
     recoil: clamp(player.weaponCooldown * 8, 0, 1),
     extractionProgress,
     scale,
@@ -1312,15 +1398,30 @@ function solvePlayerRigFrame(
       HUNTER_RIG_CANVAS.groundY,
   };
   const fieldWork = currentHuntFieldWorkV112(state, player);
-  if (fieldWork) return solveHuntFieldWorkRigV112(rigInput, fieldWork);
+  const finishFrame = (frame: HunterRigFrame) => appearance?.userVariant ? retargetUserHunterRigFrame(appearance, frame) : frame;
+  if (fieldWork) return finishFrame(solveHuntFieldWorkRigV112(rigInput, fieldWork));
   const swing = player.canopySwing;
   if (player.climbing && swing) {
     const support = state.world.climbables.find(zone => zone.id === swing.supportId);
     if (support && canopySupportReachableV112(player, support, state.world.platforms, swing)) {
-      return solveCanopyGripRigV112(rigInput, canopySwingPointV112(swing, support));
+      return finishFrame(solveCanopyGripRigV112(rigInput, canopySwingPointV112(swing, support)));
     }
   }
-  return solveHunterRig(rigInput);
+  return finishFrame(solveHunterRig(rigInput));
+}
+
+function wristCannonActionBlocked(state: GameState): boolean {
+  const player = state.player;
+  return player.climbing || state.trophyExtracting || Boolean(state.trophyVictory && !state.trophyVictory.complete) ||
+    state.phase === "dead" || state.phase === "finished" ||
+    state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure" ||
+    (player.melee?.phase ?? "idle") !== "idle" || (player.melee?.defensePhase ?? "neutral") !== "neutral" ||
+    Boolean(player.medicompTreatment && !player.medicompTreatment.interrupted) || Boolean(state.huntRites?.operation);
+}
+
+function wristCannonAimAngle(state: GameState): number | undefined {
+  return !wristCannonActionBlocked(state) && (state.player.aiming || (state.player.wristCannonFirePoseSeconds ?? 0) > 0)
+    ? state.player.aimAngle : undefined;
 }
 
 function distance(a: Vec2, b: Vec2): number {
@@ -1721,7 +1822,7 @@ function makeGameState(
       activeWeaponSlot: 1,
       weaponAmmo,
       cloaked: false,
-      maskOn: appearance.biomaskId !== null,
+      maskOn: hunterInitialMaskState(appearance),
       aiming: false,
       aimAngle: 0,
       aimPoint: { x: 650, y: FLOOR_Y - 90 },
@@ -2487,6 +2588,9 @@ function deserializeActiveHuntCheckpoint(
     !isValidSerializedHuntActor(checkpoint.player) ||
     (checkpoint.player.medicompTreatment !== undefined &&
       !isValidMedicompTreatment(checkpoint.player.medicompTreatment)) ||
+    (checkpoint.player.wristCannonFirePoseSeconds !== undefined &&
+      (!isFiniteJsonNumber(checkpoint.player.wristCannonFirePoseSeconds) ||
+        checkpoint.player.wristCannonFirePoseSeconds < 0 || checkpoint.player.wristCannonFirePoseSeconds > 0.18)) ||
     (checkpoint.player.health as number) <= 0 ||
     (checkpoint.player.stamina as number) < 0 ||
     (checkpoint.player.stamina as number) > (checkpoint.player.maxStamina as number) ||
@@ -3987,6 +4091,15 @@ function drawRegisteredLayer(
   options: RegisteredLayerOptions = {},
 ): boolean {
   if (!image) return false;
+  const nativeAccessory = hunterNativeAccessoryForCutSource(image.src);
+  if (nativeAccessory) {
+    // The PNG already contains its master's fit. Keep the existing source-space
+    // animation (including hinges and blade travel), then remove that baked fit.
+    options = { ...options, placement: nativeAccessory.placement,
+      registration: hunterNativeAccessoryTransform(nativeAccessory, hunterNativeAccessorySourceTransform(options)),
+      translateX: 0, translateY: 0, pivot: undefined, rotation: undefined,
+      scale: undefined, scaleX: undefined, scaleY: undefined };
+  }
   const matrix = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId);
   // V146: a piece colour replaces the channel colour for this layer only.
   const biomask = options.chromatics?.channel === "biomask" ? options.chromatics.appearance : null;
@@ -3997,9 +4110,11 @@ function drawRegisteredLayer(
     : undefined;
   // V148: when the piece has zone colours, the plate is recoloured by zones
   // (primary, secondary, accent) instead of the single V113 pigment.
+  const colorAppearance = options.chromatics?.appearance ?? options.pieceTint?.appearance;
+  const colorPiece = options.chromatics?.piece ?? options.pieceTint?.piece;
   const zoneColors = biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null)
-    : pieceZoneColorsV148(options.chromatics?.appearance ?? options.pieceTint?.appearance,
-      options.chromatics?.piece ?? options.pieceTint?.piece);
+    : colorPiece === "caster" ? casterZoneColorsV188(colorAppearance, boneId)
+    : pieceZoneColorsV148(colorAppearance, colorPiece);
   const zoned = !biomask && zoneColors && image instanceof HTMLImageElement
     ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter, {
         dreadBase: options.chromatics?.channel === "dreads"
@@ -4056,6 +4171,94 @@ function drawRegisteredLayer(
   }
   context.restore();
   return true;
+}
+
+/** Use the same native-pixel registration as the DOM preview, with no tint pass. */
+function drawProducedArsenalLayer(
+  context: CanvasRenderingContext2D,
+  assets: AssetBank,
+  visual: ProducedArsenalVisual,
+  frame: HunterRigFrame,
+  boneId: HunterRigBoneId,
+  options: Pick<RegisteredLayerOptions, "registration" | "alpha"> = {},
+): boolean {
+  const fit = producedArsenalRigPlacement(visual);
+  const mounted = boneId === "casterCannon"
+    ? multiplyAffine(producedArsenalCasterRegistration(visual,
+      relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "casterCannon"),
+      relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontUpper")), fit.registration)
+    : fit.registration;
+  return drawRegisteredLayer(context, assets.hunterProducedArsenal[visual.id] ?? null, frame, boneId, {
+    alpha: options.alpha,
+    placement: fit.placement,
+    registration: options.registration
+      ? multiplyAffine(options.registration, mounted)
+      : mounted,
+  });
+}
+
+/** Native thrown models and the selected caster effect follow real projectiles. */
+function drawHunterProjectile(
+  context: CanvasRenderingContext2D,
+  state: GameState,
+  appearance: HunterAppearance,
+  assets: AssetBank,
+  projectile: ProjectileState,
+): void {
+  const weaponId = projectile.hostile ? null : projectile.weaponId;
+  const entry = weaponId ? selectedProducedArsenal(appearance, weaponId) : null;
+  const heading = Math.atan2(projectile.velocityY, projectile.velocityX);
+  context.save();
+  if (weaponId === "grappling-hook" && !projectile.spentPickup) {
+    const origin = solvePlayerRigFrame(state, state.player,
+      state.player.aiming ? state.player.aimAngle : undefined, undefined, appearance).anchors.handGrip;
+    context.strokeStyle = "#b4a790";
+    context.globalAlpha = 0.6;
+    context.lineWidth = 1.5;
+    context.beginPath(); context.moveTo(origin.x, origin.y);
+    context.lineTo(projectile.x, projectile.y); context.stroke();
+    context.globalAlpha = 1;
+  }
+  const effect = entry?.visuals.find(visual => visual.role === "effect");
+  const thrown = weaponId === "combistick" || weaponId === "smart-disc" ||
+    weaponId === "shuriken" || weaponId === "grappling-hook";
+  const visual = effect ?? (weaponId && thrown ? producedArsenalVisualFor(appearance, weaponId) : null);
+  const image = visual ? assets.hunterProducedArsenal[visual.id] : null;
+  if (visual && image) {
+    const fit = producedArsenalRigPlacement(visual, {
+      rigPivot: { x: 0, y: 0 },
+      sourcePivot: { x: visual.bounds.x + visual.bounds.width / 2,
+        y: visual.bounds.y + visual.bounds.height / 2 },
+      ...(effect ? { rotationDegrees: 90 } : {}),
+    });
+    const spin = !projectile.spentPickup && (weaponId === "smart-disc" || weaponId === "shuriken")
+      ? state.elapsed * 16 : 0;
+    context.translate(projectile.x, projectile.y);
+    context.rotate((projectile.spentPickup ? 0 : heading) + spin);
+    const worldScale = state.player.height / HUNTER_RIG_CANVAS.height;
+    context.scale(worldScale, worldScale);
+    applyAffine(context, fit.sourceToRig);
+    context.drawImage(image, 0, 0, visual.width, visual.height);
+  } else if (weaponId === "rifle" || weaponId === "energy-rifle" || weaponId === "spear-gun") {
+    context.translate(projectile.x, projectile.y);
+    context.rotate(heading);
+    context.strokeStyle = projectile.color;
+    context.lineWidth = weaponId === "energy-rifle" ? projectile.radius * 1.5 : 2;
+    if (weaponId === "energy-rifle") {
+      context.shadowColor = projectile.color;
+      context.shadowBlur = 14;
+    }
+    context.beginPath(); context.moveTo(weaponId === "spear-gun" ? -22 : -12, 0);
+    context.lineTo(projectile.radius, 0); context.stroke();
+  } else {
+    context.shadowColor = projectile.color;
+    context.shadowBlur = 14;
+    context.fillStyle = projectile.color;
+    context.beginPath();
+    context.arc(projectile.x, projectile.y, projectile.radius, 0, Math.PI * 2);
+    context.fill();
+  }
+  context.restore();
 }
 
 /**
@@ -4202,12 +4405,17 @@ function drawHunterBeltLoadout(
   assets: AssetBank,
   frame: HunterRigFrame,
   loadout: Loadout,
+  appearance: HunterAppearance,
 ): void {
   loadout.gearIds.forEach((gearId, slotIndex) => {
     const slot =
       HUNTER_GEAR_SLOT_OFFSETS[
         Math.min(slotIndex, HUNTER_GEAR_SLOT_OFFSETS.length - 1)
       ];
+    const produced = producedArsenalVisualFor(appearance, gearId);
+    if (produced && drawProducedArsenalLayer(context, assets, produced, frame, "pelvis", {
+      registration: { a: 1, b: 0, c: 0, d: 1, e: slot.x, f: slot.y },
+    })) return;
     drawRegisteredLayer(
       context,
       assets.hunterGear[gearId],
@@ -4241,12 +4449,37 @@ function drawHunterHandWeapon(
       projectile.life > 0 &&
       projectile.weaponId === weaponId,
   );
-
-  const visualId: HunterWeaponVisualId =
-    weaponId === "combistick" &&
-    (state.player.climbing || state.trophyExtracting)
-      ? "combistick-folded"
-      : weaponId;
+  const compact = state.player.climbing || state.trophyExtracting;
+  const produced = appearance ? producedArsenalVisualFor(appearance, weaponId,
+    compact ? weaponId === "whip" ? "coiled" : "folded" : "default") : null;
+  if (produced) {
+    const thrownOut = weaponProjectileInFlight && (weaponId === "smart-disc" ||
+      (state.player.weaponAmmo[state.player.activeWeaponSlot] <= 0 &&
+        (weaponId === "combistick" || weaponId === "shuriken" || weaponId === "grappling-hook")));
+    if (!thrownOut) {
+      const registration = hunterWeaponUsesHandAim(weaponId) && state.player.aiming
+        ? producedArsenalAimRegistration(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront"),
+            state.player.aimAngle, produced.registration.rigPivot)
+        : undefined;
+      drawProducedArsenalLayer(context, assets, produced, frame, "handFront", {
+        registration,
+      });
+      // The native model replaces the bow body, not its existing nocked arrow.
+      if (weaponId === "yautja-bow" && !weaponProjectileInFlight &&
+        (state.player.aiming || state.player.weaponCooldown > 0.08)) {
+        const arrowRegistration = producedArsenalNockedArrowRegistration(produced);
+        drawRegisteredLayer(context, assets.hunterWeapons.arrow, frame, "handFront", {
+          registration: registration ? multiplyAffine(registration, arrowRegistration) : arrowRegistration,
+        });
+      }
+    }
+    return;
+  }
+  // Only the three authored legacy hand assets have a fallback. New firearm
+  // families never borrow the bow or request a made-up registered asset path.
+  if (weaponId !== "combistick" && weaponId !== "smart-disc" && weaponId !== "yautja-bow") return;
+  const visualId: HunterWeaponVisualId = weaponId === "combistick" && compact
+    ? "combistick-folded" : weaponId;
   const bowTransform =
     weaponId === "yautja-bow" && state.player.aiming
       ? {
@@ -4280,6 +4513,89 @@ function drawHunterHandWeapon(
       bowTransform,
     );
   }
+}
+
+/** The cannon stays mounted when another slot is active; only its own arm aims. */
+function drawHunterWristCannon(
+  context: CanvasRenderingContext2D,
+  state: GameState,
+  loadout: Loadout,
+  assets: AssetBank,
+  frame: HunterRigFrame,
+  appearance: HunterAppearance,
+): void {
+  if (!loadout.weaponIds.includes("wrist-cannon")) return;
+  const visual = producedArsenalVisualFor(appearance, "wrist-cannon");
+  if (!visual) return;
+  const active = loadout.weaponIds[state.player.activeWeaponSlot] === "wrist-cannon";
+  drawProducedArsenalLayer(context, assets, visual, frame, "armFrontLower", {
+    registration: producedArsenalWristCannonRegistration(visual,
+      relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower"),
+      appearance.userVariant && normalizeUserHunterVariant(appearance.userVariant) ? "classic" : appearance.bodyMorphId,
+      active ? wristCannonAimAngle(state) : undefined),
+  });
+}
+
+/** Use the native launch point under the same bone, aim and registration as the visible model. */
+function hunterWeaponProjectileOrigin(
+  frame: HunterRigFrame,
+  weaponId: WeaponId,
+  aimAngle: number | undefined,
+  appearance?: HunterAppearance,
+): Vec2 | null {
+  if (appearance?.userVariant) frame = retargetUserHunterRigFrame(appearance, frame);
+  if (weaponId === "plasma-caster") {
+    const visual = producedArsenalVisualFor(appearance ?? {}, weaponId);
+    const cannon = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "casterCannon");
+    return visual?.muzzle
+      ? producedArsenalMuzzlePoint(visual, multiplyAffine(cannon, producedArsenalCasterRegistration(visual, cannon,
+        relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontUpper"))))
+      : frame.anchors.muzzle;
+  }
+  if (weaponId === "rifle" || weaponId === "energy-rifle" || weaponId === "spear-gun") {
+    const visual = producedArsenalVisualFor(appearance ?? {}, weaponId);
+    if (!visual?.muzzle) return null;
+    const hand = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront");
+    const model = aimAngle === undefined ? hand : multiplyAffine(hand,
+      producedArsenalAimRegistration(hand, aimAngle, visual.registration.rigPivot));
+    return producedArsenalMuzzlePoint(visual, model);
+  }
+  if (weaponId !== "wrist-cannon") return frame.anchors.handGrip;
+  const visual = producedArsenalVisualFor(appearance ?? {}, weaponId);
+  if (!visual) return null;
+  const forearm = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower");
+  const mount = producedArsenalWristCannonRegistration(visual, forearm,
+    appearance?.userVariant && normalizeUserHunterVariant(appearance.userVariant) ? "classic" : appearance?.bodyMorphId ?? "classic", aimAngle);
+  return producedArsenalMuzzlePoint(visual, multiplyAffine(forearm, mount));
+}
+
+/** Close native weapon pose/launch-point feedback within this input update, before a shot can consume it. */
+function solveProducedWeaponAim(state: GameState, weaponId: WeaponId, appearance: HunterAppearance): number {
+  const player = state.player;
+  const normalize = (angle: number): number => {
+    const local = player.facing > 0 ? angle : Math.PI - angle;
+    const wrapped = Math.atan2(Math.sin(local), Math.cos(local));
+    return player.facing > 0 ? wrapped : Math.PI - wrapped;
+  };
+  let angle = normalize(player.aimAngle);
+  let bestAngle = angle, bestError = Infinity;
+  for (let iteration = 0; iteration < 24; iteration++) {
+    const frame = weaponId === "plasma-caster"
+      ? solvePlayerRigFrame(state, { ...player, aimAngle: angle }, undefined, undefined, appearance)
+      : solvePlayerRigFrame(state, player, angle);
+    const origin = hunterWeaponProjectileOrigin(frame, weaponId, angle, appearance);
+    if (!origin) break;
+    const dx = player.aimPoint.x - origin.x, dy = player.aimPoint.y - origin.y;
+    const forward = dx * Math.cos(angle) + dy * Math.sin(angle);
+    const error = Math.abs(dx * Math.sin(angle) - dy * Math.cos(angle));
+    if (forward > 0 && error < bestError) { bestAngle = angle; bestError = error; }
+    if (forward > 0 && error < 1e-6) return angle;
+    const wanted = normalize(Math.atan2(dy, dx));
+    const step = Math.atan2(Math.sin(wanted - angle), Math.cos(wanted - angle));
+    angle = normalize(angle + step * 0.65);
+  }
+  // Keep the best forward candidate if a point inside the weapon has no converged forward ray.
+  return bestAngle;
 }
 
 function drawHunterTrophyLayers(
@@ -4424,7 +4740,7 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
     const boarding = member.status === 'boarding' && state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x) : null;
     if (boarding && boarding.boardingProgress > .93) continue;
     const player = companionPlayerState(state.player, member);
-    const renderState = { ...state, player, huntRites: { ...state.huntRites, operation: null },
+    const renderState = { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null },
       trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false };
     const definition = expeditionMember(member.id)!;
     const centerX = member.x + member.width / 2;
@@ -4452,6 +4768,70 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
   }
 }
 
+/** Complete modular replacement, keeping the real equipped weapons and their existing combat transforms. */
+function drawUserHunterInHunt(
+  context: CanvasRenderingContext2D,
+  state: GameState,
+  loadout: Loadout,
+  appearance: HunterAppearance,
+  assets: AssetBank,
+  frame: HunterRigFrame,
+  alpha: number,
+  reducedMotion: boolean,
+): boolean {
+  const layers = userHunterVariantLayers(appearance, frame, state.player.maskOn);
+  if (!layers.length || layers.some(layer => !assets.hunterUserVariants[layer.part.id])) return false;
+  frame = retargetUserHunterRigFrame(appearance, frame);
+  const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
+    draw: () => { drawUserHunterVariantLayer(context, assets.hunterUserVariants[layer.part.id], layer); } }));
+  const add = (z: number, draw: () => void) => events.push({ z, draw });
+  const player = state.player;
+  const fieldWork = currentHuntFieldWorkV112(state, player);
+  if (!fieldWork) add(49, () => drawHunterHandWeapon(context, state, loadout, assets, frame, appearance));
+  add(53, () => drawHunterBeltLoadout(context, assets, frame, loadout, appearance));
+  add(48, () => drawHunterWristCannon(context, state, loadout, assets, frame, appearance));
+  if (loadout.weaponIds.includes("wristblades")) {
+    const extension = clamp(player.bladeExtension, 0, 1);
+    const fit = hunterWristbladeRegistrationMatrix("classic");
+    const blades = producedArsenalVisualsFor(appearance, "wristblades");
+    add(31, () => {
+      if (blades.length) for (const visual of blades) {
+        drawProducedArsenalLayer(context, assets, visual, frame, "armBackLower", { alpha: extension,
+          registration: multiplyAffine(fit, { a: 1, b: 0, c: 0, d: 1, e: -46 * (1 - extension), f: 0 }) });
+      } else drawRegisteredLayer(context, assets.hunterWristblades.blades, frame, "armBackLower", {
+        alpha: extension, registration: fit, translateX: -46 * (1 - extension), pieceTint: { appearance, piece: "wristblades" },
+      });
+      if (!layers.some(layer => layer.part.slot === "gauntlet-back")) {
+        drawRegisteredLayer(context, assets.hunterWristblades.housing, frame, "armBackLower", {
+          registration: fit, pieceTint: { appearance, piece: "wristblades" },
+        });
+      }
+    });
+  }
+  if (loadout.weaponIds.includes("plasma-caster")) {
+    const caster = producedArsenalVisualFor(appearance, "plasma-caster");
+    if (!producedArsenalCasterIncludesMount(caster)) {
+      for (const [imageKey, bone, z] of [["mount", "casterShoulderMount", 56], ["upperArm", "casterUpperArm", 57],
+        ["lowerArm", "casterLowerArm", 58], ["yoke", "casterYoke", 59]] as const) {
+        add(z, () => { drawRegisteredLayer(context, assets.hunterPlasma[imageKey], frame, bone, { pieceTint: { appearance, piece: "caster" } }); });
+      }
+    }
+    if (caster) add(producedArsenalCasterDrawsBehindBody(caster) ? 24 : 60,
+      () => { drawProducedArsenalLayer(context, assets, caster, frame, "casterCannon"); });
+    else for (const [imageKey, bone, z] of [["cannon", "casterCannon", 60], ["barrel", "casterBarrel", 61],
+      ["muzzle", "casterMuzzle", 62]] as const) {
+      add(z, () => { drawRegisteredLayer(context, assets.hunterPlasma[imageKey], frame, bone, { pieceTint: { appearance, piece: "caster" } }); });
+    }
+  }
+  if (state.trophyCarried && state.trophyClaim) add(74, () => drawClaimedTrophyLayers(context, assets, frame, state.trophyClaim!));
+  if (fieldWork) add(90, () => drawHuntFieldWorkV112(context, fieldWork, frame, { reducedMotion }));
+  context.save();
+  context.globalAlpha = alpha;
+  for (const event of events.sort((a, b) => a.z - b.z)) event.draw();
+  context.restore();
+  return true;
+}
+
 function drawHunterLayered(
   context: CanvasRenderingContext2D,
   state: GameState,
@@ -4465,6 +4845,10 @@ function drawHunterLayered(
   const player = state.player;
   const hasPlasmaCaster = loadout.weaponIds.includes("plasma-caster");
   const hasWristblades = loadout.weaponIds.includes("wristblades");
+  const producedCaster = producedArsenalVisualFor(appearance, "plasma-caster");
+  const producedBlades = producedArsenalVisualsFor(appearance, "wristblades");
+  const casterIncludesMount = producedArsenalCasterIncludesMount(producedCaster);
+  const casterBehindBody = producedArsenalCasterDrawsBehindBody(producedCaster);
   const handWeaponId = selectedHandWeapon(
     loadout,
     player.activeWeaponSlot,
@@ -4472,16 +4856,20 @@ function drawHunterLayered(
   const frame = solvePlayerRigFrame(
     state,
     player,
-    handWeaponId === "yautja-bow" && player.aiming
+    handWeaponId && hunterWeaponUsesHandAim(handWeaponId) && player.aiming
       ? player.aimAngle
       : undefined,
+    hunterWeaponUsesWristAim(loadout.weaponIds[player.activeWeaponSlot]) ? wristCannonAimAngle(state) : undefined,
   );
+  if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return;
   const atomicBodyReady = HUNTER_BODY_PART_IDS.every(
     (partId) => assets.hunterBodyParts[partId],
   );
   const missionWear = missionWearV146(state.damageTaken, player.maxHealth);
   const armorTint = [armorFilter(appearance), wearFilterV146(missionWear)]
     .filter(part => part && part !== "none").join(" ") || "none";
+  const platePlacement = (id: string, side: "front" | "back" = "front") =>
+    hunterNativeArmorAsset(appearance.bodyMorphId, id, side).placement;
   const wearFor = (piece: HunterPieceIdV146): ArmorWearV172 | undefined => {
     if (!heavyWearV146) return undefined;
     const heavy = (heavyWearV146[piece] ?? 0) + (state.heavyWearHitsV146?.filter(hit => hit === piece).length ?? 0);
@@ -4512,7 +4900,10 @@ function drawHunterLayered(
       );
     });
   }
-  if (hasPlasmaCaster) {
+  if (hasPlasmaCaster && producedCaster && casterBehindBody) {
+    drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon");
+  }
+  if (hasPlasmaCaster && !casterIncludesMount) {
     drawRegisteredLayer(
       context,
       assets.hunterPlasma.mount,
@@ -4556,23 +4947,32 @@ function drawHunterLayered(
         const greave: RegisteredLayerOptions = {
           filter: armorTint === "none" ? "brightness(.72)" : `${armorTint} brightness(.72)`, chromatics: { appearance, channel: "armor", piece: hunterFarGreaveColorPieceV178(appearance) },
           wear: wearFor("shin"),
-          registration: hunterGreaveMatrixV145(appearance.bodyMorphId, part, "back"),
-          clip: part === "shin" ? HUNTER_ARMOR_KEEP_CLIP_V145.shin : undefined,
+          placement: platePlacement(part, "back"),
         };
-        drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shin : assets.hunterArmor.thighLower, frame, "legBackLower", greave);
-        drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shin : assets.hunterArmor.thighLower,
+        drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack, frame, "legBackLower", greave);
+        drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack,
           assets.hunterBodyParts["shin-back"], frame, "legBackLower", greave);
       }
     }
     if (hasWristblades) {
       const extension = clamp(player.bladeExtension, 0, 1);
       const bladeFit = hunterWristbladeRegistrationMatrix(appearance.bodyMorphId);
-      drawRegisteredLayer(context, assets.hunterWristblades.blades, frame, "armBackLower", {
-        alpha: extension,
-        registration: bladeFit,
-        translateX: -46 * (1 - extension),
-        pieceTint: { appearance, piece: "wristblades" },
-      });
+      if (producedBlades.length) {
+        const bladeRegistration = multiplyAffine(bladeFit,
+          { a: 1, b: 0, c: 0, d: 1, e: -46 * (1 - extension), f: 0 });
+        for (const visual of producedBlades) {
+          drawProducedArsenalLayer(context, assets, visual, frame, "armBackLower", {
+            alpha: extension, registration: bladeRegistration,
+          });
+        }
+      } else {
+        drawRegisteredLayer(context, assets.hunterWristblades.blades, frame, "armBackLower", {
+          alpha: extension,
+          registration: bladeFit,
+          translateX: -46 * (1 - extension),
+          pieceTint: { appearance, piece: "wristblades" },
+        });
+      }
       drawRegisteredLayer(context, assets.hunterWristblades.housing, frame, "armBackLower",
         { registration: bladeFit, pieceTint: { appearance, piece: "wristblades" } });
     }
@@ -4605,31 +5005,33 @@ function drawHunterLayered(
     assets.hunterArmor.belt,
     frame,
     "pelvis",
-    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "belt" }, wear: wearFor("belt") },
+    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "belt" }, wear: wearFor("belt"),
+      placement: platePlacement("belt") },
   );
   drawRegisteredLayer(
     context,
     assets.hunterArmor.chest,
     frame,
     "torso",
-    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "chest" }, decalZone:"armor", wear: wearFor("chest") },
+    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "chest" }, decalZone:"armor", wear: wearFor("chest"),
+      placement: platePlacement(hunterArmorPlate(appearance, "chest")) },
   );
-  drawHunterBeltLoadout(context, assets, frame, loadout);
+  drawHunterBeltLoadout(context, assets, frame, loadout, appearance);
 
   // V145 wrap, first pass: plates behind their limb (and behind the head for
   // the shoulder). The masked second pass is drawn after the front limbs.
   const shoulderPlate: RegisteredLayerOptions = {
     filter: armorTint, chromatics: { appearance, channel: "armor", piece: "shoulder" }, wear: wearFor("shoulder"),
-    // Mirrored onto the deltoid, per-morph scale included.
-    registration: hunterShoulderPlateMatrixV145(appearance.bodyMorphId),
-    clip: HUNTER_ARMOR_KEEP_CLIP_V145[hunterArmorPlate(appearance, "shoulder")],
+    // The dedicated cut already contains its body's fit and source clipping.
+    placement: platePlacement(hunterArmorPlate(appearance, "shoulder")),
   };
   const frontLegPlates = loadout.armorId === "scout" ? [] : [
-    { image: assets.hunterArmor.thigh, bone: "legFrontUpper" as const, limb: "thigh-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "thigh" as const }, wear: wearFor("thigh") } },
+    { image: assets.hunterArmor.thigh, bone: "legFrontUpper" as const, limb: "thigh-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "thigh" as const }, wear: wearFor("thigh"),
+      placement: platePlacement("thigh") } },
     { image: assets.hunterArmor.thighLower, bone: "legFrontLower" as const, limb: "shin-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "shin" as const }, wear: wearFor("shin"),
-      registration: hunterGreaveMatrixV145(appearance.bodyMorphId, "thigh-lower", "front") } },
+      placement: platePlacement("thigh-lower") } },
     { image: assets.hunterArmor.shin, bone: "legFrontLower" as const, limb: "shin-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "shin" as const }, wear: wearFor("shin"),
-      registration: hunterGreaveMatrixV145(appearance.bodyMorphId, "shin", "front"), clip: HUNTER_ARMOR_KEEP_CLIP_V145.shin } },
+      placement: platePlacement("shin") } },
   ];
   drawRegisteredLayer(context, assets.hunterArmor.shoulder, frame, "armFrontUpper", shoulderPlate);
   for (const plate of frontLegPlates) drawRegisteredLayer(context, plate.image, frame, plate.bone, plate.options);
@@ -4675,7 +5077,8 @@ function drawHunterLayered(
       assets.hunterArmor.bracer,
       frame,
       "armFrontLower",
-      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "bracer" }, wear: wearFor("bracer") },
+      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "bracer" }, wear: wearFor("bracer"),
+        placement: platePlacement("bracer") },
     );
     for (const plate of frontLegPlates) {
       drawWrappedLayerV145(context, plate.image, assets.hunterBodyParts[plate.limb], frame, plate.bone, plate.options);
@@ -4685,14 +5088,16 @@ function drawHunterLayered(
       assets.hunterArmor.knee,
       frame,
       "legFrontLower",
-      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee") },
+      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee"),
+        placement: platePlacement("knee") },
     );
   }
 
   // Gantelet (V145) : l'ordinateur passe sur l'avant-bras AVANT, les lames
   // sur l'avant-bras arrière ; le lid pivote toujours sur sa charnière source.
   const gauntletPlacement = (image: HTMLImageElement | null): RegisteredLayerOptions => {
-    const registered = !!image && isGauntletRigSpriteV139(image.src);
+    const native = image ? hunterNativeAccessoryForCutSource(image.src) : null;
+    const registered = !!image && (isGauntletRigSpriteV139(image.src) || native?.key.startsWith("gauntlet-factory-") === true);
     return {
       registration: gauntletFrontArmMatrixV145(appearance.bodyMorphId, registered),
       pieceTint: registered ? undefined : { appearance, piece: "gauntlet" },
@@ -4716,37 +5121,42 @@ function drawHunterLayered(
       rotation: -1.12 * clamp(player.gauntletOpen, 0, 1),
     },
   );
+  drawHunterWristCannon(context, state, loadout, assets, frame, appearance);
 
   // Toute la tête du caster suit la chaîne yoke > cannon > barrel > muzzle.
   if (hasPlasmaCaster) {
-    drawRegisteredLayer(
+    if (!casterIncludesMount) drawRegisteredLayer(
       context,
       assets.hunterPlasma.yoke,
       frame,
       "casterYoke",
       { pieceTint: { appearance, piece: "caster" } },
     );
-    drawRegisteredLayer(
-      context,
-      assets.hunterPlasma.cannon,
-      frame,
-      "casterCannon",
-      { pieceTint: { appearance, piece: "caster" } },
-    );
-    drawRegisteredLayer(
-      context,
-      assets.hunterPlasma.barrel,
-      frame,
-      "casterBarrel",
-      { pieceTint: { appearance, piece: "caster" } },
-    );
-    drawRegisteredLayer(
-      context,
-      assets.hunterPlasma.muzzle,
-      frame,
-      "casterMuzzle",
-      { pieceTint: { appearance, piece: "caster" } },
-    );
+    if (producedCaster) {
+      if (!casterBehindBody) drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon");
+    } else {
+      drawRegisteredLayer(
+        context,
+        assets.hunterPlasma.cannon,
+        frame,
+        "casterCannon",
+        { pieceTint: { appearance, piece: "caster" } },
+      );
+      drawRegisteredLayer(
+        context,
+        assets.hunterPlasma.barrel,
+        frame,
+        "casterBarrel",
+        { pieceTint: { appearance, piece: "caster" } },
+      );
+      drawRegisteredLayer(
+        context,
+        assets.hunterPlasma.muzzle,
+        frame,
+        "casterMuzzle",
+        { pieceTint: { appearance, piece: "caster" } },
+      );
+    }
   }
 
   // Le biomask recouvre la tête du caster comme dans l'aperçu DOM
@@ -4834,8 +5244,10 @@ function drawAimAssist(
   const activeLock = plasma && !state.energyWeaponsLocked ? state.plasmaLock : null;
   const color = hunterLaserHex(appearance);
   context.save();
-  if (player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
-    const frame = solvePlayerRigFrame(state, player, activeWeaponId === "yautja-bow" ? player.aimAngle : undefined);
+  if (!normalizeUserHunterVariant(appearance.userVariant) && player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
+    const frame = solvePlayerRigFrame(state, player,
+      hunterWeaponUsesHandAim(activeWeaponId) ? player.aimAngle : undefined,
+      hunterWeaponUsesWristAim(activeWeaponId) ? wristCannonAimAngle(state) : undefined);
     const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId), target);
     context.strokeStyle = color;
     context.fillStyle = color;
@@ -6229,7 +6641,8 @@ function renderGame(
       const startX = state.boss.x + state.boss.width * 0.52;
       const startY = state.boss.y + state.boss.height - 66;
       const trophyCarry =
-        solvePlayerRigFrame(state, state.player).anchors.trophyCarry;
+        appearance.userVariant ? solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.trophyCarry
+          : solvePlayerRigFrame(state, state.player).anchors.trophyCarry;
       const endX = trophyCarry.x + state.player.facing * 18;
       const endY = trophyCarry.y;
       const trophyX = startX + (endX - startX) * eased;
@@ -6387,7 +6800,8 @@ function renderGame(
       )
     : null;
   const regularDropTrophyCarry =
-    solvePlayerRigFrame(state, state.player).anchors.trophyCarry;
+    appearance.userVariant ? solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.trophyCarry
+      : solvePlayerRigFrame(state, state.player).anchors.trophyCarry;
   for (const drop of state.regularTrophyDrops) {
     const source = trophyHarvestSourceForDrop(drop, state.enemies);
     if (!source) continue;
@@ -6486,20 +6900,7 @@ function renderGame(
   }
 
   for (const projectile of state.projectiles) {
-    context.save();
-    context.shadowColor = projectile.color;
-    context.shadowBlur = 14;
-    context.fillStyle = projectile.color;
-    context.beginPath();
-    context.arc(
-      projectile.x,
-      projectile.y,
-      projectile.radius,
-      0,
-      Math.PI * 2,
-    );
-    context.fill();
-    context.restore();
+    drawHunterProjectile(context, state, appearance, assets, projectile);
   }
   for (const particle of state.goreParticles) {
     const alpha = clamp(particle.life / particle.maxLife, 0, 1);
@@ -7800,11 +8201,7 @@ function playerMelee(
     loadout,
     player.activeWeaponSlot,
   ).id;
-  const meleeWeaponId: WeaponId =
-    activeWeaponId === "combistick" &&
-    player.weaponAmmo[player.activeWeaponSlot] > 0
-      ? "combistick"
-      : "wristblades";
+  const meleeWeaponId = hunterMeleeWeaponFor(activeWeaponId, player.weaponAmmo[player.activeWeaponSlot]);
   const meleeStats = effectiveWeaponStats(
     meleeWeaponId,
     inventory.weaponUpgrades[meleeWeaponId],
@@ -7924,11 +8321,7 @@ function playerMeleeTechnique(
     loadout,
     player.activeWeaponSlot,
   ).id;
-  const meleeWeaponId: WeaponId =
-    activeWeaponId === "combistick" &&
-    player.weaponAmmo[player.activeWeaponSlot] > 0
-      ? "combistick"
-      : "wristblades";
+  const meleeWeaponId = hunterMeleeWeaponFor(activeWeaponId, player.weaponAmmo[player.activeWeaponSlot]);
   const meleeStats = effectiveWeaponStats(
     meleeWeaponId,
     inventory.weaponUpgrades[meleeWeaponId],
@@ -8181,6 +8574,9 @@ function updatePlayerMeleeCombat(
     enemy.hitFlash = Math.max(enemy.hitFlash, enemy.hitStunSeconds);
     enemy.telegraph = 0;
     enemy.pendingAttackId = null;
+    if (player.melee.profile?.weaponId === "whip") {
+      applyProducedWeaponImpactControl(state, enemy, "whip");
+    }
   }
   if (connected && attack.kind === "aerial") {
     player.velocityY = Math.min(player.velocityY, -285);
@@ -8271,6 +8667,7 @@ function playerWeapon(
   mission: MissionDefinition,
   loadout: Loadout,
   inventory: PlayerInventory,
+  appearance?: HunterAppearance,
 ): void {
   const player = state.player;
   const slotIndex = player.activeWeaponSlot;
@@ -8280,21 +8677,25 @@ function playerWeapon(
     inventory.weaponUpgrades[weaponDefinition.id],
   );
   if (state.phase === "dead" || state.phase === "finished") return;
-  if (weaponDefinition.id === "smart-disc") {
+  if (weaponDefinition.id === "smart-disc" || weaponDefinition.id === "grappling-hook") {
     const disc = state.projectiles.find(projectile =>
-      !projectile.hostile && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
+      !projectile.hostile && projectile.life > 0 && projectile.weaponId === weaponDefinition.id &&
       projectile.recovery === "return" && projectile.weaponSlotIndex === slotIndex,
     );
     if (disc) {
       if (!disc.returning) {
         disc.returning = true;
         disc.outboundSeconds = 0;
-        announce(state, "Rappel du Smart Disc.", 1.2, "routine");
+        announce(state, weaponDefinition.id === "grappling-hook" ? "Rappel du grappin." : "Rappel du Smart Disc.", 1.2, "routine");
       }
       return;
     }
   }
   if (player.weaponCooldown > 0) return;
+  if (weapon.id === "wrist-cannon" && wristCannonActionBlocked(state)) return;
+  // Produced firearms require the same authored launch point as their visible model.
+  if ((weapon.id === "rifle" || weapon.id === "energy-rifle" || weapon.id === "spear-gun" || weapon.id === "wrist-cannon") &&
+    !producedArsenalVisualFor(appearance ?? {}, weapon.id)?.muzzle) return;
   if (weaponDefinition.attackType === "melee") {
     playerMelee(state, mission, loadout, inventory);
     return;
@@ -8330,6 +8731,7 @@ function playerWeapon(
   forceDecloak(state);
   player.weaponCooldown = attack.cooldownSeconds;
   player.weaponChargeSeconds = 0;
+  if (weapon.id === "wrist-cannon") player.wristCannonFirePoseSeconds = 0.18;
   player.energy = Math.max(0, player.energy - attack.energyCost);
   player.stamina = Math.max(0, player.stamina - attack.staminaCost);
   if (attack.ammoCost > 0) player.weaponAmmo[slotIndex] -= 1;
@@ -8337,12 +8739,12 @@ function playerWeapon(
   const rigFrame = solvePlayerRigFrame(
     state,
     player,
-    weapon.id === "yautja-bow" ? player.aimAngle : undefined,
+    weapon.id === "yautja-bow" || (hunterWeaponUsesHandAim(weapon.id) && player.aiming)
+      ? player.aimAngle : undefined,
+    hunterWeaponUsesWristAim(weapon.id) ? wristCannonAimAngle(state) : undefined,
   );
-  const projectileOrigin =
-    weapon.id === "plasma-caster"
-      ? rigFrame.anchors.muzzle
-      : rigFrame.anchors.handGrip;
+  const projectileOrigin = hunterWeaponProjectileOrigin(rigFrame, weapon.id,
+    player.aiming || hunterWeaponUsesWristAim(weapon.id) ? player.aimAngle : undefined, appearance)!;
   const plasmaLock = weapon.id === "plasma-caster" && player.aiming && player.maskOn
     ? state.plasmaLock
     : null;
@@ -8383,7 +8785,7 @@ function playerWeapon(
   });
   queueSound(
     state,
-    weapon.id === "plasma-caster" ? "plasma" : "weapon-switch",
+    attack.energyCost > 0 ? "plasma" : "weapon-switch",
   );
   state.playerUsedRangedWeapon = true;
   state.playerUsedEnergyWeapon = attack.energyCost > 0;
@@ -8402,10 +8804,12 @@ function playerWeapon(
       state,
       weapon.id === "plasma-caster"
         ? "Plasmacaster : charge maximale."
+        : weapon.id === "energy-rifle"
+          ? "Fusil énergétique : charge maximale."
         : "Arc Yautja : tension maximale.",
       1.2,
     );
-    if (state.screenShakeEnabled && weapon.id === "plasma-caster") {
+    if (state.screenShakeEnabled && attack.energyCost > 0) {
       state.screenShake = Math.max(state.screenShake, 6);
     }
   }
@@ -9043,6 +9447,7 @@ function updateAimState(
     player.activeWeaponSlot,
   ).id;
   const plasmaSelected = activeWeaponId === "plasma-caster";
+  const energySelected = WEAPON_BY_ID[activeWeaponId].energyCost > 0;
   const plasmaBlocked = state.trophyExtracting ||
     Boolean(state.trophyVictory && !state.trophyVictory.complete) ||
     state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure" ||
@@ -9052,9 +9457,9 @@ function updateAimState(
   const plasmaAiming = player.aiming && plasmaSelected && !plasmaBlocked;
   if (
     player.aiming &&
-    (!plasmaSelected || (plasmaAiming && !state.energyWeaponsLocked)) &&
+    (!energySelected || (!plasmaBlocked && !state.energyWeaponsLocked)) &&
     player.weaponCooldown <= 0 &&
-    (activeWeaponId === "plasma-caster" || activeWeaponId === "yautja-bow")
+    hunterWeaponChargeRatio(activeWeaponId, 2) > 0
   ) {
     player.weaponChargeSeconds = Math.min(
       2,
@@ -9070,13 +9475,17 @@ function updateAimState(
   const frame = solvePlayerRigFrame(
     state,
     player,
-    handWeaponId === "yautja-bow" && player.aiming
+    handWeaponId && hunterWeaponUsesHandAim(handWeaponId) && player.aiming
       ? player.aimAngle
       : undefined,
+    hunterWeaponUsesWristAim(activeWeaponId) ? wristCannonAimAngle(state) : undefined,
+    appearance,
   );
-  const origin = handWeaponId
-    ? frame.anchors.handGrip
-    : frame.anchors.muzzle;
+  const origin = hunterWeaponUsesWristAim(activeWeaponId)
+    ? hunterWeaponProjectileOrigin(frame, activeWeaponId, wristCannonAimAngle(state), appearance) ?? frame.anchors.handGrip
+    : handWeaponId
+    ? hunterWeaponProjectileOrigin(frame, handWeaponId, player.aiming ? player.aimAngle : undefined, appearance) ?? frame.anchors.handGrip
+    : hunterWeaponProjectileOrigin(frame, activeWeaponId, player.aiming ? player.aimAngle : undefined, appearance) ?? frame.anchors.muzzle;
   const targets = [
     ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
     ...(state.boss.active && state.boss.alive ? [state.boss] : []),
@@ -9098,7 +9507,7 @@ function updateAimState(
 
   if (plasmaAiming) {
     const weapon = effectiveWeaponStats("plasma-caster", inventory.weaponUpgrades["plasma-caster"]);
-    state.plasmaLock = player.maskOn && appearance.biomaskId && !state.energyWeaponsLocked
+    state.plasmaLock = player.maskOn && hunterInitialMaskState(appearance) && !state.energyWeaponsLocked
       ? stepHuntPlasmaLock(state.plasmaLock, {
           origin,
           aimPoint,
@@ -9142,6 +9551,10 @@ function updateAimState(
     player.facing = dx >= 0 ? 1 : -1;
   }
   player.aimAngle = Math.atan2(dy, dx);
+  if (player.aiming && (activeWeaponId === "rifle" || activeWeaponId === "energy-rifle" || activeWeaponId === "spear-gun"
+    || activeWeaponId === "plasma-caster" && !!producedArsenalVisualFor(appearance, activeWeaponId)?.muzzle)) {
+    player.aimAngle = solveProducedWeaponAim(state, activeWeaponId, appearance);
+  }
 }
 
 function updateHunterRig(player: PlayerState, delta: number, extracting: boolean, scanning = false): void {
@@ -9304,20 +9717,7 @@ function updatePlayer(
       player.activeWeaponSlot === 0 ? 1 : 0,
     );
   }
-  if (consume(input, "mask")) {
-    if (!appearance.biomaskId) {
-      announce(state, "Aucun biomask dans cette apparence.", 1.8, "routine");
-    } else {
-      player.maskOn = !player.maskOn;
-      announce(
-        state,
-        player.maskOn ? "Biomask verrouillé." : "Biomask retiré.",
-        1.4,
-        "routine",
-      );
-      queueSound(state, player.maskOn ? "mask-on" : "mask-off");
-    }
-  }
+  if (consume(input, "mask")) toggleHunterMask(state, appearance);
   updateAimState(state, input, loadout, delta, inventory, appearance);
 
   syncSecondaryTrophyAnchorsV111(state);
@@ -9587,11 +9987,7 @@ function updatePlayer(
         loadout,
         player.activeWeaponSlot,
       ).id;
-      const meleeWeaponId: WeaponId =
-        activeWeaponId === "combistick" &&
-        player.weaponAmmo[player.activeWeaponSlot] > 0
-          ? "combistick"
-          : "wristblades";
+      const meleeWeaponId = hunterMeleeWeaponFor(activeWeaponId, player.weaponAmmo[player.activeWeaponSlot]);
       const contextualMeleeStats = effectiveWeaponStats(
         meleeWeaponId,
         inventory.weaponUpgrades[meleeWeaponId],
@@ -9661,7 +10057,7 @@ function updatePlayer(
     player.melee.phase === "idle" &&
     player.melee.defensePhase === "neutral"
   ) {
-    playerWeapon(state, mission, loadout, inventory);
+    playerWeapon(state, mission, loadout, inventory, appearance);
   }
   if (consume(input, "scan") && !actionLocked) playerScan(state, mission);
   if (consume(input, "wristcompTrack") && !actionLocked) playerTrackSurvey(state);
@@ -9817,6 +10213,9 @@ function updatePlayer(
 
   player.invulnerability = Math.max(0, player.invulnerability - delta);
   player.weaponCooldown = Math.max(0, player.weaponCooldown - delta);
+  if (player.wristCannonFirePoseSeconds !== undefined) {
+    player.wristCannonFirePoseSeconds = Math.max(0, player.wristCannonFirePoseSeconds - delta);
+  }
   player.scanCooldown = Math.max(0, player.scanCooldown - delta);
   player.healCooldown = Math.max(0, player.healCooldown - delta);
   player.stamina = Math.min(
@@ -11119,6 +11518,27 @@ function restoreProjectileAmmo(
   }
 }
 
+/** Control is applied at a confirmed hit, using the existing reaction integrator. */
+function applyProducedWeaponImpactControl(state: GameState, enemy: EnemyState, weaponId: WeaponId): void {
+  if (!enemy.alive) return;
+  const control = hunterWeaponImpactControl(weaponId);
+  if (control.restrainSeconds <= 0) return;
+  const reactionScale = enemy.boss ? 0.48 : 1;
+  enemy.restrainedUntil = Math.max(enemy.restrainedUntil ?? 0,
+    state.elapsed + control.restrainSeconds * reactionScale);
+  enemy.telegraph = 0;
+  enemy.pendingAttackId = null;
+  enemy.pendingAttackTargetId = undefined;
+  if (control.pullSpeedPx > 0) {
+    const towardHunter = Math.sign(state.player.x + state.player.width / 2 - enemy.x - enemy.width / 2);
+    enemy.knockbackVelocityX = towardHunter * control.pullSpeedPx * reactionScale;
+    enemy.velocityX = enemy.knockbackVelocityX;
+    enemy.knockbackRestY = enemy.knockbackRestY ?? enemy.y;
+    enemy.knockbackVelocityY = enemy.knockbackVelocityY ?? 0;
+    enemy.hitStunSeconds = Math.max(enemy.hitStunSeconds ?? 0, control.restrainSeconds * reactionScale);
+  }
+}
+
 function settleRecoverableProjectile(
   state: GameState,
   projectile: ProjectileState,
@@ -11155,6 +11575,10 @@ function updateProjectiles(
         const recoveryMessage =
           projectile.weaponId === "yautja-bow"
             ? "Flèche Yautja récupérée."
+            : projectile.weaponId === "spear-gun"
+              ? "Projectile de fusil-lance récupéré."
+              : projectile.weaponId === "shuriken"
+                ? "Shuriken récupéré."
             : "Combistick récupéré.";
         restoreProjectileAmmo(
           state,
@@ -11169,7 +11593,7 @@ function updateProjectiles(
 
     const movementStart = { x: projectile.x, y: projectile.y };
     if (
-      projectile.weaponId === "smart-disc" &&
+      (projectile.weaponId === "smart-disc" || projectile.weaponId === "grappling-hook") &&
       projectile.recovery === "return"
     ) {
       const hunterPosition = {
@@ -11192,7 +11616,7 @@ function updateProjectiles(
             projectile.flightSpeed ??
             Math.hypot(projectile.velocityX, projectile.velocityY),
           catchRadius: state.player.width * 0.42,
-          steeringAngle: !projectile.hostile && projectile.weaponSlotIndex === state.player.activeWeaponSlot &&
+          steeringAngle: projectile.weaponId === "smart-disc" && !projectile.hostile && projectile.weaponSlotIndex === state.player.activeWeaponSlot &&
             state.player.aiming
             ? state.player.aimAngle
             : undefined,
@@ -11205,7 +11629,8 @@ function updateProjectiles(
       projectile.outboundSeconds = flight.state.outboundSeconds;
       projectile.returning = flight.state.returning;
       if (flight.caught) {
-        restoreProjectileAmmo(state, projectile, "Smart Disc revenu au gant.");
+        restoreProjectileAmmo(state, projectile, projectile.weaponId === "grappling-hook"
+          ? "Grappin revenu en main." : "Smart Disc revenu au gant.");
         continue;
       }
     } else {
@@ -11251,7 +11676,7 @@ function updateProjectiles(
         else hurtPlayer(state, projectile.damage, mission);
         consumed = true;
       }
-    } else if (!consumed) {
+    } else if (!consumed && !(projectile.weaponId === "grappling-hook" && projectile.returning)) {
       const targets = [
         ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
         ...(state.boss.active && state.boss.alive ? [state.boss] : []),
@@ -11268,12 +11693,15 @@ function updateProjectiles(
             recordPlasmaRestraintViolation(state, mission, enemy);
           }
           damageEnemy(state, mission, enemy, projectile.damage, "weapon");
+          if (projectile.weaponId === "grappling-hook") {
+            applyProducedWeaponImpactControl(state, enemy, "grappling-hook");
+          }
           projectile.hitEnemyIds = [
             ...(projectile.hitEnemyIds ?? []),
             enemy.id,
           ];
           if (
-            projectile.weaponId === "plasma-caster" &&
+            (projectile.weaponId === "plasma-caster" || projectile.weaponId === "energy-rifle") &&
             (projectile.splashRadius ?? 0) > 0
           ) {
             const impact = { x: projectile.x, y: projectile.y };
@@ -11301,7 +11729,7 @@ function updateProjectiles(
                   splashOcclusion,
                 );
                 if (splashDamage <= projectile.damage * 0.025) continue;
-                recordPlasmaRestraintViolation(state, mission, nearby);
+                if (projectile.weaponId === "plasma-caster") recordPlasmaRestraintViolation(state, mission, nearby);
                 damageEnemy(
                   state,
                   mission,
@@ -11362,7 +11790,8 @@ function updateProjectiles(
           restoreProjectileAmmo(
             state,
             projectile,
-            "Smart Disc rappelé après trajectoire bloquée.",
+            projectile.weaponId === "grappling-hook" ? "Grappin rappelé après trajectoire bloquée."
+              : "Smart Disc rappelé après trajectoire bloquée.",
           );
           continue;
         }
@@ -11398,7 +11827,8 @@ function updateProjectiles(
           restoreProjectileAmmo(
             state,
             projectile,
-            "Smart Disc rappelé par sécurité.",
+            projectile.weaponId === "grappling-hook" ? "Grappin rappelé par sécurité."
+              : "Smart Disc rappelé par sécurité.",
           );
         } else {
           projectile.returning = true;
@@ -12062,6 +12492,7 @@ export default function HuntCanvas({
   const [assetsReady, setAssetsReady] = useState(false);
   const [surfaceShipReady, setSurfaceShipReady] = useState(false);
   const [podAssetsReady, setPodAssetsReady] = useState(false);
+  const [userVariantStatus, setUserVariantStatus] = useState<"legacy" | "loading" | "modular" | "asset-error-legacy-fallback">("legacy");
   const [missionOpeningOpen, setMissionOpeningOpen] = useState(false);
   const [openingHint, setOpeningHint] = useState<FirstHuntHint | null>(null);
   const [openingGuideCollapsed, setOpeningGuideCollapsed] = useState(true);
@@ -12197,6 +12628,7 @@ export default function HuntCanvas({
 
     let alive = true;
     let assetsLoaded = false;
+    let runtimeAppearance = appearance;
     let frameId = 0;
     let lastTime = performance.now();
     let accumulator = 0;
@@ -12330,6 +12762,8 @@ export default function HuntCanvas({
         knee: null,
         thighLower: null,
         shin: null,
+        thighLowerBack: null,
+        shinBack: null,
       },
       hunterPlasma: {
         mount: null,
@@ -12351,6 +12785,8 @@ export default function HuntCanvas({
       hunterWeapons: Object.fromEntries(
         HUNTER_WEAPON_VISUAL_IDS.map((weaponId) => [weaponId, null]),
       ) as Record<HunterWeaponVisualId, HTMLImageElement | null>,
+      hunterProducedArsenal: {},
+      hunterUserVariants: {},
       hunterGear: {
         netgun: null,
         "motion-sensor": null,
@@ -12403,6 +12839,7 @@ export default function HuntCanvas({
     input.gamepadDialogActions = [];
     input.pointerScreen = null;
     setAssetsReady(false);
+    setUserVariantStatus(normalizeUserHunterVariant(appearance.userVariant) ? "loading" : "legacy");
     setSurfaceShipReady(false);
     setUi(snapshot(game, mission));
 
@@ -12427,6 +12864,14 @@ export default function HuntCanvas({
           if (alive) assign(image);
         }),
       );
+    };
+    const queueAccessoryImage = (
+      morph: HunterAppearance["bodyMorphId"], path: string,
+      assign: (image: HTMLImageElement | null) => void,
+    ) => {
+      loadTasks.push(loadHunterNativeAccessory(morph, path, loadImage).then(image => {
+        if (alive) assign(image);
+      }));
     };
     queueHuntEffectsV209(mission.id, assets.huntEffectsV209, queueImage);
     const environmentPropLoads = new Map<string, Promise<void>>();
@@ -12510,6 +12955,8 @@ export default function HuntCanvas({
       if (covered !== open) queueImage(covered, image => { bank.hunterCoveredHead = image; });
     }
     queueCoveredHead(appearance, assets);
+    queueProducedArsenalRuntime(appearance, loadout, assets, queueImage);
+    queueUserHunterVariantRuntime(appearance, assets, queueImage);
     queueImage(hunterBodyFullPath(appearance.bodyMorphId), (image) => {
       assets.hunterBodyFull = image;
     });
@@ -12558,8 +13005,12 @@ export default function HuntCanvas({
       const look = expeditionMemberAppearance(member.id), kit = expeditionMemberLoadout(member.id);
       const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterCoveredHead: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
-        hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null } };
+        hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null },
+        hunterPlasma: { ...assets.hunterPlasma }, hunterWristblades: { ...assets.hunterWristblades },
+        hunterProducedArsenal: {}, hunterUserVariants: {}, hunterWeapons: { ...assets.hunterWeapons }, hunterGear: { ...assets.hunterGear } };
       assets.insertionCompanions[member.id] = { appearance: look, loadout: kit, assets: bank };
+      queueProducedArsenalRuntime(look, kit, bank, queueImage);
+      queueUserHunterVariantRuntime(look, bank, queueImage);
       queueCoveredHead(look, bank);
       queueImage(hunterBodyFullPath(look.bodyMorphId), image => { bank.hunterBodyFull = image; });
       for (const partId of HUNTER_BODY_PART_IDS) {
@@ -12570,13 +13021,21 @@ export default function HuntCanvas({
       queueImage(hunterDreadPath(look.dreadStyleId), image => { bank.hunterDreads = image; });
       if (look.biomaskId) queueImage(hunterMaskRigPath(look.biomaskId), image => { bank.hunterMask = image; });
       const paths: Record<HunterArmorAssetId, string> = {
-        chest: hunterArmorPath(hunterArmorPlate(look, "chest")), shoulder: hunterArmorPath(hunterArmorPlate(look, "shoulder")),
-        belt: hunterArmorPath('belt'), bracer: hunterArmorPath('bracer'), thigh: hunterArmorPath('thigh'), knee: hunterArmorPath('knee'),
-        thighLower: hunterArmorPath('thigh-lower'), shin: hunterArmorPath('shin') };
+        chest: hunterNativeArmorAsset(look.bodyMorphId, hunterArmorPlate(look, "chest")).src,
+        shoulder: hunterNativeArmorAsset(look.bodyMorphId, hunterArmorPlate(look, "shoulder")).src,
+        belt: hunterNativeArmorAsset(look.bodyMorphId, "belt").src, bracer: hunterNativeArmorAsset(look.bodyMorphId, "bracer").src,
+        thigh: hunterNativeArmorAsset(look.bodyMorphId, "thigh").src, knee: hunterNativeArmorAsset(look.bodyMorphId, "knee").src,
+        thighLower: hunterNativeArmorAsset(look.bodyMorphId, "thigh-lower").src, shin: hunterNativeArmorAsset(look.bodyMorphId, "shin").src,
+        thighLowerBack: hunterNativeArmorAsset(look.bodyMorphId, "thigh-lower", "back").src,
+        shinBack: hunterNativeArmorAsset(look.bodyMorphId, "shin", "back").src };
       for (const [part, path] of Object.entries(paths) as [HunterArmorAssetId, string][])
         queueImage(path, image => { bank.hunterArmor[part] = image; });
       for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.gauntlet) as [HunterGauntletAssetId, string][])
-        queueImage(path, image => { bank.hunterGauntlet[part] = image; });
+        queueAccessoryImage(look.bodyMorphId, path, image => { bank.hunterGauntlet[part] = image; });
+      for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.plasma))
+        if (part !== "laser") queueAccessoryImage(look.bodyMorphId, path, image => { bank.hunterPlasma[part as HunterPlasmaAssetId] = image; });
+      for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.wristblades) as [HunterWristbladeAssetId, string][])
+        queueAccessoryImage(look.bodyMorphId, path, image => { bank.hunterWristblades[part] = image; });
       for (const weapon of ['combistick', 'combistick-folded'] as const)
         queueImage(hunterRegisteredAssetPath('weapons', weapon), image => { bank.hunterWeapons[weapon] = image; });
       for (const gear of kit.gearIds)
@@ -12584,14 +13043,16 @@ export default function HuntCanvas({
     }
 
     const armorPaths: Record<HunterArmorAssetId, string> = {
-      chest: hunterArmorPath(hunterArmorPlate(appearance, "chest")),
-      shoulder: hunterArmorPath(hunterArmorPlate(appearance, "shoulder")),
-      belt: hunterArmorPath("belt"),
-      bracer: hunterArmorPath("bracer"),
-      thigh: hunterArmorPath("thigh"),
-      knee: hunterArmorPath("knee"),
-      thighLower: hunterArmorPath("thigh-lower"),
-      shin: hunterArmorPath("shin"),
+      chest: hunterNativeArmorAsset(appearance.bodyMorphId, hunterArmorPlate(appearance, "chest")).src,
+      shoulder: hunterNativeArmorAsset(appearance.bodyMorphId, hunterArmorPlate(appearance, "shoulder")).src,
+      belt: hunterNativeArmorAsset(appearance.bodyMorphId, "belt").src,
+      bracer: hunterNativeArmorAsset(appearance.bodyMorphId, "bracer").src,
+      thigh: hunterNativeArmorAsset(appearance.bodyMorphId, "thigh").src,
+      knee: hunterNativeArmorAsset(appearance.bodyMorphId, "knee").src,
+      thighLower: hunterNativeArmorAsset(appearance.bodyMorphId, "thigh-lower").src,
+      shin: hunterNativeArmorAsset(appearance.bodyMorphId, "shin").src,
+      thighLowerBack: hunterNativeArmorAsset(appearance.bodyMorphId, "thigh-lower", "back").src,
+      shinBack: hunterNativeArmorAsset(appearance.bodyMorphId, "shin", "back").src,
     };
     for (const [moduleId, path] of Object.entries(armorPaths) as Array<
       [HunterArmorAssetId, string]
@@ -12605,7 +13066,7 @@ export default function HuntCanvas({
       [keyof typeof HUNTER_EQUIPMENT_V3.plasma, string]
     >) {
       if (moduleId === "laser") continue;
-      queueImage(path, (image) => {
+      queueAccessoryImage(appearance.bodyMorphId, path, (image) => {
         assets.hunterPlasma[moduleId] = image;
       });
     }
@@ -12616,14 +13077,15 @@ export default function HuntCanvas({
       // Draws the same registered source as HunterRigPreview. Only a missing
       // image falls back to the V3 generic; never mutate PlayerState / stats.
       loadTasks.push(
-        loadGauntletRigPartV141(gauntletVisualId,moduleId,loadImage,legacyPath,gauntletColors)
+        loadGauntletRigPartV141(gauntletVisualId,moduleId,
+          source => loadHunterNativeAccessory(appearance.bodyMorphId, source, loadImage), legacyPath, gauntletColors)
           .then(image=>{if(alive) assets.hunterGauntlet[moduleId]=image;}),
       );
     }
     for (const [moduleId, path] of Object.entries(
       HUNTER_EQUIPMENT_V3.wristblades,
     ) as Array<[HunterWristbladeAssetId, string]>) {
-      queueImage(path, (image) => {
+      queueAccessoryImage(appearance.bodyMorphId, path, (image) => {
         assets.hunterWristblades[moduleId] = image;
       });
     }
@@ -12631,6 +13093,16 @@ export default function HuntCanvas({
     for (const slotIndex of [0, 1] as const) {
       const handWeaponId = selectedHandWeapon(loadout, slotIndex);
       if (!handWeaponId) continue;
+      if (handWeaponId === "yautja-bow") {
+        queueImage(
+          hunterRegisteredAssetPath("weapons", "arrow"),
+          (image) => {
+            assets.hunterWeapons.arrow = image;
+          },
+        );
+      }
+      if (selectedProducedArsenal(appearance, handWeaponId)) continue;
+      if (handWeaponId !== "combistick" && handWeaponId !== "smart-disc" && handWeaponId !== "yautja-bow") continue;
       queueImage(
         hunterRegisteredAssetPath("weapons", handWeaponId),
         (image) => {
@@ -12642,14 +13114,6 @@ export default function HuntCanvas({
           hunterRegisteredAssetPath("weapons", "combistick-folded"),
           (image) => {
             assets.hunterWeapons["combistick-folded"] = image;
-          },
-        );
-      }
-      if (handWeaponId === "yautja-bow") {
-        queueImage(
-          hunterRegisteredAssetPath("weapons", "arrow"),
-          (image) => {
-            assets.hunterWeapons.arrow = image;
           },
         );
       }
@@ -12833,10 +13297,16 @@ export default function HuntCanvas({
     preloadFieldTrophyDrops(true);
     Promise.all(loadTasks).then(() => {
       if (alive) {
+        runtimeAppearance = hunterAppearanceForLoadedVariant(appearance, assets);
+        // A restored checkpoint cannot wear a mask absent from the loaded appearance.
+        if (!hunterAppearanceHasMask(runtimeAppearance)) game.player.maskOn = false;
         assetsLoaded = true;
         lastTime = performance.now();
         accumulator = 0;
         setAssetsReady(true);
+        const selectedUserParts = userHunterVariantParts(appearance);
+        setUserVariantStatus(selectedUserParts.length ? selectedUserParts.every(part => assets.hunterUserVariants[part.id])
+          ? "modular" : "asset-error-legacy-fallback" : "legacy");
         setSurfaceShipReady(Boolean(assets.insertionShip));
         setPodAssetsReady(Boolean(assets.insertionPod && Object.values(assets.insertionPod).every(Boolean)));
       }
@@ -12869,6 +13339,7 @@ export default function HuntCanvas({
         game.ritualAssistV112=freshRitualAssistV112();
         input.holdTogglesV112=stepHoldTogglesV112(input.holdTogglesV112,{up:false,aim:false},true);
       }
+      if (!hunterAppearanceHasMask(runtimeAppearance)) game.player.maskOn = false;
       attachHeritageField();
       guideLearning = createFirstHuntLearning(firstHuntObservation(game), retryFromCheckpoint);
       setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
@@ -13151,7 +13622,7 @@ export default function HuntCanvas({
         // The host keeps this canvas mounted. No simulation/input polling runs beneath its overlay.
         lastTime=time;accumulator=0;
         input.pressed.clear();input.gamepadDialogActions.length=0;
-        renderGame(context,game,mission,loadout,appearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear);
+        renderGame(context,game,mission,loadout,runtimeAppearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear);
         frameId=requestAnimationFrame(frame);return;
       }
       if (openingActive) {
@@ -13168,7 +13639,7 @@ export default function HuntCanvas({
         navigateHuntDialogWithGamepad(huntDialogRef.current, input.gamepadDialogActions.splice(0));
         input.pressed.clear();
         input.gamepadHoundOrderV147 = null;
-        renderGame(context, game, mission, loadout, appearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear);
+        renderGame(context, game, mission, loadout, runtimeAppearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear);
         if (time - lastUiPush >= 100) {
           lastUiPush = time;
           setUi(snapshot(game, mission));
@@ -13185,7 +13656,7 @@ export default function HuntCanvas({
           mission,
           loadout,
           inventory,
-          appearance,
+          runtimeAppearance,
           difficulty,
           input,
           fixedStep,
@@ -13231,7 +13702,7 @@ export default function HuntCanvas({
         game,
         mission,
         loadout,
-        appearance,
+        runtimeAppearance,
         assets,
         encounterRun,
         deviceScale,
@@ -13371,8 +13842,10 @@ export default function HuntCanvas({
   const plasmaShot = weapon.id === "plasma-caster" && ui.aiming && !ui.paused
     ? resolveHunterWeaponAttack(weapon.id, effectiveWeaponStats(weapon.id, inventory.weaponUpgrades[weapon.id]), ui.plasmaChargeSeconds)
     : null;
+  const maskAvailable = userVariantStatus === "asset-error-legacy-fallback"
+    ? appearance.biomaskId !== null : hunterAppearanceHasMask(appearance);
   const plasmaTargeting = ui.plasmaJammed ? "jammed"
-    : !ui.maskOn || !appearance.biomaskId ? "manual"
+    : !ui.maskOn || !maskAvailable ? "manual"
       : ui.plasmaLock?.progress === 1 ? "locked"
         : ui.plasmaLock ? "acquiring" : "searching";
   const plasmaTargetingLabel = {
@@ -13472,6 +13945,8 @@ export default function HuntCanvas({
       data-hunt-pod-remaining={ui.podRecovery?.remainingSeconds ?? 0}
       data-hunt-pod-count={ui.podRecovery?.count ?? 0}
       data-hunt-pod-assets-ready={podAssetsReady}
+      data-hunt-user-variant={normalizeUserHunterVariant(appearance.userVariant)?.variantId}
+      data-hunt-user-variant-status={userVariantStatus}
       style={{
         ...styles.shell,
         "--hunt-accent": mission.palette.accent,
@@ -13479,6 +13954,11 @@ export default function HuntCanvas({
         "--hunt-sky": mission.palette.sky,
       } as CSSProperties}
     >
+      {userVariantStatus === "asset-error-legacy-fallback" && <p role="status" data-user-variant-error
+        style={{ position: "absolute", top: "5rem", left: "1rem", right: "1rem", zIndex: 30,
+          background: "#16241ee8", color: "#ffe2ac", padding: ".6rem", fontSize: ".85rem" }}>
+        Une pièce de la variante n’a pas pu être chargée. Apparence habituelle affichée ; sélection conservée.
+      </p>}
       {/* Bloc : statut de mission et ressources du biomask. */}
       <header className={`hunt-top-bar ${presentationStyles.fieldHeader}`} style={styles.topBar}>
         <div style={styles.identity}>
@@ -13640,7 +14120,7 @@ export default function HuntCanvas({
           <span>{ui.checkpointLabel}</span>
           <span>
             Masque{" "}
-            {!appearance.biomaskId ? "AUCUN" : ui.maskOn ? "ACTIF" : "RETIRÉ"}
+            {!maskAvailable ? "AUCUN" : ui.maskOn ? "ACTIF" : "RETIRÉ"}
           </span>
           <span>{ui.aiming ? "VISÉE CADRÉE" : "VISÉE LIBRE"}</span>
           <span>{ui.climbing ? "GRIMPE" : ui.grounded ? "AU SOL" : "EN L’AIR"}</span>
@@ -14003,7 +14483,7 @@ export default function HuntCanvas({
             onPress={() => pressAction("melee")}
           />
           <ActionButton
-            weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weapon.id)}
+            weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weapon.id, appearance)}
             label={weapon.id === "smart-disc" && ui.smartDiscFlight === "outbound"
               ? "Rappeler le disque" : `${weapon.shortName}${ui.ammo >= 0 ? ` · ${ui.ammo}` : ""}`}
             shortcut={controlActionShortcut("hunt.weaponPrimary", activeBindings)}
@@ -14027,7 +14507,7 @@ export default function HuntCanvas({
           {loadout.weaponIds.map((weaponId, index) => (
             <ActionButton
               key={`${weaponId}-${index}`}
-              weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weaponId)}
+              weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weaponId, appearance)}
               label={`Arme ${index + 1} · ${WEAPON_BY_ID[weaponId].shortName}`}
               shortcut={controlActionShortcut(
                 index === 0
@@ -14188,9 +14668,10 @@ function ResourceMeter({
   );
 }
 
-function sanctuaryWeapon(missionId: MissionDefinition["id"], jammed: boolean, weaponId: WeaponId) {
+function sanctuaryWeapon(missionId: MissionDefinition["id"], jammed: boolean, weaponId: WeaponId,
+  appearance?: Pick<HunterAppearance, "producedArsenalSelections">) {
   if (missionId !== "volcano-bad-blood") return undefined;
-  return { id: weaponId, shotLocked: jammed && WEAPON_BY_ID[weaponId].energyCost > 0 };
+  return { id: weaponId, shotLocked: jammed && WEAPON_BY_ID[weaponId].energyCost > 0, appearance };
 }
 
 function ActionButton({
@@ -14205,7 +14686,7 @@ function ActionButton({
   shortcut: string;
   active?: boolean;
   disabled?: boolean;
-  weaponIcon?: { id: WeaponId; shotLocked: boolean };
+  weaponIcon?: { id: WeaponId; shotLocked: boolean; appearance?: Pick<HunterAppearance, "producedArsenalSelections"> };
   onPress(): void;
 }) {
   return (

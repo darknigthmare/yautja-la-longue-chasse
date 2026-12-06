@@ -1,0 +1,126 @@
+✔ all 14 V3 armor plates used by Homeworld exist, with intact WebP RIFF signatures (2.682196ms)
+✔ Homeworld custom hero forwards the same owned appearance and loadout (1.179222ms)
+✔ armor silhouettes normalize separately, preserve appearance sharing, and leave the equipped kit intact (7244.112755ms)
+✔ the preview and Homeworld draw the selected plates in the same registered slots (5444.266609ms)
+✔ Samurai armor pigment keeps both shin overlays and both limb wraps inside the existing source keep region (666.342447ms)
+✔ all six morphologies keep clipped shin and shoulder recoloring registered in both facings and resting/moving poses (588.305889ms)
+✔ an integrated armor material obeys the same keep region with or without a pigment (20.165106ms)
+✔ adding pigment preserves all native art paths, transforms, clips and limb-owner masks (28.973843ms)
+✔ the armor decal remains attached to the chest rather than either shin or the detached pixels (21.010406ms)
+✔ six patella registrations land inside the original visible knee and correct the detached source plate (86.953074ms)
+✔ cuffs adapt to limb thickness without changing length, longitudinal alignment or handedness (1.363709ms)
+✔ fitted armour remains fixed to its owning bone in six poses, two directions and 17 permitted build comparisons (83.868427ms)
+✔ all chest styles share the same body fit and established shoulder, shin, mask and weapon fits remain independent (4.121723ms)
+✔ all six original full bodies and all 90 segments remain byte-identical to the composition sources (7.518678ms)
+✔ 96 production armour cuts and 78 accessory cuts reconstruct their equipped-master layers pixel for pixel (1262.432242ms)
+✔ each extracted plate contacts the unchanged body and front/back greaves use distinct exports (445.37603ms)
+✔ the 16 mixes and scout/full coverage reconstruct exactly for all six bodies (16.304728ms)
+✔ baked cutout anchors follow only their owning bone through all six poses and both facings (157.553024ms)
+✔ production preview, mounted passes and Homeworld select the dedicated per-body cutouts without registering twice (7517.512092ms)
+✔ aim, targeting and projectiles use the active weapon anchor (4455.212342ms)
+✔ Canvas renders registered V3 atoms through rig-relative matrices (7.20837ms)
+✔ selected loadout and extracted trophy use registered atomic layers (5.292622ms)
+✔ runtime keeps seven dreads and hides launched hand ammunition (7.263013ms)
+✔ every bind bone rotates on the exact exported sprite pivot (1.701717ms)
+✔ neutral equipment inherits the body while extraction starts at bind (4.284908ms)
+✔ the bow aim channel raises both arms to a drawable firing grip (0.537648ms)
+✔ the canonical rig remains continuous through cyclic locomotion (1.175065ms)
+✔ facing mirrors every public anchor around the canonical root (0.347242ms)
+✔ the muzzle follows exact aim and barrel recoil (1.846615ms)
+✔ départ refusé : fatigue, blessure (seuils #151), BOND sous le seuil de monte, séance ouverte, aire occupée (299.455805ms)
+✔ course déterministe sur l’aire avec les statistiques du catalogue (170.710273ms)
+✔ fatigue croissante ; le BOND ne la réduit pas ; épuisement = au pas (139.934199ms)
+✔ pendant la sortie : registre des montures gelé ; retour immédiat au sas sans circuit = aucun BOND (184.836209ms)
+✔ retour réussi : BOND +4, séance S-unique, fatigue reportée, rejouer refusé (793.572662ms)
+✔ choc : blessure biologique ; soins (pas réparation) ; arrêt au seuil (14.881351ms)
+✔ peur : l’aire réelle n’a pas de feu ; zone de feu de test → panique sous BOND 25 seulement (9.026172ms)
+✔ sauvegarde : aller-retour, ancienne sauvegarde intacte, état falsifié refusé (155.076702ms)
+✔ machines inchangées : ledger et aire sans dépendance à la monture (11.079097ms)
+✔ interface SSR : bouton Monter, refus affiché, aire montée en pause avec silhouette provisoire (657.143951ms)
+✔ adoption, progression réelle du lien, monte et reprise sans modifier le registre (13.379815ms)
+✔ Tournoi des Bêtes : Elite, Kha’Rha inscrit, 80 de lien, repos et propriétaire (3.657536ms)
+✔ Tournoi des Bêtes : la charge et le retour engagent une victoire unique et durable (72.259354ms)
+✔ Tournoi des Bêtes : une course trop longue ou heurtée ne remporte pas la monture (28.694247ms)
+✔ incomplete or displaced animation cycles cannot become a selected visual pack (9.185173ms)
+✔ frame time wraps exactly and shares one fixed camera in both directions (2.190311ms)
+✔ saddle, both hands and feet remain at reachable registered contacts throughout seated cycles (9.554176ms)
+✔ left-facing rider is the exact reflection and retains the near/far identity of each limb (1.255877ms)
+✔ user anatomy lengths and equipment overrides survive mounted retargeting exactly once (88.602447ms)
+✔ unreachable anchors report a fitting error without stretching anatomical segments (0.919391ms)
+✔ mount/dismount reversal is continuous and pause advances neither phase nor seat (1.501466ms)
+✔ visual-only appearance survives normalization while the original unpainted shape stays compatible (2.584323ms)
+✔ the shared renderer splits native and modular rider parts without losing or duplicating slots (389.946563ms)
+✔ profils : seize montures du catalogue, faiblesses citées exactement (1.793014ms)
+✔ aucun animal par défaut : état neuf vide, ancienne sauvegarde sans monture (20.331024ms)
+✔ recrutement explicite : refus sans preuve complète (5.130831ms)
+✔ recrutement : rang, monture sans voie et preuve falsifiée refusés (1.819855ms)
+✔ événement déjà consommé : sans effet (1.662218ms)
+✔ BOND plafonné à 5 par séance, avec identifiant de séance (2.437383ms)
+✔ fatigue : le lien ne la fait pas retomber, refus au seuil, charge exige une pause (1.491832ms)
+✔ peur selon le BOND : feu sous 25 = panique et blessure, dès 25 = exercice (2.824044ms)
+✔ blessure : refus au seuil ; soins distincts de la réparation, sans BOND (5.004701ms)
+✔ aire des convois occupée ou registre de mobilité invalide : aucune action (1.053293ms)
+✔ sauvegarde : aller-retour, ancienne sauvegarde intacte, version future refusée (20.532296ms)
+✔ garage SSR : recrutement ordinaire, tournoi et prestige maximal verrouillés (1086.168316ms)
+✔ adoption de l’élevage : preuve complète, devis exact et débit unique (5.134736ms)
+✔ les trois réglages de la monture sont durables, locaux et sans effet sur le lien (3.891769ms)
+✔ V145 wristblades follow the BACK forearm axis, top of the wrist outward, in every pose (8.884532ms)
+✔ V145 wrist computer sits on the FRONT forearm and keeps a fixed lid hinge (0.860713ms)
+✔ preview, hunt canvas, PIT and Homeworld share the same arm assignment and wrap (4.362196ms)
+✔ V145 shoulder plate is mirrored onto the front deltoid for every morph (0.331929ms)
+✔ V145 greaves cover both shins under the knee (0.295665ms)
+✔ V145 side dreadlocks exist for every style and swing with the rear springs (8.656349ms)
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/workspace/scratch/yautja-native-mounts-20261206/repo/production/user-variants-series02/masks/manifest.json'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:2003:14)
+    at async readJson (file:///workspace/scratch/yautja-native-mounts-20261206/repo/tests/user-hunter-variants-series02.test.mjs:13:43)
+    at async file:///workspace/scratch/yautja-native-mounts-20261206/repo/tests/user-hunter-variants-series02.test.mjs:16:22 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/scratch/yautja-native-mounts-20261206/repo/production/user-variants-series02/masks/manifest.json'
+}
+
+Node.js v24.22.3
+✖ tests/user-hunter-variants-series02.test.mjs (278.301814ms)
+✔ incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets (4.596698ms)
+✔ an accessory collection adds equipment without becoming a selectable body or admitting anatomy (3.991519ms)
+✔ an equipped accessory study and its arsenal links never become anatomy and reject invalid references (2.532727ms)
+✔ an independent mask survives the real campaign writer and removes only its equipment layer (42.130687ms)
+✔ mount study metadata is available to inspect without entering the biped layers (10.198026ms)
+✔ extra torso pieces and upper-arm armour detach and persist without replacing the other equipment (21.228714ms)
+✔ whole-character selection preserves existing identity controls and weapon choices (8.042737ms)
+✔ a replacement changes only its own slot; body removal and cross-slot injection are rejected (0.865321ms)
+✔ real campaign normalizer and durable writer preserve complete selection and removed equipment (2.585796ms)
+✔ kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints (4.071709ms)
+✔ source bind pose reconstructs exactly; retargeted weapon grip moves with the new hand (0.807003ms)
+✔ DOM and Canvas use identical parts, order, affine matrices and native placements through six poses (49.437019ms)
+✔ the real Homeworld actor keeps the selected parts, removable mask and equipped native weapons (11.517489ms)
+✔ Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph (1.060864ms)
+✔ the actual DOM retains a produced rifle and paired wristblades on a modular character (5.56922ms)
+✔ mask inspection removes only the independent mask, and the original source is available for comparison (15.333925ms)
+✔ the actual GameClient previews, mask controls and restored inspection state use the selected native mask (174.710493ms)
+✔ the actual GameClient confirmation wears a new native mask and removes it only after a successful appearance write (14.878611ms)
+✔ a new hunt follows the selected mask even when the underlying historical hunter was unmasked (2.26272ms)
+✔ mission loads the equipped components only, rejects empty images and falls back without drawing partial anatomy (1.338161ms)
+✔ a failed component restores the legacy body and shot anchors together without rewriting the saved selection (0.757719ms)
+✔ produced firearm launch point uses the very same retargeted hand as the model (0.362735ms)
+✔ an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle (13.449683ms)
+ℹ tests 96
+ℹ suites 0
+ℹ pass 95
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58790.403399
+
+✖ failing tests:
+
+test at tests/user-hunter-variants-series02.test.mjs:1:1
+✖ tests/user-hunter-variants-series02.test.mjs (278.301814ms)
+  'test failed'

@@ -1,0 +1,2476 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "The complete eight-piece owner view replaces the original once across all depth passes",
+      "status": "PASS"
+    },
+    {
+      "name": "Sixty authored frames in both directions keep the same camera, owner, closed hands and contact points",
+      "status": "PASS",
+      "cases": 120
+    },
+    {
+      "name": "Carried weapons preserve their selected images and folded state on the projected trunk",
+      "status": "PASS",
+      "equipment": [
+        {
+          "src": "/assets/produced-arsenal/city-combistick-collapsed.png",
+          "equipment": "combistick",
+          "asset": "city-combistick-collapsed",
+          "state": "folded"
+        },
+        {
+          "src": "/assets/produced-arsenal/city-smart-disc-front.png",
+          "equipment": "smart-disc",
+          "asset": "city-smart-disc-front",
+          "state": "default"
+        }
+      ]
+    },
+    {
+      "name": "Removed chest, belt and shoulders stay removed after actual serializer reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Borrowed critical armor and the Falmer mask retain the entire original view and exact saved selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Rhino and native bodies retain their existing original view",
+      "status": "PASS"
+    },
+    {
+      "name": "The on-foot image is pixel-identical; the real elbow extension and profile/root blend are continuous at every threshold",
+      "status": "PASS"
+    },
+    {
+      "name": "A missing profile image holds the whole composition for retry and preserves the exact selected rider",
+      "status": "PASS"
+    },
+    {
+      "name": "Isolated per-part crossfades retain opaque overlap and source colors on dark, light and neighboring-color backdrops",
+      "status": "PASS",
+      "opaqueOverlapPixels": 2786,
+      "sourceMaskPixels": 3859,
+      "interiorRadius": 2,
+      "quantizationTolerance": 2,
+      "maximumSourceBackdropResponse": 3,
+      "minimumSourceAlpha": 0.9882352941176471,
+      "maximumExpectedBackdropResponse": 1.5,
+      "maximumBackdropLeak": 1,
+      "maximumAlphaResponseError": 1.5,
+      "maximumNeighborResponseError": 1.0823529411764705,
+      "maximumColorError": 1.5,
+      "groups": [
+        {
+          "id": "series02-biomech-rider-dreads",
+          "isolation": "isolate",
+          "z": "8",
+          "children": [
+            {
+              "blend": "plus-lighter",
+              "z": "8"
+            },
+            {
+              "blend": "plus-lighter",
+              "z": "8"
+            }
+          ]
+        },
+        {
+          "id": "series02-biomech-rider-torso",
+          "isolation": "isolate",
+          "z": "25",
+          "children": [
+            {
+              "blend": "plus-lighter",
+              "z": "25"
+            },
+            {
+              "blend": "plus-lighter",
+              "z": "25"
+            }
+          ]
+        },
+        {
+          "id": "series02-biomech-rider-pelvis",
+          "isolation": "isolate",
+          "z": "27",
+          "children": [
+            {
+              "blend": "plus-lighter",
+              "z": "27"
+            },
+            {
+              "blend": "plus-lighter",
+              "z": "27"
+            }
+          ]
+        },
+        {
+          "id": "series02-biomech-rider-head",
+          "isolation": "isolate",
+          "z": "40",
+          "children": [
+            {
+              "blend": "plus-lighter",
+              "z": "40"
+            },
+            {
+              "blend": "plus-lighter",
+              "z": "40"
+            }
+          ]
+        },
+        {
+          "id": "series02-biomech-rider-chest",
+          "isolation": "isolate",
+          "z": "44",
+          "children": [
+            {
+              "blend": "plus-lighter",
+              "z": "44"
+            },
+            {
+              "blend": "plus-lighter",
+              "z": "44"
+            }
+          ]
+        },
+        {
+          "id": "series02-biomech-rider-shoulder-back",
+          "isolation": "isolate",
+          "z": "45",
+          "children": [
+            {
+              "blend": "plus-lighter",
+              "z": "45"
+            },
+            {
+              "blend": "plus-lighter",
+              "z": "45"
+            }
+          ]
+        },
+        {
+          "id": "series02-biomech-rider-shoulder-front",
+          "isolation": "isolate",
+          "z": "46",
+          "children": [
+            {
+              "blend": "plus-lighter",
+              "z": "46"
+            },
+            {
+              "blend": "plus-lighter",
+              "z": "46"
+            }
+          ]
+        },
+        {
+          "id": "series02-biomech-rider-belt",
+          "isolation": "isolate",
+          "z": "53",
+          "children": [
+            {
+              "blend": "plus-lighter",
+              "z": "53"
+            },
+            {
+              "blend": "plus-lighter",
+              "z": "53"
+            }
+          ]
+        }
+      ],
+      "detectedSourceOverPixels": 2786
+    }
+  ],
+  "frameChecks": [
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 8.038873388460929e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 8.038873388460929e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "attack",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "hurt",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 8.038873388460929e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 8.038873388460929e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 0
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 0
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 0
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 8.038873388460929e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 8.038873388460929e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 2.842170943040401e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 2.842170943040401e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 0
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 0
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 0
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "attack",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 2.842170943040401e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 0,
+      "facing": 1,
+      "maximumError": 2.842170943040401e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 0,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 1,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 1,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 2,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 2,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 3,
+      "facing": 1,
+      "maximumError": 0
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 3,
+      "facing": -1,
+      "maximumError": 0
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 4,
+      "facing": 1,
+      "maximumError": 5.684341886080802e-14
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "hurt",
+      "frame": 4,
+      "facing": -1,
+      "maximumError": 5.684341886080802e-14
+    }
+  ],
+  "captures": [
+    "biomech-idle-right-cannon-before-after.png",
+    "biomech-run-03-cannon-before-after.png",
+    "biomech-attack-03-cannon-before-after.png",
+    "biomech-hurt-03-cannon-before-after.png",
+    "biomech-stowed-before-after.png",
+    "biomech-removed-equipment-before-after.png",
+    "biomech-borrow-atomic-fallback.png",
+    "biomech-falmer-atomic-fallback.png",
+    "on-foot-original.png",
+    "on-foot-profile-enabled.png",
+    "biomech-transition-080-before-after.png",
+    "alpha-0-dark.png",
+    "alpha-0-light.png",
+    "alpha-0-neighbor.png",
+    "alpha-1-dark.png",
+    "alpha-1-light.png",
+    "alpha-1-neighbor.png",
+    "alpha-0.5-dark.png",
+    "alpha-0.5-light.png",
+    "alpha-0.5-neighbor.png"
+  ],
+  "transitions": [
+    {
+      "seat": 0,
+      "weight": 0,
+      "bones": {
+        "root": {
+          "x": 138.5,
+          "y": 734.3919418
+        },
+        "pelvis": {
+          "x": 138.5,
+          "y": 536.8869418
+        },
+        "torso": {
+          "x": 138.5,
+          "y": 536.8869418
+        },
+        "head": {
+          "x": 138.5,
+          "y": 443.52094180000006
+        },
+        "armBackUpper": {
+          "x": 105.7491665,
+          "y": 457.88494180000004
+        },
+        "armBackLower": {
+          "x": 90.47598710970819,
+          "y": 506.7219058268138
+        },
+        "handBack": {
+          "x": 75.89042269004584,
+          "y": 554.8564502306185
+        },
+        "legBackUpper": {
+          "x": 120.635909,
+          "y": 554.8419418000001
+        },
+        "legBackLower": {
+          "x": 109.51839963591894,
+          "y": 626.7887766920702
+        },
+        "footBack": {
+          "x": 105.55753239108971,
+          "y": 709.5013730485542
+        },
+        "armFrontUpper": {
+          "x": 171.2508335,
+          "y": 457.88494180000004
+        },
+        "armFrontLower": {
+          "x": 186.35818381222185,
+          "y": 506.77345814676744
+        },
+        "handFront": {
+          "x": 200.78030695997617,
+          "y": 554.9572253128264
+        },
+        "legFrontUpper": {
+          "x": 156.364091,
+          "y": 554.8419418000001
+        },
+        "legFrontLower": {
+          "x": 165.9116401269396,
+          "y": 627.0138918298829
+        },
+        "footFront": {
+          "x": 176.18141440570835,
+          "y": 709.1819744509648
+        },
+        "casterShoulderMount": {
+          "x": 110.15,
+          "y": 443.4369418
+        },
+        "casterUpperArm": {
+          "x": 126.95,
+          "y": 428.7369418
+        },
+        "casterLowerArm": {
+          "x": 126.95,
+          "y": 439.2369418
+        },
+        "casterYoke": {
+          "x": 151.10000000000002,
+          "y": 380.4369418
+        },
+        "casterCannon": {
+          "x": 163.70000000000002,
+          "y": 361.5369418
+        },
+        "casterBarrel": {
+          "x": 218.3,
+          "y": 361.5369418
+        },
+        "casterMuzzle": {
+          "x": 255.05,
+          "y": 361.5369418
+        }
+      }
+    },
+    {
+      "seat": 0.0299999,
+      "weight": 0,
+      "bones": {
+        "root": {
+          "x": 142.59498635,
+          "y": 728.5415686084215
+        },
+        "pelvis": {
+          "x": 142.59498635,
+          "y": 531.0365686084215
+        },
+        "torso": {
+          "x": 142.59498635,
+          "y": 531.0365686084215
+        },
+        "head": {
+          "x": 142.81918111386958,
+          "y": 437.67083778223525
+        },
+        "armBackUpper": {
+          "x": 110.03395053226102,
+          "y": 451.95615355247577
+        },
+        "armBackLower": {
+          "x": 88.85197152419069,
+          "y": 498.53557850970344
+        },
+        "handBack": {
+          "x": 80.43454930721755,
+          "y": 548.12206918633
+        },
+        "legBackUpper": {
+          "x": 124.73089535,
+          "y": 548.9915686084215
+        },
+        "legBackLower": {
+          "x": 119.82399830735761,
+          "y": 621.6267420911092
+        },
+        "footBack": {
+          "x": 114.83639537234755,
+          "y": 704.2837797970692
+        },
+        "armFrontUpper": {
+          "x": 175.53542869121054,
+          "y": 452.1134391892828
+        },
+        "armFrontLower": {
+          "x": 190.2305776773712,
+          "y": 501.1274337247099
+        },
+        "handFront": {
+          "x": 204.67476966358066,
+          "y": 549.304589849449
+        },
+        "legFrontUpper": {
+          "x": 160.45907735,
+          "y": 548.9915686084215
+        },
+        "legFrontLower": {
+          "x": 166.47657447366709,
+          "y": 621.5431764046233
+        },
+        "footFront": {
+          "x": 172.7280827187739,
+          "y": 704.114241009745
+        },
+        "casterShoulderMount": {
+          "x": 114.46946455149983,
+          "y": 437.5187626912482
+        },
+        "casterUpperArm": {
+          "x": 131.3047144380625,
+          "y": 422.859146009459
+        },
+        "casterLowerArm": {
+          "x": 131.27950135170738,
+          "y": 433.35911573799996
+        },
+        "casterYoke": {
+          "x": 155.57062501094018,
+          "y": 374.61727535678733
+        },
+        "casterCannon": {
+          "x": 167.82840338397793,
+          "y": 355.4935500565879
+        },
+        "casterBarrel": {
+          "x": 222.41955848176048,
+          "y": 354.51080640239746
+        },
+        "casterMuzzle": {
+          "x": 259.163605182191,
+          "y": 353.8493443274616
+        }
+      }
+    },
+    {
+      "seat": 0.0300001,
+      "weight": 0,
+      "bones": {
+        "root": {
+          "x": 142.59501365,
+          "y": 728.5415296604501
+        },
+        "pelvis": {
+          "x": 142.59501365,
+          "y": 531.0365296604501
+        },
+        "torso": {
+          "x": 142.59501365,
+          "y": 531.0365296604501
+        },
+        "head": {
+          "x": 142.81920990850344,
+          "y": 437.67079883785294
+        },
+        "armBackUpper": {
+          "x": 110.03397909821015,
+          "y": 451.9561140832551
+        },
+        "armBackLower": {
+          "x": 88.85193688136985,
+          "y": 498.5355102962625
+        },
+        "handBack": {
+          "x": 80.43460115172007,
+          "y": 548.122015654236
+        },
+        "legBackUpper": {
+          "x": 124.73092265,
+          "y": 548.9915296604502
+        },
+        "legBackLower": {
+          "x": 119.82401885734122,
+          "y": 621.6267026871376
+        },
+        "footBack": {
+          "x": 114.83640824097883,
+          "y": 704.2837399295972
+        },
+        "armFrontUpper": {
+          "x": 175.5354572546418,
+          "y": 452.1134007686345
+        },
+        "armFrontLower": {
+          "x": 190.23055837111133,
+          "y": 501.1274096561053
+        },
+        "handFront": {
+          "x": 204.6748133727806,
+          "y": 549.3045468878745
+        },
+        "legFrontUpper": {
+          "x": 160.45910465,
+          "y": 548.9915296604502
+        },
+        "legFrontLower": {
+          "x": 166.476590060559,
+          "y": 621.543138428147
+        },
+        "footFront": {
+          "x": 172.72808497496464,
+          "y": 704.1142040425435
+        },
+        "casterShoulderMount": {
+          "x": 114.46949334856816,
+          "y": 437.51872329303285
+        },
+        "casterUpperArm": {
+          "x": 131.3047434698075,
+          "y": 422.8591068807487
+        },
+        "casterLowerArm": {
+          "x": 131.27953021536493,
+          "y": 433.359076608886
+        },
+        "casterYoke": {
+          "x": 155.57065481495925,
+          "y": 374.6172366165349
+        },
+        "casterCannon": {
+          "x": 167.82843089314986,
+          "y": 355.4935098454022
+        },
+        "casterBarrel": {
+          "x": 222.41958587300277,
+          "y": 354.51075964027314
+        },
+        "casterMuzzle": {
+          "x": 259.1636324940576,
+          "y": 353.84929315605166
+        }
+      }
+    },
+    {
+      "seat": 0.0599999,
+      "weight": 0,
+      "bones": {
+        "root": {
+          "x": 146.68998635,
+          "y": 722.7157339945566
+        },
+        "pelvis": {
+          "x": 146.68998635,
+          "y": 525.2107339945566
+        },
+        "torso": {
+          "x": 146.68998635,
+          "y": 525.2107339945566
+        },
+        "head": {
+          "x": 147.13837533234434,
+          "y": 431.8458106918487
+        },
+        "armBackUpper": {
+          "x": 114.31893659479911,
+          "y": 446.0523596006175
+        },
+        "armBackLower": {
+          "x": 86.66961537282111,
+          "y": 489.10853337405223
+        },
+        "handBack": {
+          "x": 89.82878457262245,
+          "y": 539.3050741350349
+        },
+        "legBackUpper": {
+          "x": 128.82589535,
+          "y": 543.1657339945566
+        },
+        "legBackLower": {
+          "x": 123.12430113954254,
+          "y": 615.742850835242
+        },
+        "footBack": {
+          "x": 117.23231668997414,
+          "y": 698.3403482828516
+        },
+        "armFrontUpper": {
+          "x": 179.81984822916823,
+          "y": 446.3669304916055
+        },
+        "armFrontLower": {
+          "x": 184.08712813541155,
+          "y": 497.35819823664303
+        },
+        "handFront": {
+          "x": 211.35059927738678,
+          "y": 539.623742071931
+        },
+        "legFrontUpper": {
+          "x": 164.55407735,
+          "y": 543.1657339945566
+        },
+        "legFrontLower": {
+          "x": 168.86381141141172,
+          "y": 615.8387844174413
+        },
+        "footFront": {
+          "x": 173.1718777301593,
+          "y": 698.5340238811195
+        },
+        "casterShoulderMount": {
+          "x": 118.78910567361152,
+          "y": 431.62566115982537
+        },
+        "casterUpperArm": {
+          "x": 135.6595084918318,
+          "y": 417.00651245851634
+        },
+        "casterLowerArm": {
+          "x": 135.60908238045704,
+          "y": 427.5063913724511
+        },
+        "casterYoke": {
+          "x": 160.0411901062056,
+          "y": 368.8230495105784
+        },
+        "casterCannon": {
+          "x": 171.95277430531812,
+          "y": 349.4817940738842
+        },
+        "casterBarrel": {
+          "x": 226.51739744418987,
+          "y": 347.51662188985034
+        },
+        "casterMuzzle": {
+          "x": 263.2435860953535,
+          "y": 346.1939098429045
+        }
+      }
+    },
+    {
+      "seat": 0.0600001,
+      "weight": 0,
+      "bones": {
+        "root": {
+          "x": 146.69001365,
+          "y": 722.7156952918034
+        },
+        "pelvis": {
+          "x": 146.69001365,
+          "y": 525.2106952918034
+        },
+        "torso": {
+          "x": 146.69001365,
+          "y": 525.2106952918034
+        },
+        "head": {
+          "x": 147.13840412696527,
+          "y": 431.8457719962736
+        },
+        "armBackUpper": {
+          "x": 114.31896516199626,
+          "y": 446.0523203796563
+        },
+        "armBackLower": {
+          "x": 86.66961351580336,
+          "y": 489.10847461560155
+        },
+        "handBack": {
+          "x": 89.82885731176748,
+          "y": 539.3050106817449
+        },
+        "legBackUpper": {
+          "x": 128.82592265,
+          "y": 543.1656952918034
+        },
+        "legBackLower": {
+          "x": 123.1243245033462,
+          "y": 615.7428118232647
+        },
+        "footBack": {
+          "x": 117.2323355741294,
+          "y": 698.3403089513242
+        },
+        "armFrontUpper": {
+          "x": 179.81987679132962,
+          "y": 446.36689231920764
+        },
+        "armFrontLower": {
+          "x": 184.08713166068958,
+          "y": 497.35816215948773
+        },
+        "handFront": {
+          "x": 211.35064988898912,
+          "y": 539.6236756216136
+        },
+        "legFrontUpper": {
+          "x": 164.55410465,
+          "y": 543.1656952918034
+        },
+        "legFrontLower": {
+          "x": 168.86382764792617,
+          "y": 615.8387463707858
+        },
+        "footFront": {
+          "x": 173.17188137744597,
+          "y": 698.5339864903077
+        },
+        "casterShoulderMount": {
+          "x": 118.78913447175668,
+          "y": 431.6256220104244
+        },
+        "casterUpperArm": {
+          "x": 135.6595375240058,
+          "y": 417.00647357918314
+        },
+        "casterLowerArm": {
+          "x": 135.609111244545,
+          "y": 427.50635249231067
+        },
+        "casterYoke": {
+          "x": 160.04121990971868,
+          "y": 368.8230110215564
+        },
+        "casterCannon": {
+          "x": 171.95280178788047,
+          "y": 349.48175415547223
+        },
+        "casterBarrel": {
+          "x": 226.5174246909312,
+          "y": 347.5165754236836
+        },
+        "casterMuzzle": {
+          "x": 263.2436131833692,
+          "y": 346.1938589695951
+        }
+      }
+    },
+    {
+      "seat": 0.6199999,
+      "weight": 0,
+      "bones": {
+        "root": {
+          "x": 223.12998635000002,
+          "y": 643.3286160774786
+        },
+        "pelvis": {
+          "x": 223.12998635000002,
+          "y": 445.8236160774786
+        },
+        "torso": {
+          "x": 223.12998635000002,
+          "y": 445.8236160774786
+        },
+        "head": {
+          "x": 227.76146238965697,
+          "y": 352.57256039608654
+        },
+        "armBackUpper": {
+          "x": 194.3384141691684,
+          "y": 365.29425205229404
+        },
+        "armBackLower": {
+          "x": 238.14825781060975,
+          "y": 391.73317533136867
+        },
+        "handBack": {
+          "x": 281.439163950044,
+          "y": 417.3372863299693
+        },
+        "legBackUpper": {
+          "x": 205.26589535000002,
+          "y": 463.7786160774786
+        },
+        "legBackLower": {
+          "x": 158.1728393170855,
+          "y": 519.2960920551201
+        },
+        "footBack": {
+          "x": 224.23145488204614,
+          "y": 569.2292611414354
+        },
+        "armFrontUpper": {
+          "x": 259.75944105948184,
+          "y": 368.54350125723045
+        },
+        "armFrontLower": {
+          "x": 273.8538348926376,
+          "y": 417.73361333801586
+        },
+        "handFront": {
+          "x": 323.8741081884703,
+          "y": 412.4757322237097
+        },
+        "legFrontUpper": {
+          "x": 240.99407735000003,
+          "y": 463.7786160774786
+        },
+        "legFrontLower": {
+          "x": 241.75360559466216,
+          "y": 536.5753823675605
+        },
+        "footFront": {
+          "x": 242.0225741661025,
+          "y": 619.3823248377989
+        },
+        "casterShoulderMount": {
+          "x": 199.45053138072294,
+          "y": 351.0823451742551
+        },
+        "casterUpperArm": {
+          "x": 216.9590508977885,
+          "y": 337.2338165765833
+        },
+        "casterLowerArm": {
+          "x": 216.43819214389097,
+          "y": 347.72088986508896
+        },
+        "casterYoke": {
+          "x": 243.47526972928014,
+          "y": 290.19125458342177
+        },
+        "casterCannon": {
+          "x": 248.34369947244357,
+          "y": 268.0041323762521
+        },
+        "casterBarrel": {
+          "x": 299.20918354433417,
+          "y": 248.15816225301938
+        },
+        "casterMuzzle": {
+          "x": 333.44556705426055,
+          "y": 234.8002977469974
+        }
+      }
+    },
+    {
+      "seat": 0.6200001,
+      "weight": 2.077561964811228e-13,
+      "bones": {
+        "root": {
+          "x": 223.13001365000002,
+          "y": 643.3286023202949
+        },
+        "pelvis": {
+          "x": 223.13001365000002,
+          "y": 445.82360232029487
+        },
+        "torso": {
+          "x": 223.13001365000002,
+          "y": 445.82360232029487
+        },
+        "head": {
+          "x": 227.76149118245462,
+          "y": 352.5725467130448
+        },
+        "armBackUpper": {
+          "x": 194.33844275831143,
+          "y": 365.2942378342042
+        },
+        "armBackLower": {
+          "x": 238.14828117242195,
+          "y": 391.7331697750724
+        },
+        "handBack": {
+          "x": 281.43918224957895,
+          "y": 417.3372893328657
+        },
+        "legBackUpper": {
+          "x": 205.26592264999923,
+          "y": 463.7786023202948
+        },
+        "legBackLower": {
+          "x": 158.17285815193364,
+          "y": 519.2960711173164
+        },
+        "footBack": {
+          "x": 224.2314831171238,
+          "y": 569.2292277676842
+        },
+        "armFrontUpper": {
+          "x": 259.7594695966079,
+          "y": 368.5434880864254
+        },
+        "armFrontLower": {
+          "x": 273.8538343830316,
+          "y": 417.73360848993275
+        },
+        "handFront": {
+          "x": 323.8741081884703,
+          "y": 412.47573222370977
+        },
+        "legFrontUpper": {
+          "x": 240.99410464999897,
+          "y": 463.7786023202948
+        },
+        "legFrontLower": {
+          "x": 241.7536394275845,
+          "y": 536.5753685422147
+        },
+        "footFront": {
+          "x": 242.0226154302809,
+          "y": 619.3823109883151
+        },
+        "casterShoulderMount": {
+          "x": 199.45056019737552,
+          "y": 351.08233103800194
+        },
+        "casterUpperArm": {
+          "x": 216.95907993613355,
+          "y": 337.2338027206131
+        },
+        "casterLowerArm": {
+          "x": 216.438221014355,
+          "y": 347.72087600078066
+        },
+        "casterYoke": {
+          "x": 243.4752995207003,
+          "y": 290.1912411519332
+        },
+        "casterCannon": {
+          "x": 248.34372660140906,
+          "y": 268.0041183605521
+        },
+        "casterBarrel": {
+          "x": 299.2092082917829,
+          "y": 248.15814213346152
+        },
+        "casterMuzzle": {
+          "x": 333.4455901987653,
+          "y": 234.8002735190736
+        }
+      }
+    },
+    {
+      "seat": 0.8,
+      "weight": 0.4605627642513488,
+      "bones": {
+        "root": {
+          "x": 247.7,
+          "y": 634.8989112150899
+        },
+        "pelvis": {
+          "x": 247.7,
+          "y": 437.39391121508993
+        },
+        "torso": {
+          "x": 247.7,
+          "y": 437.39391121508993
+        },
+        "head": {
+          "x": 252.7091606264604,
+          "y": 343.2899576274087
+        },
+        "armBackUpper": {
+          "x": 216.82047364112753,
+          "y": 356.9522838747688
+        },
+        "armBackLower": {
+          "x": 256.07528123851523,
+          "y": 389.7757380582701
+        },
+        "handBack": {
+          "x": 294.94482417407494,
+          "y": 421.6948810038859
+        },
+        "legBackUpper": {
+          "x": 228.06278426884384,
+          "y": 455.1482209905674
+        },
+        "legBackLower": {
+          "x": 172.54603307130657,
+          "y": 502.24213144529574
+        },
+        "footBack": {
+          "x": 233.3075323910897,
+          "y": 558.5013730485542
+        },
+        "armFrontUpper": {
+          "x": 278.3352619362867,
+          "y": 361.80770221084043
+        },
+        "armFrontLower": {
+          "x": 273.57903210051006,
+          "y": 412.7556888422433
+        },
+        "handFront": {
+          "x": 323.8741081884703,
+          "y": 412.47573222370977
+        },
+        "legFrontUpper": {
+          "x": 263.2460366963114,
+          "y": 455.2618648526464
+        },
+        "legFrontLower": {
+          "x": 315.87903247078714,
+          "y": 505.55812536226335
+        },
+        "footFront": {
+          "x": 281.73952811365314,
+          "y": 581.000529271544
+        },
+        "casterShoulderMount": {
+          "x": 222.13681192552906,
+          "y": 342.8155025317427
+        },
+        "casterUpperArm": {
+          "x": 239.8430307221924,
+          "y": 329.22065733495265
+        },
+        "casterLowerArm": {
+          "x": 239.1711382442135,
+          "y": 339.69913816463566
+        },
+        "casterYoke": {
+          "x": 267.03424202916625,
+          "y": 282.56499821776197
+        },
+        "casterCannon": {
+          "x": 269.4827516384512,
+          "y": 259.9823765654108
+        },
+        "casterBarrel": {
+          "x": 317.9126744222001,
+          "y": 234.76923358084582
+        },
+        "casterMuzzle": {
+          "x": 350.5097378343388,
+          "y": 217.79884887969632
+        }
+      }
+    },
+    {
+      "seat": 0.9999999,
+      "weight": 0.9999999999997923,
+      "bones": {
+        "root": {
+          "x": 274.99998635,
+          "y": 631.6050010613118
+        },
+        "pelvis": {
+          "x": 274.99998635,
+          "y": 434.1000010613118
+        },
+        "torso": {
+          "x": 274.99998635,
+          "y": 434.1000010613118
+        },
+        "head": {
+          "x": 280.4018374689063,
+          "y": 338.9818797315589
+        },
+        "armBackUpper": {
+          "x": 241.59541212330112,
+          "y": 353.6921531449212
+        },
+        "armBackLower": {
+          "x": 257.7232756096197,
+          "y": 402.25356872777877
+        },
+        "handBack": {
+          "x": 303.2575196707339,
+          "y": 423.61488123859726
+        },
+        "legBackUpper": {
+          "x": 253.28598635000077,
+          "y": 451.6192510613119
+        },
+        "legBackLower": {
+          "x": 190.1347605243736,
+          "y": 487.83897969320356
+        },
+        "footBack": {
+          "x": 233.3075323910897,
+          "y": 558.5013730485542
+        },
+        "armFrontUpper": {
+          "x": 298.50029694923086,
+          "y": 360.23701944973317
+        },
+        "armFrontLower": {
+          "x": 274.10483147934013,
+          "y": 405.2167963339253
+        },
+        "handFront": {
+          "x": 323.8741081884703,
+          "y": 412.47573222370977
+        },
+        "legFrontUpper": {
+          "x": 287.830986350001,
+          "y": 451.8660010613118
+        },
+        "legFrontLower": {
+          "x": 348.7815694927256,
+          "y": 491.67771391078674
+        },
+        "footFront": {
+          "x": 299.78518908780654,
+          "y": 558.4341126496213
+        },
+        "casterShoulderMount": {
+          "x": 247.13736637291674,
+          "y": 339.6422854377187
+        },
+        "casterUpperArm": {
+          "x": 265.0589384608396,
+          "y": 326.3326177522585
+        },
+        "casterLowerArm": {
+          "x": 264.2193958443892,
+          "y": 336.79900051781624
+        },
+        "casterYoke": {
+          "x": 292.9935148572941,
+          "y": 280.11820504852886
+        },
+        "casterCannon": {
+          "x": 292.7210022207902,
+          "y": 257.4048667456077
+        },
+        "casterBarrel": {
+          "x": 337.7843286446273,
+          "y": 226.5753904020383
+        },
+        "casterMuzzle": {
+          "x": 368.11541373759457,
+          "y": 205.8247813246358
+        }
+      }
+    },
+    {
+      "seat": 1,
+      "weight": 1,
+      "bones": {
+        "root": {
+          "x": 275,
+          "y": 631.605
+        },
+        "pelvis": {
+          "x": 275,
+          "y": 434.1
+        },
+        "torso": {
+          "x": 275,
+          "y": 434.1
+        },
+        "head": {
+          "x": 280.4018518802493,
+          "y": 338.9818787134841
+        },
+        "armBackUpper": {
+          "x": 241.59542641689927,
+          "y": 353.6921518162331
+        },
+        "armBackLower": {
+          "x": 257.72327370999403,
+          "y": 402.2535727770632
+        },
+        "handBack": {
+          "x": 303.2575196707339,
+          "y": 423.61488123859726
+        },
+        "legBackUpper": {
+          "x": 253.286,
+          "y": 451.61925
+        },
+        "legBackLower": {
+          "x": 190.13477108311656,
+          "y": 487.83897324210415
+        },
+        "footBack": {
+          "x": 233.3075323910897,
+          "y": 558.5013730485542
+        },
+        "armFrontUpper": {
+          "x": 298.5003111904409,
+          "y": 360.2370185765228
+        },
+        "armFrontLower": {
+          "x": 274.10483264133086,
+          "y": 405.21678836699914
+        },
+        "handFront": {
+          "x": 323.8741081884703,
+          "y": 412.47573222370977
+        },
+        "legFrontUpper": {
+          "x": 287.831,
+          "y": 451.866
+        },
+        "legFrontLower": {
+          "x": 348.7815782508156,
+          "y": 491.67772033884546
+        },
+        "footFront": {
+          "x": 299.78518908781194,
+          "y": 558.4341126496146
+        },
+        "casterShoulderMount": {
+          "x": 247.1373807789727,
+          "y": 339.6422841533895
+        },
+        "casterUpperArm": {
+          "x": 265.0589529734287,
+          "y": 326.3326166113769
+        },
+        "casterLowerArm": {
+          "x": 264.2194102732034,
+          "y": 336.7989993702148
+        },
+        "casterYoke": {
+          "x": 292.99352973979205,
+          "y": 280.1182041312409
+        },
+        "casterCannon": {
+          "x": 292.7210157404878,
+          "y": 257.4048658446705
+        },
+        "casterBarrel": {
+          "x": 337.78434031455623,
+          "y": 226.57538679730158
+        },
+        "casterMuzzle": {
+          "x": 368.11542416248693,
+          "y": 205.824775900034
+        }
+      }
+    }
+  ],
+  "alphaCheck": {
+    "opaqueOverlapPixels": 2786,
+    "sourceMaskPixels": 3859,
+    "interiorRadius": 2,
+    "quantizationTolerance": 2,
+    "maximumSourceBackdropResponse": 3,
+    "minimumSourceAlpha": 0.9882352941176471,
+    "maximumExpectedBackdropResponse": 1.5,
+    "maximumBackdropLeak": 1,
+    "maximumAlphaResponseError": 1.5,
+    "maximumNeighborResponseError": 1.0823529411764705,
+    "maximumColorError": 1.5,
+    "groups": [
+      {
+        "id": "series02-biomech-rider-dreads",
+        "isolation": "isolate",
+        "z": "8",
+        "children": [
+          {
+            "blend": "plus-lighter",
+            "z": "8"
+          },
+          {
+            "blend": "plus-lighter",
+            "z": "8"
+          }
+        ]
+      },
+      {
+        "id": "series02-biomech-rider-torso",
+        "isolation": "isolate",
+        "z": "25",
+        "children": [
+          {
+            "blend": "plus-lighter",
+            "z": "25"
+          },
+          {
+            "blend": "plus-lighter",
+            "z": "25"
+          }
+        ]
+      },
+      {
+        "id": "series02-biomech-rider-pelvis",
+        "isolation": "isolate",
+        "z": "27",
+        "children": [
+          {
+            "blend": "plus-lighter",
+            "z": "27"
+          },
+          {
+            "blend": "plus-lighter",
+            "z": "27"
+          }
+        ]
+      },
+      {
+        "id": "series02-biomech-rider-head",
+        "isolation": "isolate",
+        "z": "40",
+        "children": [
+          {
+            "blend": "plus-lighter",
+            "z": "40"
+          },
+          {
+            "blend": "plus-lighter",
+            "z": "40"
+          }
+        ]
+      },
+      {
+        "id": "series02-biomech-rider-chest",
+        "isolation": "isolate",
+        "z": "44",
+        "children": [
+          {
+            "blend": "plus-lighter",
+            "z": "44"
+          },
+          {
+            "blend": "plus-lighter",
+            "z": "44"
+          }
+        ]
+      },
+      {
+        "id": "series02-biomech-rider-shoulder-back",
+        "isolation": "isolate",
+        "z": "45",
+        "children": [
+          {
+            "blend": "plus-lighter",
+            "z": "45"
+          },
+          {
+            "blend": "plus-lighter",
+            "z": "45"
+          }
+        ]
+      },
+      {
+        "id": "series02-biomech-rider-shoulder-front",
+        "isolation": "isolate",
+        "z": "46",
+        "children": [
+          {
+            "blend": "plus-lighter",
+            "z": "46"
+          },
+          {
+            "blend": "plus-lighter",
+            "z": "46"
+          }
+        ]
+      },
+      {
+        "id": "series02-biomech-rider-belt",
+        "isolation": "isolate",
+        "z": "53",
+        "children": [
+          {
+            "blend": "plus-lighter",
+            "z": "53"
+          },
+          {
+            "blend": "plus-lighter",
+            "z": "53"
+          }
+        ]
+      }
+    ],
+    "detectedSourceOverPixels": 2786
+  },
+  "sourceHashes": {
+    "app/game/MountedHunterPreview.tsx": "4260ab99841c626fcf62ff88d1b37070951683e8f703264b3b6d5659292700c3",
+    "app/game/MountedHunterPreview.module.css": "43cfd07acbb2fe8e4fa5ea9e5cabdefb41ba5a455ce19f26a80fad1bb6688c5d",
+    "app/game/HunterRigPreview.tsx": "e32a986578a66909f6c06175f710c4b6e559178a93d06090d64a49925d74f1ee",
+    "app/game/hunterMountedPose.ts": "99572d47b0b3717b4f90d76911695a73e3e8b4f01939d115f72c2c93e8335607",
+    "app/game/hunterMountedCarry.ts": "bd766d2a2c48d0a72d7efa0dba2f60790f16f41191a02178c16a3753cbf12319",
+    "app/game/mountedGripHands.ts": "ea718379f34f2be8f15b43c3ac3bf3b4eaa61a341ea5b3199850a7dd400ff3dc",
+    "app/game/mountedBodyProfiles.ts": "c8101e17db93ba3bce181e6541d65b2f9572862c5c0e7e34a168504bdad718ae",
+    "app/game/data/mountedHunterBodyProfiles.json": "ec0a576de92df41301c0683bd415a73ee835fcb900f1ce0cf52ff2ed89cb4270",
+    "app/game/userHunterMountAnimations.ts": "20de2f2f9fe15d5a37817b34176d4d1afc70c51293e36c8ace619c56a2ac9c89",
+    "app/game/userHunterVariants.ts": "89f221984677f01fcb7bb5f19bcab8ad232ff0f4dd1b3e56e9371c62a0375750",
+    "app/game/hunterNativeAccessories.ts": "0f46157197fd6e98f5e11e1e5b08d4f45accf0e718af730f5a881e51dda5ae1a",
+    "app/game/hunterNativeAccessoryData.json": "7e37f97364fea85e0e5bd1f61b1ea9bd7e8b6f9e2c55c37d3bc426880e1aac7e",
+    "tests/browser/mounted-body-profiles.fixture.tsx": "bc2251a878e71639a25a253ae56aaafa54391d1d48968a440972951402ea2a40",
+    "scripts/qa-mounted-body-profiles.mjs": "b293e335a5996f05b21584bcc3ead7de0ecd0f1417211e6c2b1fe6c827074ee1",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/head.png": "5974a75b0efb558bad42fe8e93bc04b9c801d8e7c74203ca56a23ec6cfe9849d",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/torso.png": "4e0089f6e34c89fcbc242e2f50d5cac50a13f5ffcd0fb0704df0e6667aaa245f",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/pelvis.png": "b84b608ce28b5cac94d3504c8527ecce291a3d499849bda77def4c34b4070a37",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-back.png": "9c0399c56b423cc5705f7173922120b7427297a9ba7a75bb2b7786db5aed5cae",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-front.png": "79c9ae87f538e2dfb728e7951a449cea84e4c9496324d6b893bdf71b3b712534",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/dreads.png": "84a635cacdd737b7222058c244ca0de6f81785ebf2a82ff4d9052e9e4350affe",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/chest.png": "202722d275bb4b5f1e74111964494a3ef4b81debe00b859a7b5004aa84a6db45",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/belt.png": "be74867879f613567406925702d8891c4e73264ea53dc107fffc9e65a23e33da"
+  },
+  "finalSourceHashes": {
+    "app/game/MountedHunterPreview.tsx": "4260ab99841c626fcf62ff88d1b37070951683e8f703264b3b6d5659292700c3",
+    "app/game/MountedHunterPreview.module.css": "43cfd07acbb2fe8e4fa5ea9e5cabdefb41ba5a455ce19f26a80fad1bb6688c5d",
+    "app/game/HunterRigPreview.tsx": "e32a986578a66909f6c06175f710c4b6e559178a93d06090d64a49925d74f1ee",
+    "app/game/hunterMountedPose.ts": "99572d47b0b3717b4f90d76911695a73e3e8b4f01939d115f72c2c93e8335607",
+    "app/game/hunterMountedCarry.ts": "bd766d2a2c48d0a72d7efa0dba2f60790f16f41191a02178c16a3753cbf12319",
+    "app/game/mountedGripHands.ts": "ea718379f34f2be8f15b43c3ac3bf3b4eaa61a341ea5b3199850a7dd400ff3dc",
+    "app/game/mountedBodyProfiles.ts": "c8101e17db93ba3bce181e6541d65b2f9572862c5c0e7e34a168504bdad718ae",
+    "app/game/data/mountedHunterBodyProfiles.json": "ec0a576de92df41301c0683bd415a73ee835fcb900f1ce0cf52ff2ed89cb4270",
+    "app/game/userHunterMountAnimations.ts": "20de2f2f9fe15d5a37817b34176d4d1afc70c51293e36c8ace619c56a2ac9c89",
+    "app/game/userHunterVariants.ts": "89f221984677f01fcb7bb5f19bcab8ad232ff0f4dd1b3e56e9371c62a0375750",
+    "app/game/hunterNativeAccessories.ts": "0f46157197fd6e98f5e11e1e5b08d4f45accf0e718af730f5a881e51dda5ae1a",
+    "app/game/hunterNativeAccessoryData.json": "7e37f97364fea85e0e5bd1f61b1ea9bd7e8b6f9e2c55c37d3bc426880e1aac7e",
+    "tests/browser/mounted-body-profiles.fixture.tsx": "bc2251a878e71639a25a253ae56aaafa54391d1d48968a440972951402ea2a40",
+    "scripts/qa-mounted-body-profiles.mjs": "b293e335a5996f05b21584bcc3ead7de0ecd0f1417211e6c2b1fe6c827074ee1",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/head.png": "5974a75b0efb558bad42fe8e93bc04b9c801d8e7c74203ca56a23ec6cfe9849d",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/torso.png": "4e0089f6e34c89fcbc242e2f50d5cac50a13f5ffcd0fb0704df0e6667aaa245f",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/pelvis.png": "b84b608ce28b5cac94d3504c8527ecce291a3d499849bda77def4c34b4070a37",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-back.png": "9c0399c56b423cc5705f7173922120b7427297a9ba7a75bb2b7786db5aed5cae",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-front.png": "79c9ae87f538e2dfb728e7951a449cea84e4c9496324d6b893bdf71b3b712534",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/dreads.png": "84a635cacdd737b7222058c244ca0de6f81785ebf2a82ff4d9052e9e4350affe",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/chest.png": "202722d275bb4b5f1e74111964494a3ef4b81debe00b859a7b5004aa84a6db45",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/belt.png": "be74867879f613567406925702d8891c4e73264ea53dc107fffc9e65a23e33da"
+  },
+  "servedAssets": {
+    "public/assets/mounted-body-profiles/series02-biomech-rider/belt.png": "be74867879f613567406925702d8891c4e73264ea53dc107fffc9e65a23e33da",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/chest.png": "202722d275bb4b5f1e74111964494a3ef4b81debe00b859a7b5004aa84a6db45",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/dreads.png": "84a635cacdd737b7222058c244ca0de6f81785ebf2a82ff4d9052e9e4350affe",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/head.png": "5974a75b0efb558bad42fe8e93bc04b9c801d8e7c74203ca56a23ec6cfe9849d",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/pelvis.png": "b84b608ce28b5cac94d3504c8527ecce291a3d499849bda77def4c34b4070a37",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-back.png": "9c0399c56b423cc5705f7173922120b7427297a9ba7a75bb2b7786db5aed5cae",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/shoulder-front.png": "79c9ae87f538e2dfb728e7951a449cea84e4c9496324d6b893bdf71b3b712534",
+    "public/assets/mounted-body-profiles/series02-biomech-rider/torso.png": "4e0089f6e34c89fcbc242e2f50d5cac50a13f5ffcd0fb0704df0e6667aaa245f",
+    "public/assets/mounted-grip-hands/classic/hand-back.png": "9e4d9fd560a95a4e38d0844aed73e1de135b89277871d39b319b27426cdaf9ff",
+    "public/assets/mounted-grip-hands/classic/hand-front.png": "cbd33d4b5360462d4c78b2bda78e5a8fe9727c3a04a98c0e83feee538335894b",
+    "public/assets/mounted-grip-hands/series02-biomech-rider/hand-back.png": "14bf01938e0ea4acbf40e4d890d41fc2f20542c3628823ab61c214e0bde97982",
+    "public/assets/mounted-grip-hands/series02-biomech-rider/hand-front.png": "1727093e6b15f5a5801629be5d074f0b190c9ee7d4cdcf36595bdfbf22b73026",
+    "public/assets/mounted-grip-hands/series02-rhino-rider/glove-back.png": "efdd62f86350f7a6be2fe268db1b323a0bbd5bf818400166f2004ecfdcf2f13b",
+    "public/assets/mounted-grip-hands/series02-rhino-rider/glove-front.png": "96775f99d9997ad1fe90006526248941d21854f71012f3811b4dea9eab360d76",
+    "public/assets/produced-arsenal/city-combistick-collapsed.png": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+    "public/assets/produced-arsenal/city-smart-disc-front.png": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+    "public/assets/user-variants/series02-biomech-rider/belt.png": "6c71cc0d587b1030840d5d3254d3c9019f51a993bdf560f46240bfe6d7ac7426",
+    "public/assets/user-variants/series02-biomech-rider/chest.png": "560c0fbe41b078b17fa1647353b5f35a3cdfa7a6c55eab4410a337952af8c716",
+    "public/assets/user-variants/series02-biomech-rider/dreads.png": "c623e6b5ab62261737c6f8c640ce3096e34ab0bdeb71514d0377b1f4ced88e9d",
+    "public/assets/user-variants/series02-biomech-rider/foot-armor-back.png": "8f8c1e3f8964136e8d48a8b23548fcdef7b337084fe658a68d8047c9e3e3f5ec",
+    "public/assets/user-variants/series02-biomech-rider/foot-armor-front.png": "322a36e39e0a273e434e83744a6d4e237ae3095d5c07a5a1fb979746479c02f0",
+    "public/assets/user-variants/series02-biomech-rider/foot-back.png": "b7e8a0434697291de61ad56e0a5fcb5bb6384da2bd089266e74fe1fcac7a58ec",
+    "public/assets/user-variants/series02-biomech-rider/foot-front.png": "b6298e7a392c616de01137962b691a0da1da3589fcc57276e1868a7592613b4e",
+    "public/assets/user-variants/series02-biomech-rider/forearm-back.png": "2a6069087db86c1c776f5609948c54e73307222c4dd816bd00c1657983ed2124",
+    "public/assets/user-variants/series02-biomech-rider/forearm-front.png": "2d308525f826467e75fd27d9b9c246106f9e1b398eac8b3cf098f47b6f8a43d1",
+    "public/assets/user-variants/series02-biomech-rider/gauntlet-back.png": "faaa94134a0013e3ce7b29e6e95094fc0fda2a6bb762f5765dbc07db3767461c",
+    "public/assets/user-variants/series02-biomech-rider/gauntlet-front.png": "f8d43cbb66085fb9d59ddef0629e0300cf1bd920d7676538540c098a62da5cd7",
+    "public/assets/user-variants/series02-biomech-rider/greave-back.png": "afb2e852199d2f6c0d6be6661fa5dfb9b87e6607bcb42169486571c93589a56f",
+    "public/assets/user-variants/series02-biomech-rider/greave-front.png": "386976801095ee2dbdc22546d8ff903600c442cb88fc13b32d4a028a1b3efe71",
+    "public/assets/user-variants/series02-biomech-rider/hand-back.png": "35d60598f0a96a1d9a2a43a52802a745c467168b79806427980a0b7112bd92b3",
+    "public/assets/user-variants/series02-biomech-rider/hand-front.png": "aec0a6999ffb68f1833a0a1d6dab099d59ed09d8a5c5f9a042334c9b7c80e3bb",
+    "public/assets/user-variants/series02-biomech-rider/head.png": "369b1e2016dd08dccd80aaedda925bf6664c0790d5712cae9759110a8a38dc7d",
+    "public/assets/user-variants/series02-biomech-rider/knee-back.png": "1f41ba4c7cd3061b0cee58365a82d40b0da225f9738c7fc4cd80f664da58a252",
+    "public/assets/user-variants/series02-biomech-rider/knee-front.png": "963d85a97489ba96cf9a0b1fd6ad0af26bd4b25c8958edd4c11750224de97242",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-01-foreground.png": "7c6d31a49f8d7205b5c44bf31d6c1ee03154550fa33ec2b0953b894adaec915a",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-01.png": "4c49de08e1f7f0ab7d1eb18f7f4f40ac4472cef58999aef2f15c2f41b3b6ef7d",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-02-foreground.png": "993453b82b24f6e9c4a3ae4f90576e3c343b51733bb29760550ce1f0d514cafe",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-02.png": "078be487cd6d446e8f080307ac226c9b6da28c48ef93457d73508cc70643066e",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-03-foreground.png": "96ef2047e502477a1abf1d44368e3579455a35c1c80f7d266da559dbf34af758",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-03.png": "bc46e4f0654ec72767704f9831abc4ce69419c8d027bb1e556aa18a63e57e4b7",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-04-foreground.png": "78da014b45f78ce7292312c78fda04ce28be076dfee4cff8f4106b145cbb03bb",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-04.png": "15c5b6916b997ddf5d39f94fb026439e0b1cf94cb542554eb77c32e7c29377fd",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-05-foreground.png": "79e96802459a4dd137b67d80321c4f4c9a0a818b1494f97a6a47d7099cf8660c",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-05.png": "ee943e600c75ac60d5335c920d475c58d9857d06d63adf097b625197857cf9f2",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-06-foreground.png": "6ff26b0ad65cff071c2ee81dc5bf1d422c64ba63d3642ac67a613b9da541a10c",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-06.png": "1b7ccd50bc3610b2198949c219cc6cdac794982c5e3a2c2a8231ee8502b5c42f",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-01-foreground.png": "abe2d70d8f6c5f0d6ce571f72d4df8454f4b0861fdd7d5396fe33f3570224ec3",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-01.png": "2f3a0e673782d2d23a9078aef610798b11d0a2c10ab74ace40e7df0049a364bb",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-02-foreground.png": "87983be0bcfd38d6e7a66fe6313f3fe0794853f54681307e33ce2599413b1bf0",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-02.png": "bd61ebc636794ba903f02f55f2bd21f507bd1e30ed2fbe0ef188cdc1f6fdf23c",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-03-foreground.png": "dd1154de64b17e011639fa8ffda546732a761a2df68aef578f18fba53715408a",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-03.png": "cffc4208f4b8d5531406acdc52eb603a621210a63953317631d9a73da7b92da2",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-04-foreground.png": "09a9c42cfb455346ee7e7d139dac0f092d9a5aa7d348a160a9b53665942c2422",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-04.png": "25466d7188b48d67f34083e149e35143bdfec4d8c5064e6ded7f0eb403dc0716",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-05-foreground.png": "0c79343d13d795a1a691ed94ba8d31448b23e4e4263638ee305c443f070c6f84",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-05.png": "f4510c17255171befd8b7b198c55c232c475aaf5884f255fc96233a6532e8e6b",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-06-foreground.png": "a074bb731a29597d31bcf89f8b37be2410711612aa450a614d8feafb8a3e2706",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-06.png": "a8c87d23d9bd74d692dd82aeebae901c60a2a2175f0212074c2facec1d587842",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-01-foreground.png": "6dc8657677e32aef5d7cfdd9303f52fba583d1b5fb0becd629fbbd7653f70a33",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-01.png": "e8c40915dcb6836e14c02aa11bff82c2e9affadd9cfa56f6e72b1b859355058e",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-02-foreground.png": "0d5d33df28e7b9e6943b95e2e5128bc2f5fdb579acb7b59a3c32169585ca54da",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-02.png": "75515c7c693fb3506174506c88076715787430540f7ce03fc33fbb9162068cb9",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-03-foreground.png": "e4035f042f6fe9392f9e86b67daa47b37fcf92d42d5b526b0ed49116838a151e",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-03.png": "8d18410badd9eae7705d46fdc1132aafe3e5b74d52d030e6b9a3af2643ec423a",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-04-foreground.png": "46f1b5114d874716da8a0b8e8b1e730fa2cc18f44702754ba076ee01db55d39a",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-04.png": "21787e98348f0f42b9e87067157f36353287eee5c1b40df6ce013a5f435c2fae",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-05-foreground.png": "66784ad6c9dac0754214c21b41c4222acb06875843c2c3844ae883bd5e814237",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-05.png": "0df738e2fe4c242a6f05375d8fa9e4df7293e7b21805510308eacb18a3cc6bb1",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-06-foreground.png": "ba063b604a3cd305c25b675241de6d11ec0e645bf6ef27dcae80a67b19341252",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-06.png": "49f3e2469a0716d3e9f005e47c974803d634e84e71ad6a36be9fad4cc0ad5bfb",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-01-foreground.png": "49a4c200601437396979504338e4ab0aca3f986b832b69635ddd1768dde32efc",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-01.png": "1479582c25ec3910ba3df3a6e3be98dbc44ab2a230b7b73b872c0755f60ca07a",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-02-foreground.png": "f1629696c05f060ff96d3d1f7a8e71fb68be865b22d2164c12a1785f05578b84",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-02.png": "df21de19d7f6369b3b96a1dcd8079a88bbfb0a4ab00d44c5c9a8b8491706b970",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-03-foreground.png": "c18ed1ca00c4fd65eb952b4f9909645d08d501da9bfa0c6f8a8d615bd2c8e37a",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-03.png": "903fd3269779332f3bd04cffaf958f9f4c59fa1c69422750817d4f4492cf67d0",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-04-foreground.png": "cccc0d0f0bb4e473330f74764ae7d989a0f70cc9c65decec897b2836cf3fb1b6",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-04.png": "262ffbcb8edc5ad5a7689bdc0e4e740ff7b19f81c267956060fe587474c4b6ae",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-05-foreground.png": "e633acde0f608d08a472e59f6f2592c2b80f097775733b8a2f0faf7985a58816",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-05.png": "c86cef9a272347756a1f2b2ab76c5348305dc6bcff7faf9e8e7e1c5304f444ca",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-06-foreground.png": "1955de395fd8177024f2e9bb68ff44166b06c4b2a6a24e1b56a2ccf7d768b9df",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-06.png": "c9a305ddb5ed4315526f12fb7de4b2c4a1cff1f31cd3eac6d911a4958816debe",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-01-foreground.png": "81d5a007253ed8ed5e323566153cc2b78734f2e44a8a246842702d2f5dbe0237",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-01.png": "46b74d095722f79a313f8e2fb494682149826beb148e00bc0982dfa7d08e36dd",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-02-foreground.png": "194eb378c810e453af2ddf00bd7a1ad8fec8ec8cdea91eaa751c2eabb02d5eca",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-02.png": "5b2c3b38157dae1147dc16b275900aa4cdf6c8609a65dfe6d89332559ce937e4",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-03-foreground.png": "780f4a3d877fb7757acdd193b0bf24cdff32c9a23edec4fbc94e8ffe7df7d0a4",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-03.png": "9cfc46be5b202e08c47584b3669e55b23032b72f31ed4377d31abe0785bf9a32",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-04-foreground.png": "42979f2e97681011d9217856cfc81e36c4ff9880109e9eb34994aed2591c9996",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-04.png": "aca77c08b1b7e8ef784d2df75060493538d6d4c02d9a59f4a20edb7c1fa1ca65",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-05-foreground.png": "e5c5d374f4b62fa56a8dac0e18e412baa9e821fd80c549bcfd3193f2229da014",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-05.png": "257c73e6ace52d780a71da031f06f2dfb28d09a3af99eb7d2f7d11e57f8b1b6b",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-06-foreground.png": "f6e0062cd4270078ac80d934b24640c1dfdcbb4fb1dc97b72affd4b7caa321eb",
+    "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-06.png": "482d53500fac4224e154b7a454ac5212cbea73fa77e4dbf2adc211b8eb11290b",
+    "public/assets/user-variants/series02-biomech-rider/pelvis.png": "d50891818a839627d49cb52b70dd6c79584cb97c48395fcfe90f4ce4dd61961b",
+    "public/assets/user-variants/series02-biomech-rider/shin-back.png": "3c12f6d7778551e6f51b10cc10949b95c5e10f66e8bebcedae678b93c789db93",
+    "public/assets/user-variants/series02-biomech-rider/shin-front.png": "6650ed21c903f1f68d94b2da6291d5ce62576ed8917cdfdc59c2d1f0b20dff3d",
+    "public/assets/user-variants/series02-biomech-rider/shoulder-back.png": "3f3f14017d171f1aa211bd13cc0f297a728bef9371e1f6fdb7a315914be83542",
+    "public/assets/user-variants/series02-biomech-rider/shoulder-front.png": "4eb4fec638fc89b69caf7ff0fd5280a1f34c8f6cb90a651ad06aa03baf159ae8",
+    "public/assets/user-variants/series02-biomech-rider/thigh-armor-back.png": "8a5943192dac389d8cbbebeddd52eb8ed6391f926b56684b12e396b9a8238e10",
+    "public/assets/user-variants/series02-biomech-rider/thigh-armor-front.png": "88d299597f250731011be1188748850116d6753aa95174e37ca53a3d7b277470",
+    "public/assets/user-variants/series02-biomech-rider/thigh-back.png": "dd8597d7587e70fa8f71b4519bdab9e38fe9e33b331158a2647b665d53762ce0",
+    "public/assets/user-variants/series02-biomech-rider/thigh-front.png": "801edb2fe93e815b1c470b65575915807693d62e373282b16e786d4369d25647",
+    "public/assets/user-variants/series02-biomech-rider/torso.png": "eb7a4bb2b87839ab4847e8fca987e286fe098ae68f8e9eef52a90319ae06e8c7",
+    "public/assets/user-variants/series02-biomech-rider/upper-arm-back.png": "7d18fe029f8f420cac35dd7744cf6d5bdff4f71030b99ac38a8e3e76df06a422",
+    "public/assets/user-variants/series02-biomech-rider/upper-arm-front.png": "bf31ee72802e13cefb5b44f8ece8d75d381714551a7b5ca820d4e682a6beee15",
+    "public/assets/user-variants/series02-masks/falmer-covered.png": "1929e300581d021380bf01c60ca49901d518a6ddcfbcd83ae775bac89eb9ab5d",
+    "public/assets/user-variants/series02-rhino-rider/belt.png": "dd0e5e6cc13758a487cef148f9ad36fed03734d2ad516af6a279df170b1dba4e",
+    "public/assets/user-variants/series02-rhino-rider/chest.png": "4b34aaee7281927a046fd9eb097473969a5c892099e610c8c9293a91179714d1",
+    "public/assets/user-variants/series02-rhino-rider/dreads.png": "f5efee2986c7f1ce6847f74d8a5fcab0339ee7bf4018c5dd4618c26cf7a8c634",
+    "public/assets/user-variants/series02-rhino-rider/foot-armor-back.png": "156afd81b50d86f77f2d1cc2ca5317d6b962c9aaadcb9c5d4ab3d2e1dab0c034",
+    "public/assets/user-variants/series02-rhino-rider/foot-armor-front.png": "a70d466ed4ec42e996cb93eade78aafa9aaa1510841d4af8652d531ec1dafe7b",
+    "public/assets/user-variants/series02-rhino-rider/foot-back.png": "34891eeebe496252b98ea8cf5725b9b5f2bc1162ca8fe92be685c54b7bf4f21d",
+    "public/assets/user-variants/series02-rhino-rider/foot-front.png": "1fa0b9f1005c8b098a90316950cd184efb977a53ab5ae6b0aef93ee1190bda00",
+    "public/assets/user-variants/series02-rhino-rider/forearm-back.png": "8315d064ea22c60ae649d3cc4be8c9c5501ea354f9b1f6239d8334eff9def48a",
+    "public/assets/user-variants/series02-rhino-rider/forearm-front.png": "643e45891fa9b8ef307e8e5ab72be1ad98cbea9db0dae4994acc2efbc3ae3e5c",
+    "public/assets/user-variants/series02-rhino-rider/gauntlet-back.png": "677c1618ed3ed1a0ff44b3b565d366770fd3edb99fe8113e49f467ec1ea1d799",
+    "public/assets/user-variants/series02-rhino-rider/gauntlet-front.png": "58efd97b945fd5fe447201c14ebf77cca61045cbcc3714bafa6f202b2efe99ba",
+    "public/assets/user-variants/series02-rhino-rider/greave-back.png": "b7462b17d98ca85ac3cafe712258dea4decfc51bfdf69b9e83da3a19ca1c1a01",
+    "public/assets/user-variants/series02-rhino-rider/greave-front.png": "475f4cf56c9f61de6873f84ee9a878623f84f040e57000317ca8536d8987a534",
+    "public/assets/user-variants/series02-rhino-rider/head.png": "dc6e4d1c5f91b3d1cc651b5ac21e3f2347123488be778c53395d24dff436c653",
+    "public/assets/user-variants/series02-rhino-rider/knee-back.png": "ba617cba8ea00543de10784af0be23ca264b10c37d2f94276e12454c702a9016",
+    "public/assets/user-variants/series02-rhino-rider/knee-front.png": "16b40386c20fd383feb6654338e1e86887ec909c061203ad5fdc0abb218e6924",
+    "public/assets/user-variants/series02-rhino-rider/loincloth.png": "068c3c71fb67fa4dbe79159c2c0e1847bd816ab09206b83975597323cf0d307f",
+    "public/assets/user-variants/series02-rhino-rider/mask.png": "f4ebe55266112ba8bd1cfc87635822aeb804b1b12b90c70dc5f484b537d963d3",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-01-foreground.png": "3cbbddf8b87ec33d88e1b89ddf8074784f07127104c5a48a5cf89d3b4836a205",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-01.png": "2663e3cd412f57364637137a6b560a5e5cdf8e09ee0c9bcbada63fbeea733edc",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-02-foreground.png": "be0a97835c1351f3f926a018ff9939d6ccf8463c3b8094f344f4fc74c9df490c",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-02.png": "9532257c322683378399493f46be3013d32867e0c1190fbbbf4c60e43c3ee8e5",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-03-foreground.png": "ec343c5a6321697c8543a50594f911229048afc4ecaa1628eec5243688d2a867",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-03.png": "7dd04188b42b2db91c5e99cbf3395bf761629c4543ab17cded518c91eb1b6cac",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-04-foreground.png": "2511a2a2fdbe949fc19477e0a4828672a90a817a54730982ba0ed6dc57f04b6b",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-04.png": "91e3566869f9a5a5a23e0dbcc58765c7bb30d96c75b9286c3a26e88ca6cea4d4",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-05-foreground.png": "354a3338eeb90f2a2713f9ccd99ad84b2d45ce5270c2fa67f05d31dad8efca74",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-05.png": "fcf25c01a8d83af0e0fe132c678ab0788fffc1e13f876219080b62153f9a622e",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-06-foreground.png": "6236db1b3ef3c7ff52d668bcf55ea0f0cbd1a80780c03381029d3756d8df06e4",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-06.png": "be76538186873fbfc0e85889eeba32cec0975fe0a48d750b1d6d49938f8024ff",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-01-foreground.png": "bb4bfaaaae594ecc670e7014e40f8cd025030c23c94198c50feeccea70abd4b2",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-01.png": "9ce8ed92d40bdf2f6581a6b7c37b4a6f02ea1f5ed822ccc25bc036709e6b2d4b",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-02-foreground.png": "2783162d11a9ae0c9366f762d736d0a79f46c8bf31a058208b531cc1ceffe66b",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-02.png": "ec55979f7f8841324dbca636c035b86f6e9fec5c8d899d7cb67a51100cd2733c",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-03-foreground.png": "2e0a46d6b65c8a2fece16858c49380c64ed677a784c29eb43683859f7aa5d934",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-03.png": "d7e8783a76c748ba39fea1d0a49ffa4daa2f83ee71384ed020f476cf33731993",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-04-foreground.png": "7e5e4babea56183a86e59ed9f3fb235d9f8536ccf8004a866c56edca19f57b90",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-04.png": "0bcbecebf3f0eba8184403691a48e10db69c9f58b5404bb8f181aafe6a037a34",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-05-foreground.png": "d0c23cf682695e6c6fb218b1a9d99b2b133ba85f4f7d3c281a8f69ce304f4616",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-05.png": "81f843da3ab9171f41beb5ef05faa06c247c4c9dc6932c9266734640cc133a03",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-06-foreground.png": "9b64a7843abf26c2b7f56c2e5bb2c8c2da75a541eccf5721209aa019c3753df2",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-06.png": "11774ab5c89f7f1b63f3ce58299197ed52a70d92b244ca6674503c46e0826e34",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-01-foreground.png": "580960780762d1de1c8fbfdc915ebf2441542fb640375f494d4f7bc3bea39bc4",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-01.png": "10553f7147420a8b17023b5b05550b632814c07984f06087ee0c8a22b71a834a",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-02-foreground.png": "17ce24cb36824e866996cbb00bd4f7eecef65ad3b041dadd3196c98c15ebff9f",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-02.png": "6f1a39ac0af5e3c3032ba38858e95e5cf8bde7951ce5717d125a2c3a3c9bc406",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-03-foreground.png": "65f77146809908f80e0c759f3d807ac0c349fa6fa1dcd43bc0e1570838da27ce",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-03.png": "908dcd82d3921fb5c3c81f8c04a1ba5f68b835cc9c005b4996e47d23ef2ac2c6",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-04-foreground.png": "8d802b270b50a5bc0c625daa6ddcf37ac3c43f2ace74ab975d1c72169ea1b13e",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-04.png": "21cd9d983be67c164429f3514aa3b19b3578c8d03a02dd3707a6603cf55ea190",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-05-foreground.png": "7f1e7fc4fa8ea6e22931ff2434c46d4aa741f79cdcc26b7cd6c3e738dab951ad",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-05.png": "410eccafb50924125e2238492bb4e2a616d01ecb2487e7762730df97036b4d5a",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-06-foreground.png": "3060d48ff013cfd678f99d600868f49f92702606dbfd0a9fa01af1b88f2c93fc",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-06.png": "b59f6b69f823fdef6e98fded95baf1bda571ea202f758f8ef3f730d96109e505",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-01-foreground.png": "4df97b51bef29f3651067f1bb8b9bb93e58fc25694212fb41e15bf2a2d9723e5",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-01.png": "1032c46621d022d44976a50849156f997c3a04c8f5796739acd2421286c66d69",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-02-foreground.png": "a84494cd9a18288b9226b597947b93c4e2ed6ec13958167b1d0ed522bad3847d",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-02.png": "df775bb0229583a76b1198fd3a6d23a53af0c0889937784aed2afd9a8138fa13",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-03-foreground.png": "81f5d8b0e07908b6ba861d60bbcf93deb3d488e6d0711ee4a2924342a8af02c9",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-03.png": "520c3d6b85f35502fd459f9726755c2570c8cd7d5826e01e3975417682865617",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-04-foreground.png": "2c281ce61f44d07dc536c2dc1d3bd92aec3f7e10c24322941f91293bfb4eabc3",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-04.png": "cedbbaadef9fa5eca9d155263857b42f97a591011295e7e8a3ef3c926f5250cd",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-05-foreground.png": "31a7fe8c198973fc105ff5f83daf35f5536fe73724a22f4fc58eac5f82bff9e8",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-05.png": "9e01e8a014ba45a776fcbe86f173695077dbb81a679a6e9468c8fb7640fb9f12",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-06-foreground.png": "7ee429ab194afaaac437adcc49a6752ece4f511fcb9742d059d80a58968b6250",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-06.png": "fd70e4127013ee6a1d90f9e76a37ded7a6987226c8e931378450a82758b08fab",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-01-foreground.png": "74e80cb4817286d32b4862a1e7136f30f64caa52c9a62084066cd54342cddebd",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-01.png": "7ad553b73277f839d965047fbe6d2546d3886c2acc9fdc17f8e4d64e00ecd206",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-02-foreground.png": "f93cb6552438bc53b7055536d8feec01e244f584b641c10b815f79d38b82d66b",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-02.png": "4e2985d12211bf5c98aa90c5a8c228848a60e91b312fa05bb3b8aa683823b1b0",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-03-foreground.png": "d6426343f6d33303f24c7e6ef230b15d582669f346ef7727cd992d2a89d4d271",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-03.png": "7158d878ca8ac5b9c3ca614a856acd32ae06aea99dbd8aab42e29d52e70fc446",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-04-foreground.png": "0602cafb1e049fd745876d067f815a9f908d8de89af2fc9297e584fd806edf42",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-04.png": "adc7dcd9fb5c5311985fc429fd1fe16f41794b772125265a3050f1286a033011",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-05-foreground.png": "ecb7b3513f7255b128e0376af2d368e73ea34e69a17507e3eef3a593ec83452a",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-05.png": "4c7eea911f343370bdb3bab0b16fc46e7468b0d82307a06a4c9ebf73803cb387",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-06-foreground.png": "ae0cd28b70da354469d1a4fdddad49956e640c821bc6bdf4b453b03337674b27",
+    "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-06.png": "cde91f7e7edc81bf26025e5322595ded73af80331146a7c7e625e3049242f0b0",
+    "public/assets/user-variants/series02-rhino-rider/neck-wrap.png": "1ce55ecdbef248e955ee24a4105b5e38356a2c36b18d075471707a18099ff0e7",
+    "public/assets/user-variants/series02-rhino-rider/pelvis.png": "757c4eb9a869c1e6a493367e78ee4bc31ea2bf6f1fbbf5dec6548055a16f608f",
+    "public/assets/user-variants/series02-rhino-rider/shin-back.png": "4e311ca958973a4d55242f8c6dd93369d9259912f9b081a075f3ce9e61043f4b",
+    "public/assets/user-variants/series02-rhino-rider/shin-front.png": "0ed77a9063a33dbe5fab94cfeb9a2eb72c1e9077aee9da20b062a172e6fbed7d",
+    "public/assets/user-variants/series02-rhino-rider/shoulder-back.png": "03e70e4fd0db06f5e0319bb5d5cb0a5031612510b04217e0a1e9167d112e06fc",
+    "public/assets/user-variants/series02-rhino-rider/shoulder-front.png": "844978ccbffb0ba0f28bd81368df1a7cbbba85ba650abbd0bff95ceeb4e6bea7",
+    "public/assets/user-variants/series02-rhino-rider/thigh-armor-back.png": "87e9e8237576c6dda913fa2f5821537a11e3cefc3924cac8361fef8503ce527c",
+    "public/assets/user-variants/series02-rhino-rider/thigh-armor-front.png": "bb46d9f4dffc017ef2d8ad33972abadcfe0e7bafb73312d5898068538783c61b",
+    "public/assets/user-variants/series02-rhino-rider/thigh-back.png": "de1e4947e4aa9a64ad4fad232dfb025f84cf6ae110c23ad993580b08218d42e0",
+    "public/assets/user-variants/series02-rhino-rider/thigh-front.png": "d0e00d96a705e721db1b8670275e49abb00cb788dca6fe7b585fd5950ee68b1f",
+    "public/assets/user-variants/series02-rhino-rider/torso.png": "523a00eb0bc238e1d3b5de9fdf7e4440a850bca0b0fdf620a1655a67d77ec88f",
+    "public/assets/user-variants/series02-rhino-rider/upper-arm-armor-back.png": "1d79aa5dab28f5ddc52c351081ef441fd0bfcd3bf9d72037399a5e5053ffc151",
+    "public/assets/user-variants/series02-rhino-rider/upper-arm-armor-front.png": "807d549fa5bbe5072b4cc0d96b32d0425a0c0c9c72c38e6c62ba3524255bebbd",
+    "public/assets/user-variants/series02-rhino-rider/upper-arm-back.png": "34c3f25d3b0388006f00411c04828851440f715befef53e53526da1a50245119",
+    "public/assets/user-variants/series02-rhino-rider/upper-arm-front.png": "0d31502f494f40a619efe10ce8b6be207548e0c196d7e66580f4426c1d5c4155",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png": "19562eb1ff7d3b5e3e5b6b11481f4739bb54a0253dad210d2f8e5ef0faeeddb0",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png": "6b386b2263aebbe61984c26eb6070d63aaf59a405703bce950c0bd215296a42a",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png": "212c859f7d045cc5e77d14728a9d4bdb947b2e4d01cc6509bdb35f7d85940ea7",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png": "01cb41c0e0439028151e54a9d0b2dee65d0fd89c19680141bd9effe8415f6fa3",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png": "57468a051bf160e9318360232713fe07421815b253e20c0287a26da04204a11d",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png": "e79e9bc224421ee36dd780773688b32ab34c6b9f25fa70aa54160acb0be31627",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png": "b826703215672156dff05207f990060f354f116b0dc43dd1a544b4a1d0a38272",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png": "b87586db5aaa9edf9a5556cf71b08310beeac932850bbce97db20969df17e245",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png": "c14bde01224d96354327256b1fdfb124004b2c65d1db34f32ad98e48992731d9",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp": "394635bb8c9644f78dfd37e14e13dd02fb4bdbd2029ea45563381fc4e6303b4a",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp": "30b643e0a6893edfb749262407bff0355ab0dadb782b5d9dc9917ec99764edde",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp": "5729bb2d559caa2eb14ad100e28973e41e97245b253705a2b3b893dfecaca55b",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp": "b29809aeb1f77aa3a4686eaaaca350535d84dba89f1aab18c478c7edf8f26fc3",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp": "ed15b7d86f64e7894536ad7b553513dc7a17b7aef57dbc81f8c492186c97b7bf",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp": "df94bf95aa47f8ecba7f6b7756cc576a3b56872041135ad6df0378ae6c8cf2e1",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp": "b0386958f84f0cd05b76529a3dfbfb8b6989fbc4885a54ff1a76ab93de6706cb",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp": "6f6d4ca67e52451c2f824c10dc36bbf5c774340b0d3346b408440dae02019503",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp": "d3fdf2267dcd60047cc6d86a56e9fb0531f8540d4c0d9b355f320a4d7ff555cc",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp": "aad6b53951e97f8cff9c2390a5f7836cd471f0b40491fa6772888e2bc06769cc",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp": "412becddc6cd2b4bf78f61f848fe847afff6ad682850eb430672a498e54ec544",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp": "ea30cb687a1e6eb28762dec97495e39951dc655179d8a9270c1b95cffa8ad1b9",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp": "c8e43e27fb057de7048346b3f3b176029860b32a3c8ce2fec365fe6ea77fe4e4",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp": "ebdb67e2130b46c3892552d3b77103c2e9c387cbf6616313b1e10c70fbc148de",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp": "0d34e7d21f68366fbc0159395e66798452cea56a731b591b62c4f001a79af681",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp": "7d3a8803e0877655c455914f07dd01738c9d40ef4a7fb2051a660b5d89cdee0e",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp": "a530fcb2b93dadd0753e7a2ce325cd2d77aca2a3f997e9786d65b501671411ac",
+    "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7",
+    "public/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a",
+    "public/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d",
+    "public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png": "247c046c81934731abff885e6e7e83d624a065b6f5b20f4da213dd2794d430a9",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png": "39c224915183c5a2c9cb3d7e53fab87c1570bc5d1e540d3c0d519a0422b7e5d8",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png": "06bce0d0732e02ee8bb7a2266ee7bc5a26c3460187252e97c42adbbcf14ecb10",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png": "e022dac9ef539ea5528bf9ffdd4616dc5fdb51cfb5d75afc72b9eca25de37194",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png": "06d537a507e7e3d63069d63a7dbf428fdf8b3be414a8c178640e441ee2eeb896",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png": "66c0f18786f285149ce1926bc36e3c2f2aa06cb16c9ceeb643291e96d3667f47",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d",
+    "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png": "81c16340186e56ded7499a9a69ac32a0d1ff1c726a940aba99d2b68aac8e65b1",
+    "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp": "6e3a5ea3ee41a3edc7c1e96e136ee0579eed09b12d7deab3dce1fc311e18fee7",
+    "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp": "cd92f0deefe6c15deebc0429bc000ecd8985c2f87ef72e7b833f5152d4097aee",
+    "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp": "7874125aee86e72da4b8013c449b1c4ef0dc77256319a03a7a3dfa6dd8c39959",
+    "public/game/customisation/biomasks/rig-heads/classic-reference.webp": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206",
+    "public/game/sprites/v62/masks/jungle.png": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709"
+  },
+  "consoleErrors": [],
+  "missingAssets": [],
+  "artStatus": "generated-unvalidated",
+  "limitation": "Actual DOM, frame and compatibility verification; screenshots still require visual review and do not certify reference fidelity 1:1."
+}

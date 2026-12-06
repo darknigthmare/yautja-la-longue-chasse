@@ -1,0 +1,1015 @@
+{
+  "variant": {
+    "id": "series02-savanna-boneblade",
+    "name": "Guerrier de savane à épée osseuse",
+    "referenceId": "series02-savanna-boneblade-ref",
+    "description": "Corpulence massive; écailles orange; colliers de perles.",
+    "fullBodySrc": "/assets/user-variants/series02-savanna-boneblade/full.png",
+    "referenceSrc": "/assets/user-variants/series02-savanna-boneblade-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 90.6546,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 71.9819,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 56.70423,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 165.3454,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 184.0181,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 199.29577,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 107.62978,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 94.04964,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 87.25956,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 148.37022,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 161.95036,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 168.74044,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 981 — référence entière accroupie. Parties cachées/reconstituées : pose debout, dos, zones masquées par accroupissement. Pose accroupie de référence adaptée en pose neutre debout ; proportions massives et écailles conservées.; Aucun biomask : crâne et mandibules anatomiques restent visibles. Le crâne séparé est un trophée de main, pas une arme canonique.; Texte visible sur référence : ChuyCrown, 2026 ; non reproduit sur les sprites.; Crâne de main de la référence enregistré comme trophée amovible dans le kit ; placement à la ceinture adapté pour la composition à mains vides, et non arme canonique.; QA : enveloppe convexe mesurée du corps central exclut les fragments de l’épée voisine ; dreadlocks derrière la tête nue, sans masquer le front.",
+    "defaultPartIds": [
+      "series02-savanna-boneblade-head",
+      "series02-savanna-boneblade-torso",
+      "series02-savanna-boneblade-pelvis",
+      "series02-savanna-boneblade-upper-arm-back",
+      "series02-savanna-boneblade-upper-arm-front",
+      "series02-savanna-boneblade-forearm-back",
+      "series02-savanna-boneblade-forearm-front",
+      "series02-savanna-boneblade-hand-back",
+      "series02-savanna-boneblade-hand-front",
+      "series02-savanna-boneblade-thigh-back",
+      "series02-savanna-boneblade-thigh-front",
+      "series02-savanna-boneblade-shin-back",
+      "series02-savanna-boneblade-shin-front",
+      "series02-savanna-boneblade-foot-back",
+      "series02-savanna-boneblade-foot-front",
+      "series02-savanna-boneblade-dreads",
+      "series02-savanna-boneblade-neck-wrap",
+      "series02-savanna-boneblade-gauntlet-back",
+      "series02-savanna-boneblade-gauntlet-front",
+      "series02-savanna-boneblade-belt",
+      "series02-savanna-boneblade-knee-back",
+      "series02-savanna-boneblade-knee-front",
+      "series02-savanna-boneblade-greave-back",
+      "series02-savanna-boneblade-greave-front",
+      "series02-savanna-boneblade-trophies"
+    ],
+    "weaponEntryIds": [
+      "user-series02-savanna-boneblade-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series02-savanna-boneblade-head",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series02-savanna-boneblade/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 77.35975,
+        "y": 24.71324,
+        "width": 99.85401,
+        "height": 77.03024
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-torso",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series02-savanna-boneblade/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 78.07299,
+        "y": 76.42336,
+        "width": 100.21064,
+        "height": 118.39833
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-pelvis",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series02-savanna-boneblade/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 84.13556,
+        "y": 155.94995,
+        "width": 87.72888,
+        "height": 107.69969
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-upper-arm-back",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series02-savanna-boneblade/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 52.03962,
+        "y": 89.26173,
+        "width": 51.35349,
+        "height": 70.61105
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-upper-arm-front",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series02-savanna-boneblade/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 152.9635,
+        "y": 89.26173,
+        "width": 48.1439,
+        "height": 70.61105
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-forearm-back",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series02-savanna-boneblade/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 44.90719,
+        "y": 138.11887,
+        "width": 39.22836,
+        "height": 64.54849
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-forearm-front",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series02-savanna-boneblade/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 170.43796,
+        "y": 138.11887,
+        "width": 40.65485,
+        "height": 64.54849
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-hand-back",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series02-savanna-boneblade/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 43.83733,
+        "y": 187.68926,
+        "width": 29.24296,
+        "height": 46.00417
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-hand-front",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series02-savanna-boneblade/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 183.98957,
+        "y": 187.68926,
+        "width": 28.1731,
+        "height": 45.29093
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-thigh-back",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series02-savanna-boneblade/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 75.93326,
+        "y": 179.13034,
+        "width": 38.51512,
+        "height": 98.07091
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-thigh-front",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series02-savanna-boneblade/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 141.55162,
+        "y": 179.13034,
+        "width": 35.66215,
+        "height": 98.07091
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-shin-back",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series02-savanna-boneblade/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 65.59124,
+        "y": 250.09802,
+        "width": 42.79458,
+        "height": 101.63712
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-shin-front",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series02-savanna-boneblade/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 142.26486,
+        "y": 250.09802,
+        "width": 44.22106,
+        "height": 101.63712
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-foot-back",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series02-savanna-boneblade/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 53.82273,
+        "y": 332.8342,
+        "width": 45.29093,
+        "height": 32.45255
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-foot-front",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series02-savanna-boneblade/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 152.25026,
+        "y": 332.8342,
+        "width": 45.64755,
+        "height": 31.73931
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-savanna-boneblade-dreads",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "dreads",
+      "name": "Dreadlocks noirs à bagues et perles",
+      "src": "/assets/user-variants/series02-savanna-boneblade/dreads.png",
+      "bone": "head",
+      "z": 34,
+      "placement": {
+        "x": 75.37693,
+        "y": 20.58,
+        "width": 105.24613,
+        "height": 106.02
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-savanna-boneblade-neck-wrap",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "neck-wrap",
+      "name": "Colliers de perles et crocs",
+      "src": "/assets/user-variants/series02-savanna-boneblade/neck-wrap.png",
+      "bone": "torso",
+      "z": 66,
+      "placement": {
+        "x": 88.95708,
+        "y": 82.14,
+        "width": 78.08584,
+        "height": 61.56
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-savanna-boneblade-gauntlet-back",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "gauntlet-back",
+      "name": "Bracelets empilés arrière",
+      "src": "/assets/user-variants/series02-savanna-boneblade/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 40.50919,
+        "y": 136.21801,
+        "width": 52.7603,
+        "height": 66.26398
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-savanna-boneblade-gauntlet-front",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "gauntlet-front",
+      "name": "Bracelets empilés avant",
+      "src": "/assets/user-variants/series02-savanna-boneblade/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 162.73051,
+        "y": 136.21801,
+        "width": 52.7603,
+        "height": 66.26398
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-savanna-boneblade-belt",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "belt",
+      "name": "Pagne en peau tachetée",
+      "src": "/assets/user-variants/series02-savanna-boneblade/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 88.95708,
+        "y": 162.51,
+        "width": 78.08584,
+        "height": 116.28
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-savanna-boneblade-knee-back",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "knee-back",
+      "name": "Bande de genou arrière",
+      "src": "/assets/user-variants/series02-savanna-boneblade/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 77.07445,
+        "y": 256.56,
+        "width": 42.43796,
+        "height": 34.2
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-savanna-boneblade-knee-front",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "knee-front",
+      "name": "Bande de genou avant",
+      "src": "/assets/user-variants/series02-savanna-boneblade/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 136.48759,
+        "y": 256.56,
+        "width": 42.43796,
+        "height": 34.2
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-savanna-boneblade-greave-back",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "greave-back",
+      "name": "Bandes de cheville arrière",
+      "src": "/assets/user-variants/series02-savanna-boneblade/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 69.01411,
+        "y": 295.20525,
+        "width": 48.37353,
+        "height": 56.0895
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-savanna-boneblade-greave-front",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "greave-front",
+      "name": "Bandes de cheville avant",
+      "src": "/assets/user-variants/series02-savanna-boneblade/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 138.61236,
+        "y": 295.20525,
+        "width": 48.37353,
+        "height": 56.0895
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-savanna-boneblade-trophies",
+      "variantId": "series02-savanna-boneblade",
+      "slot": "trophies",
+      "name": "Crâne gravé — trophée amovible",
+      "src": "/assets/user-variants/series02-savanna-boneblade/trophies.png",
+      "bone": "pelvis",
+      "z": 55,
+      "placement": {
+        "x": 153.46277,
+        "y": 171.06,
+        "width": 47.53051,
+        "height": 47.88
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series02-savanna-boneblade-weapon-1",
+      "label": "Épée d’os à dents latérales · Guerrier de savane à épée osseuse",
+      "family": "sword",
+      "character": "Guerrier de savane à épée osseuse",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series02-savanna-boneblade-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-savanna-boneblade-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-savanna-boneblade-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 8f451d8777a1627ba3c0c839c0a6aa25.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series02-savanna-boneblade-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-savanna-boneblade-weapon-1.png",
+      "width": 110,
+      "height": 938,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 108,
+        "height": 936
+      },
+      "pivot": {
+        "x": 53.9,
+        "y": 131.32000000000002
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 300,
+        "rotationDegrees": -15,
+        "status": "working-placement"
+      },
+      "sha256": "95a32d365538c0dea7dd50e616eae40b690588f23d7f7335e1a385c92281cdf4",
+      "bytes": 145529,
+      "referenceIds": [
+        "series02-savanna-boneblade-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series02-savanna-boneblade",
+    "sourceKitSha256": "0aa33e7dc0a7cf542bfaf91bcbe8d01877fbc51cc20c3300a392a099f84b21e5",
+    "equipmentSources": {},
+    "fullCrop": [
+      28,
+      11,
+      477,
+      970
+    ],
+    "bodyCrop": [
+      517,
+      22,
+      476,
+      959
+    ],
+    "sourceBodySize": [
+      476,
+      959
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 10,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/head.png",
+        "width": 280,
+        "height": 216,
+        "sha256": "eff946ee2b4b8c1b8728c43b8372d1e05f0259778d92411efe96d469cf759ea8",
+        "bytes": 80223,
+        "visiblePixels": 27228,
+        "transparentPixels": 33252,
+        "bounds": [
+          0,
+          0,
+          280,
+          216
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/torso.png",
+        "width": 281,
+        "height": 332,
+        "sha256": "8345fc7d84a739b8c837a76cfe469b76eafaf09f6cf76dd5a8bbcc2644fe33b4",
+        "bytes": 158815,
+        "visiblePixels": 58486,
+        "transparentPixels": 34806,
+        "bounds": [
+          0,
+          0,
+          281,
+          332
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/pelvis.png",
+        "width": 246,
+        "height": 302,
+        "sha256": "85988c647fac47f91fa715ae98e88aa527d53fe647baeaa2e60f78bd40e31cdc",
+        "bytes": 87842,
+        "visiblePixels": 33024,
+        "transparentPixels": 41268,
+        "bounds": [
+          0,
+          0,
+          246,
+          302
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/upper-arm-back.png",
+        "width": 144,
+        "height": 198,
+        "sha256": "cb9f54fdd8e3ff9007c8ecea98ca985821d4561789353851fc00e74be37cab25",
+        "bytes": 43809,
+        "visiblePixels": 15291,
+        "transparentPixels": 13221,
+        "bounds": [
+          0,
+          0,
+          144,
+          198
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/upper-arm-front.png",
+        "width": 135,
+        "height": 198,
+        "sha256": "280445c6b1a292f169f55b43c324a4ae5f79bec595491d4eb75116d793d54823",
+        "bytes": 41032,
+        "visiblePixels": 14046,
+        "transparentPixels": 12684,
+        "bounds": [
+          0,
+          0,
+          135,
+          198
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/forearm-back.png",
+        "width": 110,
+        "height": 181,
+        "sha256": "79bc745f8a371527ed1c823cee1c15c7d30c11160ed039ac16d5fda9847476d2",
+        "bytes": 34111,
+        "visiblePixels": 11679,
+        "transparentPixels": 8231,
+        "bounds": [
+          0,
+          0,
+          110,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/forearm-front.png",
+        "width": 114,
+        "height": 181,
+        "sha256": "48df31287df5e3ae2cfc48b2f29d0d407f03024fd74a293b9559dd93d24482bf",
+        "bytes": 34664,
+        "visiblePixels": 11733,
+        "transparentPixels": 8901,
+        "bounds": [
+          0,
+          0,
+          114,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/hand-back.png",
+        "width": 82,
+        "height": 129,
+        "sha256": "16e76224a3081cdfc8543d20ec72351c265b890d23cc91eb8206c93bbfd5e09c",
+        "bytes": 19787,
+        "visiblePixels": 6285,
+        "transparentPixels": 4293,
+        "bounds": [
+          0,
+          0,
+          82,
+          129
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/hand-front.png",
+        "width": 79,
+        "height": 127,
+        "sha256": "46878b03a87fc4274a223222d7a0219ae90a1ed0fd114cbd8c9c4e2b0adfe55e",
+        "bytes": 18498,
+        "visiblePixels": 5819,
+        "transparentPixels": 4214,
+        "bounds": [
+          0,
+          0,
+          79,
+          127
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/thigh-back.png",
+        "width": 108,
+        "height": 275,
+        "sha256": "d3a3db16fa3a61ff49e141e0d0c68f46ce48dd143064d50c2165d141fc888d48",
+        "bytes": 62958,
+        "visiblePixels": 22986,
+        "transparentPixels": 6714,
+        "bounds": [
+          0,
+          0,
+          108,
+          275
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/thigh-front.png",
+        "width": 100,
+        "height": 275,
+        "sha256": "b073c3071bf44e6839432973198a443f6f19bf90b6fa1f32dd29ab9c33988129",
+        "bytes": 61127,
+        "visiblePixels": 22311,
+        "transparentPixels": 5189,
+        "bounds": [
+          0,
+          0,
+          100,
+          275
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/shin-back.png",
+        "width": 120,
+        "height": 285,
+        "sha256": "a21525cb6711d501307ae0d580da3a5f3eb966d2aded1fa0430f389bb70ce742",
+        "bytes": 60497,
+        "visiblePixels": 21520,
+        "transparentPixels": 12680,
+        "bounds": [
+          0,
+          0,
+          120,
+          285
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/shin-front.png",
+        "width": 124,
+        "height": 285,
+        "sha256": "b0e443dc0d771ad0a2ce0a2ab771eaef27f41d3843af8857956b1abcd9e1c3f3",
+        "bytes": 61320,
+        "visiblePixels": 21648,
+        "transparentPixels": 13692,
+        "bounds": [
+          0,
+          0,
+          124,
+          285
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/foot-back.png",
+        "width": 127,
+        "height": 91,
+        "sha256": "7d83019bf490ae5d50db1f475a8aeb9239949aafc6af2655fa2727ef9603d7b7",
+        "bytes": 21680,
+        "visiblePixels": 7307,
+        "transparentPixels": 4250,
+        "bounds": [
+          0,
+          0,
+          127,
+          91
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/foot-front.png",
+        "width": 128,
+        "height": 89,
+        "sha256": "827e40d04c536ff0e18e0a5ff92d06ae098a8883cceb550158b532a6848e5160",
+        "bytes": 21440,
+        "visiblePixels": 7174,
+        "transparentPixels": 4218,
+        "bounds": [
+          0,
+          0,
+          128,
+          89
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/dreads.png",
+        "width": 299,
+        "height": 309,
+        "sha256": "c890420535bca8aca0fd1bc754993aa9a1a9c2186e61649d6ad08c847f539c1b",
+        "bytes": 142341,
+        "visiblePixels": 50932,
+        "transparentPixels": 41459,
+        "bounds": [
+          0,
+          0,
+          299,
+          309
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/neck-wrap.png",
+        "width": 164,
+        "height": 203,
+        "sha256": "adf038fec6a8cd22e82314859f01e17a88ada2ad20a83af8ddb99cf9b6b3d125",
+        "bytes": 59097,
+        "visiblePixels": 19087,
+        "transparentPixels": 14205,
+        "bounds": [
+          0,
+          0,
+          164,
+          203
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/gauntlet-back.png",
+        "width": 147,
+        "height": 173,
+        "sha256": "317e107a1bb76392eaa4e01b8ec2a3599e959a47cbe77e51e7e8cc827c2961c2",
+        "bytes": 36956,
+        "visiblePixels": 12067,
+        "transparentPixels": 13364,
+        "bounds": [
+          29,
+          11,
+          128,
+          165
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/gauntlet-front.png",
+        "width": 146,
+        "height": 173,
+        "sha256": "96065c3285fff748eda249a0c480521c5b46bfd8ea52fff1e840253e31a75b4d",
+        "bytes": 36231,
+        "visiblePixels": 11880,
+        "transparentPixels": 13378,
+        "bounds": [
+          19,
+          9,
+          117,
+          164
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/belt.png",
+        "width": 188,
+        "height": 313,
+        "sha256": "cba3fa98c16acce108cfe75b617a6508f060b40de67de46763d6d7906cfcbe3e",
+        "bytes": 95816,
+        "visiblePixels": 34203,
+        "transparentPixels": 24641,
+        "bounds": [
+          0,
+          0,
+          188,
+          313
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/knee-back.png",
+        "width": 96,
+        "height": 92,
+        "sha256": "48b5f8f054486ce5c91ea1ee82c2805a8021c775458edfae9effe79c9ea39a61",
+        "bytes": 21026,
+        "visiblePixels": 7193,
+        "transparentPixels": 1639,
+        "bounds": [
+          0,
+          0,
+          96,
+          92
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/knee-front.png",
+        "width": 97,
+        "height": 92,
+        "sha256": "d1178d90a9d340cc9e03d7ed96c3f05a2103d6a775c5b635f8e6f524dd4e87e5",
+        "bytes": 20938,
+        "visiblePixels": 7138,
+        "transparentPixels": 1786,
+        "bounds": [
+          0,
+          0,
+          97,
+          92
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/greave-back.png",
+        "width": 108,
+        "height": 148,
+        "sha256": "d40dac053971187126f508f0cb558083069c11fdf317ccc2160174ba7f17a4b6",
+        "bytes": 29198,
+        "visiblePixels": 10172,
+        "transparentPixels": 5812,
+        "bounds": [
+          12,
+          4,
+          105,
+          144
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/greave-front.png",
+        "width": 107,
+        "height": 146,
+        "sha256": "db3d0b566031e3d36153d08e9845dc11f67a0c02707ce7e0aa7ea6ccfdc9bb77",
+        "bytes": 28295,
+        "visiblePixels": 9789,
+        "transparentPixels": 5833,
+        "bounds": [
+          3,
+          4,
+          95,
+          142
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/trophies.png",
+        "width": 170,
+        "height": 173,
+        "sha256": "61399a6592d9b937ed3218d381ee43733f53948175861c62748236ff2a81d048",
+        "bytes": 61280,
+        "visiblePixels": 20033,
+        "transparentPixels": 9377,
+        "bounds": [
+          0,
+          0,
+          170,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-savanna-boneblade/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "f29038991580539dcd20e0d472965ea0a7989e88795415df7a5b0a4a3fbfdb9f",
+        "bytes": 1479032,
+        "visiblePixels": 580731,
+        "transparentPixels": 992133,
+        "bounds": [
+          175,
+          82,
+          849,
+          1461
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series02-savanna-boneblade-weapon-1.png",
+        "width": 110,
+        "height": 938,
+        "sha256": "95a32d365538c0dea7dd50e616eae40b690588f23d7f7335e1a385c92281cdf4",
+        "bytes": 145529,
+        "visiblePixels": 45835,
+        "transparentPixels": 57345,
+        "bounds": [
+          0,
+          0,
+          110,
+          938
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "series": "series02",
+    "sourceReferenceSha256": "3d07e95f3ac31b62e1d5ec0b0937c3e59ec4cc13ddc98f4b60f410a460e6f55a",
+    "layoutSha256": "7d64a194d825eb2cb753b58f452a443429c4e9f1adc1602f0a6437b4c9cb7dad"
+  }
+}

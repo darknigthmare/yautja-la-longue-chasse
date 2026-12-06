@@ -20,6 +20,7 @@ import {honorForCampaignRankV169} from './systems/honorSourcesV169';
 import MountExpeditionRouteV153,{MountExpeditionPortraitV153} from './MountExpeditionV153';
 import AnimalAppearanceEditor from './AnimalAppearanceEditor';
 import {mountAppearanceArt} from './mountAppearanceArt';
+import {USER_HUNTER_MOUNT_ANIMATIONS} from './userHunterMountAnimations';
 import styles from './MobilityGarage.module.css';
 
 export interface MobilityMountsV153Props {save:SaveGame;mountId:string;allowed:boolean;onCommand?:MountWriterV153;onRideCommand?:MountRideWriterV156;onMessage:(message:string)=>void}
@@ -107,6 +108,7 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
    {mount.proof.kind==='tournament'&&<p data-mount-tournament-victory>Tournoi des Bêtes remporté · {(mount.proof.ticks/60).toFixed(1)} s · {mount.proof.impacts} choc(s).</p>}
    {mount.proof.adoptionMarks!==undefined&&<p data-mount-adoption-receipt={mount.proof.adoptionMarks}>Adopté à l’élevage des Forges · {mount.proof.adoptionMarks} marques</p>}
    {appearanceArt&&<AnimalAppearanceEditor key={mount.id} name={profile.name} sprite={appearanceArt} saved={mount.appearance}
+    ridingVisuals={!terrain?USER_HUNTER_MOUNT_ANIMATIONS:undefined}
     disabled={!can||!!state.session||!!rides.active}
     onSave={appearance=>order({type:'customize',mountId:mount.id,appearance})}/>}
    <dl className={styles.metrics}><div><dt>BOND</dt><dd data-mount-bond={mount.bond}>{mount.bond} / 100</dd></div><div><dt>Fatigue</dt><dd data-mount-fatigue={mount.fatigue}>{mount.fatigue} / 100</dd></div><div><dt>Blessures</dt><dd data-mount-injury={mount.injury}>{mount.injury} / 100</dd></div><div><dt>Séances</dt><dd>{mount.sessions}</dd></div></dl>

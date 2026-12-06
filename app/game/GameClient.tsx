@@ -1,4 +1,6 @@
 "use client";
+import ProducedArsenalSection from "./ProducedArsenalSection";
+import { equipProducedArsenal, producedArsenalById, producedArsenalVisualFor, type ProducedArsenalVisual } from "./producedArsenal";
 import { LastLooksContext } from "./LastLooksContext";
 import { advanceLook, type LookChange } from "./systems/lastLooks";
 import stationStyles from "./StationReadouts.module.css";
@@ -87,6 +89,7 @@ import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
+import { hunterAppearanceHasMask } from "./userHunterVariants";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
   DREAD_TINT_OPTIONS, MASK_OPTIONS,
@@ -4707,6 +4710,41 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     [persist, playSound, save],
   );
 
+  const selectProducedArsenal = useCallback((modelId: string): boolean => {
+    if (!sessionAliveRef.current || screen !== "armory" || settingsOpen ||
+      campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue ||
+      !!pendingTrophyCommitRef.current || !!pendingSocialWriteRef.current ||
+      !!pendingTerminalRunRef.current || !!nurseryWriteAttemptRef.current) return false;
+    const choice = equipProducedArsenal(saveRef.current, modelId);
+    if (!choice.ok) {
+      setToast(choice.failure === "capacity-exceeded"
+        ? "Cette combinaison dépasse l’emport de l’armure. Choisis une armure plus adaptée ou un équipement plus léger."
+        : choice.failure === "locked" ? "Cette famille d’armes n’est pas encore débloquée."
+          : "Ce modèle n’est plus disponible dans l’arsenal.");
+      return false;
+    }
+    const result = commitHunterCustomizationV146({
+      current: saveRef.current,
+      expectedOwnerCreatedAt: entry.ownerCreatedAt,
+      apply: current => { const selection = equipProducedArsenal(current, modelId); return selection.ok ? selection.save : null; },
+      write: next => writeSaveWithStatus(next),
+      reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
+    });
+    if (!result.ok) {
+      if (result.failure !== "refused") setSaveFailure(result.failure);
+      setToast("L’équipement n’a pas pu être enregistré. Vérifie la sauvegarde, puis réessaie.");
+      return false;
+    }
+    saveRef.current = result.save;
+    setSave(result.save);
+    setSaveFailure(null);
+    setSelectedCatalogueEntryId(null);
+    setToast(`${producedArsenalById(modelId)?.label ?? "Équipement"} équipé et enregistré.`);
+    void playSound("select");
+    return true;
+  }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
+    entry.ownerCreatedAt, playSound]);
+
   const selectGear = useCallback(
     (gearId: GearId) => {
       if (!save.inventory.unlockedGearIds.includes(gearId)) return;
@@ -4917,7 +4955,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }), biomaskId === null ? "Biomask retiré." : "Biomask équipé.");
     if (!committed) return;
     setSelectedCatalogueEntryId(null);
-    setPreviewMaskWorn(saveRef.current.appearance.biomaskId !== null);
+    setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
   }, [commitCustomizationV146]);
 
   const confirmHunterLook = useCallback((appearance: HunterAppearance, field: HunterLookField) => {
@@ -4930,6 +4968,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       appearance: applyHunterLookChoice(current.appearance, field, appearance[field]),
     }), "Apparence enregistrée.")) {
       setSelectedCatalogueEntryId(null);
+      if (field === "userVariant") setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
     }
   }, [commitCustomizationV146, equipBiomask, updateAppearance]);
 
@@ -5003,7 +5042,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     (loadout: Loadout, appearance: HunterAppearance) => {
       setSelectedCatalogueEntryId(null);
       const persisted = persist({ ...save, loadout, appearance });
-      setPreviewMaskWorn(persisted.appearance.biomaskId !== null);
+      setPreviewMaskWorn(hunterAppearanceHasMask(persisted.appearance));
       setToast(
         persisted.appearance.presetId === appearance.presetId
           ? "Configuration de chasse chargée."
@@ -5027,7 +5066,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         appearance,
         loadout,
       });
-      setPreviewMaskWorn(appearance.biomaskId !== null);
+      setPreviewMaskWorn(hunterAppearanceHasMask(appearance));
       const exactKit =
         persisted.loadout.armorId === loadout.armorId &&
         loadout.weaponIds.every((id) =>
@@ -5072,7 +5111,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         appearance,
         loadout: referenceLoadout,
       });
-      setPreviewMaskWorn(appearance.biomaskId !== null);
+      setPreviewMaskWorn(hunterAppearanceHasMask(appearance));
       const exactKit =
         persisted.loadout.armorId === referenceLoadout.armorId &&
         referenceLoadout.weaponIds.every((id) =>
@@ -6766,14 +6805,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <div className="loadout-rig-stage">
                   <HunterRigPreview
                     className="loadout-rig"
+                    framing="contain"
                     appearance={save.appearance}
                     armorId={save.loadout.armorId}
                     weaponIds={save.loadout.weaponIds}
                     gearIds={save.loadout.gearIds}
-                    size="min(78%, 390px)"
+                    size="100%"
                     facing={previewFacing}
                     maskWorn={
-                      previewMaskWorn && save.appearance.biomaskId !== null
+                      previewMaskWorn && hunterAppearanceHasMask(save.appearance)
                     }
                     gauntletOpen={previewGauntletOpen}
                     gauntletVariantId={hunterGauntlet.equippedId}
@@ -6785,7 +6825,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   maskWorn={previewMaskWorn}
                   facing={previewFacing}
                   onFacing={togglePreviewFacing}
-                  maskAvailable={save.appearance.biomaskId !== null}
+                  maskAvailable={hunterAppearanceHasMask(save.appearance)}
                   gauntletOpen={previewGauntletOpen}
                   bladesExtended={previewBladesExtended}
                   aiming={previewAiming}
@@ -6848,6 +6888,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               gamepadButtons={conservationPadButtonsV112} onClose={menuBack}
                   disabled={settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy} onAction={performConservationActionV112}/>
                 <p>Emport de l’armure : {capacityForArmorV112(save.loadout.armorId).massKg} kg / {capacityForArmorV112(save.loadout.armorId).volumeUnits} volumes. Au maximum : déplacement −32 %, saut −16 %, effort d’escalade +60 %, bruit +80 %. Une partie trop lourde reste sur la proie.</p>
+                <ProducedArsenalSection save={save} onEquip={selectProducedArsenal}
+                  disabled={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy} />
                 <ArmorySection title="Armes de chasse">
                   {WEAPONS.map((weapon) => {
                     const unlocked =
@@ -6867,6 +6909,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                         type={weapon.attackType}
                         name={weapon.name}
                         description={weapon.description}
+                        producedVisual={producedArsenalVisualFor(save.appearance, weapon.id)}
                         stats={[
                           `DMG ${Math.round(effectiveWeapon.damage)}`,
                           `PORTÉE ${Math.round(effectiveWeapon.rangePx)}`,
@@ -6889,7 +6932,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                                 V6_PLASMA_CASTER_ASSEMBLY.articulatedArmId,
                                 V6_PLASMA_CASTER_ASSEMBLY.cannonId,
                               ]
-                            : [V6_WEAPON_VISUAL_BY_ID[weapon.id]]
+                            : [V6_WEAPON_VISUAL_BY_ID[weapon.id]].filter((id): id is V6VisualId => id !== undefined)
                         }
                       />
                     );
@@ -7001,7 +7044,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <button type="button" className="alien-button" onClick={() => { setSelectedMission(MISSIONS.find(mission => mission.id === "jungle-vey")!); setBriefingAtAirlock(true); setNewGamePhase("briefing"); setScreen("briefing"); }}>Confirmer le chasseur et ouvrir le premier briefing</button>
               <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button>
             </section>}
-            <HunterLookBasics trainingPreview={usesHomeworldYouthAppearanceV69(save)}
+            <HunterLookBasics loadout={save.loadout} trainingPreview={usesHomeworldYouthAppearanceV69(save)}
               appearance={save.appearance}
               skinOptions={SKIN_OPTIONS}
               armorName={selectedArmor.name}
@@ -7051,7 +7094,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 if (!applied) return;
                 setSelectedCatalogueEntryId(null);
                 if (variant.native?.field === "biomaskId") {
-                  setPreviewMaskWorn(saveRef.current.appearance.biomaskId !== null);
+                  setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
                   setPreviewViewV180("right");
                 }
               }}
@@ -7116,6 +7159,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     size="min(88%, 440px)"
                   /> : <HunterRigPreview
                     className="customization-rig"
+                    framing="contain"
                     previewBodyBuildV186={previewBodyBuildV186}
                     heavyWearV146={save.customizationV146?.heavyWear}
                     appearance={draftChromaticsV114
@@ -7124,10 +7168,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     armorId={save.loadout.armorId}
                     weaponIds={save.loadout.weaponIds}
                     gearIds={save.loadout.gearIds}
-                    size="min(88%, 440px)"
+                    size="100%"
                     facing={previewFacing}
                     maskWorn={
-                      previewMaskWorn && (draftAppearanceV146 ?? save.appearance).biomaskId !== null
+                      previewMaskWorn && hunterAppearanceHasMask(draftAppearanceV146 ?? save.appearance)
                     }
                     gauntletOpen={previewGauntletOpen}
                     gauntletVariantId={hunterGauntlet.equippedId}
@@ -7139,7 +7183,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   maskWorn={previewMaskWorn}
                   facing={previewFacing}
                   onFacing={togglePreviewFacing}
-                  maskAvailable={(draftAppearanceV146 ?? save.appearance).biomaskId !== null}
+                  maskAvailable={hunterAppearanceHasMask(draftAppearanceV146 ?? save.appearance)}
                   gauntletOpen={previewGauntletOpen}
                   bladesExtended={previewBladesExtended}
                   aiming={previewAiming}
@@ -8485,6 +8529,7 @@ function EquipmentCard({
   upgradeQuote,
   onUpgrade,
   visualIds = [],
+  producedVisual,
 }: {
   type: string;
   name: string;
@@ -8497,6 +8542,7 @@ function EquipmentCard({
   upgradeQuote: UpgradeQuote;
   onUpgrade: () => void;
   visualIds?: readonly V6VisualId[];
+  producedVisual?: ProducedArsenalVisual | null;
 }) {
   const upgradeState =
     upgradeQuote.nextLevel === null
@@ -8517,7 +8563,10 @@ function EquipmentCard({
       style={{ display: "flex", flexDirection: "column" }}
     >
       <p className="equipment-type">{type}</p>
-      {visualIds.length > 0 ? (
+      {producedVisual ? <div className="equipment-card-visuals" aria-hidden="true">
+        <img src={producedVisual.src} alt="" width={producedVisual.width} height={producedVisual.height}
+          loading="lazy" decoding="async" style={{ width: "100%", height: 128, objectFit: "contain" }} />
+      </div> : visualIds.length > 0 ? (
         <div className="equipment-card-visuals" aria-hidden="true">
           {visualIds.map((visualId) => (
             <V6AtlasSprite key={visualId} id={visualId} decorative />
