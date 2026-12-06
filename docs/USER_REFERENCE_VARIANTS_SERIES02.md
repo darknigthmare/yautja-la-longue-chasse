@@ -8,7 +8,9 @@ Au 6 décembre 2026, la livraison comprend **17 personnages modulaires**, **255 
 
 Le catalogue complet, séries précédentes comprises, contient **46 personnages, 1 354 pièces, 114 modèles d’armes et 133 PNG d’armes**. Les 15 images de montures sont dans un catalogue distinct et ne gonflent pas le nombre de pièces portées par les chasseurs. Le corps modulaire Radiant reste manquant.
 
-La création utilise `image_gen` intégré. Les PNG natifs, prompts et références sont conservés dans `production/user-variants-series02/`. L’exporteur de jeu réalise ensuite les découpes, les repères d’articulation et la composition des pièces demandées. Les images natives ne constituent pas des fichiers d’animation complets.
+La création utilise `image_gen` intégré. Les PNG natifs, prompts et références sont conservés dans `production/user-variants-series02/`. L’exporteur de jeu réalise ensuite les découpes, les repères d’articulation et la composition des pièces demandées. Les études fixes restent distinctes des nouveaux cycles de monture décrits ci-dessous.
+
+La continuation des gabarits et des montures ajoute **30 assemblages équipés des six corps d’origine**, **96 découpes d’armure utilisées par le jeu**, **78 découpes accessoires de contrôle** et **36 poses de monture** réparties en six cycles. Ces sorties ont leurs catalogues séparés ; elles n’augmentent pas artificiellement le nombre de personnages ou de pièces des variantes de références.
 
 ## Utilisation dans le jeu
 
@@ -17,6 +19,9 @@ La création utilise `image_gen` intégré. Les PNG natifs, prompts et référen
 3. Choisir une pièce pour la remplacer par une pièce compatible, ou retirer un équipement amovible. Les corps restent complets ; un masque retiré laisse la tête en place.
 4. Comparer l’assemblage avec la référence utilisateur. Pour les deux cavaliers, **Étude de monture**, puis **Élément de la monture**, permet de consulter chacun des PNG séparés.
 5. Équiper les armes associées depuis l’arsenal. Le choix de personnage ne débloque ni n’équipe automatiquement ces armes : les règles d’inventaire et de progression restent actives.
+6. Ouvrir **Animations montées** pour comparer les deux montures avec le personnage sélectionné ou chacun des six gabarits d’origine : repos, pas, course, montée, descente, réaction au choc, pause et changement de sens.
+
+Dans la fiche d’une monture terrestre déjà disponible, **Personnaliser → Habillage de la chevauchée** permet de choisir l’un des deux ensembles animés avant le départ. La chevauchée V156 utilise ensuite sa vitesse et ses chocs réels pour piloter cet assemblage. Le choix est enregistré par la personnalisation existante de l’animal ; il ne crée pas de nouvelle espèce ni de déblocage.
 
 Les sélections utilisent la sauvegarde existante, `appearance.userVariant.partOverrides`. Les collections de masques et d’équipements indépendants ne créent pas de personnage. Les pièces Radiant se choisissent sur une variante utilisateur active ; leur étude équipée est un lien de comparaison fixe, pas un preset anatomique. Les armes associées au personnage et aux collections accessoires sélectionnées sont listées ensemble, sans doublons. Les mêmes pièces sont consommées par le portrait articulé, le monde natal et le rendu de mission. Les règles de jeunesse et les replis sur l’apparence historique en cas d’image indisponible sont conservés.
 
@@ -52,11 +57,23 @@ Les masques autonomes sont : Gryphon, Abductor, Guyver I/II/III, mâchoires A/B/
 
 La collection conserve la référence originale et une étude équipée fixe. Elle n’ajoute ni corps générique de remplacement, ni preset jouable Radiant. L’équipement de cette collection passe par le système des variantes utilisateur ; cette livraison n’introduit pas de sélection de ces accessoires directement sur les six corps natifs.
 
-## Calage des gabarits d’origine
+## Assemblages équipés des six gabarits d’origine
 
-Les six morphologies natives — `classic`, `elder`, `super`, `feral`, `huntress`, `young` — utilisent désormais un calage partagé pour leurs plaques de torse, ceintures, cuissards, genouillères et brassards. Les largeurs suivent la silhouette du corps ; les genouillères sont recentrées sur la rotule visible. Les pièces attachées aux membres conservent leur longueur et suivent leur os pendant les poses.
+Les six morphologies natives — `classic`, `elder`, `super`, `feral`, `huntress`, `young` — gardent leurs corps et leurs 90 segments d’origine, sans réécriture. Pour chaque corps, les équipements sont d’abord composés dans son repère de 256 × 384 pixels. Les calques sont ensuite exportés et découpés avec leur position exacte, puis réassemblés pour comparer le résultat à l’assemblage équipé.
 
-`hunterNativeEquipmentFit.ts` est consommé par l’aperçu articulé, le Canvas de chasse et le monde natal. Les **17 combinaisons morphologie/corpulence existantes** ont été contrôlées dans l’aperçu V186, qui conserve son rôle de mise à l’échelle 2D de l’assemblage. Il ne s’agit pas de 17 nouveaux corps ni d’un nouveau remodelage en mission. Les mesures, comparaisons avant/après et limites des contrôles sont dans [le rapport des gabarits natifs](qa/native-equipment-20261206/README.md).
+Les cinq styles d’armure donnent **30 masters équipés**. Les quatre plastrons et quatre épaulières permettent aussi les **16 mélanges par gabarit**, avec les couvertures scout et complète. Les **96 PNG d’armure dédiés** couvrent plastrons, épaulières, ceinture, brassard, cuissard, genouillère et les deux côtés des grèves. L’aperçu articulé, le Canvas de chasse, le monde natal et le cavalier monté les consomment avec leur placement enregistré. Les anciennes matrices restent dans la recette de production ; elles ne sont pas appliquées une seconde fois aux images découpées.
+
+Les gantelets, boîtier et lames de poignet, ainsi que les sept éléments solides du canon d’épaule, disposent de **78 découpes accessoires et 12 vues équipées de contrôle**. Leurs mécanismes articulés et variantes de catalogue conservent leurs contrats existants. Les masques, dreadlocks, armes, gadgets et trophées sont inventoriés ; chaque couleur n’est pas présentée comme une nouvelle tenue.
+
+Les **17 combinaisons morphologie/corpulence existantes** restent des aperçus V186 de mise à l’échelle 2D de l’assemblage. Les nouveaux masters portent sur les six corps natifs ; ils ne créent pas 17 anatomies supplémentaires. Voir [le rapport des masters, découpes et contrôles](../production/native-outfits-20261206/README.md) et [la comparaison corps → tenue → découpes → réassemblage](../production/native-outfits-20261206/composition-extraction-proof.png). Le [premier calage des gabarits](qa/native-equipment-20261206/README.md) reste conservé comme historique.
+
+## Animations des montures et du cavalier
+
+Le rhinocéros blindé et la monture biomécanique ont chacun **six poses de repos, six de marche et six de course**, produites avec leur équipement et une selle vide. Les sources, prompts, repères et exports sont dans [le dossier des animations](../production/mount-animations-20261206/README.md). Ces 36 poses dessinées sont distinctes des 15 exports fixes historiques.
+
+Chaque frame porte les repères du sol, de l’assise, des deux mains et des deux pieds. Le cavalier conserve son squelette et ses pièces modulaires ; les rotations des membres suivent ces appuis sans étirer les segments. Le rendu sépare les membres éloignés et proches autour de la monture et des pixels visibles de la selle. Les deux orientations reflètent le même assemblage enregistré.
+
+La montée, la descente et la réaction au choc du cavalier sont des poses calculées sur le rig, pas trois nouvelles planches dessinées de la monture. La chevauchée existante conserve ses transactions de sauvegarde, sa fatigue, ses blessures et ses règles. L’atelier permet de vérifier les transitions ; aucune nouvelle IA ou animation de combat propre aux montures n’est ajoutée.
 
 ## Fidélité et reconstructions
 
@@ -68,7 +85,7 @@ Limites spécifiques conservées :
 
 - **Noir et rouge :** la première demande de sous-corps a été refusée. La version admise porte une sous-tenue couvrante. L’assemblage montre davantage de tissu aux bras et cuisses que la référence équipée ; ce modèle demeure provisoire sur ce point. Aucun corps d’une autre variante n’a été substitué.
 - **Bleu acier à cornes :** l’armature cachée est mécanique et entièrement couverte, après un refus de la demande anatomique initiale. La référence ne documente pas ce qui se trouve sous l’armure. Les armes visibles étant tronquées, aucun fusil entier n’a été inventé.
-- **Cavaliers :** les poses debout sont reconstituées. Les montures, selles et bardages disposent maintenant de PNG indépendants inspectables. Leurs poses et perspectives diffèrent légèrement sur les planches : les pivots sont des repères locaux d’images, pas des articulations de rig monté. Aucun montage jouable, cycle d’animation ou comportement d’IA de monture n’est ajouté.
+- **Cavaliers :** les poses debout sont reconstituées. Les 15 composants fixes gardent leurs pivots locaux et leurs différences de perspective. Les nouveaux cycles utilisent un catalogue séparé avec des contacts par frame ; leurs mouvements, leurs surfaces cachées et leurs prises sont interprétés à partir de références fixes. Le montage animé est raccordé à la chevauchée terrestre existante comme habillage choisi, sans nouvelle IA ni nouvelle espèce.
 - **Marques rouges :** le corps et les équipements asymétriques ont été produits dans la continuation du 6 décembre. Le visage découvert, le dos et les surfaces masquées restent reconstruits ; la fidélité des petits détails n’est pas certifiée.
 - **Radiant :** l’étude fixe reconstitue les jambes basses et des pieds bottés peu documentés par la référence. Elle ne sert pas de source anatomique. Le nouveau refus du corps sans équipement et les sorties d’accessoires effectivement reçues sont consignés séparément.
 - **Predator Skull :** la vue frontale, les reliefs et la patine sont reconstruits à partir d’un dessin en trois quarts. Son alpha et son calage sont contrôlés, sa fidélité 1:1 reste à valider.
@@ -77,13 +94,13 @@ Limites spécifiques conservées :
 - **Archer :** le drapé d’épaule et la cape sont séparés du plastron, pour garder le torse visible. Certaines protections de mollets générées diffèrent des sangles de la figure équipée. Le calage de corde/flèche de son arc reste un repère de travail.
 - **Biomécanique :** les dreadlocks derrière le cou éliminent une démarcation rectiligne de composition, mais réduisent les mèches visibles devant les épaules.
 - **PREY masqué :** les dreadlocks sont plus longs et plus denses que la petite référence ; son visage découvert est reconstitué.
-- Les poses du rig sont calculées depuis les articulations existantes. Elles ne constituent pas de nouvelles séries de frames dessinées de marche, attaque ou défaite.
+- Les poses des personnages sont calculées depuis leurs articulations existantes. Elles ne constituent pas de nouvelles séries dessinées de marche, attaque ou défaite du chasseur. Les 36 poses dessinées des deux montures sont comptées séparément.
 
 ## Éléments absents
 
 Le **corps modulaire du chasseur Radiant** reste absent : la demande comprenant son corps sans équipement a été refusée à nouveau pendant cette continuation. Ses 13 équipements, ses deux armes et son étude équipée fixe sont disponibles. Le chasseur aux marques rouges et le masque Predator Skull ont, eux, une sortie réelle enregistrée ; leurs anciens refus restent dans l’historique de production.
 
-L’état courant se trouve dans `production/user-variants-series02/missing-assets.json`. Les animations de montures et du masque Falmer, les anatomies découvertes noir-rouge et mécanique bleu acier, ainsi que l’arme complète tronquée sur la référence bleu acier restent également hors des sorties achevées.
+L’état courant se trouve dans `production/user-variants-series02/missing-assets.json`. Les animations de combat spécifiques des montures et du masque Falmer, les anatomies découvertes noir-rouge et mécanique bleu acier, ainsi que l’arme complète tronquée sur la référence bleu acier restent hors des sorties achevées. Les cycles de repos, marche et course des montures sont désormais produits ; leur fidélité artistique 1:1 reste à valider.
 
 ## Pipeline et conservation des versions précédentes
 
@@ -104,10 +121,15 @@ python scripts/register-series02-skull.py --check
 python scripts/export-user-mount-parts-series02.py --check
 python scripts/build-produced-arsenal-manifest.py --check
 node --experimental-strip-types --test tests/user-hunter-variants.test.mjs tests/user-hunter-variants-series02.test.mjs
+node scripts/build-native-outfits.mjs
+python production/mount-animations-20261206/export.py --check
+node --experimental-strip-types --test tests/hunter-native-outfits.test.mjs tests/mounted-hunter-animations.test.mjs
 ```
 
 ## Preuves
 
 Les preuves historiques des 16 premiers personnages restent dans `production/user-variants-series02/runtime-support/`. La continuation est documentée dans [le rapport du 6 décembre](../production/user-variants-series02/continuation-20261206/README.md), avec les captures du nouveau chasseur, des accessoires et des armes, les contrôles de sauvegarde et de reprise après erreur de chargement. Les composants de monture ont leur [rapport dédié](../production/user-variants-series02/mounts/PARTS.md).
+
+La reprise demandée pour les six gabarits et les animations a ses propres preuves dans [les masters natifs](../production/native-outfits-20261206/README.md) et [les animations montées](../production/mount-animations-20261206/README.md). Les comptes et preuves de la première continuation restent historiques.
 
 Les contrôles portent sur les fichiers et scénarios identifiés, pas sur l’intégralité de la campagne ni sur une certification artistique humaine. Les sorties conservent le statut `generated-unvalidated`.

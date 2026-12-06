@@ -7027,7 +7027,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <button type="button" className="alien-button" onClick={() => { setSelectedMission(MISSIONS.find(mission => mission.id === "jungle-vey")!); setBriefingAtAirlock(true); setNewGamePhase("briefing"); setScreen("briefing"); }}>Confirmer le chasseur et ouvrir le premier briefing</button>
               <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button>
             </section>}
-            <HunterLookBasics trainingPreview={usesHomeworldYouthAppearanceV69(save)}
+            <HunterLookBasics loadout={save.loadout} trainingPreview={usesHomeworldYouthAppearanceV69(save)}
               appearance={save.appearance}
               skinOptions={SKIN_OPTIONS}
               armorName={selectedArmor.name}

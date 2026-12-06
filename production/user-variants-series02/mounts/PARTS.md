@@ -1,5 +1,7 @@
 # Montures série 02 — composants séparés
 
+> Ce rapport décrit les **15 exports fixes historiques**. La continuation qui ajoute les cycles de repos, marche et course ainsi que le cavalier modulaire possède son [rapport séparé](../../mount-animations-20261206/README.md). Les limites du présent export ne décrivent pas ce nouveau catalogue animé.
+
 Les deux planches existantes sont maintenant exportées en **15 PNG transparents** :
 
 | Source | Corps sans cavalier | Équipements | Vues montées complètes | Total |

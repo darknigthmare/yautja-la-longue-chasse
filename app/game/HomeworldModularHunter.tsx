@@ -15,12 +15,12 @@ import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from "./hunterPaletteFiltersV114";
 import type { HunterBodyMorphId, DreadStyleId, HunterAppearance, ArmorId, WeaponId, GearId } from "./types";
 import type { HunterBodyPartId } from "./hunterVisuals";
-import { hunterBodyFullPath, hunterBodyPartPath, hunterBodyPartPlacement, hunterDreadPath, hunterArmorPath, hunterMaskRigPath, hunterMaskRigPlacement, HUNTER_ASSET_ROOT_V3, HUNTER_BODY_PART_IDS, hunterArmorPlate, HUNTER_EQUIPMENT_V3, hunterWristbladeRegistrationMatrix, hunterShoulderPlateMatrixV145, hunterGreaveMatrixV145, HUNTER_ARMOR_KEEP_CLIP_V145 } from "./hunterVisuals";
+import { hunterBodyFullPath, hunterBodyPartPath, hunterBodyPartPlacement, hunterDreadPath, hunterMaskRigPath, hunterMaskRigPlacement, HUNTER_ASSET_ROOT_V3, HUNTER_BODY_PART_IDS, hunterArmorPlate, HUNTER_EQUIPMENT_V3, hunterWristbladeRegistrationMatrix } from "./hunterVisuals";
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 import { hunterBodyPartColorV62, hunterBodyPartClipCssV62 } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
 import { solveHunterRig } from "./hunterRig";
-import { hunterNativeEquipmentMatrix } from "./hunterNativeEquipmentFit";
+import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
 
 /** Same authored skull socket and strand placement used by HunterRigPreview, at rest. */
 export const HOMEWORLD_DREAD_ROOT = { x: 143, y: 43, canvasWidth: 256, canvasHeight: 384 } as const;
@@ -188,23 +188,18 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
         </span>;
       })()}
       {showArmor && homeworldArmorSlotsV114(appearance, armorId).map(plate => {
-        const path = hunterArmorPath(plate.id);
-        // V145 registration: shoulder mirrored onto the deltoid, greaves widened
-        // under the knee and repeated on the back shin.
-        const fit = plate.shoulder ? hunterShoulderPlateMatrixV145(morphId)
-          : plate.greave ? hunterGreaveMatrixV145(morphId, plate.id === "shin" ? "shin" : "thigh-lower", plate.greave)
-            : hunterNativeEquipmentMatrix(morphId, plate.id);
-        const keep = HUNTER_ARMOR_KEEP_CLIP_V145[plate.id]?.[0];
-        const clipPath = keep ? `inset(${keep[1] / 384 * 100}% ${(256 - keep[0] - keep[2]) / 256 * 100}% ${(384 - keep[1] - keep[3]) / 384 * 100}% ${keep[0] / 256 * 100}%)` : undefined;
+        const { src: path, placement } = hunterNativeArmorAsset(morphId, plate.id, plate.greave);
         const far = plate.greave === "back";
         const filter = HUNTER_ARMOR_FILTERS_V114[appearance?.armorTintId ?? "bronze"] + (far ? " brightness(.72)" : "");
-        const plateLayer = (zIndex: number, key: string) => <span key={key} data-homeworld-layer="armor" data-armor-module={plate.id}
-          style={{ ...imageStyle, zIndex, transformOrigin: fit ? "0 0" : undefined, transform: fit ? restMatrixCss(fit) : undefined }}>
+        const plateLayer = (zIndex: number, key: string) => <span key={key} data-homeworld-layer="armor" data-armor-module={plate.id} data-native-armor-source={path}
+          style={{ ...imageStyle, zIndex }}>
           <ChromaticSurfaceV113 appearance={appearance} channel="armor" piece={far ? hunterFarGreaveColorPieceV178(appearance) : pieceForArmorSlotV146(plate.id)} maskPath={path}
-            style={{ ...imageStyle, clipPath }} baseFilter={filter}
-            base={<img alt="" draggable={false} src={path} style={{ ...imageStyle, clipPath, filter }} />} />
+            placement={placement} materialInRigFrame style={imageStyle} baseFilter={filter}
+            base={<img alt="" draggable={false} src={path} style={{ ...imageStyle, inset: "auto", filter,
+              left: `${placement.x / 256 * 100}%`, top: `${placement.y / 384 * 100}%`,
+              width: `${placement.width / 256 * 100}%`, height: `${placement.height / 384 * 100}%` }} />} />
           {plate.id === hunterArmorPlate(appearance, "chest") &&
-            <DecalSurfaceV133 appearance={appearance} zone="armor" maskPath={path} style={imageStyle} />}
+            <DecalSurfaceV133 appearance={appearance} zone="armor" maskPath={path} placement={placement} style={imageStyle} />}
         </span>;
         const id = plate.id + (far ? "-far" : "");
         if (!plate.wrap) return plateLayer(plate.z, id);

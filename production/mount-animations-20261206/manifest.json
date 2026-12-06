@@ -1,0 +1,5114 @@
+{
+  "schemaVersion": 1,
+  "artStatus": "generated-unvalidated",
+  "layout": "production/mount-animations-20261206/registrations.json",
+  "layoutSha256": "d155fad7e86921a1582b2b1f169403d934a521a4fda0c224f1fcc73f2e3d645e",
+  "exporter": "production/mount-animations-20261206/export.py",
+  "exporterSha256": "f26e709cc5521d7257d61fcf451c12c15a2930b760d5910b0d102bd36ff9273d",
+  "pipeline": "native drawn frame extraction; alpha thresholds; integer translation; optional binary pixel partition; no rotation, scaling, warp, or painted pixels",
+  "sourceRgbRetainedUnchanged": true,
+  "contacts": "authored-interpreted; image-plane contacts, not measured skeleton or hidden anatomy",
+  "artisticValidation": "pending-human-review",
+  "partialExport": false,
+  "mounts": [
+    {
+      "id": "series02-rhino-rider",
+      "references": [
+        {
+          "path": "production/user-variants-series02/source/123b10ea60fe83ad955102ff72bdc8fa.webp",
+          "sha256": "f219949626399a8fd74168b5c20c58da24d1f0a5b7fb1c1e1cc8a0670047dc33",
+          "role": "original-user-reference",
+          "bytes": 93788
+        },
+        {
+          "path": "public/assets/user-variants/series02-rhino-rider/mount-parts/mounted-study.png",
+          "sha256": "8ae99d40f0c79afd3e922288888648d43b55b6c7a9236d02cf0524c8458a017a",
+          "role": "preserved-mounted-study",
+          "bytes": 804772
+        },
+        {
+          "path": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit.png",
+          "sha256": "04e496454f7ef29fd9b09b87e7dde25187815cd7d498765e54c032b402ccc36a",
+          "role": "preserved-equipment-kit",
+          "bytes": 2573177
+        }
+      ],
+      "frameWidth": 640,
+      "frameHeight": 768,
+      "riderScale": 1.12,
+      "ground": {
+        "x": 320,
+        "y": 736
+      },
+      "scale": 1,
+      "resampled": false,
+      "clips": [
+        {
+          "id": "idle",
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-rhino-rider-idle.png",
+            "sha256": "a542f20d5217b63cb3282c7eb2b7daa0da441abc042929c8c45fd6a0836ff87e",
+            "role": "native-imagegen-output",
+            "bytes": 2704724,
+            "width": 1536,
+            "height": 1024
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-rhino-rider-idle.txt",
+            "sha256": "0ea77fbc91a84910c5552bdeedc3d1c09e7e9a0409f26e8e9342a0644aece1d4",
+            "role": "exact-generation-prompt",
+            "bytes": 2727
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Échelle native conservée. Translation entière vers le sol partagé ; repère du sol pris sur un appui visible de chaque pose.",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                58,
+                19,
+                454,
+                483
+              ],
+              "sourceAlphaBounds": [
+                58,
+                19,
+                454,
+                484
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 254
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 115
+                },
+                "handBack": {
+                  "x": 262,
+                  "y": 102
+                },
+                "handFront": {
+                  "x": 285,
+                  "y": 97
+                },
+                "footBack": {
+                  "x": 283,
+                  "y": 237
+                },
+                "footFront": {
+                  "x": 194,
+                  "y": 253
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 369
+                },
+                "handBack": {
+                  "x": 326,
+                  "y": 356
+                },
+                "handFront": {
+                  "x": 349,
+                  "y": 351
+                },
+                "footBack": {
+                  "x": 347,
+                  "y": 491
+                },
+                "footFront": {
+                  "x": 258,
+                  "y": 507
+                }
+              },
+              "visiblePixels": 118580,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Appui complet, tête basse et selle au repos.",
+              "registeredTransparentPixels": 371985,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-01.png",
+                "sha256": "10553f7147420a8b17023b5b05550b632814c07984f06087ee0c8a22b71a834a",
+                "bytes": 378375
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    124
+                  ],
+                  [
+                    257,
+                    99
+                  ],
+                  [
+                    273,
+                    84
+                  ],
+                  [
+                    294,
+                    84
+                  ],
+                  [
+                    312,
+                    100
+                  ],
+                  [
+                    321,
+                    113
+                  ],
+                  [
+                    291,
+                    115
+                  ],
+                  [
+                    263,
+                    128
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-01-foreground.png",
+                "sha256": "580960780762d1de1c8fbfdc915ebf2441542fb640375f494d4f7bc3bea39bc4",
+                "bytes": 11867,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "33a6cbe3a0056d50c6679a8e26a8739ac477ea06ba994fa83e890f40accbb3b7"
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                62,
+                16,
+                455,
+                483
+              ],
+              "sourceAlphaBounds": [
+                61,
+                15,
+                455,
+                484
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 254
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 108
+                },
+                "handBack": {
+                  "x": 262,
+                  "y": 95
+                },
+                "handFront": {
+                  "x": 285,
+                  "y": 90
+                },
+                "footBack": {
+                  "x": 283,
+                  "y": 230
+                },
+                "footFront": {
+                  "x": 194,
+                  "y": 246
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 362
+                },
+                "handBack": {
+                  "x": 326,
+                  "y": 349
+                },
+                "handFront": {
+                  "x": 349,
+                  "y": 344
+                },
+                "footBack": {
+                  "x": 347,
+                  "y": 484
+                },
+                "footFront": {
+                  "x": 258,
+                  "y": 500
+                }
+              },
+              "visiblePixels": 118291,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Tête relevée, légère expansion de la poitrine.",
+              "registeredTransparentPixels": 372256,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-02.png",
+                "sha256": "6f1a39ac0af5e3c3032ba38858e95e5cf8bde7951ce5717d125a2c3a3c9bc406",
+                "bytes": 377314
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    117
+                  ],
+                  [
+                    257,
+                    92
+                  ],
+                  [
+                    273,
+                    77
+                  ],
+                  [
+                    294,
+                    77
+                  ],
+                  [
+                    312,
+                    93
+                  ],
+                  [
+                    321,
+                    106
+                  ],
+                  [
+                    291,
+                    108
+                  ],
+                  [
+                    263,
+                    121
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-02-foreground.png",
+                "sha256": "17ce24cb36824e866996cbb00bd4f7eecef65ad3b041dadd3196c98c15ebff9f",
+                "bytes": 11785,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "33173cf017ba22ab15b37af08e206e2367b40efd3b5a83037160211432601ac4"
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                63,
+                4,
+                455,
+                483
+              ],
+              "sourceAlphaBounds": [
+                63,
+                4,
+                455,
+                484
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 254
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 100
+                },
+                "handBack": {
+                  "x": 262,
+                  "y": 87
+                },
+                "handFront": {
+                  "x": 285,
+                  "y": 82
+                },
+                "footBack": {
+                  "x": 283,
+                  "y": 222
+                },
+                "footFront": {
+                  "x": 194,
+                  "y": 238
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 354
+                },
+                "handBack": {
+                  "x": 326,
+                  "y": 341
+                },
+                "handFront": {
+                  "x": 349,
+                  "y": 336
+                },
+                "footBack": {
+                  "x": 347,
+                  "y": 476
+                },
+                "footFront": {
+                  "x": 258,
+                  "y": 492
+                }
+              },
+              "visiblePixels": 119319,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Sommet de respiration, corne plus haute.",
+              "registeredTransparentPixels": 371160,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-03.png",
+                "sha256": "908dcd82d3921fb5c3c81f8c04a1ba5f68b835cc9c005b4996e47d23ef2ac2c6",
+                "bytes": 382158
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    109
+                  ],
+                  [
+                    257,
+                    84
+                  ],
+                  [
+                    273,
+                    69
+                  ],
+                  [
+                    294,
+                    69
+                  ],
+                  [
+                    312,
+                    85
+                  ],
+                  [
+                    321,
+                    98
+                  ],
+                  [
+                    291,
+                    100
+                  ],
+                  [
+                    263,
+                    113
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-03-foreground.png",
+                "sha256": "65f77146809908f80e0c759f3d807ac0c349fa6fa1dcd43bc0e1570838da27ce",
+                "bytes": 11475,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "abfca5687b4e805159333e5780a614a96ba6b86cd42e87aad81b6a8f4a719806"
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                59,
+                11,
+                457,
+                483
+              ],
+              "sourceAlphaBounds": [
+                58,
+                10,
+                458,
+                484
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 254
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 106
+                },
+                "handBack": {
+                  "x": 262,
+                  "y": 93
+                },
+                "handFront": {
+                  "x": 285,
+                  "y": 88
+                },
+                "footBack": {
+                  "x": 283,
+                  "y": 228
+                },
+                "footFront": {
+                  "x": 194,
+                  "y": 244
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 360
+                },
+                "handBack": {
+                  "x": 326,
+                  "y": 347
+                },
+                "handFront": {
+                  "x": 349,
+                  "y": 342
+                },
+                "footBack": {
+                  "x": 347,
+                  "y": 482
+                },
+                "footFront": {
+                  "x": 258,
+                  "y": 498
+                }
+              },
+              "visiblePixels": 119971,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Retour de respiration, tête intermédiaire.",
+              "registeredTransparentPixels": 370550,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-04.png",
+                "sha256": "21cd9d983be67c164429f3514aa3b19b3578c8d03a02dd3707a6603cf55ea190",
+                "bytes": 384425
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    115
+                  ],
+                  [
+                    257,
+                    90
+                  ],
+                  [
+                    273,
+                    75
+                  ],
+                  [
+                    294,
+                    75
+                  ],
+                  [
+                    312,
+                    91
+                  ],
+                  [
+                    321,
+                    104
+                  ],
+                  [
+                    291,
+                    106
+                  ],
+                  [
+                    263,
+                    119
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-04-foreground.png",
+                "sha256": "8d802b270b50a5bc0c625daa6ddcf37ac3c43f2ace74ab975d1c72169ea1b13e",
+                "bytes": 11527,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "50f929bb721c7dbf5a12de8a32217d1bf05cb6e66f9924dd840efd17b7da2ae0"
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                61,
+                22,
+                455,
+                484
+              ],
+              "sourceAlphaBounds": [
+                61,
+                21,
+                456,
+                484
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 253
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 483
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 113
+                },
+                "handBack": {
+                  "x": 262,
+                  "y": 100
+                },
+                "handFront": {
+                  "x": 285,
+                  "y": 95
+                },
+                "footBack": {
+                  "x": 283,
+                  "y": 235
+                },
+                "footFront": {
+                  "x": 194,
+                  "y": 251
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 366
+                },
+                "handBack": {
+                  "x": 326,
+                  "y": 353
+                },
+                "handFront": {
+                  "x": 349,
+                  "y": 348
+                },
+                "footBack": {
+                  "x": 347,
+                  "y": 488
+                },
+                "footFront": {
+                  "x": 258,
+                  "y": 504
+                }
+              },
+              "visiblePixels": 118915,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Épaules abaissées et selle plus basse.",
+              "registeredTransparentPixels": 371641,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-05.png",
+                "sha256": "410eccafb50924125e2238492bb4e2a616d01ecb2487e7762730df97036b4d5a",
+                "bytes": 378219
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    122
+                  ],
+                  [
+                    257,
+                    97
+                  ],
+                  [
+                    273,
+                    82
+                  ],
+                  [
+                    294,
+                    82
+                  ],
+                  [
+                    312,
+                    98
+                  ],
+                  [
+                    321,
+                    111
+                  ],
+                  [
+                    291,
+                    113
+                  ],
+                  [
+                    263,
+                    126
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-05-foreground.png",
+                "sha256": "7f1e7fc4fa8ea6e22931ff2434c46d4aa741f79cdcc26b7cd6c3e738dab951ad",
+                "bytes": 11600,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "0e5ad62cc56a3e70c4a3ef9a9562dbba9961730667e4ef7115dd5c61418cf2bc"
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                63,
+                22,
+                455,
+                483
+              ],
+              "sourceAlphaBounds": [
+                63,
+                21,
+                455,
+                484
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 254
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 120
+                },
+                "handBack": {
+                  "x": 262,
+                  "y": 107
+                },
+                "handFront": {
+                  "x": 285,
+                  "y": 102
+                },
+                "footBack": {
+                  "x": 283,
+                  "y": 242
+                },
+                "footFront": {
+                  "x": 194,
+                  "y": 258
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 374
+                },
+                "handBack": {
+                  "x": 326,
+                  "y": 361
+                },
+                "handFront": {
+                  "x": 349,
+                  "y": 356
+                },
+                "footBack": {
+                  "x": 347,
+                  "y": 496
+                },
+                "footFront": {
+                  "x": 258,
+                  "y": 512
+                }
+              },
+              "visiblePixels": 117620,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Fin de respiration, retour vers le premier appui.",
+              "registeredTransparentPixels": 372929,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-06.png",
+                "sha256": "b59f6b69f823fdef6e98fded95baf1bda571ea202f758f8ef3f730d96109e505",
+                "bytes": 373285
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    129
+                  ],
+                  [
+                    257,
+                    104
+                  ],
+                  [
+                    273,
+                    89
+                  ],
+                  [
+                    294,
+                    89
+                  ],
+                  [
+                    312,
+                    105
+                  ],
+                  [
+                    321,
+                    118
+                  ],
+                  [
+                    291,
+                    120
+                  ],
+                  [
+                    263,
+                    133
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/frame-06-foreground.png",
+                "sha256": "3060d48ff013cfd678f99d600868f49f92702606dbfd0a9fa01af1b88f2c93fc",
+                "bytes": 11902,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "90d2c6b8f7f81e7e58dedfd26f70dc2cb9c0945b28bd418c6132a8b0a22de788"
+            }
+          ],
+          "reviewAtlas": {
+            "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/idle/atlas.png",
+            "sha256": "b2d91f83339f3e48f46470ac86b3aec604897f7821882c4ab23b622269e6e19f",
+            "columns": 6,
+            "rows": 1,
+            "frameWidth": 640,
+            "frameHeight": 768,
+            "containsCompleteMount": true,
+            "runtimeUsesSeparateFrames": true
+          },
+          "contactReview": {
+            "path": "production/mount-animations-20261206/review/series02-rhino-rider-idle-contacts.png",
+            "sha256": "a4768e18d629050d0b28146b5dfd7bd04d5a9bb1d56410309a2d8661d45aa48c"
+          },
+          "animationPreview": {
+            "path": "production/mount-animations-20261206/review/series02-rhino-rider-idle.gif",
+            "sha256": "c67213273a05730e9294ba2be909315f154a63b04bed6dc575048ce6aee89862",
+            "frames": 6,
+            "paletteQuantized": true,
+            "runtimeUsesNativePngFrames": true
+          },
+          "distinctSourceFrames": 6,
+          "motionValidation": "technical uniqueness only; actual pose continuity and fidelity require visual review"
+        },
+        {
+          "id": "walk",
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-rhino-rider-walk.png",
+            "sha256": "e890abcdc674281030f38107608cc2005ad263e96ef844fb38cacf51b4e19bbc",
+            "role": "native-imagegen-output",
+            "bytes": 2756448,
+            "width": 1536,
+            "height": 1024
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-rhino-rider-walk.txt",
+            "sha256": "0dbe11ee9588610fdb378f0663280e0f9eba44c5af88ee7312e852757caba815",
+            "role": "exact-generation-prompt",
+            "bytes": 2309
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Échelle native conservée. Translation entière vers le sol partagé ; repère du sol pris sur un appui visible de chaque pose.",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                30,
+                10,
+                460,
+                479
+              ],
+              "sourceAlphaBounds": [
+                30,
+                10,
+                461,
+                479
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 258
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 478
+                },
+                "saddle": {
+                  "x": 225,
+                  "y": 109
+                },
+                "handBack": {
+                  "x": 262,
+                  "y": 96
+                },
+                "handFront": {
+                  "x": 285,
+                  "y": 91
+                },
+                "footBack": {
+                  "x": 283,
+                  "y": 231
+                },
+                "footFront": {
+                  "x": 194,
+                  "y": 247
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 367
+                },
+                "handBack": {
+                  "x": 326,
+                  "y": 354
+                },
+                "handFront": {
+                  "x": 349,
+                  "y": 349
+                },
+                "footBack": {
+                  "x": 347,
+                  "y": 489
+                },
+                "footFront": {
+                  "x": 258,
+                  "y": 505
+                }
+              },
+              "visiblePixels": 117184,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Appui antérieur proche, postérieur proche levé.",
+              "registeredTransparentPixels": 373280,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-01.png",
+                "sha256": "7ad553b73277f839d965047fbe6d2546d3886c2acc9fdc17f8e4d64e00ecd206",
+                "bytes": 390651
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    249,
+                    118
+                  ],
+                  [
+                    257,
+                    93
+                  ],
+                  [
+                    273,
+                    78
+                  ],
+                  [
+                    294,
+                    78
+                  ],
+                  [
+                    312,
+                    94
+                  ],
+                  [
+                    321,
+                    107
+                  ],
+                  [
+                    291,
+                    109
+                  ],
+                  [
+                    263,
+                    122
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-01-foreground.png",
+                "sha256": "74e80cb4817286d32b4862a1e7136f30f64caa52c9a62084066cd54342cddebd",
+                "bytes": 11847,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "2cd16c9cda305be9d8b1a3dabe3e1da1c05e22029c8dd33a2134c25030b87233"
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                33,
+                11,
+                462,
+                477
+              ],
+              "sourceAlphaBounds": [
+                32,
+                11,
+                462,
+                477
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 260
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 476
+                },
+                "saddle": {
+                  "x": 226,
+                  "y": 111
+                },
+                "handBack": {
+                  "x": 263,
+                  "y": 98
+                },
+                "handFront": {
+                  "x": 286,
+                  "y": 93
+                },
+                "footBack": {
+                  "x": 284,
+                  "y": 233
+                },
+                "footFront": {
+                  "x": 195,
+                  "y": 249
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 290,
+                  "y": 371
+                },
+                "handBack": {
+                  "x": 327,
+                  "y": 358
+                },
+                "handFront": {
+                  "x": 350,
+                  "y": 353
+                },
+                "footBack": {
+                  "x": 348,
+                  "y": 493
+                },
+                "footFront": {
+                  "x": 259,
+                  "y": 509
+                }
+              },
+              "visiblePixels": 111638,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Antérieur proche fléchi et relevé.",
+              "registeredTransparentPixels": 378827,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-02.png",
+                "sha256": "4e2985d12211bf5c98aa90c5a8c228848a60e91b312fa05bb3b8aa683823b1b0",
+                "bytes": 380230
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    250,
+                    120
+                  ],
+                  [
+                    258,
+                    95
+                  ],
+                  [
+                    274,
+                    80
+                  ],
+                  [
+                    295,
+                    80
+                  ],
+                  [
+                    313,
+                    96
+                  ],
+                  [
+                    322,
+                    109
+                  ],
+                  [
+                    292,
+                    111
+                  ],
+                  [
+                    264,
+                    124
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-02-foreground.png",
+                "sha256": "f93cb6552438bc53b7055536d8feec01e244f584b641c10b815f79d38b82d66b",
+                "bytes": 10089,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "8ea9fb8d90ca1932e1ddfbfd0be4a425b42b8d86dc7166b8b8531873b7f337dd"
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                38,
+                10,
+                468,
+                484
+              ],
+              "sourceAlphaBounds": [
+                37,
+                9,
+                469,
+                484
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 253
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 483
+                },
+                "saddle": {
+                  "x": 226,
+                  "y": 108
+                },
+                "handBack": {
+                  "x": 263,
+                  "y": 95
+                },
+                "handFront": {
+                  "x": 286,
+                  "y": 90
+                },
+                "footBack": {
+                  "x": 284,
+                  "y": 230
+                },
+                "footFront": {
+                  "x": 195,
+                  "y": 246
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 290,
+                  "y": 361
+                },
+                "handBack": {
+                  "x": 327,
+                  "y": 348
+                },
+                "handFront": {
+                  "x": 350,
+                  "y": 343
+                },
+                "footBack": {
+                  "x": 348,
+                  "y": 483
+                },
+                "footFront": {
+                  "x": 259,
+                  "y": 499
+                }
+              },
+              "visiblePixels": 112073,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Antérieur proche tendu vers le prochain contact.",
+              "registeredTransparentPixels": 378419,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-03.png",
+                "sha256": "7158d878ca8ac5b9c3ca614a856acd32ae06aea99dbd8aab42e29d52e70fc446",
+                "bytes": 384822
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    250,
+                    117
+                  ],
+                  [
+                    258,
+                    92
+                  ],
+                  [
+                    274,
+                    77
+                  ],
+                  [
+                    295,
+                    77
+                  ],
+                  [
+                    313,
+                    93
+                  ],
+                  [
+                    322,
+                    106
+                  ],
+                  [
+                    292,
+                    108
+                  ],
+                  [
+                    264,
+                    121
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-03-foreground.png",
+                "sha256": "d6426343f6d33303f24c7e6ef230b15d582669f346ef7727cd992d2a89d4d271",
+                "bytes": 10728,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "ce30b4923193da34c475479ff2d8513eda5d6ba2f1776ba80970b94cf93546b7"
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                51,
+                9,
+                471,
+                483
+              ],
+              "sourceAlphaBounds": [
+                50,
+                8,
+                471,
+                484
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 254
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 482
+                },
+                "saddle": {
+                  "x": 228,
+                  "y": 111
+                },
+                "handBack": {
+                  "x": 265,
+                  "y": 98
+                },
+                "handFront": {
+                  "x": 288,
+                  "y": 93
+                },
+                "footBack": {
+                  "x": 286,
+                  "y": 233
+                },
+                "footFront": {
+                  "x": 197,
+                  "y": 249
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 292,
+                  "y": 365
+                },
+                "handBack": {
+                  "x": 329,
+                  "y": 352
+                },
+                "handFront": {
+                  "x": 352,
+                  "y": 347
+                },
+                "footBack": {
+                  "x": 350,
+                  "y": 487
+                },
+                "footFront": {
+                  "x": 261,
+                  "y": 503
+                }
+              },
+              "visiblePixels": 115564,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Transfert du poids, antérieur éloigné relevé.",
+              "registeredTransparentPixels": 374846,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-04.png",
+                "sha256": "adc7dcd9fb5c5311985fc429fd1fe16f41794b772125265a3050f1286a033011",
+                "bytes": 386157
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    252,
+                    120
+                  ],
+                  [
+                    260,
+                    95
+                  ],
+                  [
+                    276,
+                    80
+                  ],
+                  [
+                    297,
+                    80
+                  ],
+                  [
+                    315,
+                    96
+                  ],
+                  [
+                    324,
+                    109
+                  ],
+                  [
+                    294,
+                    111
+                  ],
+                  [
+                    266,
+                    124
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-04-foreground.png",
+                "sha256": "0602cafb1e049fd745876d067f815a9f908d8de89af2fc9297e584fd806edf42",
+                "bytes": 10939,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "c1892106e2e32593d3d7f9f7c38260107ecb0b163060999df8a866f9e947b003"
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                42,
+                10,
+                473,
+                481
+              ],
+              "sourceAlphaBounds": [
+                41,
+                9,
+                474,
+                481
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 256
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 480
+                },
+                "saddle": {
+                  "x": 229,
+                  "y": 118
+                },
+                "handBack": {
+                  "x": 266,
+                  "y": 105
+                },
+                "handFront": {
+                  "x": 289,
+                  "y": 100
+                },
+                "footBack": {
+                  "x": 287,
+                  "y": 240
+                },
+                "footFront": {
+                  "x": 198,
+                  "y": 256
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 293,
+                  "y": 374
+                },
+                "handBack": {
+                  "x": 330,
+                  "y": 361
+                },
+                "handFront": {
+                  "x": 353,
+                  "y": 356
+                },
+                "footBack": {
+                  "x": 351,
+                  "y": 496
+                },
+                "footFront": {
+                  "x": 262,
+                  "y": 512
+                }
+              },
+              "visiblePixels": 118661,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Antérieur éloigné étendu, proche en appui.",
+              "registeredTransparentPixels": 371677,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-05.png",
+                "sha256": "4c7eea911f343370bdb3bab0b16fc46e7468b0d82307a06a4c9ebf73803cb387",
+                "bytes": 393511
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    253,
+                    127
+                  ],
+                  [
+                    261,
+                    102
+                  ],
+                  [
+                    277,
+                    87
+                  ],
+                  [
+                    298,
+                    87
+                  ],
+                  [
+                    316,
+                    103
+                  ],
+                  [
+                    325,
+                    116
+                  ],
+                  [
+                    295,
+                    118
+                  ],
+                  [
+                    267,
+                    131
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-05-foreground.png",
+                "sha256": "ecb7b3513f7255b128e0376af2d368e73ea34e69a17507e3eef3a593ec83452a",
+                "bytes": 11466,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "cebce163a20660df66f34c15862c78b4365c87a189ffc1509f83d9aaf90ccae3"
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                44,
+                10,
+                466,
+                484
+              ],
+              "sourceAlphaBounds": [
+                43,
+                10,
+                466,
+                484
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 253
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 483
+                },
+                "saddle": {
+                  "x": 227,
+                  "y": 119
+                },
+                "handBack": {
+                  "x": 264,
+                  "y": 106
+                },
+                "handFront": {
+                  "x": 287,
+                  "y": 101
+                },
+                "footBack": {
+                  "x": 285,
+                  "y": 241
+                },
+                "footFront": {
+                  "x": 196,
+                  "y": 257
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 291,
+                  "y": 372
+                },
+                "handBack": {
+                  "x": 328,
+                  "y": 359
+                },
+                "handFront": {
+                  "x": 351,
+                  "y": 354
+                },
+                "footBack": {
+                  "x": 349,
+                  "y": 494
+                },
+                "footFront": {
+                  "x": 260,
+                  "y": 510
+                }
+              },
+              "visiblePixels": 114692,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Poussée de fin de cycle, retour des membres.",
+              "registeredTransparentPixels": 375710,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-06.png",
+                "sha256": "cde91f7e7edc81bf26025e5322595ded73af80331146a7c7e625e3049242f0b0",
+                "bytes": 382849
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    251,
+                    128
+                  ],
+                  [
+                    259,
+                    103
+                  ],
+                  [
+                    275,
+                    88
+                  ],
+                  [
+                    296,
+                    88
+                  ],
+                  [
+                    314,
+                    104
+                  ],
+                  [
+                    323,
+                    117
+                  ],
+                  [
+                    293,
+                    119
+                  ],
+                  [
+                    265,
+                    132
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/frame-06-foreground.png",
+                "sha256": "ae0cd28b70da354469d1a4fdddad49956e640c821bc6bdf4b453b03337674b27",
+                "bytes": 12067,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "081743ad25063c597ddd9de5ad7a901305d78cdb97f159556a108fe3dd2d4d14"
+            }
+          ],
+          "reviewAtlas": {
+            "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/walk/atlas.png",
+            "sha256": "8f6fa8c9d53fdf4a03c9fa2b4b82105c6132b527a4ce323ad6ec2e8c4579622f",
+            "columns": 6,
+            "rows": 1,
+            "frameWidth": 640,
+            "frameHeight": 768,
+            "containsCompleteMount": true,
+            "runtimeUsesSeparateFrames": true
+          },
+          "contactReview": {
+            "path": "production/mount-animations-20261206/review/series02-rhino-rider-walk-contacts.png",
+            "sha256": "3044ebcdc764f62b5f5fb8cbfc17af03acbd0337b18ea88d6999acfe9a84da4e"
+          },
+          "animationPreview": {
+            "path": "production/mount-animations-20261206/review/series02-rhino-rider-walk.gif",
+            "sha256": "8b972baf92c99740016e1d8cef2b6f2e15d0439b3c55dccdfaf0f4c5c74cde22",
+            "frames": 6,
+            "paletteQuantized": true,
+            "runtimeUsesNativePngFrames": true
+          },
+          "distinctSourceFrames": 6,
+          "motionValidation": "technical uniqueness only; actual pose continuity and fidelity require visual review"
+        },
+        {
+          "id": "run",
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-rhino-rider-run.png",
+            "sha256": "4d00780a53d6cd0c1e5ecad031d6288d85ef626062081b73c2f2e3990d0e1624",
+            "role": "native-imagegen-output",
+            "bytes": 2528965,
+            "width": 1536,
+            "height": 1024
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-rhino-rider-run.txt",
+            "sha256": "72b4ecff124a4f63c043a0de1beea283e688c54964b082837582cf26cee491db",
+            "role": "exact-generation-prompt",
+            "bytes": 2354
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Sol fixé pendant les phases de suspension : aucun rabat des pieds levés vers le bas. Décalage horizontal commun au clip pour rapprocher le cadrage de l’assise des allures idle/walk. Aucune rotation, déformation ou mise à l’échelle.",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                23,
+                28,
+                480,
+                470
+              ],
+              "sourceAlphaBounds": [
+                23,
+                27,
+                480,
+                470
+              ],
+              "integerTranslation": {
+                "x": 48,
+                "y": 266
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 241,
+                  "y": 119
+                },
+                "handBack": {
+                  "x": 278,
+                  "y": 106
+                },
+                "handFront": {
+                  "x": 301,
+                  "y": 101
+                },
+                "footBack": {
+                  "x": 299,
+                  "y": 241
+                },
+                "footFront": {
+                  "x": 210,
+                  "y": 257
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 385
+                },
+                "handBack": {
+                  "x": 326,
+                  "y": 372
+                },
+                "handFront": {
+                  "x": 349,
+                  "y": 367
+                },
+                "footBack": {
+                  "x": 347,
+                  "y": 507
+                },
+                "footFront": {
+                  "x": 258,
+                  "y": 523
+                }
+              },
+              "visiblePixels": 107239,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Déploiement des membres, appui antérieur proche et poussée du train arrière.",
+              "registeredTransparentPixels": 383328,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-01.png",
+                "sha256": "1032c46621d022d44976a50849156f997c3a04c8f5796739acd2421286c66d69",
+                "bytes": 373187
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    265,
+                    128
+                  ],
+                  [
+                    273,
+                    103
+                  ],
+                  [
+                    289,
+                    88
+                  ],
+                  [
+                    310,
+                    88
+                  ],
+                  [
+                    328,
+                    104
+                  ],
+                  [
+                    337,
+                    117
+                  ],
+                  [
+                    307,
+                    119
+                  ],
+                  [
+                    279,
+                    132
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-01-foreground.png",
+                "sha256": "4df97b51bef29f3651067f1bb8b9bb93e58fc25694212fb41e15bf2a2d9723e5",
+                "bytes": 10956,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "cf7681dc6a5ab8fa33b991d34f7f8df9aa6dbfe8f5ad9662939ee3f993bd28a7"
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                42,
+                46,
+                455,
+                470
+              ],
+              "sourceAlphaBounds": [
+                41,
+                46,
+                455,
+                470
+              ],
+              "integerTranslation": {
+                "x": 48,
+                "y": 266
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 236,
+                  "y": 119
+                },
+                "handBack": {
+                  "x": 273,
+                  "y": 106
+                },
+                "handFront": {
+                  "x": 296,
+                  "y": 101
+                },
+                "footBack": {
+                  "x": 294,
+                  "y": 241
+                },
+                "footFront": {
+                  "x": 205,
+                  "y": 257
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 284,
+                  "y": 385
+                },
+                "handBack": {
+                  "x": 321,
+                  "y": 372
+                },
+                "handFront": {
+                  "x": 344,
+                  "y": 367
+                },
+                "footBack": {
+                  "x": 342,
+                  "y": 507
+                },
+                "footFront": {
+                  "x": 253,
+                  "y": 523
+                }
+              },
+              "visiblePixels": 103013,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Compression des membres, antérieur proche sous le corps.",
+              "registeredTransparentPixels": 387603,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-02.png",
+                "sha256": "df775bb0229583a76b1198fd3a6d23a53af0c0889937784aed2afd9a8138fa13",
+                "bytes": 345370
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    260,
+                    128
+                  ],
+                  [
+                    268,
+                    103
+                  ],
+                  [
+                    284,
+                    88
+                  ],
+                  [
+                    305,
+                    88
+                  ],
+                  [
+                    323,
+                    104
+                  ],
+                  [
+                    332,
+                    117
+                  ],
+                  [
+                    302,
+                    119
+                  ],
+                  [
+                    274,
+                    132
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-02-foreground.png",
+                "sha256": "a84494cd9a18288b9226b597947b93c4e2ed6ec13958167b1d0ed522bad3847d",
+                "bytes": 9533,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "33d466c76d2527f11d76f3226ba025aabb394c4f1ca5ce507bad519271c1055b"
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                51,
+                19,
+                470,
+                432
+              ],
+              "sourceAlphaBounds": [
+                49,
+                18,
+                471,
+                433
+              ],
+              "integerTranslation": {
+                "x": 48,
+                "y": 266
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 233,
+                  "y": 108
+                },
+                "handBack": {
+                  "x": 270,
+                  "y": 95
+                },
+                "handFront": {
+                  "x": 293,
+                  "y": 90
+                },
+                "footBack": {
+                  "x": 291,
+                  "y": 230
+                },
+                "footFront": {
+                  "x": 202,
+                  "y": 246
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 281,
+                  "y": 374
+                },
+                "handBack": {
+                  "x": 318,
+                  "y": 361
+                },
+                "handFront": {
+                  "x": 341,
+                  "y": 356
+                },
+                "footBack": {
+                  "x": 339,
+                  "y": 496
+                },
+                "footFront": {
+                  "x": 250,
+                  "y": 512
+                }
+              },
+              "visiblePixels": 94772,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Suspension avec quatre membres ramenés ; le sol reste à la même hauteur.",
+              "registeredTransparentPixels": 395835,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-03.png",
+                "sha256": "520c3d6b85f35502fd459f9726755c2570c8cd7d5826e01e3975417682865617",
+                "bytes": 328321
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    257,
+                    117
+                  ],
+                  [
+                    265,
+                    92
+                  ],
+                  [
+                    281,
+                    77
+                  ],
+                  [
+                    302,
+                    77
+                  ],
+                  [
+                    320,
+                    93
+                  ],
+                  [
+                    329,
+                    106
+                  ],
+                  [
+                    299,
+                    108
+                  ],
+                  [
+                    271,
+                    121
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-03-foreground.png",
+                "sha256": "81f5d8b0e07908b6ba861d60bbcf93deb3d488e6d0711ee4a2924342a8af02c9",
+                "bytes": 11710,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "4cbebb82811df49918b314f283bf56732d1edc21df1dd5cd180cb5393db22396"
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                43,
+                11,
+                473,
+                409
+              ],
+              "sourceAlphaBounds": [
+                42,
+                11,
+                473,
+                409
+              ],
+              "integerTranslation": {
+                "x": 48,
+                "y": 266
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 233,
+                  "y": 111
+                },
+                "handBack": {
+                  "x": 270,
+                  "y": 98
+                },
+                "handFront": {
+                  "x": 293,
+                  "y": 93
+                },
+                "footBack": {
+                  "x": 291,
+                  "y": 233
+                },
+                "footFront": {
+                  "x": 202,
+                  "y": 249
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 281,
+                  "y": 377
+                },
+                "handBack": {
+                  "x": 318,
+                  "y": 364
+                },
+                "handFront": {
+                  "x": 341,
+                  "y": 359
+                },
+                "footBack": {
+                  "x": 339,
+                  "y": 499
+                },
+                "footFront": {
+                  "x": 250,
+                  "y": 515
+                }
+              },
+              "visiblePixels": 89941,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Suspension groupée maximale, jambes dégagées du sol.",
+              "registeredTransparentPixels": 400701,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-04.png",
+                "sha256": "cedbbaadef9fa5eca9d155263857b42f97a591011295e7e8a3ef3c926f5250cd",
+                "bytes": 317337
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    257,
+                    120
+                  ],
+                  [
+                    265,
+                    95
+                  ],
+                  [
+                    281,
+                    80
+                  ],
+                  [
+                    302,
+                    80
+                  ],
+                  [
+                    320,
+                    96
+                  ],
+                  [
+                    329,
+                    109
+                  ],
+                  [
+                    299,
+                    111
+                  ],
+                  [
+                    271,
+                    124
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-04-foreground.png",
+                "sha256": "2c281ce61f44d07dc536c2dc1d3bd92aec3f7e10c24322941f91293bfb4eabc3",
+                "bytes": 12223,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "73085ff35389a240bf43d85f799aff2a05d822726bb0500748c467d092b1e6f8"
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                27,
+                28,
+                464,
+                469
+              ],
+              "sourceAlphaBounds": [
+                26,
+                28,
+                464,
+                469
+              ],
+              "integerTranslation": {
+                "x": 48,
+                "y": 266
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 232,
+                  "y": 121
+                },
+                "handBack": {
+                  "x": 269,
+                  "y": 108
+                },
+                "handFront": {
+                  "x": 292,
+                  "y": 103
+                },
+                "footBack": {
+                  "x": 290,
+                  "y": 243
+                },
+                "footFront": {
+                  "x": 201,
+                  "y": 259
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 280,
+                  "y": 387
+                },
+                "handBack": {
+                  "x": 317,
+                  "y": 374
+                },
+                "handFront": {
+                  "x": 340,
+                  "y": 369
+                },
+                "footBack": {
+                  "x": 338,
+                  "y": 509
+                },
+                "footFront": {
+                  "x": 249,
+                  "y": 525
+                }
+              },
+              "visiblePixels": 106883,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Retour d’appui et extension de l’antérieur éloigné.",
+              "registeredTransparentPixels": 383727,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-05.png",
+                "sha256": "9e01e8a014ba45a776fcbe86f173695077dbb81a679a6e9468c8fb7640fb9f12",
+                "bytes": 365789
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    256,
+                    130
+                  ],
+                  [
+                    264,
+                    105
+                  ],
+                  [
+                    280,
+                    90
+                  ],
+                  [
+                    301,
+                    90
+                  ],
+                  [
+                    319,
+                    106
+                  ],
+                  [
+                    328,
+                    119
+                  ],
+                  [
+                    298,
+                    121
+                  ],
+                  [
+                    270,
+                    134
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-05-foreground.png",
+                "sha256": "31a7fe8c198973fc105ff5f83daf35f5536fe73724a22f4fc58eac5f82bff9e8",
+                "bytes": 11058,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "4de6be30d39150395ef72a115b474f0c22b5029c45fa71d30602f08a96ba7383"
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                22,
+                25,
+                475,
+                471
+              ],
+              "sourceAlphaBounds": [
+                21,
+                24,
+                476,
+                471
+              ],
+              "integerTranslation": {
+                "x": 48,
+                "y": 266
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 272,
+                  "y": 470
+                },
+                "saddle": {
+                  "x": 233,
+                  "y": 123
+                },
+                "handBack": {
+                  "x": 270,
+                  "y": 110
+                },
+                "handFront": {
+                  "x": 293,
+                  "y": 105
+                },
+                "footBack": {
+                  "x": 291,
+                  "y": 245
+                },
+                "footFront": {
+                  "x": 202,
+                  "y": 261
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 281,
+                  "y": 389
+                },
+                "handBack": {
+                  "x": 318,
+                  "y": 376
+                },
+                "handFront": {
+                  "x": 341,
+                  "y": 371
+                },
+                "footBack": {
+                  "x": 339,
+                  "y": 511
+                },
+                "footFront": {
+                  "x": 250,
+                  "y": 527
+                }
+              },
+              "visiblePixels": 108099,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Déploiement final, antérieur proche en appui.",
+              "registeredTransparentPixels": 382412,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-06.png",
+                "sha256": "fd70e4127013ee6a1d90f9e76a37ded7a6987226c8e931378450a82758b08fab",
+                "bytes": 374439
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    257,
+                    132
+                  ],
+                  [
+                    265,
+                    107
+                  ],
+                  [
+                    281,
+                    92
+                  ],
+                  [
+                    302,
+                    92
+                  ],
+                  [
+                    320,
+                    108
+                  ],
+                  [
+                    329,
+                    121
+                  ],
+                  [
+                    299,
+                    123
+                  ],
+                  [
+                    271,
+                    136
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-06-foreground.png",
+                "sha256": "7ee429ab194afaaac437adcc49a6752ece4f511fcb9742d059d80a58968b6250",
+                "bytes": 11143,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "c4379ddeb1d9a63184985e467d42c453391b9eb78c2d919af0760a470aa5da35"
+            }
+          ],
+          "reviewAtlas": {
+            "path": "public/assets/user-variants/series02-rhino-rider/mount-animations/run/atlas.png",
+            "sha256": "09da5e83808ade86ace6dc9ca95dff2c3030e9603e56bddced6ab3572a5aa3b5",
+            "columns": 6,
+            "rows": 1,
+            "frameWidth": 640,
+            "frameHeight": 768,
+            "containsCompleteMount": true,
+            "runtimeUsesSeparateFrames": true
+          },
+          "contactReview": {
+            "path": "production/mount-animations-20261206/review/series02-rhino-rider-run-contacts.png",
+            "sha256": "56a27786e6dd2d88d3bc14a58565036083f5ef3cf1f8df40908fb3d694131ab2"
+          },
+          "animationPreview": {
+            "path": "production/mount-animations-20261206/review/series02-rhino-rider-run.gif",
+            "sha256": "c279a5928342de4a5f03ac97e0f25088e0ea37b4b6dbaa03154dd5c4c184279b",
+            "frames": 6,
+            "paletteQuantized": true,
+            "runtimeUsesNativePngFrames": true
+          },
+          "distinctSourceFrames": 6,
+          "motionValidation": "technical uniqueness only; actual pose continuity and fidelity require visual review"
+        }
+      ],
+      "calibrationNote": "Après comparaison des premières captures du vrai lecteur à l’étude montée : riderScale réduit de 1.50 à 1.12. Appuis de flanc rapprochés proportionnellement autour de l’assise. Positions de la selle et des pommeaux visibles conservées. Aucun sprite anatomique ni pixel de monture modifié.",
+      "contentBounds": {
+        "x": 70,
+        "y": 258,
+        "width": 467,
+        "height": 479
+      },
+      "contentBoundsThreshold": "alpha > 64, union of all complete mount frames before foreground partition",
+      "completeMotionSet": true
+    },
+    {
+      "id": "series02-biomech-rider",
+      "references": [
+        {
+          "path": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+          "sha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+          "role": "original-user-reference",
+          "bytes": 205936
+        },
+        {
+          "path": "public/assets/user-variants/series02-biomech-rider/mount-parts/mounted-study.png",
+          "sha256": "27482385b3e35b24884beefcf4a63bae95b741fc9285a878c833b8fe84a76686",
+          "role": "preserved-mounted-study",
+          "bytes": 732476
+        },
+        {
+          "path": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+          "sha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+          "role": "preserved-equipment-kit",
+          "bytes": 2542688
+        }
+      ],
+      "frameWidth": 640,
+      "frameHeight": 768,
+      "riderScale": 1.05,
+      "ground": {
+        "x": 320,
+        "y": 736
+      },
+      "scale": 1,
+      "resampled": false,
+      "clips": [
+        {
+          "id": "idle",
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-biomech-rider-idle.png",
+            "sha256": "73c08eec00e576df6fea5b35a78b2217f2101da554bafbe05ba7b927b82fd655",
+            "role": "native-imagegen-output",
+            "bytes": 2263950,
+            "width": 1536,
+            "height": 1024
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-biomech-rider-idle.txt",
+            "sha256": "f2430aa70fe71d269fa30cf84ccbe8f610f508e52ac198cfffe7ec3e5a5a4cc5",
+            "role": "exact-generation-prompt",
+            "bytes": 2877
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Échelle native conservée. Translation entière vers le sol partagé ; repère du sol pris sur un appui visible de chaque pose.",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                65,
+                11,
+                427,
+                493
+              ],
+              "sourceAlphaBounds": [
+                64,
+                11,
+                427,
+                493
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 244
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 211,
+                  "y": 209
+                },
+                "handBack": {
+                  "x": 247,
+                  "y": 191
+                },
+                "handFront": {
+                  "x": 259,
+                  "y": 182
+                },
+                "footBack": {
+                  "x": 232,
+                  "y": 341
+                },
+                "footFront": {
+                  "x": 176,
+                  "y": 341
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 275,
+                  "y": 453
+                },
+                "handBack": {
+                  "x": 311,
+                  "y": 435
+                },
+                "handFront": {
+                  "x": 323,
+                  "y": 426
+                },
+                "footBack": {
+                  "x": 296,
+                  "y": 585
+                },
+                "footFront": {
+                  "x": 240,
+                  "y": 585
+                }
+              },
+              "visiblePixels": 74054,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Quatre appuis, queue basse et cou au repos.",
+              "registeredTransparentPixels": 416144,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-01.png",
+                "sha256": "e8c40915dcb6836e14c02aa11bff82c2e9affadd9cfa56f6e72b1b859355058e",
+                "bytes": 293916
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    236,
+                    220
+                  ],
+                  [
+                    241,
+                    194
+                  ],
+                  [
+                    251,
+                    175
+                  ],
+                  [
+                    268,
+                    169
+                  ],
+                  [
+                    274,
+                    180
+                  ],
+                  [
+                    264,
+                    202
+                  ],
+                  [
+                    266,
+                    215
+                  ],
+                  [
+                    253,
+                    226
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-01-foreground.png",
+                "sha256": "6dc8657677e32aef5d7cfdd9303f52fba583d1b5fb0becd629fbbd7653f70a33",
+                "bytes": 9088,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "1fc4beab774836b920ad31d92a6538e064fda88fce45b00c00342517739d2c2d"
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                64,
+                10,
+                423,
+                493
+              ],
+              "sourceAlphaBounds": [
+                63,
+                9,
+                424,
+                494
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 244
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 214,
+                  "y": 207
+                },
+                "handBack": {
+                  "x": 250,
+                  "y": 189
+                },
+                "handFront": {
+                  "x": 262,
+                  "y": 180
+                },
+                "footBack": {
+                  "x": 237,
+                  "y": 338
+                },
+                "footFront": {
+                  "x": 185,
+                  "y": 336
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 278,
+                  "y": 451
+                },
+                "handBack": {
+                  "x": 314,
+                  "y": 433
+                },
+                "handFront": {
+                  "x": 326,
+                  "y": 424
+                },
+                "footBack": {
+                  "x": 301,
+                  "y": 582
+                },
+                "footFront": {
+                  "x": 249,
+                  "y": 580
+                }
+              },
+              "visiblePixels": 74845,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Queue remontée et assise légèrement relevée.",
+              "registeredTransparentPixels": 415358,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-02.png",
+                "sha256": "75515c7c693fb3506174506c88076715787430540f7ce03fc33fbb9162068cb9",
+                "bytes": 295115
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    239,
+                    218
+                  ],
+                  [
+                    244,
+                    192
+                  ],
+                  [
+                    254,
+                    173
+                  ],
+                  [
+                    271,
+                    167
+                  ],
+                  [
+                    277,
+                    178
+                  ],
+                  [
+                    267,
+                    200
+                  ],
+                  [
+                    269,
+                    213
+                  ],
+                  [
+                    256,
+                    224
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-02-foreground.png",
+                "sha256": "0d5d33df28e7b9e6943b95e2e5128bc2f5fdb579acb7b59a3c32169585ca54da",
+                "bytes": 9103,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "c5bbe6a5876f134144b3b22052d06a5d235d11a05524b3e3dfbd17d3b73f010c"
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                67,
+                3,
+                426,
+                493
+              ],
+              "sourceAlphaBounds": [
+                66,
+                2,
+                426,
+                494
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 244
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 218,
+                  "y": 201
+                },
+                "handBack": {
+                  "x": 254,
+                  "y": 183
+                },
+                "handFront": {
+                  "x": 266,
+                  "y": 174
+                },
+                "footBack": {
+                  "x": 239,
+                  "y": 336
+                },
+                "footFront": {
+                  "x": 187,
+                  "y": 331
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 282,
+                  "y": 445
+                },
+                "handBack": {
+                  "x": 318,
+                  "y": 427
+                },
+                "handFront": {
+                  "x": 330,
+                  "y": 418
+                },
+                "footBack": {
+                  "x": 303,
+                  "y": 580
+                },
+                "footFront": {
+                  "x": 251,
+                  "y": 575
+                }
+              },
+              "visiblePixels": 74367,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Tête et cou relevés, queue incurvée.",
+              "registeredTransparentPixels": 415783,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-03.png",
+                "sha256": "8d18410badd9eae7705d46fdc1132aafe3e5b74d52d030e6b9a3af2643ec423a",
+                "bytes": 295340
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    243,
+                    212
+                  ],
+                  [
+                    248,
+                    186
+                  ],
+                  [
+                    258,
+                    167
+                  ],
+                  [
+                    275,
+                    161
+                  ],
+                  [
+                    281,
+                    172
+                  ],
+                  [
+                    271,
+                    194
+                  ],
+                  [
+                    273,
+                    207
+                  ],
+                  [
+                    260,
+                    218
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-03-foreground.png",
+                "sha256": "e4035f042f6fe9392f9e86b67daa47b37fcf92d42d5b526b0ed49116838a151e",
+                "bytes": 9111,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "42b181116a7a25866d479d88513db5296f2bc4dad7d90391d7bd4a07e0a3bbc7"
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                62,
+                15,
+                430,
+                493
+              ],
+              "sourceAlphaBounds": [
+                62,
+                15,
+                430,
+                494
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 244
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 217,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 253,
+                  "y": 186
+                },
+                "handFront": {
+                  "x": 265,
+                  "y": 177
+                },
+                "footBack": {
+                  "x": 245,
+                  "y": 338
+                },
+                "footFront": {
+                  "x": 187,
+                  "y": 336
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 281,
+                  "y": 448
+                },
+                "handBack": {
+                  "x": 317,
+                  "y": 430
+                },
+                "handFront": {
+                  "x": 329,
+                  "y": 421
+                },
+                "footBack": {
+                  "x": 309,
+                  "y": 582
+                },
+                "footFront": {
+                  "x": 251,
+                  "y": 580
+                }
+              },
+              "visiblePixels": 75656,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Retour du cou, balancement de la queue.",
+              "registeredTransparentPixels": 414496,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-04.png",
+                "sha256": "21787e98348f0f42b9e87067157f36353287eee5c1b40df6ce013a5f435c2fae",
+                "bytes": 298020
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    242,
+                    215
+                  ],
+                  [
+                    247,
+                    189
+                  ],
+                  [
+                    257,
+                    170
+                  ],
+                  [
+                    274,
+                    164
+                  ],
+                  [
+                    280,
+                    175
+                  ],
+                  [
+                    270,
+                    197
+                  ],
+                  [
+                    272,
+                    210
+                  ],
+                  [
+                    259,
+                    221
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-04-foreground.png",
+                "sha256": "46f1b5114d874716da8a0b8e8b1e730fa2cc18f44702754ba076ee01db55d39a",
+                "bytes": 9061,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "a32ac4adb0723ad21ab89beb1e03baa872f11a296e99591484ce1521cf80cad5"
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                55,
+                15,
+                428,
+                493
+              ],
+              "sourceAlphaBounds": [
+                54,
+                15,
+                428,
+                494
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 244
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 216,
+                  "y": 218
+                },
+                "handBack": {
+                  "x": 252,
+                  "y": 200
+                },
+                "handFront": {
+                  "x": 264,
+                  "y": 191
+                },
+                "footBack": {
+                  "x": 234,
+                  "y": 345
+                },
+                "footFront": {
+                  "x": 179,
+                  "y": 343
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 280,
+                  "y": 462
+                },
+                "handBack": {
+                  "x": 316,
+                  "y": 444
+                },
+                "handFront": {
+                  "x": 328,
+                  "y": 435
+                },
+                "footBack": {
+                  "x": 298,
+                  "y": 589
+                },
+                "footFront": {
+                  "x": 243,
+                  "y": 587
+                }
+              },
+              "visiblePixels": 74673,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Assise abaissée et queue allongée vers le bas.",
+              "registeredTransparentPixels": 415482,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-05.png",
+                "sha256": "0df738e2fe4c242a6f05375d8fa9e4df7293e7b21805510308eacb18a3cc6bb1",
+                "bytes": 298009
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    241,
+                    229
+                  ],
+                  [
+                    246,
+                    203
+                  ],
+                  [
+                    256,
+                    184
+                  ],
+                  [
+                    273,
+                    178
+                  ],
+                  [
+                    279,
+                    189
+                  ],
+                  [
+                    269,
+                    211
+                  ],
+                  [
+                    271,
+                    224
+                  ],
+                  [
+                    258,
+                    235
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-05-foreground.png",
+                "sha256": "66784ad6c9dac0754214c21b41c4222acb06875843c2c3844ae883bd5e814237",
+                "bytes": 9291,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "7edf63bc299f2ca55eacb6f81c378ff6af9cfcf360ecd9aa1e76ade409d1c809"
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                65,
+                13,
+                427,
+                493
+              ],
+              "sourceAlphaBounds": [
+                64,
+                12,
+                427,
+                494
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 244
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 492
+                },
+                "saddle": {
+                  "x": 215,
+                  "y": 219
+                },
+                "handBack": {
+                  "x": 251,
+                  "y": 201
+                },
+                "handFront": {
+                  "x": 263,
+                  "y": 192
+                },
+                "footBack": {
+                  "x": 231,
+                  "y": 345
+                },
+                "footFront": {
+                  "x": 177,
+                  "y": 344
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 279,
+                  "y": 463
+                },
+                "handBack": {
+                  "x": 315,
+                  "y": 445
+                },
+                "handFront": {
+                  "x": 327,
+                  "y": 436
+                },
+                "footBack": {
+                  "x": 295,
+                  "y": 589
+                },
+                "footFront": {
+                  "x": 241,
+                  "y": 588
+                }
+              },
+              "visiblePixels": 74051,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Fin de respiration et retour des contacts.",
+              "registeredTransparentPixels": 416067,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-06.png",
+                "sha256": "49f3e2469a0716d3e9f005e47c974803d634e84e71ad6a36be9fad4cc0ad5bfb",
+                "bytes": 294204
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    240,
+                    230
+                  ],
+                  [
+                    245,
+                    204
+                  ],
+                  [
+                    255,
+                    185
+                  ],
+                  [
+                    272,
+                    179
+                  ],
+                  [
+                    278,
+                    190
+                  ],
+                  [
+                    268,
+                    212
+                  ],
+                  [
+                    270,
+                    225
+                  ],
+                  [
+                    257,
+                    236
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-06-foreground.png",
+                "sha256": "ba063b604a3cd305c25b675241de6d11ec0e645bf6ef27dcae80a67b19341252",
+                "bytes": 9294,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "815c282eaf64dcf29cdf708d0bc829cc484116ddfc0ece83e6d8148fcc093edc"
+            }
+          ],
+          "reviewAtlas": {
+            "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/atlas.png",
+            "sha256": "c0880cd1a29d43a463c5999c3de5a779a98312ba3219c30791b534b1d9c9388a",
+            "columns": 6,
+            "rows": 1,
+            "frameWidth": 640,
+            "frameHeight": 768,
+            "containsCompleteMount": true,
+            "runtimeUsesSeparateFrames": true
+          },
+          "contactReview": {
+            "path": "production/mount-animations-20261206/review/series02-biomech-rider-idle-contacts.png",
+            "sha256": "8f7f57d68144cbd85eeae2ec10fe2ed914651ca2799b80cfb914fb3b9be3baa0"
+          },
+          "animationPreview": {
+            "path": "production/mount-animations-20261206/review/series02-biomech-rider-idle.gif",
+            "sha256": "c50fe2e69f2c6b1caccee7504ee1ec85aedce07cdf58c13a5bd423e61bda8d5e",
+            "frames": 6,
+            "paletteQuantized": true,
+            "runtimeUsesNativePngFrames": true
+          },
+          "distinctSourceFrames": 6,
+          "motionValidation": "technical uniqueness only; actual pose continuity and fidelity require visual review"
+        },
+        {
+          "id": "walk",
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-biomech-rider-walk.png",
+            "sha256": "eb7e1cf64ce17514d5259d5463de329adac5b4acbafc56223126da7645a9a50c",
+            "role": "native-imagegen-output",
+            "bytes": 2313671,
+            "width": 1536,
+            "height": 1024
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-biomech-rider-walk.txt",
+            "sha256": "0d5d8d11116be72c99bf1eba2fb70d4df10c95abfa610cbd4404d0283b051000",
+            "role": "exact-generation-prompt",
+            "bytes": 2360
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Échelle native conservée. Translation entière vers le sol partagé ; repère du sol pris sur un appui visible de chaque pose.",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                47,
+                10,
+                431,
+                491
+              ],
+              "sourceAlphaBounds": [
+                44,
+                9,
+                431,
+                492
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 246
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 490
+                },
+                "saddle": {
+                  "x": 220,
+                  "y": 205
+                },
+                "handBack": {
+                  "x": 256,
+                  "y": 187
+                },
+                "handFront": {
+                  "x": 268,
+                  "y": 178
+                },
+                "footBack": {
+                  "x": 244,
+                  "y": 337
+                },
+                "footFront": {
+                  "x": 187,
+                  "y": 337
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 284,
+                  "y": 451
+                },
+                "handBack": {
+                  "x": 320,
+                  "y": 433
+                },
+                "handFront": {
+                  "x": 332,
+                  "y": 424
+                },
+                "footBack": {
+                  "x": 308,
+                  "y": 583
+                },
+                "footFront": {
+                  "x": 251,
+                  "y": 583
+                }
+              },
+              "visiblePixels": 72749,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Postérieur éloigné relevé, antérieur proche en appui.",
+              "registeredTransparentPixels": 417143,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-01.png",
+                "sha256": "46b74d095722f79a313f8e2fb494682149826beb148e00bc0982dfa7d08e36dd",
+                "bytes": 306067
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    245,
+                    216
+                  ],
+                  [
+                    250,
+                    190
+                  ],
+                  [
+                    260,
+                    171
+                  ],
+                  [
+                    277,
+                    165
+                  ],
+                  [
+                    283,
+                    176
+                  ],
+                  [
+                    273,
+                    198
+                  ],
+                  [
+                    275,
+                    211
+                  ],
+                  [
+                    262,
+                    222
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-01-foreground.png",
+                "sha256": "81d5a007253ed8ed5e323566153cc2b78734f2e44a8a246842702d2f5dbe0237",
+                "bytes": 9217,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "00e7d0aa23ad01375f70ce694d554b07245d64793a267f6556d08553d0244447"
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                51,
+                9,
+                431,
+                491
+              ],
+              "sourceAlphaBounds": [
+                50,
+                9,
+                431,
+                491
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 246
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 490
+                },
+                "saddle": {
+                  "x": 219,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 255,
+                  "y": 186
+                },
+                "handFront": {
+                  "x": 267,
+                  "y": 177
+                },
+                "footBack": {
+                  "x": 245,
+                  "y": 335
+                },
+                "footFront": {
+                  "x": 188,
+                  "y": 335
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 283,
+                  "y": 450
+                },
+                "handBack": {
+                  "x": 319,
+                  "y": 432
+                },
+                "handFront": {
+                  "x": 331,
+                  "y": 423
+                },
+                "footBack": {
+                  "x": 309,
+                  "y": 581
+                },
+                "footFront": {
+                  "x": 252,
+                  "y": 581
+                }
+              },
+              "visiblePixels": 71521,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Antérieur proche fléchi pendant le passage.",
+              "registeredTransparentPixels": 418559,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-02.png",
+                "sha256": "5b2c3b38157dae1147dc16b275900aa4cdf6c8609a65dfe6d89332559ce937e4",
+                "bytes": 300954
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    244,
+                    215
+                  ],
+                  [
+                    249,
+                    189
+                  ],
+                  [
+                    259,
+                    170
+                  ],
+                  [
+                    276,
+                    164
+                  ],
+                  [
+                    282,
+                    175
+                  ],
+                  [
+                    272,
+                    197
+                  ],
+                  [
+                    274,
+                    210
+                  ],
+                  [
+                    261,
+                    221
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-02-foreground.png",
+                "sha256": "194eb378c810e453af2ddf00bd7a1ad8fec8ec8cdea91eaa751c2eabb02d5eca",
+                "bytes": 9204,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "554973213eea3d1b539d297d309ef7e2219e3bdc9364804016080d8ec6276f60"
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                48,
+                11,
+                439,
+                491
+              ],
+              "sourceAlphaBounds": [
+                48,
+                10,
+                440,
+                492
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 246
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 490
+                },
+                "saddle": {
+                  "x": 221,
+                  "y": 202
+                },
+                "handBack": {
+                  "x": 257,
+                  "y": 184
+                },
+                "handFront": {
+                  "x": 269,
+                  "y": 175
+                },
+                "footBack": {
+                  "x": 247,
+                  "y": 340
+                },
+                "footFront": {
+                  "x": 190,
+                  "y": 336
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 285,
+                  "y": 448
+                },
+                "handBack": {
+                  "x": 321,
+                  "y": 430
+                },
+                "handFront": {
+                  "x": 333,
+                  "y": 421
+                },
+                "footBack": {
+                  "x": 311,
+                  "y": 586
+                },
+                "footFront": {
+                  "x": 254,
+                  "y": 582
+                }
+              },
+              "visiblePixels": 73400,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Antérieur proche étendu vers le prochain contact.",
+              "registeredTransparentPixels": 416553,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-03.png",
+                "sha256": "9cfc46be5b202e08c47584b3669e55b23032b72f31ed4377d31abe0785bf9a32",
+                "bytes": 311320
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    246,
+                    213
+                  ],
+                  [
+                    251,
+                    187
+                  ],
+                  [
+                    261,
+                    168
+                  ],
+                  [
+                    278,
+                    162
+                  ],
+                  [
+                    284,
+                    173
+                  ],
+                  [
+                    274,
+                    195
+                  ],
+                  [
+                    276,
+                    208
+                  ],
+                  [
+                    263,
+                    219
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-03-foreground.png",
+                "sha256": "780f4a3d877fb7757acdd193b0bf24cdff32c9a23edec4fbc94e8ffe7df7d0a4",
+                "bytes": 9210,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "1006e07a77fee29ff4b050ffd84298968a9922385c64fa10472712b3cffbaac3"
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                49,
+                15,
+                439,
+                492
+              ],
+              "sourceAlphaBounds": [
+                48,
+                14,
+                439,
+                493
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 245
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 491
+                },
+                "saddle": {
+                  "x": 218,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 254,
+                  "y": 186
+                },
+                "handFront": {
+                  "x": 266,
+                  "y": 177
+                },
+                "footBack": {
+                  "x": 247,
+                  "y": 342
+                },
+                "footFront": {
+                  "x": 188,
+                  "y": 337
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 282,
+                  "y": 449
+                },
+                "handBack": {
+                  "x": 318,
+                  "y": 431
+                },
+                "handFront": {
+                  "x": 330,
+                  "y": 422
+                },
+                "footBack": {
+                  "x": 311,
+                  "y": 587
+                },
+                "footFront": {
+                  "x": 252,
+                  "y": 582
+                }
+              },
+              "visiblePixels": 73458,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Transfert des appuis et flexion du membre éloigné.",
+              "registeredTransparentPixels": 416656,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-04.png",
+                "sha256": "aca77c08b1b7e8ef784d2df75060493538d6d4c02d9a59f4a20edb7c1fa1ca65",
+                "bytes": 309152
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    243,
+                    215
+                  ],
+                  [
+                    248,
+                    189
+                  ],
+                  [
+                    258,
+                    170
+                  ],
+                  [
+                    275,
+                    164
+                  ],
+                  [
+                    281,
+                    175
+                  ],
+                  [
+                    271,
+                    197
+                  ],
+                  [
+                    273,
+                    210
+                  ],
+                  [
+                    260,
+                    221
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-04-foreground.png",
+                "sha256": "42979f2e97681011d9217856cfc81e36c4ff9880109e9eb34994aed2591c9996",
+                "bytes": 9133,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "ff44b037d1e6b49f92b40eb9cdc2f02e4089a9ff3b58eafdb8075062dec55f63"
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                37,
+                15,
+                449,
+                491
+              ],
+              "sourceAlphaBounds": [
+                35,
+                15,
+                450,
+                492
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 246
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 490
+                },
+                "saddle": {
+                  "x": 219,
+                  "y": 206
+                },
+                "handBack": {
+                  "x": 255,
+                  "y": 188
+                },
+                "handFront": {
+                  "x": 267,
+                  "y": 179
+                },
+                "footBack": {
+                  "x": 242,
+                  "y": 344
+                },
+                "footFront": {
+                  "x": 184,
+                  "y": 342
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 283,
+                  "y": 452
+                },
+                "handBack": {
+                  "x": 319,
+                  "y": 434
+                },
+                "handFront": {
+                  "x": 331,
+                  "y": 425
+                },
+                "footBack": {
+                  "x": 306,
+                  "y": 590
+                },
+                "footFront": {
+                  "x": 248,
+                  "y": 588
+                }
+              },
+              "visiblePixels": 74772,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Postérieur proche ramené sous le corps.",
+              "registeredTransparentPixels": 415232,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-05.png",
+                "sha256": "257c73e6ace52d780a71da031f06f2dfb28d09a3af99eb7d2f7d11e57f8b1b6b",
+                "bytes": 322484
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    244,
+                    217
+                  ],
+                  [
+                    249,
+                    191
+                  ],
+                  [
+                    259,
+                    172
+                  ],
+                  [
+                    276,
+                    166
+                  ],
+                  [
+                    282,
+                    177
+                  ],
+                  [
+                    272,
+                    199
+                  ],
+                  [
+                    274,
+                    212
+                  ],
+                  [
+                    261,
+                    223
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-05-foreground.png",
+                "sha256": "e5c5d374f4b62fa56a8dac0e18e412baa9e821fd80c549bcfd3193f2229da014",
+                "bytes": 9236,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "12b6ade38e76e8810f06b95198afe30c08b7248b143aabdde3cd676e2ab66234"
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                48,
+                12,
+                438,
+                494
+              ],
+              "sourceAlphaBounds": [
+                47,
+                11,
+                439,
+                495
+              ],
+              "integerTranslation": {
+                "x": 64,
+                "y": 243
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 256,
+                  "y": 493
+                },
+                "saddle": {
+                  "x": 220,
+                  "y": 207
+                },
+                "handBack": {
+                  "x": 256,
+                  "y": 189
+                },
+                "handFront": {
+                  "x": 268,
+                  "y": 180
+                },
+                "footBack": {
+                  "x": 246,
+                  "y": 339
+                },
+                "footFront": {
+                  "x": 188,
+                  "y": 339
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 284,
+                  "y": 450
+                },
+                "handBack": {
+                  "x": 320,
+                  "y": 432
+                },
+                "handFront": {
+                  "x": 332,
+                  "y": 423
+                },
+                "footBack": {
+                  "x": 310,
+                  "y": 582
+                },
+                "footFront": {
+                  "x": 252,
+                  "y": 582
+                }
+              },
+              "visiblePixels": 73462,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Allongement des membres et retour vers le cycle initial.",
+              "registeredTransparentPixels": 416535,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-06.png",
+                "sha256": "482d53500fac4224e154b7a454ac5212cbea73fa77e4dbf2adc211b8eb11290b",
+                "bytes": 312020
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    245,
+                    218
+                  ],
+                  [
+                    250,
+                    192
+                  ],
+                  [
+                    260,
+                    173
+                  ],
+                  [
+                    277,
+                    167
+                  ],
+                  [
+                    283,
+                    178
+                  ],
+                  [
+                    273,
+                    200
+                  ],
+                  [
+                    275,
+                    213
+                  ],
+                  [
+                    262,
+                    224
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/frame-06-foreground.png",
+                "sha256": "f6e0062cd4270078ac80d934b24640c1dfdcbb4fb1dc97b72affd4b7caa321eb",
+                "bytes": 9356,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "e69086a6c82f0b6d97c4447f9c4c0f5d2a7fc2adff0e9326ad4e1757fb3f8c91"
+            }
+          ],
+          "reviewAtlas": {
+            "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/walk/atlas.png",
+            "sha256": "dae75af9e7d0d32fe964a6bbd92c811608ca85433a8eb85f396d3f5a346610a8",
+            "columns": 6,
+            "rows": 1,
+            "frameWidth": 640,
+            "frameHeight": 768,
+            "containsCompleteMount": true,
+            "runtimeUsesSeparateFrames": true
+          },
+          "contactReview": {
+            "path": "production/mount-animations-20261206/review/series02-biomech-rider-walk-contacts.png",
+            "sha256": "42d836897a1786f9ad41dad03699ac774047687b766a4570f4ae1b49f13538f5"
+          },
+          "animationPreview": {
+            "path": "production/mount-animations-20261206/review/series02-biomech-rider-walk.gif",
+            "sha256": "b1ea1e29eb5b45545654cc750d63f476afc33a0adf2205891351fe34dac23c86",
+            "frames": 6,
+            "paletteQuantized": true,
+            "runtimeUsesNativePngFrames": true
+          },
+          "distinctSourceFrames": 6,
+          "motionValidation": "technical uniqueness only; actual pose continuity and fidelity require visual review"
+        },
+        {
+          "id": "run",
+          "poseSource": "native-drawn-frames",
+          "source": {
+            "path": "production/mount-animations-20261206/raw/series02-biomech-rider-run.png",
+            "sha256": "ce0975a741d825884d7c0064c8b29ecaec7fefe8fe69f214dba7eecc14b37910",
+            "role": "native-imagegen-output",
+            "bytes": 2254679,
+            "width": 1536,
+            "height": 1024
+          },
+          "prompt": {
+            "path": "production/mount-animations-20261206/prompts/series02-biomech-rider-run.txt",
+            "sha256": "7e1c0167524cc65ea9241a7a73dae197115e2c6bf4d976ded0a7772768f7e25b",
+            "role": "exact-generation-prompt",
+            "bytes": 2487
+          },
+          "alphaProcessing": {
+            "cutoffBelow": 16,
+            "opaqueAbove": 240
+          },
+          "registrationNote": "Sol fixé pendant les phases de suspension : aucun rabat des pieds levés vers le bas. Décalage horizontal commun au clip pour rapprocher le cadrage de l’assise des allures idle/walk. Aucune rotation, déformation ou mise à l’échelle.",
+          "frames": [
+            {
+              "id": "frame-01",
+              "rect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                17,
+                15,
+                511,
+                485
+              ],
+              "sourceAlphaBounds": [
+                16,
+                15,
+                511,
+                486
+              ],
+              "integerTranslation": {
+                "x": 27,
+                "y": 251
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 248,
+                  "y": 204
+                },
+                "handBack": {
+                  "x": 284,
+                  "y": 186
+                },
+                "handFront": {
+                  "x": 296,
+                  "y": 177
+                },
+                "footBack": {
+                  "x": 267,
+                  "y": 333
+                },
+                "footFront": {
+                  "x": 209,
+                  "y": 335
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 275,
+                  "y": 455
+                },
+                "handBack": {
+                  "x": 311,
+                  "y": 437
+                },
+                "handFront": {
+                  "x": 323,
+                  "y": 428
+                },
+                "footBack": {
+                  "x": 294,
+                  "y": 584
+                },
+                "footFront": {
+                  "x": 236,
+                  "y": 586
+                }
+              },
+              "visiblePixels": 74646,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Grande extension des membres, queue étendue et appui antérieur proche.",
+              "registeredTransparentPixels": 415436,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-01.png",
+                "sha256": "1479582c25ec3910ba3df3a6e3be98dbc44ab2a230b7b73b872c0755f60ca07a",
+                "bytes": 341260
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    273,
+                    215
+                  ],
+                  [
+                    278,
+                    189
+                  ],
+                  [
+                    288,
+                    170
+                  ],
+                  [
+                    305,
+                    164
+                  ],
+                  [
+                    311,
+                    175
+                  ],
+                  [
+                    301,
+                    197
+                  ],
+                  [
+                    303,
+                    210
+                  ],
+                  [
+                    290,
+                    221
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-01-foreground.png",
+                "sha256": "49a4c200601437396979504338e4ab0aca3f986b832b69635ddd1768dde32efc",
+                "bytes": 9238,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "3e3809232b715103df7e46fb1907d6f30ecb1e8cf9de1af6d0c6481b7d2c9173"
+            },
+            {
+              "id": "frame-02",
+              "rect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                21,
+                24,
+                475,
+                481
+              ],
+              "sourceAlphaBounds": [
+                20,
+                23,
+                475,
+                482
+              ],
+              "integerTranslation": {
+                "x": 27,
+                "y": 251
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 252,
+                  "y": 209
+                },
+                "handBack": {
+                  "x": 288,
+                  "y": 191
+                },
+                "handFront": {
+                  "x": 300,
+                  "y": 182
+                },
+                "footBack": {
+                  "x": 264,
+                  "y": 335
+                },
+                "footFront": {
+                  "x": 209,
+                  "y": 335
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 279,
+                  "y": 460
+                },
+                "handBack": {
+                  "x": 315,
+                  "y": 442
+                },
+                "handFront": {
+                  "x": 327,
+                  "y": 433
+                },
+                "footBack": {
+                  "x": 291,
+                  "y": 586
+                },
+                "footFront": {
+                  "x": 236,
+                  "y": 586
+                }
+              },
+              "visiblePixels": 71031,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Compression des membres pendant le retour d’appui.",
+              "registeredTransparentPixels": 419268,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-02.png",
+                "sha256": "df21de19d7f6369b3b96a1dcd8079a88bbfb0a4ab00d44c5c9a8b8491706b970",
+                "bytes": 315723
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    277,
+                    220
+                  ],
+                  [
+                    282,
+                    194
+                  ],
+                  [
+                    292,
+                    175
+                  ],
+                  [
+                    309,
+                    169
+                  ],
+                  [
+                    315,
+                    180
+                  ],
+                  [
+                    305,
+                    202
+                  ],
+                  [
+                    307,
+                    215
+                  ],
+                  [
+                    294,
+                    226
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-02-foreground.png",
+                "sha256": "f1629696c05f060ff96d3d1f7a8e71fb68be865b22d2164c12a1785f05578b84",
+                "bytes": 9080,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "6a04b8fc949bb60e65d35d4134ce82ef704a51e6effb6ad084ecfb32604fddbf"
+            },
+            {
+              "id": "frame-03",
+              "rect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                19,
+                22,
+                477,
+                486
+              ],
+              "sourceAlphaBounds": [
+                18,
+                22,
+                477,
+                487
+              ],
+              "integerTranslation": {
+                "x": 27,
+                "y": 251
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 250,
+                  "y": 201
+                },
+                "handBack": {
+                  "x": 286,
+                  "y": 183
+                },
+                "handFront": {
+                  "x": 298,
+                  "y": 174
+                },
+                "footBack": {
+                  "x": 266,
+                  "y": 325
+                },
+                "footFront": {
+                  "x": 214,
+                  "y": 324
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 277,
+                  "y": 452
+                },
+                "handBack": {
+                  "x": 313,
+                  "y": 434
+                },
+                "handFront": {
+                  "x": 325,
+                  "y": 425
+                },
+                "footBack": {
+                  "x": 293,
+                  "y": 576
+                },
+                "footFront": {
+                  "x": 241,
+                  "y": 575
+                }
+              },
+              "visiblePixels": 68402,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Membres proches regroupés, appui sur l’antérieur éloigné.",
+              "registeredTransparentPixels": 421899,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-03.png",
+                "sha256": "903fd3269779332f3bd04cffaf958f9f4c59fa1c69422750817d4f4492cf67d0",
+                "bytes": 313575
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    275,
+                    212
+                  ],
+                  [
+                    280,
+                    186
+                  ],
+                  [
+                    290,
+                    167
+                  ],
+                  [
+                    307,
+                    161
+                  ],
+                  [
+                    313,
+                    172
+                  ],
+                  [
+                    303,
+                    194
+                  ],
+                  [
+                    305,
+                    207
+                  ],
+                  [
+                    292,
+                    218
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-03-foreground.png",
+                "sha256": "c18ed1ca00c4fd65eb952b4f9909645d08d501da9bfa0c6f8a8d615bd2c8e37a",
+                "bytes": 9041,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "68ebf55f5f8cb7210746a7258bd2a7e37a0bef4f69911e7e04876b93d07244bc"
+            },
+            {
+              "id": "frame-04",
+              "rect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                13,
+                20,
+                478,
+                402
+              ],
+              "sourceAlphaBounds": [
+                12,
+                19,
+                478,
+                403
+              ],
+              "integerTranslation": {
+                "x": 27,
+                "y": 251
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 247,
+                  "y": 185
+                },
+                "handBack": {
+                  "x": 283,
+                  "y": 167
+                },
+                "handFront": {
+                  "x": 295,
+                  "y": 158
+                },
+                "footBack": {
+                  "x": 263,
+                  "y": 304
+                },
+                "footFront": {
+                  "x": 218,
+                  "y": 306
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 274,
+                  "y": 436
+                },
+                "handBack": {
+                  "x": 310,
+                  "y": 418
+                },
+                "handFront": {
+                  "x": 322,
+                  "y": 409
+                },
+                "footBack": {
+                  "x": 290,
+                  "y": 555
+                },
+                "footFront": {
+                  "x": 245,
+                  "y": 557
+                }
+              },
+              "visiblePixels": 62930,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Suspension complète, quatre membres fléchis et queue relevée.",
+              "registeredTransparentPixels": 427555,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-04.png",
+                "sha256": "262ffbcb8edc5ad5a7689bdc0e4e740ff7b19f81c267956060fe587474c4b6ae",
+                "bytes": 275720
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    272,
+                    196
+                  ],
+                  [
+                    277,
+                    170
+                  ],
+                  [
+                    287,
+                    151
+                  ],
+                  [
+                    304,
+                    145
+                  ],
+                  [
+                    310,
+                    156
+                  ],
+                  [
+                    300,
+                    178
+                  ],
+                  [
+                    302,
+                    191
+                  ],
+                  [
+                    289,
+                    202
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-04-foreground.png",
+                "sha256": "cccc0d0f0bb4e473330f74764ae7d989a0f70cc9c65decec897b2836cf3fb1b6",
+                "bytes": 9112,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "3fa00ab2084d9a0c465cdbe00f296320a29d2e82f97649ca99e1c68f82703628"
+            },
+            {
+              "id": "frame-05",
+              "rect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                13,
+                20,
+                476,
+                472
+              ],
+              "sourceAlphaBounds": [
+                13,
+                20,
+                476,
+                472
+              ],
+              "integerTranslation": {
+                "x": 27,
+                "y": 251
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 244,
+                  "y": 200
+                },
+                "handBack": {
+                  "x": 280,
+                  "y": 182
+                },
+                "handFront": {
+                  "x": 292,
+                  "y": 173
+                },
+                "footBack": {
+                  "x": 265,
+                  "y": 329
+                },
+                "footFront": {
+                  "x": 211,
+                  "y": 326
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 271,
+                  "y": 451
+                },
+                "handBack": {
+                  "x": 307,
+                  "y": 433
+                },
+                "handFront": {
+                  "x": 319,
+                  "y": 424
+                },
+                "footBack": {
+                  "x": 292,
+                  "y": 580
+                },
+                "footFront": {
+                  "x": 238,
+                  "y": 577
+                }
+              },
+              "visiblePixels": 74967,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Déploiement des membres postérieurs, préparation de l’appui suivant.",
+              "registeredTransparentPixels": 415144,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-05.png",
+                "sha256": "c86cef9a272347756a1f2b2ab76c5348305dc6bcff7faf9e8e7e1c5304f444ca",
+                "bytes": 325807
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    269,
+                    211
+                  ],
+                  [
+                    274,
+                    185
+                  ],
+                  [
+                    284,
+                    166
+                  ],
+                  [
+                    301,
+                    160
+                  ],
+                  [
+                    307,
+                    171
+                  ],
+                  [
+                    297,
+                    193
+                  ],
+                  [
+                    299,
+                    206
+                  ],
+                  [
+                    286,
+                    217
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-05-foreground.png",
+                "sha256": "e633acde0f608d08a472e59f6f2592c2b80f097775733b8a2f0faf7985a58816",
+                "bytes": 9221,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "21557e5a5851564285b559d53dd201fb151f0917281fa77c9f904f5dab277233"
+            },
+            {
+              "id": "frame-06",
+              "rect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceVisibleBounds": [
+                4,
+                19,
+                505,
+                485
+              ],
+              "sourceAlphaBounds": [
+                4,
+                18,
+                505,
+                486
+              ],
+              "integerTranslation": {
+                "x": 27,
+                "y": 251
+              },
+              "anchorsSourceLocal": {
+                "ground": {
+                  "x": 293,
+                  "y": 485
+                },
+                "saddle": {
+                  "x": 248,
+                  "y": 210
+                },
+                "handBack": {
+                  "x": 284,
+                  "y": 192
+                },
+                "handFront": {
+                  "x": 296,
+                  "y": 183
+                },
+                "footBack": {
+                  "x": 263,
+                  "y": 332
+                },
+                "footFront": {
+                  "x": 207,
+                  "y": 335
+                }
+              },
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 275,
+                  "y": 461
+                },
+                "handBack": {
+                  "x": 311,
+                  "y": 443
+                },
+                "handFront": {
+                  "x": 323,
+                  "y": 434
+                },
+                "footBack": {
+                  "x": 290,
+                  "y": 583
+                },
+                "footFront": {
+                  "x": 234,
+                  "y": 586
+                }
+              },
+              "visiblePixels": 76137,
+              "sourceEdgeVisiblePixels": 0,
+              "sourceRgbRetainedUnchanged": true,
+              "poseNote": "Extension finale et retour de la pose de poussée.",
+              "registeredTransparentPixels": 413929,
+              "registeredEdgeVisiblePixels": 0,
+              "output": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-06.png",
+                "sha256": "c9a305ddb5ed4315526f12fb7de4b2c4a1cff1f31cd3eac6d911a4958816debe",
+                "bytes": 347108
+              },
+              "foregroundPolygons": [
+                [
+                  [
+                    273,
+                    221
+                  ],
+                  [
+                    278,
+                    195
+                  ],
+                  [
+                    288,
+                    176
+                  ],
+                  [
+                    305,
+                    170
+                  ],
+                  [
+                    311,
+                    181
+                  ],
+                  [
+                    301,
+                    203
+                  ],
+                  [
+                    303,
+                    216
+                  ],
+                  [
+                    290,
+                    227
+                  ]
+                ]
+              ],
+              "foreground": {
+                "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-06-foreground.png",
+                "sha256": "1955de395fd8177024f2e9bb68ff44166b06c4b2a6a24e1b56a2ccf7d768b9df",
+                "bytes": 9234,
+                "recomposesSourceExactly": true
+              },
+              "unregisteredVisiblePixelsSha256": "77684131f6a941f94ce586e0969551703fc8388e13fed41bc1b10649f74424e8"
+            }
+          ],
+          "reviewAtlas": {
+            "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/run/atlas.png",
+            "sha256": "086bc8289e49d27eb736a66a741b6c92ddc521de3f60b478b0ec11965a50f0ed",
+            "columns": 6,
+            "rows": 1,
+            "frameWidth": 640,
+            "frameHeight": 768,
+            "containsCompleteMount": true,
+            "runtimeUsesSeparateFrames": true
+          },
+          "contactReview": {
+            "path": "production/mount-animations-20261206/review/series02-biomech-rider-run-contacts.png",
+            "sha256": "e9e8e89d6c04352074945d0fbcc99088446bc56a7cd36b203065a6684b7645a5"
+          },
+          "animationPreview": {
+            "path": "production/mount-animations-20261206/review/series02-biomech-rider-run.gif",
+            "sha256": "4912f779104182b75045e07b91066957867286ddb02d376994123fa253355322",
+            "frames": 6,
+            "paletteQuantized": true,
+            "runtimeUsesNativePngFrames": true
+          },
+          "distinctSourceFrames": 6,
+          "motionValidation": "technical uniqueness only; actual pose continuity and fidelity require visual review"
+        }
+      ],
+      "contentBounds": {
+        "x": 31,
+        "y": 247,
+        "width": 507,
+        "height": 490
+      },
+      "contentBoundsThreshold": "alpha > 64, union of all complete mount frames before foreground partition",
+      "completeMotionSet": true
+    }
+  ],
+  "counts": {
+    "mounts": 2,
+    "runtimeMounts": 2,
+    "clips": 6,
+    "nativeFrames": 36
+  },
+  "runtimeCatalogue": {
+    "path": "app/game/data/userHunterMountAnimations.json",
+    "sha256": "80c3142d24684f5f0c9ac02ba3e2b9d0f3dd22d2075c91b3f903741eba30b9ab"
+  }
+}

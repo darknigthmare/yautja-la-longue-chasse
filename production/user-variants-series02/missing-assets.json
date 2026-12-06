@@ -19,7 +19,7 @@
     }
   ],
   "notComplete": [
-    "Animation spécifique de déplacement/combat des deux montures",
+    "Animations de combat spécifiques des deux montures (repos, marche et course produits)",
     "États animés Falmer ouvert-fermé",
     "Corps découverts fidèles des variantes noir-rouge et mécanique bleu acier",
     "Arme à feu complète de la référence bleu acier : source tronquée"
@@ -39,6 +39,23 @@
       "id": "series02-mask-predator-skull",
       "status": "generated-unvalidated",
       "src": "/assets/user-variants/series02-masks/predator-skull.png"
+    },
+    {
+      "id": "series02-mounted-locomotion",
+      "status": "generated-unvalidated",
+      "mounts": 2,
+      "clipsPerMount": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "framesPerClip": 6,
+      "nativeFrames": 36,
+      "runtimeManifest": "app/game/data/userHunterMountAnimations.json",
+      "report": "production/mount-animations-20261206/README.md",
+      "riderTransitions": "procedural-mounted-rig",
+      "newSpeciesOrUnlocks": 0,
+      "certifiedOneToOne": false
     }
   ]
 }

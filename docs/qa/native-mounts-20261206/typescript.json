@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scope": "Semantic diagnostics for every modified/new TypeScript root; syntax diagnostics for the complete imported graph. Not a full project build.",
+  "roots": 20,
+  "ambientFiles": [
+    "tests/mobility/environment.d.ts"
+  ],
+  "sourceFiles": 2324,
+  "diagnostics": [],
+  "changedDuringCheck": [],
+  "sourceHashes": {
+    "app/game/AnimalAppearanceEditor.tsx": "27bb801de7d946153527b8cab93554ba205e3016e05643848d81216158937e46",
+    "app/game/ChromaticSurfaceV113.tsx": "27b457bdb09d6542d92ca21a9a574c07b45ffc9864055f656a459167f29a2050",
+    "app/game/GameClient.tsx": "e26fd4cbbbad643ac33235f40548630244f2862d010cbffb9c378574c799a3a0",
+    "app/game/HomeworldModularHunter.tsx": "c8580807dd86ed2b5591236855d7d02a90f1ff41aaaea227236988eba80afa18",
+    "app/game/HuntCanvas.tsx": "3f4a402df3525c2e9b1471d074406e7e351c7b2511d481776e4ee9236cdab9a9",
+    "app/game/HunterLookBasics.tsx": "534421cbfddd3133df2f00e18b087c662297aab9e3b66b1872bb69602a5161ee",
+    "app/game/HunterRigPreview.tsx": "5504691d513c23f6bc3385da151b61bd23d1ee83e174bcc042f9ac08e7d55ef1",
+    "app/game/MobilityGarage.tsx": "3f57d1d57578adff51f4f05986972a871227409fc417c9e8299a739604e1330b",
+    "app/game/MobilityMountsV153.tsx": "600e3a2a2e6b937c000a43e8f91250c53be4d970acf435baade96b9edb98aa35",
+    "app/game/MountRidingYardV156.tsx": "ba6899ef30d35d5b8d8ede7cdd1ea4fd7e24cec2943fd59acdb6f5dd20c54675",
+    "app/game/MountedHunterPreview.tsx": "4480ce1e982880cf3393ad56e863c1552c1e6451ccf13b596bfa88890e3f35ba",
+    "app/game/UserHunterVariantEditor.tsx": "4c1df14f15349932a0d17f9f47f1fcde9e7981d98e1f95c6906b337fe54fbcd2",
+    "app/game/UserMountedAnimationWorkbench.tsx": "7d2e41c7a104d02a7a4e2771618d51f0e9b5422e47c40f306ad63dfeda23f8ab",
+    "app/game/hunterMountedPose.ts": "1e44fd7eb34cbea9bddfc3f5d4a89857b2aafb9c1179472141368fbcfe0fde4f",
+    "app/game/hunterNativeOutfits.ts": "4f0adcd39903f2739cb8d46382167f268c72fca3107e6c2ac1d8f357a22f0656",
+    "app/game/systems/animalAppearance.ts": "69979a96353e133484881deaf1948f0bf64c70d914fb1632b44cf5edf4510a9d",
+    "app/game/userHunterMountAnimations.ts": "484d8ae1b8bdcf1b51d3c77c7e4c44ad56d54c65db361c3772657adc3606436c",
+    "scripts/native-outfit-blueprint.ts": "ce143ceb4b6ed1a334d6a5426a509d397c5d9d59b13079ee36f9bdc93c478776",
+    "tests/browser/mounted-hunter-animations.fixture.tsx": "4ffdfb7cdf4fb639a2eb72729fc515a02726b8137e548f7d8eea1fa9cfa29f16",
+    "tests/browser/native-outfit-masters.fixture.tsx": "3c183bdb2758cbabbaea05a265fadbad072b3a2afb1bacb198bd636d79276e6c"
+  },
+  "options": {
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  }
+}

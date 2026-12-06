@@ -1,11 +1,11 @@
 "use client";
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type PointerEvent} from 'react';
 import type {ControlBindings,ControlActionId} from './systems/controlBindings';
 import {matchingControlActions} from './systems/controlBindings';
 import {MobilityHeldControls,MobilityPadGate,type MobilityControl} from './systems/mobility/controls';
 import {controlActionShortcut} from './controlBindingLabels';
 import {COURSE_STEP,COURSE_MAX_TICKS,MOBILITY_YARD,mobilityYardNpcs,type MobilityInput} from './systems/mobility/course';
-import {mobilityDefinition} from './systems/mobility/catalogue';
+import {emptyMobilityLevels,mobilityDefinition,mobilityStats} from './systems/mobility/catalogue';
 import {
  MountRideControllerV156,mountRideArenaV156,mountRideAtDepotV156,mountRideHaltedV156,mountRidePassedV156,
  type MountRidesV156,type MountRideWriterV156,
@@ -24,12 +24,15 @@ import {createMobilityAudio} from './systems/mobility/audio';
 import {renderAnimalAppearance} from './animalAppearanceCanvas';
 import {mountAppearanceArt} from './mountAppearanceArt';
 import type {AnimalAppearance} from './systems/animalAppearance';
+import type {ArmorId,GearId,HunterAppearance,WeaponId} from './types';
+import MountedHunterPreview,{useMountedReducedMotion} from './MountedHunterPreview';
+import {mountedCompositionBounds,userHunterMountAnimation,userMountGaitFromSpeed} from './userHunterMountAnimations';
 import styles from './MobilityGarage.module.css';
 const actionControls:Partial<Record<ControlActionId,MobilityControl>>={
  'hunt.moveUp':'forward','hunt.moveDown':'reverse','hunt.moveLeft':'left','hunt.moveRight':'right',
  'hunt.jump':'brake','hunt.aim':'boost',
 };
-interface Props {state:MountRidesV156;appearance?:AnimalAppearance;bindings:ControlBindings;suspended:boolean;onCommand:MountRideWriterV156;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
+interface Props {state:MountRidesV156;appearance?:AnimalAppearance;riderAppearance?:HunterAppearance;riderArmorId?:ArmorId;riderWeaponIds?:readonly WeaponId[];riderGearIds?:readonly GearId[];bindings:ControlBindings;suspended:boolean;onCommand:MountRideWriterV156;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
 /**
  * V156 : sortie montée sur l'aire des convois. Même géométrie, mêmes balises,
  * même trafic et mêmes commandes que l'aire des machines (constantes de
@@ -46,6 +49,16 @@ export default function MountRidingYardV156(props:Props){
  const arena=mountRideArenaV156(active.arena,active.mountId);
  const outlands=arena.id==='outlands';
  const terrain=course.terrain;
+ const visualMount=!terrain&&props.riderAppearance?userHunterMountAnimation(props.appearance?.ridingVisual):null;
+ const reducedMotion=useMountedReducedMotion();
+ const [showRider,setShowRider]=useState(false);
+ const visualFacing:1|-1=Math.cos(course.heading)>=0?1:-1;
+ const visualBounds=visualMount?mountedCompositionBounds(visualMount,visualFacing):null;
+ const visualScale=visualBounds?150/visualBounds.height:1;
+ const visualGait=userMountGaitFromSpeed(course.speed,mobilityStats(active.mountId,emptyMobilityLevels(),100-course.injury,0).speed);
+ const visualHurt=course.hitCooldown>0?Math.sin(Math.min(1,course.hitCooldown/.7)*Math.PI):0;
+ const visualAction=visualHurt>0?'hurt':visualGait;
+ const visualCycleMs=reducedMotion?0:course.tick*COURSE_STEP*1000;
  const flight=terrain?.kind==='flight'?terrain:null;
  const burrow=terrain?.kind==='burrow'?terrain:null;
  const terrainLayout=mountTerrainForIdXVIII(active.arena);
@@ -145,12 +158,16 @@ export default function MountRidingYardV156(props:Props){
   }
   sceneAudio.current?.unlock();
   clear();pauseRef.current=false;setPaused(false);setNotice('Chevauchée active · fatigue et blessures sont sauvegardées.');canvasRef.current?.focus();};
+ const pressControl=(event:PointerEvent<HTMLButtonElement>,control:MobilityControl)=>{
+  if(paused||pauseRef.current||props.suspended||controller.blocked)return;
+  event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);
+  held.current.press(`pointer:${event.pointerId}`,[control]);
+ };
+ const releaseControl=(event:PointerEvent<HTMLButtonElement>)=>held.current.release(`pointer:${event.pointerId}`);
  const control=(label:string,c:MobilityControl)=>
   <button key={label} type="button" disabled={props.suspended||paused||controller.blocked} aria-label={label}
-   onPointerDown={e=>{if(paused||pauseRef.current||props.suspended||controller.blocked)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);held.current.press(`pointer:${e.pointerId}`,[c]);}}
-   onPointerUp={e=>held.current.release(`pointer:${e.pointerId}`)}
-   onPointerCancel={e=>held.current.release(`pointer:${e.pointerId}`)}
-   onLostPointerCapture={e=>held.current.release(`pointer:${e.pointerId}`)}>{label}</button>;
+   onPointerDown={event=>pressControl(event,c)} onPointerUp={releaseControl}
+   onPointerCancel={releaseControl} onLostPointerCapture={releaseControl}>{label}</button>;
  const npcs=outlands||terrain?[]:mobilityYardNpcs(course.npcTicks,course);
  const halted=mountRideHaltedV156(course),exhausted=course.fatigue>=MOUNT_FATIGUE_REFUSAL_V153,passed=mountRidePassedV156(course,active.arena);
  const tournamentSeconds=Math.max(0,Math.ceil((MOUNT_TOURNAMENT_MAX_TICKS_V156-course.tick)*COURSE_STEP));
@@ -180,11 +197,18 @@ export default function MountRidingYardV156(props:Props){
    {npcs.map(n=><g key={n.id} data-mobility-npc={n.state} transform={`translate(${n.x} ${n.y})`}><circle r="34" fill="none" stroke={n.state==='yielding'?'#e9bc73':'#537777'}/><image href={mobilityDefinition(n.modelId)?.previewPath??''} x="-48" y="-36" width="96" height="64"/><text y="-39" textAnchor="middle" fill="#c9dbdb" fontSize="12">{n.state==='yielding'?'CÈDE LE PASSAGE':'CONVOI'}</text></g>)}
    </>}
    {altitude>0&&<ellipse cx={course.x} cy={course.y+8} rx="30" ry="12" fill="#030b11" opacity={.55-altitude*.004}/>}
-   <g transform={`translate(${course.x} ${course.y-altitude*.7})`} opacity={burrow?.underground ? .78 : 1} data-mount-silhouette={portrait?'portrait':'provisoire'} data-mount-model={active.mountId}>{altitude===0&&<ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>}
+   <g transform={`translate(${course.x} ${course.y-altitude*.7})`} opacity={burrow?.underground ? .78 : 1} data-mount-silhouette={visualMount?'animated-modular':portrait?'portrait':'provisoire'} data-mount-model={active.mountId}>{altitude===0&&<ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>}
     {Math.abs(course.speed)>20&&<path d={`M${-Math.cos(course.heading)*35} ${-Math.sin(course.heading)*35} l${-Math.cos(course.heading)*Math.min(55,Math.abs(course.speed)/2)} ${-Math.sin(course.heading)*Math.min(55,Math.abs(course.speed)/2)}`} stroke="#caa66c" strokeWidth="7" opacity=".35"/>}
-    {portrait&&<image data-mount-portrait href={portrait} x="-43" y="-34" width="86" height="68" />}
+    {visualMount&&visualBounds&&props.riderAppearance&&<foreignObject
+      data-mounted-live-actor x={-visualBounds.ground.x*visualScale} y={-visualBounds.ground.y*visualScale}
+      width={visualBounds.width*visualScale} height={visualBounds.height*visualScale} style={{overflow:'visible'}}>
+      <MountedHunterPreview mount={visualMount} appearance={props.riderAppearance} armorId={props.riderArmorId} weaponIds={props.riderWeaponIds} gearIds={props.riderGearIds}
+        action={visualAction} cycleMs={visualCycleMs} hurtAmount={reducedMotion?0:visualHurt} facing={visualFacing}
+        label={`${model.name} · habillage ${visualMount.name} · cavalier équipé`}/>
+    </foreignObject>}
+    {!visualMount&&portrait&&<image data-mount-portrait href={portrait} x="-43" y="-34" width="86" height="68" />}
     <g transform={`rotate(${course.heading*180/Math.PI})`}>
-     {!portrait&&<>
+     {!visualMount&&!portrait&&<>
      <ellipse rx="30" ry="12" fill="#5d4a3a" stroke="#c7a978" strokeWidth="2"/>
      <ellipse cx="32" rx="11" ry="8" fill="#6e5643" stroke="#c7a978" strokeWidth="2"/>
      <path d="M-22 -4 L-12 -9 L-2 -4 L8 -9 L18 -4" fill="none" stroke="#d8c08f" strokeWidth="2"/>
@@ -195,9 +219,16 @@ export default function MountRidingYardV156(props:Props){
     </g>
    </g>
   </svg>
+  {visualMount&&props.riderAppearance&&<details onToggle={event=>setShowRider(event.currentTarget.open)} data-mounted-live-review>
+   <summary>Voir le cavalier en selle · {visualMount.name}</summary>
+   {showRider&&<div style={{maxWidth:520,margin:'0 auto'}}><MountedHunterPreview mount={visualMount}
+    appearance={props.riderAppearance} armorId={props.riderArmorId} weaponIds={props.riderWeaponIds} gearIds={props.riderGearIds} action={visualAction} cycleMs={visualCycleMs}
+    hurtAmount={reducedMotion?0:visualHurt} facing={visualFacing}/></div>}
+   <p className={styles.hint}>L’allure et les chocs suivent cette chevauchée. Habillage visuel choisi pour {model.name}.</p>
+  </details>}
   {tournament&&<p className={styles.hint}>Lance le sprint avant d’atteindre la deuxième balise. Arrête-toi au sas avant la fin du temps avec au plus {MOUNT_TOURNAMENT_MAX_IMPACTS_V156} choc.</p>}
   {terrain?<p className={styles.hint} data-mount-terrain-objective>{terrainObjective??`Regagne ${exit} et arrête la monture.`}</p>:
-   <p className={styles.hint}>Passe les trois balises dans l’ordre puis reviens au sas et arrête l’animal. Pas de caisse pour une monture (proposé). Cette aire ne comporte aucun feu, aucune zone toxique et aucune explosion : la peur du feu ne s’y déclenche pas. {portrait?'Le repère de la monture reprend son portrait de référence.':'Le repère du Kha’Rha est une silhouette provisoire.'}</p>}
+   <p className={styles.hint}>Passe les trois balises dans l’ordre puis reviens au sas et arrête l’animal. Pas de caisse pour une monture (proposé). Cette aire ne comporte aucun feu, aucune zone toxique et aucune explosion : la peur du feu ne s’y déclenche pas. {visualMount?'La monture et le cavalier utilisent l’habillage animé choisi.':portrait?'Le repère de la monture reprend son portrait de référence.':'Le repère du Kha’Rha est une silhouette provisoire.'}</p>}
   {flight&&<p className={styles.hint}>Avance pour quitter l’appui. Les courants et le battement font monter. Garde de l’élan en l’air. Maintiens la descente en approchant d’un appui.</p>}
   {guide?<p className={styles.hint}>Après avoir émergé, relâche Interagir. Arrête-toi près de l’ouverture et appuie de nouveau pour appeler le guide. L’ouverture tient 12 secondes. Le guide en a besoin de 4 pour passer.</p>:
     burrow&&<p className={styles.hint}>Fouis ou émerge dans le sol meuble. La cavité devient visible quand tu l’approches sous terre. La roche dure arrête la monture.</p>}

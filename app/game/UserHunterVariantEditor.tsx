@@ -3,29 +3,32 @@
 /* eslint-disable @next/next/no-img-element */
 import { useId, useState } from "react";
 import { HunterRigPreview } from "./HunterRigPreview";
+import UserMountedAnimationWorkbench from "./UserMountedAnimationWorkbench";
+import { USER_HUNTER_MOUNT_ANIMATIONS } from "./userHunterMountAnimations";
 import { USER_HUNTER_BODY_SLOTS, USER_HUNTER_EQUIPMENT_SLOTS, USER_HUNTER_PARTS, USER_HUNTER_SLOT_LABELS,
   USER_HUNTER_VARIANTS, normalizeUserHunterVariant, selectUserHunterPart, selectUserHunterVariant,
   userHunterAccessoryCollectionById, userHunterPartOwnerName, userHunterVariantById, userHunterVariantParts,
   type UserHunterSlot } from "./userHunterVariants";
 import { producedArsenalById } from "./producedArsenal";
 import { userHunterMountParts } from "./userHunterMountParts";
-import type { HunterAppearance } from "./types";
+import type { HunterAppearance, Loadout } from "./types";
 import styles from "./UserHunterVariantEditor.module.css";
 
 interface Props {
   appearance: HunterAppearance;
   onChange: (appearance: HunterAppearance) => void;
   disabled?: boolean;
+  loadout?: Loadout;
 }
 
 /** Uses the same callback and durable campaign owner as the rest of the workbench. */
-export default function UserHunterVariants({ appearance, onChange, disabled = false }: Props) {
+export default function UserHunterVariants({ appearance, onChange, disabled = false, loadout }: Props) {
   const heading = useId();
   const selected = normalizeUserHunterVariant(appearance.userVariant);
   const active = userHunterVariantById(selected?.variantId);
   const [inspectId, setInspectId] = useState(USER_HUNTER_VARIANTS[0]?.id ?? "");
   const inspected = active ?? userHunterVariantById(inspectId) ?? USER_HUNTER_VARIANTS[0];
-  const [requestedView, setView] = useState<"rig" | "complete" | "reference" | "mount">("rig");
+  const [requestedView, setView] = useState<"rig" | "complete" | "reference" | "mount" | "animation">("rig");
   const [group, setGroup] = useState<"equipment" | "body">("equipment");
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [mountPartId, setMountPartId] = useState("");
@@ -76,6 +79,7 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
       <button type="button" aria-pressed={view === "rig"} onClick={() => setView("rig")}>Pièces assemblées</button>
       <button type="button" aria-pressed={view === "complete"} onClick={() => setView("complete")}>Personnage entier</button>
       {inspected.referenceSrc && <button type="button" aria-pressed={view === "reference"} onClick={() => setView("reference")}>Référence d’origine</button>}
+      {!!USER_HUNTER_MOUNT_ANIMATIONS.length && <button type="button" aria-pressed={view === "animation"} onClick={() => setView("animation")}>Animations montées</button>}
       {inspected.mountStudy && <button type="button" aria-pressed={view === "mount"} onClick={() => setView("mount")}>Étude de monture</button>}
     </div>
     {view === "mount" && !!mountParts.length && <div className={styles.mountParts} data-user-mount-parts>
@@ -94,7 +98,8 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
     </div>}
     <figure className={styles.figure}>
       <div className={styles.stage} data-user-variant-comparison={view} data-user-mount-part={view === "mount" ? mountPart?.id : undefined}>
-        {view === "rig" ? <HunterRigPreview appearance={previewAppearance} armorId="hunter" weaponIds={[]} gearIds={[]} size="min(100%, 20rem)"
+        {view === "animation" ? <UserMountedAnimationWorkbench key={inspected.id} appearance={appearance} initialMountId={inspected.id} loadout={loadout} />
+          : view === "rig" ? <HunterRigPreview appearance={previewAppearance} armorId="hunter" weaponIds={[]} gearIds={[]} size="min(100%, 20rem)"
           label={`${inspected.name} — pièces assemblées, création d’après votre référence`} />
           : source && failedSrc !== source ? <img key={source} src={source} alt={view === "reference" ? `Référence d’origine — ${inspected.name}`
             : view === "mount" ? mountPart?.name ?? inspected.mountStudy!.name : `Personnage complet — ${inspected.name}`}
@@ -102,7 +107,7 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
             : <p role="status">Cette image n’a pas pu être chargée. Les réglages du personnage sont conservés.
               <button type="button" onClick={() => setFailedSrc(null)}>Réessayer</button></p>}
       </div>
-      <figcaption>{view === "mount" ? mountPart?.name ?? inspected.mountStudy!.name : inspected.name} · création d’après votre référence</figcaption>
+      <figcaption>{view === "animation" ? "Monture et cavalier modulable" : view === "mount" ? mountPart?.name ?? inspected.mountStudy!.name : inspected.name} · création d’après votre référence</figcaption>
     </figure>
     {view === "mount" && <p className={styles.description} data-user-mount-study>
       {mountPart?.fidelityNote ?? inspected.mountStudy!.fidelityNote} Cette vue ne sélectionne pas une monture jouable.
