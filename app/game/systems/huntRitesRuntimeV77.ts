@@ -130,6 +130,7 @@ export interface HuntRiteMenuSnapshotV77 {
   corpseId:string;label:string;analyzed:boolean;marked:boolean;flayed:boolean;canFlay:boolean;flayLockedReason:string|null;open:boolean;
   canAnalyze:boolean;analysisLockedReason:string|null;fieldLoad?:HuntRiteFieldLoadV112;
   claimLockedReason?:string|null;
+  markLockedReason?:string|null;eraseLockedReason?:string|null;
   nextCorpseId?:string;
   operation:{action:HuntRiteActionV77;progress:number;label?:string;secondsTotal?:number;secondsRemaining?:number;toolWear?:number}|null;witnessCount:number;
   /** Effective real-world duration, including the current field-tool wear. */
@@ -161,8 +162,10 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
     ?nearby.filter(candidate=>options.worksiteBlocked?.(candidate)!==true):[];
   const currentIndex=selectable.indexOf(corpse);
   const nextCorpse=selectable.length?selectable[(currentIndex+1)%selectable.length]:undefined;
-  const analysisLockedReason=riteAnalysisLockedReasonV77(state,corpse);
+  const analysisLockedReason=riteAnalysisLockedReasonV77(state,corpse)??ritePhysicalActionLockedReasonV77(state,corpse,'analyze',options);
   const claimLockedReason=riteClaimLockedReasonV18(corpse,'mark');
+  const markLockedReason=claimLockedReason??(corpse.marked?'Ce geste est déjà inscrit pour cette proie.':ritePhysicalActionLockedReasonV77(state,corpse,'mark',options));
+  const eraseLockedReason=claimLockedReason??ritePhysicalActionLockedReasonV77(state,corpse,'erase',options);
   const flayLockedReason=claimLockedReason??(corpse.flayed?'Dépeçage déjà terminé.':options.flayingToolOwned!==true?'Obtenir le Flaying Tool à l’armurerie.':
     corpse.protectedPrey||!corpse.worthy?'Le Code protège cette proie.':ritePhysicalActionLockedReasonV77(state,corpse,'flay',options));
   const carrying=state.carryingCorpseId===corpse.id;
@@ -198,7 +201,7 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
     carryLockedReason,worksiteLockedReason,tool:{owned:options.flayingToolOwned===true,condition,wearPerCompletion:TOOL_WEAR_PER_COMPLETION_V112,
       conditionAfterCompletion:condition===null?null:Math.max(0,condition-TOOL_WEAR_PER_COMPLETION_V112)},stock:{total:parts.length,remaining:parts.filter(part=>!part.harvested).length},
     canHang,hangSupportId:canHang?support!.id:null,hangReason:claimLockedReason??(corpse.supportId?'Corps déjà suspendu.':!carrying?'Dépecer puis porter la carcasse jusqu’au crochet.':worksiteLockedReason??(!support?'Pas de crochet libre et assez solide à portée.':'')),
-    parts,corpseId:corpse.id,label:corpse.label,analyzed:corpse.analyzed,canAnalyze:analysisLockedReason===null,analysisLockedReason,claimLockedReason,
+    parts,corpseId:corpse.id,label:corpse.label,analyzed:corpse.analyzed,canAnalyze:analysisLockedReason===null,analysisLockedReason,claimLockedReason,markLockedReason,eraseLockedReason,
     fieldLoad:options.fieldLoad?.(),marked:corpse.marked,flayed:corpse.flayed,canFlay:flayLockedReason===null,flayLockedReason,open,
     ...(nextCorpse&&nextCorpse.id!==corpse.id?{nextCorpseId:nextCorpse.id}:{}),
     operation:operation?{action:operation.action,progress:Math.min(1,operation.elapsed/operationDuration),label:operationLabel,

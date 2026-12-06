@@ -119,7 +119,11 @@ export function riteWorksiteLockedReasonV77(corpse:RitePointV77,
 export function ritePhysicalActionLockedReasonV77(state:Pick<RitesOfHuntV77,'carryingCorpseId'>,
   corpse:RiteWorksiteTargetV77,action:HuntRiteActionV77,
   context:Pick<RiteLiveContextV77,'grounded'|'climbing'|'worksiteBlocked'|'worksiteReachable'>):string|null {
-  if(!['flay','hang','carry'].includes(action)&&!action.startsWith('harvest-'))return null;
+  // Observation needs a clear view; marking and removing a trace need the same
+  // physical access as the other work. Releasing a carried body stays possible.
+  if(action==='leave'||action==='drop')return null;
+  if(action==='analyze')return context.worksiteBlocked?.(corpse)===true
+    ? 'Un obstacle masque la proie : rejoins son côté du passage pour l’analyser.' : null;
   const worksite=riteWorksiteLockedReasonV77(corpse,context);
   if(worksite)return worksite;
   if((action==='flay'||action.startsWith('harvest-'))&&state.carryingCorpseId)

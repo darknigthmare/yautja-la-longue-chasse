@@ -6,7 +6,7 @@ const eg = qa.load("app/game/systems/endgameV213.ts");
 const qd = qa.load("app/game/systems/queenDescent.ts");
 const saves = qa.load("app/game/save.ts");
 const owner = "2026-12-01T00:00:00.000Z";
-const ctx = { owner, clanLeader: true, reserveCeded: true, longMemory: true, successor: true };
+const ctx = { owner, clanLeader: true, reserveCeded: true, honor: 25_000, longMemory: true, successor: true };
 const act = (s, c, x = ctx) => { const r = eg.actEndgameV213(s, c, x); assert.ok(r.ok, r.message + " " + JSON.stringify(c)); return r.state; };
 const counter = { charge: "parry", guard: "feint", danger: "dodge", escape: "pursue" };
 function duel(s, type, hunt, viewOf, final = "spare") {

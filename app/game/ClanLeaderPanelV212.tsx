@@ -19,13 +19,17 @@ export default function ClanLeaderPanelV212({ state, ctx, disabled, onCommand }:
   const access = clanLeaderAccessV212(state, ctx);
   const send = (c: ClanLeaderCommandV212) => setMessage(onCommand(c).message);
   const title = clanLeaderTitleV212(state);
+  const pathLocked = !!state?.path && !title && !access.paths;
+  const pathBlocked = disabled || !access.paths;
   const nextHive = WRITTEN_HIVES_V212.find(h => !state?.hives[h.id]?.crest);
   const duelIds = state?.path === "defi" ? ["defi"] as const : state?.path === "succession" ? ["succession-1", "succession-2"] as const : [];
   const duel = state?.duels.at(-1);
   const duelDef = duel ? CLAN_DUELS_V212[duelIds[(state?.duels.length ?? 1) - 1]] : null;
   return <section className={styles.panel} data-clan-leader-v212={title ? "leads" : state?.path ?? "hives"} aria-labelledby="clan-leader-title">
     <h3 id="clan-leader-title">{title ?? "Vers Clan Leader · les trois voies"}</h3>
-    {!access.hives && <p className={styles.locked}>{access.reasons.join(" ")}</p>}
+    {!access.hives && !pathLocked && <p className={styles.locked}>{access.reasons.join(" ")}</p>}
+    {pathLocked && <p className={styles.locked} role="status" data-clan-path-locked>
+      Voie suspendue. {access.reasons.join(" ")} Les crêtes et les gestes déjà consignés sont conservés.</p>}
     {access.hives && !title && <>
       <ol className={styles.hives}>{WRITTEN_HIVES_V212.map(h => <li key={h.id} data-hive={h.id} data-crest={!!state?.hives[h.id]?.crest}>
         <strong>{h.name}</strong> · {h.zone} · {state?.hives[h.id]?.crest ? "crête rapportée" : h.brief}</li>)}</ol>
@@ -37,15 +41,15 @@ export default function ClanLeaderPanelV212({ state, ctx, disabled, onCommand }:
           <small>{CLAN_PATH_LABELS_V212[p].canon}</small><span>{CLAN_PATH_LABELS_V212[p].outcome}</span></button>)
           : <p className={styles.locked}>{access.reasons.join(" ")}</p>}
       </div>}
-      {duel && duelDef && <EarthDuelSceneV208 target={duelDef.target} opening={duel.opening} actions={earthHuntActions(duel)} blocked={disabled}
+      {duel && duelDef && <EarthDuelSceneV208 target={duelDef.target} opening={duel.opening} actions={earthHuntActions(duel)} blocked={pathBlocked}
         cue={duel.phase === "duel" && !duel.opening ? earthHuntCueKindV208(duelDef, duel) : null}
         onAction={action => send({ type: "duel", action: action as keyof typeof EARTH_HUNT_ACTIONS })} />}
       {state?.path === "fondation" && <div className={styles.foundation}>
         <p>Ceux qui te suivent ({state.followers.length}) :</p>
-        {FOUNDATION_FOLLOWERS_V212.map(f => <button key={f.id} type="button" disabled={disabled || state.followers.includes(f.id)}
+        {FOUNDATION_FOLLOWERS_V212.map(f => <button key={f.id} type="button" disabled={pathBlocked || state.followers.includes(f.id)}
           onClick={() => send({ type: "recruit", followerId: f.id })}>{f.name} · {f.note}</button>)}
-        <label>Nom du clan <input value={name} maxLength={32} onChange={e => setName(e.target.value)} /></label>
-        <button type="button" disabled={disabled} onClick={() => send({ type: "declare", name })}>Déclarer le clan devant les Matriarches</button>
+        <label>Nom du clan <input value={name} maxLength={32} disabled={pathBlocked} onChange={e => setName(e.target.value)} /></label>
+        <button type="button" disabled={pathBlocked} onClick={() => send({ type: "declare", name })}>Déclarer le clan devant les Matriarches</button>
       </div>}
     </>}
     {title && <div className={styles.foundation} data-reserve-ceded={!!state?.reserveCeded}>

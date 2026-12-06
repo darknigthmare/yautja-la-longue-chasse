@@ -29,9 +29,9 @@
  *     `applySceneActionWithStockV158`, qui prélève une réserve réelle) ;
  *   - lecture des déclencheurs dans l'état de partie (table TRIGGERS) ; les
  *     conditions de météo ou d'heure « fictionnelles » ne sont pas simulées ;
- *   - le déclencheur est exigé pour commencer (premier geste) ; une scène
- *     commencée se reprend ensuite dans la résidence active même si le
- *     déclencheur n'est plus réuni (invité reparti, par exemple).
+ *   - le déclencheur est exigé pour commencer (premier geste) ; les gestes
+ *     achevés restent acquis quand il disparaît. Les échanges suivants
+ *     attendent cependant les invités ou l'invitation qu'ils requièrent.
  */
 import {
   TRAVEL_CONTAINER_ID_V149, houseV149, objectsInHouseV149, residenceAccessV149, scenesForHouseV149,
@@ -55,6 +55,15 @@ export function sceneOptionsV154(scene: ResidenceSceneV149): [string, string] {
   const at = scene.choices.indexOf(" ou ");
   if (at < 0) return [trimEnd(scene.choices), ""];
   return [capitalize(trimEnd(scene.choices.slice(0, at))), capitalize(trimEnd(scene.choices.slice(at + 4)))];
+}
+
+/** The saved choice records this visit. It cannot open an exercise that has
+ * no playable consumer. The source row remains available to the design tools. */
+export function sceneConsequenceV154(scene: ResidenceSceneV149, choice: 0 | 1 | null = null): string {
+  if (scene.id !== "V5-HOME-CM15-S3") return scene.consequence;
+  return choice === 0 ? "Ton souvenir de chasse est partagé après la comparaison des traces et du relevé."
+    : choice === 1 ? "La demande de leçon sur les traces froides est conservée avec la comparaison faite pendant la visite."
+      : "Après la comparaison, choisis de partager un souvenir de chasse ou de demander une leçon sur les traces froides.";
 }
 
 export interface SceneConsumptionV154 { item: string; quantity: number | null; source: string }
@@ -183,7 +192,9 @@ export function guestsAtHouseV154(life: ResidenceLifeV150 | null, houseId: strin
   const visits = life.visits.filter(visit => visit.houseId === houseId && visit.stage !== "done");
   const present = region ? visits.filter(visit => visit.stage === "under-way" && visit.runId === region.runId
     && visitViewV150(visit, region.tick).stage === "present").map(visit => visit.guestId) : [];
-  return { present: GUEST_IDS_V150.filter(id => present.includes(id)), pending: visits.length > 0 };
+  const pending = visits.some(visit => visit.stage === "invited" || region && visit.runId === region.runId &&
+    ["arriving", "present"].includes(visitViewV150(visit, region.tick).stage));
+  return { present: GUEST_IDS_V150.filter(id => present.includes(id)), pending };
 }
 
 function conditionMet(condition: SceneConditionV154, residence: ResidenceStateV149, houseId: string, context: SceneContextV154): { ok: boolean; label: string } {
@@ -223,6 +234,23 @@ export function sceneTriggerV154(scene: ResidenceSceneV149, residence: Residence
   const missing = reached ? [] : results.length === 1 ? results[0].filter(entry => !entry.ok).map(entry => entry.label) : [readings.join(" ou ")];
   return { reached, proposed: trigger.proposed, missing, readings };
 }
+
+/** Only live participation is rechecked during a resumed scene. Past returns,
+ * weather readings, rank and installed objects do not erase completed work.
+ * A completed record is read separately, without requiring a fresh visit. */
+export function sceneCompanyV154(scene: ResidenceSceneV149, residence: ResidenceStateV149, context: SceneContextV154): { ready: boolean; missing: string[] } {
+  const trigger = TRIGGERS_V154[scene.id];
+  if (!trigger) return { ready: true, missing: [] };
+  const groups = trigger.any.map(all => all.filter(condition =>
+    condition.k === "guests" || condition.k === "guest" || condition.k === "invitation")
+    .map(condition => conditionMet(condition, residence, scene.houseId, context)));
+  const ready = groups.some(all => all.every(condition => condition.ok));
+  return { ready, missing: ready ? [] : groups.map(all => all.filter(condition => !condition.ok)
+    .map(condition => condition.label).join(" et ")) };
+}
+
+const absentCompanyReason = (missing: readonly string[]) =>
+  `La suite de cette visite attend : ${missing.join(" ou ")}. Les gestes déjà accomplis restent conservés.`;
 
 // ---------------------------------------------------------------------------
 // State
@@ -304,6 +332,8 @@ export function sceneGestureV154(current: ResidenceScenesV154, residence: Reside
     const trigger = sceneTriggerV154(scene, residence, context);
     if (!trigger.reached) return refuse(`Déclencheur non atteint : ${scene.trigger}. Manque : ${trigger.missing.join(", ")}.`);
   }
+  const company = sceneCompanyV154(scene, residence, context);
+  if (!company.ready) return refuse(absentCompanyReason(company.missing));
   if (!Number.isInteger(index) || index < 0 || index >= gestures.length) return refuse("Geste inconnu.");
   if (index < record.gestures) return refuse("Geste déjà fait.");
   if (index > record.gestures) return refuse(`D’abord : ${gestures[record.gestures]}.`);
@@ -322,10 +352,12 @@ export function sceneChooseV154(current: ResidenceScenesV154, residence: Residen
   if (record?.choice != null) return refuse("Cette scène est déjà résolue.");
   if (!record || record.gestures < sceneGesturesV154(scene).length) return refuse("Termine d’abord les gestes de la scène.");
   if (choice !== 0 && choice !== 1) return refuse("Choix inconnu.");
+  const company = sceneCompanyV154(scene, residence, context);
+  if (!company.ready) return refuse(absentCompanyReason(company.missing));
   const consumed = sceneConsumptionV154(scene.id, choice).map(({ item, quantity }) => ({ item, quantity }));
   const state = structuredClone(current);
   state.scenes[scene.id] = { ...record, choice, consumed, runId: context.runId };
-  return { ok: true, state, message: `${sceneOptionsV154(scene)[choice]}. ${scene.consequence}` };
+  return { ok: true, state, message: `${sceneOptionsV154(scene)[choice]}. ${sceneConsequenceV154(scene, choice)}` };
 }
 
 export type SceneActionV154 = { kind: "gesture"; sceneId: string; index: number } | { kind: "choose"; sceneId: string; choice: 0 | 1 };

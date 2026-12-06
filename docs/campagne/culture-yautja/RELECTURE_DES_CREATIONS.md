@@ -216,6 +216,8 @@ Si l'accord et le droit de céder la pièce sont confirmés, la remise libère l
 
 **Situer la source et le moment.** Un officier parle depuis son poste réel ; le contrôle d'une machine reste près de cette machine. Un plan d'accueil ne prouve pas l'arrivée ni le soin d'un animal. Le masque doit être porté au moment du geste pour en fournir un relevé ; enregistrer ce relevé ne prononce pas une sentence. Une évasion annoncée doit retirer le captif concerné, y compris après reprise. [Perception, présence, réserve et tribunal](CORRECTIONS_DU_JEU_20261205_PERCEPTION_ET_RETOURS.md)
 
+**Vérifier la condition au moment du geste.** Le choix d'une cible et son attaque partagent la même perception. Une paroi arrête aussi le recul et le travail sur une prise. Une épreuve inachevée se suspend quand son seuil d'honneur n'est plus atteint ; le titre acquis demeure. Un dossier commencé n'atteste pas la transmission. Une scène collective attend les personnes prévues, et sa relecture ne crée pas un nouveau témoin. [Gestes, présence et rangs](CORRECTIONS_DU_JEU_20261206_GESTES_ET_PRESENCE.md)
+
 **Garder** quand on peut retrouver le précédent ou l’invention locale, lire la perception du personnage et constater le coût ou la conséquence du choix. **Préciser** quand le résultat convient mais que le personnage sait quelque chose que la scène n’a jamais montré, ou que le clan qui impose l’usage reste indéterminé. **Réécrire** quand une espèce entière se résume à un stéréotype, qu’un rang remplace une motivation, ou que seule une réplique décorative distingue le Yautja d’un donneur de quête interchangeable.
 
 

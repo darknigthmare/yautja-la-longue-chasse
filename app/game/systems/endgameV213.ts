@@ -89,7 +89,7 @@ export interface EndgameV213 {
 }
 
 export interface EndgameContextV213 {
-  owner: string; clanLeader: boolean; reserveCeded: boolean;
+  owner: string; clanLeader: boolean; reserveCeded: boolean; honor: number;
   /** R2-M055 (longue mémoire) et R2-M054 (successeur formé) achevés. */
   longMemory: boolean; successor: boolean;
   /**
@@ -100,6 +100,22 @@ export interface EndgameContextV213 {
   huntedOrigins?: readonly string[];
   /** V221 : réussites réelles de chaque chasse planétaire (missionProgress.completions). */
   huntCompletions?: Readonly<Record<string, number>>;
+}
+
+/** Thresholds of this campaign's clan; an acquired title is never revoked here. */
+export const ADJUDICATOR_HONOR_V213 = 18_000;
+export const PHILOSOPHER_HONOR_V213 = 25_000;
+export function endgameTrialAccessV213(state: EndgameV213 | null | undefined, ctx: EndgameContextV213) {
+  const honor = Number.isFinite(ctx.honor) ? Math.max(0, ctx.honor) : 0;
+  const adjudicatorReasons = honor >= ADJUDICATOR_HONOR_V213 ? [] : [`Honneur : ${honor} / ${ADJUDICATOR_HONOR_V213}.`];
+  const philosopherReasons = [
+    !state?.adjudicator && "Le titre de Philosopher suit celui d’Adjudicator.",
+    honor < PHILOSOPHER_HONOR_V213 && `Honneur : ${honor} / ${PHILOSOPHER_HONOR_V213}.`,
+    !ctx.longMemory && "Achève la transmission de la longue mémoire (R2-M055).",
+    !ctx.successor && "Achève l’épreuve du successeur (R2-M054).",
+  ].filter(Boolean) as string[];
+  return { adjudicator: adjudicatorReasons.length === 0, adjudicatorReasons,
+    philosopher: philosopherReasons.length === 0, philosopherReasons };
 }
 
 /** V221 : pistes connues permettant une capture jouée (une par réussite non déjà utilisée). */
@@ -166,6 +182,9 @@ export function actEndgameV213(raw: EndgameV213 | null | undefined, cmd: Endgame
   const ok = (state: EndgameV213, message: string) => ({ ok: true as const, state, message });
   if (s.owner !== ctx.owner) return no("Cette réserve appartient à une autre campagne.");
   if (!ctx.clanLeader) return no("La fin de jeu s’ouvre au Clan Leader.");
+  const trials = endgameTrialAccessV213(s, ctx);
+  if (["hive", "qm-landing", "qm-front", "qm-descent"].includes(cmd.type) && !trials.adjudicator)
+    return no(trials.adjudicatorReasons.join(" "));
   switch (cmd.type) {
     case "capture-start":
       if (!ctx.reserveCeded) return no("Reçois d’abord la Roche-Voilée comme réserve.");
@@ -300,9 +319,8 @@ export function actEndgameV213(raw: EndgameV213 | null | undefined, cmd: Endgame
         done ? "La Reine Mère est morte. Les clans te reconnaissent Adjudicator : juge entre les clans." : out.message);
     }
     case "philosopher-vision":
-      if (!s.adjudicator) return no("Le titre de Philosopher suit celui d’Adjudicator.");
-      if (!ctx.longMemory || !ctx.successor) return no("Il faut l’épreuve de la longue mémoire (R2-M055) et un successeur formé (R2-M054).");
       if (s.philosopher) return no("La vision est déjà reçue.");
+      if (!trials.philosopher) return no(trials.philosopherReasons.join(" "));
       return ok({ ...s, philosopher: true }, "La vision vient : une planète qui pense à travers la ruche. Le clan te reconnaît Philosopher, et l’âge d’Ancient.");
   }
 }

@@ -801,6 +801,8 @@ Les noms yautja de ce tableau sont des propositions, à valider ; aucun n'est un
 
 *(proposé)* En mode réalisme et hardcore, les seuils sont identiques mais l'honneur gagné est réduit de 20 % et les pertes doublées.
 
+**Raccord au jeu — 6 décembre 2026 :** les voies Clan Leader, Adjudicator et Philosopher recontrôlent leur seuil pendant une épreuve inachevée. Une suspension conserve les étapes déjà accomplies et le rang acquis reste. La transmission et la longue mémoire sont reconnues à leur accomplissement réel, pas à l'ouverture de leur dossier. [Corrections et vérifications de ces trois voies](culture-yautja/CORRECTIONS_DU_JEU_20261206_GESTES_ET_PRESENCE.md)
+
 **Ellipses — décision :** un mélange cohérent des trois logiques, selon la situation.
 
 - **Âge affiché partout :** chaque ellipse affiche l'âge du Yautja et le temps écoulé (« 40 ans plus tard »).

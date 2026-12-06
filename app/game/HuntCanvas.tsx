@@ -2017,20 +2017,56 @@ function companionPlayerState(player: PlayerState, member: HuntCompanion): Playe
     dreadVelocities: Array.from({ length: 8 }, () => 0) };
 }
 
-/** Hostiles choose a physically visible escort, never a remote off-screen roster entry. */
+/** Selection and combat must use the same body's visual, thermal and local signals. */
+function regularEnemyContactV20(
+  state: GameState,
+  enemy: EnemyState,
+  target: Pick<PlayerState, "x" | "y" | "width" | "height" | "velocityX"> & { cloaked?: boolean },
+  companion = false,
+) {
+  const selfPosition = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+  const targetPosition = { x: target.x + target.width / 2, y: target.y + target.height / 2 };
+  const targetDistance = distance(selfPosition, targetPosition);
+  const detectionMultiplier = DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
+  const visionRange = (enemy.kind === "human" ? 590 : enemy.kind === "yautja" ? 680 : 440) * detectionMultiplier;
+  const cloakVisibility = target.cloaked
+    ? clamp(.04 + state.mud.cloakShimmer + Math.abs(target.velocityX) / 1350, .04, .68)
+    : 1;
+  const intactCovers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
+  const coverOcclusion = calculateLineOfSightOcclusion(selfPosition, targetPosition, intactCovers);
+  const structuralOcclusion = huntStructuralBarrierV94(selfPosition, targetPosition, state.world.platforms);
+  const targetOccluded = structuralOcclusion || coverOcclusion >= .9;
+  const targetInFront = (targetPosition.x >= selfPosition.x ? 1 : -1) === enemy.facing;
+  const facingVisibility = targetInFront ? 1 : targetDistance <= 145 ? .52 : .18;
+  const visualContact = clamp(1 - targetDistance / visionRange, 0, 1) * cloakVisibility *
+    (companion || target.cloaked ? 1 : state.camouflageV146 ?? 1) * facingVisibility *
+    (1 - coverOcclusion * .9) * (targetOccluded ? 0 : 1);
+  const thermalContact = enemy.kind === "human" ? 0 :
+    clamp(1 - targetDistance / (visionRange * 1.15), 0, 1) * (companion ? 1 : state.mud.thermalVisibility) *
+    (targetInFront ? 1 : .42) * (1 - coverOcclusion * .66) * (targetOccluded ? 0 : 1);
+  const vacuumSignal = state.world.missionId === ACHERON_VACUUM_MISSION && !companion
+    ? detectAcheronHunter(state, enemy, structuralOcclusion || coverOcclusion >= .72)
+    : null;
+  return { selfPosition, targetPosition, targetDistance, detectionMultiplier, intactCovers,
+    visualContact, thermalContact, vacuumSignal,
+    hasDirectContact: Math.max(visualContact, thermalContact * .82, vacuumSignal?.strength ?? 0) >= .34 };
+}
+
+/** A nearer but unperceived hunter cannot mask an exposed escort, or vice versa. */
 function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCompanion | null {
-  const self = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
-  const player = { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height / 2 };
-  const covers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
-  const playerVisible = !state.player.cloaked && huntInsertionLineOfSight(self, player, state.world, covers);
-  const playerDistance = playerVisible ? distance(self, player) : Infinity;
-  return (state.insertion?.companions ?? []).filter(member => {
-    const center = { x: member.x + member.width / 2, y: member.y + member.height / 2 };
-    const range = distance(self, center);
-    return member.status === 'active' && range < Math.min(460, playerDistance) &&
-      ((center.x - self.x) * enemy.facing >= 0 || range <= 145) &&
-      huntInsertionLineOfSight(self, center, state.world, covers);
-  }).sort((a, b) => distance(self, a) - distance(self, b))[0] ?? null;
+  if (!state.insertion?.companions.some(member => member.status === "active")) return null;
+  const playerContact = regularEnemyContactV20(state, enemy, state.player);
+  const playerDistance = playerContact.hasDirectContact ? playerContact.targetDistance : Infinity;
+  let selected: HuntCompanion | null = null;
+  let selectedDistance = Math.min(460, playerDistance);
+  for (const member of state.insertion?.companions ?? []) {
+    if (member.status !== "active") continue;
+    const contact = regularEnemyContactV20(state, enemy, member, true);
+    if (!contact.hasDirectContact || contact.targetDistance >= selectedDistance) continue;
+    selected = member;
+    selectedDistance = contact.targetDistance;
+  }
+  return selected;
 }
 
 function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number): void {
@@ -8230,6 +8266,7 @@ function stepEnemyMeleeHitReaction(
   delta: number,
   minimumX: number,
   maximumX: number,
+  world: WorldBlueprint,
 ): boolean {
   const hitStunSeconds = Number.isFinite(enemy.hitStunSeconds)
     ? Math.max(0, enemy.hitStunSeconds)
@@ -8258,13 +8295,6 @@ function stepEnemyMeleeHitReaction(
   }
 
   const reactionDelta = Math.max(0, delta);
-  enemy.x = clamp(
-    enemy.x + knockbackVelocityX * reactionDelta,
-    minimumX,
-    maximumX,
-  );
-  enemy.knockbackVelocityX =
-    knockbackVelocityX * Math.exp(-8.5 * reactionDelta);
   const verticalReaction = stepHuntMeleeVerticalReaction(
     {
       y: enemy.y,
@@ -8273,9 +8303,18 @@ function stepEnemyMeleeHitReaction(
     },
     reactionDelta,
   );
-  enemy.y = verticalReaction.state.y;
-  enemy.knockbackVelocityY = verticalReaction.state.velocityY;
-  enemy.knockbackRestY = verticalReaction.state.restY;
+  // A hit reaction returns before normal locomotion. Resolve the entire body
+  // here as well, so the force of a real strike cannot bypass solid geometry.
+  const moved = resolvePlatformMotion({ ...enemy, velocityX: knockbackVelocityX,
+    velocityY: verticalReaction.state.velocityY }, {
+    x: clamp(enemy.x + knockbackVelocityX * reactionDelta, minimumX, maximumX),
+    y: verticalReaction.state.y,
+  }, world.platforms, world.floorY);
+  enemy.x = moved.x;
+  enemy.y = moved.y;
+  enemy.knockbackVelocityX = moved.hitWall ? 0 : knockbackVelocityX * Math.exp(-8.5 * reactionDelta);
+  enemy.knockbackVelocityY = moved.velocityY;
+  enemy.knockbackRestY = moved.grounded ? moved.y : verticalReaction.state.restY;
   enemy.velocityX = enemy.knockbackVelocityX;
   enemy.hitStunSeconds = Math.max(0, hitStunSeconds - delta);
   enemy.telegraph = 0;
@@ -9990,6 +10029,7 @@ function updateRegularEnemy(
       delta,
       Math.max(0, enemy.patrolLeft - 90),
       Math.min(state.world.width - enemy.width, enemy.patrolRight + 90),
+      state.world,
     )
   ) {
     return;
@@ -10033,15 +10073,9 @@ function updateRegularEnemy(
   const ecologyProfile = ecologyDefinition
     ? ecologyV8RuntimeProfile(ecologyDefinition)
     : null;
-  const selfPosition = {
-    x: enemy.x + enemy.width / 2,
-    y: enemy.y + enemy.height / 2,
-  };
-  const targetPosition = {
-    x: player.x + player.width / 2,
-    y: player.y + player.height / 2,
-  };
-  const targetDistance = distance(selfPosition, targetPosition);
+  const { selfPosition, targetPosition, targetDistance, detectionMultiplier,
+    intactCovers, visualContact, thermalContact, vacuumSignal } =
+    regularEnemyContactV20(state, enemy, player, !!targetCompanion);
   const rangedAttack = enemy.kind === "human" || ecologyProfile?.attackStyle === "ranged";
   const meleeRange = enemy.width * 0.8 + player.width * 0.55 + 52;
   const defaultAiConfig = DEFAULT_AI_CONFIG[enemy.kind];
@@ -10051,55 +10085,6 @@ function updateRegularEnemy(
     // hunter must not hold permanently beyond the reach of its own blades.
     preferredRange: Math.min(defaultAiConfig.preferredRange, meleeRange / 1.2),
   };
-  const detectionMultiplier =
-    DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
-  const visionRange =
-    (enemy.kind === "human" ? 590 : enemy.kind === "yautja" ? 680 : 440) *
-    detectionMultiplier;
-  const cloakVisibility = player.cloaked
-    ? clamp(
-        0.04 +
-          state.mud.cloakShimmer +
-          Math.abs(player.velocityX) / 1_350,
-        0.04,
-        0.68,
-      )
-    : 1;
-  const intactCovers = state.world.covers.filter(
-    (cover) => !state.brokenPillarIds.has(cover.id),
-  );
-  const coverOcclusion = calculateLineOfSightOcclusion(
-    selfPosition,
-    targetPosition,
-    intactCovers,
-  );
-  const structuralOcclusion = huntStructuralBarrierV94(selfPosition, targetPosition, state.world.platforms);
-  const targetOccluded = structuralOcclusion || coverOcclusion >= 0.9;
-  const targetDirection =
-    targetPosition.x >= selfPosition.x ? 1 : -1;
-  const targetInFront = targetDirection === enemy.facing;
-  const facingVisibility = targetInFront
-    ? 1
-    : targetDistance <= 145
-      ? 0.52
-      : 0.18;
-  const visualContact =
-    clamp(1 - targetDistance / visionRange, 0, 1) *
-    cloakVisibility *
-    (targetCompanion || player.cloaked ? 1 : state.camouflageV146 ?? 1) *
-    facingVisibility *
-    (1 - coverOcclusion * 0.9) * (targetOccluded ? 0 : 1);
-  const vacuumSignal = mission.id === ACHERON_VACUUM_MISSION && !targetCompanion
-    ? detectAcheronHunter(state, enemy, structuralOcclusion || coverOcclusion >= 0.72)
-    : null;
-  const thermalContact =
-    enemy.kind === "human"
-      ? 0
-      : clamp(1 - targetDistance / (visionRange * 1.15), 0, 1) *
-        (targetCompanion ? 1 : state.mud.thermalVisibility) *
-        (targetInFront ? 1 : 0.42) *
-        (1 - coverOcclusion * 0.66) * (targetOccluded ? 0 : 1);
-
   const wind = sampleWind(state.world.wind, state.elapsed, selfPosition.x);
   let heardNoise: ReturnType<typeof perceivedNoise> = null;
   for (const noise of state.noiseEvents) {
@@ -10745,6 +10730,7 @@ function updateBoss(
       delta,
       boss.patrolLeft,
       boss.patrolRight,
+      state.world,
     );
   const guardianAdaptation =
     state.bossMechanics.missionId === "ruins-ancient-guardian"

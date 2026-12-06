@@ -1,0 +1,86 @@
+{
+  "scope": "Residence V20: presence during live acts, truthful voices, retained memories and CM15 consequence",
+  "native": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/residence-culture-v20.test.mjs tests/residence-scenes-v154.test.mjs tests/objets-voies-v158.test.mjs",
+    "exitCode": 0,
+    "tests": 27,
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "files": {
+      "tests/residence-culture-v20.test.mjs": 8,
+      "tests/residence-scenes-v154.test.mjs": 9,
+      "tests/objets-voies-v158.test.mjs": 10
+    },
+    "log": "tests-final.log",
+    "earlier16TestsIncluded": true,
+    "durationMs": 21307.940815,
+    "earlierRunsAreIncluded": true
+  },
+  "lint": {
+    "exitCode": 0,
+    "files": [
+      "app/game/systems/residenceScenesV154.ts",
+      "app/game/HouseScenesPanelV154.tsx",
+      "app/game/systems/houseDialogueV154.ts",
+      "app/game/HouseSceneConversationV154.tsx",
+      "tests/residence-scenes-v154.test.mjs",
+      "tests/residence-culture-v20.test.mjs",
+      "tests/helpers/residence-culture-v20.mjs",
+      "scripts/qa-culture-residence-v20-20261206.mjs"
+    ],
+    "log": "lint.log"
+  },
+  "browser": {
+    "passed": true,
+    "checks": 18,
+    "viewports": [
+      1100,
+      390
+    ],
+    "screenshots": [
+      "residence-1100-paused.png",
+      "residence-390-memory.png"
+    ],
+    "sourceFiles": 459,
+    "changedSinceBrowser": [],
+    "report": "browser/report.json",
+    "initialQAFailures": "Two initial recipe failures were fixed by QA render waits: wait for the remaining gesture list after reload, and wait for the company warning after moving the fixture clock. The separate freshResponse production refinement was then completed and fully reverified in the targeted native, browser and lint pass. This final browser rerun covers the frozen tree.",
+    "checksPerViewport": 9,
+    "immediateReaction": "A saved choice receives its live answer while the same guest is present at that tick. Later consultation/reload is a memory; no witness is added.",
+    "command": "node scripts/qa-culture-residence-v20-20261206.mjs",
+    "changedSourcesDuringRun": [],
+    "errors": 0,
+    "startedAt": "2026-12-06T14:27:23.786Z",
+    "finishedAt": "2026-12-06T14:27:30.428Z",
+    "durationMs": 6642,
+    "reportSha256": "2ac47c59c964887386613c1f44159eaefb8e8c1f7f2a4dd3f1ded0f9bce0684b",
+    "sourceManifestSha256": "5067fc4263e9a59a20a2d5eff5eea8fbadd804b64cedcf1386a6cb84dcb9f841",
+    "screenshotSha256": {
+      "residence-1100-paused.png": "574de29c588bd2881952929f9d5b7d1744723b21e42a1ecd41741fcdaee468f0",
+      "residence-390-memory.png": "6ac0789a4f98779cc55b11fbe5282ea92e9e60544d43d3f5482ae7c2e53a22bf"
+    },
+    "log": "browser-final-run.log",
+    "httpErrors": 0
+  },
+  "sourceSha256": {
+    "app/game/systems/residenceScenesV154.ts": "b2b5fc3e5d19287ea4cd2554a43dba79ce7bded3c294beb263f4e5caa6bfa707",
+    "app/game/HouseScenesPanelV154.tsx": "a539f82f08879b554c5e87e5de45123ce1b5e8c91013cdd541d445196a46b587",
+    "app/game/systems/houseDialogueV154.ts": "508e2a6297a800267d73bb21decc9961496ecfed794fae4b791ca2b85486bfd4",
+    "app/game/HouseSceneConversationV154.tsx": "01aa5e58efc2a01f66183057771bfd37441d11e4f65b09af7b6888528d8ec29a",
+    "tests/residence-scenes-v154.test.mjs": "0c77d6d61e1a1f09a324c835e8dfc7f402591901012d725e40a4286c33ff477d",
+    "tests/residence-culture-v20.test.mjs": "f2fdeb184a1ed6ca514dadcbb1c279793b83e3a56612fd4c0481ad80cc2e5024",
+    "tests/helpers/residence-culture-v20.mjs": "29dc356d84d192c06dd574b3856d50682cf556301c66e9fceaf429da81364392",
+    "scripts/qa-culture-residence-v20-20261206.mjs": "300e54d17526218e20fbdc8e48f1fbcfaa941bd7cc72a30ad3805f0dadfeb3f7"
+  },
+  "screenshotSha256": {
+    "residence-1100-paused.png": "574de29c588bd2881952929f9d5b7d1744723b21e42a1ecd41741fcdaee468f0",
+    "residence-390-memory.png": "6ac0789a4f98779cc55b11fbe5282ea92e9e60544d43d3f5482ae7c2e53a22bf"
+  },
+  "limits": [
+    "Rank/region field receipts are declared prerequisites; no full village movement or combat was played in the browser fixture.",
+    "Only existing guest-trigger participation is rechecked; all sixty scene triggers are not rewritten.",
+    "Only the two existing guide/keeper mappings are live voices; other source roles remain a separate optional story.",
+    "TypeScript global is delegated to root."
+  ]
+}

@@ -1,0 +1,229 @@
+✖ analyze: a real structural wall blocks the command and the rendered control without changing the body (44.90713ms)
+✖ analyze: losing contact during the actual work tick cancels completion and its trace (5.427066ms)
+✖ mark: a real structural wall blocks the command and the rendered control without changing the body (2.651354ms)
+✖ mark: losing contact during the actual work tick cancels completion and its trace (2.412706ms)
+✖ erase: a real structural wall blocks the command and the rendered control without changing the body (2.673278ms)
+✖ erase: losing contact during the actual work tick cancels completion and its trace (3.056043ms)
+✖ physical marks and trace removal require an appui while unobstructed analysis remains an observation (2.736433ms)
+✔ a changed obstruction never traps the player in a carried-body action (33.141153ms)
+✖ an old partial gesture stays readable and is rechecked against the live barrier on resume (5.027595ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 1
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2059.45645
+
+✖ failing tests:
+
+test at tests/rite-contact-culture-v20.test.mjs:69:3
+✖ analyze: a real structural wall blocks the command and the rendered control without changing the body (44.90713ms)
+  AssertionError [ERR_ASSERTION]: an obstacle must also block this non-harvest action
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/rite-contact-culture-v20.test.mjs:72:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rite-contact-culture-v20.test.mjs:84:3
+✖ analyze: losing contact during the actual work tick cancels completion and its trace (5.427066ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   action: 'analyze',
+  +   confirmedDishonor: false,
+  +   corpseId: 'rite-contact-body',
+  +   elapsed: 0.1,
+  +   startHealth: 160,
+  +   supportId: null
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/rite-contact-culture-v20.test.mjs:89:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { corpseId: 'rite-contact-body', action: 'analyze', elapsed: 0.1, startHealth: 160, supportId: null, confirmedDishonor: false },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rite-contact-culture-v20.test.mjs:69:3
+✖ mark: a real structural wall blocks the command and the rendered control without changing the body (2.651354ms)
+  AssertionError [ERR_ASSERTION]: an obstacle must also block this non-harvest action
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/rite-contact-culture-v20.test.mjs:72:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rite-contact-culture-v20.test.mjs:84:3
+✖ mark: losing contact during the actual work tick cancels completion and its trace (2.412706ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   action: 'mark',
+  +   confirmedDishonor: false,
+  +   corpseId: 'rite-contact-body',
+  +   elapsed: 0.1,
+  +   startHealth: 160,
+  +   supportId: null
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/rite-contact-culture-v20.test.mjs:89:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { corpseId: 'rite-contact-body', action: 'mark', elapsed: 0.1, startHealth: 160, supportId: null, confirmedDishonor: false },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rite-contact-culture-v20.test.mjs:69:3
+✖ erase: a real structural wall blocks the command and the rendered control without changing the body (2.673278ms)
+  AssertionError [ERR_ASSERTION]: an obstacle must also block this non-harvest action
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/rite-contact-culture-v20.test.mjs:72:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rite-contact-culture-v20.test.mjs:84:3
+✖ erase: losing contact during the actual work tick cancels completion and its trace (3.056043ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   action: 'erase',
+  +   confirmedDishonor: false,
+  +   corpseId: 'rite-contact-body',
+  +   elapsed: 0.1,
+  +   startHealth: 160,
+  +   supportId: null
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/rite-contact-culture-v20.test.mjs:89:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { corpseId: 'rite-contact-body', action: 'erase', elapsed: 0.1, startHealth: 160, supportId: null, confirmedDishonor: false },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rite-contact-culture-v20.test.mjs:100:1
+✖ physical marks and trace removal require an appui while unobstructed analysis remains an observation (2.736433ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/rite-contact-culture-v20.test.mjs:102:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rite-contact-culture-v20.test.mjs:125:1
+✖ an old partial gesture stays readable and is rechecked against the live barrier on resume (5.027595ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   action: 'mark',
+  +   confirmedDishonor: false,
+  +   corpseId: 'rite-contact-body',
+  +   elapsed: 0.1,
+  +   startHealth: 160,
+  +   supportId: null
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/c152182a8b6d/yautja/tests/rite-contact-culture-v20.test.mjs:132:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { corpseId: 'rite-contact-body', action: 'mark', elapsed: 0.1, startHealth: 160, supportId: null, confirmedDishonor: false },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

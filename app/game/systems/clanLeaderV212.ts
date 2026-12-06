@@ -123,6 +123,9 @@ export function actClanLeaderV212(raw: ClanLeaderV212 | null | undefined, cmd: C
       message: cmd.path === "fondation" ? "Rupture déclarée. Recrute ceux qui te suivent." : "Les Anciens sanctionnent le duel." };
   }
   if (!s.path) return no("Choisis d’abord une voie.");
+  // The clan's threshold also suspends a path already begun. Keep its recorded
+  // gestures for resumption; an acquired title is handled above and remains held.
+  if (!access.paths) return no(access.reasons.join(" "));
   if (cmd.type === "duel") {
     const ids = duelsFor(s.path);
     const i = s.duels.length - 1;

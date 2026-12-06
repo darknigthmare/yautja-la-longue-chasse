@@ -2,13 +2,17 @@ import { MISSIONS } from "../data";
 import type { SaveGame } from "../types";
 import { actEndgameV213, endgameEncounterViewV213, normalizeEndgameV213, type EndgameContextV213, type EndgameV213 } from "./endgameV213";
 import type { RecordInfractionInputV147 } from "./honorTribunalV147";
+import { inspectLongMemory } from "./longMemoryR2M055";
+import { inspectSuccessorTrial } from "./successorTrialR2M054";
 
 /** One campaign context for the live controls and the confirmed write. */
 export function endgameContextFromSaveV213(current: SaveGame): EndgameContextV213 & { hasBiomask: boolean } {
+  const longMemory = current.clanShipOperations?.longMemory, successor = current.clanShipOperations?.successorTrial;
   return {
     owner: current.createdAt, clanLeader: !!current.clanLeaderV212?.leads,
-    reserveCeded: !!current.clanLeaderV212?.reserveCeded,
-    longMemory: !!current.clanShipOperations?.longMemory, successor: !!current.clanShipOperations?.successorTrial,
+    reserveCeded: !!current.clanLeaderV212?.reserveCeded, honor: current.profile.honor,
+    longMemory: inspectLongMemory(longMemory) && longMemory.longMemorySuccess,
+    successor: inspectSuccessorTrial(successor) && successor.transmissionTrialObserved,
     hasBiomask: !!current.appearance.biomaskId,
     huntCompletions: Object.fromEntries(MISSIONS.map(mission => [mission.id, current.missionProgress[mission.id]?.completions ?? 0])),
     huntedOrigins: [
