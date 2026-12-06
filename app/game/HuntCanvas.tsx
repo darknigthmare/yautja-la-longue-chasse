@@ -6348,14 +6348,14 @@ function renderGame(
     }
     const image = mountRide.image;
     const facing = ridden ? state.player.facing : -1;
-    const { bodyWidth, bodyHeight } = homeworldHuntMountPoseV1(rider.mountId, { baseHeight: mountRide.baseHeight,
-      hunterWidth: state.player.width, aspect: image && image.naturalWidth > 0 ? image.naturalHeight / image.naturalWidth : null,
-      centreX: 0, groundY: 0, facing });
+    const { bodyWidth, bodyHeight, spriteBottomY, flip } = homeworldHuntMountPoseV1(rider.mountId, {
+      baseHeight: mountRide.baseHeight, hunterWidth: state.player.width,
+      aspect: image && image.naturalWidth > 0 ? image.naturalHeight / image.naturalWidth : null,
+      centreX: 0, groundY: ridden ? state.player.y + state.player.height : state.world.floorY, facing });
     context.save();
-    context.translate(ridden ? state.player.x + state.player.width / 2 : mountRide.state.mountX,
-      ridden ? state.player.y + state.player.height : state.world.floorY);
+    context.translate(ridden ? state.player.x + state.player.width / 2 : mountRide.state.mountX, spriteBottomY);
     if (mountRide.state.phase === "charging") context.rotate(facing * 0.05);
-    context.scale(facing === 1 ? -1 : 1, 1);
+    context.scale(flip ? -1 : 1, 1);
     if (image) context.drawImage(image, -bodyWidth / 2, -bodyHeight, bodyWidth, bodyHeight);
     else { context.fillStyle = "#4b3a2a"; context.fillRect(-bodyWidth / 2, -bodyHeight * 0.7, bodyWidth, bodyHeight * 0.5); }
     context.restore();

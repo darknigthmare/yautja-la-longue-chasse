@@ -17,7 +17,8 @@ export const ECOLOGY_V8_CATEGORIES = [
 
 export type EcologyV8Category = (typeof ECOLOGY_V8_CATEGORIES)[number];
 export type EcologyV8Threat = 1 | 2 | 3 | 4;
-export type EcologyV8Distribution = "endemic" | "common";
+/** `earth`: real Earth fauna of the Earth missions, outside every planet deck (EARTH_FAUNA_V1). */
+export type EcologyV8Distribution = "endemic" | "common" | "earth";
 
 export const ECOLOGY_V8_PLANET_IDS = [
   "oseris-iv",
@@ -460,10 +461,40 @@ export const ECOLOGY_V8_PLANET_BY_ID: Readonly<
   ECOLOGY_V8_PLANETS.map((planet) => [planet.id, planet]),
 ) as Record<EcologyV8PlanetId, EcologyV8PlanetDefinition>;
 
+/**
+ * Real Earth fauna of the Earth real-time missions (app/game/data/earthRealtimeV1.json).
+ * Kept out of ECOLOGY_V8_ENEMIES and of every planet deck; reached only through
+ * ecologyV8EnemyForId. Sheets: public/game/sprites/v8/ecology/earth/<slug>-sheet.png,
+ * built by scripts/generate-earth-fauna-v1.mjs (art-source/earth-fauna-v1/).
+ * Behaviour text avoids the runtime-profile markers that would make a species fly,
+ * burrow or shoot (ecologyEncounterV8.ts: "aquatique", "marin", "nage", "tire"…).
+ */
+const EARTH_FAUNA_V1_SEEDS = [
+  seed("nile-crocodile", "Crocodile du Nil", "fauna", "Prédateur des berges", "Guette en embuscade au bord du chenal, saisit la proie à la gueule puis l’entraîne dans une roulade.", "Crâne de crocodile du Nil", 4),
+  seed("saltwater-crocodile", "Crocodile d’estuaire", "fauna", "Prédateur des billabongs", "Attend en embuscade sous la berge, jaillit gueule ouverte et entraîne la proie dans une roulade.", "Crâne de crocodile d’estuaire", 4),
+  seed("black-maned-lion", "Lion à crinière noire", "fauna", "Chasseur dominant", "Charge à découvert après une approche lente et frappe des pattes avant pour renverser la proie.", "Crâne de lion", 4),
+  seed("jaguar", "Jaguar", "fauna", "Chasseur d’embuscade", "Bondit depuis une branche basse ou la rive et mord au crâne d’un seul coup.", "Crâne de jaguar", 4),
+  seed("leopard", "Léopard", "fauna", "Chasseur furtif", "Se coule dans les roseaux, approche à couvert puis bondit à courte distance.", "Crocs de léopard", 3),
+] as const satisfies readonly EnemySeed[];
+
+export const EARTH_FAUNA_V1: readonly EcologyV8EnemyDefinition[] =
+  EARTH_FAUNA_V1_SEEDS.map(([slug, name, category, role, behavior, trophy, threat]) => {
+    const spriteId = `v8/earth/${slug}`;
+    return {
+      id: `earth--${slug}`, name, category, role, behavior, trophy, threat, spriteId,
+      sheetPath: sheetPathForSprite(spriteId),
+      distribution: "earth", homePlanetId: null, planetIds: [],
+    };
+  });
+
+const EARTH_FAUNA_V1_BY_ID: Readonly<Record<string, EcologyV8EnemyDefinition>> =
+  Object.fromEntries(EARTH_FAUNA_V1.map((enemy) => [enemy.id, enemy]));
+
+/** Catalogue entry for an ecology id (planet or common species, then Earth fauna), or null. */
 export function ecologyV8EnemyForId(
   enemyId: string,
 ): EcologyV8EnemyDefinition | null {
-  return ECOLOGY_V8_ENEMY_BY_ID[enemyId] ?? null;
+  return ECOLOGY_V8_ENEMY_BY_ID[enemyId] ?? EARTH_FAUNA_V1_BY_ID[enemyId] ?? null;
 }
 
 export function ecologyV8ForPlanet(

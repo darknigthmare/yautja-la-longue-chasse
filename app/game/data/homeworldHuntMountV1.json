@@ -17,10 +17,25 @@
     "thighShowFraction": 0.1,
     "promptHeight": 206
   },
-  "saddlesNote": "Seat as fractions of the drawn sprite: x from the left of the left-facing source, y from the bottom. ice_fang measured on screen (QA 2026-12-06); others use default until measured.",
+  "saddlesNote": "Per mount, fractions of the source image: x = seat from the image's left edge, y = seat from the image's bottom, footY = feet line from the bottom (the 41–50 placeholder sprites stand on a drop shadow), facesRight = source orientation (35–40 face left, 41–50 face right), scale = drawn size vs ice_fang (catalogue length / 5 m, corrected for framing; clamped 0.8–1.6). Measured 2026-12-06 from alpha profiles and a gridded sheet (production/qa/evidence/homeworld-hunt-mounts-v1-20261206/saddles/). The collision height while riding is derived from these (homeworldHuntRiderHeightBonusV1).",
   "saddles": {
-    "default": { "x": 0.62, "y": 0.78 },
-    "ice_fang": { "x": 0.64, "y": 0.86 }
+    "default": { "x": 0.6, "y": 0.78, "footY": 0.01, "scale": 1 },
+    "kha_rha": { "x": 0.6, "y": 0.8, "footY": 0.01, "scale": 1 },
+    "war_kha_rha": { "x": 0.58, "y": 0.84, "footY": 0.01, "scale": 1.14 },
+    "forest_stalker_mount": { "x": 0.55, "y": 0.85, "footY": 0.02, "scale": 0.9 },
+    "sand_mauler": { "x": 0.74, "y": 0.74, "footY": 0.02, "scale": 1.02 },
+    "stoneback": { "x": 0.76, "y": 0.8, "footY": 0.02, "scale": 1.2 },
+    "ice_fang": { "x": 0.64, "y": 0.86, "footY": 0.02, "scale": 1 },
+    "swamp_strider_mount": { "x": 0.4, "y": 0.62, "footY": 0.12, "scale": 1.25, "facesRight": true },
+    "night_stalker_mount": { "x": 0.45, "y": 0.54, "footY": 0.12, "scale": 1.05, "facesRight": true },
+    "blood_beast": { "x": 0.47, "y": 0.66, "footY": 0.12, "scale": 1.2, "facesRight": true },
+    "elder_great_beast": { "x": 0.4, "y": 0.62, "footY": 0.12, "scale": 1.55, "facesRight": true },
+    "bone_bison_war_mount": { "x": 0.46, "y": 0.66, "footY": 0.12, "scale": 1.2, "facesRight": true },
+    "razorwing": { "x": 0.5, "y": 0.55, "footY": 0.12, "scale": 1.4, "facesRight": true },
+    "cliff_leaper": { "x": 0.48, "y": 0.62, "footY": 0.12, "scale": 0.85, "facesRight": true },
+    "burrow_wyrm_mount": { "x": 0.4, "y": 0.56, "footY": 0.12, "scale": 1.3, "facesRight": true },
+    "ash_horn": { "x": 0.48, "y": 0.6, "footY": 0.12, "scale": 1.12, "facesRight": true },
+    "storm_runner": { "x": 0.48, "y": 0.6, "footY": 0.12, "scale": 1, "facesRight": true }
   },
   "charge": {
     "seconds": 0.6,

@@ -55,7 +55,7 @@ export interface HomeworldHuntMountTuningV1 {
    */
   sprite: { widthPerHunterHeight: number; riderHipFraction: number; thighShowFraction: number; promptHeight: number };
   /** Saddle seat per mount as fractions of the drawn sprite (x from the left of the left-facing source, y from the bottom). */
-  saddles: Record<string, { x: number; y: number }>;
+  saddles: Record<string, { x: number; y: number; footY?: number; scale?: number; facesRight?: boolean }>;
   charge: { seconds: number; speedMultiplier: number; damage: number; cooldownSeconds: number; reach: number; maxHits: number };
   panicDamage: number;
   /** World hazard kind → V153 condition (only kinds listed here cause a reaction). */
@@ -88,6 +88,11 @@ export function validateHomeworldHuntMountTuningV1(data: unknown = rawTuning): r
   for (const [id, anchor] of Object.entries(d.saddles ?? {})) {
     if (id !== "default" && !mountProfileV153(id)) errors.push(`saddle for unknown mount ${id}`);
     if (!(anchor && anchor.x > 0 && anchor.x < 1 && anchor.y > 0 && anchor.y < 1)) errors.push(`saddle ${id} needs x and y fractions in 0..1`);
+    else if ((anchor.footY !== undefined && !(anchor.footY >= 0 && anchor.footY < anchor.y && anchor.footY <= 0.3)) ||
+      (anchor.scale !== undefined && !(anchor.scale >= 0.6 && anchor.scale <= 2)) ||
+      (anchor.facesRight !== undefined && typeof anchor.facesRight !== "boolean")) {
+      errors.push(`saddle ${id} needs footY 0–0.3 below the seat, scale 0.6–2, facesRight boolean`);
+    }
   }
   const c = d.charge;
   if (!c || !["seconds", "speedMultiplier", "damage", "cooldownSeconds", "reach", "maxHits"].every((k) => pos((c as unknown as Record<string, unknown>)[k]))) {
@@ -261,9 +266,25 @@ export function createHomeworldHuntMountStateV1(zone: HuntCustomMountZoneV1): Ho
 
 const riding = (phase: HomeworldHuntMountPhaseV1) => phase === "mounted" || phase === "charging";
 
+/** Standing hunter body height the saddle anchors are drawn against (HuntCanvas player height). */
+const HUNTER_HEIGHT = 116;
+
+/**
+ * Collision height added while riding `mountId`: the seated rider's head above the standing
+ * height (seat above ground + upper body − standing height), from the saddle anchor and scale;
+ * at least 20. Unknown mount → the global `riderHeightBonus`.
+ */
+export function homeworldHuntRiderHeightBonusV1(mountId?: string): number {
+  if (!mountId || !T.saddles[mountId]) return T.riderHeightBonus;
+  const pose = homeworldHuntMountPoseV1(mountId, { baseHeight: HUNTER_HEIGHT, hunterWidth: 72, aspect: null,
+    centreX: 0, groundY: 0, facing: -1 });
+  // riderY is the rider's top relative to the ground line (negative = above it).
+  return Math.max(20, Math.round(-pose.riderY - HUNTER_HEIGHT));
+}
+
 /** Rider body height bonus for a phase (the taller body exists from the moment the hunter is in the saddle). */
-export function homeworldHuntMountHeightBonusV1(phase: HomeworldHuntMountPhaseV1): number {
-  return phase === "mounting" || phase === "on-foot" ? 0 : T.riderHeightBonus;
+export function homeworldHuntMountHeightBonusV1(phase: HomeworldHuntMountPhaseV1, mountId?: string): number {
+  return phase === "mounting" || phase === "on-foot" ? 0 : homeworldHuntRiderHeightBonusV1(mountId);
 }
 
 /**
@@ -371,7 +392,7 @@ export function stepHomeworldHuntMountV1(
   const speedMultiplier = state.phase === "mounted" ? T.speedMultiplier
     : state.phase === "charging" ? T.charge.speedMultiplier : state.phase === "on-foot" ? 1 : 0;
   return {
-    state, events, speedMultiplier, heightBonus: homeworldHuntMountHeightBonusV1(state.phase),
+    state, events, speedMultiplier, heightBonus: homeworldHuntMountHeightBonusV1(state.phase, rider.mountId),
     chargeDirection: state.phase === "charging" ? input.facing : 0, blockedDirection, hunterDamage,
   };
 }
@@ -404,8 +425,10 @@ export function homeworldHuntChargeHitsV1(
 }
 
 export interface HomeworldHuntMountPoseV1 {
-  /** Drawn sprite size, px (source sprite faces left). */
+  /** Drawn sprite size, px. */
   bodyWidth: number; bodyHeight: number;
+  /** Draw the sprite with its bottom edge here (feet on the ground, shadow margin below) and mirrored when `flip`. */
+  spriteBottomY: number; flip: boolean;
   /** Saddle seat in world space. */
   seatX: number; seatY: number;
   /** Where to draw the standing-height rider (top-left) so the hips sit on the saddle. */
@@ -427,12 +450,15 @@ export function homeworldHuntMountPoseV1(mountId: string, at: {
 }): HomeworldHuntMountPoseV1 {
   const look = T.sprite;
   const saddle = T.saddles[mountId] ?? T.saddles.default;
-  const bodyWidth = at.baseHeight * look.widthPerHunterHeight;
-  const bodyHeight = bodyWidth * (at.aspect && at.aspect > 0 ? at.aspect : 0.6);
-  const seatX = at.centreX + (at.facing === 1 ? -1 : 1) * (saddle.x - 0.5) * bodyWidth;
-  const seatY = at.groundY - saddle.y * bodyHeight;
+  const bodyWidth = at.baseHeight * look.widthPerHunterHeight * (saddle.scale ?? 1);
+  const bodyHeight = bodyWidth * (at.aspect && at.aspect > 0 ? at.aspect : 2 / 3);
+  // Mirror the source when it faces away from the travel direction.
+  const flip = saddle.facesRight ? at.facing === -1 : at.facing === 1;
+  const spriteBottomY = at.groundY + (saddle.footY ?? 0) * bodyHeight;
+  const seatX = at.centreX + (flip ? -1 : 1) * (saddle.x - 0.5) * bodyWidth;
+  const seatY = spriteBottomY - saddle.y * bodyHeight;
   return {
-    bodyWidth, bodyHeight, seatX, seatY,
+    bodyWidth, bodyHeight, spriteBottomY, flip, seatX, seatY,
     riderX: seatX - at.hunterWidth / 2,
     riderY: seatY - look.riderHipFraction * at.baseHeight,
     clipY: seatY + look.thighShowFraction * at.baseHeight,

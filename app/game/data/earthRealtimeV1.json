@@ -128,7 +128,7 @@
       "recover"
     ],
     "bossName": "Gardien du chenal",
-    "bossSpecies": "naraka-delta--iron-croc",
+    "bossSpecies": "earth--nile-crocodile",
     "waves": [
       {
         "id": "swamp-hydra-foragers",
@@ -164,14 +164,14 @@
         "moveSpeed": 90,
         "threatLevel": 2,
         "spawnDelaySeconds": 14,
-        "species": "naraka-delta--reed-cat"
+        "species": "earth--leopard"
       }
     ],
     "speciesLabels": {
       "naraka-delta--marsh-poacher": "Braconnier de Lisle",
       "naraka-delta--mud-sniper": "Tireur de Lisle",
-      "naraka-delta--reed-cat": "Fauve des roseaux",
-      "naraka-delta--iron-croc": "Gardien du chenal"
+      "earth--leopard": "Fauve des roseaux",
+      "earth--nile-crocodile": "Gardien du chenal"
     },
     "text": {
       "title": "L’ivoire rouge · Repérage",
@@ -465,15 +465,15 @@
     },
     "beasts": {
       "T-CT-01B-chasse": {
-        "species": "acheron-sigma--dust-lion",
+        "species": "earth--black-maned-lion",
         "label": "Crinière-Noire"
       },
       "T-CT-03B-chasse": {
-        "species": "naraka-delta--iron-croc",
+        "species": "earth--jaguar",
         "label": "Nuit-Ronde"
       },
       "T-CT-04B-chasse": {
-        "species": "naraka-delta--iron-croc",
+        "species": "earth--saltwater-crocodile",
         "label": "Le Vieux du Fitzroy"
       }
     },

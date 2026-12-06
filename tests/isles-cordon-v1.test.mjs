@@ -332,3 +332,20 @@ test('Hollowpine 2.2 (decision of 6 December 2026): a mountain lake closed by an
   const flats = WORLD.sites.find(item => item.id === '2.7');
   assert.ok(C.islesCordonSabotagePropsV1(R, []).every(p => Math.hypot(p.x - flats.x, p.z - flats.z) > 1500));
 });
+
+// QA recette 2026-12-06 (BUG-B): every island of a cordon stage has a display name (the sea zone and its rigs included),
+// so "Le cordon d'ARGOS recule : …" never shows a raw id such as "sea" or "sable-7".
+test('every cordon stage island has a display name in the archipelago data', async () => {
+  const cordon = await json('app/game/data/islesCordonV1.json');
+  const arch = await json('app/game/data/islesArchipelagoV1.json');
+  const names = new Map([...arch.islands, arch.chain, ...arch.islets, arch.seaZone, ...arch.seaZone.rigs].map(land => [land.id, land.name]));
+  for (const stage of cordon.stages) for (const id of stage.islands) assert.ok(names.get(id), 'nom manquant : ' + id);
+  assert.equal(names.get('sable-7'), 'Plateforme Sable-7');
+});
+
+// QA recette 2026-12-06 (BUG-A): the second heat source of Frost Isle stands on the glacier, east of its centre (the west is sea).
+test('the helicopter heat source of the glacier is east of the zone centre', async () => {
+  const bosses = await json('app/game/data/islesBossesV1.json');
+  const engine = bosses.heat.sources.find(source => source.zone === '13.3');
+  assert.ok(engine.offset[0] > 0, JSON.stringify(engine));
+});

@@ -74,6 +74,7 @@ import type {GameSfxId,GameMusicContext} from "./sound";
 import styles from "./ClanWarOperationsV115.module.css";
 import type { SaveGame } from "./types";
 import { clanWarRealtimeChoiceForModeV1, clanWarRealtimeSeedV1, settleWarOperationRealtimeV115, type ClanWarRealtimeResultV1 } from "./systems/clanWarRealtimeChoiceV1";
+import { CLAN_WAR_OUTER_REALTIME_DATA_V115, clanWarOuterRealtimeChoiceV115, settleWarOuterRealtimeV115 } from "./systems/clanWarOuterRealtimeV115";
 import { ClanWarRealtimeButtonV1, ClanWarRealtimeStageV1, type ClanWarRealtimeRunRequestV1 } from "./ClanWarRealtimeChoiceV1";
 
 const modeLabels: Record<WarMissionModeV115, string> = {
@@ -163,7 +164,7 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
   const [mode,setMode]=useState<WarMissionModeV115>(initialMode??(initialScenarioId?"rts":"assault")),[focus,setFocus]=useState<OuterFocusV115>("recon");
   const [nativeAction,setNativeAction]=useState(false);
   // Real-time run of the active mission (launch-time choice, never stored); the grid field is frozen while it plays.
-  const [realtimeRun,setRealtimeRun]=useState<{missionId:string;request:ClanWarRealtimeRunRequestV1}|null>(null);
+  const [realtimeRun,setRealtimeRun]=useState<{missionId:string;request:ClanWarRealtimeRunRequestV1;outerId?:string;ledAt?:number}|null>(null);
   const [targetId,setTargetId]=useState(initialScenarioId?
     rules.territories.find(item=>item.id===sourcePilotSiteId)?.id??rules.territories[1]?.id??"":
     rules.territories[1]?.id??"");
@@ -515,7 +516,8 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
   },[active,hydrated,blocked,commandPanel,realtimeRun,world.active?.id,world.active?.mode,rules,persist]);
 
   useEffect(()=>{
-    if(!active || !hydrated || blocked) return;
+    // An Outer Ops sortie led in person stops the delegated clock until its report (not stored: a reload resumes the timer).
+    if(!active || !hydrated || blocked || realtimeRun?.outerId) return;
     function check() {
       const stamp=Date.now();setNow(stamp);
       const state=worldRef.current;
@@ -528,7 +530,7 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
     return ()=>window.clearInterval(timer);
     // Read clock and save only while this panel is visible; dueAt survives closing it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[active,hydrated,blocked,rules,persist]);
+  },[active,hydrated,blocked,rules,persist,realtimeRun?.outerId]);
 
   useEffect(()=>{
     if(!active||!hydrated||blocked||commandPanel!==null||realtimeRun!==null||world.active?.mode!=="rts"||!world.active.rts?.realtime) return;
@@ -588,6 +590,7 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
   }
   function finishRealtime(result:ClanWarRealtimeResultV1){
     const run=realtimeRun;setRealtimeRun(null);
+    if(run?.outerId){commit(settleWarOuterRealtimeV115(worldRef.current,rules,run.outerId,result,run.ledAt??Date.now()));return;}
     if(!run||worldRef.current.active?.id!==run.missionId){setMessage("Le mandat a changé pendant l’action : résultat temps réel ignoré.");return;}
     commit(settleWarOperationRealtimeV115(worldRef.current,rules,result,run.request.choice.via));
   }
@@ -738,13 +741,14 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
       <p className={styles.standbyFootnote}>Exercices locaux indépendants · la campagne et ses conquêtes restent séparées.</p>
     </section>}
 
+    {realtimeRun?.outerId&&<ClanWarRealtimeStageV1 request={realtimeRun.request} onComplete={finishRealtime} onExit={()=>setRealtimeRun(null)}/>}
     {current && <section className={styles.battle} aria-label="Mission jouable active" data-mode={current.mode}>
       <div className={styles.battleHeader}><div><span className={styles.overline}>{current.id} · {current.targetId} · action {current.tick}</span>
         <h4>{modeLabels[current.mode]}</h4></div>
         <div className={styles.realtimeChoice} data-war-realtime-offer={realtimeChoice?.via??"none"}>
           <ClanWarRealtimeButtonV1 choice={realtimeChoice} save={fieldSave} disabled={blocked||!active||realtimeRun!==null} onPick={openRealtime}/>
           <button type="button" disabled={blocked||realtimeRun!==null} onClick={retreatCurrentV116}>Ordonner le repli</button></div></div>
-      <ClanWarRealtimeStageV1 request={realtimeRun?.request??null} onComplete={finishRealtime} onExit={()=>setRealtimeRun(null)}/>
+      <ClanWarRealtimeStageV1 request={realtimeRun&&!realtimeRun.outerId?realtimeRun.request:null} onComplete={finishRealtime} onExit={()=>setRealtimeRun(null)}/>
       {realtimeChoice&&!realtimeRun&&<p className={styles.realtimeNote}>Deux façons de jouer ce mandat : la grille ci-dessous (version d’origine) ou {realtimeChoice.via==="field"?"votre chasseur sur le terrain":"le commandement en temps réel"}. Le rapport est consigné de la même manière.</p>}
       {realtimeRun&&<p role="status" className={styles.realtimeNote} data-war-realtime-active>Mandat en cours en temps réel : la grille est suspendue jusqu’au rapport.</p>}
       <div className={styles.combatReadout} aria-label="État actuel du champ de bataille">
@@ -1290,6 +1294,12 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
             <h4>{rules.territories.find(site=>site.id===order.targetId)?.name??order.targetId}</h4>
             <p>{order.teamIds.map(teamsById).join(", ")}</p></div>
         </header>
+        {(()=>{const choice=offerRealtime?clanWarOuterRealtimeChoiceV115(order,now):null;return choice&&<button type="button" data-war-outer-lead={order.id}
+          disabled={blocked||!active||!fieldSave||realtimeRun!==null} title={fieldSave?CLAN_WAR_OUTER_REALTIME_DATA_V115.text.detail:"Ouvrez la guerre des clans depuis votre partie pour mener vous-même cette sortie."}
+          onClick={()=>{const ledAt=Date.now();if(!clanWarOuterRealtimeChoiceV115(worldRef.current.outer.find(item=>item.id===order.id),ledAt))return;
+            setCommandPanel(null);setRealtimeRun({missionId:order.id,outerId:order.id,ledAt,request:{choice,seed:clanWarRealtimeSeedV1(order.id),
+              regionName:rules.territories.find(site=>site.id===order.targetId)?.name??order.targetId,enemyClanName:"adverse",biome:"temperate",save:fieldSave}});}}>
+          <strong>{CLAN_WAR_OUTER_REALTIME_DATA_V115.text.launch}</strong> <small>{CLAN_WAR_OUTER_REALTIME_DATA_V115.text.detail}</small></button>;})()}
         <div className={styles.outerPhase}>
           <span>{order.recall?"Retour au clan":"Rapport de mission"} dans <strong>{formatTime(warOuterSecondsRemainingV115(order,now))}</strong></span>
           <progress max={1} value={Math.max(0,Math.min(1,transit.legProgress))} aria-label="Progression du trajet courant"/>

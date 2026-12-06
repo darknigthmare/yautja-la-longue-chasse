@@ -1,0 +1,285 @@
+{
+ "staging": [
+  "S1 settings.huntAccessibility.ritualTiming=unlimited (player option)",
+  "S2 profile.rankId mirrored to the chronicle rank (blooded), clan marks 10000; kha_rha recruited via V153 trust exercises, bond set to 50",
+  "S3 hunt: Alpha health set to 1 and hunter placed beside it",
+  "S4 hunt: hunter placed on the extraction beacon after the trophy rite"
+ ],
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "httpErrors": [],
+ "rankPath": "bloodedTempleAdmissionV174 + Temple of the Three Shadows played to blooding-mark; getChronicleRank === blooded asserted in node",
+ "scope": "Declared normalized checkpoint at the First City Ruins gate; real UI afterwards. Not browser travel, not a played First Tracks, not a completed hunt.",
+ "gate": {
+  "id": "region-ash-marches",
+  "levelId": "0",
+  "x": 7000,
+  "y": 2290
+ },
+ "checks": [
+  {
+   "name": "Hub opens on the last Act I hunt step",
+   "passed": true,
+   "detail": {
+    "step0": "act1-flanc-marque"
+   }
+  },
+  {
+   "name": "Debrief campaign row says the condition is met",
+   "passed": false,
+   "detail": "Le Trophée impossible\nLe Brouteur au flanc marqué : étape encore ouverte"
+  },
+  {
+   "name": "Toast after the trophy names the step / act",
+   "passed": true,
+   "detail": [
+    "Le Brouteur au flanc marqué : trop de marques de déshonneur (2 pour 0 admise) ; l’étape reste ouverte."
+   ]
+  },
+  {
+   "name": "Step marked done in the save",
+   "passed": false
+  },
+  {
+   "name": "Panel advances to Act II",
+   "passed": false,
+   "detail": {
+    "step1": "act1-flanc-marque",
+    "act": "impossible-trophy"
+   }
+  },
+  {
+   "name": "Reward chip « Licence des enclos » shown",
+   "passed": false,
+   "detail": null
+  },
+  {
+   "name": "A mount is offered in the next region hunt",
+   "passed": false,
+   "detail": null
+  }
+ ],
+ "observations": {
+  "fixture": {
+   "evidence": [
+    "suspect-trophy",
+    "memory-register"
+   ],
+   "ash": true,
+   "ritual": "unlimited",
+   "mounts": [
+    {
+     "id": "kha_rha",
+     "bond": 50
+    }
+   ]
+  },
+  "dialogText": "Suivre le sentier vers le village\nPartir vers les Marches de Cendre\n\nÉtape de campagne · Le Trophée impossible — Le Brouteur au flanc marqué. Prendre le trophée sans aucune marque de déshonneur.\n\nPrendre le sentier de chasse · Marches de Cendre\nRevenir à la cité",
+  "huntStart": {
+   "phase": "tracking",
+   "boss": {
+    "x": 5975,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": false,
+    "alive": true,
+    "health": 720
+   },
+   "player": {
+    "x": 200,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": null,
+   "extracting": false,
+   "mount": null
+  },
+  "afterS3": {
+   "phase": "target",
+   "boss": {
+    "x": 5964,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": true,
+    "health": 1
+   },
+   "player": {
+    "x": 5889,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": null,
+   "extracting": false,
+   "mount": null
+  },
+  "afterKill": {
+   "phase": "trophy",
+   "boss": {
+    "x": 5933,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": false,
+    "health": 0
+   },
+   "player": {
+    "x": 5889,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": {
+    "phase": "ready",
+    "cue": 0,
+    "seq": [
+     "interact",
+     "melee",
+     "right",
+     "left",
+     "interact",
+     "melee"
+    ],
+    "status": "active"
+   },
+   "extracting": true,
+   "mount": null
+  },
+  "riteStart": {
+   "phase": "trophy",
+   "boss": {
+    "x": 5933,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": false,
+    "health": 0
+   },
+   "player": {
+    "x": 5889,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": {
+    "phase": "ready",
+    "cue": 0,
+    "seq": [
+     "interact",
+     "melee",
+     "right",
+     "left",
+     "interact",
+     "melee"
+    ],
+    "status": "active"
+   },
+   "extracting": true,
+   "mount": null
+  },
+  "afterRite": {
+   "phase": "extraction",
+   "boss": {
+    "x": 5933,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": false,
+    "health": 0
+   },
+   "player": {
+    "x": 5889,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": null,
+   "extracting": false,
+   "mount": null
+  },
+  "beforeDebrief": null,
+  "toast": [
+   "Le Brouteur au flanc marqué : trop de marques de déshonneur (2 pour 0 admise) ; l’étape reste ouverte."
+  ],
+  "regionHunt": {
+   "ash-marches": {
+    "outcome": "trophy-taken",
+    "lastOutcome": "trophy-taken",
+    "trophyId": "homeworld-trophy-ash-marches-alpha",
+    "dishonour": 2,
+    "seed": 77490243,
+    "attempts": 1,
+    "lastPlayedAt": "2026-12-06T12:14:12.802Z"
+   }
+  },
+  "secondHunt": {
+   "phase": "tracking",
+   "boss": {
+    "x": 6115,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": false,
+    "alive": true,
+    "health": 720
+   },
+   "player": {
+    "x": 200,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7280,
+    "y": 624
+   },
+   "ritual": null,
+   "extracting": false,
+   "mount": null
+  }
+ },
+ "captures": [
+  "t1-panel-act1-before.png",
+  "t2-region-dialog.png",
+  "t3-hunt-start.png",
+  "t4-alpha-down.png",
+  "t5-trophy-rite.png",
+  "t6-debrief-trophy.png",
+  "t7-hub-toast.png",
+  "t8-panel-act2-licence.png",
+  "t9-next-briefing.png",
+  "t10-next-hunt-mount.png"
+ ],
+ "errors": [],
+ "consoleErrors": [],
+ "lastStage": "t10-next-hunt-mount"
+}

@@ -92,7 +92,8 @@ const models = modelsJson.models as Record<string, IslesModelSpecV1>;
 // Free hunt of the whole archipelago (islesArchipelagoHuntV1.ts): contracts of the day and bounties, on the rules of the free hunt of Verdant.
 const huntRules = huntJson as unknown as IslesHuntRulesV1;
 const huntSources = islesHuntSourcesV1(freeRules, livingJson as unknown as Parameters<typeof islesHuntSourcesV1>[1]);
-const islandNames = new Map<string, string>([...archipelagoJson.islands, archipelagoJson.chain, ...archipelagoJson.islets].map(land => [land.id, land.name] as [string, string]));
+// The sea zone and its rigs are cordon stages too: their names, never their ids, reach the player (QA recette 2026-12-06).
+const islandNames = new Map<string, string>([...archipelagoJson.islands, archipelagoJson.chain, ...archipelagoJson.islets, archipelagoJson.seaZone, ...archipelagoJson.seaZone.rigs].map(land => [land.id, land.name] as [string, string]));
 const SIM_DT = 1 / 60;
 // The cordon of ARGOS (islesCordonV1) and the siege of Ironhook (islesSiegeIronhookV1).
 const cordonRules = cordonJson as unknown as IslesCordonRulesV1;
@@ -485,7 +486,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       cordonStage = next;
     };
     cordonUpdate();
-    let siegeStep = -1, siegeSeconds = 0, remoteBossHits: IslesSiegeRemoteHitV1[] = [], remoteHitLog: Record<string, number[]> = {};
+    let siegeStep = -1, siegeSeconds = 0, remoteHitLog: Record<string, number[]> = {};
+    const remoteBossHits: IslesSiegeRemoteHitV1[] = [];
     const siegeChoppers: {id: string; x: number; z: number; until: number; services: string[]}[] = [];
     const siegeHunters = () => realtime?.status === "open" ? realtime.hunters().length : 1;
     const bossSpoilsNear = () => worldProfile ? visibleIslesBossSpoilsV1(worldProfile, actor, inside?.placeId ?? null) : [];

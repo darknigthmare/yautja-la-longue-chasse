@@ -42,7 +42,7 @@ test("every Earth level validates in the hunt runtime and is stable for the same
   assert.equal(pilot.mission.boss.name, rt.earthContractTargetV1(contract));
   assert.equal(rt.createEarthOkavangoActionV1("bank").mission.objectives.find((objective) => objective.kind === "scan").targetCount, 3);
   assert.equal(rt.createEarthArgosActionV1().mission.objectives.find((objective) => objective.kind === "recover").targetCount, 3);
-  assert.equal(rt.createEarthContractActionV1("T-CT-01B-chasse").level.roster.bossSpecies, "acheron-sigma--dust-lion");
+  assert.equal(rt.createEarthContractActionV1("T-CT-01B-chasse").level.roster.bossSpecies, "earth--black-maned-lion");
   assert.equal(rt.createEarthContractActionV1("nope"), null);
 });
 

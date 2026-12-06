@@ -74,7 +74,7 @@ test("mounting at the post, riding faster, then dismounting anywhere returns the
   const ride = m.stepHomeworldHuntMountV1(state, zone, rider(), input({ hunterX: 1500 }));
   assert.equal(ride.speedMultiplier, T.speedMultiplier);
   assert.ok(ride.speedMultiplier > 1);
-  assert.equal(ride.heightBonus, T.riderHeightBonus);
+  assert.equal(ride.heightBonus, m.homeworldHuntRiderHeightBonusV1("kha_rha"));
   assert.equal(ride.state.mountX, 1500);
   const off = m.stepHomeworldHuntMountV1(ride.state, zone, rider(), input({ hunterX: 1500, interact: true }));
   assert.equal(off.state.phase, "dismounting");
@@ -195,13 +195,25 @@ test("pose: the rider's hips sit on the saddle anchor, mirrored with facing, leg
   // Assert
   assert.equal(left.bodyWidth, 116 * T.sprite.widthPerHunterHeight);
   assert.equal(left.bodyHeight, left.bodyWidth * 0.6);
-  assert.equal(left.seatY, 624 - saddle.y * left.bodyHeight);
+  assert.ok(Math.abs(left.seatY - (624 + saddle.footY * left.bodyHeight - saddle.y * left.bodyHeight)) < 1e-9);
+  assert.equal(left.flip, false, "left-facing source drawn as is when riding left");
+  assert.equal(right.flip, true);
+  // Right-facing placeholder sources are mirrored the other way, and stand on their shadow margin.
+  const runnerRight = m.homeworldHuntMountPoseV1("storm_runner", { ...at, facing: 1 });
+  assert.equal(runnerRight.flip, false);
+  assert.ok(runnerRight.spriteBottomY > 624);
+  // Every mount has a measured anchor and a collision bonus that puts the rider's head above the standing height.
+  for (const id of Object.keys(T.sprites)) {
+    assert.ok(T.saddles[id], `${id} has a saddle anchor`);
+    const bonus = m.homeworldHuntRiderHeightBonusV1(id);
+    assert.ok(bonus >= 20 && bonus <= 200, `${id} bonus ${bonus}`);
+  }
   assert.ok(Math.abs((left.seatX - 1000) + (right.seatX - 1000)) < 1e-9, "mirrored about the mount centre");
   assert.ok(left.seatX > 1000, "left-facing source: saddle behind the head, east of centre");
   assert.equal(left.riderX + 36, left.seatX);
   assert.equal(left.riderY + T.sprite.riderHipFraction * 116, left.seatY);
   assert.ok(left.clipY > left.seatY && left.clipY < 624);
-  assert.equal(other.seatY, 624 - T.saddles.default.y * other.bodyHeight, "unmeasured mounts use the default anchor");
+  assert.equal(other.bodyWidth, 116 * T.sprite.widthPerHunterHeight * T.saddles.storm_runner.scale, "per-mount scale");
 });
 
 test("eligibility: licence and BOND ≥ 50 required, injured or exhausted mounts excluded, never a default animal", () => {
