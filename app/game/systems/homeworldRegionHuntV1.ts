@@ -8,8 +8,9 @@ import type {
 import { CONTROL_ACTION_IDS } from "./controlBindings";
 import { HOMEWORLD_REGIONS } from "./homeworld";
 import {
-  HUNT_CUSTOM_LEVEL_MIN_Y_V1, validateHuntCustomLevelV1, type HuntCustomBackdropV1, type HuntCustomLevelHostV1,
-  type HuntCustomLevelV1, type HuntCustomRosterV1,
+  HUNT_CUSTOM_LEVEL_MIN_Y_V1, HUNT_CUSTOM_MATERIAL_THEMES_V1, validateHuntCustomLevelV1, type HuntCustomBackdropV1,
+  type HuntCustomBossMotionV1, type HuntCustomLevelHostV1, type HuntCustomLevelV1, type HuntCustomMaterialsV1,
+  type HuntCustomRosterV1, type HuntCustomWaterV1,
 } from "./huntCustomLevelV1";
 import type {
   ClimbableKind, CoverNode, HazardKind, SurfaceMaterial, TrapSocket, WorldBlueprint, WorldClimbable,
@@ -40,6 +41,14 @@ import type {
  * ice blocks as cover, the region's own ecology species for named waves and
  * for the Alpha (`roster`), and a code-drawn backdrop of the region
  * (`backdrop`) instead of the host planet's colony panorama.
+ *
+ * V1.1 (2026-12-06, decision "each region its own terrain shapes"): every
+ * region authors its own segment set and layout rhythm, and the level carries
+ * the region's `materials` look, wading `terrain.waters` (marshes, coast) and,
+ * where the region's Alpha flies or swims, `bossMotion`. Segments may name a
+ * `shape` (designer note), a `mountTrail` flag (open ground reserved for the
+ * future mounted section) and `wantsPrimitive` TODO hooks naming engine
+ * primitives that do not exist yet; the generator ignores the hooks.
  *
  * Pure and deterministic: no Canvas, React, clock or `Math.random`. Not
  * thread-affine. Results are cached per (region, seed) so the runtime's
@@ -74,6 +83,10 @@ export interface HomeworldRegionHuntRequestV1 {
 export interface HomeworldRegionHuntSegmentV1 {
   kind: string; label: string; startX: number; width: number;
   features: readonly HomeworldRegionHuntFeatureV1[];
+  /** Open ground authored for a mounted section (no pit, no solid roof). */
+  mountTrail: boolean;
+  /** Engine primitives this segment would use once they exist (TODO hooks; not built). */
+  wantsPrimitive: readonly string[];
 }
 
 /** Everything the briefing and debrief screens show. Player-facing text is French. */
@@ -132,13 +145,15 @@ interface ClimbableSpec { kind: string; dx: number; y: number; dismountDx: numbe
 interface HazardSpec { type: string; dx: number; width: number; phase: number }
 interface TrapSpec { dx: number; y?: number }
 interface PitSpec { dx: number; width: number }
+interface WaterSpec { dx: number; width: number; depth?: number; movementMultiplier?: number }
 interface SegmentVariant {
   platforms: PlatformSpec[]; covers: CoverSpec[]; climbables: ClimbableSpec[]; hazards: HazardSpec[]; traps: TrapSpec[];
-  pits?: PitSpec[];
+  pits?: PitSpec[]; waters?: WaterSpec[];
 }
 interface SegmentDef {
   label: string; width: number; arena?: boolean; extractionDx?: number;
   features?: HomeworldRegionHuntFeatureV1[]; variants: SegmentVariant[];
+  shape?: string; mountTrail?: boolean; wantsPrimitive?: string[];
 }
 interface HazardDef {
   kind: string; label: string; y: number; height: number; damagePerSecond: number; movementMultiplier: number;
@@ -155,6 +170,10 @@ interface RegionDef {
   threatLevel: number; parTimeSeconds: number; minY?: number;
   palette: MissionDefinition["palette"]; wind: WorldBlueprint["wind"];
   backdrop?: HuntCustomBackdropV1 & { note?: string };
+  /** Look of the region's geometry (`HuntCustomLevelV1.materials`). */
+  materials?: HuntCustomMaterialsV1;
+  /** Alpha body motion; a swimming Alpha lives in the arena's water strip. */
+  bossMotion?: { mode: "flying" | "swimming"; altitude?: number };
   pit?: { damage: number; lethal: boolean; label: string };
   /** Save-side prerequisite: a homeworld expedition report that must exist before the trail opens. */
   access?: { requiresExpedition: string; lockedReason: string };
@@ -206,6 +225,15 @@ const FEATURE_WORDS: Record<HomeworldRegionHuntFeatureV1, string> = { ledges: "l
 const OUTCOMES: readonly HomeworldRegionHuntOutcomeIdV1[] = ["trophy-taken", "withdrawn", "fallen"];
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
+/** Narrowest water strip the hosted-level validator accepts. */
+const WATER_MIN_WIDTH = 60;
+/** Narrowest water band a swimming Alpha accepts. */
+const SWIM_BAND_MIN_WIDTH = 200;
+
+function layoutArenasHaveWater(region: RegionDef): boolean {
+  return region.layout.arenas.every((kind) => region.segments[kind]?.variants.every((variant) =>
+    (variant.waters ?? []).some((water) => water.width >= SWIM_BAND_MIN_WIDTH)) ?? false);
+}
 
 /**
  * Check the tuning file. Returns human-readable errors; empty means usable.
@@ -267,6 +295,16 @@ export function validateHomeworldRegionHuntDataV1(data: unknown = rawData): read
       if (region.access !== undefined && !(HOMEWORLD_REGIONS.some((known) => known.id === region.access?.requiresExpedition) &&
         region.access.requiresExpedition !== region.id && region.access.lockedReason?.trim())) errors.push(`${at}: access rule is invalid`);
       if (region.backdrop?.image !== undefined && !/^\/game\/[a-z0-9][a-z0-9/_-]*\.(?:png|webp|jpg)$/.test(region.backdrop.image)) errors.push(`${at}: backdrop image must be a /game/… path`);
+      if (region.materials !== undefined) {
+        const themes = HUNT_CUSTOM_MATERIAL_THEMES_V1 as readonly string[];
+        if (!themes.includes(region.materials.ledge) || Object.entries(region.materials).some(([key, value]) =>
+          !["ledge", "roof", "cover", "hazard", "ground"].includes(key) || !themes.includes(value as string))) errors.push(`${at}: materials are invalid`);
+      }
+      if (region.bossMotion !== undefined && !(["flying", "swimming"].includes(region.bossMotion.mode) &&
+        (region.bossMotion.altitude === undefined || (region.bossMotion.altitude >= 80 && region.bossMotion.altitude <= 360)))) {
+        errors.push(`${at}: bossMotion is invalid`);
+      }
+      if (region.bossMotion?.mode === "swimming" && !layoutArenasHaveWater(region)) errors.push(`${at}: a swimming Alpha needs water in every arena variant`);
       if (!(region.roster.alpha.healthScale > 0) || !region.roster.alpha.name?.trim() || !region.roster.alpha.title?.trim()) errors.push(`${at}: alpha is invalid`);
       if (!ID_PATTERN.test(region.roster.trophy.id) || !region.roster.trophy.name?.trim()) errors.push(`${at}: trophy is invalid`);
       // Segments.
@@ -275,6 +313,10 @@ export function validateHomeworldRegionHuntDataV1(data: unknown = rawData): read
         if (!(segment.width >= 600)) errors.push(`${at}: segment ${kind} width must be at least 600`);
         if (!segment.variants.length) errors.push(`${at}: segment ${kind} needs a variant`);
         for (const feature of segment.features ?? []) if (!FEATURES.includes(feature)) errors.push(`${at}: segment ${kind} has an unknown feature ${feature}`);
+        if (segment.shape !== undefined && !(typeof segment.shape === "string" && segment.shape.trim())) errors.push(`${at}: segment ${kind} shape must be text`);
+        if (segment.mountTrail !== undefined && typeof segment.mountTrail !== "boolean") errors.push(`${at}: segment ${kind} mountTrail must be a boolean`);
+        if (segment.wantsPrimitive !== undefined && !(Array.isArray(segment.wantsPrimitive) &&
+          segment.wantsPrimitive.every((name) => typeof name === "string" && ID_PATTERN.test(name)))) errors.push(`${at}: segment ${kind} wantsPrimitive must list kebab-case names`);
         for (const [index, variant] of segment.variants.entries()) {
           const where = `${at}: segment ${kind}#${index}`;
           if (!variant.platforms.length) errors.push(`${where} needs a platform`);
@@ -296,6 +338,15 @@ export function validateHomeworldRegionHuntDataV1(data: unknown = rawData): read
           for (const pit of variant.pits ?? []) {
             if (!region.pit) errors.push(`${where}: pit without a region pit rule`);
             if (pit.dx < 0 || pit.dx + pit.width > segment.width) errors.push(`${where}: pit leaves the segment`);
+          }
+          for (const water of variant.waters ?? []) {
+            if (!(water.width >= WATER_MIN_WIDTH) || water.dx < 0 || water.dx + water.width > segment.width) errors.push(`${where}: water leaves the segment`);
+            if (water.depth !== undefined && !(water.depth >= 16 && water.depth <= 120)) errors.push(`${where}: water depth must be 16 to 120`);
+            if (water.movementMultiplier !== undefined && !(water.movementMultiplier >= 0.3 && water.movementMultiplier <= 1)) errors.push(`${where}: water movementMultiplier must be 0.3 to 1`);
+            if ((variant.pits ?? []).some((pit) => pit.dx < water.dx + water.width && pit.dx + pit.width > water.dx)) errors.push(`${where}: water overlaps a pit`);
+          }
+          if (segment.mountTrail && ((variant.pits ?? []).length > 0 || variant.platforms.some((platform) => platform.collision === "solid"))) {
+            errors.push(`${where}: a mount trail has no pit and no solid roof`);
           }
         }
       }
@@ -508,6 +559,26 @@ function buildWorld(levelId: string, region: RegionDef, segments: readonly Place
   };
 }
 
+/** Wading strips of the placed segments, with level-unique ids. */
+function buildWaters(levelId: string, segments: readonly PlacedSegment[]): HuntCustomWaterV1[] {
+  return segments.flatMap((segment, index) => (segment.def.variants[segment.variant].waters ?? []).map((water, n) => ({
+    id: `${levelId}-s${index}-water-${n}`, x: segment.startX + water.dx, width: water.width,
+    ...(water.depth !== undefined ? { depth: water.depth } : {}),
+    ...(water.movementMultiplier !== undefined ? { movementMultiplier: water.movementMultiplier } : {}),
+  })));
+}
+
+/** The region's Alpha motion; a swimmer lives in the widest water strip that overlaps the arena. */
+function buildBossMotion(region: RegionDef, world: WorldBlueprint, waters: readonly HuntCustomWaterV1[]): HuntCustomBossMotionV1 | undefined {
+  const motion = region.bossMotion;
+  if (!motion) return undefined;
+  if (motion.mode === "flying") return { mode: "flying", ...(motion.altitude !== undefined ? { altitude: motion.altitude } : {}) };
+  const arena = world.bossArena;
+  const band = waters.filter((water) => water.width >= SWIM_BAND_MIN_WIDTH &&
+    water.x < arena.x + arena.width && water.x + water.width > arena.x).sort((a, b) => b.width - a.width)[0];
+  return { mode: "swimming", ...(band ? { waterBand: { x: band.x, width: band.width } } : {}) };
+}
+
 /**
  * Measure the vertical terrain of a built world: ledge tiers, bridged chasms
  * (permanent floor hazards with a ledge above) and tunnels (solid roofs with
@@ -649,8 +720,14 @@ export function createHomeworldRegionHuntV1(request: HomeworldRegionHuntRequestV
     const finalAttempt = attempt > 0 && attempt === D.maxGenerationAttempts - 1;
     segments = planSegments(region, seededRandom(hashText(`${region.id}|${seed}|${attempt}`)));
     const id = attempt === 0 ? baseId : `${baseId}-r${attempt}`;
-    level = { id, world: buildWorld(id, region, segments, !finalAttempt),
-      ...(backdrop ? { backdrop } : {}), ...(roster ? { roster } : {}) };
+    const world = buildWorld(id, region, segments, !finalAttempt);
+    const waters = buildWaters(id, segments);
+    const bossMotion = buildBossMotion(region, world, waters);
+    level = { id, world,
+      ...(backdrop ? { backdrop } : {}), ...(roster ? { roster } : {}),
+      ...(region.materials ? { materials: { ...region.materials } } : {}),
+      ...(waters.length > 0 ? { terrain: { waters } } : {}),
+      ...(bossMotion ? { bossMotion } : {}) };
     errors = [...validateHuntCustomLevelV1(level, { ...host, waveIds }), ...terrainErrors(level.world)];
     if (errors.length === 0) break;
   }
@@ -664,7 +741,8 @@ export function createHomeworldRegionHuntV1(request: HomeworldRegionHuntRequestV
     objectives: mission.objectives.map(({ id, label, description }) => ({ id, label, description })),
     honourCode: [...region.text.honourCode],
     terrain: segments.map((segment) => ({ kind: segment.kind, label: segment.def.label, startX: segment.startX,
-      width: segment.def.width, features: [...(segment.def.features ?? [])] })),
+      width: segment.def.width, features: [...(segment.def.features ?? [])], mountTrail: segment.def.mountTrail === true,
+      wantsPrimitive: [...(segment.def.wantsPrimitive ?? [])] })),
     controlActionIds: [...region.text.controlActionIds],
     debrief: Object.fromEntries(OUTCOMES.map((outcome) => {
       const entry = region.text.debrief[outcome] ?? { title: "Chasse terminée", body: "" };

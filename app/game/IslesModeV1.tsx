@@ -64,6 +64,10 @@ import {createIslesCordonSabotageV1, islesCordonClosedV1, islesCordonEnterV1, is
   type IslesCordonRulesV1} from "./isles/islesCordonV1";
 import {islesSiegeAcceptHitsV1, islesSiegeAlertFloorV1, islesSiegeBossRulesV1, islesSiegeMissionRulesV1, islesSiegeWavesDueV1, type IslesSiegeRemoteHitV1,
   type IslesSiegeRulesV1} from "./isles/islesSiegeIronhookV1";
+import ambientJson from "./data/islesAmbientV1.json";
+import {islesHelicopterModelV1, islesNightFactorV1, islesTrafficShowsV1, type IslesHelicopterRulesV1, type IslesTrafficRulesV1} from "./isles/islesAmbientV1";
+import type {IslesAudioRulesV1} from "./isles/islesAudioV1";
+import {IslesAudioV1, type IslesAudioMixV1} from "./isles/islesAudioEngineV1";
 import styles from "./IslesModeV1.module.css";
 
 type PlayKind = "view" | "reverse" | "free" | "world";
@@ -78,6 +82,12 @@ const REVERSE_MAP_SOURCES: Record<string, unknown> = {islesMapVerdantV1: verdant
 // The city maps (rules.city) run the people and the alert of the archipelago inside the match.
 const reversePeople = livingJson.people as unknown as IslesPeopleRulesV1;
 const freeRules = freeRulesJson as unknown as FreeHuntRulesV1;
+// Helicopter variants, traffic by hour, night and the mode's sounds (app/game/data/islesAmbientV1.json, decisions of 6 December 2026).
+const heliRules = ambientJson.helicopter as IslesHelicopterRulesV1;
+const trafficRules = ambientJson.traffic as unknown as IslesTrafficRulesV1;
+const audioRules = ambientJson.audio as unknown as IslesAudioRulesV1;
+const DEFAULT_AUDIO_MIX: IslesAudioMixV1 = {masterVolume: 0.8, musicVolume: 0.65, effectsVolume: 0.85};
+const WET_KINDS = new Set(["water", "ford"]), FOREST_KINDS = new Set(["jungle", "tree", "pine", "palm", "bush"]), BUILT_KINDS = new Set(["building", "roof", "wall", "road"]);
 const models = modelsJson.models as Record<string, IslesModelSpecV1>;
 // Free hunt of the whole archipelago (islesArchipelagoHuntV1.ts): contracts of the day and bounties, on the rules of the free hunt of Verdant.
 const huntRules = huntJson as unknown as IslesHuntRulesV1;
@@ -189,7 +199,9 @@ function drawIslandMap(canvas: HTMLCanvasElement, map: IslesMapV1, step: number,
 /** A hunt with others: the code of the room and the name of this hunter. */
 interface IslesRoomV1 { code: string; name: string }
 
-function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, embedded}: {
+function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, embedded, audioSettings}: {
+  /** Saved volumes of the campaign (save.settings); the defaults of a new save when absent. */
+  audioSettings?: IslesAudioMixV1;
   kind: PlayKind;
   seed: number;
   /** Chasse inversée: id of the map (islesReverseHuntMapsV1.json); Verdant when absent. */
@@ -474,7 +486,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     };
     cordonUpdate();
     let siegeStep = -1, siegeSeconds = 0, remoteBossHits: IslesSiegeRemoteHitV1[] = [], remoteHitLog: Record<string, number[]> = {};
-    const siegeChoppers: {id: string; x: number; z: number; until: number}[] = [];
+    const siegeChoppers: {id: string; x: number; z: number; until: number; services: string[]}[] = [];
     const siegeHunters = () => realtime?.status === "open" ? realtime.hunters().length : 1;
     const bossSpoilsNear = () => worldProfile ? visibleIslesBossSpoilsV1(worldProfile, actor, inside?.placeId ?? null) : [];
     const nearbyTrophyBodies = () => living ? [
@@ -514,12 +526,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     if (world && mapRef.current) drawIslandMap(mapRef.current, map, 2);
     // The whole archipelago is drawn once, from one tile in forty (about 600 × 615 points).
     const mapTimer = archipelago && mapRef.current ? window.setTimeout(() => { if (mapRef.current) drawIslandMap(mapRef.current, map, 40, (tx, tz) => archipelago.tileAt(tx, tz).kind); }, 300) : 0;
+    // The mode's sounds: nothing plays before a key or a click (islesAudioEngineV1).
+    const sound = new IslesAudioV1(audioRules, audioSettings ?? DEFAULT_AUDIO_MIX);
+    const gesture = () => sound.gesture();
+    canvas.addEventListener("pointerdown", gesture);
+    let surround = {water: 0, forest: 0, built: 0}, surroundAt = -1;
     const keys = new Set<string>(), pressed = new Set<string>();
     let rotation = 0, zoom = cameraTuning.defaultZoom, yaw = viewBasisV1(0, cameraTuning).yaw, zoomShown = cameraTuning.zoomHalfHeights[zoom];
     let lead = {x: 0, z: 0}, thermal = false, frames = 0, fps = 0, fpsAt = performance.now(), lastHud = 0;
     let acc = 0, last = performance.now(), raf = 0, stopped = false, seconds = 0;
 
     const down = (event: KeyboardEvent) => {
+      sound.gesture();
       if ((event.target as HTMLElement)?.closest?.("input,textarea,button")) return;
       if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.code)) event.preventDefault();
       if (!keys.has(event.code)) pressed.add(event.code);
@@ -660,7 +678,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         const lava = living.deadFor <= 0 && !living.riding ? islesEventHazardDamageV1(living.events, zoneAt, actor, seconds, seconds + dt, seed) : 0;
         if (lava > 0) { living.health -= lava; living.hurtAt = seconds; note("Bombe de lave : − " + lava); }
         const fired = first && once("KeyF") && seconds - living.plasmaAt >= h.plasmaSeconds && living.deadFor <= 0;
-        if (fired) living.plasmaAt = seconds;
+        if (fired) { living.plasmaAt = seconds; sound.cue("plasma"); }
         const faunaFrom = nowMs();
         const stepped = stepIslesFaunaV1(living.fauna, faunaRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
           noise: fired ? h.plasmaNoise : undefined}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight}, dt);
@@ -744,7 +762,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             ? openExpiredIslesBossSpoilsV1(worldProfile, living.trophies, taken.state, seconds) : taken.state;
           if (taken.revealing && actor.cloaked) actor = {...actor, cloaked: false};
           for (const event of taken.events) {
-            if (event.type === "taken") note("Trophée pris : " + event.trophy.label + ". Rapportez-le à un repaire pour le garder.");
+            if (event.type === "taken") { note("Trophée pris : " + event.trophy.label + ". Rapportez-le à un repaire pour le garder."); sound.cue("trophy"); }
             if (event.type === "picked") note("Trophées retrouvés : " + event.count + ".");
             if (event.type === "lost") note("Trophées perdus : " + event.count + ".");
             if (event.type === "delivered") {
@@ -761,6 +779,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           }
         }
         const strike = first && once("KeyE") && living.deadFor <= 0;
+        if (strike) sound.cue("slash");
         // A boss of the Hale arc in front of the hunter takes the blow (plasma aims at the weapon on Hale's shoulder while it stands).
         const fighting = living.boss && (living.boss.status === "fighting" || living.boss.status === "awaitingChoice") ? living.boss : null;
         if ((strike || fired) && fighting) {
@@ -949,7 +968,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           const siegeAt = siegeRules.mission.steps[siegeStep], centre = siegeAt ? zoneAt(siegeAt.zone) : null;
           for (const wave of islesSiegeWavesDueV1(siegeRules, {seed, step: siegeStep, from: siegeSeconds, to: siegeSeconds + dt, hunters: siegeHunters(), centre})) {
             for (const person of wave.people) living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, person);
-            siegeChoppers.push({id: wave.id, x: wave.at.x, z: wave.at.z, until: seconds + siegeRules.waves.hoverSeconds});
+            siegeChoppers.push({id: wave.id, x: wave.at.x, z: wave.at.z, until: seconds + siegeRules.waves.hoverSeconds, services: [...new Set(wave.people.map(person => person.type))]});
             note(wave.text);
           }
           siegeSeconds += dt;
@@ -1050,7 +1069,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         list.push({id: prop.id, kind: "decor", x: prop.x, y: heightAtV1(map, ...tileAtV1(map, prop.x, prop.z)) + prop.lift, z: prop.z, facing: prop.facing, size: prop.size, color: prop.color});
       }
       // The helicopters of the waves of the siege, hovering over their drop point.
-      for (const chopper of siegeChoppers) list.push({id: "chopper:" + chopper.id, kind: "vehicle", model: livingJson.transports.helicoptere.model, x: chopper.x,
+      // The army and ARGOS fly the military variants of the helicopter (islesAmbientV1); the traffic keeps the civilian one.
+      for (const chopper of siegeChoppers) list.push({id: "chopper:" + chopper.id, kind: "vehicle", model: islesHelicopterModelV1(heliRules, {wave: {services: chopper.services}}), x: chopper.x,
         y: heightAtV1(map, ...tileAtV1(map, chopper.x, chopper.z)) + siegeRules.waves.altitude, z: chopper.z, facing: 0, size: [14, 4, 4], color: "#4a5444"});
       // The other hunters of the room, in the same place (on the surface or in the same place below or inside).
       for (const other of realtime?.remotes(performance.now()) ?? []) {
@@ -1087,7 +1107,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             running: person.state === "flee" || person.state === "combat"});
         }
       }
-      if (living) for (const v of living.vehicles) list.push({id: v.id, kind: "vehicle", model: livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
+      // Road traffic thinned by the hour (islesTrafficShowsV1): rush hours full, the small hours nearly empty.
+      if (living) for (const v of living.vehicles) if (islesTrafficShowsV1(v, worldHour() % 24, trafficRules, living.riding)) list.push({id: v.id, kind: "vehicle",
+        model: v.kind === "helicoptere" ? islesHelicopterModelV1(heliRules, {line: v.lineId}) : livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
         facing: v.yaw, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
       if (living) for (const person of islesPeopleViewV1(living.people)) {
         if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
@@ -1306,11 +1328,31 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const list = entities();
       const hourNow = worldHour() % 24;
       const night = match?.night ?? (free ? freeHuntClockV1(free, freeRules).night : archipelago ? hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo : undefined);
+      // Twilights: the night factor of the clock (islesNightFactorV1); the reverse hunt draws day or night whole.
+      const nightFactor = match ? (match.night ? 1 : 0) : free ? islesNightFactorV1(freeHuntClockV1(free, freeRules).hour, freeRules.clock) : archipelago ? islesNightFactorV1(hourNow, freeRules.clock) : 0;
       scene.render({target: {x: actor.x + lead.x, y: archipelago ? actor.y : Math.max(0, actor.y) * 0.85, z: actor.z + lead.z}, feet: {x: actor.x, y: actor.y, z: actor.z},
-        yaw, zoomHalfHeight: zoomShown, entities: list, thermal, night, seconds,
+        yaw, zoomHalfHeight: zoomShown, entities: list, thermal, night, nightFactor, seconds,
         // Below or inside: dark background, a lamp on the hunter, walls cut 4 m above his floor (islesSceneV1).
         underground: inside ? {kind: inside.kind, floor: heightAtV1(map, ...tileAtV1(map, actor.x, actor.z))} : null});
       spent("render", renderFrom);
+      // Sound: the tiles around the hunter four times a second, then the mix (islesAudioV1).
+      if (seconds - surroundAt >= 0.25 || surroundAt < 0) {
+        surroundAt = seconds;
+        let water = 0, forest = 0, built = 0, n = 0;
+        for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
+          const [tx, tz] = tileAtV1(map, actor.x + dx * 8, actor.z + dz * 8), k = kindAtV1(map, tx, tz); n++;
+          if (WET_KINDS.has(k)) water++; else if (FOREST_KINDS.has(k)) forest++; else if (BUILT_KINDS.has(k)) built++;
+        }
+        surround = {water: water / n, forest: forest / n, built: built / n};
+      }
+      const soundPlace = archipelago && !inside ? archipelago.placeAt(actor.x, actor.z) : null;
+      sound.update({seconds, yaw, surround, weather: living?.weather?.type ?? (match?.rain ? "pluie" : "clair"), night: nightFactor, altitude: Math.max(0, actor.y),
+        underground: !!inside, biome: soundPlace?.biome ?? (archipelago ? "" : "jungle"),
+        alert: living ? islesPeopleAlertV1(living.people).level : free ? free.alert.level : 0,
+        boss: Boolean(living?.boss && living.boss.status === "fighting") || siegeStep >= 0,
+        hunter: {x: actor.x, z: actor.z, moving: Math.hypot(actor.vx, actor.vz) > 0.6 && !living?.riding, running: actor.running, grounded: !actor.swimming},
+        vehicles: living ? living.vehicles.filter(v => v.cls === "route" && Math.abs(v.x - actor.x) < 120 && Math.abs(v.z - actor.z) < 120) : [],
+        helicopters: [...siegeChoppers, ...(living ? living.vehicles.filter(v => v.kind === "helicoptere") : [])]});
       labels();
       frames++;
       if (now - fpsAt >= 1000) { fps = Math.round(frames * 1000 / (now - fpsAt)); frames = 0; fpsAt = now; }
@@ -1323,6 +1365,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       // Browser QA hooks (scripts/qa-isles-browser-v1.mjs); absent for players.
       window.__islesV1 = {
         kind, actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(),
+        audio: () => sound.report(), setLod: (on: boolean) => scene.setLod(on),
+        // Forward only: jumps the clock of the world to the next `hour` (the night captures of scripts/qa-isles-helicopter-audio-night-v1.mjs).
+        setHour: (hour: number) => { seconds += (((hour - worldHour()) % 24) + 24) % 24 * freeRules.clock.realSecondsPerHour; return worldHour() % 24; },
         timing: (reset = false) => { const copy = {...timing}; if (reset) for (const key of Object.keys(timing)) delete timing[key]; return copy; }, rotation: () => rotation,
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},
         travel: (x: number, z: number) => travelRef.current(x, z),
@@ -1393,11 +1438,14 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", blur);
       canvas.removeEventListener("wheel", wheel);
+      canvas.removeEventListener("pointerdown", gesture);
+      sound.dispose();
       persist();
       realtime?.close();
       scene.dispose();
       delete window.__islesV1;
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved volumes are read when the mode opens.
   }, [kind, seed, restart, readProfileStorage, roomCode, roomName, reverseDef, rules]);
 
   const r = hud?.reverse, f = hud?.free, w = hud?.world;
@@ -1536,12 +1584,14 @@ interface IslesModeProps {
   readProfileStorage?: () => IslesStorageV1 | null;
   embedded?: boolean;
   initialSeed?: number;
+  /** Saved volumes of the campaign (save.settings: masterVolume, musicVolume, effectsVolume). */
+  audioSettings?: IslesAudioMixV1;
 }
 
 const randomSeed = () => 1 + Math.floor(Math.random() * 99999);
 
 /** Hub of the mode, then the chosen prototype. */
-export default function IslesModeV1({onExit, readProfileStorage = storage, embedded = false, initialSeed}: IslesModeProps) {
+export default function IslesModeV1({onExit, readProfileStorage = storage, embedded = false, initialSeed, audioSettings}: IslesModeProps) {
   const [play, setPlay] = useState<{kind: PlayKind; seed: number; reverseMap?: string; room?: IslesRoomV1} | null>(null);
   const [reverseMap, setReverseMap] = useState(reverseMaps.order[0]);
   const reverseChoice = reverseMapDefV1(reverseMaps, reverseMap);
@@ -1556,7 +1606,7 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
     const {profile, warning} = loadIslesProfileV1(readProfileStorage());
     queueMicrotask(() => setSummary(warning ?? profileSummary(profile)));
   }, [play, readProfileStorage]);
-  if (play) return <IslesPlayV1 {...play} readProfileStorage={readProfileStorage} embedded={embedded} onQuit={() => {
+  if (play) return <IslesPlayV1 {...play} readProfileStorage={readProfileStorage} embedded={embedded} audioSettings={audioSettings} onQuit={() => {
     setPlay(null);
     if (initialSeed === undefined) setSeed(randomSeed());
   }} />;

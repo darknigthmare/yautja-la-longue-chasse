@@ -13,6 +13,12 @@ export type EcologyV8Mobility =
   | "stationary"
   | "burrowing";
 export type EcologyV8AttackStyle = "melee" | "ranged";
+/**
+ * How a species treats the hunter. `predator` hunts it: a close-range sense (smell,
+ * vibration, the hive's link) finds the hunter behind low cover and it charges.
+ * `territorial` keeps the shared sight/hearing model only.
+ */
+export type EcologyV8Aggression = "predator" | "territorial";
 
 export interface EcologyV8RuntimeProfile {
   kind: EcologyV8RuntimeKind;
@@ -24,7 +30,20 @@ export interface EcologyV8RuntimeProfile {
   healthScale: number;
   damageScale: number;
   speedScale: number;
+  aggression: EcologyV8Aggression;
 }
+
+/** Species whose role or behaviour names a hunter of prey (French catalogue text). */
+const PREDATOR_MARKERS = [
+  "prédat*",
+  "predator",
+  "traque*",
+  "chasse*",
+  "chasseu*",
+  "embuscade*",
+  "isole",
+  "rôdeur",
+];
 
 const MACHINE_MARKERS = [
   "automaton",
@@ -116,8 +135,10 @@ function runtimeProfile(
   animationFps: number,
   mobility: EcologyV8Mobility,
   attackStyle: EcologyV8AttackStyle,
+  aggression: EcologyV8Aggression = "territorial",
 ): EcologyV8RuntimeProfile {
   return {
+    aggression,
     kind,
     mobility,
     attackStyle,
@@ -185,6 +206,8 @@ export function ecologyV8RuntimeProfile(
       6 + enemy.threat,
       mobility,
       "melee",
+      // Every xenomorph is a hive hunter, whatever its catalogue role says.
+      "predator",
     );
   }
   if (
@@ -229,7 +252,33 @@ export function ecologyV8RuntimeProfile(
     6 + enemy.threat,
     mobility,
     ranged ? "ranged" : "melee",
+    includesMarker(semantic, PREDATOR_MARKERS) ? "predator" : "territorial",
   );
+}
+
+/** Radius (px, before the difficulty's detection multiplier) of a predator's close-range sense. */
+export const ECOLOGY_V8_PREDATOR_SENSE_RANGE = 420;
+
+/**
+ * Contact (0..1, same scale as visual contact) a predator gets from its close-range sense:
+ * it ignores low cover and the direction it faces, but not walls, and a cloaked hunter
+ * scales it by `cloakVisibility`. Territorial species and non-finite input return 0.
+ * Ordinary AI engages at ≥ 0.46, so a visible hunter is engaged within ~230 px.
+ *
+ * @example
+ * ecologyV8PredatorContact(profile, 120, 1, 1, false) // ≈ 0.71 for a predator
+ */
+export function ecologyV8PredatorContact(
+  profile: Pick<EcologyV8RuntimeProfile, "aggression"> | null | undefined,
+  distancePx: number,
+  detectionMultiplier: number,
+  cloakVisibility: number,
+  wallBetween: boolean,
+): number {
+  if (profile?.aggression !== "predator" || wallBetween || !Number.isFinite(distancePx) ||
+    !Number.isFinite(detectionMultiplier) || !Number.isFinite(cloakVisibility)) return 0;
+  const range = ECOLOGY_V8_PREDATOR_SENSE_RANGE * Math.max(0.25, detectionMultiplier);
+  return Math.max(0, Math.min(1, 1 - Math.max(0, distancePx) / range)) * Math.max(0, Math.min(1, cloakVisibility));
 }
 
 function hashSeed(seed: string): number {

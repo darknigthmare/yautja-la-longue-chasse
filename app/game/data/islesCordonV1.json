@@ -39,19 +39,19 @@
    ]
   },
   "dam-relay": {
-   "label": "le relais du barrage", "island": "hollowpine", "zone": "2.7",
-   "point": [10835, 19853], "radius": 14, "seconds": 6,
+   "label": "le relais du barrage", "island": "hollowpine", "zone": "2.2",
+   "note": "Décision du 6 décembre 2026 : le lac de montagne et son barrage voûte sont dans la zone 2.2 (islesArchipelagoFeaturesV1, fire-tower) ; le relais est sur la plateforme pavée de la culée est, au sec, atteignable à pied depuis le belvédère. Le lac de la 2.7 redevient un lac ordinaire.",
+   "point": [21737, 8289], "radius": 14, "seconds": 6,
    "prompt": "Maintenir G : saboter le relais radio du barrage",
    "done": "Sabotage : le relais du barrage grésille puis s'éteint. Une brèche dans le cordon (réputation 5 pour passer).",
    "props": [
-    {"id": "barrage", "kind": "barrage", "at": [10812, 19862], "size": [62, 4, 8], "color": "#a9a59a", "facing": 2.498},
-    {"id": "vanne-1", "kind": "vanne", "at": [10803, 19874], "size": [3, 3, 1.6], "lift": 8, "color": "#4d5358", "facing": 2.498},
-    {"id": "vanne-2", "kind": "vanne", "at": [10821, 19850], "size": [3, 3, 1.6], "lift": 8, "color": "#4d5358", "facing": 2.498},
-    {"id": "relais", "kind": "relais", "at": [10840, 19846], "size": [2.6, 1.8, 2.2], "color": "#7d8790", "facing": 2.498},
-    {"id": "generateur", "kind": "generateur", "at": [10850, 19852], "size": [3, 2, 1.6], "color": "#5f6b4e", "facing": 2.498},
-    {"id": "mat", "kind": "mat", "at": [10846, 19838], "size": [0.5, 0.5, 12], "color": "#c9ced2"},
-    {"id": "antenne", "kind": "antenne", "at": [10846, 19838], "size": [1.6, 0.3, 1.6], "lift": 10.5, "color": "#dfe3e6", "facing": 2.498},
-    {"id": "mat-feu", "kind": "voyant", "at": [10846, 19838], "size": [0.6, 0.6, 0.6], "lift": 12, "color": "#ff3b2f", "live": true}
+    {"id": "vanne-1", "kind": "vanne", "at": [21701, 8251], "size": [3, 3, 1.6], "lift": 0.1, "color": "#4d5358", "facing": 1.571, "onDam": true},
+    {"id": "vanne-2", "kind": "vanne", "at": [21704, 8281], "size": [3, 3, 1.6], "lift": 0.1, "color": "#4d5358", "facing": 1.371, "onDam": true},
+    {"id": "relais", "kind": "relais", "at": [21733, 8285], "size": [2.6, 1.8, 2.2], "color": "#7d8790", "facing": 1.571},
+    {"id": "generateur", "kind": "generateur", "at": [21745, 8287], "size": [3, 2, 1.6], "color": "#5f6b4e", "facing": 1.571},
+    {"id": "mat", "kind": "mat", "at": [21741, 8297], "size": [0.5, 0.5, 12], "color": "#c9ced2"},
+    {"id": "antenne", "kind": "antenne", "at": [21741, 8297], "size": [1.6, 0.3, 1.6], "lift": 10.5, "color": "#dfe3e6", "facing": 1.571},
+    {"id": "mat-feu", "kind": "voyant", "at": [21741, 8297], "size": [0.6, 0.6, 0.6], "lift": 12, "color": "#ff3b2f", "live": true}
    ]
   }
  },

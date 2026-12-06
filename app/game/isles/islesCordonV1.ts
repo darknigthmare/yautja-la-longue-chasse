@@ -38,6 +38,8 @@ export interface IslesCordonPropV1 {
   wet?: boolean;
   /** Shown only while the sabotage is not done (its warning lamp). */
   live?: boolean;
+  /** Stands on the crest of a dam wall of the terrain (its sluice gates), not on the ground. */
+  onDam?: boolean;
 }
 
 export interface IslesCordonSabotageV1 {
@@ -210,7 +212,7 @@ export function islesCordonSabotagePointV1(rules: IslesCordonRulesV1, id: string
 /** A prop of a sabotage, as the mode shows it. */
 export interface IslesCordonPropViewV1 {
   id: string; sabotage: string; kind: string; x: number; z: number; size: [number, number, number]; color: string; facing: number;
-  lift: number; wet: boolean; live: boolean;
+  lift: number; wet: boolean; live: boolean; onDam: boolean;
 }
 
 /** The props of every sabotage, in the order of the data; the `live` ones (lamps) go out once their sabotage is done. */
@@ -218,7 +220,7 @@ export function islesCordonSabotagePropsV1(rules: IslesCordonRulesV1, done: read
   return Object.entries(rules.sabotages).flatMap(([id, sabotage]) => (sabotage.props ?? [])
     .filter(prop => !(prop.live && done.includes(id)))
     .map(prop => ({id: "cordon:" + id + ":" + prop.id, sabotage: id, kind: prop.kind, x: prop.at[0], z: prop.at[1], size: prop.size, color: prop.color,
-      facing: prop.facing ?? 0, lift: prop.lift ?? 0, wet: !!prop.wet, live: !!prop.live})));
+      facing: prop.facing ?? 0, lift: prop.lift ?? 0, wet: !!prop.wet, live: !!prop.live, onDam: !!prop.onDam})));
 }
 
 /** What a room says of the cordon: the host's stage (islesRealtimeV1 `cordon`). */

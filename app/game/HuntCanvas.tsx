@@ -70,6 +70,12 @@ import { applyExplorationWorld, discoverExplorationRooms, interactWithExploratio
 import { huntCustomLevelBindingV1, huntCustomLevelResumeIssueV1, resolveHuntWorldV1,
   type HuntCustomLevelBindingV1, type HuntCustomLevelV1 } from "./systems/huntCustomLevelV1";
 import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
+import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
+  stepHuntEscortV1, type HuntBossMotionPhaseV1, type HuntBossMotionStateV1, type HuntEscortEventV1,
+  type HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
+import { drawHuntCustomBossUnderlayV1, drawHuntCustomBossWaterOverlayV1, drawHuntCustomConvoyV1, drawHuntCustomCoverV1,
+  drawHuntCustomGroundV1, drawHuntCustomHazardBedV1, drawHuntCustomHoldZoneV1, drawHuntCustomLedgeV1,
+  drawHuntCustomWaterV1 } from "./huntCustomMaterialsV1";
 import { defaultExplorationProgress, normalizeExplorationProgress, mergeExplorationProgress, explorationBonuses, isExplorationMission, explorationForMission } from "./systems/explorationProgress";
 import { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID, targetOserisCameraY } from "./systems/metroidvaniaPilot";
 import { resolvePlatformMotion, overlapsSolidPlatform, type PlatformMotionResult } from "./systems/platformCollision";
@@ -419,6 +425,12 @@ interface HuntCanvasProps {
    * mount requests the same abandon as the pause menu, so `onAbort` receives the usual result.
    */
   hostAbortRequest?: number;
+  /**
+   * Hosted levels with an `escort`: called with the escort state whenever it changes
+   * (checkpoint, hit, hold progress, completion, failure), on the hunt's own clock.
+   * The same state is mirrored on the hunt root as `data-hunt-escort-*` attributes.
+   */
+  onCustomEscortV1?(state: HuntEscortStateV1, events: readonly HuntEscortEventV1[]): void;
 }
 
 export interface HuntPersistencePayload {
@@ -872,6 +884,13 @@ interface InputHub {
 interface GameState {
   /** Hosted custom terrain, or null on the mission's campaign world. Never serialized. */
   customLevel: HuntCustomLevelV1 | null;
+  /** Hosted-level V1.1 runtime (escort, boss motion); created on the first step that needs it. Not serialized. */
+  customRuntimeV1?: {
+    escort: HuntEscortStateV1 | null;
+    escortEvents: HuntEscortEventV1[];
+    bossMotion: HuntBossMotionStateV1 | null;
+    bossPhase: HuntBossMotionPhaseV1 | null;
+  };
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
   houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
@@ -1026,6 +1045,10 @@ interface UiSnapshot {
   musicContext: "exploration" | "combat" | "boss";
   playerX: number;
   playerY: number;
+  /** Hosted level escort state (null without one). */
+  customEscortV1?: HuntEscortStateV1 | null;
+  /** Hosted level boss motion phase (null without one). */
+  customBossPhaseV1?: HuntBossMotionPhaseV1 | null;
   exploration: ExplorationProgress;
   pilotHint: string | null;
   pilotHintInteractive: boolean;
@@ -3470,6 +3493,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
           state.aiBrains[enemy.id]?.mode === "engage") ? "combat" : "exploration",
     playerX: state.player.x + state.player.width / 2,
     playerY: state.player.y + state.player.height / 2,
+    customEscortV1: state.customRuntimeV1?.escort ?? null,
+    customBossPhaseV1: state.customRuntimeV1?.bossPhase ?? null,
     exploration: normalizeExplorationProgress(state.exploration),
     pilotHint: Boolean(state.customLevel) ? null : mission.id === ICE_MISSION_ID
       ? icePrompt?.text ?? null : explorationRegionHint(mission.id, state.exploration, state.player),
@@ -5663,6 +5688,11 @@ function renderGame(
   for (let x = 0; x < state.world.width; x += 160) {
     context.fillRect(x, state.world.floorY + 6, 84, 3);
   }
+  // Hosted level material look of the floor (V1.1).
+  if (state.customLevel?.materials) {
+    drawHuntCustomGroundV1(context, cameraX - 40, cameraX + VIEW_WIDTH + 40, state.world.floorY,
+      Math.max(VIEW_HEIGHT, cameraY + VIEW_HEIGHT) + 40, state.customLevel.materials.ground ?? state.customLevel.materials.ledge);
+  }
   drawEnvironmentDecorPass(
     context,
     state,
@@ -5705,6 +5735,14 @@ function renderGame(
         surface,
         surface.material === "water" ? 0.84 : 0.76,
       );
+    } else if (state.customLevel && surface.material === "water" && surface.id.endsWith("--water") &&
+      !(state.customLevel.bossMotion?.mode === "swimming" && surface.x < (state.customLevel.bossMotion.waterBand?.x ??
+        state.world.bossArena.x) + (state.customLevel.bossMotion.waterBand?.width ?? state.world.bossArena.width) &&
+        surface.x + surface.width > (state.customLevel.bossMotion.waterBand?.x ?? state.world.bossArena.x))) {
+      // (A swimming boss's strip is drawn once, in front of the actors, by its overlay below.)
+      // Hosted water strip (terrain.waters): a translucent body with ripples and foamed banks.
+      drawHuntCustomWaterV1(context, surface, state.customLevel.terrain?.waters?.find((water) =>
+        `${water.id}--water` === surface.id)?.depth ?? 44, state.world.floorY, state.elapsed, reducedMotion);
     } else if (state.customLevel) {
       // Hosted terrain: an opaque ground seam of the surface material, not a translucent band.
       context.fillStyle = surfaceColor(surface.material);
@@ -5815,7 +5853,20 @@ function renderGame(
         assignment.asset.role,
         platform,
       );
-    } else if (mission.biome === "jungle" || canopyRoot) {
+    } else if (state.customLevel?.materials) {
+      // Hosted level material look (V1.1): sprite art where the project has it, original drawing otherwise.
+      const look = platform.collision === "solid"
+        ? state.customLevel.materials.roof ?? state.customLevel.materials.ledge : state.customLevel.materials.ledge;
+      const lookSprite = platform.collision === "solid" ? null
+        : look === "jungle-wood" ? assets.platformRoot : look === "carved-stone" ? assets.platformStone
+          : look === "reserve-metal" ? assets.platformCrown : null;
+      if (look === "ice") drawIceRegionPlatform(context, platform, assets.iceRegionTextures);
+      else if (lookSprite) drawJunglePlatform(context, platform, lookSprite,
+        look === "jungle-wood" ? 0.2 : look === "carved-stone" ? 0.22 : 0.38);
+      else drawHuntCustomLedgeV1(context, platform, look, state.elapsed, platform.collision === "solid");
+    } else if ((mission.biome === "jungle" && !state.customLevel?.backdrop) || canopyRoot) {
+      // A hosted level with its own backdrop never takes the host's jungle ledge sprites (scaled to a wide
+      // ledge they read as a giant canopy in front of the scene); it gets the opaque hosted ledge below.
       const junglePlatformIndex =
         canopyRoot
           ? 0
@@ -5916,6 +5967,9 @@ function renderGame(
           : cover,
         broken ? 0.28 : 0.9,
       );
+    } else if (state.customLevel?.materials) {
+      drawHuntCustomCoverV1(context, cover, state.customLevel.materials.cover ?? state.customLevel.materials.ledge,
+        Boolean(cover.solid), broken, state.elapsed);
     } else if (state.customLevel && cover.solid) {
       // Hosted solid cover: stacked masonry with a dark outline and a lit cap; it blocks and can be climbed onto.
       const coverTop = broken ? cover.y + cover.height * 0.62 : cover.y;
@@ -6005,6 +6059,10 @@ function renderGame(
       hazard.y >= cameraY + VIEW_HEIGHT || hazard.y + hazard.height <= cameraY
     ) continue;
     const hazardPhase = hazardPhaseAt(hazard, state.elapsed);
+    if (state.customLevel?.materials) {
+      drawHuntCustomHazardBedV1(context, hazard, state.customLevel.materials.hazard ?? state.customLevel.materials.ledge,
+        state.world.floorY, state.elapsed, hazardPhase);
+    }
     if (hazardPhase === "inactive") continue;
     drawWorldHazard(
       context,
@@ -6373,6 +6431,33 @@ function renderGame(
   drawHuntRiteCorpsesV77(context,state,assets);
   drawFieldStashesV112(context,state.huntRites);
 
+  // Hosted level escort (V1.1): hold zones, then the convoy, in the world.
+  const customEscortV1 = state.customLevel?.escort;
+  const customEscortStateV1 = state.customRuntimeV1?.escort;
+  if (customEscortV1 && customEscortStateV1) {
+    const holds = customEscortV1.holds;
+    if (holds) {
+      holds.points.forEach((pointX, index) => {
+        if (pointX + holds.radius < cameraX - 60 || pointX - holds.radius > cameraX + VIEW_WIDTH + 60) return;
+        const held = index < customEscortStateV1.holdIndex || customEscortStateV1.phase === "complete";
+        const open = customEscortStateV1.phase === "holds" && index === customEscortStateV1.holdIndex;
+        drawHuntCustomHoldZoneV1(context, pointX, holds.radius, state.world.floorY,
+          held ? 1 : open ? huntEscortHoldProgressV1(customEscortStateV1, customEscortV1) : null,
+          held ? "held" : open ? "open" : "closed", open && customEscortStateV1.underFire,
+          `${holds.label} ${index + 1}`, state.elapsed);
+      });
+    }
+    const convoy = customEscortV1.convoy;
+    if (convoy && customEscortStateV1.convoyX > cameraX - 200 && customEscortStateV1.convoyX < cameraX + VIEW_WIDTH + 200) {
+      drawHuntCustomConvoyV1(context, customEscortStateV1.convoyX, state.world.floorY, customEscortStateV1,
+        convoy.integrity, convoy.label, reducedMotion ? 0 : state.elapsed);
+    }
+  }
+  const customBossMotionV1 = state.customLevel?.bossMotion;
+  if (customBossMotionV1 && state.customRuntimeV1?.bossPhase && state.boss.active && state.boss.alive) {
+    drawHuntCustomBossUnderlayV1(context, state.boss, state.customRuntimeV1.bossPhase, customBossMotionV1.mode,
+      state.world.floorY, reducedMotion ? 0 : state.elapsed);
+  }
   // Enemies, boss and projectiles.
   const visibleEnemies = [
     ...state.enemies.filter(
@@ -6579,6 +6664,16 @@ function renderGame(
     }
   }
 
+  if (customBossMotionV1?.mode === "swimming") {
+    // The swimmer's water strips, in front of the actors: they hide its submerged body.
+    const band = customBossMotionV1.waterBand ?? { x: state.world.bossArena.x, width: state.world.bossArena.width };
+    const liveBoss = state.boss.active && state.boss.alive && state.customRuntimeV1?.bossPhase ? state.boss : null;
+    for (const water of state.customLevel?.terrain?.waters ?? []) {
+      if (water.x >= band.x + band.width || water.x + water.width <= band.x) continue;
+      drawHuntCustomBossWaterOverlayV1(context, water, water.depth ?? 44, liveBoss,
+        liveBoss ? state.customRuntimeV1?.bossPhase ?? null : null, state.world.floorY, state.elapsed, reducedMotion);
+    }
+  }
   for (const projectile of state.projectiles) {
     context.save();
     context.shadowColor = projectile.color;
@@ -6747,7 +6842,8 @@ function renderGame(
     "actor-occluder",
     cameraX,
   );
-  if (mission.biome === "jungle") {
+  // Host foreground plants belong to the campaign world; a hosted level brings its own look.
+  if (mission.biome === "jungle" && !state.customLevel) {
     context.save();
     context.globalAlpha = 0.9;
     // Keep the initial spawn lane readable: the hunter starts at x=150 and
@@ -10249,6 +10345,13 @@ function updateRegularEnemy(
   if (investigatingInsertion) previousBrain = { ...previousBrain, mode: 'search',
     suspicion: Math.max(previousBrain.suspicion, nearestPod ? .72 : planetInsertionPressure(state.insertion.plan).initialSuspicion),
     lastKnownTarget: investigationPoint };
+  // Predators (xenomorph hive, catalogue hunters) sense a near hunter through low cover and behind
+  // them — never through walls. Same formula as ecologyV8PredatorContact (kept inline: this function
+  // is sliced into tests without imports); 420 = ECOLOGY_V8_PREDATOR_SENSE_RANGE.
+  // Hosted custom levels only (2026-12-06 decision): campaign balance keeps the historical beast perception.
+  const predatorContact = state.customLevel && ecologyProfile?.aggression === "predator" && !structuralOcclusion
+    ? clamp(1 - targetDistance / (420 * Math.max(0.25, detectionMultiplier)), 0, 1) * clamp(cloakVisibility, 0, 1)
+    : 0;
   const aiStep = stepAiBrain(previousBrain, {
     deltaSeconds: delta,
     elapsedSeconds: state.elapsed,
@@ -10256,6 +10359,7 @@ function updateRegularEnemy(
     target: targetPosition,
     healthRatio: enemy.health / enemy.maxHealth,
     visualContact: Math.max(visualContact, vacuumSignal?.strength ?? 0),
+    predatorContact: predatorContact > 0 ? predatorContact : undefined,
     thermalContact,
     heardNoise,
     scentStrength: scent.strength,
@@ -11935,6 +12039,80 @@ function drawHoundV147(
   }
 }
 
+/**
+ * Hosted-level V1.1 runtime step (escort and boss motion), after the boss update.
+ * Escort: hostiles are every alive, active enemy and the boss (centre x). Boss motion moves
+ * the body vertically (and steers a swoop), freezes it in its grounded/surfaced window,
+ * keeps a swimmer inside its water band and scales the host's vulnerability multiplier.
+ */
+function stepHuntCustomExtensionsV1(state: GameState, mission: MissionDefinition, delta: number, bossXBefore: number): void {
+  const level = state.customLevel;
+  if (!level) return;
+  const runtime = state.customRuntimeV1 ??= {
+    escort: level.escort ? createHuntEscortStateV1(level.escort) : null, escortEvents: [],
+    bossMotion: level.bossMotion ? createHuntBossMotionStateV1(level.bossMotion) : null, bossPhase: null,
+  };
+  if (level.escort && runtime.escort) {
+    const threatXs: number[] = [];
+    for (const enemy of state.enemies) if (enemy.active && enemy.alive) threatXs.push(enemy.x + enemy.width / 2);
+    if (state.boss.active && state.boss.alive) threatXs.push(state.boss.x + state.boss.width / 2);
+    const stepped = stepHuntEscortV1(runtime.escort, level.escort, {
+      hunterX: state.player.x + state.player.width / 2, threatXs, deltaSeconds: delta });
+    if (stepped.state !== runtime.escort) {
+      const before = runtime.escort;
+      runtime.escort = stepped.state;
+      runtime.escortEvents.push(...stepped.events);
+      if (stepped.events.includes("checkpoint")) announce(state, `${level.escort.convoy?.label ?? "Convoi"} : relais atteint.`, 2.6, "tactical");
+      if (stepped.events.includes("convoy-arrived")) announce(state, `${level.escort.convoy?.label ?? "Convoi"} arrivé à destination.`, 3.2, "tactical");
+      if (stepped.events.includes("point-held")) announce(state, `${level.escort.holds?.label ?? "Point"} tenu : évacuation faite.`, 3.2, "tactical");
+      if (stepped.events.includes("casualty")) announce(state, "Un évacué tombe sous le feu.", 2.4, "tactical");
+      if (stepped.events.includes("failed")) {
+        announce(state, stepped.state.failure === "convoy-lost"
+          ? `${level.escort.convoy?.label ?? "Le convoi"} est perdu.` : "Le point d’évacuation est submergé.", 4.2, "tactical");
+      }
+      if (before.convoyMotion !== "halted" && stepped.state.convoyMotion === "halted") queueSound(state, "enemy-alert");
+    }
+  }
+  const motion = level.bossMotion;
+  const boss = state.boss;
+  if (motion && runtime.bossMotion && boss.active && boss.alive) {
+    const floorY = state.world.floorY;
+    const frame = stepHuntBossMotionV1(runtime.bossMotion, motion, {
+      deltaSeconds: delta, hunterX: state.player.x + state.player.width / 2, bodyHeight: boss.height,
+      stunned: boss.restrainedUntil > state.elapsed });
+    runtime.bossMotion = frame.state;
+    runtime.bossPhase = frame.state.phase;
+    if (frame.hold) { boss.x = bossXBefore; boss.velocityX = 0; }
+    if (frame.steerToX !== null) {
+      const offset = frame.steerToX - (boss.x + boss.width / 2);
+      const step = 560 * delta;
+      boss.x += clamp(offset, -step, step);
+      if (Math.abs(offset) > 2) boss.facing = offset > 0 ? 1 : -1;
+    }
+    const band = motion.mode === "swimming"
+      ? motion.waterBand ?? { x: state.world.bossArena.x, width: state.world.bossArena.width } : null;
+    boss.x = band ? clamp(boss.x, band.x, Math.max(band.x, band.x + band.width - boss.width))
+      : clamp(boss.x, Math.min(boss.patrolLeft, state.world.bossArena.x), Math.max(boss.patrolRight, state.world.bossArena.x + state.world.bossArena.width - boss.width));
+    boss.y = floorY - boss.height - frame.lift;
+    boss.knockbackRestY = boss.y;
+    state.bossVulnerabilityMultiplier *= frame.vulnerability;
+    if (frame.events.includes("swoop")) announce(state, `${mission.boss.name} plonge sur toi.`, 1.8, "tactical");
+    if (frame.events.includes("landed")) announce(state, `${mission.boss.name} est au sol : frappe maintenant.`, 2.2, "tactical");
+    if (frame.events.includes("surfacing")) announce(state, `${mission.boss.name} remonte.`, 1.6, "tactical");
+    if (frame.events.includes("surfaced")) announce(state, `${mission.boss.name} est hors de l’eau : il est vulnérable.`, 2.2, "tactical");
+    if (frame.strike) {
+      const player = state.player;
+      const bossCenterX = boss.x + boss.width / 2;
+      const playerCenterX = player.x + player.width / 2;
+      const reach = motion.mode === "flying" ? (boss.width + player.width) * 0.5 : 170;
+      if (Math.abs(bossCenterX - playerCenterX) <= reach && player.y + player.height >= floorY - 140) {
+        hurtPlayer(state, 20 * DIFFICULTY_BY_ID[state.arsenal.difficultyId].enemyDamageMultiplier, mission);
+      }
+      if (state.screenShakeEnabled) state.screenShake = Math.max(state.screenShake, 8);
+    }
+  }
+}
+
 function stepGame(
   state: GameState,
   mission: MissionDefinition,
@@ -12032,7 +12210,11 @@ function stepGame(
   input.houndDirectOrderV147 = null;
   input.gamepadHoundOrderV147 = null;
   updateHoundV147(state, mission, playerInput, delta, directHoundOrder);
+  const bossXBeforeUpdate = state.boss.x;
   updateBoss(state, mission, difficulty, delta);
+  if (state.customLevel?.escort || state.customLevel?.bossMotion) {
+    stepHuntCustomExtensionsV1(state, mission, delta, bossXBeforeUpdate);
+  }
   if (mission.id === "ruins-ancient-guardian") updateGuardianArena(state, delta);
   state.playerUsedRangedWeapon = false;
   state.playerUsedEnergyWeapon = false;
@@ -12124,6 +12306,7 @@ export default function HuntCanvas({
   hardcore = false,
   onHardcoreDeath,
   hostAbortRequest,
+  onCustomEscortV1,
 }: HuntCanvasProps) {
   // Freeze the model for the current hunt. An external-tab cosmetic preference
   // update must not restart the same simulation or replace assets mid-combat.
@@ -12146,6 +12329,7 @@ export default function HuntCanvas({
   const huntDialogRef = useRef<HTMLDivElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const finishRef = useRef(onFinish);
+  const customEscortRefV1 = useRef(onCustomEscortV1);
   const abortRef = useRef(onAbort);
   const explorationProgressRef = useRef(onExplorationProgress);
   const heritageFieldRef = useRef({ route: heritageFieldRoute, read: onHeritageFieldReading });
@@ -12213,6 +12397,10 @@ export default function HuntCanvas({
   useEffect(() => {
     abortRef.current = onAbort;
   }, [onAbort]);
+
+  useEffect(() => {
+    customEscortRefV1.current = onCustomEscortV1;
+  }, [onCustomEscortV1]);
 
   useEffect(() => {
     explorationProgressRef.current = onExplorationProgress;
@@ -13262,8 +13450,14 @@ export default function HuntCanvas({
     document.addEventListener("visibilitychange", onVisibility);
 
     const fixedStep = 1 / 60;
+    let lastCustomEscortKeyV1 = "";
     const frame = (time: number) => {
       if (!alive) return;
+      // Browser QA only: a harness that sets `window.__HUNT_QA_EXPOSE__ = true` before load can read the
+      // live simulation (`canvas.__huntQaState`). Never set by the game; costs one property check per frame.
+      if ((window as unknown as { __HUNT_QA_EXPOSE__?: boolean }).__HUNT_QA_EXPOSE__ === true) {
+        (canvas as unknown as { __huntQaState?: GameState }).__huntQaState = game;
+      }
       if (!assetsLoaded) {
         lastTime = time;
         frameId = requestAnimationFrame(frame);
@@ -13320,6 +13514,17 @@ export default function HuntCanvas({
         accumulator -= fixedStep;
       }
       emitExploration();
+      const customRuntime = game.customRuntimeV1;
+      if (customRuntime?.escort) {
+        // Report on change of anything a host shows (not every float step of the convoy).
+        const e = customRuntime.escort;
+        const key = `${e.phase}|${e.convoyStage}|${e.convoyMotion}|${Math.ceil(e.integrity)}|${Math.round(e.convoyX / 8)}|` +
+          `${e.holdIndex}|${Math.floor(e.heldSeconds * 4)}|${e.casualties}|${e.onPoint}|${e.underFire}`;
+        if (key !== lastCustomEscortKeyV1 || customRuntime.escortEvents.length > 0) {
+          lastCustomEscortKeyV1 = key;
+          customEscortRefV1.current?.(e, customRuntime.escortEvents.splice(0));
+        }
+      }
       flushCorpseRiteGamepadV112(game,input,huntRootRef.current,()=>setUi(snapshot(game,mission)),()=>canvas.focus({preventScroll:true}));
       const dialogActions = input.gamepadDialogActions.splice(0);
       if (game.paused || game.phase === "dead") {
@@ -13580,6 +13785,14 @@ export default function HuntCanvas({
       data-hunt-native-x={ui.playerX}
       data-hunt-native-y={ui.playerY}
       data-hunt-native-health={ui.health}
+      data-hunt-escort-phase={ui.customEscortV1?.phase}
+      data-hunt-escort-convoy-x={ui.customEscortV1 && Math.round(ui.customEscortV1.convoyX)}
+      data-hunt-escort-integrity={ui.customEscortV1 && Math.round(ui.customEscortV1.integrity)}
+      data-hunt-escort-motion={ui.customEscortV1?.convoyMotion}
+      data-hunt-escort-hold-index={ui.customEscortV1?.holdIndex}
+      data-hunt-escort-held-seconds={ui.customEscortV1 && Math.round(ui.customEscortV1.heldSeconds * 10) / 10}
+      data-hunt-escort-casualties={ui.customEscortV1?.casualties}
+      data-hunt-boss-motion={ui.customBossPhaseV1 ?? undefined}
       data-screen-focus
       tabIndex={-1}
       aria-label={`Mission ${mission.title} sur ${mission.planetName}`}

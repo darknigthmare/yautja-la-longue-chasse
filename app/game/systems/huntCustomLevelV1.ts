@@ -8,6 +8,7 @@ import {
   safeObjectiveGroundPositions,
   validateWorldBlueprint,
   worldBlueprintFor,
+  type TrackSurface,
   type WorldBlueprint,
   type WorldPlatform,
 } from "./worldBlueprints";
@@ -26,7 +27,13 @@ import {
  * - `world.covers[].solid`: covers that block movement and can be stood on;
  * - `roster`: ecology V8 species for named waves and for the boss (preloaded);
  * - `backdrop`: a named backdrop variant, optionally drawn from an image file;
- * - `text`: replacements for host-mechanic lines that name the host's place.
+ * - `text`: replacements for host-mechanic lines that name the host's place;
+ * - `materials`: the look of ledges, roofs, covers, hazard beds and ground per level (V1.1);
+ * - `terrain.waters`: water strips the hunter wades through (slow, noisy, no tracks) (V1.1);
+ * - `escort`: a convoy drawn in the world that follows checkpoints and takes damage
+ *   from nearby hostiles, and evacuation hold zones with a progress ring (V1.1);
+ * - `bossMotion`: a flying (air patrol, swoop, grounded stun window) or swimming
+ *   (submerged, surfacing lunge, vulnerable when surfaced) boss (V1.1).
  *
  * Nothing here depends on Canvas, React or browser globals. Every function is
  * pure and safe to call from tests, workers or save validation. Not
@@ -107,6 +114,112 @@ export interface HuntCustomRosterV1 {
   speciesLabels?: Readonly<Record<string, string>>;
 }
 
+/**
+ * Material looks a hosted level can give its geometry instead of the host world's biome art.
+ * Each has authored sprite art where the project has it (jungle-wood → root platform,
+ * carved-stone → ruin platform, reserve-metal → crown platform, ice → ice region textures)
+ * and an original code drawing otherwise.
+ */
+export const HUNT_CUSTOM_MATERIAL_THEMES_V1 = [
+  "ice", "jungle-wood", "sandstone", "volcanic-glass", "wet-rock", "cave-basalt", "carved-stone",
+  "marsh-root", "ash-basalt", "storm-slate", "reserve-metal",
+] as const;
+export type HuntCustomMaterialThemeV1 = (typeof HUNT_CUSTOM_MATERIAL_THEMES_V1)[number];
+
+/**
+ * Per-level look of the geometry. `ledge` is required; the others default to it.
+ * `ledge` → one-way platforms, `roof` → solid platforms (walls, low ceilings, slabs),
+ * `cover` → covers, `hazard` → the bed drawn under hazards, `ground` → the floor strip.
+ *
+ * @example
+ * const materials: HuntCustomMaterialsV1 = { ledge: "sandstone", cover: "volcanic-glass" };
+ */
+export interface HuntCustomMaterialsV1 {
+  ledge: HuntCustomMaterialThemeV1;
+  roof?: HuntCustomMaterialThemeV1;
+  cover?: HuntCustomMaterialThemeV1;
+  hazard?: HuntCustomMaterialThemeV1;
+  ground?: HuntCustomMaterialThemeV1;
+}
+
+/**
+ * A water strip at floor level: the hunter wades (slower, louder, no lasting tracks).
+ * The runtime appends it as a `water` track surface, so movement, noise and scent use
+ * the shared surface code. It is also the band a swimming boss lives in.
+ *
+ * @example
+ * const water: HuntCustomWaterV1 = { id: "coast-inlet-0", x: 3200, width: 420, depth: 46 };
+ */
+export interface HuntCustomWaterV1 {
+  id: string;
+  x: number;
+  width: number;
+  /** Drawn depth below the waterline, 16 to 120 px; default 44. */
+  depth?: number;
+  /** Walking speed factor in the water, 0.3 to 1; default 0.62. */
+  movementMultiplier?: number;
+}
+
+/** Extra terrain primitives of a hosted level (beyond the WorldBlueprint). */
+export interface HuntCustomTerrainV1 {
+  waters?: readonly HuntCustomWaterV1[];
+}
+
+/**
+ * Convoy drawn in the world. The hunter clears a checkpoint by passing it; the convoy
+ * moves at `speed` toward the furthest cleared checkpoint, halts while a hostile is within
+ * `exposureRange`, and loses `damagePerSecond` integrity per such hostile (at most 3 count).
+ */
+export interface HuntCustomConvoyV1 {
+  /** French name shown above the vehicle, e.g. « Convoi du clan ». */
+  label: string;
+  /** Ascending world x; the convoy starts at the first and arrives at the last. */
+  checkpoints: readonly number[];
+  speed: number;
+  integrity: number;
+  damagePerSecond: number;
+  exposureRange: number;
+}
+
+/**
+ * Evacuation points drawn in the world, opened one after another (after the convoy, if any).
+ * The hunter holds a point by standing within `radius` for `holdSeconds` of calm; a hostile
+ * near the point pauses it and costs one of its `perPoint` evacuees every `casualtyEverySeconds`;
+ * more than `maxCasualties` in total fails the escort.
+ */
+export interface HuntCustomHoldsV1 {
+  label: string;
+  points: readonly number[];
+  radius: number;
+  holdSeconds: number;
+  perPoint: number;
+  casualtyEverySeconds: number;
+  maxCasualties: number;
+}
+
+/** Escort objective of a hosted level. At least one of `convoy` / `holds`. */
+export interface HuntCustomEscortV1 {
+  convoy?: HuntCustomConvoyV1;
+  holds?: HuntCustomHoldsV1;
+}
+
+/**
+ * Movement of the boss body. Host boss mechanics (attacks, phases) are unchanged;
+ * this only moves the body and scales how much damage reaches it.
+ * - `flying`: air patrol at `altitude` (hard to hit), swoop on the hunter, grounded stun window, climb.
+ * - `swimming`: submerged in `waterBand` (untouchable), surfacing lunge, surfaced (vulnerable), dive.
+ *
+ * @example
+ * const motion: HuntCustomBossMotionV1 = { mode: "swimming", waterBand: { x: 4200, width: 520 } };
+ */
+export interface HuntCustomBossMotionV1 {
+  mode: "flying" | "swimming";
+  /** Flying: cruise height of the body's feet above the floor, 80 to 360 px; default 200. */
+  altitude?: number;
+  /** Swimming: the x band the boss lives in; must overlap the boss arena. Default: the arena. */
+  waterBand?: { x: number; width: number };
+}
+
 /** French replacements for host-mechanic lines that would name the host's place or chief. */
 export interface HuntCustomTextV1 {
   /** Said when a boss flare reveals the cloaked hunter. */
@@ -129,6 +242,10 @@ export interface HuntCustomLevelV1 {
   backdrop?: HuntCustomBackdropV1;
   roster?: HuntCustomRosterV1;
   text?: HuntCustomTextV1;
+  materials?: HuntCustomMaterialsV1;
+  terrain?: HuntCustomTerrainV1;
+  escort?: HuntCustomEscortV1;
+  bossMotion?: HuntCustomBossMotionV1;
 }
 
 /** What the validator may know about the hosting mission and difficulty. */
@@ -212,6 +329,83 @@ function textErrors(text: unknown): string[] {
   return [];
 }
 
+const finiteIn = (value: unknown, min: number, max: number): value is number =>
+  typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
+const ascendingIn = (values: unknown, min: number, max: number, minCount: number): boolean =>
+  Array.isArray(values) && values.length >= minCount && values.length <= 16 &&
+  values.every((value, index) => finiteIn(value, min, max) && (index === 0 || value > (values[index - 1] as number)));
+
+function materialsErrors(materials: unknown): string[] {
+  if (materials === undefined) return [];
+  const themes = HUNT_CUSTOM_MATERIAL_THEMES_V1 as readonly unknown[];
+  if (!isRecord(materials) || !themes.includes(materials.ledge) || Object.entries(materials).some(([key, value]) =>
+    !["ledge", "roof", "cover", "hazard", "ground"].includes(key) || !themes.includes(value))) {
+    return [`materials needs ledge and accepts roof, cover, hazard, ground among ${HUNT_CUSTOM_MATERIAL_THEMES_V1.join(", ")}`];
+  }
+  return [];
+}
+
+/** Errors of the V1.1 extensions that need the world (terrain, escort, boss motion). */
+function extensionErrors(level: Record<string, unknown>, world: WorldBlueprint): string[] {
+  const errors: string[] = [];
+  const terrain = level.terrain;
+  if (terrain !== undefined) {
+    if (!isRecord(terrain) || Object.keys(terrain).some((key) => key !== "waters") ||
+      (terrain.waters !== undefined && (!Array.isArray(terrain.waters) || !terrain.waters.every((water) => isRecord(water) &&
+        typeof water.id === "string" && ID_PATTERN.test(water.id) && finiteIn(water.x, 0, world.width) &&
+        finiteIn(water.width, 60, world.width) && (water.x as number) + (water.width as number) <= world.width &&
+        (water.depth === undefined || finiteIn(water.depth, 16, 120)) &&
+        (water.movementMultiplier === undefined || finiteIn(water.movementMultiplier, 0.3, 1)))))) {
+      errors.push("terrain accepts only waters: [{ id, x, width ≥ 60, depth? 16–120, movementMultiplier? 0.3–1 }] inside the world");
+    } else {
+      for (const water of (terrain.waters ?? []) as HuntCustomWaterV1[]) {
+        if (water.x < world.spawn.x + SPAWN_BODY.width + HUNT_CUSTOM_LEVEL_PIT_CLEARANCE_V1 && water.x + water.width > world.spawn.x) {
+          errors.push(`water/${water.id} is too close to the spawn`);
+        }
+        if ((world.pits ?? []).some((pit) => pit.x < water.x + water.width && pit.x + pit.width > water.x)) {
+          errors.push(`water/${water.id} overlaps a pit`);
+        }
+      }
+    }
+  }
+  const escort = level.escort;
+  if (escort !== undefined) {
+    const label = (value: unknown) => nonEmptyText(value, 48);
+    const span = [world.spawn.x, world.width] as const;
+    if (!isRecord(escort) || (escort.convoy === undefined && escort.holds === undefined) ||
+      Object.keys(escort).some((key) => key !== "convoy" && key !== "holds")) {
+      errors.push("escort needs convoy and/or holds");
+    } else {
+      const convoy = escort.convoy;
+      if (convoy !== undefined && !(isRecord(convoy) && label(convoy.label) && ascendingIn(convoy.checkpoints, span[0], span[1], 2) &&
+        finiteIn(convoy.speed, 20, 400) && finiteIn(convoy.integrity, 1, 10_000) &&
+        finiteIn(convoy.damagePerSecond, 0, 1_000) && finiteIn(convoy.exposureRange, 60, 800))) {
+        errors.push("escort convoy needs label, ≥ 2 ascending checkpoints inside the world, speed 20–400, integrity 1–10000, damagePerSecond ≥ 0, exposureRange 60–800");
+      }
+      const holds = escort.holds;
+      if (holds !== undefined && !(isRecord(holds) && label(holds.label) && ascendingIn(holds.points, span[0], span[1], 1) &&
+        finiteIn(holds.radius, 40, 400) && finiteIn(holds.holdSeconds, 1, 600) && Number.isInteger(holds.perPoint) &&
+        finiteIn(holds.perPoint, 0, 99) && finiteIn(holds.casualtyEverySeconds, 0, 600) &&
+        Number.isInteger(holds.maxCasualties) && finiteIn(holds.maxCasualties, 0, 9_999))) {
+        errors.push("escort holds needs label, ≥ 1 ascending points inside the world, radius 40–400, holdSeconds 1–600, integer perPoint and maxCasualties, casualtyEverySeconds ≥ 0");
+      }
+    }
+  }
+  const motion = level.bossMotion;
+  if (motion !== undefined) {
+    const arena = world.bossArena;
+    if (!isRecord(motion) || !["flying", "swimming"].includes(motion.mode as string) ||
+      Object.keys(motion).some((key) => !["mode", "altitude", "waterBand"].includes(key)) ||
+      (motion.altitude !== undefined && !finiteIn(motion.altitude, 80, 360)) ||
+      (motion.waterBand !== undefined && !(isRecord(motion.waterBand) && finiteIn(motion.waterBand.x, 0, world.width) &&
+        finiteIn(motion.waterBand.width, 200, world.width) &&
+        motion.waterBand.x < arena.x + arena.width && motion.waterBand.x + motion.waterBand.width > arena.x))) {
+      errors.push("bossMotion needs mode flying|swimming, altitude 80–360, waterBand { x, width ≥ 200 } overlapping the boss arena");
+    }
+  }
+  return errors;
+}
+
 /**
  * Check every blueprint invariant the hunt runtime relies on. Returns a list
  * of human-readable errors; an empty list means the level may be hosted.
@@ -254,7 +448,7 @@ export function validateHuntCustomLevelV1(
       }
     }
   }
-  errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text));
+  errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials));
   const raw = level.world;
   if (!isRecord(raw) || !isRecord(raw.spawn) || !isRecord(raw.extraction) ||
     !isRecord(raw.bossArena) || !isRecord(raw.wind) ||
@@ -298,6 +492,7 @@ export function validateHuntCustomLevelV1(
   }
   errors.push(...blueprintErrors);
   if (errors.length > 0) return errors;
+  errors.push(...extensionErrors(level, world));
 
   const campaignIds = campaignGeometryIds();
   for (const feature of [...world.platforms, ...world.climbables, ...world.hazards,
@@ -394,9 +589,13 @@ export function resolveHuntWorldV1(
     // A decoder may pass an unvetted archive id; never dereference a missing campaign world.
     const biome: BiomeId = WORLD_BLUEPRINTS_BY_MISSION[missionId]?.biome ?? customLevel.world.biome;
     const coverBlocks = huntCustomCoverBlocksV1(customLevel.world);
-    byMission.set(missionId, world = coverBlocks.length === 0
+    const waterSurfaces = huntCustomWaterSurfacesV1(customLevel);
+    world = coverBlocks.length === 0
       ? { ...customLevel.world, missionId, biome }
-      : { ...customLevel.world, missionId, biome, platforms: [...customLevel.world.platforms, ...coverBlocks] });
+      : { ...customLevel.world, missionId, biome, platforms: [...customLevel.world.platforms, ...coverBlocks] };
+    // Appended last: the runtime reads the last surface containing an x, so a strip wins over the deck under it.
+    if (waterSurfaces.length > 0) world = { ...world, surfaces: [...world.surfaces, ...waterSurfaces] };
+    byMission.set(missionId, world);
   }
   return world;
 }
@@ -412,6 +611,24 @@ export function huntCustomCoverBlocksV1(world: WorldBlueprint): WorldPlatform[] 
     id: `${cover.id}${HUNT_CUSTOM_COVER_BLOCK_SUFFIX_V1}`, x: cover.x, y: cover.y, width: cover.width,
     height: cover.height, material: "stone", routeId: cover.routeId, collision: "solid",
     noiseMultiplier: 1, trackPersistence: 0,
+  }));
+}
+
+/** Suffix of the track surface the runtime derives from a `terrain.waters` strip. */
+export const HUNT_CUSTOM_WATER_SURFACE_SUFFIX_V1 = "--water";
+
+/**
+ * The `water` track surfaces derived from a level's `terrain.waters` (empty otherwise).
+ * Each spans the strip from the floor seam down 40 px, like a campaign water surface.
+ *
+ * @example
+ * huntCustomWaterSurfacesV1(level).map((surface) => surface.id) // ["coast-inlet-0--water"]
+ */
+export function huntCustomWaterSurfacesV1(level: HuntCustomLevelV1): TrackSurface[] {
+  return (level.terrain?.waters ?? []).map((water) => ({
+    id: `${water.id}${HUNT_CUSTOM_WATER_SURFACE_SUFFIX_V1}`, x: water.x, y: level.world.floorY - 40,
+    width: water.width, height: 40, material: "water", footprintPersistenceSeconds: 0, scentRetention: 0.15,
+    movementMultiplier: water.movementMultiplier ?? 0.62, baseNoise: 0.56, mudDepth: 0.2,
   }));
 }
 
@@ -438,7 +655,10 @@ export function huntCustomLevelFingerprintV1(level: HuntCustomLevelV1): string {
   if (cached) return cached;
   const { missionId: _missionId, biome: _biome, ...geometry } = level.world;
   void _missionId; void _biome;
-  const text = `${level.id}\n${stableJson(geometry)}`;
+  // V1.1 gameplay extensions join the identity only when present, so older levels keep their fingerprint.
+  const extensions = [level.terrain, level.escort, level.bossMotion].some((value) => value !== undefined)
+    ? `\n${stableJson({ terrain: level.terrain, escort: level.escort, bossMotion: level.bossMotion })}` : "";
+  const text = `${level.id}\n${stableJson(geometry)}${extensions}`;
   let a = 0x811c9dc5, b = 0x01000193;
   for (let index = 0; index < text.length; index += 1) {
     const code = text.charCodeAt(index);

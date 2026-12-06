@@ -1,0 +1,61 @@
+{
+ "note": "The Isles V1 · ambient rules (decisions of 6 December 2026): military helicopter variants for the army and ARGOS waves (the civilian model stays for traffic), night lights, road traffic by hour, distant level of detail, and the mix of the mode's sounds (existing files of public/audio and WebAudio synthesis only). Read by app/game/isles/islesAmbientV1.ts and islesAudioV1.ts.",
+ "helicopter": {
+  "civilian": "helicoptere",
+  "variants": {"militaire": "helicoptere-militaire", "argos": "helicoptere-argos"},
+  "priority": ["argos", "militaire"],
+  "waveDefault": "militaire",
+  "militaryLines": []
+ },
+ "traffic": {
+  "kinds": ["camion", "pickup"],
+  "curve": [[0, 0.12], [5, 0.18], [7, 0.85], [9, 0.7], [12, 0.6], [16, 0.75], [18, 1], [20, 0.6], [22, 0.3], [24, 0.12]],
+  "minimum": 0.1
+ },
+ "night": {
+  "lightsOn": 0.35,
+  "windowShare": 0.3,
+  "windowColor": "#ffcf7a",
+  "lampColor": "#ffe2a0",
+  "headlightColor": "#fff1c8",
+  "taillightColor": "#ff3b2f",
+  "searchlightColor": "#eaf2ff",
+  "beamColor": "#fff4c4",
+  "beamTurnSeconds": 9,
+  "beamLength": 140,
+  "lighthouseMinHeight": 30,
+  "moonColor": "#9fb6ff",
+  "moonIntensity": 0.45,
+  "skyNight": "#070d14",
+  "skyDay": "#1d3a40"
+ },
+ "lod": {"fullRing": 1, "hysteresis": 1, "terrainStep": 2, "crownDetail": 0},
+ "audio": {
+  "ambienceByBiome": {"jungle": "jungle", "tropical": "jungle", "mangroves et récifs": "ocean", "marais": "swamp", "désert": "desert", "savane": "desert",
+   "toundra": "ice", "volcan": "volcano", "forêt de pins": "jungle", "lande": "swamp", "méditerranéen": "ocean", "quarantaine": "ruins",
+   "industriel": "ruins", "commercial": "ruins", "métropole": "ruins"},
+  "ambienceDefault": "ocean",
+  "ambienceUnderground": "fungal",
+  "beds": {
+   "wind": {"base": 0.05, "perAltitude": 0.0006, "weather": {"tempete": 0.22, "orage": 0.18, "blizzard": 0.24, "tempete-de-sable": 0.2, "neige": 0.08}, "max": 0.24},
+   "surf": {"perWater": 0.22, "max": 0.2},
+   "jungle": {"perForest": 0.12, "night": 1.25, "max": 0.14},
+   "city": {"perBuilt": 0.16, "night": 0.6, "max": 0.14},
+   "rain": {"weather": {"pluie": 0.12, "orage": 0.18, "tempete": 0.16}, "max": 0.18}
+  },
+  "steps": 5,
+  "loops": {
+   "vehicle": {"near": 6, "far": 90, "gain": 0.14},
+   "helicopter": {"near": 12, "far": 320, "gain": 0.2}
+  },
+  "music": {"calm": "exploration", "alert": "combat", "boss": "boss", "alertFrom": 2, "calmBelow": 1},
+  "musicSynth": {
+   "note": "The exploration, combat and boss music entries of public/audio/manifest.json have no file yet (silence fallback): the mode synthesizes its layer, a low pad, a pulse that quickens with the alert. A file added later plays through GameAudio as well.",
+   "exploration": {"pad": [55, 82.5], "padGain": 0.035, "bpm": 0, "pulseGain": 0},
+   "combat": {"pad": [55, 58.3], "padGain": 0.03, "bpm": 112, "pulseGain": 0.09},
+   "boss": {"pad": [41.2, 43.7], "padGain": 0.04, "bpm": 132, "pulseGain": 0.12}
+  },
+  "gunfire": {"fromAlert": 3, "everySeconds": [2.5, 7]},
+  "footstepMeters": 1.6
+ }
+}

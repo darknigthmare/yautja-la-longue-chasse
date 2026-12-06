@@ -1,0 +1,568 @@
+{
+  "version": 1,
+  "note": "Missions de Terre jouées en temps réel (V1) : contrats de terrain, évasion de la base ARGOS et repérage de l'Okavango, à côté de leur version à boutons conservée. Sources : docs/campagne/TERRE_FICHES_MISSIONS_20261122.md (T-CT-01A « L'ivoire rouge », arc ARGOS), earthFieldContracts.ts, earthArgosEscape.ts, earthOkavangoV171.ts. Proposé, non fixé par la bible : les terrains hôtes, la découpe en colonnes, les vagues, les espèces d'écologie V8 renommées et toutes les valeurs ci-dessous. Aucun personnage, créature, accessoire ou société d'une franchise : seuls les noms propres du jeu (Lisle, ARGOS, Echeverría, Varga) et ses sprites d'écologie.",
+  "encounterRun": 2,
+  "deathHonourEventId": "hunt-failed",
+  "secondsPerTurn": 1.5,
+  "world": {
+    "spawnX": 200,
+    "headWidth": 420,
+    "columnWidth": 300,
+    "arenaWidth": 1240,
+    "arenaInset": 40,
+    "arenaTop": 240,
+    "tailWidth": 620,
+    "extractionDx": 320,
+    "ledgeHeight": 22,
+    "laneY": [
+      404,
+      512,
+      548
+    ],
+    "laneHazardHeight": [
+      104,
+      108,
+      76
+    ],
+    "climbableWidth": 34,
+    "trapY": 610,
+    "trap": {
+      "allowed": [
+        "snare",
+        "audio-decoy",
+        "netgun"
+      ],
+      "concealment": 0.6
+    },
+    "checkpointCount": 4,
+    "pitWidth": 180,
+    "pitDamage": 18,
+    "wind": {
+      "seed": 7,
+      "baseX": 0.2,
+      "baseY": 0,
+      "gustStrength": 0.3,
+      "gustPeriodSeconds": 9,
+      "verticalTurbulence": 0
+    },
+    "cover": {
+      "width": 92,
+      "height": 84,
+      "protection": 0.82,
+      "destructible": false
+    },
+    "arenaCover": {
+      "width": 96,
+      "height": 150,
+      "protection": 0.9,
+      "destructible": false
+    },
+    "hazard": {
+      "width": 120,
+      "damagePerSecond": 12,
+      "movementMultiplier": 0.8,
+      "noisePerSecond": 0.6,
+      "trackMultiplier": 0.6,
+      "telegraphSeconds": 0.9
+    }
+  },
+  "okavango": {
+    "hostMissionId": "swamp-hydra",
+    "levelId": "earth-okavango-action",
+    "terrain": {
+      "material": "mud",
+      "platformMaterial": "root",
+      "climbable": "tree",
+      "deck": {
+        "footprintPersistenceSeconds": 14,
+        "scentRetention": 0.6,
+        "movementMultiplier": 0.92,
+        "baseNoise": 0.5,
+        "mudDepth": 0.3
+      }
+    },
+    "columnsPerCell": 1,
+    "flood": {
+      "kind": "flash-flood",
+      "label": "L’eau monte dans le chenal",
+      "periodTurns": 8,
+      "activeTurns": 3
+    },
+    "backdrop": {
+      "variant": "shore-cliffs",
+      "palette": {
+        "sky": "#1b2a2c",
+        "far": "#3d5a45",
+        "near": "#22352a",
+        "accent": "#fbd481"
+      }
+    },
+    "palette": {
+      "sky": "#2f4a3c",
+      "haze": "#6f8a5a",
+      "ground": "#2b2418",
+      "platform": "#5a4a2c",
+      "accent": "#fbd481",
+      "danger": "#e2553f"
+    },
+    "objectives": {
+      "scan": {
+        "label": "Relever les trois traces",
+        "description": "Traces de 4×4, carcasse d’éléphant et douilles : lis-les au biomask le long des chenaux."
+      },
+      "hunt": {
+        "label": "Hommes de Lisle",
+        "description": "Les braconniers de Konrad Lisle patrouillent les berges. Facultatif.",
+        "targetCount": 4
+      },
+      "boss": {
+        "label": "Le gardien du chenal",
+        "description": "Un vieux crocodile tient le chenal qui mène au camp. Facultatif : le relevé est acquis dès les trois traces."
+      },
+      "extract": {
+        "label": "Remonter avec le relevé",
+        "description": "Rejoins la balise au-delà du chenal, ou remonte par le menu de pause une fois les trois traces lues."
+      }
+    },
+    "dropObjectives": [
+      "recover"
+    ],
+    "bossName": "Gardien du chenal",
+    "bossSpecies": "naraka-delta--iron-croc",
+    "waves": [
+      {
+        "id": "swamp-hydra-foragers",
+        "trigger": "start",
+        "objectiveKind": null,
+        "count": 3,
+        "health": 70,
+        "damage": 9,
+        "moveSpeed": 120,
+        "threatLevel": 1,
+        "spawnDelaySeconds": 3,
+        "species": "naraka-delta--marsh-poacher"
+      },
+      {
+        "id": "swamp-hydra-territorials",
+        "trigger": "objective",
+        "objectiveKind": "scan",
+        "count": 3,
+        "health": 80,
+        "damage": 11,
+        "moveSpeed": 115,
+        "threatLevel": 2,
+        "spawnDelaySeconds": 2,
+        "species": "naraka-delta--mud-sniper"
+      },
+      {
+        "id": "swamp-hydra-guardians",
+        "trigger": "start",
+        "objectiveKind": null,
+        "count": 2,
+        "health": 90,
+        "damage": 10,
+        "moveSpeed": 90,
+        "threatLevel": 2,
+        "spawnDelaySeconds": 14,
+        "species": "naraka-delta--reed-cat"
+      }
+    ],
+    "speciesLabels": {
+      "naraka-delta--marsh-poacher": "Braconnier de Lisle",
+      "naraka-delta--mud-sniper": "Tireur de Lisle",
+      "naraka-delta--reed-cat": "Fauve des roseaux",
+      "naraka-delta--iron-croc": "Gardien du chenal"
+    },
+    "text": {
+      "title": "L’ivoire rouge · Repérage",
+      "subtitle": "Okavango · en temps réel",
+      "location": "Delta de l’Okavango",
+      "briefing": "Le syndicat de Konrad Lisle vide le delta. Descends au dépôt, longe les chenaux et relève au biomask les trois traces qui mènent à son camp. L’eau monte par vagues dans le chenal : passe par la levée ou attends le reflux.",
+      "success": "Relevé de l’Okavango ramené à bord.",
+      "failureHint": "Les trois traces suffisent : remonte dès qu’elles sont lues.",
+      "debrief": {
+        "returned": {
+          "title": "Relevé ramené à bord",
+          "body": "Les trois traces convergent vers l’île du Baobab mort. Le registre consigne le repérage comme la version à boutons."
+        },
+        "aborted": {
+          "title": "Repérage interrompu",
+          "body": "Les trois traces n’ont pas toutes été lues. Rien n’est inscrit : le registre reste au même point."
+        }
+      }
+    }
+  },
+  "argos": {
+    "hostMissionId": "jungle-vey",
+    "levelId": "earth-argos-escape-action",
+    "terrain": {
+      "material": "metal",
+      "platformMaterial": "metal",
+      "climbable": "ladder",
+      "deck": {
+        "footprintPersistenceSeconds": 4,
+        "scentRetention": 0.2,
+        "movementMultiplier": 1,
+        "baseNoise": 0.7,
+        "mudDepth": 0
+      }
+    },
+    "rooms": [
+      {
+        "id": "cell",
+        "columns": [
+          {
+            "cover": false
+          },
+          {
+            "upper": true
+          }
+        ]
+      },
+      {
+        "id": "passage",
+        "columns": [
+          {
+            "cover": true
+          },
+          {
+            "alarm": 0
+          },
+          {
+            "cover": true,
+            "upper": true
+          }
+        ]
+      },
+      {
+        "id": "lab",
+        "columns": [
+          {
+            "upper": true
+          },
+          {
+            "cover": true
+          }
+        ]
+      },
+      {
+        "id": "lockers",
+        "columns": [
+          {
+            "alarm": 2
+          },
+          {
+            "cover": true,
+            "upper": true
+          },
+          {
+            "upper": true
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "columns": [
+          {
+            "cover": true
+          },
+          {
+            "alarm": 1
+          }
+        ]
+      }
+    ],
+    "alarm": {
+      "kind": "electrical-surge",
+      "label": "Balayage de la patrouille",
+      "periodTurns": 3,
+      "activeTurns": 1,
+      "lane": 2
+    },
+    "backdrop": {
+      "variant": "ship-hull",
+      "palette": {
+        "bulkhead": "#1c2228",
+        "rib": "#2e3943",
+        "conduit": "#4b5d6b",
+        "emergency": "#e2553f"
+      }
+    },
+    "palette": {
+      "sky": "#0d1216",
+      "haze": "#26323b",
+      "ground": "#141a1f",
+      "platform": "#46525c",
+      "accent": "#9fe0ff",
+      "danger": "#e2553f"
+    },
+    "objectives": {
+      "scan": {
+        "label": "Entraves et enclos",
+        "description": "Desserre tes entraves puis ouvre les deux enclos du laboratoire (biomask, [E]).",
+        "targetCount": 3
+      },
+      "recover": {
+        "label": "Casiers de la consigne",
+        "description": "Biomasque, gantelet de poignet, arsenal de chasse : reprends les trois casiers. Facultatif.",
+        "targetCount": 3
+      },
+      "boss": {
+        "label": "Forcer le toit",
+        "description": "Le chef de garde d’ARGOS tient le sas du toit. Franchis-le."
+      },
+      "extract": {
+        "label": "Quitter la base",
+        "description": "Rejoins le bord du toit, au point d’extraction."
+      }
+    },
+    "dropObjectives": [],
+    "bossName": "Chef de garde ARGOS",
+    "waves": [
+      {
+        "id": "jungle-patrol",
+        "trigger": "start",
+        "objectiveKind": null,
+        "count": 3,
+        "health": 70,
+        "damage": 10,
+        "moveSpeed": 115,
+        "threatLevel": 1,
+        "spawnDelaySeconds": 6,
+        "species": "nivalis-k--refinery-trooper"
+      },
+      {
+        "id": "jungle-scouts",
+        "trigger": "objective",
+        "objectiveKind": "scan",
+        "count": 2,
+        "health": 65,
+        "damage": 12,
+        "moveSpeed": 125,
+        "threatLevel": 2,
+        "spawnDelaySeconds": 2,
+        "species": "oseris-iv--canopy-sniper"
+      },
+      {
+        "id": "vey-guard",
+        "trigger": "objective",
+        "objectiveKind": "recover",
+        "count": 2,
+        "health": 120,
+        "damage": 14,
+        "moveSpeed": 90,
+        "threatLevel": 3,
+        "spawnDelaySeconds": 2,
+        "species": "oseris-iv--corporate-juggernaut"
+      }
+    ],
+    "speciesLabels": {
+      "nivalis-k--refinery-trooper": "Garde ARGOS",
+      "oseris-iv--canopy-sniper": "Tireuse ARGOS",
+      "oseris-iv--corporate-juggernaut": "Lourd ARGOS"
+    },
+    "text": {
+      "title": "Évasion de la base ARGOS",
+      "subtitle": "Capture · en temps réel",
+      "location": "Base ARGOS",
+      "briefing": "Echeverría t’observe derrière la vitre. Desserre tes entraves, ouvre les enclos du laboratoire, reprends ton équipement à la consigne et force le sas du toit avant l’arrivée du clan. Les patrouilles balaient la galerie à intervalles réguliers.",
+      "success": "Évasion par le toit.",
+      "failureHint": "Abattu ou replié, c’est le clan qui vient te chercher : le sauvetage coûte de l’honneur.",
+      "debrief": {
+        "escaped": {
+          "title": "Évasion par le toit",
+          "body": "Varga t’observe quitter le toit. « La prochaine fois. »"
+        },
+        "rescued": {
+          "title": "Sauvetage du clan",
+          "body": "L’Ancien te rend ton biomasque. « Tu as été pris. Tu t’en souviendras. »"
+        }
+      }
+    }
+  },
+  "contracts": {
+    "hostMissionId": "jungle-vey",
+    "levelPrefix": "earth-contract-action",
+    "terrain": {
+      "material": "soil",
+      "platformMaterial": "root",
+      "climbable": "tree",
+      "deck": {
+        "footprintPersistenceSeconds": 10,
+        "scentRetention": 0.5,
+        "movementMultiplier": 1,
+        "baseNoise": 0.45,
+        "mudDepth": 0.1
+      }
+    },
+    "hazardKinds": {
+      "argos": "heat-burst",
+      "evidence": "electrical-surge",
+      "default": "flash-flood"
+    },
+    "palette": {
+      "sky": "#2b3b33",
+      "haze": "#5d6e55",
+      "ground": "#231f17",
+      "platform": "#4f4430",
+      "accent": "#fbd481",
+      "danger": "#e2553f"
+    },
+    "objectives": {
+      "scan": {
+        "label": "Gestes du contrat",
+        "description": "Chaque repère du contrat est un geste au biomask ([E]) : {goals}."
+      },
+      "boss": {
+        "label": "{target}",
+        "description": "La cible du contrat : {target}."
+      },
+      "extract": {
+        "label": "Rejoindre le dépôt",
+        "description": "Rejoins le dépôt pour sceller le débrief à bord."
+      }
+    },
+    "dropObjectives": [
+      "recover"
+    ],
+    "waves": [
+      {
+        "id": "jungle-patrol",
+        "trigger": "start",
+        "objectiveKind": null,
+        "count": 3,
+        "health": 70,
+        "damage": 9,
+        "moveSpeed": 115,
+        "threatLevel": 1,
+        "spawnDelaySeconds": 4,
+        "species": "oseris-iv--frontier-poacher"
+      },
+      {
+        "id": "jungle-scouts",
+        "trigger": "objective",
+        "objectiveKind": "scan",
+        "count": 2,
+        "health": 75,
+        "damage": 11,
+        "moveSpeed": 120,
+        "threatLevel": 2,
+        "spawnDelaySeconds": 2,
+        "species": "naraka-delta--mud-sniper"
+      }
+    ],
+    "speciesLabels": {
+      "oseris-iv--frontier-poacher": "Homme de main",
+      "naraka-delta--mud-sniper": "Tireur embusqué"
+    },
+    "argosSpecies": {
+      "jungle-patrol": "nivalis-k--refinery-trooper",
+      "jungle-scouts": "oseris-iv--canopy-sniper"
+    },
+    "argosLabels": {
+      "nivalis-k--refinery-trooper": "Garde ARGOS",
+      "oseris-iv--canopy-sniper": "Tireuse ARGOS"
+    },
+    "beasts": {
+      "T-CT-01B-chasse": {
+        "species": "acheron-sigma--dust-lion",
+        "label": "Crinière-Noire"
+      },
+      "T-CT-03B-chasse": {
+        "species": "naraka-delta--iron-croc",
+        "label": "Nuit-Ronde"
+      },
+      "T-CT-04B-chasse": {
+        "species": "naraka-delta--iron-croc",
+        "label": "Le Vieux du Fitzroy"
+      }
+    },
+    "text": {
+      "subtitle": "{region} · contrat en temps réel",
+      "success": "Débrief de terrain scellé à bord.",
+      "failureHint": "Abattu ou replié : repli d’urgence, débrief incomplet.",
+      "debrief": {
+        "archived": {
+          "title": "Débrief scellé",
+          "body": "Le contrat est archivé au registre comme dans la version à boutons."
+        },
+        "withdrawn": {
+          "title": "Repli d’urgence",
+          "body": "Repli d’urgence confirmé. Débrief incomplet."
+        },
+        "captured": {
+          "title": "Capturé par ARGOS",
+          "body": "Mira te désarme. L’équipe ARGOS t’emporte en cellule : l’évasion commence."
+        }
+      }
+    },
+    "backdrops": {
+      "note": "Fonds dessinés par le code (sans lune ni décor extraterrestre) choisis par région terrestre.",
+      "default": {
+        "variant": "pillar-forest"
+      },
+      "byRegion": {
+        "Okavango": {
+          "variant": "shore-cliffs"
+        },
+        "Sundarbans": {
+          "variant": "shore-cliffs"
+        },
+        "Pantanal": {
+          "variant": "shore-cliffs"
+        },
+        "Everglades": {
+          "variant": "shore-cliffs"
+        },
+        "Alang": {
+          "variant": "shore-cliffs"
+        },
+        "Kimberley": {
+          "variant": "ash-plain"
+        },
+        "Carpates": {
+          "variant": "pillar-forest"
+        },
+        "Congo": {
+          "variant": "pillar-forest"
+        },
+        "Bornéo": {
+          "variant": "pillar-forest"
+        },
+        "Nouvelle-Guinée": {
+          "variant": "pillar-forest"
+        },
+        "Kamtchatka": {
+          "variant": "high-massif"
+        },
+        "Mustang": {
+          "variant": "high-massif"
+        },
+        "Altiplano": {
+          "variant": "high-massif"
+        },
+        "Brooks Range": {
+          "variant": "high-massif"
+        },
+        "Iakoutie": {
+          "variant": "high-massif"
+        },
+        "Patagonie": {
+          "variant": "high-massif"
+        },
+        "Norilsk": {
+          "variant": "high-massif"
+        },
+        "Namib": {
+          "variant": "dune-sea"
+        },
+        "Tibesti": {
+          "variant": "dune-sea"
+        },
+        "Gobi": {
+          "variant": "dune-sea"
+        }
+      }
+    }
+  }
+}

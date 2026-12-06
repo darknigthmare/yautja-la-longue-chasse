@@ -139,6 +139,7 @@ import { FIRST_INTERSTELLAR_V173, commitFirstInterstellarV173, firstInterstellar
   firstInterstellarInFlightV173, firstInterstellarReceiptV173, type FirstInterstellarActionV173 } from './systems/firstInterstellarV173';
 import { commitEarthOkavangoV171, earthOkavangoAccessV171, inspectEarthOkavangoV171,
   type EarthOkavangoOrderV171 } from "./systems/earthOkavangoV171";
+import { settleEarthRealtimeV1, type EarthRealtimeResultV1 } from "./systems/earthRealtimeV1";
 import { actShipAcquisitionV89, normalizeShipAcquisitionV89, shipAcquisitionEligibleV89, shipAcquisitionSceneFactsV89, type ShipAcquisitionContextV89, type ShipAcquisitionActionV89, type ShipAcquisitionResultV89 } from './systems/shipAcquisitionV89';
 import { withNurseryCheckpoint, withNurseryCompletion } from "./systems/nurseryCampaign";
 import type { NurseryState, NurseryCompletionReceipt } from "./systems/nurseryPrologue";
@@ -3945,6 +3946,21 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return true;
   };
 
+  /** Real-time Earth missions (V1): the receipt is written as the button orders, all or nothing. */
+  const settleEarthRealtime = (receipt: EarthRealtimeResultV1) => {
+    const current = saveRef.current;
+    if (screen !== "earth-okavango-v171" || !voyageContextAvailable(current)) return false;
+    const result = settleEarthRealtimeV1(current.earthV171, earthOkavangoAccessV171(current, selectedShipId), receipt);
+    if (!result.accepted) { setEarthNoticeV171(result.message); return false; }
+    if (!result.changed) { setEarthNoticeV171(result.message); return true; }
+    if (!result.state || !persistSocialProgress({ earthV171: result.state })) {
+      setEarthNoticeV171("Relevé non enregistré. Reprends la mission depuis le registre.");
+      return false;
+    }
+    setEarthNoticeV171(result.message);
+    return true;
+  };
+
   const openStationScreen = useCallback(
     (next: StationScreen, returnScreen: StationReturnScreen, facility?: ChromaticFacilityV115, openedAtTrophyPost = false) => {
       const access = tribunalAccessV147(saveRef.current.tribunalV147);
@@ -6002,6 +6018,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             fieldAdmission={earthAccessV171.allowed ? earthAccessV171.fieldAdmission : undefined}
             blocked={settingsOpen || !earthAccessV171.allowed || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
             notice={earthNoticeV171} onOrder={commandEarthV171}
+            inPerson={{ onSettle: settleEarthRealtime, hunter: { loadout: save.loadout, inventory: save.inventory, appearance: save.appearance,
+              difficulty: save.settings.difficultyId, controlBindings: save.settings.controlBindings,
+              huntAccessibility: save.settings.huntAccessibility, reducedGore: save.settings.reducedGore,
+              screenShake: save.settings.screenShake, highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound } }}
             onClose={() => go(earthViewV171.phase === "returned" ? "deck" : "map")}
             onSettings={() => setSettingsOpen(true)} />
         </Suspense>

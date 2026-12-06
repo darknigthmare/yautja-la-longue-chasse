@@ -4,7 +4,8 @@ import type {
   MissionObjectiveDefinition, MissionResult, ObjectiveKind,
 } from "../types";
 import rawData from "../data/clanWarFieldActionV1.json";
-import { validateHuntCustomLevelV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
+import { validateHuntCustomLevelV1, type HuntCustomEscortV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
+import type { HuntEscortStateV1 } from "./huntCustomRuntimeV1";
 import {
   worldBlueprintFor,
   type AlternativeRoute, type ClimbableKind, type CoverNode, type HazardKind, type RouteRequirement,
@@ -36,12 +37,12 @@ import {
  *            (the Conquest theatre missions convoy-v105 / evacuation-v100 / canyon-m037 played in real time —
  *            2026-12-06 request; see theatreModes. assault-v106 plays as the assault kind.)
  *
- * Theatre tracker (escort / extraction / canyon — `kinds.<kind>.tracker`): the hunt runtime cannot carry an
- * escorted entity or a hold zone without editing HuntCanvas, so the convoy and the embarkation points are a
- * host-side state machine ({@link stepClanWarFieldActionTrackerV1}) fed with the hunter's world x
- * (`data-hunt-native-x`), the runtime's combat signal and the simulation clock. The convoy moves between
- * checkpoints the hunter has cleared (passed, with no fight under way); it is shown on the host HUD strip,
- * not drawn in the canvas world.
+ * Theatre tracker (escort / extraction / canyon — `kinds.<kind>.tracker`): since 2026-12-06 the convoy and the
+ * embarkation points are entities of the hunt itself — the level carries them as `escort` (hosted-level V1.1),
+ * the runtime draws them in the world, moves the convoy, hits it with nearby hostiles and fills the hold rings,
+ * and reports its state (`onCustomEscortV1`), which {@link clanWarFieldActionTrackerFromEscortV1} turns into the
+ * tracker state read by the HUD strip and by {@link clanWarFieldActionTrackerResultV1}. The host-side machine
+ * {@link stepClanWarFieldActionTrackerV1} (hunter x + combat signal) stays as the pure reference of the rules.
  *
  * Pure and deterministic: no Canvas, React, clock or `Math.random`. Not
  * thread-affine. Results are memoised so the level object identity (which the
@@ -978,6 +979,48 @@ export function clanWarFieldActionTrackerResultV1(
 
 // --- level assembly --------------------------------------------------------
 
+/** Hostiles within this range of the in-world convoy halt it and hit it (the data `exposureRange` is a hunter-to-convoy range). */
+const CONVOY_THREAT_RANGE_V1 = 320;
+
+/**
+ * The theatre tracker table as an in-world escort of the hosted level (2026-12-06: the convoy and the
+ * embarkation points are entities of the hunt, not a HUD strip). Positions are fractions of the approach
+ * lane (spawn → boss arena), as in the tracker config; the first checkpoint never lies behind the spawn.
+ * The convoy is hit per nearby hostile (`damagePerSecond` each, at most three), not by the music context.
+ */
+function trackerEscortV1(tracker: ClanWarFieldActionTrackerDataV1 | undefined, world: WorldBlueprint): HuntCustomEscortV1 | null {
+  if (!tracker || (!tracker.convoy && !tracker.holds)) return null;
+  const lane = world.bossArena.x;
+  const toX = (fractions: readonly number[]) => fractions.map((fraction) => Math.round(fraction * lane));
+  const label = (text: string | undefined, fallback: string) => (text?.trim() ? text.trim() : fallback).slice(0, 48);
+  const checkpoints = tracker.convoy ? toX(tracker.convoy.checkpoints) : [];
+  if (checkpoints.length > 0) checkpoints[0] = Math.max(checkpoints[0], world.spawn.x);
+  return {
+    ...(tracker.convoy ? { convoy: { label: label(tracker.texts.convoyTitle, "Convoi"), checkpoints,
+      speed: tracker.convoy.speed, integrity: tracker.convoy.integrity, damagePerSecond: tracker.convoy.damagePerSecond,
+      exposureRange: Math.min(tracker.convoy.exposureRange, CONVOY_THREAT_RANGE_V1) } } : {}),
+    ...(tracker.holds ? { holds: { label: label(tracker.texts.holdTitle, "Point d’embarquement"), points: toX(tracker.holds.points),
+      radius: tracker.holds.radius, holdSeconds: tracker.holds.holdSeconds, perPoint: tracker.holds.perPoint,
+      casualtyEverySeconds: tracker.holds.casualtyEverySeconds, maxCasualties: tracker.holds.maxCasualties } } : {}),
+  };
+}
+
+/**
+ * Tracker state of the host from the hunt runtime's escort state (same fields, same phases), so
+ * {@link clanWarFieldActionTrackerHudV1} and {@link clanWarFieldActionTrackerResultV1} read the in-world convoy.
+ *
+ * @example
+ * tracker.current = clanWarFieldActionTrackerFromEscortV1(escortState);
+ */
+export function clanWarFieldActionTrackerFromEscortV1(escort: HuntEscortStateV1): ClanWarFieldActionTrackerStateV1 {
+  return {
+    phase: escort.phase, frontierX: escort.frontierX, convoyX: escort.convoyX, convoyStage: escort.convoyStage,
+    integrity: escort.integrity, convoyMotion: escort.convoyMotion, holdIndex: escort.holdIndex, heldSeconds: escort.heldSeconds,
+    pressureSeconds: escort.pressureSeconds, casualtiesHere: escort.casualtiesHere, delivered: escort.delivered,
+    casualties: escort.casualties, onPoint: escort.onPoint, underFire: escort.underFire, failure: escort.failure,
+  };
+}
+
 interface BuiltLevel { level: HuntCustomLevelV1; segmentIds: readonly string[] }
 const levelCache = new Map<string, BuiltLevel>();
 const actionCache = new Map<string, ClanWarFieldActionV1>();
@@ -1125,7 +1168,8 @@ function assembleLevel(kind: ClanWarFieldActionKindV1, hostKey: ClanWarFieldActi
     wind: { ...worldBlueprintFor(missionId).wind, seed: (seed ^ 0x5f3759df) >>> 0 },
     platforms, climbables, hazards, covers, surfaces, routes: [route], trapSockets,
   };
-  return { level: { id, world }, segmentIds: [...approachIds, arenaId] };
+  const escort = trackerEscortV1(kindData.tracker, world);
+  return { level: { id, world, ...(escort ? { escort } : {}) }, segmentIds: [...approachIds, arenaId] };
 }
 
 function hostExpectations(kind: ClanWarFieldActionKindV1, missionId: MissionId) {

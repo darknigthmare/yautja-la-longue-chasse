@@ -29,16 +29,17 @@
  * abandon and the data file's consequence replaces the result.
  *
  * Theatre tracker (2026-12-06, Conquest theatre missions in real time — escort,
- * extraction, canyon): same clock source and freeze rule; the host also reads the
- * hunter's world x (`data-hunt-native-x`). The convoy / embarkation points live in
- * `stepClanWarFieldActionTrackerV1` and are shown on a HUD strip above the hunt —
- * the runtime itself cannot draw an escorted entity without a HuntCanvas change.
+ * extraction, canyon): the convoy and the embarkation points are entities of the
+ * hunt (`level.escort`, hosted-level V1.1) — drawn in the world, moved, hit by nearby
+ * hostiles and held there. The runtime reports its escort state (`onCustomEscortV1`);
+ * this host mirrors it (`clanWarFieldActionTrackerFromEscortV1`) for the HUD strip.
  * A lost convoy or overrun points abort the run; an extraction before the tracker
  * completes is turned into a defeat by `clanWarFieldActionTrackerResultV1`.
  */
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MissionResult, SaveGame } from "./types";
 import type { HuntPersistencePayload } from "./HuntCanvas";
+import type { HuntEscortEventV1, HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
 import type { GameMusicContext, GameSfxId } from "./sound";
 import { emptyCustomizationV146, outfitForModeV146 } from "./systems/hunterCustomizationV146";
 import { normalizeHunterAppearanceV146 } from "./save";
@@ -46,7 +47,7 @@ import {
   clanWarFieldActionAlarmHudV1, clanWarFieldActionDeadlineHudV1, clanWarFieldActionDeadlineResultV1, clanWarFieldActionResultV1,
   createClanWarFieldActionAlarmV1, createClanWarFieldActionDeadlineV1, createClanWarFieldActionV1,
   stepClanWarFieldActionAlarmV1, stepClanWarFieldActionDeadlineV1,
-  clanWarFieldActionTrackerHudV1, clanWarFieldActionTrackerResultV1, createClanWarFieldActionTrackerV1, stepClanWarFieldActionTrackerV1,
+  clanWarFieldActionTrackerFromEscortV1, clanWarFieldActionTrackerHudV1, clanWarFieldActionTrackerResultV1, createClanWarFieldActionTrackerV1,
   type ClanWarFieldActionTrackerHudV1, type ClanWarFieldActionTrackerStateV1, type ClanWarFieldActionDeadlineHudV1, type ClanWarFieldActionDeadlineStateV1,
   type ClanWarFieldActionAlarmHudV1, type ClanWarFieldActionKindV1, type ClanWarFieldActionOutcomeV1,
   type ClanWarFieldActionResultV1,
@@ -134,24 +135,22 @@ export function ClanWarFieldActionV1({
   const [trackerHud, setTrackerHud] = useState<ClanWarFieldActionTrackerHudV1 | null>(null);
   useEffect(() => { soundRef.current = onSound; }, [onSound]);
 
-  // Theatre tracker (convoy / embarkation points): hunter x + combat signal on the hunt's own clock, frozen without a context.
+  // Theatre tracker (convoy / embarkation points): the hunt runtime owns them in the world (`level.escort`) and
+  // reports its escort state; this host only mirrors it into the tracker state, plays the cue and ends a lost run.
+  const onEscort = useCallback((escort: HuntEscortStateV1, events: readonly HuntEscortEventV1[]) => {
+    if (!trackerConfig) return;
+    tracker.current = clanWarFieldActionTrackerFromEscortV1(escort);
+    if ((events.includes("casualty") || events.includes("failed")) && trackerConfig.sound) {
+      soundRef.current?.(trackerConfig.sound as GameSfxId);
+    }
+    if (events.includes("failed")) setAbortRequest(request => request + 1);
+  }, [trackerConfig]);
+  // HUD strip: refreshed on the alarm tick from the mirrored state and the hunter's x.
   useEffect(() => {
     if (stage !== "hunt" || !trackerConfig) return;
-    let last: number | null = null;
     const timer = window.setInterval(() => {
-      const elapsed = huntElapsedSeconds(stageRef.current);
       const hunterX = huntHunterX(stageRef.current);
-      if (elapsed === null || hunterX === null || !tracker.current) return;
-      const delta = last === null || elapsed < last ? 0 : Math.min(ALARM_MAX_SLICE_SECONDS, elapsed - last);
-      last = elapsed;
-      if (huntContext.current !== null) {
-        const stepped = stepClanWarFieldActionTrackerV1(tracker.current, trackerConfig, hunterX, huntContext.current === "combat", delta);
-        tracker.current = stepped.state;
-        if ((stepped.events.includes("casualty") || stepped.events.includes("failed")) && trackerConfig.sound) {
-          soundRef.current?.(trackerConfig.sound as GameSfxId);
-        }
-        if (stepped.events.includes("failed")) setAbortRequest(request => request + 1);
-      }
+      if (hunterX === null || !tracker.current) return;
       setTrackerHud(clanWarFieldActionTrackerHudV1(tracker.current, trackerConfig, hunterX));
     }, ALARM_TICK_MS);
     return () => window.clearInterval(timer);
@@ -249,7 +248,7 @@ export function ClanWarFieldActionV1({
           huntAccessibility={save.settings.huntAccessibility} reducedGore={save.settings.reducedGore}
           screenShake={save.settings.screenShake} highContrastVision={save.settings.highContrastVision}
           resumeSnapshot={resume?.snapshot ?? null} resumeRetryCheckpoint={resume?.retryCheckpoint ?? null}
-          onSound={onSound} hostAbortRequest={abortRequest}
+          onSound={onSound} hostAbortRequest={abortRequest} onCustomEscortV1={level.escort ? onEscort : undefined}
           onMusicContext={context => { huntContext.current = context; onMusicContext?.(context); }}
           onSuspendHunt={payload => { huntContext.current = null; setResume(payload); setStage("suspended"); }}
           onResumeFailure={() => { setResume(null); setNotice("Le point de reprise n’a pas pu être relu : le mandat repart de l’insertion."); setStage("briefing"); }}

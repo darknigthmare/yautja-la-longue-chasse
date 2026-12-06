@@ -264,7 +264,8 @@ test('the props of the sabotages: a line of buoys in the water and a relay box o
     assert.ok(Math.hypot(prop.x - s.point[0], prop.z - s.point[1]) <= 90, prop.id + ' : près du point');
     assert.ok(prop.size.every(n => n > 0 && n <= 80) && /^#[0-9a-f]{6}$/i.test(prop.color), prop.id);
     if (prop.kind === 'cable') continue; // A cable runs from the shore into the water.
-    if (prop.wet) assert.ok(WET.has(tile.kind), prop.id + ' : dans l’eau (' + tile.kind + ')');
+    if (prop.onDam) assert.equal(tile.kind, 'wall', prop.id + ' : sur le mur du barrage');
+    else if (prop.wet) assert.ok(WET.has(tile.kind), prop.id + ' : dans l’eau (' + tile.kind + ')');
     else assert.ok(DRY.has(tile.kind), prop.id + ' : sur la terre ferme (' + tile.kind + ')');
   }
   const of = id => props.filter(p => p.sabotage === id);
@@ -274,7 +275,7 @@ test('the props of the sabotages: a line of buoys in the water and a relay box o
   const [a, b] = [buoys[0], buoys.at(-1)], len = Math.hypot(b.x - a.x, b.z - a.z);
   for (const p of buoys) assert.ok(Math.abs((b.x - a.x) * (a.z - p.z) - (a.x - p.x) * (b.z - a.z)) / len < 2, p.id);
   assert.ok(of('south-buoys').some(p => p.kind === 'relais' && !p.wet));
-  assert.ok(of('dam-relay').some(p => p.kind === 'barrage') && of('dam-relay').some(p => p.kind === 'relais'));
+  assert.ok(of('dam-relay').some(p => p.onDam) && of('dam-relay').some(p => p.kind === 'relais' && !p.wet));
   // Once sabotaged, the lamps go out; the rest stays.
   const after = C.islesCordonSabotagePropsV1(R, ['south-buoys']);
   assert.ok(of('south-buoys').some(p => p.live) && !after.some(p => p.sabotage === 'south-buoys' && p.live));
@@ -303,4 +304,31 @@ test('in a room every hunter follows the host\'s stage (the eldest of the presen
   // The room carries it, checked like every message.
   assert.deepEqual(RT.islesRealtimeParseV1('cordon', {from: 'a', stage: 3}), {type: 'cordon', from: 'a', stage: 3});
   for (const stage of [0, 2.5, -1, 33, '3', null]) assert.equal(RT.islesRealtimeParseV1('cordon', {from: 'a', stage}), null, String(stage));
+});
+
+test('Hollowpine 2.2 (decision of 6 December 2026): a mountain lake closed by an arch dam, the relay on its dry abutment; 2.7 keeps an ordinary lake', () => {
+  const dam = R.sabotages['dam-relay'];
+  assert.equal(dam.zone, '2.2');
+  const site = WORLD.sites.find(item => item.id === '2.2'), [px, pz] = tileOf(...dam.point);
+  // Around the relay (within 120 m): the dam wall, the water of the lake behind it, waded at altitude like every mountain lake.
+  let wall = 0, lake = 0, lakeHeight = null;
+  for (let dz = -60; dz <= 60; dz++) for (let dx = -60; dx <= 60; dx++) {
+    const tile = WORLD.tileAt(px + dx, pz + dz);
+    if (tile.kind === 'wall') wall++;
+    if (tile.kind === 'ford') { lake++; lakeHeight = tile.height; }
+  }
+  assert.ok(wall >= 60, 'mur du barrage : ' + wall);
+  assert.ok(lake >= 2000, 'lac : ' + lake + ' tuiles');
+  assert.ok(lakeHeight > 100, 'lac de montagne, en altitude : ' + lakeHeight);
+  // The dam stands between the lake and the relay: walking west from the pad meets the wall before the water.
+  let x = px, first = null;
+  while (x > px - 60 && !first) { const k = WORLD.tileAt(--x, pz - 30).kind; if (k === 'wall' || k === 'ford') first = k; }
+  assert.equal(first, 'wall');
+  assert.equal(WORLD.placeAt(site.x, site.z)?.islandId, 'hollowpine');
+  // Deterministic: the same seed gives the same lake.
+  const again = W.createArchipelagoWorldV1(A, 900, LIVING);
+  for (let k = 0; k < 50; k++) assert.deepEqual(again.tileAt(px - 40 + k, pz - 30), WORLD.tileAt(px - 40 + k, pz - 30));
+  // 2.7: no dam prop and no relay there any more.
+  const flats = WORLD.sites.find(item => item.id === '2.7');
+  assert.ok(C.islesCordonSabotagePropsV1(R, []).every(p => Math.hypot(p.x - flats.x, p.z - flats.z) > 1500));
 });
