@@ -1,15 +1,19 @@
 import rawData from "../data/homeworldRegionHuntV1.json";
 import { MISSION_BY_ID } from "../data";
+import { ecologyV8EnemyForId } from "../ecologyV8";
 import { ENEMY_V7_IDS_BY_WAVE, isEnemyV7RosterEncounter } from "../enemyRosterV7";
 import type {
   BiomeId, EnemyArchetype, HonorRuleCondition, MissionDefinition, MissionId, MissionResult, ObjectiveKind,
 } from "../types";
 import { CONTROL_ACTION_IDS } from "./controlBindings";
 import { HOMEWORLD_REGIONS } from "./homeworld";
-import { validateHuntCustomLevelV1, type HuntCustomLevelHostV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
+import {
+  HUNT_CUSTOM_LEVEL_MIN_Y_V1, validateHuntCustomLevelV1, type HuntCustomBackdropV1, type HuntCustomLevelHostV1,
+  type HuntCustomLevelV1, type HuntCustomRosterV1,
+} from "./huntCustomLevelV1";
 import type {
   ClimbableKind, CoverNode, HazardKind, SurfaceMaterial, TrapSocket, WorldBlueprint, WorldClimbable,
-  WorldHazard, WorldPlatform,
+  WorldHazard, WorldPit, WorldPlatform,
 } from "./worldBlueprints";
 
 /**
@@ -30,10 +34,12 @@ import type {
  * `HuntCustomLevelV1` on an existing campaign mission that supplies boss
  * mechanics, sprites, sky and honour rules.
  *
- * Engine limits, stated rather than faked: the runtime floor is one flat line
- * (`floorY` 624) and its camera does not scroll vertically, so a "chasm" is a
- * permanent floor hazard crossed on ledges, not a hole, and the climb is
- * bounded by the 720 px view. Fauna is limited to the host's `EnemyArchetype`s.
+ * It uses the V1 engine extensions of hosted levels: a taller world (`minY`,
+ * vertically following camera) climbed by stacked ledges, real pits (the
+ * crevasse: a fall costs integrity and returns the hunter to the lip), solid
+ * ice blocks as cover, the region's own ecology species for named waves and
+ * for the Alpha (`roster`), and a code-drawn backdrop of the region
+ * (`backdrop`) instead of the host planet's colony panorama.
  *
  * Pure and deterministic: no Canvas, React, clock or `Math.random`. Not
  * thread-affine. Results are cached per (region, seed) so the runtime's
@@ -108,10 +114,10 @@ export interface HomeworldRegionHuntV1 {
 export interface HomeworldRegionHuntTerrainV1 {
   /** Distinct heights of one-way ledges above the floor. */
   ledgeTiers: number;
-  /** Smallest `y` of a one-way ledge (the summit); `floorY` when there is none. */
+  /** Smallest `y` of a one-way ledge (the summit); `floorY` when there is none. Negative: above the first view. */
   highestLedgeY: number;
-  /** Permanent floor hazards wide enough to need a crossing, each with a ledge above. */
-  chasms: readonly WorldHazard[];
+  /** Real pits wide enough to need a crossing, each with a ledge above (legacy: permanent floor hazards). */
+  chasms: readonly { id: string; x: number; width: number }[];
   /** Solid roofs with walking room underneath. */
   tunnels: readonly WorldPlatform[];
 }
@@ -121,12 +127,14 @@ export interface HomeworldRegionHuntTerrainV1 {
 // ---------------------------------------------------------------------------
 
 interface PlatformSpec { dx: number; y: number; width: number; height?: number; collision?: "one-way" | "solid" }
-interface CoverSpec { dx: number }
+interface CoverSpec { dx: number; soft?: boolean }
 interface ClimbableSpec { kind: string; dx: number; y: number; dismountDx: number }
 interface HazardSpec { type: string; dx: number; width: number; phase: number }
 interface TrapSpec { dx: number; y?: number }
+interface PitSpec { dx: number; width: number }
 interface SegmentVariant {
   platforms: PlatformSpec[]; covers: CoverSpec[]; climbables: ClimbableSpec[]; hazards: HazardSpec[]; traps: TrapSpec[];
+  pits?: PitSpec[];
 }
 interface SegmentDef {
   label: string; width: number; arena?: boolean; extractionDx?: number;
@@ -138,14 +146,16 @@ interface HazardDef {
   cycle: { periodSeconds: number; activeSeconds: number } | null;
 }
 interface WaveSpec {
-  id: string; trigger: string; objectiveKind: string | null; archetype: string; count: number; health: number;
-  damage: number; moveSpeed: number; threatLevel: number; spawnDelaySeconds: number;
+  id: string; trigger: string; objectiveKind: string | null; archetype: string; species?: string; count: number;
+  health: number; damage: number; moveSpeed: number; threatLevel: number; spawnDelaySeconds: number;
 }
 interface MaterialDef { material: string; noiseMultiplier: number; trackPersistence: number }
 interface RegionDef {
   id: string; regionName: string; source: string; hostMissionId: string; presentationBiome: string | null;
-  threatLevel: number; parTimeSeconds: number;
+  threatLevel: number; parTimeSeconds: number; minY?: number;
   palette: MissionDefinition["palette"]; wind: WorldBlueprint["wind"];
+  backdrop?: HuntCustomBackdropV1 & { note?: string };
+  pit?: { damage: number; lethal: boolean; label: string };
   surface: { material: string; y: number; height: number; footprintPersistenceSeconds: number; scentRetention: number;
     movementMultiplier: number; baseNoise: number; mudDepth: number };
   ledge: MaterialDef; roof: MaterialDef;
@@ -155,9 +165,10 @@ interface RegionDef {
     arenas: string[]; tail: string; routeLabel: string };
   segments: Record<string, SegmentDef>;
   roster: {
-    fauna: { archetype: string; label: string; role: string }[];
+    fauna: { archetype: string; species?: string; label: string; role: string }[];
     waves: WaveSpec[];
-    alpha: { name: string; title: string; healthScale: number };
+    speciesLabels?: Record<string, string>;
+    alpha: { name: string; title: string; healthScale: number; species?: string };
     trophy: { id: string; name: string; description: string };
   };
   text: {
@@ -174,9 +185,9 @@ interface RegionHuntData {
   world: {
     spawnDx: number; arenaInset: number; arenaTop: number; ledgeHeight: number; climbableWidth: number; trapY: number;
     trap: { allowed: string[]; concealment: number }; checkpointCount: number;
-    cover: { width: number; height: number; protection: number };
+    cover: { width: number; height: number; protection: number; solid?: boolean };
     terrain: { minLedgeTiers: number; maxHighestLedgeY: number; minChasmWidth: number; minTunnelWidth: number;
-      minTunnelClearance: number };
+      minTunnelClearance: number; maxSummitY?: number; minPitWidth?: number };
   };
   regions: RegionDef[];
 }
@@ -236,13 +247,21 @@ export function validateHomeworldRegionHuntDataV1(data: unknown = rawData): read
         if (wave.trigger === "objective") {
           if (!host?.objectives.some((objective) => objective.kind === wave.objectiveKind)) errors.push(`${at}: wave ${wave.id} names an objective the host lacks`);
         } else if (wave.trigger !== "start") errors.push(`${at}: wave ${wave.id} trigger must be start or objective`);
-        if (!region.roster.fauna.some((entry) => entry.archetype === wave.archetype)) errors.push(`${at}: wave ${wave.id} archetype ${wave.archetype} is not listed in its fauna`);
+        if (!region.roster.fauna.some((entry) => entry.archetype === wave.archetype && entry.species === wave.species)) errors.push(`${at}: wave ${wave.id} archetype ${wave.archetype} is not listed in its fauna`);
       }
       for (const entry of region.roster.fauna) {
         if (!host?.enemyWaves.some((hostWave) => hostWave.archetype === entry.archetype)) errors.push(`${at}: fauna ${entry.archetype} is not one of the host's archetypes`);
+        if (entry.species !== undefined && ecologyV8EnemyForId(entry.species)?.category !== "fauna") errors.push(`${at}: fauna species ${entry.species} is not an ecology creature`);
         if (!entry.label?.trim() || !entry.role?.trim()) errors.push(`${at}: fauna ${entry.archetype} lacks its label`);
       }
-      if (host && host.boss.silhouette !== "beast") errors.push(`${at}: the host's Alpha is not a beast`);
+      for (const [species, label] of Object.entries(region.roster.speciesLabels ?? {})) {
+        if (!ecologyV8EnemyForId(species) || !label?.trim()) errors.push(`${at}: species label ${species} is invalid`);
+      }
+      const alphaSpecies = region.roster.alpha.species;
+      if (alphaSpecies !== undefined && ecologyV8EnemyForId(alphaSpecies)?.category !== "fauna") errors.push(`${at}: alpha species ${alphaSpecies} is not an ecology creature`);
+      if (host && host.boss.silhouette !== "beast" && alphaSpecies === undefined) errors.push(`${at}: the host's Alpha is not a beast`);
+      if (region.minY !== undefined && !(region.minY <= 0 && region.minY >= HUNT_CUSTOM_LEVEL_MIN_Y_V1)) errors.push(`${at}: minY is out of range`);
+      if (region.pit && !(region.pit.damage >= 0 && typeof region.pit.lethal === "boolean" && region.pit.label?.trim())) errors.push(`${at}: pit is invalid`);
       if (!(region.roster.alpha.healthScale > 0) || !region.roster.alpha.name?.trim() || !region.roster.alpha.title?.trim()) errors.push(`${at}: alpha is invalid`);
       if (!ID_PATTERN.test(region.roster.trophy.id) || !region.roster.trophy.name?.trim()) errors.push(`${at}: trophy is invalid`);
       // Segments.
@@ -255,7 +274,7 @@ export function validateHomeworldRegionHuntDataV1(data: unknown = rawData): read
           const where = `${at}: segment ${kind}#${index}`;
           if (!variant.platforms.length) errors.push(`${where} needs a platform`);
           for (const platform of variant.platforms) {
-            if (platform.dx < 0 || platform.dx + platform.width > segment.width || platform.y >= FLOOR_Y || platform.y < 160) errors.push(`${where}: platform leaves the segment`);
+            if (platform.dx < 0 || platform.dx + platform.width > segment.width || platform.y >= FLOOR_Y || platform.y < (region.minY ?? 0) + 160) errors.push(`${where}: platform leaves the segment`);
           }
           for (const hazard of variant.hazards) {
             if (!region.hazards[hazard.type]) errors.push(`${where}: unknown hazard ${hazard.type}`);
@@ -269,6 +288,10 @@ export function validateHomeworldRegionHuntDataV1(data: unknown = rawData): read
             if (cover.dx < 0 || cover.dx + d.world.cover.width > segment.width) errors.push(`${where}: cover leaves the segment`);
           }
           for (const trap of variant.traps) if (trap.dx < 0 || trap.dx > segment.width) errors.push(`${where}: trap leaves the segment`);
+          for (const pit of variant.pits ?? []) {
+            if (!region.pit) errors.push(`${where}: pit without a region pit rule`);
+            if (pit.dx < 0 || pit.dx + pit.width > segment.width) errors.push(`${where}: pit leaves the segment`);
+          }
         }
       }
       // Layout.
@@ -380,6 +403,7 @@ function buildWorld(levelId: string, region: RegionDef, segments: readonly Place
   const hazards: WorldHazard[] = [];
   const covers: CoverNode[] = [];
   const trapSockets: TrapSocket[] = [];
+  const pits: WorldPit[] = [];
   let bossArena = { x: 0, y: w.arenaTop, width: 0, height: FLOOR_Y - w.arenaTop };
   let extractionX = 0;
   for (const [index, segment] of segments.entries()) {
@@ -411,7 +435,13 @@ function buildWorld(levelId: string, region: RegionDef, segments: readonly Place
     variant.covers.forEach((cover, n) => covers.push({
       id: `${prefix}-block-${n}`, x: x0 + cover.dx, y: FLOOR_Y - w.cover.height, width: w.cover.width, height: w.cover.height,
       routeId: "ground", protection: w.cover.protection, approach: "either", destructible: false,
+      ...(w.cover.solid && !cover.soft ? { solid: true } : {}),
     }));
+    (variant.pits ?? []).forEach((pit, n) => {
+      const rule = region.pit!;
+      pits.push({ id: `${prefix}-pit-${n}`, x: x0 + pit.dx, width: pit.width, damage: rule.damage, lethal: rule.lethal,
+        label: rule.label });
+    });
     variant.hazards.forEach((hazard, n) => {
       const def = region.hazards[hazard.type];
       // A permanent hazard is terrain (the chasm); only timed ones may be dropped by the last retry.
@@ -434,6 +464,8 @@ function buildWorld(levelId: string, region: RegionDef, segments: readonly Place
   const host = MISSION_BY_ID[region.hostMissionId as MissionId];
   return {
     missionId: host.id, biome: host.biome, width, height: WORLD_HEIGHT, floorY: FLOOR_Y,
+    ...(region.minY !== undefined && region.minY < 0 ? { minY: region.minY } : {}),
+    ...(pits.length > 0 ? { pits } : {}),
     spawn: { x: w.spawnDx, y: FLOOR_Y }, extraction: { x: extractionX, y: FLOOR_Y }, bossArena,
     wind: { ...region.wind }, platforms, climbables, hazards, covers,
     // The runtime resolves the surface under the hunter every frame and has no
@@ -462,9 +494,13 @@ function buildWorld(levelId: string, region: RegionDef, segments: readonly Place
 export function homeworldRegionHuntTerrainV1(world: WorldBlueprint): HomeworldRegionHuntTerrainV1 {
   const rules = D.world.terrain;
   const ledges = world.platforms.filter((platform) => platform.collision === "one-way" && platform.y < world.floorY);
-  const chasms = world.hazards.filter((hazard) => hazard.cycle === null && hazard.width >= rules.minChasmWidth &&
-    hazard.y + hazard.height >= world.floorY - 1 &&
-    ledges.some((ledge) => ledge.y + ledge.height <= hazard.y && ledge.x < hazard.x + hazard.width && ledge.x + ledge.width > hazard.x));
+  const bridged = (span: { x: number; width: number }, topY: number) => ledges.some((ledge) =>
+    ledge.y + ledge.height <= topY && ledge.x < span.x + span.width && ledge.x + ledge.width > span.x);
+  const chasms = [
+    ...(world.pits ?? []).filter((pit) => pit.width >= (rules.minPitWidth ?? rules.minChasmWidth) && bridged(pit, world.floorY)),
+    ...world.hazards.filter((hazard) => hazard.cycle === null && hazard.width >= rules.minChasmWidth &&
+      hazard.y + hazard.height >= world.floorY - 1 && bridged(hazard, hazard.y)),
+  ];
   const tunnels = world.platforms.filter((platform) => platform.collision === "solid" && platform.width >= rules.minTunnelWidth &&
     world.floorY - (platform.y + platform.height) >= rules.minTunnelClearance);
   return {
@@ -480,6 +516,7 @@ function terrainErrors(world: WorldBlueprint): string[] {
   const errors: string[] = [];
   if (terrain.ledgeTiers < rules.minLedgeTiers || terrain.highestLedgeY > rules.maxHighestLedgeY) errors.push("terrain lacks stacked ledges");
   if (terrain.chasms.length === 0) errors.push("terrain lacks a bridged chasm");
+  if (rules.maxSummitY !== undefined && (world.minY ?? 0) < 0 && terrain.highestLedgeY > rules.maxSummitY) errors.push("terrain lacks a climb above the view");
   if (terrain.tunnels.length === 0) errors.push("terrain lacks a tunnel");
   return errors;
 }
@@ -527,6 +564,21 @@ function buildMission(region: RegionDef): MissionDefinition {
   };
 }
 
+/** Ecology species of the waves and the Alpha, with their French names; undefined when the region names none. */
+function buildRoster(region: RegionDef): HuntCustomRosterV1 | undefined {
+  const waveSpecies = Object.fromEntries(region.roster.waves
+    .filter((wave) => wave.species !== undefined).map((wave) => [wave.id, wave.species as string]));
+  const bossSpecies = region.roster.alpha.species;
+  const speciesLabels: Record<string, string> = { ...(region.roster.speciesLabels ?? {}) };
+  if (bossSpecies) speciesLabels[bossSpecies] = region.roster.alpha.name;
+  if (Object.keys(waveSpecies).length === 0 && !bossSpecies) return undefined;
+  return {
+    ...(Object.keys(waveSpecies).length > 0 ? { waveSpecies } : {}),
+    ...(bossSpecies ? { bossSpecies } : {}),
+    ...(Object.keys(speciesLabels).length > 0 ? { speciesLabels } : {}),
+  };
+}
+
 const cache = new Map<string, HomeworldRegionHuntV1>();
 const CACHE_LIMIT = 48;
 
@@ -553,6 +605,14 @@ export function createHomeworldRegionHuntV1(request: HomeworldRegionHuntRequestV
     recoverCount: mission.objectives.find((objective) => objective.kind === "recover")?.targetCount ?? 0,
     checkpointCount: D.world.checkpointCount,
   };
+  const waveIds = mission.enemyWaves.map((wave) => wave.id);
+  const roster = buildRoster(region);
+  const backdrop: HuntCustomBackdropV1 | undefined = region.backdrop ? {
+    variant: region.backdrop.variant,
+    ...(region.backdrop.palette ? { palette: { ...region.backdrop.palette } } : {}),
+    ...(region.backdrop.image ? { image: region.backdrop.image } : {}),
+    ...(region.backdrop.imageParallax !== undefined ? { imageParallax: region.backdrop.imageParallax } : {}),
+  } : undefined;
   const baseId = `homeworld-hunt-${region.id}-${seed.toString(16)}`;
   let level: HuntCustomLevelV1 | null = null;
   let segments: PlacedSegment[] = [];
@@ -564,8 +624,9 @@ export function createHomeworldRegionHuntV1(request: HomeworldRegionHuntRequestV
     const finalAttempt = attempt > 0 && attempt === D.maxGenerationAttempts - 1;
     segments = planSegments(region, seededRandom(hashText(`${region.id}|${seed}|${attempt}`)));
     const id = attempt === 0 ? baseId : `${baseId}-r${attempt}`;
-    level = { id, world: buildWorld(id, region, segments, !finalAttempt) };
-    errors = [...validateHuntCustomLevelV1(level, host), ...terrainErrors(level.world)];
+    level = { id, world: buildWorld(id, region, segments, !finalAttempt),
+      ...(backdrop ? { backdrop } : {}), ...(roster ? { roster } : {}) };
+    errors = [...validateHuntCustomLevelV1(level, { ...host, waveIds }), ...terrainErrors(level.world)];
     if (errors.length === 0) break;
   }
   const alpha = region.roster.alpha;

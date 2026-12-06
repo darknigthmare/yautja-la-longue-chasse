@@ -60,6 +60,22 @@ export interface IslesProfileV1 {
   contracts: {day: number; accepted: string[]; done: string[]; progress: Record<string, number>};
   /** Contracts of the whole archipelago; the ones of the map of Verdant stay in `contracts`. */
   archipelagoHunt?: IslesArchipelagoHuntSaveV1;
+  /** The cordon of ARGOS (islesCordonV1.ts): the stage reached, the sabotages done and the flags of the world (end of the Hale
+   * arc). Absent from the profiles written before it: the stage is then derived from the missions and lairs already held. */
+  cordon?: IslesCordonProfileV1;
+}
+
+/** What the profile keeps of the cordon. */
+export interface IslesCordonProfileV1 { stage: number; sabotages: string[]; flags: string[] }
+
+/** Reads the stored cordon; anything that is not one gives none. Stage 1 to 6, ids of at most 40 characters. */
+function migrateCordon(raw: unknown): IslesCordonProfileV1 | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const value = raw as Record<string, unknown>;
+  const ids = (list: unknown, limit: number) => strings(list, limit).filter(item => item.length <= 40);
+  const stage = Number.isSafeInteger(value.stage) ? Math.min(6, Math.max(1, value.stage as number)) : 1;
+  const sabotages = ids(value.sabotages, 10), flags = ids(value.flags, 20);
+  return stage > 1 || sabotages.length || flags.length ? {stage, sabotages, flags} : null;
 }
 
 export function defaultIslesProfileV1(): IslesProfileV1 {
@@ -115,6 +131,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     for (const [key, amount] of Object.entries(contracts.progress as Record<string, unknown>)) if (key.length <= 80) progress[key] = count(amount, 100);
   }
   const archipelagoHunt = migrateArchipelagoHunt(value.archipelagoHunt);
+  const cordon = migrateCordon(value.cordon);
   const missions: Record<string, "done"> = {};
   if (value.missions && typeof value.missions === "object") {
     for (const [key, state] of Object.entries(value.missions as Record<string, unknown>)) if (state === "done" && key.length <= 40) missions[key] = "done";
@@ -133,6 +150,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     trialMedals: strings(value.trialMedals, 10), missions,
     contracts: {day: Number.isSafeInteger(contracts.day) ? contracts.day as number : -1, accepted: strings(contracts.accepted, 10), done: strings(contracts.done, 10), progress},
     ...(archipelagoHunt ? {archipelagoHunt} : {}),
+    ...(cordon ? {cordon} : {}),
   };
 }
 

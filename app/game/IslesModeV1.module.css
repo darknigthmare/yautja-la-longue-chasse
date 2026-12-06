@@ -72,6 +72,9 @@
 .mapMark[data-tone=companion]{color:#8fb0a0;border:1px solid #8fb0a0}
 .mapMark[data-tone=alert]{color:var(--glyph);border:1px dashed var(--glyph)}
 .mapMark[data-tone=bounty]{color:#ffb547;border:1px solid #ffb547;margin-top:20px}
+.mapMark[data-tone=closed]{color:#ffb0a4;border:1px dashed #ff5a3c;background:rgba(58,12,8,.85)}
+.mapMark[data-tone=sabotage]{color:#7fe3ff;border:1px solid #7fe3ff;margin-top:20px}
+.motion[data-isles-cordon][data-closed="1"]{color:#ffb0a4}
 .mapHint{margin:0;text-align:center;color:#c3d0c9}
 .mapFrame[data-isles-map-frame]{cursor:crosshair}
 

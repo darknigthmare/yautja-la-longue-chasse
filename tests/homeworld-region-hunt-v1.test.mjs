@@ -10,6 +10,7 @@ export { validateHuntCustomLevelV1, huntCustomLevelFingerprintV1 } from './app/g
 export { safeCheckpointPositions } from './app/game/systems/worldBlueprints';
 export { ENEMY_V7_IDS_BY_WAVE, isEnemyV7RosterEncounter } from './app/game/enemyRosterV7';
 export { MISSION_BY_ID } from './app/game/data';
+export { ecologyV8EnemyForId } from './app/game/ecologyV8';
 export { HOMEWORLD_REGIONS } from './app/game/systems/homeworld';`,
   resolveDir: root,
 }, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent", loader: { ".png": "empty", ".webp": "empty" } });
@@ -60,7 +61,8 @@ test("every seed yields a level the hunt runtime accepts without a retry", () =>
     assert.deepEqual(m.validateHuntCustomLevelV1(hunt.level, hunt.host), [], label);
     assert.ok(!/-r\d+$/.test(hunt.level.id), `${label}: the seed's first layout must validate without a retry`);
     assert.equal(hunt.level.world.missionId, hunt.mission.id, label);
-    assert.equal(hunt.level.backdrop, undefined, `${label}: the open sky of the host biome is kept`);
+    assert.equal(hunt.level.backdrop?.variant, "high-massif", `${label}: the region's own massif replaces the host colony panorama`);
+    assert.equal(hunt.level.backdrop?.image, undefined, `${label}: no painted panorama exists yet, the code drawing is used`);
     assert.ok(hunt.level.id.startsWith(`homeworld-hunt-${REGION}-`), label);
     assert.equal(m.safeCheckpointPositions(hunt.level.world, hunt.host.checkpointCount, { hazardMargin: 72 }).length, hunt.host.checkpointCount, label);
   });
@@ -103,7 +105,7 @@ test("every level has stacked ledges, a bridged chasm and a tunnel the hunter fi
         assert.ok(ledges[index - 1].y - ledges[index].y <= JUMP_APEX, `${label}: ledge ${index} is too high to reach`);
         assert.ok(ledges[index].x - (ledges[index - 1].x + ledges[index - 1].width) <= 120, `${label}: gap before ledge ${index} is too wide`);
       }
-      assert.ok(chasm.y + chasm.height >= world.floorY - 1 && chasm.cycle === null, `${label}: the chasm must be a permanent floor hazard`);
+      assert.ok((world.pits ?? []).some((pit) => pit.id === chasm.id), `${label}: the chasm must be a real pit, not a floor hazard`);
     }
     for (const roof of terrain.tunnels) {
       assert.ok(world.floorY - (roof.y + roof.height) >= HUNTER_HEIGHT + 20, `${label}: tunnel too low for the hunter`);
@@ -111,6 +113,48 @@ test("every level has stacked ledges, a bridged chasm and a tunnel the hunter fi
     }
     // The first ledge of every stack is reachable from the floor with a plain jump.
     assert.ok(world.platforms.some((platform) => world.floorY - platform.y <= JUMP_APEX), label);
+  });
+});
+
+test("the crevasse is a real pit: no relay, objective or spawn stands in it, and a fall costs integrity", () => {
+  everySeed((hunt, label) => {
+    // Arrange
+    const { world } = hunt.level;
+    const pits = world.pits ?? [];
+    const inPit = (x) => pits.some((pit) => x >= pit.x && x <= pit.x + pit.width);
+    // Assert
+    assert.ok(pits.length >= 1, `${label}: no pit`);
+    for (const pit of pits) {
+      assert.ok(pit.width >= 240 && pit.damage > 0 && pit.lethal === false && pit.label === "la crevasse", label);
+      assert.ok(!world.hazards.some((hazard) => hazard.x < pit.x + pit.width && hazard.x + hazard.width > pit.x && hazard.y + hazard.height >= world.floorY - 1 && hazard.cycle === null && hazard.width >= 240),
+        `${label}: no permanent floor hazard fakes the chasm any more`);
+    }
+    for (const x of m.safeCheckpointPositions(world, hunt.host.checkpointCount, { hazardMargin: 72 })) assert.ok(!inPit(x), `${label}: relay at ${x} in a pit`);
+    assert.ok(!inPit(world.spawn.x) && !inPit(world.extraction.x), label);
+  });
+});
+
+test("the climb rises above the first view: a taller world, a summit over y 0, every tier within a jump", () => {
+  everySeed((hunt, label) => {
+    const { world } = hunt.level;
+    const terrain = m.homeworldRegionHuntTerrainV1(world);
+    assert.equal(world.minY, -480, label);
+    assert.ok(terrain.highestLedgeY < -100, `${label}: summit at ${terrain.highestLedgeY}`);
+    assert.ok(world.platforms.every((platform) => platform.y >= world.minY), label);
+    // Every ledge above the view has another ledge or the floor at most one jump below it, horizontally near.
+    const ledges = world.platforms.filter((platform) => platform.collision === "one-way");
+    for (const ledge of ledges.filter((item) => item.y < 296)) {
+      assert.ok(ledges.some((below) => below !== ledge && below.y > ledge.y && below.y - ledge.y <= JUMP_APEX &&
+        below.x < ledge.x + ledge.width + 120 && below.x + below.width > ledge.x - 120), `${label}: ledge ${ledge.id} unreachable`);
+    }
+  });
+});
+
+test("solid ice blocks and readable thin ice are part of the trail", () => {
+  everySeed((hunt, label) => {
+    const { world } = hunt.level;
+    assert.ok(world.covers.some((cover) => cover.solid === true), `${label}: no solid cover`);
+    assert.ok(world.hazards.some((hazard) => hazard.kind === "thin-ice" && hazard.width <= 120), `${label}: no thin ice`);
   });
 });
 
@@ -132,7 +176,28 @@ test("the roster is the host's own cold predators, bound to the wave ids, with n
     assert.deepEqual(hunt.mission.codexUnlockIds, [], label);
     assert.equal(hunt.mission.prerequisiteMissionId, null, label);
     assert.equal(hunt.mission.presentation, undefined, label);
+    // The region's own species: snow trackers for the pack, a beast species for the Alpha.
+    assert.equal(hunt.level.roster.waveSpecies["couronne-meute"], "nivalis-k--snow-prowler", label);
+    assert.equal(hunt.level.roster.waveSpecies["couronne-renfort"], "nivalis-k--snow-prowler", label);
+    assert.equal(hunt.level.roster.waveSpecies["couronne-brutes"], undefined, label);
+    assert.equal(hunt.level.roster.bossSpecies, "nivalis-k--kalisk-juvenile", label);
+    assert.equal(m.ecologyV8EnemyForId(hunt.level.roster.bossSpecies).category, "fauna", label);
+    assert.equal(hunt.level.roster.speciesLabels["nivalis-k--snow-prowler"], "Pisteur des neiges", label);
+    assert.equal(hunt.level.roster.speciesLabels["nivalis-k--kalisk-juvenile"], region.roster.alpha.name, label);
   });
+});
+
+test("the tuning file refuses an unknown species or a pit without its rule", () => {
+  const broken = structuredClone(m.HOMEWORLD_REGION_HUNT_DATA_V1);
+  const region = broken.regions.find((item) => item.id === REGION);
+  region.roster.fauna[0].species = "nivalis-k--snow-bloom";
+  region.roster.alpha.species = "inconnu";
+  delete region.pit;
+  region.minY = -5000;
+  const errors = m.validateHomeworldRegionHuntDataV1(broken);
+  for (const pattern of [/fauna species nivalis-k--snow-bloom/, /alpha species inconnu/, /pit without a region pit rule/, /minY is out of range/]) {
+    assert.ok(errors.some((error) => pattern.test(error)), `${pattern} not reported: ${JSON.stringify(errors)}`);
+  }
 });
 
 test("the briefing is French, names the region of the homeworld and never the host planet", () => {

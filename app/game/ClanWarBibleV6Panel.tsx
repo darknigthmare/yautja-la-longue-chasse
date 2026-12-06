@@ -26,6 +26,7 @@ import ClanWarRtsMissionStudyV129 from "./ClanWarRtsMissionStudyV129";
 import ClanWarRtsSquadsV133 from "./ClanWarRtsSquadsV133";
 import type { RecordedSceneAudioPort } from "./systems/sceneAudio";
 import type { W3S10MountCampaign } from "./systems/w3S10MountAdmission";
+import type { SaveGame } from "./types";
 import type { WarSourceRtsScenarioIdV119 } from "./systems/clanWarRtsScenariosV119";
 
 const COUNCIL_TOOL_GROUPS = [
@@ -46,7 +47,7 @@ type CouncilSection = typeof COUNCIL_TOOL_GROUPS[number]["tools"][number][0];
 
 const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 /** Latest workbook figures and route planning, without invented campaign acquisitions. */
-export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungle-hunter", holographic = false, createSceneAudio, campaignRoutesPanel, campaignOwnerCreatedAt, w3S10Campaign,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { active?: boolean; gauntletId?: string; holographic?: boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; campaignRoutesPanel?: ReactNode; campaignOwnerCreatedAt?: string; w3S10Campaign?: W3S10MountCampaign;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
+export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungle-hunter", holographic = false, createSceneAudio, campaignRoutesPanel, campaignOwnerCreatedAt, w3S10Campaign,fieldSave=null,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { active?: boolean; gauntletId?: string; holographic?: boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; campaignRoutesPanel?: ReactNode; campaignOwnerCreatedAt?: string; w3S10Campaign?: W3S10MountCampaign;fieldSave?:SaveGame|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
   const [privateRules, setPrivateRules] = useState<WarRulesV6 | null>(null);
   const [importName, setImportName] = useState(""), [importError, setImportError] = useState(""), [importBusy, setImportBusy] = useState(false);
   const importTicket = useRef(0);
@@ -149,7 +150,7 @@ export default function ClanWarBibleV6Panel({ active = true, gauntletId = "jungl
       key={rulesGeneration+":"+(requestedRtsPilot??"free")}
       rules={rules} active={active && section === "missions" && !sourceOpen && !rulesOpen}
       persist={rules === DEFAULT_WAR_RULES_V6} initialScenarioId={requestedRtsPilot} gauntletId={gauntletId} holographic={holographic} createSceneAudio={createSceneAudio}
-      heroHunter={heroHunter} onHeroSound={onHeroSound} onHeroMusicContext={onHeroMusicContext} onHeroInputOwnerChange={onHeroInputOwnerChange} onHeroExitReadyChange={reportHeroExitReadyV116}/></div>
+      fieldSave={fieldSave} heroHunter={heroHunter} onHeroSound={onHeroSound} onHeroMusicContext={onHeroMusicContext} onHeroInputOwnerChange={onHeroInputOwnerChange} onHeroExitReadyChange={reportHeroExitReadyV116}/></div>
     {section === "variants" && <ClanWarVariantAtlasV120 onOpenPrototype={()=>openOperationsPilotV116(null)}/>}
     {section === "geoai" && <ClanWarGeoAiV126/>}
     {section === "w3maps" && <ClanWarSourceMapStudyV128 rules={rules}/>}

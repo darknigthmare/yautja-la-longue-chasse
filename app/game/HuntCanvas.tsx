@@ -788,6 +788,8 @@ function selectedHandWeapon(
 }
 
 interface AssetBank {
+  /** Hosted level panorama (`customLevel.backdrop.image`); null when absent or not loaded. */
+  customBackdropV1?: HTMLImageElement | null;
   houndPortraitV147?: HTMLImageElement | null;
   houndPortraitEntryV147?: HoundCatalogueEntryV147;
   insertionShip?: HTMLImageElement | null;
@@ -1470,7 +1472,7 @@ function enemySprite(
   mission: MissionDefinition,
   assets: AssetBank,
 ): HTMLImageElement | null {
-  if (enemy.boss) return bossSprite(mission, assets);
+  if (enemy.boss) return assets.enemyV8[enemy.archetype] ?? bossSprite(mission, assets);
   if (ENEMY_V4_SPRITE_IDS.includes(enemy.archetype as EnemyV4SpriteId)) {
     return assets.enemyV4[enemy.archetype as EnemyV4SpriteId];
   }
@@ -1629,7 +1631,7 @@ function makeGameState(
         ecologyRunSeed,
         mission.enemyWaves.reduce((total, wave) => total + wave.count, 0),
       );
-  const bossIdentityId = bossArchetype(mission);
+  const bossIdentityId = customLevel?.roster?.bossSpecies ?? bossArchetype(mission);
   const bossEcology = ecologyV8EnemyForId(bossIdentityId);
   const bossEcologyProfile = bossEcology
     ? ecologyV8RuntimeProfile(bossEcology)
@@ -1794,7 +1796,7 @@ function makeGameState(
     boss: {
       id: "mission-boss",
       archetype: bossIdentityId,
-      kind: bossKind,
+      kind: customLevel?.roster?.bossSpecies && bossEcologyProfile ? bossEcologyProfile.kind : bossKind,
       factionId: enemyCoordinationFactionId(
         bossIdentityId,
         bossKind,
@@ -2799,11 +2801,13 @@ function restoreCheckpoint(
       0,
       state.world.width - VIEW_WIDTH,
     ),
-    cameraY: targetOserisCameraY(
-      state.world.missionId,
-      player.y + player.height / 2,
-      VIEW_HEIGHT,
-    ),
+    cameraY: state.customLevel
+      ? clamp(player.y + player.height / 2 - VIEW_HEIGHT * 0.55, Math.min(0, world.minY ?? 0), 0)
+      : targetOserisCameraY(
+        state.world.missionId,
+        player.y + player.height / 2,
+        VIEW_HEIGHT,
+      ),
     worldScreenId: getWorldScreenAtX(
       state.world.missionId,
       player.x + player.width / 2,
@@ -2968,7 +2972,7 @@ function spawnEligibleWaves(
       );
       const enemy = makeEnemy(
         `${wave.id}-${index}`,
-        v8Enemy?.id ?? v7Enemy?.id ?? wave.archetype,
+        state.customLevel?.roster?.waveSpecies?.[wave.id] ?? v8Enemy?.id ?? v7Enemy?.id ?? wave.archetype,
         mission.id,
         desiredX,
         state.world.width,
@@ -3029,7 +3033,7 @@ function spawnExtractionThreat(
       (corridorEnd - corridorStart) * ((index + 1) / (count + 1));
     const enemy = makeEnemy(
       `extraction-${mission.id}-${state.nextSignalId++}-${index}`,
-      ecologyEnemy?.id ?? template.archetype,
+      state.customLevel?.roster?.waveSpecies?.[template.id] ?? ecologyEnemy?.id ?? template.archetype,
       mission.id,
       desiredX,
       state.world.width,
@@ -3266,7 +3270,9 @@ function currentObjective(
       (node) => node.recovered,
     ).length;
     return {
-      title: "Interrompre la purge du sanctuaire",
+      title: state.customLevel
+        ? state.customLevel.text?.purgeTitle ?? "Interrompre la purge"
+        : "Interrompre la purge du sanctuaire",
       detail: `${Math.ceil(state.bossMechanics.purgeSeconds)} s — ${disabled}/3 consoles neutralisées avec [E].`,
     };
   }
@@ -5568,7 +5574,7 @@ function renderGame(
   const customBackdropV1 = state.customLevel?.backdrop ?? null;
   if (customBackdropV1) {
     drawHuntCustomBackdropV1(context, customBackdropV1, cameraX, state.elapsed, reducedMotion,
-      VIEW_WIDTH, VIEW_HEIGHT, state.world.floorY - cameraY);
+      VIEW_WIDTH, VIEW_HEIGHT, state.world.floorY - cameraY, assets.customBackdropV1 ?? null, cameraY);
   }
   if (assets.background && !customBackdropV1) {
     const image = assets.background;
@@ -5712,6 +5718,45 @@ function renderGame(
       context.restore();
     }
   }
+  // Hosted levels: real floor gaps, a dark shaft with readable lips (drawn over the ground strip).
+  for (const pit of state.world.pits ?? []) {
+    if (pit.x >= cameraX + VIEW_WIDTH || pit.x + pit.width <= cameraX) continue;
+    const pitTop = state.world.floorY - 10;
+    const pitBottom = Math.max(VIEW_HEIGHT, cameraY + VIEW_HEIGHT) + 40;
+    context.save();
+    context.fillStyle = "#020406";
+    context.fillRect(pit.x, pitTop, pit.width, pitBottom - pitTop);
+    context.globalAlpha = 0.55;
+    context.fillStyle = palette.sky;
+    context.fillRect(pit.x + 6, pitTop + 26, pit.width - 12, 10);
+    context.globalAlpha = 0.3;
+    context.fillRect(pit.x + 18, pitTop + 58, pit.width - 36, 8);
+    context.globalAlpha = 1;
+    context.fillStyle = palette.ground;
+    context.fillRect(pit.x - 2, pitTop, 12, pitBottom - pitTop);
+    context.fillRect(pit.x + pit.width - 10, pitTop, 12, pitBottom - pitTop);
+    context.fillStyle = palette.accent;
+    context.fillRect(pit.x - 14, pitTop - 2, 18, 4);
+    context.fillRect(pit.x + pit.width - 4, pitTop - 2, 18, 4);
+    context.fillStyle = palette.platform;
+    for (let tooth = pit.x + 4; tooth < pit.x + pit.width - 12; tooth += 26) {
+      context.beginPath();
+      context.moveTo(tooth, pitTop);
+      context.lineTo(tooth + 12, pitTop);
+      context.lineTo(tooth + 6, pitTop + 10 + ((tooth - pit.x) % 3) * 6);
+      context.closePath();
+      context.fill();
+    }
+    context.globalAlpha = reducedMotion ? 0.9 : 0.7 + 0.2 * Math.sin(state.elapsed * 3);
+    context.strokeStyle = palette.danger;
+    context.lineWidth = 2;
+    context.setLineDash([10, 8]);
+    context.beginPath();
+    context.moveTo(pit.x, pitTop - 6);
+    context.lineTo(pit.x + pit.width, pitTop - 6);
+    context.stroke();
+    context.restore();
+  }
   if (!state.customLevel) drawAmbientFauna(
     context,
     state,
@@ -5741,6 +5786,8 @@ function renderGame(
   const guardianWarning = currentGuardianArena(state)?.warning;
   for (let index = 0; index < state.world.platforms.length; index += 1) {
     const platform = state.world.platforms[index];
+    // A solid cover's collision block: the cover pass draws it.
+    if (state.customLevel && platform.id.endsWith("--cover-block")) continue;
     if (platform.id.startsWith("ice-region-") || platform.id === "ice-mine-relay" || platform.id === "ice-return-hatch") {
       drawIceRegionPlatform(context, platform, assets.iceRegionTextures);
       continue;
@@ -5869,24 +5916,55 @@ function renderGame(
           : cover,
         broken ? 0.28 : 0.9,
       );
-    } else if (state.customLevel) {
-      // Hosted terrain without authored art: an opaque barricade (rubble once broken), not a translucent box.
+    } else if (state.customLevel && cover.solid) {
+      // Hosted solid cover: stacked masonry with a dark outline and a lit cap; it blocks and can be climbed onto.
       const coverTop = broken ? cover.y + cover.height * 0.62 : cover.y;
       const coverHeight = cover.y + cover.height - coverTop;
+      context.save();
+      context.fillStyle = "#00000055";
+      context.fillRect(cover.x - 6, cover.y + cover.height - 4, cover.width + 12, 6);
       context.fillStyle = palette.platform;
       context.fillRect(cover.x, coverTop, cover.width, coverHeight);
       context.fillStyle = palette.ground;
-      context.fillRect(cover.x, coverTop + coverHeight * 0.55, cover.width, coverHeight * 0.45);
-      for (let seam = cover.x + 22; seam < cover.x + cover.width - 6; seam += 30) {
-        context.fillRect(seam, coverTop + 5, 3, coverHeight * 0.55 - 5);
-      }
+      context.globalAlpha = 0.55;
+      context.fillRect(cover.x, coverTop + coverHeight * 0.5, cover.width, coverHeight * 0.5);
+      context.globalAlpha = 1;
       context.fillStyle = palette.sky;
-      context.fillRect(cover.x, coverTop, 4, coverHeight);
-      context.fillRect(cover.x + cover.width - 4, coverTop, 4, coverHeight);
+      const course = Math.max(14, Math.round(coverHeight / 3));
+      for (let row = 0, y = coverTop + course; y < cover.y + cover.height - 4; row += 1, y += course) {
+        context.fillRect(cover.x, y - 1, cover.width, 2);
+        for (let x = cover.x + (row % 2 === 0 ? cover.width / 2 : cover.width / 4); x < cover.x + cover.width - 4; x += cover.width / 2) {
+          context.fillRect(x - 1, y, 2, Math.min(course, cover.y + cover.height - y));
+        }
+      }
+      context.fillRect(cover.x + cover.width / 3, coverTop, 2, Math.min(course, coverHeight));
+      context.strokeStyle = "#05080b";
+      context.lineWidth = 3;
+      context.strokeRect(cover.x + 1.5, coverTop + 1.5, cover.width - 3, coverHeight - 3);
       if (!broken) {
         context.fillStyle = palette.accent;
-        context.fillRect(cover.x, coverTop, cover.width, 3);
+        context.fillRect(cover.x - 3, coverTop - 2, cover.width + 6, 5);
       }
+      context.restore();
+    } else if (state.customLevel) {
+      // Hosted soft cover (passable): a low drift you crouch behind, dashed edge to read as non-solid.
+      const coverTop = broken ? cover.y + cover.height * 0.62 : cover.y;
+      const coverHeight = cover.y + cover.height - coverTop;
+      context.save();
+      context.fillStyle = palette.platform;
+      context.globalAlpha = 0.82;
+      context.beginPath();
+      context.moveTo(cover.x - 10, cover.y + cover.height);
+      context.quadraticCurveTo(cover.x + cover.width * 0.15, coverTop - 6, cover.x + cover.width * 0.55, coverTop + 4);
+      context.quadraticCurveTo(cover.x + cover.width * 0.95, coverTop + coverHeight * 0.2, cover.x + cover.width + 10, cover.y + cover.height);
+      context.closePath();
+      context.fill();
+      context.globalAlpha = 1;
+      context.strokeStyle = palette.accent;
+      context.lineWidth = 2;
+      context.setLineDash([8, 6]);
+      context.stroke();
+      context.restore();
     } else {
       context.save();
       context.globalAlpha = broken ? 0.28 : 0.78;
@@ -5938,6 +6016,38 @@ function renderGame(
         ? sampleWind(state.world.wind, state.elapsed, hazard.x).x
         : 0,
     );
+    if (state.customLevel && hazard.kind === "thin-ice") {
+      // Hosted thin ice: a pale slab over dark water with bold fractures and a hazard edge.
+      const slabTop = state.world.floorY - 12;
+      context.save();
+      context.fillStyle = "#06121c";
+      context.fillRect(hazard.x, slabTop + 6, hazard.width, 14);
+      context.globalAlpha = 0.78;
+      context.fillStyle = "#cdeefa";
+      context.fillRect(hazard.x, slabTop, hazard.width, 8);
+      context.globalAlpha = 1;
+      context.strokeStyle = "#0a2233";
+      context.lineWidth = 2.5;
+      context.beginPath();
+      for (let crack = hazard.x + 18; crack < hazard.x + hazard.width - 10; crack += 46) {
+        context.moveTo(crack, slabTop);
+        context.lineTo(crack + 9, slabTop + 9);
+        context.lineTo(crack + 4, slabTop + 20);
+        context.moveTo(crack + 9, slabTop + 9);
+        context.lineTo(crack + 24, slabTop + 6);
+      }
+      context.stroke();
+      context.strokeStyle = palette.danger;
+      context.lineWidth = 2;
+      context.setLineDash([6, 6]);
+      context.strokeRect(hazard.x + 1, slabTop - 3, hazard.width - 2, 24);
+      context.setLineDash([]);
+      context.font = "700 12px system-ui, sans-serif";
+      context.textAlign = "center";
+      context.fillStyle = "#e8f7ff";
+      context.fillText("GLACE MINCE", hazard.x + hazard.width / 2, slabTop - 10);
+      context.restore();
+    }
   }
 
   for (const effect of state.arsenal.activeEffects) {
@@ -6130,7 +6240,7 @@ function renderGame(
     state.bossDefeatedAt !== null &&
     (state.phase === "trophy" || state.phase === "extraction")
   ) {
-    const corpseImage = bossSprite(mission, assets);
+    const corpseImage = assets.enemyV8[state.boss.archetype] ?? bossSprite(mission, assets);
     if (corpseImage) {
       const corpseAlpha = state.phase === "trophy" ? 0.82 : 0.48;
       if (ecologyV8EnemyForId(state.boss.archetype)) {
@@ -7277,6 +7387,7 @@ function emitEnemyFootprint(state: GameState, enemy: EnemyState): void {
     ),
     ownerId: enemy.id,
     ownerLabel:
+      state.customLevel?.roster?.speciesLabels?.[enemy.archetype] ??
       ecologyV8EnemyForId(enemy.archetype)?.name ??
       enemyV7ForId(enemy.archetype)?.name ??
       enemy.archetype,
@@ -9059,7 +9170,7 @@ function updateAimState(
   if (pointer) {
     const minimumAimY = !state.customLevel && state.world.missionId === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.minY
-      : 18;
+      : state.customLevel ? (state.world.minY ?? 0) + 18 : 18;
     aimPoint = {
       x: clamp(pointer.x + state.cameraX, 0, state.world.width),
       y: clamp(pointer.y + (state.cameraY ?? 0), minimumAimY, state.world.floorY - 18),
@@ -9722,8 +9833,13 @@ function updatePlayer(
   const motion = swingMotion ?? resolvePlatformMotion(
     { ...player, ...motionStart },
     { x: player.x, y: player.y },
-    player.climbing ? state.world.platforms.filter(platform => platform.collision === "solid") : state.world.platforms,
-    state.world.floorY,
+    state.customLevel && state.brokenPillarIds.size > 0
+      ? state.world.platforms.filter(platform => (!player.climbing || platform.collision === "solid") &&
+        !state.brokenPillarIds.has(platform.id.replace(/--cover-block$/, "")))
+      : player.climbing ? state.world.platforms.filter(platform => platform.collision === "solid") : state.world.platforms,
+    // Hosted pits: a body that fits inside a gap has no floor under it.
+    state.world.pits?.some(pit => motionStart.x >= pit.x && motionStart.x + player.width <= pit.x + pit.width)
+      ? state.world.floorY + 2000 : state.world.floorY,
   );
   player.x = motion.x;
   player.y = motion.y;
@@ -9736,6 +9852,29 @@ function updatePlayer(
     player.velocityY = Math.max(0, player.velocityY);
   }
   player.grounded = motion.grounded;
+  if (state.world.pits && player.y + player.height > state.world.floorY + 1) {
+    // Below the floor line the gap's walls hold the body; deep enough, the fall resolves.
+    const pitHeld = state.world.pits.find(pit => player.x + player.width / 2 >= pit.x - player.width &&
+      player.x + player.width / 2 <= pit.x + pit.width + player.width);
+    if (pitHeld) player.x = clamp(player.x, pitHeld.x, pitHeld.x + pitHeld.width - player.width);
+    if (pitHeld && player.y > state.world.floorY + 60) {
+      const backX = player.facing === 1 ? pitHeld.x - player.width - 48 : pitHeld.x + pitHeld.width + 48;
+      player.x = clamp(backX, 0, state.world.width - player.width);
+      player.y = state.world.floorY - player.height;
+      player.previousY = player.y;
+      player.velocityX = 0;
+      player.velocityY = 0;
+      player.grounded = true;
+      player.climbing = false;
+      player.climbZoneId = null;
+      player.canopySwing = null;
+      player.invulnerability = 0;
+      hurtPlayer(state, pitHeld.lethal ? player.health + player.maxHealth : pitHeld.damage, mission);
+      if (state.phase !== "dead") {
+        announce(state, `Chute dans ${pitHeld.label ?? "le vide"} : -${Math.round(pitHeld.lethal ? 0 : pitHeld.damage)} intégrité, retour au bord.`, 2.6);
+      }
+    }
+  }
   if (player.grounded) {
     player.aerialBoostUsed = false;
     player.climbGripExhausted = false;
@@ -10275,7 +10414,14 @@ function updateRegularEnemy(
   const nextX = clamp(enemy.x + enemy.velocityX * delta,
     investigatingInsertion ? Math.min(movementLeash.left, investigationPoint.x - enemy.width / 2) : movementLeash.left,
     investigatingInsertion ? Math.max(movementLeash.right, investigationPoint.x + enemy.width / 2) : movementLeash.right);
-  if (investigatingInsertion) {
+  // Hosted pits: ground fauna stops at the lip and turns back instead of walking on air.
+  const pitAheadOfEnemy = ecologyProfile?.mobility !== "flying" && state.world.pits?.some(pit =>
+    nextX + enemy.width / 2 > pit.x && nextX + enemy.width / 2 < pit.x + pit.width);
+  if (pitAheadOfEnemy) {
+    enemy.velocityX = 0;
+    state.aiBrains[enemy.id] = { ...state.aiBrains[enemy.id],
+      searchDirection: nextX > enemy.x ? -1 : 1 };
+  } else if (investigatingInsertion) {
     const moved = resolvePlatformMotion({ ...enemy, velocityY: 0 }, { x: nextX, y: enemy.y }, state.world.platforms, state.world.floorY);
     enemy.x = moved.x; enemy.velocityX = moved.velocityX;
   } else enemy.x = nextX;
@@ -10335,7 +10481,7 @@ function spawnBossSupport(
   for (let index = 0; index < count; index += 1) {
     const enemy = makeEnemy(
       `${groupId}-${state.nextSignalId++}-${index}`,
-      support.archetype,
+      state.customLevel?.roster?.waveSpecies?.[mission.enemyWaves[0]?.id ?? ""] ?? support.archetype,
       mission.id,
       clamp(
         state.boss.x + (index % 2 === 0 ? -260 : 270),
@@ -10692,7 +10838,9 @@ function updateBoss(
         break;
       case "reveal-cloak":
         forceDecloak(state);
-        announce(state, mission.presentation?.revealAnnouncement ?? "La fusée de Vey révèle ta signature.", 2.5);
+        announce(state, state.customLevel
+          ? state.customLevel.text?.revealAnnouncement ?? `Une fusée de ${mission.targetName} révèle ta signature.`
+          : mission.presentation?.revealAnnouncement ?? "La fusée de Vey révèle ta signature.", 2.5);
         break;
       case "armor-plate-broken":
         {
@@ -10752,7 +10900,9 @@ function updateBoss(
       case "purge-started":
         announce(
           state,
-          "AUTODESTRUCTION : neutralise les trois consoles avec [E].",
+          state.customLevel
+            ? state.customLevel.text?.purgeAnnouncement ?? "PURGE ENCLENCHÉE : neutralise les trois consoles avec [E]."
+            : "AUTODESTRUCTION : neutralise les trois consoles avec [E].",
           5,
         );
         break;
@@ -11350,7 +11500,7 @@ function updateProjectiles(
 
     const minimumProjectileY = !state.customLevel && mission.id === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.minY - 100
-      : -100;
+      : state.customLevel ? (state.world.minY ?? 0) - 100 : -100;
     const maximumProjectileY = !state.customLevel && mission.id === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.maxY + 100
       : VIEW_HEIGHT + 100;
@@ -11921,7 +12071,9 @@ function stepGame(
   );
   state.cameraX +=
     (desiredCamera - state.cameraX) * Math.min(1, delta * 6);
-  const desiredCameraY = Boolean(state.customLevel) ? 0 : targetOserisCameraY(
+  const desiredCameraY = Boolean(state.customLevel)
+    ? clamp(state.player.y + state.player.height / 2 - VIEW_HEIGHT * 0.55, Math.min(0, state.world.minY ?? 0), 0)
+    : targetOserisCameraY(
     mission.id,
     state.player.y + state.player.height / 2,
     VIEW_HEIGHT,
@@ -12786,6 +12938,16 @@ export default function HuntCanvas({
     );
     const v8BossAssetId = ECOLOGY_V8_BOSS_ENEMY_IDS[mission.id];
     if (v8BossAssetId) ecologyAssetIds.add(v8BossAssetId);
+    // Hosted level: its declared wave species, boss species and backdrop panorama.
+    const hostedRoster = game.customLevel?.roster;
+    for (const speciesId of Object.values(hostedRoster?.waveSpecies ?? {})) ecologyAssetIds.add(speciesId);
+    if (hostedRoster?.bossSpecies) ecologyAssetIds.add(hostedRoster.bossSpecies);
+    const hostedBackdropImage = game.customLevel?.backdrop?.image;
+    if (hostedBackdropImage) {
+      queueImage(hostedBackdropImage, (image) => {
+        assets.customBackdropV1 = image;
+      });
+    }
     for (const enemyId of ecologyAssetIds) {
       const enemy = ecologyV8EnemyForId(enemyId);
       if (!enemy) continue;

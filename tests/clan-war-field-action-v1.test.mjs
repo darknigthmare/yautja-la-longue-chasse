@@ -469,3 +469,156 @@ test("a lockdown turns the mandate into the data file's consequence with its dis
   assert.deepEqual(died, { outcome: "defeat", dishonour: 0, lockdown: false });
   assert.deepEqual(noAlarm, { outcome: "retreat", dishonour: 0, lockdown: false });
 });
+
+// --- raid (detached operation led in person) ---------------------------------
+
+const RAID = (threat) => make("raid", 7, "volcanic", threat === undefined ? {} : { threat }).deadline;
+/** Step a raid deadline for `seconds` in `dt` slices; returns the state and every event. */
+const runDeadline = (state, config, seconds, dt = 0.1) => {
+  const events = [];
+  let current = state;
+  for (let index = 0, steps = Math.round(seconds / dt); index < steps; index += 1) {
+    const stepped = m.stepClanWarFieldActionDeadlineV1(current, config, dt);
+    current = stepped.state;
+    if (stepped.event) events.push(stepped.event);
+  }
+  return { state: current, events };
+};
+
+test("the detached operation maps to the raid kind without joining the generic field choice", () => {
+  // Arrange
+  const dispatchModes = conquest.modes.filter((mode) => mode.launcher === "dispatch").map((mode) => mode.id);
+
+  // Act
+  const raidKinds = dispatchModes.map((id) => m.clanWarFieldActionRaidKindForModeV1(id));
+
+  // Assert
+  assert.deepEqual(dispatchModes, ["v114-dispatch"]);
+  assert.deepEqual(raidKinds, ["raid"]);
+  assert.equal(m.clanWarFieldActionKindForModeV1("v114-dispatch"), null, "the generic « Mener soi-même » choice is unchanged");
+  for (const other of ["v114-line", "v115-assault", "hunt", "", "toString", "__proto__", 7, null]) {
+    assert.equal(m.clanWarFieldActionRaidKindForModeV1(other), null, String(other));
+  }
+  assert.ok(m.CLAN_WAR_FIELD_ACTION_KINDS_V1.includes("raid"));
+});
+
+test("a raid is a hostable strike-and-extract level on every host and seed", () => {
+  for (const [hostKey, biome] of Object.entries(HOST_BIOMES)) for (const seed of SEEDS) {
+    // Arrange / Act
+    const action = make("raid", seed, biome);
+
+    // Assert
+    assert.equal(action.hostKey, hostKey);
+    assert.deepEqual(m.validateHuntCustomLevelV1(action.level, host(action)), [], `raid ${hostKey} ${seed}`);
+    assert.deepEqual(action.mission.objectives.map((objective) => objective.kind), ["scan", "recover", "boss", "extract"]);
+    assert.ok(action.level.world.width < make("front", seed, biome).level.world.width, "a raid is shorter than a front");
+    assert.equal(action.alarm, null, "a raid has a deadline, not a detection alarm");
+    assert.ok(action.deadline && action.deadline.seconds > 0);
+    assert.doesNotMatch(JSON.stringify([action.briefing, action.deadline.texts]).replace(/\{seconds\}/g, ""), /\{\w+\}/);
+  }
+  for (const kind of KINDS) assert.equal(make(kind).deadline, null, `${kind} has no deadline`);
+});
+
+test("the raid deadline comes from the data file by threat and is clamped to the table", () => {
+  // Arrange
+  const table = m.CLAN_WAR_FIELD_ACTION_DATA_V1.kinds.raid.deadline.secondsByThreat;
+
+  // Act
+  const seconds = [1, 2, 3].map((threat) => RAID(threat).seconds);
+
+  // Assert
+  assert.deepEqual(seconds, table);
+  assert.ok(seconds[0] >= seconds[1] && seconds[1] >= seconds[2], "a higher threat never leaves more time");
+  assert.equal(RAID().seconds, table[0], "threat defaults to 1");
+  assert.equal(RAID(0).seconds, table[0]);
+  assert.equal(RAID(99).seconds, table[table.length - 1]);
+  assert.equal(RAID(Number.NaN).seconds, table[0]);
+});
+
+test("the raid deadline warns once, then expires terminally, and ignores unusable steps", () => {
+  // Arrange
+  const config = RAID(1);
+  const start = m.createClanWarFieldActionDeadlineV1(config);
+
+  // Act
+  const beforeWarning = runDeadline(start, config, config.seconds - config.warningSeconds - 1);
+  const warned = runDeadline(beforeWarning.state, config, 2);
+  const expired = runDeadline(warned.state, config, config.warningSeconds + 1);
+  const after = m.stepClanWarFieldActionDeadlineV1(expired.state, config, 5);
+
+  // Assert
+  assert.equal(start.phase, "running");
+  assert.equal(start.remainingSeconds, config.seconds);
+  assert.deepEqual(beforeWarning.events, []);
+  assert.deepEqual(warned.events, ["warning"]);
+  assert.equal(warned.state.phase, "warning");
+  assert.deepEqual(expired.events, ["expired"]);
+  assert.equal(expired.state.phase, "expired");
+  assert.equal(expired.state.remainingSeconds, 0);
+  assert.equal(after.state, expired.state, "expired is terminal");
+  assert.equal(after.event, null);
+  for (const bad of [0, -1, Number.NaN, Infinity]) {
+    assert.equal(m.stepClanWarFieldActionDeadlineV1(start, config, bad).state, start, `delta ${bad} is ignored`);
+  }
+  const coarse = runDeadline(start, config, 100, 1).state.remainingSeconds;
+  const fine = runDeadline(start, config, 100, 0.05).state.remainingSeconds;
+  assert.ok(Math.abs(coarse - fine) < 1e-6, "frame-rate independent");
+});
+
+test("the raid clock reads in French whole seconds and leaves no placeholder", () => {
+  // Arrange
+  const config = RAID(2);
+  const running = m.createClanWarFieldActionDeadlineV1(config);
+  const warning = runDeadline(running, config, config.seconds - 30.5).state;
+  const expired = runDeadline(warning, config, 31).state;
+
+  // Act
+  const huds = [running, warning, expired].map((state) => m.clanWarFieldActionDeadlineHudV1(state, config));
+
+  // Assert
+  assert.deepEqual(huds.map((hud) => hud.phase), ["running", "warning", "expired"]);
+  assert.equal(huds[0].seconds, config.seconds);
+  assert.equal(huds[1].seconds, 31);
+  assert.equal(huds[2].seconds, 0);
+  for (const hud of huds) assert.doesNotMatch(hud.title + hud.detail, /\{\w+\}/);
+  assert.match(huds[1].detail, /31 s/);
+});
+
+test("an expired raid becomes the data file's consequence; an extracted raid stands; otherwise nothing changes", () => {
+  // Arrange
+  const config = RAID(1);
+  const expired = runDeadline(m.createClanWarFieldActionDeadlineV1(config), config, config.seconds + 1).state;
+  const running = m.createClanWarFieldActionDeadlineV1(config);
+  const base = (outcome, aborted) => m.clanWarFieldActionResultV1({ outcome }, aborted, null, null);
+
+  // Act
+  const late = m.clanWarFieldActionDeadlineResultV1(base("abandoned", true), expired, config);
+  const extracted = m.clanWarFieldActionDeadlineResultV1(base("success", false), expired, config);
+  const inTime = m.clanWarFieldActionDeadlineResultV1(base("failed", false), running, config);
+  const noDeadline = m.clanWarFieldActionDeadlineResultV1(base("abandoned", true), null, null);
+
+  // Assert
+  assert.equal(config.consequence, "defeat");
+  assert.deepEqual(late, { outcome: "defeat", dishonour: config.dishonour, lockdown: false, expired: true });
+  assert.deepEqual(extracted, { outcome: "victory", dishonour: 0, lockdown: false });
+  assert.deepEqual(inTime, { outcome: "defeat", dishonour: 0, lockdown: false });
+  assert.deepEqual(noDeadline, { outcome: "retreat", dishonour: 0, lockdown: false });
+});
+
+test("a broken raid deadline table is reported, never thrown", () => {
+  // Arrange
+  const broken = structuredClone(m.CLAN_WAR_FIELD_ACTION_DATA_V1);
+  broken.kinds.raid.deadline.secondsByThreat = [];
+  broken.kinds.raid.deadline.consequence = "victory";
+  broken.kinds.raid.deadline.texts.expiredDebrief = "";
+  broken.raidModes = { "v114-dispatch": "parade" };
+
+  // Act
+  const errors = m.validateClanWarFieldActionDataV1(broken).join("\n");
+
+  // Assert
+  assert.match(errors, /raid deadline timing is invalid/);
+  assert.match(errors, /raid deadline consequence/);
+  assert.match(errors, /raid deadline lacks expiredDebrief/);
+  assert.match(errors, /raid mode v114-dispatch maps to an unknown kind/);
+});

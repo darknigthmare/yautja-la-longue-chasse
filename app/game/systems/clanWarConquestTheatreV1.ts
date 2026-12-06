@@ -171,3 +171,13 @@ export function conquestOutcomeFromCommandV1(result: { outcome: ConquestOutcomeV
 export function conquestHuntMissionIdV1(biome: string): string {
   return CONQUEST_DATA_V1.huntByBiome[biome] ?? CONQUEST_DATA_V1.huntByBiome.temperate;
 }
+/** Detached operation led in person (field-action raid, ClanWarFieldActionV1 onComplete) → unified outcome.
+ * The point is then recorded with the same applyConquestMissionResultV1 call as a received detachment
+ * report, so `point.dispatch`, attempts and region control evolve exactly as for « Recevoir le rapport ». */
+export function conquestOutcomeFromRaidV1(result: { outcome: unknown; dishonour?: number } | null | undefined): ConquestOutcomeV1 {
+  return result?.outcome === "victory" || result?.outcome === "defeat" ? result.outcome : "retreat";
+}
+/** Raid threat for a dispatch point: the V114 template's own threat (1 when the mode has no template). */
+export function conquestRaidThreatV1(modeId: string, difficulty: number): number {
+  return conquestV114TemplateV1(modeId, difficulty)?.threat ?? 1;
+}

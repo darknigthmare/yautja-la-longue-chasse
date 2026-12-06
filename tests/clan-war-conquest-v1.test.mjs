@@ -236,3 +236,28 @@ test("theatre adapters resolve with the real strategic engines",()=>{
   assert.equal(m.resolveConquestDispatchV1("v114-dispatch",1,seed),m.resolveConquestDispatchV1("v114-dispatch",1,seed));
   assert.ok(m.conquestDispatchDurationV1("v114-dispatch",1)>0);
 });
+
+test("a raid led in person records on a dispatch point exactly like a received detachment report",()=>{
+  // Arrange
+  const campaign=m.createConquestCampaignV1(RIVAL,ENTROPY_A,NOW);
+  const point=campaign.regions.flatMap(r=>r.points).find(p=>p.modeId!==m.CHIEF_DUEL_MODE_ID_V1);
+  const asDispatch={...campaign,regions:campaign.regions.map(r=>({...r,points:r.points.map(p=>p.id===point.id?{...p,modeId:"v114-dispatch"}:p)}))};
+  const pending=m.startConquestDispatchV1(asDispatch,point.id,NOW,60000);
+  assert.ok(pending.accepted,pending.message);
+
+  // Act
+  const outcomes=["victory","defeat","retreat"].map(outcome=>m.conquestOutcomeFromRaidV1({outcome,dishonour:0}));
+  const raided=m.applyConquestMissionResultV1(asDispatch,{pointId:point.id,outcome:m.conquestOutcomeFromRaidV1({outcome:"victory",dishonour:0})},NOW);
+  const reported=m.applyConquestMissionResultV1(pending.campaign,{pointId:point.id,outcome:"victory"},NOW);
+  const after=c=>c.regions.flatMap(r=>r.points).find(p=>p.id===point.id);
+
+  // Assert
+  assert.deepEqual(outcomes,["victory","defeat","retreat"]);
+  assert.equal(m.conquestOutcomeFromRaidV1({outcome:"parade"}),"retreat");
+  assert.equal(m.conquestOutcomeFromRaidV1(null),"retreat");
+  assert.ok(raided.accepted,raided.message);
+  assert.deepEqual({status:after(raided.campaign).status,dispatch:after(raided.campaign).dispatch,attempts:after(raided.campaign).attempts},
+    {status:after(reported.campaign).status,dispatch:after(reported.campaign).dispatch,attempts:after(reported.campaign).attempts});
+  assert.deepEqual([1,2,3].map(d=>m.conquestRaidThreatV1("v114-dispatch",d)),[1,2,3],"the raid threat is the dispatch template's");
+  assert.equal(m.conquestRaidThreatV1("hunt",1),1);
+});

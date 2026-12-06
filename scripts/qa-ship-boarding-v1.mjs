@@ -18,7 +18,7 @@ import { build } from "esbuild";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicRoot = resolve(root, "public");
-const out = resolve(root, "production/qa/evidence/ship-boarding-v1-20261205");
+const out = resolve(root, process.env.QA_BOARDING_OUT ?? "production/qa/evidence/ship-boarding-v1-20261205");
 const imagePlugin = { name: "qa-static-next-image-only", setup(compilation) {
   compilation.onResolve({ filter: /^next\/image$/ }, () => ({ path: "qa-static-image", namespace: "qa-image" }));
   compilation.onLoad({ filter: /.*/, namespace: "qa-image" }, () => ({ loader: "tsx", resolveDir: root, contents: `import React from "react";

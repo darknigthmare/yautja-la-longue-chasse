@@ -68,11 +68,79 @@ test("the level id is kebab-case and never a campaign mission or biome", () => {
 test("the fixed simulation space of the hunt runtime is enforced", () => {
   rejects(level({ height: 900 }), /height must be 720/);
   rejects(level({ floorY: 600 }), /floorY must be 624/);
-  rejects(level({ minY: -400 }), /minY must be absent or 0/);
+  rejects(level({ minY: -2000 }), /minY must be absent or between -1440 and 0/);
+  rejects(level({ minY: 20 }), /minY must be absent or between/);
   rejects(level({ width: 1279 }), /width must be at least 1280/);
   rejects(level({ width: NaN }), /width must be at least 1280/);
   rejects(level({ missionId: "jungle-vey" }), /must name the host mission/);
   assert.deepEqual(m.validateHuntCustomLevelV1(level({ minY: 0 }), { missionId: HOST }), []);
+  assert.deepEqual(m.validateHuntCustomLevelV1(level({ minY: -720 }), { missionId: HOST }), [], "a taller world is allowed");
+});
+
+/** Factory: one 240 px pit between the gantry and the arc hazard. */
+const pit = (overrides = {}) => ({ id: "test-deck-shaft", x: 1500, width: 240, damage: 25, lethal: false, label: "le puits", ...overrides });
+
+test("pits are real floor gaps kept away from spawn, extraction, arena and ladder feet", () => {
+  assert.deepEqual(m.validateHuntCustomLevelV1(level({ pits: [pit()] }), { missionId: HOST }), []);
+  rejects(level({ pits: [pit({ width: 100 })] }), /at least 120 wide/);
+  rejects(level({ pits: [pit({ x: 200 })] }), /too close to the spawn/);
+  rejects(level({ pits: [pit({ x: 4950 })] }), /boss arena|too close to the extraction/);
+  rejects(level({ pits: [pit({ x: 3700 })] }), /lies in the boss arena/);
+  rejects(level({ pits: [pit({ x: 820 })] }), /under a climbable foot/);
+  rejects(level({ pits: [pit({ lethal: "oui" })] }), /world pits must be a list/);
+  rejects(level({ pits: [pit({ damage: -1 })] }), /negative damage/);
+  rejects(level({ pits: [pit({ id: "test-deck-gantry-a" })] }), /Duplicate world id/);
+});
+
+test("placement helpers keep relays and objectives out of pits and solid covers", () => {
+  // Arrange: a pit and a solid crate on the checkpoint corridor.
+  const custom = level({ pits: [pit({ x: 1100, width: 600 })] });
+  custom.world.covers[0] = { ...custom.world.covers[0], x: 1900, solid: true };
+  const world = m.resolveHuntWorldV1(HOST, m.defaultExplorationProgress(), custom);
+  // Act
+  const relays = m.safeCheckpointPositions(world, 4, { hazardMargin: 72 });
+  // Assert
+  for (const x of relays) {
+    assert.ok(!(x >= 1100 - 72 && x <= 1700 + 72), `relay ${x} in the pit`);
+    assert.ok(!(x >= 1900 - 72 && x <= 1990 + 72), `relay ${x} inside the solid cover`);
+  }
+});
+
+test("a solid cover becomes a solid collision block the renderer never draws as a platform", () => {
+  const custom = level();
+  custom.world.covers[0] = { ...custom.world.covers[0], solid: true };
+  assert.deepEqual(m.validateHuntCustomLevelV1(custom, { missionId: HOST }), []);
+  const world = m.resolveHuntWorldV1(HOST, m.defaultExplorationProgress(), custom);
+  const block = world.platforms.find((platform) => platform.id === "test-deck-crate-a--cover-block");
+  assert.deepEqual([block.x, block.y, block.width, block.height, block.collision], [2600, 540, 90, 84, "solid"]);
+  assert.equal(custom.world.platforms.length, 1, "the authored level is never mutated");
+  assert.deepEqual(m.huntCustomCoverBlocksV1(level().world), [], "soft covers add nothing");
+  const blocking = level();
+  blocking.world.covers[0] = { ...blocking.world.covers[0], x: 200, solid: true };
+  rejects(blocking, /spawn overlaps a solid platform/);
+  const malformed = level();
+  malformed.world.covers[0] = { ...malformed.world.covers[0], solid: "yes" };
+  rejects(malformed, /cover solid must be a boolean/);
+});
+
+test("a roster names existing ecology species for waves and boss", () => {
+  const host = { missionId: HOST, waveIds: ["test-wave"] };
+  const ok = { ...level(), roster: { waveSpecies: { "test-wave": "nivalis-k--snow-prowler" },
+    bossSpecies: "nivalis-k--kalisk-juvenile", speciesLabels: { "nivalis-k--snow-prowler": "Pisteur des neiges" } } };
+  assert.deepEqual(m.validateHuntCustomLevelV1(ok, host), []);
+  rejects({ ...level(), roster: { waveSpecies: { "test-wave": "nivalis-k--inconnu" } } }, /names an unknown species/, host);
+  rejects({ ...level(), roster: { waveSpecies: { "other-wave": "nivalis-k--snow-prowler" } } }, /not a wave of the host/, host);
+  rejects({ ...level(), roster: { bossSpecies: "nivalis-k--snow-bloom" } }, /not flora/);
+  rejects({ ...level(), roster: { bossSpecies: "boss-ice-cryostalker" } }, /bossSpecies names an unknown species/);
+  rejects({ ...level(), roster: { speciesLabels: { "nivalis-k--snow-prowler": "" } } }, /speciesLabels/);
+  rejects({ ...level(), roster: { boss: "x" } }, /roster accepts only/);
+});
+
+test("text overrides are short French lines for the host's place-bound mechanics", () => {
+  assert.deepEqual(m.validateHuntCustomLevelV1({ ...level(), text: { revealAnnouncement: "Une fusée te révèle.",
+    purgeTitle: "Couper la purge", purgeAnnouncement: "PURGE : trois consoles." } }, { missionId: HOST }), []);
+  rejects({ ...level(), text: { purgeTitle: "" } }, /text accepts only/);
+  rejects({ ...level(), text: { briefing: "x" } }, /text accepts only/);
 });
 
 test("spawn, extraction, arena and platforms must fit the world", () => {
@@ -112,6 +180,16 @@ test("the checkpoint and recovery corridors must be placeable", () => {
 test("backdrop hints are closed and palette colours are #rrggbb", () => {
   rejects({ ...level(), backdrop: { variant: "jungle" } }, /backdrop variant is unknown/);
   rejects({ ...level(), backdrop: { variant: "ship-hull", palette: { rib: "red" } } }, /backdrop palette/);
+  rejects({ ...level(), backdrop: { variant: "high-massif", palette: { glow: "#ffffff" } } }, /backdrop palette/);
+  for (const variant of m.HUNT_CUSTOM_BACKDROP_VARIANTS_V1) {
+    assert.deepEqual(m.validateHuntCustomLevelV1({ ...level(), backdrop: { variant } }, { missionId: HOST }), [], variant);
+  }
+  assert.deepEqual(m.validateHuntCustomLevelV1({ ...level(), backdrop: { variant: "high-massif",
+    image: "/game/backgrounds/homeworld/cold-crown-v1.webp", imageParallax: 0.1, palette: { sky: "#081522" } } }, { missionId: HOST }), []);
+  for (const image of ["https://x.test/a.png", "/game/../secret.png", "/game/a.gif", "game/a.png", 7]) {
+    rejects({ ...level(), backdrop: { variant: "high-massif", image } }, /backdrop image must be/);
+  }
+  rejects({ ...level(), backdrop: { variant: "dune-sea", imageParallax: 2 } }, /imageParallax/);
   assert.deepEqual(m.validateHuntCustomLevelV1(
     { ...level(), backdrop: { variant: "ship-hull", palette: { emergency: "#c2261c" } } }, { missionId: HOST }), []);
 });
@@ -170,5 +248,17 @@ test("a suspended hunt resumes only on the terrain it was suspended on", () => {
   assert.equal(m.huntCustomLevelResumeIssueV1(binding, { ...level(), id: "test-other-deck" }), "custom-level-mismatch");
   for (const malformed of [7, "x", [], {}, { id: LEVEL_ID }, { ...binding, extra: 1 }, { id: 1, fingerprint: "a" }]) {
     assert.equal(m.huntCustomLevelResumeIssueV1(malformed, custom), "custom-level-binding-malformed");
+  }
+});
+
+test("hosted levels never inherit the host's place-bound flare and purge lines", async () => {
+  // Source contract: the campaign text survives only behind a campaign-terrain guard.
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
+  for (const campaignLine of ["\"La fusée de Vey révèle ta signature.\"", "\"Interrompre la purge du sanctuaire\"",
+    "\"AUTODESTRUCTION : neutralise les trois consoles avec [E].\""]) {
+    const at = source.indexOf(campaignLine);
+    assert.ok(at > 0, campaignLine);
+    assert.match(source.slice(Math.max(0, at - 320), at), /state\.customLevel\s*\?/, `${campaignLine} is not guarded for hosted levels`);
   }
 });

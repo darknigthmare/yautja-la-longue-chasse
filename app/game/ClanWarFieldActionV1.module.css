@@ -47,6 +47,11 @@
 .alarm[data-field-action-alarm="spotted"] strong{color:#f1d77a}
 .alarm[data-field-action-alarm-contact="false"]{background:#2a1a0cf2;border-color:#e2793a}
 .alarm[data-field-action-alarm="cleared"]{background:#0b1f1bf2;border-color:#57d6c0;color:#dff7f1}
+/* Raid extraction clock (2026-12-06): calm while running, alarm colours once the relief approaches. */
+.alarm[data-field-action-deadline="running"]{top:clamp(56px,9vh,84px);padding:5px 14px;background:#0b1a22e0;border-color:#6fb7d6;color:#e6f6ff;box-shadow:none}
+.alarm[data-field-action-deadline="running"] strong{font-size:12px;color:#9fd8f0}
+.alarm[data-field-action-deadline="warning"]{top:clamp(56px,9vh,84px);background:#33260af2;border-color:#d9b648;color:#fff7de}
+.alarm[data-field-action-deadline="warning"] strong{color:#f1d77a}
 @media (max-width:520px){
   .facts{grid-template-columns:1fr 1fr}
   .ghost{flex:1 1 100%}

@@ -388,7 +388,10 @@ import type {
   WeaponId,
 } from "./types";
 
-import { recordGlassDesertExpedition, type HomeworldProgress, type HomeworldService } from "./systems/homeworld";
+import { HOMEWORLD_REGIONS, recordGlassDesertExpedition, type HomeworldProgress, type HomeworldService } from "./systems/homeworld";
+import { homeworldRegionHuntRegionIdsV1, homeworldRegionHuntSeedV1, type HomeworldRegionHuntResultV1 } from "./systems/homeworldRegionHuntV1";
+import { homeworldRegionHuntAttemptsV1, recordHomeworldRegionHuntV1 } from "./systems/homeworldRegionHuntLedgerV1";
+import type { HomeworldRegionHuntV1Props } from "./HomeworldRegionHuntV1";
 import type { GlassDesertProof } from "./systems/glassDesert";
 
 import { tribunalAccessV147, tribunalBlocksChroniclePromotionV147, tribunalClanShipDepartureV147 } from "./systems/honorTribunalV147";
@@ -428,6 +431,15 @@ const HomeworldRegionV68 = React.lazy(() => import("./HomeworldRegionV68"));
 const LegacyFinaleSceneR2 = React.lazy(() => import("./LegacyFinaleSceneR2"));
 const HomeworldRegionalLoopM014 = React.lazy(() => import("./HomeworldRegionalLoopM014"));
 const HomeworldPassageV67 = React.lazy(() => import("./HomeworldPassageV67"));
+/** Regional hunt hand-off (V1), lazy so the hub never loads the hunt runtime until a trail is taken. */
+const HomeworldRegionHuntFromSaveV1 = React.lazy(() => import("./HomeworldRegionHuntV1").then(module => ({
+  default: function HomeworldRegionHuntFromSaveV1({ save, ...rest }: { save: SaveGame } & Pick<HomeworldRegionHuntV1Props, "regionId" | "seed" | "onSound" | "onComplete" | "onExit">) {
+    return <module.default {...module.homeworldRegionHunterFromSaveV1(save)} {...rest} />;
+  },
+})));
+/** Homeworld region ids (save ledger) and the regions that have an authored hunt. */
+const HOMEWORLD_REGION_IDS_V1: readonly string[] = HOMEWORLD_REGIONS.map(region => region.id);
+const HOMEWORLD_REGION_HUNT_IDS_V1: readonly string[] = homeworldRegionHuntRegionIdsV1().filter(id => HOMEWORLD_REGION_IDS_V1.includes(id));
 const GameReserveV66 = React.lazy(() => import("./GameReserveV66"));
 const ReserveSurveyPanel = React.lazy(() => import("./ReserveSurveyPanel"));
 const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
@@ -3435,6 +3447,45 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     expeditionOwnerRef.current = current.createdAt; setHubLocation("homeworld");
     setScreen(passage.status === "at-biome" ? regionId === "ash-marches" ? "homeworld-expedition" : "glass-desert-expedition" : "homeworld-passage-v67");
   }, [entry.ownerCreatedAt, persistSocialProgress]);
+  // Homeworld regional hunts (V1). The hub stays mounted and suspended while
+  // the full-viewport hunt runs; only the outcome is written, to the optional
+  // ledger `homeworld.regionHuntsV1` (homeworldRegionHuntLedgerV1.ts), through
+  // the same social write as the V67 passages. Leaving from the briefing or
+  // closing the tab mid-hunt records nothing.
+  const [regionHuntV1, setRegionHuntV1] = useState<{ owner: string; regionId: string; seed: number } | null>(null);
+  const regionHuntActiveV1 = regionHuntV1 !== null && regionHuntV1.owner === save.createdAt;
+  const startRegionHuntV1 = useCallback((regionId: string): boolean => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "homeworld" || regionHuntV1 ||
+        settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy ||
+        !HOMEWORLD_REGION_HUNT_IDS_V1.includes(regionId)) return false;
+    if (!tribunalAccessV147(current.tribunalV147).city) { setToast("La cité est fermée pendant l’exil."); return false; }
+    if (resumableHunt || activeHuntSessionRef.current) { setToast("Reprends ou abandonne la chasse suspendue avant de prendre un sentier de chasse."); return false; }
+    if (current.homeworldPassageV67 && current.homeworldPassageV67.status !== "at-city") { setToast("Reviens au départ du passage en cours avant de prendre un sentier de chasse."); return false; }
+    if (current.homeworldRegionV68 && current.homeworldRegionV68.status !== "at-city") { setToast("Reviens par le sentier du village avant de prendre un sentier de chasse."); return false; }
+    // A new, reproducible trail per attempt: owner, region and attempt count.
+    const attempts = homeworldRegionHuntAttemptsV1(current.homeworld.regionHuntsV1, regionId, HOMEWORLD_REGION_IDS_V1);
+    setRegionHuntV1({ owner: current.createdAt, regionId, seed: homeworldRegionHuntSeedV1(`${current.createdAt}:${regionId}:${attempts}`) });
+    return true;
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, regionHuntV1, resumableHunt, screen, settingsOpen]);
+  const completeRegionHuntV1 = useCallback((result: HomeworldRegionHuntResultV1) => {
+    const hunt = regionHuntV1;
+    setRegionHuntV1(null);
+    const current = saveRef.current;
+    if (!hunt || !sessionAliveRef.current || current.createdAt !== hunt.owner || result.regionId !== hunt.regionId) return;
+    const name = HOMEWORLD_REGIONS.find(region => region.id === result.regionId)?.name ?? result.regionId;
+    const ledger = recordHomeworldRegionHuntV1(current.homeworld.regionHuntsV1, result,
+      { seed: hunt.seed, at: new Date().toISOString() }, HOMEWORLD_REGION_IDS_V1);
+    if (!ledger || !persistSocialProgress({ homeworld: { ...current.homeworld, regionHuntsV1: ledger } })) {
+      setToast(`${name} : résultat de chasse non enregistré. La sauvegarde précédente est conservée.`); return;
+    }
+    const entryV1 = ledger[result.regionId];
+    const kept = result.outcome !== "trophy-taken" && entryV1?.trophyId ? " Le trophée déjà pris reste acquis." : "";
+    const marks = result.dishonour > 0 ? ` Marques de déshonneur : ${result.dishonour}.` : "";
+    setToast(result.outcome === "trophy-taken" ? `${name} : trophée pris et consigné au registre des chasses.${marks}`
+      : result.outcome === "withdrawn" ? `${name} : retrait du sentier consigné (tentative ${entryV1?.attempts ?? 1}).${kept}${marks}`
+        : `${name} : chute sur le sentier consignée (tentative ${entryV1?.attempts ?? 1}).${kept}${marks}`);
+  }, [persistSocialProgress, regionHuntV1]);
   const [regionalLoopNoticeM014, setRegionalLoopNoticeM014] = useState("");
   const showRegionalLoopM014 = useMemo(() => regionalLoopAdmissionM014(save), [save]);
   const regionalLoopSuspendedM014 = settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue ||
@@ -5882,7 +5933,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {homeworldMounted && (
         <Suspense fallback={<DeferredGameScreen />}>
-          <section className="screen panel-screen" hidden={screen !== "homeworld"} inert={screen !== "homeworld" || settingsOpen || trophyWorkshop !== null}>
+          <section className="screen panel-screen" hidden={screen !== "homeworld"} inert={screen !== "homeworld" || settingsOpen || trophyWorkshop !== null || regionHuntActiveV1}>
             <div className="screen-safe">
               <ClanPaletteContextV146.Provider value={save.customizationV146?.clanPalette ?? null}>
               <HomeworldHub key={save.createdAt} save={save} gauntletVariantId={hunterGauntlet.equippedId} selectedShipId={selectedShipId} arrivalV67={homeworldArrivalV67}
@@ -5910,7 +5961,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <p>{save.profile.hunterName}, {campaignWelcomeV69(save).intro}</p>
                 <p>{campaignWelcomeV69(save).next}</p>
               </section>}
-                suspended={screen !== "homeworld" || settingsOpen || trophyWorkshop !== null}
+                suspended={screen !== "homeworld" || settingsOpen || trophyWorkshop !== null || regionHuntActiveV1}
+                onRegionHuntV1={startRegionHuntV1} regionHuntIdsV1={HOMEWORLD_REGION_HUNT_IDS_V1}
                 kennelLockedByHunt={!!resumableHunt}
                 onKennelActionV147={action => {
                   if (resumableHunt || activeHuntSessionRef.current) {
@@ -8243,6 +8295,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             </div>
           </section>
         </div>
+      )}
+
+      {regionHuntActiveV1 && regionHuntV1 && (
+        <Suspense fallback={<p role="status">Le sentier de chasse se dessine…</p>}>
+          <HomeworldRegionHuntFromSaveV1 key={regionHuntV1.owner + ":" + regionHuntV1.regionId + ":" + regionHuntV1.seed} save={save}
+            regionId={regionHuntV1.regionId} seed={regionHuntV1.seed} onSound={playGameplaySound}
+            onComplete={completeRegionHuntV1} onExit={() => setRegionHuntV1(null)} />
+        </Suspense>
       )}
 
       {spaceTravelBoardingV1?.fighting && (

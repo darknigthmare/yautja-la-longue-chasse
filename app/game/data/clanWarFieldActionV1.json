@@ -8,6 +8,9 @@
     "v115-assault": "assault",
     "v115-stealth": "stealth"
   },
+  "raidModes": {
+    "v114-dispatch": "raid"
+  },
   "biomeHosts": {
     "jungle": "jungle", "temperate": "jungle", "swamp": "jungle", "fungal": "jungle", "ocean": "jungle",
     "snow": "ice", "tundra": "ice", "ice": "ice", "mountain": "ice", "crystal": "ice", "salt": "ice",
@@ -177,6 +180,49 @@
       ],
       "slots": [["s-canopy-1", "s-canopy-2"], ["s-gallery-1", "s-relay-1"], ["s-canopy-2", "s-ravine-1"], ["s-relay-1", "s-canopy-1", "s-gallery-1"]],
       "arenas": ["s-sanctum-1", "s-sanctum-2"]
+    },
+    "raid": {
+      "label": "Raid de détachement",
+      "kicker": "OPÉRATION DÉTACHÉE · MENER LE RAID",
+      "launchLabel": "Mener le raid · insertion",
+      "title": "Raid sur {region}",
+      "subtitle": "Frapper la cible du clan {clan} et revenir avant la relève",
+      "briefing": "Le détachement part frapper un poste du clan {clan} en {region}, et tu le mènes. Reconnais l'objectif, détruis les deux réserves qu'il garde, abats {bossRef} qui commande le poste, puis regagne l'extraction avant que la relève n'arrive.",
+      "success": "Le raid sur {region} est rentré : les réserves du clan {clan} brûlent et le détachement fait son rapport.",
+      "failureHint": "Ne t'attarde pas : relève les signatures en chemin, frappe les réserves, puis cours vers l'extraction. La relève n'attend pas.",
+      "routeLabel": "Route du raid",
+      "routeHint": "Route courte et mixte : remparts, tranchées et galeries. Chaque seconde compte jusqu'à l'extraction.",
+      "routeRequirements": ["climb"], "routeAdvantages": ["speed", "ambush"], "routeRisk": 2,
+      "bossRank": "Chef de poste", "bossArticle": "le ", "bossTitle": "Gardien des réserves · clan {clan}",
+      "bossHealthScale": 0.8, "parTimeSeconds": 420, "threatLevel": 2,
+      "deadline": {
+        "secondsByThreat": [600, 540, 480],
+        "warningSeconds": 60,
+        "consequence": "defeat", "dishonour": 0, "sound": "enemy-alert",
+        "texts": {
+          "clockTitle": "Avant la relève",
+          "clockDetail": "Frappe et regagne l'extraction : {seconds} s.",
+          "warningTitle": "La relève approche",
+          "warningDetail": "Plus que {seconds} s pour regagner l'extraction.",
+          "expiredTitle": "Relève arrivée",
+          "expiredDetail": "La relève du clan {clan} couvre le poste : le raid échoue.",
+          "expiredDebrief": "Le détachement n'a pas regagné l'extraction à temps : la relève du clan {clan} a repris le poste de {region}. Le raid est un échec."
+        }
+      },
+      "objectives": [
+        { "kind": "scan", "count": 2, "label": "Reconnaître l'objectif", "description": "Relève les deux signatures du poste sur la route du raid." },
+        { "kind": "recover", "count": 2, "label": "Frapper la cible", "description": "Détruis les deux réserves que garde le poste du clan {clan}." },
+        { "kind": "boss", "count": 1, "label": "Abattre {bossRef}", "description": "Le chef de poste défend la cour : abats-le avant de te replier." },
+        { "kind": "extract", "count": 1, "label": "Ramener le détachement", "description": "{extract}" }
+      ],
+      "waves": [
+        { "id": "pickets", "trigger": "start", "objective": null, "role": "light", "count": 3, "delay": 0.8, "healthScale": 1, "damageScale": 1, "speedScale": 1 },
+        { "id": "runner", "trigger": "start", "objective": null, "role": "fast", "count": 1, "delay": 2, "healthScale": 1, "damageScale": 1, "speedScale": 1 },
+        { "id": "post-guard", "trigger": "objective", "objective": "scan", "role": "light", "count": 3, "delay": 1.2, "healthScale": 1, "damageScale": 1, "speedScale": 1 },
+        { "id": "relief", "trigger": "objective", "objective": "recover", "role": "fast", "count": 3, "delay": 1, "healthScale": 1, "damageScale": 1.05, "speedScale": 1.1 }
+      ],
+      "slots": [["a-glacis-1", "f-trench-1"], ["s-gallery-1", "a-breach-1"], ["f-redoubt-1", "s-relay-1"]],
+      "arenas": ["a-court-1", "f-field-1"]
     }
   },
   "segments": {

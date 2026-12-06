@@ -22,6 +22,11 @@
  * runtime's `data-hunt-native-elapsed` telemetry, so a slow frame rate, a pause
  * or a relay retry never shortens or fast-forwards the countdown. The alarm
  * state survives a suspended run.
+ *
+ * Raid extraction deadline (2026-12-06, « Mener le raid » for the detached
+ * operation): same clock source and freeze rule as the alarm; the rules live in
+ * `stepClanWarFieldActionDeadlineV1`. When it expires the runtime is asked to
+ * abandon and the data file's consequence replaces the result.
  */
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MissionResult, SaveGame } from "./types";
@@ -30,8 +35,9 @@ import type { GameMusicContext, GameSfxId } from "./sound";
 import { emptyCustomizationV146, outfitForModeV146 } from "./systems/hunterCustomizationV146";
 import { normalizeHunterAppearanceV146 } from "./save";
 import {
-  clanWarFieldActionAlarmHudV1, clanWarFieldActionResultV1, createClanWarFieldActionAlarmV1,
-  createClanWarFieldActionV1, stepClanWarFieldActionAlarmV1,
+  clanWarFieldActionAlarmHudV1, clanWarFieldActionDeadlineHudV1, clanWarFieldActionDeadlineResultV1, clanWarFieldActionResultV1,
+  createClanWarFieldActionAlarmV1, createClanWarFieldActionDeadlineV1, createClanWarFieldActionV1,
+  stepClanWarFieldActionAlarmV1, stepClanWarFieldActionDeadlineV1, type ClanWarFieldActionDeadlineHudV1, type ClanWarFieldActionDeadlineStateV1,
   type ClanWarFieldActionAlarmHudV1, type ClanWarFieldActionKindV1, type ClanWarFieldActionOutcomeV1,
   type ClanWarFieldActionResultV1,
 } from "./systems/clanWarFieldActionV1";
@@ -51,6 +57,8 @@ export interface ClanWarFieldActionPropsV1 {
   enemyClanName: string;
   /** Conquest region biome hint; picks the host terrain family. */
   biome?: string;
+  /** Mandate threat (V114 template `threat`); picks a raid's deadline. */
+  threat?: number;
   save: SaveGame;
   /** Hunt encounter index (the conquest point's `attempts`); defaults to 0. */
   encounterRun?: number;
@@ -84,13 +92,13 @@ const minutes = (seconds: number) => `${Math.floor(seconds / 60)} min ${String(M
 
 /** Briefing → HuntCanvas on the generated level → debrief. See file header. */
 export function ClanWarFieldActionV1({
-  kind, seed, regionName, enemyClanName, biome, save, encounterRun = 0, onComplete, onExit, onSound, onMusicContext,
+  kind, seed, regionName, enemyClanName, biome, threat, save, encounterRun = 0, onComplete, onExit, onSound, onMusicContext,
 }: ClanWarFieldActionPropsV1) {
   const action = useMemo(
-    () => createClanWarFieldActionV1({ kind, seed, enemyClanName, regionName, biome }),
-    [kind, seed, enemyClanName, regionName, biome],
+    () => createClanWarFieldActionV1({ kind, seed, enemyClanName, regionName, biome, threat }),
+    [kind, seed, enemyClanName, regionName, biome, threat],
   );
-  const { mission, level, briefing, alarm: alarmConfig } = action;
+  const { mission, level, briefing, alarm: alarmConfig, deadline: deadlineConfig } = action;
   const [stage, setStage] = useState<Stage>("briefing");
   const [runKey, setRunKey] = useState(0);
   const [resume, setResume] = useState<HuntPersistencePayload | null>(null);
@@ -105,7 +113,29 @@ export function ClanWarFieldActionV1({
   const [alarmHud, setAlarmHud] = useState<ClanWarFieldActionAlarmHudV1 | null>(null);
   const [alarmCleared, setAlarmCleared] = useState(false);
   const [abortRequest, setAbortRequest] = useState(0);
+  const deadline = useRef<ClanWarFieldActionDeadlineStateV1 | null>(deadlineConfig ? createClanWarFieldActionDeadlineV1(deadlineConfig) : null);
+  const [deadlineHud, setDeadlineHud] = useState<ClanWarFieldActionDeadlineHudV1 | null>(null);
   useEffect(() => { soundRef.current = onSound; }, [onSound]);
+
+  // Raid extraction clock: hunt simulation time, frozen while the runtime reports no context (pause, briefing, death).
+  useEffect(() => {
+    if (stage !== "hunt" || !deadlineConfig) return;
+    let last: number | null = null;
+    const timer = window.setInterval(() => {
+      const elapsed = huntElapsedSeconds(stageRef.current);
+      if (elapsed === null || !deadline.current) return;
+      const delta = last === null || elapsed < last ? 0 : Math.min(ALARM_MAX_SLICE_SECONDS, elapsed - last);
+      last = elapsed;
+      if (huntContext.current === null) return;
+      const stepped = stepClanWarFieldActionDeadlineV1(deadline.current, deadlineConfig, delta);
+      deadline.current = stepped.state;
+      const hud = clanWarFieldActionDeadlineHudV1(stepped.state, deadlineConfig);
+      setDeadlineHud(previous => previous && previous.phase === hud.phase && previous.seconds === hud.seconds ? previous : hud);
+      if (stepped.event === "warning" && deadlineConfig.sound) soundRef.current?.(deadlineConfig.sound as GameSfxId);
+      if (stepped.event === "expired") setAbortRequest(request => request + 1);
+    }, ALARM_TICK_MS);
+    return () => window.clearInterval(timer);
+  }, [stage, deadlineConfig]);
 
   // Detection alarm clock: samples the runtime's combat signal; frozen while the hunt reports no context.
   useEffect(() => {
@@ -147,9 +177,10 @@ export function ClanWarFieldActionV1({
     concluded.current = true;
     setResume(null);
     huntContext.current = null;
-    setReport({ ...clanWarFieldActionResultV1(result, aborted, alarm.current, alarmConfig), result });
+    setReport({ ...clanWarFieldActionDeadlineResultV1(clanWarFieldActionResultV1(result, aborted, alarm.current, alarmConfig),
+      deadline.current, deadlineConfig), result });
     setStage("debrief");
-  }, [alarmConfig]);
+  }, [alarmConfig, deadlineConfig]);
   const acknowledge = () => {
     if (completed.current || !report) return;
     completed.current = true;
@@ -157,7 +188,11 @@ export function ClanWarFieldActionV1({
   };
   const launch = () => {
     // A resumed run keeps its alarm; a new insertion starts quiet.
-    if (stage !== "suspended") { alarm.current = createClanWarFieldActionAlarmV1(); setAlarmHud(null); }
+    if (stage !== "suspended") {
+      alarm.current = createClanWarFieldActionAlarmV1(); setAlarmHud(null);
+      deadline.current = deadlineConfig ? createClanWarFieldActionDeadlineV1(deadlineConfig) : null;
+      setDeadlineHud(deadlineConfig && deadline.current ? clanWarFieldActionDeadlineHudV1(deadline.current, deadlineConfig) : null);
+    }
     huntContext.current = null;
     setAlarmCleared(false); setNotice(""); setRunKey(key => key + 1); setStage("hunt");
   };
@@ -185,6 +220,11 @@ export function ClanWarFieldActionV1({
       </div> : alarmCleared && alarmConfig ? <div className={styles.alarm} role="status" data-field-action-alarm="cleared">
         <span>{alarmConfig.texts.stoodDown}</span>
       </div> : null}
+      {deadlineHud && <div className={styles.alarm} data-field-action-deadline={deadlineHud.phase}
+        data-field-action-deadline-seconds={deadlineHud.seconds} style={alarmHud ? { top: "auto", bottom: 16 } : undefined}>
+        <strong role={deadlineHud.phase === "running" ? undefined : "alert"}>{deadlineHud.title}</strong>
+        <span>{deadlineHud.detail}</span>
+      </div>}
     </div>;
   }
 
@@ -200,7 +240,8 @@ export function ClanWarFieldActionV1({
 
       {stage === "debrief" && report ? <>
         <p className={styles.summary} data-field-action-debrief>
-          {report.lockdown && alarmConfig ? alarmConfig.texts.lockdownDebrief
+          {report.expired && deadlineConfig ? deadlineConfig.texts.expiredDebrief
+            : report.lockdown && alarmConfig ? alarmConfig.texts.lockdownDebrief
             : report.outcome === "victory" ? briefing.success : briefing.failureHint}
         </p>
         <dl className={styles.facts}>
@@ -234,6 +275,7 @@ export function ClanWarFieldActionV1({
           <div><dt>Cible</dt><dd>{briefing.bossName}<small>{briefing.bossTitle}</small></dd></div>
           <div><dt>Opposition</dt><dd>{briefing.enemyCount} guerriers · menace {briefing.threatLevel}/4</dd></div>
           <div><dt>Temps de référence</dt><dd>{minutes(briefing.parTimeSeconds)}</dd></div>
+          {deadlineConfig && <div data-field-action-deadline-limit={deadlineConfig.seconds}><dt>Délai d’extraction</dt><dd>{minutes(deadlineConfig.seconds)}</dd></div>}
         </dl>
         <ol className={styles.objectives}>
           {briefing.objectives.map((objective, index) => <li key={objective.kind}>
@@ -246,7 +288,7 @@ export function ClanWarFieldActionV1({
         <div className={styles.actions}>
           {stage === "suspended"
             ? <button type="button" className={styles.primary} data-field-action-resume onClick={launch}>Reprendre le mandat</button>
-            : <button type="button" className={styles.primary} data-field-action-launch onClick={launch}>Mener soi-même · insertion</button>}
+            : <button type="button" className={styles.primary} data-field-action-launch onClick={launch}>{briefing.launchLabel}</button>}
           {stage === "briefing" && onExit &&
             <button type="button" className={styles.ghost} data-field-action-exit onClick={onExit}>↶ Revenir au choix</button>}
         </div>

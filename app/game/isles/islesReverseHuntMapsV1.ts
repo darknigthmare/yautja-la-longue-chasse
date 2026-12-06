@@ -75,14 +75,19 @@ export function validateReverseMapV1(map: IslesMapV1, rules: ReverseHuntRulesV1)
     else if (spots.length !== 3) problems.push(piece.marker + " : " + spots.length + " positions au lieu de 3");
   }
   if (problems.length) return problems;
-  const arrival = tileAtV1(map, markerV1(map, "humanArrival").x, markerV1(map, "humanArrival").z);
-  if (!isWalkableV1(map, arrival[0], arrival[1])) problems.push("arrivée des humains sur une tuile fermée");
-  for (const name of [...rules.pieces.map(piece => piece.marker), "radioMast", "extraction"]) {
-    for (const point of map.markers[name]) {
-      if (!isWalkableV1(map, point[0], point[1])) problems.push(name + " " + point + " : tuile fermée (" + kindAtV1(map, point[0], point[1]) + ")");
-      else if (!findPathV1(map, arrival, point)) problems.push(name + " " + point + " : pas de chemin à pied depuis l’arrivée");
+  // Every entry of the team (Calder and Dustwater have two) must reach every spot.
+  map.markers.humanArrival.forEach((_, index) => {
+    const at = markerV1(map, "humanArrival", index), arrival = tileAtV1(map, at.x, at.z);
+    if (!isWalkableV1(map, arrival[0], arrival[1])) { problems.push("arrivée des humains sur une tuile fermée"); return; }
+    for (const name of [...rules.pieces.map(piece => piece.marker), "radioMast", "extraction"]) {
+      for (const point of map.markers[name]) {
+        if (!isWalkableV1(map, point[0], point[1])) { if (!index) problems.push(name + " " + point + " : tuile fermée (" + kindAtV1(map, point[0], point[1]) + ")"); }
+        else if (!findPathV1(map, arrival, point)) problems.push(name + " " + point + " : pas de chemin à pied depuis l’arrivée " + (index + 1));
+      }
     }
-  }
+  });
+  const arrivals = rules.labels?.arrivals;
+  if (arrivals && arrivals.length !== map.markers.humanArrival.length) problems.push("une phrase d’arrivée par entrée attendue");
   const required = rules.team?.required ?? [];
   for (const role of required) if (!rules.roleOrder.includes(role)) problems.push("rôle inconnu : " + role);
   if (required.length > rules.teamSizeRange[0]) problems.push("plus de rôles imposés que de places dans la plus petite équipe");

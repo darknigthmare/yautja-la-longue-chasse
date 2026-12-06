@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** The Isles V1 · writes the prototype maps as data (app/game/data/islesMap*.json): the test island, and the maps of
- * the Chasse inversée on Verdant, Tallgrass, Saltmarsh and Hollowpine.
+ * the Chasse inversée on Verdant, Tallgrass, Saltmarsh and Hollowpine, and the two city maps of Calder (the docks) and Dustwater.
  * Deterministic: the same seed always gives the same rows. `--check` fails when the
  * committed JSON differs from what this script would write. */
 import {readFile, writeFile} from 'node:fs/promises';
@@ -374,8 +374,134 @@ function hollowpine() {
   return {id: 'isles-hollowpine-reverse-v1', name: 'Hollowpine · Chasse inversée', seed: 1620, relief: true, legend: usedLegend(g, LEGEND_ISLANDS), rows: rows(g), markers};
 }
 
+/** Tiles of the two city maps (step 6). Streets and quays are open ground; the buildings are columns the humans walk around and
+ * the hunter climbs, of the heights of the zone in the archipelago (Calder, Old Harbor; Dustwater, low and flat).
+ * Containers are stacked one or two high. */
+const LEGEND_CITY = {
+  '~': {kind: 'water', height: -1.2},
+  '=': {kind: 'road', height: 0},
+  '.': {kind: 'sand', height: 0},
+  ',': {kind: 'grass', height: 0},
+  'D': {kind: 'road', height: 0.5},
+  'R': {kind: 'rail', height: 0},
+  'c': {kind: 'crate', height: 1, ground: 'road'},
+  'k': {kind: 'building', height: 2.6},
+  'K': {kind: 'building', height: 5.2},
+  'S': {kind: 'wall', height: 4},
+  'B': {kind: 'building', height: 9},
+  'h': {kind: 'roof', height: 12},
+  'H': {kind: 'roof', height: 16},
+  'T': {kind: 'roof', height: 22},
+  'w': {kind: 'wall', height: 4.5},
+  'W': {kind: 'wall', height: 6},
+  'x': {kind: 'roof', height: 3.5},
+  'X': {kind: 'roof', height: 8},
+  'g': {kind: 'building', height: 2.6},
+  'P': {kind: 'pillar', height: 20},
+  'p': {kind: 'pillar', height: 10},
+  'q': {kind: 'pillar', height: 13},
+  'r': {kind: 'rock', height: 6},
+  'b': {kind: 'bush', height: 0, ground: 'sand'},
+  'y': {kind: 'cactus', height: 2.5, ground: 'sand'},
+};
+
+/** Calder · Les docks (ISLES_FICHES_MISSIONS §5; Old Harbor, zone 4.2 of ISLES_ARCHIPEL_ZONES §7): the harbour basin to the north
+ * with the pier of the launch and a moored ship, the quay and its cranes, a labyrinth of containers, brick warehouses, the
+ * harbour master's office, the port office, the guard post at the gate of the yard, a bar, and the fish market to the south. */
+function calder() {
+  const random = rng(4020);
+  const g = grid(96, 96, '=');
+  // The harbour basin and the east channel; the pier of the launch and the moored ship.
+  rect(g, 0, 0, 95, 12, '~'); rect(g, 88, 0, 95, 40, '~');
+  rect(g, 41, 1, 44, 12, '=');
+  rect(g, 60, 3, 80, 10, 'S'); rect(g, 61, 4, 79, 9, 'D'); rect(g, 74, 5, 78, 8, 'B'); rect(g, 69, 10, 70, 12, 'D');
+  // The quay (rows 13 to 18) with two gantry cranes whose legs stand on it.
+  for (const x of [20, 25, 30, 35]) { paint(g, x, 13, 'P'); paint(g, x, 18, 'P'); }
+  // The container yard: rows of containers in a brick pattern, one or two high, lanes of two tiles; some lanes are closed.
+  for (let row = 0; row < 7; row++) {
+    const z0 = 21 + row * 5;
+    for (let x0 = 3 + (row % 2) * 4; x0 + 4 <= 37; x0 += 8) rect(g, x0, z0, x0 + 5, z0 + 2, random() < 0.45 ? 'K' : 'k');
+    if (row < 6) for (let x0 = 7 + (row % 2) * 4; x0 + 1 <= 37; x0 += 16) if (random() < 0.6) rect(g, x0, z0 + 3, x0 + 1, z0 + 4, 'k');
+  }
+  // The fence of the yard with its gate, and the guard post.
+  for (let x = 1; x <= 39; x++) if (x < 30 || x > 34) paint(g, x, 57, 'S');
+  for (let z = 20; z <= 57; z++) paint(g, 39, z, z < 40 || z > 44 ? 'S' : '=');
+  rect(g, 35, 59, 37, 61, 'x');
+  // The harbour master's office and its tower, the port office, the brick warehouses.
+  rect(g, 47, 20, 52, 24, 'h'); paint(g, 52, 20, 'q');
+  rect(g, 55, 47, 60, 52, 'H');
+  rect(g, 56, 21, 68, 31, 'B'); rect(g, 72, 21, 85, 31, 'B'); rect(g, 72, 35, 85, 43, 'h');
+  // Brick blocks of Old Harbor around the market, with alleys.
+  rect(g, 64, 47, 74, 56, 'H'); rect(g, 78, 47, 94, 56, 'T'); rect(g, 77, 49, 77, 53, '=');
+  rect(g, 64, 70, 72, 80, 'h'); rect(g, 76, 70, 94, 80, 'H'); rect(g, 64, 84, 94, 94, 'h'); rect(g, 79, 84, 80, 94, '=');
+  rect(g, 1, 62, 16, 72, 'h'); rect(g, 1, 76, 16, 94, 'H'); rect(g, 8, 76, 9, 94, '=');
+  rect(g, 20, 62, 40, 66, 'B'); rect(g, 48, 62, 58, 66, 'B');
+  // The bar on the corner of the market street.
+  rect(g, 66, 60, 72, 64, 'X');
+  // The fish market: rows of stalls, open lanes between them.
+  for (let z = 72; z <= 90; z += 4) for (let x = 22; x <= 56; x += 5) { paint(g, x, z, 'c'); paint(g, x + 1, z, 'c'); }
+  // Bollards and coils along the quay.
+  scatter(g, random, 18, 'c', ['='], [4, 14, 86, 17]);
+  const markers = {
+    humanArrival: [[40, 92], [6, 23]],
+    yautjaDrop: [[91, 66]],
+    'piece:badge': [[57, 54], [38, 62], [20, 39]],
+    'piece:launchKey': [[49, 26], [69, 66], [70, 33]],
+    'piece:radio': [[22, 15], [55, 15], [65, 6]],
+    extraction: [[42, 2]],
+    radioMast: [[44, 15]],
+  };
+  clear(g, Object.values(markers).flat(), '=', ['c', 'k', 'K', 'S', 'P', 'B', 'h', 'H', 'T', 'x', 'X', 'q']);
+  return {id: 'isles-calder-docks-reverse-v1', name: 'Calder · Les docks · Chasse inversée', seed: 4020, legend: usedLegend(g, LEGEND_CITY), rows: rows(g), markers};
+}
+
+/** Dustwater · Le train (ISLES_FICHES_MISSIONS §5; Redmesa, zone 1S.3): the low mining town of the desert. The main street and
+ * its flat roofs joined over narrow alleys, the saloon, the bank, the sheriff's office, the church, the ore station with its
+ * water tower and switch cabin on the railway, the workers' town, the motel on the road east. */
+function dustwater() {
+  const random = rng(1830);
+  const g = grid(96, 96, '.');
+  // Mesas and scrub at the edges of the town.
+  for (const [x, z, rx, rz] of [[6, 6, 7, 5], [90, 90, 6, 7], [5, 92, 5, 4], [92, 70, 4, 6]]) ellipse(g, x, z, rx, rz, 'r', ['.']);
+  scatter(g, random, 120, 'b', ['.']); scatter(g, random, 70, 'y', ['.']);
+  // The railway (two tracks) and the ore station: platform, station, water tower, a string of empty wagons on the siding, switch cabin.
+  rect(g, 0, 13, 95, 14, 'R'); rect(g, 8, 10, 30, 10, 'R'); line(g, [[30, 10], [36, 13]], 1, 'R', ['.']);
+  rect(g, 10, 9, 28, 11, 'g'); for (let x = 13; x <= 28; x += 5) paint(g, x, 10, 'R');
+  rect(g, 30, 16, 62, 18, '=');
+  rect(g, 36, 19, 44, 24, 'W');
+  paint(g, 52, 21, 'p');
+  rect(g, 70, 9, 72, 11, 'x');
+  // The main street east-west, the road to the motel, the side streets.
+  rect(g, 4, 45, 95, 49, '='); rect(g, 46, 19, 49, 44, '='); rect(g, 46, 50, 49, 70, '=');
+  // North side of the main street: flat roofs side by side, narrow alleys between the lots.
+  const north = [[8, 13, 'w'], [16, 21, 'w'], [24, 33, 'w'], [36, 44, 'W'], [51, 56, 'w'], [58, 66, 'w'], [69, 75, 'w']];
+  for (const [a, b, c] of north) rect(g, a, 35, b, 43, c);
+  // South side: the bank, the store, the church and its steeple.
+  const south = [[8, 14, 'w'], [17, 22, 'w'], [25, 33, 'W'], [36, 44, 'w'], [51, 57, 'w'], [60, 64, 'w']];
+  for (const [a, b, c] of south) rect(g, a, 51, b, 59, c);
+  rect(g, 67, 51, 73, 60, 'X'); paint(g, 70, 51, 'q');
+  // The sheriff's car parked in front of the office.
+  rect(g, 60, 46, 62, 46, 'g');
+  // The workers' town: rows of barracks and the canteen.
+  for (let z = 68; z <= 84; z += 6) for (let x = 10; x <= 40; x += 8) rect(g, x, z, x + 5, z + 2, 'x');
+  rect(g, 56, 74, 64, 80, 'w');
+  // The motel, in an L along the road east.
+  rect(g, 80, 52, 92, 54, 'x'); rect(g, 90, 55, 92, 62, 'x');
+  const markers = {
+    humanArrival: [[10, 47], [86, 50]],
+    yautjaDrop: [[90, 5]],
+    'piece:switch': [[40, 25], [80, 13], [71, 12]],
+    'piece:locoKey': [[62, 44], [40, 44], [29, 50]],
+    'piece:radio': [[65, 44], [61, 47], [53, 22]],
+    extraction: [[34, 13]],
+    radioMast: [[40, 17]],
+  };
+  clear(g, Object.values(markers).flat(), '=', ['r', 'b', 'y', 'g', 'w', 'W', 'x', 'X', 'p', 'q']);
+  return {id: 'isles-dustwater-reverse-v1', name: 'Dustwater · Le train · Chasse inversée', seed: 1830, legend: usedLegend(g, LEGEND_CITY), rows: rows(g), markers};
+}
 const outputs = [['app/game/data/islesMapTestV1.json', testIsland()], ['app/game/data/islesMapVerdantV1.json', verdant()],
-  ['app/game/data/islesMapTallgrassV1.json', tallgrass()], ['app/game/data/islesMapSaltmarshV1.json', saltmarsh()], ['app/game/data/islesMapHollowpineV1.json', hollowpine()]];
+  ['app/game/data/islesMapTallgrassV1.json', tallgrass()], ['app/game/data/islesMapSaltmarshV1.json', saltmarsh()], ['app/game/data/islesMapHollowpineV1.json', hollowpine()],
+  ['app/game/data/islesMapCalderDocksV1.json', calder()], ['app/game/data/islesMapDustwaterV1.json', dustwater()]];
 let stale = false;
 for (const [file, map] of outputs) {
   const text = JSON.stringify(map, null, 1) + '\n';

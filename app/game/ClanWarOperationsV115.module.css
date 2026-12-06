@@ -210,3 +210,9 @@ button.cell{min-height:0;border-radius:0}button.cell:hover{background:#95826c}bu
 .root .tacticalPauseNotice{padding:9px 11px;margin:0 0 12px;border-inline-start:2px solid #e6b572;background:#3b2b1d70;color:#d9bd91;font-size:.71rem;line-height:1.6}
 
 .root .outerPhase>[data-war-outer-progress]{margin:0;font-size:.74rem;line-height:1.6;color:#bda98b}
+
+/* Real-time choice beside the grid (2026-12-06). */
+.realtimeChoice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.realtimeChoice [data-war-realtime-choice]{display:grid;gap:2px;text-align:left;max-width:320px}
+.realtimeChoice [data-war-realtime-choice] small{opacity:.8;font-size:.8em}
+.realtimeNote{margin:6px 0;font-size:.9em;opacity:.85}

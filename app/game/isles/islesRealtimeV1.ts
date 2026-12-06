@@ -61,7 +61,10 @@ export type IslesRealtimeMessageV1 =
    * whether it was a fault (a civilian), and the companions the killer saw in range with their distance in metres. */
   | {type: "trophy"; from: string; target: string; kind: "person" | "animal"; by: string; honor: number; fault: boolean; near: IslesTrophyNearV1[]}
   /** A phrase of the closed list (its id), never free text. */
-  | {type: "say"; from: string; phrase: string};
+  | {type: "say"; from: string; phrase: string}
+  /** A blow given to a shared boss (the commander of the siege of Ironhook, islesSiegeIronhookV1): each hunter's copy of the
+   * boss takes it after its own checks (boss under way, damage cap, rate). */
+  | {type: "bossHit"; from: string; boss: string; damage: number; weapon: "blade" | "plasma"; part?: string};
 
 export type IslesRoomMissionStatusV1 = "started" | "step" | "done" | "failed";
 const MISSION_STATUSES: readonly IslesRoomMissionStatusV1[] = ["started", "step", "done", "failed"];
@@ -110,6 +113,10 @@ export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: Is
     return near ? {type: "trophy", from, target: payload.target, kind: payload.kind, by: from, honor: payload.honor, fault: payload.fault, near} : null;
   }
   if (event === "say" && phraseOf(payload.phrase, rules.say)) return {type: "say", from, phrase: payload.phrase as string};
+  if (event === "bossHit" && text(payload.boss, 32) && finite(payload.damage, 1e4) && payload.damage > 0 && (payload.weapon === "blade" || payload.weapon === "plasma")
+    && (payload.part === undefined || text(payload.part, 32))) {
+    return {type: "bossHit", from, boss: payload.boss, damage: payload.damage, weapon: payload.weapon, ...(payload.part !== undefined ? {part: payload.part as string} : {})};
+  }
   return null;
 }
 

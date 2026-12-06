@@ -72,6 +72,9 @@ import {beginWarHeroActionV116,commandWarHeroActionV116,warHeroActionIssueV116,
 import type {WarHeroHunterV116} from "./systems/clanWarHeroContractV116";
 import type {GameSfxId,GameMusicContext} from "./sound";
 import styles from "./ClanWarOperationsV115.module.css";
+import type { SaveGame } from "./types";
+import { clanWarRealtimeChoiceForModeV1, clanWarRealtimeSeedV1, settleWarOperationRealtimeV115, type ClanWarRealtimeResultV1 } from "./systems/clanWarRealtimeChoiceV1";
+import { ClanWarRealtimeButtonV1, ClanWarRealtimeStageV1, type ClanWarRealtimeRunRequestV1 } from "./ClanWarRealtimeChoiceV1";
 
 const modeLabels: Record<WarMissionModeV115, string> = {
   assault: "Assaut latéral · déploiement AP", outer: "Mandats délégués · rapport différé",
@@ -89,7 +92,11 @@ const focusLabels: Record<OuterFocusV115, string> = {
 const formatTime = (seconds:number) => String(Math.floor(seconds / 60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
 type Props={rules:WarRulesV6;active?:boolean;
   /** Battle campaigns (clanWarConquestV1): preselected mode and a callback for each new mission report. */
-  initialMode?:WarMissionModeV115;onOutcome?:(report:WarMissionReportV115)=>void;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null;heroHunter?:WarHeroHunterV116|null;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void};
+  initialMode?:WarMissionModeV115;onOutcome?:(report:WarMissionReportV115)=>void;persist?:boolean;initialScenarioId?:WarSourceRtsScenarioIdV119|null;gauntletId?:string;holographic?:boolean;createSceneAudio?:()=>RecordedSceneAudioPort|null;heroHunter?:WarHeroHunterV116|null;
+  /** Campaign save: lets the hunter lead an assault/infiltration mandate in person (real-time choice). Absent → command only. */
+  fieldSave?:SaveGame|null;
+  /** Show the real-time choice on the active mission (default true). Conquest already offered it before launch. */
+  offerRealtime?:boolean;onHeroSound?:(sound:GameSfxId)=>void;onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void};
 
 const tacticalDirections = [
   { action: "up", label: "haut", dx: 0, dy: -1 },
@@ -119,7 +126,7 @@ function describeStealthNeighbors(
   }).join(", ");
 }
 
-export default function ClanWarOperationsV115({rules,initialMode,onOutcome,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange}:Props) {
+export default function ClanWarOperationsV115({rules,initialMode,onOutcome,active=true,persist=false,initialScenarioId=null,gauntletId="jungle-hunter",holographic=false,createSceneAudio,fieldSave=null,offerRealtime=true,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange}:Props) {
   const sourcePilotSiteId=(initialScenarioId==="W3-RTS05"||initialScenarioId==="W3-RTS06")?"W3-K13":
     (initialScenarioId==="W3-RTS03"||initialScenarioId==="W3-RTS04")?"W3-K07":"W3-K02";
   const [world,setWorld]=useState<WarOperationsStateV115>(()=>createWarOperationsV115(rules));
@@ -155,6 +162,8 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
   const [storageIssue,setStorageIssue]=useState(""),[message,setMessage]=useState("Choisissez votre théâtre, vos équipes, puis le type d'opération.");
   const [mode,setMode]=useState<WarMissionModeV115>(initialMode??(initialScenarioId?"rts":"assault")),[focus,setFocus]=useState<OuterFocusV115>("recon");
   const [nativeAction,setNativeAction]=useState(false);
+  // Real-time run of the active mission (launch-time choice, never stored); the grid field is frozen while it plays.
+  const [realtimeRun,setRealtimeRun]=useState<{missionId:string;request:ClanWarRealtimeRunRequestV1}|null>(null);
   const [targetId,setTargetId]=useState(initialScenarioId?
     rules.territories.find(item=>item.id===sourcePilotSiteId)?.id??rules.territories[1]?.id??"":
     rules.territories[1]?.id??"");
@@ -495,7 +504,7 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
     });
   }
   useEffect(()=>{
-    if(!active || !hydrated || blocked || commandPanel!==null || world.active?.mode!=="assault") return;
+    if(!active || !hydrated || blocked || commandPanel!==null || realtimeRun!==null || world.active?.mode!=="assault") return;
     const timer=window.setInterval(()=>{
       const state=worldRef.current;
       if(state.active?.mode==="assault") commit(stepAssaultV115(state,rules));
@@ -503,7 +512,7 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
     return ()=>window.clearInterval(timer);
     // The mission ID, not the actor positions, owns this timer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[active,hydrated,blocked,commandPanel,world.active?.id,world.active?.mode,rules,persist]);
+  },[active,hydrated,blocked,commandPanel,realtimeRun,world.active?.id,world.active?.mode,rules,persist]);
 
   useEffect(()=>{
     if(!active || !hydrated || blocked) return;
@@ -522,7 +531,7 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
   },[active,hydrated,blocked,rules,persist]);
 
   useEffect(()=>{
-    if(!active||!hydrated||blocked||commandPanel!==null||world.active?.mode!=="rts"||!world.active.rts?.realtime) return;
+    if(!active||!hydrated||blocked||commandPanel!==null||realtimeRun!==null||world.active?.mode!=="rts"||!world.active.rts?.realtime) return;
     const timer=window.setInterval(()=>{
       const state=worldRef.current;
       if(state.active?.mode==="rts"&&state.active.rts?.realtime) commit(stepWarRtsRealtimeV115(state,rules));
@@ -530,7 +539,7 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
     return ()=>window.clearInterval(timer);
     // The operation id owns this interval, not every actor's live position.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[active,hydrated,blocked,commandPanel,world.active?.id,world.active?.rts?.realtime,rules,persist]);
+  },[active,hydrated,blocked,commandPanel,realtimeRun,world.active?.id,world.active?.rts?.realtime,rules,persist]);
 
   const scenarioIssue=mode==="rts"&&rtsScenarioId!=="free"?
     warRtsScriptedEligibilityV119(rtsScenarioId,rules,targetId,
@@ -570,6 +579,18 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
     return()=>onHeroExitReadyChange?.(true);
   },[onHeroExitReadyChange,heroExitReadyV116]);
   const tacticalPauseNotice=current&&commandPanel!==null?<p className={styles.tacticalPauseNotice}>Terrain suspendu pendant la consultation. Les détachements distants, les renforts et les soins conservent leur délai.</p>:null;
+  const realtimeChoice=offerRealtime&&current&&!current.hero?clanWarRealtimeChoiceForModeV1("v115-"+current.mode):null;
+  function openRealtime(){
+    if(!current||!realtimeChoice||blocked||!active)return;
+    const site=rules.territories.find(item=>item.id===current.targetId);
+    setRealtimeRun({missionId:current.id,request:{choice:realtimeChoice,seed:clanWarRealtimeSeedV1(current.id),
+      regionName:site?.name??current.targetId,enemyClanName:"adverse",biome:"temperate",save:fieldSave}});
+  }
+  function finishRealtime(result:ClanWarRealtimeResultV1){
+    const run=realtimeRun;setRealtimeRun(null);
+    if(!run||worldRef.current.active?.id!==run.missionId){setMessage("Le mandat a changé pendant l’action : résultat temps réel ignoré.");return;}
+    commit(settleWarOperationRealtimeV115(worldRef.current,rules,result,run.request.choice.via));
+  }
   const assault=current?.mode==="assault"?current.assault:undefined;
   const stealth=current?.mode==="stealth"&&!current.hero?current.stealth:undefined;
   const rts=current?.mode==="rts"?current.rts:undefined;
@@ -720,7 +741,12 @@ export default function ClanWarOperationsV115({rules,initialMode,onOutcome,activ
     {current && <section className={styles.battle} aria-label="Mission jouable active" data-mode={current.mode}>
       <div className={styles.battleHeader}><div><span className={styles.overline}>{current.id} · {current.targetId} · action {current.tick}</span>
         <h4>{modeLabels[current.mode]}</h4></div>
-        <button type="button" disabled={blocked} onClick={retreatCurrentV116}>Ordonner le repli</button></div>
+        <div className={styles.realtimeChoice} data-war-realtime-offer={realtimeChoice?.via??"none"}>
+          <ClanWarRealtimeButtonV1 choice={realtimeChoice} save={fieldSave} disabled={blocked||!active||realtimeRun!==null} onPick={openRealtime}/>
+          <button type="button" disabled={blocked||realtimeRun!==null} onClick={retreatCurrentV116}>Ordonner le repli</button></div></div>
+      <ClanWarRealtimeStageV1 request={realtimeRun?.request??null} onComplete={finishRealtime} onExit={()=>setRealtimeRun(null)}/>
+      {realtimeChoice&&!realtimeRun&&<p className={styles.realtimeNote}>Deux façons de jouer ce mandat : la grille ci-dessous (version d’origine) ou {realtimeChoice.via==="field"?"votre chasseur sur le terrain":"le commandement en temps réel"}. Le rapport est consigné de la même manière.</p>}
+      {realtimeRun&&<p role="status" className={styles.realtimeNote} data-war-realtime-active>Mandat en cours en temps réel : la grille est suspendue jusqu’au rapport.</p>}
       <div className={styles.combatReadout} aria-label="État actuel du champ de bataille">
         {assault&&<><span>Bastion <strong>{assault.ownBase}</strong></span><span>Déploiement <strong>{Math.floor(assault.ap)} AP</strong></span><span>Front adverse <strong>{assault.rivalBase}</strong></span></>}
         {stealth&&<><span>Alerte <strong>{stealth.alarm}</strong></span><span>Énergie <strong>{stealth.energy}</strong></span><span>Relais <strong>{stealth.sabotaged?"Neutralisé":"Actif"}</strong></span></>}

@@ -28,6 +28,8 @@ import {
  *   assault  scan batteries → break the garrison (hunt) → war-captain → extract
  *   front    scan the line  → kill successive waves (hunt) → champion → extract
  *   stealth  scan sentries  → sabotage beacons (recover)  → warden    → extract
+ *   raid     scan the target → strike two caches (recover) → post chief → extract before the deadline
+ *            (the V114 « opération détachée » led in person — 2026-12-06 request; see raidModes)
  *
  * Pure and deterministic: no Canvas, React, clock or `Math.random`. Not
  * thread-affine. Results are memoised so the level object identity (which the
@@ -54,11 +56,11 @@ import {
  * render(<HuntCanvas mission={mission} customLevel={level} ... />);
  */
 
-export type ClanWarFieldActionKindV1 = "assault" | "front" | "stealth";
+export type ClanWarFieldActionKindV1 = "assault" | "front" | "stealth" | "raid";
 export type ClanWarFieldActionOutcomeV1 = "victory" | "defeat" | "retreat";
 export type ClanWarFieldActionHostKeyV1 = "jungle" | "ice" | "volcano";
 
-export const CLAN_WAR_FIELD_ACTION_KINDS_V1: readonly ClanWarFieldActionKindV1[] = ["assault", "front", "stealth"];
+export const CLAN_WAR_FIELD_ACTION_KINDS_V1: readonly ClanWarFieldActionKindV1[] = ["assault", "front", "stealth", "raid"];
 
 export interface ClanWarFieldActionInputV1 {
   kind: ClanWarFieldActionKindV1;
@@ -68,6 +70,8 @@ export interface ClanWarFieldActionInputV1 {
   regionName: string;
   /** Conquest region biome hint ("volcanic", "tundra"…); unknown or absent → the data file's default host. */
   biome?: string;
+  /** Mandate threat (1-based, the V114 template's `threat`); only a raid uses it, to pick its deadline. Defaults to 1. */
+  threat?: number;
 }
 
 /** Text shown on the diegetic briefing slate before insertion. */
@@ -88,6 +92,8 @@ export interface ClanWarFieldActionBriefingV1 {
   enemyCount: number;
   success: string;
   failureHint: string;
+  /** Label of the insertion button (data `launchLabel`, or the generic « Mener soi-même »). */
+  launchLabel: string;
 }
 
 export interface ClanWarFieldActionV1 {
@@ -99,7 +105,34 @@ export interface ClanWarFieldActionV1 {
   segmentIds: readonly string[];
   /** Detection alarm of this action with its texts filled in, or null when the kind has none. */
   alarm: ClanWarFieldActionAlarmConfigV1 | null;
+  /** Extraction deadline of this action (raid only) with its texts filled in, or null. */
+  deadline: ClanWarFieldActionDeadlineConfigV1 | null;
 }
+
+/** Phases of a raid's extraction deadline. `expired` is terminal. */
+export type ClanWarFieldActionDeadlinePhaseV1 = "running" | "warning" | "expired";
+export type ClanWarFieldActionDeadlineEventV1 = "warning" | "expired";
+/** Raw deadline table of a kind (`kinds.<kind>.deadline` in the data file). */
+export interface ClanWarFieldActionDeadlineDataV1 {
+  /** Seconds to strike and extract, indexed by mandate threat − 1. */
+  secondsByThreat: number[];
+  /** The clock turns to a warning when this many seconds are left. */
+  warningSeconds: number;
+  /** War outcome forced when the clock runs out before extraction. */
+  consequence: "retreat" | "defeat";
+  dishonour: number;
+  /** `GameSfxId` played at the warning; "" for none. */
+  sound: string;
+  texts: { clockTitle: string; clockDetail: string; warningTitle: string; warningDetail: string;
+    expiredTitle: string; expiredDetail: string; expiredDebrief: string };
+}
+/** Deadline of one action: the data table resolved for its threat. */
+export interface ClanWarFieldActionDeadlineConfigV1 extends Omit<ClanWarFieldActionDeadlineDataV1, "secondsByThreat"> {
+  seconds: number;
+}
+/** Deadline state; plain data. Never mutated by this module. */
+export interface ClanWarFieldActionDeadlineStateV1 { phase: ClanWarFieldActionDeadlinePhaseV1; remainingSeconds: number }
+export interface ClanWarFieldActionDeadlineHudV1 { phase: ClanWarFieldActionDeadlinePhaseV1; title: string; detail: string; seconds: number }
 
 /** Phases of the detection alarm. `lockdown` is terminal. */
 export type ClanWarFieldActionAlarmPhaseV1 = "quiet" | "spotted" | "alarm" | "lockdown";
@@ -159,6 +192,8 @@ export interface ClanWarFieldActionResultV1 {
   dishonour: number;
   /** True when the alarm countdown, not the player, ended the run. */
   lockdown: boolean;
+  /** Present (true) only when a raid's extraction deadline, not the player, ended the run. */
+  expired?: true;
 }
 
 // --- data shapes -----------------------------------------------------------
@@ -198,9 +233,11 @@ interface KindData {
   parTimeSeconds: number; threatLevel: number; objectives: KindObjective[]; waves: KindWave[];
   slots: string[][]; arenas: string[];
   alarm?: ClanWarFieldActionAlarmConfigV1;
+  deadline?: ClanWarFieldActionDeadlineDataV1;
+  launchLabel?: string;
 }
 interface FieldActionData {
-  version: number; defaultHost: string; modeKinds: Record<string, string>; biomeHosts: Record<string, string>;
+  version: number; defaultHost: string; modeKinds: Record<string, string>; raidModes?: Record<string, string>; biomeHosts: Record<string, string>;
   hosts: Record<string, HostData>;
   layout: { leadWidth: number; spawnX: number; tailWidth: number; extractionInset: number; platformHeight: number;
     coverJitter: number; trapDrop: number; scanPerch: { y: number; width: number; clearance: number } };
@@ -217,6 +254,8 @@ const OBJECTIVE_KINDS: readonly string[] = ["scan", "hunt", "recover", "boss", "
 const ROLES = ["light", "fast", "heavy"] as const;
 const ALARM_TEXT_KEYS = ["spottedTitle", "spottedDetail", "alarmTitle", "alarmDetail", "hidingDetail", "stoodDown",
   "lockdownTitle", "lockdownDetail", "lockdownDebrief"] as const;
+const DEADLINE_TEXT_KEYS = ["clockTitle", "clockDetail", "warningTitle", "warningDetail", "expiredTitle", "expiredDetail",
+  "expiredDebrief"] as const;
 const HOST_KEYS: readonly ClanWarFieldActionHostKeyV1[] = ["jungle", "ice", "volcano"];
 const num = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 const text = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
@@ -261,6 +300,9 @@ export function validateClanWarFieldActionDataV1(input: unknown): readonly strin
     }
     for (const [mode, kind] of Object.entries(data.modeKinds ?? {})) {
       if (!CLAN_WAR_FIELD_ACTION_KINDS_V1.includes(kind as ClanWarFieldActionKindV1)) errors.push(`mode ${mode} maps to an unknown kind`);
+    }
+    for (const [mode, kind] of Object.entries(data.raidModes ?? {})) {
+      if (kind !== "raid") errors.push(`raid mode ${mode} maps to an unknown kind`);
     }
     const layout = data.layout;
     if (!layout || ![layout.leadWidth, layout.spawnX, layout.tailWidth, layout.extractionInset, layout.platformHeight,
@@ -362,6 +404,20 @@ export function validateClanWarFieldActionDataV1(input: unknown): readonly strin
         }
         for (const key of ALARM_TEXT_KEYS) if (!text(alarm?.texts?.[key])) errors.push(`kind ${kind} alarm lacks ${key}`);
       }
+      const deadline = entry.deadline;
+      if (deadline !== undefined) {
+        const table = deadline?.secondsByThreat;
+        if (!Array.isArray(table) || table.length === 0 || !table.every((value) => num(value) && value > 0) ||
+          !num(deadline.warningSeconds) || !(deadline.warningSeconds > 0) || !table.every((value) => value > deadline.warningSeconds)) {
+          errors.push(`kind ${kind} deadline timing is invalid`);
+        }
+        if (!["retreat", "defeat"].includes(deadline?.consequence)) errors.push(`kind ${kind} deadline consequence must be retreat or defeat`);
+        if (!Number.isInteger(deadline?.dishonour) || deadline.dishonour < 0 || typeof deadline?.sound !== "string") {
+          errors.push(`kind ${kind} deadline dishonour or sound is invalid`);
+        }
+        for (const key of DEADLINE_TEXT_KEYS) if (!text(deadline?.texts?.[key])) errors.push(`kind ${kind} deadline lacks ${key}`);
+      }
+      if (entry.launchLabel !== undefined && !text(entry.launchLabel)) errors.push(`kind ${kind} launchLabel is empty`);
       for (const id of entry.arenas ?? []) {
         if (segments[id] && segments[id].width < 640) errors.push(`kind ${kind} arena ${id} is narrower than 640`);
         if (segments[id]?.hazards?.length) errors.push(`kind ${kind} arena ${id} must not carry hazards`);
@@ -386,7 +442,7 @@ function mulberry32(seed: number): () => number {
   };
 }
 const foldSeed = (seed: number): number => (Number.isFinite(seed) ? Math.floor(seed) >>> 0 : 0);
-const KIND_SALT: Record<ClanWarFieldActionKindV1, number> = { assault: 0x41a7, front: 0x9e37, stealth: 0x5bd1 };
+const KIND_SALT: Record<ClanWarFieldActionKindV1, number> = { assault: 0x41a7, front: 0x9e37, stealth: 0x5bd1, raid: 0x2c6b };
 const fill = (template: string, values: Record<string, string>): string =>
   template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
 const cleanName = (value: unknown, fallback: string): string => {
@@ -418,6 +474,19 @@ export function clanWarFieldActionKindForModeV1(modeId: string): ClanWarFieldAct
   const table = CLAN_WAR_FIELD_ACTION_DATA_V1.modeKinds;
   return typeof modeId === "string" && Object.prototype.hasOwnProperty.call(table, modeId)
     ? table[modeId] as ClanWarFieldActionKindV1 : null;
+}
+
+/**
+ * Field-action kind that plays a detached operation (`data.raidModes`, e.g. "v114-dispatch") in person,
+ * or null. Kept apart from {@link clanWarFieldActionKindForModeV1}: the dispatch screen offers the raid
+ * next to « Envoyer le détachement », not through the generic « Mener soi-même / Commander » choice.
+ *
+ * @example
+ * clanWarFieldActionRaidKindForModeV1("v114-dispatch") // "raid"
+ */
+export function clanWarFieldActionRaidKindForModeV1(modeId: string): "raid" | null {
+  const table = CLAN_WAR_FIELD_ACTION_DATA_V1.raidModes ?? {};
+  return typeof modeId === "string" && Object.prototype.hasOwnProperty.call(table, modeId) && table[modeId] === "raid" ? "raid" : null;
 }
 
 /**
@@ -535,6 +604,67 @@ export function clanWarFieldActionResultV1(
     return { outcome: config.consequence, dishonour: config.dishonour, lockdown: true };
   }
   return { outcome, dishonour: 0, lockdown: false };
+}
+
+// --- raid extraction deadline ---------------------------------------------
+
+/** Explicit transition table of the deadline; {@link stepClanWarFieldActionDeadlineV1} takes no other edge. */
+export const CLAN_WAR_FIELD_ACTION_DEADLINE_TRANSITIONS_V1: Readonly<Record<ClanWarFieldActionDeadlinePhaseV1,
+  readonly ClanWarFieldActionDeadlinePhaseV1[]>> = {
+  running: ["warning", "expired"],
+  warning: ["expired"],
+  expired: [],
+};
+
+/** A full clock for the action's deadline. */
+export function createClanWarFieldActionDeadlineV1(config: ClanWarFieldActionDeadlineConfigV1): ClanWarFieldActionDeadlineStateV1 {
+  return { phase: config.seconds <= config.warningSeconds ? "warning" : "running", remainingSeconds: config.seconds };
+}
+
+/**
+ * Advance the raid clock by `deltaSeconds` of play (the host feeds the hunt's own simulation time and
+ * must not step while the hunt is paused). Pure; a non-finite or non-positive delta is ignored.
+ *
+ * @example
+ * const { state, event } = stepClanWarFieldActionDeadlineV1(clock, action.deadline!, 0.2);
+ * if (event === "expired") abortHunt();
+ */
+export function stepClanWarFieldActionDeadlineV1(
+  state: ClanWarFieldActionDeadlineStateV1, config: ClanWarFieldActionDeadlineConfigV1, deltaSeconds: number,
+): { state: ClanWarFieldActionDeadlineStateV1; event: ClanWarFieldActionDeadlineEventV1 | null } {
+  if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0 || state.phase === "expired") return { state, event: null };
+  const remainingSeconds = state.remainingSeconds - deltaSeconds;
+  if (remainingSeconds <= 0) return { state: { phase: "expired", remainingSeconds: 0 }, event: "expired" };
+  if (state.phase === "running" && remainingSeconds <= config.warningSeconds) {
+    return { state: { phase: "warning", remainingSeconds }, event: "warning" };
+  }
+  return { state: { ...state, remainingSeconds }, event: null };
+}
+
+/** HUD line of the raid clock, in French whole seconds. */
+export function clanWarFieldActionDeadlineHudV1(
+  state: ClanWarFieldActionDeadlineStateV1, config: ClanWarFieldActionDeadlineConfigV1,
+): ClanWarFieldActionDeadlineHudV1 {
+  const seconds = Math.max(0, Math.ceil(state.remainingSeconds));
+  const t = config.texts;
+  const [title, detail] = state.phase === "expired" ? [t.expiredTitle, t.expiredDetail]
+    : state.phase === "warning" ? [t.warningTitle, t.warningDetail] : [t.clockTitle, t.clockDetail];
+  return { phase: state.phase, title, detail: fill(detail, { seconds: String(seconds) }), seconds };
+}
+
+/**
+ * Apply a raid deadline to a field-action result: an expired clock replaces any result but an extracted
+ * success with the deadline's consequence; otherwise the result is returned unchanged.
+ *
+ * @example
+ * clanWarFieldActionDeadlineResultV1(result, clock, action.deadline) // { outcome: "defeat", dishonour: 0, lockdown: false, expired: true }
+ */
+export function clanWarFieldActionDeadlineResultV1(
+  result: ClanWarFieldActionResultV1, state: ClanWarFieldActionDeadlineStateV1 | null | undefined,
+  config: ClanWarFieldActionDeadlineConfigV1 | null | undefined,
+): ClanWarFieldActionResultV1 {
+  if (!config || state?.phase !== "expired" || result.outcome === "victory") return result;
+  return { outcome: config.consequence, dishonour: Math.max(result.dishonour, config.dishonour), lockdown: result.lockdown, expired: true };
 }
 
 // --- level assembly --------------------------------------------------------
@@ -733,7 +863,9 @@ export function createClanWarFieldActionV1(input: ClanWarFieldActionInputV1): Cl
   const hostKey = clanWarFieldActionHostForBiomeV1(input.biome);
   const clan = cleanName(input.enemyClanName, "rival");
   const region = cleanName(input.regionName, "du secteur");
-  const cacheKey = JSON.stringify([kind, hostKey, seed, clan, region]);
+  const threatTable = data.kinds[kind].deadline?.secondsByThreat ?? [];
+  const threatIndex = Number.isFinite(input.threat) ? Math.max(0, Math.min(threatTable.length - 1, Math.floor(input.threat as number) - 1)) : 0;
+  const cacheKey = JSON.stringify([kind, hostKey, seed, clan, region, threatIndex]);
   const cached = actionCache.get(cacheKey);
   if (cached) return cached;
 
@@ -794,6 +926,7 @@ export function createClanWarFieldActionV1(input: ClanWarFieldActionInputV1): Cl
     parTimeSeconds: kindData.parTimeSeconds, threatLevel: kindData.threatLevel,
     enemyCount: enemyWaves.reduce((total, wave) => total + wave.count, 0),
     success: mission.debrief.success, failureHint: mission.debrief.failureHint,
+    launchLabel: kindData.launchLabel ?? "Mener soi-même · insertion",
   };
   const alarmTexts = kindData.alarm?.texts;
   const alarm: ClanWarFieldActionAlarmConfigV1 | null = kindData.alarm && alarmTexts ? {
@@ -801,5 +934,12 @@ export function createClanWarFieldActionV1(input: ClanWarFieldActionInputV1): Cl
     // `{seconds}` is unknown here and stays for clanWarFieldActionAlarmHudV1 to fill.
     texts: Object.fromEntries(ALARM_TEXT_KEYS.map((key) => [key, fill(alarmTexts[key], values)])) as ClanWarFieldActionAlarmConfigV1["texts"],
   } : null;
-  return remember(actionCache, cacheKey, { mission, level, briefing, hostKey, segmentIds, alarm });
+  const deadlineData = kindData.deadline;
+  const deadline: ClanWarFieldActionDeadlineConfigV1 | null = deadlineData ? {
+    seconds: deadlineData.secondsByThreat[threatIndex], warningSeconds: deadlineData.warningSeconds,
+    consequence: deadlineData.consequence, dishonour: deadlineData.dishonour, sound: deadlineData.sound,
+    // `{seconds}` stays for clanWarFieldActionDeadlineHudV1 to fill.
+    texts: Object.fromEntries(DEADLINE_TEXT_KEYS.map((key) => [key, fill(deadlineData.texts[key], values)])) as ClanWarFieldActionDeadlineConfigV1["texts"],
+  } : null;
+  return remember(actionCache, cacheKey, { mission, level, briefing, hostKey, segmentIds, alarm, deadline });
 }

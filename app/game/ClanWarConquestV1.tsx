@@ -33,7 +33,7 @@ import {
   conquestHuntMissionIdV1, conquestOutcomeFromHuntV1, conquestOutcomeFromPitV1, conquestOutcomeFromSiegeV1, conquestOffersCommandV1, conquestOutcomeFromCommandV1,
   conquestOutcomeFromV114V1, conquestOutcomeFromV115V1, conquestPointSeedV1, conquestTheatreOutcomeV1,
   conquestTheatreSiteNameV1, conquestV114TemplateV1, createConquestTheatreV1, queueConquestEvacuationV1,
-  resolveConquestDispatchV1, type ConquestTheatreKindV1, type ConquestTheatreV1,
+  conquestOutcomeFromRaidV1, conquestRaidThreatV1, resolveConquestDispatchV1, type ConquestTheatreKindV1, type ConquestTheatreV1,
 } from "./systems/clanWarConquestTheatreV1";
 import { queuePreparedWarAssaultV106 } from "./systems/clanWarAssaultV106";
 import {
@@ -46,7 +46,7 @@ import type { WarMissionModeV115 } from "./systems/clanWarOperationsV115";
 import type { PitNarrativeResultInput } from "./systems/pitNarrativeTrialsV57";
 import type { PitVersusFighterId } from "./systems/pitRosterExpansion";
 import type { PitArenaId } from "./systems/pitCombat";
-import { clanWarFieldActionKindForModeV1 } from "./systems/clanWarFieldActionV1";
+import { clanWarFieldActionKindForModeV1, clanWarFieldActionRaidKindForModeV1 } from "./systems/clanWarFieldActionV1";
 import type { MissionResult } from "./types";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
@@ -267,10 +267,13 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
   // Assault, front and infiltration points: the hunter can lead the action in person (hunt engine) or command the original version.
   const fieldKind = clanWarFieldActionKindForModeV1(mode.id);
   const [fieldChoice, setFieldChoice] = useState<"field" | "command" | null>(null);
+  // Detached operation: « Mener le raid » (field-action raid) beside « Envoyer le détachement »; never while a detachment is en route.
+  const raidKind = clanWarFieldActionRaidKindForModeV1(mode.id);
+  const [raid, setRaid] = useState(false);
   const choosingField = fieldKind !== null && fieldChoice === null && !outcome;
   const choosing = (offersCommand && rtsChoice === null && !outcome) || choosingField;
   const launcher: ConquestLauncherV1 = offersCommand && rtsChoice === "command" ? "command"
-    : fieldKind !== null && fieldChoice === "field" ? "field" : mode.launcher;
+    : (fieldKind !== null && fieldChoice === "field") || (raidKind !== null && raid) ? "field" : mode.launcher;
   const seed = conquestPointSeedV1(campaign.entropy, point);
   const fullScreen = !outcome && !choosing && (launcher === "hunt" || launcher === "pit" || launcher === "field");
   const conclusion = <div className={styles.conclusion} data-conquest-outcome={outcome ?? "pending"}>
@@ -292,6 +295,10 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
         <small>La version d’origine : ordres donnés depuis le poste, {mode.label}.</small></button>
     </div>
   </div>;
+  else if (launcher === "field" && raid && raidKind) body = <Suspense fallback={<p role="status">Le détachement embarque…</p>}>
+    <ClanWarFieldActionV1 kind={raidKind} seed={seed} regionName={region.name} enemyClanName={clan.name} biome={biome} save={save}
+      threat={conquestRaidThreatV1(mode.id, point.difficulty)} encounterRun={point.attempts}
+      onComplete={result => onConclude(conquestOutcomeFromRaidV1(result))} onExit={() => setRaid(false)}/></Suspense>;
   else if (launcher === "field" && fieldKind) body = <Suspense fallback={<p role="status">Insertion sur le terrain…</p>}>
     <ClanWarFieldActionV1 kind={fieldKind} seed={seed} regionName={region.name} enemyClanName={clan.name} biome={biome} save={save}
       encounterRun={point.attempts} onComplete={result => onConclude(result.outcome)} onExit={() => setFieldChoice(null)}/></Suspense>;
@@ -308,9 +315,10 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
     <ClanWarCommandV1 seed={seed} regionName={region.name} enemyClanName={clan.name}
       onComplete={result => onConclude(conquestOutcomeFromCommandV1(result))} onExit={() => setRtsChoice(null)}/></Suspense>;
   else if (launcher === "v114") body = <V114Mission engine={mode.engine as "line" | "stealth" | "rts"} difficulty={point.difficulty} seed={seed} active={active && !outcome} onConclude={onConclude}/>;
-  else if (launcher === "dispatch") body = <DispatchMission campaign={campaign} point={point} seed={seed} onConclude={onConclude} onPersist={onPersist}/>;
+  else if (launcher === "dispatch") body = <DispatchMission campaign={campaign} point={point} seed={seed} onConclude={onConclude} onPersist={onPersist}
+    onRaid={raidKind && !outcome ? () => setRaid(true) : undefined}/>;
   else if (launcher === "v115") body = <Suspense fallback={<p role="status">Ouverture du poste d’opérations…</p>}>
-    <ClanWarOperationsV115 rules={DEFAULT_WAR_RULES_V6} persist={false} active={active && !outcome} initialMode={mode.engine as WarMissionModeV115}
+    <ClanWarOperationsV115 rules={DEFAULT_WAR_RULES_V6} persist={false} offerRealtime={false} active={active && !outcome} initialMode={mode.engine as WarMissionModeV115}
       onOutcome={report => onConclude(conquestOutcomeFromV115V1(report))}/></Suspense>;
   else if (launcher === "theatre") body = <TheatreMission kind={mode.engine as ConquestTheatreKindV1} seed={seed} active={active && !outcome} onConclude={onConclude}/>;
   else if (launcher === "siege") body = <Suspense fallback={<p role="status">Préparation du siège…</p>}>
@@ -379,13 +387,18 @@ function V114Mission({ engine, difficulty, seed, active, onConclude }: { engine:
   </div>;
 }
 
-function DispatchMission({ campaign, point, seed, onConclude, onPersist }: { campaign: ConquestCampaignV1; point: ConquestPointV1; seed: number; onConclude: (o: ConquestOutcomeV1) => void; onPersist: (next: ConquestCampaignV1) => Promise<boolean> }) {
+function DispatchMission({ campaign, point, seed, onConclude, onPersist, onRaid }: { campaign: ConquestCampaignV1; point: ConquestPointV1; seed: number; onConclude: (o: ConquestOutcomeV1) => void; onPersist: (next: ConquestCampaignV1) => Promise<boolean>; onRaid?: () => void }) {
   const [now, setNow] = useState(0);
   useEffect(() => { const refresh = () => setNow(Date.now()); const first = window.setTimeout(refresh, 0); const timer = window.setInterval(refresh, 1000); return () => { window.clearTimeout(first); window.clearInterval(timer); }; }, []);
   const template = conquestV114TemplateV1(point.modeId, point.difficulty);
   const duration = conquestDispatchDurationV1(point.modeId, point.difficulty);
-  if (!point.dispatch) return <div className={styles.panel}><p>{template?.briefing}</p><p>Un détachement part sans vous ; son rapport arrive après {Math.ceil(duration / 1000)} s. Vous pouvez quitter la table et revenir.</p>
-    <button type="button" data-conquest-dispatch onClick={() => { const update = startConquestDispatchV1(campaign, point.id, wallClock(), duration); if (update.accepted) void onPersist(update.campaign); }}>Envoyer le détachement</button></div>;
+  if (!point.dispatch) return <div className={styles.panel} data-conquest-dispatch-choice role="group" aria-label="Façon de mener l’opération détachée"><p>{template?.briefing}</p>
+    <div style={{ display: "grid", gridTemplateColumns: onRaid ? "repeat(2, minmax(0, 1fr))" : "1fr", gap: 12 }}>
+      <button type="button" data-conquest-dispatch style={RTS_CHOICE_BUTTON} onClick={() => { const update = startConquestDispatchV1(campaign, point.id, wallClock(), duration); if (update.accepted) void onPersist(update.campaign); }}>
+        <strong>Envoyer le détachement</strong><small>Il part sans vous ; son rapport arrive après {Math.ceil(duration / 1000)} s. Vous pouvez quitter la table et revenir.</small></button>
+      {onRaid && <button type="button" data-conquest-raid style={RTS_CHOICE_BUTTON} onClick={onRaid}>
+        <strong>Mener le raid</strong><small>Vous prenez la tête du détachement, en temps réel : reconnaître, frapper la cible, puis regagner l’extraction avant la relève.</small></button>}
+    </div></div>;
   const left = point.dispatch.dueAt - now;
   return <div className={styles.panel}><p>Détachement en route · {template?.title}</p>
     <p role="status">{now === 0 ? "…" : left > 0 ? `Rapport attendu dans ${Math.ceil(left / 1000)} s.` : "Le rapport est arrivé."}</p>

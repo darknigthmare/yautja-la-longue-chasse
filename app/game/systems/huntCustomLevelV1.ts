@@ -1,3 +1,4 @@
+import { ecologyV8EnemyForId } from "../ecologyV8";
 import type { BiomeId, ExplorationProgress, MissionId } from "../types";
 import { applyExplorationWorld } from "./explorationRegions";
 import {
@@ -8,16 +9,24 @@ import {
   validateWorldBlueprint,
   worldBlueprintFor,
   type WorldBlueprint,
+  type WorldPlatform,
 } from "./worldBlueprints";
 
 /**
  * Custom hunt levels (V1): host authored terrain in the side-view hunt runtime
  * (`HuntCanvas`) without widening the closed `MissionId` / `BiomeId` unions.
  *
- * The host `MissionDefinition` stays the single source of enemy waves, boss,
- * objectives, honour rules and text. A custom level replaces ONLY the world
+ * The host `MissionDefinition` stays the single source of enemy waves, boss
+ * mechanics, objectives and honour rules. A custom level replaces the world
  * blueprint, and therefore everything the runtime derives from it (scan,
- * recovery and checkpoint positions, boss patrol, extraction corridor).
+ * recovery and checkpoint positions, boss patrol, extraction corridor), and
+ * may additionally declare (V1 engine extensions, all optional):
+ * - `world.minY` (down to -1440): a taller world with a vertically following camera;
+ * - `world.pits`: real floor gaps the hunter falls into (damage, return to the lip);
+ * - `world.covers[].solid`: covers that block movement and can be stood on;
+ * - `roster`: ecology V8 species for named waves and for the boss (preloaded);
+ * - `backdrop`: a named backdrop variant, optionally drawn from an image file;
+ * - `text`: replacements for host-mechanic lines that name the host's place.
  *
  * Nothing here depends on Canvas, React or browser globals. Every function is
  * pure and safe to call from tests, workers or save validation. Not
@@ -33,6 +42,14 @@ import {
 export const HUNT_CUSTOM_LEVEL_VIEW_WIDTH_V1 = 1280;
 export const HUNT_CUSTOM_LEVEL_HEIGHT_V1 = 720;
 export const HUNT_CUSTOM_LEVEL_FLOOR_Y_V1 = 624;
+/** Highest ceiling a hosted level may declare (`world.minY`): two extra screens above the view. */
+export const HUNT_CUSTOM_LEVEL_MIN_Y_V1 = -1440;
+/** A pit must be wider than the hunter body (72) with room to drop in. */
+export const HUNT_CUSTOM_LEVEL_MIN_PIT_WIDTH_V1 = 120;
+/** Clearance kept free of pits around the spawn and the extraction point. */
+export const HUNT_CUSTOM_LEVEL_PIT_CLEARANCE_V1 = 120;
+/** Suffix of the solid platform the runtime derives from a `solid` cover. */
+export const HUNT_CUSTOM_COVER_BLOCK_SUFFIX_V1 = "--cover-block";
 /** Widest boss body the runtime can produce still needs both patrol margins. */
 export const HUNT_CUSTOM_LEVEL_MIN_BOSS_ARENA_WIDTH_V1 = 640;
 /** `spawn.x + 950 .. bossArena.x - 200` is the insertion patrol corridor. */
@@ -42,8 +59,15 @@ export const HUNT_CUSTOM_LEVEL_MAX_ID_LENGTH_V1 = 64;
 const SPAWN_BODY = { width: 72, height: 116 } as const;
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** Procedural backdrops a custom level may request instead of the mission's sky. */
-export type HuntCustomBackdropVariantV1 = "ship-hull";
+/** Backdrops a custom level may request instead of the mission's sky and panorama. */
+export const HUNT_CUSTOM_BACKDROP_VARIANTS_V1 = [
+  "ship-hull", "high-massif", "ash-plain", "pillar-forest", "dune-sea", "shore-cliffs",
+] as const;
+export type HuntCustomBackdropVariantV1 = (typeof HUNT_CUSTOM_BACKDROP_VARIANTS_V1)[number];
+/** Palette keys: ship-hull uses bulkhead/rib/conduit/emergency, open-air variants sky/far/near/accent. */
+export const HUNT_CUSTOM_BACKDROP_PALETTE_KEYS_V1 = [
+  "bulkhead", "rib", "conduit", "emergency", "sky", "far", "near", "accent",
+] as const;
 
 /** Optional CSS hex colours (`#rrggbb`) overriding a backdrop variant's defaults. */
 export interface HuntCustomBackdropPaletteV1 {
@@ -51,11 +75,46 @@ export interface HuntCustomBackdropPaletteV1 {
   rib?: string;
   conduit?: string;
   emergency?: string;
+  sky?: string;
+  far?: string;
+  near?: string;
+  accent?: string;
 }
 
 export interface HuntCustomBackdropV1 {
   variant: HuntCustomBackdropVariantV1;
   palette?: HuntCustomBackdropPaletteV1;
+  /**
+   * Optional panorama under `public/game/` (`/game/…​.png|webp|jpg`). When it
+   * loads it is drawn (tiled, horizontal parallax) instead of the variant's
+   * code drawing; when it is absent or fails to load the code drawing is used.
+   */
+  image?: string;
+  /** Horizontal parallax of `image`, 0 (fixed) to 1 (moves with the world); default 0.12. */
+  imageParallax?: number;
+}
+
+/**
+ * Fauna and boss of a hosted level, drawn from the ecology V8 catalogue
+ * (`ecologyV8EnemyForId`). Sheets are preloaded by the runtime. No new art.
+ */
+export interface HuntCustomRosterV1 {
+  /** Host wave id → species id. The species replaces the wave archetype and any ecology-deck draw. */
+  waveSpecies?: Readonly<Record<string, string>>;
+  /** Species drawn and sized as the boss (never flora). Boss mechanics stay the host's. */
+  bossSpecies?: string;
+  /** Species id → French display name shown in the HUD instead of the catalogue name. */
+  speciesLabels?: Readonly<Record<string, string>>;
+}
+
+/** French replacements for host-mechanic lines that would name the host's place or chief. */
+export interface HuntCustomTextV1 {
+  /** Said when a boss flare reveals the cloaked hunter. */
+  revealAnnouncement?: string;
+  /** Objective title while the host's purge mechanic runs. */
+  purgeTitle?: string;
+  /** Announcement when the host's purge mechanic starts. */
+  purgeAnnouncement?: string;
 }
 
 /**
@@ -68,6 +127,8 @@ export interface HuntCustomLevelV1 {
   id: string;
   world: WorldBlueprint;
   backdrop?: HuntCustomBackdropV1;
+  roster?: HuntCustomRosterV1;
+  text?: HuntCustomTextV1;
 }
 
 /** What the validator may know about the hosting mission and difficulty. */
@@ -77,6 +138,11 @@ export interface HuntCustomLevelHostV1 {
   recoverCount?: number;
   /** Largest relay count of any difficulty the level may be played at; defaults to 4. */
   checkpointCount?: number;
+}
+
+/** Validator-only host facts: wave ids of the host mission; when given, `roster.waveSpecies` keys must name one. */
+export interface HuntCustomLevelRosterHostV1 {
+  waveIds?: readonly string[];
 }
 
 /** Identity written inside a checkpoint so a suspended hunt can only resume on its own terrain. */
@@ -106,6 +172,46 @@ function campaignGeometryIds(): ReadonlySet<string> {
   return ids;
 }
 
+const BACKDROP_IMAGE_PATTERN = /^\/game\/[a-z0-9][a-z0-9/_-]*\.(?:png|webp|jpg)$/;
+const nonEmptyText = (value: unknown, max: number): boolean =>
+  typeof value === "string" && value.trim().length > 0 && value.length <= max;
+
+function rosterErrors(roster: unknown, host?: HuntCustomLevelRosterHostV1): string[] {
+  if (roster === undefined) return [];
+  if (!isRecord(roster)) return ["roster must be an object"];
+  const errors: string[] = [];
+  const known = Object.keys(roster).every((key) => ["waveSpecies", "bossSpecies", "speciesLabels"].includes(key));
+  if (!known) errors.push("roster accepts only waveSpecies, bossSpecies and speciesLabels");
+  if (roster.waveSpecies !== undefined) {
+    if (!isRecord(roster.waveSpecies)) errors.push("roster waveSpecies must map wave ids to species ids");
+    else for (const [waveId, species] of Object.entries(roster.waveSpecies)) {
+      if (typeof species !== "string" || !ecologyV8EnemyForId(species)) errors.push(`roster wave ${waveId} names an unknown species`);
+      if (host?.waveIds && !host.waveIds.includes(waveId)) errors.push(`roster wave ${waveId} is not a wave of the host mission`);
+    }
+  }
+  if (roster.bossSpecies !== undefined) {
+    const boss = typeof roster.bossSpecies === "string" ? ecologyV8EnemyForId(roster.bossSpecies) : null;
+    if (!boss) errors.push("roster bossSpecies names an unknown species");
+    else if (boss.category === "flora") errors.push("roster bossSpecies must be a creature, not flora");
+  }
+  if (roster.speciesLabels !== undefined) {
+    if (!isRecord(roster.speciesLabels) || Object.entries(roster.speciesLabels).some(([species, label]) =>
+      !ecologyV8EnemyForId(species) || !nonEmptyText(label, 48))) {
+      errors.push("roster speciesLabels must map known species to names of 1 to 48 characters");
+    }
+  }
+  return errors;
+}
+
+function textErrors(text: unknown): string[] {
+  if (text === undefined) return [];
+  if (!isRecord(text) || Object.entries(text).some(([key, value]) =>
+    !["revealAnnouncement", "purgeTitle", "purgeAnnouncement"].includes(key) || !nonEmptyText(value, 160))) {
+    return ["text accepts only revealAnnouncement, purgeTitle and purgeAnnouncement of 1 to 160 characters"];
+  }
+  return [];
+}
+
 /**
  * Check every blueprint invariant the hunt runtime relies on. Returns a list
  * of human-readable errors; an empty list means the level may be hosted.
@@ -116,7 +222,7 @@ function campaignGeometryIds(): ReadonlySet<string> {
  */
 export function validateHuntCustomLevelV1(
   level: unknown,
-  host?: HuntCustomLevelHostV1,
+  host?: HuntCustomLevelHostV1 & HuntCustomLevelRosterHostV1,
 ): readonly string[] {
   if (!isRecord(level)) return ["level must be an object"];
   const errors: string[] = [];
@@ -128,15 +234,27 @@ export function validateHuntCustomLevelV1(
   }
   if (level.backdrop !== undefined) {
     const backdrop = level.backdrop;
-    if (!isRecord(backdrop) || backdrop.variant !== "ship-hull") {
+    if (!isRecord(backdrop) ||
+      !(HUNT_CUSTOM_BACKDROP_VARIANTS_V1 as readonly unknown[]).includes(backdrop.variant)) {
       errors.push("backdrop variant is unknown");
-    } else if (backdrop.palette !== undefined && (!isRecord(backdrop.palette) ||
-      Object.entries(backdrop.palette).some(([key, value]) =>
-        !["bulkhead", "rib", "conduit", "emergency"].includes(key) ||
-        typeof value !== "string" || !/^#[0-9a-fA-F]{6}$/.test(value)))) {
-      errors.push("backdrop palette accepts only #rrggbb bulkhead, rib, conduit and emergency colours");
+    } else {
+      if (backdrop.palette !== undefined && (!isRecord(backdrop.palette) ||
+        Object.entries(backdrop.palette).some(([key, value]) =>
+          !(HUNT_CUSTOM_BACKDROP_PALETTE_KEYS_V1 as readonly string[]).includes(key) ||
+          typeof value !== "string" || !/^#[0-9a-fA-F]{6}$/.test(value)))) {
+        errors.push(`backdrop palette accepts only #rrggbb ${HUNT_CUSTOM_BACKDROP_PALETTE_KEYS_V1.join(", ")} colours`);
+      }
+      if (backdrop.image !== undefined && (typeof backdrop.image !== "string" ||
+        !BACKDROP_IMAGE_PATTERN.test(backdrop.image) || backdrop.image.includes(".."))) {
+        errors.push("backdrop image must be a /game/… .png, .webp or .jpg path");
+      }
+      if (backdrop.imageParallax !== undefined && !(typeof backdrop.imageParallax === "number" &&
+        backdrop.imageParallax >= 0 && backdrop.imageParallax <= 1)) {
+        errors.push("backdrop imageParallax must be between 0 and 1");
+      }
     }
   }
+  errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text));
   const raw = level.world;
   if (!isRecord(raw) || !isRecord(raw.spawn) || !isRecord(raw.extraction) ||
     !isRecord(raw.bossArena) || !isRecord(raw.wind) ||
@@ -155,8 +273,18 @@ export function validateHuntCustomLevelV1(
   }
   if (world.height !== HUNT_CUSTOM_LEVEL_HEIGHT_V1) errors.push("world height must be 720");
   if (world.floorY !== HUNT_CUSTOM_LEVEL_FLOOR_Y_V1) errors.push("world floorY must be 624");
-  if (world.minY !== undefined && world.minY !== 0) {
-    errors.push("world minY must be absent or 0: only the campaign pilot has a vertical camera");
+  if (world.minY !== undefined && !(Number.isFinite(world.minY) &&
+    world.minY <= 0 && world.minY >= HUNT_CUSTOM_LEVEL_MIN_Y_V1)) {
+    errors.push(`world minY must be absent or between ${HUNT_CUSTOM_LEVEL_MIN_Y_V1} and 0`);
+  }
+  if (world.pits !== undefined && (!Array.isArray(world.pits) || !world.pits.every((pit) => isRecord(pit) &&
+    typeof pit.id === "string" && typeof pit.lethal === "boolean" &&
+    (pit.label === undefined || (typeof pit.label === "string" && pit.label.trim().length > 0 && pit.label.length <= 48))))) {
+    errors.push("world pits must be a list of { id, x, width, damage, lethal, label? }");
+    return errors;
+  }
+  if (world.covers.some((cover) => cover.solid !== undefined && typeof cover.solid !== "boolean")) {
+    errors.push("cover solid must be a boolean");
   }
   if (!(world.width >= HUNT_CUSTOM_LEVEL_VIEW_WIDTH_V1)) errors.push("world width must be at least 1280");
   if (host && world.missionId !== host.missionId) {
@@ -173,7 +301,7 @@ export function validateHuntCustomLevelV1(
 
   const campaignIds = campaignGeometryIds();
   for (const feature of [...world.platforms, ...world.climbables, ...world.hazards,
-    ...world.covers, ...world.surfaces, ...world.trapSockets]) {
+    ...world.covers, ...world.surfaces, ...world.trapSockets, ...(world.pits ?? [])]) {
     if (campaignIds.has(feature.id)) {
       errors.push(`world id ${feature.id} collides with campaign geometry and would inherit its props`);
     }
@@ -192,10 +320,25 @@ export function validateHuntCustomLevelV1(
   const spawnLeft = world.spawn.x;
   const spawnTop = world.floorY - SPAWN_BODY.height;
   if (spawnLeft + SPAWN_BODY.width > world.width) errors.push("spawn leaves no room for the hunter body");
-  if (world.platforms.some((platform) => platform.collision === "solid" &&
+  if ([...world.platforms.filter((platform) => platform.collision === "solid"),
+    ...world.covers.filter((cover) => cover.solid)].some((platform) =>
     spawnLeft < platform.x + platform.width && spawnLeft + SPAWN_BODY.width > platform.x &&
     spawnTop < platform.y + platform.height && world.floorY > platform.y)) {
     errors.push("spawn overlaps a solid platform");
+  }
+  const clearance = HUNT_CUSTOM_LEVEL_PIT_CLEARANCE_V1;
+  for (const pit of world.pits ?? []) {
+    const overlaps = (start: number, end: number) => pit.x < end && pit.x + pit.width > start;
+    if (!(pit.width >= HUNT_CUSTOM_LEVEL_MIN_PIT_WIDTH_V1)) {
+      errors.push(`pit/${pit.id} must be at least ${HUNT_CUSTOM_LEVEL_MIN_PIT_WIDTH_V1} wide`);
+    }
+    if (overlaps(spawnLeft - clearance, spawnLeft + SPAWN_BODY.width + clearance)) errors.push(`pit/${pit.id} is too close to the spawn`);
+    if (overlaps(world.extraction.x - clearance, world.extraction.x + clearance)) errors.push(`pit/${pit.id} is too close to the extraction`);
+    if (overlaps(arena.x, arena.x + arena.width)) errors.push(`pit/${pit.id} lies in the boss arena`);
+    if (world.climbables.some((climbable) => overlaps(climbable.x, climbable.x + climbable.width) &&
+      climbable.y + climbable.height >= world.floorY)) {
+      errors.push(`pit/${pit.id} lies under a climbable foot`);
+    }
   }
   try {
     safeCheckpointPositions(world, host?.checkpointCount ?? 4, { hazardMargin: 72 });
@@ -228,6 +371,9 @@ const stampedWorlds = new WeakMap<HuntCustomLevelV1, Map<MissionId, WorldBluepri
  * `applyExplorationWorld(worldBlueprintFor(missionId), exploration)`.
  * With one, the custom world is returned with the host mission's identity
  * stamped on it; campaign exploration regions are never grafted onto it.
+ * Each `solid` cover adds one solid platform (`<cover id>--cover-block`) so
+ * the shared collision sweep blocks the hunter; the renderer draws the cover,
+ * never that platform.
  * The stamped world is cached per level, so repeated calls share one object.
  *
  * @example
@@ -247,9 +393,26 @@ export function resolveHuntWorldV1(
   if (!world) {
     // A decoder may pass an unvetted archive id; never dereference a missing campaign world.
     const biome: BiomeId = WORLD_BLUEPRINTS_BY_MISSION[missionId]?.biome ?? customLevel.world.biome;
-    byMission.set(missionId, world = { ...customLevel.world, missionId, biome });
+    const coverBlocks = huntCustomCoverBlocksV1(customLevel.world);
+    byMission.set(missionId, world = coverBlocks.length === 0
+      ? { ...customLevel.world, missionId, biome }
+      : { ...customLevel.world, missionId, biome, platforms: [...customLevel.world.platforms, ...coverBlocks] });
   }
   return world;
+}
+
+/**
+ * The solid platforms derived from a world's `solid` covers (empty otherwise).
+ *
+ * @example
+ * huntCustomCoverBlocksV1(level.world).map((block) => block.id) // ["deck-crate-a--cover-block"]
+ */
+export function huntCustomCoverBlocksV1(world: WorldBlueprint): WorldPlatform[] {
+  return world.covers.filter((cover) => cover.solid).map((cover) => ({
+    id: `${cover.id}${HUNT_CUSTOM_COVER_BLOCK_SUFFIX_V1}`, x: cover.x, y: cover.y, width: cover.width,
+    height: cover.height, material: "stone", routeId: cover.routeId, collision: "solid",
+    noiseMultiplier: 1, trackPersistence: 0,
+  }));
 }
 
 function stableJson(value: unknown): string {
