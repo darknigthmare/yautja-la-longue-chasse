@@ -1,0 +1,93 @@
+{
+  "id": "hunter-healing-prep",
+  "label": "Jungle Hunter — préparation du soin en gros plan",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Use case: illustration-story.\nAsset type: transparent cinematic close-up sprite plate for the Jungle Hunter self-treatment in Predator (1987), state 1 \"prepare\".\nInput images: 1 = film frame343, exact armor/netting/skin and fluorescent green-fluid location reference; 2 = film frame346, exact clawed hand and instrument grip; 3 = film frame348, exact close-up composition of the treatment site, supporting hand and small metallic syringe-like science-fiction tool; 4 = existing project's medical-kit sprite, only for realistic painted material finish and consistent dark metal, not for its full case silhouette.\nCreate a detailed realistic painted 2D close-up of the Hunter's armored/netted upper leg and the two clawed hands, at the same diagonal camera angle as frame348. The upper leg crosses from lower-left to upper-right. One lower hand braces the leg. The other gauntleted hand holds the thin dark-silver syringe-like tool just above, without contact, the small yellow-green fluid stain. Preserve the observed black netting, layered brown/dark metal leg plates, scaly mottled hands, finger shapes, dark wrist gauntlet and cable visible in the reference. No human skin, no modern first-aid equipment. Show only a small luminous green smear on intact/scuffed skin, no open cavity, internal anatomy or gore.\nThis is a close-up insert: intentional clean film-like crops of the limb and forearms at the image boundaries, never torn ends. No head or whole body, no second creature, no additional anatomy. Hands and tool completely readable. Do not invent a complete exposed wound. The case is not in this sprite; remove the out-of-focus case behind the leg and leave transparency there. No forest, branch, ground, backdrop, smoke aura, floating interface, text or labels.\nUse a wide composition centered on the contact site, consistent scale and perspective for a later second state. Soft daylight, subdued bronze-gray armor, charcoal netting, pale yellow-green small fluid highlights. True transparent alpha around the treatment assembly. Single fixed preparation pose, not a sequence or contact sheet.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-343.jpg",
+      "sha256": "c353d6e714c1b833355fcf9d648108c5a8eeec7477e748a0ebcc6632c9210983",
+      "frameId": "avpg-343"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-346.jpg",
+      "sha256": "1e97020ffbc842cb3d8f3a2b3d28cc81c86e3425711a847957a44d441be5a73c",
+      "frameId": "avpg-346"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-348.jpg",
+      "sha256": "722464c25b6431938843a63882931206b13ba6008d19421ab43de2010c3dec22",
+      "frameId": "avpg-348"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/medical-kit-open.png",
+      "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b"
+    }
+  ],
+  "file": "assets/hunter-healing-prep.png",
+  "generatedSourceBasename": "exec-4f8343b6-1ef3-458c-bb74-1a1099ab240c.png",
+  "sha256": "8e8be22a4e3d926e99bcb5f176cbf5986075686b8c4689e792a7a5f4011b2ede",
+  "width": 1713,
+  "height": 918,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1713,
+    "height": 918
+  },
+  "visibleBoundsByAlphaThreshold": {
+    "8": [
+      0,
+      0,
+      1713,
+      918
+    ],
+    "128": [
+      0,
+      0,
+      1713,
+      918
+    ]
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "intendedRuntime": {
+    "chapters": [
+      "P05"
+    ],
+    "mode": "treatment-insert",
+    "state": "prepare"
+  },
+  "limitations": [
+    "Insert en gros plan ; les bras et le membre sont volontairement coupés par les limites du cadrage. Il ne s’agit pas d’un Hunter entier.",
+    "Les références343/346/348 guident armure, peau, prise de l’instrument et site de soin ; les régions masquées sont reconstruites.",
+    "La petite trace verte et la peau intacte sont une adaptation non graphique ; le traitement montré n’est pas une copie anatomique 1:1 du plan.",
+    "Le boîtier médical est omis pour conserver le composant du kit déjà disponible séparément.",
+    "Une pose fixe de préparation ; aucune ouverture du kit, préhension complète, gestuelle continue ou cadence filmée n’est produite."
+  ],
+  "technicalReview": {
+    "nativeBytesPreserved": true,
+    "copiedNativeSha256": "8e8be22a4e3d926e99bcb5f176cbf5986075686b8c4689e792a7a5f4011b2ede",
+    "hasTransparentAndVisiblePixels": true,
+    "edgePixelsAlpha128": {
+      "top": 135,
+      "bottom": 1469,
+      "left": 516,
+      "right": 659
+    },
+    "cropIntent": "intentional cinematic close-up crop at forearm and limb boundaries"
+  }
+}

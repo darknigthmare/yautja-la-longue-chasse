@@ -1,0 +1,66 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "camp-wood-crate",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: ONE independent transparent 2D game prop from the camp office in Predator (1987). Image 1 is the direct film reference. Reconstruct one of the low olive-gray rectangular wooden storage/ammunition crates stacked at the right of the room behind Dutch, particularly the lower closed box near the floor. This is a plain field crate, long and low, about 2.4 times wider than tall, painted desaturated gray-olive, worn smooth broad timber panels, shallow top lid, simple reinforcing battens at the two ends and subdued dark fastening details. Keep its very utilitarian dull field appearance. The distant source has faint illegible markings; omit wording rather than invent legible labels. Image 2 controls only detailed realistic hand-painted 2D game textures. Isolate ONE closed box in lateral front-three-quarter view, long front face dominant, small visible right end and shallow top, eye-level side-scroller perspective. Complete object with at least 8 percent transparent margin, no cropping. Real alpha background. No stacks, people, floor, papers, table, ropes, handles not established by the reference, background, ground shadow, text, frame or sheet. Fine construction details unseen in the film are restrained gameplay reconstruction.",
+  "reference_images": [
+    "predator1-bluray-185.jpg",
+    "guerrilla-hut.png"
+  ],
+  "reference_role": "First image is an inspected film frame identifying the prop; the existing game PNG controls rendering style only. Occluded construction is identified in inferences.",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-e6d5e666-0f8a-4475-a1e0-d05634ca7cb8.png",
+  "output": "assets/camp-wood-crate.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "The source confirms several olive-gray storage crates in the camp office; construction joins, lid closure and hidden faces are reconstructed.",
+    "Film stenciling is too small to transcribe reliably and is deliberately omitted.",
+    "Contents and exact ammunition designation are unverified; use as a generic camp storage crate."
+  ],
+  "file_verification": {
+    "id": "camp-wood-crate",
+    "pixelSize": [
+      1923,
+      818
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      111,
+      181,
+      1813,
+      684
+    ],
+    "sha256": "847efbf0509d434867d95cef781437fd842b83a6a4b4ee25a25f8e0742ec8d97",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-185.jpg"
+  ],
+  "reference_files": [
+    {
+      "path": "/workspace/scratch/0d37993f2377/reference_research/predator1-bluray-185.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-185.jpg",
+      "sha256": "ba6c83dbdd5df7fe236819ccb1a03e6e7217ff2fb94e45c47d14b36845dd4663",
+      "role": "inspected film reference"
+    },
+    {
+      "path": "/workspace/scratch/10018636996b/yautja/dlc/predator-1987/v0.4.0/assets/guerrilla-hut.png",
+      "url": null,
+      "sha256": "63a32174e5505843d9dac1750fe1af132b7d4f50202333656df5f187900b7449",
+      "role": "existing game art rendering style only"
+    }
+  ],
+  "assistant_visual_inspection": {
+    "completed": true,
+    "notes": "Full single prop inspected after generation; no characters, sheet labels or scene background. Complete visible silhouette lies within the PNG. The candidate does not establish exact measurements or concealed film details."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "hawkins-civilian",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: ONE independent full-body transparent 2D game character sprite for Yautja The Long Hunt, Predator (1987) DLC. Rick Hawkins (Shane Black, 1987 appearance), his CIVILIAN ARRIVAL outfit precisely informed by hawkins-early-life.webp shown: relatively lean athletic white man, short dark brown hair, clean-shaven face, gold/wire-rimmed lightly tinted aviator glasses with black retaining cord hanging around neck. Sleeveless olive-green crewneck tank top/cutoff shirt, light blue straight-leg denim jeans, simple dark belt and silver wristwatch on LEFT wrist, plain dark low shoes. Keep the olive sleeveless civilian shirt distinct from a combat vest, no equipment or weapons. Natural film proportions and serious neutral expression. One complete whole-body figure, calm standing neutral 3/4 side pose oriented screen RIGHT, arms slightly away from torso, both complete feet visible. At least 7% clean transparent margin all around. Render as semi-realistic high-definition hand-painted 2D game sprite matching the provided game's fine outlines, nuanced shading and detailed textures. Neutral diffuse lighting. True transparent alpha outside silhouette, without glow, halo, gradient, vignette, shadow, background, floor, helicopter, scenery, text, label, grid, alternate poses or second person.",
+  "reference_images": [
+    "hawkins-early-life.webp",
+    "game-art-style.png"
+  ],
+  "reference_role": "Inspected film captures identify character/outfit; game-art-style.png is rendering style only.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-57a49c0d-6a04-4819-8168-5cfeebd2c654.png",
+  "output": "assets/hawkins-civilian.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "pose": "single neutral full body, 3/4 facing screen right",
+  "inferences": [
+    "Neutral standing pose reconstructed for game use.",
+    "Shoes and portions of lower legs not confirmed by the close/medium film references."
+  ],
+  "technical_observation": {
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "transparent_pixels": 1137162,
+    "bounds_alpha_gt_16": [
+      260,
+      15,
+      733,
+      1525
+    ],
+    "bounds_alpha_gt_128": [
+      261,
+      16,
+      733,
+      1525
+    ],
+    "sha256": "516f41077bac92a7e7d9b1e774ea5d5d19551ba508eef5f46231559c9a2fecfe"
+  },
+  "source_urls": [
+    "https://www.avpcentral.com/images/hawkins/hawkins-early-life.webp"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "dutch-supporting-poncho-duo",
+  "label": "Dutch soutient Poncho — retraite tardive, Anna en avant",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Use case: illustration-story.\nAsset type: a single transparent full-body two-person support composite sprite for the Predator (1987) game.\nEdit the SECOND reference image, the existing three-person game sprite, into exactly TWO people: Dutch at image-left and the injured conscious Poncho at image-right. Remove Anna entirely and reconstruct only Poncho's formerly Anna-supported free arm naturally hanging down beside his torso with relaxed bent fingers. Do not leave a disembodied hand, floating arm, missing shoulder, or the third person's leg.\nThe FIRST reference is actual film frame470 and controls the later stage: Dutch alone supports Poncho while Anna has gone ahead and must not appear in this asset. Match Dutch's facial identity, dirty skin/face paint, dark open tactical vest, and Poncho's short spiky dark hair, bowed head, exhausted hunched posture, olive shirt bunched high across upper torso/shoulders, camouflage trousers and black jungle boots. Retain the sober realistic painted finish and clothing/skin materials of the existing game sprite.\nMake their carrying contact mechanically legible: Poncho leans forward and into Dutch; one of Poncho's arms drapes fully around Dutch's shoulders with the relaxed hand hanging over Dutch's outer shoulder/chest. Dutch holds that draped forearm/wrist near his chest with one hand and braces Poncho securely at the waist/ribs with his other arm. There are exactly four human arms and four legs total, with natural continuous anatomy. The other Poncho arm hangs free at his outside, no raised arm toward an absent person. Poncho's knees are bent and his feet trail; Dutch bears the weight with a slightly bent supporting stance. Both bodies face three-quarter toward screen-right and retain recognizable faces. Neither holds a weapon in their hands. No open wounds, no added bandages, stretcher or medical props.\nComposition: one connected linked duo, both complete from hair to boot soles, balanced feet on one implied baseline. All heads, fingers, boot tips and soles comfortably inside the canvas with clear 5 percent transparent margins on every side. Close game-sprite framing, no scenery. Preserve alpha transparency around and between bodies. No ground, floor, shadows, leaves, text, outlines, lighting halo, watermark, or other people.\nThis is one fixed pose, not an animation sheet. The source film shows mostly upper-body contacts; reconstruct the obscured lower-body game projection conservatively, without pretending unseen feet or joint positions are exact.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap-primary-pose-and-chronology",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-470.jpg",
+      "sha256": "a5e8067c1228b517dd57d065e0435e7643c012f8cc980014b3ec485dbf77e64b",
+      "frameId": "avpg-470"
+    },
+    {
+      "role": "existing-game-asset-edit-input-style-and-identity-only",
+      "url": "../assets/poncho-carried-trio.png",
+      "sha256": "e80524b035290eb4557b73da7af753c5d950e9a218fa73c6ec61a02ab11bded7"
+    }
+  ],
+  "file": "assets/dutch-supporting-poncho-duo.png",
+  "generatedSourceBasename": "exec-be5d98e0-ccfd-459f-b3c3-8cfc42d83d60.png",
+  "sha256": "379b27e51d24d92020cc5a03322b0f3929713602029bf369bc45662c18f433f4",
+  "width": 1199,
+  "height": 1312,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 23,
+    "y": 5,
+    "width": 1150,
+    "height": 1307
+  },
+  "visibleBoundsByAlphaThreshold": {
+    "8": [
+      100,
+      13,
+      1082,
+      1307
+    ],
+    "128": [
+      100,
+      16,
+      1081,
+      1304
+    ]
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "intendedRuntime": {
+    "chapters": [
+      "H11",
+      "H12",
+      "P09"
+    ],
+    "condition": "H11 ; H12 avant la mort de Poncho (étapes 0–1) ; P09 étape 0 avec cible Poncho vivante. Anna reste une silhouette indépendante en avant du duo.",
+    "mode": "linked-duo",
+    "groundAnchors": {
+      "dutch": {
+        "u": 0.39,
+        "v": 0.991
+      },
+      "poncho": {
+        "u": 0.67,
+        "v": 0.991
+      }
+    }
+  },
+  "chronologyEvidence": {
+    "earlierTrio": [
+      "avpg-442"
+    ],
+    "lateDuoAnnaAhead": [
+      "avpg-469",
+      "avpg-470",
+      "avpg-471"
+    ],
+    "annaSeparateAfterBilly": [
+      "avpg-478"
+    ],
+    "casualtyCloseupCannotConfirmFullGroup": [
+      "avpg-480"
+    ],
+    "correction": "Le trio est réservé à la retraite initiale H10 ; son ancien placement H11/H12/P09 était trop tardif. Ce duo corrige ce raccord sans réécrire le prompt historique du trio."
+  },
+  "limitations": [
+    "Une pose fixe de Dutch soutenant Poncho ; aucun cycle dessiné de marche ou de portage.",
+    "Le plan470 montre les contacts du haut du corps et Anna séparée en avant. La projection de jeu, la main libre de Poncho et les membres hors champ sont reconstruits.",
+    "Les plans469/471 documentent la séparation d’Anna au passage du tronc ; le plan480 est trop serré pour certifier des jambes ou une posture complète au moment du tir.",
+    "Édition native du trio : Anna supprimée par le générateur, bras libre de Poncho abaissé, contacts Dutch/Poncho conservés. Aucun effacement ou détourage raster par script.",
+    "Les ancres sont des repères de raccord mesurés approximativement dans le sprite, pas des coordonnées filmées ; le code conserve la hitbox de Poncho et masque uniquement les participants remplacés quand la ressource est chargée.",
+    "Le générateur n’a pas fourni les 5 % de marge demandés : des franges très faibles atteignent le bord inférieur, mais la silhouette alpha≥128 reste entière et aucun pixel de bord n’atteint ce seuil."
+  ],
+  "technicalReview": {
+    "nativeBytesPreserved": true,
+    "copiedNativeSha256": "379b27e51d24d92020cc5a03322b0f3929713602029bf369bc45662c18f433f4",
+    "hasTransparentAndVisiblePixels": true,
+    "edgePixelsAlpha128": {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+    },
+    "cropIntent": "complete duo; faint alpha fringe at lower edge, significant silhouette inside frame"
+  }
+}

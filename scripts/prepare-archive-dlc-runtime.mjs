@@ -259,6 +259,41 @@ export async function buildArchiveDlcFiles(pack, root = ROOT) {
     if (info.isSymbolicLink() || !info.isDirectory() || !Array.isArray(overlay.include)) throw new Error("Invalid asset overlay source");
     for (const path of overlay.include) await collect(path, overlayRoot, true);
   }
+  // Folder players declare their local images instead of inflating inline scripts with base64.
+  // Read only the files named by the build receipt, and preserve their exact encoded bytes.
+  const runtimeMarkers = [...html.matchAll(/<meta\s+name=["']yautja-runtime-manifest["']\s+content=["']([^"']+)["']\s*\/?>/gi)];
+  if (runtimeMarkers.length > 1) throw new Error(`${pack.id}: duplicate runtime manifest`);
+  if (runtimeMarkers.length) {
+    const manifestPath = runtimeMarkers[0][1];
+    if (manifestPath !== "ASSET_BUILD.json") throw new Error(`${pack.id}: unsupported runtime manifest path`);
+    const manifestFile = safeChild(sourceRoot, manifestPath), manifestInfo = await lstat(manifestFile);
+    if (!manifestInfo.isFile() || manifestInfo.isSymbolicLink()) throw new Error(`${pack.id}: invalid runtime manifest file`);
+    const manifestBytes = await readFile(manifestFile), build = JSON.parse(manifestBytes.toString("utf8"));
+    if (build.schema !== "yautja-local-image-runtime/1" || build.delivery !== "relative-images" || build.entry !== pack.entry
+      || !Array.isArray(build.files) || !build.files.length) throw new Error(`${pack.id}: invalid local image build receipt`);
+    const entries = new Map();
+    for (const item of build.files) {
+      if (!item || typeof item.path !== "string" || entries.has(item.path) || !Number.isSafeInteger(item.bytes) || item.bytes < 1
+        || !/^[a-f0-9]{64}$/.test(item.sha256 ?? "")) throw new Error(`${pack.id}: invalid or duplicate runtime file receipt`);
+      entries.set(item.path, item);
+    }
+    const entryReceipt = entries.get(pack.entry);
+    if (!entryReceipt || entryReceipt.bytes !== original.length || entryReceipt.sha256 !== sha256(original)) throw new Error(`${pack.id}: player does not match its runtime receipt; rebuild the DLC`);
+    const imageRootInfo = await lstat(safeChild(sourceRoot, "runtime-assets"));
+    if (!imageRootInfo.isDirectory() || imageRootInfo.isSymbolicLink()) throw new Error(`${pack.id}: symlink or invalid runtime image directory`);
+    for (const [path, receipt] of entries) {
+      if (path === pack.entry) continue;
+      if (!/^runtime-assets\/[a-z0-9][a-z0-9-]*\.webp$/.test(path)) throw new Error(`${pack.id}: invalid local runtime image path ${path}`);
+      const absolute = safeChild(sourceRoot, path), info = await lstat(absolute);
+      if (!info.isFile() || info.isSymbolicLink()) throw new Error(`${pack.id}: symlink or invalid runtime image ${path}`);
+      const content = await readFile(absolute);
+      if (content.length !== receipt.bytes || sha256(content) !== receipt.sha256) throw new Error(`${pack.id}: runtime image does not match its receipt: ${path}`);
+      if (files.has(path) && sha256(files.get(path)) !== receipt.sha256) throw new Error(`${pack.id}: included runtime image differs from its receipt: ${path}`);
+      files.set(path, content);
+    }
+    if (files.has(manifestPath) && sha256(files.get(manifestPath)) !== sha256(manifestBytes)) throw new Error(`${pack.id}: conflicting runtime manifest`);
+    files.set(manifestPath, manifestBytes);
+  }
   let inlineIndex = 0;
   html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (whole, attributes, code) => {
     if (/\bsrc\s*=/i.test(attributes)) return whole;
@@ -284,7 +319,7 @@ export async function buildArchiveDlcFiles(pack, root = ROOT) {
   const descriptor = {
     schema: 1, id: pack.id, version: pack.version, entry: "index.html", bridge: "yautja-archive-v1",
     fileCount: files.size, sourceSha256: sha256(original),
-    files: [...files].map(([path, bytes]) => ({ path, sha256: sha256(bytes) })),
+    files: [...files].map(([path, bytes]) => ({ path, bytes: Buffer.byteLength(bytes), sha256: sha256(bytes) })),
   };
   files.set("installed.json", JSON.stringify(descriptor, null, 2) + "\n");
   return files;

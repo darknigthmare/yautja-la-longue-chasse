@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "command": "node scripts/prepare-archive-dlc-runtime.mjs predator-1987",
+  "version": "0.4.0-candidate.6",
+  "sourceHtmlSha256": "e4bd7c3f54228977a957ce0c2fe7c8817f4325661300ab2fc01b0514ad086908",
+  "preparedFileCountIncludingInstalledReceipt": 147,
+  "installedFileCountExcludingReceipt": 146,
+  "entry": "index.html",
+  "bridge": "yautja-archive-v1",
+  "assetBuildReceiptMatchesSource": true,
+  "sourceBuildReceiptSha256": "d4a03adbd633ad60cdbeb8e5d5deb3a8624bc40024f4f98da0f2be921ac23c82",
+  "preparerSha256": "a8c6e48bba68c2fac68af8654ea6568c3dd132305adcdc5699c08ed5853f7476",
+  "catalogueSha256": "9ae784b8b0241453cb1b3868b4b87e355c9a766391f615782ae23d49f1d467c2",
+  "preparedEntrySha256": "5771f28600d9f4260acdf3bd933c751771f571f99574aa7f9658741e7c00b5bd",
+  "runtimeImageCount": 139,
+  "scope": "Local prepared reader files; this receipt does not establish production deployment or full host application testing."
+}

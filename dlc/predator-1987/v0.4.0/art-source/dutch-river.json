@@ -1,0 +1,46 @@
+{
+  "id": "dutch-river",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create ONE isolated full-body 2D game character sprite of Arnold Schwarzenegger as Dutch immediately after climbing out of the waterfall pool in Predator (1987), BEFORE he hides under a coating of mud. Match his original face, short wet dark hair, heavy muscular build, tired expression from the actual film frames. COSTUME IS CRITICAL: he still wears the open dark olive/charcoal utility vest with front pockets directly over his bare chest, with bare arms. The third frame confirms the vest shape but that later mud coating must NOT be copied for this earlier wet state. Wet olive/camouflage military trousers, dark belt, worn wet combat boots and simple watch on left wrist. No shirt beneath vest, no large gun, no bandana, no modern tactical plates, no extensive grey mud body coat yet. One standing alert survival pose, three-quarter facing screen right, hands free, full head, feet, fingers and vest in frame with 5% margin. Reconstruct unseen boots/legs conservatively. Detailed faithful hand-painted semi-realistic 2D game sprite with restrained fine pixel texture and clean silhouette. Soft neutral forest lighting, wet fabric sheen without glow. Transparent alpha background only, no river, roots, ground, cast shadow, fog, halo, text, frame, extra pose or animation strip. Single static pose.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-495.jpg",
+      "filename": "predator1-bluray-495.jpg",
+      "sha256": "012257965af7aff99cbb66eb690edea3d281edbe871a348fc6b2eef50413790b"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-497.jpg",
+      "filename": "predator1-bluray-497.jpg",
+      "sha256": "6fbc082ec38e5bf26b634120ba96a0f86b08f8d60b60cee54510d4c7163ecb46"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-525.jpg",
+      "filename": "predator1-bluray-525.jpg",
+      "sha256": "2764a9e8fdf4b870f3ce727d3877e028ef80d04164370d8f80e237d0c55ca51c"
+    }
+  ],
+  "file": "assets/dutch-river.png",
+  "generatedSourceBasename": "exec-a24a73c4-d8f6-4d5d-a0f5-7d2354fff4b6.png",
+  "sha256": "1775879c56c2468a82c06faf76be3915a99b9bb432df6517941c0dadc6617367",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 190,
+    "y": 12,
+    "width": 610,
+    "height": 1514
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": []
+}

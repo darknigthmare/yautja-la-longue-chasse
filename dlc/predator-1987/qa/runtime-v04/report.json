@@ -1,0 +1,5365 @@
+{
+  "version": "0.4.0-candidate.1",
+  "standaloneSha256": "67209d53267c9917f23b93c708dba74935e1c2c5b48cf8928bd59d4d672f39d7",
+  "assetBuild": {
+    "total": 51,
+    "generated": 50,
+    "reused": 1
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 850
+  },
+  "checks": [
+    "All declared image bytes decoded in Chromium",
+    "Arrival rejects combat actions",
+    "Two arrival stages complete through real movement/interactions and connect to H01",
+    "Arrival completion survives a browser reload",
+    "Gallery and explicit non-campaign panorama are accessible",
+    "H09 changes from night rest to daytime trap construction; P06 trap renders in daylight",
+    "H15 reaches the mask-removal beat through three hits, survival and the physical interaction",
+    "H13 leaves the waterfall, reaches the mud interaction and changes to the first mud state",
+    "P12 removes mask/caster after interaction, blocks their powers and requires a separate close attack",
+    "P07 uses plasma for Mac and a surviving arm hit followed by real close melee for Dillon",
+    "All 28 campaign chapters selected and rendered in the same loaded document, with no missing declared sprite IDs",
+    "Native owner save is isolated from the completed standalone arrival",
+    "Mausoleum archive bridge pauses and resumes simulation",
+    "Archive return shortcut posts the existing Mausoleum return event"
+  ],
+  "captures": [
+    "01-arrival-beach.png",
+    "02-arrival-base.png",
+    "03-briefing.png",
+    "04-waterfall-review.png",
+    "05-camp-raid.png",
+    "06-night-bivouac.png",
+    "06b-day-net.png",
+    "06c-predator-day-net.png",
+    "07-human-masked-duel.png",
+    "07b-human-unmasked-duel.png",
+    "09-river-before-mud.png",
+    "10-first-mud-cache.png",
+    "08-predator-masked-duel.png",
+    "11-unmasked-duel.png"
+  ],
+  "sceneSnapshots": [
+    {
+      "capture": "01-arrival-beach.png",
+      "mode": "play",
+      "prologue": true,
+      "campaignId": "human",
+      "chapterId": "A01",
+      "locationId": "A01",
+      "x": 640.4819999999997,
+      "stepIndex": 1,
+      "ammo": 0,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [],
+      "drawnAssets": [
+        "beach-coast",
+        "huey-bell212",
+        "palm-tree",
+        "military-jeep",
+        "mac-civilian",
+        "blain-civilian",
+        "billy-civilian",
+        "poncho-civilian",
+        "hawkins-civilian",
+        "dutch-civilian"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "02-arrival-base.png",
+      "mode": "play",
+      "prologue": true,
+      "campaignId": "human",
+      "chapterId": "A02",
+      "locationId": "A02",
+      "x": 1121.9730000000027,
+      "stepIndex": 1,
+      "ammo": 0,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [
+        "A01"
+      ],
+      "drawnAssets": [
+        "beach-coast",
+        "palm-tree",
+        "military-jeep",
+        "canvas-truck",
+        "palapa-command-post",
+        "mac-civilian",
+        "blain-civilian",
+        "billy-civilian",
+        "poncho-civilian",
+        "hawkins-civilian",
+        "dutch-civilian"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "03-briefing.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H01",
+      "locationId": "L01",
+      "x": 1193.9820000000009,
+      "stepIndex": 0,
+      "ammo": 0,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "briefing-interior-background",
+        "command-desk",
+        "phillips",
+        "dillon-civilian",
+        "dutch-civilian"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "04-waterfall-review.png",
+      "mode": "review",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "REVIEW-L27",
+      "locationId": "L27",
+      "x": 1204.1550000000002,
+      "stepIndex": 0,
+      "ammo": 30,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "waterfall-background"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "05-camp-raid.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H05",
+      "locationId": "L10",
+      "x": 1481.9370000000029,
+      "stepIndex": 0,
+      "ammo": 30,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "jungle-background",
+        "guerrilla-hut",
+        "guerrilla-pickup",
+        "guerrilla-rifle",
+        "dillon-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "dutch-combat"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "06-night-bivouac.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H09",
+      "locationId": "L18",
+      "x": 150,
+      "stepIndex": 0,
+      "ammo": 30,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "night-jungle-background",
+        "dillon-combat",
+        "mac-combat",
+        "dutch-hunt"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "06b-day-net.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H09",
+      "locationId": "L18",
+      "x": 1711.4370000000008,
+      "stepIndex": 3,
+      "ammo": 30,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "jungle-background",
+        "trap-net",
+        "dillon-combat",
+        "mac-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "anna",
+        "dutch-hunt"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "06c-predator-day-net.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "predator",
+      "chapterId": "P06",
+      "locationId": "L18",
+      "x": 1513.4460000000033,
+      "stepIndex": 1,
+      "ammo": 0,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "jungle-background",
+        "trap-net",
+        "dutch-hunt",
+        "anna",
+        "jungle-hunter"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "07-human-masked-duel.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H15",
+      "locationId": "L33",
+      "x": 1000.446000000001,
+      "stepIndex": 1,
+      "ammo": 27,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [
+        {
+          "id": "jungle-hunter",
+          "alive": true,
+          "wounded": false
+        }
+      ],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "night-jungle-background",
+        "jungle-hunter",
+        "dutch-mud"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "07b-human-unmasked-duel.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H15",
+      "locationId": "L33",
+      "x": 1783.41899999999,
+      "stepIndex": 3,
+      "ammo": 27,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [
+        {
+          "id": "jungle-hunter",
+          "alive": true,
+          "wounded": false
+        }
+      ],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "night-jungle-background",
+        "counterweight-log",
+        "jungle-hunter-unmasked",
+        "dutch-extraction"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "09-river-before-mud.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H13",
+      "locationId": "L28",
+      "x": 150,
+      "stepIndex": 0,
+      "ammo": 30,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "waterfall-background",
+        "mud-bank",
+        "dutch-river"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "10-first-mud-cache.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H13",
+      "locationId": "L28",
+      "x": 1400.963999999996,
+      "stepIndex": 2,
+      "ammo": 30,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "river-background",
+        "mud-bank",
+        "dutch-mud-vest"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "08-predator-masked-duel.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "predator",
+      "chapterId": "P12",
+      "locationId": "L33",
+      "x": 150,
+      "stepIndex": 0,
+      "ammo": 0,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [
+        {
+          "id": "dutch",
+          "alive": true,
+          "wounded": false
+        }
+      ],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "night-jungle-background",
+        "dutch-mud",
+        "jungle-hunter"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    },
+    {
+      "capture": "11-unmasked-duel.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "predator",
+      "chapterId": "P12",
+      "locationId": "L33",
+      "x": 896.9549999999994,
+      "stepIndex": 4,
+      "ammo": 0,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [
+        {
+          "id": "dutch",
+          "alive": true,
+          "wounded": false
+        }
+      ],
+      "trophies": [],
+      "completedArrival": [
+        "A01",
+        "A02"
+      ],
+      "drawnAssets": [
+        "night-jungle-background",
+        "dutch-extraction",
+        "jungle-hunter-unmasked"
+      ],
+      "art": [
+        {
+          "id": "anna-captured",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "anna",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "beach-coast",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "bell206-jetranger",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "billy-challenge",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "billy-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "blain-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "briefing-interior-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "canvas-truck",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "civilian-adult",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "civilian-young",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "command-desk",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "counterweight-log",
+          "status": "ready",
+          "width": 724,
+          "height": 2172
+        },
+        {
+          "id": "crashed-helicopter",
+          "status": "ready",
+          "width": 1660,
+          "height": 948
+        },
+        {
+          "id": "dillon-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dillon-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-extraction",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt-late",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-hunt",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud-vest",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-mud",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "dutch-river",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "guerrilla-hut",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-pickup",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "guerrilla-rifle",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "hawkins-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "heliport-ground",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "huey-bell212",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "jungle-hunter-unmasked",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "jungle-hunter",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "log-bridge",
+          "status": "ready",
+          "width": 2172,
+          "height": 724
+        },
+        {
+          "id": "mac-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "mac-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "military-jeep",
+          "status": "ready",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "id": "mud-bank",
+          "status": "ready",
+          "width": 2072,
+          "height": 759
+        },
+        {
+          "id": "night-jungle-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "palapa-command-post",
+          "status": "ready",
+          "width": 1774,
+          "height": 887
+        },
+        {
+          "id": "palm-tree",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "phillips",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-civilian",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "poncho-combat",
+          "status": "ready",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "id": "river-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "trap-net",
+          "status": "ready",
+          "width": 1839,
+          "height": 855
+        },
+        {
+          "id": "waterfall-background",
+          "status": "ready",
+          "width": 1672,
+          "height": 941
+        }
+      ]
+    }
+  ],
+  "chapterRenderReview": [
+    {
+      "chapterId": "H01",
+      "locationId": "L01",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "briefing-interior-background",
+        "command-desk",
+        "phillips",
+        "dillon-civilian",
+        "dutch-civilian"
+      ],
+      "expectedAssets": [
+        "briefing-interior-background",
+        "command-desk",
+        "phillips",
+        "dutch-civilian",
+        "dillon-civilian"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H02",
+      "locationId": "L05",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "crashed-helicopter",
+        "dillon-combat",
+        "mac-combat",
+        "billy-combat",
+        "poncho-combat",
+        "hawkins-combat",
+        "dutch-combat"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "crashed-helicopter",
+        "dutch-combat",
+        "dillon-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-combat",
+        "poncho-combat",
+        "hawkins-combat"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H03",
+      "locationId": "L06",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "dillon-combat",
+        "mac-combat",
+        "billy-combat",
+        "poncho-combat",
+        "hawkins-combat",
+        "dutch-combat"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "dutch-combat",
+        "dillon-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-combat",
+        "poncho-combat",
+        "hawkins-combat"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H04",
+      "locationId": "L07",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "dillon-combat",
+        "mac-combat",
+        "billy-combat",
+        "poncho-combat",
+        "hawkins-combat",
+        "dutch-combat"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "dutch-combat",
+        "dillon-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-combat",
+        "poncho-combat",
+        "hawkins-combat"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H05",
+      "locationId": "L10",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "guerrilla-hut",
+        "guerrilla-pickup",
+        "guerrilla-rifle",
+        "dillon-combat",
+        "mac-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "dutch-combat"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "guerrilla-hut",
+        "guerrilla-pickup",
+        "dutch-combat",
+        "dillon-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "guerrilla-rifle"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H06",
+      "locationId": "L12",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "dillon-combat",
+        "mac-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "anna-captured",
+        "dutch-hunt"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "dutch-hunt",
+        "dillon-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "anna-captured"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H07",
+      "locationId": "L14",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "dillon-combat",
+        "mac-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "anna-captured",
+        "dutch-hunt"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "dutch-hunt",
+        "dillon-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "anna-captured"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H08",
+      "locationId": "L16",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "dillon-combat",
+        "mac-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "anna-captured",
+        "dutch-hunt"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "dutch-hunt",
+        "dillon-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "anna-captured"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H09",
+      "locationId": "L18",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "night-jungle-background",
+        "dillon-combat",
+        "mac-combat",
+        "dutch-hunt"
+      ],
+      "expectedAssets": [
+        "night-jungle-background",
+        "dutch-hunt",
+        "dillon-combat",
+        "mac-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "anna"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H10",
+      "locationId": "L20",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "billy-hunt",
+        "poncho-combat",
+        "dutch-hunt-late"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "dutch-hunt-late",
+        "billy-hunt",
+        "poncho-combat",
+        "anna"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H11",
+      "locationId": "L23",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "log-bridge",
+        "billy-hunt",
+        "poncho-combat",
+        "dutch-hunt-late"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "log-bridge",
+        "dutch-hunt-late",
+        "billy-hunt",
+        "poncho-combat",
+        "anna"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H12",
+      "locationId": "L25",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "poncho-combat",
+        "anna",
+        "dutch-hunt-late"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "dutch-hunt-late",
+        "poncho-combat",
+        "anna"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H13",
+      "locationId": "L28",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "waterfall-background",
+        "mud-bank",
+        "dutch-river"
+      ],
+      "expectedAssets": [
+        "waterfall-background",
+        "mud-bank",
+        "dutch-river"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H14",
+      "locationId": "L30",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "river-background",
+        "mud-bank",
+        "dutch-mud"
+      ],
+      "expectedAssets": [
+        "river-background",
+        "mud-bank",
+        "counterweight-log",
+        "dutch-mud"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H15",
+      "locationId": "L33",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "night-jungle-background",
+        "jungle-hunter",
+        "dutch-mud"
+      ],
+      "expectedAssets": [
+        "night-jungle-background",
+        "counterweight-log",
+        "dutch-mud",
+        "jungle-hunter"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "H16",
+      "locationId": "L36",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "anna",
+        "phillips",
+        "dutch-extraction"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "huey-bell212",
+        "dutch-extraction",
+        "anna",
+        "phillips"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P01",
+      "locationId": "L03",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "jungle-hunter"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P02",
+      "locationId": "L10",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "guerrilla-hut",
+        "guerrilla-pickup",
+        "dutch-combat",
+        "mac-combat",
+        "blain-combat",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "guerrilla-hut",
+        "guerrilla-pickup",
+        "jungle-hunter",
+        "dutch-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "dillon-combat",
+        "guerrilla-rifle"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P03",
+      "locationId": "L14",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "hawkins-combat",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "jungle-hunter",
+        "hawkins-combat",
+        "anna-captured"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P04",
+      "locationId": "L15",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "blain-combat",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "jungle-hunter",
+        "blain-combat"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P05",
+      "locationId": "L16",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "jungle-hunter",
+        "dutch-hunt",
+        "mac-combat",
+        "anna-captured"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P06",
+      "locationId": "L18",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "trap-net",
+        "jungle-hunter",
+        "dutch-hunt",
+        "anna"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P07",
+      "locationId": "L22",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "mac-combat",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "jungle-hunter",
+        "mac-combat",
+        "dillon-combat"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P08",
+      "locationId": "L23",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "log-bridge",
+        "billy-challenge",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "log-bridge",
+        "jungle-hunter",
+        "billy-challenge"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P09",
+      "locationId": "L25",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "poncho-combat",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "jungle-hunter",
+        "poncho-combat",
+        "dutch-hunt-late",
+        "anna"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P10",
+      "locationId": "L28",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "river-background",
+        "mud-bank",
+        "dutch-mud-vest",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "river-background",
+        "mud-bank",
+        "jungle-hunter",
+        "dutch-mud-vest"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P11",
+      "locationId": "L29",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "jungle-background",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "jungle-background",
+        "jungle-hunter"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    },
+    {
+      "chapterId": "P12",
+      "locationId": "L33",
+      "stepIndex": 0,
+      "drawnAssets": [
+        "night-jungle-background",
+        "dutch-mud",
+        "jungle-hunter"
+      ],
+      "expectedAssets": [
+        "night-jungle-background",
+        "counterweight-log",
+        "jungle-hunter",
+        "dutch-mud"
+      ],
+      "missingArt": [],
+      "assertion": "render-selection-only; no chapter-victory assertion"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Static poses; no frame-by-frame animation certification",
+    "28 chapter selections are a rendering review, not 28 completed missions",
+    "Browser checks do not certify artistic 1:1 fidelity",
+    "Native archive bridge tested in an isolated host, not a full campaign save slot UI"
+  ]
+}
