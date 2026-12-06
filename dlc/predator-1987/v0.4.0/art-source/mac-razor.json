@@ -1,0 +1,67 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "mac-razor",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: ONE independent transparent 2D small prop from Predator (1987), Mac’s razor during the tense wait around the trap. Image 1 is the direct close-up film reference. Reproduce the simple dark blue disposable plastic T-shaped razor against Mac’s cheek: narrow ribbed/fluted straight blue handle, wider fixed rectangular blue head, visible back of the head with dark rectangular recesses and small structural slots, slim muted cutting edge only if visible. Keep the 1980s basic one-piece blue plastic appearance; no brand name, logo, modern rubber grip, chrome handle, thick multiblade cartridge, straight razor or shaving brush. The source shows the backside of the head, so preserve that face rather than inventing a detailed frontal blade assembly. Image 2 controls only detailed realistic hand-painted 2D game edge and material finish. Show one complete upright razor, head gently slanted as in the source, near-front lateral view, head width about four to five times the narrow handle width, handle length roughly two and a half head widths. Restrained matte/dull navy blue plastic with subtle molded edge highlights. Reconstruct only the short handle end hidden by Mac’s glove. True alpha background with 10 percent clear margin around the entire prop, no Mac, hand, skin, shaving foam, blood, blade packaging, floor, shadow, text, frame or sheet.",
+  "reference_images": [
+    "predator1-bluray-410.jpg",
+    "command-chair.png"
+  ],
+  "reference_role": "First image is an inspected film frame identifying the prop or vegetation morphology; the existing game PNG controls rendering style only. Occluded construction and isolated grouping are identified in inferences.",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-ee679fba-1217-49fc-beaf-938afc02fcbc.png",
+  "output": "assets/mac-razor.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "The close-up directly verifies a dark blue disposable T-shaped razor with a ribbed plastic handle and the back of a rectangular head.",
+    "Mac's hand hides the handle end; complete handle length and hidden molded details are reconstructed.",
+    "Brand, exact manufacturer, blade count and internal blade geometry are not established. Independent prop only; no artificial hand attachment or shaving animation."
+  ],
+  "scene_context": "Tense watch while the completed jungle net trap is waiting, before the trap springs and before Mac/Dillon pursue the Hunter.",
+  "file_verification": {
+    "id": "mac-razor",
+    "pixelSize": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "visibleBBoxAlphaGt16": [
+      180,
+      157,
+      818,
+      1406
+    ],
+    "sha256": "aba24d738c882373ac46870bdf397119bbfdce5685e423c3b7c9aa8739264b69",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-410.jpg"
+  ],
+  "reference_files": [
+    {
+      "path": "/workspace/scratch/0d37993f2377/reference_research/predator1-bluray-410.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-410.jpg",
+      "sha256": "e9999bfab9defe480708f67c37e6b288adcc4231f94efba71bbb19f45f153757",
+      "role": "inspected film reference"
+    },
+    {
+      "path": "/workspace/scratch/10018636996b/yautja/dlc/predator-1987/v0.4.0/assets/command-chair.png",
+      "url": null,
+      "sha256": "f97ed0b109134db435b22ea0d8b6012c47645217c81018a2303c353325644751",
+      "role": "existing game art rendering style only"
+    }
+  ],
+  "assistant_visual_inspection": {
+    "completed": true,
+    "notes": "Single complete prop inspected after generation. No person, labels, sprite sheet or scene background. Visible alpha bounds remain within canvas. This does not establish exact measurements or concealed film details."
+  }
+}

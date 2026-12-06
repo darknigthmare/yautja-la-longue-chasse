@@ -1,0 +1,69 @@
+{
+  "id": "poncho-insertion-seated",
+  "label": "Poncho — assis pendant le vol d’insertion",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Use case: historical-scene. Create one independent complete full-body transparent 2D game character sprite of Poncho as Richard Chaves during the RED-LIT INSERTION FLIGHT in Predator (1987). Preserve his swept-back uncovered dark hair, long distinctive dark VERTICAL CAMOUFLAGE STRIPES running from forehead over cheeks and jaw, open olive collared shirt, dark shoulder webbing; attentive faint smile. Hands relaxed together near his lap, one forearm resting naturally on a thigh. No cap, no helmet, no headset, no gun, no wounds, no sling. References 1 and 2 are actual film screencaps and govern face, costume, accessories and expression. The last reference is our existing realistic painted game art: use it ONLY for rendering style, adult proportions and consistent lower-body materials; do not copy its standing pose, non-scene gear or daylight. The person is naturally SEATED in the insertion helicopter, pelvis resting on an invisible bench, thighs nearly horizontal, knees bent about ninety degrees, both boot soles on the same ground plane, no hunched crouch or standing pose. Three-quarter frontal view, torso facing three-quarter toward image-left, head turned slightly toward Dillon at image-left. Render the SAME restrained deep red overhead cabin lighting as the film, red highlights over muted olive/camouflage fabrics, with readable dark shadows. Reconstruct only the unseen hips, legs and hands conservatively to complete this seated game pose; this is not a claim of a complete frame in the movie. Entire single person from hat/hair to boot soles with generous transparent margin. No seat, bench, cabin, floor, other person, background, ground-shadow blob, halo, UI, readable text or border. Actual transparent alpha background; detailed restrained realistic hand-painted 2D art.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-044.jpg",
+      "sha256": "ccb8a6f318f95bc2f1fff7622397994f8b9cd808ea8fa451d3275ba3d11df34a"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-053.jpg",
+      "sha256": "18344587325b00e1f0cbbafa233145f0465e3c0f08a6e34cc6f14e2aaf947551"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/poncho-combat.png",
+      "sha256": "bd115881f7fcda81137b257a63a80cf7cae93360ff8a43ffff84a88d4f488024"
+    }
+  ],
+  "file": "assets/poncho-insertion-seated.png",
+  "generatedSourceBasename": "exec-beda5f95-ca56-4dd4-a8a3-139fc269b713.png",
+  "sha256": "ade6b29636691a64bc6e4c991aea165a502dc6f54af15e7ffd4600bb0d35feab",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 30,
+    "y": 10,
+    "width": 944,
+    "height": 1517
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+    "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+    "Une pose fixe, pas un cycle animé."
+  ],
+  "visualReview": {
+    "pose": "seated",
+    "facing": "image-right",
+    "pelvisNative": {
+      "x": 488,
+      "y": 1043
+    },
+    "notesFr": [
+      "Longues bandes de camouflage, cheveux sans couvre-chef, mains posées dans le giron.",
+      "La sortie regarde à droite malgré la consigne de gauche; conserver l’orientation native ou documenter le miroir runtime."
+    ]
+  },
+  "seatedPelvisAnchor": {
+    "x": 488,
+    "y": 1043,
+    "selfU": 0.485169,
+    "selfV": 0.680949,
+    "method": "manual visual estimate of lower pelvis contact, relative to alpha>16 visible bounds; validate in runtime"
+  }
+}

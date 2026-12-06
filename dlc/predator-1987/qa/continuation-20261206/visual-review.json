@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-06",
+  "version": "0.4.0-candidate.5",
+  "reviewKind": "Agent visual inspection of native artwork and browser captures",
+  "humanArtisticApproval": false,
+  "canonicalOneToOneApproved": false,
+  "fullAnimationCoverage": false,
+  "motionSceneBuildSha256": "3e50880296062e00bf011ca9411a0c11ee2a94a2f4ed7aaefd5ee7837869d44f",
+  "finalTreatmentBuildSha256": "667215db7f979205ba160d0c0eee45a5399a165dfc1d8f3f5032b330154e3ee1",
+  "observations": [
+    {
+      "captures": ["browser-motion-scenes-02/04-insertion-shot-0.png", "browser-motion-scenes-02/04-insertion-shot-1.png", "browser-motion-scenes-02/04-insertion-shot-2.png", "browser-motion-scenes-02/04-insertion-shot-3.png"],
+      "reviewer": "insertion_reference_audit",
+      "finding": "All seven seated characters fit the painted cabin bench. Pelvis/bench and boot/floor contacts are readable. The cassette is against the wall between Mac and Blain and does not cover faces. No duplicate bench or clipped whole figure is visible.",
+      "limits": "The cabin is wider and more spacious than the film close-ups. Hidden legs, full seated poses, facing directions and timing are reconstructed. The cassette backing attachment is implicit."
+    },
+    {
+      "captures": ["browser-motion-scenes-02/06a-early-carried-trio.png", "browser-motion-scenes-02/06b-late-carried-duo.png"],
+      "reviewer": "runtime_continuation and insertion_reference_audit; root also inspected 06b",
+      "finding": "The early H10 trio is connected and grounded. Later Dutch/Poncho use the separate duo, with Anna visibly ahead and independent. No extra Dutch or Poncho remains when the corresponding composite is loaded.",
+      "limits": "These are single support poses, not drawn carrying cycles. The projection and hidden limbs are reconstructed."
+    },
+    {
+      "captures": ["browser-motion-scenes-02/07-waterfall-descent.png", "browser-motion-scenes-02/10-bank-crawl.png"],
+      "reviewer": "insertion_reference_audit and runtime_continuation; root also inspected bank crawl",
+      "finding": "The falling body is contained in frame. At the river exit, the low body is at the bank front and both hands meet the muddy edge; the sprite scale avoids an oversized horizontal body.",
+      "limits": "Fall and crawl remain translated still poses. The crawl raises the head and body more than reference 496."
+    },
+    {
+      "captures": ["browser-motion-scenes-02/12-predator-carried-target.png", "browser-motion-scenes-02/13-carried-survivors.png"],
+      "reviewer": "runtime_continuation",
+      "finding": "The carried Poncho composite disappears after the casualty and survivors replace it without a duplicate Poncho. Anna remains separate.",
+      "limits": "The Hunter can overlap Dutch or the carried pair when occupying the same world position. These captures establish replacement behavior, not film-exact actor spacing."
+    },
+    {
+      "captures": ["browser-motion-scenes-02/14-healing-prep.png", "browser-motion-scenes-02/15-healing-apply.png", "browser-treatment-composition-01/01-healing-prep-full-frame.png", "browser-treatment-composition-01/02-healing-apply-full-frame.png"],
+      "reviewer": "runtime_continuation; root inspected the earlier preparation and final application",
+      "finding": "The earlier inserts had floating side and bottom crop boundaries. The final rendering scales the unchanged native images to height 720 at x640/y720, preserving aspect ratio. Cropped sides now extend outside the 1280px canvas and the bottom ends at its boundary. The two tool positions and caption remain readable.",
+      "limits": "Two generated still states with a cut, not continuous treatment motion. The background depth, anatomy and exact camera remain reconstructed."
+    }
+  ],
+  "nativeArtworkReview": {
+    "walk": "Eight distinct native cells exist, but pairs 1/5, 2/6 and 3/7 look very similar. A fully convincing alternate-leg gait is not artistically established. Treat this as a candidate articulated cycle.",
+    "swim": "Four arm positions are distinct. The engine waterline hides submerged body portions; a whole upright river pose is not used when the swim sheet is ready.",
+    "framing": "Solid silhouettes at alpha >= 128 do not touch native frame edges in the final walk, swim, fall, crawl and carry candidates. The earlier walk study has very weak margins, but solid edge clipping was not established. Native pixels have not been scripted, painted or repaired."
+  },
+  "scope": "Visual readability, selected scene chronology, image contact and replacement review only. Automated success and agent inspection do not certify complete 1:1 film fidelity."
+}

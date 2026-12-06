@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-06",
+  "scope": "Explicit articulated frame rectangles in byte-identical native generated sheets",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "sequences": [
+    {
+      "id": "dutch-river-swim",
+      "asset": "dutch-river-swim-sheet",
+      "baseAsset": "dutch-river",
+      "motion": "swim",
+      "stridePixels": 160,
+      "referenceHeight": 1500,
+      "chapterIds": [
+        "H13"
+      ],
+      "stepIndices": [
+        0
+      ],
+      "poseAtRest": true,
+      "idleFrame": 0,
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 768,
+            "height": 512
+          },
+          "anchor": {
+            "x": 380,
+            "y": 358
+          }
+        },
+        {
+          "rect": {
+            "x": 768,
+            "y": 0,
+            "width": 768,
+            "height": 512
+          },
+          "anchor": {
+            "x": 400,
+            "y": 353
+          }
+        },
+        {
+          "rect": {
+            "x": 0,
+            "y": 512,
+            "width": 768,
+            "height": 512
+          },
+          "anchor": {
+            "x": 390,
+            "y": 337
+          }
+        },
+        {
+          "rect": {
+            "x": 768,
+            "y": 512,
+            "width": 768,
+            "height": 512
+          },
+          "anchor": {
+            "x": 390,
+            "y": 336
+          }
+        }
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "dutch-combat-walk",
+      "asset": "dutch-combat-walk-sheet",
+      "baseAsset": "dutch-combat",
+      "motion": "walk",
+      "stridePixels": 210,
+      "referenceHeight": 378,
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 444,
+            "height": 444
+          },
+          "anchor": {
+            "x": 220,
+            "y": 413
+          }
+        },
+        {
+          "rect": {
+            "x": 444,
+            "y": 0,
+            "width": 443,
+            "height": 444
+          },
+          "anchor": {
+            "x": 220,
+            "y": 415
+          }
+        },
+        {
+          "rect": {
+            "x": 887,
+            "y": 0,
+            "width": 443,
+            "height": 444
+          },
+          "anchor": {
+            "x": 220,
+            "y": 415
+          }
+        },
+        {
+          "rect": {
+            "x": 1330,
+            "y": 0,
+            "width": 444,
+            "height": 444
+          },
+          "anchor": {
+            "x": 220,
+            "y": 414
+          }
+        },
+        {
+          "rect": {
+            "x": 0,
+            "y": 444,
+            "width": 444,
+            "height": 443
+          },
+          "anchor": {
+            "x": 220,
+            "y": 412
+          }
+        },
+        {
+          "rect": {
+            "x": 444,
+            "y": 444,
+            "width": 443,
+            "height": 443
+          },
+          "anchor": {
+            "x": 220,
+            "y": 413
+          }
+        },
+        {
+          "rect": {
+            "x": 887,
+            "y": 444,
+            "width": 443,
+            "height": 443
+          },
+          "anchor": {
+            "x": 220,
+            "y": 413
+          }
+        },
+        {
+          "rect": {
+            "x": 1330,
+            "y": 444,
+            "width": 444,
+            "height": 443
+          },
+          "anchor": {
+            "x": 220,
+            "y": 413
+          }
+        }
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    }
+  ]
+}

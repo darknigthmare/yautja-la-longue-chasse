@@ -1,0 +1,43 @@
+{
+  "id": "boar",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one independent transparent 2D game animal sprite of the dark wild boar lying on its side during the night bivouac sequence of Predator (1987), guided by reference image 1. Image 2 is ONLY our realistic hand-painted 2D game finish. Preserve its stocky compact barrel-shaped body, coarse nearly black bristles, large elongated muzzle, short triangular ears, short robust legs and the pale curved tusks visible in the film. Whole boar lying on its side, profile facing right, head angled slightly toward the viewer, legs relaxed. No fresh blood or wounds, only ruffled muddy fur; no human or knife. Reconstruct the obscured full-body extent conservatively with realistic boar proportions, not a monstrous giant or a pink pig. Soft neutral illumination with a restrained cool rim so details remain readable in our night scene. One still pose only, no sequence. Fully framed silhouette with safe margins. No forest, no leaf pile, no ground, no cast shadow, no text. True transparent background.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-380.jpg",
+      "sha256": "feadc53978083b14b674c7505aa9ad16bc780673c2e72a5a609660e91bab8d6b"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50"
+    }
+  ],
+  "file": "assets/boar.png",
+  "generatedSourceBasename": "exec-dacf4ec0-1620-40ff-bac7-aeaae7f8ff11.png",
+  "sha256": "554addf2c60eaeb884c312e6f32841bac52ddc104cdc1af47a91a43ea100247f",
+  "width": 1774,
+  "height": 887,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 79,
+    "y": 79,
+    "width": 1615,
+    "height": 748
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
+    "Pose fixe; aucun mouvement dessiné image par image."
+  ],
+  "label": "Sanglier — bivouac nocturne"
+}
