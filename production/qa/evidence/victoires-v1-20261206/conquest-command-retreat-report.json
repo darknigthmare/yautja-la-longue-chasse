@@ -1,0 +1,304 @@
+{
+  "mission": "Campagne de bataille · mission d'action jouée jusqu'au bout",
+  "case": "command-retreat",
+  "staging": [
+    "S0 fixture production/crew-dialogue-20261109/qa/native/attempt-1/initial-agreement.json seeded at yautja-long-hunt.save with settings.huntAccessibility.ritualTiming = \"unlimited\" (player accessibility option); no conquest archive (war declared in the run, random world)."
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "War declared; a launchable command point is selected",
+      "passed": true,
+      "detail": {
+        "pointId": "CON-REG01-P01",
+        "modeId": "v114-rts",
+        "region": "Marches des Brumes",
+        "regionId": "CON-REG01",
+        "controlPercent": 0,
+        "owner": "enemy",
+        "pointStatus": "open",
+        "attempts": 0,
+        "revision": 0,
+        "receipts": 0,
+        "receiptsForPoint": 0,
+        "lastLog": "Guerre déclarée au Clan des Super Predators. Monde de bataille : Korir-2DL9EY · LARGE."
+      }
+    },
+    {
+      "name": "Command battle ends in retreat",
+      "passed": true,
+      "detail": {
+        "outcome": "retreat",
+        "reason": "Repli en bon ordre : aucun chasseur laissé derrière.",
+        "simSeconds": 9,
+        "objectives": [
+          "camp:ally",
+          "guet:none",
+          "balise:rival",
+          "fosse:rival",
+          "bivouac:rival"
+        ],
+        "timeout": false,
+        "orders": [
+          "general retreat sounded (button pressed twice: sound + confirm)"
+        ]
+      }
+    },
+    {
+      "name": "Runner conclusion shows retreat",
+      "passed": true,
+      "detail": "retreat"
+    },
+    {
+      "name": "Nothing recorded before « Consigner »",
+      "passed": true,
+      "detail": {
+        "region": "Marches des Brumes",
+        "regionId": "CON-REG01",
+        "controlPercent": 0,
+        "owner": "enemy",
+        "pointStatus": "open",
+        "attempts": 0,
+        "revision": 0,
+        "receipts": 0,
+        "receiptsForPoint": 0,
+        "lastLog": "Guerre déclarée au Clan des Super Predators. Monde de bataille : Korir-2DL9EY · LARGE."
+      }
+    },
+    {
+      "name": "Retreat recorded once: point not done, region control unchanged, one receipt",
+      "passed": true,
+      "detail": {
+        "before": {
+          "region": "Marches des Brumes",
+          "regionId": "CON-REG01",
+          "controlPercent": 0,
+          "owner": "enemy",
+          "pointStatus": "open",
+          "attempts": 0,
+          "revision": 0,
+          "receipts": 0,
+          "receiptsForPoint": 0,
+          "lastLog": "Guerre déclarée au Clan des Super Predators. Monde de bataille : Korir-2DL9EY · LARGE."
+        },
+        "after": {
+          "region": "Marches des Brumes",
+          "regionId": "CON-REG01",
+          "controlPercent": 0,
+          "owner": "enemy",
+          "pointStatus": "open",
+          "attempts": 1,
+          "revision": 1,
+          "receipts": 1,
+          "receiptsForPoint": 1,
+          "lastLog": "Marches des Brumes : repli ordonné sur Guerre totale · RTS. Contrôle 0 %."
+        }
+      }
+    },
+    {
+      "name": "No second « Consigner » left after recording",
+      "passed": true,
+      "detail": 0
+    }
+  ],
+  "shots": [
+    {
+      "file": "conquest-command-retreat-01-carte.png",
+      "note": "Carte de campagne : point CON-REG01-P01 (v114-rts) sélectionné, région Marches des Brumes à 0 %."
+    },
+    {
+      "file": "conquest-command-retreat-02-bataille.png",
+      "note": "Commandement en temps réel : bataille engagée avant le repli.",
+      "time": 4,
+      "outcome": null,
+      "reason": null,
+      "phase": "tenir",
+      "objectives": [
+        {
+          "id": "camp",
+          "role": "allyCamp",
+          "owner": "ally",
+          "x": 2.5,
+          "y": 14.5
+        },
+        {
+          "id": "guet",
+          "role": "field",
+          "owner": "none",
+          "x": 22.5,
+          "y": 19.5
+        },
+        {
+          "id": "balise",
+          "role": "field",
+          "owner": "rival",
+          "x": 35.5,
+          "y": 7.5
+        },
+        {
+          "id": "fosse",
+          "role": "field",
+          "owner": "rival",
+          "x": 33.5,
+          "y": 22.5
+        },
+        {
+          "id": "bivouac",
+          "role": "rivalCamp",
+          "owner": "rival",
+          "x": 41.5,
+          "y": 14.5
+        }
+      ],
+      "allies": [
+        {
+          "id": "eclaireur",
+          "status": "active",
+          "x": 3.7,
+          "y": 14.5,
+          "order": {
+            "type": "idle",
+            "x": 3.7,
+            "y": 14.5,
+            "targetId": null
+          }
+        },
+        {
+          "id": "lanciers",
+          "status": "active",
+          "x": 4.800000000000001,
+          "y": 14.5,
+          "order": {
+            "type": "idle",
+            "x": 4.800000000000001,
+            "y": 14.5,
+            "targetId": null
+          }
+        },
+        {
+          "id": "boucliers",
+          "status": "active",
+          "x": 2.6,
+          "y": 14.5,
+          "order": {
+            "type": "idle",
+            "x": 2.6,
+            "y": 14.5,
+            "targetId": null
+          }
+        },
+        {
+          "id": "combistick",
+          "status": "active",
+          "x": 3.7,
+          "y": 15.6,
+          "order": {
+            "type": "idle",
+            "x": 3.7,
+            "y": 15.6,
+            "targetId": null
+          }
+        },
+        {
+          "id": "speargun",
+          "status": "active",
+          "x": 3.7,
+          "y": 13.4,
+          "order": {
+            "type": "idle",
+            "x": 3.7,
+            "y": 13.4,
+            "targetId": null
+          }
+        },
+        {
+          "id": "plasma",
+          "status": "active",
+          "x": 4.800000000000001,
+          "y": 15.6,
+          "order": {
+            "type": "idle",
+            "x": 4.800000000000001,
+            "y": 15.6,
+            "targetId": null
+          }
+        }
+      ],
+      "rivalsActive": 11
+    },
+    {
+      "file": "conquest-command-retreat-04-debrief.png",
+      "note": "Compte rendu de la bataille commandée : « retreat ».",
+      "outcome": "retreat",
+      "reason": "Repli en bon ordre : aucun chasseur laissé derrière.",
+      "simSeconds": 9,
+      "objectives": [
+        "camp:ally",
+        "guet:none",
+        "balise:rival",
+        "fosse:rival",
+        "bivouac:rival"
+      ],
+      "timeout": false,
+      "orders": [
+        "general retreat sounded (button pressed twice: sound + confirm)"
+      ]
+    },
+    {
+      "file": "conquest-command-retreat-05-carte-apres.png",
+      "note": "Carte de campagne après consignation : Marches des Brumes : repli ordonné sur Guerre totale · RTS. Contrôle 0 %."
+    }
+  ],
+  "errors": [],
+  "world": {
+    "clanId": "super-predators",
+    "planetId": "proc-v115-2dl9ey-123202101500221121201312090nf7-9b2kz",
+    "entropy": 143759338
+  },
+  "point": {
+    "pointId": "CON-REG01-P01",
+    "modeId": "v114-rts"
+  },
+  "before": {
+    "region": "Marches des Brumes",
+    "regionId": "CON-REG01",
+    "controlPercent": 0,
+    "owner": "enemy",
+    "pointStatus": "open",
+    "attempts": 0,
+    "revision": 0,
+    "receipts": 0,
+    "receiptsForPoint": 0,
+    "lastLog": "Guerre déclarée au Clan des Super Predators. Monde de bataille : Korir-2DL9EY · LARGE."
+  },
+  "command": {
+    "outcome": "retreat",
+    "reason": "Repli en bon ordre : aucun chasseur laissé derrière.",
+    "simSeconds": 9,
+    "objectives": [
+      "camp:ally",
+      "guet:none",
+      "balise:rival",
+      "fosse:rival",
+      "bivouac:rival"
+    ],
+    "timeout": false,
+    "orders": [
+      "general retreat sounded (button pressed twice: sound + confirm)"
+    ]
+  },
+  "conclusion": "retreat",
+  "after": {
+    "region": "Marches des Brumes",
+    "regionId": "CON-REG01",
+    "controlPercent": 0,
+    "owner": "enemy",
+    "pointStatus": "open",
+    "attempts": 1,
+    "revision": 1,
+    "receipts": 1,
+    "receiptsForPoint": 1,
+    "lastLog": "Marches des Brumes : repli ordonné sur Guerre totale · RTS. Contrôle 0 %."
+  },
+  "notice": "Marches des Brumes : repli ordonné sur Guerre totale · RTS. Contrôle 0 %."
+}

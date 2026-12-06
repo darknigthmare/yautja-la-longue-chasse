@@ -1,0 +1,144 @@
+{
+  "startedAt": "2026-12-06T03:53:03.290Z",
+  "steps": [
+    {
+      "name": "dispatch-choice",
+      "pointId": "CON-REG01-P01",
+      "buttons": [
+        "Envoyer le détachement",
+        "Mener le raid"
+      ]
+    },
+    {
+      "name": "shot",
+      "file": "01-conquest-dispatch-point-choice.png"
+    },
+    {
+      "name": "raid-briefing",
+      "limit": "600",
+      "launch": "Mener le raid · insertion"
+    },
+    {
+      "name": "clock-samples",
+      "samples": [
+        {
+          "elapsed": "0.7000000000000005",
+          "clock": "600",
+          "stage": "hunt",
+          "hidden": false
+        },
+        {
+          "elapsed": "0.8000000000000008",
+          "clock": "600",
+          "stage": "hunt",
+          "hidden": false
+        },
+        {
+          "elapsed": "0.9500000000000013",
+          "clock": "600",
+          "stage": "hunt",
+          "hidden": false
+        },
+        {
+          "elapsed": "1.0500000000000012",
+          "clock": "600",
+          "stage": "hunt",
+          "hidden": false
+        },
+        {
+          "elapsed": "1.1500000000000008",
+          "clock": "599",
+          "stage": "hunt",
+          "hidden": false
+        },
+        {
+          "elapsed": "1.2500000000000004",
+          "clock": "599",
+          "stage": "hunt",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "name": "raid-in-play",
+      "clockSeconds": [
+        "599",
+        "599"
+      ],
+      "phase": "running",
+      "hunterX": "314.3858410399516"
+    },
+    {
+      "name": "shot",
+      "file": "02-raid-in-play-with-clock.png"
+    },
+    {
+      "name": "raid-debrief",
+      "outcome": "retreat"
+    },
+    {
+      "name": "recorded",
+      "notice": "Marches de la Longue Veille : repli ordonné sur Opération détachée. Contrôle 0 %.",
+      "briefing": "Marches de la Longue Veille · menace 1/3Les yeux de la passeEnvoyer un détachement faire rapport, sans démasquer une garnison cachée.Mode tiré : Opération détachée · tentatives 1 · ouvertLancer la mission",
+      "stored": [
+        {
+          "k": "yautja.clan-war.conquest.v1.super-predators",
+          "attempts": 1,
+          "dispatch": null,
+          "status": "open",
+          "mode": "v114-dispatch"
+        }
+      ]
+    },
+    {
+      "name": "shot",
+      "file": "03-conquest-raid-outcome-recorded.png"
+    },
+    {
+      "name": "v114",
+      "buttons": [
+        "Lancer la mission · grille d’origine",
+        "Mener soi-même · temps réel Votre chasseur sur le terrain : lames, plasma et camouflage."
+      ],
+      "choices": [
+        {
+          "mode": "line",
+          "choice": "front",
+          "disabled": true,
+          "target": "CON-T02",
+          "warning": "Mandat offensif interdit ici : site neutre ou allié. Le front autorise la reconnaissance et les accords, pas une attaque injustifiée."
+        },
+        {
+          "mode": "stealth",
+          "choice": "stealth",
+          "disabled": true,
+          "target": "CON-T02",
+          "warning": "Mandat offensif interdit ici : site neutre ou allié. Le front autorise la reconnaissance et les accords, pas une attaque injustifiée."
+        },
+        {
+          "mode": "rts",
+          "choice": "command",
+          "disabled": true,
+          "target": "CON-T02",
+          "warning": "Mandat offensif interdit ici : site neutre ou allié. Le front autorise la reconnaissance et les accords, pas une attaque injustifiée."
+        }
+      ]
+    },
+    {
+      "name": "shot",
+      "file": "04-v114-panel-realtime-choice.png"
+    },
+    {
+      "name": "v115",
+      "offer": "field",
+      "label": "Mener soi-même · temps réel Votre chasseur sur le terrain : lames, plasma et camouflage.",
+      "disabled": false
+    },
+    {
+      "name": "shot",
+      "file": "05-v115-console-realtime-choice.png"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-06T03:54:00.866Z"
+}

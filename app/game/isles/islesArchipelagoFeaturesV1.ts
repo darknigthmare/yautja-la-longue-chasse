@@ -18,7 +18,7 @@ export type IslesFeatureKindV1 = "airport" | "airfield" | "stadium" | "racetrack
 export const ISLES_FEATURE_RADIUS_V1: Record<IslesFeatureKindV1, number> = {airport: 400, airfield: 190, stadium: 260, racetrack: 300, lake: 370, park: 220,
   suburb: 330, marina: 170, pier: 320, port: 260, refinery: 300, zoo: 210, fair: 200, waterpark: 170, parking: 150, mall: 280, lighthouse: 60, prison: 120,
   beach: 320, construction: 200,
-  "quarantine-wall": 420, "argos-camp": 180, motel: 140, mine: 260, "military-base": 300, school: 220, "fire-tower": 90, farm: 260, sawmill: 160,
+  "quarantine-wall": 420, "argos-camp": 180, motel: 140, mine: 260, "military-base": 300, school: 220, "fire-tower": 120, farm: 260, sawmill: 160,
   observatory: 90, geothermal: 220, harbor: 220, church: 120, croft: 140, manor: 260, dig: 160, pyramid: 120, amphitheatre: 200, "stilt-village": 200,
   "polar-station": 200, lodge: 160, ranch: 220, wreck: 140};
 /** Share of the radius kept as land around the anchor (a beach or a pier must stay on the shore). */
@@ -318,6 +318,18 @@ export function islesFeatureTileV1(kind: IslesFeatureKindV1, uf: number, vf: num
     }
     case "fire-tower": {
       // Mountain fire lookout (2.2): the watchtower, a refuge hut, a bivouac clearing with its tents, the trail up.
+      // North of it, the mountain lake and its arch dam (decision of 6 December 2026, ISLES_ARCHIPEL_ZONES §2.2 « Lac et
+      // barrage »): the reservoir waded at altitude like every mountain lake, a curved wall bowed against the water, the
+      // turbine hall below it, and the cordon's relay on a paved pad by the east abutment, joined to the lookout by a trail.
+      {
+        const arch = Math.hypot(u - 130, v + 75);
+        if (Math.abs(arch - 80) < 1.6 && Math.abs(v + 75) < 38) return g("wall", 12);
+        if (((u + 10) / 60) ** 2 + ((v + 75) / 35) ** 2 < 1 && arch > 81.6) return {kind: "ford", height: -0.35, base: -0.35, ground: "ford"};
+        if (box(u, v, 60, 76, -86, -70)) return g("roof", 6);
+        if (box(u, v, 58, 78, -66, -46)) return g("road");
+        // The trail from the pad down to the lookout clearing.
+        if (u > 0 && u < 60 && v > -48 && v < -6 && Math.abs(v + 6 - (u / 60) * -42) < 1.5) return g("mud");
+      }
       if (Math.abs(u) < 2 && Math.abs(v) < 2) return g("pillar", 21);
       if (box(u, v, 6, 20, -10, 3)) return g("roof", 6);
       if (box(u, v, -30, -24, 14, 18) || box(u, v, -16, -10, 22, 26) || box(u, v, -30, -24, 28, 32)) return g("roof", 3.5);

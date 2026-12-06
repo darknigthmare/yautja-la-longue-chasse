@@ -1,0 +1,77 @@
+{
+ "note": "siège d'Ironhook (docs/campagne/MODE_THE_ISLES_20261121.md, sections 7.10, 11.2 et 13.2 ; décision du 6 décembre 2026) : une mission sur les quatre zones de l'îlot, en solo ou jusqu'à 4 chasseurs dans une salle. Moteur : app/game/isles/islesSiegeIronhookV1.ts ; la mission suit les règles de islesMissionsV1, la commandante celles de islesBossV1. `alertFloor` : pendant le siège, sur Ironhook, l'alerte ne descend jamais sous ce niveau. `waves` : en solo comme en salle (décision du 6 décembre 2026), des hélicoptères déposent des renforts (vague `index` d'une étape à `firstSeconds + index × everySeconds` secondes de l'étape, au plus `maxPerStep.solo` par étape seul et `maxPerStep.room` en salle, `base` + `perExtraHunter` par chasseur au-delà du premier, à `dropMeters` du point de l'étape). `coop` : à partir de `minHunters` chasseurs dans la salle, la vie de la commandante est multipliée par 1 + `bossHealthPerExtraHunter` × (chasseurs − 1) ; un coup porté par un compagnon arrive par la salle, plafonné à `hit.maxDamage` et à `hit.perSecond` coups par seconde et par chasseur. Personnage, unité et matériel originaux.",
+ "alertFloor": 4,
+ "mission": {
+  "id": "I-SG-01",
+  "title": "Le siège d’Ironhook",
+  "island": "ironhook",
+  "opens": {},
+  "brief": "Ironhook, la base de la garnison et le laboratoire d'ARGOS. Le cordon est tombé jusqu'ici : il reste à prendre ce qu'ARGOS sait des chasseurs, et la commandante qui le garde.",
+  "population": {
+   "I.1": {"day": {"militaire": 6, "argos": 2}, "night": {"militaire": 5, "argos": 2}, "perCell": 1},
+   "I.2": {"day": {"militaire": 4, "ouvrier": 2}, "night": {"militaire": 4}, "perCell": 1},
+   "I.3": {"day": {"argos": 4, "chercheur": 2}, "night": {"argos": 4, "chercheur": 1}, "perCell": 1},
+   "I.4": {"day": {"militaire": 4, "pilote": 1}, "night": {"militaire": 4}, "perCell": 1}
+  },
+  "steps": [
+   {"kind": "reach", "zone": "I.2", "radius": 80, "text": "Entrer par le chantier naval, entre les abris de sous-marins."},
+   {"kind": "hold", "zone": "I.4", "radius": 14, "seconds": 8, "text": "Piste d'Ironhook : couper l'alimentation des radars (maintenir G)."},
+   {"kind": "clue", "zone": "I.3", "radius": 14, "text": "Laboratoire d'ARGOS : prendre les archives (G).",
+    "read": "Des dossiers sous scellés : « Visiteurs, 1997–2026 ». Des relevés de signatures thermiques, des plans de pièges, un nom en tête de chaque page : Commandante Ilse Varenne. Une alarme retentit dans la base."},
+   {"kind": "boss", "zone": "I.1", "boss": "varenne", "offset": [0, 0], "text": "Base d'Ironhook : la commandante Varenne vous attend sur la place d'armes."},
+   {"kind": "leave", "zone": "I.1", "meters": 900, "text": "Quitter Ironhook vivant, avec les archives."}
+  ],
+  "objectives": [
+   {"kind": "noCivilianHurt", "text": "Aucun ouvrier ni chercheur blessé."}
+  ],
+  "reward": {"honor": 8000, "codex": "Le siège d’Ironhook"}
+ },
+ "boss": {
+  "id": "varenne", "label": "Commandante Ilse Varenne", "mission": "I-SG-01", "health": 700, "leash": 60,
+  "parts": [
+   {"id": "jammer", "label": "le brouilleur dorsal", "health": 120, "damageTaken": {"blade": 1, "plasma": 1}}
+  ],
+  "phases": [
+   {"id": "jammer", "label": "Le brouilleur",
+    "text": "Varenne porte un brouilleur dorsal et une optique à balayage : elle voit le camouflage de près. Détruisez le brouilleur.",
+    "line": {"speaker": "Varenne", "text": "Trente ans de dossiers sur vous. Ce soir, j'en ferme un."},
+    "until": {"part": "jammer"},
+    "sight": {"range": 55, "cloakedRange": 22, "cloakedMovingRange": 32},
+    "speed": 3, "keepRange": 22, "damageTaken": {"blade": 0.3, "plasma": 0.3}, "holdHealth": 0.75,
+    "attacks": [
+     {"id": "carabine", "label": "carabine à impulsions", "range": 45, "damage": 16, "cadence": 1.3, "accuracy": 0.55, "cloakedFactor": 0.8, "movingFactor": 0.8}
+    ]},
+   {"id": "nets", "label": "Les filets",
+    "text": "Le brouilleur grille. Varenne recule et sort le lance-filet de l'unité.",
+    "until": {"health": 0.35},
+    "sight": {"range": 45, "cloakedRange": 14, "cloakedMovingRange": 22},
+    "speed": 3.4, "keepRange": 14, "damageTaken": {"blade": 1, "plasma": 1},
+    "attacks": [
+     {"id": "lance-filet", "label": "lance-filet lesté", "range": 18, "minRange": 4, "damage": 30, "cadence": 3.2, "accuracy": 0.6, "cloakedFactor": 0.8, "movingFactor": 0.7},
+     {"id": "carabine", "label": "carabine à impulsions", "range": 40, "damage": 12, "cadence": 1.1, "accuracy": 0.45, "cloakedFactor": 0.8, "movingFactor": 0.8}
+    ]},
+   {"id": "last-stand", "label": "Le dernier carré",
+    "text": "Seule sur la place d'armes, Varenne lâche la carabine vide et dégaine la machette de l'unité.",
+    "line": {"speaker": "Varenne", "text": "Viens. Personne ne regarde."},
+    "until": {"health": 0},
+    "sight": {"range": 35, "cloakedRange": 10, "cloakedMovingRange": 16},
+    "speed": 4.6, "keepRange": 1.4, "damageTaken": {"blade": 1, "plasma": 1},
+    "attacks": [
+     {"id": "machette", "label": "machette", "range": 2.2, "damage": 24, "cadence": 1.1, "accuracy": 0.7, "cloakedFactor": 1, "movingFactor": 0.9}
+    ]}
+  ],
+  "defeat": {"honor": 1500, "trophy": {"kind": "varenne", "label": "L'insigne de Varenne", "honor": 1500}, "text": "Ilse Varenne tombe. Sa radio crache encore des ordres que personne n'exécute."}
+ },
+ "coop": {
+  "minHunters": 2, "maxHunters": 4,
+  "bossHealthPerExtraHunter": 0.6,
+  "hit": {"maxDamage": 120, "perSecond": 4}
+ },
+ "waves": {
+  "steps": [1, 2, 3, 4],
+  "firstSeconds": 20, "everySeconds": 50, "maxPerStep": {"solo": 2, "room": 3},
+  "base": {"militaire": 2}, "perExtraHunter": {"militaire": 1}, "fromStep": {"3": {"argos": 1}},
+  "dropMeters": [60, 100], "hoverSeconds": 10, "altitude": 18,
+  "text": "Hélicoptère de la garnison : {n} soldats déposés près de l'objectif."
+ }
+}

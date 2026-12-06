@@ -17,6 +17,29 @@ function git(root,args,env){
  catch(error){throw historicalGitFailure(error,{operation:args[0],label:'Historical shared preimage',env});}
 }
 
+// Only these three published legacy capsules lack their own Git tree.
+// A nested source-only copy has no configured remote; use the fixed HTTPS
+// repository only for those exact commits, never an arbitrary URL or branch.
+const LEGACY_CAPSULE_COMMITS=new Set([
+ '2d88854b44c7cac14063f4445b8e0855646e7dec',
+ '876a229f43cf01a8135df7ca864e4e11487d8613',
+ '59bcc32929b1d3f6ee6e967da8cab8c561ca6f1d',
+]);
+const CANONICAL_ORIGIN='https://github.com/darknigthmare/yautja-la-longue-chasse.git';
+
+export async function resolveHistoricalSharedOrigin({repository,sourceCommit,legacyCapsuleWithoutTree=false,hasGitObjects=true}){
+ if(!hasGitObjects&&legacyCapsuleWithoutTree){
+  assert.ok(LEGACY_CAPSULE_COMMITS.has(sourceCommit),'Unknown legacy capsule source commit');
+  const gitEntry=await fs.lstat(path.join(repository,'.git')).catch(error=>error.code==='ENOENT'?null:Promise.reject(error));
+  assert.equal(gitEntry,null,'Legacy source-only fallback refuses an existing Git entry');
+  return CANONICAL_ORIGIN;
+ }
+ const origin=git(repository,['remote','get-url','origin'],environment()).toString('utf8').trim();
+ assert.match(origin,/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)darknigthmare\/yautja-la-longue-chasse(?:\.git)?$/,
+  'Historical shared retrieval requires the original repository');
+ return origin;
+}
+
 export function reviewedSharedPreimages(preimages,shared){
  assert.ok(Array.isArray(preimages),'Reviewed historical shared preimages required');
  const inventory=new Map(shared.map(row=>[row.path,row])),seen=new Set();
@@ -45,10 +68,14 @@ export function verifyHistoricalSharedTree({root,sourceCommit,rows}){
  * reviewed missing blobs are fetched, in one batch, into a separate private Git
  * store. Neither the capsule's frozen Git files nor the current clone are edited.
  */
-export async function restoreHistoricalSharedPreimages({root,repository,sourceCommit,preimages,shared}){
+export async function restoreHistoricalSharedPreimages({root,repository,sourceCommit,preimages,shared,legacyCapsuleWithoutTree=false}){
  const rows=reviewedSharedPreimages(preimages,shared);
  if(!rows.length)return{rows:[],current:[],requestedBlobs:0,fetchedBlobs:0};
- verifyHistoricalSharedTree({root,sourceCommit,rows});
+ // Newer capsules contain their own immutable Git tree. Older capsules do not;
+ // their explicitly selected compatibility path verifies the exact source
+ // commit in the separate private object store before reading any blob.
+ assert.match(sourceCommit,/^[a-f0-9]{40}$/,'Pinned historical source commit required');
+ if(!legacyCapsuleWithoutTree)verifyHistoricalSharedTree({root,sourceCommit,rows});
  const env=environment();
  const current=[];
  for(const row of rows){
@@ -59,14 +86,30 @@ export async function restoreHistoricalSharedPreimages({root,repository,sourceCo
  const store=await fs.mkdtemp(path.join(os.tmpdir(),'yautja-shared-preimages-'));
  try{
   git(store,['init','--quiet'],env);
-  await attachHistoricalGitObjects({root:store,objectRepository:repository});
-  const origin=git(repository,['remote','get-url','origin'],env).toString('utf8').trim();
-  assert.match(origin,/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)darknigthmare\/yautja-la-longue-chasse(?:\.git)?$/,
-   'Historical shared retrieval requires the original repository');
+  const attached=await attachHistoricalGitObjects({root:store,objectRepository:repository});
+  const origin=await resolveHistoricalSharedOrigin({repository,sourceCommit,legacyCapsuleWithoutTree,hasGitObjects:Boolean(attached.alternate)});
+  // Only process-local authentication for the canonical GitHub repository.
+  const fetchEnv={...env},token=env.GH_TOKEN??env.GITHUB_TOKEN;
+  if(token){
+   fetchEnv.GIT_CONFIG_COUNT='1';
+   fetchEnv.GIT_CONFIG_KEY_0='http.https://github.com/.extraheader';
+   fetchEnv.GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+Buffer.from('x-access-token:'+token).toString('base64');
+  }
+  if(legacyCapsuleWithoutTree){
+   // These old capsules predate the embedded Git tree. Resolve only their
+   // manifest-pinned commit. No branch or current working-tree substitution.
+   try{assert.equal(git(store,['cat-file','-t',sourceCommit],env).toString('utf8').trim(),'commit');}
+   catch{
+    git(store,['-c','fetch.negotiationAlgorithm=noop','fetch','--no-tags','--no-write-fetch-head','--no-recurse-submodules','--depth=1','--filter=blob:none','https://github.com/darknigthmare/yautja-la-longue-chasse.git',sourceCommit],fetchEnv);
+   }
+   const commitBytes=git(store,['cat-file','commit',sourceCommit],env);
+   assert.equal(createHash('sha1').update('commit '+commitBytes.length+'\0').update(commitBytes).digest('hex'),sourceCommit,'Historical commit identity changed');
+   verifyHistoricalSharedTree({root:store,sourceCommit,rows});
+  }
   // This new batch contains 98.6 MB of reviewed publication evidence. Its
   // network bound does not change any original test or CLI execution timeout.
   const fetchStarted=performance.now();
-  const fetched=fetchHistoricalGitBlobs({root:store,origin,blobShas:rows.map(row=>row.gitBlobSha),env,timeout:120000,label:'Historical shared preimages'});
+  const fetched=fetchHistoricalGitBlobs({root:store,origin,blobShas:rows.map(row=>row.gitBlobSha),env:fetchEnv,timeout:120000,label:'Historical shared preimages'});
   const retrievalMilliseconds=Math.round(performance.now()-fetchStarted);
   for(const row of rows){
    const bytes=git(store,['cat-file','blob',row.gitBlobSha],env);

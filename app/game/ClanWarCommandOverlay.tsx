@@ -38,7 +38,37 @@ export default function ClanWarCommandOverlay({ open, onClose, title, eyebrow = 
     onKeyDown={event => {
       // Neither Escape nor tactical shortcuts reach the field under a modal.
       event.stopPropagation();
-      if (event.key === "Escape") { event.preventDefault(); onClose(); }
+      if (event.key === "Escape") { event.preventDefault(); onClose(); return; }
+      if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) return;
+      const element = event.currentTarget;
+      // Keep Tab inside the console even where native dialog traversal visits
+      // browser chrome/body at its boundary. Recompute after every submenu change.
+      const targets = Array.from(element.querySelectorAll<HTMLElement>(
+        'a[href], area[href], button, input, select, textarea, summary, iframe, [tabindex], [contenteditable]:not([contenteditable="false"])',
+      )).filter(target => {
+        if (target.tabIndex < 0 || target.matches(":disabled") ||
+          target.closest('[inert],[hidden],[aria-hidden="true"]') ||
+          target.getClientRects().length === 0) return false;
+        const visibility = window.getComputedStyle(target).visibility;
+        if (visibility === "hidden" || visibility === "collapse") return false;
+        // A closed details exposes only its first summary, including its children.
+        for (let parent = target.parentElement; parent && parent !== element; parent = parent.parentElement) {
+          if (parent.tagName !== "DETAILS" || parent.hasAttribute("open")) continue;
+          const summary = Array.from(parent.children).find(child => child.tagName === "SUMMARY");
+          if (!summary?.contains(target)) return false;
+        }
+        return true;
+      }).sort((a, b) => (a.tabIndex || Number.MAX_SAFE_INTEGER) - (b.tabIndex || Number.MAX_SAFE_INTEGER));
+      const focused = document.activeElement;
+      const first = targets[0], last = targets[targets.length - 1];
+      if (!first || !last) {
+        event.preventDefault();
+        element.focus({ preventScroll: true });
+      } else if (!targets.includes(focused as HTMLElement) ||
+        (event.shiftKey ? focused === first : focused === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus({ preventScroll: true });
+      }
     }}
     onClick={event => {
       if (event.target !== event.currentTarget) return;

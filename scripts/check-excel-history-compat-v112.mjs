@@ -10,6 +10,8 @@ import {EXCEL_HOMEWORLD_HISTORY_COMMIT_V112, getHistoricalHomeworldExcelContextV
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE_DIRS = ['app', 'scripts', 'tests', 'desktop', 'db', 'drizzle', 'build', 'worker'];
+/** Shared documents whose reviewed preimages the V112 capsule restores. */
+const HISTORICAL_SHARED_DOCS_V112 = Object.freeze(['docs/v108-clan-logistics-contract.md']);
 
 /** The independent checker restores fourteen explicit V110 Git preimages.
  * Start it from V111's private sources, so later V112 changes cannot enter its
@@ -31,8 +33,22 @@ export async function checkIndependentExcelHistoryV112({tests = false} = {}) {
     for (const entry of await fs.readdir(historical.root, {withFileTypes: true})) {
       if (entry.isFile()) await fs.copyFile(path.join(historical.root, entry.name), path.join(base, entry.name));
     }
-    for (const directory of ['public', 'art-source', 'docs', '.openai', 'node_modules'])
+    for (const directory of ['public', 'art-source', '.openai', 'node_modules'])
       await fs.symlink(path.join(ROOT, directory), path.join(base, directory), 'dir');
+    // Current documentation stays shared, except the V108 logistics contract
+    // that later gained the signed receipt section. The V112 capsule restores
+    // its reviewed, pinned Git preimage; the frozen V110 tests read that copy.
+    // No current document and no original checker assertion is changed.
+    await fs.mkdir(path.join(base, 'docs'));
+    for (const entry of await fs.readdir(path.join(ROOT, 'docs'), {withFileTypes: true}))
+      await fs.symlink(path.join(ROOT, 'docs', entry.name), path.join(base, 'docs', entry.name), entry.isDirectory() ? 'dir' : 'file');
+    for (const pinned of HISTORICAL_SHARED_DOCS_V112) {
+      const restored = path.join(historical.root, pinned), stat = await fs.lstat(restored);
+      assert.ok(stat.isFile() && !stat.isSymbolicLink(), 'Pinned historical document must be a private regular file: ' + pinned);
+      await fs.rm(path.join(base, pinned));
+      await fs.copyFile(restored, path.join(base, pinned), fs.constants.COPYFILE_EXCL);
+      await fs.chmod(path.join(base, pinned), 0o444);
+    }
     // Git is used only by the unchanged checker to read its exact V110 blobs.
     // Its historical art census is not run here. The normal V111 regeneration
     // keeps the independent real def899ad tree stored inside its own capsule.

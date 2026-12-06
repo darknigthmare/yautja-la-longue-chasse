@@ -21,6 +21,8 @@ const bundle=await build({
   absWorkingDir:root,entryPoints:["tests/browser/clan-war-v143.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
   outfile:"clan-war-v143.js",write:false,logLevel:"warning",
+  // Runtime assets are served from public/ at /game/… : CSS url() keeps them as they are.
+  external:["/game/*"],
   plugins:[{
     name:"qa-static-next-image-only",
     setup(compilation){

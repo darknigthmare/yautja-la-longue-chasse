@@ -1,5 +1,5 @@
 /** The Isles V1 · A* on the tile grid for humans on foot (they do not climb or swim). */
-import {isWalkableV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
+import {canStepV1, isWalkableV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 
 /** Cost to enter a tile: fords and mud slow a team down. */
 function tileCost(map: IslesMapV1, tx: number, tz: number): number {
@@ -60,6 +60,8 @@ export function findPathV1(map: IslesMapV1, from: [number, number], to: [number,
       const nx = x + dx, nz = z + dz;
       if (!isWalkableV1(map, nx, nz)) continue;
       if (dx && dz && (!isWalkableV1(map, x + dx, z) || !isWalkableV1(map, x, z + dz))) continue;
+      // Relief (Hollowpine): one step at a time, and a diagonal only between four tiles of the same slope.
+      if (map.relief && (!canStepV1(map, x, z, nx, nz) || (dx && dz && (!canStepV1(map, x, z, x + dx, z) || !canStepV1(map, x, z, x, z + dz))))) continue;
       const next = index(nx, nz);
       if (closed[next]) continue;
       const cost = g[node] + (dx && dz ? 1.414 : 1) * tileCost(map, nx, nz);

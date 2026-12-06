@@ -1,0 +1,320 @@
+{
+ "schema": 1,
+ "date": "2026-12-06T03:52:12.497Z",
+ "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+ "viewport": "1280 × 720, deviceScaleFactor 2",
+ "scope": "CampaignFrontEnd and IslesModeV1 through esbuild; scenes prepared with the QA hooks place() and advance().",
+ "shim": true,
+ "steps": [
+  {
+   "step": "le choix de carte liste les six cartes",
+   "choices": [
+    "Verdant — Le fleuve",
+    "Tallgrass — L’aérodrome",
+    "Saltmarsh — Le bayou",
+    "Hollowpine — Le col",
+    "Calder — Les docks",
+    "Dustwater — Le train"
+   ]
+  },
+  {
+   "step": "Calder démarre",
+   "night": true,
+   "rain": true,
+   "arrival": 0,
+   "pieces": [
+    "badge du port",
+    "clé de la vedette",
+    "radio"
+   ],
+   "log": [
+    "L’équipe arrive par le marché : Médecin, Garde de la réserve, Tireur, Démolisseur, Radio.",
+    "Nuit de pluie sur Calder.",
+    "Alerte 0 à Old Harbor : monde normal. Les témoins appellent la police."
+   ],
+   "people": 11
+  },
+  {
+   "step": "Calder : l’équipe au marché, étiquettes",
+   "time": 9,
+   "hunter": [
+    85,
+    0,
+    174
+   ],
+   "health": 320,
+   "alert": 0,
+   "people": [
+    [
+     "citadin",
+     2
+    ],
+    [
+     "gangster-docks",
+     7
+    ],
+    [
+     "policier",
+     2
+    ]
+   ],
+   "humans": [
+    "active@83,149",
+    "active@83,152",
+    "active@79,153",
+    "active@83,154",
+    "active@81,148"
+   ],
+   "outcome": null,
+   "log": [
+    "L’équipe arrive par le marché : Médecin, Garde de la réserve, Tireur, Démolisseur, Radio.",
+    "Nuit de pluie sur Calder.",
+    "Alerte 0 à Old Harbor : monde normal. Les témoins appellent la police."
+   ],
+   "labels": 5,
+   "overlaps": 0,
+   "highestTop": 67,
+   "barBottom": 47
+  },
+  {
+   "step": "Calder : toit d’entrepôt sur les docks",
+   "time": 43,
+   "hunter": [
+    125,
+    9,
+    53
+   ],
+   "health": 290,
+   "alert": 1,
+   "people": [
+    [
+     "citadin",
+     2
+    ],
+    [
+     "gangster-docks",
+     7
+    ],
+    [
+     "policier",
+     2
+    ],
+    [
+     "policier*",
+     2
+    ]
+   ],
+   "humans": [
+    "active@85,93",
+    "active@83,43",
+    "active@77,72",
+    "active@87,101",
+    "active@92,42"
+   ],
+   "outcome": null,
+   "log": [
+    "Alerte 1 à Old Harbor : police locale : on cherche le chasseur.",
+    "Mbeki trouve badge du port.",
+    "Mbeki pose un piège.",
+    "Haddad trouve clé de la vedette."
+   ]
+  },
+  {
+   "step": "Calder : l’alerte monte",
+   "found": true,
+   "witness": "citadin",
+   "levels": [
+    1,
+    1,
+    2
+   ],
+   "chip": "Alerte 2 \n renforts de police et chiens",
+   "time": 49,
+   "hunter": [
+    151,
+    0,
+    166
+   ],
+   "health": 320,
+   "alert": 2,
+   "people": [
+    [
+     "citadin",
+     2
+    ],
+    [
+     "gangster-docks",
+     7
+    ],
+    [
+     "policier",
+     2
+    ],
+    [
+     "policier*",
+     6
+    ],
+    [
+     "chien*",
+     2
+    ]
+   ],
+   "humans": [
+    "active@77,74",
+    "active@65,35",
+    "active@62,59",
+    "active@89,83",
+    "active@89,32"
+   ],
+   "outcome": null,
+   "log": [
+    "Mbeki pose un piège.",
+    "Haddad trouve clé de la vedette.",
+    "Renforts (police) : 6 arrivent sur la zone de recherche.",
+    "Alerte 2 à Old Harbor : renforts de police et chiens."
+   ]
+  },
+  {
+   "step": "Calder : renforts de l’alerte",
+   "levels": [
+    2,
+    3
+   ],
+   "chip": "Alerte 3 \n unité tactique : vue thermique",
+   "time": 61,
+   "hunter": [
+    144,
+    0,
+    165
+   ],
+   "health": 312,
+   "alert": 3,
+   "people": [
+    [
+     "citadin",
+     2
+    ],
+    [
+     "gangster-docks",
+     7
+    ],
+    [
+     "policier",
+     2
+    ],
+    [
+     "policier*",
+     6
+    ],
+    [
+     "chien*",
+     2
+    ],
+    [
+     "swat*",
+     4
+    ]
+   ],
+   "humans": [
+    "active@77,46",
+    "active@71,31",
+    "active@72,44",
+    "active@89,46",
+    "active@89,32"
+   ],
+   "outcome": null,
+   "log": [
+    "Renforts (police) : 6 arrivent sur la zone de recherche.",
+    "Alerte 2 à Old Harbor : renforts de police et chiens.",
+    "Renforts (police) : 4 arrivent sur la zone de recherche.",
+    "Alerte 3 à Old Harbor : unité tactique : vue thermique."
+   ]
+  },
+  {
+   "step": "Dustwater démarre",
+   "night": false,
+   "rain": false,
+   "arrival": 0,
+   "pieces": [
+    "aiguillage de la voie ferrée",
+    "clé de la locomotive",
+    "radio du shérif"
+   ],
+   "log": [
+    "L’équipe arrive par la rue principale : Médecin, Garde de la réserve, Tireur, Démolisseur, Radio.",
+    "Jour sans pluie sur Dustwater.",
+    "Alerte 0 à Dustwater : monde normal. Les témoins appellent la police."
+   ],
+   "people": 8
+  },
+  {
+   "step": "Dustwater : toit plat sur la rue principale",
+   "time": 32,
+   "hunter": [
+    57,
+    4.5,
+    79
+   ],
+   "health": 320,
+   "alert": 0,
+   "people": [
+    [
+     "villageois",
+     5
+    ],
+    [
+     "citadin",
+     9
+    ]
+   ],
+   "humans": [
+    "active@108,50",
+    "active@115,88",
+    "active@115,82",
+    "active@85,57",
+    "active@133,91"
+   ],
+   "outcome": null,
+   "log": [
+    "Jour sans pluie sur Dustwater.",
+    "Alerte 0 à Dustwater : monde normal. Les témoins appellent la police.",
+    "Lindqvist trouve clé de la locomotive.",
+    "Mbeki pose un piège."
+   ],
+   "labels": 0,
+   "overlaps": 0,
+   "highestTop": null,
+   "barBottom": 47
+  },
+  {
+   "step": "aucune erreur de page ou de console"
+  }
+ ],
+ "captures": [
+  {
+   "file": "01-chooser-calder-selected.png",
+   "note": "Hub of The Isles: the Chasse inversée card with six maps, Calder — Les docks chosen, its summary and particularity."
+  },
+  {
+   "file": "02-calder-market-team-labels.png",
+   "note": "Calder, seed 7, night, 3 s: the team bunched at the market entry, above the hunter; names spread apart, none under the top bar."
+  },
+  {
+   "file": "03-calder-docks-roof.png",
+   "note": "Calder, about 33 s: the hunter on a 9 m warehouse roof; containers, quay, cranes and the basin to the north."
+  },
+  {
+   "file": "04-calder-alert-rising.png",
+   "note": "Calder: a witness has seen the uncloaked hunter; the alert chip shows the level reached and the police come to the search zone."
+  },
+  {
+   "file": "05-calder-alert-reinforcements.png",
+   "note": "Calder: later in the same scene, the hunter 3 m from the nearest reinforcement of the alert (placed by the QA hook); chip and journal show the level."
+  },
+  {
+   "file": "06-dustwater-main-street-roof.png",
+   "note": "Dustwater, seed 7, day, about 25 s: the hunter on a flat roof (4.5 m) of the main street; low flat roofs, alleys, the street."
+  }
+ ],
+ "errors": []
+}

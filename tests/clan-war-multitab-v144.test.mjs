@@ -102,7 +102,7 @@ test("source integration includes read-only conflict banner, focus recheck, non-
  assert.match(panel,/if \(strategic\.staleWar\)/);
  assert.match(gate,/if\(snapshot\.staleWar\)return \{allowed:false,reason:"conflict"\}/);
  assert.equal((panel.match(/<ClanWarAtlasV95\b/g)||[]).length,1);
- assert.match(panel,/data-war-campaign-write="none"/);
+ assert.ok(panel.includes("data-war-campaign-write={tab === \"m035\" && onNarrativeCommand ? \"narrative\" : tab === \"m037\" && onConquestCommand ? \"conquest\" : \"none\"}"),"Only explicit narrative/conquest callbacks may declare campaign writes; all dedicated war views remain none");
  assert.ok(!session.includes("gauntletCampaignClaimV134("));
 });
 

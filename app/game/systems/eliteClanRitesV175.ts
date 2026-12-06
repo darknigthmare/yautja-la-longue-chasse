@@ -50,7 +50,7 @@ export function hasEliteClanHuntHistory(save: SaveGame): boolean {
 
 export function canEnterEliteClanRites(save: SaveGame): boolean {
   const rank = save.prologue ? getChronicleRank(save.prologue.chronicle) : save.profile.rankId;
-  return (rank === "blooded" || rank === "elite" || rank === "elder" || rank === "ancient") &&
+  return (rank === "blooded" || rank === "adjutant" || rank === "elite" || rank === "elder" || rank === "ancient") &&
     hasEliteClanHuntHistory(save) && !rankTrialsBlockedV147(save.tribunalV147);
 }
 

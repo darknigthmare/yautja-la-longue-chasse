@@ -19,7 +19,7 @@ async function open(options = {}) {
   watch(page);
   await page.goto(base, { waitUntil: 'networkidle', timeout: 120000 });
   await page.locator('[data-campaign-menu="main"]').waitFor();
-  await page.locator('[data-campaign-scenery]').evaluate(image => image.decode());
+  await page.locator('[data-campaign-scenery-fallback]').evaluate(image => image.decode());
   return page;
 }
 async function frame(target) {

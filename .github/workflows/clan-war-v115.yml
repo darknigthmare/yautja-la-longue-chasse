@@ -53,6 +53,14 @@ jobs:
             /app/game/ClanWarMissionDossiersV117.tsx
             /app/game/ClanWarMissionDossiersV117.module.css
             /app/game/systems/
+            /app/game/*.ts
+            /app/game/*.tsx
+            /app/game/*.css
+            /app/game/*.json
+            /app/game/data/
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/companions/actors-v1/manifest.json
             /tests/clan-war-operations-v115.test.mjs
             /tests/clan-war-operation-cross-mode-v115.test.mjs
             /tests/clan-war-tactical-runtime-v115.test.mjs

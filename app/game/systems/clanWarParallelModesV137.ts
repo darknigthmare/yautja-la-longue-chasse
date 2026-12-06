@@ -1,4 +1,5 @@
 import type {WarRulesV6} from "./clanWarBibleV6";
+import {warOuterTravelLedgerV145} from "./clanWarTravelLedgerV145";
 import type {WarOperationsStateV115,WarOperationsUpdateV115} from "./clanWarOperationsV115";
 
 /**
@@ -49,6 +50,8 @@ export function orderWarOuterReconHaltV137(
   return reject(state,"Mandat absent, déjà arrêté ou en retour.");
  if(order.focus!=="recon"&&order.focus!=="escort")
   return reject(state,"Une halte d'étude n'est admise que pour reconnaissance ou escorte.");
+ if(!warOuterTravelLedgerV145(order,now,rules).workable)
+  return reject(state,"Le détachement termine déjà une manœuvre ; attendez la reprise du trajet.");
  const originalDueAt=order.dueAt;
  if(now<order.startedAt||now>=originalDueAt||
    2*(now-order.startedAt)>=originalDueAt-order.startedAt)

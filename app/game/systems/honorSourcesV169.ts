@@ -133,7 +133,7 @@ function collectHonorSourceEventsV169(save: SaveGame): HonorSourceEventV169[] {
       events.push({
         id: "chronicle:first-queen-hunt",
         source: "chronicle",
-        label: "Crête de la Matriarche remise au débrief",
+        label: "Crête de la reine remise au débrief",
         delta: CHRONICLE_HONOR_V169["first-queen-hunt"],
       });
     }

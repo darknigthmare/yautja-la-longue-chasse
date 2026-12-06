@@ -66,10 +66,10 @@ export const INFRACTIONS_V147: readonly InfractionDefinitionV147[] = Object.free
   { id: "kill-pregnant-or-child", label: "Tuer une femme enceinte ou un enfant", canonSource: "code d'honneur", gravity: "exile" },
   { id: "kill-yautja-outside-duel", label: "Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood", canonSource: "code d'honneur", gravity: "exile" },
   { id: "forbidden-hybrid-or-tech", label: "Hybridation ou technologie interdite", canonSource: "code d'honneur ; Rogue Space Tribe (NECA)", gravity: "exile" },
-  { id: "unblooded-hunts-humans", label: "Unblooded qui chasse des humains", canonSource: "Prey : la viande molle est interdite aux unBlooded", gravity: "judgment" },
+  { id: "unblooded-hunts-humans", label: "Unblooded qui chasse des humains", canonSource: "Aliens vs. Predator: Prey (roman, 1994, Steve Perry & Stephani Perry) : la viande molle est interdite aux unBlooded", gravity: "judgment" },
   { id: "kill-defenseless-or-unworthy", label: "Tuer une proie sans défense ou indigne", canonSource: "code d'honneur", gravity: "judgment" },
   { id: "leave-tech-or-fallen", label: "Laisser sa technologie ou un frère tombé à l'ennemi", canonSource: "code d'honneur", gravity: "blame", repeatGravity: "judgment" },
-  { id: "self-destruct-inhabited", label: "Autodestruction dans une zone habitée", canonSource: "exil de Scarface (100 ans)", gravity: "judgment" },
+  { id: "self-destruct-inhabited", label: "Autodestruction dans une zone habitée", canonSource: "règle du projet ; l'exil de Scarface (Predator: Concrete Jungle, 2005) tient à sa technologie tombée aux mains des humains, sans durée ni autodestruction attestées", gravity: "judgment" },
   { id: "steal-merit-or-trophy", label: "Voler un mérite ou un trophée", canonSource: "Two-Stripes devient Bad Blood pour une prise qui n'était pas la sienne", gravity: "judgment" },
 ]);
 const INFRACTION_BY_ID = Object.fromEntries(INFRACTIONS_V147.map(d => [d.id, d])) as Record<InfractionKindV147, InfractionDefinitionV147>;

@@ -73,3 +73,13 @@ test('a death drops the trophies where the hunter fell; they come back on contac
   assert.deepEqual(late.events, [{type: 'lost', count: 1}]);
   assert.equal(late.state.drops.length, 0);
 });
+
+test('a trophy is only kept from a worthy prey: a kill without honour (a guard dog, a sheep) leaves nothing, a relic is kept', () => {
+  let state = T.createIslesTrophyStateV1();
+  state = T.recordIslesKillV1(state, 'dog-1', {kind: 'chien', label: 'chien', honor: 0, place: 'Calder'});
+  assert.deepEqual(state.kills, {}, 'pas de trophée sur une proie indigne');
+  state = T.recordIslesKillV1(state, 'lion-1', {kind: 'lion', label: 'lion', honor: 40, place: 'Tallgrass'});
+  assert.ok('lion-1' in state.kills);
+  state = T.recordIslesRelicV1(state, 'hale-mask', {kind: 'hale-mask', label: 'masque de Hale', honor: 0, place: 'Frost Isle'});
+  assert.ok('hale-mask' in state.kills, 'un objet repris se garde sans honneur');
+});

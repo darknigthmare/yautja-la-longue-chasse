@@ -1,0 +1,111 @@
+{
+  "startedAt": "2026-12-05T22:56:17.810Z",
+  "viewport": "1100x700@2",
+  "steps": [
+    {
+      "step": "chooser",
+      "choices": [
+        [
+          "action",
+          "Descendre soi-même",
+          false
+        ],
+        [
+          "buttons",
+          "Entrer dans la ruche",
+          false
+        ]
+      ]
+    },
+    {
+      "step": "plan",
+      "levelId": "queen-descent-action-afc3d6f9",
+      "text": "QUEEN HUNT · DESCENTE · RUCHE DE LA BANQUISE\n\nLa Descente\n\nUne ruche accrochée à la glace, palier après palier\n\nTrois passages traversent les galeries de la ruche : le sol, la corniche et la voûte. Jets d’acide, souffles de spores et chutes de glace menacent un passage à la fois ; prends celui qui reste ouvert, tiens-toi à couvert, frappe quand la créature se découvre. Chaque palier sécurisé compte. Tu remontes quand tu veux par le menu de pause et tu gardes ce que tu rapportes ; si tu tombes, les prises de la sortie restent dans la ruche.\n\nCette descente s’arrête au troisième palier. La reine du cinquième palier ne se rencontre que dans la descente par commandes.\n\nSeuil de la ruche\nTrois passages\nCouvain\nTrois passages\nAntre du fond\nCâble de remontée\nLES PALIERS\nPalier 1 · Lire la ruche\nRelève au biomask les trois traces laissées dans la galerie d’entrée.\nPalier 2 · Vider le couvain\nAbats quatre créatures de la ruche qui tiennent les passages.\nPalier 3 · Abattre le Cryostalker Alpha\nUn Alpha a fait son antre au fond de la galerie. Affronte-le entre les piliers de glace.\nRemonter\nRejoins le câble de remontée : ce que tu as sécurisé remonte avec toi.\nDANS LA RUCHE\nCréatures\nDrones xénomorphes, un Prétorien xénomorphe\nAu fond\nCryostalker Alpha\nLES TROIS PASSAGES\nsol\nJet d’acide\ncorniche\nSouffle de spores\nvoûte\nChute de glace\nGESTES\nSe déplacer à gauche\nQ / ←\nSe déplacer à droite\nD / →\nSauter\nEspace\nSe déplacer vers le haut\nZ / ↑\nAttaque de mêlée\nJ\nUtiliser l’arme\nK\nActiver le c"
+    },
+    {
+      "step": "runtime-opening-dialog",
+      "shown": true
+    },
+    {
+      "step": "play",
+      "start": {
+        "x": 236,
+        "y": 566,
+        "health": 160
+      },
+      "end": {
+        "x": 1479.429776311689,
+        "y": 566,
+        "health": 154.81666666666666
+      },
+      "legs": 47,
+      "dialogs": [],
+      "hud": "CIBLE La Descente Ruche de la banquise Intégrité 155/160 Endurance 100/100 Énergie 100/100 Ⅱ Emport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100 Wristcomp · Journal de terrain OBJECTIF ACTIF Palier 2 · Vider le couvain 2/4 adversaires éliminés. Détails · 00:20 Objectif accompli : Palier 1 · Lire la ruche ◀ ⇧ ▶ ⇩ ⤒ Lames J Plasma K Scan V Interagir E Équipement et techniques Commandes clavier et manette"
+    },
+    {
+      "step": "receipt",
+      "receipt": {
+        "outcome": "extracted",
+        "cleared": 1
+      },
+      "pauseButtons": [
+        "Descendre soi-même\nTon chasseur dans les galeries, en temps réel : trois paliers, sans reine.",
+        "Entrer dans la ruche\nLa version d’origine : commandes palier par palier, une reine tous les cinq paliers.",
+        "▶",
+        "◀",
+        "⇧",
+        "▶",
+        "⇩",
+        "⤒",
+        "Lames\nJ",
+        "Plasma\nK",
+        "Scan\nV",
+        "Interagir\nE",
+        "Reprendre",
+        "Suspendre et sauvegarder",
+        "Abandonner la chasse",
+        "Poser un repère",
+        "Poser un repère",
+        "Poser un repère",
+        "Poser un repère",
+        "Poser un repère",
+        "Poser un repère"
+      ]
+    },
+    {
+      "step": "register",
+      "last": "Remontée confirmée · 1 palier sécurisé",
+      "record": "Meilleure remontée 1 · Chitine archivée 1 · Fragments royaux 0",
+      "receipts": [
+        {
+          "outcome": "extracted",
+          "cleared": 1
+        }
+      ],
+      "messages": [
+        "Remontée confirmée · 1 palier sécurisé. Le relevé et les prises sont archivés."
+      ],
+      "descent": {
+        "revision": 6,
+        "run": null,
+        "bestExtracted": 1,
+        "chitine": 1,
+        "fragments": 0,
+        "last": {
+          "outcome": "extracted",
+          "cleared": 1
+        }
+      }
+    }
+  ],
+  "shots": [
+    "01-chooser.png",
+    "02-plan.png",
+    "03-descent-three-passages.png",
+    "04-descent-in-play.png",
+    "05-receipt.png",
+    "06-register-after.png"
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-05T23:00:45.832Z"
+}

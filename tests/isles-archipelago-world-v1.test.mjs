@@ -252,7 +252,8 @@ test('roads have a type per island, rails stay where the bible allows them, zone
     const path = world.linePaths[line.id];
     assert.ok(path && path.length > 2, 'tracé de la ligne ' + line.id);
     let on = 0;
-    for (const [x, z] of path) { const k = world.tileAt(Math.floor(x / 2), Math.floor(z / 2)).kind; if (k === (cls === 'rail' ? 'rail' : 'road') || k === 'mud' || k === 'rail' || k === 'road') on++; }
+    for (const [x, z] of path) { const k = world.tileAt(Math.floor(x / 2), Math.floor(z / 2)).kind; if (k === (cls === 'rail' ? 'rail' : 'road') || k === 'mud' || k === 'rail' || k === 'road' || (line.kind === 'motoneige' && k === 'snow')) on++; }
+    // A snowmobile piste over snow is packed snow (retouches of 6 December 2026: no brown track on the glacier 13.3).
     assert.ok(on / path.length > 0.6, line.id + ' suit sa voie : ' + (on / path.length).toFixed(2));
     // Review: no line climbs a building; buses stay at street level through the blocks of Calder (a terminus may be inside one).
     const onRoofs = path.slice(1, -1).filter(([x, z]) => world.tileAt(Math.floor(x / 2), Math.floor(z / 2)).kind === 'building').length;

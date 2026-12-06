@@ -273,3 +273,61 @@ test('returning from the dossier cannot leak held controls into an interaction o
   assert.equal(resumed[3].back, true); assert.equal(resumed[3].incidents, false);
   assert.equal(resumed[5].settings, true); assert.equal(resumed[5].incidents, false);
 });
+
+test('a crew talk target at the post is framed with the hunter on phone viewports without moving anyone', () => {
+  const cam = api.CLAN_SHIP_INTERIOR_CAMERA;
+  const crewBefore = api.clanShipInteriorCrewPoint('soins');
+  const inView = (camera, viewport, x, width) => {
+    const screen = x * camera.scale + camera.x;
+    return screen - width * camera.scale / 2 >= 0 && screen + width * camera.scale / 2 <= viewport.width;
+  };
+  // CI phone viewports: the interior viewport is 352 CSS px high below 600 px.
+  for (const viewport of [{ width: 390, height: 352 }, { width: 320, height: 352 }, { width: 1100, height: 560 }]) {
+    for (const roomId of Object.keys(rooms)) {
+      const actor = { ...rooms[roomId].servicePoint, facing: 1 };
+      const crew = api.clanShipInteriorCrewPoint(roomId);
+      const framed = api.clanShipInteriorCamera({ roomId, actor, viewport, crewPresent: true });
+      assert.equal(framed.framing, 1, `${roomId} ${viewport.width}: framing is complete at the post`);
+      assert(inView(framed, viewport, crew.x, cam.crewLabelWidth), `${roomId} ${viewport.width}: crew talk button in view`);
+      assert(inView(framed, viewport, actor.x, cam.actorWidth), `${roomId} ${viewport.width}: hunter in view`);
+      const plain = api.clanShipInteriorCamera({ roomId, actor, viewport, crewPresent: false });
+      assert.equal(plain.focusX, actor.x, 'no crew at the post: the camera simply follows the hunter');
+      assert.equal(plain.framing, 0);
+      // The shift is minimal: when the button already fits, the camera does not move.
+      if (inView(plain, viewport, crew.x, cam.crewLabelWidth + cam.framingMargin * 2)) assert.equal(framed.x, plain.x);
+    }
+  }
+  // The regression: the medical attendant at x=1160 was off-screen at 390 and 320 px.
+  for (const width of [390, 320]) {
+    const viewport = { width, height: 352 }, actor = { ...rooms.soins.servicePoint, facing: 1 };
+    const plain = api.clanShipInteriorCamera({ roomId: 'soins', actor, viewport, crewPresent: false });
+    assert.equal(inView(plain, viewport, crewBefore.x, cam.crewLabelWidth), false, 'precondition: plain follow hides the attendant');
+    assert(Math.abs(plain.scale - 0.44) < 1e-9);
+  }
+  assert.deepEqual(api.clanShipInteriorCrewPoint('soins'), crewBefore);
+  assert.deepEqual(crewBefore, { x: 1160, y: 500 }, 'the attendant keeps her authored post');
+});
+
+test('conversation framing fades with walking distance only and yields to the hunter when both cannot fit', () => {
+  const cam = api.CLAN_SHIP_INTERIOR_CAMERA;
+  const viewport = { width: 390, height: 352 };
+  const service = rooms.soins.servicePoint;
+  const at = dx => api.clanShipInteriorCamera({ roomId: 'soins', actor: { x: service.x - dx, y: service.y, facing: 1 }, viewport, crewPresent: true });
+  assert.equal(at(metrics.interactionReach).framing, 1, 'full framing anywhere within interaction reach');
+  const far = at(metrics.interactionReach + cam.framingBlendDistance);
+  assert.equal(far.framing, 0); assert.equal(far.focusX, service.x - metrics.interactionReach - cam.framingBlendDistance);
+  let previous = Infinity;
+  for (let dx = metrics.interactionReach; dx <= metrics.interactionReach + cam.framingBlendDistance; dx += 8) {
+    const { framing } = at(dx);
+    assert(framing <= previous + 1e-12, 'framing decreases monotonically as the hunter walks away');
+    assert(framing >= 0 && framing <= 1); previous = framing;
+  }
+  // Deterministic and pure: identical input, identical camera; inputs are not mutated.
+  const input = { roomId: 'soins', actor: { x: 740, y: 655, facing: 1 }, viewport: { width: 320, height: 352 }, crewPresent: true };
+  const snapshot = JSON.stringify(input);
+  assert.deepEqual(api.clanShipInteriorCamera(input), api.clanShipInteriorCamera(input));
+  assert.equal(JSON.stringify(input), snapshot);
+  // A viewport too narrow for both keeps the hunter centred (plain follow).
+  const tiny = api.clanShipInteriorCamera({ ...input, viewport: { width: 200, height: 352 } });
+  assert.equal(tiny.framing, 0); assert.equal(tiny.focusX, 740);
+});
