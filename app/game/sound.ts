@@ -41,7 +41,8 @@ export type GameAudioBiome =
   | "ocean"
   | "fungal"
   | "ruins"
-  | "ceremony-brazier";
+  | "ceremony-brazier"
+  | "homeworld-city";
 
 export type GameSfxId =
   | "ui"
@@ -1499,6 +1500,54 @@ export class GameAudio {
         addOscillator(388, "sine", 0.012);
         addNoise("bandpass", 960, 0.035, 1.2);
         break;
+      case "homeworld-city": {
+        // Homeworld capital: wind over basalt, a distant crowd murmur and
+        // far forge strikes. Fully synthesized; follows music/master/pause.
+        addNoise("lowpass", 320, 0.06);
+        const murmurLevel = context.createGain();
+        murmurLevel.gain.value = 0.05;
+        murmurLevel.connect(gain);
+        nodes.push(murmurLevel);
+        for (const [frequency, q, rate] of [[420, 1.1, 0.23], [760, 1.4, 0.37], [1_180, 2.2, 0.51]] as const) {
+          const source = context.createBufferSource();
+          const filter = context.createBiquadFilter();
+          const swell = context.createGain();
+          const lfo = context.createOscillator();
+          const lfoDepth = context.createGain();
+          source.buffer = this.makeNoiseBuffer(3.1);
+          source.loop = true;
+          filter.type = "bandpass";
+          filter.frequency.value = frequency;
+          filter.Q.value = q;
+          swell.gain.value = 0.6;
+          lfo.frequency.value = rate;
+          lfoDepth.gain.value = 0.4;
+          lfo.connect(lfoDepth);
+          lfoDepth.connect(swell.gain);
+          source.connect(filter);
+          filter.connect(swell);
+          swell.connect(murmurLevel);
+          source.start(at);
+          lfo.start(at);
+          sources.push(source, lfo);
+          nodes.push(filter, swell, lfoDepth);
+        }
+        const forge = context.createBufferSource();
+        const forgeTone = context.createBiquadFilter();
+        const forgeLevel = context.createGain();
+        forge.buffer = this.makeForgeStrikesBuffer();
+        forge.loop = true;
+        forgeTone.type = "lowpass";
+        forgeTone.frequency.value = 2_400;
+        forgeLevel.gain.value = 0.07;
+        forge.connect(forgeTone);
+        forgeTone.connect(forgeLevel);
+        forgeLevel.connect(gain);
+        forge.start(at);
+        sources.push(forge);
+        nodes.push(forgeTone, forgeLevel);
+        break;
+      }
     }
 
     const movement = context.createOscillator();
@@ -1554,6 +1603,32 @@ export class GameAudio {
   }
 
   /** Crée un buffer de bruit blanc à la demande, sans fichier sonore. */
+  /**
+   * Loop of distant forge hammer strikes for the Homeworld city ambience:
+   * irregular metallic hits (inharmonic decaying partials) in a 9.7 s loop,
+   * deterministic so the loop is identical every visit.
+   */
+  private makeForgeStrikesBuffer(): AudioBuffer {
+    const context = this.context!;
+    const duration = 9.7;
+    const rate = context.sampleRate;
+    const buffer = context.createBuffer(1, Math.ceil(rate * duration), rate);
+    const channel = buffer.getChannelData(0);
+    const strikes: readonly (readonly [number, number])[] = [[0.4, 1], [1.15, 0.7], [1.9, 0.85], [4.6, 0.55], [5.25, 0.9], [7.8, 0.6]];
+    const partials: readonly (readonly [number, number, number])[] = [[523, 1, 7], [1_391, 0.55, 11], [2_237, 0.35, 16], [3_310, 0.18, 22]];
+    for (const [start, strength] of strikes) {
+      const first = Math.floor(start * rate);
+      const length = Math.min(channel.length - first, Math.floor(0.9 * rate));
+      for (let index = 0; index < length; index += 1) {
+        const time = index / rate;
+        let sample = 0;
+        for (const [frequency, level, decay] of partials) sample += level * Math.sin(2 * Math.PI * frequency * time) * Math.exp(-decay * time);
+        channel[first + index] += strength * 0.45 * sample;
+      }
+    }
+    return buffer;
+  }
+
   private makeNoiseBuffer(duration: number): AudioBuffer {
     const context = this.context!;
     const frameCount = Math.max(1, Math.ceil(context.sampleRate * duration));

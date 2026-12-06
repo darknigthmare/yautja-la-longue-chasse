@@ -4,8 +4,8 @@ import { build } from "esbuild";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 const bundled = await build({
-  stdin: { contents: "export * from './app/game/systems/clanWarMissionModesV114'; export * from './app/game/systems/clanWarV85';", resolveDir: process.cwd() },
-  bundle: true, write: false, format: "esm", platform: "node", target: "es2022", logLevel: "silent",
+  stdin: { contents: "export * from './app/game/systems/clanWarMissionModesV114'; export * from './app/game/systems/clanWarV85'; export * from './app/game/systems/clanWarRealtimeChoiceV1';", resolveDir: process.cwd() },
+  bundle: true, write: false, format: "esm", platform: "node", target: "es2022", logLevel: "silent", loader: { ".png": "empty", ".webp": "empty" },
 });
 const api = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
 
@@ -164,4 +164,45 @@ test("real mission panel SSR lists four modes and available neighboring territor
   assert.match(html, /La brèche des veilleurs/);
   assert.match(html, /Aucun territoire|aucun territoire|front libre|Les quatre modes/i);
   assert.equal(JSON.stringify(simulation), before);
+});
+
+test("each V114 playable mode offers its real-time counterpart; the dispatch tab keeps its own raid", () => {
+  // Act
+  const choices = Object.fromEntries(["line", "stealth", "rts", "dispatch"].map(mode => [mode, api.clanWarRealtimeChoiceForModeV1("v114-" + mode)]));
+
+  // Assert
+  assert.deepEqual(choices.line, { via: "field", kind: "front" });
+  assert.deepEqual(choices.stealth, { via: "field", kind: "stealth" });
+  assert.deepEqual(choices.rts, { via: "command" });
+  assert.equal(choices.dispatch, null);
+  assert.equal(api.clanWarRealtimeChoiceForModeV1("hunt"), null);
+  assert.equal(api.clanWarRealtimeSeedV1("mission-a"), api.clanWarRealtimeSeedV1("mission-a"));
+  assert.notEqual(api.clanWarRealtimeSeedV1("mission-a"), api.clanWarRealtimeSeedV1("mission-b"));
+  assert.ok(api.clanWarRealtimeSeedV1("") > 0);
+});
+
+test("a real-time V114 result is recorded once through the existing board ledger", () => {
+  // Arrange
+  const board = api.createWarMissionBoardV114("korthas");
+  const run = { id: "mission-korthas-0-1", mode: "line", templateId: "W114-L01", fromId: "CON-T02", targetId: "CON-T08" };
+
+  // Act
+  const won = api.warMissionReportFromRealtimeV114(run, "korthas", { outcome: "victory", dishonour: 0 }, "field", 1000);
+  const lost = api.warMissionReportFromRealtimeV114(run, "korthas", { outcome: "defeat", dishonour: 0 }, "field", 1000);
+  const fled = api.warMissionReportFromRealtimeV114(run, "korthas", { outcome: "retreat", dishonour: 0 }, "field", 1000);
+  const abandoned = api.warMissionReportFromRealtimeV114({ ...run, mode: "rts", templateId: "W114-R01" }, "korthas", { outcome: "retreat", dishonour: 30 }, "command", 1000);
+  const recorded = api.finishWarMissionV114(board, won);
+  const twice = api.finishWarMissionV114(recorded, won);
+
+  // Assert
+  assert.equal(won.success, true); assert.equal(won.losses, 0);
+  assert.equal(lost.success, false); assert.equal(lost.losses, 2);
+  assert.equal(fled.success, false); assert.equal(fled.losses, 0);
+  assert.equal(abandoned.losses, 8, "squads left behind count as exercise losses, capped at eight");
+  for (const report of [won, lost, fled, abandoned]) assert.notEqual(api.finishWarMissionV114(board, report), board, report.text);
+  assert.match(won.text, /temps réel/);
+  assert.equal(recorded.reports.length, 1);
+  assert.equal(recorded.reports[0].id, run.id);
+  assert.equal(twice, recorded, "a receipt is never recorded twice");
+  assert.equal(api.warMissionReportFromRealtimeV114({ ...run, mode: "dispatch" }, "korthas", { outcome: "victory", dishonour: 0 }, "field", 1000), null);
 });

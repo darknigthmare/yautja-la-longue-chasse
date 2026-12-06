@@ -31,7 +31,7 @@ export const HUNTER_MARKS_V146: readonly {
 }[] = Object.freeze([
   { id: "xeno-acid", label: "Marque du sang de Xénomorphe", where: "biomask", how: "Tuer un Xénomorphe et rapporter le trophée.", defaultColor: "#c8d48a" },
   { id: "queen-blood", label: "Marque du sang de reine", where: "biomask", how: "Rapporter un trophée de reine.", defaultColor: "#e0c35a" },
-  { id: "duel-scar", label: "Cicatrices de duel", where: "skin", how: "Rapporter un trophée de Yautja.", defaultColor: "#b9a08a" },
+  { id: "duel-scar", label: "Cicatrices de duel", where: "skin", how: "Rapporter le trophée d'un Bad Blood jugé par le clan.", defaultColor: "#b9a08a" },
   { id: "bad-blood", label: "Marque Bad Blood", where: "biomask", how: "Être déclaré Bad Blood par la justice du clan.", defaultColor: "#8a1f1f" },
   { id: "rank-blooded", label: "Marque de Blooded", where: "biomask", how: "Atteindre le rang Blooded.", defaultColor: "#d6d1c4" },
   { id: "rank-elite", label: "Marque d'Elite", where: "biomask", how: "Atteindre le rang Elite.", defaultColor: "#c9a24a" },

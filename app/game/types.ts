@@ -422,7 +422,9 @@ export type HonorRuleCondition =
   | "environmental-armor-break"
   | "duel-kept"
   | "purge-stopped"
-  | "no-second-wind";
+  | "no-second-wind"
+  /** Hunt code: never kill an unarmed, disarmed or surrendered human. */
+  | "no-defenseless-kill";
 
 export interface HonorRuleDefinition {
   id: string;
@@ -433,6 +435,30 @@ export interface HonorRuleDefinition {
   condition: HonorRuleCondition;
   bonus: number;
   violationPenalty: number;
+}
+
+/**
+ * Campaign hunt code shared by every hunt (BIBLE_DE_CAMPAGNE.md, « Honneur, Bad
+ * Blood et Enforcer » › « Les infractions » and « Économie chiffrée »).
+ */
+export interface HuntHonorCodeDefinition {
+  /** « Tuer une proie sans défense ou indigne » : gain annulé + infraction. */
+  defenselessKill: HonorRuleDefinition;
+  /** Tribunal kind (honorTribunalV147 `INFRACTION_KINDS_V147`) named by the violation event. */
+  infractionKind: "kill-defenseless-or-unworthy";
+  /** Ecology or roster ids of humans carrying no weapon (none today: every hunted human is armed). */
+  unarmedHumanEnemyIds: readonly string[];
+  /** The cloak no longer drops when attacking; these attacks make it flicker briefly. */
+  cloakDisturbance: {
+    /** Flicker duration after a blade strike or a shoulder-cannon shot. */
+    seconds: number;
+    /** Added to the cloaked visibility (0..1) while flickering; still capped below an uncloaked hunter. */
+    visibility: number;
+    /** Hunter alpha drawn while flickering (presentation). */
+    flickerAlpha: number;
+    /** Ranged weapons whose shot disturbs the cloak; every melee strike always does. */
+    rangedWeaponIds: readonly WeaponId[];
+  };
 }
 
 export type EnemyArchetype =

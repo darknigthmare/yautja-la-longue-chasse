@@ -413,8 +413,8 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
   const cradleCrown = cradleState && getCradleCrownCondition(cradleState.progress);
   const cradleReturnArt = cradleCrown === 'intact' ? CRADLE_CROWN_ART :
     cradleCrown === 'marked' ? CRADLE_MARKED_CROWN_ART : FIXTURE_ART.archiveTerminal;
-  const cradleReturnLabel = cradleCrown === 'intact' ? 'Crête de la Matriarche rapportée' :
-    cradleCrown === 'marked' ? 'Crête de la Matriarche marquée par l’acide' : 'Relevés du Berceau sans trophée';
+  const cradleReturnLabel = cradleCrown === 'intact' ? 'Crête de la reine rapportée' :
+    cradleCrown === 'marked' ? 'Crête de la reine marquée par l’acide' : 'Relevés du Berceau sans trophée';
   const cradleMentorHere = frame.roomId === CRADLE_RETURN_MENTOR.roomId &&
     cradleState?.status === 'extracted' && cradleState.personalShipId === cradleReturn?.selectedShipId &&
     cradleState.returnVisit?.revision === 1;

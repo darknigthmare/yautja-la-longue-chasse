@@ -1,0 +1,371 @@
+{
+ "doc": "One entry per animal: the selected master and its rejected attempts. modelRequested is the model sent in the request.",
+ "animals": {
+  "nile-crocodile": {
+   "rejected": [
+    {
+     "file": "art-source/earth-fauna-v1/sources/nile-crocodile.rejected-1.png",
+     "sha256": "784ac2471ea6dceb40f694ff61c2f7e232f14eea58c138e1695b1f813953752b",
+     "created": "2026-12-06T11:54:06.139Z",
+     "prompt": "Single game sprite of one real wild animal for a 2D side-scrolling action game, strict side profile view, the animal faces RIGHT, whole body visible from nose to tail tip, standing on an invisible ground line, nothing cropped.\nAnimal: an old adult Nile crocodile (Crocodylus niloticus), long low body on short splayed legs, olive-bronze back with dark crossbands, yellowish flanks, rows of bony scutes, long tapering jaw with visible interlocking teeth, long heavy tail.\nPainterly semi-realistic game art: hand-painted texture, firm dark outline, soft rim light from the upper left, naturalistic muted colours, anatomically accurate for the real species, adult animal, mouth closed or slightly open.\nNo background, no ground, no shadow, no water, no grass, no other animal, no human, no text, no logo, no frame, no armour, no plates, no extra limbs, no science-fiction or fantasy features.\nFully transparent background, the animal centred and filling about 85% of the image width.",
+     "reason": "v1 crawl pose too low: about 40 px tall in a 192 px frame; regenerated in a high walk"
+    }
+   ],
+   "prompt": "Single game sprite of one real wild animal for a 2D side-scrolling action game, strict side profile view, the animal faces RIGHT, whole body visible from nose to tail tip, standing on an invisible ground line, nothing cropped.\nAnimal: an old adult Nile crocodile (Crocodylus niloticus), long low body on short splayed legs, olive-bronze back with dark crossbands, yellowish flanks, rows of bony scutes, long tapering jaw with visible interlocking teeth, long heavy tail. Pose: the crocodile high walk, body lifted well clear of the ground on straightened legs held under the body, belly and tail base raised, head held up slightly, so the animal stands taller than a crawling crocodile.\nPainterly semi-realistic game art: hand-painted texture, firm dark outline, soft rim light from the upper left, naturalistic muted colours, anatomically accurate for the real species, adult animal, mouth closed or slightly open.\nNo background, no ground, no shadow, no water, no grass, no other animal, no human, no text, no logo, no frame, no armour, no plates, no extra limbs, no science-fiction or fantasy features.\nFully transparent background, the animal centred and filling about 85% of the image width.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "size": "1536x1024",
+   "quality": "high",
+   "background": "transparent",
+   "created": "2026-12-06T12:03:15.965Z",
+   "source": "art-source/earth-fauna-v1/sources/nile-crocodile.png",
+   "sourceSha256": "f326352ade87bf40336619d8f89510835d36df76c6d76d864173faad0767081a",
+   "sourceBytes": 1497371,
+   "sheet": "public/game/sprites/v8/ecology/earth/nile-crocodile-sheet.png",
+   "sheetSha256": "bd829045c1da4d0cc4e5bc39870af98163b01a2511c724256240799a2c7f3273",
+   "sheetBytes": 165412,
+   "sheetSize": [
+    1536,
+    192
+   ],
+   "sheetPalette": false,
+   "poses": {
+    "move-a": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/nile-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: high walk, mid-stride: body lifted clear of the ground on straightened legs, the near front leg forward and the near hind leg back, tail raised off the ground.",
+     "created": "2026-12-06T12:03:30.204Z",
+     "file": "art-source/earth-fauna-v1/sources/nile-crocodile/move-a.png",
+     "sha256": "3b688136cd90cdda651756bc5bc2dc8c2ef1147d88e92e3b7891d18459ffdeec",
+     "bytes": 1575903
+    },
+    "move-b": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/nile-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: high walk, the opposite mid-stride: body lifted clear of the ground on straightened legs, the near front leg back under the chest and the near hind leg forward, tail swinging.",
+     "created": "2026-12-06T12:03:40.121Z",
+     "file": "art-source/earth-fauna-v1/sources/nile-crocodile/move-b.png",
+     "sha256": "92657109517d09df1362e154000c11ef14272d9b03e3ce2048ccdf346133cc7e",
+     "bytes": 1573507
+    },
+    "attack": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/nile-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: lunging attack: front of the body reared up off the ground, head raised, jaws gaping wide open showing all the teeth.",
+     "created": "2026-12-06T12:03:51.974Z",
+     "file": "art-source/earth-fauna-v1/sources/nile-crocodile/attack.png",
+     "sha256": "c6e7555983f051adc2b4e03298b984c1a5a789a46d833fe25354946017a35483",
+     "bytes": 1723740
+    },
+    "hit": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/nile-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: flinching from a blow while staying low on all four legs, all four feet on the ground line: head jerked back and up, jaws half open, body bent sideways in a curve, tail lashing behind. Not standing up, not rearing.",
+     "created": "2026-12-06T12:06:57.880Z",
+     "file": "art-source/earth-fauna-v1/sources/nile-crocodile/hit.png",
+     "sha256": "ede97a7c21b20a5a12d8a5c4f7fe80de29879c687c9d3b918c4d2d6250f3e40a",
+     "bytes": 1646484,
+     "rejected": [
+      {
+       "file": "hit.rejected-1.png",
+       "sha256": "5e9220f81ac6868f98c1c0aee077f3b699c34dcd1d6779ae11cdca744d421524",
+       "reason": "hit pose reared upright on the hind legs: unnatural, reads as a standing figure"
+      }
+     ]
+    },
+    "death": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/nile-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: dead, rolled over on its back, pale belly up, legs limp in the air, jaws slack.",
+     "created": "2026-12-06T12:04:13.205Z",
+     "file": "art-source/earth-fauna-v1/sources/nile-crocodile/death.png",
+     "sha256": "50979aee9b5a8dc3c1f776782aeb978e2d92bc75d67d0d795cdedac8491625b9",
+     "bytes": 1479616
+    }
+   }
+  },
+  "saltwater-crocodile": {
+   "rejected": [
+    {
+     "file": "art-source/earth-fauna-v1/sources/saltwater-crocodile.rejected-1.png",
+     "sha256": "e1ad9f11636b1eb17d61b150106358afb548c8e221276b83621b94ae1066ec4a",
+     "created": "2026-12-06T11:54:06.210Z",
+     "prompt": "Single game sprite of one real wild animal for a 2D side-scrolling action game, strict side profile view, the animal faces RIGHT, whole body visible from nose to tail tip, standing on an invisible ground line, nothing cropped.\nAnimal: a huge old male saltwater crocodile (Crocodylus porosus) of northern Australia, massive broad heavy snout, dark grey-olive almost black back, pale cream belly, scarred hide, low on short legs, very long thick tail.\nPainterly semi-realistic game art: hand-painted texture, firm dark outline, soft rim light from the upper left, naturalistic muted colours, anatomically accurate for the real species, adult animal, mouth closed or slightly open.\nNo background, no ground, no shadow, no water, no grass, no other animal, no human, no text, no logo, no frame, no armour, no plates, no extra limbs, no science-fiction or fantasy features.\nFully transparent background, the animal centred and filling about 85% of the image width.",
+     "reason": "v1 crawl pose too low: about 40 px tall in a 192 px frame; regenerated in a high walk"
+    }
+   ],
+   "prompt": "Single game sprite of one real wild animal for a 2D side-scrolling action game, strict side profile view, the animal faces RIGHT, whole body visible from nose to tail tip, standing on an invisible ground line, nothing cropped.\nAnimal: a huge old male saltwater crocodile (Crocodylus porosus) of northern Australia, massive broad heavy snout, dark grey-olive almost black back, pale cream belly, scarred hide, low on short legs, very long thick tail. Pose: the crocodile high walk, body lifted well clear of the ground on straightened legs held under the body, belly and tail base raised, head held up slightly, so the animal stands taller than a crawling crocodile.\nPainterly semi-realistic game art: hand-painted texture, firm dark outline, soft rim light from the upper left, naturalistic muted colours, anatomically accurate for the real species, adult animal, mouth closed or slightly open.\nNo background, no ground, no shadow, no water, no grass, no other animal, no human, no text, no logo, no frame, no armour, no plates, no extra limbs, no science-fiction or fantasy features.\nFully transparent background, the animal centred and filling about 85% of the image width.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "size": "1536x1024",
+   "quality": "high",
+   "background": "transparent",
+   "created": "2026-12-06T12:03:16.209Z",
+   "source": "art-source/earth-fauna-v1/sources/saltwater-crocodile.png",
+   "sourceSha256": "1802b92fb3633013de454fe0c052f38714bd3c2beb8055668cc837e37c9c5ee4",
+   "sourceBytes": 1589131,
+   "sheet": "public/game/sprites/v8/ecology/earth/saltwater-crocodile-sheet.png",
+   "sheetSha256": "039994b71bda32e0cbe9167b36800a85b91905f9dac060bb09b1eb6623beb9aa",
+   "sheetBytes": 187437,
+   "sheetSize": [
+    1536,
+    192
+   ],
+   "sheetPalette": false,
+   "note": "entry rebuilt from the files on disk after a concurrent provenance write was lost; prompt is the manifest prompt used for the request",
+   "poses": {
+    "move-a": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/saltwater-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: high walk, mid-stride: body lifted clear of the ground on straightened legs, the near front leg forward and the near hind leg back, tail raised off the ground.",
+     "created": "2026-12-06T12:03:30.289Z",
+     "file": "art-source/earth-fauna-v1/sources/saltwater-crocodile/move-a.png",
+     "sha256": "adcc79a08e82cb74c16e46886b866f5247b88782c0d420362acb88d82c7c7bed",
+     "bytes": 1637940
+    },
+    "move-b": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/saltwater-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: high walk, the opposite mid-stride: body lifted clear of the ground on straightened legs, the near front leg back under the chest and the near hind leg forward, tail swinging.",
+     "created": "2026-12-06T12:05:15.573Z",
+     "file": "art-source/earth-fauna-v1/sources/saltwater-crocodile/move-b.png",
+     "sha256": "f10e8c0bd93fb98a29266407086dedf55ac8658e863b1d06e45fc76a1bc2f84e",
+     "bytes": 1638664
+    },
+    "attack": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/saltwater-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: lunging attack: front of the body reared up off the ground, head raised, jaws gaping wide open showing all the teeth.",
+     "created": "2026-12-06T12:05:28.141Z",
+     "file": "art-source/earth-fauna-v1/sources/saltwater-crocodile/attack.png",
+     "sha256": "8a8fb864632e92e822a2bef83d3c86e8e58669d195bb7e49dddb2da313d91261",
+     "bytes": 1858160
+    },
+    "hit": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/saltwater-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: flinching from a blow while staying low on all four legs, all four feet on the ground line: head jerked back and up, jaws half open, body bent sideways in a curve, tail lashing behind. Not standing up, not rearing.",
+     "created": "2026-12-06T12:06:54.178Z",
+     "file": "art-source/earth-fauna-v1/sources/saltwater-crocodile/hit.png",
+     "sha256": "8ea31f6bc12e9adae4c49dbda10dcb0f00f115153e42d6c17baea66a1fe50fc7",
+     "bytes": 1887070,
+     "rejected": [
+      {
+       "file": "hit.rejected-1.png",
+       "sha256": "4ad67cddd73411e12f31008a0416ff6c19cdbae3dd6e965aa039e12c4c03fd98",
+       "reason": "hit pose reared upright on the hind legs: unnatural, reads as a standing figure"
+      }
+     ]
+    },
+    "death": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/saltwater-crocodile.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: dead, rolled over on its back, pale belly up, legs limp in the air, jaws slack.",
+     "created": "2026-12-06T12:05:51.899Z",
+     "file": "art-source/earth-fauna-v1/sources/saltwater-crocodile/death.png",
+     "sha256": "616a88401bb6049cac2475272b902836de0c8fa12e1d12a37b6101c78da06414",
+     "bytes": 1462716
+    }
+   }
+  },
+  "leopard": {
+   "rejected": [],
+   "prompt": "Single game sprite of one real wild animal for a 2D side-scrolling action game, strict side profile view, the animal faces RIGHT, whole body visible from nose to tail tip, standing on an invisible ground line, nothing cropped.\nAnimal: an adult African leopard (Panthera pardus), slender long body, pale golden coat with small black rosettes, long tail with curled tip, stalking stride, head low.\nPainterly semi-realistic game art: hand-painted texture, firm dark outline, soft rim light from the upper left, naturalistic muted colours, anatomically accurate for the real species, adult animal, mouth closed or slightly open.\nNo background, no ground, no shadow, no water, no grass, no other animal, no human, no text, no logo, no frame, no armour, no plates, no extra limbs, no science-fiction or fantasy features.\nFully transparent background, the animal centred and filling about 85% of the image width.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "size": "1536x1024",
+   "quality": "high",
+   "background": "transparent",
+   "created": "2026-12-06T11:54:06.172Z",
+   "source": "art-source/earth-fauna-v1/sources/leopard.png",
+   "sourceSha256": "02136d980b24bd8b7a9c298e382ca83397bf27e2dc5b3e11d08d5c1768076f7a",
+   "sourceBytes": 1933047,
+   "sheet": "public/game/sprites/v8/ecology/earth/leopard-sheet.png",
+   "sheetSha256": "cb596a2b17c5372d5a4ade6de6ea49e421bc42c06612d30c3620fc1fc3fa14ba",
+   "sheetBytes": 251521,
+   "sheetSize": [
+    1536,
+    192
+   ],
+   "sheetPalette": false,
+   "poses": {
+    "move-a": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/leopard.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: walking, mid-stride: the near front leg reaches far forward, the near hind leg is pushed far back, the far legs in the opposite phase.",
+     "created": "2026-12-06T12:03:18.206Z",
+     "file": "art-source/earth-fauna-v1/sources/leopard/move-a.png",
+     "sha256": "893e15919667e81aab6c7db81030ac1eab4077382dae919e2da2890d46de6ca5",
+     "bytes": 1971465
+    },
+    "move-b": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/leopard.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: walking, the opposite mid-stride: the near front leg is pushed back under the chest, the near hind leg steps far forward, the far legs in the opposite phase.",
+     "created": "2026-12-06T12:03:30.269Z",
+     "file": "art-source/earth-fauna-v1/sources/leopard/move-b.png",
+     "sha256": "5dee058f5cf5677804fe5c167ebc2bc89f36a9a5f2d1b44aef397f487b01424a",
+     "bytes": 1887986
+    },
+    "attack": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/leopard.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: lunging attack: body stretched forward, head thrust forward, mouth wide open showing the teeth, one front paw raised with claws out.",
+     "created": "2026-12-06T12:03:40.831Z",
+     "file": "art-source/earth-fauna-v1/sources/leopard/attack.png",
+     "sha256": "a276c973049c922f0cf65a94b355c266c3bdab3ce82810b25d1314469ef22e95",
+     "bytes": 1991484
+    },
+    "hit": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/leopard.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: flinching from a blow: head pulled back and down, back hunched, legs braced, ears flat, mouth open in a snarl of pain.",
+     "created": "2026-12-06T12:03:53.725Z",
+     "file": "art-source/earth-fauna-v1/sources/leopard/hit.png",
+     "sha256": "aad6599de474ad9d708424940d263132ca669ea7487c09fdb62c3bfafdcd95ed",
+     "bytes": 2318141
+    },
+    "death": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/leopard.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: dead, lying flat on its side on the ground line, legs limp and stretched out, eyes closed, head resting on the ground.",
+     "created": "2026-12-06T12:04:06.400Z",
+     "file": "art-source/earth-fauna-v1/sources/leopard/death.png",
+     "sha256": "14c5ec6695695075afa24f9ef946c884de975fc5b84c7d54406ea1eafa27885c",
+     "bytes": 1549520
+    }
+   }
+  },
+  "jaguar": {
+   "rejected": [],
+   "prompt": "Single game sprite of one real wild animal for a 2D side-scrolling action game, strict side profile view, the animal faces RIGHT, whole body visible from nose to tail tip, standing on an invisible ground line, nothing cropped.\nAnimal: a powerful adult jaguar (Panthera onca) of the Pantanal, stocky muscular build, broad head, golden coat with large black rosettes that have spots inside, prowling stride, medium tail.\nPainterly semi-realistic game art: hand-painted texture, firm dark outline, soft rim light from the upper left, naturalistic muted colours, anatomically accurate for the real species, adult animal, mouth closed or slightly open.\nNo background, no ground, no shadow, no water, no grass, no other animal, no human, no text, no logo, no frame, no armour, no plates, no extra limbs, no science-fiction or fantasy features.\nFully transparent background, the animal centred and filling about 85% of the image width.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "size": "1536x1024",
+   "quality": "high",
+   "background": "transparent",
+   "created": "2026-12-06T11:54:06.572Z",
+   "source": "art-source/earth-fauna-v1/sources/jaguar.png",
+   "sourceSha256": "b292544d2c84937fb2d59400b38e057bc03a72f332083005c29b518219659cd4",
+   "sourceBytes": 2123233,
+   "sheet": "public/game/sprites/v8/ecology/earth/jaguar-sheet.png",
+   "sheetSha256": "47b6851763cec505fdcca712c5b5552402604cd032606d096c4b434ecb6735af",
+   "sheetBytes": 289732,
+   "sheetSize": [
+    1536,
+    192
+   ],
+   "sheetPalette": false,
+   "poses": {
+    "move-a": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/jaguar.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: walking, mid-stride: the near front leg reaches far forward, the near hind leg is pushed far back, the far legs in the opposite phase.",
+     "created": "2026-12-06T12:03:16.237Z",
+     "file": "art-source/earth-fauna-v1/sources/jaguar/move-a.png",
+     "sha256": "9a899a10274d6f0501a787ab67332e04d0a0b70f3d1f7bafbb0fe78a5898c235",
+     "bytes": 2116417
+    },
+    "move-b": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/jaguar.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: walking, the opposite mid-stride: the near front leg is pushed back under the chest, the near hind leg steps far forward, the far legs in the opposite phase.",
+     "created": "2026-12-06T12:03:29.234Z",
+     "file": "art-source/earth-fauna-v1/sources/jaguar/move-b.png",
+     "sha256": "21966c7d4e011e195669bed8297049ad714e1fdc6ffc973e9ad0e8b3268ea877",
+     "bytes": 2171936
+    },
+    "attack": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/jaguar.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: lunging attack: body stretched forward, head thrust forward, mouth wide open showing the teeth, one front paw raised with claws out.",
+     "created": "2026-12-06T12:03:45.154Z",
+     "file": "art-source/earth-fauna-v1/sources/jaguar/attack.png",
+     "sha256": "46d795316c270da048c77908d667d64ebbeaecc23e1592cc6ac977df54e79c93",
+     "bytes": 2084300
+    },
+    "hit": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/jaguar.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: flinching from a blow: head pulled back and down, back hunched, legs braced, ears flat, mouth open in a snarl of pain.",
+     "created": "2026-12-06T12:03:58.236Z",
+     "file": "art-source/earth-fauna-v1/sources/jaguar/hit.png",
+     "sha256": "761d47f341dc09e63c4ae886c496d0633568ff87075a3e295e33a872d916b5d9",
+     "bytes": 2303697
+    },
+    "death": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/jaguar.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: dead, lying flat on its side on the ground line, legs limp and stretched out, eyes closed, head resting on the ground.",
+     "created": "2026-12-06T12:04:07.795Z",
+     "file": "art-source/earth-fauna-v1/sources/jaguar/death.png",
+     "sha256": "c65430e07fa6c74fe9c4a36468c6da56c303d30c0bd609c5e0a321a14fc3964b",
+     "bytes": 1700409
+    }
+   }
+  },
+  "black-maned-lion": {
+   "rejected": [],
+   "prompt": "Single game sprite of one real wild animal for a 2D side-scrolling action game, strict side profile view, the animal faces RIGHT, whole body visible from nose to tail tip, standing on an invisible ground line, nothing cropped.\nAnimal: an old male African lion (Panthera leo) with a large dark black-brown mane, tawny body, walking stride, tufted tail tip, scarred muzzle.\nPainterly semi-realistic game art: hand-painted texture, firm dark outline, soft rim light from the upper left, naturalistic muted colours, anatomically accurate for the real species, adult animal, mouth closed or slightly open.\nNo background, no ground, no shadow, no water, no grass, no other animal, no human, no text, no logo, no frame, no armour, no plates, no extra limbs, no science-fiction or fantasy features.\nFully transparent background, the animal centred and filling about 85% of the image width.",
+   "modelRequested": "gpt-image-2.6-flare",
+   "size": "1536x1024",
+   "quality": "high",
+   "background": "transparent",
+   "created": "2026-12-06T11:54:07.222Z",
+   "source": "art-source/earth-fauna-v1/sources/black-maned-lion.png",
+   "sourceSha256": "f87e69c5284e30ede9f84992c8aec035bd0ccf71a42b4e64d47d381f7ad5517b",
+   "sourceBytes": 2289531,
+   "sheet": "public/game/sprites/v8/ecology/earth/black-maned-lion-sheet.png",
+   "sheetSha256": "cb0d33b9da8968bbdbb2b3aae3e453e6b8b2de6108fac0e9acf8586e6476d45e",
+   "sheetBytes": 281832,
+   "sheetSize": [
+    1536,
+    192
+   ],
+   "sheetPalette": false,
+   "poses": {
+    "move-a": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/black-maned-lion.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: walking, mid-stride: the near front leg reaches far forward, the near hind leg is pushed far back, the far legs in the opposite phase.",
+     "created": "2026-12-06T12:03:17.313Z",
+     "file": "art-source/earth-fauna-v1/sources/black-maned-lion/move-a.png",
+     "sha256": "46cf8c9ec379ddc11deeb8657a70d5ffa75f00d0e80bff4b4027e0ace696e90f",
+     "bytes": 2291886
+    },
+    "move-b": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/black-maned-lion.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: walking, the opposite mid-stride: the near front leg is pushed back under the chest, the near hind leg steps far forward, the far legs in the opposite phase.",
+     "created": "2026-12-06T12:03:31.041Z",
+     "file": "art-source/earth-fauna-v1/sources/black-maned-lion/move-b.png",
+     "sha256": "2f1bc68baf7a01041c4b6b2005d6d7a0a42b6f508714d862eedbeef5b2cef3a7",
+     "bytes": 2326092
+    },
+    "attack": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/black-maned-lion.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: lunging attack: body stretched forward, head thrust forward, mouth wide open showing the teeth, one front paw raised with claws out.",
+     "created": "2026-12-06T12:03:41.339Z",
+     "file": "art-source/earth-fauna-v1/sources/black-maned-lion/attack.png",
+     "sha256": "de5ba68938389c39face415dc200824117b0b29d8d6cf784ffe6f2cb46cd7b4b",
+     "bytes": 2347671
+    },
+    "hit": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/black-maned-lion.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: flinching from a blow: head pulled back and down, back hunched, legs braced, ears flat, mouth open in a snarl of pain.",
+     "created": "2026-12-06T12:03:55.447Z",
+     "file": "art-source/earth-fauna-v1/sources/black-maned-lion/hit.png",
+     "sha256": "796aaa3b6ebc93ff2421e013c6ed235e2eb055115178597f39d3e77f18e16e12",
+     "bytes": 2418747
+    },
+    "death": {
+     "endpoint": "edits",
+     "input": "art-source/earth-fauna-v1/sources/black-maned-lion.png",
+     "prompt": "Redraw the same animal as in the input image: same individual, same species, same colours and markings, same painting style, outline and lighting, same size. Strict side profile, the animal faces RIGHT, whole body visible from nose to tail tip, nothing cropped. Fully transparent background, no ground, no shadow, no water, no text. New pose: dead, lying flat on its side on the ground line, legs limp and stretched out, eyes closed, head resting on the ground.",
+     "created": "2026-12-06T12:04:06.511Z",
+     "file": "art-source/earth-fauna-v1/sources/black-maned-lion/death.png",
+     "sha256": "5f947f56a1c3f3bd0bbfffa473c6a78ae203cc60713574a6772a4235a142b044",
+     "bytes": 1762164
+    }
+   }
+  }
+ }
+}

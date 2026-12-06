@@ -235,7 +235,7 @@ test('existing adult access remains; honor cannot replace the narrative Blooded 
   assert.equal(ops.evaluateClanShipOperationsPhase(youth, fresh()), 'blooded-required');
   denied(fresh(), command(fresh(), 'onboard-step', { stepId: 'berth-register' }), context('hangar', youth), 'blooded-required');
   youth.prologue.chronicle = { version: 1, evidence: chronicle.CHRONICLE_EVIDENCE.map(({ id, sourceId }) => ({ id, sourceId })),
-    rites: chronicle.CHRONICLE_RITES.slice(0, 3).map(({ id, sourceId }) => ({ id, sourceId })), legacyRecognition: null };
+    rites: chronicle.CHRONICLE_RITES.filter(({ id }) => ['nursery-recognition', 'quatza-rij-mask-ceremony', 'blooding-mark'].includes(id)).map(({ id, sourceId }) => ({ id, sourceId })), legacyRecognition: null };
   assert.equal(chronicle.getChronicleRank(youth.prologue.chronicle), 'blooded');
   assert.equal(ops.evaluateClanShipAccess(youth).allowed, true);
 });

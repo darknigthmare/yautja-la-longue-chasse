@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "note": "Épreuve finale du Black God jouée en personne (V1) : version en temps réel de l’épreuve en texte V162 (bible, « Combat du Black God : déroulé », détails proposés). Proposé, non fixé par la bible : la mission support (volcano-bad-blood, pour son duel contre un Yautja et sa purge à trois consoles), la découpe du monde-ruche en six étendues, les espèces jouées et toutes les valeurs ci-dessous. Hors canon, annoncé comme tel.",
+  "hostMissionId": "volcano-bad-blood",
+  "encounterRun": 2,
+  "encounterRunNote": "Un indice ≡ 2 (mod 3) vide le paquet d’écologie de la planète hôte : seules les vagues nommées ci-dessous jouent.",
+  "maxGenerationAttempts": 6,
+  "deathHonourEventId": "hunt-failed",
+  "boss": { "name": "L’Ancienne déchue", "title": "Une Ancienne qui a modifié son propre ADN" },
+  "stages": [
+    { "phase": "reines", "objectiveKind": null, "label": "1 · Les reines libérées", "description": "Les deux reines de l’Ancienne te barrent le parvis. Abats-les sous le promontoire." },
+    { "phase": "mental", "objectiveKind": "scan", "label": "3a · Retrouver ta piste", "description": "La planète te montre des pistes : relève au biomask les trois traces qui sont les tiennes." },
+    { "phase": "avatar", "objectiveKind": "recover", "label": "3b · Les points faibles du colosse", "description": "Arrache les trois cœurs de résine qui tiennent le colosse debout." },
+    { "phase": "ancienne", "objectiveKind": "boss", "label": "2 + 3c · L’Ancienne, puis l’arène vivante", "description": "Duel contre l’Ancienne. À bout de forces, elle se fond au sol : arrache les trois racines avec [E] avant que l’arène ne se referme." },
+    { "phase": "arene", "objectiveKind": "extract", "label": "Fuir la planète qui meurt", "description": "Le coup final l’a détachée ; la planète meurt avec elle. Rejoins le vaisseau." }
+  ],
+  "world": {
+    "spawnDx": 200,
+    "arenaInset": 40,
+    "arenaTop": 240,
+    "climbableWidth": 34,
+    "ledgeHeight": 22,
+    "trapY": 610,
+    "trap": { "allowed": ["snare", "audio-decoy", "netgun"], "concealment": 0.5 },
+    "checkpointCount": 4,
+    "wind": { "seed": 7, "baseX": 0, "baseY": 0, "gustStrength": 0, "gustPeriodSeconds": 8, "verticalTurbulence": 0 },
+    "platform": { "material": "mycelium", "noiseMultiplier": 0.9, "trackPersistence": 0.3 },
+    "deck": { "material": "mycelium", "y": 616, "height": 8, "footprintPersistenceSeconds": 12, "scentRetention": 0.4, "movementMultiplier": 1, "baseNoise": 0.4, "mudDepth": 0 },
+    "cover": { "width": 92, "height": 84, "protection": 0.8, "destructible": false },
+    "climbable": { "vine": { "climbSpeedMultiplier": 0.9, "staminaPerSecond": 3 } },
+    "pit": { "damage": 18, "lethal": false, "label": "la chair ouverte de la planète" },
+    "hazards": {
+      "tentacules": { "kind": "predatory-flora", "label": "Tentacules du sol", "y": 540, "height": 84, "damagePerSecond": 16, "movementMultiplier": 0.75, "noisePerSecond": 0.6, "trackMultiplier": 0.5, "revealsCloak": true, "telegraphSeconds": 0.9, "periodSeconds": 6, "activeSeconds": 2 },
+      "souffle": { "kind": "spore-cloud", "label": "Souffle télépathe", "y": 404, "height": 120, "damagePerSecond": 12, "movementMultiplier": 0.8, "noisePerSecond": 0.4, "trackMultiplier": 0.4, "revealsCloak": true, "telegraphSeconds": 0.9, "periodSeconds": 7, "activeSeconds": 2.5 }
+    }
+  },
+  "layout": ["parvis", "promontoire", "pistes", "colosse", "arene", "fuite"],
+  "routeLabel": "Le monde-ruche",
+  "segments": {
+    "parvis": {
+      "label": "Parvis du monde-ruche", "width": 640,
+      "variants": [
+        { "platforms": [{ "dx": 380, "y": 512, "width": 220 }], "covers": [{ "dx": 470 }], "climbables": [], "hazards": [], "pits": [], "traps": [] },
+        { "platforms": [{ "dx": 400, "y": 512, "width": 200 }], "covers": [], "climbables": [], "hazards": [], "pits": [], "traps": [{ "dx": 560 }] }
+      ]
+    },
+    "promontoire": {
+      "label": "Sous le promontoire", "width": 900,
+      "variants": [
+        { "platforms": [{ "dx": 120, "y": 512, "width": 260 }, { "dx": 520, "y": 404, "width": 300 }, { "dx": 560, "y": 512, "width": 240 }], "covers": [{ "dx": 160 }, { "dx": 420 }], "climbables": [{ "kind": "vine", "dx": 486, "y": 404, "dismountDx": 60 }], "hazards": [], "pits": [], "traps": [{ "dx": 840 }] },
+        { "platforms": [{ "dx": 80, "y": 404, "width": 320 }, { "dx": 100, "y": 512, "width": 300 }, { "dx": 600, "y": 512, "width": 220 }], "covers": [{ "dx": 470 }, { "dx": 760 }], "climbables": [{ "kind": "vine", "dx": 420, "y": 404, "dismountDx": -60 }], "hazards": [], "pits": [], "traps": [{ "dx": 40 }] }
+      ]
+    },
+    "pistes": {
+      "label": "Les pistes fausses", "width": 820,
+      "variants": [
+        { "platforms": [{ "dx": 120, "y": 512, "width": 520 }], "covers": [{ "dx": 40 }], "climbables": [], "hazards": [{ "type": "souffle", "dx": 300, "width": 120, "phase": 0 }], "pits": [], "traps": [{ "dx": 720 }] },
+        { "platforms": [{ "dx": 160, "y": 512, "width": 480 }], "covers": [{ "dx": 700 }], "climbables": [], "hazards": [{ "type": "tentacules", "dx": 260, "width": 110, "phase": 3 }], "pits": [], "traps": [{ "dx": 60 }] }
+      ]
+    },
+    "colosse": {
+      "label": "Le colosse de résine", "width": 1100,
+      "variants": [
+        { "platforms": [{ "dx": 140, "y": 512, "width": 300 }, { "dx": 640, "y": 512, "width": 300 }], "covers": [{ "dx": 60 }], "climbables": [], "hazards": [], "pits": [{ "dx": 860, "width": 140 }], "traps": [{ "dx": 1040 }] },
+        { "platforms": [{ "dx": 100, "y": 512, "width": 360 }, { "dx": 600, "y": 404, "width": 260 }], "covers": [{ "dx": 520 }], "climbables": [{ "kind": "vine", "dx": 566, "y": 404, "dismountDx": 60 }], "hazards": [], "pits": [{ "dx": 900, "width": 130 }], "traps": [{ "dx": 30 }] }
+      ]
+    },
+    "arene": {
+      "label": "L’arène vivante", "width": 1240, "arena": true,
+      "variants": [
+        { "platforms": [{ "dx": 120, "y": 512, "width": 300 }, { "dx": 820, "y": 512, "width": 300 }, { "dx": 504, "y": 404, "width": 280 }], "covers": [{ "dx": 440 }, { "dx": 800 }], "climbables": [], "hazards": [], "pits": [], "traps": [{ "dx": 240 }] },
+        { "platforms": [{ "dx": 160, "y": 512, "width": 340 }, { "dx": 740, "y": 512, "width": 340 }], "covers": [{ "dx": 380 }, { "dx": 860 }], "climbables": [], "hazards": [], "pits": [], "traps": [{ "dx": 640 }] }
+      ]
+    },
+    "fuite": {
+      "label": "Vers le vaisseau", "width": 640, "extractionDx": 430,
+      "variants": [
+        { "platforms": [{ "dx": 60, "y": 512, "width": 220 }], "covers": [{ "dx": 250 }], "climbables": [], "hazards": [], "pits": [], "traps": [] },
+        { "platforms": [{ "dx": 90, "y": 512, "width": 200 }], "covers": [], "climbables": [], "hazards": [], "pits": [], "traps": [{ "dx": 200 }] }
+      ]
+    }
+  },
+  "waves": [
+    { "id": "black-god-reines", "trigger": "start", "objectiveKind": null, "archetype": "razor-hound", "species": "naraka-delta--swamp-xeno-spitter", "count": 2, "health": 180, "damage": 16, "moveSpeed": 150, "threatLevel": 3, "spawnDelaySeconds": 1.4 },
+    { "id": "black-god-rejetons", "trigger": "start", "objectiveKind": null, "archetype": "razor-hound", "species": "common--wandering-xeno-drone", "count": 2, "health": 60, "damage": 11, "moveSpeed": 185, "threatLevel": 2, "spawnDelaySeconds": 2.5 },
+    { "id": "black-god-colosse", "trigger": "objective", "objectiveKind": "scan", "archetype": "bad-blood-initiate", "species": "mycora-v--hive-avatar", "count": 1, "health": 320, "damage": 22, "moveSpeed": 90, "threatLevel": 3, "spawnDelaySeconds": 1.2 },
+    { "id": "black-god-gardiens", "trigger": "objective", "objectiveKind": "recover", "archetype": "razor-hound", "species": "acheron-sigma--temple-xeno", "count": 2, "health": 80, "damage": 14, "moveSpeed": 180, "threatLevel": 2, "spawnDelaySeconds": 1.3 }
+  ],
+  "speciesLabels": {
+    "naraka-delta--swamp-xeno-spitter": "Reine libérée",
+    "common--wandering-xeno-drone": "Rejeton du monde-ruche",
+    "mycora-v--hive-avatar": "Colosse de résine",
+    "acheron-sigma--temple-xeno": "Gardien de l’arène vivante"
+  },
+  "backdrop": { "variant": "ash-plain", "palette": { "sky": "#08060c", "far": "#1d1424", "near": "#2a1b23", "accent": "#b6f25c" } },
+  "levelText": {
+    "revealAnnouncement": "Le monde-ruche t’a senti : ta signature est révélée.",
+    "purgeTitle": "Arracher l’Ancienne au sol vivant",
+    "purgeAnnouncement": "L’ANCIENNE SE FOND AU SOL : arrache les trois racines avec [E] avant que l’arène ne se referme."
+  },
+  "palette": { "sky": "#08060c", "haze": "#2a1b2e", "ground": "#160f14", "platform": "#5d4a58", "accent": "#b6f25c", "danger": "#f55d77" },
+  "text": {
+    "title": "La chasse mythique",
+    "subtitle": "Épreuve finale du Black God · hors canon",
+    "location": "Le monde-ruche",
+    "briefing": "Retour sur le monde-ruche : la planète respire sous tes pieds. L’Ancienne déchue lâche ses deux reines, la planète entre dans ton esprit, se dresse en colosse, puis l’Ancienne t’attend dans l’arène vivante. Tu ne joues qu’une tentative : quitter par le menu de pause n’inscrit rien ; tomber est une retraite inscrite.",
+    "outOfCanon": "Hors canon : le canon ne prévoit pas qu’un Yautja devienne le Black Warrior. Ce rang, cette épreuve et ce sacrifice sont des inventions du projet.",
+    "success": "L’Ancienne est détachée et la planète meurt avec elle. Tu as rejoint le vaisseau.",
+    "failureHint": "Abats une reine à la fois depuis un couvert, relève tes propres traces avant d’affronter le colosse, et garde tes forces pour l’arène vivante.",
+    "debrief": {
+      "victoire": { "title": "La planète meurt avec elle", "body": "La victoire reste à inscrire au registre du Mausolée, exactement comme à la fin de l’épreuve en texte." },
+      "defaite": { "title": "Retraite", "body": "Trop de blessures. La retraite reste à inscrire au registre ; l’épreuve pourra être tentée de nouveau." },
+      "quitte": { "title": "Épreuve quittée", "body": "Rien n’est inscrit ; l’épreuve recommencera au début." }
+    },
+    "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.toggleCloak", "hunt.scan", "hunt.interact"]
+  }
+}

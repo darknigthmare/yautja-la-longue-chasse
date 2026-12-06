@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "42acdd04545c0fc425b07b6a3b54934f12016e2a011039b92af7986833366abf",
+  "version": "ac0b45554d00406a617c66c141f4abb1a3b717bb9dedf0e16f5fc5424ba16685",
   "entries": [
     {
       "id": "ui",
@@ -567,6 +567,13 @@
           "sha256": "5c33ee612d22d190853174a450838a57f840eb3f0eebdc80f10b58c32a8f8b4b"
         }
       ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "homeworld-city",
+      "category": "ambience",
+      "folder": "ambience/homeworld-city",
+      "sources": [],
       "fallback": "procedural"
     },
     {

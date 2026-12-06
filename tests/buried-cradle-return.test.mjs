@@ -189,7 +189,7 @@ test('first queen evidence is recorded once after either choice and never grants
     let save = extracted();
     save.prologue = { status: 'completed', chronicle: { version: 1, legacyRecognition: null,
       evidence: chronicle.CHRONICLE_EVIDENCE.filter(item => item.id !== 'first-queen-hunt').map(({ id, sourceId }) => ({ id, sourceId })),
-      rites: chronicle.CHRONICLE_RITES.slice(0, 3).map(({ id, sourceId }) => ({ id, sourceId })) } };
+      rites: chronicle.CHRONICLE_RITES.filter(({ id }) => ['nursery-recognition', 'quatza-rij-mask-ceremony', 'blooding-mark'].includes(id)).map(({ id, sourceId }) => ({ id, sourceId })) } };
     const rites = structuredClone(save.prologue.chronicle.rites), route = createCradleReturnRoute(qa);
     save = route.act(save, 'treat-return', context); save = route.act(save, 'inspect-return', context);
     assert.equal(save.prologue.chronicle.evidence.filter(item => item.id === 'first-queen-hunt').length, 0);

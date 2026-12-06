@@ -35,8 +35,17 @@ export function createIslesTrophyStateV1(): IslesTrophyStateV1 {
   return {taking: null, carried: [], taken: [], kills: {}, drops: []};
 }
 
-/** Remembers a kill that may give a trophy. Civilians never do: the code forbids the trophy as it forbids the kill. */
+/** Remembers a kill that may give a trophy. Only worthy prey does: a kill without honour (civilian, dog, livestock,
+ * harmless bird) is ignored, for the code forbids the trophy of an unworthy kill (BIBLE_DE_CAMPAGNE.md, « Honneur, Bad Blood
+ * et Enforcer » ; ISLES_HUMAINS_20261128.md, section 3.4). */
 export function recordIslesKillV1(state: IslesTrophyStateV1, bodyId: string, kill: IslesKillV1): IslesTrophyStateV1 {
+  if (!(kill.honor > 0)) return state;
+  return recordIslesRelicV1(state, bodyId, kill);
+}
+
+/** Remembers a prize that is not a kill (a weapon or a mask of the hunter's people taken back): it is taken like a trophy,
+ * even without honour. */
+export function recordIslesRelicV1(state: IslesTrophyStateV1, bodyId: string, kill: IslesKillV1): IslesTrophyStateV1 {
   return {...state, kills: {...state.kills, [bodyId]: kill}};
 }
 

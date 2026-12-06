@@ -4,7 +4,7 @@
  * still local browser storage, NOT a cloud/PvP concurrency certificate. */
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {mkdir,writeFile,readFile,readdir} from "node:fs/promises";
+import {mkdir,writeFile,readFile,readdir,realpath,lstat} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -23,18 +23,49 @@ const css=bundle.outputFiles.find(x=>x.path.endsWith(".css"))?.contents;
 assert.ok(js&&css,"Production V115 and CSS need to bundle");
 const servedFieldArt=new Map();
 const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V151 deux onglets V115</title><style>body{background:#0d1f24;color:#eaf8ee;font-family:system-ui;margin:0}*{box-sizing:border-box}button,select{min-height:38px}</style><link rel="stylesheet" href="/v151.css"></head><body><div id="root"></div><script src="/v151.js"></script></body></html>`;
+const nativeHttpErrors=[];
+const nativeAssetReceipts=new Map();
+function serveNativePublic(pathname,response){
+ if(!pathname.startsWith("/game/")&&!pathname.startsWith("/audio/"))return false;
+ let decoded;
+ try{decoded=decodeURIComponent(pathname);}catch{
+  nativeHttpErrors.push({path:pathname,status:400,reason:"Invalid URL encoding"});
+  response.writeHead(400);response.end("Invalid native URL");return true;
+ }
+ const parts=decoded.slice(1).split("/");
+ if(parts.some(part=>!part||part==="."||part===".."||/[\\\0\r\n]/.test(part))||
+    !["game","audio"].includes(parts[0])){
+  nativeHttpErrors.push({path:pathname,status:403,reason:"Non-literal public path"});
+  response.writeHead(403);response.end("Non-literal native path");return true;
+ }
+ const file=resolve(root,"public",...parts),publicRoot=resolve(root,"public");
+ if(!file.startsWith(publicRoot+"/")){
+  nativeHttpErrors.push({path:pathname,status:403});response.writeHead(403);response.end();return true;
+ }
+ const type=/\.png$/i.test(file)?"image/png":/\.webp$/i.test(file)?"image/webp":
+  /\.svg$/i.test(file)?"image/svg+xml":/\.json$/i.test(file)?"application/json":
+  /\.jpe?g$/i.test(file)?"image/jpeg":/\.wav$/i.test(file)?"audio/wav":
+  /\.ogg$/i.test(file)?"audio/ogg":/\.mp3$/i.test(file)?"audio/mpeg":"application/octet-stream";
+ void Promise.all([readFile(file),realpath(file),lstat(file)]).then(([bytes,actual,metadata])=>{
+  if(actual!==file||!metadata.isFile()||metadata.isSymbolicLink())throw new Error("Non-literal source file");
+  const receipt={path:"public"+decoded,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")};
+  nativeAssetReceipts.set(decoded,receipt);
+  if(/\/props\/|clan-field-20261103/.test(decoded))servedFieldArt.set(decoded,receipt);
+  response.writeHead(200,{"content-type":type});response.end(bytes);
+ }).catch(error=>{
+  nativeHttpErrors.push({path:pathname,status:404,message:error.message});
+  response.writeHead(404);response.end("Committed native resource missing");
+ });
+ return true;
+}
 const server=createServer((req,res)=>{
   const url=new URL(req.url??"/","http://127.0.0.1");
   if(url.pathname==="/"){res.writeHead(200,{"content-type":"text/html;charset=utf-8"});res.end(html);return;}
   if(url.pathname==="/v151.js"){res.writeHead(200,{"content-type":"text/javascript;charset=utf-8"});res.end(js);return;}
   if(url.pathname==="/v151.css"){res.writeHead(200,{"content-type":"text/css;charset=utf-8"});res.end(css);return;}
   if(url.pathname==="/favicon.ico"){res.writeHead(204);res.end();return;}
-  if(/^\/game\/assets\/clan-field-20261103\/[a-z0-9-]+\.(svg|png|webp)$/.test(url.pathname)){
-    void readFile(resolve(root,"public"+url.pathname)).then(bytes=>{
-      servedFieldArt.set(url.pathname,{path:"public"+url.pathname,bytes:bytes.length,sha256:sha(bytes)});
-      res.writeHead(200,{"content-type":url.pathname.endsWith(".svg")?"image/svg+xml":url.pathname.endsWith(".png")?"image/png":"image/webp"});res.end(bytes);
-    }).catch(()=>{res.writeHead(404);res.end("Existing field art not found");});return;
-  }
+  if(serveNativePublic(url.pathname,res))return;
+  nativeHttpErrors.push({path:url.pathname,status:404,reason:"Unmapped fixture resource"});
   res.writeHead(404);res.end("No mocked missions or art");
 });
 const checks=[],errors=[],contexts=[];let browser,ctx,a,b,online=false;
@@ -328,10 +359,11 @@ try{
 
   assert.equal(await a.evaluate(k=>localStorage.getItem(k),sentinel),"hunter-campaign-safe");
   assert.deepEqual(errors,[]);
+  assert.deepEqual(nativeHttpErrors,[],"All requested native public resources must be served from committed source bytes");
   assert.equal(checks.length,14);
   const sourceAfter=await appSnapshot();assert.equal(sourceAfter.sha256,sourceBefore.sha256,"Application source changed during native QA");
   assert.equal(sha(await readFile(fileURLToPath(import.meta.url))),recipeSha256,"QA recipe changed during run");
-  const report={schema:151,browserVersion:browser.version(),sourceBefore,sourceAfter,recipeSha256,contexts,servedFieldArt:[...servedFieldArt.values()],scope:"Two real V115 panels, Web Locks and shared localStorage: contended writes, unavailable lock and stale reset. Only cooperating tabs, not legacy writers, other devices, cloud or full GameClient.",
+  const report={schema:151,browserVersion:browser.version(),sourceBefore,sourceAfter,recipeSha256,contexts,servedFieldArt:[...servedFieldArt.values()],nativeAssets:[...nativeAssetReceipts.values()],scope:"Two real V115 panels, Web Locks and shared localStorage: contended writes, unavailable lock and stale reset. Only cooperating tabs, not legacy writers, other devices, cloud or full GameClient.",
     checked:checks.length,preventedStaleReset:true,verifiedFocusRefresh:true,localOnly:true,
     sourceModes:["outer","stealth"],campaignUnchanged:true,oneToOneValidated:0,
     checks,errors,artApproved:false,campaignProbe:"Unrelated sentinel key only; no full SaveGame is mounted",

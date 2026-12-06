@@ -1,0 +1,281 @@
+{
+ "schema": 1,
+ "date": "2026-12-05T22:32:08.634Z",
+ "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+ "viewport": "1280 × 720, deviceScaleFactor 2",
+ "scope": "CampaignFrontEnd and IslesModeV1 through esbuild; scenes prepared with the QA hooks place() and advance().",
+ "steps": [
+  {
+   "step": "le choix de carte liste les quatre îles",
+   "choices": [
+    "Verdant — Le fleuve",
+    "Tallgrass — L’aérodrome",
+    "Saltmarsh — Le bayou",
+    "Hollowpine — Le col"
+   ]
+  },
+  {
+   "step": "Tallgrass démarre",
+   "night": false,
+   "rain": false,
+   "fog": false,
+   "roles": [
+    "marksman",
+    "warden",
+    "radio",
+    "demolition",
+    "medic"
+   ],
+   "pieces": [
+    "clés de l’avion de brousse",
+    "carburant",
+    "carte du terrain"
+   ],
+   "wildlife": [
+    "lion-0",
+    "lion-1"
+   ],
+   "herds": 3,
+   "log": [
+    "Le 4×4 dépose l’équipe au ranch : Tireur, Garde de la réserve, Radio, Démolisseur, Médecin.",
+    "Jour sans pluie sur Tallgrass.",
+    "Ramos trouve clés de l’avion de brousse.",
+    "Mbeki pose un piège."
+   ]
+  },
+  {
+   "step": "Tallgrass : herbes hautes, vue normale puis thermique",
+   "time": 46,
+   "fog": false,
+   "hunter": [
+    75,
+    0,
+    42
+   ],
+   "health": 307,
+   "humans": [
+    "downed@131,73",
+    "active@72,46",
+    "active@129,68",
+    "active@71,53",
+    "active@130,72"
+   ],
+   "found": 2,
+   "extraction": "none",
+   "outcome": null,
+   "log": [
+    "Okafor trouve clés de l’avion de brousse.",
+    "Okafor relève Ramos.",
+    "Okafor est à terre (lion).",
+    "Ramos trouve clés de l’avion de brousse."
+   ],
+   "labelsNormal": 1,
+   "labelsThermal": 2
+  },
+  {
+   "step": "Saltmarsh démarre",
+   "night": false,
+   "rain": false,
+   "fog": true,
+   "roles": [
+    "demolition",
+    "tracker",
+    "radio",
+    "marksman",
+    "medic"
+   ],
+   "pieces": [
+    "hélice de l’hydroglisseur",
+    "carburant",
+    "radio"
+   ],
+   "wildlife": [
+    "alligator-0",
+    "alligator-1",
+    "alligator-2",
+    "alligator-3",
+    "alligator-4",
+    "alligator-5"
+   ],
+   "herds": 0,
+   "log": [
+    "L’équipe arrive par le village sur pilotis : Démolisseur, Pisteur, Radio, Tireur, Médecin.",
+    "Jour sans pluie sur Saltmarsh.",
+    "Brouillard sur Saltmarsh : il se lèvera."
+   ]
+  },
+  {
+   "step": "Saltmarsh : village sur pilotis dans le brouillard",
+   "time": 18,
+   "fog": true,
+   "hunter": [
+    88,
+    -0.3,
+    123
+   ],
+   "health": 320,
+   "humans": [
+    "active@74,128",
+    "active@105,112",
+    "active@69,121",
+    "active@64,118",
+    "active@105,110"
+   ],
+   "found": 0,
+   "extraction": "none",
+   "outcome": null,
+   "log": [
+    "L’équipe arrive par le village sur pilotis : Démolisseur, Pisteur, Radio, Tireur, Médecin.",
+    "Jour sans pluie sur Saltmarsh.",
+    "Brouillard sur Saltmarsh : il se lèvera."
+   ]
+  },
+  {
+   "step": "Saltmarsh : alligator dans son milieu",
+   "time": 23,
+   "fog": true,
+   "hunter": [
+    32,
+    -0.3,
+    127
+   ],
+   "health": 284,
+   "humans": [
+    "active@65,119",
+    "active@105,100",
+    "active@61,109",
+    "active@58,106",
+    "active@105,95"
+   ],
+   "found": 0,
+   "extraction": "none",
+   "outcome": null,
+   "log": [
+    "L’équipe arrive par le village sur pilotis : Démolisseur, Pisteur, Radio, Tireur, Médecin.",
+    "Jour sans pluie sur Saltmarsh.",
+    "Brouillard sur Saltmarsh : il se lèvera."
+   ],
+   "status": "Santé\nPlasma\nCamouflage\n\nDans l’eau (camouflage impossible) · hauteur -0.3 m"
+  },
+  {
+   "step": "Hollowpine démarre",
+   "night": false,
+   "rain": false,
+   "fog": false,
+   "roles": [
+    "radio",
+    "warden",
+    "demolition",
+    "medic",
+    "tracker"
+   ],
+   "pieces": [
+    "fusible du courant du téléphérique",
+    "clé de la cabine",
+    "radio"
+   ],
+   "wildlife": [
+    "ours-0",
+    "ours-1"
+   ],
+   "herds": 0,
+   "log": [
+    "L’équipe arrive par les chalets : Radio, Garde de la réserve, Démolisseur, Médecin, Pisteur.",
+    "Jour sans pluie sur Hollowpine."
+   ]
+  },
+  {
+   "step": "Hollowpine : rampe et falaise",
+   "time": 55,
+   "fog": false,
+   "hunter": [
+    159,
+    3,
+    87
+   ],
+   "health": 320,
+   "humans": [
+    "active@138,79",
+    "active@137,59",
+    "downed@58,140",
+    "downed@56,141",
+    "active@104,75"
+   ],
+   "found": 2,
+   "extraction": "none",
+   "outcome": null,
+   "log": [
+    "Ramos relève Mbeki.",
+    "Mbeki est à terre (ours).",
+    "Haddad trouve clé de la cabine.",
+    "Ramos est à terre (ours)."
+   ]
+  },
+  {
+   "step": "Hollowpine : la cabine arrive à la gare basse",
+   "time": 235,
+   "fog": false,
+   "hunter": [
+    115,
+    3,
+    77
+   ],
+   "health": 320,
+   "humans": [
+    "active@151,85",
+    "active@150,84",
+    "dead@58,140",
+    "dead@56,141",
+    "active@148,83"
+   ],
+   "found": 3,
+   "extraction": "landed",
+   "outcome": null,
+   "log": [
+    "La cabine du téléphérique sera à quai dans 120 s.",
+    "Lindqvist fait fuir un ours.",
+    "La cabine du téléphérique est à quai à la gare basse.",
+    "Haddad lit les traces du Yautja."
+   ],
+   "extractionLine": "Cabine du téléphérique à quai"
+  },
+  {
+   "step": "Hollowpine : issue de la partie",
+   "outcome": "fuite"
+  },
+  {
+   "step": "aucune erreur de page ou de console"
+  }
+ ],
+ "captures": [
+  {
+   "file": "01-chooser-hollowpine-selected.png",
+   "note": "Hub of The Isles: the Chasse inversée card with the four maps, Hollowpine chosen."
+  },
+  {
+   "file": "02-tallgrass-grass-and-track.png",
+   "note": "Tallgrass, seed 7, about 40 s: savanna, tall grass, the dirt track, the team; normal view (humans standing in tall grass beyond 5 m are not drawn)."
+  },
+  {
+   "file": "03-tallgrass-thermal.png",
+   "note": "Same moment with the thermal view (X): every human of the team is drawn, including those in the grass."
+  },
+  {
+   "file": "04-saltmarsh-village-fog.png",
+   "note": "Saltmarsh, seed 7, about 12 s: the stilt village (boardwalks, roofs) in the morning fog, the team leaving it."
+  },
+  {
+   "file": "05-saltmarsh-channel-alligator.png",
+   "note": "Saltmarsh: the hunter 6 m from an alligator, in the flooded marsh (fords, mud, reeds, cypresses)."
+  },
+  {
+   "file": "06-hollowpine-ramp-and-cliff.png",
+   "note": "Hollowpine, seed 4, about 50 s: the hunter at 3 m on the slope, above the eastern trail ramp and the cliff down to the valley."
+  },
+  {
+   "file": "07-hollowpine-cabin-at-station.png",
+   "note": "Hollowpine: the cable-car cabin at the lower station after the call; the team (set back about 50 m for the capture) is on its way to it."
+  }
+ ],
+ "errors": []
+}

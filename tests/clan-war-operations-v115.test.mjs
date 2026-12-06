@@ -3,8 +3,8 @@ import test from "node:test";
 import { build } from "esbuild";
 
 const bundle = await build({
-  stdin:{contents:"export * from './app/game/systems/clanWarOperationsV115'; export * from './app/game/systems/clanWarBibleV6';",resolveDir:process.cwd()},
-  bundle:true,write:false,format:"esm",platform:"node",target:"es2022",logLevel:"silent",
+  stdin:{contents:"export * from './app/game/systems/clanWarOperationsV115'; export * from './app/game/systems/clanWarBibleV6'; export {settleWarOperationRealtimeV115,clanWarRealtimeChoiceForModeV1} from './app/game/systems/clanWarRealtimeChoiceV1';",resolveDir:process.cwd()},
+  bundle:true,write:false,format:"esm",platform:"node",target:"es2022",logLevel:"silent",loader:{".png":"empty",".webp":"empty"},
 });
 const api=await import("data:text/javascript;base64,"+Buffer.from(bundle.outputFiles[0].text).toString("base64"));
 const rules=api.DEFAULT_WAR_RULES_V6;
@@ -169,4 +169,36 @@ test("archive roundtrip and source pinning reject corrupt or cross-context paylo
   assert.equal(api.readWarOperationsV115(JSON.stringify({...state,intelIds:["CON-T01"]}),rules),null);
   const alternate={...rules,metadata:{...rules.metadata,sha256:"ALTERNATE-PRIVATE-RULES"}};
   assert.equal(api.readWarOperationsV115(raw,alternate),null);
+});
+
+test("a real-time V115 result closes the active mission once through the existing report path",()=>{
+  // Arrange
+  const state=initial(),chosen=legal(state);
+  const opened=mode=>api.beginWarOperationV115(state,mode,chosen.targetId,chosen.teamIds,rules,1000).state;
+
+  // Act
+  const won=api.settleWarOperationRealtimeV115(opened("assault"),rules,{outcome:"victory",dishonour:0},"field");
+  const lost=api.settleWarOperationRealtimeV115(opened("rts"),rules,{outcome:"defeat",dishonour:0},"command");
+  const fled=api.settleWarOperationRealtimeV115(opened("stealth"),rules,{outcome:"retreat",dishonour:1},"field");
+  const again=api.settleWarOperationRealtimeV115(won.state,rules,{outcome:"victory",dishonour:0},"field");
+  const outer=api.settleWarOperationRealtimeV115(api.beginWarOperationV115(state,"outer",chosen.targetId,chosen.teamIds,rules,1000).state,rules,{outcome:"victory",dishonour:0},"field");
+
+  // Assert
+  assert.deepEqual(["assault","stealth","rts","outer"].map(mode=>api.clanWarRealtimeChoiceForModeV1("v115-"+mode)),
+    [{via:"field",kind:"assault"},{via:"field",kind:"stealth"},{via:"command"},null]);
+  for(const update of [won,lost,fled]){
+    assert.equal(update.accepted,true,update.message);
+    assert.equal(update.state.active,null);
+    assert.ok(chosen.teamIds.every(id=>!update.state.assignments[id]),"teams are released");
+    const report=update.state.reports.at(-1);
+    assert.ok(report.sourceIds.includes("CLAN-WAR-REALTIME-V1"));
+    assert.equal(update.state.reports.filter(item=>item.id===report.id).length,1);
+  }
+  assert.deepEqual([won,lost,fled].map(update=>update.state.reports.at(-1).outcome),["victory","defeat","retreat"]);
+  assert.equal(won.state.reports.at(-1).mode,"assault");
+  assert.ok((won.state.pressure[chosen.targetId]??0)>0,"an assault victory raises pressure as the grid victory does");
+  assert.equal(lost.state.reports.at(-1).woundedIds.length,1,"a defeat wounds one identified fighter, not every survivor");
+  assert.equal(fled.state.reports.at(-1).woundedIds.length,0);
+  assert.equal(again.accepted,false);
+  assert.equal(outer.accepted,false,"delegated Outer Ops are never settled here");
 });

@@ -27,12 +27,28 @@ function journeyTo(rank: ChronicleRankId): ClanChronicle {
   let state = prove(api.createClanChronicle(), "intro-begun");
   if (rank === "youngling") return state;
   for (const definition of api.CHRONICLE_RITES) {
-    if (definition.grantsRankId === null) continue;
+    // The Bible order: legacy-only receipts can no longer be written.
+    if (definition.grantsRankId === null || definition.legacyOnly) continue;
     state = prove(state, ...definition.requiredEvidenceIds);
     state = rite(state, definition.id);
     if (definition.grantsRankId === rank) return state;
   }
   throw new Error("Unknown fixture rank");
+}
+/**
+ * A chronicle saved before the 5 December 2026 alignment: Young Blood by the
+ * unguided hunt, Blooded by the temple, Elite straight from Blooded (no Adjutant).
+ * Built as an imported save, since those receipts can no longer be written.
+ */
+function legacyJourneyTo(rank: "young-blood" | "blooded" | "elite"): ClanChronicle {
+  const ids: ChronicleRiteId[] = ["nursery-recognition", "unguided-hunt-recognition", "blooding-mark", "elite-recognition"];
+  const until = { "young-blood": 2, blooded: 3, elite: 4 }[rank];
+  const definitions = ids.slice(0, until).map(id => api.CHRONICLE_RITES.find(r => r.id === id)!);
+  const evidence = new Set<ChronicleEvidenceId>(["intro-begun"]);
+  for (const definition of definitions) for (const id of definition.requiredEvidenceIds) evidence.add(id);
+  return api.normalizeClanChronicle({ version: 1, legacyRecognition: null,
+    evidence: api.CHRONICLE_EVIDENCE.filter(e => evidence.has(e.id)).map(({ id, sourceId }) => ({ id, sourceId })),
+    rites: definitions.map(({ id, sourceId }) => ({ id, sourceId })) });
 }
 
 test("foundation starts with no invented narrative journey or access", () => {
@@ -101,7 +117,8 @@ test("every promotion survives a save round trip with canonical order and no inf
   for (const rank of api.CHRONICLE_RANK_IDS) {
     const state = journeyTo(rank);
     assert.equal(api.getChronicleRank(state), rank);
-    assert.deepEqual(api.getChronicleFunctions(state), []);
+    // Adjutant is a rank (Level 4): the recorded appointment is its only source.
+    assert.deepEqual(api.getChronicleFunctions(state), api.chronicleRankAtLeast(rank, "adjutant") ? ["adjutant"] : []);
     const imported = api.normalizeClanChronicle(JSON.parse(JSON.stringify({ ...state, evidence: [...state.evidence].reverse(), rites: [...state.rites].reverse() })));
     assert.deepEqual(imported, state);
     assert.deepEqual(api.normalizeClanChronicle(imported), imported);
@@ -125,11 +142,15 @@ test("the first queen mission is available before Elite and its outcome remains 
   assert.ok(api.evaluateChroniclePromotion(state, "elite-recognition").missing.some(x => x.id === "first-queen-hunt"));
   state = prove(state, "first-queen-hunt", "diverse-mastery", "solitary-trial");
   assert.equal(api.getChronicleRank(state), "blooded");
-  assert.equal(api.evaluateChronicleAccess(rite(state, "elite-recognition"), "elite-contracts", { personalShipAvailable: true }).allowed, true);
+  // Échelle des rangs: Elite follows the Adjutant rank on the Bible order.
+  const adjutant = rite(prove(state, "multiple-world-hunts", "team-extraction"), "adjutant-appointment");
+  assert.equal(api.evaluateChronicleAccess(rite(adjutant, "elite-recognition"), "elite-contracts", { personalShipAvailable: true }).allowed, true);
 });
 
 test("Warp requires actual appointment, quest, ship and installed module, even for a high rank", () => {
-  let state = prove(journeyTo("elite"), "warp-module-quest", "multiple-world-hunts", "team-extraction");
+  // A legacy-order Elite reached Elite without the Adjutant rank.
+  let state = prove(legacyJourneyTo("elite"), "warp-module-quest", "multiple-world-hunts", "team-extraction");
+  assert.equal(api.getChronicleRank(state), "elite");
   const hardware = { personalShipAvailable: true, warpModuleInstalled: true };
   assert.deepEqual(api.evaluateChronicleAccess(state, "warp-universe", hardware).missing.map(x => x.id), ["adjutant"]);
   state = rite(state, "adjutant-appointment");
@@ -227,7 +248,11 @@ test("the post-nursery recognition occurs before first tracks and the city stage
 });
 
 test("Blooded requires the authored triad route and a generic xenomorph kill cannot bypass it", () => {
-  const aspirant = journeyTo("young-blood");
+  // Bible order: the Quatza-Rij proof is already held by every new Young Blood.
+  assert.equal(api.evaluateChronicleAccess(journeyTo("young-blood"), "temple-three-shadows").allowed, true);
+  // A legacy-order Young Blood still needs the Quatza-Rij before the temple.
+  const aspirant = legacyJourneyTo("young-blood");
+  assert.equal(api.getChronicleRank(aspirant), "young-blood");
   assert.equal(api.evaluateChronicleAccess(aspirant, "quatza-rij-triad-hunt").allowed, true);
   assert.equal(api.evaluateChronicleAccess(aspirant, "temple-three-shadows").allowed, false);
   const afterQuatza = prove(aspirant, "quatza-rij-triad-hunt");
@@ -281,4 +306,49 @@ test("mutators reject future or malformed chronicles instead of replacing them w
   const start = api.recordChronicleEvidence(legacy, api.CHRONICLE_EVIDENCE.find(e => e.id === "intro-begun")!);
   assert.equal(start.accepted, true);
   assert.equal(JSON.stringify(start.state.legacyRecognition), legacyBefore);
+});
+
+test("Bible order: the cohort grants no rank and Young Blood comes only from the Quatza-Rij mask ceremony", () => {
+  // Arrange
+  const novice = prove(journeyTo("unblooded"), "first-tracks", "training-completed", "unguided-hunt");
+  // Act / Assert: the former unguided-hunt recognition can no longer be written
+  const unguided = api.CHRONICLE_RITES.find(r => r.id === "unguided-hunt-recognition")!;
+  assert.equal(api.performChronicleRite(novice, unguided).accepted, false);
+  assert.ok(api.evaluateChroniclePromotion(novice, "unguided-hunt-recognition").missing.some(x => x.id === "legacy-rite"));
+  assert.equal(api.evaluateChronicleAccess(novice, "quatza-rij-triad-hunt").allowed, true);
+  assert.deepEqual(api.evaluateChroniclePromotion(novice, "quatza-rij-mask-ceremony").missing.map(x => x.id), ["quatza-rij-triad-hunt"]);
+  const named = rite(prove(novice, "quatza-rij-triad-hunt"), "quatza-rij-mask-ceremony");
+  assert.equal(api.getChronicleRank(named), "young-blood");
+  assert.equal(api.chronicleUsesLegacyRiteOrder(named), false);
+  assert.equal(api.evaluateChronicleAccess(named, "temple-three-shadows").allowed, true);
+  assert.equal(api.evaluateChronicleAccess(named, "quatza-rij-triad-hunt").allowed, true);
+});
+
+test("Bible order: Elite (Level 5) requires the Adjutant rank (Level 4)", () => {
+  const blooded = prove(journeyTo("blooded"), "first-queen-hunt", "diverse-mastery", "solitary-trial");
+  assert.deepEqual(api.evaluateChroniclePromotion(blooded, "elite-recognition").missing.map(x => x.id), ["required-rank"]);
+  assert.equal(api.chronicleEliteStartingRankAllowed(blooded), false);
+  const adjutant = rite(prove(blooded, "multiple-world-hunts", "team-extraction"), "adjutant-appointment");
+  assert.equal(api.getChronicleRank(adjutant), "adjutant");
+  assert.equal(api.CHRONICLE_RANK_IDS.indexOf("adjutant"), api.CHRONICLE_RANK_IDS.indexOf("blooded") + 1);
+  assert.equal(api.chronicleEliteStartingRankAllowed(adjutant), true);
+  assert.equal(api.getChronicleRank(rite(adjutant, "elite-recognition")), "elite");
+});
+
+test("save compatibility: legacy receipts keep every acquired rank and a late appointment never lowers it", () => {
+  const youngBlood = legacyJourneyTo("young-blood");
+  assert.equal(api.getChronicleRank(youngBlood), "young-blood");
+  assert.equal(api.chronicleUsesLegacyRiteOrder(youngBlood), true);
+  const elite = legacyJourneyTo("elite");
+  assert.equal(api.getChronicleRank(elite), "elite");
+  assert.deepEqual(elite.rites.map(r => r.id), ["nursery-recognition", "unguided-hunt-recognition", "blooding-mark", "elite-recognition"]);
+  // Legacy Blooded may still become Elite from Blooded; its journey ends in the former order.
+  const legacyBlooded = prove(legacyJourneyTo("blooded"), "first-queen-hunt", "diverse-mastery", "solitary-trial");
+  assert.equal(api.evaluateChroniclePromotion(legacyBlooded, "elite-recognition").allowed, true);
+  const appointed = rite(prove(elite, "multiple-world-hunts", "team-extraction"), "adjutant-appointment");
+  assert.equal(api.getChronicleRank(appointed), "elite");
+  assert.deepEqual(api.normalizeClanChronicle(JSON.parse(JSON.stringify(appointed))), appointed);
+  // A legacy receipt imported into a Bible-order Elite path cannot skip Adjutant.
+  const forged = { ...journeyTo("blooded"), rites: [...journeyTo("blooded").rites, { id: "elite-recognition", sourceId: "chronicle.rite.elite" }] };
+  assert.equal(api.getChronicleRank(forged), "blooded");
 });

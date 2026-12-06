@@ -15,14 +15,16 @@ const post = { ...pack.PACK_POST_M029, suspended: false };
  * exclusively by the runtime actions under test. */
 function saveAdmitted() {
   const save = defaultSave(owner);
+  // Bible order: nursery → Quatza-Rij mask ceremony (Young Blood) → pyramid (Blooded).
+  const bibleRites = history.CHRONICLE_RITES.filter(rite => !rite.legacyOnly).slice(0, 3);
   let chronicle = history.createClanChronicle();
-  for (const id of ["intro-begun", ...history.CHRONICLE_RITES.slice(0, 3).flatMap(rite => rite.requiredEvidenceIds)]) {
+  for (const id of ["intro-begun", ...bibleRites.flatMap(rite => rite.requiredEvidenceIds)]) {
     const definition = history.CHRONICLE_EVIDENCE.find(evidence => evidence.id === id);
     const result = history.recordChronicleEvidence(chronicle, { id, sourceId: definition.sourceId });
     assert.ok(result.accepted);
     chronicle = result.state;
   }
-  for (const { id, sourceId } of history.CHRONICLE_RITES.slice(0, 3)) {
+  for (const { id, sourceId } of bibleRites) {
     const result = history.performChronicleRite(chronicle, { id, sourceId });
     assert.ok(result.accepted);
     chronicle = result.state;
@@ -152,7 +154,8 @@ test("M029 keeps nominations behind twelve returned pupils, two worlds, a workin
   const appointment = verify(deferred.adjutantM029, "accept", leader);
   assert.ok(appointment.prologue, appointment.message);
   assert.deepEqual(history.getChronicleFunctions(appointment.prologue.chronicle), ["adjutant"]);
-  assert.equal(history.getChronicleRank(appointment.prologue.chronicle), "blooded");
+  // Échelle des rangs: the appointment now grants the Adjutant rank (Level 4).
+  assert.equal(history.getChronicleRank(appointment.prologue.chronicle), "adjutant");
   assert.deepEqual(appointment.state.witnessedWorlds, ["jungle-vey", "ice-cryostalker"]);
   const finalSave = { ...save, homeworld: { ...save.homeworld, adjutantM029: appointment.state }, prologue: appointment.prologue };
   assert.equal(adjudicate.homeworldAdjutantMatchesSaveM029(finalSave), true);

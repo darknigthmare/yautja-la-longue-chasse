@@ -84,7 +84,7 @@ export function inspectBuriedCradleCampaign(value: unknown, owner: string): Crad
 export function evaluateBuriedCradleAccess(save: Pick<SaveGame, 'prologue' | 'missionProgress' | 'clanShipDocking' | 'planetArrival' | 'wolfCastle'>,
   personalShipId: ShipId, ownedShipIds: readonly string[]) {
   const missing: string[] = [];
-  if (save.prologue && !['blooded', 'elite', 'elder', 'ancient'].includes(getChronicleRank(save.prologue.chronicle) ?? ''))
+  if (save.prologue && !['blooded', 'adjutant', 'elite', 'elder', 'ancient'].includes(getChronicleRank(save.prologue.chronicle) ?? ''))
     missing.push('Le rite Blooded doit être reconnu.');
   const remaining = MISSIONS.filter(m => save.missionProgress[m.id]?.status !== 'completed');
   if (remaining.length) missing.push(`Terminer les huit chasses : ${remaining.length} restante${remaining.length > 1 ? 's' : ''}.`);

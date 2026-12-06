@@ -37,7 +37,7 @@ export const MAUSOLEUM_GALLERIES = [
   { id: "temporal", name: "Archives temporelles", requiredRank: "adjutant", description: "Extension Warp Universe à produire. Aucune campagne ni technologie canonique n’est affirmée ici." },
   { id: CINEMA_GALLERY_M058, name: "Chroniques du clan", requiredRank: "ancient", description: "Masque du clan et lecture du récit de Korthas." },
 ] as const;
-const rankOrder: readonly ChronicleRankId[] = ["youngling", "unblooded", "young-blood", "blooded", "elite", "elder", "ancient"];
+const rankOrder: readonly ChronicleRankId[] = ["youngling", "unblooded", "young-blood", "blooded", "adjutant", "elite", "elder", "ancient"];
 export interface MausoleumAccess { rank: ChronicleRankId; adjutant: boolean; preview: boolean }
 export function mausoleumAccess(save: SaveGame | null): MausoleumAccess {
   return save ? { rank: save.prologue ? getChronicleRank(save.prologue.chronicle) ?? "youngling" : save.profile.rankId, adjutant: !!save.prologue && getChronicleFunctions(save.prologue.chronicle).includes("adjutant"), preview: false } : { rank: "youngling", adjutant: false, preview: true };

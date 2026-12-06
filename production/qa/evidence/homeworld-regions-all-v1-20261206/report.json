@@ -1,0 +1,110 @@
+{
+  "startedAt": "2026-12-06T05:34:09.784Z",
+  "region": "cold-crown,ash-marches,glass-desert,pillar-jungle,luminous-marshes,storm-chain,leviathan-coast,thermal-caves,first-city-ruins,forbidden-reserve",
+  "seed": 60,
+  "viewport": "1440x900@2",
+  "runs": [
+    {
+      "name": "1440x900-cold-crown",
+      "region": "cold-crown",
+      "levelId": "homeworld-hunt-cold-crown-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-cold-crown-in-play.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "1440x900-ash-marches",
+      "region": "ash-marches",
+      "levelId": "homeworld-hunt-ash-marches-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-ash-marches-in-play.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "1440x900-glass-desert",
+      "region": "glass-desert",
+      "levelId": "homeworld-hunt-glass-desert-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-glass-desert-in-play.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "1440x900-pillar-jungle",
+      "region": "pillar-jungle",
+      "levelId": "homeworld-hunt-pillar-jungle-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-pillar-jungle-in-play.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "1440x900-luminous-marshes",
+      "region": "luminous-marshes",
+      "levelId": "homeworld-hunt-luminous-marshes-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-luminous-marshes-in-play.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "1440x900-storm-chain",
+      "region": "storm-chain",
+      "levelId": "homeworld-hunt-storm-chain-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-storm-chain-in-play.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "1440x900-leviathan-coast",
+      "region": "leviathan-coast",
+      "levelId": "homeworld-hunt-leviathan-coast-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-leviathan-coast-in-play.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "1440x900-thermal-caves",
+      "region": "thermal-caves",
+      "levelId": "homeworld-hunt-thermal-caves-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-thermal-caves-in-play.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "1440x900-first-city-ruins",
+      "region": "first-city-ruins",
+      "levelId": "homeworld-hunt-first-city-ruins-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-first-city-ruins-in-play.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "1440x900-forbidden-reserve",
+      "region": "forbidden-reserve",
+      "levelId": "homeworld-hunt-forbidden-reserve-3c",
+      "simSeconds": 4,
+      "shots": [
+        "1440x900-forbidden-reserve-in-play.png"
+      ],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-06T05:45:58.043Z"
+}

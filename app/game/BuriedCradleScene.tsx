@@ -60,8 +60,8 @@ function describeEvents(events: readonly CradleEvent[], next: BuriedCradleRun): 
   if (events.some(e => e.type === 'crown-acid' && e.id === 'lost')) return 'L’acide a détruit la crête. Regagne l’extraction avec tes relevés.';
   if (events.some(e => e.type === 'crown-acid' && e.id === 'marked')) return 'La crête est marquée par l’acide. Sors-la de la nappe pour la conserver.';
   if (events.some(e => e.type === 'crown-claimed')) return 'Crête prélevée. Évite les nappes acides et rejoins la balise à droite.';
-  if (events.some(e => e.type === 'boss-phase' && e.id === 'defeated')) return 'La Matriarche est neutralisée. Approche de la crête pour la prélever.';
-  if (events.some(e => e.type === 'knockout')) return `Reprise à la balise ${next.progress.checkpointId}. La Matriarche vivante retrouve ses défenses.`;
+  if (events.some(e => e.type === 'boss-phase' && e.id === 'defeated')) return 'La reine est neutralisée. Approche de la crête pour la prélever.';
+  if (events.some(e => e.type === 'knockout')) return `Reprise à la balise ${next.progress.checkpointId}. La reine vivante retrouve ses défenses.`;
   if (events.some(e => e.type === 'root-cut')) return 'Anneau racinaire sectionné. Le passage vers la lèvre du bassin est ouvert.';
   if (events.some(e => e.type === 'drainage-opened')) return 'Vanne drainée. Les nappes acides se dissipent plus vite.';
   if (events.some(e => e.type === 'shortcut-opened')) return 'Raccourci ouvert dans les deux sens.';

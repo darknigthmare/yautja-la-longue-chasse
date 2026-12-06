@@ -4,6 +4,7 @@ import HomeworldCivilianV72 from './HomeworldCivilianV72';
 import {HOMEWORLD_LAVA_BASES_V77,HOMEWORLD_LAVA_ROCKS_V77,HOMEWORLD_LAVA_DOCK_V77,homeworldLavaArtV77} from './systems/homeworldLavaPlacementV77';
 import {HOMEWORLD_OUTSKIRTS_ART_V71} from './systems/homeworldOutskirtsArtV71';
 import {homeworldProjectGroundV64,HOMEWORLD_GEOMETRY_V64} from './systems/homeworldGeometryV64';
+import {homeworldCitySkiffCellV1} from './systems/homeworldCityArtV1';
 
 type Camera={x:number;y:number;viewWidth:number;viewHeight:number};
 /** Native objects sit individually over a bounded procedural molten surface.
@@ -32,7 +33,8 @@ export default memo(function HomeworldLavaSceneV77({actor,skiffActive=false,skif
     {HOMEWORLD_LAVA_BASES_V77.map(base=>{const g=homeworldProjectGroundV64(base),art=homeworldLavaArtV77(base.artId);
       return <HomeworldNativePropV64 key={base.id} id={base.id} artId={base.artId} art={art} x={g.x} y={g.y} depth={depth(base.y)}/>;
     })}
-    <HomeworldNativePropV64 id="lava-skiff-v77" artId={skiff.id} art={skiff} x={p.x} y={p.y} depth={depth(point.y)-1}/>
+    {/* City art V1 repaints the skiff; deck, pivot and ferryman logic stay on the V77 record. */}
+    <HomeworldNativePropV64 id="lava-skiff-v77" artId="city-v1:lava-skiff" art={homeworldCitySkiffCellV1(skiff.alphaBounds.width,scale)} x={p.x} y={p.y} depth={depth(point.y)-1}/>
     <span data-homeworld-ferryman-v77 data-native-animation-clips="0" aria-hidden="true"
       style={{position:'absolute',left:ferryman.x,top:ferryman.y,zIndex:depth(point.y)}}>
       <HomeworldCivilianV72 npcId="lava-ferryman-v77" role="dock-officer" facing={-1} height={95} moving={false}/>
