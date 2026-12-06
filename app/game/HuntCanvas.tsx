@@ -109,7 +109,6 @@ import {
   HUNTER_BODY_PART_IDS,
   HUNTER_EQUIPMENT_V3,
   HUNTER_GAUNTLET_HINGE,
-  hunterArmorPath,
   hunterBodyPartHasNet,
   hunterBodyFullPath,
   hunterBodyPartPath,
@@ -119,11 +118,9 @@ import {
   hunterMaskRigPlacement,
   hunterNetPartPath,
   hunterWristbladeRegistrationMatrix,
-  hunterShoulderPlateMatrixV145,
-  hunterGreaveMatrixV145,
-  HUNTER_ARMOR_KEEP_CLIP_V145,
   type HunterBodyPartId,
 } from "./hunterVisuals";
+import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
 import { hunterBodyPartColorV62, hunterBodyPartClipV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_SOURCE_ROOT as HUNTER_DREAD_ROOT, solveHunterDreadsV63, solveHunterSideDreadsV145, stepHunterDreadsV63 } from "./hunterDreadsV63";
 import { chromaticCanvasSourceV113 } from "./hunterChromaticCanvasV113";
@@ -733,7 +730,9 @@ type HunterArmorAssetId =
   | "thigh"
   | "knee"
   | "thighLower"
-  | "shin";
+  | "shin"
+  | "thighLowerBack"
+  | "shinBack";
 
 type HunterPlasmaAssetId = Exclude<keyof typeof HUNTER_EQUIPMENT_V3.plasma, "laser">;
 type HunterGauntletAssetId = keyof typeof HUNTER_EQUIPMENT_V3.gauntlet;
@@ -4858,6 +4857,8 @@ function drawHunterLayered(
   const missionWear = missionWearV146(state.damageTaken, player.maxHealth);
   const armorTint = [armorFilter(appearance), wearFilterV146(missionWear)]
     .filter(part => part && part !== "none").join(" ") || "none";
+  const platePlacement = (id: string, side: "front" | "back" = "front") =>
+    hunterNativeArmorAsset(appearance.bodyMorphId, id, side).placement;
   const wearFor = (piece: HunterPieceIdV146): ArmorWearV172 | undefined => {
     if (!heavyWearV146) return undefined;
     const heavy = (heavyWearV146[piece] ?? 0) + (state.heavyWearHitsV146?.filter(hit => hit === piece).length ?? 0);
@@ -4935,11 +4936,10 @@ function drawHunterLayered(
         const greave: RegisteredLayerOptions = {
           filter: armorTint === "none" ? "brightness(.72)" : `${armorTint} brightness(.72)`, chromatics: { appearance, channel: "armor", piece: hunterFarGreaveColorPieceV178(appearance) },
           wear: wearFor("shin"),
-          registration: hunterGreaveMatrixV145(appearance.bodyMorphId, part, "back"),
-          clip: part === "shin" ? HUNTER_ARMOR_KEEP_CLIP_V145.shin : undefined,
+          placement: platePlacement(part, "back"),
         };
-        drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shin : assets.hunterArmor.thighLower, frame, "legBackLower", greave);
-        drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shin : assets.hunterArmor.thighLower,
+        drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack, frame, "legBackLower", greave);
+        drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack,
           assets.hunterBodyParts["shin-back"], frame, "legBackLower", greave);
       }
     }
@@ -4994,14 +4994,16 @@ function drawHunterLayered(
     assets.hunterArmor.belt,
     frame,
     "pelvis",
-    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "belt" }, wear: wearFor("belt") },
+    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "belt" }, wear: wearFor("belt"),
+      placement: platePlacement("belt") },
   );
   drawRegisteredLayer(
     context,
     assets.hunterArmor.chest,
     frame,
     "torso",
-    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "chest" }, decalZone:"armor", wear: wearFor("chest") },
+    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "chest" }, decalZone:"armor", wear: wearFor("chest"),
+      placement: platePlacement(hunterArmorPlate(appearance, "chest")) },
   );
   drawHunterBeltLoadout(context, assets, frame, loadout, appearance);
 
@@ -5009,16 +5011,16 @@ function drawHunterLayered(
   // the shoulder). The masked second pass is drawn after the front limbs.
   const shoulderPlate: RegisteredLayerOptions = {
     filter: armorTint, chromatics: { appearance, channel: "armor", piece: "shoulder" }, wear: wearFor("shoulder"),
-    // Mirrored onto the deltoid, per-morph scale included.
-    registration: hunterShoulderPlateMatrixV145(appearance.bodyMorphId),
-    clip: HUNTER_ARMOR_KEEP_CLIP_V145[hunterArmorPlate(appearance, "shoulder")],
+    // The dedicated cut already contains its body's fit and source clipping.
+    placement: platePlacement(hunterArmorPlate(appearance, "shoulder")),
   };
   const frontLegPlates = loadout.armorId === "scout" ? [] : [
-    { image: assets.hunterArmor.thigh, bone: "legFrontUpper" as const, limb: "thigh-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "thigh" as const }, wear: wearFor("thigh") } },
+    { image: assets.hunterArmor.thigh, bone: "legFrontUpper" as const, limb: "thigh-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "thigh" as const }, wear: wearFor("thigh"),
+      placement: platePlacement("thigh") } },
     { image: assets.hunterArmor.thighLower, bone: "legFrontLower" as const, limb: "shin-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "shin" as const }, wear: wearFor("shin"),
-      registration: hunterGreaveMatrixV145(appearance.bodyMorphId, "thigh-lower", "front") } },
+      placement: platePlacement("thigh-lower") } },
     { image: assets.hunterArmor.shin, bone: "legFrontLower" as const, limb: "shin-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "shin" as const }, wear: wearFor("shin"),
-      registration: hunterGreaveMatrixV145(appearance.bodyMorphId, "shin", "front"), clip: HUNTER_ARMOR_KEEP_CLIP_V145.shin } },
+      placement: platePlacement("shin") } },
   ];
   drawRegisteredLayer(context, assets.hunterArmor.shoulder, frame, "armFrontUpper", shoulderPlate);
   for (const plate of frontLegPlates) drawRegisteredLayer(context, plate.image, frame, plate.bone, plate.options);
@@ -5064,7 +5066,8 @@ function drawHunterLayered(
       assets.hunterArmor.bracer,
       frame,
       "armFrontLower",
-      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "bracer" }, wear: wearFor("bracer") },
+      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "bracer" }, wear: wearFor("bracer"),
+        placement: platePlacement("bracer") },
     );
     for (const plate of frontLegPlates) {
       drawWrappedLayerV145(context, plate.image, assets.hunterBodyParts[plate.limb], frame, plate.bone, plate.options);
@@ -5074,7 +5077,8 @@ function drawHunterLayered(
       assets.hunterArmor.knee,
       frame,
       "legFrontLower",
-      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee") },
+      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee"),
+        placement: platePlacement("knee") },
     );
   }
 
@@ -12746,6 +12750,8 @@ export default function HuntCanvas({
         knee: null,
         thighLower: null,
         shin: null,
+        thighLowerBack: null,
+        shinBack: null,
       },
       hunterPlasma: {
         mount: null,
@@ -12994,9 +13000,13 @@ export default function HuntCanvas({
       queueImage(hunterDreadPath(look.dreadStyleId), image => { bank.hunterDreads = image; });
       if (look.biomaskId) queueImage(hunterMaskRigPath(look.biomaskId), image => { bank.hunterMask = image; });
       const paths: Record<HunterArmorAssetId, string> = {
-        chest: hunterArmorPath(hunterArmorPlate(look, "chest")), shoulder: hunterArmorPath(hunterArmorPlate(look, "shoulder")),
-        belt: hunterArmorPath('belt'), bracer: hunterArmorPath('bracer'), thigh: hunterArmorPath('thigh'), knee: hunterArmorPath('knee'),
-        thighLower: hunterArmorPath('thigh-lower'), shin: hunterArmorPath('shin') };
+        chest: hunterNativeArmorAsset(look.bodyMorphId, hunterArmorPlate(look, "chest")).src,
+        shoulder: hunterNativeArmorAsset(look.bodyMorphId, hunterArmorPlate(look, "shoulder")).src,
+        belt: hunterNativeArmorAsset(look.bodyMorphId, "belt").src, bracer: hunterNativeArmorAsset(look.bodyMorphId, "bracer").src,
+        thigh: hunterNativeArmorAsset(look.bodyMorphId, "thigh").src, knee: hunterNativeArmorAsset(look.bodyMorphId, "knee").src,
+        thighLower: hunterNativeArmorAsset(look.bodyMorphId, "thigh-lower").src, shin: hunterNativeArmorAsset(look.bodyMorphId, "shin").src,
+        thighLowerBack: hunterNativeArmorAsset(look.bodyMorphId, "thigh-lower", "back").src,
+        shinBack: hunterNativeArmorAsset(look.bodyMorphId, "shin", "back").src };
       for (const [part, path] of Object.entries(paths) as [HunterArmorAssetId, string][])
         queueImage(path, image => { bank.hunterArmor[part] = image; });
       for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.gauntlet) as [HunterGauntletAssetId, string][])
@@ -13008,14 +13018,16 @@ export default function HuntCanvas({
     }
 
     const armorPaths: Record<HunterArmorAssetId, string> = {
-      chest: hunterArmorPath(hunterArmorPlate(appearance, "chest")),
-      shoulder: hunterArmorPath(hunterArmorPlate(appearance, "shoulder")),
-      belt: hunterArmorPath("belt"),
-      bracer: hunterArmorPath("bracer"),
-      thigh: hunterArmorPath("thigh"),
-      knee: hunterArmorPath("knee"),
-      thighLower: hunterArmorPath("thigh-lower"),
-      shin: hunterArmorPath("shin"),
+      chest: hunterNativeArmorAsset(appearance.bodyMorphId, hunterArmorPlate(appearance, "chest")).src,
+      shoulder: hunterNativeArmorAsset(appearance.bodyMorphId, hunterArmorPlate(appearance, "shoulder")).src,
+      belt: hunterNativeArmorAsset(appearance.bodyMorphId, "belt").src,
+      bracer: hunterNativeArmorAsset(appearance.bodyMorphId, "bracer").src,
+      thigh: hunterNativeArmorAsset(appearance.bodyMorphId, "thigh").src,
+      knee: hunterNativeArmorAsset(appearance.bodyMorphId, "knee").src,
+      thighLower: hunterNativeArmorAsset(appearance.bodyMorphId, "thigh-lower").src,
+      shin: hunterNativeArmorAsset(appearance.bodyMorphId, "shin").src,
+      thighLowerBack: hunterNativeArmorAsset(appearance.bodyMorphId, "thigh-lower", "back").src,
+      shinBack: hunterNativeArmorAsset(appearance.bodyMorphId, "shin", "back").src,
     };
     for (const [moduleId, path] of Object.entries(armorPaths) as Array<
       [HunterArmorAssetId, string]

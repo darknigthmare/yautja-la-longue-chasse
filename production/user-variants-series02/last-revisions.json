@@ -1,0 +1,21 @@
+[
+  {
+    "id": "series02-biomech-rider",
+    "prompt": "Use case: precise-object-edit. Edit the attached game asset sheet. Change ONLY the CENTER large standing figure: remove the black dreadlocks behind and beside its head/neck so that it is a bald alien underbody with the same bony cranial crest, face, neck and torso. Keep its modest opaque loincloth. The LEFT fully equipped character retains dreadlocks. ALL detached equipment and weapons on the RIGHT retain design, placement, colors, size. Keep exact 3:2 sheet layout, pose, scale and anatomy. No other changes. Preserve true alpha transparent background, no ground or shadow. Do not remove the independently detached dreadlock mantle.",
+    "refs": [
+      "/workspace/scratch/ad29897732af/yautja/production/user-variants-series02/generated/series02-biomech-rider-kit.png"
+    ],
+    "correction": true
+  },
+  {
+    "id": "series02-radiant-dreads",
+    "ref": "a7ab8bd803da9f68004e4ceaba8e260a.webp",
+    "detail": "Preserve the unique silver oval ridged biomask with leaf/vein etching, bright RED eyes and mechanical tubular mouth motif; long black dreadlocks radiate dramatically with thin metallic ornaments at tips. Orange speckled Yautja skin under black net mesh, short black/silver breast plates and asymmetrical shoulders, brown leather loincloth, round metal kneecaps, wrist equipment. Isolate full narrow metallic spear with double-ended points and separate complete wrist blade gauntlet with two long blades, no hands. Legs partly obscured in dynamic source: use conservative straight standing lower legs. Do not genericize mask into Jungle Hunter design; retain the eye and mouth geometry.",
+    "prompt": "Use case: stylized-concept. A NONSEXUAL video-game equipment production sheet based on supplied character design. Reference1 defines identity; reference2 shows ONLY painterly 2D asset technique/layout. True alpha transparent background. 3:2 sheet: LEFT full equipped hero faithfully wearing original equipment, front A pose, whole body and all feet, hands empty. CENTER same body scale and pose in a COMPLETELY COVERING opaque base layer: an opaque close-fitting armored leather torso wrap and knee-length dark shorts; maintain nonhuman reptilian limbs, no exposed private anatomy, no nude torso. This is a conservative covered alternative under detachable gear.  RIGHT independently isolated original equipment components with clear gutters: biomask, dreadlocks, each armor plate, each shoulder, bracers, belt, thigh/knee protection, greaves, shoes where visible, and complete source weapons if visible. No skin attached to armor parts. No text, backdrop, shadow, logos, signature or pedestal. Each piece completely visible with margins. Preserve the unique silver oval ridged biomask with leaf/vein etching, bright RED eyes and mechanical tubular mouth motif; long black dreadlocks radiate dramatically with thin metallic ornaments at tips. Orange speckled Yautja skin under black net mesh, short black/silver breast plates and asymmetrical shoulders, brown leather loincloth, round metal kneecaps, wrist equipment. Isolate full narrow metallic spear with double-ended points and separate complete wrist blade gauntlet with two long blades, no hands. Legs partly obscured in dynamic source: use conservative straight standing lower legs. Do not genericize mask into Jungle Hunter design; retain the eye and mouth geometry.",
+    "revisionReason": "Initial output moderation rejection category other. New version materially limits anatomical exposure; no alternate tool.",
+    "refs": [
+      "/workspace/scratch/ad29897732af/upload/a7ab8bd803da9f68004e4ceaba8e260a.webp",
+      "/workspace/scratch/ad29897732af/yautja/production/user-variants-20261205/generated/ref19-blooded-kit.png"
+    ]
+  }
+]

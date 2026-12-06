@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "546674e9f411f32e9a6396a40d7faac8a036b705",
+  "targetPullRequest": 260,
+  "artStatus": "generated-unvalidated",
+  "features": [
+    "selected-weapon-mounted-carry",
+    "live-v156-mount-dismount",
+    "reduced-motion-action-completion"
+  ],
+  "tests": {
+    "passed": 61,
+    "failed": 0,
+    "report": "docs/qa/mounted-carry-transitions-20261206/tests.log"
+  },
+  "browser": {
+    "passed": 59,
+    "errors": [],
+    "missing": [],
+    "report": "production/mounted-carry-transitions-20261206/browser/report.json"
+  },
+  "typescript": {
+    "status": "PASS",
+    "semanticRoots": 8,
+    "syntacticSources": 1176,
+    "fullProjectBuild": false
+  },
+  "lint": {
+    "status": "PASS",
+    "files": 11
+  },
+  "runtimeArt": {
+    "newRasterSprites": 0,
+    "changedExistingPublicAssets": []
+  },
+  "sourceHashes": {
+    "app/game/HunterRigPreview.tsx": "018e46585a7d3ddfa842ac25a9d4b55ed9ba45eef0f1bc92204138e7e83f343f",
+    "app/game/MountRidingYardV156.tsx": "28b263676a2db9cd4eb175a906c3372c71abfacaabea93c8e006dfa5273eccee",
+    "app/game/MountedHunterPreview.tsx": "201b69606986fc14f5d80534c16216e0620dd868e24d62cc693a06cc782596ea",
+    "app/game/UserMountedAnimationWorkbench.tsx": "243cc43a660fec2515bb6d2057baedb922681820c2e85ef51d33f9070c0c61dd",
+    "app/game/hunterMountedCarry.ts": "bd766d2a2c48d0a72d7efa0dba2f60790f16f41191a02178c16a3753cbf12319",
+    "app/game/systems/mobility/mountRideTransitionV156.ts": "c5a99d636a71eb8eb99e657adbed630f134fe4df4c889e13747b8d057303e3e8",
+    "app/game/userHunterMountAnimations.ts": "26d15692d0492de33b399ba5cea1c3cf859f90726ee53ecf8e303a47905c4856",
+    "scripts/qa-mounted-hunter-animations.mjs": "786938d46b737396863880d1d4d2d5c1d6ef5a7d0e46887dc94e8a73037b5c39",
+    "tests/browser/mounted-hunter-animations.fixture.tsx": "9fc1fecc68349b3482cb30077938c6748b81bcb23be305c9de222de4adeae736"
+  },
+  "visualReview": "production/mounted-carry-transitions-20261206/visual-review.json",
+  "limits": [
+    "No human artistic certification of 1:1 fidelity",
+    "Procedural rider transitions; no new raster mount combat animation",
+    "Component and V156 sequence checks, not complete campaign or production deployment"
+  ]
+}

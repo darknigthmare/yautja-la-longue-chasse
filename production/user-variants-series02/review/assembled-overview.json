@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "browser": "153.0.8010.0",
+  "imageCount": 16,
+  "source": "Actual modular full.png composites; no replacement art",
+  "viewportWidth": 2000,
+  "variants": [
+    {
+      "id": "series02-bronze-archer",
+      "label": "Archer vert & bronze",
+      "sha256": "14159d13915b21a985c19c7c9eda8757a0260bf203a0132d3ccdff771d94204a"
+    },
+    {
+      "id": "series02-engraved-spikes",
+      "label": "Armure gravée à pointes",
+      "sha256": "d0a9386385efa5a2534b814d60a30c0dba196dad8c24a109b8497aca111d5acb"
+    },
+    {
+      "id": "series02-blue-horns",
+      "label": "Acier bleu à quatre cornes",
+      "sha256": "9d6af77c4dfe891cbb568b4382932116a337b61961e971f8de027ab2304ade79"
+    },
+    {
+      "id": "series02-rhino-rider",
+      "label": "Cavalier au rhinocéros",
+      "sha256": "6428f6d74f41216c4e25f44d0680addccb75a28b70ddd4ba0b70b9f6c7e14b0e"
+    },
+    {
+      "id": "series02-cyber-ivory",
+      "label": "Cyber crânien ivoire",
+      "sha256": "b0ec3da50eaf68e31a4bddaef299774231978e0ab107820cd0df4fc21ee0468e"
+    },
+    {
+      "id": "series02-gold-skull",
+      "label": "Crâne d’or & cape",
+      "sha256": "f2d386d266f84274a5178f6243a8691d2c9f1701ddb2f0e0551ecc33dab68c71"
+    },
+    {
+      "id": "series02-savanna-boneblade",
+      "label": "Chasseur de savane",
+      "sha256": "f29038991580539dcd20e0d472965ea0a7989e88795415df7a5b0a4a3fbfdb9f"
+    },
+    {
+      "id": "series02-copper-openhelm",
+      "label": "Casque ouvert cuivré",
+      "sha256": "dc32befc74238c44ba0e0323dbbcc682c80bdcfcb2a8e2c05b98f4387cc289af"
+    },
+    {
+      "id": "series02-pale-carapace",
+      "label": "Carapace pâle",
+      "sha256": "c65a0ef9f6a8db4582e8ba7cef1a85cffc9a6312ee4b3a34e1355c6431a9c749"
+    },
+    {
+      "id": "series02-biomech-rider",
+      "label": "Cavalier biomécanique",
+      "sha256": "3285631ee24844424e34abca512ebb86e7ea863a432b3b34f0852c795550dfaf"
+    },
+    {
+      "id": "series02-crescent-axe",
+      "label": "Hache en croissant",
+      "sha256": "237a28c11ef387a6fb3c18ca1a31ccd239d8fe2c52691b417c3d086a05b3104f"
+    },
+    {
+      "id": "series02-dark-mantle",
+      "label": "Mantelet sombre",
+      "sha256": "119c07f1227f993f302770bc367d54b33e5b119fc610cef257a4080dae79d21c"
+    },
+    {
+      "id": "series02-black-red-blade",
+      "label": "Armure noire & rouge *",
+      "sha256": "6c4792184613d74d81ee149616965faeeb200c9ca82da20267447da1f4a8f54c"
+    },
+    {
+      "id": "series02-bone-blue",
+      "label": "Os ivoire & pointes bleues",
+      "sha256": "3a29f5235edb3b64be060d39387cb104a19e3172c488606a12b7443505aad301"
+    },
+    {
+      "id": "series02-prey-cloaked",
+      "label": "PREY · concept à cape",
+      "sha256": "49de9ba69eeabe43b7af6e9c7ff3c3940400d586ac807b001b6d7586a6749d98"
+    },
+    {
+      "id": "series02-prey-bladed",
+      "label": "PREY · concept à lames",
+      "sha256": "99fabdc7e33d07ca298c2b56dd5877992f90affe1993f27cdc7e01bde83b75c4"
+    }
+  ],
+  "errors": []
+}

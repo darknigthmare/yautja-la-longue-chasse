@@ -39,14 +39,56 @@ baseline = m.build(inventory, assets)
 result = m.include_user_variant_arsenal(baseline)
 installed = json.loads((root / 'app/game/data/producedArsenal.json').read_text())
 assert result == installed
-assert result['entries'][:len(baseline['entries'])] == baseline['entries']
-assert result['assets'][:len(baseline['assets'])] == baseline['assets']
+for field in ('entries', 'assets'):
+    rebuilt = {row['id']:row for row in result[field]}
+    assert all(rebuilt[row['id']] == row for row in baseline[field])
+    assert [row['id'] for row in result[field]] == [row['id'] for row in installed[field]]
 assert result == m.include_user_variant_arsenal(m.build(inventory, assets))
 assert all(not entry['id'].startswith('user-ref') for entry in baseline['entries'])
-compiled = [json.loads(path.read_text()) for path in sorted((root / 'production/user-variants-20261205/compiled').glob('*.json'))]
+source_paths = sorted((root / 'production').glob('user-variants-*/compiled/*.json')) + sorted((root / 'production').glob('user-variants-*/accessory-compiled/*.json'))
+compiled = [json.loads(path.read_text()) for path in source_paths]
 assert compiled
-assert result['entries'][len(baseline['entries']):] == [entry for item in compiled for entry in item['weapons']]
-assert result['assets'][len(baseline['assets']):] == [asset for item in compiled for asset in item['weaponAssets']]
+assert {entry['id']:entry for entry in result['entries'] if entry['id'].startswith('user-')} == {entry['id']:entry for item in compiled for entry in item['weapons']}
+assert {asset['id']:asset for asset in result['assets'] if asset['id'].startswith('user-')} == {asset['id']:asset for item in compiled for asset in item['weaponAssets']}
+`);
+});
+
+test("independent variant series require all compiled sources and preserve only installed ordering, never stale values", () => {
+  python(`
+baseline = m.build(inventory, assets)
+old = json.loads((root / 'production/user-variants-20261205/compiled/ref06-polearm-partner.json').read_text())
+new = json.loads((root / 'production/user-variants-series02/compiled/series02-bronze-archer.json').read_text())
+with tempfile.TemporaryDirectory() as temporary:
+    fixture = pathlib.Path(temporary)
+    runtime = fixture / 'app/game/data/userHunterVariants.json'
+    runtime.parent.mkdir(parents=True)
+    runtime.write_text(json.dumps({'schemaVersion':1,'variants':[old['variant'],new['variant']]}))
+    sources = []
+    for directory, source in [('user-variants-20261205',old),('user-variants-series02',new)]:
+        path = fixture / 'production' / directory / 'compiled' / (source['variant']['id']+'.json')
+        path.parent.mkdir(parents=True); path.write_text(json.dumps(source)); sources.append(path)
+    rebuilt = m.include_user_variant_arsenal(baseline, fixture)
+    assert all(entry in rebuilt['entries'] for entry in old['weapons']+new['weapons'])
+    sources[1].unlink()
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'Missing compiled user variants')
+    sources[1].write_text(json.dumps(new))
+    duplicate = sources[1].with_name(sources[0].name); duplicate.write_text(json.dumps(old))
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'Invalid compiled user-variant identity')
+    duplicate.unlink()
+    installed = fixture / 'app/game/data/producedArsenal.json'
+    stale = copy.deepcopy(rebuilt)
+    stale['entries'].reverse(); stale['assets'].reverse()
+    stale['entries'][0]['label'] = 'corrupted installed value'
+    installed.write_text(json.dumps(stale))
+    restored = m.include_user_variant_arsenal(baseline, fixture)
+    for field in ('entries','assets'):
+        assert [row['id'] for row in restored[field]] == [row['id'] for row in stale[field]]
+        assert {row['id']:row for row in restored[field]} == {row['id']:row for row in rebuilt[field]}
+    assert restored != stale, 'Exact freshness comparison must reject the corrupted installed value'
+    runtime.unlink()
+    for path in sources: path.unlink()
+    installed.write_text(json.dumps({'entries':new['weapons'],'assets':new['weaponAssets']}))
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'refusing to discard existing weapons')
 `);
 });
 

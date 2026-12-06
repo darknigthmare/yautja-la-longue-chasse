@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "One manual step advances an authored image",
+      "status": "PASS",
+      "mount": "series02-rhino-rider"
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "classic",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "classic",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "selected",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "body": "selected",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Real raster cycle advances while playing",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "clip": "walk"
+    },
+    {
+      "name": "Real raster cycle advances while playing",
+      "status": "PASS",
+      "mount": "series02-rhino-rider",
+      "clip": "run"
+    },
+    {
+      "name": "Pause holds pose; mount and dismount reach their endpoints",
+      "status": "PASS",
+      "mount": "series02-rhino-rider"
+    },
+    {
+      "name": "One manual step advances an authored image",
+      "status": "PASS",
+      "mount": "series02-biomech-rider"
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "classic",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "classic",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "selected",
+      "facing": 1,
+      "contactError": 0
+    },
+    {
+      "name": "Body, modular equipment and all seated contacts render",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "body": "selected",
+      "facing": -1,
+      "contactError": 0
+    },
+    {
+      "name": "Real raster cycle advances while playing",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "clip": "walk"
+    },
+    {
+      "name": "Real raster cycle advances while playing",
+      "status": "PASS",
+      "mount": "series02-biomech-rider",
+      "clip": "run"
+    },
+    {
+      "name": "Pause holds pose; mount and dismount reach their endpoints",
+      "status": "PASS",
+      "mount": "series02-biomech-rider"
+    },
+    {
+      "name": "Removed equipment survives real save reload and remains removed in mounted rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "Chosen visual persists and actual riding speed, sprint and pause drive animation",
+      "status": "PASS",
+      "canonicalMountId": "kha_rha",
+      "tick": 171
+    },
+    {
+      "name": "Existing dismount transaction retains fatigue and visual selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Collection animation view keeps the actual native body when no user variant is selected",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion holds poses and permits explicit frame inspection on mobile",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "limitation": "Behavior and contact geometry verified. Artistic 1:1 fidelity still requires human review."
+}

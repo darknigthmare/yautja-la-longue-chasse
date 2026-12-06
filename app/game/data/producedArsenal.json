@@ -1499,50 +1499,6 @@
       "canonicalFidelity": "not-certified-1-to-1"
     },
     {
-      "id": "handheld-plasma-caster-phg",
-      "src": "/assets/produced-arsenal/handheld-plasma-caster-phg.png",
-      "width": 1024,
-      "height": 1536,
-      "bounds": {
-        "x": 64,
-        "y": 77,
-        "width": 898,
-        "height": 1390
-      },
-      "pivot": {
-        "x": 360,
-        "y": 1120
-      },
-      "pivotStatus": "model-assisted-candidate-visible-hand-grip",
-      "muzzle": {
-        "x": 800,
-        "y": 192
-      },
-      "registration": {
-        "anchor": "hand-grip",
-        "rigPivot": {
-          "x": 218,
-          "y": 229
-        },
-        "longSideRigPx": 145,
-        "rotationDegrees": -270,
-        "status": "working-placement",
-        "flipX": true
-      },
-      "sha256": "be28be68edff0e5699d7e2a3ecd7df916b895c3bd8d46b127530df8433ad5948",
-      "bytes": 2369298,
-      "referenceIds": [
-        "lot16-phg-ophion-handheld-plasma-caster"
-      ],
-      "sourceUrls": [
-        "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
-        "https://ophionstudios.artstation.com/projects/ob43oB"
-      ],
-      "revisionOf": null,
-      "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
-    },
-    {
       "id": "hornhead-back-sheath-neca",
       "src": "/assets/produced-arsenal/hornhead-back-sheath-neca.png",
       "width": 887,
@@ -2468,45 +2424,6 @@
       ],
       "sourceUrls": [
         "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/"
-      ],
-      "revisionOf": null,
-      "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
-    },
-    {
-      "id": "yautja-bow-phg",
-      "src": "/assets/produced-arsenal/yautja-bow-phg.png",
-      "width": 1024,
-      "height": 1536,
-      "bounds": {
-        "x": 257,
-        "y": 26,
-        "width": 489,
-        "height": 1473
-      },
-      "pivot": {
-        "x": 465,
-        "y": 775
-      },
-      "pivotStatus": "model-assisted-candidate-visible-hand-grip",
-      "registration": {
-        "anchor": "hand-grip",
-        "rigPivot": {
-          "x": 218,
-          "y": 229
-        },
-        "longSideRigPx": 205,
-        "rotationDegrees": 0,
-        "status": "working-placement"
-      },
-      "sha256": "0a32fda2e5bc702afa4410ea7c4706ce525fc9bb3bc37879cfd369f92983db52",
-      "bytes": 1489658,
-      "referenceIds": [
-        "lot16-phg-ophion-yautja-bow"
-      ],
-      "sourceUrls": [
-        "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
-        "https://ophionstudios.artstation.com/projects/ob43oB"
       ],
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
@@ -4355,6 +4272,822 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "handheld-plasma-caster-phg",
+      "src": "/assets/produced-arsenal/handheld-plasma-caster-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 64,
+        "y": 77,
+        "width": 898,
+        "height": 1390
+      },
+      "pivot": {
+        "x": 360,
+        "y": 1120
+      },
+      "pivotStatus": "model-assisted-candidate-visible-hand-grip",
+      "muzzle": {
+        "x": 800,
+        "y": 192
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 145,
+        "rotationDegrees": -270,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "be28be68edff0e5699d7e2a3ecd7df916b895c3bd8d46b127530df8433ad5948",
+      "bytes": 2369298,
+      "referenceIds": [
+        "lot16-phg-ophion-handheld-plasma-caster"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "yautja-bow-phg",
+      "src": "/assets/produced-arsenal/yautja-bow-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 257,
+        "y": 26,
+        "width": 489,
+        "height": 1473
+      },
+      "pivot": {
+        "x": 465,
+        "y": 775
+      },
+      "pivotStatus": "model-assisted-candidate-visible-hand-grip",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 205,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "0a32fda2e5bc702afa4410ea7c4706ce525fc9bb3bc37879cfd369f92983db52",
+      "bytes": 1489658,
+      "referenceIds": [
+        "lot16-phg-ophion-yautja-bow"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-i/13475",
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-bronze-archer-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-bronze-archer-weapon-1.png",
+      "width": 605,
+      "height": 196,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 603,
+        "height": 194
+      },
+      "pivot": {
+        "x": 302.5,
+        "y": 129.36
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 205,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "9abae520c178cc3ddd69ef6a7574b1a856e7de3ed3ad1ca7903fb3f11d7aa070",
+      "bytes": 83097,
+      "referenceIds": [
+        "series02-bronze-archer-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-engraved-spikes-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-engraved-spikes-weapon-1.png",
+      "width": 108,
+      "height": 162,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 107,
+        "height": 160
+      },
+      "pivot": {
+        "x": 57.24,
+        "y": 149.04000000000002
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 64,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "ce49bf9cc42c012e7e795d3ad056f26428044f23e6679639a10c683976840d9f",
+      "bytes": 29445,
+      "referenceIds": [
+        "series02-engraved-spikes-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 8.64,
+        "y": 32.4
+      }
+    },
+    {
+      "id": "user-series02-rhino-rider-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-rhino-rider-weapon-1.png",
+      "width": 69,
+      "height": 955,
+      "bounds": {
+        "x": 0,
+        "y": 2,
+        "width": 68,
+        "height": 951
+      },
+      "pivot": {
+        "x": 34.5,
+        "y": 525.25
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 330,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "12ba2a06b1896a60a6bc95b571aedb8f1a507523faec94889a3a10e7433e8c09",
+      "bytes": 74741,
+      "referenceIds": [
+        "series02-rhino-rider-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-gold-skull-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-gold-skull-weapon-1.png",
+      "width": 82,
+      "height": 415,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 80,
+        "height": 414
+      },
+      "pivot": {
+        "x": 49.199999999999996,
+        "y": 62.25
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 145,
+        "rotationDegrees": -25,
+        "status": "working-placement"
+      },
+      "sha256": "776a627c5059bb4eb8b4afda2cbef62a012e554c6c237de0f0fd9f9deb202aa1",
+      "bytes": 39913,
+      "referenceIds": [
+        "series02-gold-skull-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-savanna-boneblade-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-savanna-boneblade-weapon-1.png",
+      "width": 110,
+      "height": 938,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 108,
+        "height": 936
+      },
+      "pivot": {
+        "x": 53.9,
+        "y": 131.32000000000002
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 300,
+        "rotationDegrees": -15,
+        "status": "working-placement"
+      },
+      "sha256": "95a32d365538c0dea7dd50e616eae40b690588f23d7f7335e1a385c92281cdf4",
+      "bytes": 145529,
+      "referenceIds": [
+        "series02-savanna-boneblade-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-biomech-rider-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-biomech-rider-weapon-1.png",
+      "width": 116,
+      "height": 904,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 114,
+        "height": 902
+      },
+      "pivot": {
+        "x": 61.480000000000004,
+        "y": 551.4399999999999
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 300,
+        "rotationDegrees": -12,
+        "status": "working-placement"
+      },
+      "sha256": "dc8b1fda5adfb8a3f8a3304109e6ce3339cf2c6f38f78e315cde85704f3eff13",
+      "bytes": 91396,
+      "referenceIds": [
+        "series02-biomech-rider-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-biomech-rider-weapon-2",
+      "src": "/assets/produced-arsenal/user-series02-biomech-rider-weapon-2.png",
+      "width": 71,
+      "height": 440,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 69,
+        "height": 439
+      },
+      "pivot": {
+        "x": 34.79,
+        "y": 347.6
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 140,
+        "rotationDegrees": 160,
+        "status": "working-placement"
+      },
+      "sha256": "76d393b9f22615d36616429350c28e3d3204e06f76986db45422ba59fee9c4e4",
+      "bytes": 43491,
+      "referenceIds": [
+        "series02-biomech-rider-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-crescent-axe-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-crescent-axe-weapon-1.png",
+      "width": 604,
+      "height": 195,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 604,
+        "height": 193
+      },
+      "pivot": {
+        "x": 259.71999999999997,
+        "y": 89.7
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 260,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "e23ebe2308e6e431edfb8ca524bde923345f29a10030030ed28b36f8b666e526",
+      "bytes": 85315,
+      "referenceIds": [
+        "series02-crescent-axe-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-dark-mantle-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png",
+      "width": 50,
+      "height": 169,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 49,
+        "height": 168
+      },
+      "pivot": {
+        "x": 17.5,
+        "y": 6.76
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 68,
+        "rotationDegrees": -18,
+        "status": "working-placement"
+      },
+      "sha256": "12e390c343488d3e26fb3a3f1ca8295bf4284589f1750375656177228740234e",
+      "bytes": 13284,
+      "referenceIds": [
+        "series02-dark-mantle-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-black-red-blade-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-black-red-blade-weapon-1.png",
+      "width": 101,
+      "height": 729,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 99,
+        "height": 727
+      },
+      "pivot": {
+        "x": 49.49,
+        "y": 145.8
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 255,
+        "rotationDegrees": -25,
+        "status": "working-placement"
+      },
+      "sha256": "f902ce3c51418b1700ae66d0907ae5d9848852edb0439ea44f41431fb5edb1c7",
+      "bytes": 75894,
+      "referenceIds": [
+        "series02-black-red-blade-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-black-red-blade-weapon-2",
+      "src": "/assets/produced-arsenal/user-series02-black-red-blade-weapon-2.png",
+      "width": 102,
+      "height": 499,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 100,
+        "height": 497
+      },
+      "pivot": {
+        "x": 45.9,
+        "y": 144.70999999999998
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 180,
+        "rotationDegrees": -25,
+        "status": "working-placement"
+      },
+      "sha256": "6b8f58ff85498b1dad2b54751f0e2222c8a5692a575c51b411aed46058be665b",
+      "bytes": 35386,
+      "referenceIds": [
+        "series02-black-red-blade-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-bone-blue-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-bone-blue-weapon-1.png",
+      "width": 117,
+      "height": 165,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 115,
+        "height": 164
+      },
+      "pivot": {
+        "x": 60.84,
+        "y": 113.85
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 84,
+        "rotationDegrees": -10,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "9f941f164b09c0a76b205fd9b3f3714ffd674b8669f715c2c00d0d6e1e3de3a0",
+      "bytes": 30403,
+      "referenceIds": [
+        "series02-bone-blue-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 3.51,
+        "y": 49.5
+      }
+    },
+    {
+      "id": "user-series02-bone-blue-weapon-2",
+      "src": "/assets/produced-arsenal/user-series02-bone-blue-weapon-2.png",
+      "width": 94,
+      "height": 213,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 213
+      },
+      "pivot": {
+        "x": 43.24,
+        "y": 36.21
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 80,
+        "rotationDegrees": -18,
+        "status": "working-placement"
+      },
+      "sha256": "30b53ed3d3025084d8cce0d1f40f5eb751a499cb5c3cec7d5aa103f60bbd8b1a",
+      "bytes": 28322,
+      "referenceIds": [
+        "series02-bone-blue-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-prey-cloaked-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-prey-cloaked-weapon-1.png",
+      "width": 213,
+      "height": 61,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 212,
+        "height": 60
+      },
+      "pivot": {
+        "x": 48.99,
+        "y": 23.18
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 65,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "76b5867279020c4f32ca46affd71e0ab8412488580e6adf43c0251ab50cfb024",
+      "bytes": 13372,
+      "referenceIds": [
+        "series02-prey-cloaked-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-prey-bladed-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-prey-bladed-weapon-1.png",
+      "width": 143,
+      "height": 474,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 141,
+        "height": 472
+      },
+      "pivot": {
+        "x": 80.08000000000001,
+        "y": 104.28
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 144,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "9e03fa82952f27be4ab31c3023a5a451b8f52150ef17a4e0ceffdbe78741a507",
+      "bytes": 51657,
+      "referenceIds": [
+        "series02-prey-bladed-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-prey-bladed-weapon-2",
+      "src": "/assets/produced-arsenal/user-series02-prey-bladed-weapon-2.png",
+      "width": 137,
+      "height": 289,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 136,
+        "height": 287
+      },
+      "pivot": {
+        "x": 58.91,
+        "y": 92.48
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 97,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "94a5c6c4a1d24cb5d4606c58d463be7bd37c554c75f3880a432a87572ff65d2f",
+      "bytes": 40215,
+      "referenceIds": [
+        "series02-prey-bladed-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-red-marked-blades-weapon-1.png",
+      "width": 573,
+      "height": 177,
+      "bounds": {
+        "x": 2,
+        "y": 3,
+        "width": 570,
+        "height": 173
+      },
+      "pivot": {
+        "x": 469.85999999999996,
+        "y": 35.4
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 192,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "abfc38c783bde1f1b8ae3155ac906cde4fb71d794f08c00f7cdbb9ce7430ab07",
+      "bytes": 72536,
+      "referenceIds": [
+        "series02-red-marked-blades-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-2",
+      "src": "/assets/produced-arsenal/user-series02-red-marked-blades-weapon-2.png",
+      "width": 233,
+      "height": 159,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 231,
+        "height": 157
+      },
+      "pivot": {
+        "x": 156.11,
+        "y": 23.849999999999998
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 74,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "6861481a91ca8814948e91f1872f0edbc0ce5b8e74f4c5d5477a50be02f8ce0b",
+      "bytes": 36219,
+      "referenceIds": [
+        "series02-red-marked-blades-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-radiant-equipment-weapon-1.png",
+      "width": 43,
+      "height": 910,
+      "bounds": {
+        "x": 1,
+        "y": 3,
+        "width": 42,
+        "height": 905
+      },
+      "pivot": {
+        "x": 21.5,
+        "y": 455.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 190,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "ff7f4117c5756273740f68d2c551d2a179534a095575bba5f9d2a9345a3d0590",
+      "bytes": 62125,
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-2",
+      "src": "/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png",
+      "width": 61,
+      "height": 140,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 59,
+        "height": 139
+      },
+      "pivot": {
+        "x": 30.5,
+        "y": 3.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 198,
+          "y": 211
+        },
+        "longSideRigPx": 62,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "24eb9cd075ad6d47e8b5f7d0f886c4897b9f864c6310a906be5ab951dd385b7b",
+      "bytes": 15253,
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ],
   "entries": [
@@ -5148,35 +5881,6 @@
       "balanceSource": "la-longue-chasse-game-design"
     },
     {
-      "id": "handheld-plasma-caster-phg",
-      "label": "PHG — Hand Held Plasma Caster",
-      "family": "firearm",
-      "character": "PHG",
-      "binding": {
-        "kind": "weapon",
-        "id": "energy-rifle"
-      },
-      "referenceIds": [
-        "lot16-phg-ophion-handheld-plasma-caster"
-      ],
-      "sourceUrls": [
-        "https://ophionstudios.artstation.com/projects/ob43oB"
-      ],
-      "defaultAssetId": "handheld-plasma-caster-phg",
-      "visuals": [
-        {
-          "assetId": "handheld-plasma-caster-phg",
-          "role": "main",
-          "state": "default"
-        }
-      ],
-      "grouping": "single-component",
-      "note": "Canon plasma tenu en main PHG de production Ophion Studios, géométrie distincte du fusil Engineer Gun d’Ahab. Réemploie le profil énergétique porté energy-rifle de La Longue Chasse, avec sa charge, son coût d’énergie et son impact de zone ; aucune reproduction des statistiques PHG n’est revendiquée. Le modèle implicite Ahab reste inchangé. Point de sortie et prise sont des calibrations de travail.",
-      "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1",
-      "balanceSource": "la-longue-chasse-game-design"
-    },
-    {
       "id": "hornhead-champion-sword-neca",
       "label": "Hornhead — épée de champion",
       "family": "sword",
@@ -5689,35 +6393,6 @@
       ],
       "grouping": "single-component",
       "note": "Fléau NECA Ultimate Warrior ; référence de figurine, pas une arme attestée à l’écran dans Predator 2. Vue et calibration de travail à valider artistiquement.",
-      "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1",
-      "balanceSource": "la-longue-chasse-game-design"
-    },
-    {
-      "id": "yautja-bow-phg",
-      "label": "PHG — Yautja Bow",
-      "family": "bow",
-      "character": "PHG",
-      "binding": {
-        "kind": "weapon",
-        "id": "yautja-bow"
-      },
-      "referenceIds": [
-        "lot16-phg-ophion-yautja-bow"
-      ],
-      "sourceUrls": [
-        "https://ophionstudios.artstation.com/projects/ob43oB"
-      ],
-      "defaultAssetId": "yautja-bow-phg",
-      "visuals": [
-        {
-          "assetId": "yautja-bow-phg",
-          "role": "main",
-          "state": "default"
-        }
-      ],
-      "grouping": "single-component",
-      "note": "Arc Yautja PHG de production Ophion Studios, premier modèle natif explicite de la famille yautja-bow. Réemploie les flèches, la charge, les coûts et la récupération existants de La Longue Chasse. L’ancien arc implicite reste disponible sans sélection de modèle ; aucun nouveau profil ni statistique PHG ne sont revendiqués.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"
@@ -7041,6 +7716,604 @@
       ],
       "grouping": "single-component",
       "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "handheld-plasma-caster-phg",
+      "label": "PHG — Hand Held Plasma Caster",
+      "family": "firearm",
+      "character": "PHG",
+      "binding": {
+        "kind": "weapon",
+        "id": "energy-rifle"
+      },
+      "referenceIds": [
+        "lot16-phg-ophion-handheld-plasma-caster"
+      ],
+      "sourceUrls": [
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "defaultAssetId": "handheld-plasma-caster-phg",
+      "visuals": [
+        {
+          "assetId": "handheld-plasma-caster-phg",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Canon plasma tenu en main PHG de production Ophion Studios, géométrie distincte du fusil Engineer Gun d’Ahab. Réemploie le profil énergétique porté energy-rifle de La Longue Chasse, avec sa charge, son coût d’énergie et son impact de zone ; aucune reproduction des statistiques PHG n’est revendiquée. Le modèle implicite Ahab reste inchangé. Point de sortie et prise sont des calibrations de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "yautja-bow-phg",
+      "label": "PHG — Yautja Bow",
+      "family": "bow",
+      "character": "PHG",
+      "binding": {
+        "kind": "weapon",
+        "id": "yautja-bow"
+      },
+      "referenceIds": [
+        "lot16-phg-ophion-yautja-bow"
+      ],
+      "sourceUrls": [
+        "https://ophionstudios.artstation.com/projects/ob43oB"
+      ],
+      "defaultAssetId": "yautja-bow-phg",
+      "visuals": [
+        {
+          "assetId": "yautja-bow-phg",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Arc Yautja PHG de production Ophion Studios, premier modèle natif explicite de la famille yautja-bow. Réemploie les flèches, la charge, les coûts et la récupération existants de La Longue Chasse. L’ancien arc implicite reste disponible sans sélection de modèle ; aucun nouveau profil ni statistique PHG ne sont revendiqués.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-bronze-archer-weapon-1",
+      "label": "Arc bronze sculpté · Archer vert au masque bronze",
+      "family": "yautja-bow",
+      "character": "Archer vert au masque bronze",
+      "binding": {
+        "kind": "weapon",
+        "id": "yautja-bow"
+      },
+      "referenceIds": [
+        "series02-bronze-archer-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-bronze-archer-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-bronze-archer-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3d9796a24629177a63d7cb019215d28e.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-engraved-spikes-weapon-1",
+      "label": "Canon d’épaule du casque gravé · Armure ancienne et masque gravé à pointes",
+      "family": "plasma-caster",
+      "character": "Armure ancienne et masque gravé à pointes",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series02-engraved-spikes-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-engraved-spikes-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-engraved-spikes-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur bd48c64ace5316a804b55f8ff0286559.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-rhino-rider-weapon-1",
+      "label": "Lance du cavalier à trois pointes · Cavalier argenté à lance",
+      "family": "polearm",
+      "character": "Cavalier argenté à lance",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "series02-rhino-rider-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-rhino-rider-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-rhino-rider-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 123b10ea60fe83ad955102ff72bdc8fa.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-gold-skull-weapon-1",
+      "label": "Lame courbe dorée · Chasseur doré au masque crânien",
+      "family": "sword",
+      "character": "Chasseur doré au masque crânien",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series02-gold-skull-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-gold-skull-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-gold-skull-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 8971278ced751b4c57c7fc114794b24c.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-savanna-boneblade-weapon-1",
+      "label": "Épée d’os à dents latérales · Guerrier de savane à épée osseuse",
+      "family": "sword",
+      "character": "Guerrier de savane à épée osseuse",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series02-savanna-boneblade-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-savanna-boneblade-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-savanna-boneblade-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 8f451d8777a1627ba3c0c839c0a6aa25.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-biomech-rider-weapon-1",
+      "label": "Arme d’hast à tête crânienne et crochets · Cavalier à monture biomécanique",
+      "family": "polearm",
+      "character": "Cavalier à monture biomécanique",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "series02-biomech-rider-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-biomech-rider-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-biomech-rider-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 97326b26b90e0ace3653e8ff3de516f7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-biomech-rider-weapon-2",
+      "label": "Lame courbe dentelée du cavalier · Cavalier à monture biomécanique",
+      "family": "sword",
+      "character": "Cavalier à monture biomécanique",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series02-biomech-rider-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-biomech-rider-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series02-biomech-rider-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 97326b26b90e0ace3653e8ff3de516f7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-crescent-axe-weapon-1",
+      "label": "Hache à grand croissant et pointe dentelée · Guerrier hérissé à hache en croissant",
+      "family": "heavy-melee",
+      "character": "Guerrier hérissé à hache en croissant",
+      "binding": {
+        "kind": "weapon",
+        "id": "heavy-melee"
+      },
+      "referenceIds": [
+        "series02-crescent-axe-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-crescent-axe-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-crescent-axe-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur d6be70d7ce7322b6cb64f0bfe9caab41.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-dark-mantle-weapon-1",
+      "label": "Lames courbes de poignet sombres · Chasseur sombre au mantelet de lames",
+      "family": "wristblades",
+      "character": "Chasseur sombre au mantelet de lames",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series02-dark-mantle-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-dark-mantle-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-dark-mantle-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3291e399f0b3d5ab273ca916494cfdd0.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-black-red-blade-weapon-1",
+      "label": "Grande lame rouge lumineuse · Armure noire et rouge à grande lame",
+      "family": "sword",
+      "character": "Armure noire et rouge à grande lame",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series02-black-red-blade-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-black-red-blade-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-black-red-blade-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 288072e8429f5f54b02b95db5380b6b8.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-black-red-blade-weapon-2",
+      "label": "Arme courbe noire à manche long · Armure noire et rouge à grande lame",
+      "family": "sword",
+      "character": "Armure noire et rouge à grande lame",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series02-black-red-blade-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-black-red-blade-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series02-black-red-blade-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 288072e8429f5f54b02b95db5380b6b8.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-bone-blue-weapon-1",
+      "label": "Canon d’épaule bronze articulé · Armure d’os aux pointes bleu nuit",
+      "family": "plasma-caster",
+      "character": "Armure d’os aux pointes bleu nuit",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series02-bone-blue-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-bone-blue-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-bone-blue-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur ba2797c2249d1c4d0541f57ab7875193.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-bone-blue-weapon-2",
+      "label": "Lames courbes de poignet osseuses · Armure d’os aux pointes bleu nuit",
+      "family": "wristblades",
+      "character": "Armure d’os aux pointes bleu nuit",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series02-bone-blue-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-bone-blue-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series02-bone-blue-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur ba2797c2249d1c4d0541f57ab7875193.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-prey-cloaked-weapon-1",
+      "label": "Couteau courbe — concept PREY découvert · Concept PREY — cape et couteau",
+      "family": "sword",
+      "character": "Concept PREY — cape et couteau",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series02-prey-cloaked-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-prey-cloaked-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-prey-cloaked-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur d696c764fa5822601c90fb3b1fb082b5.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-prey-bladed-weapon-1",
+      "label": "Lame courbe longue — concept PREY masqué · Concept PREY — masque étroit et lames",
+      "family": "wristblades",
+      "character": "Concept PREY — masque étroit et lames",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series02-prey-bladed-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-prey-bladed-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-prey-bladed-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur kyle-brown-predator-006-453x700.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-prey-bladed-weapon-2",
+      "label": "Lame courbe courte — concept PREY masqué · Concept PREY — masque étroit et lames",
+      "family": "wristblades",
+      "character": "Concept PREY — masque étroit et lames",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series02-prey-bladed-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-prey-bladed-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series02-prey-bladed-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur kyle-brown-predator-006-453x700.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-1",
+      "label": "Longue lame courbe fourchue · Chasseur aux marques rouges et deux lames",
+      "family": "sword",
+      "character": "Chasseur aux marques rouges et deux lames",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series02-red-marked-blades-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-red-marked-blades-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-red-marked-blades-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 0f4685e295eecd5a9691006d3e0e8bd1.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-2",
+      "label": "Crochet court à poignée rouge · Chasseur aux marques rouges et deux lames",
+      "family": "hook",
+      "character": "Chasseur aux marques rouges et deux lames",
+      "binding": {
+        "kind": "weapon",
+        "id": "hook"
+      },
+      "referenceIds": [
+        "series02-red-marked-blades-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-red-marked-blades-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series02-red-marked-blades-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 0f4685e295eecd5a9691006d3e0e8bd1.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-1",
+      "label": "Lance argentée à bague dorée · Biomask argenté à yeux rouges",
+      "family": "combistick",
+      "character": "Biomask à yeux rouges et dreadlocks rayonnants",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-radiant-equipment-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-radiant-equipment-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur a7ab8bd803da9f68004e4ceaba8e260a.webp. Lance indépendante ; pivot à la prise centrale. Surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-2",
+      "label": "Double lame de poignet ajourée · Biomask argenté à yeux rouges",
+      "family": "wristblades",
+      "character": "Biomask à yeux rouges et dreadlocks rayonnants",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-radiant-equipment-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series02-radiant-equipment-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur a7ab8bd803da9f68004e4ceaba8e260a.webp. Une seule paire de lames attestée, extraite sous la manchette pour laisser le gantelet indépendant. Surfaces cachées et petits détails reconstruits. Calage de travail.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"
