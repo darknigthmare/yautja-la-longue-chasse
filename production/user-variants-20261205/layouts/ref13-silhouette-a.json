@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "id": "ref13-silhouette-a",
+  "full": [
+    18,
+    0,
+    472,
+    982
+  ],
+  "body": [
+    516,
+    14,
+    477,
+    973
+  ],
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Masque ovale argent",
+      "crop": [
+        1063,
+        16,
+        155,
+        201
+      ],
+      "target": [
+        0.382483,
+        0.03692,
+        0.237251,
+        0.159283
+      ],
+      "nativePlacementRect": [
+        208,
+        56,
+        107,
+        151
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noirs radiaux",
+      "crop": [
+        1227,
+        0,
+        297,
+        253
+      ],
+      "target": [
+        0.09867,
+        -0.016878,
+        0.802661,
+        0.382911
+      ],
+      "nativePlacementRect": [
+        80,
+        5,
+        362,
+        363
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche image",
+      "crop": [
+        1064,
+        245,
+        115,
+        133
+      ],
+      "target": [
+        0.154102,
+        0.202532,
+        0.208426,
+        0.097046
+      ],
+      "nativePlacementRect": [
+        105,
+        213,
+        94,
+        92
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière droite image",
+      "crop": [
+        1375,
+        244,
+        117,
+        131
+      ],
+      "target": [
+        0.657428,
+        0.199367,
+        0.199557,
+        0.098101
+      ],
+      "nativePlacementRect": [
+        332,
+        210,
+        90,
+        93
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron noir et clavicule argent",
+      "crop": [
+        1176,
+        244,
+        209,
+        258
+      ],
+      "target": [
+        0.309313,
+        0.201477,
+        0.390244,
+        0.225738
+      ],
+      "nativePlacementRect": [
+        175,
+        212,
+        176,
+        214
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche image",
+      "crop": [
+        1066,
+        413,
+        97,
+        157
+      ],
+      "target": [
+        0.046309,
+        0.365416,
+        0.137981,
+        0.101446
+      ],
+      "nativePlacementRect": [
+        45,
+        361,
+        85,
+        109
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit image",
+      "crop": [
+        1385,
+        408,
+        100,
+        161
+      ],
+      "target": [
+        0.81431,
+        0.360237,
+        0.125261,
+        0.111804
+      ],
+      "nativePlacementRect": [
+        390,
+        357,
+        82,
+        117
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture et pagne noir",
+      "crop": [
+        1168,
+        502,
+        208,
+        225
+      ],
+      "target": [
+        0.28714,
+        0.420886,
+        0.416851,
+        0.208861
+      ],
+      "nativePlacementRect": [
+        165,
+        420,
+        188,
+        198
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Plaque supra-genou gauche image",
+      "crop": [
+        1093,
+        602,
+        111,
+        125
+      ],
+      "target": [
+        0.247228,
+        0.599156,
+        0.177384,
+        0.090717
+      ],
+      "nativePlacementRect": [
+        147,
+        589,
+        80,
+        86
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Plaque supra-genou droite image",
+      "crop": [
+        1348,
+        602,
+        109,
+        125
+      ],
+      "target": [
+        0.577605,
+        0.599156,
+        0.177384,
+        0.090717
+      ],
+      "nativePlacementRect": [
+        296,
+        589,
+        80,
+        86
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière gauche image",
+      "crop": [
+        1108,
+        723,
+        112,
+        204
+      ],
+      "target": [
+        0.223376,
+        0.731638,
+        0.156353,
+        0.199171
+      ],
+      "nativePlacementRect": [
+        125,
+        711,
+        93,
+        196
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière droite image",
+      "crop": [
+        1325,
+        723,
+        113,
+        204
+      ],
+      "target": [
+        0.62463,
+        0.730782,
+        0.163157,
+        0.198773
+      ],
+      "nativePlacementRect": [
+        306,
+        710,
+        96,
+        196
+      ]
+    },
+    {
+      "slot": "knee-back",
+      "name": "Coque ronde de genou gauche image",
+      "crop": [
+        154,
+        643,
+        61,
+        54
+      ],
+      "polygon": [
+        [
+          182,
+          644
+        ],
+        [
+          199,
+          650
+        ],
+        [
+          211,
+          661
+        ],
+        [
+          212,
+          677
+        ],
+        [
+          204,
+          689
+        ],
+        [
+          186,
+          695
+        ],
+        [
+          168,
+          691
+        ],
+        [
+          157,
+          680
+        ],
+        [
+          156,
+          664
+        ],
+        [
+          163,
+          654
+        ]
+      ],
+      "rotationDegrees": 0,
+      "target": [
+        0.262749,
+        0.656118,
+        0.135255,
+        0.056962
+      ],
+      "nativePlacementRect": [
+        154,
+        643,
+        61,
+        54
+      ]
+    },
+    {
+      "slot": "knee-front",
+      "name": "Coque ronde de genou droite image",
+      "crop": [
+        305,
+        643,
+        61,
+        54
+      ],
+      "polygon": [
+        [
+          338,
+          644
+        ],
+        [
+          321,
+          650
+        ],
+        [
+          309,
+          661
+        ],
+        [
+          308,
+          677
+        ],
+        [
+          316,
+          689
+        ],
+        [
+          334,
+          695
+        ],
+        [
+          352,
+          691
+        ],
+        [
+          363,
+          680
+        ],
+        [
+          364,
+          664
+        ],
+        [
+          357,
+          654
+        ]
+      ],
+      "rotationDegrees": 0,
+      "target": [
+        0.597561,
+        0.656118,
+        0.135255,
+        0.056962
+      ],
+      "nativePlacementRect": [
+        305,
+        643,
+        61,
+        54
+      ]
+    }
+  ],
+  "weapons": [],
+  "notes": [
+    "Silhouette source petite; pose et anatomie cachée reconstruite.",
+    "Aucune arme complète identifiable dans la source: aucune ajoutée.",
+    "Les petites plaques de hanches restent groupées avec la ceinture.",
+    "Deux coques rondes de genoux détachées par polygons des pixels du natif; plaques supérieures affectées à thigh-armor."
+  ],
+  "sourceSheet": "generated/ref13-silhouette-a-kit.png",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "cropCoordinateSystem": "absolute sheet pixels; polygon vertices also absolute",
+  "targetCoordinateSystem": "normalized to underlying body content bounds",
+  "reviewed": true,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "placementReview": "2026-12-05: bounded to observed equipped native positions; source artwork unchanged."
+}

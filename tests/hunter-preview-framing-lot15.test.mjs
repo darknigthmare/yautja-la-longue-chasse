@@ -10,6 +10,7 @@ const bundle = await build({
     'export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";',
     'export { defaultSave } from "./app/game/save.ts";',
     'export * from "./app/game/producedArsenal.ts";',
+    'export * from "./app/game/userHunterVariants.ts";',
     'export * from "./app/game/hunterRig.ts";',
     'export * from "./app/game/hunterRigPreviewFraming.ts";',
     'export { begin, flush, reset, cleanups, effects } from "react";',
@@ -127,6 +128,49 @@ test("LOT15 resizing the actual preview recalculates its camera instead of clipp
   assert.equal(view.observers.length, 1);
   api.reset();
   assert.equal(view.observers[0].disconnected, true);
+});
+
+test("user-reference body parts stay inside the inspection camera through all six poses without changing scene registration", () => {
+  const viewport = { width: 240, height: 320 };
+  for (const variant of api.USER_HUNTER_VARIANTS) for (const facing of [-1, 1])
+    for (const pose of ["idle", "run", "jump", "fall", "climb", "extract"]) {
+    const save = api.defaultSave("2026-12-05T08:00:00.000Z");
+    const appearance = api.selectUserHunterVariant(save.appearance, variant.id);
+    const props = { appearance, armorId: save.loadout.armorId, weaponIds: [], facing, pose,
+      phase: .34, speed: 240, verticalVelocity: pose === "fall" ? 280 : 0, extractionProgress: .5 };
+    const actor = mounted(props, viewport).tree;
+    const framed = mounted({ ...props, size: "100%", framing: "contain" }, viewport).tree;
+    const camera = nodes(framed).find(node => node.props?.["data-hunter-rig-camera"] !== undefined);
+    assert.ok(camera, variant.id);
+    assert.equal(framed.props["data-user-variant"], variant.id);
+    for (const part of api.userHunterVariantParts(appearance)) {
+      const slot = `user-variant-${part.slot}`;
+      const rawLayer = nodes(actor).find(node => node.props?.["data-rig-placement"] === slot);
+      const layer = nodes(framed).find(node => node.props?.["data-rig-placement"] === slot);
+      assert.deepEqual(layer.props.style, rawLayer.props.style, `${variant.id}:${slot}: camera leaves the actor transform intact`);
+      const img = nodes(layer).find(node => node.type === "img");
+      const style = img.props.style;
+      const rectangle = { x: parseFloat(style.left) * 256 / 100, y: parseFloat(style.top) * 384 / 100,
+        width: parseFloat(style.width) * 256 / 100, height: parseFloat(style.height) * 384 / 100 };
+      const q = api.multiplyAffine(matrix(camera.props.style.transform), matrix(layer.props.style.transform));
+      const contained = api.transformHunterPreviewBounds(rectangle, q);
+      assert.ok(contained.x >= -1e-4 && contained.y >= -1e-4
+        && contained.x + contained.width <= viewport.width + 1e-4
+        && contained.y + contained.height <= viewport.height + 1e-4, `${variant.id}:${pose}:${slot}`);
+    }
+  }
+});
+
+test("every complete user-reference cannon fits its own character preview at the authored size", () => {
+  const entries = api.PRODUCED_ARSENAL.filter(entry => entry.id.startsWith("user-ref") && entry.binding.id === "plasma-caster");
+  assert.ok(entries.length > 0);
+  for (const entry of entries) for (const facing of [-1, 1]) for (const viewport of [{ width: 180, height: 260 }, { width: 384, height: 576 }]) {
+    const variant = api.USER_HUNTER_VARIANTS.find(item => item.weaponEntryIds.includes(entry.id));
+    const appearance = api.selectUserHunterVariant(api.defaultSave().appearance, variant.id);
+    const view = previewFor(entry.id, facing, viewport, { appearance });
+    assertNativeContained(view.tree, view.entry, view.visual, viewport);
+    assert.equal(view.tree.props["data-user-variant"], variant.id);
+  }
 });
 
 test("LOT15 every selected native model and paired piece fits, including belt gear and aimed firearms", () => {

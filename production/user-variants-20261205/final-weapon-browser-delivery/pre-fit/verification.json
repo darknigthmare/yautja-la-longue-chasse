@@ -1,0 +1,415 @@
+{
+  "date": "2026-12-05",
+  "scope": "Actual production DOM and Homeworld render, five selected native cannons, idle in both directions. Exact selection and decoded PNG dimensions only; no mission firing or artistic 1:1 certification.",
+  "fixture": "tests/browser/user-hunter-variants.fixture.tsx",
+  "helperSource": "scripts/qa-user-hunter-variants.mjs",
+  "browser": "153.0.8010.0",
+  "status": "FAIL",
+  "catalogueSha256": "ed17bc03f7ec23738e2d3888d14bc33c42c826b810f17d103eb333ffcb729223",
+  "arsenalSha256": "6d40ce79ef8ac8544894d8c71aa56d107b5c6ed355849c3051a8ff2eb7fb5b5b",
+  "variants": [
+    "ref02-heavy-twin-cannon",
+    "ref10-heavy-cannon-statue",
+    "ref12-crowned-cyber-hunter"
+  ],
+  "weaponEntries": [
+    "user-ref02-heavy-twin-cannon-weapon-1",
+    "user-ref02-heavy-twin-cannon-weapon-2",
+    "user-ref10-heavy-cannon-statue-weapon-1",
+    "user-ref12-crowned-cyber-hunter-weapon-3",
+    "user-ref12-crowned-cyber-hunter-weapon-4"
+  ],
+  "renderCases": 4,
+  "captureCount": 8,
+  "results": [
+    {
+      "name": "user-ref02-heavy-twin-cannon-weapon-1-idle-right",
+      "status": "PASS",
+      "variant": "ref02-heavy-twin-cannon",
+      "entry": "user-ref02-heavy-twin-cannon-weapon-1",
+      "facing": 1,
+      "pose": "idle",
+      "exactSelection": "user-ref02-heavy-twin-cannon-weapon-1",
+      "nativeSrc": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+      "nativeMuzzle": {
+        "x": 8.05,
+        "y": 34.68
+      },
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 105,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "dom": {
+        "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+        "currentSrc": "http://127.0.0.1:43473/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+        "width": 161,
+        "height": 102,
+        "renderedRect": {
+          "x": 917.43798828125,
+          "y": -790.103759765625,
+          "width": 158.484375,
+          "height": 100.40625
+        },
+        "rigSlot": "produced-caster",
+        "style": "position: absolute; left: 37.302%; top: 17.9956%; width: 41.272%; height: 17.4316%; object-fit: fill; pointer-events: none; user-select: none; opacity: 1;",
+        "transform": "none",
+        "withinSurface": {
+          "left": 185.43798828125,
+          "top": 68.630615234375,
+          "right": 40.07763671875,
+          "bottom": 410.963134765625
+        }
+      },
+      "homeworld": {
+        "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+        "currentSrc": "http://127.0.0.1:43473/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+        "width": 161,
+        "height": 102,
+        "renderedRect": {
+          "x": 920.0032958984375,
+          "y": 551.148193359375,
+          "width": 92.96875,
+          "height": 58.890625
+        },
+        "rigSlot": "produced-caster",
+        "style": "position: absolute; left: 37.302%; top: 17.9956%; width: 41.272%; height: 17.4316%; object-fit: fill; pointer-events: none; user-select: none; opacity: 1;",
+        "transform": "none",
+        "withinSurface": {
+          "left": 188.0032958984375,
+          "top": 128.820068359375,
+          "right": 103.0279541015625,
+          "bottom": 252.289306640625
+        }
+      },
+      "captures": {
+        "dom": "user-ref02-heavy-twin-cannon-weapon-1-idle-right-dom.png",
+        "homeworld": "user-ref02-heavy-twin-cannon-weapon-1-idle-right-homeworld.png"
+      }
+    },
+    {
+      "name": "user-ref02-heavy-twin-cannon-weapon-1-idle-left",
+      "status": "PASS",
+      "variant": "ref02-heavy-twin-cannon",
+      "entry": "user-ref02-heavy-twin-cannon-weapon-1",
+      "facing": -1,
+      "pose": "idle",
+      "exactSelection": "user-ref02-heavy-twin-cannon-weapon-1",
+      "nativeSrc": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+      "nativeMuzzle": {
+        "x": 8.05,
+        "y": 34.68
+      },
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 105,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "dom": {
+        "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+        "currentSrc": "http://127.0.0.1:43473/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+        "width": 161,
+        "height": 102,
+        "renderedRect": {
+          "x": 772.07763671875,
+          "y": 280.896240234375,
+          "width": 158.484375,
+          "height": 100.40625
+        },
+        "rigSlot": "produced-caster",
+        "style": "position: absolute; left: 37.302%; top: 17.9956%; width: 41.272%; height: 17.4316%; object-fit: fill; pointer-events: none; user-select: none; opacity: 1;",
+        "transform": "none",
+        "withinSurface": {
+          "left": 40.07763671875,
+          "top": 68.630615234375,
+          "right": 185.43798828125,
+          "bottom": 410.963134765625
+        }
+      },
+      "homeworld": {
+        "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+        "currentSrc": "http://127.0.0.1:43473/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+        "width": 161,
+        "height": 102,
+        "renderedRect": {
+          "x": 835.0279541015625,
+          "y": 1622.148193359375,
+          "width": 92.96875,
+          "height": 58.890625
+        },
+        "rigSlot": "produced-caster",
+        "style": "position: absolute; left: 37.302%; top: 17.9956%; width: 41.272%; height: 17.4316%; object-fit: fill; pointer-events: none; user-select: none; opacity: 1;",
+        "transform": "none",
+        "withinSurface": {
+          "left": 103.0279541015625,
+          "top": 128.820068359375,
+          "right": 188.0032958984375,
+          "bottom": 252.289306640625
+        }
+      },
+      "captures": {
+        "dom": "user-ref02-heavy-twin-cannon-weapon-1-idle-left-dom.png",
+        "homeworld": "user-ref02-heavy-twin-cannon-weapon-1-idle-left-homeworld.png"
+      }
+    },
+    {
+      "name": "user-ref02-heavy-twin-cannon-weapon-2-idle-right",
+      "status": "PASS",
+      "variant": "ref02-heavy-twin-cannon",
+      "entry": "user-ref02-heavy-twin-cannon-weapon-2",
+      "facing": 1,
+      "pose": "idle",
+      "exactSelection": "user-ref02-heavy-twin-cannon-weapon-2",
+      "nativeSrc": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+      "nativeMuzzle": {
+        "x": 6.33,
+        "y": 36.58
+      },
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "dom": {
+        "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+        "currentSrc": "http://127.0.0.1:43473/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+        "width": 211,
+        "height": 118,
+        "renderedRect": {
+          "x": 911.42236328125,
+          "y": 276.271240234375,
+          "width": 189.28125,
+          "height": 105.859375
+        },
+        "rigSlot": "produced-caster",
+        "style": "position: absolute; left: 30.8486%; top: 17.1906%; width: 49.2954%; height: 18.3787%; object-fit: fill; pointer-events: none; user-select: none; opacity: 1;",
+        "transform": "none",
+        "withinSurface": {
+          "left": 179.42236328125,
+          "top": 64.005615234375,
+          "right": 15.29638671875,
+          "bottom": 410.135009765625
+        }
+      },
+      "homeworld": {
+        "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+        "currentSrc": "http://127.0.0.1:43473/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+        "width": 211,
+        "height": 118,
+        "renderedRect": {
+          "x": 916.4720458984375,
+          "y": 1619.429443359375,
+          "width": 111.046875,
+          "height": 62.09375
+        },
+        "rigSlot": "produced-caster",
+        "style": "position: absolute; left: 30.8486%; top: 17.1906%; width: 49.2954%; height: 18.3787%; object-fit: fill; pointer-events: none; user-select: none; opacity: 1;",
+        "transform": "none",
+        "withinSurface": {
+          "left": 184.4720458984375,
+          "top": 126.101318359375,
+          "right": 88.4810791015625,
+          "bottom": 251.804931640625
+        }
+      },
+      "captures": {
+        "dom": "user-ref02-heavy-twin-cannon-weapon-2-idle-right-dom.png",
+        "homeworld": "user-ref02-heavy-twin-cannon-weapon-2-idle-right-homeworld.png"
+      }
+    },
+    {
+      "name": "user-ref02-heavy-twin-cannon-weapon-2-idle-left",
+      "status": "PASS",
+      "variant": "ref02-heavy-twin-cannon",
+      "entry": "user-ref02-heavy-twin-cannon-weapon-2",
+      "facing": -1,
+      "pose": "idle",
+      "exactSelection": "user-ref02-heavy-twin-cannon-weapon-2",
+      "nativeSrc": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+      "nativeMuzzle": {
+        "x": 6.33,
+        "y": 36.58
+      },
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "dom": {
+        "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+        "currentSrc": "http://127.0.0.1:43473/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+        "width": 211,
+        "height": 118,
+        "renderedRect": {
+          "x": 747.29638671875,
+          "y": 276.271240234375,
+          "width": 189.28125,
+          "height": 105.859375
+        },
+        "rigSlot": "produced-caster",
+        "style": "position: absolute; left: 30.8486%; top: 17.1906%; width: 49.2954%; height: 18.3787%; object-fit: fill; pointer-events: none; user-select: none; opacity: 1;",
+        "transform": "none",
+        "withinSurface": {
+          "left": 15.29638671875,
+          "top": 64.005615234375,
+          "right": 179.42236328125,
+          "bottom": 410.135009765625
+        }
+      },
+      "homeworld": {
+        "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+        "currentSrc": "http://127.0.0.1:43473/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+        "width": 211,
+        "height": 118,
+        "renderedRect": {
+          "x": 820.4810791015625,
+          "y": 1619.429443359375,
+          "width": 111.046875,
+          "height": 62.09375
+        },
+        "rigSlot": "produced-caster",
+        "style": "position: absolute; left: 30.8486%; top: 17.1906%; width: 49.2954%; height: 18.3787%; object-fit: fill; pointer-events: none; user-select: none; opacity: 1;",
+        "transform": "none",
+        "withinSurface": {
+          "left": 88.4810791015625,
+          "top": 126.101318359375,
+          "right": 184.4720458984375,
+          "bottom": 251.804931640625
+        }
+      },
+      "captures": {
+        "dom": "user-ref02-heavy-twin-cannon-weapon-2-idle-left-dom.png",
+        "homeworld": "user-ref02-heavy-twin-cannon-weapon-2-idle-left-homeworld.png"
+      }
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "servedAssets": [
+    "public/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+    "public/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+    "public/assets/produced-arsenal/user-ref10-heavy-cannon-statue-weapon-1.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/belt.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/chest.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/dreads.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/foot-armor-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/foot-armor-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/foot-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/foot-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/forearm-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/forearm-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/gauntlet-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/gauntlet-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/greave-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/greave-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/hand-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/hand-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/head.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/mask.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/pelvis.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/shin-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/shin-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/shoulder-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/shoulder-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/thigh-armor-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/thigh-armor-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/thigh-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/thigh-front.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/torso.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/trophies.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/upper-arm-back.png",
+    "public/assets/user-variants/ref01-comic-blue-dreads/upper-arm-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/backpack.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/belt.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/chest.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/dreads.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/foot-armor-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/foot-armor-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/foot-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/foot-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/forearm-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/forearm-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/gauntlet-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/gauntlet-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/greave-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/greave-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/hand-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/hand-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/head.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/pelvis.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/shin-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/shin-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/shoulder-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/shoulder-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/thigh-armor-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/thigh-armor-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/thigh-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/thigh-front.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/torso.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/upper-arm-back.png",
+    "public/assets/user-variants/ref02-heavy-twin-cannon/upper-arm-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/backpack.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/belt.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/chest.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/dreads.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/foot-armor-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/foot-armor-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/foot-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/foot-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/forearm-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/forearm-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/gauntlet-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/gauntlet-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/greave-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/greave-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/hand-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/hand-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/head.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/loincloth.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/pelvis.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/shin-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/shin-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/shoulder-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/shoulder-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/thigh-armor-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/thigh-armor-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/thigh-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/thigh-front.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/torso.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/upper-arm-back.png",
+    "public/assets/user-variants/ref10-heavy-cannon-statue/upper-arm-front.png",
+    "public/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp",
+    "public/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+    "public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp"
+  ],
+  "historicalAssetsReadFromHead": [
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+    "/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp"
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: The native cannon must not be clipped by its capture surface"
+}

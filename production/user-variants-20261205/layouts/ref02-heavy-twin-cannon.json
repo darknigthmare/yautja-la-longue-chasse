@@ -1,0 +1,273 @@
+{
+  "id": "ref02-heavy-twin-cannon",
+  "full": [
+    9,
+    19,
+    467,
+    947
+  ],
+  "body": [
+    491,
+    35,
+    445,
+    936
+  ],
+  "gear": [
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks sombres baguées",
+      "crop": [
+        1071,
+        17,
+        196,
+        208
+      ],
+      "target": [
+        0.27,
+        0.025,
+        0.46,
+        0.25
+      ],
+      "z": 39
+    },
+    {
+      "slot": "backpack",
+      "name": "Châssis dorsal et alimentation",
+      "crop": [
+        1271,
+        20,
+        247,
+        210
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière mécanique gauche image",
+      "crop": [
+        937,
+        223,
+        136,
+        133
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron mécanique sable",
+      "crop": [
+        1085,
+        231,
+        203,
+        216
+      ],
+      "target": [
+        0.25,
+        0.17,
+        0.5,
+        0.29
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière mécanique droite image",
+      "crop": [
+        1310,
+        232,
+        144,
+        122
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet mécanique gauche image",
+      "crop": [
+        970,
+        353,
+        102,
+        164
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet mécanique droite image",
+      "crop": [
+        1309,
+        353,
+        102,
+        161
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture blindée et câblage",
+      "crop": [
+        1081,
+        447,
+        211,
+        175
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard mécanique gauche image",
+      "crop": [
+        1002,
+        522,
+        108,
+        149
+      ],
+      "target": [
+        0.19,
+        0.46,
+        0.23,
+        0.265
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard mécanique droite image",
+      "crop": [
+        1250,
+        519,
+        95,
+        161
+      ],
+      "target": [
+        0.58,
+        0.46,
+        0.23,
+        0.265
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière mécanique gauche image",
+      "crop": [
+        1002,
+        670,
+        109,
+        182
+      ],
+      "target": [
+        0.17,
+        0.715,
+        0.24,
+        0.22
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière mécanique droite image",
+      "crop": [
+        1162,
+        667,
+        105,
+        185
+      ],
+      "target": [
+        0.59,
+        0.715,
+        0.24,
+        0.22
+      ]
+    },
+    {
+      "slot": "foot-armor-back",
+      "name": "Pied mécanique gauche image",
+      "crop": [
+        969,
+        852,
+        136,
+        112
+      ]
+    },
+    {
+      "slot": "foot-armor-front",
+      "name": "Pied mécanique droite image",
+      "crop": [
+        1157,
+        853,
+        135,
+        112
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Canon rotatif dorsal",
+      "type": "plasma-caster",
+      "crop": [
+        1359,
+        570,
+        166,
+        106
+      ],
+      "pivot": [
+        0.62,
+        0.85
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 105,
+      "muzzle": [
+        0.05,
+        0.34
+      ],
+      "flipX": true
+    },
+    {
+      "name": "Canon rotatif et grappe de tubes rouges",
+      "type": "plasma-caster",
+      "crop": [
+        1308,
+        704,
+        215,
+        123
+      ],
+      "pivot": [
+        0.65,
+        0.85
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 125,
+      "muzzle": [
+        0.03,
+        0.31
+      ],
+      "flipX": true
+    }
+  ],
+  "notes": [
+    "Sous-couche organique reconstruite derrière l’exosquelette de la référence.",
+    "La tête isolée contient visage et casque ouvert : volontairement exclue du slot masque.",
+    "Les mains mécaniques ne disposent pas de coques indépendantes.",
+    "Le cuissard et la jambière de gauche se touchent légèrement dans la source ; coupe distincte à y670.",
+    "QA géométrique : bodyPolygon écarte le fragment du visage isolé voisin en haut à droite sans couper les doigts du corps.",
+    "QA assemblage : plastron remonté et élargi, cheveux raccourcis, cuissards et grèves allongés pour réduire les zones de genou nues absentes de la silhouette native.",
+    "QA calage des couches : dreadlocks derrière le visage (z39, tête z40) pour préserver le crâne et les mandibules visibles."
+  ],
+  "bodyPolygon": [
+    [
+      491,
+      35
+    ],
+    [
+      922,
+      35
+    ],
+    [
+      922,
+      120
+    ],
+    [
+      936,
+      120
+    ],
+    [
+      936,
+      971
+    ],
+    [
+      491,
+      971
+    ]
+  ]
+}

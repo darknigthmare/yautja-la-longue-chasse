@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-05T07:51:08.129Z",
+  "finishedAt": "2026-12-05T07:51:13.617Z",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/produced-arsenal-render.test.mjs"
+  ],
+  "inputSha256": {
+    "tests/produced-arsenal-aim.test.mjs": "b624f1fdf54a07432c47f61ad21b7fe5887fd52999a2feabf6f34992aaea7af2",
+    "tests/produced-arsenal-render.test.mjs": "fdeb17fadd7fe1785b63dd03f75cb09653c3dc64ac113dc094f010d2b55949f0",
+    "app/game/producedArsenal.ts": "fb7cf0a4557295bdbc26a3c78ba4e61477892ada47c7d211fabcf63c2f2bb2e4",
+    "app/game/HunterRigPreview.tsx": "b82ec6b7eff551295d20b20505eb22daa2592f054ffb3954bcc9c9e638a0f83c",
+    "app/game/HuntCanvas.tsx": "699762acc4bcd01e937f06594c73e3d9a59bf694b383364d90798bbbe03597d0",
+    "app/game/data/userHunterVariants.json": "50ae0605f2cc0fa3e77d11e446eee5f27d0f3bebb68e42067def303b2bf7884f",
+    "app/game/data/producedArsenal.json": "5ac11c49e24090e5b713a6dc7f998792fb3c70d2ddcab5266acff35f9f632cc6"
+  },
+  "changedInputs": [],
+  "totals": {
+    "tests": 25,
+    "suites": 0,
+    "pass": 25,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "exitCode": 0,
+  "passed": true
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-05T08:05:30.721Z",
+  "sourceCommit": "707b073067d8f2634534aff3f0d8daec131d52a7",
+  "operation": "Restored exact tracked bytes into sparse working tree; no source or index mutation",
+  "records": [
+    {
+      "path": "public/game/clan-ship/props/manifest.json",
+      "bytes": 7359,
+      "sha256": "a00424abd463b6285b07e34e2547030c4c50279caa180eb92990473ca9a64790"
+    },
+    {
+      "path": "content/the-pit/les-masques-brises/art-index.v1.json",
+      "bytes": 6182,
+      "sha256": "b5d98153546b2d4cf36dcca4b4f20d4599275615792c7ef6d3bded33d4c1fb07"
+    },
+    {
+      "path": "public/game/assets/v17/enemy-trophies/manifest.json",
+      "bytes": 354628,
+      "sha256": "5c31fabb80d16a16b08d77276202618a98caf7a7d5f41e5d65117369b821011d"
+    },
+    {
+      "path": "public/game/assets/v16/franchise-trophies/manifest.json",
+      "bytes": 193735,
+      "sha256": "13887255bb7d61a7146f4cf67033ec9e875cb5d9694ff10e81536f89828abf1c"
+    },
+    {
+      "path": "public/game/assets/v14/hunter-kit/manifest.json",
+      "bytes": 22588,
+      "sha256": "da981f709c6c5ae3f3a3fa8d2e787e6dbd74abdeda2358a071f1d21b5feb1778"
+    }
+  ]
+}

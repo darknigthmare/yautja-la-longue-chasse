@@ -1,6 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- registered transparent layers share the canonical V3 canvas */
 import { useContext, useMemo, type CSSProperties } from "react";
+import { HunterRigPreview } from "./HunterRigPreview";
+import { normalizeUserHunterVariant } from "./userHunterVariants";
 import { ClanPaletteContextV146 } from "./clanPaletteContextV146";
 import { clanNpcPiecesV146 } from "./systems/hunterCustomizationV146";
 import ChromaticSurfaceV113 from "./ChromaticSurfaceV113";
@@ -11,7 +13,7 @@ import { pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import DecalSurfaceV133 from "./DecalSurfaceV133";
 import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from "./hunterPaletteFiltersV114";
-import type { HunterBodyMorphId, DreadStyleId, HunterAppearance, ArmorId } from "./types";
+import type { HunterBodyMorphId, DreadStyleId, HunterAppearance, ArmorId, WeaponId, GearId } from "./types";
 import type { HunterBodyPartId } from "./hunterVisuals";
 import { hunterBodyFullPath, hunterBodyPartPath, hunterBodyPartPlacement, hunterDreadPath, hunterArmorPath, hunterMaskRigPath, hunterMaskRigPlacement, HUNTER_ASSET_ROOT_V3, HUNTER_BODY_PART_IDS, hunterArmorPlate, HUNTER_EQUIPMENT_V3, hunterWristbladeRegistrationMatrix, hunterShoulderPlateMatrixV145, hunterGreaveMatrixV145, HUNTER_ARMOR_KEEP_CLIP_V145 } from "./hunterVisuals";
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
@@ -71,7 +73,7 @@ export function homeworldArmorSlotsV114(
 }
 
 /** Modular body bitmaps with constrained strand motion; not a full body sheet. */
-export default function HomeworldModularHunter({ morphId, dreadStyleId, className, appearance: appearanceProp, style, motionPhase = 0, speed = 0, dreadAngles, showArmor = false, armorId = "hunter", hasWristblades = false, gauntletVariantId = "jungle-hunter", clanNpcId }: {
+export default function HomeworldModularHunter({ morphId, dreadStyleId, className, appearance: appearanceProp, style, motionPhase = 0, speed = 0, dreadAngles, showArmor = false, armorId = "hunter", hasWristblades = false, weaponIds, gearIds = [], gauntletVariantId = "jungle-hunter", clanNpcId }: {
   morphId: HunterBodyMorphId; dreadStyleId: DreadStyleId; className?: string;
   style?: CSSProperties;
   motionPhase?: number; speed?: number;
@@ -80,10 +82,12 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
   showArmor?: boolean;
   armorId?: ArmorId;
   hasWristblades?: boolean;
+  weaponIds?: readonly WeaponId[];
+  gearIds?: readonly GearId[];
   /** Wrist computer identity worn on the back (left) forearm; same V139 shells as the rig. */
   gauntletVariantId?: string;
   appearance?: Pick<HunterAppearance, "skinId" | "dreadTintId" | "headStyleId"> &
-    Partial<Pick<HunterAppearance, "armorStyleId" | "armorPlateStyles" | "armorTintId" | "chromaticsV113" | "presetId" | "biomaskId" | "piecesV146" | "lightsV146" | "skinPatternIdV146">>;
+    Partial<Pick<HunterAppearance, "armorStyleId" | "armorPlateStyles" | "armorTintId" | "chromaticsV113" | "presetId" | "biomaskId" | "piecesV146" | "lightsV146" | "skinPatternIdV146" | "userVariant" | "producedArsenalSelections">>;
   /** V146: a member of the player's clan; wears the clan palette with a small personal variation. */
   clanNpcId?: string;
 }) {
@@ -104,6 +108,24 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
     };
   }, [showArmor, gauntletVariantId, piecesV146, lightsV146]);
   const bladeColors = pieceZoneColorsV148(appearance, "wristblades");
+  if (normalizeUserHunterVariant(appearance?.userVariant)) {
+    // Player calls provide the full saved appearance. Defaults keep the smaller
+    // NPC/inspection contract safe without creating a second renderer or save.
+    const variantAppearance: HunterAppearance = {
+      presetId: "custom", bodyMorphId: morphId, dreadStyleId,
+      skinId: "ochre-mottle", dreadTintId: "obsidian", biomaskId: null,
+      armorStyleId: "classic", armorTintId: "bronze", trophyAdornmentId: "none", laserColorId: "crimson",
+      ...appearance,
+    };
+    return <span className={className} style={style} data-modular-homeworld-character data-body-morph={morphId}
+      data-modular-status="user-variant-rig" aria-hidden="true">
+      <HunterRigPreview appearance={variantAppearance} armorId={armorId}
+        weaponIds={showArmor ? weaponIds ?? (hasWristblades ? ["wristblades"] : []) : []}
+        gearIds={showArmor ? gearIds : []} gauntletVariantId={gauntletVariantId}
+        pose={speed > 5 ? "run" : "idle"} phase={speed > 5 ? motionPhase : 0} speed={speed}
+        size="100%" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+    </span>;
+  }
   return <span className={className} style={style} data-modular-homeworld-character data-body-morph={morphId} data-modular-status="static-bitmap-composition" aria-hidden="true">
     <span style={{ position: "absolute", height: "100%", aspectRatio: "2 / 3", left: "50%", bottom: 0, transform: "translateX(-50%)", isolation: "isolate" }}>
       {solveHunterDreadsV63(REST_FRAME, morphId, dreadStyleId, appearance?.headStyleId,

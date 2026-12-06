@@ -237,6 +237,113 @@ def build(inventory, files):
             "assets": assets, "entries": entries}
 
 
+def include_user_variant_arsenal(result, root=ROOT):
+    """Compose installed variant weapons from their compiled production sources.
+
+    The historical inventory remains authoritative for its own identities. The
+    variant builder owns a separate namespace and exports complete records in
+    compiled/*.json. Reading those sources, rather than the previous arsenal
+    output, makes both a normal rebuild and --check reproduce the same catalogue.
+    A partial checkout or stale variant aggregate must fail before any write.
+    """
+    runtime_path = root / "app/game/data/userHunterVariants.json"
+    directory = root / "production/user-variants-20261205/compiled"
+    paths = sorted(directory.glob("*.json"))
+    if not runtime_path.exists() and not paths:
+        previous_path = root / "app/game/data/producedArsenal.json"
+        if previous_path.is_file():
+            previous = json.loads(previous_path.read_text())
+            if any(str(item.get("id", "")).startswith("user-ref")
+                   for field in ("entries", "assets") for item in previous.get(field, [])):
+                raise ValueError("Missing installed user-variant sources; refusing to discard existing weapons")
+        return result
+    if not runtime_path.is_file() or not paths:
+        raise ValueError("Missing installed user-variant catalogue or compiled arsenal sources")
+    runtime = json.loads(runtime_path.read_text())
+    if not isinstance(runtime, dict) or runtime.get("schemaVersion") != 1 or not isinstance(runtime.get("variants"), list):
+        raise ValueError("Invalid installed user-variant catalogue")
+    variants = unique_by(runtime["variants"], "id", "installed user variant")
+    additions, assets, compiled_ids = [], [], set()
+    equipment_ids = set(FAMILY_BINDINGS.values()) | {"energy-rifle"}
+    for path in paths:
+        if path.is_symlink():
+            raise ValueError(f"Compiled user variant must not be a symlink: {path.name}")
+        compiled = json.loads(path.read_text())
+        if not isinstance(compiled, dict) or not isinstance(compiled.get("variant"), dict):
+            raise ValueError(f"Invalid compiled user variant: {path.name}")
+        variant = compiled["variant"]
+        variant_id = variant.get("id")
+        if (not isinstance(variant_id, str) or not ID_PATTERN.fullmatch(variant_id)
+                or path.stem != variant_id or variant_id in compiled_ids):
+            raise ValueError(f"Invalid compiled user-variant identity: {path.name}")
+        compiled_ids.add(variant_id)
+        if variants.get(variant_id) != variant:
+            raise ValueError(f"Compiled user variant differs from installed catalogue: {variant_id}")
+        weapons, images = compiled.get("weapons"), compiled.get("weaponAssets")
+        if not isinstance(weapons, list) or not isinstance(images, list):
+            raise ValueError(f"Invalid compiled arsenal sources: {variant_id}")
+        by_weapon = unique_by(weapons, "id", "compiled user weapon")
+        by_image = unique_by(images, "id", "compiled user weapon image")
+        if variant.get("weaponEntryIds") != list(by_weapon):
+            raise ValueError(f"Compiled user-variant weapon links differ: {variant_id}")
+        bound_images = set()
+        for weapon_id, weapon in by_weapon.items():
+            binding = weapon.get("binding", {})
+            equipment = binding.get("id") if isinstance(binding, dict) else None
+            if (not re.fullmatch(re.escape(f"user-{variant_id}-weapon-") + r"[1-9][0-9]*", weapon_id)
+                    or equipment not in equipment_ids
+                    or binding.get("kind") != ("gear" if equipment == "netgun" else "weapon")):
+                raise ValueError(f"Invalid user-variant weapon binding: {weapon_id}")
+            if (weapon.get("artStatus") != "generated-unvalidated"
+                    or weapon.get("canonicalFidelity") != "not-certified-1-to-1"
+                    or weapon.get("balanceSource") != "la-longue-chasse-game-design"):
+                raise ValueError(f"Invalid user-variant weapon provenance: {weapon_id}")
+            visuals = weapon.get("visuals")
+            if not isinstance(visuals, list) or not visuals:
+                raise ValueError(f"Missing user-variant weapon visuals: {weapon_id}")
+            seen = set()
+            for visual in visuals:
+                asset_id = visual.get("assetId") if isinstance(visual, dict) else None
+                asset = by_image.get(asset_id)
+                if not asset or asset_id in seen:
+                    raise ValueError(f"Missing or duplicate user-variant weapon image: {weapon_id}")
+                seen.add(asset_id)
+                bound_images.add(asset_id)
+                if visual.get("role") not in ("main", "paired", "alternate", "support", "effect", "sheath", "component"):
+                    raise ValueError(f"Invalid user-variant visual role: {asset_id}")
+                if visual.get("state") not in ("default", "extended", "folded", "deployed", "coiled", "alternate"):
+                    raise ValueError(f"Invalid user-variant visual state: {asset_id}")
+                registration = asset.get("registration", {})
+                expected_anchor = {"plasma-caster": "shoulder-cannon", "wristblades": "wrist-blades",
+                                   "wrist-cannon": "wrist-cannon", "netgun": "gear-mount"}.get(equipment, "hand-grip")
+                if not isinstance(registration, dict) or registration.get("anchor") != expected_anchor:
+                    raise ValueError(f"Invalid user-variant weapon anchor: {asset_id}")
+                if equipment in ("rifle", "energy-rifle", "spear-gun", "wrist-cannon", "plasma-caster") and visual["role"] == "main":
+                    muzzle = asset.get("muzzle")
+                    if (not isinstance(muzzle, dict) or any(not isinstance(muzzle.get(k), (int, float))
+                            or not math.isfinite(muzzle[k]) or not 0 <= muzzle[k] <= asset[dimension]
+                            for k, dimension in (("x", "width"), ("y", "height")))):
+                        raise ValueError(f"Missing or invalid source muzzle for {asset_id}")
+            if not any(v.get("assetId") == weapon.get("defaultAssetId") and v.get("role") == "main" for v in visuals):
+                raise ValueError(f"Missing complete user-variant default weapon: {weapon_id}")
+        if bound_images != set(by_image):
+            raise ValueError(f"Unassigned compiled user-variant weapon image: {variant_id}")
+        for asset_id, asset in by_image.items():
+            if (not re.fullmatch(re.escape(f"user-{variant_id}-weapon-") + r"[1-9][0-9]*", asset_id)
+                    or asset.get("src") != f"/assets/produced-arsenal/{asset_id}.png"
+                    or asset.get("artStatus") != "generated-unvalidated"
+                    or asset.get("canonicalFidelity") != "not-certified-1-to-1"):
+                raise ValueError(f"Invalid user-variant weapon image identity: {asset_id}")
+        additions.extend(weapons)
+        assets.extend(images)
+    if compiled_ids != set(variants):
+        raise ValueError("Missing compiled user variants in the installed catalogue")
+    combined = {**result, "assets": [*result["assets"], *assets], "entries": [*result["entries"], *additions]}
+    unique_by(combined["assets"], "id", "arsenal image across production sources")
+    unique_by(combined["entries"], "id", "arsenal entry across production sources")
+    return combined
+
+
 def png_alpha_summary(data):
     """Read native non-interlaced RGBA8 alpha with stdlib only. No PNG is rewritten."""
     if data[:8] != b"\x89PNG\r\n\x1a\n":
@@ -379,7 +486,7 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="Verify catalogue freshness and every native PNG, without writing")
     args = parser.parse_args()
     try:
-        result = build(json.loads(args.inventory.read_text()), json.loads(args.assets.read_text()))
+        result = include_user_variant_arsenal(build(json.loads(args.inventory.read_text()), json.loads(args.assets.read_text())))
         encoded = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.check:
             if not args.out.exists() or args.out.read_text() != encoded:
