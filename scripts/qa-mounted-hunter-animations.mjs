@@ -11,10 +11,12 @@ import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const output = resolve(root, process.env.MOUNT_QA_REPORT_DIR ?? 'production/mounted-carry-transitions-20261206/browser');
+const output = resolve(root, process.env.MOUNT_QA_OUTPUT ?? process.env.MOUNT_QA_REPORT_DIR ?? 'production/mounted-refinement-20261206/pose/browser');
 mkdirSync(output, { recursive: true });
 const catalogue = JSON.parse(readFileSync(resolve(root, 'app/game/data/userHunterMountAnimations.json'), 'utf8'));
+const gripCatalogue = JSON.parse(readFileSync(resolve(root, 'app/game/data/mountedHunterGripHands.json'), 'utf8'));
 assert.equal(catalogue.mounts.length, 2, 'Both complete animation packs must be exported before browser QA');
+assert.equal(gripCatalogue.hands.length, 16, 'Each original body and associated rider needs its own painted grip pair');
 const buildResult = await build({ absWorkingDir: root, entryPoints: ['tests/browser/mounted-hunter-animations.fixture.tsx'],
   bundle: true, write: false, jsx: 'automatic', platform: 'browser', target: 'es2022',
   outfile: '/tmp/yautja-mounted-review/fixture.js', logLevel: 'silent', external: ['/game/*', '/assets/*'] });
@@ -25,6 +27,8 @@ const missing = new Set(), errors = [], checks = [];
 const gitAssets = new Map();
 const sourceHashes = Object.fromEntries([
   'app/game/MountedHunterPreview.tsx', 'app/game/HunterRigPreview.tsx', 'app/game/hunterMountedCarry.ts',
+  'app/game/hunterMountedPose.ts', 'app/game/mountedGripHands.ts', 'app/game/userHunterMountAnimations.ts',
+  'app/game/data/userHunterMountAnimations.json', 'app/game/data/mountedHunterGripHands.json',
   'app/game/MountRidingYardV156.tsx', 'app/game/UserMountedAnimationWorkbench.tsx',
   'tests/browser/mounted-hunter-animations.fixture.tsx', 'scripts/qa-mounted-hunter-animations.mjs',
 ].filter(path => existsSync(resolve(root, path))).map(path => [path, createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex')]));
@@ -86,6 +90,8 @@ try {
     });
   };
   const carried = () => preview().locator('img[data-rig-slot^="weapon-mounted-carry-"]');
+  const paintedGrips = () => preview().locator('img[src^="/assets/mounted-grip-hands/"]');
+  const gripSources = () => paintedGrips().evaluateAll(images => images.map(image => image.getAttribute('src')).sort());
   const carryAssets = () => carried().evaluateAll(images => images.map(image => ({
     equipment: image.closest('[data-mounted-carry]').getAttribute('data-equipment-id'),
     asset: image.closest('[data-mounted-carry]').getAttribute('data-asset-id'),
@@ -108,8 +114,11 @@ try {
         const error = Number(await preview().getAttribute('data-mounted-contact-error'));
         assert.ok(error < .05, `${mount.id}/${body}/${facing}: fitting error ${error}`);
         assert.equal(await carried().count(), 2, 'each equipped hand weapon is rendered once across both depth passes');
+        const owner = body === 'selected' ? mount.id : body;
+        assert.deepEqual(await gripSources(), gripCatalogue.hands.filter(hand => hand.ownerId === owner).map(hand => hand.src).sort(),
+          'exactly the selected owner’s two closed hands must replace its open sprites');
         await preview().screenshot({ path: resolve(output, `${mount.id}-${body}-${facing === 1 ? 'right' : 'left'}.png`) });
-        check('Body, modular equipment and all seated contacts render', { mount: mount.id, body, facing, contactError: error });
+        check('Body, modular equipment and painted grip contacts render', { mount: mount.id, body, facing, contactError: error, gripOwner: owner });
       }
     }
     await page.locator('[data-mounted-body]').selectOption('selected');
@@ -122,6 +131,46 @@ try {
       assert.notEqual(await preview().getAttribute('data-mounted-frame'), first);
       await preview().screenshot({ path: resolve(output, `${mount.id}-${clip}.png`) });
       check('Real raster cycle advances while playing', { mount: mount.id, clip });
+    }
+    for (const clip of mount.clips.filter(item => !item.loop)) {
+      await page.locator(`[data-mounted-action-control="${clip.id}"]`).click();
+      const seen = new Set();
+      for (let index = 0; index < clip.frames.length; index++) {
+        assert.equal(await preview().getAttribute('data-mounted-action'), clip.id);
+        assert.equal(await preview().getAttribute('data-mounted-frame-index'), String(index));
+        seen.add(await preview().getAttribute('data-mounted-frame'));
+        assert.deepEqual(await waitImages(), []);
+        assert.ok(Number(await preview().getAttribute('data-mounted-contact-error')) < .05);
+        if (index === 2) await preview().screenshot({ path: resolve(output, `${mount.id}-${clip.id}-peak.png`) });
+        await page.locator('[data-mounted-next-frame]').click();
+      }
+      const held = await preview().getAttribute('data-mounted-frame');
+      await page.locator('[data-mounted-next-frame]').click();
+      assert.equal(await preview().getAttribute('data-mounted-frame'), held, 'a one-shot must hold its final authored image');
+      await preview().screenshot({ path: resolve(output, `${mount.id}-${clip.id}-last.png`) });
+      await page.locator(`[data-mounted-action-control="${clip.id}"]`).click();
+      assert.equal(await preview().getAttribute('data-mounted-frame-index'), '0', 'retrigger begins at the first pose');
+      await page.locator('[data-mounted-pause]').click();
+      await page.clock.runFor(800);
+      await page.locator('[data-mounted-pause]').click();
+      assert.equal(await preview().getAttribute('data-mounted-action'), 'run', 'one-shot returns to the queued gait');
+      check('Every one-shot frame is inspectable, holds at its end and restarts from its trigger',
+        { mount: mount.id, clip: clip.id, distinctFrames: seen.size });
+    }
+    if (mount.id === catalogue.mounts[0].id) {
+      assert.equal(await preview().getAttribute('data-mounted-action'), 'run');
+      const other = catalogue.mounts.find(item => item.id !== mount.id);
+      await page.locator('[data-mounted-select]').selectOption(other.id);
+      await waitImages();
+      assert.equal(await preview().getAttribute('data-mounted-action'), 'idle');
+      await page.locator('[data-mounted-action-control="attack"]').click();
+      await page.locator('[data-mounted-pause]').click();
+      await page.clock.runFor(800);
+      await page.locator('[data-mounted-pause]').click();
+      assert.equal(await preview().getAttribute('data-mounted-action'), 'idle', 'another mount cannot inherit the previous queued run');
+      await page.locator('[data-mounted-select]').selectOption(mount.id);
+      await waitImages();
+      check('Switching mounts clears a queued run before an attack returns to idle');
     }
     const heldFrame = await preview().getAttribute('data-mounted-frame');
     const heldSeat = await preview().getAttribute('data-mounted-seat');
@@ -141,6 +190,52 @@ try {
     assert.equal(Number(await preview().getAttribute('data-mounted-seat')), 1);
     check('Pause holds pose; mount and dismount reach their endpoints', { mount: mount.id });
   }
+  // Inspect the specific occlusions reported during the artistic review with a
+  // real shoulder cannon equipped, including the rhino's formerly floating knee.
+  await page.locator('[data-qa-carry="none"]').click();
+  for (const [id, action] of [['series02-rhino-rider', 'attack'], ['series02-biomech-rider', 'hurt']]) {
+    await page.locator(`[data-qa-rider="${id.includes('biomech') ? 'biomech' : 'rhino'}"]`).click();
+    await page.locator('[data-mounted-select]').selectOption(id);
+    await page.locator(`[data-mounted-action-control="${action}"]`).click();
+    await page.locator('[data-mounted-next-frame]').click();
+    await page.locator('[data-mounted-next-frame]').click();
+    await waitImages();
+    await preview().screenshot({ path: resolve(output, `${id}-${action}-clearance.png`) });
+    check('Captured corrected far knee and raised cannon at the actual action peak', { mount: id, action });
+  }
+  await page.locator('[data-qa-rider="rhino"]').click();
+  await page.locator('[data-mounted-select]').selectOption('series02-rhino-rider');
+  await page.locator('[data-qa-grip="remove-gloves"]').click();
+  await waitImages();
+  assert.equal(await paintedGrips().count(), 0);
+  assert.equal(await preview().locator('img[data-rig-slot="user-variant-hand-back"]').count(), 1);
+  assert.equal((await state()).appearance.userVariant.partOverrides['glove-back'], null);
+  await page.locator('[data-qa-grip="borrow-hands"]').click();
+  await waitImages();
+  assert.deepEqual(await gripSources(), gripCatalogue.hands.filter(hand => hand.ownerId === 'series02-biomech-rider').map(hand => hand.src).sort());
+  assert.ok(Number(await preview().getAttribute('data-mounted-contact-error')) < .05);
+  const savedHands = (await state()).appearance.userVariant;
+  await page.reload();
+  await waitImages();
+  assert.deepEqual((await state()).appearance.userVariant, savedHands);
+  assert.deepEqual(await gripSources(), gripCatalogue.hands.filter(hand => hand.ownerId === 'series02-biomech-rider').map(hand => hand.src).sort());
+  check('Glove removal and borrowed hand ownership survive a real save reload without restoring hidden equipment');
+  await page.locator('[data-mounted-pause]').click();
+  await page.locator('[data-qa-rider="rhino"]').click();
+  await waitImages();
+  let rejectGrip = true;
+  const unavailableGrip = '**' + gripCatalogue.hands.find(hand => hand.ownerId === 'series02-rhino-rider').src;
+  await page.route(unavailableGrip, route => rejectGrip ? route.abort('failed') : route.continue());
+  await page.reload();
+  await page.locator('[data-mounted-status="error"]').waitFor();
+  assert.equal((await state()).appearance.userVariant.variantId, 'series02-rhino-rider');
+  rejectGrip = false;
+  await page.locator('[data-mounted-retry]').click();
+  await waitImages();
+  assert.equal(await paintedGrips().count(), 2);
+  await page.unroute(unavailableGrip);
+  check('A missing hand asset displays a retry and restores the same equipped rider after recovery');
+  await page.locator('[data-mounted-pause]').click();
   for (const mount of catalogue.mounts) {
     await page.locator('[data-mounted-select]').selectOption(mount.id);
     await page.locator(`[data-qa-rider="${mount.id.includes('biomech') ? 'biomech' : 'rhino'}"]`).click();
@@ -159,6 +254,7 @@ try {
     }
   }
   await page.locator('[data-qa-carry="feral-disc"]').click();
+  await waitImages();
   const persistedCarry = await carryAssets();
   await page.reload();
   await waitImages();
@@ -166,8 +262,10 @@ try {
   check('Stowed model identity survives a real save reload');
   await page.locator('[data-mounted-pause]').click();
   await page.locator('[data-qa-carry="none"]').click();
+  await waitImages();
   assert.equal(await carried().count(), 0);
   await page.locator('[data-qa-carry="stick-disc"]').click();
+  await waitImages();
   assert.equal(await carried().count(), 2);
   check('Removing hand weapons removes their carry layers and re-equipping restores only the selected pair');
   await page.locator('[data-qa-remove-mask]').click();
@@ -338,19 +436,26 @@ try {
       await page.locator('[data-mounted-select]').selectOption(mount.id);
       await page.locator('[data-mounted-body]').selectOption('selected');
       if (Number(await preview().getAttribute('data-mounted-facing')) !== 1) await page.locator('[data-mounted-direction]').click();
-      await page.locator('[data-mounted-action-control="walk"]').click();
-      await waitImages();
-      const walk = mount.clips.find(clip => clip.id === 'walk');
-      const frames = resolve(output, 'rendered-frames', mount.id);
-      mkdirSync(frames, { recursive: true });
-      for (let index = 0; index < walk.frames.length; index++) {
-        await preview().screenshot({ path: resolve(frames, `frame-${String(index + 1).padStart(2, '0')}.png`), animations: 'disabled' });
-        await page.locator('[data-mounted-next-frame]').click();
+      for (const clip of mount.clips.filter(item => (process.env.MOUNT_QA_GIF_CLIPS ?? 'walk').split(',').includes(item.id))) {
+        await page.locator(`[data-mounted-action-control="${clip.id}"]`).click();
+        await waitImages();
+        // Gaits preserve elapsed time when selected. Start each evidence strip
+        // on its true authored frame 0, not on an arbitrary rotation of the cycle.
+        for (let step = 0; step < clip.frames.length && Number(await preview().getAttribute('data-mounted-frame-index')) !== 0; step++)
+          await page.locator('[data-mounted-next-frame]').click();
+        const frames = resolve(output, 'rendered-frames', mount.id, clip.id);
+        mkdirSync(frames, { recursive: true });
+        for (let index = 0; index < clip.frames.length; index++) {
+          assert.equal(await preview().getAttribute('data-mounted-frame-index'), String(index));
+          await preview().screenshot({ path: resolve(frames, `frame-${String(index + 1).padStart(2, '0')}.png`), animations: 'disabled' });
+          await page.locator('[data-mounted-next-frame]').click();
+        }
+        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(clip.fps), '-i', resolve(frames, 'frame-%02d.png'),
+          '-filter_complex', 'scale=560:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a',
+          '-loop', '0', resolve(output, `${mount.id}-mounted-${clip.id}.gif`)], { maxBuffer: 2 * 1024 * 1024 });
+        check('Captured sequence shows the production mount, rider and selected equipment', { mount: mount.id, clip: clip.id,
+          sourceLoop: clip.loop, reviewGifLoops: true, frames: clip.frames.length });
       }
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(walk.fps), '-i', resolve(frames, 'frame-%02d.png'),
-        '-filter_complex', 'scale=560:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a',
-        '-loop', '0', resolve(output, `${mount.id}-mounted-walk.gif`)], { maxBuffer: 2 * 1024 * 1024 });
-      check('Captured loop shows the production mount, rider and selected equipment', { mount: mount.id, frames: walk.frames.length });
     }
   }
   writeFileSync(resolve(output, 'report.json'), JSON.stringify({ status: 'PASS', checks, errors, missing: [...missing], sourceHashes,

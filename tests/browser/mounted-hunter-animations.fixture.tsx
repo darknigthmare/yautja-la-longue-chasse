@@ -84,6 +84,14 @@ function Fixture() {
       unlockedArmorIds: [...new Set([...save.inventory.unlockedArmorIds, "berserker" as const])],
     }, loadout: { ...save.loadout, armorId: weaponIds.includes("energy-rifle") ? "berserker" : "hunter", weaponIds }, appearance: { ...save.appearance,
       producedArsenalSelections: { ...save.appearance.producedArsenalSelections, ...selections } } });
+  const gripOverride = (borrow: boolean) => {
+    let appearance = save.appearance;
+    for (const side of ["back", "front"] as const) {
+      appearance = selectUserHunterPart(appearance, `glove-${side}`, null);
+      if (borrow) appearance = selectUserHunterPart(appearance, `hand-${side}`, `series02-biomech-rider-hand-${side}`);
+    }
+    persist({ ...save, appearance });
+  };
   const mount = save.mountsV153!.mounts.find(entry => entry.id === "kha_rha")!;
   return <main style={{ maxWidth: 820, margin: "0 auto" }}>
     <h1>Contrôle des montures et cavaliers modulaires</h1>
@@ -96,6 +104,8 @@ function Fixture() {
       <button type="button" data-qa-remove-mask onClick={() => persist({ ...save, appearance: selectUserHunterPart(save.appearance, "mask", null) })}>Retirer le biomask du cavalier</button>
       <button type="button" data-qa-rider="rhino" onClick={() => persist({ ...save, appearance: selectUserHunterVariant(save.appearance, "series02-rhino-rider") })}>Cavalier rhino</button>
       <button type="button" data-qa-rider="biomech" onClick={() => persist({ ...save, appearance: selectUserHunterVariant(save.appearance, "series02-biomech-rider") })}>Cavalier biomécanique</button>
+      <button type="button" data-qa-grip="remove-gloves" onClick={() => gripOverride(false)}>Retirer les gants pour contrôle</button>
+      <button type="button" data-qa-grip="borrow-hands" onClick={() => gripOverride(true)}>Essayer les mains biomécaniques</button>
       <button type="button" data-qa-carry="stick-disc" onClick={() => equip(["combistick", "smart-disc"], { combistick: "city-combistick", "smart-disc": "city-smart-disc" })}>Bâton City et disque</button>
       <button type="button" data-qa-carry="feral-disc" onClick={() => equip(["combistick", "smart-disc"], { combistick: "feral-combistick", "smart-disc": "city-smart-disc" })}>Bâton Feral et disque</button>
       <button type="button" data-qa-carry="bow-whip" onClick={() => equip(["yautja-bow", "whip"], { "yautja-bow": "yautja-bow-phg", whip: "dek-whip-neca" })}>Arc et fouet</button>

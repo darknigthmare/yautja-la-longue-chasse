@@ -28,7 +28,7 @@ RUNTIME = ROOT / "app/game/data/userHunterMountAnimations.json"
 MANIFEST = HERE / "manifest.json"
 ART_STATUS = "generated-unvalidated"
 ANCHOR_KEYS = ("ground", "saddle", "handBack", "handFront", "footBack", "footFront")
-CLIP_IDS = {"idle", "walk", "run", "hurt", "jump", "land"}
+CLIP_IDS = {"idle", "walk", "run", "attack", "hurt", "jump", "land"}
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 
@@ -368,7 +368,10 @@ def build(layout_path: Path, *, partial: bool = False) -> tuple[dict[Path, bytes
             clip_evidence["reviewAtlas"] = {"path": relative(atlas_path), "sha256": sha(atlas_data),
                                            "columns": len(full_frames), "rows": 1, "frameWidth": width, "frameHeight": height,
                                            "containsCompleteMount": True, "runtimeUsesSeparateFrames": True}
-            review_path = HERE / "review" / f"{mid}-{cid}-contacts.png"
+            # A refinement may keep prior review artifacts immutable while
+            # recording its corrected contacts in a new evidence directory.
+            review_directory = repo_path(clip["contactReviewDirectory"]) if clip.get("contactReviewDirectory") else HERE / "review"
+            review_path = review_directory / f"{mid}-{cid}-contacts.png"
             review_data = png_bytes(contact_review(full_frames, cid))
             outputs[review_path] = review_data
             clip_evidence["contactReview"] = {"path": relative(review_path), "sha256": sha(review_data)}
@@ -387,7 +390,8 @@ def build(layout_path: Path, *, partial: bool = False) -> tuple[dict[Path, bytes
                                    append_images=preview_frames[1:], optimize=False, disposal=2,
                                    duration=[round(data["durationMs"]) for _, data in full_frames],
                                    loop=0 if clip["loop"] else 1)
-            gif_path = HERE / "review" / f"{mid}-{cid}.gif"
+            preview_directory = repo_path(clip["previewDirectory"]) if clip.get("previewDirectory") else HERE / "review"
+            gif_path = preview_directory / f"{mid}-{cid}.gif"
             gif_data = gif_buffer.getvalue()
             require(Image.open(io.BytesIO(gif_data)).n_frames == len(full_frames),
                     f"{mid}/{cid}: GIF preview lost a source pose")

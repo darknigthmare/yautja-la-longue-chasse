@@ -39,20 +39,20 @@
                   "y": 369
                 },
                 "handBack": {
-                  "x": 326,
-                  "y": 356
-                },
-                "handFront": {
                   "x": 349,
                   "y": 351
                 },
+                "handFront": {
+                  "x": 326,
+                  "y": 356
+                },
                 "footBack": {
-                  "x": 347,
-                  "y": 491
+                  "x": 331,
+                  "y": 529
                 },
                 "footFront": {
-                  "x": 258,
-                  "y": 507
+                  "x": 239,
+                  "y": 535
                 }
               },
               "contactSource": "authored-interpreted",
@@ -74,20 +74,20 @@
                   "y": 362
                 },
                 "handBack": {
-                  "x": 326,
-                  "y": 349
-                },
-                "handFront": {
                   "x": 349,
                   "y": 344
                 },
+                "handFront": {
+                  "x": 326,
+                  "y": 349
+                },
                 "footBack": {
-                  "x": 347,
-                  "y": 484
+                  "x": 331,
+                  "y": 522
                 },
                 "footFront": {
-                  "x": 258,
-                  "y": 500
+                  "x": 239,
+                  "y": 528
                 }
               },
               "contactSource": "authored-interpreted",
@@ -109,20 +109,20 @@
                   "y": 354
                 },
                 "handBack": {
-                  "x": 326,
-                  "y": 341
-                },
-                "handFront": {
                   "x": 349,
                   "y": 336
                 },
+                "handFront": {
+                  "x": 326,
+                  "y": 341
+                },
                 "footBack": {
-                  "x": 347,
-                  "y": 476
+                  "x": 331,
+                  "y": 514
                 },
                 "footFront": {
-                  "x": 258,
-                  "y": 492
+                  "x": 239,
+                  "y": 520
                 }
               },
               "contactSource": "authored-interpreted",
@@ -144,20 +144,20 @@
                   "y": 360
                 },
                 "handBack": {
-                  "x": 326,
-                  "y": 347
-                },
-                "handFront": {
                   "x": 349,
                   "y": 342
                 },
+                "handFront": {
+                  "x": 326,
+                  "y": 347
+                },
                 "footBack": {
-                  "x": 347,
-                  "y": 482
+                  "x": 331,
+                  "y": 520
                 },
                 "footFront": {
-                  "x": 258,
-                  "y": 498
+                  "x": 239,
+                  "y": 526
                 }
               },
               "contactSource": "authored-interpreted",
@@ -179,20 +179,20 @@
                   "y": 366
                 },
                 "handBack": {
-                  "x": 326,
-                  "y": 353
-                },
-                "handFront": {
                   "x": 349,
                   "y": 348
                 },
+                "handFront": {
+                  "x": 326,
+                  "y": 353
+                },
                 "footBack": {
-                  "x": 347,
-                  "y": 488
+                  "x": 331,
+                  "y": 526
                 },
                 "footFront": {
-                  "x": 258,
-                  "y": 504
+                  "x": 239,
+                  "y": 532
                 }
               },
               "contactSource": "authored-interpreted",
@@ -214,20 +214,20 @@
                   "y": 374
                 },
                 "handBack": {
-                  "x": 326,
-                  "y": 361
-                },
-                "handFront": {
                   "x": 349,
                   "y": 356
                 },
+                "handFront": {
+                  "x": 326,
+                  "y": 361
+                },
                 "footBack": {
-                  "x": 347,
-                  "y": 496
+                  "x": 331,
+                  "y": 534
                 },
                 "footFront": {
-                  "x": 258,
-                  "y": 512
+                  "x": 239,
+                  "y": 540
                 }
               },
               "contactSource": "authored-interpreted",
@@ -256,20 +256,20 @@
                   "y": 367
                 },
                 "handBack": {
-                  "x": 326,
-                  "y": 354
-                },
-                "handFront": {
                   "x": 349,
                   "y": 349
                 },
+                "handFront": {
+                  "x": 326,
+                  "y": 354
+                },
                 "footBack": {
-                  "x": 347,
-                  "y": 489
+                  "x": 331,
+                  "y": 527
                 },
                 "footFront": {
-                  "x": 258,
-                  "y": 505
+                  "x": 239,
+                  "y": 533
                 }
               },
               "contactSource": "authored-interpreted",
@@ -291,20 +291,20 @@
                   "y": 371
                 },
                 "handBack": {
-                  "x": 327,
-                  "y": 358
-                },
-                "handFront": {
                   "x": 350,
                   "y": 353
                 },
+                "handFront": {
+                  "x": 327,
+                  "y": 358
+                },
                 "footBack": {
-                  "x": 348,
-                  "y": 493
+                  "x": 332,
+                  "y": 531
                 },
                 "footFront": {
-                  "x": 259,
-                  "y": 509
+                  "x": 240,
+                  "y": 537
                 }
               },
               "contactSource": "authored-interpreted",
@@ -326,20 +326,20 @@
                   "y": 361
                 },
                 "handBack": {
-                  "x": 327,
-                  "y": 348
-                },
-                "handFront": {
                   "x": 350,
                   "y": 343
                 },
+                "handFront": {
+                  "x": 327,
+                  "y": 348
+                },
                 "footBack": {
-                  "x": 348,
-                  "y": 483
+                  "x": 332,
+                  "y": 521
                 },
                 "footFront": {
-                  "x": 259,
-                  "y": 499
+                  "x": 240,
+                  "y": 527
                 }
               },
               "contactSource": "authored-interpreted",
@@ -361,20 +361,20 @@
                   "y": 365
                 },
                 "handBack": {
-                  "x": 329,
-                  "y": 352
-                },
-                "handFront": {
                   "x": 352,
                   "y": 347
                 },
+                "handFront": {
+                  "x": 329,
+                  "y": 352
+                },
                 "footBack": {
-                  "x": 350,
-                  "y": 487
+                  "x": 334,
+                  "y": 525
                 },
                 "footFront": {
-                  "x": 261,
-                  "y": 503
+                  "x": 242,
+                  "y": 531
                 }
               },
               "contactSource": "authored-interpreted",
@@ -396,20 +396,20 @@
                   "y": 374
                 },
                 "handBack": {
-                  "x": 330,
-                  "y": 361
-                },
-                "handFront": {
                   "x": 353,
                   "y": 356
                 },
+                "handFront": {
+                  "x": 330,
+                  "y": 361
+                },
                 "footBack": {
-                  "x": 351,
-                  "y": 496
+                  "x": 335,
+                  "y": 534
                 },
                 "footFront": {
-                  "x": 262,
-                  "y": 512
+                  "x": 243,
+                  "y": 540
                 }
               },
               "contactSource": "authored-interpreted",
@@ -431,20 +431,20 @@
                   "y": 372
                 },
                 "handBack": {
-                  "x": 328,
-                  "y": 359
-                },
-                "handFront": {
                   "x": 351,
                   "y": 354
                 },
+                "handFront": {
+                  "x": 328,
+                  "y": 359
+                },
                 "footBack": {
-                  "x": 349,
-                  "y": 494
+                  "x": 333,
+                  "y": 532
                 },
                 "footFront": {
-                  "x": 260,
-                  "y": 510
+                  "x": 241,
+                  "y": 538
                 }
               },
               "contactSource": "authored-interpreted",
@@ -473,20 +473,20 @@
                   "y": 385
                 },
                 "handBack": {
-                  "x": 326,
-                  "y": 372
-                },
-                "handFront": {
                   "x": 349,
                   "y": 367
                 },
+                "handFront": {
+                  "x": 326,
+                  "y": 372
+                },
                 "footBack": {
-                  "x": 347,
-                  "y": 507
+                  "x": 331,
+                  "y": 545
                 },
                 "footFront": {
-                  "x": 258,
-                  "y": 523
+                  "x": 239,
+                  "y": 551
                 }
               },
               "contactSource": "authored-interpreted",
@@ -508,20 +508,20 @@
                   "y": 385
                 },
                 "handBack": {
-                  "x": 321,
-                  "y": 372
-                },
-                "handFront": {
                   "x": 344,
                   "y": 367
                 },
+                "handFront": {
+                  "x": 321,
+                  "y": 372
+                },
                 "footBack": {
-                  "x": 342,
-                  "y": 507
+                  "x": 326,
+                  "y": 545
                 },
                 "footFront": {
-                  "x": 253,
-                  "y": 523
+                  "x": 234,
+                  "y": 551
                 }
               },
               "contactSource": "authored-interpreted",
@@ -543,20 +543,20 @@
                   "y": 374
                 },
                 "handBack": {
-                  "x": 318,
-                  "y": 361
-                },
-                "handFront": {
                   "x": 341,
                   "y": 356
                 },
+                "handFront": {
+                  "x": 318,
+                  "y": 361
+                },
                 "footBack": {
-                  "x": 339,
-                  "y": 496
+                  "x": 323,
+                  "y": 534
                 },
                 "footFront": {
-                  "x": 250,
-                  "y": 512
+                  "x": 231,
+                  "y": 540
                 }
               },
               "contactSource": "authored-interpreted",
@@ -578,20 +578,20 @@
                   "y": 377
                 },
                 "handBack": {
-                  "x": 318,
-                  "y": 364
-                },
-                "handFront": {
                   "x": 341,
                   "y": 359
                 },
+                "handFront": {
+                  "x": 318,
+                  "y": 364
+                },
                 "footBack": {
-                  "x": 339,
-                  "y": 499
+                  "x": 323,
+                  "y": 537
                 },
                 "footFront": {
-                  "x": 250,
-                  "y": 515
+                  "x": 231,
+                  "y": 543
                 }
               },
               "contactSource": "authored-interpreted",
@@ -613,20 +613,20 @@
                   "y": 387
                 },
                 "handBack": {
-                  "x": 317,
-                  "y": 374
-                },
-                "handFront": {
                   "x": 340,
                   "y": 369
                 },
+                "handFront": {
+                  "x": 317,
+                  "y": 374
+                },
                 "footBack": {
-                  "x": 338,
-                  "y": 509
+                  "x": 322,
+                  "y": 547
                 },
                 "footFront": {
-                  "x": 249,
-                  "y": 525
+                  "x": 230,
+                  "y": 553
                 }
               },
               "contactSource": "authored-interpreted",
@@ -648,32 +648,466 @@
                   "y": 389
                 },
                 "handBack": {
-                  "x": 318,
-                  "y": 376
-                },
-                "handFront": {
                   "x": 341,
                   "y": 371
                 },
+                "handFront": {
+                  "x": 318,
+                  "y": 376
+                },
                 "footBack": {
-                  "x": 339,
-                  "y": 511
+                  "x": 323,
+                  "y": 549
                 },
                 "footFront": {
-                  "x": 250,
-                  "y": 527
+                  "x": 231,
+                  "y": 555
                 }
               },
               "contactSource": "authored-interpreted",
               "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/run/frame-06-foreground.png"
             }
           ]
+        },
+        {
+          "id": "attack",
+          "loop": false,
+          "fps": 10,
+          "frames": [
+            {
+              "id": "frame-01",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-01.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 378
+                },
+                "handBack": {
+                  "x": 349,
+                  "y": 360
+                },
+                "handFront": {
+                  "x": 326,
+                  "y": 370
+                },
+                "footBack": {
+                  "x": 331,
+                  "y": 538
+                },
+                "footFront": {
+                  "x": 239,
+                  "y": 544
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-01-foreground.png"
+            },
+            {
+              "id": "frame-02",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-02.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 296,
+                  "y": 404
+                },
+                "handBack": {
+                  "x": 356,
+                  "y": 389
+                },
+                "handFront": {
+                  "x": 333,
+                  "y": 399
+                },
+                "footBack": {
+                  "x": 338,
+                  "y": 564
+                },
+                "footFront": {
+                  "x": 246,
+                  "y": 570
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-02-foreground.png"
+            },
+            {
+              "id": "frame-03",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-03.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 305,
+                  "y": 412
+                },
+                "handBack": {
+                  "x": 365,
+                  "y": 404
+                },
+                "handFront": {
+                  "x": 342,
+                  "y": 412
+                },
+                "footBack": {
+                  "x": 347,
+                  "y": 572
+                },
+                "footFront": {
+                  "x": 255,
+                  "y": 578
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-03-foreground.png"
+            },
+            {
+              "id": "frame-04",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-04.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 300,
+                  "y": 393
+                },
+                "handBack": {
+                  "x": 359,
+                  "y": 377
+                },
+                "handFront": {
+                  "x": 338,
+                  "y": 388
+                },
+                "footBack": {
+                  "x": 342,
+                  "y": 553
+                },
+                "footFront": {
+                  "x": 250,
+                  "y": 559
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-04-foreground.png"
+            },
+            {
+              "id": "frame-05",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-05.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 292,
+                  "y": 378
+                },
+                "handBack": {
+                  "x": 353,
+                  "y": 357
+                },
+                "handFront": {
+                  "x": 329,
+                  "y": 367
+                },
+                "footBack": {
+                  "x": 334,
+                  "y": 538
+                },
+                "footFront": {
+                  "x": 242,
+                  "y": 544
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-05-foreground.png"
+            },
+            {
+              "id": "frame-06",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-06.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 375
+                },
+                "handBack": {
+                  "x": 350,
+                  "y": 355
+                },
+                "handFront": {
+                  "x": 326,
+                  "y": 365
+                },
+                "footBack": {
+                  "x": 331,
+                  "y": 535
+                },
+                "footFront": {
+                  "x": 239,
+                  "y": 541
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/attack/frame-06-foreground.png"
+            }
+          ]
+        },
+        {
+          "id": "hurt",
+          "loop": false,
+          "fps": 10,
+          "frames": [
+            {
+              "id": "frame-01",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-01.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 371
+                },
+                "handBack": {
+                  "x": 347,
+                  "y": 351
+                },
+                "handFront": {
+                  "x": 326,
+                  "y": 360
+                },
+                "footBack": {
+                  "x": 331,
+                  "y": 531
+                },
+                "footFront": {
+                  "x": 239,
+                  "y": 537
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-01-foreground.png"
+            },
+            {
+              "id": "frame-02",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-02.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 285,
+                  "y": 361
+                },
+                "handBack": {
+                  "x": 345,
+                  "y": 332
+                },
+                "handFront": {
+                  "x": 322,
+                  "y": 346
+                },
+                "footBack": {
+                  "x": 327,
+                  "y": 521
+                },
+                "footFront": {
+                  "x": 235,
+                  "y": 527
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-02-foreground.png"
+            },
+            {
+              "id": "frame-03",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-03.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 282,
+                  "y": 403
+                },
+                "handBack": {
+                  "x": 341,
+                  "y": 379
+                },
+                "handFront": {
+                  "x": 319,
+                  "y": 396
+                },
+                "footBack": {
+                  "x": 324,
+                  "y": 563
+                },
+                "footFront": {
+                  "x": 232,
+                  "y": 569
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-03-foreground.png"
+            },
+            {
+              "id": "frame-04",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-04.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 285,
+                  "y": 399
+                },
+                "handBack": {
+                  "x": 343,
+                  "y": 376
+                },
+                "handFront": {
+                  "x": 322,
+                  "y": 391
+                },
+                "footBack": {
+                  "x": 327,
+                  "y": 559
+                },
+                "footFront": {
+                  "x": 235,
+                  "y": 565
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-04-foreground.png"
+            },
+            {
+              "id": "frame-05",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-05.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 287,
+                  "y": 377
+                },
+                "handBack": {
+                  "x": 345,
+                  "y": 359
+                },
+                "handFront": {
+                  "x": 324,
+                  "y": 369
+                },
+                "footBack": {
+                  "x": 329,
+                  "y": 537
+                },
+                "footFront": {
+                  "x": 237,
+                  "y": 543
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-05-foreground.png"
+            },
+            {
+              "id": "frame-06",
+              "src": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-06.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 289,
+                  "y": 374
+                },
+                "handBack": {
+                  "x": 347,
+                  "y": 355
+                },
+                "handFront": {
+                  "x": 326,
+                  "y": 363
+                },
+                "footBack": {
+                  "x": 331,
+                  "y": 534
+                },
+                "footFront": {
+                  "x": 239,
+                  "y": 540
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-rhino-rider/mount-animations/hurt/frame-06-foreground.png"
+            }
+          ]
         }
       ],
       "contentBounds": {
-        "x": 70,
+        "x": 65,
         "y": 258,
-        "width": 467,
+        "width": 513,
         "height": 479
       }
     },
@@ -714,12 +1148,12 @@
                   "y": 453
                 },
                 "handBack": {
-                  "x": 311,
-                  "y": 435
-                },
-                "handFront": {
                   "x": 323,
                   "y": 426
+                },
+                "handFront": {
+                  "x": 311,
+                  "y": 435
                 },
                 "footBack": {
                   "x": 296,
@@ -749,12 +1183,12 @@
                   "y": 451
                 },
                 "handBack": {
-                  "x": 314,
-                  "y": 433
-                },
-                "handFront": {
                   "x": 326,
                   "y": 424
+                },
+                "handFront": {
+                  "x": 314,
+                  "y": 433
                 },
                 "footBack": {
                   "x": 301,
@@ -784,12 +1218,12 @@
                   "y": 445
                 },
                 "handBack": {
-                  "x": 318,
-                  "y": 427
-                },
-                "handFront": {
                   "x": 330,
                   "y": 418
+                },
+                "handFront": {
+                  "x": 318,
+                  "y": 427
                 },
                 "footBack": {
                   "x": 303,
@@ -819,12 +1253,12 @@
                   "y": 448
                 },
                 "handBack": {
-                  "x": 317,
-                  "y": 430
-                },
-                "handFront": {
                   "x": 329,
                   "y": 421
+                },
+                "handFront": {
+                  "x": 317,
+                  "y": 430
                 },
                 "footBack": {
                   "x": 309,
@@ -854,12 +1288,12 @@
                   "y": 462
                 },
                 "handBack": {
-                  "x": 316,
-                  "y": 444
-                },
-                "handFront": {
                   "x": 328,
                   "y": 435
+                },
+                "handFront": {
+                  "x": 316,
+                  "y": 444
                 },
                 "footBack": {
                   "x": 298,
@@ -889,12 +1323,12 @@
                   "y": 463
                 },
                 "handBack": {
-                  "x": 315,
-                  "y": 445
-                },
-                "handFront": {
                   "x": 327,
                   "y": 436
+                },
+                "handFront": {
+                  "x": 315,
+                  "y": 445
                 },
                 "footBack": {
                   "x": 295,
@@ -931,12 +1365,12 @@
                   "y": 451
                 },
                 "handBack": {
-                  "x": 320,
-                  "y": 433
-                },
-                "handFront": {
                   "x": 332,
                   "y": 424
+                },
+                "handFront": {
+                  "x": 320,
+                  "y": 433
                 },
                 "footBack": {
                   "x": 308,
@@ -966,12 +1400,12 @@
                   "y": 450
                 },
                 "handBack": {
-                  "x": 319,
-                  "y": 432
-                },
-                "handFront": {
                   "x": 331,
                   "y": 423
+                },
+                "handFront": {
+                  "x": 319,
+                  "y": 432
                 },
                 "footBack": {
                   "x": 309,
@@ -1001,12 +1435,12 @@
                   "y": 448
                 },
                 "handBack": {
-                  "x": 321,
-                  "y": 430
-                },
-                "handFront": {
                   "x": 333,
                   "y": 421
+                },
+                "handFront": {
+                  "x": 321,
+                  "y": 430
                 },
                 "footBack": {
                   "x": 311,
@@ -1036,12 +1470,12 @@
                   "y": 449
                 },
                 "handBack": {
-                  "x": 318,
-                  "y": 431
-                },
-                "handFront": {
                   "x": 330,
                   "y": 422
+                },
+                "handFront": {
+                  "x": 318,
+                  "y": 431
                 },
                 "footBack": {
                   "x": 311,
@@ -1071,12 +1505,12 @@
                   "y": 452
                 },
                 "handBack": {
-                  "x": 319,
-                  "y": 434
-                },
-                "handFront": {
                   "x": 331,
                   "y": 425
+                },
+                "handFront": {
+                  "x": 319,
+                  "y": 434
                 },
                 "footBack": {
                   "x": 306,
@@ -1106,12 +1540,12 @@
                   "y": 450
                 },
                 "handBack": {
-                  "x": 320,
-                  "y": 432
-                },
-                "handFront": {
                   "x": 332,
                   "y": 423
+                },
+                "handFront": {
+                  "x": 320,
+                  "y": 432
                 },
                 "footBack": {
                   "x": 310,
@@ -1148,12 +1582,12 @@
                   "y": 455
                 },
                 "handBack": {
-                  "x": 311,
-                  "y": 437
-                },
-                "handFront": {
                   "x": 323,
                   "y": 428
+                },
+                "handFront": {
+                  "x": 311,
+                  "y": 437
                 },
                 "footBack": {
                   "x": 294,
@@ -1183,12 +1617,12 @@
                   "y": 460
                 },
                 "handBack": {
-                  "x": 315,
-                  "y": 442
-                },
-                "handFront": {
                   "x": 327,
                   "y": 433
+                },
+                "handFront": {
+                  "x": 315,
+                  "y": 442
                 },
                 "footBack": {
                   "x": 291,
@@ -1218,12 +1652,12 @@
                   "y": 452
                 },
                 "handBack": {
-                  "x": 313,
-                  "y": 434
-                },
-                "handFront": {
                   "x": 325,
                   "y": 425
+                },
+                "handFront": {
+                  "x": 313,
+                  "y": 434
                 },
                 "footBack": {
                   "x": 293,
@@ -1253,12 +1687,12 @@
                   "y": 436
                 },
                 "handBack": {
-                  "x": 310,
-                  "y": 418
-                },
-                "handFront": {
                   "x": 322,
                   "y": 409
+                },
+                "handFront": {
+                  "x": 310,
+                  "y": 418
                 },
                 "footBack": {
                   "x": 290,
@@ -1288,12 +1722,12 @@
                   "y": 451
                 },
                 "handBack": {
-                  "x": 307,
-                  "y": 433
-                },
-                "handFront": {
                   "x": 319,
                   "y": 424
+                },
+                "handFront": {
+                  "x": 307,
+                  "y": 433
                 },
                 "footBack": {
                   "x": 292,
@@ -1323,12 +1757,12 @@
                   "y": 461
                 },
                 "handBack": {
-                  "x": 311,
-                  "y": 443
-                },
-                "handFront": {
                   "x": 323,
                   "y": 434
+                },
+                "handFront": {
+                  "x": 311,
+                  "y": 443
                 },
                 "footBack": {
                   "x": 290,
@@ -1343,12 +1777,446 @@
               "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/run/frame-06-foreground.png"
             }
           ]
+        },
+        {
+          "id": "attack",
+          "loop": false,
+          "fps": 10,
+          "frames": [
+            {
+              "id": "frame-01",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-01.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 275,
+                  "y": 463
+                },
+                "handBack": {
+                  "x": 323,
+                  "y": 436
+                },
+                "handFront": {
+                  "x": 311,
+                  "y": 445
+                },
+                "footBack": {
+                  "x": 309,
+                  "y": 593
+                },
+                "footFront": {
+                  "x": 257,
+                  "y": 593
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-01-foreground.png"
+            },
+            {
+              "id": "frame-02",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-02.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 282,
+                  "y": 472
+                },
+                "handBack": {
+                  "x": 330,
+                  "y": 445
+                },
+                "handFront": {
+                  "x": 318,
+                  "y": 454
+                },
+                "footBack": {
+                  "x": 307,
+                  "y": 599
+                },
+                "footFront": {
+                  "x": 250,
+                  "y": 598
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-02-foreground.png"
+            },
+            {
+              "id": "frame-03",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-03.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 291,
+                  "y": 472
+                },
+                "handBack": {
+                  "x": 339,
+                  "y": 445
+                },
+                "handFront": {
+                  "x": 327,
+                  "y": 454
+                },
+                "footBack": {
+                  "x": 302,
+                  "y": 597
+                },
+                "footFront": {
+                  "x": 248,
+                  "y": 596
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-03-foreground.png"
+            },
+            {
+              "id": "frame-04",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-04.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 284,
+                  "y": 465
+                },
+                "handBack": {
+                  "x": 332,
+                  "y": 438
+                },
+                "handFront": {
+                  "x": 320,
+                  "y": 447
+                },
+                "footBack": {
+                  "x": 314,
+                  "y": 597
+                },
+                "footFront": {
+                  "x": 260,
+                  "y": 598
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-04-foreground.png"
+            },
+            {
+              "id": "frame-05",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-05.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 278,
+                  "y": 461
+                },
+                "handBack": {
+                  "x": 326,
+                  "y": 434
+                },
+                "handFront": {
+                  "x": 314,
+                  "y": 443
+                },
+                "footBack": {
+                  "x": 313,
+                  "y": 590
+                },
+                "footFront": {
+                  "x": 256,
+                  "y": 591
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-05-foreground.png"
+            },
+            {
+              "id": "frame-06",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-06.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 275,
+                  "y": 452
+                },
+                "handBack": {
+                  "x": 323,
+                  "y": 425
+                },
+                "handFront": {
+                  "x": 311,
+                  "y": 434
+                },
+                "footBack": {
+                  "x": 307,
+                  "y": 583
+                },
+                "footFront": {
+                  "x": 249,
+                  "y": 584
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/attack/frame-06-foreground.png"
+            }
+          ]
+        },
+        {
+          "id": "hurt",
+          "loop": false,
+          "fps": 10,
+          "frames": [
+            {
+              "id": "frame-01",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-01.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 275,
+                  "y": 458
+                },
+                "handBack": {
+                  "x": 323,
+                  "y": 431
+                },
+                "handFront": {
+                  "x": 311,
+                  "y": 440
+                },
+                "footBack": {
+                  "x": 301,
+                  "y": 593
+                },
+                "footFront": {
+                  "x": 244,
+                  "y": 591
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-01-foreground.png"
+            },
+            {
+              "id": "frame-02",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-02.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 271,
+                  "y": 456
+                },
+                "handBack": {
+                  "x": 319,
+                  "y": 429
+                },
+                "handFront": {
+                  "x": 307,
+                  "y": 438
+                },
+                "footBack": {
+                  "x": 293,
+                  "y": 590
+                },
+                "footFront": {
+                  "x": 239,
+                  "y": 586
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-02-foreground.png"
+            },
+            {
+              "id": "frame-03",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-03.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 267,
+                  "y": 457
+                },
+                "handBack": {
+                  "x": 315,
+                  "y": 430
+                },
+                "handFront": {
+                  "x": 303,
+                  "y": 439
+                },
+                "footBack": {
+                  "x": 292,
+                  "y": 591
+                },
+                "footFront": {
+                  "x": 236,
+                  "y": 591
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-03-foreground.png"
+            },
+            {
+              "id": "frame-04",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-04.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 270,
+                  "y": 453
+                },
+                "handBack": {
+                  "x": 318,
+                  "y": 426
+                },
+                "handFront": {
+                  "x": 306,
+                  "y": 435
+                },
+                "footBack": {
+                  "x": 294,
+                  "y": 589
+                },
+                "footFront": {
+                  "x": 240,
+                  "y": 588
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-04-foreground.png"
+            },
+            {
+              "id": "frame-05",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-05.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 273,
+                  "y": 455
+                },
+                "handBack": {
+                  "x": 321,
+                  "y": 428
+                },
+                "handFront": {
+                  "x": 309,
+                  "y": 437
+                },
+                "footBack": {
+                  "x": 301,
+                  "y": 592
+                },
+                "footFront": {
+                  "x": 245,
+                  "y": 591
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-05-foreground.png"
+            },
+            {
+              "id": "frame-06",
+              "src": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-06.png",
+              "width": 640,
+              "height": 768,
+              "durationMs": 100.0,
+              "anchors": {
+                "ground": {
+                  "x": 320,
+                  "y": 736
+                },
+                "saddle": {
+                  "x": 275,
+                  "y": 454
+                },
+                "handBack": {
+                  "x": 323,
+                  "y": 427
+                },
+                "handFront": {
+                  "x": 311,
+                  "y": 436
+                },
+                "footBack": {
+                  "x": 307,
+                  "y": 590
+                },
+                "footFront": {
+                  "x": 246,
+                  "y": 589
+                }
+              },
+              "contactSource": "authored-interpreted",
+              "foregroundSrc": "/assets/user-variants/series02-biomech-rider/mount-animations/hurt/frame-06-foreground.png"
+            }
+          ]
         }
       ],
       "contentBounds": {
         "x": 31,
         "y": 247,
-        "width": 507,
+        "width": 549,
         "height": 490
       }
     }

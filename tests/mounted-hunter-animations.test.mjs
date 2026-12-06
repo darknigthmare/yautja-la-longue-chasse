@@ -80,12 +80,13 @@ test('left-facing rider is the exact reflection and retains the near/far identit
     assert.ok(Math.abs(left.contacts[key].y - right.contacts[key].y) < 1e-8);
   }
   for (const bone of m.HUNTER_RIG_BONE_ORDER) {
-    assert.equal(Number(m.hunterMountedBoneVisible(bone, 'far')) + Number(m.hunterMountedBoneVisible(bone, 'near')), 1);
+    assert.equal(Number(m.hunterMountedBoneVisible(bone, 'far')) + Number(m.hunterMountedBoneVisible(bone, 'near')) + Number(m.hunterMountedBoneVisible(bone, 'grip')), 1);
     assert.equal(m.hunterMountedBoneVisible(bone, 'all'), true);
   }
-  assert.equal(m.hunterMountedBoneVisible('footBack', 'far'), true, 'the rhino body occludes its far foot');
-  assert.equal(m.hunterMountedBoneVisible('footBack', 'near', true), true, 'the biomechanical far stirrup shows its boot');
-  assert.equal(m.hunterMountedBoneVisible('footBack', 'far', true), false, 'the visible boot must not be duplicated behind the mount');
+  assert.equal(m.MOUNTED_CONTACT_BONES.footFront, 'footBack', 'the visible left-source leg reaches the near flank');
+  assert.equal(m.hunterMountedBoneVisible('footFront', 'far'), true, 'the opposite complete leg remains behind the mount');
+  assert.equal(m.hunterMountedBoneVisible('footBack', 'near'), true, 'the near foot is rendered with its complete near leg');
+  assert.equal(m.hunterMountedBoneVisible('handBack', 'grip'), true, 'the near hand sits over the saddle rim');
 });
 
 test('user anatomy lengths and equipment overrides survive mounted retargeting exactly once', () => {
@@ -116,30 +117,82 @@ test('unreachable anchors report a fitting error without stretching anatomical s
   assert.ok(Math.abs(length - Math.hypot(24, 35)) < 1e-8);
 });
 
-test('a borrowed foot puts its actual opaque sole pixel on the contact using its source-owner bind', async () => {
-  let selected = m.selectUserHunterVariant(appearance, 'series02-rhino-rider');
-  selected = m.selectUserHunterPart(selected, 'foot-armor-front', null);
-  selected = m.selectUserHunterPart(selected, 'foot-front', 'series02-biomech-rider-foot-front');
-  const preserved = JSON.stringify(selected);
-  const posed = solve({ appearance: selected });
-  const layer = m.userHunterVariantLayers(selected, posed.frame).find(layer => layer.part.id === 'series02-biomech-rider-foot-front');
-  assert.ok(layer, 'the selected borrowed anatomy is really rendered');
-  const { data, info } = await sharp(root + 'public' + layer.part.src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  let row = info.height - 1, xs = [];
-  while (row >= 0) {
-    xs = [];
-    for (let x = 0; x < info.width; x++) if (data[(row * info.width + x) * 4 + 3] > 64) xs.push(x);
-    if (xs.length) break;
-    row--;
+test('borrowed near and far feet put their actual opaque sole pixels on the contacts using their source-owner bind', async () => {
+  for (const [side, contact] of [['back', 'footFront'], ['front', 'footBack']]) {
+    let selected = m.selectUserHunterVariant(appearance, 'series02-rhino-rider');
+    selected = m.selectUserHunterPart(selected, `foot-armor-${side}`, null);
+    selected = m.selectUserHunterPart(selected, `foot-${side}`, `series02-biomech-rider-foot-${side}`);
+    const preserved = JSON.stringify(selected);
+    const posed = solve({ appearance: selected });
+    const layer = m.userHunterVariantLayers(selected, posed.frame).find(layer => layer.part.id === `series02-biomech-rider-foot-${side}`);
+    assert.ok(layer, 'the selected borrowed anatomy is really rendered');
+    const { data, info } = await sharp(root + 'public' + layer.part.src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    let row = info.height - 1, xs = [];
+    while (row >= 0) {
+      xs = [];
+      for (let x = 0; x < info.width; x++) if (data[(row * info.width + x) * 4 + 3] > 64) xs.push(x);
+      if (xs.length) break;
+      row--;
+    }
+    assert.ok(xs.length);
+    const p = layer.part.placement;
+    const pixel = { x: p.x + (xs[Math.floor(xs.length / 2)] + .5) / info.width * p.width,
+      y: p.y + (row + .5) / info.height * p.height };
+    const paintedContact = m.transformPoint(layer.matrix, pixel);
+    assert.ok(distance(paintedContact, posed.targets[contact]) < .001,
+      `Borrowed ${side} foot alpha pixel is ${distance(paintedContact, posed.targets[contact])} pixels from its support`);
+    assert.equal(JSON.stringify(selected), preserved, 'inspection cannot rewrite the chosen body or its overrides');
   }
-  assert.ok(xs.length);
-  const p = layer.part.placement;
-  const pixel = { x: p.x + (xs[Math.floor(xs.length / 2)] + .5) / info.width * p.width,
-    y: p.y + (row + .5) / info.height * p.height };
-  const paintedContact = m.transformPoint(layer.matrix, pixel);
-  assert.ok(distance(paintedContact, posed.targets.footFront) < .001,
-    `Borrowed foot alpha pixel is ${distance(paintedContact, posed.targets.footFront)} pixels from the stirrup`);
-  assert.equal(JSON.stringify(selected), preserved, 'inspection cannot rewrite the chosen body or its overrides');
+});
+
+test('rhino near calves descend along the flank instead of folding inward beneath the saddle', () => {
+  const mount = m.USER_HUNTER_MOUNT_ANIMATIONS.find(item => item.id === 'series02-rhino-rider');
+  const riders = [...['classic', 'elder', 'super', 'feral', 'huntress', 'young'].map(bodyMorphId => ({ ...appearance, bodyMorphId })),
+    ...m.USER_HUNTER_VARIANTS.map(variant => m.selectUserHunterVariant(appearance, variant.id))];
+  for (const current of riders) for (const clip of mount.clips) for (const frame of clip.frames) {
+    const pose = m.solveMountedHunterPose({ appearance: current, anchors: frame.anchors, riderScale: mount.riderScale,
+      canvasWidth: mount.frameWidth, action: clip.id });
+    const hip = pose.frame.bones.legBackUpper, knee = pose.frame.bones.legBackLower, ankle = pose.frame.bones.footBack;
+    assert.ok(knee.f > hip.f && ankle.f > knee.f, 'near knee and ankle descend in source space');
+    const tibiaSlant = Math.abs(Math.atan2(ankle.e - knee.e, ankle.f - knee.f));
+    assert.ok(tibiaSlant < .62, `calf folded too far inward: ${tibiaSlant * 180 / Math.PI} degrees`);
+  }
+});
+
+test('the rhino far kneecap is occluded by real mount pixels throughout every authored action', async () => {
+  const mount = m.USER_HUNTER_MOUNT_ANIMATIONS.find(item => item.id === 'series02-rhino-rider');
+  const current = m.selectUserHunterVariant(appearance, mount.id);
+  const knee = m.userHunterVariantParts(current).find(part => part.slot === 'knee-front');
+  const painted = await sharp(root + 'public' + knee.src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (const clip of mount.clips) for (const [index, frame] of clip.frames.entries()) {
+    const pose = m.solveMountedHunterPose({ appearance: current, anchors: frame.anchors, riderScale: mount.riderScale,
+      canvasWidth: mount.frameWidth, action: clip.id, phase: index / clip.frames.length });
+    const layer = m.userHunterVariantLayers(current, pose.frame).find(layer => layer.part.id === knee.id);
+    const raster = await sharp(root + 'public' + frame.src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    let exposed = 0;
+    for (let y = 0; y < painted.info.height; y++) for (let x = 0; x < painted.info.width; x++) {
+      if (painted.data[(y * painted.info.width + x) * 4 + 3] < 128) continue;
+      const point = m.transformPoint(layer.matrix, {
+        x: knee.placement.x + (x + .5) / painted.info.width * knee.placement.width,
+        y: knee.placement.y + (y + .5) / painted.info.height * knee.placement.height,
+      });
+      const xx = Math.floor(point.x), yy = Math.floor(point.y);
+      if (xx < 0 || xx >= raster.info.width || yy < 0 || yy >= raster.info.height
+        || raster.data[(yy * raster.info.width + xx) * 4 + 3] < 128) exposed++;
+    }
+    assert.equal(exposed, 0, `${clip.id}/${frame.id}: ${exposed} painted knee pixels float beyond the mount silhouette`);
+  }
+});
+
+test('the mounted cannon stays above the crest while its rigid shoulder supports follow the torso', () => {
+  for (const action of ['idle', 'walk', 'run', 'attack', 'hurt']) for (const phase of [0, .3, .5, .8]) {
+    const pose = solve({ action, phase, hurtAmount: action === 'hurt' ? Math.sin(phase * Math.PI) : 0 });
+    const yoke = pose.frame.bones.casterYoke;
+    assert.ok(Math.abs(Math.atan2(yoke.b, yoke.a) + .6) < 1e-8, 'the yoke compensates torso lean');
+    for (const bone of ['casterShoulderMount', 'casterUpperArm', 'casterLowerArm']) {
+      assert.equal(pose.frame.localMatrices[bone].b, 0, 'the unarticulated support links cannot detach');
+    }
+  }
 });
 
 test('mount/dismount reversal is continuous and pause advances neither phase nor seat', () => {
@@ -163,6 +216,16 @@ test('mount/dismount reversal is continuous and pause advances neither phase nor
   assert.equal(m.userMountGaitFromSpeed(-35, 100), 'walk');
 });
 
+test('dismounted stance retains source left and right feet instead of crossing the legs', () => {
+  for (const facing of [1, -1]) {
+    const posed = solve({ seatAmount: 0, facing });
+    const leftSourceFoot = posed.frame.bones.footBack, rightSourceFoot = posed.frame.bones.footFront;
+    assert.ok((rightSourceFoot.e - leftSourceFoot.e) * facing > 20);
+    assert.ok(Math.abs(posed.contacts.footFront.y - anchors.ground.y) < .001);
+    assert.ok(Math.abs(posed.contacts.footBack.y - anchors.ground.y) < .001);
+  }
+});
+
 test('visual-only appearance survives normalization while the original unpainted shape stays compatible', () => {
   const original = { coat: null, marking: 'none', harness: null };
   assert.deepEqual(m.normalizeAnimalAppearance(original), original);
@@ -180,9 +243,10 @@ test('the shared renderer splits native and modular rider parts without losing o
     const pose = solve({ appearance: current });
     const slots = pass => [...renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance: current, armorId: 'hunter',
       weaponIds: [], gearIds: [], rigFrame: pose.frame, layerVisibility: pass })).matchAll(/data-rig-slot="([^"]+)"/g)].map(match => match[1]).sort();
-    const all = slots('all'), far = slots('far'), near = slots('near');
-    assert.deepEqual([...far, ...near].sort(), all);
-    assert.ok(far.some(slot => slot.includes('back')));
+    const all = slots('all'), far = slots('far'), near = slots('near'), grip = slots('grip');
+    assert.deepEqual([...far, ...near, ...grip].sort(), all);
+    assert.ok(far.some(slot => slot.includes('front')));
+    assert.ok(grip.some(slot => slot.includes('hand')));
     assert.ok(near.some(slot => slot.includes('head')));
   }
 });

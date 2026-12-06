@@ -26,7 +26,7 @@ import {mountAppearanceArt} from './mountAppearanceArt';
 import type {AnimalAppearance} from './systems/animalAppearance';
 import type {ArmorId,GearId,HunterAppearance,WeaponId} from './types';
 import MountedHunterPreview,{useMountedReducedMotion} from './MountedHunterPreview';
-import {mountedCompositionBounds,userHunterMountAnimation,userMountGaitFromSpeed} from './userHunterMountAnimations';
+import {mountedActionDuration,mountedCompositionBounds,userHunterMountAnimation,userMountGaitFromSpeed} from './userHunterMountAnimations';
 import {MountRideTransitionV156,type MountRideFinishV156} from './systems/mobility/mountRideTransitionV156';
 import styles from './MobilityGarage.module.css';
 const actionControls:Partial<Record<ControlActionId,MobilityControl>>={
@@ -61,9 +61,14 @@ export default function MountRidingYardV156(props:Props){
  const visualBounds=visualMount?mountedCompositionBounds(visualMount,visualFacing):null;
  const visualScale=visualBounds?150/visualBounds.height:1;
  const visualGait=userMountGaitFromSpeed(course.speed,mobilityStats(active.mountId,emptyMobilityLevels(),100-course.injury,0).speed);
- const visualHurt=course.hitCooldown>0?Math.sin(Math.min(1,course.hitCooldown/.7)*Math.PI):0;
- const visualAction=rider.phase==='mounting'?'mount':rider.phase==='dismounting'?'dismount':rider.phase==='grounded'?'dismount':visualHurt>0?'hurt':visualGait;
- const visualCycleMs=reducedMotion||rider.moving||rider.phase==='grounded'?0:course.tick*COURSE_STEP*1000;
+ // The existing 700 ms impact cooldown starts on the impact tick; the drawn
+ // reaction starts at its first image while ride transitions retain priority.
+ const impactElapsedMs=Math.max(0,(.7-course.hitCooldown)*1000);
+ const impactDuration=visualMount?mountedActionDuration(visualMount,'hurt'):450;
+ const reacting=course.hitCooldown>0&&impactElapsedMs<impactDuration;
+ const visualHurt=reacting?Math.sin(Math.min(1,impactElapsedMs/impactDuration)*Math.PI):0;
+ const visualAction=rider.phase==='mounting'?'mount':rider.phase==='dismounting'?'dismount':rider.phase==='grounded'?'dismount':reacting?'hurt':visualGait;
+ const visualCycleMs=reducedMotion||rider.moving||rider.phase==='grounded'?0:reacting?impactElapsedMs:course.tick*COURSE_STEP*1000;
  const flight=terrain?.kind==='flight'?terrain:null;
  const burrow=terrain?.kind==='burrow'?terrain:null;
  const terrainLayout=mountTerrainForIdXVIII(active.arena);

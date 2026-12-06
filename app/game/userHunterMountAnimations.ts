@@ -1,7 +1,9 @@
 import manifest from "./data/userHunterMountAnimations.json";
 import type { RigPoint } from "./hunterRig";
 
-export const USER_MOUNT_CLIP_IDS = ["idle", "walk", "run"] as const;
+export const USER_MOUNT_GAIT_IDS = ["idle", "walk", "run"] as const;
+export type UserMountGaitId = typeof USER_MOUNT_GAIT_IDS[number];
+export const USER_MOUNT_CLIP_IDS = [...USER_MOUNT_GAIT_IDS, "attack", "hurt"] as const;
 export type UserMountClipId = typeof USER_MOUNT_CLIP_IDS[number];
 export const USER_MOUNT_CONTACTS = ["ground", "saddle", "handBack", "handFront", "footBack", "footFront"] as const;
 export type UserMountContact = typeof USER_MOUNT_CONTACTS[number];
@@ -86,7 +88,9 @@ export function compileUserHunterMountAnimations(raw: unknown): readonly UserMou
       clipIds.add(String(clip.id));
       clips.push(Object.freeze({ id: clip.id as UserMountClipId, loop: clip.loop, fps: clip.fps, frames: Object.freeze(frames) }));
     }
-    if (invalid || !USER_MOUNT_CLIP_IDS.every(id => clipIds.has(id))) continue;
+    // Older packs retain their three locomotion cycles. Authored actions are
+    // optional, but a malformed supplied action still invalidates the pack.
+    if (invalid || !USER_MOUNT_GAIT_IDS.every(id => clipIds.has(id))) continue;
     seen.add(value.id);
     mounts.push(Object.freeze({ id: value.id, name: value.name, fidelityNote: value.fidelityNote,
       sourceFacing: value.sourceFacing as "left" | "right", frameWidth: width, frameHeight: height, riderScale: value.riderScale,
@@ -159,14 +163,23 @@ export function sampleUserMountAnimation(mount: UserMountAnimation, clipId: User
 }
 
 /** Existing ride speed drives visual gait; this never changes movement or grants a new species. */
-export function userMountGaitFromSpeed(speed: number, cruiseSpeed: number): UserMountClipId {
+export function userMountGaitFromSpeed(speed: number, cruiseSpeed: number): UserMountGaitId {
   if (!Number.isFinite(speed) || Math.abs(speed) < 3) return "idle";
   return Math.abs(speed) > Math.max(3, cruiseSpeed) * 1.08 ? "run" : "walk";
 }
 
-export type MountedRiderAction = UserMountClipId | "mount" | "dismount" | "hurt";
+export type MountedRiderAction = UserMountClipId | "mount" | "dismount";
 export const MOUNTED_RIDER_TRANSITION_MS = 1100;
 export const MOUNTED_RIDER_HURT_MS = 450;
+/** Action time starts at its trigger; locomotion keeps its continuous clock. */
+export const mountedActionIsOneShot = (action: MountedRiderAction): boolean => action === "attack" || action === "hurt";
+export function mountedActionClipId(mount: UserMountAnimation, action: MountedRiderAction): UserMountClipId {
+  return mount.clips.find(clip => clip.id === action)?.id ?? "idle";
+}
+export function mountedActionDuration(mount: UserMountAnimation, action: MountedRiderAction): number {
+  const clip = mount.clips.find(item => item.id === action);
+  return clip ? userMountClipDuration(clip) : action === "hurt" ? MOUNTED_RIDER_HURT_MS : MOUNTED_RIDER_TRANSITION_MS;
+}
 export interface MountedPlayback {
   readonly action: MountedRiderAction;
   readonly elapsedMs: number;
@@ -178,7 +191,7 @@ export function createMountedPlayback(action: MountedRiderAction = "idle"): Moun
   return { action, elapsedMs: 0, cycleMs: 0, seatAmount: action === "mount" ? 0 : 1, transitionFrom: action === "mount" ? 0 : 1 };
 }
 export function requestMountedAction(state: MountedPlayback, action: MountedRiderAction): MountedPlayback {
-  if (state.action === action && action !== "hurt") return state;
+  if (state.action === action && !mountedActionIsOneShot(action)) return state;
   return { ...state, action, elapsedMs: 0, transitionFrom: state.seatAmount };
 }
 const smooth = (value: number): number => value * value * (3 - 2 * value);
@@ -196,17 +209,21 @@ export function advanceMountedPlayback(state: MountedPlayback, elapsedMs: number
 
 /** Manual inspection advances one authored image, including clips whose images last longer than 100 ms. */
 export function advanceMountedFrame(state: MountedPlayback, mount: UserMountAnimation): MountedPlayback {
-  const clipId = state.action === "walk" || state.action === "run" ? state.action : "idle";
-  const sample = sampleUserMountAnimation(mount, clipId, state.cycleMs);
+  const clipId = mountedActionClipId(mount, state.action);
+  const oneShot = mountedActionIsOneShot(state.action);
+  const currentTime = oneShot ? state.elapsedMs : state.cycleMs;
+  const sample = sampleUserMountAnimation(mount, clipId, currentTime);
   const duration = userMountClipDuration(sample.clip);
   const boundary = sample.clip.frames.slice(0, sample.frameIndex + 1).reduce((sum, frame) => sum + frame.durationMs, 0);
-  const nextTime = Math.floor(state.cycleMs / duration) * duration + boundary + 1e-6;
-  let remaining = nextTime - state.cycleMs;
+  const nextTime = sample.clip.loop ? Math.floor(currentTime / duration) * duration + boundary + 1e-6
+    : Math.min(duration, boundary + 1e-6);
+  let remaining = nextTime - currentTime;
+  if (remaining <= 0) return state;
   let result = state;
   while (remaining > 0) {
     const dt = Math.min(100, remaining);
     result = advanceMountedPlayback(result, dt);
     remaining -= dt;
   }
-  return { ...result, cycleMs: nextTime };
+  return oneShot ? { ...result, elapsedMs: nextTime } : { ...result, cycleMs: nextTime };
 }

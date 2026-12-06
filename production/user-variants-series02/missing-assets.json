@@ -19,8 +19,6 @@
     }
   ],
   "notComplete": [
-    "Animations de combat spécifiques des deux montures (repos, marche et course produits)",
-    "États animés Falmer ouvert-fermé",
     "Corps découverts fidèles des variantes noir-rouge et mécanique bleu acier",
     "Arme à feu complète de la référence bleu acier : source tronquée"
   ],
@@ -55,6 +53,49 @@
       "report": "production/mount-animations-20261206/README.md",
       "riderTransitions": "procedural-mounted-rig",
       "newSpeciesOrUnlocks": 0,
+      "certifiedOneToOne": false
+    },
+    {
+      "id": "series02-mounted-actions",
+      "status": "generated-unvalidated",
+      "mounts": 2,
+      "clipsPerMount": [
+        "attack",
+        "hurt"
+      ],
+      "framesPerClip": 6,
+      "nativeFrames": 24,
+      "totalMountedFrames": 60,
+      "loop": false,
+      "clipDurationMs": 600,
+      "runtimeManifest": "app/game/data/userHunterMountAnimations.json",
+      "report": "production/mounted-refinement-20261206/actions/README.md",
+      "integration": "attack-inspection-and-live-v156-hurt",
+      "newCombatRules": false,
+      "certifiedOneToOne": false
+    },
+    {
+      "id": "series02-falmer-opening",
+      "status": "generated-unvalidated",
+      "preservedEndpoints": 2,
+      "drawnIntermediates": 6,
+      "totalFrames": 8,
+      "runtimeManifest": "app/game/data/userFalmerMaskAnimation.json",
+      "report": "production/mounted-refinement-20261206/falmer/README.md",
+      "integration": "actual-modular-hunter-in-collection-workbench",
+      "saveContract": "only-explicitly-equipped-original-endpoints",
+      "certifiedOneToOne": false
+    },
+    {
+      "id": "series02-mounted-grips",
+      "status": "generated-unvalidated",
+      "nativeOwners": 6,
+      "associatedRiders": 2,
+      "newHandSprites": 16,
+      "runtimeManifest": "app/game/data/mountedHunterGripHands.json",
+      "report": "production/mounted-refinement-20261206/grip-hands/README.md",
+      "originalHandsPreserved": true,
+      "unsupportedSelectedHands": "existing-sprite-fallback",
       "certifiedOneToOne": false
     }
   ]

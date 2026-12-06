@@ -32,9 +32,10 @@ for (const mount of m.USER_HUNTER_MOUNT_ANIMATIONS) for (const clip of mount.cli
       const sample = m.sampleUserMountAnimation(mount, clip.id, frameStart + source.durationMs * within);
       assert.equal(sample.frame.id, source.id);
       for (const rider of riders) for (const facing of [1, -1]) {
+        const phase = (frameStart + source.durationMs * within) / duration;
         const posed = m.solveMountedHunterPose({ appearance: rider.appearance, anchors: sample.anchors,
           riderScale: mount.riderScale, canvasWidth: mount.frameWidth, action: clip.id,
-          phase: (frameStart + source.durationMs * within) / duration, facing });
+          phase, hurtAmount: clip.id === 'hurt' ? Math.sin(phase * Math.PI) : 0, facing });
         const error = Math.max(...Object.values(posed.contactError));
         cases++;
         maximum = Math.max(maximum, error);
@@ -47,7 +48,7 @@ for (const mount of m.USER_HUNTER_MOUNT_ANIMATIONS) for (const clip of mount.cli
     frameStart += source.durationMs;
   }
 }
-const output = resolve(root, 'production/mount-animations-20261206/browser');
+const output = resolve(root, process.env.MOUNT_QA_OUTPUT ?? 'production/mount-animations-20261206/browser');
 mkdirSync(output, { recursive: true });
 const report = { status: failures.length ? 'FAIL' : 'PASS', cases, riders: riders.length, frames: frames.length,
   thresholdSourcePixels: .05, worst, failures, measurements: frames,

@@ -4,7 +4,9 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { HunterRigPreview } from "./HunterRigPreview";
 import { solveMountedHunterPose } from "./hunterMountedPose";
-import { mountedCompositionBounds, sampleUserMountAnimation, type MountedRiderAction, type UserMountAnimation } from "./userHunterMountAnimations";
+import { mountedHunterCarryLayers } from "./hunterMountedCarry";
+import { mountedGripHandAssets, mountedHunterUsesGrip } from "./mountedGripHands";
+import { mountedActionClipId, mountedCompositionBounds, sampleUserMountAnimation, type MountedRiderAction, type UserMountAnimation } from "./userHunterMountAnimations";
 import type { ArmorId, GearId, HunterAppearance, WeaponId } from "./types";
 import styles from "./MountedHunterPreview.module.css";
 
@@ -25,34 +27,42 @@ export interface MountedHunterPreviewProps {
   readonly label?: string;
 }
 
-/** One registered composition: far rider → mount → near rider → authored foreground. */
+/** Shared composition: far limbs → mount → seated body → saddle rim → hands on the grips. */
 export default function MountedHunterPreview({ mount, appearance, armorId = "hunter", weaponIds = [], gearIds = [], action = "idle", cycleMs = 0,
   seatAmount = 1, hurtAmount = 0, facing = 1, debugContacts = false, className, style, label }: MountedHunterPreviewProps) {
   const [retry, setRetry] = useState(0);
   const [load, setLoad] = useState({ key: "", status: "loading" as "loading" | "ready" | "error" });
-  const assetKey = `${mount.id}:${retry}`;
+  const clipId = mountedActionClipId(mount, action);
+  const sample = sampleUserMountAnimation(mount, clipId, cycleMs);
+  const pose = useMemo(() => solveMountedHunterPose({ appearance, anchors: sample.anchors, riderScale: mount.riderScale,
+    canvasWidth: mount.frameWidth, facing, action, phase: sample.phase, seatAmount, hurtAmount }),
+  [appearance, sample.anchors, mount.riderScale, mount.frameWidth, facing, action, sample.phase, seatAmount, hurtAmount]);
+  // A stable value prevents native comparison appearances, recreated each animation
+  // tick, from restarting preloading. Each source retains its own real dimensions.
+  const equipmentAssetKey = JSON.stringify([
+    ...mountedHunterCarryLayers(appearance, weaponIds, pose.frame).map(asset => ({ id: asset.assetId, src: asset.src, width: asset.placement.width, height: asset.placement.height })),
+    ...mountedGripHandAssets(appearance).map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
+  ]);
+  const assetKey = `${mount.id}:${equipmentAssetKey}:${retry}`;
   useEffect(() => {
     let active = true;
-    const urls = [...new Set(mount.clips.flatMap(clip => clip.frames.flatMap(frame =>
-      [frame.src, ...(frame.foregroundSrc ? [frame.foregroundSrc] : [])])))];
+    const carried = JSON.parse(equipmentAssetKey) as { src: string; width: number; height: number }[];
+    const sources = [...new Map([...mount.clips.flatMap(clip => clip.frames.flatMap(frame =>
+      [frame.src, ...(frame.foregroundSrc ? [frame.foregroundSrc] : [])].map(src =>
+        ({ src, width: frame.width, height: frame.height })))), ...carried].map(source => [source.src, source])).values()];
     const images: HTMLImageElement[] = [];
-    const requests = urls.map(src => new Promise<boolean>(resolve => {
+    const requests = sources.map(source => new Promise<boolean>(resolve => {
       const picture = new Image();
       images.push(picture);
-      picture.onload = () => resolve(picture.naturalWidth === mount.frameWidth && picture.naturalHeight === mount.frameHeight);
+      picture.onload = () => resolve(picture.naturalWidth === source.width && picture.naturalHeight === source.height);
       picture.onerror = () => resolve(false);
-      picture.src = src;
+      picture.src = source.src;
     }));
     Promise.all(requests).then(results => {
       if (active) setLoad({ key: assetKey, status: results.every(Boolean) ? "ready" : "error" });
     });
     return () => { active = false; for (const image of images) { image.onload = null; image.onerror = null; } };
-  }, [mount, assetKey]);
-  const clipId = action === "walk" || action === "run" ? action : "idle";
-  const sample = sampleUserMountAnimation(mount, clipId, cycleMs);
-  const pose = useMemo(() => solveMountedHunterPose({ appearance, anchors: sample.anchors, riderScale: mount.riderScale,
-    canvasWidth: mount.frameWidth, facing, action, phase: sample.phase, seatAmount, hurtAmount }),
-  [appearance, sample.anchors, mount.riderScale, mount.frameWidth, facing, action, sample.phase, seatAmount, hurtAmount]);
+  }, [mount, assetKey, equipmentAssetKey]);
   const { padX, padTop, width, height } = mountedCompositionBounds(mount, facing);
   const compositionStyle: CSSProperties = { position: "absolute", left: `${padX / width * 100}%`, top: `${padTop / height * 100}%`,
     width: `${256 / width * 100}%`, height: `${384 / height * 100}%` };
@@ -61,11 +71,7 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
     transform: `scaleX(${facing * (mount.sourceFacing === "right" ? 1 : -1)})`, objectFit: "fill" };
   const status = load.key === assetKey ? load.status : "loading";
   const contactError = Math.max(...Object.values(pose.contactError));
-  // Hands hold the saddle; the shared rig stows its actual selected weapons on
-  // the torso/hip while shoulder and wrist equipment retain their registrations.
-  // The biomechanical mount shows two real stirrups. The rhinoceros' far flank
-  // hides that boot, so it must not float over an unrelated visible armor plate.
-  const farFootInFront = mount.id === "series02-biomech-rider";
+  // Hands hold the saddle; the shared rig stows the actual selected weapons.
   return <div className={`${styles.preview}${className ? ` ${className}` : ""}`} style={{ ...style, aspectRatio: `${width} / ${height}` }}
     role="group" aria-label={label ?? `${mount.name} et cavalier modulaire`}
     data-mounted-preview={mount.id} data-mounted-status={status} data-mounted-action={action}
@@ -75,17 +81,30 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
     {status === "ready" ? <div className={styles.layers} role="img" aria-label={label ?? `${mount.name}, ${action}, cavalier équipé`}>
       <div style={{ ...compositionStyle, zIndex: 1 }} aria-hidden="true" data-mounted-pass="far">
         <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
-          layerVisibility="far" mountedFarFootInFront={farFootInFront} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
+          layerVisibility="far" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>
       <img src={sample.frame.src} alt="" draggable={false} style={{ ...imageStyle, zIndex: 2 }} data-mounted-raster="base" />
       <div style={{ ...compositionStyle, zIndex: 3 }} aria-hidden="true" data-mounted-pass="near">
         <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
-          layerVisibility="near" mountedFarFootInFront={farFootInFront} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
+          layerVisibility="near" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>
       {sample.frame.foregroundSrc && <img src={sample.frame.foregroundSrc} alt="" draggable={false}
         style={{ ...imageStyle, zIndex: 4 }} data-mounted-raster="foreground" />}
+      <div style={{ ...compositionStyle, zIndex: 5 }} aria-hidden="true" data-mounted-pass="grip">
+        <HunterRigPreview appearance={appearance} armorId={armorId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
+          layerVisibility="grip" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
+      </div>
       {debugContacts && <svg className={styles.contacts} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
         <g transform={`translate(${padX} ${padTop})`}>
+          {([
+            ["legBackUpper", "legBackLower", "footBack"],
+            ["legFrontUpper", "legFrontLower", "footFront"],
+            ["armBackUpper", "armBackLower", "handBack"],
+            ["armFrontUpper", "armFrontLower", "handFront"],
+          ] as const).map((chain, index) => <polyline key={chain[0]} data-mounted-chain={chain[0]}
+            points={chain.map(bone => `${pose.frame.bones[bone].e},${pose.frame.bones[bone].f}`).join(" ")}
+            fill="none" stroke={index % 2 === 0 ? "#ffd57d" : "#8ad6ec"} strokeWidth={2}
+            strokeDasharray={index % 2 === 0 ? undefined : "5 3"} />)}
           {Object.entries(pose.contacts).map(([key, point]) => {
             const target = pose.targets[key as keyof typeof pose.targets];
             return <g key={key}>
@@ -98,7 +117,7 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
       </svg>}
     </div> : <div className={styles.status} role="status">
       {status === "loading" ? "Chargement des images de la monture…" : <>
-        <p>Une image d’animation n’a pas pu être chargée. Les réglages sont conservés.</p>
+        <p>Une image de la monture ou de l’équipement n’a pas pu être chargée. Les réglages sont conservés.</p>
         <button type="button" onClick={() => setRetry(value => value + 1)} data-mounted-retry>Réessayer les animations</button>
       </>}
     </div>}

@@ -82,11 +82,12 @@ test('the real shared renderer has exactly one stowed copy per selected model an
     const render = pass => renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance: selected,
       armorId: 'hunter', weaponIds: [entry.binding.id, entry.binding.id], gearIds: [], rigFrame: frame,
       mountedCarry: true, layerVisibility: pass }));
-    const far = render('far'), near = render('near');
+    const far = render('far'), near = render('near'), grip = render('grip');
     assert.equal([...far.matchAll(/data-mounted-carry=/g)].length, 0, entry.id);
     assert.equal([...near.matchAll(/data-mounted-carry=/g)].length, 1, entry.id);
+    assert.equal([...grip.matchAll(/data-mounted-carry=/g)].length, 0, 'grip foreground must not duplicate a stowed weapon');
     const expected = m.producedArsenalEntryVisual(entry, entry.binding.id === 'whip' ? 'coiled' : 'folded');
-    assert.equal([...`${far}${near}`.matchAll(new RegExp(`src="${expected.src}"`, 'g'))].length, 1, entry.id);
+    assert.equal([...`${far}${near}${grip}`.matchAll(new RegExp(`src="${expected.src}"`, 'g'))].length, 1, entry.id);
     assert.ok(near.includes(`data-equipment-id="${entry.binding.id}"`));
     assert.ok(near.includes(`data-asset-id="${expected.id}"`));
     assert.doesNotMatch(`${far}${near}`, /data-rig-slot="produced-weapon-/);

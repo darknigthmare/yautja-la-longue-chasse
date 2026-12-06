@@ -2,15 +2,25 @@ import { HUNTER_RIG_BONE_ORDER, multiplyAffine, solveHunterRig, transformPoint,
   type AffineMatrix, type HunterRigBoneId, type HunterRigFacing, type HunterRigFrame, type RigPoint } from "./hunterRig";
 import { retargetUserHunterRigFrame, userHunterVariantParts } from "./userHunterVariants";
 import footContacts from "./data/mountedHunterContactOffsets.json";
+import { mountedGripHandSelections, mountedHunterUsesGrip } from "./mountedGripHands";
 import type { HunterAppearance } from "./types";
 import type { MountedRiderAction, UserMountAnchors } from "./userHunterMountAnimations";
 
-export type HunterMountedLayerVisibility = "all" | "near" | "far";
-const FAR_BONES = new Set<HunterRigBoneId>(["armBackUpper", "armBackLower", "handBack", "legBackUpper", "legBackLower", "footBack",
+export type HunterMountedLayerVisibility = "all" | "near" | "far" | "grip";
+// The source bodies face the viewer in three-quarter view. Their left-hand
+// cutouts (named Back in the standing rig) sit on the visible flank of a
+// right-facing mount. Keep those identities; map saddle contacts to them.
+export const MOUNTED_CONTACT_BONES = {
+  saddle: "pelvis", handFront: "handBack", handBack: "handFront", footFront: "footBack", footBack: "footFront",
+} as const satisfies Record<MountedRiderContact, HunterRigBoneId>;
+const FAR_BONES = new Set<HunterRigBoneId>(["armFrontUpper", "armFrontLower", "legFrontUpper", "legFrontLower", "footFront",
   "casterShoulderMount", "casterUpperArm", "casterLowerArm", "casterYoke", "casterCannon", "casterBarrel", "casterMuzzle"]);
-export function hunterMountedBoneVisible(bone: HunterRigBoneId, pass: HunterMountedLayerVisibility, farFootInFront = false): boolean {
-  const behind = FAR_BONES.has(bone) && !(bone === "footBack" && farFootInFront);
-  return pass === "all" || (pass === "far") === behind;
+const GRIP_BONES = new Set<HunterRigBoneId>(["armBackUpper", "armBackLower", "handBack", "handFront"]);
+export function hunterMountedBoneVisible(bone: HunterRigBoneId, pass: HunterMountedLayerVisibility): boolean {
+  if (pass === "all") return true;
+  if (pass === "far") return FAR_BONES.has(bone);
+  if (pass === "grip") return GRIP_BONES.has(bone);
+  return !FAR_BONES.has(bone) && !GRIP_BONES.has(bone);
 }
 const PARENTS: Readonly<Record<HunterRigBoneId, HunterRigBoneId | null>> = {
   root: null, pelvis: "root", torso: "pelvis", head: "torso",
@@ -27,7 +37,7 @@ const DEFAULT_CONTACT_OFFSETS = {
 } as const;
 export type MountedRiderContact = keyof typeof DEFAULT_CONTACT_OFFSETS;
 /** Planted feet use actual source-alpha pixels, including a selected boot override. */
-export function mountedHunterContactOffsets(appearance: Pick<HunterAppearance, "userVariant" | "bodyMorphId">): Record<MountedRiderContact, RigPoint> {
+export function mountedHunterContactOffsets(appearance: Pick<HunterAppearance, "userVariant" | "bodyMorphId">, gripping = false): Record<MountedRiderContact, RigPoint> {
   const offsets: Record<MountedRiderContact, RigPoint> = { ...DEFAULT_CONTACT_OFFSETS };
   const layers = userHunterVariantParts(appearance);
   if (layers.length) {
@@ -44,6 +54,7 @@ export function mountedHunterContactOffsets(appearance: Pick<HunterAppearance, "
     offsets.footBack = native.footBack;
     offsets.footFront = native.footFront;
   }
+  if (gripping) for (const selection of mountedGripHandSelections(appearance)) offsets[selection.bone] = selection.asset.contactOffset;
   return offsets;
 }
 export interface MountedHunterPoseInput {
@@ -126,9 +137,13 @@ function solveLimb(frame: HunterRigFrame, upper: HunterRigBoneId, lower: HunterR
  * follows the original anatomical bones. Mount/dismount and rider flinch are procedural.
  */
 export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHunterPose {
-  const contactOffsets = mountedHunterContactOffsets(input.appearance);
-  const scale = Number.isFinite(input.riderScale) ? clamp(input.riderScale, .05, 20) : 1;
   const amount = Number.isFinite(input.seatAmount) ? clamp(input.seatAmount!) : 1;
+  const boneOffsets = mountedHunterContactOffsets(input.appearance, mountedHunterUsesGrip(amount));
+  const contactOffsets: Record<MountedRiderContact, RigPoint> = {
+    saddle: boneOffsets.saddle, handFront: boneOffsets.handBack, handBack: boneOffsets.handFront,
+    footFront: boneOffsets.footBack, footBack: boneOffsets.footFront,
+  };
+  const scale = Number.isFinite(input.riderScale) ? clamp(input.riderScale, .05, 20) : 1;
   const phase = Number.isFinite(input.phase) ? input.phase! : 0;
   const action = input.action ?? "idle";
   const hurt = Number.isFinite(input.hurtAmount) ? clamp(input.hurtAmount!) : 0;
@@ -139,8 +154,8 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
   const { saddle, ground } = input.anchors;
   const standX = saddle.x - 130 * scale;
   const naturalSeatHeight = Math.max(
-    frame.bones.footBack.f + contactOffsets.footBack.y - frame.bones.pelvis.f,
-    frame.bones.footFront.f + contactOffsets.footFront.y - frame.bones.pelvis.f,
+    frame.bones.footBack.f + boneOffsets.footBack.y - frame.bones.pelvis.f,
+    frame.bones.footFront.f + boneOffsets.footFront.y - frame.bones.pelvis.f,
   ) - contactOffsets.saddle.y;
   const standingSeat = { x: standX, y: ground.y - naturalSeatHeight * scale };
   const seat = mix(standingSeat, saddle, amount);
@@ -149,28 +164,29 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
   frame.localMatrices.root = { a: scale, b: 0, c: 0, d: scale,
     e: seat.x - (pelvis.e + contactOffsets.saddle.x) * scale,
     f: seat.y - (pelvis.f + contactOffsets.saddle.y) * scale };
-  const lean = amount * ((action === "run" ? .19 : action === "walk" ? .07 : .015)
-    + Math.sin(cycle) * (action === "run" ? .025 : .012) + hurt * .22);
+  const attack = action === "attack" ? Math.sin(clamp(phase) * Math.PI) : 0;
+  const lean = amount * ((action === "run" ? .23 : action === "walk" ? .12 : .08)
+    + Math.sin(cycle) * (action === "run" ? .035 : action === "walk" ? .02 : .008) + hurt * .16 + attack * .12);
   frame.localMatrices.torso = rotateLocal(frame.localMatrices.torso, lean);
   frame.localMatrices.head = rotateLocal(frame.localMatrices.head, -lean * .65);
   rebuild(frame);
-  const naturalHandBack = transformPoint(frame.bones.handBack, contactOffsets.handBack);
-  const naturalHandFront = transformPoint(frame.bones.handFront, contactOffsets.handFront);
+  const naturalHandBack = transformPoint(frame.bones.handFront, contactOffsets.handBack);
+  const naturalHandFront = transformPoint(frame.bones.handBack, contactOffsets.handFront);
   const targets: Record<MountedRiderContact, RigPoint> = {
     saddle: seat,
     handBack: mix(naturalHandBack, input.anchors.handBack, smooth(amount * 1.9)),
     handFront: mix(naturalHandFront, input.anchors.handFront, smooth(amount * 1.8)),
-    footBack: mix({ x: standX - 25 * scale, y: ground.y }, input.anchors.footBack, smooth((amount - .18) / .82)),
-    footFront: mix({ x: standX + 35 * scale, y: ground.y }, input.anchors.footFront, smooth(amount * 1.35)),
+    footBack: mix({ x: standX + 35 * scale, y: ground.y }, input.anchors.footBack, smooth((amount - .18) / .82)),
+    footFront: mix({ x: standX - 25 * scale, y: ground.y }, input.anchors.footFront, smooth(amount * 1.35)),
   };
   const fitArms = (torsoLean: number): number => {
     frame.localMatrices.torso = rotateLocal(frame.localMatrices.torso, torsoLean);
     frame.localMatrices.head = rotateLocal(frame.localMatrices.head, -torsoLean * .65);
     rebuild(frame);
-    solveLimb(frame, "armBackUpper", "armBackLower", "handBack", targets.handBack, contactOffsets.handBack, scale, -1, -.2);
-    solveLimb(frame, "armFrontUpper", "armFrontLower", "handFront", targets.handFront, contactOffsets.handFront, scale, -1, -.2);
+    solveLimb(frame, "armBackUpper", "armBackLower", "handBack", targets.handFront, contactOffsets.handFront, scale, -1, -.12);
+    solveLimb(frame, "armFrontUpper", "armFrontLower", "handFront", targets.handBack, contactOffsets.handBack, scale, 1, -.12);
     return Math.max(...(["handBack", "handFront"] as const).map(bone => {
-      const point = transformPoint(frame.bones[bone], contactOffsets[bone]);
+      const point = transformPoint(frame.bones[MOUNTED_CONTACT_BONES[bone]], contactOffsets[bone]);
       return Math.hypot(point.x - targets[bone].x, point.y - targets[bone].y);
     }));
   };
@@ -178,11 +194,15 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
   if (amount > .95 && initialArmError > .001) {
     // Shorter authored arms reach the same rein by leaning the existing torso a
     // little. Solve the smallest bounded correction; keep the pelvis on the saddle.
+    // The shortest authored arms need a deeper forward reaction to the rhino's
+    // lowered attack pommel. Search the smallest reachable lean inside this
+    // bound; the source torso and arm segments remain rigid.
+    const leanLimit = action === "attack" || action === "hurt" ? .4 : .14;
     let chosenLean = lean, chosenError = initialArmError;
     for (const direction of [1, -1]) {
-      const limitError = fitArms(lean + direction * .14);
+      const limitError = fitArms(lean + direction * leanLimit);
       if (limitError >= chosenError) continue;
-      let low = 0, high = .14;
+      let low = 0, high = leanLimit;
       if (limitError <= .00001) {
         for (let iteration = 0; iteration < 14; iteration++) {
           const middle = (low + high) / 2;
@@ -198,8 +218,15 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
     }
     fitArms(chosenLean);
   }
-  solveLimb(frame, "legBackUpper", "legBackLower", "footBack", targets.footBack, contactOffsets.footBack, scale, 1, .02);
-  solveLimb(frame, "legFrontUpper", "legFrontLower", "footFront", targets.footFront, contactOffsets.footFront, scale, -1, -.02);
+  // Park the articulated cannon above the mount's crest. Counter-rotate its
+  // yoke against the rider's lean so a flinch cannot sweep the muzzle through
+  // the mount's head; the shoulder supports keep their original rigid pose.
+  const casterParent = frame.bones.casterShoulderMount;
+  frame.localMatrices.casterYoke = rotateLocal(frame.localMatrices.casterYoke,
+    -.6 * amount - Math.atan2(casterParent.b, casterParent.a));
+  rebuild(frame);
+  solveLimb(frame, "legBackUpper", "legBackLower", "footBack", targets.footFront, contactOffsets.footFront, scale, -1, -.04);
+  solveLimb(frame, "legFrontUpper", "legFrontLower", "footFront", targets.footBack, contactOffsets.footBack, scale, 1, .06);
   if ((input.facing ?? 1) < 0) {
     const reflection = { a: -1, b: 0, c: 0, d: 1, e: input.canvasWidth, f: 0 };
     frame.localMatrices.root = multiplyAffine(reflection, frame.localMatrices.root);
@@ -209,12 +236,12 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
   }
   frame.anchors = {
     muzzle: transformPoint(frame.bones.casterMuzzle, { x: 0, y: 0 }),
-    handGrip: transformPoint(frame.bones.handFront, contactOffsets.handFront),
-    trophyCarry: transformPoint(frame.bones.handFront, contactOffsets.handFront),
+    handGrip: transformPoint(frame.bones.handFront, boneOffsets.handFront),
+    trophyCarry: transformPoint(frame.bones.handFront, boneOffsets.handFront),
     maskCenter: transformPoint(frame.bones.head, { x: 17, y: -34 }),
   };
   const contacts = Object.fromEntries((Object.keys(contactOffsets) as MountedRiderContact[]).map(key =>
-    [key, transformPoint(frame.bones[key === "saddle" ? "pelvis" : key], contactOffsets[key])])) as Record<MountedRiderContact, RigPoint>;
+    [key, transformPoint(frame.bones[MOUNTED_CONTACT_BONES[key]], contactOffsets[key])])) as Record<MountedRiderContact, RigPoint>;
   const contactError = Object.fromEntries((Object.keys(contacts) as MountedRiderContact[]).map(key =>
     [key, Math.hypot(contacts[key].x - targets[key].x, contacts[key].y - targets[key].y)])) as Record<MountedRiderContact, number>;
   return { frame, contacts, targets, contactError, seatAmount: amount };

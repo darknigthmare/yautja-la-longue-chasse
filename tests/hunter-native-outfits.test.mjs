@@ -94,13 +94,23 @@ test("production preview, mounted passes and Homeworld select the dedicated per-
     const appearance = { ...base, bodyMorphId: morph, armorPlateStyles: { chest: "chest-city", shoulder: "shoulder-feral" }, userVariant: undefined };
     const near = qa.render("app/game/HunterRigPreview.tsx", { appearance, armorId: "hunter", weaponIds: [], layerVisibility: "near" });
     const far = qa.render("app/game/HunterRigPreview.tsx", { appearance, armorId: "hunter", weaponIds: [], layerVisibility: "far" });
+    const grip = qa.render("app/game/HunterRigPreview.tsx", { appearance, armorId: "hunter", weaponIds: [], layerVisibility: "grip" });
     const home = qa.render("app/game/HomeworldModularHunter.tsx", { appearance, morphId: morph, dreadStyleId: "classic", showArmor: true, armorId: "hunter" });
-    for (const html of [near, home]) {
+    for (const html of [near + far + grip, home]) {
       assert.ok(html.includes(runtime[morph]["chest-city"].src)); assert.ok(html.includes(runtime[morph]["shoulder-feral"].src));
       assert.doesNotMatch(html, /\/armor\/registered\//);
     }
-    assert.ok(far.includes(runtime[morph]["shin-back"].src));
-    assert.ok(!far.includes(runtime[morph]["shin-front"].src)); assert.ok(!near.includes(runtime[morph]["shin-back"].src));
+    // The projected near side is the source left/Back anatomy. Keep plates on
+    // those same bones rather than moving them between passes independently.
+    assert.ok(near.includes(runtime[morph]["chest-city"].src));
+    assert.ok(far.includes(runtime[morph]["shoulder-feral"].src));
+    assert.ok(!near.includes(runtime[morph]["shoulder-feral"].src));
+    assert.ok(far.includes(runtime[morph]["shin-front"].src));
+    assert.ok(!far.includes(runtime[morph]["shin-back"].src));
+    assert.ok(near.includes(runtime[morph]["shin-back"].src));
+    assert.ok(!near.includes(runtime[morph]["shin-front"].src));
+    assert.ok(!grip.includes(runtime[morph]["shin-back"].src));
+    assert.ok(!grip.includes(runtime[morph]["shin-front"].src));
   }
   for (const file of ["HunterRigPreview.tsx", "HomeworldModularHunter.tsx", "HuntCanvas.tsx"]) {
     const source = readFileSync("app/game/" + file, "utf8");

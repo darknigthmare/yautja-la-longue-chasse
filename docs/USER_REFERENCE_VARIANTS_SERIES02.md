@@ -10,7 +10,7 @@ Le catalogue complet, séries précédentes comprises, contient **46 personnages
 
 La création utilise `image_gen` intégré. Les PNG natifs, prompts et références sont conservés dans `production/user-variants-series02/`. L’exporteur de jeu réalise ensuite les découpes, les repères d’articulation et la composition des pièces demandées. Les études fixes restent distinctes des nouveaux cycles de monture décrits ci-dessous.
 
-La continuation des gabarits et des montures ajoute **30 assemblages équipés des six corps d’origine**, **96 découpes d’armure utilisées par le jeu**, **78 découpes accessoires de contrôle** et **36 poses de monture** réparties en six cycles. Ces sorties ont leurs catalogues séparés ; elles n’augmentent pas artificiellement le nombre de personnages ou de pièces des variantes de références.
+La continuation des gabarits et des montures ajoute **30 assemblages équipés des six corps d’origine**, **96 découpes d’armure utilisées par le jeu**, **78 découpes accessoires de contrôle** et **60 poses de monture** réparties en dix clips, après ajout des attaques et réactions au choc. Le Falmer possède aussi six positions intermédiaires entre ses deux états historiques. Ces sorties ont leurs catalogues séparés ; elles n’augmentent pas artificiellement le nombre de personnages ou de pièces des variantes de références.
 
 ## Utilisation dans le jeu
 
@@ -19,7 +19,8 @@ La continuation des gabarits et des montures ajoute **30 assemblages équipés d
 3. Choisir une pièce pour la remplacer par une pièce compatible, ou retirer un équipement amovible. Les corps restent complets ; un masque retiré laisse la tête en place.
 4. Comparer l’assemblage avec la référence utilisateur. Pour les deux cavaliers, **Étude de monture**, puis **Élément de la monture**, permet de consulter chacun des PNG séparés.
 5. Équiper les armes associées depuis l’arsenal. Le choix de personnage ne débloque ni n’équipe automatiquement ces armes : les règles d’inventaire et de progression restent actives.
-6. Ouvrir **Animations montées** pour comparer les deux montures avec le personnage sélectionné ou chacun des six gabarits d’origine : repos, pas, course, montée, descente, réaction au choc, pause et changement de sens.
+6. Ouvrir **Animations montées** pour comparer les deux montures avec le personnage sélectionné ou chacun des six gabarits d’origine : repos, pas, course, attaque de la monture, montée, descente, réaction au choc, pause et changement de sens.
+7. Ouvrir **Animation du Falmer** sur une variante modulaire pour inspecter les huit positions du masque porté. Seuls les boutons **Équiper l’état fermé/ouvert** modifient la pièce enregistrée.
 
 Dans la fiche d’une monture terrestre déjà disponible, **Personnaliser → Habillage de la chevauchée** permet de choisir l’un des deux ensembles animés avant le départ. La chevauchée V156 utilise ensuite sa vitesse et ses chocs réels pour piloter cet assemblage. Le choix est enregistré par la personnalisation existante de l’animal ; il ne crée pas de nouvelle espèce ni de déblocage.
 
@@ -49,7 +50,7 @@ Chaque ligne possède 15 segments anatomiques indépendants, en plus des équipe
 | `series02-rhino-rider` | Cavalier argenté à lance | 22 | 1 |
 | `series02-savanna-boneblade` | Guerrier de savane à épée osseuse | 10 | 1 |
 
-Les masques autonomes sont : Gryphon, Abductor, Guyver I/II/III, mâchoires A/B/C, Falmer fermé et ouvert, Cetanu Bio et **Predator Skull**. **Les deux Falmer sont deux états statiques du même modèle ; aucune nouvelle animation d’ouverture n’est revendiquée.**
+Les masques autonomes sont : Gryphon, Abductor, Guyver I/II/III, mâchoires A/B/C, Falmer fermé et ouvert, Cetanu Bio et **Predator Skull**. **Les deux Falmer conservent leurs identités et leurs PNG d’origine. Six dessins intermédiaires permettent désormais une ouverture et une fermeture visibles dans l’atelier, sur le personnage réellement sélectionné.** Les positions intermédiaires ne créent pas de nouveaux équipements sauvegardables.
 
 ### Collection Radiant indépendante
 
@@ -69,11 +70,13 @@ Les **17 combinaisons morphologie/corpulence existantes** restent des aperçus V
 
 ## Animations des montures et du cavalier
 
-Le rhinocéros blindé et la monture biomécanique ont chacun **six poses de repos, six de marche et six de course**, produites avec leur équipement et une selle vide. Les sources, prompts, repères et exports sont dans [le dossier des animations](../production/mount-animations-20261206/README.md). Ces 36 poses dessinées sont distinctes des 15 exports fixes historiques.
+Le rhinocéros blindé et la monture biomécanique ont chacun **six poses de repos, six de marche, six de course, six d’attaque et six de réaction au choc**, produites avec leur équipement et une selle vide. Les sources, prompts, repères et exports sont dans [le dossier des animations](../production/mount-animations-20261206/README.md). Les [quatre nouveaux clips d’action](../production/mounted-refinement-20261206/actions/README.md) durent 600 ms chacun et ne bouclent pas. Ces 60 poses dessinées sont distinctes des 15 exports fixes historiques.
+
+Seize mains en prise complètent le calage : une paire propre à chacun des six corps d’origine et une paire par cavalier associé. Elles s’activent en selle, gardent leurs attaches de poignet et laissent les images historiques disponibles à pied.
 
 Chaque frame porte les repères du sol, de l’assise, des deux mains et des deux pieds. Le cavalier conserve son squelette et ses pièces modulaires ; les rotations des membres suivent ces appuis sans étirer les segments. Le rendu sépare les membres éloignés et proches autour de la monture et des pixels visibles de la selle. Les deux orientations reflètent le même assemblage enregistré.
 
-La montée, la descente et la réaction au choc du cavalier sont des poses calculées sur le rig, pas trois nouvelles planches dessinées de la monture. La chevauchée existante conserve ses transactions de sauvegarde, sa fatigue, ses blessures et ses règles. La continuation raccorde les gestes de montée/descente au parcours V156 : les ticks sont gelés pendant le geste et la sortie est clôturée une fois au sol. Les armes réellement équipées suivent le dos ou la hanche, avec leur état replié/enroulé quand il existe, et les mains restent sur la selle. L’option de mouvement réduit ne bloque plus la remontée dans l’atelier. Aucune nouvelle IA ou animation de combat propre aux montures n’est ajoutée. Voir [le rapport de cette continuation](qa/mounted-carry-transitions-20261206/README.md).
+Les mouvements du cavalier restent calculés sur son rig. La montée et la descente emploient le repos de la monture ; les actions d’attaque et de choc utilisent désormais leurs propres images dessinées. Le choc V156 déclenche la première image de réaction à l’instant de l’impact, puis reprend l’allure normale. La chevauchée existante conserve ses transactions de sauvegarde, sa fatigue, ses blessures et ses règles. La continuation raccorde les gestes de montée/descente au parcours V156 : les ticks sont gelés pendant le geste et la sortie est clôturée une fois au sol. Les armes réellement équipées suivent le dos ou la hanche, avec leur état replié/enroulé quand il existe, et les mains restent sur la selle. L’option de mouvement réduit ne bloque plus la remontée dans l’atelier. L’attaque est inspectable dans l’atelier ; elle ne crée pas une nouvelle commande de dégâts ou une IA de combat dans V156. Voir [le rapport du portage et des transitions](qa/mounted-carry-transitions-20261206/README.md) et [la continuation des poses, actions et du Falmer](../production/mounted-refinement-20261206/README.md).
 
 ## Fidélité et reconstructions
 
@@ -94,13 +97,13 @@ Limites spécifiques conservées :
 - **Archer :** le drapé d’épaule et la cape sont séparés du plastron, pour garder le torse visible. Certaines protections de mollets générées diffèrent des sangles de la figure équipée. Le calage de corde/flèche de son arc reste un repère de travail.
 - **Biomécanique :** les dreadlocks derrière le cou éliminent une démarcation rectiligne de composition, mais réduisent les mèches visibles devant les épaules.
 - **PREY masqué :** les dreadlocks sont plus longs et plus denses que la petite référence ; son visage découvert est reconstitué.
-- Les poses des personnages sont calculées depuis leurs articulations existantes. Elles ne constituent pas de nouvelles séries dessinées de marche, attaque ou défaite du chasseur. Les 36 poses dessinées des deux montures sont comptées séparément.
+- Les poses des personnages sont calculées depuis leurs articulations existantes. Elles ne constituent pas de nouvelles séries dessinées de marche, attaque ou défaite du chasseur. Les 60 poses dessinées des deux montures sont comptées séparément.
 
 ## Éléments absents
 
 Le **corps modulaire du chasseur Radiant** reste absent : la demande comprenant son corps sans équipement a été refusée à nouveau pendant cette continuation. Ses 13 équipements, ses deux armes et son étude équipée fixe sont disponibles. Le chasseur aux marques rouges et le masque Predator Skull ont, eux, une sortie réelle enregistrée ; leurs anciens refus restent dans l’historique de production.
 
-L’état courant se trouve dans `production/user-variants-series02/missing-assets.json`. Les animations de combat spécifiques des montures et du masque Falmer, les anatomies découvertes noir-rouge et mécanique bleu acier, ainsi que l’arme complète tronquée sur la référence bleu acier restent hors des sorties achevées. Les cycles de repos, marche et course des montures sont désormais produits ; leur fidélité artistique 1:1 reste à valider.
+L’état courant se trouve dans `production/user-variants-series02/missing-assets.json`. Les anatomies découvertes noir-rouge et mécanique bleu acier, ainsi que l’arme complète tronquée sur la référence bleu acier restent hors des sorties achevées. Les repos, marches, courses, attaques et réactions des deux montures, ainsi que l’ouverture/fermeture du Falmer, ont maintenant des sorties enregistrées. Leur fidélité artistique 1:1 reste à valider ; les phases absentes des références fixes sont interprétées.
 
 ## Pipeline et conservation des versions précédentes
 

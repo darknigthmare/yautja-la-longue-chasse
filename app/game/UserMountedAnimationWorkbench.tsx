@@ -4,19 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import MountedHunterPreview, { useMountedReducedMotion } from "./MountedHunterPreview";
 import { HUNTER_BODY_OPTIONS_V178 } from "./hunterAppearanceControlsV178";
 import { advanceMountedFrame, advanceMountedPlayback, createMountedPlayback, requestMountedAction, userHunterMountAnimation,
-  USER_HUNTER_MOUNT_ANIMATIONS, MOUNTED_RIDER_HURT_MS, MOUNTED_RIDER_TRANSITION_MS,
-  type MountedPlayback, type MountedRiderAction, type UserMountClipId } from "./userHunterMountAnimations";
+  USER_HUNTER_MOUNT_ANIMATIONS, MOUNTED_RIDER_TRANSITION_MS, mountedActionDuration, mountedActionIsOneShot,
+  type MountedPlayback, type MountedRiderAction, type UserMountGaitId } from "./userHunterMountAnimations";
 import type { HunterAppearance, HunterBodyMorphId, Loadout } from "./types";
 import styles from "./MountedHunterPreview.module.css";
 
 const labels: Record<MountedRiderAction, string> = { idle: "Au repos", walk: "Au pas", run: "Course",
-  mount: "Montée en selle", dismount: "Descente", hurt: "Réaction au choc" };
+  mount: "Montée en selle", dismount: "Descente", attack: "Attaque de la monture", hurt: "Réaction au choc" };
 
 /** An instant action is finished, so enabling animation later cannot resume a half-mounted pose. */
 function finishReducedMotionAction(state: MountedPlayback): MountedPlayback {
   const seatAmount = state.action === "dismount" ? 0 : 1;
   const duration = state.action === "mount" || state.action === "dismount" ? MOUNTED_RIDER_TRANSITION_MS
-    : state.action === "hurt" ? MOUNTED_RIDER_HURT_MS : 0;
+    : 0;
   if (state.seatAmount === seatAmount && state.elapsedMs >= duration) return state;
   return { ...state, seatAmount, transitionFrom: seatAmount, elapsedMs: Math.max(state.elapsedMs, duration) };
 }
@@ -32,7 +32,7 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
   const [paused, setPaused] = useState(false);
   const [contacts, setContacts] = useState(false);
   const [state, setState] = useState(() => createMountedPlayback());
-  const queued = useRef<UserMountClipId>("idle");
+  const queued = useRef<UserMountGaitId>("idle");
   const reduced = useMountedReducedMotion();
   const frozen = paused || reduced;
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
     return () => query.removeEventListener("change", finish);
   }, []);
   useEffect(() => {
-    if (frozen) return;
+    if (frozen || !mount) return;
     let frame = 0, last = 0, accumulated = 0;
     const draw = (now: number) => {
       frame = requestAnimationFrame(draw);
@@ -57,13 +57,13 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
       setState(current => {
         const next = advanceMountedPlayback(current, dt);
         if (next.action === "mount" && next.elapsedMs >= MOUNTED_RIDER_TRANSITION_MS) return requestMountedAction(next, queued.current);
-        if (next.action === "hurt" && next.elapsedMs >= MOUNTED_RIDER_HURT_MS) return requestMountedAction(next, queued.current);
+        if (mountedActionIsOneShot(next.action) && next.elapsedMs >= mountedActionDuration(mount, next.action)) return requestMountedAction(next, queued.current);
         return next;
       });
     };
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-  }, [frozen]);
+  }, [frozen, mount]);
   if (!mount) return <p role="status">Les animations de monture ne sont pas encore installées.</p>;
   const previewAppearance: HunterAppearance = body === "selected" ? appearance
     : { ...appearance, bodyMorphId: body, headStyleId: "reference", userVariant: undefined };
@@ -71,16 +71,17 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
     if (action === "idle" || action === "walk" || action === "run") queued.current = action;
     setState(current => {
       if (reduced) return finishReducedMotionAction(requestMountedAction(current, action));
-      return requestMountedAction(current, action !== "mount" && action !== "dismount" && action !== "hurt" && current.seatAmount < 1 ? "mount" : action);
+      return requestMountedAction(current, action !== "mount" && action !== "dismount" && !mountedActionIsOneShot(action) && current.seatAmount < 1 ? "mount" : action);
     });
   };
   const actionTransition = (state.action === "mount" || state.action === "dismount") && state.elapsedMs < MOUNTED_RIDER_TRANSITION_MS;
-  const hurt = state.action === "hurt" ? Math.sin(Math.min(1, state.elapsedMs / MOUNTED_RIDER_HURT_MS) * Math.PI) : 0;
+  const hurt = state.action === "hurt" ? Math.sin(Math.min(1, state.elapsedMs / mountedActionDuration(mount, "hurt")) * Math.PI) : 0;
+  const animationTime = mountedActionIsOneShot(state.action) ? state.elapsedMs : state.cycleMs;
   return <section className={styles.workbench} aria-label="Animations de monture et poses du cavalier" data-mounted-workbench>
     <h4>Monture et cavalier modulable</h4>
     <div className={styles.controls}>
       <label>Monture de référence
-        <select data-mounted-select value={mount.id} onChange={event => { setMountId(event.target.value); setState(createMountedPlayback()); }}>
+        <select data-mounted-select value={mount.id} onChange={event => { queued.current = "idle"; setMountId(event.target.value); setState(createMountedPlayback()); }}>
           {USER_HUNTER_MOUNT_ANIMATIONS.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
       </label>
@@ -92,7 +93,7 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
       </label>
     </div>
     <div className={styles.stage}>
-      <MountedHunterPreview mount={mount} appearance={previewAppearance} action={state.action} cycleMs={state.cycleMs}
+      <MountedHunterPreview mount={mount} appearance={previewAppearance} action={state.action} cycleMs={animationTime}
         armorId={loadout?.armorId} weaponIds={loadout?.weaponIds} gearIds={loadout?.gearIds}
         seatAmount={state.seatAmount} hurtAmount={hurt} facing={facing} debugContacts={contacts} />
     </div>
@@ -108,11 +109,13 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
       <button type="button" data-mounted-direction onClick={() => setFacing(value => value === 1 ? -1 : 1)}>
         {facing === 1 ? "Voir vers la gauche" : "Voir vers la droite"}</button>
     </div>
-    <div className={styles.buttons} role="group" aria-label="Mouvements du cavalier">
+    <div className={styles.buttons} role="group" aria-label="Mouvements montés">
       <button type="button" data-mounted-action-control="mount" disabled={state.seatAmount === 1 || actionTransition}
         onClick={() => chooseAction("mount")}>Monter en selle</button>
       <button type="button" data-mounted-action-control="dismount" disabled={state.seatAmount === 0 || actionTransition}
         onClick={() => chooseAction("dismount")}>Descendre</button>
+      {mount.clips.some(clip => clip.id === "attack") && <button type="button" data-mounted-action-control="attack"
+        disabled={state.seatAmount !== 1 || actionTransition} onClick={() => chooseAction("attack")}>Attaque de la monture</button>}
       <button type="button" data-mounted-action-control="hurt" disabled={state.seatAmount !== 1 || actionTransition}
         onClick={() => chooseAction("hurt")}>Réaction au choc</button>
       {frozen && <button type="button" data-mounted-next-frame onClick={() => setState(current => advanceMountedFrame(current, mount))}>
@@ -124,7 +127,7 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
       <label><input type="checkbox" checked={contacts} onChange={event => setContacts(event.target.checked)} />
         Afficher les contacts de selle, mains et pieds</label>
       <p>{mount.fidelityNote}</p>
-      <p>Repos, pas et course utilisent les images produites. La montée, la descente et la réaction du cavalier sont calculées sur le squelette modulaire.
+      <p>Les allures et les actions dessinées utilisent leurs propres images. La montée, la descente et les réactions du cavalier suivent le squelette modulaire.
         Les contacts et les parties masquées restent à valider visuellement pour la fidélité 1:1.</p>
     </details>
   </section>;
