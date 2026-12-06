@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 1,
-  "id": "predator-1987-film-art-20261205",
-  "version": "0.4.0-candidate.4",
-  "scope": "Independent generated stills integrated into the existing dual campaign",
+  "schemaVersion": 2,
+  "id": "predator-1987-film-art-20261206",
+  "version": "0.4.0-candidate.5",
+  "scope": "Reference-guided stills and explicitly measured articulated sheets integrated into the existing dual campaign",
   "fidelityGoal": "Reference-guided film identity; no automatic 1:1 approval",
   "assets": [
     {
@@ -265,6 +265,36 @@
       ]
     },
     {
+      "id": "billy-insertion-seated",
+      "label": "Billy — camouflage facial assis pendant l’insertion",
+      "path": "assets/billy-insertion-seated.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 53,
+        "y": 8,
+        "width": 885,
+        "height": 1521
+      },
+      "sha256": "6e52508fe88934ebf8a762a69f5cd7dda2f7f36eb3e317f1548bf14104d0bd47",
+      "bytes": 2251069,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/billy-insertion-seated.json",
+      "fidelityNotes": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
+      ]
+    },
+    {
       "id": "blain-civilian",
       "label": "Blain — T-shirt noir et jean",
       "path": "assets/blain-civilian.png",
@@ -349,6 +379,36 @@
       "fidelityNotes": [
         "Full neutral hip-carry pose reconstructed from cropped film shots.",
         "Exact minigun feed chute and grip geometry require separate artistic review."
+      ]
+    },
+    {
+      "id": "blain-insertion-seated",
+      "label": "Blain — assis pendant le vol d’insertion",
+      "path": "assets/blain-insertion-seated.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 69,
+        "y": 4,
+        "width": 850,
+        "height": 1530
+      },
+      "sha256": "1c15a40ff79b1c3486cc10e98217203a9b42ab7a66003cddbfb69c0a48ca0dde",
+      "bytes": 2001814,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/blain-insertion-seated.json",
+      "fidelityNotes": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
       ]
     },
     {
@@ -999,6 +1059,36 @@
       ]
     },
     {
+      "id": "dillon-insertion-seated",
+      "label": "Dillon — assis pendant le vol d’insertion",
+      "path": "assets/dillon-insertion-seated.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 42,
+        "y": 13,
+        "width": 918,
+        "height": 1518
+      },
+      "sha256": "1564583c8616d3194d8e6f8af65ad32f02042aff64e0352436ce1790ed712b75",
+      "bytes": 2002709,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dillon-insertion-seated.json",
+      "fidelityNotes": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
+      ]
+    },
+    {
       "id": "dillon-wounded-r2",
       "label": "Dillon — confrontation finale, adaptation non graphique",
       "path": "assets/dillon-wounded-r2.png",
@@ -1117,6 +1207,35 @@
       ]
     },
     {
+      "id": "dutch-bank-crawl",
+      "label": "Dutch — sortie du bassin, appui sur la berge",
+      "path": "assets/dutch-bank-crawl.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1920,
+      "height": 819,
+      "bounds": {
+        "x": 17,
+        "y": 29,
+        "width": 1896,
+        "height": 755
+      },
+      "sha256": "2936754718d92531cd47e2e2032c1dd57c5de4655a1ee59e6805af86453b7a2d",
+      "bytes": 1527617,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-bank-crawl.json",
+      "fidelityNotes": [
+        "Le plan496 établit l’effort de sortie sur les bras. La vue latérale complète, les genoux et les bottes sont reconstitués pour le jeu.",
+        "Pose fixe de ramper; le déplacement sur la berge n’est pas un cycle articulé de reptation."
+      ]
+    },
+    {
       "id": "dutch-binoculars",
       "label": "Dutch binoculars",
       "path": "assets/dutch-binoculars.png",
@@ -1177,6 +1296,37 @@
         "Neutral standing pose reconstructed for game use.",
         "Shoes and portions of lower legs not confirmed by the close/medium film references."
       ]
+    },
+    {
+      "id": "dutch-combat-walk-sheet",
+      "label": "Dutch — marche de mission, huit poses articulées",
+      "path": "assets/dutch-combat-walk-sheet.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 94,
+        "y": 37,
+        "width": 1604,
+        "height": 820
+      },
+      "sha256": "ddd4447a20816d66ffe0c1fc4ce08c01efe268e02f11abeb3d991596feb4eb8e",
+      "bytes": 889940,
+      "frames": 8,
+      "animationStatus": "articulated-cycle-candidate",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-combat-walk-sheet.json",
+      "fidelityNotes": [
+        "Huit poses de marche dessinées, reconstituées pour le jeu depuis les références de costume. Ce ne sont pas huit photogrammes consécutifs du film.",
+        "Le cycle, les appuis et la cadence sont une adaptation; de légères variations de volume et d’arme restent candidates à une revue artistique.",
+        "Le miroir horizontal du moteur reste une transformation de rendu, pas une seconde vue dessinée ni une preuve de latéralité du film."
+      ],
+      "layout": "native-sheet"
     },
     {
       "id": "dutch-combat",
@@ -1382,6 +1532,36 @@
       ]
     },
     {
+      "id": "dutch-insertion-seated",
+      "label": "Dutch — assis pendant le vol d’insertion",
+      "path": "assets/dutch-insertion-seated.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 120,
+        "y": 15,
+        "width": 806,
+        "height": 1512
+      },
+      "sha256": "02874a35fd9548f65230dfd42ad34edd8362e7bb423bb56963c7705cf6a047a2",
+      "bytes": 2076556,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-insertion-seated.json",
+      "fidelityNotes": [
+        "Les captures 047 et 055 ne montrent pas les jambes; le bassin, les genoux et les bottes assis sont reconstruits pour le jeu.",
+        "La pose entière et l’éclairage peint restent des candidats guidés par référence, sans validation canonique humaine 1:1.",
+        "Une pose fixe; aucun cycle animé complet."
+      ]
+    },
+    {
       "id": "dutch-mud-vest",
       "label": "Dutch — premier camouflage, gilet couvert de boue",
       "path": "assets/dutch-mud-vest.png",
@@ -1436,6 +1616,37 @@
       ]
     },
     {
+      "id": "dutch-river-swim-sheet",
+      "label": "Dutch — nage, quatre poses articulées",
+      "path": "assets/dutch-river-swim-sheet.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 33,
+        "y": 63,
+        "width": 1489,
+        "height": 911
+      },
+      "sha256": "6c99f21cd4f83d51b416b8f9a8e89df546d9fcfeb4b18977f66cc69687e26983",
+      "bytes": 1881009,
+      "frames": 4,
+      "animationStatus": "articulated-cycle-candidate",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-river-swim-sheet.json",
+      "fidelityNotes": [
+        "Quatre positions de bras dessinées, inspirées des plans de nage491/493; ce ne sont pas quatre images successives extraites du film.",
+        "Le cycle et sa cadence sont reconstitués pour le jeu. Les bras partiellement immergés sont masqués par la ligne d’eau du moteur.",
+        "La taille et la position du visage varient légèrement entre les poses; les points de contact sont mesurés séparément, sans modification des pixels."
+      ],
+      "layout": "native-sheet"
+    },
+    {
       "id": "dutch-river",
       "label": "Dutch — sortie de la rivière, gilet mouillé",
       "path": "assets/dutch-river.png",
@@ -1460,6 +1671,39 @@
       "canonical1to1Validated": false,
       "provenance": "art-source/dutch-river.json",
       "fidelityNotes": []
+    },
+    {
+      "id": "dutch-supporting-poncho-duo",
+      "label": "Dutch soutient Poncho — retraite tardive, Anna en avant",
+      "path": "assets/dutch-supporting-poncho-duo.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1199,
+      "height": 1312,
+      "bounds": {
+        "x": 100,
+        "y": 13,
+        "width": 982,
+        "height": 1292
+      },
+      "sha256": "379b27e51d24d92020cc5a03322b0f3929713602029bf369bc45662c18f433f4",
+      "bytes": 1819145,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-supporting-poncho-duo.json",
+      "fidelityNotes": [
+        "Une pose fixe de Dutch soutenant Poncho ; aucun cycle dessiné de marche ou de portage.",
+        "Le plan470 montre les contacts du haut du corps et Anna séparée en avant. La projection de jeu, la main libre de Poncho et les membres hors champ sont reconstruits.",
+        "Les plans469/471 documentent la séparation d’Anna au passage du tronc ; le plan480 est trop serré pour certifier des jambes ou une posture complète au moment du tir.",
+        "Édition native du trio : Anna supprimée par le générateur, bras libre de Poncho abaissé, contacts Dutch/Poncho conservés. Aucun effacement ou détourage raster par script.",
+        "Les ancres sont des repères de raccord mesurés approximativement dans le sprite, pas des coordonnées filmées ; le code conserve la hitbox de Poncho et masque uniquement les participants remplacés quand la ressource est chargée.",
+        "Le générateur n’a pas fourni les 5 % de marge demandés : des franges très faibles atteignent le bord inférieur, mais la silhouette alpha≥128 reste entière et aucun pixel de bord n’atteint ce seuil."
+      ]
     },
     {
       "id": "dutch-torch",
@@ -1488,6 +1732,35 @@
       "fidelityNotes": [
         "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
         "Pose fixe; aucun mouvement dessiné image par image."
+      ]
+    },
+    {
+      "id": "dutch-waterfall-fall",
+      "label": "Dutch — chute devant la cascade",
+      "path": "assets/dutch-waterfall-fall.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 33,
+        "y": 24,
+        "width": 917,
+        "height": 1492
+      },
+      "sha256": "2327173392e9b9ffc4f72411cc02f1e757a35decae706a847e8bf921ab60be75",
+      "bytes": 1670311,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-waterfall-fall.json",
+      "fidelityNotes": [
+        "Pose de chute guidée par le plan488; détails du visage et de l’équipement extrapolés depuis le sprite mouillé existant.",
+        "Une pose fixe. Son déplacement vertical dans la cinématique ne constitue pas une animation articulée de chute."
       ]
     },
     {
@@ -1814,6 +2087,36 @@
       ]
     },
     {
+      "id": "hawkins-insertion-seated",
+      "label": "Hawkins — lecture assise pendant l’insertion",
+      "path": "assets/hawkins-insertion-seated.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 117,
+        "y": 12,
+        "width": 796,
+        "height": 1517
+      },
+      "sha256": "ea80220f750da214b00a3a3400e072ac3c3a5c8176e12a70384e91945fe49010",
+      "bytes": 2042241,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/hawkins-insertion-seated.json",
+      "fidelityNotes": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
+      ]
+    },
+    {
       "id": "helicopter-bench-seat",
       "label": "Banquette de cabine — support de composition",
       "path": "assets/helicopter-bench-seat.png",
@@ -1985,6 +2288,70 @@
       ]
     },
     {
+      "id": "hunter-healing-apply",
+      "label": "Jungle Hunter — contact de l’instrument en gros plan",
+      "path": "assets/hunter-healing-apply.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1713,
+      "height": 918,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1713,
+        "height": 918
+      },
+      "sha256": "19695824b128c528dd24e314eb72d64dae5380fa7de016e9cd5767a6dbd5ea22",
+      "bytes": 2401045,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/hunter-healing-apply.json",
+      "fidelityNotes": [
+        "Édition native du candidat hunter-healing-prep pour rapprocher la main et l’instrument jusqu’au contact ; conservation générale du cadrage, de l’armure et de la main d’appui.",
+        "Les deux sorties sont deux états dessinés distincts, pas un cycle continu de soin ni une reproduction temporelle exacte du film.",
+        "Petite trace verte non graphique ; la blessure détaillée du plan source n’est pas reproduite.",
+        "Des variations fines de texture, d’éclairage et de contours subsistent entre générations. Aucune interpolation ni correction raster par script n’a été utilisée.",
+        "Insert recadré aux limites des membres ; aucun sprite plein corps ni visage du Hunter n’est fourni par ce fichier."
+      ]
+    },
+    {
+      "id": "hunter-healing-prep",
+      "label": "Jungle Hunter — préparation du soin en gros plan",
+      "path": "assets/hunter-healing-prep.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1713,
+      "height": 918,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1713,
+        "height": 918
+      },
+      "sha256": "8e8be22a4e3d926e99bcb5f176cbf5986075686b8c4689e792a7a5f4011b2ede",
+      "bytes": 2511656,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/hunter-healing-prep.json",
+      "fidelityNotes": [
+        "Insert en gros plan ; les bras et le membre sont volontairement coupés par les limites du cadrage. Il ne s’agit pas d’un Hunter entier.",
+        "Les références343/346/348 guident armure, peau, prise de l’instrument et site de soin ; les régions masquées sont reconstruites.",
+        "La petite trace verte et la peau intacte sont une adaptation non graphique ; le traitement montré n’est pas une copie anatomique 1:1 du plan.",
+        "Le boîtier médical est omis pour conserver le composant du kit déjà disponible séparément.",
+        "Une pose fixe de préparation ; aucune ouverture du kit, préhension complète, gestuelle continue ou cadence filmée n’est produite."
+      ]
+    },
+    {
       "id": "hunter-trophy-skulls",
       "label": "Jungle Hunter — crânes sur filet",
       "path": "assets/hunter-trophy-skulls.png",
@@ -2098,6 +2465,35 @@
       "fidelityNotes": [
         "Le fond reprend le cadrage vers le ciel du plan060; les surfaces masquées par l’hélicoptère et les cordes sont reconstruites.",
         "Plan fixe indépendant; vent et évolution d’éclairage ne sont pas dessinés image par image."
+      ]
+    },
+    {
+      "id": "insertion-cassette-player",
+      "label": "Poste cassette fixé dans la cabine d’insertion",
+      "path": "assets/insertion-cassette-player.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 56,
+        "y": 71,
+        "width": 1662,
+        "height": 746
+      },
+      "sha256": "9845a599f6ade73a87dc02d28817a73f1b5815c42f0f1740e25ba5d530b4f58c",
+      "bytes": 2032200,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/insertion-cassette-player.json",
+      "fidelityNotes": [
+        "Vue frontale guidée par la capture051; faces latérales/arrière et détails minuscules non attestés.",
+        "Accessoire fixe; aucune piste audio ajoutée et aucune validation canonique humaine 1:1."
       ]
     },
     {
@@ -2300,6 +2696,36 @@
       "fidelityNotes": [
         "Full neutral standing pose reconstructed from cropped film captures.",
         "Lower uniform and vest arrangement use adjacent mission continuity."
+      ]
+    },
+    {
+      "id": "mac-insertion-seated",
+      "label": "Mac — rasage assis pendant l’insertion",
+      "path": "assets/mac-insertion-seated.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 52,
+        "y": 5,
+        "width": 906,
+        "height": 1527
+      },
+      "sha256": "a4ebc8b502332b84f71a7ce81c17c440a0e264b0883f36139bf115139a9df07f",
+      "bytes": 2055890,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/mac-insertion-seated.json",
+      "fidelityNotes": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
       ]
     },
     {
@@ -2619,6 +3045,38 @@
       ]
     },
     {
+      "id": "poncho-carried-trio",
+      "label": "Dutch et Anna — soutien coordonné de Poncho",
+      "path": "assets/poncho-carried-trio.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1412,
+      "height": 1114,
+      "bounds": {
+        "x": 102,
+        "y": 10,
+        "width": 1145,
+        "height": 1098
+      },
+      "sha256": "e80524b035290eb4557b73da7af753c5d950e9a218fa73c6ec61a02ab11bded7",
+      "bytes": 1733001,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/poncho-carried-trio.json",
+      "fidelityNotes": [
+        "Pose fixe d’un trio lié, sans cycle dessiné de marche ni de portage.",
+        "Le plan442 confirme le vêtement de Poncho remonté et ses deux bras soutenus pendant la retraite initiale. Le plan470, inclus dans le prompt historique pour le contact Dutch/Poncho, montre déjà Anna séparée ; il ne justifie pas le trio dans les scènes tardives. La projection de jeu et les membres masqués sont reconstruits.",
+        "La position des jambes, le rythme de pas et la part de poids portée par chacun ne sont pas mesurés depuis le film.",
+        "Les contacts visuels doivent suivre les ancres du groupe et les acteurs isolés doivent être masqués uniquement quand la ressource est chargée. Le sprite ne modifie pas à lui seul les collisions.",
+        "Les franges d’alpha très faible touchent certains bords ; la silhouette à alpha≥128 est entièrement dans le cadre. Aucune retouche de pixels n’a été appliquée."
+      ]
+    },
+    {
       "id": "poncho-civilian",
       "label": "Poncho — polo rayé",
       "path": "assets/poncho-civilian.png",
@@ -2703,6 +3161,36 @@
       "fidelityNotes": [
         "Full neutral standing pose and lower uniform reconstructed from cropped shot.",
         "Launcher stock and frame synthesized from separate film views; no technical blueprint accuracy claimed."
+      ]
+    },
+    {
+      "id": "poncho-insertion-seated",
+      "label": "Poncho — assis pendant le vol d’insertion",
+      "path": "assets/poncho-insertion-seated.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 30,
+        "y": 10,
+        "width": 944,
+        "height": 1517
+      },
+      "sha256": "ade6b29636691a64bc6e4c991aea165a502dc6f54af15e7ffd4600bb0d35feab",
+      "bytes": 2004328,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/poncho-insertion-seated.json",
+      "fidelityNotes": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
       ]
     },
     {
@@ -2939,6 +3427,186 @@
         "Near-shore ledges extend partly outside the source camera.",
         "Characters and active props intentionally absent from this static environment layer."
       ]
+    }
+  ],
+  "sequences": [
+    {
+      "id": "dutch-river-swim",
+      "asset": "dutch-river-swim-sheet",
+      "baseAsset": "dutch-river",
+      "motion": "swim",
+      "stridePixels": 160,
+      "referenceHeight": 1500,
+      "chapterIds": [
+        "H13"
+      ],
+      "stepIndices": [
+        0
+      ],
+      "poseAtRest": true,
+      "idleFrame": 0,
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 768,
+            "height": 512
+          },
+          "anchor": {
+            "x": 380,
+            "y": 358
+          }
+        },
+        {
+          "rect": {
+            "x": 768,
+            "y": 0,
+            "width": 768,
+            "height": 512
+          },
+          "anchor": {
+            "x": 400,
+            "y": 353
+          }
+        },
+        {
+          "rect": {
+            "x": 0,
+            "y": 512,
+            "width": 768,
+            "height": 512
+          },
+          "anchor": {
+            "x": 390,
+            "y": 337
+          }
+        },
+        {
+          "rect": {
+            "x": 768,
+            "y": 512,
+            "width": 768,
+            "height": 512
+          },
+          "anchor": {
+            "x": 390,
+            "y": 336
+          }
+        }
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "status": "articulated-cycle-candidate"
+    },
+    {
+      "id": "dutch-combat-walk",
+      "asset": "dutch-combat-walk-sheet",
+      "baseAsset": "dutch-combat",
+      "motion": "walk",
+      "stridePixels": 210,
+      "referenceHeight": 378,
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 444,
+            "height": 444
+          },
+          "anchor": {
+            "x": 220,
+            "y": 413
+          }
+        },
+        {
+          "rect": {
+            "x": 444,
+            "y": 0,
+            "width": 443,
+            "height": 444
+          },
+          "anchor": {
+            "x": 220,
+            "y": 415
+          }
+        },
+        {
+          "rect": {
+            "x": 887,
+            "y": 0,
+            "width": 443,
+            "height": 444
+          },
+          "anchor": {
+            "x": 220,
+            "y": 415
+          }
+        },
+        {
+          "rect": {
+            "x": 1330,
+            "y": 0,
+            "width": 444,
+            "height": 444
+          },
+          "anchor": {
+            "x": 220,
+            "y": 414
+          }
+        },
+        {
+          "rect": {
+            "x": 0,
+            "y": 444,
+            "width": 444,
+            "height": 443
+          },
+          "anchor": {
+            "x": 220,
+            "y": 412
+          }
+        },
+        {
+          "rect": {
+            "x": 444,
+            "y": 444,
+            "width": 443,
+            "height": 443
+          },
+          "anchor": {
+            "x": 220,
+            "y": 413
+          }
+        },
+        {
+          "rect": {
+            "x": 887,
+            "y": 444,
+            "width": 443,
+            "height": 443
+          },
+          "anchor": {
+            "x": 220,
+            "y": 413
+          }
+        },
+        {
+          "rect": {
+            "x": 1330,
+            "y": 444,
+            "width": 444,
+            "height": 443
+          },
+          "anchor": {
+            "x": 220,
+            "y": 413
+          }
+        }
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "status": "articulated-cycle-candidate"
     }
   ]
 }

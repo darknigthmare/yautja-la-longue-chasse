@@ -62,7 +62,7 @@ test('the orbital prologue returns to the original A01 without advancing its obj
 });
 
 test('the chapter is saved before its closing panorama and the same panel resumes afterwards', () => {
-  for (const [chapterId, cinematicId, seconds] of [['H01', 'insertion-rappel', 6], ['H15', 'blast-panorama', 4], ['P12', 'blast-panorama', 4]]) {
+  for (const [chapterId, cinematicId, seconds] of [['H01', 'insertion-rappel', 6], ['H12', 'waterfall-descent', 3], ['H15', 'blast-panorama', 4], ['P12', 'blast-panorama', 4]]) {
     const scene = scenario(chapterId);
     scene.S.stepIndex = scene.S.chapter.steps.length;
     scene.finishChapter();
@@ -104,6 +104,29 @@ test('the office insert resumes H06 after the real confrontation, at the same pl
   assert.equal(scene.writes.length, 0);
   assert.match(scene.messages.at(-1), /Reprise/);
   assert.equal(scenario('P02').beginCinematicFor('step-complete', 1), false);
+});
+
+test('optional treatment shows both loaded states once and resumes the same retreat position and objective', () => {
+  for (const treatmentArt of [true, false]) {
+    const scene = scenario('P05', 1), S = scene.S;
+    Object.assign(S, {x: 2700, hp: 40, energy: 55, medicalTreated: false});
+    scene.SPRITES = {get: id => id === 'medical-kit-open' || treatmentArt ? {} : null};
+    scene.near = (x, radius) => Math.abs(S.x - x) < radius;
+    scene.loc = () => ({id: 'L16'});
+    runInNewContext(between('function isExtractionCabin(', '\nfunction nearestTarget(') + '\nglobalThis.press=onAction;', scene);
+    scene.press('KeyE');
+    assert.equal(S.hp, 75); assert.equal(S.energy, 80); assert.equal(S.medicalTreated, true);
+    assert.equal(S.cinematic?.id || null, treatmentArt ? 'hunter-treatment' : null);
+    if (treatmentArt) {
+      scene.updateCinematic(1.5); scene.press('KeyE');
+      assert.equal(S.cinematic.elapsed, 1.5); assert.equal(S.hp, 75);
+      scene.updateCinematic(1.5); assert.equal(S.cinematic, null);
+    }
+    scene.press('KeyE');
+    assert.equal(S.hp, 75); assert.equal(S.energy, 80);
+    assert.equal(S.stepIndex, 1); assert.equal(S.x, 2700); assert.equal(S.mode, 'play');
+    assert.equal(scene.writes.length, 0, 'This optional treatment does not complete the chapter.');
+  }
 });
 
 test('cinematic drawing bypasses world props, walking actors, markers and residual combat effects', () => {
@@ -174,6 +197,7 @@ test('the occupied net replaces the standing hunter while the human witnesses re
   const scene = scenario('P06', 1), calls = [];
   Object.assign(scene.S, {enemies: [], targets: [], netCaptured: true});
   scene.isHelicopterScene = () => false;
+  scene.carriedGroupPlacement = () => null;
   scene.actorProjection = (x, lane, scale) => ({x, y: 0, feet: 575, scale});
   scene.drawHuman = (...args) => calls.push(args[4]);
   scene.drawPredator = () => calls.push('jungle-hunter');

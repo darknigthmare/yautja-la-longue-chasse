@@ -10,15 +10,18 @@ let canopyBarkPattern=null;
 function currentArtPlan(){return Art.sceneArtPlan(loc()||{},chapter()||{},{stepIndex:S.stepIndex,stepElapsed:S.stepElapsed,cinematic:S.cinematic?.id,cinematicElapsed:S.cinematic?.elapsed||0,netCaptured:S.netCaptured});}
 function sprite(id,x,y,height,options={}){
  const entry=SPRITES.get(id);if(!entry)return false;
- const rect=Art.spriteRect(entry),width=options.width||height*rect.width/rect.height;
- const actualHeight=options.width?width*rect.height/rect.width:height;
- const margin=options.rotation?Math.max(width,actualHeight):width/2;
- if(x+margin<0||x-margin>canvas.width||y<0||y-actualHeight>canvas.height)return true;
+ const rect=options.sourceRect||Art.spriteRect(entry),pixelScale=options.referenceHeight?height/options.referenceHeight:null;
+ const width=pixelScale?rect.width*pixelScale:options.width||height*rect.width/rect.height;
+ const actualHeight=pixelScale?rect.height*pixelScale:options.width?width*rect.height/rect.width:height;
+ const left=options.anchor?-options.anchor.x*pixelScale:-width/2,top=options.anchor?-options.anchor.y*pixelScale:-actualHeight;
+ const margin=options.rotation?Math.max(width,actualHeight):Math.max(Math.abs(left),Math.abs(left+width));
+ if(x+margin<0||x-margin>canvas.width||y+top+actualHeight<0||y+top>canvas.height)return true;
  ctx.save();ctx.globalAlpha*=options.alpha??1;ctx.translate(x,y);
  if(options.rotation)ctx.rotate(options.rotation);
  if(options.flip)ctx.scale(-1,1);
- ctx.drawImage(entry.image,rect.x,rect.y,rect.width,rect.height,-width/2,-actualHeight,width,actualHeight);ctx.restore();
- drawnAssets.add(id);drawnSprites.push({id,x,y,width,height:actualHeight,flip:!!options.flip,layer:options.layer||'world'});return true;
+ ctx.drawImage(entry.image,rect.x,rect.y,rect.width,rect.height,left,top,width,actualHeight);ctx.restore();
+ drawnAssets.add(id);drawnSprites.push({id,x,y,width,height:actualHeight,flip:!!options.flip,layer:options.layer||'world',
+  ...(options.sequence?{sequence:options.sequence,frameIndex:options.frameIndex,sourceRect:{...rect},contact:{...options.anchor}}:{})});return true;
 }
 function drawSceneBackdrop(w,h){
  const plan=currentArtPlan(),entry=SPRITES.get(plan.background);
@@ -66,9 +69,17 @@ function scenePropGeometry(placement,entry,plan=null,seen=new Set()){
  let x=placement.screenSpace?placement.x:worldX(placement.x),y=Number.isFinite(placement.groundY)?placement.groundY-lowestCorner:placement.y;
  if(placement.canopyHang)y=canopySurfaceY(x)+12+height;
  if(placement.attachment){
-  const anchor=placement.attachment,parent=plan?.props.find(prop=>prop.asset===anchor.asset),parentEntry=parent&&SPRITES.get(parent.asset);
-  if(!parent||!Art.mayRenderSceneProp(parentEntry?.asset,parent))return null;
-  const support=scenePropGeometry(parent,parentEntry,plan,seen);if(!support)return null;
+  const anchor=placement.attachment;let support;
+  if(anchor.background&&anchor.asset===plan?.background){
+   const background=SPRITES.get(plan.background);if(!background)return null;
+   const bounds=Art.spriteRect(background),cover=Math.max(canvas.width/bounds.width,canvas.height/bounds.height);
+   const w=bounds.width*cover,h=bounds.height*cover;
+   support={x:canvas.width/2,y:(canvas.height+h)/2,width:w,height:h,rotation:0};
+  }else{
+   const parent=plan?.props.find(prop=>prop.asset===anchor.asset),parentEntry=parent&&SPRITES.get(parent.asset);
+   if(!parent||!Art.mayRenderSceneProp(parentEntry?.asset,parent))return null;
+   support=scenePropGeometry(parent,parentEntry,plan,seen);if(!support)return null;
+  }
   const localX=(anchor.u-.5)*support.width,localY=(anchor.v-1)*support.height;
   x=support.x+localX*Math.cos(support.rotation)-localY*Math.sin(support.rotation)+(anchor.offsetX||0);
   y=support.y+localX*Math.sin(support.rotation)+localY*Math.cos(support.rotation)+(anchor.offsetY||0);
@@ -133,7 +144,23 @@ function drawSceneDetails(){
 }
 function drawCharacterSprite(kind,x,y,scale,options={}){
  const ids=Art.characterArtId(kind,{civilian:chapter()?.costume==='civilian',chapterId:chapter()?.id,stepIndex:S.stepIndex});
- for(const id of ids)if(sprite(id,x,y+20*scale,(kind==='jungle-hunter'?175:145)*scale,options))return true;
+ for(const id of ids){
+  const motion=options.motion&&Art.selectMotionFrame(artManifest,SPRITES,id,{
+   ...options.motion,chapterId:chapter()?.id,stepIndex:S.stepIndex,
+  });
+  if(motion){
+   const swimming=motion.motion==='swim',contactY=swimming?548:y+20*scale;
+   // Only the generated portion above the measured water contact remains visible.
+   if(swimming){ctx.save();ctx.beginPath();ctx.rect(0,0,canvas.width,contactY+3);ctx.clip();}
+   const drawn=sprite(motion.asset,x,contactY,(kind==='jungle-hunter'?175:145)*scale,
+    {...options,sourceRect:motion.rect,anchor:motion.anchor,referenceHeight:motion.referenceHeight,
+      sequence:motion.sequence,frameIndex:motion.frameIndex});
+   if(swimming){ctx.restore();ctx.save();ctx.strokeStyle='#91b7ac88';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-45,contactY+2);ctx.lineTo(x+45,contactY+2);ctx.stroke();ctx.restore();}
+   if(drawn)return true;
+  }
+  if(kind==='dutch'&&chapter()?.id==='H13'&&S.stepIndex===1&&sprite('dutch-bank-crawl',x,y+20*scale,73*scale,options))return true;
+  if(sprite(id,x,y+20*scale,(kind==='jungle-hunter'?175:145)*scale,options))return true;
+ }
  return false;
 }
 
@@ -145,7 +172,7 @@ function loadProgress(){try{return Progress.readProgress({getItem:key=>localStor
 let progress=loadProgress();
 const HUMAN_TRAITS={dutch:'commandement / pièges',billy:'pisteur / perception',mac:'suppression / poursuite',blain:'minigun / puissance',dillon:'précision / couverture',poncho:'explosifs / soutien',hawkins:'radio / reconnaissance'};
 const TROPHY_TARGETS=new Set(['hawkins','blain','mac','dillon','billy','poncho']);
-let S={prologue:false,review:false,cinematic:null,netCaptured:false,medicalTreated:false,huntPressure:0,trapParts:0,trophiesThisRun:[],duelPhase:0,mode:'menu',campaignId:null,chapterIndex:0,chapter:null,location:null,x:140,facing:1,yOff:0,lane:0,hp:100,energy:100,ammo:30,stepIndex:0,stepElapsed:0,kills:0,bossHits:0,interacted:false,scanned:false,trapPlaced:false,mimicked:false,cloak:false,thermal:false,targetsHit:[],enemies:[],targets:[],bullets:[],effects:[],camera:0,chapterDone:false,demo:false,companionPhase:0,damageCooldown:0,intelTaken:false,hpLost:0,startAmmo:30};
+ let S={prologue:false,review:false,cinematic:null,netCaptured:false,medicalTreated:false,huntPressure:0,trapParts:0,trophiesThisRun:[],duelPhase:0,mode:'menu',campaignId:null,chapterIndex:0,chapter:null,location:null,x:140,facing:1,yOff:0,lane:0,hp:100,energy:100,ammo:30,stepIndex:0,stepElapsed:0,kills:0,bossHits:0,interacted:false,scanned:false,trapPlaced:false,mimicked:false,cloak:false,thermal:false,targetsHit:[],enemies:[],targets:[],bullets:[],effects:[],camera:0,chapterDone:false,demo:false,companionPhase:0,damageCooldown:0,intelTaken:false,hpLost:0,startAmmo:30,moving:false,motionDistance:0};
 function saveProgress(){try{localStorage.setItem('yautja.predator1987.v04',JSON.stringify(progress))}catch{}}
 function campaign(){return S.prologue?D.prologue:D.campaigns.find(c=>c.id===S.campaignId)}
 function chapter(){return S.chapter}
@@ -161,7 +188,7 @@ function beginCinematicFor(event,stepIndex=null){
  const definition=(D.cinematics||[]).find(item=>item.trigger.event===event&&item.trigger.chapters.includes(chapter()?.id)&&(item.trigger.stepIndex===undefined||item.trigger.stepIndex===stepIndex));
  if(!definition)return false;
  S.cinematic={id:definition.id,seconds:definition.seconds,elapsed:0,title:definition.title,description:definition.description};
- keys.clear();S.effects=[];toastTimer=0;els.toast.classList.remove('show');els.chapter.classList.add('hidden');
+  keys.clear();S.moving=false;S.effects=[];toastTimer=0;els.toast.classList.remove('show');els.chapter.classList.add('hidden');
  document.body.dataset.cinematic=definition.id;updateHud();return true;
 }
 function updateCinematic(dt){
@@ -177,7 +204,7 @@ function updateCinematic(dt){
 }
 function startCampaign(id,idx=0){S.review=false;S.prologue=false;S.campaignId=id;S.chapterIndex=idx;els.menu.classList.add('hidden');loadChapter()}
 function startArrival(idx=0,withPrologue=true){S.review=false;S.prologue=true;S.campaignId='human';S.chapterIndex=idx;els.menu.classList.add('hidden');els.chapter.classList.add('hidden');loadChapter();if(idx===0&&withPrologue)beginCinematicFor('arrival-start');}
-function loadChapter(){clearCinematic();S.netCaptured=false;const c=campaign(),ch=c.chapters[S.chapterIndex];S.chapter=ch;S.location=locationById(ch.location);S.mode='play';S.demo=false;keys.clear();S.x=150;S.facing=1;S.lane=0;S.hp=100;S.energy=100;S.ammo=S.campaignId==='human'&&!ch.peaceful?30:0;S.stepIndex=0;S.kills=0;S.bossHits=0;S.targetsHit=[];S.cloak=false;S.thermal=false;S.chapterDone=false;S.camera=0;S.bullets=[];S.effects=[];S.intelTaken=progress.intel.includes(ch.location);S.hpLost=0;S.startAmmo=S.ammo;S.huntPressure=0;S.medicalTreated=false;S.trapParts=0;S.trophiesThisRun=[];S.duelPhase=0;resetStepFlags();spawnActors();updateHud();showToast(ch.canonBeat);}
+function loadChapter(){clearCinematic();S.netCaptured=false;const c=campaign(),ch=c.chapters[S.chapterIndex];S.chapter=ch;S.location=locationById(ch.location);S.mode='play';S.demo=false;keys.clear();S.x=150;S.facing=1;S.lane=0;S.hp=100;S.energy=100;S.ammo=S.campaignId==='human'&&!ch.peaceful?30:0;S.stepIndex=0;S.kills=0;S.bossHits=0;S.targetsHit=[];S.cloak=false;S.thermal=false;S.chapterDone=false;S.camera=0;S.bullets=[];S.effects=[];S.intelTaken=progress.intel.includes(ch.location);S.hpLost=0;S.startAmmo=S.ammo;S.huntPressure=0;S.medicalTreated=false;S.trapParts=0;S.trophiesThisRun=[];S.duelPhase=0;S.moving=false;S.motionDistance=0;resetStepFlags();spawnActors();updateHud();showToast(ch.canonBeat);}
 function spawnActors(){S.enemies=[];S.targets=[];const ch=chapter(),L=loc();if(ch.enemies){for(let i=0;i<ch.enemies;i++)S.enemies.push({id:'g'+i,kind:'guerrilla',x:620+i*((L.width-820)/ch.enemies),lane:i%4===0?1:0,hp:2,alive:true,cool:Math.random()*2});}
   for(const [i,id] of (ch.targets||[]).entries())S.targets.push({id,kind:id,x:900+i*520,lane:id==='mac'?1:0,hp:1,alive:true});
   if(ch.boss)S.targets.push({id:ch.boss,kind:ch.boss,x:1900,lane:1,hp:8,alive:true,boss:true});
@@ -197,7 +224,7 @@ function advanceStep(){
  }
 }
 function finishChapter(){S.chapterDone=true;S.mode='chapterDone';const c=campaign();const branch=progress[S.prologue?'arrival':S.campaignId];if(!branch.completed.includes(S.chapter.id))branch.completed.push(S.chapter.id);branch.unlocked=Math.max(branch.unlocked,Math.min(c.chapters.length-1,S.chapterIndex+1));const mastery=[];if(S.hpLost===0)mastery.push('sans dégâts');if(S.intelTaken)mastery.push('dossier');if(S.campaignId==='predator'&&S.energy>=65)mastery.push('énergie maîtrisée');if(S.campaignId==='human'&&S.ammo>=15)mastery.push('munitions ≥ 50 %');progress.mastery[S.chapter.id]=mastery;saveProgress();const isLast=S.chapterIndex===c.chapters.length-1;els.chapterContent.innerHTML=`<div class="eyebrow">${c.title}</div><h1>${S.chapter.id} · ${S.chapter.title}</h1><div class="canonBox"><strong>Beat canonique conservé</strong><br>${S.chapter.canonBeat}</div><div class="mastery">Maîtrises : ${mastery.length?mastery.join(' · '):'aucune sur cette tentative'}</div><div class="actions"><button class="action primary" id="nextChapter">${isLast?(S.prologue?'Rejoindre le briefing':'Retour au menu'):'Chapitre suivant'}</button><button class="action" id="chapterMenu">Menu des campagnes</button></div>`;els.chapter.classList.remove('hidden');document.getElementById('nextChapter').onclick=()=>{els.chapter.classList.add('hidden');if(isLast){if(S.prologue)startCampaign('human',0);else openMenu()}else{S.chapterIndex++;loadChapter()}};document.getElementById('chapterMenu').onclick=()=>{els.chapter.classList.add('hidden');openMenu()};beginCinematicFor('chapter-complete');}
-function openMenu(){clearCinematic();S.netCaptured=false;S.mode='menu';S.review=false;S.prologue=false;S.campaignId=null;keys.clear();els.menu.classList.remove('hidden');els.chapter.classList.add('hidden');updateMenuProgress();updateHud();}
+function openMenu(){clearCinematic();S.netCaptured=false;S.moving=false;S.mode='menu';S.review=false;S.prologue=false;S.campaignId=null;keys.clear();els.menu.classList.remove('hidden');els.chapter.classList.add('hidden');updateMenuProgress();updateHud();}
 function updateMenuProgress(){els.humanProgress.textContent=`${progress.human.completed.length}/16 chapitres terminés · ${progress.intel.length}/36 dossiers`;els.predatorProgress.textContent=`${progress.predator.completed.length}/12 chapitres terminés · ${progress.intel.length}/36 dossiers`;if(els.intelStatus)els.intelStatus.textContent=`DOSSIERS ${progress.intel.length}/36`;}
 function updateHud(){if(S.cinematic){els.campaignStatus.textContent=S.cinematic.title;els.hudChapter.textContent=S.cinematic.title;els.objective.textContent=S.cinematic.description;els.hint.textContent='La scène reprend automatiquement.';els.canonStatus.textContent='Séquence cinématographique';return}if(S.mode==='review'){els.campaignStatus.textContent='Carnet visuel';els.hudCampaign.textContent='PANORAMA DE DÉCOR';els.hudChapter.textContent=loc().name;els.hudLocation.textContent=loc().id+' · vue libre du décor';els.objective.textContent='Q/D · parcourir le décor';els.canon.textContent='Vue de revue artistique. Cette vue libre ne valide ni une mission ni sa fidélité 1:1.';els.hint.textContent='Échap · retour aux campagnes';els.canonStatus.textContent='Revue de décor';return}if(S.mode==='menu'||S.mode==='gallery'){els.campaignStatus.textContent='Menu';els.hudCampaign.textContent='DLC PREDATOR 1987';els.hudChapter.textContent='Chasseur / Proie';els.hudLocation.textContent='Deux campagnes · même chronologie';els.objective.textContent='Choisissez un point de vue';els.canon.textContent='Les résultats canoniques du film sont verrouillés.';return}const c=campaign(),ch=chapter(),l=loc(),st=currentStep();els.campaignStatus.textContent=S.prologue?'Arrivée côtière':S.campaignId==='human'?'Campagne humaine':'Campagne Predator';els.hudCampaign.textContent=c.title;els.hudChapter.textContent=`${ch.id} · ${ch.title}`;els.hudLocation.textContent=`${l.id} · ${l.name} · plan ${S.lane===2?'canopée':S.lane===1?'arrière':'sol'} · ${l.canon==='onscreen'?'vu à l’écran':'raccord hors champ signalé'}`;els.objective.textContent=st?.label||'Chapitre terminé';els.canon.textContent=ch.canonBeat;els.hpText.textContent=Math.round(S.hp);els.energyText.textContent=Math.round(S.energy);els.ammoText.textContent=S.campaignId==='human'?S.ammo:'—';els.hpFill.style.width=`${Math.max(0,S.hp)}%`;els.energyFill.style.width=`${Math.max(0,S.energy)}%`;els.ammoFill.style.width=`${S.campaignId==='human'?Math.min(100,S.ammo/30*100):100}%`;const trait=S.campaignId==='human'?(HUMAN_TRAITS[ch.playable]||HUMAN_TRAITS.dutch):`code de chasse · trophées ${progress.trophies.length}/6`;els.canonStatus.textContent=(S.cloak?'camouflage actif':S.thermal?'vision thermique':'canon verrouillé')+' · '+trait+' · pression '+Math.round(S.huntPressure)+'%'+((ch.id==='H15'||ch.id==='P12')?' · duel phase '+S.duelPhase+'/3':'');document.body.classList.toggle('thermal',S.thermal);let hint='';if(st){if(st.type==='interact')hint='E · interagir près du repère';else if(st.type==='scan')hint='V · activer le scan près de la zone';else if(st.type==='placeTrap')hint='F · poser le piège au repère';else if(st.type==='mimic')hint='F · utiliser l’enregistreur vocal';else if(st.type==='cloak')hint='C · activer le camouflage';else if(st.type==='meleeTarget')hint='J · attaque de lames à courte portée';else if(st.type==='plasmaTarget')hint='K · tir de plasmacaster';else if(st.type==='eliminate')hint=`J · ${S.kills}/${st.count} hostiles neutralisés`;else if(st.type==='survive')hint=`Tenir · ${Math.min(st.seconds,S.stepElapsed).toFixed(1)}/${st.seconds}s`;else hint='Q/D · progresser vers le repère';}if(S.netCaptured)hint='E · Se libérer du filet';if(canUseMedicalKit())hint='E · Utiliser le nécessaire de soins';if(isHelicopterScene()){hint=isInsertionFlight()?'Vol d’insertion en cours':'Extraction en cours';els.hudLocation.textContent=isInsertionFlight()?'Cabine du Bell 212 · survol de la jungle':'Cabine du Bell 212 · extraction';}els.hint.textContent=hint||'Q/D déplacement · E interaction · J action principale';}
 function keyOnce(code){return keys.has(code)}
@@ -218,7 +245,7 @@ function onAction(code){if(S.mode!=='play'||S.cinematic||isHelicopterScene()||(S
    showToast('Rejoindre le filet au sol avant de se libérer.');return;
   }
   const intel=loc()?.fieldIntel;
-  if(canUseMedicalKit()){S.hp=Math.min(100,S.hp+35);S.energy=Math.min(100,S.energy+25);S.medicalTreated=true;showToast('Soins appliqués. La retraite doit se poursuivre.');}
+  if(canUseMedicalKit()){S.hp=Math.min(100,S.hp+35);S.energy=Math.min(100,S.energy+25);S.medicalTreated=true;showToast('Soins appliqués. La retraite doit se poursuivre.');if(SPRITES.get('hunter-healing-prep')&&SPRITES.get('hunter-healing-apply'))beginCinematicFor('medical-treatment');}
   else{
    let acted=false;
    if(st?.type==='interact'&&(!st.x||near(st.x,135))){S.interacted=true;acted=true;showToast('Interaction canonique exécutée');}
@@ -234,8 +261,47 @@ function primaryAttack(){if(chapter()?.peaceful){showToast('Le détachement rejo
 function secondaryAttack(){if(S.campaignId==='predator'&&chapter()?.id==='P12'&&S.stepIndex>=3){showToast('Le plasmacaster a été retiré pour le duel.');return}if(chapter()?.peaceful){showToast('Le détachement rejoint son briefing.');return}if(S.campaignId==='human'){if(S.ammo<3){showToast('Pas assez de munition secondaire');return}S.ammo-=3;faceTarget(nearestTarget(360));S.effects.push({x:S.x+120*S.facing,type:'blast',t:.45});for(const t of [...S.enemies].filter(a=>a.alive&&Math.abs(a.x-S.x)<360))damageActor(t,2,'grenade');}
  else{if(S.energy<18){showToast('Énergie insuffisante');return}S.energy-=18;const t=nearestTarget(900);faceTarget(t);S.effects.push({x:S.x+100*S.facing,type:'plasma',t:.35});if(t){const st=currentStep();if(st?.type==='plasmaTarget'&&st.target===t.id){if(st.nonLethal){t.wounded=true;S.effects.push({x:t.x,type:'plasmaHit',t:.4});showToast((charById(t.id)?.name||t.id)+' est blessé : le duel continue à courte portée.');}else damageActor(t,99,'plasma');if(!S.targetsHit.includes(t.id))S.targetsHit.push(t.id)}else if(t.id==='dutch'&&chapter().id==='P12'){S.targetsHit.push('dutch');showToast('Impact canonique : Dutch reste en vie pour le duel');}else showToast('Le code de la chasse bloque ce tir à ce stade');}}updateHud();advanceStep();}
 function damageActor(t,amount,kind){if(S.campaignId==='predator'&&chapter()?.id==='P12'&&t.id==='dutch'){t.hp=Math.max(1,t.hp);t.alive=true;showToast('Dutch survit à cet échange; le duel continue.');return}t.hp-=amount;if(t.boss&&S.campaignId==='human'){S.bossHits++;t.hp=Math.max(t.hp,1);showToast('Le chasseur est touché, mais le duel continue');return}if(t.hp<=0){t.alive=false;if(t.kind==='guerrilla'){S.kills++;showToast(`Hostile neutralisé · ${S.kills}`)}else {showToast(`${charById(t.id)?.name||t.id} · résultat canonique verrouillé`);if(S.campaignId==='predator'&&TROPHY_TARGETS.has(t.id)&&!progress.trophies.includes(t.id)){progress.trophies.push(t.id);S.trophiesThisRun.push(t.id);saveProgress();showToast('Trophée de chasse enregistré · '+(charById(t.id)?.name||t.id));}}}S.effects.push({x:t.x,type:kind==='plasma'?'plasmaHit':'hit',t:.4});}
-function update(dt){if(updateCinematic(dt))return;if(S.mode==='review'){let direction=0;if(keys.has('KeyQ')||keys.has('ArrowLeft'))direction--;if(keys.has('KeyD')||keys.has('ArrowRight'))direction++;S.x=Math.max(80,Math.min(loc().width-80,S.x+direction*350*dt));S.camera=Math.max(0,Math.min(loc().width-1280,S.x-450));return}if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)els.toast.classList.remove('show')}if(S.mode!=='play')return;progress.totalPlaySeconds+=dt;if(isHelicopterScene()){S.lane=0;S.cloak=false;S.thermal=false;S.effects=[];S.stepElapsed+=dt;advanceStep();updateHud();return;}if(S.netCaptured){S.x=1510;S.lane=0;updateHud();return;}const ch=chapter(),L=loc();if(!S.demo){let dir=0;if(keys.has('KeyQ')||keys.has('ArrowLeft'))dir--;if(keys.has('KeyD')||keys.has('ArrowRight'))dir++;if(dir)S.facing=dir<0?-1:1;S.x=Math.max(80,Math.min(L.width-80,S.x+dir*270*dt));if((ch.allowCanopy||ch.allowDepth)){if(keys.has('KeyZ')||keys.has('ArrowUp'))S.lane=Math.min(ch.allowCanopy?2:1,S.lane+1);if(keys.has('KeyS')||keys.has('ArrowDown'))S.lane=Math.max(0,S.lane-1);}else S.lane=0;if(updateNetCapture()){updateHud();return;}S.stepElapsed+=dt;S.energy=Math.min(100,S.energy+dt*(S.cloak?1.2:4));if(S.cloak)S.energy=Math.max(0,S.energy-dt*3.2);if(S.energy<=0&&S.cloak){S.cloak=false;showToast('Camouflage coupé : énergie vide')}S.damageCooldown=Math.max(0,S.damageCooldown-dt);if(!ch.peaceful)S.huntPressure=Math.min(100,S.huntPressure+dt*(S.campaignId==='human'?1.4:.8));if(S.chapter.id==='H15'||S.chapter.id==='P12')S.duelPhase=Math.min(3,Math.floor(S.stepIndex/2)+1);updateEnemies(dt);advanceStep();}
- for(const e of S.effects)e.t-=dt;S.effects=S.effects.filter(e=>e.t>0);S.camera+=(Math.max(0,Math.min(L.width-1280,S.x-450))-S.camera)*Math.min(1,dt*5);S.companionPhase+=dt;updateHud();}
+function update(dt){
+ S.moving=false;
+ if(updateCinematic(dt))return;
+ if(S.mode==='review'){
+  let direction=0;if(keys.has('KeyQ')||keys.has('ArrowLeft'))direction--;if(keys.has('KeyD')||keys.has('ArrowRight'))direction++;
+  S.x=Math.max(80,Math.min(loc().width-80,S.x+direction*350*dt));S.camera=Math.max(0,Math.min(loc().width-1280,S.x-450));return;
+ }
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)els.toast.classList.remove('show');}
+ if(S.mode!=='play')return;
+ progress.totalPlaySeconds+=dt;
+ if(isHelicopterScene()){S.lane=0;S.cloak=false;S.thermal=false;S.effects=[];S.stepElapsed+=dt;advanceStep();updateHud();return;}
+ if(S.netCaptured){S.x=1510;S.lane=0;updateHud();return;}
+ const ch=chapter(),L=loc();
+ if(!S.demo){
+  let dir=0;if(keys.has('KeyQ')||keys.has('ArrowLeft'))dir--;if(keys.has('KeyD')||keys.has('ArrowRight'))dir++;
+  if(dir)S.facing=dir<0?-1:1;
+  const previousX=S.x;
+  S.x=Math.max(80,Math.min(L.width-80,S.x+dir*270*dt));
+  const carryingAsset=ch.id==='H10'?'poncho-carried-trio':ch.id==='H11'||(ch.id==='H12'&&S.stepIndex<2)?'dutch-supporting-poncho-duo':null;
+  const carrying=carryingAsset&&!!SPRITES.get(carryingAsset);
+  if((ch.id==='H13'&&S.stepIndex===0)||carrying)S.lane=0;
+  else if(ch.allowCanopy||ch.allowDepth){
+   if(keys.has('KeyZ')||keys.has('ArrowUp'))S.lane=Math.min(ch.allowCanopy?2:1,S.lane+1);
+   if(keys.has('KeyS')||keys.has('ArrowDown'))S.lane=Math.max(0,S.lane-1);
+  }else S.lane=0;
+  if(updateNetCapture()){updateHud();return;}
+  const travelled=Math.abs(S.x-previousX);
+  S.moving=travelled>0.001;
+  if(S.moving)S.motionDistance=(S.motionDistance||0)+travelled;
+  S.stepElapsed+=dt;S.energy=Math.min(100,S.energy+dt*(S.cloak?1.2:4));
+  if(S.cloak)S.energy=Math.max(0,S.energy-dt*3.2);
+  if(S.energy<=0&&S.cloak){S.cloak=false;showToast('Camouflage coupé : énergie vide');}
+  S.damageCooldown=Math.max(0,S.damageCooldown-dt);
+  if(!ch.peaceful)S.huntPressure=Math.min(100,S.huntPressure+dt*(S.campaignId==='human'?1.4:.8));
+  if(ch.id==='H15'||ch.id==='P12')S.duelPhase=Math.min(3,Math.floor(S.stepIndex/2)+1);
+  updateEnemies(dt);advanceStep();
+ }
+ for(const e of S.effects)e.t-=dt;S.effects=S.effects.filter(e=>e.t>0);
+ S.camera+=(Math.max(0,Math.min(L.width-1280,S.x-450))-S.camera)*Math.min(1,dt*5);
+ S.companionPhase+=dt;updateHud();
+}
 function updateEnemies(dt){for(const e of S.enemies){if(!e.alive)continue;const dist=S.x-e.x;if(Math.abs(dist)<540){e.cool-=dt;if(e.cool<=0){e.cool=1.5+Math.random()*1.2;if(!S.cloak&&S.damageCooldown<=0){S.hp-=4;S.hpLost+=4;S.damageCooldown=.35;S.effects.push({x:S.x,type:'hit',t:.25});if(S.hp<=0){S.hp=100;S.x=Math.max(120,S.x-350);showToast('Reprise au dernier segment canonique')}}}if(Math.abs(dist)>170)e.x+=Math.sign(dist)*35*dt;}}
  if(S.campaignId==='human'&&S.chapter.boss){const p=S.targets.find(t=>t.id==='jungle-hunter');if(p){p.x=S.x+420+Math.sin(performance.now()/700)*150;p.lane=Math.sin(performance.now()/900)>0?1:0;}}
 }
@@ -279,23 +345,43 @@ function actorProjection(position,lane,scale){
  if(lane===2)feet=canopySurfaceY(x)-8;
  return {x,y:feet-20*projectedScale,feet,scale:projectedScale};
 }
+function carriedGroupPlacement(){
+ const ch=chapter(),early=S.campaignId==='human'&&ch.id==='H10';
+ const human=S.campaignId==='human'&&(early||ch.id==='H11'||(ch.id==='H12'&&S.stepIndex<2));
+ const predator=S.campaignId==='predator'&&ch.id==='P09';
+ if(!human&&!predator)return null;
+ const asset=early?'poncho-carried-trio':'dutch-supporting-poncho-duo';
+ const entry=SPRITES.get(asset),target=predator?S.targets.find(actor=>actor.id==='poncho'):null;
+ if(!entry||(predator&&!target))return null;
+ const anchors=early?{dutch:.31,poncho:.49,anna:.68}:{dutch:.39,poncho:.67},anchor=human?'dutch':'poncho';
+ const position=human?S.x:target.x,lane=human?S.lane:target.lane,facing=human?S.facing:S.x<target.x?-1:1;
+ const projected=actorProjection(position,lane,1),rect=Art.spriteRect(entry),height=155*projected.scale;
+ const unit=height/rect.height,anchorPixel=entry.image.naturalWidth*anchors[anchor]-rect.x;
+ const center=position-facing*(anchorPixel-rect.width/2)*unit;
+ const positions=Object.fromEntries(Object.entries(anchors).map(([id,value])=>[id,position+facing*entry.image.naturalWidth*(value-anchors[anchor])*unit]));
+ return {asset,participants:Object.keys(anchors),x:worldX(center),y:projected.feet,feet:projected.feet,height,positions,facing,
+  active:human||(S.stepIndex===0&&target.alive)};
+}
 function drawActors(){
  if(S.review||isHelicopterScene())return;const ch=chapter(),towardPlayer=x=>S.x<x?-1:1,actors=[];
- const add=(id,position,lane,scale,color,facing,cloak=false)=>actors.push({id,...actorProjection(position,lane,scale),color,facing,cloak});
- for(const observer of ch.observers||[]){const supportedPoncho=ch.id==='P09'&&observer.id==='dutch'?S.targets.find(t=>t.id==='poncho'&&t.alive):null;const position=supportedPoncho?supportedPoncho.x+50*towardPlayer(supportedPoncho.x):observer.x;const facing=supportedPoncho?towardPlayer(supportedPoncho.x):observer.facing||(observer.id==='guerrilla'?-1:S.campaignId==='human'?towardPlayer(observer.x):1);add(observer.id,position,observer.lane||0,.96,'#9a866a',facing);}
+ const carried=carriedGroupPlacement();
+ const controlledMotion={distance:S.motionDistance,moving:S.moving,motion:ch.id==='H13'&&S.stepIndex===0?'swim':'walk'};
+ const add=(id,position,lane,scale,color,facing,cloak=false,motion=null)=>actors.push({id,...actorProjection(position,lane,scale),color,facing,cloak,motion});
+ for(const observer of ch.observers||[]){if(carried?.active&&carried.participants.includes(observer.id))continue;const supportedPoncho=ch.id==='P09'&&observer.id==='dutch'?S.targets.find(t=>t.id==='poncho'&&t.alive):null;const groupPosition=carried?.positions[observer.id],position=groupPosition??(supportedPoncho?supportedPoncho.x+50*towardPlayer(supportedPoncho.x):observer.x);const facing=groupPosition!==undefined?carried.facing:supportedPoncho?towardPlayer(supportedPoncho.x):observer.facing||(observer.id==='guerrilla'?-1:S.campaignId==='human'?towardPlayer(observer.x):1);add(observer.id,position,observer.lane||0,.96,'#9a866a',facing);}
  for(const e of S.enemies)if(e.alive)add('rifle',e.x,e.lane,.78,'#82785f',towardPlayer(e.x));
- for(const t of S.targets)if(t.alive&&!(ch.id==='P10'&&t.id==='dutch'&&S.thermal))add(t.id,t.x,t.lane,t.id==='jungle-hunter'?1:.9,t.id==='dutch'?'#899a67':'#9a866a',towardPlayer(t.x));
+ for(const t of S.targets)if(t.alive&&!(carried?.active&&t.id==='poncho')&&!(ch.id==='P10'&&t.id==='dutch'&&S.thermal))add(t.id,t.x,t.lane,t.id==='jungle-hunter'?1:.9,t.id==='dutch'?'#899a67':'#9a866a',towardPlayer(t.x));
  if(S.campaignId==='human'){
   const comps=(ch.companions||[]).filter(id=>!(ch.id==='H07'&&id==='hawkins'&&S.stepIndex>=2)&&!(ch.id==='H08'&&id==='blain'&&S.stepIndex>=1)&&!(ch.id==='H11'&&id==='billy'&&S.stepIndex>=1)&&!(ch.id==='H12'&&id==='poncho'&&S.stepIndex>=2));
-  comps.forEach((id,i)=>{const woundedPoncho=id==='poncho'&&Art.characterArtId(id,{chapterId:ch.id,stepIndex:S.stepIndex})[0]==='poncho-wounded';const offset=woundedPoncho?-50*S.facing:comps.length>5?([-85,-167,-249,85,167,249,331][i]??(331+(i-6)*82)):-85-i*82;add(id,S.x+offset,0,.96,'#76836c',S.facing);});
+   comps.forEach((id,i)=>{if(carried?.active&&carried.participants.includes(id))return;const woundedPoncho=id==='poncho'&&Art.characterArtId(id,{chapterId:ch.id,stepIndex:S.stepIndex})[0]==='poncho-wounded';const aheadAnna=id==='anna'&&['H11','H12'].includes(ch.id);const offset=aheadAnna?170*S.facing:woundedPoncho?-50*S.facing:comps.length>5?([-85,-167,-249,85,167,249,331][i]??(331+(i-6)*82)):-85-i*82;add(id,S.x+offset,0,.96,'#76836c',S.facing,false,controlledMotion);});
   if(ch.id==='H11'&&S.stepIndex===1)add('billy',1060,0,.98,'#9a866a',-1);
-  add('dutch',S.x,S.lane,1,'#a9b783',S.facing);
- }else if(!S.netCaptured)add('jungle-hunter',S.x,S.lane,1.05,null,S.facing,S.cloak);
+   if(!carried?.active)add('dutch',S.x,S.lane,1,'#a9b783',S.facing,false,controlledMotion);
+  }else if(!S.netCaptured)add('jungle-hunter',S.x,S.lane,1.05,null,S.facing,S.cloak,controlledMotion);
+ if(carried?.active)actors.push({id:carried.asset,...carried,group:true});
  actors.sort((a,b)=>a.feet-b.feet);
- for(const actor of actors){if(actor.id==='jungle-hunter')drawPredator(actor.x,actor.y,actor.scale,actor.cloak,S.thermal,actor.facing);else drawHuman(actor.x,actor.y,actor.scale,actor.color,actor.id,actor.facing);}
+ for(const actor of actors){if(actor.group)sprite(actor.id,actor.x,actor.y,actor.height,{flip:actor.facing<0,layer:'carried-group'});else if(actor.id==='jungle-hunter')drawPredator(actor.x,actor.y,actor.scale,actor.cloak,S.thermal,actor.facing,actor.motion);else drawHuman(actor.x,actor.y,actor.scale,actor.color,actor.id,actor.facing,actor.motion);}
 }
-function drawHuman(x,y,s,color,kind,facing=1){if(drawCharacterSprite(kind,x,y,s,{flip:facing<0}))return;ctx.save();ctx.translate(x,y);ctx.scale(facing*s,s);ctx.fillStyle=color;ctx.strokeStyle='#121814';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-105,18,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillRect(-18,-86,36,64);ctx.fillStyle='#263129';ctx.fillRect(-22,-77,44,20);ctx.strokeStyle=color;ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-12,-25);ctx.lineTo(-18,20);ctx.moveTo(12,-25);ctx.lineTo(20,20);ctx.stroke();ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-18,-76);ctx.lineTo(-42,-34);ctx.moveTo(18,-76);ctx.lineTo(44,-45);ctx.stroke();ctx.fillStyle='#151b18';if(chapter()?.costume!=='civilian')ctx.fillRect(20,-53,65,8);if(kind==='blain'&&chapter()?.costume!=='civilian'){ctx.fillRect(15,-49,90,16);ctx.fillRect(-28,-100,56,7)}if(kind==='billy'&&chapter()?.costume!=='civilian'){ctx.fillRect(-30,-128,60,7)}if(kind==='mac'&&chapter()?.costume!=='civilian'){ctx.fillRect(12,-56,85,10)}if(kind==='dutch'&&chapter()?.costume!=='civilian'){ctx.fillStyle='#31372b';ctx.fillRect(-22,-92,44,66)}ctx.restore();}
-function drawPredator(x,y,s,cloak,thermal,facing=1){if(drawCharacterSprite('jungle-hunter',x,y,s,{alpha:cloak?.28:1,flip:facing<0}))return;ctx.save();ctx.translate(x,y);ctx.scale(facing*s,s);ctx.globalAlpha=cloak?.28:1;ctx.strokeStyle=cloak?'#b4e4d0':'#1c281e';ctx.lineWidth=3;ctx.fillStyle=thermal?'#ff733b':'#6f7957';ctx.beginPath();ctx.arc(0,-112,24,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=thermal?'#ffe566':'#707664';ctx.beginPath();ctx.moveTo(-22,-118);ctx.lineTo(20,-126);ctx.lineTo(23,-100);ctx.lineTo(-20,-98);ctx.closePath();ctx.fill();for(let i=0;i<9;i++){ctx.strokeStyle=thermal?'#d44c32':'#2a3025';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-18+i*5,-103);ctx.quadraticCurveTo(-45+i*10,-70,-25+i*7,-42);ctx.stroke()}ctx.fillStyle=thermal?'#ff5b37':'#676c54';ctx.fillRect(-24,-88,48,72);ctx.strokeStyle='#283328';ctx.lineWidth=5;for(let i=-18;i<=18;i+=9){ctx.beginPath();ctx.moveTo(i,-84);ctx.lineTo(-i, -18);ctx.stroke()}ctx.fillStyle='#60654c';ctx.fillRect(-32,-80,18,38);ctx.fillStyle='#3a4237';ctx.fillRect(14,-78,24,45);ctx.fillRect(22,-100,24,14);ctx.fillRect(38,-108,40,9);ctx.strokeStyle=thermal?'#ff8a4f':'#6f7957';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(-13,-22);ctx.lineTo(-22,27);ctx.moveTo(14,-22);ctx.lineTo(24,27);ctx.stroke();ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-22,-70);ctx.lineTo(-50,-34);ctx.moveTo(22,-70);ctx.lineTo(53,-38);ctx.stroke();ctx.strokeStyle='#b8bec2';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(50,-40);ctx.lineTo(87,-49);ctx.moveTo(50,-35);ctx.lineTo(86,-36);ctx.stroke();ctx.restore();}
+function drawHuman(x,y,s,color,kind,facing=1,motion=null){if(drawCharacterSprite(kind,x,y,s,{flip:facing<0,motion}))return;ctx.save();ctx.translate(x,y);ctx.scale(facing*s,s);ctx.fillStyle=color;ctx.strokeStyle='#121814';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-105,18,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillRect(-18,-86,36,64);ctx.fillStyle='#263129';ctx.fillRect(-22,-77,44,20);ctx.strokeStyle=color;ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-12,-25);ctx.lineTo(-18,20);ctx.moveTo(12,-25);ctx.lineTo(20,20);ctx.stroke();ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-18,-76);ctx.lineTo(-42,-34);ctx.moveTo(18,-76);ctx.lineTo(44,-45);ctx.stroke();ctx.fillStyle='#151b18';if(chapter()?.costume!=='civilian')ctx.fillRect(20,-53,65,8);if(kind==='blain'&&chapter()?.costume!=='civilian'){ctx.fillRect(15,-49,90,16);ctx.fillRect(-28,-100,56,7)}if(kind==='billy'&&chapter()?.costume!=='civilian'){ctx.fillRect(-30,-128,60,7)}if(kind==='mac'&&chapter()?.costume!=='civilian'){ctx.fillRect(12,-56,85,10)}if(kind==='dutch'&&chapter()?.costume!=='civilian'){ctx.fillStyle='#31372b';ctx.fillRect(-22,-92,44,66)}ctx.restore();}
+function drawPredator(x,y,s,cloak,thermal,facing=1,motion=null){if(drawCharacterSprite('jungle-hunter',x,y,s,{alpha:cloak?.28:1,flip:facing<0,motion}))return;ctx.save();ctx.translate(x,y);ctx.scale(facing*s,s);ctx.globalAlpha=cloak?.28:1;ctx.strokeStyle=cloak?'#b4e4d0':'#1c281e';ctx.lineWidth=3;ctx.fillStyle=thermal?'#ff733b':'#6f7957';ctx.beginPath();ctx.arc(0,-112,24,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=thermal?'#ffe566':'#707664';ctx.beginPath();ctx.moveTo(-22,-118);ctx.lineTo(20,-126);ctx.lineTo(23,-100);ctx.lineTo(-20,-98);ctx.closePath();ctx.fill();for(let i=0;i<9;i++){ctx.strokeStyle=thermal?'#d44c32':'#2a3025';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-18+i*5,-103);ctx.quadraticCurveTo(-45+i*10,-70,-25+i*7,-42);ctx.stroke()}ctx.fillStyle=thermal?'#ff5b37':'#676c54';ctx.fillRect(-24,-88,48,72);ctx.strokeStyle='#283328';ctx.lineWidth=5;for(let i=-18;i<=18;i+=9){ctx.beginPath();ctx.moveTo(i,-84);ctx.lineTo(-i, -18);ctx.stroke()}ctx.fillStyle='#60654c';ctx.fillRect(-32,-80,18,38);ctx.fillStyle='#3a4237';ctx.fillRect(14,-78,24,45);ctx.fillRect(22,-100,24,14);ctx.fillRect(38,-108,40,9);ctx.strokeStyle=thermal?'#ff8a4f':'#6f7957';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(-13,-22);ctx.lineTo(-22,27);ctx.moveTo(14,-22);ctx.lineTo(24,27);ctx.stroke();ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-22,-70);ctx.lineTo(-50,-34);ctx.moveTo(22,-70);ctx.lineTo(53,-38);ctx.stroke();ctx.strokeStyle='#b8bec2';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(50,-40);ctx.lineTo(87,-49);ctx.moveTo(50,-35);ctx.lineTo(86,-36);ctx.stroke();ctx.restore();}
 function drawMarkers(){if(S.review||isHelicopterScene())return;const intel=loc()?.fieldIntel;if(intel&&!S.intelTaken){const ix=worldX(intel.x);if(ix>-40&&ix<canvas.width+40){ctx.save();ctx.fillStyle='#79d39c';ctx.fillRect(ix-7,laneY(0)-72,14,18);ctx.fillStyle='#d9f5e5';ctx.font='10px sans-serif';ctx.fillText('DOSSIER',ix-24,laneY(0)-82);ctx.restore();}}const st=currentStep();if(!st||S.demo)return;if(st.x){const x=worldX(st.x);if(x>-50&&x<canvas.width+50){ctx.save();ctx.strokeStyle='#e2bd67';ctx.fillStyle='#e2bd67';ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(x,150);ctx.lineTo(x,575);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x-9,162);ctx.lineTo(x+9,162);ctx.lineTo(x,180);ctx.fill();ctx.restore();}}}
 function drawEffects(){for(const e of S.effects){const x=worldX(e.x);ctx.save();ctx.globalAlpha=Math.min(1,e.t*3);if(e.type==='muzzle'){ctx.fillStyle='#ffdb6f';ctx.beginPath();ctx.arc(x,480,18,0,Math.PI*2);ctx.fill()}else if(e.type==='plasma'||e.type==='plasmaHit'){ctx.fillStyle='#77fff1';ctx.shadowColor='#62ffff';ctx.shadowBlur=28;ctx.beginPath();ctx.arc(x,440,24,0,Math.PI*2);ctx.fill()}else if(e.type==='blast'){ctx.fillStyle='#ff9d47';ctx.beginPath();ctx.arc(x,480,70,0,Math.PI*2);ctx.fill()}else if(e.type==='trap'){ctx.strokeStyle='#d3c077';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-35,565);ctx.lineTo(x,510);ctx.lineTo(x+35,565);ctx.stroke()}else{ctx.fillStyle='#d04d48';ctx.beginPath();ctx.arc(x,500,20,0,Math.PI*2);ctx.fill()}ctx.restore();}}
 function drawThermalOverlay(w,h){ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle='rgba(38,33,120,.12)';ctx.fillRect(0,0,w,h);const g=ctx.createRadialGradient(w/2,h/2,80,w/2,h/2,500);g.addColorStop(0,'rgba(40,85,180,.06)');g.addColorStop(1,'rgba(180,20,60,.13)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();}
@@ -306,7 +392,7 @@ document.getElementById('artGalleryButton').onclick=showArtGallery;
 function showArtGallery(){
  S.mode='gallery';keys.clear();els.menu.classList.add('hidden');els.chapter.classList.remove('hidden');els.chapterContent.replaceChildren();
  const title=document.createElement('h1');title.textContent='Carnet visuel';els.chapterContent.append(title);
- const intro=document.createElement('p');intro.className='lead';intro.textContent='Sprites fixes et décors de cette version. Les références et les limites de fidélité sont consignées dans le dossier du DLC.';els.chapterContent.append(intro);
+ const intro=document.createElement('p');intro.className='lead';intro.textContent='Sprites, planches d’animation et décors de cette version. Les références et les limites de fidélité sont consignées dans le dossier du DLC.';els.chapterContent.append(intro);
  const grid=document.createElement('div');grid.className='artGallery';
  for(const asset of Art.normalizeArtManifest(artManifest)){
   const figure=document.createElement('figure'),image=document.createElement('img'),caption=document.createElement('figcaption');
@@ -326,7 +412,7 @@ function startSceneReview(locationId){
 window.addEventListener('blur',()=>keys.clear());
 for(const b of document.querySelectorAll('[data-campaign]'))b.onclick=()=>showChapterSelector(b.dataset.campaign);
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();if(!e.repeat)onAction(e.code);keys.add(e.code);if(e.code==='Escape'&&S.mode!=='menu')openMenu();});window.addEventListener('keyup',e=>keys.delete(e.code));
-Object.defineProperty(window,'Predator1987ReadOnly',{value:Object.freeze({snapshot(){return {mode:S.mode,prologue:S.prologue,campaignId:S.campaignId,chapterId:S.chapter?.id,locationId:S.location?.id,x:S.x,facing:S.facing,lane:S.lane,camera:S.camera,stepIndex:S.stepIndex,cinematic:S.cinematic?{id:S.cinematic.id,elapsed:S.cinematic.elapsed,seconds:S.cinematic.seconds}:null,netCaptured:S.netCaptured,hp:S.hp,energy:S.energy,medicalTreated:S.medicalTreated,ammo:S.ammo,cloak:S.cloak,thermal:S.thermal,kills:S.kills,targets:S.targets.map(t=>({id:t.id,alive:t.alive,wounded:!!t.wounded})),trophies:[...progress.trophies],intel:[...progress.intel],completedArrival:[...progress.arrival.completed],drawnAssets:[...drawnAssets],drawnSprites:drawnSprites.map(sprite=>({...sprite})),drawnLinks:drawnLinks.map(link=>({...link,from:{...link.from},to:{...link.to}})),art:SPRITES.summary()};}})});
+Object.defineProperty(window,'Predator1987ReadOnly',{value:Object.freeze({snapshot(){return {mode:S.mode,prologue:S.prologue,campaignId:S.campaignId,chapterId:S.chapter?.id,locationId:S.location?.id,x:S.x,facing:S.facing,lane:S.lane,camera:S.camera,moving:S.moving,motionDistance:S.motionDistance,insertionShot:isInsertionFlight()?Art.insertionCabinShot(S.stepElapsed).index:null,stepIndex:S.stepIndex,cinematic:S.cinematic?{id:S.cinematic.id,elapsed:S.cinematic.elapsed,seconds:S.cinematic.seconds}:null,netCaptured:S.netCaptured,hp:S.hp,energy:S.energy,medicalTreated:S.medicalTreated,ammo:S.ammo,cloak:S.cloak,thermal:S.thermal,kills:S.kills,targets:S.targets.map(t=>({id:t.id,alive:t.alive,wounded:!!t.wounded})),trophies:[...progress.trophies],intel:[...progress.intel],completedArrival:[...progress.arrival.completed],drawnAssets:[...drawnAssets],drawnSprites:drawnSprites.map(sprite=>({...sprite})),drawnLinks:drawnLinks.map(link=>({...link,from:{...link.from},to:{...link.to}})),art:SPRITES.summary()};}})});
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame)}
 updateMenuProgress();updateHud();const demo=setupDemo();if(!demo)openMenu();requestAnimationFrame(frame);setTimeout(()=>document.body.setAttribute('data-ready','1'),150);
 })();

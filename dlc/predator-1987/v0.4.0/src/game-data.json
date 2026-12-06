@@ -1,6 +1,6 @@
 {
   "title": "PREDATOR 1987 — Chasseur / Proie",
-  "version": "0.4.0-candidate.4",
+  "version": "0.4.0-candidate.5",
   "baseRepo": "darknigthmare/yautja-la-longue-chasse",
   "baseCommit": "3d8efbcfb42939a33093ee3ad923c0e97ff53ff5",
   "copyrightNote": "Prototype fan non commercial. Aucun pixel, audio ou dialogue officiel embarqué.",
@@ -2625,6 +2625,30 @@
           "H06"
         ],
         "stepIndex": 1
+      }
+    },
+    {
+      "id": "waterfall-descent",
+      "seconds": 3,
+      "title": "La chute vers la rivière",
+      "description": "Dutch échappe à la poursuite et rejoint le bassin.",
+      "trigger": {
+        "event": "chapter-complete",
+        "chapters": [
+          "H12"
+        ]
+      }
+    },
+    {
+      "id": "hunter-treatment",
+      "seconds": 3,
+      "title": "Soins du chasseur",
+      "description": "Le nécessaire de soins accompagne le traitement de sa blessure.",
+      "trigger": {
+        "event": "medical-treatment",
+        "chapters": [
+          "P05"
+        ]
       }
     }
   ]

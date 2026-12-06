@@ -58,7 +58,7 @@ export async function buildPredatorDlc({ root = DEFAULT_ROOT } = {}) {
     new Script(source, { filename: path });
     return source;
   }
-  const modules = bundle('src/art-runtime.mjs', '__PREDATOR_ART_API__', ['normalizeArtManifest', 'createSpriteBank', 'spriteRect', 'characterArtId', 'sceneArtPlan', 'mayRenderSceneProp'])
+  const modules = bundle('src/art-runtime.mjs', '__PREDATOR_ART_API__', ['normalizeArtManifest', 'createSpriteBank', 'spriteRect', 'selectMotionFrame', 'insertionCabinShot', 'characterArtId', 'sceneArtPlan', 'mayRenderSceneProp'])
     + '\n' + bundle('src/progress.mjs', '__PREDATOR_PROGRESS_API__', ['freshProgress', 'migrateProgress', 'readProgress']);
   const engine = read('src/browser-engine.js');
   new Script(engine, { filename: 'browser-engine.js' });
@@ -81,6 +81,13 @@ export async function buildPredatorDlc({ root = DEFAULT_ROOT } = {}) {
   const archivedStudyCount = assets.length - activeAssetCount;
   const activeGeneratedAssetCount = assets.filter(asset => isActive(asset) && asset.status === 'generated-candidate').length;
   const activeReusedAssetCount = assets.filter(asset => isActive(asset) && isReused(asset)).length;
+  const activeAssetIds = new Set(assets.filter(isActive).map(asset => asset.id));
+  const articulatedSequences = (Array.isArray(manifest.sequences) ? manifest.sequences : [])
+    .filter(sequence => sequence.enabled !== false && activeAssetIds.has(sequence.asset)
+      && Array.isArray(sequence.frames) && sequence.frames.length >= 2)
+    .map(sequence => ({id: sequence.id, asset: sequence.asset, motion: sequence.motion, frameCount: sequence.frames.length}));
+  const articulatedSequenceCount = articulatedSequences.length;
+  const articulatedFrameCount = articulatedSequences.reduce((total, sequence) => total + sequence.frameCount, 0);
   const runtimeAssetBytes = fingerprints.reduce((total, asset) => total + asset.runtimeBytes, 0);
   const build = {
     schema: 'yautja-local-image-runtime/1', version: data.version,
@@ -88,6 +95,7 @@ export async function buildPredatorDlc({ root = DEFAULT_ROOT } = {}) {
     runtimeAssetBytes, runtimeFileCount: fingerprints.length, totalRuntimeBytes: htmlBytes + runtimeAssetBytes,
     totalAssetCount: assets.length, generatedAssetCount, reusedAssetCount,
     activeAssetCount, archivedStudyCount, activeGeneratedAssetCount, activeReusedAssetCount,
+    articulatedSequenceCount, articulatedFrameCount, articulatedSequences,
     conversion: { format: 'lossless-webp', sharp: sharp.versions.sharp, sourcePngsPreserved: true, resized: false },
     files: [
       { path: ENTRY, bytes: htmlBytes, sha256: sha256(html) },

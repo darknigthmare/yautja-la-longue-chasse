@@ -107,7 +107,9 @@ test('the insertion flight follows boarding and has its own cabin instead of an 
   assert.ok(boarding.props.some(prop => prop.asset === 'huey-bell212'));
   const flight = sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2});
   assert.equal(flight.background, 'helicopter-insertion-background');
-  assert.equal(flight.props.length, 0, 'Unseen flight crew is not invented from the extraction sprites.');
+  assert.deepEqual(flight.props.filter(prop => prop.attachment).map(prop => prop.asset), ['hawkins-insertion-seated', 'dutch-insertion-seated']);
+  assert.ok(flight.props.every(prop => prop.screenSpace && prop.depth === 'cabin'));
+  assert.ok(!flight.props.some(prop => prop.asset.includes('extraction')));
   assert.equal(sceneArtPlan({id: 'L02', theme: 'helicopter'}, {id: 'REVIEW-L02'}).background, flight.background);
 });
 

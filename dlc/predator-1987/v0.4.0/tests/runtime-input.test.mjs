@@ -86,7 +86,7 @@ function medicalScenario(overrides = {}, imageAvailable = true) {
     currentStep: () => ({ type: 'reach', x: 2860 }),
     near: (x, radius) => Math.abs(state.x - x) < radius,
     loc: () => ({}),
-    showToast() {}, advanceStep() {}, updateHud() {},
+    showToast() {}, advanceStep() {}, updateHud() {}, beginCinematicFor() {},
   };
   runInNewContext(handler + ';globalThis.invoke=onAction;', context);
   return { state, press: key => context.invoke(key) };

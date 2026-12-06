@@ -23,11 +23,12 @@ function renderHarness({camera = 0, hidden = new Set()} = {}) {
     ['commando-rappel', {asset: {}, image: {naturalWidth: 707, naturalHeight: 1204}}],
     ['trap-net-occupied', {asset: {}, image: {naturalWidth: 1067, naturalHeight: 1178}}],
     ['log-bridge', {asset: {}, image: {naturalWidth: 2100, naturalHeight: 401}}],
+    ['helicopter-insertion-background', {asset: {}, image: {naturalWidth: 1672, naturalHeight: 941}}],
   ]);
   const strokes = [], drawnLinks = [];
   const context = {
     Art, SPRITES: {get: id => hidden.has(id) ? null : entries.get(id)},
-    worldX: x => x - camera, canvas: {width: 1280}, drawnLinks,
+    worldX: x => x - camera, canvas: {width: 1280, height: 720}, drawnLinks,
     ctx: {save() {}, restore() {}, beginPath() {}, moveTo(x, y) {strokes.push(['start', x, y]);}, lineTo(x, y) {strokes.push(['end', x, y]);}, stroke() {}},
   };
   runInNewContext(source + '\nglobalThis.resolvePoint=sceneLinkPoint;globalThis.geometry=scenePropGeometry;globalThis.drawLinks=drawSceneLinks;', context);
@@ -47,6 +48,37 @@ test('the pump drive belt joins the rear wheel and the pulley in both camp viewp
     assert.equal(harness.drawnLinks.length, 1);
     assert.equal(harness.strokes.length, 4, 'Two separate belt runs are drawn.');
     assert.ok(!Art.sceneArtPlan({theme: 'base'}, {id: 'A02'}).links.length);
+  }
+});
+
+test('all insertion pelvis anchors sit on the bench painted into the cabin, with no duplicate bench prop', () => {
+  const harness = renderHarness({camera: 1700});
+  for (const person of ['dutch', 'hawkins', 'billy', 'mac', 'blain', 'dillon', 'poncho']) {
+    const id = person + '-insertion-seated';
+    const source = JSON.parse(readFileSync(new URL('../art-source/' + id + '.json', import.meta.url), 'utf8'));
+    harness.entries.set(id, {asset: {bounds: source.displayBounds || source.bounds},
+      image: {naturalWidth: source.width, naturalHeight: source.height}});
+  }
+  const image = harness.entries.get('helicopter-insertion-background').image;
+  const cover = Math.max(harness.canvas.width / image.naturalWidth, harness.canvas.height / image.naturalHeight);
+  const wallHeight = image.naturalHeight * cover, wallWidth = image.naturalWidth * cover;
+  for (const stepElapsed of [.2, 1.7, 3.2, 4.7]) {
+    const plan = Art.sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2, stepElapsed});
+    assert.ok(!plan.props.some(prop => prop.asset === 'helicopter-bench-seat'));
+    const seated = plan.props.filter(prop => prop.asset.endsWith('-insertion-seated'));
+    const poses = seated.map(person => {
+      const pose = harness.geometry(person, harness.entries.get(person.asset), plan), anchor = person.attachment;
+      const seatX = harness.canvas.width / 2 + (anchor.u - .5) * wallWidth;
+      const seatY = (harness.canvas.height + wallHeight) / 2 + (anchor.v - 1) * wallHeight;
+      assert.ok(Math.abs(pose.x + (anchor.selfU - .5) * pose.width - seatX) < 1e-8);
+      assert.ok(Math.abs(pose.y - (1 - anchor.selfV) * pose.height - seatY) < 1e-8);
+      assert.ok(pose.y <= 720 && pose.y - pose.height > 100);
+      assert.ok(pose.x - pose.width / 2 >= 0 && pose.x + pose.width / 2 <= 1280);
+      const missing = renderHarness({hidden: new Set(['helicopter-insertion-background'])});
+      assert.equal(missing.geometry(person, harness.entries.get(person.asset), plan), null);
+      return pose;
+    });
+    if (poses.length === 2) assert.ok(poses[0].x + poses[0].width / 2 < poses[1].x - poses[1].width / 2);
   }
 });
 

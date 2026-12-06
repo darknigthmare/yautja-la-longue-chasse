@@ -1,4 +1,4 @@
-/** Canvas art contract. Generated stills remain stills; no frame count is inferred. */
+/** Canvas art contract. Motion requires explicit native frame rectangles and contact anchors. */
 export function normalizeArtManifest(manifest = {}) {
   const seen = new Set();
   return (Array.isArray(manifest.assets) ? manifest.assets : []).filter(asset => {
@@ -49,6 +49,50 @@ export function spriteRect(entry) {
   return { x: 0, y: 0, width, height };
 }
 
+/** Return a measured cell without changing the source image or inventing missing frames. */
+export function selectMotionFrame(manifest, bank, baseAsset, {
+  motion = 'walk', distance = 0, moving = false, chapterId = '', stepIndex = 0,
+} = {}) {
+  for (const sequence of Array.isArray(manifest?.sequences) ? manifest.sequences : []) {
+    if (!sequence || sequence.enabled === false || sequence.baseAsset !== baseAsset || sequence.motion !== motion) continue;
+    if (Array.isArray(sequence.chapterIds) && !sequence.chapterIds.includes(chapterId)) continue;
+    if (Array.isArray(sequence.stepIndices) && !sequence.stepIndices.includes(stepIndex)) continue;
+    const entry = bank.get(sequence.asset);
+    if (!entry || !Array.isArray(sequence.frames) || sequence.frames.length < 2
+      || !Number.isFinite(sequence.referenceHeight) || sequence.referenceHeight <= 0
+      || !Number.isFinite(sequence.stridePixels) || sequence.stridePixels <= 0) continue;
+    const valid = sequence.frames.every(frame => {
+      const r = frame?.rect, a = frame?.anchor;
+      return r && a && [r.x, r.y, r.width, r.height, a.x, a.y].every(Number.isFinite)
+        && r.x >= 0 && r.y >= 0 && r.width > 0 && r.height > 0
+        && r.x + r.width <= entry.image.naturalWidth && r.y + r.height <= entry.image.naturalHeight
+        && a.x >= 0 && a.y >= 0 && a.x <= r.width && a.y <= r.height;
+    });
+    if (!valid) continue;
+    // A declared resting frame can remain afloat; a walk returns to its still.
+    if (!moving && sequence.poseAtRest !== true) return null;
+    const idleFrame = Number.isInteger(sequence.idleFrame) ? sequence.idleFrame : 0;
+    if (idleFrame < 0 || idleFrame >= sequence.frames.length) continue;
+    const travelled = Number.isFinite(distance) ? Math.max(0, distance) : 0;
+    const frameIndex = moving ? Math.floor((travelled % sequence.stridePixels) / sequence.stridePixels * sequence.frames.length) : idleFrame;
+    const frame = sequence.frames[frameIndex];
+    return { asset: sequence.asset, sequence: sequence.id, frameIndex, rect: frame.rect,
+      anchor: frame.anchor, referenceHeight: sequence.referenceHeight, motion };
+  }
+  return null;
+}
+
+export function insertionCabinShot(elapsed = 0) {
+  const shots = [
+    ['hawkins', 'dutch'],
+    ['billy'],
+    ['mac', 'blain'],
+    ['dillon', 'poncho'],
+  ];
+  const seconds = Number.isFinite(elapsed) ? Math.max(0, elapsed) : 0;
+  return { index: Math.min(3, Math.floor(seconds / 1.5)), people: shots[Math.min(3, Math.floor(seconds / 1.5))] };
+}
+
 export function characterArtId(kind, { civilian = false, chapterId = '', stepIndex = 0 } = {}) {
   if (kind === 'jungle-hunter') return ['H15', 'P12'].includes(chapterId) && stepIndex >= 3 ? ['jungle-hunter-unmasked'] : ['jungle-hunter'];
   if (kind === 'dutch' && chapterId === 'H13') return stepIndex >= 2 ? ['dutch-mud-vest'] : ['dutch-river'];
@@ -93,6 +137,19 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     plan.background = 'camp-office-background';
     return plan;
   }
+  if (state.cinematic === 'waterfall-descent') {
+    plan.background = 'waterfall-background';
+    const phase = Math.max(0, Math.min(1, (state.cinematicElapsed || 0) / 3));
+    add('dutch-waterfall-fall', 650 + phase * 55, 230 + phase * 350, null,
+      {height: 210, depth: 'cinematic', screenSpace: true});
+    return plan;
+  }
+  if (state.cinematic === 'hunter-treatment') {
+    plan.background = 'jungle-background';
+    add((state.cinematicElapsed || 0) < 1.5 ? 'hunter-healing-prep' : 'hunter-healing-apply', 640, 720, null,
+      {height: 720, depth: 'cinematic', screenSpace: true});
+    return plan;
+  }
   if (state.cinematic === 'insertion-rappel') {
     plan.background = 'insertion-canopy-background';
     const phase = Math.max(0, Math.min(1, (state.cinematicElapsed || 0) / 6));
@@ -106,6 +163,20 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
   }
   if ((chapter.id === 'H01' && state.stepIndex >= 2) || theme === 'helicopter') {
     plan.background = 'helicopter-insertion-background';
+    const shot = insertionCabinShot(state.stepElapsed);
+    plan.insertionShot = shot.index;
+    if (shot.index === 2) add('insertion-cassette-player', 0, 0, 120, {depth: 'cabin', screenSpace: true,
+      attachment: {asset: plan.background, background: true, u: .5, v: .34, selfU: .5, selfV: .5}});
+    const pelvis = {dutch: [.509926, .674603], hawkins: [.517588, .67238], dillon: [.535948, .704216],
+      mac: [.528698, .671906], blain: [.541176, .706536], billy: [.515254, .697567], poncho: [.485169, .680949]};
+    for (const [index, person] of shot.people.entries()) {
+      const [selfU, selfV] = pelvis[person] || [.5, .66];
+      add(person + '-insertion-seated', 0, 0, null, {
+        height: person === 'mac' ? 360 : 400, depth: 'cabin', screenSpace: true,
+        attachment: {asset: plan.background, background: true, u: shot.people.length === 1 ? .5 : index === 0 ? .38 : .69,
+          v: .67, selfU, selfV},
+      });
+    }
     return plan;
   }
   if (chapter.id === 'H16' && state.stepIndex >= 2) {
@@ -203,7 +274,7 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     {depth: 'detail', label: 'RASOIR DE MAC · GUET', proximity: 240});
   if (theme === 'wreck') add('crashed-helicopter', 1550, 570, 540);
   if (theme === 'bridge') add('log-bridge', 1280, 570, 970);
-  if (theme === 'mud') add('mud-bank', 1380, 595, 800);
+  if (theme === 'mud') add('mud-bank', chapter.id === 'H13' ? 1280 : 1380, 595, 800);
   if ((id === 'L18' || ['H09', 'P06'].includes(chapter.id)) && !(chapter.id === 'H09' && (state.stepIndex || 0) < 2)) {
     const escaped = (chapter.id === 'H09' && state.stepIndex >= 4) || (chapter.id === 'P06' && state.stepIndex >= 2);
     const occupied = !escaped && ((chapter.id === 'H09' && state.stepIndex === 3 && state.stepElapsed >= 8) || (chapter.id === 'P06' && state.stepIndex === 1 && state.netCaptured));

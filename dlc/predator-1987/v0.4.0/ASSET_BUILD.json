@@ -1,20 +1,36 @@
 {
   "schema": "yautja-local-image-runtime/1",
-  "version": "0.4.0-candidate.4",
+  "version": "0.4.0-candidate.5",
   "delivery": "relative-images",
   "entry": "JOUER_PREDATOR_1987.html",
-  "htmlBytes": 203807,
-  "htmlSha256": "58f2e42839293ae7a098eeb55ed1b9ea716d8558700dc8f545309bef695db09a",
-  "runtimeAssetBytes": 97822044,
-  "runtimeFileCount": 101,
-  "totalRuntimeBytes": 98025851,
-  "totalAssetCount": 101,
-  "generatedAssetCount": 97,
+  "htmlBytes": 232495,
+  "htmlSha256": "667215db7f979205ba160d0c0eee45a5399a165dfc1d8f3f5032b330154e3ee1",
+  "runtimeAssetBytes": 114699586,
+  "runtimeFileCount": 117,
+  "totalRuntimeBytes": 114932081,
+  "totalAssetCount": 117,
+  "generatedAssetCount": 113,
   "reusedAssetCount": 2,
-  "activeAssetCount": 99,
+  "activeAssetCount": 115,
   "archivedStudyCount": 2,
-  "activeGeneratedAssetCount": 97,
+  "activeGeneratedAssetCount": 113,
   "activeReusedAssetCount": 2,
+  "articulatedSequenceCount": 2,
+  "articulatedFrameCount": 12,
+  "articulatedSequences": [
+    {
+      "id": "dutch-river-swim",
+      "asset": "dutch-river-swim-sheet",
+      "motion": "swim",
+      "frameCount": 4
+    },
+    {
+      "id": "dutch-combat-walk",
+      "asset": "dutch-combat-walk-sheet",
+      "motion": "walk",
+      "frameCount": 8
+    }
+  ],
   "conversion": {
     "format": "lossless-webp",
     "sharp": "0.35.5",
@@ -24,8 +40,8 @@
   "files": [
     {
       "path": "JOUER_PREDATOR_1987.html",
-      "bytes": 203807,
-      "sha256": "58f2e42839293ae7a098eeb55ed1b9ea716d8558700dc8f545309bef695db09a"
+      "bytes": 232495,
+      "sha256": "667215db7f979205ba160d0c0eee45a5399a165dfc1d8f3f5032b330154e3ee1"
     },
     {
       "path": "runtime-assets/anna-captured.webp",
@@ -73,6 +89,11 @@
       "sha256": "26f18d36456670737d33e79eb85ecb9bfa0a7fae43f76b8805891b3fb3e88b9b"
     },
     {
+      "path": "runtime-assets/billy-insertion-seated.webp",
+      "bytes": 1136606,
+      "sha256": "46937774a78a8b0fe381e10ed9f2003a24f454bb30519bf3e9f60b0e70af9053"
+    },
+    {
       "path": "runtime-assets/blain-civilian.webp",
       "bytes": 735126,
       "sha256": "a7d45927cfbc8a22ac6b3299213a6baf109f627f6f3c6cf237239ed2fa0fc482"
@@ -86,6 +107,11 @@
       "path": "runtime-assets/blain-hunt.webp",
       "bytes": 913800,
       "sha256": "12ceb55aaa6f73371ed59f0d85203301debef6487949a0fdecd1fc1e11e2eef8"
+    },
+    {
+      "path": "runtime-assets/blain-insertion-seated.webp",
+      "bytes": 980326,
+      "sha256": "8b3b61090cb82ba2bd15d028a01133fe54fd79fa2afe7791c55d236922919653"
     },
     {
       "path": "runtime-assets/blast-aftermath-background.webp",
@@ -198,6 +224,11 @@
       "sha256": "566723ea2b4d6aafd801088953c6c863bfad505eba172a92e8577f1e99e57285"
     },
     {
+      "path": "runtime-assets/dillon-insertion-seated.webp",
+      "bytes": 960392,
+      "sha256": "7e1602676316cb1b5c3841ef69e8b36eb08af6b2abdde7970d35a48b7789aa26"
+    },
+    {
       "path": "runtime-assets/dillon-wounded-r2.webp",
       "bytes": 698730,
       "sha256": "af4a2d8e296b2f3755c5b3229325c41142468c3251f6de716f47b64fad651350"
@@ -218,6 +249,11 @@
       "sha256": "2703e42849c2b3588bd1130e01d1f2ce91e45832b8528b579426428522ba11bf"
     },
     {
+      "path": "runtime-assets/dutch-bank-crawl.webp",
+      "bytes": 1014676,
+      "sha256": "c377780e58f142d67ec69ce06ccf4cbd478c53d5bbfc734d6b24bfafce874136"
+    },
+    {
       "path": "runtime-assets/dutch-binoculars.webp",
       "bytes": 897168,
       "sha256": "4407eaf4ac34087d335f39253a9bd310f2ea7d20164458771174b916f5636898"
@@ -226,6 +262,11 @@
       "path": "runtime-assets/dutch-civilian.webp",
       "bytes": 654452,
       "sha256": "aa64e9d9a50b3c2407832b7b4c3b3c881267da7ca312e518d25f38079b54d7e1"
+    },
+    {
+      "path": "runtime-assets/dutch-combat-walk-sheet.webp",
+      "bytes": 575490,
+      "sha256": "d7992ae23dd7ac385ad0b9bf792899080faa6e2191b8556db1aff0d0e70b2dd7"
     },
     {
       "path": "runtime-assets/dutch-combat.webp",
@@ -263,6 +304,11 @@
       "sha256": "7236c8356c2106dcd2e92fbc547199ef71f53a5c1e9902a62f55fdddc75a0b54"
     },
     {
+      "path": "runtime-assets/dutch-insertion-seated.webp",
+      "bytes": 1005410,
+      "sha256": "8500a44007bd3b919d21391a163998d5906fc09889be99379946c9304bed5b97"
+    },
+    {
       "path": "runtime-assets/dutch-mud-vest.webp",
       "bytes": 752286,
       "sha256": "5e6e9e0a3ca990e12228d063adb267f8e842debd359a889e4eb91520af00af76"
@@ -273,14 +319,29 @@
       "sha256": "80e5a18d27992b35c9222e4a70709ebce632cc4f3703027441ced1fa3ac2fbcd"
     },
     {
+      "path": "runtime-assets/dutch-river-swim-sheet.webp",
+      "bytes": 702146,
+      "sha256": "23d47a35367851be5a8ff7e3bbab60e983a32a970b5b3e5baca6594270260f18"
+    },
+    {
       "path": "runtime-assets/dutch-river.webp",
       "bytes": 749554,
       "sha256": "1a3015d74c91e23930281a860f15182f44efa19ba785b7330a3ceec2fe9f2b6f"
     },
     {
+      "path": "runtime-assets/dutch-supporting-poncho-duo.webp",
+      "bytes": 1175336,
+      "sha256": "1f16c7737cd3b10e5deaaf4f5d1720518f9a5c3209a7d0c0d60825eaa234582a"
+    },
+    {
       "path": "runtime-assets/dutch-torch.webp",
       "bytes": 227114,
       "sha256": "52791405dfdf6ae32ed56770e3a23927be785b4721d63dc3d0d0ff9973721311"
+    },
+    {
+      "path": "runtime-assets/dutch-waterfall-fall.webp",
+      "bytes": 609698,
+      "sha256": "e3a40838900355dc17385257aed83e11fe51d07d2f93dd051f34acae2f7e3ba5"
     },
     {
       "path": "runtime-assets/extraction-pilot.webp",
@@ -338,6 +399,11 @@
       "sha256": "277fe82671adeacf339dd1cd12e5639339dadcc34e25dc5fd3e34ec46149dcf2"
     },
     {
+      "path": "runtime-assets/hawkins-insertion-seated.webp",
+      "bytes": 996980,
+      "sha256": "c51f390cf00ea196b1f202a80ad56b958a390b43ba2ef62ea46063096cbd40ee"
+    },
+    {
       "path": "runtime-assets/helicopter-bench-seat.webp",
       "bytes": 682368,
       "sha256": "48f4d3139eac9774f6b22ee4635d9aa98cd76c6407035e09a61f325ca7aee548"
@@ -368,6 +434,16 @@
       "sha256": "0cc86b7b44c78bb22ea0a37834da7ab48630f00421dd476098a09b676a70af82"
     },
     {
+      "path": "runtime-assets/hunter-healing-apply.webp",
+      "bytes": 1485226,
+      "sha256": "f054da797d8a8943e159b43572b2ad76932318629033d2d49a69b1a2199afaf9"
+    },
+    {
+      "path": "runtime-assets/hunter-healing-prep.webp",
+      "bytes": 1662896,
+      "sha256": "bf5c2bf64635b04f808b83719e92cba2c7a792603b64402cb2fb5df5f0ace82e"
+    },
+    {
       "path": "runtime-assets/hunter-trophy-skulls.webp",
       "bytes": 1156402,
       "sha256": "1cae4b1f319b0e9060d6227f372008afca2d3f991740410f5750e78f459516c8"
@@ -386,6 +462,11 @@
       "path": "runtime-assets/insertion-canopy-background.webp",
       "bytes": 1293682,
       "sha256": "a0cf4c25f1fe02b3e851132cd5e8d4bf7f5ad4e0ea370d772e5177b93192671a"
+    },
+    {
+      "path": "runtime-assets/insertion-cassette-player.webp",
+      "bytes": 1453010,
+      "sha256": "2c97e1fbf639df88654c0b77712376ce81baa787293ccaca1e56468ee938bc94"
     },
     {
       "path": "runtime-assets/jungle-background.webp",
@@ -421,6 +502,11 @@
       "path": "runtime-assets/mac-hunt.webp",
       "bytes": 837952,
       "sha256": "d9d3b358b750a878bca876a5445fd260aa93d27d7d7c649e5ccd662069be38b1"
+    },
+    {
+      "path": "runtime-assets/mac-insertion-seated.webp",
+      "bytes": 1005196,
+      "sha256": "5b8853f4074b5c51b1bcc6c844914acab36e2dd9dda336cbec4026f33eb6a759"
     },
     {
       "path": "runtime-assets/mac-minigun.webp",
@@ -478,6 +564,11 @@
       "sha256": "a6d2a3126887b13d783211f8437699ea4dea4334585d24d2f50f6300fee53266"
     },
     {
+      "path": "runtime-assets/poncho-carried-trio.webp",
+      "bytes": 1138198,
+      "sha256": "a4ff0d11658fd8c768efc35d7932190db8b5414f7e071dd6abe4b9a35b21704a"
+    },
+    {
       "path": "runtime-assets/poncho-civilian.webp",
       "bytes": 679832,
       "sha256": "56afc86a7dee0ccdcffb55c899c12a03daa0a122975dc4be9cab1539c0c875e8"
@@ -491,6 +582,11 @@
       "path": "runtime-assets/poncho-hunt.webp",
       "bytes": 722986,
       "sha256": "c221be287984e591f61a5edbfae2bd977ab05a66d73dcd06db2c67a9f16dd311"
+    },
+    {
+      "path": "runtime-assets/poncho-insertion-seated.webp",
+      "bytes": 975956,
+      "sha256": "441966c1f953c6e049f8ecd80d705bf8f65a91a7f17ce69417b2714ec34842e1"
     },
     {
       "path": "runtime-assets/poncho-wounded.webp",
@@ -625,6 +721,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "billy-insertion-seated",
+      "path": "assets/billy-insertion-seated.png",
+      "bytes": 2251069,
+      "sha256": "6e52508fe88934ebf8a762a69f5cd7dda2f7f36eb3e317f1548bf14104d0bd47",
+      "runtimePath": "runtime-assets/billy-insertion-seated.webp",
+      "runtimeBytes": 1136606,
+      "runtimeSha256": "46937774a78a8b0fe381e10ed9f2003a24f454bb30519bf3e9f60b0e70af9053",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "blain-civilian",
       "path": "assets/blain-civilian.png",
       "bytes": 1882019,
@@ -652,6 +758,16 @@
       "runtimePath": "runtime-assets/blain-hunt.webp",
       "runtimeBytes": 913800,
       "runtimeSha256": "12ceb55aaa6f73371ed59f0d85203301debef6487949a0fdecd1fc1e11e2eef8",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "blain-insertion-seated",
+      "path": "assets/blain-insertion-seated.png",
+      "bytes": 2001814,
+      "sha256": "1c15a40ff79b1c3486cc10e98217203a9b42ab7a66003cddbfb69c0a48ca0dde",
+      "runtimePath": "runtime-assets/blain-insertion-seated.webp",
+      "runtimeBytes": 980326,
+      "runtimeSha256": "8b3b61090cb82ba2bd15d028a01133fe54fd79fa2afe7791c55d236922919653",
       "visiblePixelsPreserved": true
     },
     {
@@ -875,6 +991,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "dillon-insertion-seated",
+      "path": "assets/dillon-insertion-seated.png",
+      "bytes": 2002709,
+      "sha256": "1564583c8616d3194d8e6f8af65ad32f02042aff64e0352436ce1790ed712b75",
+      "runtimePath": "runtime-assets/dillon-insertion-seated.webp",
+      "runtimeBytes": 960392,
+      "runtimeSha256": "7e1602676316cb1b5c3841ef69e8b36eb08af6b2abdde7970d35a48b7789aa26",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "dillon-wounded-r2",
       "path": "assets/dillon-wounded-r2.png",
       "bytes": 1884522,
@@ -915,6 +1041,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "dutch-bank-crawl",
+      "path": "assets/dutch-bank-crawl.png",
+      "bytes": 1527617,
+      "sha256": "2936754718d92531cd47e2e2032c1dd57c5de4655a1ee59e6805af86453b7a2d",
+      "runtimePath": "runtime-assets/dutch-bank-crawl.webp",
+      "runtimeBytes": 1014676,
+      "runtimeSha256": "c377780e58f142d67ec69ce06ccf4cbd478c53d5bbfc734d6b24bfafce874136",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "dutch-binoculars",
       "path": "assets/dutch-binoculars.png",
       "bytes": 1972489,
@@ -932,6 +1068,16 @@
       "runtimePath": "runtime-assets/dutch-civilian.webp",
       "runtimeBytes": 654452,
       "runtimeSha256": "aa64e9d9a50b3c2407832b7b4c3b3c881267da7ca312e518d25f38079b54d7e1",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "dutch-combat-walk-sheet",
+      "path": "assets/dutch-combat-walk-sheet.png",
+      "bytes": 889940,
+      "sha256": "ddd4447a20816d66ffe0c1fc4ce08c01efe268e02f11abeb3d991596feb4eb8e",
+      "runtimePath": "runtime-assets/dutch-combat-walk-sheet.webp",
+      "runtimeBytes": 575490,
+      "runtimeSha256": "d7992ae23dd7ac385ad0b9bf792899080faa6e2191b8556db1aff0d0e70b2dd7",
       "visiblePixelsPreserved": true
     },
     {
@@ -1005,6 +1151,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "dutch-insertion-seated",
+      "path": "assets/dutch-insertion-seated.png",
+      "bytes": 2076556,
+      "sha256": "02874a35fd9548f65230dfd42ad34edd8362e7bb423bb56963c7705cf6a047a2",
+      "runtimePath": "runtime-assets/dutch-insertion-seated.webp",
+      "runtimeBytes": 1005410,
+      "runtimeSha256": "8500a44007bd3b919d21391a163998d5906fc09889be99379946c9304bed5b97",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "dutch-mud-vest",
       "path": "assets/dutch-mud-vest.png",
       "bytes": 1915335,
@@ -1025,6 +1181,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "dutch-river-swim-sheet",
+      "path": "assets/dutch-river-swim-sheet.png",
+      "bytes": 1881009,
+      "sha256": "6c99f21cd4f83d51b416b8f9a8e89df546d9fcfeb4b18977f66cc69687e26983",
+      "runtimePath": "runtime-assets/dutch-river-swim-sheet.webp",
+      "runtimeBytes": 702146,
+      "runtimeSha256": "23d47a35367851be5a8ff7e3bbab60e983a32a970b5b3e5baca6594270260f18",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "dutch-river",
       "path": "assets/dutch-river.png",
       "bytes": 1882748,
@@ -1035,6 +1201,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "dutch-supporting-poncho-duo",
+      "path": "assets/dutch-supporting-poncho-duo.png",
+      "bytes": 1819145,
+      "sha256": "379b27e51d24d92020cc5a03322b0f3929713602029bf369bc45662c18f433f4",
+      "runtimePath": "runtime-assets/dutch-supporting-poncho-duo.webp",
+      "runtimeBytes": 1175336,
+      "runtimeSha256": "1f16c7737cd3b10e5deaaf4f5d1720518f9a5c3209a7d0c0d60825eaa234582a",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "dutch-torch",
       "path": "assets/dutch-torch.png",
       "bytes": 1162871,
@@ -1042,6 +1218,16 @@
       "runtimePath": "runtime-assets/dutch-torch.webp",
       "runtimeBytes": 227114,
       "runtimeSha256": "52791405dfdf6ae32ed56770e3a23927be785b4721d63dc3d0d0ff9973721311",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "dutch-waterfall-fall",
+      "path": "assets/dutch-waterfall-fall.png",
+      "bytes": 1670311,
+      "sha256": "2327173392e9b9ffc4f72411cc02f1e757a35decae706a847e8bf921ab60be75",
+      "runtimePath": "runtime-assets/dutch-waterfall-fall.webp",
+      "runtimeBytes": 609698,
+      "runtimeSha256": "e3a40838900355dc17385257aed83e11fe51d07d2f93dd051f34acae2f7e3ba5",
       "visiblePixelsPreserved": true
     },
     {
@@ -1155,6 +1341,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "hawkins-insertion-seated",
+      "path": "assets/hawkins-insertion-seated.png",
+      "bytes": 2042241,
+      "sha256": "ea80220f750da214b00a3a3400e072ac3c3a5c8176e12a70384e91945fe49010",
+      "runtimePath": "runtime-assets/hawkins-insertion-seated.webp",
+      "runtimeBytes": 996980,
+      "runtimeSha256": "c51f390cf00ea196b1f202a80ad56b958a390b43ba2ef62ea46063096cbd40ee",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "helicopter-bench-seat",
       "path": "assets/helicopter-bench-seat.png",
       "bytes": 1100037,
@@ -1215,6 +1411,26 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "hunter-healing-apply",
+      "path": "assets/hunter-healing-apply.png",
+      "bytes": 2401045,
+      "sha256": "19695824b128c528dd24e314eb72d64dae5380fa7de016e9cd5767a6dbd5ea22",
+      "runtimePath": "runtime-assets/hunter-healing-apply.webp",
+      "runtimeBytes": 1485226,
+      "runtimeSha256": "f054da797d8a8943e159b43572b2ad76932318629033d2d49a69b1a2199afaf9",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "hunter-healing-prep",
+      "path": "assets/hunter-healing-prep.png",
+      "bytes": 2511656,
+      "sha256": "8e8be22a4e3d926e99bcb5f176cbf5986075686b8c4689e792a7a5f4011b2ede",
+      "runtimePath": "runtime-assets/hunter-healing-prep.webp",
+      "runtimeBytes": 1662896,
+      "runtimeSha256": "bf5c2bf64635b04f808b83719e92cba2c7a792603b64402cb2fb5df5f0ace82e",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "hunter-trophy-skulls",
       "path": "assets/hunter-trophy-skulls.png",
       "bytes": 1819695,
@@ -1252,6 +1468,16 @@
       "runtimePath": "runtime-assets/insertion-canopy-background.webp",
       "runtimeBytes": 1293682,
       "runtimeSha256": "a0cf4c25f1fe02b3e851132cd5e8d4bf7f5ad4e0ea370d772e5177b93192671a",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "insertion-cassette-player",
+      "path": "assets/insertion-cassette-player.png",
+      "bytes": 2032200,
+      "sha256": "9845a599f6ade73a87dc02d28817a73f1b5815c42f0f1740e25ba5d530b4f58c",
+      "runtimePath": "runtime-assets/insertion-cassette-player.webp",
+      "runtimeBytes": 1453010,
+      "runtimeSha256": "2c97e1fbf639df88654c0b77712376ce81baa787293ccaca1e56468ee938bc94",
       "visiblePixelsPreserved": true
     },
     {
@@ -1322,6 +1548,16 @@
       "runtimePath": "runtime-assets/mac-hunt.webp",
       "runtimeBytes": 837952,
       "runtimeSha256": "d9d3b358b750a878bca876a5445fd260aa93d27d7d7c649e5ccd662069be38b1",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "mac-insertion-seated",
+      "path": "assets/mac-insertion-seated.png",
+      "bytes": 2055890,
+      "sha256": "a4ebc8b502332b84f71a7ce81c17c440a0e264b0883f36139bf115139a9df07f",
+      "runtimePath": "runtime-assets/mac-insertion-seated.webp",
+      "runtimeBytes": 1005196,
+      "runtimeSha256": "5b8853f4074b5c51b1bcc6c844914acab36e2dd9dda336cbec4026f33eb6a759",
       "visiblePixelsPreserved": true
     },
     {
@@ -1435,6 +1671,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "poncho-carried-trio",
+      "path": "assets/poncho-carried-trio.png",
+      "bytes": 1733001,
+      "sha256": "e80524b035290eb4557b73da7af753c5d950e9a218fa73c6ec61a02ab11bded7",
+      "runtimePath": "runtime-assets/poncho-carried-trio.webp",
+      "runtimeBytes": 1138198,
+      "runtimeSha256": "a4ff0d11658fd8c768efc35d7932190db8b5414f7e071dd6abe4b9a35b21704a",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "poncho-civilian",
       "path": "assets/poncho-civilian.png",
       "bytes": 1789391,
@@ -1462,6 +1708,16 @@
       "runtimePath": "runtime-assets/poncho-hunt.webp",
       "runtimeBytes": 722986,
       "runtimeSha256": "c221be287984e591f61a5edbfae2bd977ab05a66d73dcd06db2c67a9f16dd311",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "poncho-insertion-seated",
+      "path": "assets/poncho-insertion-seated.png",
+      "bytes": 2004328,
+      "sha256": "ade6b29636691a64bc6e4c991aea165a502dc6f54af15e7ffd4600bb0d35feab",
+      "runtimePath": "runtime-assets/poncho-insertion-seated.webp",
+      "runtimeBytes": 975956,
+      "runtimeSha256": "441966c1f953c6e049f8ecd80d705bf8f65a91a7f17ce69417b2714ec34842e1",
       "visiblePixelsPreserved": true
     },
     {
