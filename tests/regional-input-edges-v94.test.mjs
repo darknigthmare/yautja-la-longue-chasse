@@ -33,6 +33,9 @@ function fixture(kind) {
   const step = (value, input) => { inputs.push({ ...input }); return { ...value, tick: value.tick + 1 }; };
   const env = {
     createHomeworldGamepadState, stepHomeworldGamepad, regionId: 'ash-marches',
+    // Youth travel ref (V74 guided walk); idle in these input-edge cases.
+    homeworldYouthDirectionV74: (_velocity, previous) => previous,
+    youthTravel: { current: { distance: 0, direction: 'e' } },
     navigator: { getGamepads: () => [controller] },
     document: { hidden: false, hasFocus: () => true },
     requestAnimationFrame: cb => { frames.set(++nextId, cb); return nextId; },

@@ -17,7 +17,7 @@
       {
         "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
         "sha256": "20f22d2743bca9d530a530d3f0ddd4365b227978a54a78e43cc52c8a698892cb",
-        "prSha256": "d33d1522ae83b3c2346712d00e1d0be13e21984a109c0d956a323bf18ca8d0e3",
+        "prSha256": "3c0bc6a0ba696e867b54a96be6da1ec3cfffa0b6520c65b678c7294e4c3ef667",
         "prChanges": "La branche développe la carrière de The PIT, Le Serment des Trois Cendres, Les Derniers Regards et les usages propres aux clans. Les mentions du canon sont attribuées à leurs œuvres."
       },
       {
@@ -32,7 +32,9 @@
       },
       {
         "path": "app/game/data.ts",
-        "sha256": "5c3a0d9da46f5839b59c375e9de0261af4213b430ef351ccc80bce7d7d3a9fb9"
+        "sha256": "5c3a0d9da46f5839b59c375e9de0261af4213b430ef351ccc80bce7d7d3a9fb9",
+        "prSha256": "2a872b7ddeebea621f5b89fccf55e753c73a9e4a658f174503ababec244ba1c3",
+        "prChanges": "Empreinte de la branche après l’intégration de main (rang Adjutant, camouflage à l’attaque, code de chasse)."
       },
       {
         "path": "app/game/systems/oserisLevelDesign.ts",

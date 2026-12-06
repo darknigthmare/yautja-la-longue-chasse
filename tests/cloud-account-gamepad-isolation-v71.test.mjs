@@ -20,6 +20,8 @@ function run(inert) {
     menuPadStep: () => ({ state: { armed: true }, direction: null, confirm: false, back: true }),
     rootRef: { current: { closest: () => inert ? {} : null, querySelectorAll: () => [] } },
     sceneOwnsGamepadV1: () => false,
+    // Hosted RTS/field gamepad surface (hook ref); this menu has none.
+    fieldRef: { current: null },
     HTMLElement: class {}, FOCUSABLE: "button", onBackRef: { current: () => { backed++; } },
   };
   const exports = {}, actual = Function(...Object.keys(env), "exports", code + ";return exports.default;")(...Object.values(env), exports);

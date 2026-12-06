@@ -31,7 +31,7 @@ function keyboard(kind) {
  const held={current:new Set()}, paused={current:false}, interacted={current:false};
  const log=[], state={status:kind==='region'?'walking':'travelling',regionId:'ash-marches'};
  const env={
-  document:{hidden:false,hasFocus:()=>true},HTMLElement:class {},
+  document:{hidden:false,hasFocus:()=>true,querySelector:()=>null},HTMLElement:class {},
   latest:{current:{save:{settings:{controlBindings:DEFAULT_CONTROL_BINDINGS}},suspended:false}},
   held,interact:interacted,pausedRef:paused,pauseRef:paused,codexRef:{current:false},
   matchesControlAction,actions:['hunt.moveLeft','hunt.moveRight','hunt.moveUp','hunt.moveDown'],
@@ -68,7 +68,7 @@ for(const kind of ['region','passage']){
 }
 test('region: Shift+Tab from the dialog container targets the final enabled button',()=>{
  const buttons=Array.from({length:3},(_,id)=>({focus(){chosen=id;}}));let chosen=-1;
- const env={latest:{current:{suspended:false}},document:{activeElement:null},HTMLButtonElement:class{},buttons:()=>buttons,dialog:{focus(){chosen=99;}}};
+ const env={ownsFocus:()=>true,latest:{current:{suspended:false}},document:{activeElement:null,querySelector:()=>null},HTMLButtonElement:class{},buttons:()=>buttons,dialog:{focus(){chosen=99;}}};
  runInNewContext(implementations.region.tab,env)({key:'Tab',shiftKey:true,preventDefault(){}});assert.equal(chosen,2);
 });
 
@@ -86,6 +86,8 @@ async function imageEffect(kind,check,{retry=false}={}) {
  const asset=src=>({src}),props=Object.fromEntries(Array.from({length:9},(_,i)=>[`p${i}`,asset(`/prop-${i}.png`)]));props.beacon=asset('/beacon.png');
  const readyRef={current:true};let ready=true,error='old error';
  const env={Image:ImageFixture,definition:{panorama:'/panorama.png'},regionId:'ash-marches',artAttempt:retry?1:0,youthWelcome:false,
+  // No training-city atlas in the wild region (V214).
+  cityAtlasSrc:undefined,
   // The wild region has no village/interior service host, hence no supplemental NPC art.
   artZone:undefined,artBuildingId:undefined,URL,
   HOMEWORLD_YOUTH_PLATE_V69:asset('/youth.png'),HOMEWORLD_GROUND_ART_V64:asset('/ground.png'),HOMEWORLD_INTERIOR_ART_V64:{north:asset('/wall.png')},

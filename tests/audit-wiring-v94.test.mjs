@@ -17,10 +17,11 @@ test('movement keys cannot steal native button activation',()=>{
  assert.match(source,/event\.target !== event\.currentTarget/);
  assert.match(source,/onBlur=\{event => \{ if \(event\.target === event\.currentTarget \|\| !event\.currentTarget\.contains/);
 });
+// Training-city atlas (V214): the loader now also receives trainingKey.
 test('the existing Homeworld loader delegates to the bounded native verifier',()=>{
  const hook=readFileSync(new URL('../app/game/useHomeworldMotionAssetsV74.ts',import.meta.url),'utf8');
- assert.match(hook,/return preloadNativeImagesV94\(\{sources:resources\(youth,additionalSources\),reload,onProgress\}\)/);
- assert.match(hook,/return useNativeImageAssetsV94\(resources\(youth,additionalSources\)\)/);
+ assert.match(hook,/return preloadNativeImagesV94\(\{sources:resources\(youth,additionalSources,trainingKey\),reload,onProgress\}\)/);
+ assert.match(hook,/return useNativeImageAssetsV94\(resources\(youth,additionalSources,trainingKey\)\)/);
  const shared=readFileSync(new URL('../app/game/useNativeImageAssetsV94.ts',import.meta.url),'utf8');
  assert.match(shared,/preload\.cancel\(\)/);assert.match(shared,/ready: false, error: null, loaded: 0, total, retry/);
 });

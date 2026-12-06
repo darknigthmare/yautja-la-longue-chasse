@@ -13,7 +13,7 @@ const bundle = await build({ stdin: { contents: `
   export {defaultSave} from './app/game/save';
   export {default as Region} from './app/game/HomeworldRegionV68';
   export {default as Life} from './app/game/HomeworldVillageLifeV69';
-`, resolveDir: process.cwd() }, bundle: true, write: false, platform: 'node', format: 'cjs', external: ['react', 'react/jsx-runtime'], loader: { '.css': 'empty' }, outfile: 'village-occlusion-v70-test.cjs', logLevel: 'silent' });
+`, resolveDir: process.cwd() }, bundle: true, write: false, platform: 'node', format: 'cjs', external: ['react', 'react/jsx-runtime'], loader: { '.css': 'empty', '.module.css': 'empty' }, outfile: 'village-occlusion-v70-test.cjs', logLevel: 'silent' });
 const evaluated = { exports: {} };
 new Function('require', 'module', 'exports', bundle.outputFiles.find(f => f.path.endsWith('.cjs')).text)(createRequire(import.meta.url), evaluated, evaluated.exports);
 const api = evaluated.exports;

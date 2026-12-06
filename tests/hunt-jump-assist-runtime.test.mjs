@@ -76,6 +76,8 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     // VM lifecycle extraction excludes the optional heritage marker closure.
     // Its full behavior is covered separately; jump/retry tests need this binding only.
     attachHeritageField() {},
+    // Tribunal hound companion (V147) is absent from these hunts; the retry path only reads it.
+    frozenHound: null,
   };
   environment.isInteractiveControl = lifecycle("isInteractiveControl", environment);
   const keyDown = lifecycle("onKeyDown", environment);

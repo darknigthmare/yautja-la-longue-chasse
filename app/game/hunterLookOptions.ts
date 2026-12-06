@@ -1,7 +1,7 @@
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
-import { PRESERVED_BIOMASKS_V62, REFERENCE_BIOMASKS_V62 } from "./biomaskCatalogueV62";
+import { PRESERVED_BIOMASKS_V62, REFERENCE_BIOMASKS_V62 } from "./biomaskCatalogueV62.ts";
 import { Y_A_U_T_J_A_CONCEPT_MASKS_V133 } from "./conceptBiomasksV133.ts";
-import { HUNTER_ASSET_ROOT_V3, hunterMaskThumbnailPath } from "./hunterVisuals";
+import { HUNTER_ASSET_ROOT_V3, hunterMaskThumbnailPath } from "./hunterVisuals.ts";
 import type {
   ArmorTintId,
   BiomaskId,
