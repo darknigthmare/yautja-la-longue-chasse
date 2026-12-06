@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3237,
-  "bytes": 1354174204,
+  "files": 3238,
+  "bytes": 1354182775,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -30,8 +30,8 @@
     },
     {
       "path": ".vercelignore",
-      "bytes": 1303,
-      "sha256": "520d64d6a38dadce01e57e49ed2d623e542ff30dee1b5374b103fd197038cc82"
+      "bytes": 1384,
+      "sha256": "22ba8264e0b8b985d7601d860b2839e072232805ff18f6d8b2d59cc798b87a6e"
     },
     {
       "path": "app/chatgpt-auth.ts",
@@ -2085,13 +2085,13 @@
     },
     {
       "path": "app/game/Mausoleum.module.css",
-      "bytes": 7402,
-      "sha256": "d20ba2e27f417008967f5a0634e17d1d47433abec5db111a09a001692ad2745a"
+      "bytes": 7776,
+      "sha256": "9d6c6a703f87fa8ee42d20c8ac746c7b96e94df5105fd2c758475b1ad5e84838"
     },
     {
       "path": "app/game/Mausoleum.tsx",
-      "bytes": 34523,
-      "sha256": "3e5d203d51cce110a1d560a59a0a155f5a8572d299cbd6ab1c8a4ab2d0198093"
+      "bytes": 39483,
+      "sha256": "5ce16f1f6edaffc65ed0da016fb2a485b1de5677d16ebf15bff62731b111ab7e"
     },
     {
       "path": "app/game/MausoleumCinemaM058.module.css",
@@ -7775,8 +7775,8 @@
     },
     {
       "path": "app/game/systems/mausoleum.ts",
-      "bytes": 15545,
-      "sha256": "f68253d264e3eea06a6364ed4fa62caa48e73dd358d314db333636d0fcb41406"
+      "bytes": 17082,
+      "sha256": "7c1370821c82e3923de281f6b180ddb1d72d441d2598e48b0c38307ce583d24f"
     },
     {
       "path": "app/game/systems/mausoleumCinemaM058.ts",
@@ -8582,6 +8582,11 @@
       "path": "app/game/systems/playerAnchorage.ts",
       "bytes": 2541,
       "sha256": "e4daa3ec7bd50040a8b0c81d68a02a88c2ab0d65de5e341ed5390c5b471e85e3"
+    },
+    {
+      "path": "app/game/systems/preyMausoleum.ts",
+      "bytes": 1461,
+      "sha256": "0b43c08411cb9cb680ab926bfe2b2af716f8618dbda10f9ac48231282f639944"
     },
     {
       "path": "app/game/systems/progression.ts",
@@ -9980,8 +9985,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 8617,
-      "sha256": "dd4a60d60f348fec3db004aa64189a0c1aba49098d1251964e9873a4685d62df"
+      "bytes": 8775,
+      "sha256": "fde7dba19b5a164c7be43c669705679a29edfc1702ddb841c2a5f5b1cb1a4598"
     },
     {
       "path": "production/clan-war-command-20261109/qa/ci/runtime-file-inputs.json",
