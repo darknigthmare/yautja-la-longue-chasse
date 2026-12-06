@@ -11902,8 +11902,9 @@ function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | n
   if (current[buttons.jump]) input.gamepadHeld.add("jump");
 
   if (input.gamepadDialogActions.length < 4) {
-    if (up && !previousDirections.has("up")) input.gamepadDialogActions.push("previous");
-    if (down && !previousDirections.has("down")) input.gamepadDialogActions.push("next");
+    // D-pad / stick left-right also step focus: the pause actions sit in one row.
+    if ((up && !previousDirections.has("up")) || (left && !previousDirections.has("left"))) input.gamepadDialogActions.push("previous");
+    if ((down && !previousDirections.has("down")) || (right && !previousDirections.has("right"))) input.gamepadDialogActions.push("next");
     if (current[0] && !input.previousGamepadButtons[0]) input.gamepadDialogActions.push("activate");
   }
   const actionButtons: ReadonlyArray<readonly [number, Action]> = [
@@ -12373,6 +12374,8 @@ function stepGame(
       : "Chasse en pause après perte de focus.", 3);
     return;
   }
+  // Pad B (the interact button) backs out of the pause menu, like Échap; Start toggles as before.
+  if (wasPaused && input.gamepadPressedV112?.has("interact")) input.pressed.add("pause");
   if (consume(input, "pause")) {
     state.paused = !state.paused;
     announce(state, state.paused ? "Chasse en pause." : "Chasse reprise.", 1.3);
@@ -14014,6 +14017,7 @@ export default function HuntCanvas({
       ref={huntRootRef}
       className="screen hunt-screen"
       data-hunt-host-paused={externallyPaused}
+      data-gamepad-scene-v1={externallyPaused ? undefined : "hunt"}
       data-hunt-native-elapsed={ui.elapsed}
       data-hunt-native-x={ui.playerX}
       data-hunt-native-y={ui.playerY}

@@ -1,5 +1,7 @@
 "use client";
 
+import { GAMEPAD_MAPPING_V1, GAMEPAD_TUNING_V1, SPACE_BATTLE_PAD_HOLDS_V1, padAxisV1, padPressedV1 } from "./systems/gamepadActionsV1";
+import { useMenuGamepad } from "./useMenuGamepad";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type JSX, type KeyboardEvent, type PointerEvent } from "react";
 import {
   SPACE_BATTLE_CONFIG_V1, createSpaceBattleStateV1, spaceBattleDistanceV1, spaceBattleEnemyClassV1, spaceBattlePlayerGrappleCheckV1,
@@ -57,11 +59,15 @@ const KEY_AXES: Record<string, [keyof Pick<SpaceBattleInputV1, "thrust" | "turn"
 };
 type HoldAction = "firePlasma" | "fireLance" | "scan" | "grapple" | "retreat";
 const KEY_HOLDS: Record<string, HoldAction> = { Space: "firePlasma", KeyF: "fireLance", KeyR: "scan", KeyG: "grapple", KeyX: "retreat" };
-const PAD_HOLDS: [number, HoldAction][] = [[0, "firePlasma"], [2, "fireLance"], [3, "scan"], [1, "grapple"], [8, "retreat"]];
+/** Pad table lives in gamepadActionsV1 (Xbox layout, docs/MANETTE_20261206.md). */
+const PAD_HOLDS: ReadonlyArray<readonly [number, HoldAction]> = SPACE_BATTLE_PAD_HOLDS_V1;
+const PAD = GAMEPAD_MAPPING_V1["space-battle"];
 
 interface InputStore {
   keys: Set<string>; held: Record<HoldAction, boolean>; stick: { turn: number; thrust: number };
   cloakEdge: boolean; padCloak: boolean; padPause: boolean;
+  /** After a freeze (pause, menu), pad holds wait for a full release: A on « Reprendre » must not fire. */
+  padHoldsNeedRelease?: boolean;
 }
 const freshInput = (): InputStore => ({
   keys: new Set(), held: { firePlasma: false, fireLance: false, scan: false, grapple: false, retreat: false },
@@ -118,7 +124,7 @@ export function ClanShipSpaceBattleV1({ seed, encounterId, enemyName, onComplete
   useEffect(() => {
     pausedRef.current = frozen;
     const store = inputRef.current;
-    if (frozen && store) inputRef.current = { ...freshInput(), padCloak: store.padCloak, padPause: store.padPause };
+    if (frozen && store) inputRef.current = { ...freshInput(), padCloak: store.padCloak, padPause: store.padPause, padHoldsNeedRelease: true };
   }, [frozen]);
 
   // Canvas backing store follows the element's CSS size and the device pixel ratio.
@@ -191,6 +197,15 @@ export function ClanShipSpaceBattleV1({ seed, encounterId, enemyName, onComplete
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
+  // Pad on the briefing, pause and debrief layers: A confirms, B backs out like Échap (briefing → table,
+  // pause → resume), d-pad moves focus. Start keeps toggling pause through readInput.
+  const menuPadBack = useCallback(() => {
+    if (stage === "briefing") onExit?.();
+    else if (playing && paused) setPaused(false);
+  }, [stage, playing, paused, onExit]);
+  useMenuGamepad(rootRef, !suspended && (stage === "briefing" || resolved || (playing && paused)),
+    `space-battle:${stage}:${resolved}:${paused}`, menuPadBack);
+
   const store = () => (inputRef.current ??= freshInput());
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (!playing || suspended) return;
@@ -230,7 +245,7 @@ export function ClanShipSpaceBattleV1({ seed, encounterId, enemyName, onComplete
   }
 
   const start = () => {
-    inputRef.current = freshInput();
+    inputRef.current = { ...freshInput(), padHoldsNeedRelease: true };
     setStage("play");
     setPaused(false);
     requestAnimationFrame(() => rootRef.current?.focus({ preventScroll: true }));
@@ -256,7 +271,7 @@ export function ClanShipSpaceBattleV1({ seed, encounterId, enemyName, onComplete
     onKeyDown={onKeyDown} onKeyUp={onKeyUp} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) inputRef.current?.keys.clear(); }}
     data-testid="clan-ship-space-battle-v1" data-encounter={encounterId} data-stage={resolved ? "debrief" : stage}
     data-outcome={hud.outcome ?? ""} data-enemy-state={hud.enemy.state} data-enemy-class={hud.enemy.classId}
-    data-paused={frozen} data-reduced-motion={reducedMotion}>
+    data-paused={frozen} data-reduced-motion={reducedMotion} data-gamepad-scene-v1="space-battle">
     <header className={styles.header}>
       <div>
         <p className={styles.kicker}>CLAN SHIP · COMBAT SPATIAL</p>
@@ -405,16 +420,17 @@ function readInput(store: InputStore, onPause: (toggle: boolean) => void): Space
   let pad: Gamepad | null | undefined;
   try { pad = Array.from(navigator.getGamepads?.() ?? []).find(candidate => candidate?.connected); } catch { pad = null; }
   if (pad) {
-    const axis = (index: number) => { const v = pad.axes[index]; return Number.isFinite(v) && Math.abs(v) > 0.2 ? v : 0; };
-    const pressed = (index: number) => pad.buttons[index]?.pressed ?? false;
+    const axis = (index: number) => padAxisV1(pad, index, GAMEPAD_TUNING_V1.helmDeadzone);
+    const pressed = (index: number) => padPressedV1(pad, index);
     input.turn += axis(0); input.thrust -= axis(1); input.strafe += axis(2);
-    if (pressed(7)) input.thrust += 1;
-    if (pressed(6)) input.thrust -= 1;
-    for (const [index, action] of PAD_HOLDS) if (pressed(index)) input[action] = true;
-    if (pressed(4) && !store.padCloak) input.toggleCloak = true;
-    store.padCloak = pressed(4);
-    if (pressed(9) && !store.padPause) onPause(true);
-    store.padPause = pressed(9);
+    if (pressed(PAD.thrustForward)) input.thrust += 1;
+    if (pressed(PAD.thrustBack)) input.thrust -= 1;
+    if (store.padHoldsNeedRelease && !PAD_HOLDS.some(([index]) => pressed(index))) store.padHoldsNeedRelease = false;
+    if (!store.padHoldsNeedRelease) for (const [index, action] of PAD_HOLDS) if (pressed(index)) input[action] = true;
+    if (pressed(PAD.toggleCloak) && !store.padCloak) input.toggleCloak = true;
+    store.padCloak = pressed(PAD.toggleCloak);
+    if (pressed(PAD.pause) && !store.padPause) onPause(true);
+    store.padPause = pressed(PAD.pause);
   }
   const unit = (v: number) => Math.max(-1, Math.min(1, v));
   input.thrust = unit(input.thrust); input.turn = unit(input.turn); input.strafe = unit(input.strafe);

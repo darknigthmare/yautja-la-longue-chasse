@@ -3,6 +3,7 @@
 import { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
 import styles from "./ShipBoardingV1.module.css";
 import { controlActionShortcut } from "./controlBindingLabels";
+import { useMenuGamepad } from "./useMenuGamepad";
 import { controlBindingsForContext, type ControlBindings } from "./systems/controlBindings";
 import type { HuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import {
@@ -62,6 +63,10 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const { briefing, mission, level, errors } = boarding;
   const [phase, setPhase] = useState<Phase>("briefing");
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
+  const rootRef = useRef<HTMLElement>(null);
+  // Pad on the briefing and debrief plates (A confirms, B casts off like the exit button, d-pad focus).
+  // During the hunt phase HuntCanvas owns the pad, pause menu included.
+  useMenuGamepad(rootRef, phase !== "hunt", `ship-boarding:${phase}:${errors.length}`, () => { if (phase === "briefing" || errors.length > 0) onExit?.(); });
   const settled = useRef(false);
   const reported = useRef(false);
   const controls = useMemo(() => {
@@ -87,7 +92,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   };
 
   if (errors.length > 0) {
-    return <section className={styles.shell} data-ship-boarding-v1="invalid" data-direction={direction}>
+    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="invalid" data-direction={direction}>
       <div className={styles.plate}>
         <p className={styles.eyebrow}>Abordage impossible</p>
         <h2 className={styles.title}>Le plan des ponts est illisible</h2>
@@ -98,7 +103,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   }
 
   if (phase === "hunt") {
-    return <section className={styles.shell} data-ship-boarding-v1="hunt" data-direction={direction} data-level-id={level.id}>
+    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="hunt" data-direction={direction} data-level-id={level.id}>
       <div className={styles.field}>
         <Suspense fallback={<p className={styles.loading} role="status">Ouverture du sas…</p>}>
           <HuntCanvas key={level.id} mission={mission} customLevel={level} encounterRun={boarding.encounterRun}
@@ -114,7 +119,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
 
   if (phase === "debrief" && result) {
     const text = briefing.debrief[result.outcome] ?? { title: "Abordage terminé", body: "" };
-    return <section className={styles.shell} data-ship-boarding-v1="debrief" data-direction={direction} data-outcome={result.outcome}>
+    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="debrief" data-direction={direction} data-outcome={result.outcome}>
       <div className={styles.plate}>
         <p className={styles.eyebrow}>Rapport de bord · {briefing.shipLabel}</p>
         <h2 className={styles.title}>{text.title}</h2>
@@ -132,7 +137,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     </section>;
   }
 
-  return <section className={styles.shell} data-ship-boarding-v1="briefing" data-direction={direction} data-level-id={level.id}>
+  return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="briefing" data-direction={direction} data-level-id={level.id}>
     <div className={styles.plate}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>{direction === "attack" ? "Ordre d’abordage" : "Alerte de coque"} · {briefing.location}</p>
