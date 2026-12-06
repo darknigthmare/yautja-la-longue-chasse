@@ -255,6 +255,10 @@ function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKi
     return isTreeKindV1(t.kind) || isShrubKindV1(t.kind) || t.kind === "crate" ? {kind: t.ground ?? "grass", top: t.base ?? 0} : {kind: t.kind, top: t.height};
   }
   const kind = kindAtV1(map, tx, tz);
+  // A map with its own grounds (islesMapV1 `bases`): the level and the kind of what a tree, a shrub or a crate stands on.
+  if (map.bases && map.grounds && (isTreeKindV1(kind) || isShrubKindV1(kind) || kind === "crate")) {
+    return {kind: map.grounds[tz * map.width + tx], top: map.bases[tz * map.width + tx]};
+  }
   if (isTreeKindV1(kind) || kind === "bush") return {kind: map.id.includes("verdant") ? "jungle" : "grass", top: 0};
   if (kind === "crate") return {kind: "grass", top: 0};
   return {kind, top: heightAtV1(map, tx, tz)};

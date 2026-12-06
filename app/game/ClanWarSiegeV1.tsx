@@ -351,8 +351,10 @@ function drawSprite(ctx: CanvasRenderingContext2D, sprites: SpriteCache, unitId:
   if (!sprite || !sprite.image.complete || sprite.image.naturalWidth === 0) return false;
   const [sx, sy, sw, sh] = sprite.rect;
   const scale = height / sh;
-  const ax = (sprite.pivot[0] - sx) * scale;
-  const ay = (sprite.pivot[1] - sy) * scale;
+  // `groundPivot` is already relative to the sprite's own cell (see clanWarUnitSpriteGeometry):
+  // subtracting the cell origin again shifted every unit outside the sheet's first cell.
+  const ax = sprite.pivot[0] * scale;
+  const ay = sprite.pivot[1] * scale;
   ctx.drawImage(sprite.image, sx, sy, sw, sh, gx - ax, gy - ay, sw * scale, sh * scale);
   return true;
 }

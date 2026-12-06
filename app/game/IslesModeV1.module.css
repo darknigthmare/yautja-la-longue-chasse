@@ -71,6 +71,7 @@
 .mapMark[data-tone=lair]{color:#b48cff}
 .mapMark[data-tone=companion]{color:#8fb0a0;border:1px solid #8fb0a0}
 .mapMark[data-tone=alert]{color:var(--glyph);border:1px dashed var(--glyph)}
+.mapMark[data-tone=bounty]{color:#ffb547;border:1px solid #ffb547;margin-top:20px}
 .mapHint{margin:0;text-align:center;color:#c3d0c9}
 .mapFrame[data-isles-map-frame]{cursor:crosshair}
 
@@ -98,3 +99,9 @@
 .embeddedPlay {
   height: clamp(560px, 78svh, 960px);
 }
+
+/* Chasse inversée: the map chooser of the hub (islesReverseHuntMapsV1.json). */
+.mapChoice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.cards .mapChoice button { margin-top: 0; padding: 8px 10px; font-size: .85rem; font-weight: 500; text-align: left; }
+.cards .mapChoice button[aria-checked="true"] { border-color: var(--cloak); background: #24392e; box-shadow: inset 3px 0 0 var(--cloak); }
+.cards .mapNote { font-size: .85rem; color: #a9bab1; }

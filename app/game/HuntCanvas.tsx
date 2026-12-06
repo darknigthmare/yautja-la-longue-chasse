@@ -414,6 +414,11 @@ interface HuntCanvasProps {
   hardcore?: boolean;
   /** V155: called once when a Hardcore hunter dies, before the hunt sidecar is invalidated. */
   onHardcoreDeath?(): void;
+  /**
+   * A host that ends the run itself (a war alarm lockdown) changes this number: every change after
+   * mount requests the same abandon as the pause menu, so `onAbort` receives the usual result.
+   */
+  hostAbortRequest?: number;
 }
 
 export interface HuntPersistencePayload {
@@ -1943,6 +1948,8 @@ function podSafetyInput(state: GameState): HuntPodSafetyInput {
 }
 
 function commandHuntPod(state: GameState): boolean {
+  // No capsule stands on a hosted level: its self-destruct command stays inert.
+  if (state.customLevel) return false;
   if (state.paused || state.phase === 'dead' || state.phase === 'finished' || state.player.health <= 0) return false;
   const recovery = state.insertion?.podRecovery;
   const anchors = state.insertion ? huntPodAnchors(state.insertion.plan, state.world) : [];
@@ -3059,7 +3066,8 @@ function spawnExtractionThreat(
   }
   announce(
     state,
-    "Le sang de l’Apex attire une dernière menace sur la route d’extraction.",
+    state.customLevel ? "Le sang versé attire une dernière menace sur la route d’extraction."
+      : "Le sang de l’Apex attire une dernière menace sur la route d’extraction.",
     4,
     "narrative",
   );
@@ -3415,7 +3423,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     guardianArena: arena ? { removed: arena.removed, warning: arena.warning?.label ?? null } : null,
     canopyNavigationV112: currentCanopyNavigationV112(state),
     houndV147: houndUiV147(state),
-    podRecovery: state.insertion?.podRecovery ? {
+    podRecovery: !state.customLevel && state.insertion?.podRecovery ? {
       ...huntPodSafety(state.insertion.podRecovery, huntPodAnchors(state.insertion.plan, state.world), podSafetyInput(state)),
       phase: state.insertion.podRecovery.phase, remainingSeconds: state.insertion.podRecovery.remainingSeconds,
       count: huntPodAnchors(state.insertion.plan, state.world).length,
@@ -3516,7 +3524,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     bossName: state.boss.active ? mission.boss.name : "",
     bossHealth: Math.max(0, state.boss.health),
     bossMaxHealth: state.boss.maxHealth,
-    bossPhase: bossPhase?.label ?? "",
+    bossPhase: state.customLevel ? "" : bossPhase?.label ?? "",
     message: visibleHuntAnnouncementV78(state),
     trophySeconds,
     elapsed: state.elapsed,
@@ -5415,6 +5423,8 @@ function drawHuntPods(context: CanvasRenderingContext2D, state: GameState, asset
   cameraX: number, pass: 'body' | 'effect'): void {
   const recovery = state.insertion?.podRecovery;
   if (!recovery) return;
+  // A hosted level (boarding, war mandate) has no drop capsule on its terrain.
+  if (state.customLevel) return;
   const art = assets.insertionPod;
   const width = 128, height = width * ARRIVAL_SPRITES.podGround.height / ARRIVAL_SPRITES.podGround.width;
   const age = recovery.destroyedAt === null ? -1 : Math.max(0, state.elapsed - recovery.destroyedAt);
@@ -5689,6 +5699,10 @@ function renderGame(
         surface,
         surface.material === "water" ? 0.84 : 0.76,
       );
+    } else if (state.customLevel) {
+      // Hosted terrain: an opaque ground seam of the surface material, not a translucent band.
+      context.fillStyle = surfaceColor(surface.material);
+      context.fillRect(surface.x, surface.y + surface.height - 5, surface.width, 5);
     } else {
       context.save();
       context.globalAlpha =
@@ -5769,6 +5783,22 @@ function renderGame(
         junglePlatformImages[junglePlatformIndex],
         junglePlatformSurfaceRatios[junglePlatformIndex],
       );
+    } else if (state.customLevel && mission.id === ICE_MISSION_ID) {
+      // Hosted ice terrain reuses the region's opaque ice and metal ledges.
+      drawIceRegionPlatform(context, platform, assets.iceRegionTextures);
+    } else if (state.customLevel) {
+      // Hosted terrain without authored art: an opaque ledge, not the translucent placeholder panel.
+      context.fillStyle = palette.sky;
+      context.fillRect(platform.x + 10, platform.y + platform.height, platform.width - 20, 7);
+      context.fillStyle = palette.platform;
+      context.fillRect(platform.x, platform.y, platform.width, platform.height);
+      context.fillStyle = palette.ground;
+      context.fillRect(platform.x, platform.y + platform.height * 0.5, platform.width, platform.height * 0.5);
+      for (let seam = platform.x + 44; seam < platform.x + platform.width - 8; seam += 88) {
+        context.fillRect(seam, platform.y + 4, 3, platform.height * 0.5 - 4);
+      }
+      context.fillStyle = palette.accent;
+      context.fillRect(platform.x, platform.y, platform.width, 3);
     } else {
       roundedPanel(
         context,
@@ -5839,6 +5869,24 @@ function renderGame(
           : cover,
         broken ? 0.28 : 0.9,
       );
+    } else if (state.customLevel) {
+      // Hosted terrain without authored art: an opaque barricade (rubble once broken), not a translucent box.
+      const coverTop = broken ? cover.y + cover.height * 0.62 : cover.y;
+      const coverHeight = cover.y + cover.height - coverTop;
+      context.fillStyle = palette.platform;
+      context.fillRect(cover.x, coverTop, cover.width, coverHeight);
+      context.fillStyle = palette.ground;
+      context.fillRect(cover.x, coverTop + coverHeight * 0.55, cover.width, coverHeight * 0.45);
+      for (let seam = cover.x + 22; seam < cover.x + cover.width - 6; seam += 30) {
+        context.fillRect(seam, coverTop + 5, 3, coverHeight * 0.55 - 5);
+      }
+      context.fillStyle = palette.sky;
+      context.fillRect(cover.x, coverTop, 4, coverHeight);
+      context.fillRect(cover.x + cover.width - 4, coverTop, 4, coverHeight);
+      if (!broken) {
+        context.fillStyle = palette.accent;
+        context.fillRect(cover.x, coverTop, cover.width, 3);
+      }
     } else {
       context.save();
       context.globalAlpha = broken ? 0.28 : 0.78;
@@ -7018,7 +7066,7 @@ function updateHuntTraps(state: GameState, delta: number): void {
         enemy.velocityX = 0;
         announce(
           state,
-          `${enemy.boss ? "Cible Apex" : "Proie"} entravée pendant ${stepped.restraintSeconds.toFixed(1)} s.`,
+          `${enemy.boss ? state.customLevel ? "Cible" : "Cible Apex" : "Proie"} entravée pendant ${stepped.restraintSeconds.toFixed(1)} s.`,
           2,
         );
       }
@@ -7985,7 +8033,7 @@ function resolvePlayerMeleeParry(
   attacker.attackCooldown = Math.max(attacker.attackCooldown, 0.65);
   queueSound(state, "slash");
   if (state.screenShakeEnabled) state.screenShake = Math.max(state.screenShake, 5);
-  const result = attacker.boss ? "Parade Apex réussie." : "Parade parfaite.";
+  const result = attacker.boss && !state.customLevel ? "Parade Apex réussie." : "Parade parfaite.";
   announce(state, `${result} Relâche la visée et frappe avec les lames.`, 1.2, "routine");
   return true;
 }
@@ -8929,7 +8977,7 @@ function updateObjectiveFlow(
     state.boss.active = true;
     announce(
       state,
-      `Cible Apex détectée : ${mission.boss.name}.`,
+      state.customLevel ? `Cible détectée : ${mission.boss.name}.` : `Cible Apex détectée : ${mission.boss.name}.`,
       4,
       "narrative",
     );
@@ -11923,6 +11971,7 @@ export default function HuntCanvas({
   onResumeFailure,
   hardcore = false,
   onHardcoreDeath,
+  hostAbortRequest,
 }: HuntCanvasProps) {
   // Freeze the model for the current hunt. An external-tab cosmetic preference
   // update must not restart the same simulation or replace assets mid-combat.
@@ -12001,6 +12050,13 @@ export default function HuntCanvas({
   useEffect(() => {
     finishRef.current = onFinish;
   }, [onFinish]);
+
+  const hostAbortSeenRef = useRef(hostAbortRequest);
+  useEffect(() => {
+    if (hostAbortRequest === hostAbortSeenRef.current) return;
+    hostAbortSeenRef.current = hostAbortRequest;
+    requestAbortRef.current();
+  }, [hostAbortRequest]);
 
   useEffect(() => {
     abortRef.current = onAbort;
@@ -13489,7 +13545,7 @@ export default function HuntCanvas({
         trackUnavailable={ui.wristcompTrackUnavailable}
         onSurvey={() => pressAction("wristcompTrack")} onPin={id => wristcompPinRef.current(id)}
       />}
-      {activeAccessibility.fieldGuide && <HuntFieldGuideV112 bindings={activeBindings} gamepadButtons={activeAccessibility.gamepadButtons}
+      {!frozenCustomLevel && activeAccessibility.fieldGuide && <HuntFieldGuideV112 bindings={activeBindings} gamepadButtons={activeAccessibility.gamepadButtons}
         phase={ui.phase} climbing={ui.climbing} grounded={ui.grounded} stamina={ui.stamina} corpseNearby={!!ui.huntRiteMenu}
         gripExhausted={ui.gripExhaustedV112} toolOwned={ownsFieldToolV111(inventory,"flaying-tool")}
         toolCondition={ui.toolConditionV112} fieldLoad={ui.fieldLoadV112}
@@ -13548,7 +13604,7 @@ export default function HuntCanvas({
       </div>
 
       {ui.bossName ? (
-        <div style={styles.bossBar} aria-label={`Cible Apex ${ui.bossName}`}>
+        <div style={styles.bossBar} aria-label={frozenCustomLevel ? `Cible ${ui.bossName}` : `Cible Apex ${ui.bossName}`}>
           <div style={styles.bossLabels}>
             <strong>{ui.bossName}</strong>
             <span>{ui.bossPhase}</span>
@@ -13821,7 +13877,7 @@ export default function HuntCanvas({
             </>}
           </div>
         )}
-      {assetsReady && ui.canopyNavigationV112 && !huntDialogOpen && !missionOpeningOpen &&
+      {assetsReady && !frozenCustomLevel && ui.canopyNavigationV112 && !huntDialogOpen && !missionOpeningOpen &&
         ui.phase !== "dead" && ui.phase !== "finished" && <HuntCanopyHudV112
           navigation={ui.canopyNavigationV112} bindings={activeBindings}
           gamepadButtons={activeAccessibility.gamepadButtons} gripInput={activeAccessibility.gripInput}/>}

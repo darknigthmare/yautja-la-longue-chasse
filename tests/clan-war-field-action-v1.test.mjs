@@ -261,3 +261,211 @@ test("every line, assault and stealth conquest mode maps to a kind; other modes 
     assert.equal(m.clanWarFieldActionKindForModeV1(other), null);
   }
 });
+
+// --- detection alarm (stealth) ------------------------------------------------
+
+const ALARM = () => m.clanWarFieldActionAlarmConfigV1("stealth");
+/** Step the alarm with a constant detection reading for `seconds`, in `dt` slices; returns the state and every event. */
+const runAlarm = (state, detected, seconds, dt = 0.1) => {
+  const events = [];
+  let current = state;
+  for (let index = 0, steps = Math.round(seconds / dt); index < steps; index += 1) {
+    const stepped = m.stepClanWarFieldActionAlarmV1(current, ALARM(), detected, dt);
+    current = stepped.state;
+    if (stepped.event) events.push(stepped.event);
+  }
+  return { state: current, events };
+};
+
+test("only the infiltration mandate carries a detection alarm, and a broken alarm table is reported", () => {
+  // Arrange
+  const config = ALARM();
+  const broken = structuredClone(m.CLAN_WAR_FIELD_ACTION_DATA_V1);
+  broken.kinds.stealth.alarm.lockdownSeconds = 0;
+  broken.kinds.stealth.alarm.consequence = "reinforcements";
+  broken.kinds.stealth.alarm.texts.alarmDetail = "";
+
+  // Act
+  const errors = m.validateClanWarFieldActionDataV1(broken).join("\n");
+
+  // Assert
+  assert.ok(config, "stealth has an alarm");
+  assert.equal(m.clanWarFieldActionAlarmConfigV1("assault"), null);
+  assert.equal(m.clanWarFieldActionAlarmConfigV1("front"), null);
+  assert.equal(m.clanWarFieldActionAlarmConfigV1("toString"), null);
+  assert.ok(config.graceSeconds >= 0 && config.lockdownSeconds > config.standDownSeconds && config.standDownSeconds > 0);
+  assert.ok(config.minLockdownSeconds > 0 && config.minLockdownSeconds <= config.lockdownSeconds);
+  assert.ok(config.repeatScale > 0 && config.repeatScale <= 1);
+  assert.equal(config.consequence, "retreat");
+  assert.ok(Number.isInteger(config.dishonour) && config.dishonour >= 0);
+  assert.match(errors, /stealth alarm timing is invalid/);
+  assert.match(errors, /stealth alarm consequence/);
+  assert.match(errors, /stealth alarm lacks alarmDetail/);
+});
+
+test("the alarm stays quiet while undetected and forgives a glimpse shorter than the grace time", () => {
+  // Arrange
+  const config = ALARM();
+  const fresh = m.createClanWarFieldActionAlarmV1();
+
+  // Act
+  const calm = runAlarm(fresh, false, 30);
+  const glimpse = runAlarm(fresh, true, config.graceSeconds / 2, config.graceSeconds / 2);
+  const forgiven = runAlarm(glimpse.state, false, 0.1);
+
+  // Assert
+  assert.deepEqual(calm.state, fresh);
+  assert.deepEqual(calm.events, []);
+  assert.equal(glimpse.state.phase, "spotted");
+  assert.deepEqual(glimpse.events, []);
+  assert.equal(forgiven.state.phase, "quiet");
+  assert.equal(forgiven.state.raised, 0, "a glimpse is not an alarm");
+  assert.equal(m.clanWarFieldActionAlarmHudV1(fresh, config), null, "nothing to show while quiet");
+});
+
+test("sustained detection raises the alarm once and starts the lockdown countdown from the data file", () => {
+  // Arrange
+  const config = ALARM();
+
+  // Act
+  const raised = runAlarm(m.createClanWarFieldActionAlarmV1(), true, config.graceSeconds + 0.1, 0.05);
+
+  // Assert
+  assert.deepEqual(raised.events, ["raised"]);
+  assert.equal(raised.state.phase, "alarm");
+  assert.equal(raised.state.raised, 1);
+  assert.ok(raised.state.remainingSeconds > config.lockdownSeconds - 0.2 && raised.state.remainingSeconds <= config.lockdownSeconds);
+});
+
+test("keeping contact until the countdown ends locks the relay down, and the lockdown is terminal", () => {
+  // Arrange
+  const config = ALARM();
+  const raised = runAlarm(m.createClanWarFieldActionAlarmV1(), true, config.graceSeconds + 0.1).state;
+
+  // Act
+  const almost = runAlarm(raised, true, config.lockdownSeconds - 1);
+  const locked = runAlarm(almost.state, true, 2);
+  const after = runAlarm(locked.state, false, 60);
+
+  // Assert
+  assert.equal(almost.state.phase, "alarm");
+  assert.deepEqual(almost.events, []);
+  assert.deepEqual(locked.events, ["lockdown"]);
+  assert.equal(locked.state.phase, "lockdown");
+  assert.equal(locked.state.remainingSeconds, 0);
+  assert.deepEqual(after.state, locked.state, "nothing leaves a lockdown");
+  assert.deepEqual(after.events, []);
+});
+
+test("breaking contact for the stand-down time lifts the alarm; being seen again restarts that wait", () => {
+  // Arrange
+  const config = ALARM();
+  const raised = runAlarm(m.createClanWarFieldActionAlarmV1(), true, config.graceSeconds + 0.1).state;
+
+  // Act
+  const hiding = runAlarm(raised, false, config.standDownSeconds - 1);
+  const seenAgain = runAlarm(hiding.state, true, 0.5);
+  const stillHunted = runAlarm(seenAgain.state, false, config.standDownSeconds - 1);
+  const lifted = runAlarm(stillHunted.state, false, 1.2);
+
+  // Assert
+  assert.equal(hiding.state.phase, "alarm");
+  assert.ok(hiding.state.calmSeconds > 0);
+  assert.equal(seenAgain.state.calmSeconds, 0);
+  assert.equal(stillHunted.state.phase, "alarm", "the wait restarted");
+  assert.deepEqual(lifted.events, ["stood-down"]);
+  assert.equal(lifted.state.phase, "quiet");
+  assert.equal(lifted.state.raised, 1, "the relay remembers the alarm");
+  assert.ok(raised.remainingSeconds > stillHunted.state.remainingSeconds, "the countdown runs while hiding too");
+});
+
+test("each further alarm leaves less time, never less than the data file's floor", () => {
+  // Arrange
+  const config = ALARM();
+  const durations = [];
+  let state = m.createClanWarFieldActionAlarmV1();
+
+  // Act
+  for (let alarm = 0; alarm < 8; alarm += 1) {
+    state = runAlarm(state, true, config.graceSeconds + 0.1, 0.05).state;
+    durations.push(state.remainingSeconds);
+    state = runAlarm(state, false, config.standDownSeconds + 0.2).state;
+    assert.equal(state.phase, "quiet");
+  }
+
+  // Assert
+  assert.ok(durations[1] < durations[0], "the second alarm is shorter");
+  for (let index = 1; index < durations.length; index += 1) assert.ok(durations[index] <= durations[index - 1] + 1e-9);
+  assert.ok(Math.min(...durations) >= config.minLockdownSeconds - 0.2);
+  assert.ok(Math.abs(durations.at(-1) - config.minLockdownSeconds) < 0.2, "the floor is reached and held");
+});
+
+test("the alarm is frame-rate independent and ignores unusable time steps", () => {
+  // Arrange
+  const config = ALARM();
+  const total = config.graceSeconds + config.lockdownSeconds / 2;
+  const fresh = m.createClanWarFieldActionAlarmV1();
+
+  // Act
+  const fine = runAlarm(fresh, true, total, 1 / 60).state;
+  const coarse = runAlarm(fresh, true, total, 0.25).state;
+  const ignored = [NaN, -1, Infinity, 0].map((dt) => m.stepClanWarFieldActionAlarmV1(coarse, config, true, dt));
+
+  // Assert
+  assert.equal(fine.phase, "alarm");
+  assert.equal(coarse.phase, "alarm");
+  assert.ok(Math.abs(fine.remainingSeconds - coarse.remainingSeconds) <= 0.25 + 1e-6,
+    `${fine.remainingSeconds} vs ${coarse.remainingSeconds}`);
+  for (const step of ignored) { assert.deepEqual(step.state, coarse); assert.equal(step.event, null); }
+});
+
+test("the alarm warning is French, counts whole seconds down and leaves no placeholder", () => {
+  // Arrange: the action's alarm carries the clan and region; the raw table still has its slots.
+  const config = make("stealth").alarm;
+  assert.equal(make("assault").alarm, null);
+  assert.equal(make("front").alarm, null);
+  assert.ok(config.texts.lockdownDetail.includes("Korthas") && config.texts.lockdownDebrief.includes("Crête des Cendres"));
+  assert.equal(config.lockdownSeconds, ALARM().lockdownSeconds);
+  const spotted = runAlarm(m.createClanWarFieldActionAlarmV1(), true, config.graceSeconds / 2, config.graceSeconds / 2).state;
+  const raised = runAlarm(m.createClanWarFieldActionAlarmV1(), true, config.graceSeconds + 0.1).state;
+  const hiding = runAlarm(raised, false, 1).state;
+  const locked = runAlarm(raised, true, config.lockdownSeconds + 1).state;
+
+  // Act
+  const huds = [spotted, raised, hiding, locked].map((state) => m.clanWarFieldActionAlarmHudV1(state, config));
+
+  // Assert
+  assert.deepEqual(huds.map((hud) => hud.phase), ["spotted", "alarm", "alarm", "lockdown"]);
+  for (const hud of huds) {
+    assert.ok(hud.title.length > 0 && hud.detail.length > 0);
+    assert.doesNotMatch(`${hud.title} ${hud.detail}`, /[{}]|undefined|NaN/);
+  }
+  assert.equal(huds[1].seconds, Math.ceil(raised.remainingSeconds));
+  assert.ok(huds[1].detail.includes(`${Math.ceil(raised.remainingSeconds)} s`));
+  assert.equal(huds[1].contact, true);
+  assert.equal(huds[2].contact, false);
+  assert.notEqual(huds[1].detail, huds[2].detail, "hiding reads differently from being seen");
+  assert.equal(huds[3].seconds, 0);
+  assert.match(huds[1].title, /alerte/i);
+});
+
+test("a lockdown turns the mandate into the data file's consequence with its dishonour; other results carry none", () => {
+  // Arrange
+  const config = ALARM();
+  const raised = runAlarm(m.createClanWarFieldActionAlarmV1(), true, config.graceSeconds + 0.1).state;
+  const locked = runAlarm(raised, true, config.lockdownSeconds + 1).state;
+
+  // Act
+  const forced = m.clanWarFieldActionResultV1({ outcome: "abandoned" }, true, locked, config);
+  const won = m.clanWarFieldActionResultV1({ outcome: "success" }, false, raised, config);
+  const wonAnyway = m.clanWarFieldActionResultV1({ outcome: "success" }, false, locked, config);
+  const died = m.clanWarFieldActionResultV1({ outcome: "failed" }, false, raised, config);
+  const noAlarm = m.clanWarFieldActionResultV1({ outcome: "abandoned" }, true, null, null);
+
+  // Assert
+  assert.deepEqual(forced, { outcome: config.consequence, dishonour: config.dishonour, lockdown: true });
+  assert.deepEqual(won, { outcome: "victory", dishonour: 0, lockdown: false });
+  assert.deepEqual(wonAnyway, { outcome: "victory", dishonour: 0, lockdown: false }, "an extracted success stands");
+  assert.deepEqual(died, { outcome: "defeat", dishonour: 0, lockdown: false });
+  assert.deepEqual(noAlarm, { outcome: "retreat", dishonour: 0, lockdown: false });
+});

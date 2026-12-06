@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "source": "docs/campagne/MODE_THE_ISLES_20261121.md, sections 7, 13.3 et 15.2 (étape 5) ; docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, section 5 ; docs/campagne/ISLES_ARCHIPEL_ZONES_20261128.md, sections 5, 15 et 17",
+  "order": ["verdant", "tallgrass", "saltmarsh", "hollowpine"],
+  "maps": {
+    "verdant": {
+      "id": "verdant",
+      "island": "Verdant",
+      "title": "Verdant — Le fleuve",
+      "mapData": "islesMapVerdantV1",
+      "summary": "Cinq humains cherchent la radio, la batterie et les fusées, appellent l’hydravion et tentent de fuir par le fleuve.",
+      "particularity": "Jungle sur trois hauteurs : la canopée est au chasseur. Jaguars.",
+      "source": "MODE_THE_ISLES 7.1 et 13.3 ; fiches 5, « Verdant — Le fleuve »",
+      "view": {"extraction": {"kind": "plane", "y": -0.4, "facing": 1.5707963267948966}, "beast": {"kind": "prey", "color": "#c9a23a"}},
+      "overrides": {}
+    },
+    "tallgrass": {
+      "id": "tallgrass",
+      "island": "Tallgrass",
+      "title": "Tallgrass — L’aérodrome",
+      "mapData": "islesMapTallgrassV1",
+      "summary": "Le 4×4 laisse l’équipe au ranch. Elle cherche les clés de l’avion de brousse, le carburant et la carte du terrain, prépare l’avion au hangar et décolle de la piste.",
+      "particularity": "Savane à découvert : les herbes hautes sont le seul couvert. Immobile ou au pas, on y disparaît ; à la course, elles se couchent et trahissent. L’humain qui s’y tient est caché lui aussi, sauf à la vue thermique. Les troupeaux qui fuient donnent votre position. Lions.",
+      "source": "MODE_THE_ISLES 7.3 et 13.3 ; fiches 5, « Tallgrass — L’aérodrome » ; zones 17 (14.1 à 14.5)",
+      "view": {"extraction": {"kind": "vehicle", "model": "avion-brousse", "size": [9, 1.6, 2.4], "color": "#e8e2d0", "facing": 1.5707963267948966}, "beast": {"kind": "animal", "model": "lion"}, "herd": {"model": "cerf"}},
+      "overrides": {
+        "pieces": [
+          {"id": "keys", "name": "clés de l’avion de brousse", "marker": "piece:keys"},
+          {"id": "fuel", "name": "carburant", "marker": "piece:fuel"},
+          {"id": "chart", "name": "carte du terrain", "marker": "piece:chart"}
+        ],
+        "team": {"required": ["marksman", "warden"]},
+        "wildlife": {"count": 2, "health": 90, "damage": 16, "attackSeconds": 1.2, "aggroRange": 11, "speed": 4.8, "fleeRange": 14},
+        "weather": {"nightChance": 0.5, "rainChance": 0.15},
+        "cover": {"kinds": {"bush": 1.2, "crop": 2}, "closeRange": 5, "concealKinds": ["crop"], "runningReveals": true},
+        "herds": {"name": "troupeau d’antilopes", "count": 3, "size": 5, "fleeRange": 18, "walkRange": 8, "fleeSeconds": 6, "speed": 7, "revealSeconds": 6},
+        "labels": {
+          "island": "Tallgrass",
+          "arrival": "Le 4×4 dépose l’équipe au ranch",
+          "vehicle": "avion de brousse",
+          "call": "prépare l’avion de brousse au hangar.",
+          "inbound": "L’avion de brousse sera en bout de piste dans",
+          "landed": "L’avion de brousse est en bout de piste, moteur lancé.",
+          "board": "embarque dans l’avion de brousse.",
+          "repelled": "L’avion de brousse est touché et rentre au hangar : il faut le préparer de nouveau.",
+          "beast": "lion",
+          "beastWithArticle": "un lion",
+          "hud": {"none": "Avion de brousse pas prêt", "calling": "Préparation de l’avion en cours", "inbound": "Avion de brousse prêt dans", "landed": "Avion de brousse en bout de piste", "gone": "Avion de brousse reparti"}
+        }
+      }
+    },
+    "saltmarsh": {
+      "id": "saltmarsh",
+      "island": "Saltmarsh",
+      "title": "Saltmarsh — Le bayou",
+      "mapData": "islesMapSaltmarshV1",
+      "summary": "L’équipe part du village sur pilotis. Elle cherche l’hélice de l’hydroglisseur, le carburant et la radio, remonte l’hydroglisseur au ponton de l’est et file par le bayou vers la mer.",
+      "particularity": "Marais noyé : presque tout se traverse à gué, et l’eau fait tomber le camouflage. Restez au sec sur la vase, les passerelles et les cyprès. Le brouillard du matin raccourcit la vue des humains, puis se lève. Alligators dans l’eau et la vase.",
+      "source": "MODE_THE_ISLES 7.4 et 13.3 ; fiches 5, « Saltmarsh — Le bayou » ; zones 15 (12.1 à 12.4) ; humains 7.7",
+      "view": {"extraction": {"kind": "vehicle", "model": "bateau", "scale": 0.4, "size": [14, 5, 3], "color": "#c9c2a6", "facing": 0}, "beast": {"kind": "animal", "model": "crocodile"}},
+      "overrides": {
+        "pieces": [
+          {"id": "propeller", "name": "hélice de l’hydroglisseur", "marker": "piece:propeller"},
+          {"id": "fuel", "name": "carburant", "marker": "piece:fuel"},
+          {"id": "radio", "name": "radio", "marker": "piece:radio"}
+        ],
+        "team": {"required": ["tracker", "demolition"]},
+        "wildlife": {"count": 6, "health": 80, "damage": 18, "attackSeconds": 1.6, "aggroRange": 9, "speed": 3.2, "fleeRange": 14, "habitat": ["ford", "mud"]},
+        "weather": {"nightChance": 0.4, "rainChance": 0.4, "fogChance": 0.75},
+        "fog": {"rangeFactor": 0.55, "liftSeconds": 360},
+        "labels": {
+          "island": "Saltmarsh",
+          "arrival": "L’équipe arrive par le village sur pilotis",
+          "vehicle": "hydroglisseur",
+          "call": "remonte l’hydroglisseur au ponton.",
+          "inbound": "L’hydroglisseur sera prêt dans",
+          "landed": "L’hydroglisseur est prêt au ponton, hélice lancée : on l’entend de loin.",
+          "board": "embarque sur l’hydroglisseur.",
+          "repelled": "L’hydroglisseur est touché : il faut le remettre en état.",
+          "beast": "alligator",
+          "beastWithArticle": "un alligator",
+          "hud": {"none": "Hydroglisseur en panne", "calling": "Remontage de l’hydroglisseur en cours", "inbound": "Hydroglisseur prêt dans", "landed": "Hydroglisseur prêt au ponton", "gone": "Hydroglisseur reparti"}
+        }
+      }
+    },
+    "hollowpine": {
+      "id": "hollowpine",
+      "island": "Hollowpine",
+      "title": "Hollowpine — Le col",
+      "mapData": "islesMapHollowpineV1",
+      "summary": "L’équipe part des chalets. Elle cherche de quoi rendre le courant au téléphérique, la clé de la cabine et la radio, rappelle la cabine à la gare basse et part vers le col.",
+      "particularity": "Trois niveaux de terrain : la vallée, la pente, le col. Les humains ne montent que par les quatre sentiers ; vous grimpez les falaises. D’un niveau à l’autre, les lames ne portent pas. Brouillard possible toute la partie. Ours.",
+      "source": "MODE_THE_ISLES 7.8 et 13.3 ; fiches 5, « Hollowpine — Le col » ; zones 5 (2.1 et 2.2)",
+      "view": {"extraction": {"kind": "vehicle", "model": "telepherique", "size": [5, 2.4, 2.8], "color": "#b5483a", "facing": 0}, "beast": {"kind": "animal", "model": "ours-brun"}},
+      "overrides": {
+        "pieces": [
+          {"id": "power", "name": "fusible du courant du téléphérique", "marker": "piece:power"},
+          {"id": "cabinKey", "name": "clé de la cabine", "marker": "piece:cabinKey"},
+          {"id": "radio", "name": "radio", "marker": "piece:radio"}
+        ],
+        "team": {"required": ["warden", "radio"]},
+        "wildlife": {"count": 2, "health": 140, "damage": 22, "attackSeconds": 1.5, "aggroRange": 9, "speed": 4, "fleeRange": 14},
+        "weather": {"nightChance": 0.5, "rainChance": 0.3, "fogChance": 0.5},
+        "fog": {"rangeFactor": 0.6},
+        "yautja": {"strikeHeight": 1.5},
+        "labels": {
+          "island": "Hollowpine",
+          "arrival": "L’équipe arrive par les chalets",
+          "vehicle": "téléphérique",
+          "call": "rend le courant au téléphérique et rappelle la cabine.",
+          "inbound": "La cabine du téléphérique sera à quai dans",
+          "landed": "La cabine du téléphérique est à quai à la gare basse.",
+          "board": "monte dans la cabine du téléphérique.",
+          "repelled": "La cabine du téléphérique repart à vide sous le feu : il faut la rappeler.",
+          "beast": "ours",
+          "beastWithArticle": "un ours",
+          "hud": {"none": "Téléphérique sans courant", "calling": "Remise du courant en cours", "inbound": "Cabine à quai dans", "landed": "Cabine du téléphérique à quai", "gone": "Cabine repartie"}
+        }
+      }
+    }
+  }
+}

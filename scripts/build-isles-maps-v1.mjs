@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/** The Isles V1 · writes the two prototype maps as data (app/game/data/islesMaps*.json).
+/** The Isles V1 · writes the prototype maps as data (app/game/data/islesMap*.json): the test island, and the maps of
+ * the Chasse inversée on Verdant, Tallgrass, Saltmarsh and Hollowpine.
  * Deterministic: the same seed always gives the same rows. `--check` fails when the
  * committed JSON differs from what this script would write. */
 import {readFile, writeFile} from 'node:fs/promises';
@@ -7,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
-/** Tile legend shared by both maps. Height is the top of the column in metres. */
+/** Tile legend of the test island and of Verdant. Height is the top of the column in metres. */
 const LEGEND = {
   '~': {kind: 'water', height: -1.2},
   'f': {kind: 'ford', height: -0.35},
@@ -160,7 +161,221 @@ function verdant() {
   };
 }
 
-const outputs = [['app/game/data/islesMapTestV1.json', testIsland()], ['app/game/data/islesMapVerdantV1.json', verdant()]];
+/** Legend of the three islands of step 5 (Chasse inversée on Tallgrass, Saltmarsh and Hollowpine). `base` and `ground`
+ * say what a tree, a shrub or a building stands on (islesMapV1). Hollowpine has three ground levels: 0, 3 and 6 m. */
+const LEGEND_ISLANDS = {
+  ...LEGEND,
+  // Tallgrass: open savanna, tall grass that hides a body, a few acacias, kopjes.
+  's': {kind: 'savanna', height: 0},
+  'g': {kind: 'crop', height: 0, ground: 'savanna'},
+  'a': {kind: 'tree', height: 5, ground: 'savanna'},
+  'k': {kind: 'rock', height: 2},
+  'C': {kind: 'crate', height: 1, ground: 'savanna'},
+  // Saltmarsh: reeds and cypresses on the mud, boardwalks on stilts half a metre above the water.
+  'e': {kind: 'reed', height: 0, ground: 'mud'},
+  'Y': {kind: 'tree', height: 7, ground: 'mud'},
+  'W': {kind: 'road', height: 0.5},
+  'K': {kind: 'crate', height: 1, ground: 'ford'},
+  // Hollowpine: ground at 3 m and 6 m, snow of the pass, trail ramps of half a metre per tile, pines of 9 m on each level.
+  'u': {kind: 'grass', height: 3},
+  'U': {kind: 'grass', height: 6},
+  'n': {kind: 'snow', height: 6},
+  'v': {kind: 'road', height: 3},
+  'V': {kind: 'road', height: 6},
+  '1': {kind: 'road', height: 0.5}, '2': {kind: 'road', height: 1}, '3': {kind: 'road', height: 1.5}, '4': {kind: 'road', height: 2}, '5': {kind: 'road', height: 2.5},
+  '6': {kind: 'road', height: 3.5}, '7': {kind: 'road', height: 4}, '8': {kind: 'road', height: 4.5}, '9': {kind: 'road', height: 5}, '0': {kind: 'road', height: 5.5},
+  'i': {kind: 'pine', height: 9, base: 0, ground: 'grass'},
+  'I': {kind: 'pine', height: 12, base: 3, ground: 'grass'},
+  'J': {kind: 'pine', height: 15, base: 6, ground: 'grass'},
+  'h': {kind: 'roof', height: 6.5, base: 3, ground: 'road'},
+  'G': {kind: 'roof', height: 9.5, base: 6, ground: 'road'},
+  'L': {kind: 'pillar', height: 13, base: 3, ground: 'road'},
+  'M': {kind: 'pillar', height: 16, base: 6, ground: 'road'},
+  'o': {kind: 'rock', height: 5},
+  'O': {kind: 'rock', height: 8},
+};
+const usedLegend = (g, legend) => Object.fromEntries(Object.entries(legend).filter(([char]) => g.some(row => row.includes(char))));
+/** Smooth field in -1.6..1.6 from three phases, for grass belts and channels. */
+const field = (phases, a, b, c) => (x, z) => Math.sin(x / a + phases[0]) + Math.sin(z / b + phases[1]) * 0.9 + Math.sin((x - z) / c + phases[2]) * 0.7;
+/** Makes the tile under each point open ground of the given character. */
+function clear(g, points, char, blocked) { for (const [x, z] of points) if (blocked.includes(g[z][x])) g[z][x] = char; }
+
+/** Tallgrass · L'aérodrome (ISLES_FICHES_MISSIONS §5): open savanna, tall grass as the only cover, ranch, lodge, waterhole, airstrip. */
+function tallgrass() {
+  const random = rng(1403);
+  const g = grid(96, 96, '~');
+  island(g, 48, 47, 44, random, 2.4);
+  const belts = field([random() * 6.28, random() * 6.28, random() * 6.28], 4.2, 5.1, 6.3);
+  for (let z = 0; z < 96; z++) for (let x = 0; x < 96; x++) if (g[z][x] === ',') g[z][x] = belts(x, z) > -0.35 ? 'g' : 's';
+  // Kopjes: rock piles the hunter can stand on, the only heights of the plain.
+  for (const [x, z] of [[62, 44], [30, 46], [70, 72]]) { ellipse(g, x, z, 3.2, 2.6, 'k', ['s', 'g']); ellipse(g, x, z, 1.8, 1.4, 'r', ['k']); }
+  paint(g, 62, 44, 'R');
+  scatter(g, random, 60, 'a', ['s', 'g']);
+  // Ranch in the south, where the 4×4 leaves the team.
+  ellipse(g, 46, 83, 11, 5.5, 's', ['g', 'a', '.']);
+  rect(g, 41, 80, 44, 82, 'H'); rect(g, 50, 83, 52, 85, 'H');
+  for (let x = 34; x <= 39; x++) { paint(g, x, 81, '#'); paint(g, x, 86, '#'); }
+  for (let z = 82; z <= 85; z++) paint(g, 34, z, '#');
+  // Halcyon lodge in the north-west, in a ring of rocks, and its wrecked enclosures.
+  ellipse(g, 24, 23, 8, 6.5, 's', ['g', 'a', '.']);
+  for (let i = 0; i < 40; i++) { const angle = i / 40 * 6.283, x = Math.round(24 + Math.cos(angle) * 8.5), z = Math.round(23 + Math.sin(angle) * 7); if (i % 8 > 2) paint(g, x, z, 'k'); }
+  rect(g, 20, 19, 24, 21, 'H'); rect(g, 27, 18, 29, 19, 'H');
+  ellipse(g, 37, 32, 6, 5, 's', ['g', 'a']);
+  for (let x = 33; x <= 41; x++) { if (x % 4) paint(g, x, 29, '#'); if (x % 3) paint(g, x, 35, '#'); }
+  for (let z = 30; z <= 34; z++) { if (z !== 32) paint(g, 33, z, '#'); if (z % 2) paint(g, 41, z, '#'); }
+  // Bush airstrip in the north-east: runway, hangar, fuel tank.
+  ellipse(g, 66, 23, 15, 5.5, 's', ['g', 'a', '.']);
+  rect(g, 54, 24, 78, 26, '=');
+  rect(g, 57, 18, 60, 20, 'H');
+  paint(g, 66, 20, 'C'); paint(g, 67, 20, 'C'); paint(g, 66, 19, 'C');
+  // Waterhole in the middle of the plain.
+  ellipse(g, 48, 54, 7, 6.5, 'm', ['s', 'g', 'a']); ellipse(g, 48, 54, 5, 4.5, 'f', ['m']); ellipse(g, 48, 54, 3.2, 2.8, '~', ['f']);
+  // Watchtower and the wreck of a jeep.
+  ellipse(g, 70, 58, 2.5, 2.5, 's', ['g', 'a']); paint(g, 70, 58, 'P');
+  ellipse(g, 24, 62, 2.5, 2.5, 's', ['g', 'a']); paint(g, 24, 61, 'C'); paint(g, 25, 61, 'C');
+  // Dirt tracks: on them a human is in the open.
+  const open = ['s', 'g', 'a'];
+  line(g, [[46, 84], [47, 70], [52, 61], [58, 44], [62, 27]], 2, '=', open);
+  line(g, [[44, 60], [36, 46], [38, 36], [28, 27]], 2, '=', open);
+  line(g, [[46, 76], [34, 68], [26, 63]], 2, '=', open);
+  line(g, [[54, 58], [68, 59]], 2, '=', open);
+  const markers = {
+    humanArrival: [[46, 85]],
+    yautjaDrop: [[14, 50]],
+    'piece:keys': [[23, 24], [45, 84], [59, 22]],
+    'piece:fuel': [[66, 22], [48, 61], [37, 32]],
+    'piece:chart': [[27, 21], [71, 59], [24, 63]],
+    extraction: [[74, 25]],
+    radioMast: [[63, 22]],
+  };
+  clear(g, Object.values(markers).flat(), 's', ['g', 'a', 'k', 'r', 'H', 'C', '#', '~', 'P', '.']);
+  return {id: 'isles-tallgrass-reverse-v1', name: 'Tallgrass · Chasse inversée', seed: 1403, legend: usedLegend(g, LEGEND_ISLANDS), rows: rows(g), markers};
+}
+
+/** Saltmarsh · Le bayou (ISLES_FICHES_MISSIONS §5): flooded marsh, channels to wade, a deep bayou, stilt village, refinery, airboat. */
+function saltmarsh() {
+  const random = rng(1512);
+  const g = grid(96, 96, '~');
+  island(g, 48, 47, 44, random, 2.4);
+  const channels = field([random() * 6.28, random() * 6.28, random() * 6.28], 6, 7, 9);
+  const pools = field([random() * 6.28, random() * 6.28, random() * 6.28], 11, 10, 13);
+  for (let z = 0; z < 96; z++) for (let x = 0; x < 96; x++) {
+    if (g[z][x] === '.') g[z][x] = 'f';
+    else if (g[z][x] === ',') g[z][x] = Math.abs(channels(x, z)) < 0.5 || pools(x, z) > 1.5 ? 'f' : 'm';
+  }
+  scatter(g, random, 1100, 'e', ['m']);
+  scatter(g, random, 520, 'Y', ['m']);
+  // The deep bayou from the north-west to the sea in the east; two boardwalk bridges and two fords cross it.
+  const bayou = [[8, 32], [26, 38], [42, 46], [60, 50], [78, 47], [93, 46]];
+  line(g, bayou, 3.4, '~', ['m', 'f', 'e', 'Y']);
+  for (const [x, z] of [[20, 36], [69, 49]]) ellipse(g, x, z, 2.6, 3.4, 'f', ['~']);
+  rect(g, 34, 38, 34, 46, 'W'); rect(g, 52, 44, 52, 53, 'W');
+  // Bayou Cross, the village on stilts in the south, where the team arrives.
+  ellipse(g, 46, 80, 11, 6.5, 'f', ['m', 'e', 'Y']);
+  rect(g, 37, 78, 56, 78, 'W'); rect(g, 37, 82, 56, 82, 'W'); rect(g, 42, 75, 42, 86, 'W'); rect(g, 50, 75, 50, 86, 'W'); rect(g, 46, 82, 46, 70, 'W');
+  rect(g, 38, 75, 40, 77, 'H'); rect(g, 44, 79, 48, 81, 'H'); rect(g, 52, 79, 54, 81, 'H'); rect(g, 44, 84, 47, 85, 'H'); rect(g, 52, 84, 54, 85, 'H');
+  rect(g, 46, 70, 46, 81, 'W');
+  // Hunting cabin on stilts, west.
+  ellipse(g, 20, 44, 5, 4, 'f', ['m', 'e', 'Y']);
+  rect(g, 17, 43, 23, 46, 'W'); rect(g, 19, 44, 21, 45, 'H');
+  // The abandoned refinery in the north-east: walls, columns, the flare stack.
+  ellipse(g, 70, 22, 10, 7.5, '=', ['m', 'f', 'e', 'Y']);
+  for (let x = 63; x <= 77; x++) { if (x !== 70 && x !== 71) paint(g, x, 16, '#'); if (x < 68 || x > 72) paint(g, x, 28, '#'); }
+  for (let z = 17; z <= 27; z++) { if (z !== 22 && z !== 23) paint(g, 63, z, '#'); if (z < 20 || z > 24) paint(g, 77, z, '#'); }
+  for (const [x, z] of [[66, 19], [69, 19], [72, 19], [74, 25]]) paint(g, x, z, 'P');
+  rect(g, 65, 23, 67, 25, 'H');
+  // Jetty, wreck, watchtower, shrimp boat.
+  ellipse(g, 30, 65, 4, 5, 'f', ['m', 'e', 'Y']); rect(g, 30, 59, 30, 68, 'W');
+  ellipse(g, 61, 62, 4, 3.5, 'f', ['m', 'e', 'Y']); paint(g, 60, 61, 'K'); paint(g, 61, 61, 'K'); paint(g, 62, 62, 'K');
+  paint(g, 54, 34, 'P');
+  ellipse(g, 78, 63, 5, 4, 'f', ['m', 'e', 'Y']); rect(g, 76, 62, 80, 63, 'H'); rect(g, 75, 64, 81, 64, 'W');
+  // The airboat dock at the mouth of the bayou, east.
+  ellipse(g, 85, 53, 4, 3.5, 'f', ['m', 'e', 'Y']); rect(g, 81, 52, 87, 53, 'W'); rect(g, 86, 53, 86, 55, 'W');
+  const markers = {
+    humanArrival: [[46, 83]],
+    yautjaDrop: [[24, 20]],
+    'piece:propeller': [[22, 46], [70, 21], [30, 67]],
+    'piece:fuel': [[69, 25], [51, 78], [61, 63]],
+    'piece:radio': [[18, 43], [55, 35], [78, 64]],
+    extraction: [[86, 55]],
+    radioMast: [[84, 53]],
+  };
+  clear(g, Object.values(markers).flat(), 'm', ['e', 'Y', 'H', 'K', '#', '~', 'P']);
+  return {id: 'isles-saltmarsh-reverse-v1', name: 'Saltmarsh · Chasse inversée', seed: 1512, legend: usedLegend(g, LEGEND_ISLANDS), rows: rows(g), markers};
+}
+
+/** Hollowpine · Le col (ISLES_FICHES_MISSIONS §5): a valley with the lake and the dam, a slope at 3 m, the pass at 6 m.
+ * Humans change level by four trail ramps only; the hunter climbs the cliffs. */
+function hollowpine() {
+  const random = rng(1620);
+  const g = grid(96, 96, '~');
+  island(g, 48, 47, 44, random, 2.4);
+  const mid = x => 46 + 3 * Math.sin(x / 9), high = x => 24 + 2.5 * Math.sin(x / 7 + 1);
+  const ground = ['=', 'v', 'V'], grass = [',', 'u', 'U'], pine = ['i', 'I', 'J'];
+  const level = (x, z) => z < high(x) ? 2 : z < mid(x) ? 1 : 0;
+  for (let z = 0; z < 96; z++) for (let x = 0; x < 96; x++) if (g[z][x] === ',' || g[z][x] === '.') { if (level(x, z) || g[z][x] === ',') g[z][x] = grass[level(x, z)]; }
+  for (let z = 0; z < 13; z++) for (let x = 0; x < 96; x++) if (g[z][x] === 'U') g[z][x] = 'n';
+  // Lake, dam and its machine room in the valley; the stream runs to the south coast.
+  ellipse(g, 30, 62, 9, 6, '~', [',']);
+  rect(g, 40, 58, 40, 66, '#');
+  line(g, [[41, 64], [40, 76], [36, 90]], 1.6, 'f', [',', '.']);
+  rect(g, 44, 60, 46, 62, 'H');
+  // Chalets where the team arrives, and the sawmill with its log piles.
+  rect(g, 44, 80, 46, 82, 'H'); rect(g, 55, 81, 57, 83, 'H'); rect(g, 49, 78, 51, 79, 'H');
+  rect(g, 19, 73, 23, 75, 'H'); for (const [x, z] of [[25, 73], [26, 73], [25, 74], [20, 78], [21, 78]]) paint(g, x, z, 'c');
+  // Lower station, power station and pylon on the slope; upper station and cave at the pass.
+  rect(g, 47, 31, 50, 33, 'h'); paint(g, 53, 28, 'L'); rect(g, 70, 35, 71, 36, 'h');
+  rect(g, 45, 8, 48, 10, 'G'); paint(g, 51, 18, 'M');
+  for (const [x, z] of [[25, 16], [26, 16], [27, 16], [25, 17], [27, 17], [24, 17], [28, 17]]) paint(g, x, z, 'O');
+  const caveMouth = [26, 17];
+  for (const [x, z] of [[30, 38], [86, 36], [18, 34]]) ellipse(g, x, z, 1.6, 1.3, 'o', ['u']);
+  for (const [x, z] of [[64, 60], [18, 60], [72, 76]]) ellipse(g, x, z, 1.6, 1.3, 'r', [',']);
+  // Forest, then the trails cut through it on each level.
+  for (let i = 0; i < 3; i++) scatter(g, random, [3300, 3300, 1800][i], pine[i], [grass[i]]);
+  scatter(g, random, 260, 'b', [',']);
+  const trail = points => {
+    for (let i = 0; i + 1 < points.length; i++) {
+      const [ax, az] = points[i], [bx, bz] = points[i + 1], steps = Math.ceil(Math.hypot(bx - ax, bz - az) * 2);
+      for (let s = 0; s <= steps; s++) for (let dz = 0; dz <= 1; dz++) for (let dx = 0; dx <= 1; dx++) {
+        const x = Math.round(ax + (bx - ax) * s / steps) + dx, z = Math.round(az + (bz - az) * s / steps) + dz;
+        if (!inside(g, x, z)) continue;
+        const at = grass.concat(pine, ['b', 'n']).indexOf(g[z][x]);
+        if (at >= 0) g[z][x] = ground[g[z][x] === 'b' ? 0 : g[z][x] === 'n' ? 2 : at % 3];
+      }
+    }
+  };
+  /** Ramp of three tiles wide going north from row `z0`: five tiles of half a metre, a landing below and one above. */
+  const ramp = (x0, z0, lower) => {
+    for (let x = x0; x <= x0 + 2; x++) {
+      for (let z = z0 + 1; z <= z0 + 3; z++) g[z][x] = ground[lower];
+      for (let i = 0; i < 5; i++) g[z0 - i][x] = (lower ? '67890' : '12345')[i];
+      for (let z = z0 - 7; z <= z0 - 5; z++) g[z][x] = ground[lower + 1];
+    }
+  };
+  // The lower ramps are at the two ends of the valley and the upper ramps in the middle: the way up zigzags.
+  ramp(78, 50, 0); ramp(14, 52, 0); ramp(34, 27, 1); ramp(62, 27, 1);
+  trail([[52, 84], [52, 70], [66, 60], [79, 54]]); trail([[52, 84], [47, 82]]); trail([[52, 76], [44, 66], [44, 63]]); trail([[44, 66], [26, 71], [24, 77]]);
+  trail([[24, 70], [15, 55]]); trail([[79, 43], [68, 38], [52, 38], [48, 35]]); trail([[15, 45], [34, 34], [48, 35]]); trail([[52, 38], [63, 30]]);
+  trail([[35, 30], [42, 34]]); trail([[35, 20], [27, 19]]); trail([[35, 20], [46, 12]]); trail([[63, 20], [48, 12]]); trail([[63, 20], [66, 14]]);
+  const markers = {
+    humanArrival: [[52, 84]],
+    yautjaDrop: [[66, 14]],
+    'piece:power': [[42, 59], [45, 63], [69, 38]],
+    'piece:cabinKey': [[48, 35], [24, 77], [47, 83]],
+    'piece:radio': [[26, 70], [46, 12], [26, 18]],
+    extraction: [[54, 35]],
+    radioMast: [[52, 37]],
+    upperStation: [[46, 12]],
+  };
+  for (const [x, z] of [...Object.values(markers).flat(), caveMouth]) {
+    const at = grass.concat(pine).indexOf(g[z][x]);
+    if (at >= 3) g[z][x] = grass[at % 3]; else if (['b', 'c', 'H', 'r', '#', '~', 'f'].includes(g[z][x])) g[z][x] = ',';
+  }
+  return {id: 'isles-hollowpine-reverse-v1', name: 'Hollowpine · Chasse inversée', seed: 1620, relief: true, legend: usedLegend(g, LEGEND_ISLANDS), rows: rows(g), markers};
+}
+
+const outputs = [['app/game/data/islesMapTestV1.json', testIsland()], ['app/game/data/islesMapVerdantV1.json', verdant()],
+  ['app/game/data/islesMapTallgrassV1.json', tallgrass()], ['app/game/data/islesMapSaltmarshV1.json', saltmarsh()], ['app/game/data/islesMapHollowpineV1.json', hollowpine()]];
 let stale = false;
 for (const [file, map] of outputs) {
   const text = JSON.stringify(map, null, 1) + '\n';

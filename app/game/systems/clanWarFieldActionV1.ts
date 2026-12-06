@@ -39,6 +39,15 @@ import {
  * wave is bound to the sabotage objective instead. Enemy x positions are chosen
  * by the runtime from the world width, not by the level.
  *
+ * Detection alarm (2026-12-05 request, infiltration only — `kinds.stealth.alarm`
+ * in the data file): the host feeds {@link stepClanWarFieldActionAlarmV1} with
+ * "is an enemy engaging the hunter" and elapsed seconds. Being seen for the
+ * grace time raises the alarm and starts a countdown; breaking contact for the
+ * stand-down time lifts it; a countdown that runs out locks the relay down and
+ * forces the data file's consequence (a retreat, with dishonour). The module
+ * never reads the runtime: the host maps `HuntCanvas.onMusicContext === "combat"`
+ * to "detected".
+ *
  * @example
  * const { mission, level, briefing } = createClanWarFieldActionV1({
  *   kind: "assault", seed: 7, enemyClanName: "Korthas", regionName: "Crête des Cendres", biome: "volcanic" });
@@ -88,6 +97,68 @@ export interface ClanWarFieldActionV1 {
   hostKey: ClanWarFieldActionHostKeyV1;
   /** Segment ids chosen for the approach, west to east, then the arena. */
   segmentIds: readonly string[];
+  /** Detection alarm of this action with its texts filled in, or null when the kind has none. */
+  alarm: ClanWarFieldActionAlarmConfigV1 | null;
+}
+
+/** Phases of the detection alarm. `lockdown` is terminal. */
+export type ClanWarFieldActionAlarmPhaseV1 = "quiet" | "spotted" | "alarm" | "lockdown";
+export type ClanWarFieldActionAlarmEventV1 = "raised" | "stood-down" | "lockdown";
+
+/** Tuning and texts of a kind's detection alarm (`kinds.<kind>.alarm` in the data file). */
+export interface ClanWarFieldActionAlarmConfigV1 {
+  /** Seconds of continuous detection before the alarm is raised. */
+  graceSeconds: number;
+  /** Countdown of the first alarm, in seconds. */
+  lockdownSeconds: number;
+  /** Seconds without detection that lift a raised alarm. */
+  standDownSeconds: number;
+  /** Each further alarm multiplies the countdown by this (0 < scale <= 1). */
+  repeatScale: number;
+  /** The countdown never starts below this. */
+  minLockdownSeconds: number;
+  /** War outcome forced when the countdown runs out. */
+  consequence: "retreat" | "defeat";
+  /** Marks of dishonour reported with a lockdown. */
+  dishonour: number;
+  /** `GameSfxId` the host plays when the alarm is raised; "" for none. */
+  sound: string;
+  texts: {
+    spottedTitle: string; spottedDetail: string; alarmTitle: string; alarmDetail: string; hidingDetail: string;
+    stoodDown: string; lockdownTitle: string; lockdownDetail: string; lockdownDebrief: string;
+  };
+}
+
+/** Alarm state; plain data, safe to keep across a suspended run. Never mutated by this module. */
+export interface ClanWarFieldActionAlarmStateV1 {
+  phase: ClanWarFieldActionAlarmPhaseV1;
+  /** Continuous detection accumulated while `spotted`. */
+  detectedSeconds: number;
+  /** Time without detection accumulated while `alarm`. */
+  calmSeconds: number;
+  /** Countdown left while `alarm`; 0 otherwise. */
+  remainingSeconds: number;
+  /** Alarms raised so far in this run. */
+  raised: number;
+}
+
+/** What the HUD shows for an alarm state. */
+export interface ClanWarFieldActionAlarmHudV1 {
+  phase: Exclude<ClanWarFieldActionAlarmPhaseV1, "quiet">;
+  title: string;
+  detail: string;
+  /** Whole seconds left on the countdown (0 outside `alarm`). */
+  seconds: number;
+  /** False while the hunter is hidden during an alarm. */
+  contact: boolean;
+}
+
+/** War result of a field action: the unified outcome plus the marks of dishonour to report. */
+export interface ClanWarFieldActionResultV1 {
+  outcome: ClanWarFieldActionOutcomeV1;
+  dishonour: number;
+  /** True when the alarm countdown, not the player, ended the run. */
+  lockdown: boolean;
 }
 
 // --- data shapes -----------------------------------------------------------
@@ -126,6 +197,7 @@ interface KindData {
   routeAdvantages: string[]; routeRisk: number; bossRank: string; bossArticle: string; bossTitle: string; bossHealthScale: number;
   parTimeSeconds: number; threatLevel: number; objectives: KindObjective[]; waves: KindWave[];
   slots: string[][]; arenas: string[];
+  alarm?: ClanWarFieldActionAlarmConfigV1;
 }
 interface FieldActionData {
   version: number; defaultHost: string; modeKinds: Record<string, string>; biomeHosts: Record<string, string>;
@@ -143,6 +215,8 @@ const WORLD_HEIGHT = 720;
 const SURFACE_Y = 584;
 const OBJECTIVE_KINDS: readonly string[] = ["scan", "hunt", "recover", "boss", "extract"];
 const ROLES = ["light", "fast", "heavy"] as const;
+const ALARM_TEXT_KEYS = ["spottedTitle", "spottedDetail", "alarmTitle", "alarmDetail", "hidingDetail", "stoodDown",
+  "lockdownTitle", "lockdownDetail", "lockdownDebrief"] as const;
 const HOST_KEYS: readonly ClanWarFieldActionHostKeyV1[] = ["jungle", "ice", "volcano"];
 const num = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 const text = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
@@ -274,6 +348,20 @@ export function validateClanWarFieldActionDataV1(input: unknown): readonly strin
         if (!segments[id]) errors.push(`kind ${kind} references missing segment ${id}`);
       }
       for (const slot of entry.slots ?? []) if (slot.length === 0) errors.push(`kind ${kind} has an empty slot`);
+      const alarm = entry.alarm;
+      if (alarm !== undefined) {
+        if (!alarm || !(alarm.graceSeconds >= 0) || !(alarm.lockdownSeconds > 0) || !(alarm.standDownSeconds > 0) ||
+          !(alarm.standDownSeconds < alarm.lockdownSeconds) || !(alarm.repeatScale > 0 && alarm.repeatScale <= 1) ||
+          !(alarm.minLockdownSeconds > 0 && alarm.minLockdownSeconds <= alarm.lockdownSeconds) ||
+          ![alarm.graceSeconds, alarm.lockdownSeconds, alarm.standDownSeconds].every(num)) {
+          errors.push(`kind ${kind} alarm timing is invalid`);
+        }
+        if (!["retreat", "defeat"].includes(alarm?.consequence)) errors.push(`kind ${kind} alarm consequence must be retreat or defeat`);
+        if (!Number.isInteger(alarm?.dishonour) || alarm.dishonour < 0 || typeof alarm?.sound !== "string") {
+          errors.push(`kind ${kind} alarm dishonour or sound is invalid`);
+        }
+        for (const key of ALARM_TEXT_KEYS) if (!text(alarm?.texts?.[key])) errors.push(`kind ${kind} alarm lacks ${key}`);
+      }
       for (const id of entry.arenas ?? []) {
         if (segments[id] && segments[id].width < 640) errors.push(`kind ${kind} arena ${id} is narrower than 640`);
         if (segments[id]?.hazards?.length) errors.push(`kind ${kind} arena ${id} must not carry hazards`);
@@ -344,6 +432,109 @@ export function clanWarFieldActionOutcomeV1(
 ): ClanWarFieldActionOutcomeV1 {
   if (!result || aborted || result.outcome === "abandoned") return "retreat";
   return result.outcome === "success" ? "victory" : "defeat";
+}
+
+// --- detection alarm -------------------------------------------------------
+
+/** Explicit transition table of the alarm; {@link stepClanWarFieldActionAlarmV1} takes no other edge. */
+export const CLAN_WAR_FIELD_ACTION_ALARM_TRANSITIONS_V1: Readonly<Record<ClanWarFieldActionAlarmPhaseV1,
+  readonly ClanWarFieldActionAlarmPhaseV1[]>> = {
+  quiet: ["spotted", "alarm"],
+  spotted: ["quiet", "alarm"],
+  alarm: ["quiet", "lockdown"],
+  lockdown: [],
+};
+
+/**
+ * Raw alarm tuning of a kind (texts still carry their `{clan}` / `{region}` / `{seconds}` slots),
+ * or null when the kind has no alarm. Use `createClanWarFieldActionV1(...).alarm` for filled texts.
+ *
+ * @example
+ * clanWarFieldActionAlarmConfigV1("stealth")?.lockdownSeconds // 30
+ */
+export function clanWarFieldActionAlarmConfigV1(kind: ClanWarFieldActionKindV1): ClanWarFieldActionAlarmConfigV1 | null {
+  const kinds = CLAN_WAR_FIELD_ACTION_DATA_V1.kinds;
+  return typeof kind === "string" && Object.prototype.hasOwnProperty.call(kinds, kind) ? kinds[kind].alarm ?? null : null;
+}
+
+/** A fresh, quiet alarm. */
+export function createClanWarFieldActionAlarmV1(): ClanWarFieldActionAlarmStateV1 {
+  return { phase: "quiet", detectedSeconds: 0, calmSeconds: 0, remainingSeconds: 0, raised: 0 };
+}
+
+/**
+ * Advance the alarm by `deltaSeconds` of play. `detected` is "an enemy is engaging the hunter" for that slice.
+ * Pure: returns a new state (or the same one when nothing changes) and the event of this step, if any.
+ * A non-finite or non-positive delta is ignored; the host must not step while the hunt is paused.
+ *
+ * @example
+ * const { state, event } = stepClanWarFieldActionAlarmV1(alarm, config, musicContext === "combat", 0.2);
+ * if (event === "lockdown") forceRetreat();
+ */
+export function stepClanWarFieldActionAlarmV1(
+  state: ClanWarFieldActionAlarmStateV1, config: ClanWarFieldActionAlarmConfigV1, detected: boolean, deltaSeconds: number,
+): { state: ClanWarFieldActionAlarmStateV1; event: ClanWarFieldActionAlarmEventV1 | null } {
+  if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0 || state.phase === "lockdown") return { state, event: null };
+  if (state.phase === "alarm") {
+    const remainingSeconds = state.remainingSeconds - deltaSeconds;
+    if (remainingSeconds <= 0) {
+      return { state: { ...state, phase: "lockdown", remainingSeconds: 0, calmSeconds: 0 }, event: "lockdown" };
+    }
+    const calmSeconds = detected ? 0 : state.calmSeconds + deltaSeconds;
+    if (calmSeconds >= config.standDownSeconds) {
+      return { state: { ...state, phase: "quiet", remainingSeconds: 0, calmSeconds: 0, detectedSeconds: 0 }, event: "stood-down" };
+    }
+    return { state: { ...state, remainingSeconds, calmSeconds }, event: null };
+  }
+  // quiet or spotted
+  if (!detected) {
+    return state.phase === "quiet" ? { state, event: null }
+      : { state: { ...state, phase: "quiet", detectedSeconds: 0 }, event: null };
+  }
+  const detectedSeconds = state.detectedSeconds + deltaSeconds;
+  if (detectedSeconds < config.graceSeconds) return { state: { ...state, phase: "spotted", detectedSeconds }, event: null };
+  const remainingSeconds = Math.max(config.minLockdownSeconds, config.lockdownSeconds * Math.pow(config.repeatScale, state.raised));
+  return {
+    state: { phase: "alarm", detectedSeconds: 0, calmSeconds: 0, remainingSeconds, raised: state.raised + 1 },
+    event: "raised",
+  };
+}
+
+/**
+ * HUD warning for an alarm state, or null while quiet.
+ *
+ * @example
+ * clanWarFieldActionAlarmHudV1(alarm, config)?.detail // "Romps le contact : le relais se verrouille dans 18 s."
+ */
+export function clanWarFieldActionAlarmHudV1(
+  state: ClanWarFieldActionAlarmStateV1, config: ClanWarFieldActionAlarmConfigV1,
+): ClanWarFieldActionAlarmHudV1 | null {
+  const texts = config.texts;
+  if (state.phase === "quiet") return null;
+  if (state.phase === "spotted") return { phase: "spotted", title: texts.spottedTitle, detail: texts.spottedDetail, seconds: 0, contact: true };
+  if (state.phase === "lockdown") return { phase: "lockdown", title: texts.lockdownTitle, detail: texts.lockdownDetail, seconds: 0, contact: true };
+  const seconds = Math.max(0, Math.ceil(state.remainingSeconds));
+  const contact = state.calmSeconds <= 0;
+  return { phase: "alarm", title: texts.alarmTitle, seconds, contact,
+    detail: fill(contact ? texts.alarmDetail : texts.hidingDetail, { seconds: String(seconds) }) };
+}
+
+/**
+ * War result of a field action. A lockdown replaces any result but an extracted success with the
+ * alarm's consequence and dishonour; without a lockdown this is {@link clanWarFieldActionOutcomeV1} and no dishonour.
+ *
+ * @example
+ * clanWarFieldActionResultV1(result, aborted, alarm, action.alarm) // { outcome: "retreat", dishonour: 1, lockdown: true }
+ */
+export function clanWarFieldActionResultV1(
+  result: Pick<MissionResult, "outcome"> | null | undefined, aborted: boolean,
+  alarm: ClanWarFieldActionAlarmStateV1 | null | undefined, config: ClanWarFieldActionAlarmConfigV1 | null | undefined,
+): ClanWarFieldActionResultV1 {
+  const outcome = clanWarFieldActionOutcomeV1(result, aborted);
+  if (config && alarm?.phase === "lockdown" && outcome !== "victory") {
+    return { outcome: config.consequence, dishonour: config.dishonour, lockdown: true };
+  }
+  return { outcome, dishonour: 0, lockdown: false };
 }
 
 // --- level assembly --------------------------------------------------------
@@ -604,5 +795,11 @@ export function createClanWarFieldActionV1(input: ClanWarFieldActionInputV1): Cl
     enemyCount: enemyWaves.reduce((total, wave) => total + wave.count, 0),
     success: mission.debrief.success, failureHint: mission.debrief.failureHint,
   };
-  return remember(actionCache, cacheKey, { mission, level, briefing, hostKey, segmentIds });
+  const alarmTexts = kindData.alarm?.texts;
+  const alarm: ClanWarFieldActionAlarmConfigV1 | null = kindData.alarm && alarmTexts ? {
+    ...kindData.alarm,
+    // `{seconds}` is unknown here and stays for clanWarFieldActionAlarmHudV1 to fill.
+    texts: Object.fromEntries(ALARM_TEXT_KEYS.map((key) => [key, fill(alarmTexts[key], values)])) as ClanWarFieldActionAlarmConfigV1["texts"],
+  } : null;
+  return remember(actionCache, cacheKey, { mission, level, briefing, hostKey, segmentIds, alarm });
 }

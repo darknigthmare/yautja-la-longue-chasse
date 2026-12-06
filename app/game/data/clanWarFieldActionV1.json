@@ -148,6 +148,22 @@
       "routeRequirements": ["climb", "cloak"], "routeAdvantages": ["stealth", "high-ground", "ambush"], "routeRisk": 1,
       "bossRank": "Maître-veilleur", "bossArticle": "le ", "bossTitle": "Gardien du relais · clan {clan}",
       "bossHealthScale": 0.85, "parTimeSeconds": 660, "threatLevel": 2,
+      "alarm": {
+        "graceSeconds": 1.2, "lockdownSeconds": 30, "standDownSeconds": 6,
+        "repeatScale": 0.75, "minLockdownSeconds": 12,
+        "consequence": "retreat", "dishonour": 1, "sound": "enemy-alert",
+        "texts": {
+          "spottedTitle": "Repéré",
+          "spottedDetail": "Un veilleur t'a vu : coupe sa ligne de vue avant qu'il ne donne l'alerte.",
+          "alarmTitle": "Alerte au relais",
+          "alarmDetail": "Romps le contact : le relais se verrouille dans {seconds} s.",
+          "hidingDetail": "Contact rompu — reste hors de vue. Verrouillage dans {seconds} s.",
+          "stoodDown": "L'alerte retombe. Le relais reste sur ses gardes.",
+          "lockdownTitle": "Relais verrouillé",
+          "lockdownDetail": "Le clan {clan} a bouclé le relais : repli forcé.",
+          "lockdownDebrief": "L'alerte a tenu trop longtemps : le clan {clan} a verrouillé le relais de {region} et le chasseur a dû se replier, découvert. Le mandat reste à mener."
+        }
+      },
       "objectives": [
         { "kind": "scan", "count": 3, "label": "Repérer les veilleurs", "description": "Scanne les trois postes de guet avant d'approcher le relais." },
         { "kind": "recover", "count": 2, "label": "Saboter les balises du relais", "description": "Neutralise les deux balises au cœur du dispositif." },

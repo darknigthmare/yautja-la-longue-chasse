@@ -31,6 +31,15 @@ export function isIslesBossSpoilKindV1(value: unknown): value is IslesBossSpoilK
   return value === "kost" || value === "hale-mask";
 }
 
+/** The board of the free hunt of the whole archipelago (islesArchipelagoHuntV1.ts): the contracts read on a game day of a
+ * world (its seed), on an island, and how far they are. Absent from the profiles written before it. */
+export interface IslesArchipelagoHuntSaveV1 {
+  seed: number; day: number;
+  /** Island whose contracts were read ("" before any reading). */
+  island: string;
+  accepted: string[]; done: string[]; progress: Record<string, number>;
+}
+
 export interface IslesProfileV1 {
   version: 1;
   honor: number;
@@ -49,6 +58,8 @@ export interface IslesProfileV1 {
   trialMedals: string[];
   missions: Record<string, "done">;
   contracts: {day: number; accepted: string[]; done: string[]; progress: Record<string, number>};
+  /** Contracts of the whole archipelago; the ones of the map of Verdant stay in `contracts`. */
+  archipelagoHunt?: IslesArchipelagoHuntSaveV1;
 }
 
 export function defaultIslesProfileV1(): IslesProfileV1 {
@@ -59,6 +70,18 @@ export function defaultIslesProfileV1(): IslesProfileV1 {
 const strings = (value: unknown, limit = 500): string[] =>
   Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === "string" && item.length <= 80))].slice(0, limit) : [];
 const count = (value: unknown, max = 1e9) => typeof value === "number" && Number.isFinite(value) ? Math.min(max, Math.max(0, value)) : 0;
+
+/** Reads the stored board of the archipelago's hunt; anything that is not one gives none. */
+function migrateArchipelagoHunt(raw: unknown): IslesArchipelagoHuntSaveV1 | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const value = raw as Record<string, unknown>;
+  if (!Number.isSafeInteger(value.seed) || !Number.isSafeInteger(value.day) || (value.day as number) < 0 || typeof value.island !== "string" || value.island.length > 40) return null;
+  const progress: Record<string, number> = {};
+  if (value.progress && typeof value.progress === "object") {
+    for (const [key, amount] of Object.entries(value.progress as Record<string, unknown>).slice(0, 60)) if (key.length <= 80) progress[key] = count(amount, 100);
+  }
+  return {seed: value.seed as number, day: value.day as number, island: value.island, accepted: strings(value.accepted, 20), done: strings(value.done, 60), progress};
+}
 
 /** Reads any stored value (missing, older, damaged) into a valid profile; never throws. */
 export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
@@ -91,6 +114,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   if (contracts.progress && typeof contracts.progress === "object") {
     for (const [key, amount] of Object.entries(contracts.progress as Record<string, unknown>)) if (key.length <= 80) progress[key] = count(amount, 100);
   }
+  const archipelagoHunt = migrateArchipelagoHunt(value.archipelagoHunt);
   const missions: Record<string, "done"> = {};
   if (value.missions && typeof value.missions === "object") {
     for (const [key, state] of Object.entries(value.missions as Record<string, unknown>)) if (state === "done" && key.length <= 40) missions[key] = "done";
@@ -108,6 +132,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     trialBestSeconds: typeof value.trialBestSeconds === "number" && Number.isFinite(value.trialBestSeconds) && value.trialBestSeconds > 0 ? value.trialBestSeconds : null,
     trialMedals: strings(value.trialMedals, 10), missions,
     contracts: {day: Number.isSafeInteger(contracts.day) ? contracts.day as number : -1, accepted: strings(contracts.accepted, 10), done: strings(contracts.done, 10), progress},
+    ...(archipelagoHunt ? {archipelagoHunt} : {}),
   };
 }
 

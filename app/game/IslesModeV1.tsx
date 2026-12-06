@@ -3,11 +3,15 @@
  * the view prototype on the test island, the reverse hunt on Verdant, solo against the AI,
  * and Verdant in free hunt (step 4). The free hunt keeps its progress in its own `islesV1`
  * profile; nothing here touches the campaign. */
-import {useEffect, useRef, useState, type CSSProperties} from "react";
+import {useEffect, useMemo, useRef, useState, type CSSProperties} from "react";
 import tuningJson from "./data/islesTuningV1.json";
 import testMapJson from "./data/islesMapTestV1.json";
 import verdantMapJson from "./data/islesMapVerdantV1.json";
 import rulesJson from "./data/islesReverseHuntV1.json";
+import reverseMapsJson from "./data/islesReverseHuntMapsV1.json";
+import tallgrassMapJson from "./data/islesMapTallgrassV1.json";
+import saltmarshMapJson from "./data/islesMapSaltmarshV1.json";
+import hollowpineMapJson from "./data/islesMapHollowpineV1.json";
 import freeRulesJson from "./data/islesFreeHuntV1.json";
 import verdantWorldJson from "./data/islesVerdantWorldV1.json";
 import modelsJson from "./data/islesModelsV1.json";
@@ -25,6 +29,10 @@ import {createIslesBossV1, createIslesHeatV1, islesBossChoiceV1, islesHeatBlizza
   stepIslesHeatV1, type IslesBossEffectsV1, type IslesBossesRulesV1, type IslesBossStateV1, type IslesBossWeaponV1} from "./isles/islesBossV1";
 import {createIslesMissionStateV1, islesMissionBossV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionTargetIdV1, stepIslesMissionV1,
   type IslesMissionsRulesV1} from "./isles/islesMissionsV1";
+import huntJson from "./data/islesArchipelagoHuntV1.json";
+import {createIslesHuntBoardV1, islesHuntBoardContractsV1, islesHuntBoardPlaceV1, islesHuntBountyPointV1, islesHuntBountyRadioV1, islesHuntBountySpawnsV1, islesHuntBountyZoneV1, islesHuntClaimBountyV1,
+  islesHuntClockV1, islesHuntContractsV1, islesHuntHonorV1, islesHuntKillTargetV1, islesHuntKillV1, islesHuntNewDayV1, islesHuntOpenBountiesV1, islesHuntPeopleRulesV1, islesHuntReadV1,
+  islesHuntSourcesV1, islesHuntViewV1, type IslesHuntRulesV1, type IslesHuntViewV1} from "./isles/islesArchipelagoHuntV1";
 import {ISLES_UNDERGROUND_REACH_V1, islesUndergroundPlacesV1} from "./isles/islesUndergroundRegistryV1";
 import {islesUndergroundEntrancesV1, islesUndergroundOriginV1, islesUndergroundSpawnV1, type IslesUndergroundKindV1} from "./isles/islesUndergroundV1";
 import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEventWeatherV1, islesPeopleRulesWithEventsV1, type IslesActiveEventV1,
@@ -34,9 +42,10 @@ import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, isle
   type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
 import {screenToWorldMoveV1, stepCameraLeadV1, viewBasisV1, type IslesCameraTuningV1} from "./isles/islesCameraV1";
-import {heightAtV1, kindAtV1, markerV1, parseIslesMapV1, tileAtV1, tileCenterV1, type IslesMapSourceV1, type IslesMapV1} from "./isles/islesMapV1";
+import {groundAtV1, heightAtV1, kindAtV1, markerV1, parseIslesMapV1, tileAtV1, tileCenterV1, type IslesMapSourceV1, type IslesMapV1} from "./isles/islesMapV1";
 import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloakTuningV1, type IslesMovementTuningV1} from "./isles/islesMovementV1";
-import {createReverseHuntV1, reversePhaseLabelV1, stepReverseHuntV1, type ReverseHuntRulesV1, type ReverseHuntStateV1} from "./isles/islesReverseHuntV1";
+import {createReverseHuntV1, reverseHumanConcealedV1, reverseLabelsV1, reversePhaseLabelV1, stepReverseHuntV1, type ReverseHuntRulesV1, type ReverseHuntStateV1} from "./isles/islesReverseHuntV1";
+import {reverseMapDefV1, reverseMapListV1, reverseMapRulesV1, type ReverseMapsFileV1} from "./isles/islesReverseHuntMapsV1";
 import {createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
 import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, saveIslesProfileV1, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
@@ -51,9 +60,17 @@ type PlayKind = "view" | "reverse" | "free" | "world";
 const movement = tuningJson.movement as IslesMovementTuningV1;
 const cloak = tuningJson.cloak as IslesCloakTuningV1;
 const cameraTuning = tuningJson.camera as IslesCameraTuningV1;
-const rules = rulesJson as unknown as ReverseHuntRulesV1;
+const verdantRules = rulesJson as unknown as ReverseHuntRulesV1;
+// Chasse inversée: the maps of the chooser (islesReverseHuntMapsV1.json) and their tile maps, by `mapData` name.
+const reverseMaps = reverseMapsJson as unknown as ReverseMapsFileV1;
+const REVERSE_MAP_SOURCES: Record<string, unknown> = {islesMapVerdantV1: verdantMapJson, islesMapTallgrassV1: tallgrassMapJson,
+  islesMapSaltmarshV1: saltmarshMapJson, islesMapHollowpineV1: hollowpineMapJson};
 const freeRules = freeRulesJson as unknown as FreeHuntRulesV1;
 const models = modelsJson.models as Record<string, IslesModelSpecV1>;
+// Free hunt of the whole archipelago (islesArchipelagoHuntV1.ts): contracts of the day and bounties, on the rules of the free hunt of Verdant.
+const huntRules = huntJson as unknown as IslesHuntRulesV1;
+const huntSources = islesHuntSourcesV1(freeRules, livingJson as unknown as Parameters<typeof islesHuntSourcesV1>[1]);
+const islandNames = new Map<string, string>([...archipelagoJson.islands, archipelagoJson.chain, ...archipelagoJson.islets].map(land => [land.id, land.name] as [string, string]));
 const SIM_DT = 1 / 60;
 
 const clock = (seconds: number) => {
@@ -91,7 +108,7 @@ interface HudV1 {
   thermal: boolean;
   stats: {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number};
   reverse?: {
-    remaining: number; phase: string; night: boolean; rain: boolean; health: number; heat: number; overheated: boolean; honor: number;
+    remaining: number; phase: string; night: boolean; rain: boolean; fog: boolean; extractionText: string; health: number; heat: number; overheated: boolean; honor: number;
     jammed: boolean; trophy: number | null; selfDestruct: string; selfDestructTimer: number; duel: string; canTrophy: boolean;
     humans: {id: string; name: string; role: string; status: string; armed: boolean; surrendered: boolean; carrying: string | null; health: number}[];
     pieces: {name: string; found: boolean; carried: boolean}[];
@@ -113,6 +130,8 @@ interface HudV1 {
     boss: string | null; heat: number | null;
     /** The last phrases of the room (author, text). */
     chat: {name: string; text: string}[];
+    /** The free hunt: contracts of the day, the bounty of the island with its distance, and whether the board can be read here (G). */
+    hunt: (IslesHuntViewV1 & {boardName: string; bountyMeters: number | null; canRead: boolean}) | null;
     animals: number; people: number; alert: number; carried: number; kept: number; taking: number | null; trophyHere: boolean; honor: number; reputation: number; saved: string; health: number; log: string[]};
 }
 
@@ -150,15 +169,20 @@ function drawIslandMap(canvas: HTMLCanvasElement, map: IslesMapV1, step: number,
 /** A hunt with others: the code of the room and the name of this hunter. */
 interface IslesRoomV1 { code: string; name: string }
 
-function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
+function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, embedded}: {
   kind: PlayKind;
   seed: number;
+  /** Chasse inversée: id of the map (islesReverseHuntMapsV1.json); Verdant when absent. */
+  reverseMap?: string;
   room?: IslesRoomV1;
   onQuit: () => void;
   readProfileStorage: () => IslesStorageV1 | null;
   embedded: boolean;
 }) {
   const roomCode = room?.code, roomName = room?.name ?? "";
+  // Chasse inversée: the map of the match and its rules (those of Verdant with what the island changes).
+  const reverseDef = reverseMapDefV1(reverseMaps, reverseMap);
+  const rules = useMemo(() => reverseMapRulesV1(verdantRules, reverseDef), [reverseDef]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const labelsRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLCanvasElement>(null);
@@ -177,7 +201,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
     if (kind === "free") world = generateIslesWorldV1(verdantWorldJson as unknown as IslesWorldSourceV1, tuningJson.tileMeters);
     const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900, livingJson as unknown as IslesLivingSourceV1,
       islesUndergroundPlacesV1()) : null;
-    const map = archipelago?.map ?? world?.map ?? parseIslesMapV1((kind === "reverse" ? verdantMapJson : testMapJson) as unknown as IslesMapSourceV1, tuningJson.tileMeters);
+    const map = archipelago?.map ?? world?.map ?? parseIslesMapV1((kind === "reverse" ? REVERSE_MAP_SOURCES[reverseDef.mapData] : testMapJson) as unknown as IslesMapSourceV1, tuningJson.tileMeters);
     queueMicrotask(() => setWorldMeters(map.width * map.tileMeters));
     let scene: IslesSceneV1;
     try { scene = createIslesSceneV1(canvas, map, archipelago ? {...cameraTuning, distance: cameraTuning.distance * 3} : cameraTuning, {models, streamRadius: 3, undergroundStartTz: archipelago?.surfaceDepth}); } catch {
@@ -258,8 +282,9 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
     const zoneAt = (zoneId: string) => { const site = archipelago?.sites.find(item => item.id === zoneId); return site ? {x: site.x, z: site.z} : null; };
     /** The centre of a tile of a place below or inside, in metres (the missions played in a place). */
     const missionPlaceAt = (placeId: string, u: number, v: number) => placePoint(placeId, [u, v]);
-    const peopleRules = livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
-      restricted: {radiusMeters: number; zones: Record<string, number>}};
+    // The bounties of the free hunt are people types of their own (islesHuntPeopleRulesV1).
+    const peopleRules = islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
+      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules);
     const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
       const site = archipelago.sites.find(item => item.id === id);
       return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
@@ -375,6 +400,9 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
     let lastSave = performance.now();
     // The whole archipelago shares the Isles profile of the free hunt: honor, faults and reputation are kept.
     const worldProfile = archipelago && loaded ? loaded.profile : null;
+    // The board of the free hunt of the archipelago: resumed from the profile for the same world and game day.
+    let hunt = archipelago ? createIslesHuntBoardV1(seed, islesHuntClockV1(freeRules.clock, freeRules.clock.startHour).day, worldProfile?.archipelagoHunt) : null, huntRadioTick = -1;
+    const huntAltar = zoneAt(huntRules.board.altarZone);
     const bossRules = bossesJson as unknown as IslesBossesRulesV1;
     const bossPoint = (wanted: {zone: string; place?: string; tile?: [number, number]; offset?: [number, number]}) => {
       const {zone, place, tile, offset = [0, 0]} = wanted;
@@ -476,7 +504,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       if (!first) { input.jump = false; input.cloak = false; }
       if (match) {
         stepReverseHuntV1(match, {...input, strike: first && once("KeyE"), plasma: first && once("KeyF"), trophyHeld: held("KeyT"),
-          selfDestruct: first && once("Enter"), acceptDuel: first && once("KeyY")}, map, rules, {movement, cloak}, dt);
+          selfDestruct: first && once("Enter"), acceptDuel: first && once("KeyY"), thermal}, map, rules, {movement, cloak}, dt);
         actor = match.yautja.actor;
         if (match.yautja.jammedFor > 0) thermal = false;
       } else if (free && world) {
@@ -491,6 +519,8 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         let gFree = false, missionCivilianHurt = false, missionReported = false, bossHit = false;
         const bossHits: {damage: number; weapon: IslesBossWeaponV1; target?: string}[] = [];
         const missionKills: {id: string; type: string}[] = [];
+        // Worthy kills of this step, told to the contracts and the bounties of the free hunt.
+        const huntKills: {target: string; weapon: "blade" | "plasma"; seen: boolean; person?: string}[] = [];
         const eventLog = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
         const events = islesActiveEventsV1(eventsRules, seed, worldHour(), living.forcedEvents), eventsKey = islesEventsKeyV1(events);
         if (eventsKey !== living.eventsKey) {
@@ -656,16 +686,18 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         }
         if ((strike || fired) && !bossHit) {
           const reachP = strike ? h.strikeRange : h.plasmaRange, px = Math.sin(actor.facing), pz = Math.cos(actor.facing);
-          let human: {id: string; d: number} | null = null;
+          let human: {id: string; d: number; armed: boolean} | null = null;
           for (const person of islesPeopleViewV1(living.people)) {
             if (person.dead) continue;
             const dx = person.x - actor.x, dz = person.z - actor.z, d = Math.hypot(dx, dz);
             if (d > reachP || (d > 1 && (dx * px + dz * pz) / d < (strike ? 0.3 : 0.85)) || Math.abs(person.y - actor.y) > (strike ? 3 : 30)) continue;
             if (!lineOfSightFreeV1(map, {x: actor.x, y: actor.y + 1.6, z: actor.z}, {x: person.x, y: person.y + 1.2, z: person.z}, freeRules.perception.bushCover)) continue;
-            if (!human || d < human.d) human = {id: person.id, d};
+            // The blow goes first to worthy prey: an armed person before an unarmed one, then the nearest (free hunt of Verdant).
+            if (!human || (person.armed && !human.armed) || (person.armed === human.armed && d < human.d)) human = {id: person.id, d, armed: person.armed};
           }
           if (human) {
             const victim = living.people.people.find(person => person.id === human?.id);
+            const seenByOthers = living.people.people.some(person => person.id !== human?.id && !person.dead && person.seeing);
             const hit = damageIslesPeopleV1(living.people, peopleRules, human.id, strike ? h.strikeDamage : h.plasmaDamage, {blade: strike});
             living.people = hit.state;
             if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog) missionCivilianHurt = true;
@@ -674,6 +706,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
             if (hit.killed) {
               const gained = shareKill(human.id, "person", hit.honor, !!hit.fault);
               living.honor += gained;
+              if (!hit.fault && hit.honor > 0) huntKills.push({target: islesHuntKillTargetV1(huntRules, hit.type ?? ""), weapon: strike ? "blade" : "plasma", seen: seenByOthers, person: human.id});
               if (!hit.fault && hit.honor > 0) living.trophies = recordIslesKillV1(living.trophies, human.id, {kind: hit.type ?? "humain", label: hit.label ?? "adversaire", honor: hit.honor, place: placeLabel()});
               if (worldProfile) {
                 worldProfile.honor = Math.max(0, worldProfile.honor + gained);
@@ -703,9 +736,13 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
             const legend = target.id.startsWith("leg:") ? (livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]).find(item => "leg:" + item.id === target?.id) : undefined;
             const name = legend ? legend.name : hit.species ? livingJson.species[hit.species as keyof typeof livingJson.species]?.label ?? hit.species : "";
             if (hit.killed && legend && worldProfile && !worldProfile.legendariesTaken.includes(legend.id)) { worldProfile.legendariesTaken.push(legend.id); worldDirty = true; note("Légendaire abattu : " + legend.name + "."); }
-            const gained = hit.killed ? shareKill(target.id, "animal", hit.honor, false) : 0;
+            // Honour of an animal as in the free hunt of Verdant: more with the blade, more when nobody sees the kill.
+            const unseen = !living.people.people.some(person => !person.dead && person.seeing);
+            const worth = hit.killed ? islesHuntHonorV1(hit.honor, {blade: strike, unseen}, freeRules.honor) : 0;
+            const gained = hit.killed ? shareKill(target.id, "animal", worth, false) : 0;
             if (hit.killed && worldProfile && gained) { worldProfile.honor = Math.max(0, worldProfile.honor + gained); worldDirty = true; }
-            if (hit.killed) living.trophies = recordIslesKillV1(living.trophies, target.id, {kind: hit.species ?? "animal", label: name, honor: hit.honor, place: placeLabel()});
+            if (hit.killed) living.trophies = recordIslesKillV1(living.trophies, target.id, {kind: hit.species ?? "animal", label: name, honor: worth, place: placeLabel()});
+            if (hit.killed && worth > 0 && hit.species) huntKills.push({target: hit.species, weapon: strike ? "blade" : "plasma", seen: !unseen});
             if (hit.killed) realtime?.send({type: "kill", target: target.id, kind: "animal"});
             if (hit.killed) { living.honor += gained; note(name + " abattu" + (gained ? " · honneur + " + gained : " · aucun honneur")); } else note(name + " touché");
           }
@@ -812,6 +849,48 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
             if (zones.length) living.people = islesPeopleRepopulateZonesV1(living.people, zones);
           }
         }
+        // Free hunt of the archipelago (islesArchipelagoHuntV1.ts): the contracts of the day, read with G at the altar of Verdant
+        // or at a lair for the island under the hunter, and the bounty of that island.
+        if (hunt && worldProfile && living.deadFor <= 0) {
+          const huntClock = islesHuntClockV1(freeRules.clock, worldHour());
+          let board = islesHuntNewDayV1(hunt, huntClock.day);
+          if (board !== hunt && hunt.accepted.length) note("Un nouveau jour : de nouveaux contrats sont gravés à l’autel et aux repaires.");
+          const huntIsland = inside ? archipelago.placeAt(inside.entrance.x, inside.entrance.z)?.islandId ?? "" : islandId;
+          if (gFree && huntIsland && islesHuntBoardPlaceV1(huntRules, actor, inside ? null : huntAltar, lairSites, peopleRules.lairs.radiusMeters)) {
+            const read = islesHuntReadV1(huntRules, huntSources, board, huntIsland);
+            board = read.board;
+            note(!read.contracts.length ? "Aucun contrat gravé pour cette île aujourd’hui."
+              : read.changed ? "Contrats du jour : " + read.contracts.map(contract => contract.text + " (" + contract.reward + ")").join(" · ") : "Contrats du jour déjà lus.");
+          }
+          for (const kill of huntKills) {
+            const told = islesHuntKillV1(huntRules, huntSources, board, {...kill, night: huntClock.night, dawnDusk: huntClock.dawnDusk});
+            board = told.board;
+            for (const event of told.events) note(event.type === "done" ? "Contrat rempli : " + event.contract.text + " Honneur + " + event.contract.reward + "."
+              : "Contrat : " + event.contract.text + " " + event.progress + "/" + event.contract.count);
+            if (told.honor) { living.honor += told.honor; worldProfile.honor += told.honor; worldDirty = true; }
+            const claim = kill.person ? islesHuntClaimBountyV1(huntRules, worldProfile.bountiesClaimed, kill.person) : null;
+            if (claim) {
+              worldProfile.bountiesClaimed = claim.claimed; worldProfile.honor += claim.reward; living.honor += claim.reward; worldDirty = true;
+              note("Prime : " + claim.bounty.name + " est tombé. Honneur + " + claim.reward + ".");
+            }
+          }
+          // The bounty of the island holds one of its zones: it is placed with its escort when the hunter comes near.
+          const bounty = inside ? undefined : islesHuntOpenBountiesV1(huntRules, worldProfile.bountiesClaimed, islandId)[0];
+          if (bounty) {
+            const centre = zoneAt(islesHuntBountyZoneV1(huntRules, bounty, seed, worldHour())), at = centre && islesHuntBountyPointV1(huntRules, bounty, seed, centre);
+            const leader = living.people.people.find(person => person.id === "prime:" + bounty.id);
+            if (!leader && at && Math.hypot(actor.x - at.x, actor.z - at.z) < huntRules.bounties.spawnMeters) {
+              for (const spawn of islesHuntBountySpawnsV1(huntRules, bounty, at)) living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, spawn);
+            }
+            const tick = Math.floor(seconds / huntRules.bounties.radioSeconds);
+            if (leader && !leader.dead && tick !== huntRadioTick && Math.hypot(leader.x - actor.x, leader.z - actor.z) < huntRules.bounties.radioMeters) {
+              huntRadioTick = tick;
+              const line = islesHuntBountyRadioV1(bounty, seed, tick);
+              if (line) note("Radio · " + bounty.name + " : " + line);
+            }
+          }
+          if (board !== hunt) { hunt = board; worldProfile.archipelagoHunt = board; worldDirty = true; }
+        }
         if (living.deadFor > 0) {
           living.deadFor -= dt;
           if (living.deadFor <= 0) { const to = landing(actor.x, actor.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.health = h.health; }
@@ -841,6 +920,8 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
     ] : [];
     const markerPoint = (name: string, index: number) => { const [x, z] = map.markers[name][index]; return tileCenterV1(map, x, z); };
 
+    // Chasse inversée: flat maps keep every body at sea level; a map with its own grounds (islesMapV1 `bases`) gives the level under it.
+    const standY = (x: number, z: number) => map.bases ? groundAtV1(map, ...tileAtV1(map, x, z)) : 0;
     const entities = (): IslesViewEntityV1[] => {
       const list: IslesViewEntityV1[] = [];
       const hunterDown = (match && match.yautja.health <= 0) || free?.player.dead;
@@ -864,16 +945,27 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
           cloaked: other.state.cloaked, opacity: other.state.health > 0 ? 1 : 0.3, color: "#8fb0a0"});
       }
       if (match) {
+        const look = reverseDef.view;
         for (const h of match.humans) {
           if (h.status === "escaped" || h.status === "trophy") continue;
-          list.push({id: h.id, kind: "human", x: h.x, y: 0, z: h.z, facing: h.facing, color: rules.roles[h.role].color,
+          // Tall grass hides a human from the hunter too; the thermal view of the biomask finds him (rules.cover).
+          if (!thermal && reverseHumanConcealedV1(match, map, rules, h)) continue;
+          list.push({id: h.id, kind: "human", x: h.x, y: standY(h.x, h.z), z: h.z, facing: h.facing, color: rules.roles[h.role].color,
             downed: h.status === "downed" || h.status === "dead", surrendered: !h.armed});
         }
-        for (const p of match.pieces) if (!p.carrier && (p.found || thermal)) list.push({id: "piece-" + p.id, kind: "piece", x: p.x, y: 0, z: p.z, facing: 0});
+        for (const p of match.pieces) if (!p.carrier && (p.found || thermal)) list.push({id: "piece-" + p.id, kind: "piece", x: p.x, y: standY(p.x, p.z), z: p.z, facing: 0});
         const ext = match.extraction;
-        if (ext.phase === "landed") list.push({id: "plane", kind: "plane", x: ext.x, y: -0.4, z: ext.z, facing: Math.PI / 2});
-        if (ext.phase === "calling" || ext.phase === "inbound") list.push({id: "beacon", kind: "beacon", x: match.mast.x, y: 0, z: match.mast.z, facing: 0});
-        for (const beast of match.wildlife) if (beast.health > 0) list.push({id: beast.id, kind: "prey", x: beast.x, y: 0, z: beast.z, facing: beast.facing, color: "#c9a23a"});
+        if (ext.phase === "landed") list.push({id: "plane", kind: look.extraction.kind, model: look.extraction.model, size: look.extraction.size, color: look.extraction.color,
+          scale: look.extraction.scale, x: ext.x, y: standY(ext.x, ext.z) + (look.extraction.y ?? 0), z: ext.z, facing: look.extraction.facing ?? 0});
+        if (ext.phase === "calling" || ext.phase === "inbound") list.push({id: "beacon", kind: "beacon", x: match.mast.x, y: standY(match.mast.x, match.mast.z), z: match.mast.z, facing: 0});
+        for (const beast of match.wildlife) if (beast.health > 0) list.push({id: beast.id, kind: look.beast.kind, model: look.beast.model, x: beast.x, y: standY(beast.x, beast.z), z: beast.z,
+          facing: beast.facing, color: look.beast.color, scale: look.beast.scale, moving: true});
+        // Herds of the island (rules.herds): a few animals around the centre of each.
+        for (const herd of match.herds) for (let i = 0; i < (rules.herds?.size ?? 0); i++) {
+          const angle = i * 2.4, x = herd.x + Math.cos(angle) * (1.5 + i * 0.45), z = herd.z + Math.sin(angle) * (1.5 + i * 0.45);
+          list.push({id: herd.id + "-" + i, kind: "animal", model: look.herd?.model, x, y: standY(x, z), z, facing: herd.facing + i, color: look.herd?.color,
+            moving: herd.fleeing > 0, running: herd.fleeing > 0});
+        }
       }
       if (living) for (const v of living.vehicles) list.push({id: v.id, kind: "vehicle", model: livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
         facing: v.yaw, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
@@ -929,7 +1021,8 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       const wanted: {id: string; text: string; x: number; y: number; tone: string}[] = [];
       if (match) for (const h of match.humans) {
         if (h.status === "escaped" || h.status === "trophy" || h.status === "dead") continue;
-        const at = scene.project(h.x, 2.3, h.z);
+        if (!thermal && reverseHumanConcealedV1(match, map, rules, h)) continue;
+        const at = scene.project(h.x, standY(h.x, h.z) + 2.3, h.z);
         if (at.visible) wanted.push({id: h.id, text: h.name + " · " + rules.roles[h.role].name + (h.armed ? "" : " · rendu") + (h.status === "downed" ? " · à terre" : ""),
           x: at.x, y: at.y, tone: h.armed ? "human" : "surrendered"});
       }
@@ -945,6 +1038,12 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
           if (at.visible) wanted.push({id: "soeur", text: "Sœur-de-Pierre", x: at.x, y: at.y, tone: "remote"});
         }
       }
+      // A bounty of the free hunt of the archipelago is named above its head while it stands.
+      if (living) for (const person of living.people.people) {
+        if (person.dead || !person.type.startsWith("prime-")) continue;
+        const at = scene.project(person.x, person.y + 2.6, person.z);
+        if (at.visible) wanted.push({id: person.id, text: person.label, x: at.x, y: at.y, tone: "human"});
+      }
       while (labelLayer.children.length < wanted.length) labelLayer.appendChild(document.createElement("span"));
       [...labelLayer.children].forEach((node, i) => {
         const span = node as HTMLSpanElement, label = wanted[i];
@@ -958,7 +1057,8 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       const reverse = match ? (() => {
         const a = match.yautja.actor;
         return {
-          remaining: rules.durationSeconds - match.time, phase: reversePhaseLabelV1(match, rules), night: match.night, rain: match.rain,
+          remaining: rules.durationSeconds - match.time, phase: reversePhaseLabelV1(match, rules), night: match.night, rain: match.rain, fog: match.fog,
+          extractionText: (words => match.extraction.phase === "inbound" ? words.inbound + " " + clock(match.extraction.eta) : words[match.extraction.phase])(reverseLabelsV1(rules).hud),
           health: match.yautja.health / rules.yautja.health, heat: match.yautja.heat / rules.yautja.plasmaOverheat, overheated: match.yautja.overheated,
           honor: match.yautja.honor, jammed: match.yautja.jammedFor > 0,
           trophy: match.yautja.trophy ? match.yautja.trophy.progress / match.yautja.trophy.needed : null,
@@ -1016,6 +1116,13 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
                 + (b.gas ? " · GAZ" : "") + (b.status === "awaitingChoice" ? " · E achever · G ARGOS · partir : le froid" : "");
             })() : null,
             heat: living && living.heat.heat < (bossesJson as unknown as IslesBossesRulesV1).heat.max ? living.heat.heat / (bossesJson as unknown as IslesBossesRulesV1).heat.max : null,
+            hunt: hunt && worldProfile ? ((board: NonNullable<typeof hunt>) => {
+              const view = islesHuntViewV1(huntRules, huntSources, board, {island: place?.islandId ?? "", claimed: worldProfile.bountiesClaimed, hours: worldHour(),
+                zoneLabel: id => archipelago.sites.find(site => site.id === id)?.label ?? null});
+              const at = view.bounty && !inside ? zoneAt(view.bounty.zone) : null;
+              return {...view, boardName: islandNames.get(view.boardIsland) ?? view.boardIsland, bountyMeters: at ? Math.round(Math.hypot(at.x - actor.x, at.z - actor.z)) : null,
+                canRead: !!place && (!view.read || view.boardIsland !== place.islandId) && !!islesHuntBoardPlaceV1(huntRules, actor, inside ? null : huntAltar, lairSites, peopleRules.lairs.radiusMeters)};
+            })(hunt) : null,
             carried: living?.trophies.carried.length ?? 0, kept: worldProfile?.trophies.length ?? 0,
             taking: living?.trophies.taking ? living.trophies.taking.progress / trophyRules.seconds : null,
             trophyHere: living && !living.trophies.taking ? !!islesTrophyTargetV1(living.trophies, trophyRules, nearbyTrophyBodies(), actor) : false,
@@ -1030,7 +1137,12 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         const companions = realtime ? islesRoomMarkersV1(realtime.remotes(performance.now()), placeId => entrances.find(item => item.place.id === placeId) ?? null) : [];
         const self = inside ? {x: inside.entrance.x, z: inside.entrance.z} : actor;
         setMapMarks([...[...names].map(([label, e]) => ({x: e.x / e.n, z: e.z / e.n, label, tone: "site"})),
-          ...companions.map(mark => ({x: mark.x, z: mark.z, label: mark.label, tone: "companion"})), {x: self.x, z: self.z, label: "Vous", tone: "player"}]);
+          ...companions.map(mark => ({x: mark.x, z: mark.z, label: mark.label, tone: "companion"})),
+          // The bounties still to claim, where they are at this hour.
+          ...(worldProfile ? islesHuntOpenBountiesV1(huntRules, worldProfile.bountiesClaimed).flatMap(bounty => {
+            const at = zoneAt(islesHuntBountyZoneV1(huntRules, bounty, seed, worldHour()));
+            return at ? [{x: at.x, z: at.z, label: "Prime · " + bounty.name, tone: "bounty"}] : [];
+          }) : []), {x: self.x, z: self.z, label: "Vous", tone: "player"}]);
       }
       if (free && world) {
         const marks = world.sites.filter(site => site.id !== "chutes").map(site => ({x: site.x, z: site.z, label: site.label, tone: site.id === "repaire" ? "lair" : "site"}));
@@ -1086,6 +1198,10 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         trophies: () => living?.trophies ?? null,
         // The mission under way, and a mission forced to start (recipe).
         mission: () => living ? {...living.mission} : null,
+        // The free hunt of the archipelago: the board, its contracts, and the contracts an island would give today (recipe).
+        hunt: () => hunt ? {board: {...hunt}, contracts: islesHuntBoardContractsV1(huntRules, huntSources, hunt), clock: islesHuntClockV1(freeRules.clock, worldHour())} : null,
+        huntPreview: (island: string) => hunt ? islesHuntContractsV1(huntRules, huntSources, island, seed, hunt.day) : [],
+        huntBounties: () => huntRules.bounties.list.map(bounty => ({id: bounty.id, name: bounty.name, island: bounty.island, zone: islesHuntBountyZoneV1(huntRules, bounty, seed, worldHour())})),
         missionStart: (id: string, step = 0) => { if (living && missionRules.list.some(item => item.id === id)) {
           living.mission = {...createIslesMissionStateV1(), id, step}; living.eventPeopleRules = peopleRulesFor(living.events, living.mission);
           living.people = islesPeopleRepopulateZonesV1(living.people, Object.keys(islesMissionPopulationV1(missionRules, living.mission)?.zones ?? {}));
@@ -1140,16 +1256,17 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       scene.dispose();
       delete window.__islesV1;
     };
-  }, [kind, seed, restart, readProfileStorage, roomCode, roomName]);
+  }, [kind, seed, restart, readProfileStorage, roomCode, roomName, reverseDef, rules]);
 
   const r = hud?.reverse, f = hud?.free, w = hud?.world;
-  const ariaLabel = kind === "reverse" ? "Verdant, vue isométrique de la Chasse inversée" : kind === "free" ? "Verdant en chasse libre, vue isométrique" : kind === "world" ? "Archipel entier, vue isométrique" : "Île de test, vue isométrique";
+  const ariaLabel = kind === "reverse" ? reverseDef.island + ", vue isométrique de la Chasse inversée" : kind === "free" ? "Verdant en chasse libre, vue isométrique" : kind === "world" ? "Archipel entier, vue isométrique" : "Île de test, vue isométrique";
   return <div className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-thermal={hud?.thermal ? "on" : "off"}>
     <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel} />
     {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
       style={{"--isles-fog": String(hud.world.fog)} as CSSProperties} /> : null}
     <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
     {r?.rain ? <div className={styles.rain} aria-hidden="true" /> : null}
+    {r?.fog ? <div className={styles.weather} data-weather="brouillard" data-isles-reverse-fog aria-hidden="true" style={{"--isles-fog": String(1 - (rules.fog?.rangeFactor ?? 1))} as CSSProperties} /> : null}
     {r?.jammed ? <div className={styles.jam} aria-hidden="true" /> : null}
     {failure ? <p role="alert" className={styles.failure}>{failure}</p> : null}
     {!hud && !failure ? <p role="status" className={styles.loading}>{kind === "free" ? "Génération de Verdant…" : kind === "world" ? "Ouverture de l’archipel…" : "Chargement…"}</p> : null}
@@ -1157,7 +1274,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       <button type="button" className={styles.quit} onClick={onQuit}>Quitter</button>
       {r ? <>
         <span className={styles.chip} data-isles-timer><b>{clock(r.remaining)}</b> {r.phase}</span>
-        <span className={styles.chip}>{r.night ? "Nuit" : "Jour"}{r.rain ? " · pluie" : ""}</span>
+        <span className={styles.chip} data-isles-reverse-map={reverseDef.id}>{reverseDef.island} · {r.night ? "nuit" : "jour"}{r.rain ? " · pluie" : ""}{r.fog ? " · brouillard" : ""}</span>
         <span className={styles.chip}>Honneur <b>{r.honor}</b></span>
       </> : null}
       {f ? <>
@@ -1203,7 +1320,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       </li>)}</ul>
       <h3>Sortie</h3>
       <ul>{r.pieces.map(p => <li key={p.name} data-found={p.found}>{p.name} : {p.carried ? "portée" : p.found ? "au sol" : "introuvable"}</li>)}</ul>
-      <p>{r.extraction === "none" ? "Extraction pas appelée" : r.extraction === "calling" ? "Appel radio en cours" : r.extraction === "inbound" ? "Hydravion dans " + clock(r.eta) : r.extraction === "landed" ? "Hydravion posé sur le fleuve" : "Hydravion reparti"}</p>
+      <p data-isles-extraction={r.extraction}>{r.extractionText}</p>
     </aside> : null}
     {f ? <aside className={styles.team} aria-label="Contrats et objectifs">
       {f.mission ? <><h3>Mission · L’appât</h3><p data-isles-mission>{f.mission}</p></> : null}
@@ -1211,6 +1328,16 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
       <h3>Contrats de l’autel</h3>
       <ul>{f.contracts.map(c => <li key={c.text} data-found={c.done}>{c.done ? "✓ " : c.accepted ? "" : "(à lire) "}{c.text} · {c.reward}</li>)}</ul>
       <p>Fragments de l’autel : {f.fragments}/{freeRules.fragments.length} · <kbd>M</kbd> carte</p>
+    </aside> : null}
+    {w?.hunt ? <aside className={styles.team} aria-label="Chasse libre : contrats et primes" data-isles-hunt-board={w.hunt.read ? "read" : "unread"}>
+      <h3>Contrats du jour{w.hunt.read ? " · " + w.hunt.boardName : ""}</h3>
+      {w.hunt.read ? <ul>{w.hunt.contracts.map(c => <li key={c.text} data-found={c.done} data-isles-contract={c.done ? "done" : "open"}>{c.done ? "✓ " : ""}{c.text}{c.count > 1 ? " " + c.progress + "/" + c.count : ""} · {c.reward}</li>)}</ul>
+        : <p>À lire à l’autel de Verdant ou au repaire d’une île.</p>}
+      {w.hunt.canRead ? <p data-isles-hunt-read><kbd>G</kbd> lire les contrats gravés ici</p> : null}
+      <h3>Prime</h3>
+      {w.hunt.bounty ? <p data-isles-bounty={w.hunt.bounty.id}>{w.hunt.bounty.name} · {w.hunt.bounty.zoneLabel}{w.hunt.bountyMeters !== null ? " · " + (w.hunt.bountyMeters >= 1000 ? (w.hunt.bountyMeters / 1000).toFixed(1) + " km" : w.hunt.bountyMeters + " m") : ""} · {w.hunt.bounty.reward}</p>
+        : <p data-isles-bounty="">Aucune prime à prendre sur cette île.</p>}
+      <p data-isles-bounties={w.hunt.bountiesTaken}>Primes prises : {w.hunt.bountiesTaken}/{w.hunt.bountiesTotal}</p>
     </aside> : null}
     <footer className={styles.footer}>
       {r ? <div className={styles.prompts} role="status">
@@ -1227,7 +1354,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded}: {
         {f.saved ? <p className={styles.alert}>{f.saved}</p> : null}
         <ul className={styles.log}>{f.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
       </div> : null}
-      <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> thermique · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> plasma · <kbd>T</kbd> trophée</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p>
+      <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> thermique · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> plasma · <kbd>T</kbd> trophée</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte et voyage</> : null}</p>
     </footer>
     <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
       {kind === "world" ? <p className={styles.mapHint}>Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}
@@ -1268,7 +1395,9 @@ const randomSeed = () => 1 + Math.floor(Math.random() * 99999);
 
 /** Hub of the mode, then the chosen prototype. */
 export default function IslesModeV1({onExit, readProfileStorage = storage, embedded = false, initialSeed}: IslesModeProps) {
-  const [play, setPlay] = useState<{kind: PlayKind; seed: number; room?: IslesRoomV1} | null>(null);
+  const [play, setPlay] = useState<{kind: PlayKind; seed: number; reverseMap?: string; room?: IslesRoomV1} | null>(null);
+  const [reverseMap, setReverseMap] = useState(reverseMaps.order[0]);
+  const reverseChoice = reverseMapDefV1(reverseMaps, reverseMap);
   const [hunterName, setHunterName] = useState("Chasseur");
   const [roomCode, setRoomCode] = useState("");
   const joinCode = islesRoomCodeParseV1(roomCode);
@@ -1301,7 +1430,7 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
       </article>
       <article>
         <h3>L’archipel entier</h3>
-        <p>Les quatorze îles à l’échelle réelle : 48 × 49 km, chargés en continu autour du chasseur. Côtes naturelles, climats du nord polaire au sud tropical, métropole de Calder, volcan d’Ember, atolls des Shallows. Carte et voyage en vaisseau avec <kbd>M</kbd>.</p>
+        <p>Les quatorze îles à l’échelle réelle : 48 × 49 km, chargés en continu autour du chasseur. Côtes naturelles, climats du nord polaire au sud tropical, métropole de Calder, volcan d’Ember, atolls des Shallows. Chasse libre sur toutes les îles : contrats du jour gravés à l’autel de Verdant et aux repaires, primes, trophées à rapporter. Carte et voyage en vaisseau avec <kbd>M</kbd>.</p>
         <button type="button" data-isles-start="world" onClick={() => setPlay({kind: "world", seed})}>Explorer l’archipel</button>
       </article>
       <article data-isles-room-card>
@@ -1318,10 +1447,16 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
         <button type="button" data-isles-start="view" onClick={() => setPlay({kind: "view", seed})}>Explorer l’île de test</button>
       </article>
       <article>
-        <h3>Chasse inversée · Verdant</h3>
-        <p>Vous êtes le Yautja. Cinq humains pilotés par l’IA cherchent la radio, la batterie et les fusées, appellent l’hydravion et tentent de fuir en 15 minutes. Code d’honneur appliqué.</p>
+        <h3>Chasse inversée</h3>
+        <p>Vous êtes le Yautja. Cinq humains pilotés par l’IA cherchent les trois pièces de leur sortie, appellent l’extraction et tentent de fuir en 15 minutes. Code d’honneur appliqué.</p>
+        <div className={styles.mapChoice} role="radiogroup" aria-label="Carte de la Chasse inversée" data-isles-reverse-maps>
+          {reverseMapListV1(reverseMaps).map(def => <button key={def.id} type="button" role="radio" aria-checked={def.id === reverseChoice.id}
+            data-isles-reverse-choice={def.id} onClick={() => setReverseMap(def.id)}>{def.title}</button>)}
+        </div>
+        <p data-isles-reverse-summary>{reverseChoice.summary}</p>
+        <p className={styles.mapNote}>{reverseChoice.particularity}</p>
         <label>Graine de la partie <input type="number" min={1} max={99999} value={seed} onChange={event => setSeed(Math.max(1, Math.min(99999, Number(event.target.value) || 1)))} /></label>
-        <button type="button" data-isles-start="reverse" onClick={() => setPlay({kind: "reverse", seed})}>Lancer la chasse</button>
+        <button type="button" data-isles-start="reverse" onClick={() => setPlay({kind: "reverse", seed, reverseMap: reverseChoice.id})}>Lancer la chasse sur {reverseChoice.island}</button>
       </article>
     </div>
   </section>;

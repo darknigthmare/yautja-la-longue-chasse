@@ -36,6 +36,17 @@
 .primary:hover{filter:brightness(1.1)}
 .ghost:hover{border-color:var(--accent)}
 .primary:focus-visible,.ghost:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Detection alarm warning (infiltration): above the playfield, never intercepts input. */
+.alarm{position:fixed;z-index:40;top:clamp(84px,14vh,132px);left:50%;transform:translateX(-50%);box-sizing:border-box;
+  width:max-content;max-width:calc(100% - 24px);padding:10px 18px;display:grid;gap:2px;justify-items:center;text-align:center;
+  pointer-events:none;color:#fff3ee;background:#3a0d09f2;border:1px solid #ff5a47;border-top:3px solid #ff5a47;
+  font-family:"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif;box-shadow:0 10px 30px #000a}
+.alarm strong{font-size:clamp(15px,2.2vw,19px);letter-spacing:.2em;text-transform:uppercase;color:#ffb3a6}
+.alarm span{font-size:clamp(13px,1.8vw,15px);line-height:1.35}
+.alarm[data-field-action-alarm="spotted"]{background:#33260af2;border-color:#d9b648;color:#fff7de}
+.alarm[data-field-action-alarm="spotted"] strong{color:#f1d77a}
+.alarm[data-field-action-alarm-contact="false"]{background:#2a1a0cf2;border-color:#e2793a}
+.alarm[data-field-action-alarm="cleared"]{background:#0b1f1bf2;border-color:#57d6c0;color:#dff7f1}
 @media (max-width:520px){
   .facts{grid-template-columns:1fr 1fr}
   .ghost{flex:1 1 100%}

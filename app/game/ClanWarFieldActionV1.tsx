@@ -12,15 +12,28 @@
  * ClanWarConquestV1.tsx does. A suspended run is kept in this component's own
  * state — never in the campaign active-hunt slot — so it lives as long as the
  * component stays mounted.
+ *
+ * Infiltration detection alarm: the rules live in the system module
+ * (`stepClanWarFieldActionAlarmV1`). This file only feeds it — "detected" is
+ * the runtime's own combat signal, `onMusicContext === "combat"` (an enemy is
+ * engaging the hunter); a null context (briefing, pause, death) freezes the
+ * alarm — shows the warning and, on lockdown, asks the runtime to abandon
+ * through `hostAbortRequest`. Time is the simulation's own clock, read from the
+ * runtime's `data-hunt-native-elapsed` telemetry, so a slow frame rate, a pause
+ * or a relay retry never shortens or fast-forwards the countdown. The alarm
+ * state survives a suspended run.
  */
-import { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MissionResult, SaveGame } from "./types";
 import type { HuntPersistencePayload } from "./HuntCanvas";
+import type { GameMusicContext, GameSfxId } from "./sound";
 import { emptyCustomizationV146, outfitForModeV146 } from "./systems/hunterCustomizationV146";
 import { normalizeHunterAppearanceV146 } from "./save";
 import {
-  clanWarFieldActionOutcomeV1, createClanWarFieldActionV1,
-  type ClanWarFieldActionKindV1, type ClanWarFieldActionOutcomeV1,
+  clanWarFieldActionAlarmHudV1, clanWarFieldActionResultV1, createClanWarFieldActionAlarmV1,
+  createClanWarFieldActionV1, stepClanWarFieldActionAlarmV1,
+  type ClanWarFieldActionAlarmHudV1, type ClanWarFieldActionKindV1, type ClanWarFieldActionOutcomeV1,
+  type ClanWarFieldActionResultV1,
 } from "./systems/clanWarFieldActionV1";
 import styles from "./ClanWarFieldActionV1.module.css";
 
@@ -41,10 +54,13 @@ export interface ClanWarFieldActionPropsV1 {
   save: SaveGame;
   /** Hunt encounter index (the conquest point's `attempts`); defaults to 0. */
   encounterRun?: number;
-  /** Fired exactly once, when the player acknowledges the debrief. */
-  onComplete(result: { outcome: ClanWarFieldActionOutcomeV1 }): void;
+  /** Fired exactly once, when the player acknowledges the debrief. `dishonour` is 0 unless an alarm lockdown ended the run. */
+  onComplete(result: { outcome: ClanWarFieldActionOutcomeV1; dishonour: number }): void;
   /** Leave from the briefing without playing; nothing is recorded. */
   onExit?(): void;
+  /** Hunt sound effects, plus the alarm cue of the data file when an alarm is raised. */
+  onSound?(sound: GameSfxId): void;
+  onMusicContext?(context: GameMusicContext | null): void;
 }
 
 type Stage = "briefing" | "hunt" | "suspended" | "debrief";
@@ -54,24 +70,74 @@ const OUTCOME_TEXT: Record<ClanWarFieldActionOutcomeV1, { title: string; tone: s
   defeat: { title: "Mandat brisé", tone: "Le chasseur est tombé : la position reste à l’ennemi." },
   retreat: { title: "Repli ordonné", tone: "Le mandat est interrompu sans résultat." },
 };
+/** Alarm sampling period and the longest slice of hunt time one sample may account for (a throttled tab never fast-forwards the countdown). */
+const ALARM_TICK_MS = 200;
+const ALARM_MAX_SLICE_SECONDS = 0.5;
+/** Simulation seconds of the mounted hunt (HuntCanvas telemetry), or null before it exists. */
+function huntElapsedSeconds(stage: HTMLElement | null): number | null {
+  const value = Number(stage?.querySelector<HTMLElement>("[data-hunt-native-elapsed]")?.dataset.huntNativeElapsed);
+  return Number.isFinite(value) ? value : null;
+}
+/** How long the "alarm lifted" line stays up. */
+const ALARM_CLEARED_MS = 4000;
 const minutes = (seconds: number) => `${Math.floor(seconds / 60)} min ${String(Math.floor(seconds % 60)).padStart(2, "0")} s`;
 
 /** Briefing → HuntCanvas on the generated level → debrief. See file header. */
 export function ClanWarFieldActionV1({
-  kind, seed, regionName, enemyClanName, biome, save, encounterRun = 0, onComplete, onExit,
+  kind, seed, regionName, enemyClanName, biome, save, encounterRun = 0, onComplete, onExit, onSound, onMusicContext,
 }: ClanWarFieldActionPropsV1) {
   const action = useMemo(
     () => createClanWarFieldActionV1({ kind, seed, enemyClanName, regionName, biome }),
     [kind, seed, enemyClanName, regionName, biome],
   );
-  const { mission, level, briefing } = action;
+  const { mission, level, briefing, alarm: alarmConfig } = action;
   const [stage, setStage] = useState<Stage>("briefing");
   const [runKey, setRunKey] = useState(0);
   const [resume, setResume] = useState<HuntPersistencePayload | null>(null);
   const [notice, setNotice] = useState("");
-  const [report, setReport] = useState<{ outcome: ClanWarFieldActionOutcomeV1; result: MissionResult } | null>(null);
+  const [report, setReport] = useState<(ClanWarFieldActionResultV1 & { result: MissionResult }) | null>(null);
   const completed = useRef(false);
   const concluded = useRef(false);
+  const alarm = useRef(createClanWarFieldActionAlarmV1());
+  const huntContext = useRef<GameMusicContext | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const soundRef = useRef(onSound);
+  const [alarmHud, setAlarmHud] = useState<ClanWarFieldActionAlarmHudV1 | null>(null);
+  const [alarmCleared, setAlarmCleared] = useState(false);
+  const [abortRequest, setAbortRequest] = useState(0);
+  useEffect(() => { soundRef.current = onSound; }, [onSound]);
+
+  // Detection alarm clock: samples the runtime's combat signal; frozen while the hunt reports no context.
+  useEffect(() => {
+    if (stage !== "hunt" || !alarmConfig) return;
+    let last: number | null = null;
+    let clearedUntil = 0;
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      if (clearedUntil && now >= clearedUntil) { clearedUntil = 0; setAlarmCleared(false); }
+      const elapsed = huntElapsedSeconds(stageRef.current);
+      if (elapsed === null) return;
+      // A relay retry rewinds the hunt clock: resynchronise instead of stepping backwards.
+      const delta = last === null || elapsed < last ? 0 : Math.min(ALARM_MAX_SLICE_SECONDS, elapsed - last);
+      last = elapsed;
+      const context = huntContext.current;
+      if (context === null) return;
+      const stepped = stepClanWarFieldActionAlarmV1(alarm.current, alarmConfig, context === "combat", delta);
+      if (stepped.state === alarm.current) return;
+      alarm.current = stepped.state;
+      const hud = clanWarFieldActionAlarmHudV1(stepped.state, alarmConfig);
+      setAlarmHud(previous => previous && hud && previous.phase === hud.phase && previous.detail === hud.detail ? previous : hud);
+      if (stepped.event === "raised") {
+        clearedUntil = 0; setAlarmCleared(false);
+        if (alarmConfig.sound) soundRef.current?.(alarmConfig.sound as GameSfxId);
+      } else if (stepped.event === "stood-down") {
+        clearedUntil = now + ALARM_CLEARED_MS; setAlarmCleared(true);
+      } else if (stepped.event === "lockdown") {
+        setAbortRequest(request => request + 1);
+      }
+    }, ALARM_TICK_MS);
+    return () => window.clearInterval(timer);
+  }, [stage, alarmConfig]);
 
   const outfit = outfitForModeV146(save.customizationV146 ?? emptyCustomizationV146(), "campaign");
   const appearance = outfit ? normalizeHunterAppearanceV146(outfit.appearance) : save.appearance;
@@ -80,18 +146,24 @@ export function ClanWarFieldActionV1({
     if (concluded.current) return;
     concluded.current = true;
     setResume(null);
-    setReport({ outcome: clanWarFieldActionOutcomeV1(result, aborted), result });
+    huntContext.current = null;
+    setReport({ ...clanWarFieldActionResultV1(result, aborted, alarm.current, alarmConfig), result });
     setStage("debrief");
-  }, []);
+  }, [alarmConfig]);
   const acknowledge = () => {
     if (completed.current || !report) return;
     completed.current = true;
-    onComplete({ outcome: report.outcome });
+    onComplete({ outcome: report.outcome, dishonour: report.dishonour });
   };
-  const launch = () => { setNotice(""); setRunKey(key => key + 1); setStage("hunt"); };
+  const launch = () => {
+    // A resumed run keeps its alarm; a new insertion starts quiet.
+    if (stage !== "suspended") { alarm.current = createClanWarFieldActionAlarmV1(); setAlarmHud(null); }
+    huntContext.current = null;
+    setAlarmCleared(false); setNotice(""); setRunKey(key => key + 1); setStage("hunt");
+  };
 
   if (stage === "hunt") {
-    return <div className={styles.stage} data-field-action={kind} data-field-action-stage="hunt" data-field-action-level={level.id}>
+    return <div ref={stageRef} className={styles.stage} data-field-action={kind} data-field-action-stage="hunt" data-field-action-level={level.id}>
       <Suspense fallback={<p role="status" className={styles.loading}>Insertion sur le théâtre…</p>}>
         <HuntCanvas key={runKey} mission={mission} customLevel={level} encounterRun={encounterRun}
           loadout={save.loadout} inventory={save.inventory} appearance={appearance}
@@ -99,10 +171,20 @@ export function ClanWarFieldActionV1({
           huntAccessibility={save.settings.huntAccessibility} reducedGore={save.settings.reducedGore}
           screenShake={save.settings.screenShake} highContrastVision={save.settings.highContrastVision}
           resumeSnapshot={resume?.snapshot ?? null} resumeRetryCheckpoint={resume?.retryCheckpoint ?? null}
-          onSuspendHunt={payload => { setResume(payload); setStage("suspended"); }}
+          onSound={onSound} hostAbortRequest={abortRequest}
+          onMusicContext={context => { huntContext.current = context; onMusicContext?.(context); }}
+          onSuspendHunt={payload => { huntContext.current = null; setResume(payload); setStage("suspended"); }}
           onResumeFailure={() => { setResume(null); setNotice("Le point de reprise n’a pas pu être relu : le mandat repart de l’insertion."); setStage("briefing"); }}
           onFinish={result => conclude(result, false)} onAbort={result => conclude(result, true)}/>
       </Suspense>
+      {/* Only the title is an alert: the countdown below changes every second and must not be re-announced. */}
+      {alarmHud ? <div className={styles.alarm} data-field-action-alarm={alarmHud.phase}
+        data-field-action-alarm-contact={alarmHud.contact} data-field-action-alarm-seconds={alarmHud.seconds}>
+        <strong role="alert">{alarmHud.title}</strong>
+        <span>{alarmHud.detail}</span>
+      </div> : alarmCleared && alarmConfig ? <div className={styles.alarm} role="status" data-field-action-alarm="cleared">
+        <span>{alarmConfig.texts.stoodDown}</span>
+      </div> : null}
     </div>;
   }
 
@@ -118,13 +200,15 @@ export function ClanWarFieldActionV1({
 
       {stage === "debrief" && report ? <>
         <p className={styles.summary} data-field-action-debrief>
-          {report.outcome === "victory" ? briefing.success : briefing.failureHint}
+          {report.lockdown && alarmConfig ? alarmConfig.texts.lockdownDebrief
+            : report.outcome === "victory" ? briefing.success : briefing.failureHint}
         </p>
         <dl className={styles.facts}>
           <div><dt>Durée</dt><dd>{minutes(report.result.elapsedSeconds)}</dd></div>
           <div><dt>Ennemis abattus</dt><dd>{report.result.kills}</dd></div>
           <div><dt>Signatures relevées</dt><dd>{report.result.scans}</dd></div>
           <div><dt>Objectifs</dt><dd>{report.result.completedObjectiveIds.length} / {mission.objectives.length}</dd></div>
+          {report.dishonour > 0 && <div data-field-action-dishonour={report.dishonour}><dt>Marques de déshonneur</dt><dd>{report.dishonour}</dd></div>}
         </dl>
         <ol className={styles.objectives}>
           {mission.objectives.map(objective => {

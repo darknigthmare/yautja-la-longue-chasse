@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "note": "Chasses régionales de Yautja Prime V1. Terrains, noms et valeurs sont des créations originales de ce jeu ; ils règlent une rencontre et ne décrivent aucune géographie ni faune officielle. Une région s’ajoute en ajoutant une entrée à « regions » : aucun code.",
+  "encounterRun": 2,
+  "encounterRunNote": "Un indice ≡ 2 (mod 3) coupe le paquet écologique de la planète hôte (qui mêle faune, humains et créatures importées) : le moteur joue alors exactement l’archétype nommé par chaque vague, tant que l’identifiant de vague n’appartient à aucune liste de campagne.",
+  "maxGenerationAttempts": 12,
+  "dishonourPerViolation": 1,
+  "allowedHostMissionIds": ["jungle-vey", "ice-cryostalker", "volcano-bad-blood"],
+  "allowedHostNote": "Seuls ces trois terrains historiques ont une liste V7 (donc un bestiaire maîtrisable) et aucune branche propre dans le moteur (caméra verticale, gardien).",
+  "world": {
+    "spawnDx": 200,
+    "arenaInset": 40,
+    "arenaTop": 200,
+    "ledgeHeight": 22,
+    "climbableWidth": 34,
+    "trapY": 610,
+    "trap": { "allowed": ["snare", "audio-decoy", "netgun"], "concealment": 0.6 },
+    "checkpointCount": 4,
+    "cover": { "width": 92, "height": 84, "protection": 0.8 },
+    "terrain": {
+      "minLedgeTiers": 3,
+      "maxHighestLedgeY": 296,
+      "minChasmWidth": 240,
+      "minTunnelWidth": 360,
+      "minTunnelClearance": 136
+    }
+  },
+  "regions": [
+    {
+      "id": "cold-crown",
+      "regionName": "Couronne Froide",
+      "source": "homeworld.ts HOMEWORLD_REGIONS (« Très hauts massifs, glace et vestiges d’expéditions. Un carnivore isolé thermiquement laisse des indices physiques ») ; homeworldRegionsV68.ts (Halte des Hautes Neiges, Maisons du Givre, danger « Chute de neige durcie », panorama ice-depth-v4).",
+      "hostMissionId": "ice-cryostalker",
+      "hostNote": "Même décor de fond que le panorama V68 de la région (ice-depth-v4) ; l’Alpha de l’hôte est une bête, pas un humain.",
+      "presentationBiome": null,
+      "threatLevel": 3,
+      "parTimeSeconds": 600,
+      "palette": { "sky": "#081522", "haze": "#3a6a86", "ground": "#132a3a", "platform": "#86a4b4", "accent": "#b5dae0", "danger": "#f55d77" },
+      "wind": { "seed": 68, "baseX": -14, "baseY": 0, "gustStrength": 22, "gustPeriodSeconds": 9, "verticalTurbulence": 4 },
+      "surface": { "material": "snow", "y": 616, "height": 8, "footprintPersistenceSeconds": 22, "scentRetention": 0.35, "movementMultiplier": 0.94, "baseNoise": 0.4, "mudDepth": 0 },
+      "ledge": { "material": "ice", "noiseMultiplier": 0.8, "trackPersistence": 0.3 },
+      "roof": { "material": "ice", "noiseMultiplier": 1, "trackPersistence": 0.15 },
+      "climbable": {
+        "ice-wall": { "climbSpeedMultiplier": 0.8, "staminaPerSecond": 6 },
+        "rope": { "climbSpeedMultiplier": 1, "staminaPerSecond": 3 }
+      },
+      "hazards": {
+        "crevasse": { "kind": "thin-ice", "label": "Crevasse", "y": 540, "height": 84, "damagePerSecond": 45, "movementMultiplier": 0.45, "noisePerSecond": 0.9, "trackMultiplier": 0.2, "revealsCloak": true, "telegraphSeconds": 0, "cycle": null },
+        "chute-de-neige": { "kind": "falling-ice", "label": "Chute de neige durcie", "y": 300, "height": 324, "damagePerSecond": 16, "movementMultiplier": 0.8, "noisePerSecond": 0.7, "trackMultiplier": 0.4, "revealsCloak": false, "telegraphSeconds": 1.2, "cycle": { "periodSeconds": 7, "activeSeconds": 1.6 } },
+        "poudrerie": { "kind": "whiteout", "label": "Poudrerie", "y": 380, "height": 244, "damagePerSecond": 0, "movementMultiplier": 0.75, "noisePerSecond": 0, "trackMultiplier": 0.1, "revealsCloak": false, "telegraphSeconds": 1, "cycle": { "periodSeconds": 9, "activeSeconds": 3 } }
+      },
+      "layout": {
+        "head": "moraine",
+        "guaranteed": ["corniche", "crevasse", "galerie"],
+        "pool": ["plateau", "corniche", "galerie"],
+        "middle": { "min": 4, "max": 5 },
+        "arenas": ["cirque"],
+        "tail": "seuil",
+        "routeLabel": "Sentier de la Couronne"
+      },
+      "segments": {
+        "moraine": {
+          "label": "Moraine du départ", "width": 720,
+          "variants": [
+            { "platforms": [{ "dx": 420, "y": 512, "width": 220 }], "covers": [{ "dx": 560 }], "climbables": [], "hazards": [], "traps": [{ "dx": 680 }] },
+            { "platforms": [{ "dx": 380, "y": 512, "width": 200 }, { "dx": 560, "y": 404, "width": 140 }], "covers": [], "climbables": [], "hazards": [], "traps": [{ "dx": 640 }] }
+          ]
+        },
+        "corniche": {
+          "label": "Corniches étagées", "width": 960, "features": ["ledges"],
+          "variants": [
+            { "platforms": [{ "dx": 150, "y": 512, "width": 200 }, { "dx": 330, "y": 404, "width": 200 }, { "dx": 520, "y": 296, "width": 220 }, { "dx": 720, "y": 188, "width": 180 }], "covers": [{ "dx": 40 }], "climbables": [{ "kind": "ice-wall", "dx": 486, "y": 296, "dismountDx": 60 }], "hazards": [{ "type": "chute-de-neige", "dx": 830, "width": 110, "phase": 2 }], "traps": [{ "dx": 620, "y": 290 }] },
+            { "platforms": [{ "dx": 120, "y": 512, "width": 180 }, { "dx": 300, "y": 404, "width": 180 }, { "dx": 470, "y": 296, "width": 200 }, { "dx": 660, "y": 404, "width": 180 }, { "dx": 810, "y": 512, "width": 130 }], "covers": [{ "dx": 20 }], "climbables": [{ "kind": "rope", "dx": 436, "y": 296, "dismountDx": 60 }], "hazards": [], "traps": [{ "dx": 560, "y": 290 }] }
+          ]
+        },
+        "crevasse": {
+          "label": "Crevasse", "width": 860, "features": ["chasm"],
+          "variants": [
+            { "platforms": [{ "dx": 110, "y": 512, "width": 180 }, { "dx": 320, "y": 404, "width": 190 }, { "dx": 540, "y": 512, "width": 190 }], "covers": [{ "dx": 750 }], "climbables": [], "hazards": [{ "type": "crevasse", "dx": 250, "width": 360, "phase": 0 }], "traps": [{ "dx": 420, "y": 398 }] },
+            { "platforms": [{ "dx": 90, "y": 512, "width": 170 }, { "dx": 280, "y": 404, "width": 150 }, { "dx": 450, "y": 296, "width": 150 }, { "dx": 620, "y": 404, "width": 150 }, { "dx": 770, "y": 512, "width": 80 }], "covers": [], "climbables": [], "hazards": [{ "type": "crevasse", "dx": 230, "width": 400, "phase": 0 }], "traps": [{ "dx": 520, "y": 290 }] }
+          ]
+        },
+        "galerie": {
+          "label": "Galerie sous la glace", "width": 900, "features": ["tunnel"],
+          "variants": [
+            { "platforms": [{ "dx": 20, "y": 512, "width": 130 }, { "dx": 170, "y": 436, "width": 560, "height": 44, "collision": "solid" }, { "dx": 360, "y": 328, "width": 180 }, { "dx": 750, "y": 512, "width": 130 }], "covers": [{ "dx": 790 }], "climbables": [], "hazards": [], "traps": [{ "dx": 450 }] },
+            { "platforms": [{ "dx": 60, "y": 512, "width": 140 }, { "dx": 220, "y": 428, "width": 480, "height": 48, "collision": "solid" }, { "dx": 720, "y": 512, "width": 140 }], "covers": [], "climbables": [], "hazards": [{ "type": "poudrerie", "dx": 770, "width": 110, "phase": 4 }], "traps": [{ "dx": 460 }] }
+          ]
+        },
+        "plateau": {
+          "label": "Plateau battu par le vent", "width": 820,
+          "variants": [
+            { "platforms": [{ "dx": 120, "y": 512, "width": 240 }, { "dx": 470, "y": 512, "width": 240 }], "covers": [{ "dx": 370 }, { "dx": 720 }], "climbables": [], "hazards": [{ "type": "poudrerie", "dx": 240, "width": 110, "phase": 1 }], "traps": [{ "dx": 200 }] },
+            { "platforms": [{ "dx": 200, "y": 512, "width": 320 }, { "dx": 560, "y": 404, "width": 180 }], "covers": [{ "dx": 90 }], "climbables": [{ "kind": "ice-wall", "dx": 526, "y": 404, "dismountDx": 60 }], "hazards": [], "traps": [{ "dx": 640 }] }
+          ]
+        },
+        "cirque": {
+          "label": "Cirque de l’Alpha", "width": 1280, "arena": true,
+          "variants": [
+            { "platforms": [{ "dx": 140, "y": 512, "width": 280 }, { "dx": 860, "y": 512, "width": 280 }, { "dx": 520, "y": 404, "width": 260 }], "covers": [{ "dx": 330 }, { "dx": 880 }], "climbables": [{ "kind": "ice-wall", "dx": 486, "y": 404, "dismountDx": 60 }], "hazards": [], "traps": [{ "dx": 640 }] },
+            { "platforms": [{ "dx": 180, "y": 512, "width": 320 }, { "dx": 780, "y": 512, "width": 320 }], "covers": [{ "dx": 100 }, { "dx": 600 }, { "dx": 1090 }], "climbables": [], "hazards": [], "traps": [{ "dx": 560 }] }
+          ]
+        },
+        "seuil": {
+          "label": "Seuil du passage", "width": 680, "extractionDx": 460,
+          "variants": [
+            { "platforms": [{ "dx": 60, "y": 512, "width": 220 }], "covers": [{ "dx": 250 }], "climbables": [], "hazards": [], "traps": [] },
+            { "platforms": [{ "dx": 90, "y": 512, "width": 200 }, { "dx": 300, "y": 404, "width": 160 }], "covers": [], "climbables": [], "hazards": [], "traps": [{ "dx": 200 }] }
+          ]
+        }
+      },
+      "roster": {
+        "note": "Bestiaire froid de l’hôte, créé pour ce jeu : le Cryostalker efface sa propre chaleur, ce qui correspond au « carnivore isolé thermiquement » de la région. Le « Pisteur des neiges » de la fiche V68 (planche nivalis-k/snow-prowler) n’est pas sélectionnable par un niveau hébergé : voir le rapport.",
+        "fauna": [
+          { "archetype": "cryostalker-runner", "label": "Coureurs du givre", "role": "Meute de poursuite" },
+          { "archetype": "cryostalker-brute", "label": "Brute du givre", "role": "Gardien de la galerie" }
+        ],
+        "waves": [
+          { "id": "couronne-meute", "trigger": "start", "objectiveKind": null, "archetype": "cryostalker-runner", "count": 4, "health": 70, "damage": 13, "moveSpeed": 185, "threatLevel": 2, "spawnDelaySeconds": 0.8 },
+          { "id": "couronne-renfort", "trigger": "objective", "objectiveKind": "scan", "archetype": "cryostalker-runner", "count": 2, "health": 80, "damage": 14, "moveSpeed": 195, "threatLevel": 2, "spawnDelaySeconds": 1.2 },
+          { "id": "couronne-brutes", "trigger": "objective", "objectiveKind": "hunt", "archetype": "cryostalker-brute", "count": 2, "health": 170, "damage": 20, "moveSpeed": 118, "threatLevel": 3, "spawnDelaySeconds": 1 }
+        ],
+        "alpha": { "name": "Alpha de la Couronne", "title": "Carnivore des hauts massifs", "healthScale": 0.9 },
+        "trophy": { "id": "homeworld-trophy-cold-crown-alpha", "name": "Crâne de l’Alpha de la Couronne", "description": "Pris sur les hauts massifs de la Couronne Froide, au terme d’une chasse menée seul." }
+      },
+      "text": {
+        "title": "La Couronne Froide",
+        "subtitle": "Les hauts massifs ne rendent que ce qu’on leur prend",
+        "location": "Yautja Prime · {region}",
+        "briefing": "Au-delà de la Halte des Hautes Neiges, le sentier monte par les corniches, franchit la crevasse et s’enfonce sous la glace. Lis trois traces du carnivore, disperse sa meute, puis affronte {alpha} dans son cirque. La chasse n’est tenue que lorsque tu as atteint le seuil du passage, de l’autre côté.",
+        "success": "{alpha} est tombé face à toi et le passage de la {region} est franchi.",
+        "failureHint": "Prends de la hauteur sur les corniches, traverse la crevasse par ses saillies et garde la galerie pour rompre une poursuite.",
+        "objectives": {
+          "scan": { "label": "Lire trois traces du carnivore", "description": "Relève au biomask les trois empreintes froides laissées sur le sentier." },
+          "hunt": { "label": "Disperser la meute", "description": "Abats quatre bêtes du givre avant qu’elles ne rejoignent {alpha}." },
+          "boss": { "label": "Affronter {alpha}", "description": "Rejoins le cirque et prends le trophée de la région sur son maître." },
+          "extract": { "label": "Atteindre le seuil du passage", "description": "Traverse le cirque jusqu’à la borne qui marque la sortie du massif." }
+        },
+        "honourRules": {
+          "scan-objective-complete": { "label": "Lire avant de frapper", "description": "Relève les trois traces avant d’attaquer {alpha}." },
+          "environmental-armor-break": { "label": "Force contre instinct", "description": "Brise au moins une plaque en attirant une charge contre un pilier de glace." },
+          "no-second-wind": { "label": "Chasseur inébranlable", "description": "Termine la chasse sans second souffle." }
+        },
+        "honourCode": [
+          "La bête chassée est affrontée de face, sur son terrain.",
+          "Les balises et les abris des Maisons du Givre ne sont pas du butin.",
+          "Chaque coup contre le code laisse une marque au rapport."
+        ],
+        "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.moveUp", "hunt.melee", "hunt.weaponPrimary", "hunt.scan", "hunt.toggleCloak"],
+        "debrief": {
+          "trophy-taken": { "title": "Trophée de la Couronne", "body": "{alpha} est tombé et tu as atteint le seuil. Le passage de la {region} est franchi." },
+          "withdrawn": { "title": "Chasse rompue", "body": "Tu as rebroussé chemin avant le seuil. Le massif garde sa bête ; le sentier reste ouvert." },
+          "fallen": { "title": "Ramené à la halte", "body": "La Couronne a eu le dessus. Les veilleurs des Maisons du Givre t’ont redescendu à la Halte des Hautes Neiges." }
+        }
+      }
+    }
+  ],
+  "backlog": {
+    "note": "Régions à ajouter comme données. « host » est une proposition ; les blocages moteur sont décrits dans le rapport de la V1.",
+    "regions": [
+      { "id": "ash-marches", "host": "volcano-bad-blood", "fauna": ["razor-hound"], "blocker": "L’Alpha de l’hôte est un Yautja Bad Blood, pas le brouteur cuirassé." },
+      { "id": "thermal-caves", "host": "volcano-bad-blood", "fauna": ["razor-hound"], "blocker": "Même Alpha Bad Blood ; aucune faune décrite pour la région." },
+      { "id": "pillar-jungle", "host": "jungle-vey", "fauna": [], "blocker": "L’hôte n’a que des archétypes humains et une cheffe humaine." },
+      { "id": "forbidden-reserve", "host": "jungle-vey", "fauna": [], "blocker": "Comme la Jungle des Piliers." },
+      { "id": "storm-chain", "host": "ice-cryostalker", "fauna": ["cryostalker-runner", "cryostalker-brute"], "blocker": "Jouable en données, mais le planeur cuirassé décrit n’existe pas comme archétype." },
+      { "id": "glass-desert", "host": null, "fauna": [], "blocker": "desert-sandmaw n’a pas de liste V7 : paquet écologique mêlé d’humains." },
+      { "id": "luminous-marshes", "host": null, "fauna": [], "blocker": "swamp-hydra n’a pas de liste V7." },
+      { "id": "leviathan-coast", "host": null, "fauna": [], "blocker": "ocean-leviathan n’a pas de liste V7." },
+      { "id": "first-city-ruins", "host": null, "fauna": [], "blocker": "ruins-ancient-guardian a des branches moteur propres et pas de liste V7." }
+    ]
+  }
+}

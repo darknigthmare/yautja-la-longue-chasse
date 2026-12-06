@@ -124,8 +124,14 @@ import { reserveSurveyAccess, runReserveSurvey, type ReserveSurveyCommand, type 
 import { abandonQueenHuntContractV163, emptyQueenHuntV163, evaluateQueenHuntAccessV163, normalizeQueenHuntV163,
   playQueenDescentV163, QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
 import type { QueenDescentAction } from './systems/queenDescent';
+import { settleQueenDescentActionV1, type QueenDescentActionResultV1 } from './systems/queenDescentActionV1';
 import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparationFleetV88, type ShipPreparationObservationV88, type ShipPreparationResultV88 } from './systems/shipPreparationV88';
 import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
+import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
+import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
+import SpaceTravelContactV1 from './SpaceTravelContactV1';
+import { pendingSpaceRouteIncidentPilotV1, resolveSpaceRouteIncidentBattleV1, spaceRouteIncidentChooseBlockedV1, type SpaceRouteIncidentBattleReportV1, type SpaceRouteIncidentPilotV1 as SpaceRouteIncidentPilotStateV1 } from './systems/spaceRouteIncidentBattleV1';
+import SpaceRouteIncidentPilotV1 from './SpaceRouteIncidentPilotV1';
 import { advanceWarNarrativeR2M035, type WarNarrativeCommandR2M035 } from "./systems/warNarrativeR2M035";
 import { advanceConquestR2M037, type ConquestCommandR2M037 } from "./systems/warConquestR2M037";
 import { shipAcquisitionAuthorityV161, shipReceiptV161 } from './systems/shipReceiptV161';
@@ -440,6 +446,10 @@ const QueenHuntPanelV163 = React.lazy(() => import("./QueenHuntPanelV163"));
 const ShipInterior25D = React.lazy(() => import("./ShipInterior25D"));
 const ShipAcquisitionV89 = React.lazy(() => import("./ShipAcquisitionV89"));
 const SpaceRoutesPanelV159 = React.lazy(() => import("./SpaceRoutesPanelV159"));
+// On-foot boarding of a ship met on a space route (hunt engine), loaded only when a boarding starts.
+const SpaceTravelBoardingHandoffV1 = React.lazy(() => import("./SpaceTravelBoardingHandoffV1"));
+// Real-time battle of a combat route incident (« Piloter soi-même »), loaded only when the player takes the helm.
+const SpaceRouteIncidentBattleHandoffV1 = React.lazy(() => import("./SpaceRouteIncidentBattleHandoffV1"));
 const TrophyWorkshop = React.lazy(() => import("./TrophyWorkshop"));
 const TrophyTutorialBay = React.lazy(() => import("./TrophyTutorialBay"));
 const EnemyBestiaryV8 = React.lazy(() => import("./EnemyBestiaryV8"));
@@ -1123,6 +1133,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [resetArmed, setResetArmed] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  // Ship contact of a space route: `fighting` mounts the on-foot boarding; a `result` kept with
+  // `fighting: false` is a fought boarding whose save was refused and waits for a retry.
+  const [spaceTravelBoardingV1, setSpaceTravelBoardingV1] = useState<{
+    contact: SpaceTravelContactStateV1; fighting: boolean; result: ShipBoardingResultV1 | null;
+  } | null>(null);
+  // Combat incident of a space route fought at the helm: `fighting` mounts the battle; a `report` kept with
+  // `fighting: false` is a fought battle whose save was refused and waits for a retry.
+  const [spaceRouteIncidentBattleV1, setSpaceRouteIncidentBattleV1] = useState<{
+    pilot: SpaceRouteIncidentPilotStateV1; fighting: boolean; report: SpaceRouteIncidentBattleReportV1 | null;
+  } | null>(null);
   const [saveFailure, setSaveFailure] = useState<SaveWriteFailure | null>(null);
   const [saveLoadIssue, setSaveLoadIssue] = useState<SaveLoadFailure | null>(null);
   const [importCandidate, setImportCandidate] = useState<SaveGame | null>(null);
@@ -2875,6 +2895,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   };
 
   const spaceShipV159 = useMemo(() => screen === 'map' ? spacePersonalShipV159(save) : null, [save, screen]);
+  const spaceTravelContactV1 = useMemo(() => screen === 'map' || screen === 'clan-war'
+    ? pendingSpaceTravelContactV1(save.spaceRoutesV159, spacePersonalShipV159(save)) : null, [save, screen]);
+  const spaceRouteIncidentPilotV1 = useMemo(() => screen === 'map' || screen === 'clan-war'
+    ? pendingSpaceRouteIncidentPilotV1(save.spaceRoutesV159, spacePersonalShipV159(save)) : null, [save, screen]);
+  // Either full-screen route fight (boarding of a contact, piloted incident) holds the screen under it.
+  const spaceTravelFightingV1 = !!spaceTravelBoardingV1?.fighting || !!spaceRouteIncidentBattleV1?.fighting;
   const onWarNarrativeCommandR2M035 = (command: WarNarrativeCommandR2M035) => {
     const current = saveRef.current;
     let transferPending = true;
@@ -2909,24 +2935,109 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   };
 
   // V159: routes typées. L’action est écrite avant d’être annoncée ; l’écran relit la sauvegarde confirmée.
-  const onSpaceRouteActionV159 = (action: SpaceRoutesActionV159): SpaceRoutesResultV159 => {
-    const current = saveRef.current;
-    const refused = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: current.spaceRoutesV159 ?? null, message });
+  const spaceRouteRefusalV159 = (current: SaveGame): string | null => {
     let transferPending = true;
     try { transferPending = archiveTransferPending(window.localStorage); } catch { /* Cannot attest a free archive transaction. */ }
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || transferPending || campaignOperationRef.current ||
         settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy) {
-      return refused('Poste de route suspendu : confirme d’abord la campagne et ses sauvegardes.');
+      return 'Poste de route suspendu : confirme d’abord la campagne et ses sauvegardes.';
     }
     if (firstInterstellarInFlightV173(current.firstInterstellarV173, current.createdAt)) {
-      return refused('Regagnez le pont après le premier trajet avant d’engager une autre route.');
+      return 'Regagnez le pont après le premier trajet avant d’engager une autre route.';
     }
+    return null;
+  };
+  const onSpaceRouteActionV159 = (action: SpaceRoutesActionV159): SpaceRoutesResultV159 => {
+    const current = saveRef.current;
+    const refused = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: current.spaceRoutesV159 ?? null, message });
+    const refusal = spaceRouteRefusalV159(current);
+    if (refusal) return refused(refusal);
+    // A ship that has boarded the hunter's vessel holds the route until the boarding is fought.
+    const boarded = spaceTravelAdvanceBlockedV1(current.spaceRoutesV159, action, spacePersonalShipV159(current));
+    if (boarded) return refused(boarded);
+    // A fought incident whose report is not saved yet cannot be overwritten by one of its two buttons.
+    const fought = spaceRouteIncidentChooseBlockedV1(current.spaceRoutesV159, action,
+      spaceRouteIncidentBattleV1 && !spaceRouteIncidentBattleV1.fighting && spaceRouteIncidentBattleV1.report ? spaceRouteIncidentBattleV1.pilot : null,
+      spacePersonalShipV159(current));
+    if (fought) return refused(fought);
     const result = actSpaceRoutesV159(current.spaceRoutesV159, action,
       { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current) });
     if (!result.accepted || !result.changed) return result;
     if (!persistSocialProgress({ spaceRoutesV159: result.state })) return refused('Route non confirmée dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
     return { ...result, state: saveRef.current.spaceRoutesV159 ?? null };
   };
+
+  // Ship contacts of a space route (exploration): the route leg and the clan marks are written together,
+  // then announced. Returns whether the save confirmed the answer.
+  const settleSpaceTravelContactV1 = (resolution: SpaceTravelContactResolutionV1): boolean => {
+    const current = saveRef.current;
+    const refusal = spaceRouteRefusalV159(current);
+    if (refusal) { setToast(refusal); return false; }
+    const result = resolveSpaceTravelContactV1(current.spaceRoutesV159, current.profile.clanMarks, resolution,
+      { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current) });
+    if (!result.accepted) { setToast(result.message); return false; }
+    if (!persistSocialProgress({ spaceRoutesV159: result.state,
+      ...(result.clanMarksDelta !== 0 ? { profile: { ...current.profile, clanMarks: result.clanMarks } } : {}) })) {
+      setToast('Contact non confirmé dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
+      return false;
+    }
+    setToast(result.message);
+    return true;
+  };
+  const engageSpaceTravelContactV1 = (contact: SpaceTravelContactStateV1) => {
+    const refusal = spaceRouteRefusalV159(saveRef.current);
+    if (refusal) { setToast(refusal); return; }
+    setSpaceTravelBoardingV1({ contact, fighting: true, result: null });
+  };
+  const concludeSpaceTravelBoardingV1 = (contact: SpaceTravelContactStateV1, result: ShipBoardingResultV1) => {
+    const saved = settleSpaceTravelContactV1({ kind: 'boarding', contactId: contact.contactId, tripId: contact.tripId, result });
+    setSpaceTravelBoardingV1(saved ? null : { contact, fighting: false, result });
+  };
+  // A fought boarding whose save was refused, still matching the ship met on this leg.
+  const spaceTravelUnsettledV1 = spaceTravelContactV1 && spaceTravelBoardingV1 && !spaceTravelBoardingV1.fighting &&
+    spaceTravelBoardingV1.result && spaceTravelBoardingV1.contact.contactId === spaceTravelContactV1.contactId &&
+    spaceTravelBoardingV1.contact.tripId === spaceTravelContactV1.tripId ? spaceTravelBoardingV1.result : null;
+  const spaceTravelContactPromptV1 = spaceTravelContactV1 ? <SpaceTravelContactV1 contact={spaceTravelContactV1}
+    disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || spaceTravelFightingV1}
+    unsettled={!!spaceTravelUnsettledV1}
+    onEngage={() => engageSpaceTravelContactV1(spaceTravelContactV1)}
+    onPass={() => { settleSpaceTravelContactV1({ kind: 'pass', contactId: spaceTravelContactV1.contactId, tripId: spaceTravelContactV1.tripId }); }}
+    onSettle={() => { if (spaceTravelUnsettledV1) concludeSpaceTravelBoardingV1(spaceTravelContactV1, spaceTravelUnsettledV1); }} /> : null;
+
+  // Combat incidents of a space route (« Piloter soi-même »): the battle's report names one of the incident's two
+  // sourced choices, written like its button, then announced. Returns whether the save confirmed it.
+  const settleSpaceRouteIncidentBattleV1 = (pilot: SpaceRouteIncidentPilotStateV1, report: SpaceRouteIncidentBattleReportV1): boolean => {
+    const current = saveRef.current;
+    const refusal = spaceRouteRefusalV159(current);
+    if (refusal) { setToast(refusal); return false; }
+    const result = resolveSpaceRouteIncidentBattleV1(current.spaceRoutesV159, { incidentId: pilot.incidentId, tripId: pilot.tripId, report },
+      { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current) });
+    if (!result.accepted) { setToast(result.message); return false; }
+    if (!persistSocialProgress({ spaceRoutesV159: result.state })) {
+      setToast('Incident non confirmé dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
+      return false;
+    }
+    setToast(result.message);
+    return true;
+  };
+  const engageSpaceRouteIncidentBattleV1 = (pilot: SpaceRouteIncidentPilotStateV1) => {
+    const refusal = spaceRouteRefusalV159(saveRef.current);
+    if (refusal) { setToast(refusal); return; }
+    setSpaceRouteIncidentBattleV1({ pilot, fighting: true, report: null });
+  };
+  const concludeSpaceRouteIncidentBattleV1 = (pilot: SpaceRouteIncidentPilotStateV1, report: SpaceRouteIncidentBattleReportV1) => {
+    const saved = settleSpaceRouteIncidentBattleV1(pilot, report);
+    setSpaceRouteIncidentBattleV1(saved ? null : { pilot, fighting: false, report });
+  };
+  // A fought battle whose save was refused, still matching the incident waiting on this leg.
+  const spaceRouteIncidentUnsettledV1 = spaceRouteIncidentPilotV1 && spaceRouteIncidentBattleV1 && !spaceRouteIncidentBattleV1.fighting &&
+    spaceRouteIncidentBattleV1.report && spaceRouteIncidentBattleV1.pilot.incidentId === spaceRouteIncidentPilotV1.incidentId &&
+    spaceRouteIncidentBattleV1.pilot.tripId === spaceRouteIncidentPilotV1.tripId ? spaceRouteIncidentBattleV1.report : null;
+  const spaceRouteIncidentPilotPromptV1 = spaceRouteIncidentPilotV1 ? <SpaceRouteIncidentPilotV1 pilot={spaceRouteIncidentPilotV1}
+    disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || spaceTravelFightingV1}
+    unsettled={!!spaceRouteIncidentUnsettledV1}
+    onPilot={() => engageSpaceRouteIncidentBattleV1(spaceRouteIncidentPilotV1)}
+    onSettle={() => { if (spaceRouteIncidentUnsettledV1) concludeSpaceRouteIncidentBattleV1(spaceRouteIncidentPilotV1, spaceRouteIncidentUnsettledV1); }} /> : null;
 
   const advanceRivalRace = useCallback((order: RivalRaceOrderO6) => {
     const current = saveRef.current;
@@ -3883,6 +3994,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const update = playQueenDescentV163(current.queenHuntV163, current, mainMenuBrowserShipContextV81(current), action, revision);
     if (update.changed && !persistSocialProgress({ queenHuntV163: update.state })) {
       setToast("Progression dans la ruche à confirmer par la sauvegarde.");
+      return;
+    }
+    setToast(update.message);
+  }, [persistSocialProgress]);
+  // Descente jouée à pied : le relevé est écrit en une fois, par les commandes de la version d'origine.
+  const settleQueenDescentAction = useCallback((receipt: QueenDescentActionResultV1) => {
+    const current = saveRef.current;
+    const update = settleQueenDescentActionV1(current.queenHuntV163, current, mainMenuBrowserShipContextV81(current), receipt);
+    if (update.changed && !persistSocialProgress({ queenHuntV163: update.state })) {
+      setToast("Relevé de descente à confirmer par la sauvegarde.");
       return;
     }
     setToast(update.message);
@@ -5310,7 +5431,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [archiveRecoveryIssue, archiveTransferBusy, go, hubLocation, pendingHuntResult, trophyTutorialOpen, closeTrophyTutorial, screen, settingsOpen, newGamePhase, returnToMainMenu, chronicleReturnScreen, closeLegacyFinaleR2, archiveReturnV85]);
   const warHeroOwnsInput=screen==="clan-war"&&warHeroInputOwner;
   useEffect(() => {
-    if (!["clan-chronicle", "clan-war", "sprite-library"].includes(screen) || settingsOpen || warHeroOwnsInput) return;
+    if (!["clan-chronicle", "clan-war", "sprite-library"].includes(screen) || settingsOpen || warHeroOwnsInput || spaceTravelFightingV1) return;
     const onBack = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.repeat || event.defaultPrevented) return;
       event.preventDefault();
@@ -5318,7 +5439,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     };
     document.addEventListener("keydown", onBack);
     return () => document.removeEventListener("keydown", onBack);
-  }, [screen, settingsOpen, menuBack, warHeroOwnsInput]);
+  }, [screen, settingsOpen, menuBack, warHeroOwnsInput, spaceTravelFightingV1]);
   const menuGamepadEnabled = Boolean(archiveRecoveryIssue) || (!trophyWorkshop && !trophyTutorialOpen && (settingsOpen || Boolean(pendingHuntResult) ||
     !["prologue", "youth-training", "solo-v66", "solo-v67", "solo-v68", "solo-v69", "solo-v70", "solo-v90", "homeworld-region-v68", "homeworld-passage-v67", "game-reserve", "mobility", "mission", "deck", "ship", "clan-ship", "wolf-castle", "planet-arrival", "buried-cradle", "map", "medbay", "training", "pit", "pit-narrative", "mausoleum", "homeworld", "homeworld-expedition", "glass-desert-expedition"].includes(screen)));
   const conservationPadButtonsV112=normalizeHuntAccessibilityV112(save.settings.huntAccessibility).gamepadButtons;
@@ -5458,7 +5579,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             campaignRoutesPanel={<SpaceRoutesPanelV159 ownerCreatedAt={save.createdAt}
               state={normalizeSpaceRoutesV159(save.spaceRoutesV159, save.createdAt)} ship={spacePersonalShipV159(save)}
               disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
-              onAction={onSpaceRouteActionV159} />}
+              onAction={onSpaceRouteActionV159} travelContact={spaceTravelContactPromptV1} incidentPilot={spaceRouteIncidentPilotPromptV1} />}
           />
         </Suspense>
       </section>}
@@ -5651,6 +5772,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "queen-hunt" && (
         <Suspense fallback={<DeferredGameScreen />}>
           <QueenHuntPanelV163 access={queenHuntAccess} descentAccess={queenDescentAccess} onDescent={playQueenDescent}
+            descentInPerson={{ seedKey: save.createdAt, onComplete: settleQueenDescentAction,
+              hunter: { loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
+                controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
+                reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
+                highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound } }}
             state={normalizeQueenHuntV163(save.queenHuntV163, save.createdAt)}
             nextEncounterShowsXeno={isEnemyV7RosterEncounter(QUEEN_HUNT_SUPPORT_MISSION_V163, save.missionProgress[QUEEN_HUNT_SUPPORT_MISSION_V163].attempts)}
             busy={queenHuntBusy} onTake={takeQueenHunt} onAbandon={abandonQueenHunt} onLaunch={launchQueenHunt}
@@ -6302,7 +6428,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "map" && (
         <Suspense fallback={<DeferredGameScreen />}>
           <GalaxyMapPanel
-            suspended={settingsOpen || trophyWorkshop !== null}
+            suspended={settingsOpen || trophyWorkshop !== null || spaceTravelFightingV1}
             missionProgress={save.missionProgress}
             selectedShipId={selectedShipId}
             shipHullPaint={shipPaintFor(save.shipAppearance, selectedShipId).hull}
@@ -6332,6 +6458,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 ship={spaceShipV159 ?? spacePersonalShipV159(save)}
                 disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
                 onAction={onSpaceRouteActionV159}
+                travelContact={spaceTravelContactPromptV1}
+                incidentPilot={spaceRouteIncidentPilotPromptV1}
               />
             }
           />
@@ -8115,6 +8243,30 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             </div>
           </section>
         </div>
+      )}
+
+      {spaceTravelBoardingV1?.fighting && (
+        <Suspense fallback={<p role="status">Les grappins se tendent…</p>}>
+          <SpaceTravelBoardingHandoffV1 contact={spaceTravelBoardingV1.contact}
+            hunter={{ loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
+              controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
+              reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
+              highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound }}
+            onComplete={result => concludeSpaceTravelBoardingV1(spaceTravelBoardingV1.contact, result)}
+            onExit={() => setSpaceTravelBoardingV1(null)} />
+        </Suspense>
+      )}
+
+      {spaceRouteIncidentBattleV1?.fighting && (
+        <Suspense fallback={<p role="status">Le vaisseau se met en ordre de combat…</p>}>
+          <SpaceRouteIncidentBattleHandoffV1 pilot={spaceRouteIncidentBattleV1.pilot} suspended={settingsOpen}
+            hunter={{ loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
+              controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
+              reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
+              highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound }}
+            onComplete={report => concludeSpaceRouteIncidentBattleV1(spaceRouteIncidentBattleV1.pilot, report)}
+            onExit={() => setSpaceRouteIncidentBattleV1(null)} />
+        </Suspense>
       )}
 
       {toast && (

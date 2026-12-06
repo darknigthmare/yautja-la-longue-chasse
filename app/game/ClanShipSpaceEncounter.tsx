@@ -183,7 +183,11 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
     reportedTurn.current = encounter.turn;
     if (!onCommand({ type: order, expectedTurn: encounter.turn })) queueMicrotask(() => { setFailedCommand(true); setPilotReport(null); });
   }, [pilotReport, encounter, suspended, onCommand]);
-  useEffect(() => () => onPilotingChange?.(false), [onPilotingChange]);
+  // Release the owner's piloting flag on unmount only. Keyed on the callback's identity, this cleanup
+  // also ran on every re-render of an owner passing an inline callback, reporting `false` mid-battle.
+  const pilotingChangeRef = useRef(onPilotingChange);
+  useEffect(() => { pilotingChangeRef.current = onPilotingChange; }, [onPilotingChange]);
+  useEffect(() => () => pilotingChangeRef.current?.(false), []);
   const issue = (order: ClanShipSpaceOrder) => {
     if (suspended || !active || pilotReport || issuedSnapshot.current === encounter) return;
     const accepted = onCommand({ type: order, expectedTurn: encounter.turn });

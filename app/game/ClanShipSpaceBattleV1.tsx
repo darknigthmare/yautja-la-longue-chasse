@@ -113,7 +113,13 @@ export function ClanShipSpaceBattleV1({ seed, encounterId, enemyName, onComplete
 
   useEffect(() => { simRef.current = hud; }, [hud]);
   useEffect(() => { assistRef.current = pilotAssist; }, [pilotAssist]);
-  useEffect(() => { pausedRef.current = frozen; if (frozen && inputRef.current) inputRef.current = freshInput(); }, [frozen]);
+  // Freezing drops every held input, but keeps the pad's edge memory: forgetting that Start (or LB) is
+  // still down made the very next frame read a new press and undo the pause it had just set.
+  useEffect(() => {
+    pausedRef.current = frozen;
+    const store = inputRef.current;
+    if (frozen && store) inputRef.current = { ...freshInput(), padCloak: store.padCloak, padPause: store.padPause };
+  }, [frozen]);
 
   // Canvas backing store follows the element's CSS size and the device pixel ratio.
   useEffect(() => {
