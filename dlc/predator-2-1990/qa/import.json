@@ -1,0 +1,803 @@
+{
+  "archives": [
+    {
+      "name": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.1.0.zip",
+      "version": "0.1.0",
+      "bytes": 696108,
+      "sha256": "1dd3064cdcef85cd888ce2e8ea2b73cac4d11ad482ed85822ff06a1ab1388fe9",
+      "files": 50
+    },
+    {
+      "name": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.2.0.zip",
+      "version": "0.2.0",
+      "bytes": 57218,
+      "sha256": "00a9ce19098b0c34321a628e96513d791dceba487c8ab65223bb0c5636f5dd9e",
+      "files": 40
+    },
+    {
+      "name": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "version": "0.3.0",
+      "bytes": 69230,
+      "sha256": "2cc4ea74b0ef36503a78b7c326d4c47ef35ffb831ab6951c42be712a47ee1645",
+      "files": 32
+    }
+  ],
+  "members": [
+    {
+      "version": "0.1.0",
+      "path": "CODEX_PREDATOR_2.html",
+      "bytes": 8570,
+      "sha256": "de8ca5b9a49139a1899b91b45d98a40c81818f5c27eb95855bfb11324b925dd9"
+    },
+    {
+      "version": "0.1.0",
+      "path": "INSTALLER_LOCAL.mjs",
+      "bytes": 1056,
+      "sha256": "d670e22024fd0ecb401dd07184366a88aecc3f4a6e024d88faf38552b38bd6f4"
+    },
+    {
+      "version": "0.1.0",
+      "path": "JOUER_PREDATOR_2.html",
+      "bytes": 48903,
+      "sha256": "ed1f5f79a9f76d0d6f1ca2f193925ca1d87ab1d1dff275badac5949bffdef8e5"
+    },
+    {
+      "version": "0.1.0",
+      "path": "QA.md",
+      "bytes": 488,
+      "sha256": "84411cddace27f428da2b7517918a9f209e4f1f79e13486f125f9ebef43394ad"
+    },
+    {
+      "version": "0.1.0",
+      "path": "RAPPORT_VISUEL_PREDATOR_2.html",
+      "bytes": 3632,
+      "sha256": "ef8f6d673925545e58e350d180de2b5a7699c92795ce4ec3f25965fb90bbe968"
+    },
+    {
+      "version": "0.1.0",
+      "path": "README.md",
+      "bytes": 2154,
+      "sha256": "f70517a6b38372a7234093f54165eb5eca0f61dbb98be25ae30679b5340eab05"
+    },
+    {
+      "version": "0.1.0",
+      "path": "SHA256SUMS.txt",
+      "bytes": 4622,
+      "sha256": "2e4717e57a408f37fb1227c202067e09cd8e5ab669c499f5879985f9dd057482"
+    },
+    {
+      "version": "0.1.0",
+      "path": "SOURCES.md",
+      "bytes": 1094,
+      "sha256": "ad61a9062b3863535ab986b7dc4c0eea53c87966873cd6bda59a58645de548e6"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/characters/city.svg",
+      "bytes": 1806,
+      "sha256": "1dbf6ba391acec16ab7c15839b8ade971906ae1f6f1460e3fc9ec7eecd491e43"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/characters/danny.svg",
+      "bytes": 705,
+      "sha256": "7c3ddcf5f4b079f3942ca8aeedec61eacf58485e7e9438b4f2cd10d600521e9d"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/characters/greyback.svg",
+      "bytes": 1803,
+      "sha256": "f1f9a16960980cb87f0bca2664c9bb38d9869dd5e82c8dc504997ae2f75be195"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/characters/harrigan.svg",
+      "bytes": 708,
+      "sha256": "46ca830de306a89d78e9d9b155c08fa344bbf0f35568bba2c8dc80fdab25927b"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/characters/jerry.svg",
+      "bytes": 705,
+      "sha256": "7fd953c3af6c7a1ae7d508f6bdc8c1d9f1d8dfc9bbf5ab661ed9cea69995d217"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/characters/keyes.svg",
+      "bytes": 705,
+      "sha256": "ff081e9a477c4a68b55c53db8308ff648125c39929889a4400c0556fd6bbd1a5"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/characters/leona.svg",
+      "bytes": 705,
+      "sha256": "7cf8210e9f4fd7f3b282350b512a4314c41ac4e25e109bb65711e860d3035fb2"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/characters/losttribe.svg",
+      "bytes": 1805,
+      "sha256": "0ca7a5c24600939fda9a57a3ffb49397e2f4161a830fe962aaed5e31b8aa1b0c"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/characters/willie.svg",
+      "bytes": 706,
+      "sha256": "f5e34c88f02a2ab651e48976f6c54b427d9ba65362fae1bd2a7c9cda7b55dfc0"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/benelli.svg",
+      "bytes": 414,
+      "sha256": "5cd1e42fccc9a6603fcebca8f43b1dbc6ccd0a3a86527f11177c2e589a445466"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/biomask.svg",
+      "bytes": 420,
+      "sha256": "f2e9f7a19d20521d4b70bed909547862326aa06b7518065c903e9e20d86a664f"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/car15-m203.svg",
+      "bytes": 417,
+      "sha256": "927c37225525b875284477801bf753256ef266f300962bcebe633ae78eb09b74"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/combistick.svg",
+      "bytes": 380,
+      "sha256": "ab801d890bfa33854f230adf8d895a3b9f6ef9a7076bdb767c078eff372c8548"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/desert-eagle.svg",
+      "bytes": 416,
+      "sha256": "2c799d80ca0980096c167c53d16b735f03d16942010cb9d2f9dcd7b19f5c26cc"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/medikit.svg",
+      "bytes": 411,
+      "sha256": "7d09e511f2f8c17eea1b45f8f009eb7add2422accdeed183e720a2e34cc6cd0e"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/netgun.svg",
+      "bytes": 411,
+      "sha256": "171689de3532dc92ed996ad5a1c2a7f8ca40cba6549a024620f7d33d0d61779a"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/owlf-bullpup.svg",
+      "bytes": 416,
+      "sha256": "3e56810e5d4d3f90d7d57cdf160e40e6562de614ba435352dbd54c2118334a54"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/plasmacaster.svg",
+      "bytes": 417,
+      "sha256": "a2b4ce9329327fdd6606bc8cc5a4fef389c7b6697ef294e55686fdef41b9c824"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/sig-p226.svg",
+      "bytes": 412,
+      "sha256": "92ae306bfd5151899099034d69618c6b38e3f8d8037536b37df759b9cb6bd9d9"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/smartdisc.svg",
+      "bytes": 399,
+      "sha256": "a334b6f4c61c05c13b1746c72a923e754dd6419efb29b5e7c4a97bafff1fb3b2"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/speargun.svg",
+      "bytes": 412,
+      "sha256": "35b71a10efac69a72fdcf5b9d0036edc89e547fe462c9fc3c4a3b18b05fcc4a8"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/sw4506.svg",
+      "bytes": 412,
+      "sha256": "76823a7043d05cd8155ca39226dd0270fcc68f5ca7027baf96fb802ed568b185"
+    },
+    {
+      "version": "0.1.0",
+      "path": "assets/vector/weapons/wristblades.svg",
+      "bytes": 397,
+      "sha256": "7fa1dcb68f70479d67d17d68593a478041e4f811bd03ce7bb776ac71260b959a"
+    },
+    {
+      "version": "0.1.0",
+      "path": "captures/01_menu.png",
+      "bytes": 319025,
+      "sha256": "e769c17ec93d0499aec131914990ba086fe5993b4bc53e9783241f781f7c64ce"
+    },
+    {
+      "version": "0.1.0",
+      "path": "captures/02_human_street.png",
+      "bytes": 50293,
+      "sha256": "ffdd35de29e47e6a31e43200999b5bba9ca88451d7f748b06041c9d8daa90934"
+    },
+    {
+      "version": "0.1.0",
+      "path": "captures/03_danny_roof.png",
+      "bytes": 44391,
+      "sha256": "b23fb9c58a1a6a2d786a71bd57e4b6ede951977b0ce68f9727a5735badd62f1e"
+    },
+    {
+      "version": "0.1.0",
+      "path": "captures/04_subway_human.png",
+      "bytes": 45186,
+      "sha256": "05acd203e472bd052063692f8145bd4f939c56afa55dfb8f414571d003eee1b9"
+    },
+    {
+      "version": "0.1.0",
+      "path": "captures/05_owlf_slaughter.png",
+      "bytes": 45696,
+      "sha256": "4e7f5c0ba93b671cf93fc12f3cf1ff5f6f9ab72b553d612818b28f01c4b0e68a"
+    },
+    {
+      "version": "0.1.0",
+      "path": "captures/06_predator_cloak.png",
+      "bytes": 57640,
+      "sha256": "4e50b8782618b902c472fcf20bb81365823b278e8179f0382e57e80cbbe49557"
+    },
+    {
+      "version": "0.1.0",
+      "path": "captures/07_predator_subway.png",
+      "bytes": 56619,
+      "sha256": "6931209b9b59fc112a7abdbaaa44f28fedfe2a3a0551235988c30344ee09bb98"
+    },
+    {
+      "version": "0.1.0",
+      "path": "captures/08_ship_duel.png",
+      "bytes": 53190,
+      "sha256": "24c9149bdc4356b5551784bf8afc2e0e192972dd7344d737181a0bcc246e0eaf"
+    },
+    {
+      "version": "0.1.0",
+      "path": "data/campaigns.json",
+      "bytes": 12584,
+      "sha256": "b125610725ccb5ccf8166f58c4dd3fb021598988ec924cb64e5bcb84f20369b8"
+    },
+    {
+      "version": "0.1.0",
+      "path": "data/characters.json",
+      "bytes": 2277,
+      "sha256": "2a65c24c9a0b94c6a8382cce905603f4ef7bc9262f6fe2983c84a789cbc53378"
+    },
+    {
+      "version": "0.1.0",
+      "path": "data/codex.json",
+      "bytes": 10107,
+      "sha256": "3fb36ead306398d59278edc08db613466b1c13848ae5e92e3f62a99746113e97"
+    },
+    {
+      "version": "0.1.0",
+      "path": "data/equipment.json",
+      "bytes": 3724,
+      "sha256": "672a6530004dac9b4c8e99147f3e10240876c3b1fa1b12dfa00f18f3eeb36663"
+    },
+    {
+      "version": "0.1.0",
+      "path": "data/locations.json",
+      "bytes": 5479,
+      "sha256": "ea17bcac6bce4a080ab92f10d3579c461e29f37101d8d683505b8bd85e71fd1c"
+    },
+    {
+      "version": "0.1.0",
+      "path": "integration/predator2.dlc.json",
+      "bytes": 990,
+      "sha256": "9f8521e695f5fa5bbf18cab4770ecf0f8464d7f50a586e92ae3ccaa55933007b"
+    },
+    {
+      "version": "0.1.0",
+      "path": "manifest.json",
+      "bytes": 990,
+      "sha256": "9f8521e695f5fa5bbf18cab4770ecf0f8464d7f50a586e92ae3ccaa55933007b"
+    },
+    {
+      "version": "0.1.0",
+      "path": "src/game.js",
+      "bytes": 45167,
+      "sha256": "3bf245df8bcf19853434c59a91d93fe7851c709a8baf8d418357be6a4c11b821"
+    },
+    {
+      "version": "0.1.0",
+      "path": "src/style.css",
+      "bytes": 3102,
+      "sha256": "14bfc9abdccc0d96002cfc8d0af3bef35a70e44f3cca7c5066689355631f8ec9"
+    },
+    {
+      "version": "0.1.0",
+      "path": "tests/browser-smoke.json",
+      "bytes": 2669,
+      "sha256": "eb66a4170110d37043e95bb309759c78d40ae9faa6e1f13162741370f194075e"
+    },
+    {
+      "version": "0.1.0",
+      "path": "tests/validate.mjs",
+      "bytes": 1235,
+      "sha256": "f527efa799fec03413ebaacd7c32f6eca3efd1f18ae36790774b78cfefaa49e9"
+    },
+    {
+      "version": "0.2.0",
+      "path": "JOUER_PREDATOR_2.html",
+      "bytes": 48903,
+      "sha256": "ed1f5f79a9f76d0d6f1ca2f193925ca1d87ab1d1dff275badac5949bffdef8e5"
+    },
+    {
+      "version": "0.2.0",
+      "path": "RAPPORT_VISUEL_PREDATOR_2.html",
+      "bytes": 3632,
+      "sha256": "ef8f6d673925545e58e350d180de2b5a7699c92795ce4ec3f25965fb90bbe968"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/smart-disc.svg",
+      "bytes": 327,
+      "sha256": "29642dce42b669483052ce19ed225da4d3870a130de422b39fb41f9e29b91521"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/medikit.svg",
+      "bytes": 324,
+      "sha256": "2ff4dd442fc1ee2396915b89c1952fad0426fc90e82a795d0a4c7c966e56d83e"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/biomask.svg",
+      "bytes": 324,
+      "sha256": "c8cec56e18cfcf1f8ff5a129003415708979425893e639e0803bcda543f3b583"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/combistick.svg",
+      "bytes": 327,
+      "sha256": "2c566ee50cf54c3ff447c6f6d849efdd641a4361f3913a7519778e2f1e090643"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/harrigan-shotgun.svg",
+      "bytes": 333,
+      "sha256": "a38855acb6edbb3576ff22b6c25a6618f0b8dddf256583968247b5d89a700bbc"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/wrist-blades.svg",
+      "bytes": 329,
+      "sha256": "3416b03815c5bf08ff39284cf2d7afdf78f555e409d1a681c4725d456732e680"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/net-gun.svg",
+      "bytes": 324,
+      "sha256": "f5bba174a1e7614c3dbcc64f3c6544d90773ccb491accfbd448ee6c5b281940d"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/speargun.svg",
+      "bytes": 325,
+      "sha256": "42ea11d2a6f5847808e27229de5a17731e8edac21e8099399661cb4dce556275"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/uv-lamp.svg",
+      "bytes": 324,
+      "sha256": "f5dd8fc6a8d88f69ff33193dcb7366bdd89a1251ced5e64a532ed54cbf91eb30"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/nitrogen-projector.svg",
+      "bytes": 335,
+      "sha256": "7f42324138098fc6c57c55b08d22e998ef8dde92c4532ee3b7dc9ac7d770ed8b"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/plasma-caster.svg",
+      "bytes": 330,
+      "sha256": "f68db5f40c560903b7fc10fb93d48378ceadfaf20f334b82710f2a4a98e64e89"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/props/flintlock-1715.svg",
+      "bytes": 331,
+      "sha256": "3bef629065d905907eed77eae2c248b214892d902513a49c11221e0ac5e33bef"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/keyes.svg",
+      "bytes": 447,
+      "sha256": "020f1591038e480648413db52a278440e457f60d385f0989773066ee6691147c"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/greyback.svg",
+      "bytes": 445,
+      "sha256": "8f0ac2abce1cd7e1efe6027cfcee22338d2fb341167b28ec66fea6e19fd207f8"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/willie.svg",
+      "bytes": 448,
+      "sha256": "adf78788d97551301bb6b8fd5bae0374bc2322e04cc1c3b71b5e3973b012b4c4"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/jerry.svg",
+      "bytes": 442,
+      "sha256": "d5be2fd13cb55052d08e94fc9bd240e68465ef0ceb6a8add45fcbfef07c1b36e"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/danny.svg",
+      "bytes": 442,
+      "sha256": "e8d4f2401e4326414723e8cde534e298d80c1fd25b0d84a19b36d5c1a3000cab"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/city-hunter.svg",
+      "bytes": 448,
+      "sha256": "42c62fdb35e597234325ef8d6b7055773385d96f21c0198f5a5174659896ecfc"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/snake.svg",
+      "bytes": 442,
+      "sha256": "b1d156989eec4562057826b854efbb058ff39b54942998437a794f2cb790f4d9"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/scout.svg",
+      "bytes": 442,
+      "sha256": "a26fdbe94b75a6a479fb423c1e06e29888ec126b4d0fad2d7a444dc9cfc23c1c"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/boar.svg",
+      "bytes": 441,
+      "sha256": "b75a8cdc6d9f7c8880e70d7f045b0271b697a14bb78219ff285ac58d25b5affc"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/leona.svg",
+      "bytes": 442,
+      "sha256": "b4842a32f20870dc2a1b192601de156146ed39b81a4c32064f50251660609eeb"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/stalker.svg",
+      "bytes": 444,
+      "sha256": "7b1a4348c7588ae36502c54f1b1e8897cdd96ffd80eae79610272c9bf6b471c3"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/warrior.svg",
+      "bytes": 444,
+      "sha256": "684963fc068108fdc7b886f3da6ab49a75a9e0bd6fe754b5ef0d06ac16bfe83d"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/shaman.svg",
+      "bytes": 443,
+      "sha256": "c311e096ad93869ca9bdf0e342ae3b8b747ee2c07e4f66d3767070fc4278ce7b"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/harrigan.svg",
+      "bytes": 445,
+      "sha256": "289197ae6fc21d749e31fb3ac5001bc2d5da051c69fe2daa0bf2c7c4b3f08763"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/lost.svg",
+      "bytes": 441,
+      "sha256": "98e93a8fb5f5c19c8e09d0810ed377b5867b54a2891ff33ec8ecfdfb9742d078"
+    },
+    {
+      "version": "0.2.0",
+      "path": "assets/sprites/guardian.svg",
+      "bytes": 445,
+      "sha256": "ed1f3268b46e762f62b3adb6c0db8e45a1b4c7dc0df0ad01f972a1290a615d0b"
+    },
+    {
+      "version": "0.2.0",
+      "path": "JOUER_PREDATOR_2_V0_2.html",
+      "bytes": 49349,
+      "sha256": "9dd7f4c51aa551e83359f2b987f23dd6d25ad94b67dbb44f3797f21f1cb87def"
+    },
+    {
+      "version": "0.2.0",
+      "path": "README_V0_2.md",
+      "bytes": 1615,
+      "sha256": "47491c3cfc9498ddf770e774ab78d500dc615dbe937e26aa3c7d36ee0d0c4d63"
+    },
+    {
+      "version": "0.2.0",
+      "path": "integration/predator2.dlc.json",
+      "bytes": 345,
+      "sha256": "1a24e78bcce9d42baf6f7c2f56d263e35927231c10791b68f917e8bb0973894c"
+    },
+    {
+      "version": "0.2.0",
+      "path": "SOURCES.md",
+      "bytes": 1094,
+      "sha256": "ad61a9062b3863535ab986b7dc4c0eea53c87966873cd6bda59a58645de548e6"
+    },
+    {
+      "version": "0.2.0",
+      "path": "data/level_expansion.json",
+      "bytes": 1849,
+      "sha256": "e4dcbf127193b69111b9858d740b4a1e14e9c2987e52b7d5b71bb734988113da"
+    },
+    {
+      "version": "0.2.0",
+      "path": "tests/validate.py",
+      "bytes": 621,
+      "sha256": "3c0df903e4da19a902df7ce0d35e68bf8a842e368bfc9b6eb8ba9a21cea50e6e"
+    },
+    {
+      "version": "0.2.0",
+      "path": "README.md",
+      "bytes": 2154,
+      "sha256": "f70517a6b38372a7234093f54165eb5eca0f61dbb98be25ae30679b5340eab05"
+    },
+    {
+      "version": "0.2.0",
+      "path": "SOURCES_V0_2.md",
+      "bytes": 756,
+      "sha256": "941948b81a613ca1ab6a6af60462bf32ef42c6a4dce1019f4f7564ded022a30f"
+    },
+    {
+      "version": "0.2.0",
+      "path": "CODEX_PREDATOR_2.html",
+      "bytes": 8570,
+      "sha256": "de8ca5b9a49139a1899b91b45d98a40c81818f5c27eb95855bfb11324b925dd9"
+    },
+    {
+      "version": "0.2.0",
+      "path": "QA.md",
+      "bytes": 488,
+      "sha256": "84411cddace27f428da2b7517918a9f209e4f1f79e13486f125f9ebef43394ad"
+    },
+    {
+      "version": "0.3.0",
+      "path": "QA.md",
+      "bytes": 488,
+      "sha256": "84411cddace27f428da2b7517918a9f209e4f1f79e13486f125f9ebef43394ad"
+    },
+    {
+      "version": "0.3.0",
+      "path": "CODEX_PREDATOR_2.html",
+      "bytes": 8570,
+      "sha256": "de8ca5b9a49139a1899b91b45d98a40c81818f5c27eb95855bfb11324b925dd9"
+    },
+    {
+      "version": "0.3.0",
+      "path": "SOURCES.md",
+      "bytes": 1094,
+      "sha256": "ad61a9062b3863535ab986b7dc4c0eea53c87966873cd6bda59a58645de548e6"
+    },
+    {
+      "version": "0.3.0",
+      "path": "README_V0_2.md",
+      "bytes": 1615,
+      "sha256": "47491c3cfc9498ddf770e774ab78d500dc615dbe937e26aa3c7d36ee0d0c4d63"
+    },
+    {
+      "version": "0.3.0",
+      "path": "JOUER_PREDATOR_2_V0_3.html",
+      "bytes": 53184,
+      "sha256": "9689c65a0a0acfda5a9d15003d97bbca5e3bc3452ab19c07308d2be068f927aa"
+    },
+    {
+      "version": "0.3.0",
+      "path": "MANIFEST_V0_3.json",
+      "bytes": 3305,
+      "sha256": "53fc025b03d54df2ea9cafd966de5aa71d12107436756b3bb2d3a1e2ab8cb214"
+    },
+    {
+      "version": "0.3.0",
+      "path": "JOUER_PREDATOR_2_V0_2.html",
+      "bytes": 49349,
+      "sha256": "9dd7f4c51aa551e83359f2b987f23dd6d25ad94b67dbb44f3797f21f1cb87def"
+    },
+    {
+      "version": "0.3.0",
+      "path": "README_V0_3.md",
+      "bytes": 909,
+      "sha256": "649dc6ab3c2572e1fd8e7a8d874aa1d2e3d603cf706da4f5845a8a516b0378df"
+    },
+    {
+      "version": "0.3.0",
+      "path": "JOUER_PREDATOR_2.html",
+      "bytes": 53184,
+      "sha256": "9689c65a0a0acfda5a9d15003d97bbca5e3bc3452ab19c07308d2be068f927aa"
+    },
+    {
+      "version": "0.3.0",
+      "path": "SOURCES_V0_2.md",
+      "bytes": 756,
+      "sha256": "941948b81a613ca1ab6a6af60462bf32ef42c6a4dce1019f4f7564ded022a30f"
+    },
+    {
+      "version": "0.3.0",
+      "path": "README.md",
+      "bytes": 2154,
+      "sha256": "f70517a6b38372a7234093f54165eb5eca0f61dbb98be25ae30679b5340eab05"
+    },
+    {
+      "version": "0.3.0",
+      "path": "RAPPORT_VISUEL_PREDATOR_2.html",
+      "bytes": 3632,
+      "sha256": "ef8f6d673925545e58e350d180de2b5a7699c92795ce4ec3f25965fb90bbe968"
+    },
+    {
+      "version": "0.3.0",
+      "path": "data/systems_v03.json",
+      "bytes": 568,
+      "sha256": "040a0b669e242fd728a1365a45d53a2f3ee25fbf65d2fb6b5a6ecaff3fbfc6cf"
+    },
+    {
+      "version": "0.3.0",
+      "path": "tests/validate_v03.py",
+      "bytes": 524,
+      "sha256": "9839e530e04751851901605f10808aad1336a16fcfc9f347d82f87ccb7fe5a51"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/freezer-pipe.svg",
+      "bytes": 420,
+      "sha256": "9d41ff314774deea713263684b4010153ad208e16f02bbfc5dfd01117d7804b2"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/net-projectile.svg",
+      "bytes": 422,
+      "sha256": "96ff4a88d9166349d2ed13942078b505127acabe3c9790b1062c6a11eb33a728"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/medical-tile.svg",
+      "bytes": 420,
+      "sha256": "fa3ed34b0241aebbf3cbd2530888e92c18eb8e02c062d0ba3a74566cac89aec9"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/disc-impact.svg",
+      "bytes": 419,
+      "sha256": "8114073f098f9b18898e2b58c9893baba3e92b346599af168f8fd771428d96d2"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/trophy-spine.svg",
+      "bytes": 420,
+      "sha256": "e3dee005118534b514c3931102537cacc126cfcb4440fba75d0ce70ec1176038"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/ship-console.svg",
+      "bytes": 420,
+      "sha256": "0dd66edfbb89df9b2308400817d1b97f0a9c7c61388f4b4215f8ad2ec64dbf78"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/subway-seat.svg",
+      "bytes": 419,
+      "sha256": "892c6afb9d771b811304b0fa14957b85aa39b7ad8c6014accee8274e95dcded7"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/ship-door.svg",
+      "bytes": 417,
+      "sha256": "fea641cf542fe8703dc901b571dbbfeb1f3fcce7ceae59f4ebb61ea3b53b1915"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/sewer-ladder.svg",
+      "bytes": 420,
+      "sha256": "5994feed28db0b775576ff309d2030cca9c7f7fbec28c4e26abd34fe0f031b1a"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/trophy-skull.svg",
+      "bytes": 420,
+      "sha256": "aca4c35ef5f024a611921762ed6583851a9895bbedcedbcd6f75fd74479130a5"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/owlf-uv-rig.svg",
+      "bytes": 419,
+      "sha256": "4cf13f20efed6303e2490fc94a082a2caf9b36b2b5dca70581a4d09a9e267fc2"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/meat-hook.svg",
+      "bytes": 417,
+      "sha256": "e21c5c12e8a7b2de3acb0a2b2e397cda8acda1c95b84b2752c10c81309b6f5ea"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/roof-water-pipe.svg",
+      "bytes": 423,
+      "sha256": "9eafe8882dfb63564b5fb757d48c8723b67677ac599de0fe2da9e023257ab1a2"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/bathroom-mirror.svg",
+      "bytes": 423,
+      "sha256": "e8f2eed32c15fe25f4468b07903df1a3bf730cb37e4d52a8c58b8cfb8d95da82"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/subway-door.svg",
+      "bytes": 419,
+      "sha256": "32249c2e3102e808068f643ab0f0ed1a3a80b46caaabbbd68bef695325d0ad1d"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/ship-trophy-rack.svg",
+      "bytes": 424,
+      "sha256": "e79011b32b0809d920306dfa6c636a4f6fadb83125ad8714186f71fed6dde61f"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/predator-blood.svg",
+      "bytes": 422,
+      "sha256": "085e18e99b1960148ed868c5bcc96eebb6e6275b777a47ae9ec7d6237ab19bc0"
+    },
+    {
+      "version": "0.3.0",
+      "path": "assets/environment/owlf-nitrogen-tank.svg",
+      "bytes": 426,
+      "sha256": "2de59eaa1c45dfe20b8b8af3a1af323ab43fead5e3e68c2042ad428619c55b1b"
+    }
+  ],
+  "separateDeliveries": [
+    {
+      "file": "JOUER_PREDATOR_2.html",
+      "sha256": "ed1f5f79a9f76d0d6f1ca2f193925ca1d87ab1d1dff275badac5949bffdef8e5",
+      "bytes": 48903,
+      "archivedIn": [
+        "0.1.0",
+        "0.2.0"
+      ]
+    },
+    {
+      "file": "JOUER_PREDATOR_2_V0_2.html",
+      "sha256": "9dd7f4c51aa551e83359f2b987f23dd6d25ad94b67dbb44f3797f21f1cb87def",
+      "bytes": 49349,
+      "archivedIn": [
+        "0.2.0",
+        "0.3.0"
+      ]
+    },
+    {
+      "file": "JOUER_PREDATOR_2_V0_3.html",
+      "sha256": "9689c65a0a0acfda5a9d15003d97bbca5e3bc3452ab19c07308d2be068f927aa",
+      "bytes": 53184,
+      "archivedIn": [
+        "0.3.0"
+      ]
+    },
+    {
+      "file": "RAPPORT_VISUEL_PREDATOR_2.html",
+      "sha256": "ef8f6d673925545e58e350d180de2b5a7699c92795ce4ec3f25965fb90bbe968",
+      "bytes": 3632,
+      "archivedIn": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0"
+      ]
+    }
+  ],
+  "summary": {
+    "archiveMembers": 122,
+    "distinctMemberBytes": 106,
+    "archiveCRC": "pass",
+    "historicalCopies": "Four separately retained HTML deliveries were compared to the ZIPs by SHA-256. Other transient chat copies cannot all be read independently. Every referenced filename occurs in the recovered ZIPs."
+  }
+}
