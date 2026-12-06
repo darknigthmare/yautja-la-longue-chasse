@@ -1,0 +1,48 @@
+{
+  "id": "palapa-command-post",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create ONE environment building sprite for the Predator (1987) DLC. Film references show a tropical Central American/Mexican PALAPA shelter and the thatched Phillips command post with simple pale block/plaster lower walls and bamboo/wood supports. Final image is only the game's detailed painted 2D style. Depict a modest single-room open-front palapa command post: thick naturally ragged dried palm thatch pitched roof with hanging fibres, simple round wood posts, low roughly whitewashed masonry wall along rear, a wide open doorway, woven bamboo roll blind gathered at side. Respect the low utilitarian local architecture visible, no Philippine nipa stilt house, no Asian roof ornament, no stone temple, no fantasy embellishment. Side-facing facade with very slight 3/4 depth so the front is usable in a lateral game. Entire freestanding building with empty interior in shadow, supported roof and realistic construction, human-scale door, crisp painted textures in subdued sand/olive/brown palette. No people, tables, signs, lamps, landscape, floor plane, background or cast shadow; these will be independent props. Single full building centered with transparent margins and genuine alpha.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-016.jpg",
+      "sha256": "2ae230e1695a32addec02526cefeaab7a6a54c97a7fee312b93e66f0c83e32d7"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-025.jpg",
+      "sha256": "d75b1c0ba0764bbc4772cf93b7d09ca3e96f545a0d11bbf6964a3a4309c94add"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-026.jpg",
+      "sha256": "3f36d9e566f31ba67866bd30f7e7b76a35b2bbc5d126f432e2b76e20c1793405"
+    },
+    {
+      "role": "style-only",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2a93898daf2e49abcd4a7c38d040a684fa0d3979/art-source/v93/pit/jungle-hunter/004-jungle-hunter-masked-idle-r2-v93.png",
+      "sha256": "12d339692c1d34e72035f1b733979a570b6475e799c7d610bdf566b00abbfdc3"
+    }
+  ],
+  "file": "assets/palapa-command-post.png",
+  "generatedSourceBasename": "exec-36b4f125-a3d3-4eca-80bd-bc3db79d6658.png",
+  "sha256": "c4874cf4b407db5f6c85fbea8e376201b563164339dee3383139f8cb56bc9a9d",
+  "width": 1774,
+  "height": 887,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 7,
+    "y": 9,
+    "width": 1762,
+    "height": 857
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": []
+}

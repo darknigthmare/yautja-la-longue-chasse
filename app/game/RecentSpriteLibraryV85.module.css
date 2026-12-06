@@ -2,5 +2,6 @@
 /* Native full-body sources often have narrow margins. Keep their entire
    canvas inside a small viewer gutter; never crop or edit the source PNG. */
 .imageSurface img{padding:12px;box-sizing:border-box;max-height:536px}
+.recoveredPacks{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
 .thumbnail img{padding:6px;box-sizing:border-box}
 @media(max-width:650px){.imageSurface img{max-height:376px}}

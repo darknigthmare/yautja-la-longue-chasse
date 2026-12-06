@@ -1,0 +1,332 @@
+{
+  "schema": 2,
+  "observedAtUTC": "2026-12-05 07:33:07 UTC",
+  "reviewer": "/root/audit_ci",
+  "status": "PASS",
+  "verdict": "No blocking finding in the combined Fugitive connection and preservation of the published Ursa/Harrigan readers at the recorded hashes.",
+  "blockingFindings": [],
+  "scope": {
+    "baselineCommit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+    "baselineTree": "30a06d203317f56ccbb23a27af7fc67c07c85494",
+    "reviewedState": "Working tree after reconciling the concurrent published commit 2a93898d, before publication of this combined change.",
+    "changes": "Fugitive is the only newly added reader portrait. Preserve the published Ursa Profile/Gallery and Harrigan Codex connections, plus the scoped Tab fix on the existing Ursa figure.",
+    "galleryCountsFromPublishedParent": {
+      "records": 3169,
+      "preferred": 2785,
+      "packs": 80
+    },
+    "galleryCountEvidence": "production/dlc-film-source-access-20261205/baseline.json",
+    "catalogueScope": "This connection changes no source catalogue or preferred record.",
+    "reviewerMutation": "Only this new independent-review.json was written. No application edits, external comments, publication or merge.",
+    "limits": "Technical wiring and regression review; no certification of artistic fidelity, animation, rigs, complete campaigns, general keyboard accessibility or the complete mobile layout."
+  },
+  "historicalEvidence": {
+    "path": "production/dlc-film-source-access-20261205/pre-concurrent-94ad/independent-review.json",
+    "sha256": "bcc9defe3297a4758615538fb7ed132a35a8e881e7e052d6016046849384e0cb",
+    "baselineCommit": "94ad9f3acb31019c7f137a23d1da52a05fb186c3",
+    "adapterSha256": "e4e8392a9dc71dba8ac914fd04e049adb7a5be75b3adb9c4bd373322b731783a",
+    "bytesVerifiedUnchanged": true,
+    "treatment": "Historical snapshot only. Its earlier PASS, test totals and screenshots are not attributed to the combined helper."
+  },
+  "concurrentCommitPreservation": {
+    "baselineCommit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+    "baselineTree": "30a06d203317f56ccbb23a27af7fc67c07c85494",
+    "remoteChangedPaths": 88,
+    "excludedPath": "scripts/lib/archive-film-visuals-20261204.mjs",
+    "preservedIndexEntries": 87,
+    "materializedFilesWithMatchingBlobBytes": 18,
+    "nonMaterializedFilesWithPreservedIndexEntries": 69,
+    "orderedPathModeBlobDigest": "1130436165ed0706b773a7b70e7b21f337f14e9005b3cbc52bf4a563e1b17098",
+    "indexMismatches": [],
+    "worktreeMismatches": [],
+    "comparisonSource": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/compare/94ad9f3acb31019c7f137a23d1da52a05fb186c3...2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+    "method": "Count the exact 88 API paths; compare each unchanged path's Git index mode/blob to git ls-tree at 2a93898d; hash each materialized file as a Git blob. The shared helper is reviewed separately.",
+    "interpretation": "All 87 other published paths remain in the index with their original mode and blob. Eighteen materialized files also match byte-for-byte; the other 69 were not materialized and are not represented as newly inspected file contents."
+  },
+  "independentCodeChecks": {
+    "method": "Compare actual commit content retrieved through GitHub with the combined module; execute focused ordered-object, file-hash, function-hash and prepared-source preservation checks. Inspect the final diff and native handlers.",
+    "baselineAdapterSha256": "2f6bd72111d4ea66a5ceaae7bad8922ca15a2c247f4597f4327359bb955619c0",
+    "combinedAdapterSha256": "0936fce4d15070afc6bfea90aa950ee0448979c845eda4476fefbfdc00ef035d",
+    "inheritedPortraitCount": 5,
+    "inheritedPortraitIds": [
+      "city-hunter",
+      "oni",
+      "warlord",
+      "ursa",
+      "harrigan"
+    ],
+    "inheritedPortraitsOrderedDeepEquality": true,
+    "inheritedPortraitDigest": "4c8c51dfa215ebb8c71c437d3711b26f6749f384d477c7dc9368e0f09fc71eef",
+    "totalReaderPortraitCount": 6,
+    "ursaDescriptorCount": 1,
+    "onlyNewCandidate": [
+      "fugitive-candidate-20261205"
+    ],
+    "legacyPortraitDigest": "642961919b7ba71a92eb42021640e0efd48db9e37ad7459d2941fe792d2bad19",
+    "kokSourceCount": 56,
+    "kokSourceDigest": "690c8ce2cf4b7e74a5afcd3e4b6950cb4e7e4faf4b69e25d8c0ec0ec4b5cc6ce",
+    "drawingFunctionHashesUnchanged": {
+      "createPredator2Visuals": "42bf7e6e52ca7124a6bacc98cbbc7362d0b345476098fe5d7899479951a48d80",
+      "createKokVisuals": "f844ea212f2da7a38a5dc3f86d1b09e582259bb46a7e9689564610ba9e0aac46"
+    },
+    "predator2AndKokAdapterBranchesByteIdenticalToBaseline": true,
+    "profileContract": "The published createKokUrsaProfile module, preload/native fallback, actor selection, renderIntel wrapper, initial refresh and renderIntel/actorSlug guards are preserved.",
+    "harriganContract": "Descriptor provenanceCommit remains null. Its existing fingerprint/details UI and local reference link are preserved; no synthetic Git provenance URL is introduced.",
+    "historicalProvenance": "The old trio keeps the 55814456 fallback. Ursa keeps its c452 pin and its two local film references.",
+    "keyboardFix": {
+      "target": "figure for pack killer-of-killers, id ursa",
+      "event": "keydown",
+      "key": "Tab",
+      "action": "stopPropagation",
+      "preventDefault": false,
+      "keyupIntercepted": false,
+      "escapeIntercepted": false,
+      "conditionIndependentOfStatusLabel": true,
+      "outsideFigureBehavior": "The original Tab map shortcut and Escape behavior are preserved by fresh browser checks."
+    },
+    "predator2018": {
+      "originalCharacterCount": 73237,
+      "preparedCharacterCount": 81673,
+      "preservedCharacterCount": 73237,
+      "insertionCharacters": 8436,
+      "insertionIsInsideCodex": true,
+      "parsedSuccessfully": true,
+      "onlyFugitiveCandidate": true,
+      "anchor": "Inside native showCodex(), after app.append(box), on box.querySelector('.panel'), before the original Retour handler.",
+      "nativeIifeMenuAndCloseBindingPreserved": true,
+      "changedDuplicateAndRepeatedAnchorsRejectedByFocusedTests": true
+    },
+    "fugitive": {
+      "id": "fugitive-candidate-20261205",
+      "src": "/game/the-predator-2018/recovery-20261205/fugitive-armored-three-quarter-right-candidate.png",
+      "sha256": "7ab87692785b9df2360ab13fdd2e6993ea0d9a776e9ef2c7b5a03d8eb01b6b1f",
+      "width": 1024,
+      "height": 1536,
+      "provenanceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37/dlc/the-predator-2018/production/art/recovery-20261205/attempts.json",
+      "sourceManifestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37/app/game/data/predator2018SourceRecovery20261205.json",
+      "sourceManifest": "app/game/data/predator2018SourceRecovery20261205.json",
+      "sourceStatus": "generated-reconstruction-candidate",
+      "runtimeUse": "source-library-review",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "gameplayIntegrated": false,
+      "exactNativePngHashAndDimensionsChecked": true,
+      "noUpgradeCandidate": true,
+      "noAddedStorageOrSimulationMutation": true,
+      "display": "Generated/unvalidated candidate status, original source note, complete limits and source/review/manifest links."
+    }
+  },
+  "reviewedFiles": [
+    {
+      "path": "scripts/lib/archive-film-visuals-20261204.mjs",
+      "sha256": "0936fce4d15070afc6bfea90aa950ee0448979c845eda4476fefbfdc00ef035d",
+      "bytes": 34662
+    },
+    {
+      "path": "scripts/lib/kok-ursa-profile-20261205.mjs",
+      "sha256": "651a041d381b334340d79973b6a0242f27ea90b32fab9f48cdb138375069f8ec",
+      "bytes": 4969
+    },
+    {
+      "path": "scripts/lib/predator2-harrigan-portrait-20261205.mjs",
+      "sha256": "1934071304747438122df28860cb094856323d421c514b5e5ea3e62f5e3b0237",
+      "bytes": 1311
+    },
+    {
+      "path": "scripts/prepare-archive-dlc-runtime.mjs",
+      "sha256": "95f0acc966250ec89d66d67ac92d27fcf157ebf3ce3e244b7b04f5ae1698f855",
+      "bytes": 18357
+    },
+    {
+      "path": "tests/archive-film-source-access-20261205.test.mjs",
+      "sha256": "612812aa6ea0bb03a4ad91e1be656219265eee679cf918d552b63f6e31d618a5",
+      "bytes": 8255
+    },
+    {
+      "path": "tests/archive-film-visuals-20261204.test.mjs",
+      "sha256": "0ea3f4fbdb8f6644e6b10e740c803f0a229b2a3cff752e68b28c12a98f84ecf7",
+      "bytes": 14125
+    },
+    {
+      "path": "tests/kok-ursa-reader-20261205.test.mjs",
+      "sha256": "9580de2d3bd46ab9e4be24818e9fe6d437304efc4085d83790e4e9b9a71788b6",
+      "bytes": 5304
+    },
+    {
+      "path": "tests/predator2-harrigan-reader-20261205.test.mjs",
+      "sha256": "6ecd559bc3cbc973685f8740d3e0f4728da07c8ba7ad2f750a5776bec5344476",
+      "bytes": 3476
+    },
+    {
+      "path": "scripts/qa-film-source-access-20261205.mjs",
+      "sha256": "a97ca7041cb88eb5f2757a0aec280d079f6e46e5c8eff28cab03fc98bff898ea",
+      "bytes": 23851
+    },
+    {
+      "path": "scripts/qa-predator2-harrigan-reader-20261205.mjs",
+      "sha256": "1dba32c5d2cc1b727a9dae4067c4e00e20c801f86b777a9d594ad206ee6535e9",
+      "bytes": 11348
+    },
+    {
+      "path": ".github/workflows/film-source-access-20261205.yml",
+      "sha256": "6aded2930ea4b5adfe6129c9e89d640324b24609ab2ff65e87253f8e43d5dc6a",
+      "bytes": 5122
+    },
+    {
+      "path": "production/dlc-film-source-access-20261205/baseline.json",
+      "sha256": "99168d68e2a6209f70c3f9baacd180dedc38859bcac9e6be41991a8cf6569807",
+      "bytes": 10359
+    },
+    {
+      "path": "production/dlc-film-source-access-20261205/ci-fixture-tests.log",
+      "sha256": "28bd25cba2479448b3eac7d559952cbff7ca01f26703abc791c1963aa974a41c",
+      "bytes": 2601
+    }
+  ],
+  "localCiEvidence": {
+    "executedBy": "/root",
+    "receipt": "production/dlc-film-source-access-20261205/ci-fixture-check.json",
+    "receiptSha256": "1f78ea7ee1d2ed25f08428a46027a93e9ec1d1340bddfebf4cee56862d19a02e",
+    "checkedAt": "2026-12-05T07:31:11.716163+00:00",
+    "workflow": ".github/workflows/film-source-access-20261205.yml",
+    "workflowSha256": "6aded2930ea4b5adfe6129c9e89d640324b24609ab2ff65e87253f8e43d5dc6a",
+    "command": [
+      "node",
+      "--test",
+      "--test-concurrency=1",
+      "tests/archive-film-visuals-20261204.test.mjs",
+      "tests/archive-film-source-access-20261205.test.mjs",
+      "tests/kok-ursa-reader-20261205.test.mjs",
+      "tests/predator2-harrigan-reader-20261205.test.mjs"
+    ],
+    "nodeVersion": "v24.22.3",
+    "result": {
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "environment": "Isolated fixture containing exactly the workflow's 340 sparse-checkout files, without node_modules or npm installation.",
+    "inputHashesIndependentlyMatchedToCurrentFiles": 340,
+    "workflowReview": "Includes the two inherited reader helpers, all three manifests, required public references and original art-source PNGs, and four test suites. PR base and relevant change paths are covered.",
+    "remoteWorkflowExecutionForTheCombinedChangeObserved": false
+  },
+  "freshBrowserEvidence": [
+    {
+      "executedBy": "/root/grendel_references",
+      "report": "production/dlc-film-source-access-20261205/browser/report.json",
+      "reportSha256": "80c1d1e95c8650a66661001a7982403a7ac1b3a929e1c046d59644e22615fb15",
+      "checkedAt": "2026-12-05T07:30:25.033Z",
+      "passedChecks": 21,
+      "totalInputCount": 522,
+      "repositoryInputHashesIndependentlyMatchedToCurrentFiles": 269,
+      "unexpectedConsoleOrPageErrors": 0,
+      "unexpectedHttpErrors": 0,
+      "deliberateMissingImageFault": [
+        {
+          "path": "/game/the-predator-2018/recovery-20261205/fugitive-armored-three-quarter-right-candidate.png",
+          "status": 404
+        }
+      ],
+      "behavior": [
+        "Published Ursa Profile is ready once with the original references; its gallery contains exactly Oni, Warlord and Ursa.",
+        "Fugitive source pixels, provenance and limits load in the native 2018 Codex.",
+        "Three native open/close cycles preserve actor, progression, gallery and storage snapshots, without duplicate panels.",
+        "Host pause/resume preserves clock, canvas and storage; Alt+Escape returns with the correct owner.",
+        "Owner storage remains isolated after reload; candidate stills do not enter native Canvas drawing.",
+        "Cards fit at 390/320 px and native return remains functional, including one intentional Fugitive PNG 404."
+      ],
+      "keyboardScope": "Tabulation entre les liens des fiches après mise au focus : Tab et Shift+Tab. Ouverture/fermeture des limites de Fugitive par Entrée sur summary. La fiche Ursa publiée et son Profil sont conservés sans ajout de volet. La gestion globale historique de Tab dans KOK demeure active hors fiche ; aucune qualification générale de son accessibilité clavier.",
+      "mobileScope": "Fiches candidates à 390 et 320 pixels : image décodée, absence de débordement horizontal propre à la fiche et retour natif fonctionnel. La disposition et les barres de commandes historiques des lecteurs ne sont pas modifiées ni qualifiées globalement."
+    },
+    {
+      "executedBy": "/root",
+      "report": "production/dlc-film-source-access-20261205/predator2-regression/report.json",
+      "reportSha256": "98627ad5428db431ffb8e9bbc9d6e694ba66f0b3288c813f720a28aeda78af5f",
+      "passedChecks": 9,
+      "recordedInputHashesIndependentlyMatchedToCurrentFiles": 12,
+      "unexpectedConsoleOrPageErrors": 0,
+      "unexpectedHttpErrors": 0,
+      "scope": "Real prepared Predator 2 V0.3 reader under desktop CSP: human start/movement, original weapon card, Codex candidate and exact reference links, unchanged City Hunter, reopen without save writes, and Codex at 390/320 px. Harrigan remains a static head-and-shoulders candidate; no combat actor, weapon, new animation, human artistic approval or completed campaign is claimed.",
+      "behavior": [
+        "Real prepared Predator 2 human start/movement and original weapon card remain functional.",
+        "City Hunter and Harrigan decode correctly; the candidate fingerprint and film-reference links remain accessible.",
+        "The Codex reopens without duplicate portraits or save writes and retains its candidate/source content at 390/320 px."
+      ],
+      "dependencyCoverage": "The inherited QA's 12 listed inputs are current; additional shared helpers and manifest dependencies are also pinned by the 340-input CI fixture and reviewedFiles."
+    }
+  ],
+  "visualReview": {
+    "browserRunsIndependentlyRepeated": false,
+    "inspectedScreenshotCount": 7,
+    "inspectedScreenshots": [
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/killer-of-killers-candidate-desktop.png",
+        "sha256": "f7518afec56ee195b032aec40ae2dd99aaf245576fe1c43f911dba8ac64746b1",
+        "bytes": 424520,
+        "viewport": {
+          "width": 1440,
+          "height": 1100
+        }
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/killer-of-killers-candidate-mobile-390.png",
+        "sha256": "20f8302ea35013158f79bd50b0c4dbf32ac8c1f70e9cb0041abec3e3e38a73dc",
+        "bytes": 105486,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/the-predator-2018-candidate-desktop.png",
+        "sha256": "4372692d011487ef577cd506ae4b334f30427c683a3f9d25de22a498b83e60d0",
+        "bytes": 441327,
+        "viewport": {
+          "width": 1440,
+          "height": 1100
+        }
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/browser/the-predator-2018-candidate-mobile-320.png",
+        "sha256": "3704c1ea86d9921cd50abd36b100d835fc99f9460100f475733a72ed789046eb",
+        "bytes": 119872,
+        "viewport": {
+          "width": 320,
+          "height": 844
+        }
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/predator2-native-weapon-card.png",
+        "sha256": "e8129df1da3ce38ab1a998fdcf6782fa35004e1d1377ca1582eb72770226c30e",
+        "bytes": 61877,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/harrigan-codex-desktop.png",
+        "sha256": "0b0ed5d5fb614508e4573a526f14aae2783845ef2d7e8a92455f7d545e1c0c65",
+        "bytes": 437115,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "path": "production/dlc-film-source-access-20261205/predator2-regression/harrigan-codex-sources-320.png",
+        "sha256": "152ce475ce351ad37f5e9278c5307b037b295036c71b1e7d5444ce8af6130ea4",
+        "bytes": 92942,
+        "viewport": {
+          "width": 320,
+          "height": 844
+        }
+      }
+    ],
+    "observations": "The current KOK capture shows the preserved Ursa Profile and one Ursa gallery card; Fugitive appears only in the 2018 Codex. P2 keeps City Hunter beside the Harrigan candidate, its source/fingerprint controls, and the original schematic weapon card during native play. Mobile candidate content remains inside its own panels with native scrolling; full reader mobile layout and artistic fidelity are outside this review."
+  }
+}

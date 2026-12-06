@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "reviewer": "independent-pending-art-agent",
+  "status": "ACCEPTABLE_PORTRAIT_CANDIDATE_WITH_LIMITS",
+  "nativePath": "/workspace/scratch/4988981e662e/generated_images/exec-3b0ed25a-5c8d-4bcb-9511-0261d8c5eadc.png",
+  "nativeSha256": "909fa0ed67247acecc66bb8498ca86761c3b69542f78f143fa4c9059f640a3c6",
+  "nativeBytes": 1874161,
+  "width": 1426,
+  "height": 1103,
+  "mode": "RGBA",
+  "pixelsEdited": false,
+  "referencePath": "/workspace/scratch/4988981e662e/art-lacuna-research-20261205/film-harrigan-shotgun.jpeg",
+  "referenceSha256": "4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80",
+  "referencePage": "https://www.20thcenturystudios.com/movies/predator-2",
+  "visualReview": {
+    "likeness": "Recognisable Harrigan portrait: short curly black hair, prominent forehead/nose/lips, serious gaze, mature face; painterly interpretation, not a 1:1 likeness certificate.",
+    "costume": "Peach/salmon collared shirt and dark shoulder harness broadly follow the studio still. Upright portrait pose, front shirt opening, strap route and buckle placement are interpreted from a crouching side pose.",
+    "framing": "Head and shoulders remain inside canvas. Chest is intentionally cropped for a bust; margin at top is narrow but head is not cut.",
+    "fringes": "Bright red/yellow marks visible in the tool preview occur at very low alpha. No detected high-alpha fluorescent fringe. Red high-alpha samples are confined to lips, not silhouette."
+  },
+  "alpha": {
+    "min": 0,
+    "max": 255,
+    "transparentPixels": 782122,
+    "opaquePixels": 339,
+    "partialPixels": 790417,
+    "bboxAlphaGreaterThan8": [
+      49,
+      16,
+      1386,
+      1088
+    ],
+    "marginsAlphaGreaterThan8": {
+      "left": 49,
+      "top": 16,
+      "right": 40,
+      "bottom": 15
+    },
+    "edgeMax": {
+      "top": 0,
+      "bottom": 1,
+      "left": 1,
+      "right": 0
+    },
+    "dominantNonzeroAlpha": {
+      "253": 468343,
+      "252": 267553
+    },
+    "topMarginPercent": 1.4505893019038985
+  },
+  "fringeMeasurements": {
+    "brightYellow": {
+      "rule": "R >= 180, G >= 150, B <= 90, G - B >= 100",
+      "pixels": 4986,
+      "alphaMax": 5,
+      "alphaMedian": 1,
+      "alpha95thPercentile": 1
+    },
+    "pureYellow": {
+      "pixels": 4902,
+      "alphaMax": 2
+    },
+    "pureRed": {
+      "pixels": 1554,
+      "alphaMax": 2
+    },
+    "magenta": {
+      "pixels": 23,
+      "alphaMax": 1
+    },
+    "redOutsideLips": {
+      "rule": "R >= 180, G <= 90, B <= 90, R - G >= 100; exclude lip region carrying alpha > 32",
+      "alphaMax": 9
+    },
+    "highAlphaRed": {
+      "pixels": 215,
+      "bbox": [
+        398,
+        614,
+        455,
+        633
+      ],
+      "anatomicalRegion": "lips",
+      "alphaMax": 253
+    }
+  },
+  "recommendedUse": "Import native PNG as portrait/codex source-library review candidate with fullBody false and canonical/human approval false. Use normal alpha compositing and contain framing; do not threshold alpha or auto-crop to alpha > 0.",
+  "limits": [
+    "Not a complete body.",
+    "No shotgun generated; weapon silhouette gap remains open.",
+    "Narrow top margin: 16 native px at alpha > 8; avoid cover cropping.",
+    "No 1:1 canonical or human approval claimed.",
+    "No runtime screenshot inspected in this review.",
+    "Native almost-opaque body alpha around 252-253 preserved without retouch."
+  ]
+}

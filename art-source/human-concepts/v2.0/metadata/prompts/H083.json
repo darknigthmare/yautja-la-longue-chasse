@@ -1,0 +1,32 @@
+{
+  "id": "H083",
+  "full_body": "Use case: historical-scene. Asset: individual character full-body casting photograph for a science-fiction game preserve hunting game. One fictional adult human only. Subject: Joana Valença, 45 years old, Belém, Brésil, 1984, Botaniste de terrain. Brazilian adult woman, 45, medium brown complexion, fine smile lines, dark attentive eyes, broad nose, black curls with a few gray strands tied back, compact fieldworker build. 1984 faded beige cotton field shirt and olive trousers, leather jungle boots, plain fabric sunhat hanging on back by cord. Machete fully sheathed at belt, waterproof notebook held close, analog compass, small plant press in field satchel. No modern gadgets. Standing natural three-quarter view turned slightly toward camera, alert survival-ready but neutral pose, full body entirely visible head to toes, both feet on floor with generous margins above head and below soles, vertical 2:3 composition. Neutral seamless dark gray-olive studio background, subtle ground shadow, cinematic photorealism, soft broad side lighting, face fully legible, realistic skin pores, practical worn fabrics and period materials. Equipment coherent and clearly separate from limbs. Original face, no celebrity resemblance. No additional people, no collage, no panels, no portrait inset, no text, no letters, no frame, no logos, no watermark, no gore. Generate exactly one vertical individual full-body image.",
+  "portrait": "Use case: identity-preserve. Input image is the identity and costume reference. Produce a NEW individual square head-and-shoulders casting portrait of the SAME fictional adult person from the reference full-body image: Joana Valença, 45 years old, Belém, Brésil, 1984. Preserve exact facial features, skin tone, age, eye color, hairline, hairstyle, visible scars, gender appearance, clothing and accessories from reference. Do not invent a new person. Frame from upper chest to just above head with comfortable margins, entire head and hair visible, subtle three-quarter face toward camera, eyes clear and sharply focused, calm watchful expression. Retain neutral dark gray-olive studio backdrop and soft cinematic side light. Photorealistic natural skin detail, square 1:1 portrait. Exactly one person, no full-body inset, no collage, no text, no logo, no frame, no watermark, no gore.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Revolver de terrain",
+    "edits": [
+      {
+        "id": "H083",
+        "source": "/workspace/scratch/6ac184d37189/generated_images/exec-0534fe6f-0083-4fa7-a7a8-56b9594e4a3c.png",
+        "prompt": "Use case: identity-preserve and precise-object-edit. Image 1 is the exact full-body edit target H083 Joana Valença, fictional adult Brazilian botanist and veteran expedition guard, age 45, Belém 1984. Image 2 is the exact portrait identity and clothing reference. Add one credible 1980s field revolver with a plain wood grip, dark blued metal and short-to-medium barrel. She holds it in her left hand at image right, lowered clearly alongside her thigh, muzzle pointing toward the floor, with index finger visibly straight OUTSIDE the trigger guard resting along the metal frame and an empty trigger guard. Keep her notebook in the other arm. Her satchel may move slightly behind that hip solely to make room for the lowered hand. Preserve exact face, grey-streaked tied curls, small smile, natural skin, age and body proportions. Preserve beige field shirt, original shoulder bag strap, neck cord, hat hanging behind, belt, sheathed machete, compass, olive cargo trousers and boots. Do not add new chest straps or upper-body equipment; existing portrait must stay valid. Keep exact vertical full head-to-boots composition with margins, dark olive-grey studio background and cinematic natural light. Photorealistic, one person, no text, labels, logos, collage or firing.",
+        "inspection": "Revolver de terrain visible tenu bas, pontet lisible et prise détendue. Carnet et équipement de botaniste préservés ; sac légèrement déplacé. Identité, cheveux grisonnants, chemise claire, chapeau, sangle initiale et tenue du portrait conservés.",
+        "generation_mode": "builtin_image_gen",
+        "edit_target": "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H083_full_body.png",
+        "identity_reference": "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H083_portrait.png",
+        "final_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H083_full_body.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "bytes": 1808315,
+        "sha256": "a1ad47df083223b34638026a5ac32d4da45e652480e00b45e069f17efa858c3f",
+        "portrait_preserved": true,
+        "portrait_sha256": "67fe5638119bd722dd0871693505b04fc1a0ecea9fee3ee283fde47b651cd889",
+        "status": "complete"
+      }
+    ],
+    "full_body_current": "full_body/H083_full_body.png",
+    "portrait_current": "portraits/H083_portrait.png"
+  }
+}

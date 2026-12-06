@@ -1,0 +1,33 @@
+{
+  "id": "H096",
+  "full_body_prompt": "Use case: photorealistic-natural. A single original fictional adult Bangladeshi man Noor Karim, age36, from Dhaka, orbital greenhouse inspector in imaginaryyear2086. Slender slight build, medium brown skin, narrow oval face, dark brown eyes, thick black hair side-parted and slightly wavy, neatly trimmed short black beard, meticulous thoughtful expression. Plausible human future industrial horticulture clothes: faded pale sage-green sealed work coverall with dark flexible joint panels, tough grey work boots, rolled environmental hood at collar leaving whole head clear, washable dark gloves. Holds a palm-sized rugged atmospheric analyzer with replaceable physical cartridge slot and dim unlabeled screen at waist, clipped pruning shears closed on belt and slim transparent seed capsule pendant. Human industrial technology, functional tailored suit with realistic seals, no alien costume, no powered armour, no magic hologram. Full-body individual studio casting photograph, vertical2:3 composition, entire head to both soles inside picture with generous margin above and below, slight three-quarter relaxed stance facing camera. Dark olive-grey studio backdrop and floor, soft side light and fill, cinematic photorealism natural pores and workwear textures. No text/logo/watermark/border/collage/extra characters/gore.",
+  "tool": "builtin image_gen",
+  "portrait_prompt": "Use case: identity-preserve. New square head-and-shoulders casting portrait of exactly SAME original fictional Bangladeshi adult man Noor Karim age36 in reference image. Preserve his face shape, warm medium brown skin, dark eyes, thick wavy side-parted black hair, short neat beard and thoughtful expression. Same pale sage-green environmental work suit with dark joint shoulder inserts and folded hood, face unobstructed, no helmet. Entire hair and head visible with margin, shoulders and upper chest, slight three-quarter view eyes to camera. Dark olive-grey studio background, soft lateral key plus readable fill, photorealistic pores and facial hair. Single image, no text/logo/border/collage/watermark/other people/gore/beauty retouch.",
+  "reference_for_portrait": "/workspace/scratch/6ac184d37189/output/human_images/full_body/H096_full_body.png",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Carabine orbitale fictive",
+    "edits": [
+      {
+        "id": "H096",
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-2208732c-270e-4ac3-aabb-e8fb5a3aa146.png",
+        "prompt": "Use case: precise-object-edit with identity preservation. Image 1 is the full-body edit target of fictional adult Noor Karim, Dhaka, imagined year 2086; image 2 is his exact matching facial and upper-clothing portrait reference. Add one practical fictional orbital security carbine, restrained industrial science-fiction design with compact shoulder stock, short protected barrel, matte dark body, no glowing beam or exaggerated sci-fi ornaments. He holds the carbine in ONE lowered gloved hand alongside his thigh, muzzle down and finger outside the trigger guard. Keep the original analysis device in his other hand at waist level. Preserve exactly his face, wavy black hair, beard, age, physique, light sage-green and black work coverall, hood, black gloves, belt with pruning shears and tiny seed capsule, and boots. Adjust only forearms and hands to carry both objects naturally. No weapon sling or extra chest straps; no armor. Exact same plain olive-grey studio background and light, neutral vertical character roster photograph, complete head to toes with both feet and margins. Preserve all identity details from the second reference. No text, no logo, no collage or extra people.",
+        "references": [
+          "recovered_warriors/extracted_v1/full_body/H096_full_body.png",
+          "recovered_warriors/extracted_v1/portraits/H096_portrait.png"
+        ],
+        "visual_check": "Vue générée inspectée : arme orbitale fictive courte clairement visible tenue basse, analyseur conservé dans l’autre main, cisaille et capsule préservées, identité/tenue concordantes au portrait, tête-pieds complets.",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "final_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H096_full_body.png",
+        "sha256": "15eae6d9d552570cdd82f5ed859535b73d556402505696f2e17da1615b45a162",
+        "mode": "built-in image_gen; precise-object-edit with identity reference",
+        "portrait_preserved": true
+      }
+    ],
+    "full_body_current": "full_body/H096_full_body.png",
+    "portrait_current": "portraits/H096_portrait.png"
+  }
+}

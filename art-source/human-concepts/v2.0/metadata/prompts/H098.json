@@ -1,0 +1,14 @@
+{
+  "id": "H098",
+  "full_body_prompt": "Use case: photorealistic-natural. One original fictional Tibetan adult man Tenzin Norbu, age39, born Lhasa and security chief of fictional lunar colony Selene4 in year2134. Compact solid build, medium tan complexion, broad cheekbones and square face, dark brown eyes, very short straight black hair with slight widow peak, clean-shaven, disciplined concerned expression. Plausible utilitarian human future colony-security uniform: dark grey pressure-rated work suit with flexible black joints, modest worn ceramic chest panels, reinforced slate trousers and plain heavy magnet-soled boots, open neck sealing ring with no helmet. Compact human engineered futuristic carbine safely slung muzzle down, rugged pressure sensor and small magnetic worklight clipped to chest, bent small geometric colony badge without lettering. No massive superhero armour, no alien anatomy, no glow everywhere. Entire body head through both boot soles visible with generous upper and lower margins, vertical2:3 full-body cinematic casting photo, relaxed alert slight three-quarter stance looking toward camera. Dark neutral olive-grey seamless studio background and floor, soft lateral key with readable fill, natural skin and worn material details. No text, logos, watermark, frame, collage, other people or gore.",
+  "tool": "builtin image_gen",
+  "portrait_prompt": "Use case: identity-preserve. Create a new square head-and-shoulders cinematic photographic casting portrait of EXACT SAME fictional Tibetan man Tenzin Norbu aged39 from full-body reference. Preserve broad cheekbones and square face, tan skin, dark brown eyes, very short black hair, clean-shaven jaw and disciplined concerned expression. Same dark grey practical space-security suit with open metal neck sealing ring, worn light ceramic chest panels, small pressure sensor and geometric badge without words; head uncovered. Entire hair and head visible with top margin, shoulders and upper chest, look toward camera. Same dark olive-grey studio background, soft side lighting and readable fill, detailed natural face pores. One person only, no text, logo, watermark, border, collage, extra props, alien features or gore.",
+  "reference_for_portrait": "/workspace/scratch/6ac184d37189/output/human_images/full_body/H098_full_body.png",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Carabine spatiale fictive",
+    "edits": [],
+    "full_body_current": "full_body/H098_full_body.png",
+    "portrait_current": "portraits/H098_portrait.png"
+  }
+}

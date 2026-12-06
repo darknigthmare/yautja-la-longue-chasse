@@ -18,6 +18,10 @@ import { getPitCharacterStageAssociation } from "./systems/pitCharacterStages";
 import { getPitLoreStage } from "./systems/pitLoreStages";
 import PitExtensionPortrait from "./PitExtensionPortrait";
 import PitStagePreview, { type PitStagePreviewStatus } from "./PitStagePreview";
+import { usePitDlc } from "./usePitDlc";
+import { getPitDlcStage, getPitDlcStagePack, pitDlcStageArtUrl } from "./systems/pitDlcCatalogue";
+import { isPitDlcArenaAvailable } from "./systems/pitDlcRuntime";
+import PitDlcSilhouette from "./PitDlcSilhouette";
 import styles from "./PitSelectionFlow.module.css";
 
 export type PitSelectionCommand = "left" | "right" | "up" | "down" | "confirm" | "back" | "variant-prev" | "variant-next";
@@ -53,7 +57,7 @@ function useSelectionCueTimer(cue: PitSelectionCueV1, slot: PitPresentationSlotV
   }, [cue.phase, cue.generation, slot, reducedMotion, dispatch]);
 }
 
-const stageThumbnail = (id: PitArenaId) => resolvePitArenaProductionKit(id)?.planes.find(plane => plane.id === "P0")?.assets[0]?.frames[0]?.path ?? PIT_ARENA_ART_DEFINITIONS[id]?.backdrop;
+const stageThumbnail = (id: PitArenaId) => pitDlcStageArtUrl(id) ?? resolvePitArenaProductionKit(id)?.planes.find(plane => plane.id === "P0")?.assets[0]?.frames[0]?.path ?? PIT_ARENA_ART_DEFINITIONS[id]?.backdrop;
 
 const ROSTER_SEARCH = new Map(PIT_VERSUS_FIGHTER_IDS.map(id => [id, searchText(`${PIT_FIGHTERS[id].name} ${id} ${getPitFighterVariants(id).map(variant => variant.label).join(" ")}`)]));
 
@@ -70,6 +74,7 @@ const RosterPortrait = memo(function RosterPortrait({ id }: { id: PitVersusFight
 
 const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitSelectionFlow(props, ref) {
   const { playerId, opponentId, arenaId, imposed, eventOnly, locked, mode } = props;
+  usePitDlc();
   const [state, dispatch] = useReducer(reducePitSelection, undefined, createPitSelectionState);
   const playerIdentity: PitSelectionIdentityV1 = { fighterId: playerId, variantId: props.playerVariantId, personal: Boolean(props.personalOption?.selected) };
   const opponentIdentity: PitSelectionIdentityV1 = { fighterId: opponentId, variantId: props.opponentVariantId, personal: false };
@@ -108,15 +113,16 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
   const isFighterUnavailable = (id: PitVersusFighterId) => locked || (state.slot === "opponent" ? id === playerId : !canPitFighterEnterMode(id, mode));
   const rosterTabStop = rosterChoices.includes(rosterSelected as PitVersusFighterId) && !isFighterUnavailable(rosterSelected as PitVersusFighterId)
     ? rosterSelected : rosterChoices.find(id => !isFighterUnavailable(id));
-  const [stageFamily, setStageFamily] = useState<"all" | "original" | "film" | "game" | "comic" | "novel">("all");
+  const [stageFamily, setStageFamily] = useState<"all" | "original" | "film" | "game" | "comic" | "novel" | "dlc">("all");
   const [stageWork, setStageWork] = useState("all");
   const matchingStageIds = PIT_ARENA_IDS.filter(id => {
     const metadata = getPitScreenArenaMetadata(id);
-    return (stageFamily === "all" || (stageFamily === "original" ? !metadata : metadata?.kind === stageFamily))
+    return (stageFamily === "all" || (stageFamily === "dlc" ? !!getPitDlcStagePack(id) : stageFamily === "original" ? !metadata && !getPitDlcStagePack(id) : metadata?.kind === stageFamily))
       && (stageWork === "all" || metadata?.workId === stageWork);
   });
   // An imposed campaign venue stays visible even after leaving a filtered free duel.
-  const stageIds = imposed ? [arenaId] : matchingStageIds.includes(arenaId) ? matchingStageIds : PIT_ARENA_IDS;
+  const stageIds = imposed ? [arenaId] : matchingStageIds;
+  const selectedDlcPack = getPitDlcStagePack(arenaId);
   const screenMetadata = getPitScreenArenaMetadata(arenaId);
   const characterStage = getPitCharacterStageAssociation(playerId);
   const recommendedStage = characterStage?.stageId && PIT_ARENA_IDS.includes(characterStage.stageId as PitArenaId) ? characterStage.stageId as PitArenaId : null;
@@ -127,18 +133,27 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
     if (locked || imposed) return;
     const ids = PIT_ARENA_IDS.filter(id => {
       const metadata = getPitScreenArenaMetadata(id);
-      return (family === "all" || (family === "original" ? !metadata : metadata?.kind === family))
+      return (family === "all" || (family === "dlc" ? !!getPitDlcStagePack(id) : family === "original" ? !metadata && !getPitDlcStagePack(id) : metadata?.kind === family))
         && (workId === "all" || metadata?.workId === workId);
     });
     if (!ids.length) return;
-    setStageFamily(family); setStageWork(workId);
-    if (!ids.includes(arenaId)) props.onArenaChange(ids[0]);
+    setStageFamily(family); setStageWork(workId); setRequestedStagePage(0);
+    const first = ids.find(isPitDlcArenaAvailable);
+    if (!ids.includes(arenaId) && first) props.onArenaChange(first);
   };
   const stagePageSize = 24;
-  const stagePage = Math.floor(Math.max(0, stageIds.indexOf(arenaId)) / stagePageSize);
-  const stagePageCount = Math.ceil(stageIds.length / stagePageSize);
+  const [requestedStagePage, setRequestedStagePage] = useState(() => Math.floor(Math.max(0, PIT_ARENA_IDS.indexOf(arenaId)) / stagePageSize));
+  const selectedStagePage = Math.floor(Math.max(0, stageIds.indexOf(arenaId)) / stagePageSize);
+  useEffect(() => setRequestedStagePage(selectedStagePage), [selectedStagePage]);
+  const stagePageCount = Math.max(1, Math.ceil(stageIds.length / stagePageSize));
+  const stagePage = Math.min(requestedStagePage, stagePageCount - 1);
+  const changeStagePage = (page: number) => {
+    setRequestedStagePage(page);
+    const first = stageIds.slice(page * stagePageSize, (page + 1) * stagePageSize).find(isPitDlcArenaAvailable);
+    if (first) props.onArenaChange(first);
+  };
   const stageChoices = stageIds.slice(stagePage * stagePageSize, (stagePage + 1) * stagePageSize);
-  const stageReady = preview?.id === arenaId && preview.status === "ready" && !props.stageAssetsPending;
+  const stageReady = isPitDlcArenaAvailable(arenaId) && preview?.id === arenaId && preview.status === "ready" && !props.stageAssetsPending;
   const onPreviewStatus = useCallback((id: PitArenaId, status: PitStagePreviewStatus) => setPreview({ id, status }), []);
   const focus = useCallback(() => {
     const selected = gridRef.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]:not(:disabled)');
@@ -229,9 +244,10 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
     }
     const columns = gridRef.current ? Math.max(1, getComputedStyle(gridRef.current).gridTemplateColumns.split(" ").length) : 1;
     if (state.step === "stage") {
-      const next = movePitSelectionIndex(stageIds.indexOf(arenaId), input, columns, stageIds.map(() => true));
+      const next = movePitSelectionIndex(stageIds.indexOf(arenaId), input, columns, stageIds.map(isPitDlcArenaAvailable));
       const id = stageIds[next];
-      if (id) {
+      if (id && isPitDlcArenaAvailable(id)) {
+        setRequestedStagePage(Math.floor(next / stagePageSize));
         props.onArenaChange(id);
         requestAnimationFrame(() => gridRef.current?.querySelector<HTMLButtonElement>(`[data-choice-id="${id}"]`)?.focus());
       }
@@ -324,9 +340,10 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
       </div>
     </> : <div className={styles.stageLayout} data-pit-selection-presentation={presentation.player.phase === "depart" ? "depart" : "team"}>
       <section className={styles.stageShowcase} aria-label="Arène sélectionnée">
-      <div className={styles.stageHeading}><div><span>STAGE SELECT</span><h3>{PIT_ARENAS[arenaId].name}</h3><p>{playerName} {eventOnly ? "· branche de parcours" : `VS ${PIT_FIGHTERS[opponentId].name}`}</p></div><span>{imposed ? "IMPOSÉ PAR LE PARCOURS" : `${PIT_ARENA_IDS.length} STAGES JOUABLES`}</span></div>
-      <PitStagePreview arenaId={arenaId} reducedMotion={props.reducedMotion} highContrast={props.highContrast} onStatus={onPreviewStatus} onRetry={props.onStageRetry} />
-      <p className={styles.stageDescription}>{PIT_ARENAS[arenaId].setting} · Aperçu des plans réels P0–P5{props.reducedMotion ? " · mouvement réduit" : " · parallaxe active"}.</p>
+      <div className={styles.stageHeading}><div><span>STAGE SELECT</span><h3>{PIT_ARENAS[arenaId].name}</h3><p>{playerName} {eventOnly ? "· branche de parcours" : `VS ${PIT_FIGHTERS[opponentId].name}`}</p></div><span>{imposed ? "IMPOSÉ PAR LE PARCOURS" : `${PIT_ARENA_IDS.filter(isPitDlcArenaAvailable).length} STAGES DISPONIBLES`}</span></div>
+      {isPitDlcArenaAvailable(arenaId) ? <PitStagePreview arenaId={arenaId} reducedMotion={props.reducedMotion} highContrast={props.highContrast} onStatus={onPreviewStatus} onRetry={props.onStageRetry} /> : <div className={styles.dlcMissingStage}><PitDlcSilhouette stage /><p>Pack absent ou incomplet · choisir une arène disponible</p></div>}
+      <p className={styles.stageDescription}>{PIT_ARENAS[arenaId].setting} · {selectedDlcPack ? "Panorama du pack · deux secteurs liés" : "Aperçu des plans réels P0–P5"}{props.reducedMotion ? " · mouvement réduit" : selectedDlcPack ? " · caméra du duel" : " · parallaxe active"}.</p>
+      {selectedDlcPack && <p className={styles.referenceNote}>{selectedDlcPack.sourceWork} · {selectedDlcPack.continuityNote}</p>}
       {screenMetadata && <p className={styles.referenceNote} data-pit-screen-reference>{screenMetadata.workTitle} · Réinterprétation latérale 2D ; disposition de combat recomposée. La fidélité exacte à chaque plan de l’œuvre n’est pas certifiée.{loreStage?.sourceUrl && <> <a href={loreStage.sourceUrl} target="_blank" rel="noreferrer">Source du lieu</a></>}</p>}
       {loreStage?.kind === "original" && <p className={styles.referenceNote} data-pit-original-exhibition>Exposition originale du projet · Ce lieu ne constitue pas une origine ni un épisode canonique du personnage. {loreStage.sourceClaim}</p>}
       {characterStage && <p className={styles.referenceNote} data-pit-character-stage={characterStage.coverage} data-pit-stage-classification={characterStage.classification} data-pit-stage-source-status={characterStage.sourceStatus}>
@@ -334,13 +351,13 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
         {recommendedStage && arenaId !== recommendedStage && <>Ce dossier concerne le décor conseillé au chasseur, pas l’arène sélectionnée ci-dessus. </>}
         {characterStage.classification === "original-exhibition" ? "Exposition originale choisie · " : characterStage.classification === "work-setting" ? "Lieu partagé de l’œuvre · " : characterStage.classification === "character-setting" ? "Lien personnage / lieu documenté · " : ""}
         {characterStage.sourceStatus === "primary-limited" && "Sources primaires limitées · "}{characterStage.reason}
-        {recommendedStage && !imposed && <button type="button" data-pit-recommended-stage={recommendedStage} disabled={locked || arenaId === recommendedStage} onClick={() => { setStageFamily("all"); setStageWork("all"); props.onArenaChange(recommendedStage); }}>Décor associé à {PIT_FIGHTERS[playerId].name} : {PIT_ARENAS[recommendedStage].name}</button>}
+        {recommendedStage && !imposed && <button type="button" data-pit-recommended-stage={recommendedStage} disabled={locked || arenaId === recommendedStage} onClick={() => { setStageFamily("all"); setStageWork("all"); setRequestedStagePage(Math.floor(PIT_ARENA_IDS.indexOf(recommendedStage) / stagePageSize)); props.onArenaChange(recommendedStage); }}>Décor associé à {PIT_FIGHTERS[playerId].name} : {PIT_ARENAS[recommendedStage].name}</button>}
       </p>}
       </section>
       <section className={styles.stageBrowser} aria-label="Catalogue des arènes">
       <div className={styles.stageFilters} aria-label="Filtres des stages">
         <label>Collection<select aria-label="Collection de stages" disabled={locked || imposed} value={stageFamily} onChange={event => changeStageFilter(event.target.value as typeof stageFamily, "all")}>
-          <option value="all">Tous les stages</option><option value="original">Collection historique</option>
+          <option value="all">Tous les stages</option><option value="original">Collection historique</option><option value="dlc">Packs THE PIT</option>
           {(["film", "game", "comic", "novel"] as const).filter(kind => PIT_ARENA_IDS.some(id => getPitScreenArenaMetadata(id)?.kind === kind)).map(kind => <option key={kind} value={kind}>{kind === "film" ? "Films Predator / AVP" : kind === "comic" ? "Comics Predator / AVP" : kind === "novel" ? "Romans Predator / AVP" : "Jeux Predator / AVP"}</option>)}
         </select></label>
         <label>Œuvre<select aria-label="Œuvre du stage" disabled={locked || imposed || !availableWorks.length} value={stageWork} onChange={event => changeStageFilter(stageFamily, event.target.value)}>
@@ -348,16 +365,26 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
         </select></label><span role="status">{stageIds.length} stage{stageIds.length > 1 ? "s" : ""}</span>
       </div>
       <div ref={gridRef} className={styles.stages} role="listbox" aria-label="Arènes disponibles" data-pit-stage-total={PIT_ARENA_IDS.length} data-pit-stage-filtered={stageIds.length} data-pit-stage-page={stagePage + 1}>
-        {stageChoices.map(id => <button key={id} type="button" role="option" data-choice-id={id} aria-label={PIT_ARENAS[id].name} aria-selected={arenaId === id} disabled={locked || (imposed && id !== arenaId)} tabIndex={arenaId === id ? 0 : -1} onClick={() => props.onArenaChange(id)} onFocus={() => { if (!imposed && id !== arenaId) props.onArenaChange(id); }}><span>{stageThumbnail(id) ? <img src={stageThumbnail(id)} alt="" loading="lazy" decoding="async" /> : null}</span><strong>{PIT_ARENAS[id].name}</strong></button>)}
+        {stageChoices.map(id => {
+          const installed = isPitDlcArenaAvailable(id);
+          return <button key={id} type="button" role="option" data-choice-id={id} data-pit-dlc-locked={!installed || undefined}
+            aria-label={`${PIT_ARENAS[id].name}${installed ? "" : " · pack requis"}`} aria-selected={arenaId === id}
+            disabled={locked || !installed || (imposed && id !== arenaId)} tabIndex={arenaId === id || (!stageChoices.includes(arenaId) && id === stageChoices.find(isPitDlcArenaAvailable)) ? 0 : -1}
+            onClick={() => { if (isPitDlcArenaAvailable(id)) props.onArenaChange(id); }}
+            onFocus={() => { if (!imposed && id !== arenaId && isPitDlcArenaAvailable(id)) props.onArenaChange(id); }}>
+            <span>{!installed ? <PitDlcSilhouette stage /> : stageThumbnail(id) ? <img src={stageThumbnail(id)} alt="" loading="lazy" decoding="async" style={{ objectPosition: getPitDlcStage(id)?.sector === 1 ? "right" : "left" }} /> : null}</span>
+            <strong>{PIT_ARENAS[id].name}</strong>{!installed && <small>Pack requis</small>}
+          </button>;
+        })}
       </div>
       {stagePageCount > 1 && <nav className={styles.stagePages} aria-label="Pages des arènes">
-        <button type="button" data-pit-stage-page-prev disabled={locked || imposed || stagePage === 0} onClick={() => props.onArenaChange(stageIds[(stagePage - 1) * stagePageSize])} aria-label="Page précédente">‹ <span>Précédente</span></button>
+        <button type="button" data-pit-stage-page-prev disabled={locked || imposed || stagePage === 0} onClick={() => changeStagePage(stagePage - 1)} aria-label="Page précédente">‹ <span>Précédente</span></button>
         <span>Page {stagePage + 1} / {stagePageCount} · {stageIds.length} stages</span>
-        <button type="button" data-pit-stage-page-next disabled={locked || imposed || stagePage === stagePageCount - 1} onClick={() => props.onArenaChange(stageIds[(stagePage + 1) * stagePageSize])} aria-label="Page suivante"><span>Suivante</span> ›</button>
+        <button type="button" data-pit-stage-page-next disabled={locked || imposed || stagePage === stagePageCount - 1} onClick={() => changeStagePage(stagePage + 1)} aria-label="Page suivante"><span>Suivante</span> ›</button>
       </nav>}
       </section>
     </div>}
-    <div className={styles.actions}><button type="button" onClick={back} disabled={locked}>{state.step === "stage" ? "Retour aux combattants" : state.slot === "opponent" ? "Retour au joueur 1" : "Retour au vaisseau"} · B</button><div className={styles.selectionCue} aria-hidden="true"><span>{state.step === "stage" ? "TERRAIN DU DUEL" : state.slot === "player" ? "JOUEUR 1" : "ADVERSAIRE"}</span><strong>{state.step === "stage" ? PIT_ARENAS[arenaId].name : rosterSelectedName}</strong></div><button ref={confirmRef} type="button" className={styles.confirm} data-pit-selection-confirm aria-keyshortcuts="Enter Space" data-gamepad-shortcut="A" onClick={confirm} disabled={(locked && state.step !== "stage") || props.launchDisabled || (state.step === "stage" && !stageReady)}>{state.step === "stage" ? stageReady ? props.launchLabel : "CHARGEMENT DU STAGE…" : state.slot === "player" ? "CONFIRMER JOUEUR 1" : imposed ? "CONFIRMER LA RENCONTRE" : "CONFIRMER L’ADVERSAIRE"} · A</button></div>
+    <div className={styles.actions}><button type="button" onClick={back} disabled={locked}>{state.step === "stage" ? "Retour aux combattants" : state.slot === "opponent" ? "Retour au joueur 1" : "Retour au vaisseau"} · B</button><div className={styles.selectionCue} aria-hidden="true"><span>{state.step === "stage" ? "TERRAIN DU DUEL" : state.slot === "player" ? "JOUEUR 1" : "ADVERSAIRE"}</span><strong>{state.step === "stage" ? PIT_ARENAS[arenaId].name : rosterSelectedName}</strong></div><button ref={confirmRef} type="button" className={styles.confirm} data-pit-selection-confirm aria-keyshortcuts="Enter Space" data-gamepad-shortcut="A" onClick={confirm} disabled={(locked && state.step !== "stage") || props.launchDisabled || (state.step === "stage" && !stageReady)}>{state.step === "stage" ? stageReady ? props.launchLabel : !isPitDlcArenaAvailable(arenaId) ? "PACK REQUIS" : "CHARGEMENT DU STAGE…" : state.slot === "player" ? "CONFIRMER JOUEUR 1" : imposed ? "CONFIRMER LA RENCONTRE" : "CONFIRMER L’ADVERSAIRE"} · A</button></div>
     <details className={styles.commandHelp}><summary>COMMANDES <span>Flèches · choisir / Entrée · confirmer / Échap · retour</span></summary><p className={styles.instructions} role="status">{state.step === "fighters" ? `${state.slot === "player" ? "Joueur 1" : "Adversaire"} : ${rosterSelectedName}.` : `Stage : ${PIT_ARENAS[arenaId].name}.`} Flèches / croix directionnelle : choisir · Entrée / A : confirmer · Échap / B : retour. Q / E ou LT / RT : présentation précédente / suivante · LB / RB : changer de mode. Au tactile, touche une icône puis confirme.</p><p className={styles.instructions}>Les portraits illustrent la sélection. Les variantes partagent les règles de leur combattant ; elles ne garantissent pas un jeu d’animations complet. La couverture produite est consultable dans l’atelier d’animation.</p></details>
   </div>;
 });

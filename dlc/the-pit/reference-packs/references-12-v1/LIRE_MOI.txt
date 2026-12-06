@@ -1,0 +1,16 @@
+THE PIT — 12 sprites de combat, pack références V1
+
+12 PNG individuels 1024 × 1536, fond transparent RGBA, une pose statique par apparence.
+
+CONTENU
+PNG/ : les 12 sprites, dans l’ordre de la planche (haut puis bas, gauche à droite), puis les quatre autres références.
+REFERENCES/ : copies inchangées de vos cinq images.
+CATALOGUE.html : galerie autonome à ouvrir dans un navigateur ; cliquez sur un personnage pour télécharger son PNG.
+INVENTAIRE.csv et MANIFESTE.json : correspondances, dimensions, empreintes et limites alpha.
+PROMPTS_GENERATION.txt : consignes de génération et corrections appliquées.
+
+FIDÉLITÉ
+Les designs visibles ont servi de référence pour les formes, couleurs, armures et armes. La transformation en pose de combat change la pose et l’angle. Les détails illisibles et les côtés non montrés restent des interprétations. Le personnage 09 n’est fourni qu’en portrait : son corps sous le buste est une reconstitution. Le concept Prey reste monochrome. Les études de tête à gauche du montage Dek servent de documentation ; elles ne sont pas comptées comme personnages supplémentaires. Les noms descriptifs du pack ne prétendent pas être des noms officiels.
+
+USAGE DANS LE JEU
+Conserver le canal alpha lors de l’import. Les images d’origine n’ont été ni redimensionnées ni retouchées par script. La transparence a été contrôlée, ainsi que le cadrage de chaque silhouette et arme. Les limites alpha du manifeste utilisent le seuil 32 pour ignorer de très faibles pixels résiduels. Les pivots sont des propositions ; ajuster le point au sol et l’échelle lors de l’intégration. Les hitboxes restent à définir. Les masques, armes et corps sont réunis dans chaque sprite. Ce pack ne contient pas encore de planches d’animation ni de couches séparées.

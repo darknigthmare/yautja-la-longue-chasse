@@ -1,0 +1,47 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "jungle-background",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": false,
+  "prompt": "Use case: stylized-concept. Asset type: one opaque panoramic 2D game background for the Predator (1987) DLC of Yautja The Long Hunt. Reference images 1 and 2 are the film's actual jungle: reproduce the dense dull-green humid tropical forest, massive dark trunks, long wiry hanging vines, crossing boughs, fern fronds, layered hazy green canopy and irregular mossy forest floor. Reference 3 sets only the refined hand-painted realistic game rendering: crisp controlled shapes, detailed material texture and subtle outlines, not its character, armor, grid, border or halo. Paint an EMPTY forest environment with no people, aliens, corpses, active props, buildings, watermarks or text. Horizontal side-scrolling game stage, wide landscape roughly 16:9. Camera at human chest height, broad frontal lateral view; quiet traversable leaf-litter ground band along bottom 20 percent, dense forest depth above; substantial trunks and vines but do not cover the whole gameplay ground with giant foreground silhouettes. Preserve the film's restrained olive/gray-green palette and soft overcast daylight, not fantasy teal glow or bright tropical paradise. Fill the image edge to edge, no vignette or frame. This is a new painted environment reconstructed for lateral play from these film references, not a photo collage. One complete background only.",
+  "reference_images": [
+    "predator1-bluray-070.jpg",
+    "predator1-bluray-250.jpg",
+    "game-art-style.png"
+  ],
+  "reference_role": "Inspected film captures identify vegetation, scene mood and topology; game-art-style.png is rendering style only.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-460ffa07-4399-4787-ba80-e43acb5adb77.png",
+  "output": "assets/jungle-background.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "Perspective reconstructed for lateral 2D gameplay.",
+    "Traversable lower ground band extends terrain partly outside the source camera.",
+    "Characters and active props intentionally absent from this static environment layer."
+  ],
+  "file_verification": {
+    "id": "jungle-background",
+    "pixelSize": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "visibleBBoxAlphaGt16": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "96a90cfdaac5b1d1775aeff81ccc7c6b30d4e3d1b5e08b2e28df4d667a07e57e",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": null
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-070.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-250.jpg"
+  ]
+}

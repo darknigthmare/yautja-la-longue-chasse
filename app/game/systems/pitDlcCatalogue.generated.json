@@ -1,0 +1,3183 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "packs": [
+    {
+      "fighterId": "jungle-hunter",
+      "title": "Jungle Hunter — La chaleur de la traque",
+      "sourceWork": "Predator (1987)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/predator",
+        "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/predator",
+          "status": "read",
+          "scope": "Le synopsis officiel confirme Dutch, la jungle terrestre, le camouflage et la chasse sportive."
+        },
+        {
+          "url": "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure",
+          "status": "read",
+          "scope": "Produit officiel NECA utilisé pour l’identité Jungle Hunter, sans valider une nouvelle illustration 1:1."
+        }
+      ],
+      "continuityNote": "Jungle Hunter du film de 1987. La jungle et le chasseur sont attestés ; le bivouac, la jonction et les dimensions ci-dessous sont une recomposition originale. Aucun pays fictif ni clan nouveau n’est attribué au film. Son kit V42 de THE PIT emploie un disque et un combistick : cette adaptation de jeu ne constitue pas son arsenal fidèle du film de 1987.",
+      "intro": "La radio s’est tue. Entre les fougères, trois points rouges cherchent une dernière silhouette.",
+      "ending": "Le feu baisse au bord de la ravine. La piste s’arrête ici, mais la jungle garde ses bruits.",
+      "lore": [
+        "Chasseur du film original, distinct de City Hunter et de Berserker.",
+        "Camouflage, biomask et canon d’épaule appartiennent à son identité ; la boue et la végétation guident l’ambiance sans créer de résistance gratuite."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "bivouac",
+          "name": "Sous-bois du bivouac",
+          "setting": "Jungle humide du film de 1987 ; bivouac militaire déserté adapté au duel.",
+          "visualTheme": "Canopée verte dense, crépuscule chaud, restes de feu et matériel militaire discret ; ligne de sol lisible sous les fougères.",
+          "landmarks": [
+            "Arbre bifurqué en arrière-plan",
+            "Radio et sac abandonnés hors de la ligne de combat",
+            "Feu bas et fumée légère",
+            "Racines qui conduisent vers la ravine"
+          ],
+          "canonicalStatus": "Cadre forestier attesté ; bivouac et composition de l’arène originaux.",
+          "palette": {
+            "sky": "#10241c",
+            "ground": "#34432c",
+            "accent": "#dcad61"
+          },
+          "id": "arena-dlc-jungle-hunter-01",
+          "sector": 0
+        },
+        {
+          "slug": "ravine",
+          "name": "Ravine du piège",
+          "setting": "Creux boueux attenant au sous-bois, inspiré de la confrontation finale.",
+          "visualTheme": "Boue sombre, racines apparentes, tronc suspendu en profondeur et vapeur au ras du sol ; plan de contact continu.",
+          "landmarks": [
+            "Contrebas rocheux",
+            "Tronc retenu au-dessus du décor, hors collision neutre",
+            "Racines contournant une flaque",
+            "Halo orange du bivouac visible à gauche"
+          ],
+          "canonicalStatus": "Motifs du film adaptés ; topographie et passage adjacents proposés pour THE PIT.",
+          "palette": {
+            "sky": "#101c18",
+            "ground": "#413d2b",
+            "accent": "#c49656"
+          },
+          "id": "arena-dlc-jungle-hunter-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "bivouac",
+        "toStage": "ravine",
+        "description": "Le sous-bois descend par une pente de terre ferme jusqu’au replat de la ravine ; racines et lueur du feu restent visibles des deux côtés.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "jungle-hunter-challenge-1",
+          "title": "Première piste",
+          "objective": "Remporter un match complet avec Jungle Hunter.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "jungle-hunter-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "bivouac",
+            "ravine"
+          ],
+          "playerFighterId": "jungle-hunter",
+          "role": "play-fighter"
+        },
+        {
+          "id": "jungle-hunter-challenge-2",
+          "title": "Ouvertures confirmées",
+          "objective": "Remporter le match complet après trois touches de technique confirmées.",
+          "kind": "technique-hits",
+          "target": 3,
+          "cosmeticReward": "jungle-hunter-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "bivouac",
+            "ravine"
+          ],
+          "playerFighterId": "jungle-hunter",
+          "role": "play-fighter"
+        },
+        {
+          "id": "jungle-hunter-challenge-3",
+          "title": "Sans laisser de trace",
+          "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+          "kind": "perfect",
+          "target": 1,
+          "cosmeticReward": "jungle-hunter-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "bivouac",
+            "ravine"
+          ],
+          "playerFighterId": "jungle-hunter",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "jungle-hunter-cosmetic-1",
+        "jungle-hunter-cosmetic-2",
+        "jungle-hunter-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "jungle-hunter-cosmetic-1",
+          "type": "title",
+          "label": "Chaleur invisible",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "jungle-hunter"
+        },
+        {
+          "id": "jungle-hunter-cosmetic-2",
+          "type": "banner",
+          "label": "Canopée de 1987",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "jungle-hunter"
+        },
+        {
+          "id": "jungle-hunter-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Trois points rouges",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "jungle-hunter"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-jungle-hunter",
+      "stageIds": [
+        "arena-dlc-jungle-hunter-01",
+        "arena-dlc-jungle-hunter-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.77,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "7dea1d2fba102db1c26ac3df4ad986fd307da9c1c2aa2bc5d2078cfb49aef7bd",
+      "panoramaSha256": "ce6139b19eea729851c9eb24c7101b2bdb67c650cdf4b4135285fc088a772658",
+      "panoramaBytes": 3265276
+    },
+    {
+      "fighterId": "city-hunter",
+      "title": "City Hunter — Au-dessus de Los Angeles",
+      "sourceWork": "Predator 2 (1990)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/predator-2",
+        "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/predator-2",
+          "status": "read",
+          "scope": "Le synopsis officiel situe la chasse à Los Angeles et identifie Mike Harrigan."
+        },
+        {
+          "url": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+          "status": "read",
+          "scope": "NECA identifie City Hunter et ses accessoires : disque, lance repliée/déployée et lance-filet."
+        }
+      ],
+      "continuityNote": "City Hunter dans Los Angeles. Les toits et accessoires sont inspirés de Predator 2 ; les deux immeubles forment un ensemble original pour le combat latéral, sans adresse inventée présentée comme canon.",
+      "intro": "Les sirènes restent loin en dessous. Sur le toit, le chasseur déploie son disque et attend que sa cible se retourne.",
+      "ending": "Une antenne vibre encore. La chaleur de la ville remonte entre les immeubles tandis que les lumières de police s’éloignent.",
+      "lore": [
+        "City Hunter traque Mike Harrigan dans Predator 2.",
+        "Disque, lance-filet et combistick caractérisent son arsenal ; leur présence décorative ne remplace pas les coups réellement implémentés."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "antennes",
+          "name": "Toit des antennes",
+          "setting": "Toit d’immeuble de Los Angeles, nuit chaude.",
+          "visualTheme": "Briques usées, antennes analogiques, skyline dense sous brume orange ; larges rebords au premier plan.",
+          "landmarks": [
+            "Mât d’antenne haubané",
+            "Porte de cage d’escalier",
+            "Fenêtres éclairées au fond",
+            "Réservoir bas et câbles de service"
+          ],
+          "canonicalStatus": "Ville attestée ; toit, adresse et agencement créés pour le DLC.",
+          "palette": {
+            "sky": "#271b29",
+            "ground": "#403b3e",
+            "accent": "#e89b51"
+          },
+          "id": "arena-dlc-city-hunter-01",
+          "sector": 0
+        },
+        {
+          "slug": "conduites",
+          "name": "Toit des conduites",
+          "setting": "Immeuble technique voisin relié par une passerelle de maintenance.",
+          "visualTheme": "Conduites, ventilateurs métalliques et vapeur bleutée ; mêmes immeubles lointains que le toit précédent.",
+          "landmarks": [
+            "Passerelle métallique commune aux deux scènes",
+            "Batterie de climatisation",
+            "Conduite coudée à hauteur du décor",
+            "Lueur des sirènes réfléchie sur la tôle"
+          ],
+          "canonicalStatus": "Extension originale de la chasse urbaine, non reproduction d’un plan du film.",
+          "palette": {
+            "sky": "#211c2c",
+            "ground": "#3d4145",
+            "accent": "#60bccc"
+          },
+          "id": "arena-dlc-city-hunter-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "antennes",
+        "toStage": "conduites",
+        "description": "Une passerelle de service joint les deux terrasses à la même hauteur ; la perspective de la skyline reste constante.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "city-hunter-challenge-1",
+          "title": "La ville est à moi",
+          "objective": "Remporter un match complet avec City Hunter.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "city-hunter-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "antennes",
+            "conduites"
+          ],
+          "playerFighterId": "city-hunter",
+          "role": "play-fighter"
+        },
+        {
+          "id": "city-hunter-challenge-2",
+          "title": "Pris dans les filets",
+          "objective": "Remporter le match complet avec trois touches de technique confirmées.",
+          "kind": "technique-hits",
+          "target": 3,
+          "cosmeticReward": "city-hunter-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "antennes",
+            "conduites"
+          ],
+          "playerFighterId": "city-hunter",
+          "role": "play-fighter"
+        },
+        {
+          "id": "city-hunter-challenge-3",
+          "title": "Chasse éclair",
+          "objective": "Remporter le match entier en 90 secondes actives de simulation ou moins, toutes manches comprises.",
+          "kind": "time-limit",
+          "target": 90,
+          "cosmeticReward": "city-hunter-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "antennes",
+            "conduites"
+          ],
+          "playerFighterId": "city-hunter",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "city-hunter-cosmetic-1",
+        "city-hunter-cosmetic-2",
+        "city-hunter-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "city-hunter-cosmetic-1",
+          "type": "title",
+          "label": "Traqueur des toits",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "city-hunter"
+        },
+        {
+          "id": "city-hunter-cosmetic-2",
+          "type": "banner",
+          "label": "Nuit de Los Angeles",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "city-hunter"
+        },
+        {
+          "id": "city-hunter-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Disque urbain",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "city-hunter"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-city-hunter",
+      "stageIds": [
+        "arena-dlc-city-hunter-01",
+        "arena-dlc-city-hunter-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.8,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "adc6d820ba8eb9f580e9ba22e5e8d9a77a51312b5478a69939f30ae43bd4f83c",
+      "panoramaSha256": "cb0cfa484df628c711a8b5e2feb2d8b4928ee4554ef9183d06971b2051960a9b",
+      "panoramaBytes": 2294658
+    },
+    {
+      "fighterId": "scar",
+      "title": "Scar — La marque de l’initiation",
+      "sourceWork": "Alien vs. Predator (2004)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/alien-vs-predator"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/alien-vs-predator",
+          "status": "read",
+          "scope": "Le synopsis officiel confirme une pyramide automatisée sous l’Antarctique, le rite d’initiation et l’alliance avec une humaine."
+        }
+      ],
+      "continuityNote": "Scar appartient à la continuité crossover AVP. Pyramide automatisée et initiation sont attestées ; l’autel et la galerie sont des recompositions. Ce parcours ne réécrit pas sa mort ni ne confond Scar avec l’Elder de Bouvetøya.",
+      "intro": "Les murs se déplacent derrière l’initié. Pour gagner sa marque, Scar doit lire la salle aussi vite que son adversaire.",
+      "ending": "La marque demeure sur le masque. Dans la galerie, le dernier mécanisme se referme et rend le temple au silence.",
+      "lore": [
+        "Scar est l’initié de l’AVP de 2004 qui s’allie à l’exploratrice humaine.",
+        "La pyramide sert à une épreuve contre les xénomorphes ; son architecture automatisée précède le parcours créé ici."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "autel",
+          "name": "Autel des initiés",
+          "setting": "Pyramide sous l’Antarctique ; salle cérémonielle recomposée.",
+          "visualTheme": "Pierre sombre, glyphes géométriques, lumière froide du puits et petites flammes latérales ; sol de dalles intact.",
+          "landmarks": [
+            "Autel central reculé pour dégager le duel",
+            "Reliefs de chasse sur les murs",
+            "Puits de lumière vertical",
+            "Rainures des blocs automatisés"
+          ],
+          "canonicalStatus": "Pyramide et rite attestés ; salle précise originale.",
+          "palette": {
+            "sky": "#14212a",
+            "ground": "#424340",
+            "accent": "#b5bd8f"
+          },
+          "id": "arena-dlc-scar-01",
+          "sector": 0
+        },
+        {
+          "slug": "marques",
+          "name": "Galerie des marques",
+          "setting": "Galerie de la même pyramide derrière une ouverture rectangulaire.",
+          "visualTheme": "Passage monumental plus étroit en profondeur, bas-reliefs, torches basses et poussière de pierre.",
+          "landmarks": [
+            "Porte de pierre partagée avec l’autel",
+            "Trois panneaux gravés",
+            "Marches uniquement dans le fond",
+            "Poussière aux joints mobiles"
+          ],
+          "canonicalStatus": "Galerie proposée dans le cadre attesté ; pas de copie 1:1.",
+          "palette": {
+            "sky": "#15252c",
+            "ground": "#464642",
+            "accent": "#7dabad"
+          },
+          "id": "arena-dlc-scar-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "autel",
+        "toStage": "marques",
+        "description": "La porte de l’autel donne sur un palier continu dans la galerie ; les blocs bougent en arrière-plan et ne blessent personne dans le duel neutre.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "scar-challenge-1",
+          "title": "Première marque",
+          "objective": "Remporter un match complet avec Scar.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "scar-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "autel",
+            "marques"
+          ],
+          "playerFighterId": "scar",
+          "role": "play-fighter"
+        },
+        {
+          "id": "scar-challenge-2",
+          "title": "L’épreuve rapprochée",
+          "objective": "Remporter le match complet après deux projections réussies.",
+          "kind": "throws",
+          "target": 2,
+          "cosmeticReward": "scar-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "autel",
+            "marques"
+          ],
+          "playerFighterId": "scar",
+          "role": "play-fighter"
+        },
+        {
+          "id": "scar-challenge-3",
+          "title": "Initiation parfaite",
+          "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+          "kind": "perfect",
+          "target": 1,
+          "cosmeticReward": "scar-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "autel",
+            "marques"
+          ],
+          "playerFighterId": "scar",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "scar-cosmetic-1",
+        "scar-cosmetic-2",
+        "scar-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "scar-cosmetic-1",
+          "type": "title",
+          "label": "Porteur de la marque",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "scar"
+        },
+        {
+          "id": "scar-cosmetic-2",
+          "type": "banner",
+          "label": "Pierre de l’initiation",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "scar"
+        },
+        {
+          "id": "scar-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Marque de Scar",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "scar"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-scar",
+      "stageIds": [
+        "arena-dlc-scar-01",
+        "arena-dlc-scar-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.82,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "0a642b00b6e66d3b21e98d1bd1aad5736808213a374d4389c2cc2f17d5a1d53d",
+      "panoramaSha256": "b13d97ddffff0c4b0b5b943d0cae46e027cc1c1985d68bd01654e0ca93d42ccd",
+      "panoramaBytes": 2757483
+    },
+    {
+      "fighterId": "celtic",
+      "title": "Celtic — Le poids de l’épreuve",
+      "sourceWork": "Alien vs. Predator (2004)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/alien-vs-predator"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/alien-vs-predator",
+          "status": "read",
+          "scope": "Le synopsis officiel confirme une pyramide automatisée sous l’Antarctique, le rite d’initiation et l’alliance avec une humaine."
+        }
+      ],
+      "continuityNote": "Celtic de l’AVP de 2004, distinct d’une tribu humaine celtique et de Witch. La salle du duel évoque son affrontement dans la pyramide ; le seuil adjacent est une proposition originale.",
+      "intro": "Un grondement traverse les dalles. Celtic verrouille sa garde devant la porte qui vient de s’ouvrir.",
+      "ending": "Les blocs s’immobilisent autour de la salle. Les traces du duel restent sur la pierre, sans ajouter une victoire au récit du film.",
+      "lore": [
+        "Celtic est l’un des trois jeunes chasseurs envoyés dans la pyramide.",
+        "Sa masse, son biomask très dessiné et son style de corps à corps restent distincts de Scar."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "duel",
+          "name": "Salle du duel",
+          "setting": "Salle basse de la pyramide antarctique, inspirée du combat de Celtic.",
+          "visualTheme": "Pierre grise, colonnes massives, brume froide et petits reflets acides verts sur le décor, sans hazard automatique.",
+          "landmarks": [
+            "Piliers carrés rapprochés",
+            "Mur marqué par les impacts",
+            "Bloc d’autel brisé en profondeur",
+            "Large zone centrale libre"
+          ],
+          "canonicalStatus": "Séquence de combat du film évoquée ; proportions et assemblage originaux.",
+          "palette": {
+            "sky": "#172027",
+            "ground": "#3f403b",
+            "accent": "#b6b27b"
+          },
+          "id": "arena-dlc-celtic-01",
+          "sector": 0
+        },
+        {
+          "slug": "blocs",
+          "name": "Seuil des blocs mobiles",
+          "setting": "Corridor adjacent de la même structure automatisée.",
+          "visualTheme": "Répétition de blocs coulissants, interstices orangés et plafond bas ; porte conservée au bord gauche.",
+          "landmarks": [
+            "Paire de blocs encastrés",
+            "Lignes de glissement sur le sol",
+            "Portique identique à celui de la salle du duel",
+            "Relief de chasseur au fond"
+          ],
+          "canonicalStatus": "Secteur original cohérent avec la pyramide automatisée attestée.",
+          "palette": {
+            "sky": "#221d18",
+            "ground": "#4a4538",
+            "accent": "#c89555"
+          },
+          "id": "arena-dlc-celtic-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "duel",
+        "toStage": "blocs",
+        "description": "Le couloir est visible depuis la salle du duel à travers un grand portique ; la bande de combat passe entre les mécanismes.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "celtic-challenge-1",
+          "title": "Force de l’initié",
+          "objective": "Remporter un match complet avec Celtic.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "celtic-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "duel",
+            "blocs"
+          ],
+          "playerFighterId": "celtic",
+          "role": "play-fighter"
+        },
+        {
+          "id": "celtic-challenge-2",
+          "title": "Aucune prise ne cède",
+          "objective": "Remporter le match complet après trois projections réussies.",
+          "kind": "throws",
+          "target": 3,
+          "cosmeticReward": "celtic-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "duel",
+            "blocs"
+          ],
+          "playerFighterId": "celtic",
+          "role": "play-fighter"
+        },
+        {
+          "id": "celtic-challenge-3",
+          "title": "Pression continue",
+          "objective": "Remporter le match entier en 85 secondes actives de simulation ou moins, toutes manches comprises.",
+          "kind": "time-limit",
+          "target": 85,
+          "cosmeticReward": "celtic-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "duel",
+            "blocs"
+          ],
+          "playerFighterId": "celtic",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "celtic-cosmetic-1",
+        "celtic-cosmetic-2",
+        "celtic-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "celtic-cosmetic-1",
+          "type": "title",
+          "label": "Briseur de garde",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "celtic"
+        },
+        {
+          "id": "celtic-cosmetic-2",
+          "type": "banner",
+          "label": "Pierre sous pression",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "celtic"
+        },
+        {
+          "id": "celtic-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Masque de Celtic",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "celtic"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-celtic",
+      "stageIds": [
+        "arena-dlc-celtic-01",
+        "arena-dlc-celtic-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.78,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "61ab698b4c3043e2aafef16b67bd2fd1e613d3cf2ba1bf049c5d8a64f18e548b",
+      "panoramaSha256": "35a4d0252118dd17830a90a5c8cd8c50deca333926072becf9c7416da747335d",
+      "panoramaBytes": 2639918
+    },
+    {
+      "fighterId": "wolf",
+      "title": "Wolf — Les traces du nettoyeur",
+      "sourceWork": "Aliens vs. Predator: Requiem (2007)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem",
+          "status": "read",
+          "scope": "Fiche officielle de l’œuvre ; elle ne décrit pas le plan des égouts de Gunnison."
+        }
+      ],
+      "continuityNote": "Wolf est le vétéran nettoyeur de Requiem. Gunnison et les égouts sont le cadre du film ; les deux pièces techniques et leur raccord sont proposés. La fiche officielle consultée n’établit pas un plan d’égouts exact.",
+      "intro": "Une traînée acide traverse le béton. Wolf suit sa lumière jusqu’à une porte de maintenance ouverte de l’intérieur.",
+      "ending": "Le passage est dégagé. Wolf reprend sa mission tandis que l’eau emporte les dernières traces du combat.",
+      "lore": [
+        "Wolf intervient pour contenir les conséquences de l’infestation.",
+        "Son fouet, ses doubles canons et son matériel de nettoyage font partie de son identité ; aucun effet de décor ne vaut une attaque non implémentée."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "collecteur",
+          "name": "Collecteur de Gunnison",
+          "setting": "Égouts de Gunnison ; collecteur recomposé pour le duel.",
+          "visualTheme": "Béton courbe mouillé, eau noire au fond, lampes de maintenance froides ; coursive de combat sèche.",
+          "landmarks": [
+            "Grande conduite circulaire",
+            "Grille rouillée",
+            "Traces d’acide uniquement visuelles",
+            "Échelle dans le fond inaccessible"
+          ],
+          "canonicalStatus": "Cadre du film adapté ; topographie originale.",
+          "palette": {
+            "sky": "#0f2023",
+            "ground": "#354445",
+            "accent": "#74bbc0"
+          },
+          "id": "arena-dlc-wolf-01",
+          "sector": 0
+        },
+        {
+          "slug": "vannes",
+          "name": "Chambre des vannes",
+          "setting": "Pièce de maintenance contiguë au collecteur.",
+          "visualTheme": "Volants de vannes rouges, tuyaux lourds, drains et éclairage de secours ; même niveau de coursive.",
+          "landmarks": [
+            "Deux volants rouges",
+            "Pompe industrielle basse",
+            "Trappe commune au collecteur",
+            "Éclaboussures derrière le garde-corps"
+          ],
+          "canonicalStatus": "Pièce originale liée aux égouts, sans provenance de plan cinématographique revendiquée.",
+          "palette": {
+            "sky": "#131d21",
+            "ground": "#3c4546",
+            "accent": "#ca694e"
+          },
+          "id": "arena-dlc-wolf-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "collecteur",
+        "toStage": "vannes",
+        "description": "Une coursive traverse une porte étanche entre le collecteur et les vannes ; l’eau reste sous le niveau praticable dans les deux scènes.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "wolf-challenge-1",
+          "title": "Zone contenue",
+          "objective": "Remporter un match complet avec Wolf.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "wolf-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "collecteur",
+            "vannes"
+          ],
+          "playerFighterId": "wolf",
+          "role": "play-fighter"
+        },
+        {
+          "id": "wolf-challenge-2",
+          "title": "Précision du nettoyeur",
+          "objective": "Remporter le match complet après quatre touches de technique confirmées.",
+          "kind": "technique-hits",
+          "target": 4,
+          "cosmeticReward": "wolf-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "collecteur",
+            "vannes"
+          ],
+          "playerFighterId": "wolf",
+          "role": "play-fighter"
+        },
+        {
+          "id": "wolf-challenge-3",
+          "title": "Intervention rapide",
+          "objective": "Remporter le match entier en 85 secondes actives de simulation ou moins, toutes manches comprises.",
+          "kind": "time-limit",
+          "target": 85,
+          "cosmeticReward": "wolf-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "collecteur",
+            "vannes"
+          ],
+          "playerFighterId": "wolf",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "wolf-cosmetic-1",
+        "wolf-cosmetic-2",
+        "wolf-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "wolf-cosmetic-1",
+          "type": "title",
+          "label": "Nettoyeur vétéran",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "wolf"
+        },
+        {
+          "id": "wolf-cosmetic-2",
+          "type": "banner",
+          "label": "Gunnison sous la pluie",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "wolf"
+        },
+        {
+          "id": "wolf-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Trace effacée",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "wolf"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-wolf",
+      "stageIds": [
+        "arena-dlc-wolf-01",
+        "arena-dlc-wolf-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.72,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "534604ef3b4890b53dc5e10f988b1f712c60b90c25689ebb5a9db4db0f3b5382",
+      "panoramaSha256": "d17edb5670bdd343cf49db960420dacd1c1b3a15d9d670862a97cc6c4c2c374e",
+      "panoramaBytes": 2599048
+    },
+    {
+      "fighterId": "feral-hunter",
+      "title": "Feral — La lisière des proies",
+      "sourceWork": "Prey (2022)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/prey"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/prey",
+          "status": "read",
+          "scope": "Le synopsis officiel confirme Naru, la nation comanche, les Grandes Plaines et l’arsenal avancé du chasseur. Galerie officielle avec bouclier et forêt."
+        }
+      ],
+      "continuityNote": "Feral est le chasseur de Prey, dans le cadre comanche du début du XVIIIe siècle. La clairière des trappeurs et le bourbier évoquent des séquences du film ; leur proximité est recomposée pour le duel. Les Comanches ne sont pas traités comme un décor hostile générique.",
+      "intro": "La fumée masque les troncs morts. Le chasseur avance sur une piste qui disparaît dans la boue.",
+      "ending": "Les branches cessent de trembler. Au bord du bourbier, le vainqueur reprend sa route et la terre referme les empreintes.",
+      "lore": [
+        "Naru, guerrière comanche, affronte ce chasseur dans Prey.",
+        "Le masque osseux et le bouclier distinguent Feral des chasseurs des films de 1987 et 1990."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "trappeurs",
+          "name": "Clairière des trappeurs",
+          "setting": "Terrain boisé enfumé inspiré de la confrontation avec les trappeurs.",
+          "visualTheme": "Troncs morts, fumée grise, équipement colonial abandonné et lumière solaire froide ; boue praticable au premier plan.",
+          "landmarks": [
+            "Piquets et cordes abandonnés",
+            "Tronc sectionné",
+            "Tissu d’un abri bas",
+            "Fumée filtrant entre les arbres"
+          ],
+          "canonicalStatus": "Motifs du film adaptés ; agencement original.",
+          "palette": {
+            "sky": "#282d28",
+            "ground": "#5a513a",
+            "accent": "#cbb784"
+          },
+          "id": "arena-dlc-feral-hunter-01",
+          "sector": 0
+        },
+        {
+          "slug": "bourbier",
+          "name": "Lisière du bourbier",
+          "setting": "Bord ferme d’une zone boueuse reliée à la clairière par les racines.",
+          "visualTheme": "Mares sombres et racines épaisses, reflets cuivrés, branchages au premier plan ; pas d’enlisement aléatoire en duel.",
+          "landmarks": [
+            "Grande racine arquée",
+            "Vase profonde en arrière-plan",
+            "Souche renversée",
+            "Mousse et roseaux au bord du passage"
+          ],
+          "canonicalStatus": "Bourbier du récit évoqué ; bord praticable et connexion créés pour THE PIT.",
+          "palette": {
+            "sky": "#1d2c24",
+            "ground": "#4b4130",
+            "accent": "#af9961"
+          },
+          "id": "arena-dlc-feral-hunter-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "trappeurs",
+        "toStage": "bourbier",
+        "description": "Un replat de racines relie les deux zones au-dessus de la vase ; la fumée se dissipe progressivement, sans téléportation géographique revendiquée.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "feral-hunter-challenge-1",
+          "title": "Sur la piste",
+          "objective": "Remporter un match complet avec Feral.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "feral-hunter-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "trappeurs",
+            "bourbier"
+          ],
+          "playerFighterId": "feral-hunter",
+          "role": "play-fighter"
+        },
+        {
+          "id": "feral-hunter-challenge-2",
+          "title": "L’élan du chasseur",
+          "objective": "Remporter le match complet après deux projections réussies.",
+          "kind": "throws",
+          "target": 2,
+          "cosmeticReward": "feral-hunter-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "trappeurs",
+            "bourbier"
+          ],
+          "playerFighterId": "feral-hunter",
+          "role": "play-fighter"
+        },
+        {
+          "id": "feral-hunter-challenge-3",
+          "title": "Chasse fulgurante",
+          "objective": "Remporter le match entier en 80 secondes actives de simulation ou moins, toutes manches comprises.",
+          "kind": "time-limit",
+          "target": 80,
+          "cosmeticReward": "feral-hunter-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "trappeurs",
+            "bourbier"
+          ],
+          "playerFighterId": "feral-hunter",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "feral-hunter-cosmetic-1",
+        "feral-hunter-cosmetic-2",
+        "feral-hunter-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "feral-hunter-cosmetic-1",
+          "type": "title",
+          "label": "Lisière des proies",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "feral-hunter"
+        },
+        {
+          "id": "feral-hunter-cosmetic-2",
+          "type": "banner",
+          "label": "Brume des Grandes Plaines",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "feral-hunter"
+        },
+        {
+          "id": "feral-hunter-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Os du chasseur",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "feral-hunter"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-feral-hunter",
+      "stageIds": [
+        "arena-dlc-feral-hunter-01",
+        "arena-dlc-feral-hunter-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.78,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "9c9f34f41b8118730c7f935ef6b7d27ec7f251f497f37768ccf54ff627bc73db",
+      "panoramaSha256": "f70b1ecbfb18214e219ca81f135341144b392b3c14e14cbeb99e9fd246c5c89e",
+      "panoramaBytes": 3143855
+    },
+    {
+      "fighterId": "berserker",
+      "title": "Berserker — Le camp des prédateurs",
+      "sourceWork": "Predators (2010)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/predators"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/predators",
+          "status": "read",
+          "scope": "Le synopsis officiel confirme la planète extraterrestre, le groupe de guerriers humains et une nouvelle lignée de chasseurs."
+        }
+      ],
+      "continuityNote": "Berserker / Mr. Black de Predators. Le camp, les trophées et le moyen de départ extraterrestre évoquent le film ; leur géométrie est originale. L’exhibition n’ajoute pas une survie canonique au personnage.",
+      "intro": "Les feux éclairent les poteaux du camp. Mr. Black quitte la pénombre lorsque le duel s’approche de la navette.",
+      "ending": "Le camp retrouve son silence. Dans l’aire voisine, les voyants du vaisseau restent les seuls témoins du passage.",
+      "lore": [
+        "Berserker est l’un des chasseurs de la planète-réserve de Predators.",
+        "La mâchoire portée sur le masque permet de le distinguer de Falconer et Tracker."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "camp",
+          "name": "Camp des trophées",
+          "setting": "Planète-réserve ; camp de chasse inspiré de Predators.",
+          "visualTheme": "Poteaux irréguliers, restes d’un feu, trophées secs reculés et arbres noueux sous un ciel nocturne.",
+          "landmarks": [
+            "Poteau de captivité vide",
+            "Cercle de cendres",
+            "Râteliers de prises hors ligne jouable",
+            "Racines noires à la limite du camp"
+          ],
+          "canonicalStatus": "Camp du film évoqué ; disposition et dimensions originales.",
+          "palette": {
+            "sky": "#241b17",
+            "ground": "#4b3c29",
+            "accent": "#df8046"
+          },
+          "id": "arena-dlc-berserker-01",
+          "sector": 0
+        },
+        {
+          "slug": "navette",
+          "name": "Aire de la navette",
+          "setting": "Zone dégagée adjacente au camp pour un appareil de chasse.",
+          "visualTheme": "Coque extraterrestre basse, lumières ambrées, rampe fermée en profondeur et végétation écrasée.",
+          "landmarks": [
+            "Coque courbe en arrière-plan",
+            "Train d’appui massif",
+            "Balise au sol",
+            "Lueur du camp visible à gauche"
+          ],
+          "canonicalStatus": "Élément du film adapté ; aire attenante conçue pour le DLC.",
+          "palette": {
+            "sky": "#151c24",
+            "ground": "#424139",
+            "accent": "#e1a055"
+          },
+          "id": "arena-dlc-berserker-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "camp",
+        "toStage": "navette",
+        "description": "Le camp s’ouvre directement sur une aire dégagée ; le même poteau et la même lisière font repère dans la zone de raccord.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "berserker-challenge-1",
+          "title": "Maître du camp",
+          "objective": "Remporter un match complet avec Berserker.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "berserker-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "camp",
+            "navette"
+          ],
+          "playerFighterId": "berserker",
+          "role": "play-fighter"
+        },
+        {
+          "id": "berserker-challenge-2",
+          "title": "Briser la résistance",
+          "objective": "Remporter le match complet après trois projections réussies.",
+          "kind": "throws",
+          "target": 3,
+          "cosmeticReward": "berserker-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "camp",
+            "navette"
+          ],
+          "playerFighterId": "berserker",
+          "role": "play-fighter"
+        },
+        {
+          "id": "berserker-challenge-3",
+          "title": "Aucune seconde perdue",
+          "objective": "Remporter le match entier en 80 secondes actives de simulation ou moins, toutes manches comprises.",
+          "kind": "time-limit",
+          "target": 80,
+          "cosmeticReward": "berserker-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "camp",
+            "navette"
+          ],
+          "playerFighterId": "berserker",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "berserker-cosmetic-1",
+        "berserker-cosmetic-2",
+        "berserker-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "berserker-cosmetic-1",
+          "type": "title",
+          "label": "Maître de la réserve",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "berserker"
+        },
+        {
+          "id": "berserker-cosmetic-2",
+          "type": "banner",
+          "label": "Feux de Mr. Black",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "berserker"
+        },
+        {
+          "id": "berserker-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Mâchoire noire",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "berserker"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-berserker",
+      "stageIds": [
+        "arena-dlc-berserker-01",
+        "arena-dlc-berserker-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.8,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "e1d095fc0743db0a071b87e9bd2508c1603226f4cfa0429108c712e8b234b142",
+      "panoramaSha256": "c1a0f52699b82da964b875c4d69f26d428ff60530639fb7e0f709a74f204cf05",
+      "panoramaBytes": 2990238
+    },
+    {
+      "fighterId": "falconer",
+      "title": "Falconer — Les herbes du dernier duel",
+      "sourceWork": "Predators (2010)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/predators",
+        "https://store.necaonline.com/blogs/news/closer-look-predators-series-7-camo-cloaked-falconer-predator-action-figure"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/predators",
+          "status": "read",
+          "scope": "Le synopsis officiel confirme la planète extraterrestre, le groupe de guerriers humains et une nouvelle lignée de chasseurs."
+        },
+        {
+          "url": "https://store.necaonline.com/blogs/news/closer-look-predators-series-7-camo-cloaked-falconer-predator-action-figure",
+          "status": "read",
+          "scope": "NECA confirme Falconer dans Predators (2010) et l’accessoire oiseau mécanique."
+        }
+      ],
+      "continuityNote": "Falconer du film de 2010. La prairie rappelle son duel ; la lisière de guet est un prolongement original. Son appareil de reconnaissance est mécanique, pas un animal magique ni un système de vol du personnage.",
+      "intro": "Le drone replie ses ailes. Dans les herbes, Falconer laisse venir son adversaire à portée de lame.",
+      "ending": "Les hautes herbes se redressent derrière les combattants. Le drone reprend son balayage au-dessus de la lisière.",
+      "lore": [
+        "Falconer est distinct du pisteur Tracker et de Berserker.",
+        "L’accessoire volant est documenté par NECA ; les défis portent sur la technique du jeu, sans promettre un nouveau contrôle de drone."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "prairie",
+          "name": "Prairie du duel",
+          "setting": "Clairière de hautes herbes sur la planète-réserve.",
+          "visualTheme": "Nuit bleue, herbes argentées, ligne de forêt lointaine et grande ouverture sur le ciel ; herbe basse sur le plan praticable.",
+          "landmarks": [
+            "Hautes herbes en arrière-plan",
+            "Souche basse à gauche",
+            "Lumière de lune oblique",
+            "Lisière sombre en arc"
+          ],
+          "canonicalStatus": "Prairie du film évoquée ; scène recomposée pour la lisibilité.",
+          "palette": {
+            "sky": "#142333",
+            "ground": "#46524b",
+            "accent": "#a6c8bf"
+          },
+          "id": "arena-dlc-falconer-01",
+          "sector": 0
+        },
+        {
+          "slug": "guetteur",
+          "name": "Lisière du guetteur",
+          "setting": "Lisière attenante à la prairie, zone originale de reconnaissance.",
+          "visualTheme": "Tronc incliné, branches plus denses, reflets métalliques discrets d’un drone posé et herbes identiques.",
+          "landmarks": [
+            "Tronc incliné hors collision",
+            "Drone mécanique posé en profondeur",
+            "Racines apparentes",
+            "Ouverture sur la prairie à gauche"
+          ],
+          "canonicalStatus": "Lieu original attaché à la prairie ; pas de point de guet canonique nommé.",
+          "palette": {
+            "sky": "#112322",
+            "ground": "#3a4b3d",
+            "accent": "#88b9af"
+          },
+          "id": "arena-dlc-falconer-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "prairie",
+        "toStage": "guetteur",
+        "description": "La prairie devient progressivement un sous-bois sans rupture de sol ; son horizon reste visible depuis le bord de la lisière.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "falconer-challenge-1",
+          "title": "Accepter le duel",
+          "objective": "Remporter un match complet avec Falconer.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "falconer-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "prairie",
+            "guetteur"
+          ],
+          "playerFighterId": "falconer",
+          "role": "play-fighter"
+        },
+        {
+          "id": "falconer-challenge-2",
+          "title": "Fermer la distance",
+          "objective": "Remporter le match complet après deux projections réussies.",
+          "kind": "throws",
+          "target": 2,
+          "cosmeticReward": "falconer-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "prairie",
+            "guetteur"
+          ],
+          "playerFighterId": "falconer",
+          "role": "play-fighter"
+        },
+        {
+          "id": "falconer-challenge-3",
+          "title": "Une seule ouverture",
+          "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+          "kind": "perfect",
+          "target": 1,
+          "cosmeticReward": "falconer-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "prairie",
+            "guetteur"
+          ],
+          "playerFighterId": "falconer",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "falconer-cosmetic-1",
+        "falconer-cosmetic-2",
+        "falconer-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "falconer-cosmetic-1",
+          "type": "title",
+          "label": "Veilleur des herbes",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "falconer"
+        },
+        {
+          "id": "falconer-cosmetic-2",
+          "type": "banner",
+          "label": "Clairière sous la lune",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "falconer"
+        },
+        {
+          "id": "falconer-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Aile du guetteur",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "falconer"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-falconer",
+      "stageIds": [
+        "arena-dlc-falconer-01",
+        "arena-dlc-falconer-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.8,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "5eddabcf32b10e143a0aa56800ad87689895cf8a979f663e9240a9bc98a3d40d",
+      "panoramaSha256": "8b2e09ad382b7623ff2ab3ee0a35da41916ac66592a5e9b1b74f1b38f1f356f8",
+      "panoramaBytes": 2698587
+    },
+    {
+      "fighterId": "scarface",
+      "title": "Scarface — Les hauteurs de Neonopolis",
+      "sourceWork": "Predator: Concrete Jungle (2005)",
+      "sourceUrls": [
+        "https://www.facebook.com/necaofficial/photos/take-a-closer-look-at-the-upcoming-ultimate-scarface-predator-video-game-appeara/1266411263421256/",
+        "https://necaonline.com/2016/11/closer-look-video-game-appearance-ultimate-scarface-predator/",
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-concrete-jungle-stone-heart-predator"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.facebook.com/necaofficial/photos/take-a-closer-look-at-the-upcoming-ultimate-scarface-predator-video-game-appeara/1266411263421256/",
+          "status": "read",
+          "scope": "Publication du compte NECA officiel confirmant la figurine Ultimate Scarface et son apparence de jeu vidéo ; ne fournit pas un relevé de niveau."
+        },
+        {
+          "url": "https://necaonline.com/2016/11/closer-look-video-game-appearance-ultimate-scarface-predator/",
+          "status": "unavailable",
+          "scope": "URL officielle présente dans le catalogue du projet ; réponse 403 pendant cette passe."
+        },
+        {
+          "url": "https://store.necaonline.com/products/predator-7-scale-action-figure-concrete-jungle-stone-heart-predator",
+          "status": "read",
+          "scope": "NECA confirme Concrete Jungle (2005), la capture par Borgia Industries, les augmentations et le conditionnement de Stone Heart en cyborg."
+        }
+      ],
+      "continuityNote": "Scarface de Concrete Jungle, distinct du gangster humain du même surnom. Neonopolis et Borgia sont l’ancrage du jeu source ; les deux terrasses sont nouvelles. La fiche NECA détaillée a renvoyé 403 : aucune reproduction précise des niveaux de 2005 n’est certifiée.",
+      "intro": "Les enseignes éclairent une technologie qui n’aurait jamais dû rester ici. Scarface remonte la piste jusqu’aux installations Borgia.",
+      "ending": "La passerelle se vide. Sur les tours, les néons continuent de brûler au-dessus d’une dette qui reste à régler.",
+      "lore": [
+        "Scarface est le protagoniste de Concrete Jungle ; l’identité du roster reprend sa présentation de jeu vidéo.",
+        "Borgia Industries est liée aux expériences sur les chasseurs, confirmé par la fiche officielle de Stone Heart ; le laboratoire et les toits précis sont une proposition de level design."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "neonopolis",
+          "name": "Toit de Neonopolis",
+          "setting": "Quartier vertical de Neonopolis ; terrasse de service originale.",
+          "visualTheme": "Ville dense au néon magenta et cyan, béton sale, enseignes industrielles, conduits et verrières distantes.",
+          "landmarks": [
+            "Enseigne verticale sans publicité réelle",
+            "Ventilateurs en retrait",
+            "Tour Borgia au fond",
+            "Porte de maintenance armée de renforts"
+          ],
+          "canonicalStatus": "Ville du jeu source ; toit précis original, non relevé 1:1.",
+          "palette": {
+            "sky": "#201a32",
+            "ground": "#3c3c46",
+            "accent": "#d26fc1"
+          },
+          "id": "arena-dlc-scarface-01",
+          "sector": 0
+        },
+        {
+          "slug": "borgia",
+          "name": "Passerelle Borgia",
+          "setting": "Passerelle industrielle adossée aux installations Borgia.",
+          "visualTheme": "Acier gris, conduites de transfert, voyants rouges et baie technique ; skyline identique à la scène précédente.",
+          "landmarks": [
+            "Portique industriel Borgia",
+            "Câbles regroupés sur le côté",
+            "Conteneur de matériel confisqué fermé",
+            "Accès au toit visible dans le raccord"
+          ],
+          "canonicalStatus": "Installation originale rattachée à Borgia ; pas de salle nommée inventée comme canon.",
+          "palette": {
+            "sky": "#18232d",
+            "ground": "#3a414c",
+            "accent": "#e17856"
+          },
+          "id": "arena-dlc-scarface-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "neonopolis",
+        "toStage": "borgia",
+        "description": "Une terrasse d’entretien devient une passerelle fixée à la même tour ; les garde-corps et conduites traversent la jonction.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "scarface-challenge-1",
+          "title": "Retour sur les hauteurs",
+          "objective": "Remporter un match complet avec Scarface.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "scarface-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "neonopolis",
+            "borgia"
+          ],
+          "playerFighterId": "scarface",
+          "role": "play-fighter"
+        },
+        {
+          "id": "scarface-challenge-2",
+          "title": "Récupération décisive",
+          "objective": "Remporter le match complet après trois contres de technique confirmés.",
+          "kind": "parries",
+          "target": 3,
+          "cosmeticReward": "scarface-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "neonopolis",
+            "borgia"
+          ],
+          "playerFighterId": "scarface",
+          "role": "play-fighter"
+        },
+        {
+          "id": "scarface-challenge-3",
+          "title": "Personne sur le chemin",
+          "objective": "Remporter le match entier en 90 secondes actives de simulation ou moins, toutes manches comprises.",
+          "kind": "time-limit",
+          "target": 90,
+          "cosmeticReward": "scarface-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "neonopolis",
+            "borgia"
+          ],
+          "playerFighterId": "scarface",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "scarface-cosmetic-1",
+        "scarface-cosmetic-2",
+        "scarface-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "scarface-cosmetic-1",
+          "type": "title",
+          "label": "Dette de Neonopolis",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "scarface"
+        },
+        {
+          "id": "scarface-cosmetic-2",
+          "type": "banner",
+          "label": "Néons de l’exil",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "scarface"
+        },
+        {
+          "id": "scarface-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Cicatrice du vétéran",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "scarface"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-scarface",
+      "stageIds": [
+        "arena-dlc-scarface-01",
+        "arena-dlc-scarface-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.8,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "3e4d29275e375375ba686e5905bfb12566ce753b662453261c44d7ddd7546be4",
+      "panoramaSha256": "03841b5c1993418e110dbc799a639117c5c498a53ed161b5d872eebfda62a08c",
+      "panoramaBytes": 2529802
+    },
+    {
+      "fighterId": "valkyrie",
+      "title": "Valkyrie — Les rivages de la gloire",
+      "sourceWork": "Predator: Hunting Grounds — Valkyrie DLC",
+      "sourceUrls": [
+        "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/",
+          "status": "read",
+          "scope": "Article de Lucas Pederson, IllFonic : Valkyrie est liée aux raids nordiques et porte un marteau nordique à deux mains."
+        }
+      ],
+      "continuityNote": "La biographie officielle d’IllFonic lie Valkyrie aux guerriers nordiques et à un marteau à deux mains. Les deux lieux sont entièrement originaux d’après cette biographie, pas des cartes officielles de Hunting Grounds. Le kit actuel de THE PIT à lance reste une adaptation et ne doit pas être présenté comme son arsenal canonique.",
+      "intro": "Les boucliers frappent les pieux du rivage. Valkyrie vient éprouver ceux qui ont voulu transformer une chasse en légende.",
+      "ending": "Le vent traverse le hall ouvert. Le dernier duel a laissé son emblème parmi les boucliers, sans accorder de pouvoir aux morts.",
+      "lore": [
+        "Valkyrie est une classe féminine officielle de Hunting Grounds.",
+        "IllFonic la décrit comme une guerrière envoyée après les affrontements entre Yautja et Nordiques ; son arme officielle est le Norse Hammer.",
+        "Le Valhalla appartient à l’interprétation légendaire nordique de sa biographie, pas à une magie ajoutée au gameplay."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "greve",
+          "name": "Grève des drakkars",
+          "setting": "Rivage nordique original, époque des raids évoqués par la biographie.",
+          "visualTheme": "Galets mouillés, coques de navires nordiques tirées sur la rive, brume froide et ciel gris ; aucun décor mythologique littéral.",
+          "landmarks": [
+            "Proue de drakkar en retrait",
+            "Boucliers ronds empilés",
+            "Poteaux d’amarrage et cordages",
+            "Sentier en madriers menant au hall"
+          ],
+          "canonicalStatus": "Création originale fondée sur la biographie officielle ; aucun lieu nordique précis attesté.",
+          "palette": {
+            "sky": "#203341",
+            "ground": "#4b5553",
+            "accent": "#a5c8ce"
+          },
+          "id": "arena-dlc-valkyrie-01",
+          "sector": 0
+        },
+        {
+          "slug": "hall",
+          "name": "Parvis du grand hall",
+          "setting": "Parvis d’un hall de bois relié à la grève par le même chemin.",
+          "visualTheme": "Poutres sombres, torchères, toit de bois et boucliers ; chaleur orange sur fond froid, entrée en profondeur.",
+          "landmarks": [
+            "Grand porche de bois",
+            "Marteau nordique déposé en décor secondaire",
+            "Banc de rassemblement",
+            "Traces humides de la grève sur les madriers"
+          ],
+          "canonicalStatus": "Lieu et décoration originaux ; le marteau rappelle un équipement officiel.",
+          "palette": {
+            "sky": "#273039",
+            "ground": "#564a3c",
+            "accent": "#d4ad67"
+          },
+          "id": "arena-dlc-valkyrie-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "greve",
+        "toStage": "hall",
+        "description": "La grève monte doucement vers un parvis au même axe ; un chemin de madriers et les poteaux de cordage assurent le raccord.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "valkyrie-challenge-1",
+          "title": "Épreuve du rivage",
+          "objective": "Remporter un match complet avec Valkyrie.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "valkyrie-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "greve",
+            "hall"
+          ],
+          "playerFighterId": "valkyrie",
+          "role": "play-fighter"
+        },
+        {
+          "id": "valkyrie-challenge-2",
+          "title": "Tenir le passage",
+          "objective": "Remporter le match complet après trois touches de technique confirmées.",
+          "kind": "technique-hits",
+          "target": 3,
+          "cosmeticReward": "valkyrie-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "greve",
+            "hall"
+          ],
+          "playerFighterId": "valkyrie",
+          "role": "play-fighter"
+        },
+        {
+          "id": "valkyrie-challenge-3",
+          "title": "Gloire sans faille",
+          "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+          "kind": "perfect",
+          "target": 1,
+          "cosmeticReward": "valkyrie-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "greve",
+            "hall"
+          ],
+          "playerFighterId": "valkyrie",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "valkyrie-cosmetic-1",
+        "valkyrie-cosmetic-2",
+        "valkyrie-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "valkyrie-cosmetic-1",
+          "type": "title",
+          "label": "Épreuve des rivages",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "valkyrie"
+        },
+        {
+          "id": "valkyrie-cosmetic-2",
+          "type": "banner",
+          "label": "Bois et tempête",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "valkyrie"
+        },
+        {
+          "id": "valkyrie-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Bouclier du Nord",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "valkyrie"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-valkyrie",
+      "stageIds": [
+        "arena-dlc-valkyrie-01",
+        "arena-dlc-valkyrie-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.79,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "4af7789fa948ab37899dce523711fd25c8e39c98c919a606e3891ee0a671df59",
+      "panoramaSha256": "4bcb893092114bd08e519c35cc87c86fce15589434acad4957eb5a6c69bd57d4",
+      "panoramaBytes": 2998666
+    },
+    {
+      "fighterId": "witch",
+      "title": "Witch — Les pierres de Britannia",
+      "sourceWork": "Predator: Hunting Grounds — Witch DLC (2025)",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+          "status": "read",
+          "scope": "Annonce CommunityTeam du 24 avril 2025 : Britannia antique, bandes celtiques, armure adaptée avec os/peaux et drones jetables. Seul le message officiel fait référence."
+        }
+      ],
+      "continuityNote": "Witch est la Scout de Britannia antique décrite par IllFonic : os, peaux et drones jetables. Les mégalithes et le camp sont des créations originales. Ils n’en font ni une sorcière surnaturelle ni le Celtic d’AVP. La technique actuelle du roster reste une adaptation ; le pack ne prouve pas l’existence d’un système de drones jouables.",
+      "intro": "Un éclat métallique s’efface au-dessus des pierres. Witch suit le repérage de son drone jusqu’à la lisière où les guerriers se regroupent.",
+      "ending": "Les pas se perdent entre les menhirs. Le drone replie sa veille, et la clairière retrouve le bruit du vent dans les peaux tendues.",
+      "lore": [
+        "L’annonce officielle situe sa chasse dans l’ancienne Britannia et décrit son observation de bandes guerrières celtiques.",
+        "Elle remplace des pièces métalliques de son armure par de l’os et des peaux.",
+        "Ses drones sont des appareils Yautja de reconnaissance jetables, pas des familiers magiques."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "megalithes",
+          "name": "Sentier des mégalithes",
+          "setting": "Forêt de Britannia antique ; chemin de pierres levées original.",
+          "visualTheme": "Mégalithes moussus, fougères et bois humide sous un ciel blanc ; petits reflets de technologie dissimulée.",
+          "landmarks": [
+            "Deux pierres levées au bord du chemin",
+            "Mousse et racines épaisses",
+            "Drone compact posé sur une souche",
+            "Ouverture forestière vers le camp"
+          ],
+          "canonicalStatus": "Cadre historique de la biographie attesté ; site mégalithique sans nom et composition originaux.",
+          "palette": {
+            "sky": "#162e27",
+            "ground": "#414c35",
+            "accent": "#adc99b"
+          },
+          "id": "arena-dlc-witch-01",
+          "sector": 0
+        },
+        {
+          "slug": "peaux",
+          "name": "Clairière des peaux",
+          "setting": "Clairière voisine aménagée en halte guerrière.",
+          "visualTheme": "Pieux, cuir tendu, boucliers et feu bas ; végétation identique au sentier et petites lueurs de capteurs.",
+          "landmarks": [
+            "Abri en peaux",
+            "Piquets de palissade espacés",
+            "Boucliers celtiques inspirés sans prétention archéologique",
+            "Pierre levée visible au raccord"
+          ],
+          "canonicalStatus": "Camp original issu du contexte officiel ; aucune magie, aucun clan humain canonique inventé.",
+          "palette": {
+            "sky": "#243328",
+            "ground": "#574a32",
+            "accent": "#ccac6a"
+          },
+          "id": "arena-dlc-witch-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "megalithes",
+        "toStage": "peaux",
+        "description": "Le sentier franchit une ouverture entre les piquets et débouche dans la clairière ; la même grande pierre marque les deux côtés.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "witch-challenge-1",
+          "title": "Lire les traces",
+          "objective": "Remporter un match complet avec Witch.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "witch-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "megalithes",
+            "peaux"
+          ],
+          "playerFighterId": "witch",
+          "role": "play-fighter"
+        },
+        {
+          "id": "witch-challenge-2",
+          "title": "Ouvertures préparées",
+          "objective": "Remporter le match complet après quatre touches de technique confirmées.",
+          "kind": "technique-hits",
+          "target": 4,
+          "cosmeticReward": "witch-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "megalithes",
+            "peaux"
+          ],
+          "playerFighterId": "witch",
+          "role": "play-fighter"
+        },
+        {
+          "id": "witch-challenge-3",
+          "title": "Disparaître intacte",
+          "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+          "kind": "perfect",
+          "target": 1,
+          "cosmeticReward": "witch-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "megalithes",
+            "peaux"
+          ],
+          "playerFighterId": "witch",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "witch-cosmetic-1",
+        "witch-cosmetic-2",
+        "witch-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "witch-cosmetic-1",
+          "type": "title",
+          "label": "Veille de Britannia",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "witch"
+        },
+        {
+          "id": "witch-cosmetic-2",
+          "type": "banner",
+          "label": "Pierres et peaux",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "witch"
+        },
+        {
+          "id": "witch-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Œil du drone",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "witch"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-witch",
+      "stageIds": [
+        "arena-dlc-witch-01",
+        "arena-dlc-witch-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.78,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "c9afe77651f3353f3adb2d24bb524bebd468e8542b8d06c2218b5cec72c507f2",
+      "panoramaSha256": "16a75fa0fe55f1a686d4c7cedbf91953ec6f46e217af12badb0e6471de8ccd01",
+      "panoramaBytes": 2825312
+    },
+    {
+      "fighterId": "enforcer",
+      "title": "Enforcer — La piste du renégat",
+      "sourceWork": "Predator: Bad Blood (Dark Horse)",
+      "sourceUrls": [
+        "https://necaonline.com/2018/02/toy-fair-2018-day-2-reveals-action-figures-from-aliens-series-13-alien-vs-predator-more/"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://necaonline.com/2018/02/toy-fair-2018-day-2-reveals-action-figures-from-aliens-series-13-alien-vs-predator-more/",
+          "status": "unavailable",
+          "scope": "URL officielle présente dans le catalogue du projet ; page inaccessible pendant cette passe. Identité issue du roster et de Bad Blood, architecture créée pour le DLC."
+        }
+      ],
+      "continuityNote": "Enforcer est le chasseur poursuivant le renégat de Bad Blood, tel qu’identifié dans le roster et le catalogue licencié du projet. L’ancienne page NECA a été inaccessible pendant cette passe : les deux lieux sont donc présentés comme des propositions de forêt américaine, sans attestation de carrière précise ni fausse citadelle canonique.",
+      "intro": "Les traces du renégat s’arrêtent devant une ancienne carrière. Enforcer ferme le passage et laisse le combat décider de la poursuite.",
+      "ending": "Le couloir de roches est vide. Enforcer reprend la piste ; le duel d’exhibition n’efface pas les événements de Bad Blood.",
+      "lore": [
+        "Enforcer et Bad Blood sont deux individus distincts.",
+        "Le rôle de traqueur d’un renégat motive ce parcours ; aucun grade de magistrat universel, temple ou armée d’Enforcers n’est ajouté comme fait canonique.",
+        "Les détails propres aux planches restent à vérifier sur l’édition Dark Horse avant une revendication de fidélité case par case."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "lisiere",
+          "name": "Lisière de la traque",
+          "setting": "Forêt américaine tempérée ; lieu proposé pour une poursuite de Bad Blood.",
+          "visualTheme": "Pins, sous-bois humide, terre sombre et roche grise ; équipement humain abandonné discret, sans glyphes rituels.",
+          "landmarks": [
+            "Arbres entaillés",
+            "Trace d’impact dans la terre",
+            "Piste de service ancienne",
+            "Rochers conduisant vers une coupe de carrière"
+          ],
+          "canonicalStatus": "Proposition originale cohérente avec l’œuvre ; emplacement précis non certifié.",
+          "palette": {
+            "sky": "#172727",
+            "ground": "#41483b",
+            "accent": "#a6b4a2"
+          },
+          "id": "arena-dlc-enforcer-01",
+          "sector": 0
+        },
+        {
+          "slug": "carriere",
+          "name": "Carrière abandonnée",
+          "setting": "Excavation désaffectée attenante à la forêt.",
+          "visualTheme": "Parois taillées basses, gravier humide, treuil rouillé et bois de soutènement ; forêt toujours visible au-dessus.",
+          "landmarks": [
+            "Treuil hors service",
+            "Rail de manutention enseveli",
+            "Poutres inclinées en profondeur",
+            "Ouverture de la piste forestière"
+          ],
+          "canonicalStatus": "Lieu entièrement original pour le DLC, non lieu nommé de Bad Blood.",
+          "palette": {
+            "sky": "#222e30",
+            "ground": "#535651",
+            "accent": "#b8a774"
+          },
+          "id": "arena-dlc-enforcer-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "lisiere",
+        "toStage": "carriere",
+        "description": "L’ancienne piste de service descend légèrement entre les pins jusqu’au sol de gravier ; les mêmes rochers encadrent l’entrée.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "enforcer-challenge-1",
+          "title": "Fermer la fuite",
+          "objective": "Remporter un match complet avec Enforcer.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "enforcer-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "lisiere",
+            "carriere"
+          ],
+          "playerFighterId": "enforcer",
+          "role": "play-fighter"
+        },
+        {
+          "id": "enforcer-challenge-2",
+          "title": "Riposte du traqueur",
+          "objective": "Remporter le match complet après trois contres de technique confirmés.",
+          "kind": "parries",
+          "target": 3,
+          "cosmeticReward": "enforcer-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "lisiere",
+            "carriere"
+          ],
+          "playerFighterId": "enforcer",
+          "role": "play-fighter"
+        },
+        {
+          "id": "enforcer-challenge-3",
+          "title": "Aucune erreur",
+          "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+          "kind": "perfect",
+          "target": 1,
+          "cosmeticReward": "enforcer-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "lisiere",
+            "carriere"
+          ],
+          "playerFighterId": "enforcer",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "enforcer-cosmetic-1",
+        "enforcer-cosmetic-2",
+        "enforcer-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "enforcer-cosmetic-1",
+          "type": "title",
+          "label": "Sur la piste du renégat",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "enforcer"
+        },
+        {
+          "id": "enforcer-cosmetic-2",
+          "type": "banner",
+          "label": "Forêt sous surveillance",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "enforcer"
+        },
+        {
+          "id": "enforcer-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Sceau de la traque",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "enforcer"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-enforcer",
+      "stageIds": [
+        "arena-dlc-enforcer-01",
+        "arena-dlc-enforcer-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.78,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "046023747ec2681416c7cf9195aeb3c924da0b4b2c62bcd140b06aa6c0d27857",
+      "panoramaSha256": "2160f8392876ce74b21a4191f0e3f42888f246d168d1fe75ce64f6e271eddf8d",
+      "panoramaBytes": 3078384
+    },
+    {
+      "fighterId": "tracker",
+      "title": "Tracker — La piste de la meute",
+      "sourceWork": "Predators (2010)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/predators"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/predators",
+          "status": "read",
+          "scope": "Le synopsis officiel confirme la planète extraterrestre, le groupe de guerriers humains et une nouvelle lignée de chasseurs."
+        }
+      ],
+      "continuityNote": "Tracker appartient au groupe de chasseurs de Predators et se distingue par son masque à défenses. La piste évoque le rabattage du film ; l’enclos est un ajout original, pas une zone canonique démontrée. Les chiens restent liés à son identité, sans annoncer une IA de meute que les règles du duel ne possèdent pas.",
+      "intro": "Les empreintes se croisent dans la terre détrempée. Tracker écoute le sous-bois avant de barrer la route à la dernière proie.",
+      "ending": "La piste se vide devant l’enclos. Au loin, un appel de chasse annonce que la réserve continue au-delà du duel.",
+      "lore": [
+        "Tracker n’est ni Falconer ni Berserker, même s’ils viennent du même film et de la même réserve.",
+        "Ses défenses de masque et son rôle auprès des bêtes de chasse constituent les repères de ce pack ; les contres du jeu restent une adaptation."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "rabattage",
+          "name": "Piste de rabattage",
+          "setting": "Sous-bois de la planète-réserve, sentier de chasse original.",
+          "visualTheme": "Boue épaisse, troncs griffés, racines basses et brume verte ; passage praticable rectiligne.",
+          "landmarks": [
+            "Empreintes de bêtes dans le décor",
+            "Tronc griffé",
+            "Rocher bas servant de repère",
+            "Piste marquée par des piquets"
+          ],
+          "canonicalStatus": "Réserve attestée par le film ; piste précise originale.",
+          "palette": {
+            "sky": "#1a2b23",
+            "ground": "#4b4632",
+            "accent": "#bfa473"
+          },
+          "id": "arena-dlc-tracker-01",
+          "sector": 0
+        },
+        {
+          "slug": "meute",
+          "name": "Enclos de la meute",
+          "setting": "Zone de contention proposée au bord de la piste.",
+          "visualTheme": "Pieux massifs, traverses métalliques récupérées, câbles et niches vides en profondeur ; aucune bête ajoutée au combat neutre.",
+          "landmarks": [
+            "Barrière robuste entrebâillée",
+            "Attaches de contention abandonnées",
+            "Abri bas de bêtes hors écran principal",
+            "Mêmes empreintes de la piste"
+          ],
+          "canonicalStatus": "Enclos entièrement original, inspiré du rôle du personnage ; non attesté comme lieu du film.",
+          "palette": {
+            "sky": "#252a20",
+            "ground": "#55472e",
+            "accent": "#be914d"
+          },
+          "id": "arena-dlc-tracker-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "rabattage",
+        "toStage": "meute",
+        "description": "La piste atteint une ouverture dans les barrières ; les empreintes et les piquets assurent le raccord des deux sols.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "tracker-challenge-1",
+          "title": "Couper la retraite",
+          "objective": "Remporter un match complet avec Tracker.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "tracker-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "rabattage",
+            "meute"
+          ],
+          "playerFighterId": "tracker",
+          "role": "play-fighter"
+        },
+        {
+          "id": "tracker-challenge-2",
+          "title": "Le gantelet attend",
+          "objective": "Remporter le match complet après trois contres de technique confirmés.",
+          "kind": "parries",
+          "target": 3,
+          "cosmeticReward": "tracker-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "rabattage",
+            "meute"
+          ],
+          "playerFighterId": "tracker",
+          "role": "play-fighter"
+        },
+        {
+          "id": "tracker-challenge-3",
+          "title": "Rabattage terminé",
+          "objective": "Remporter le match complet après deux projections réussies.",
+          "kind": "throws",
+          "target": 2,
+          "cosmeticReward": "tracker-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "rabattage",
+            "meute"
+          ],
+          "playerFighterId": "tracker",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "tracker-cosmetic-1",
+        "tracker-cosmetic-2",
+        "tracker-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "tracker-cosmetic-1",
+          "type": "title",
+          "label": "Pisteur de la réserve",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "tracker"
+        },
+        {
+          "id": "tracker-cosmetic-2",
+          "type": "banner",
+          "label": "Empreintes de la meute",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "tracker"
+        },
+        {
+          "id": "tracker-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Défenses du pisteur",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "tracker"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-tracker",
+      "stageIds": [
+        "arena-dlc-tracker-01",
+        "arena-dlc-tracker-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.8,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "31ef67c83d32559507a1e64ab9d0797c4de4b5362322c0f9a18f1557d41ab7b1",
+      "panoramaSha256": "36d15c10ed728169c54a85402ef6eadc96b2b9e65b1c4d4220976e7a8c45268f",
+      "panoramaBytes": 3020693
+    },
+    {
+      "fighterId": "greyback",
+      "title": "Greyback — Le jugement du vaisseau",
+      "sourceWork": "Predator 2 (1990)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/predator-2",
+        "https://store.necaonline.com/blogs/news/predators-introducing-the-lost-tribe-from-our-series-6-action-figures",
+        "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/predator-2",
+          "status": "read",
+          "scope": "Le synopsis officiel situe la chasse à Los Angeles et identifie Mike Harrigan."
+        },
+        {
+          "url": "https://store.necaonline.com/blogs/news/predators-introducing-the-lost-tribe-from-our-series-6-action-figures",
+          "status": "read",
+          "scope": "NECA confirme la Lost Tribe visible à la fin de Predator 2 ; cette page ne documente pas tout le passé de Greyback."
+        },
+        {
+          "url": "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/",
+          "status": "unavailable",
+          "scope": "URL officielle présente dans le catalogue du projet ; la consultation web actuelle a échoué. Ne pas lui attribuer de vérification de détail."
+        }
+      ],
+      "continuityNote": "Greyback désigne ici l’ancien démasqué de Predator 2, avec le pistolet à silex de sa présentation. Il ne doit pas être mélangé à Golden Angel jeune, à l’Elder de Bouvetøya ou au chef de Badlands. Les deux espaces du vaisseau sont adaptés, pas relevés à l’échelle du film.",
+      "intro": "La galerie s’illumine lorsque l’ancien avance. Devant ses prises, chaque geste doit prouver davantage qu’une simple envie de vaincre.",
+      "ending": "Le sas reste ouvert. Greyback baisse la main et laisse le vainqueur quitter la galerie avec son emblème d’exhibition.",
+      "lore": [
+        "L’ancien apparaît avec les autres chasseurs à la fin de Predator 2.",
+        "Le pistolet à silex est un repère d’identité, sans reconstitution de sa provenance dans ce pack.",
+        "Les trophées du vaisseau sont distincts d’un système de récompenses de campagne."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "prises",
+          "name": "Galerie des prises",
+          "setting": "Vaisseau des chasseurs de Predator 2 ; galerie recomposée.",
+          "visualTheme": "Architecture nervurée organométallique, lumière ambrée, niches de crânes et plateforme centrale dégagée.",
+          "landmarks": [
+            "Niches à trophées en profondeur",
+            "Nervures de coque arrondies",
+            "Crâne allongé évoquant le trophée xénomorphe",
+            "Éclairage au ras des parois"
+          ],
+          "canonicalStatus": "Vaisseau et galerie du film évoqués ; placement et échelle adaptés.",
+          "palette": {
+            "sky": "#251e14",
+            "ground": "#4e4537",
+            "accent": "#d7b375"
+          },
+          "id": "arena-dlc-greyback-01",
+          "sector": 0
+        },
+        {
+          "slug": "sas",
+          "name": "Sas de l’ancien",
+          "setting": "Sas attenant à la galerie, extension originale du même vaisseau.",
+          "visualTheme": "Anneau de porte monumental, coques courbes, marches latérales reculées et lumière plus blanche vers la sortie.",
+          "landmarks": [
+            "Anneau de porte commun à la galerie",
+            "Plateforme d’accès large",
+            "Console extraterrestre latérale",
+            "Niches visibles derrière la porte"
+          ],
+          "canonicalStatus": "Jonction et sas précis proposés pour THE PIT ; aucune nouvelle salle canonique nommée.",
+          "palette": {
+            "sky": "#24292b",
+            "ground": "#474d4b",
+            "accent": "#c1cbb2"
+          },
+          "id": "arena-dlc-greyback-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "prises",
+        "toStage": "sas",
+        "description": "La galerie passe sous le même anneau de coque vers le sas ; hauteur de plateforme, nervures et lumière sont partagées.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "greyback-challenge-1",
+          "title": "Respect de l’ancien",
+          "objective": "Remporter un match complet avec Greyback.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "greyback-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "prises",
+            "sas"
+          ],
+          "playerFighterId": "greyback",
+          "role": "play-fighter"
+        },
+        {
+          "id": "greyback-challenge-2",
+          "title": "Patience éprouvée",
+          "objective": "Remporter le match complet après trois contres de technique confirmés.",
+          "kind": "parries",
+          "target": 3,
+          "cosmeticReward": "greyback-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "prises",
+            "sas"
+          ],
+          "playerFighterId": "greyback",
+          "role": "play-fighter"
+        },
+        {
+          "id": "greyback-challenge-3",
+          "title": "Autorité intacte",
+          "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+          "kind": "perfect",
+          "target": 1,
+          "cosmeticReward": "greyback-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "prises",
+            "sas"
+          ],
+          "playerFighterId": "greyback",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "greyback-cosmetic-1",
+        "greyback-cosmetic-2",
+        "greyback-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "greyback-cosmetic-1",
+          "type": "title",
+          "label": "Respect de l’ancien",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "greyback"
+        },
+        {
+          "id": "greyback-cosmetic-2",
+          "type": "banner",
+          "label": "Galerie ambrée",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "greyback"
+        },
+        {
+          "id": "greyback-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Silex du souvenir",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "greyback"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-greyback",
+      "stageIds": [
+        "arena-dlc-greyback-01",
+        "arena-dlc-greyback-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.8,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "bde5524e990b66e71b5de395be6e1ebd6057552b7c03b7c2b48509dd6b615e83",
+      "panoramaSha256": "d03c08e0aaebbd4e84d518a9883398dfe50a36e9f6d4e1765a0d39c9debd7849",
+      "panoramaBytes": 2264951
+    },
+    {
+      "fighterId": "theta",
+      "title": "Theta — La chasse inversée",
+      "sourceWork": "Predator (Marvel, série commencée en 2022)",
+      "sourceUrls": [
+        "https://www.marvel.com/comics/issue/89617/predator_2022_1",
+        "https://www.marvel.com/articles/comics/new-predator-comic-series-2023-ed-brisson-netho-diaz"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.marvel.com/comics/issue/89617/predator_2022_1",
+          "status": "unavailable",
+          "scope": "Fiche éditeur officielle du premier numéro, déjà référencée par le projet ; réponse 403 actuelle. Les pièces du vaisseau proposées ne sont pas déclarées conformes case par case."
+        },
+        {
+          "url": "https://www.marvel.com/articles/comics/new-predator-comic-series-2023-ed-brisson-netho-diaz",
+          "status": "unavailable",
+          "scope": "Article éditeur déjà référencé par le projet, inaccessible pendant cette passe. Pas de validation 1:1 revendiquée."
+        }
+      ],
+      "continuityNote": "Theta est la chasseuse humaine des comics Marvel, distincte de Machiko. Le roster conserve l’armure dorée de sa présentation du projet ; ce n’est pas une certification d’une tenue unique dans tous les numéros. Les pages Marvel ont renvoyé 403 : la rampe et la soute restent des créations originales autour de son vaisseau, sans plan ni nom de planète présenté comme attesté.",
+      "intro": "La rampe descend sur la roche froide. Theta vérifie sa lame, regarde les masques rapportés, puis repart chercher celui qui manque.",
+      "ending": "Un nouveau relevé rejoint les archives. La rampe se relève sur une route encore ouverte ; cette victoire n’achève pas son récit Marvel.",
+      "lore": [
+        "Theta est une humaine qui chasse les Predators dans la continuité Marvel.",
+        "Sa motivation de poursuite et son matériel récupéré guident les accessoires ; aucune parenté avec Machiko n’est ajoutée.",
+        "Le nom du vaisseau, sa topographie et des coordonnées de planète ne sont pas affirmés à partir des pages inaccessibles."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "rampe",
+          "name": "Rampe du vaisseau",
+          "setting": "Vaisseau utilitaire de chasse posé sur un sol rocheux froid ; site original.",
+          "visualTheme": "Coque humaine fonctionnelle, rampe striée, poussière de roche et lumières de travail blanches ; ciel de planète sans nom.",
+          "landmarks": [
+            "Rampe ouverte sur un palier stable",
+            "Train d’atterrissage humain",
+            "Balises de chantier portatives",
+            "Rochers bleutés"
+          ],
+          "canonicalStatus": "Lieu original d’après l’identité du personnage ; géométrie non validée sur les cases Marvel.",
+          "palette": {
+            "sky": "#192d3a",
+            "ground": "#4c5a60",
+            "accent": "#d1b56d"
+          },
+          "id": "arena-dlc-theta-01",
+          "sector": 0
+        },
+        {
+          "slug": "soute",
+          "name": "Soute des prélèvements",
+          "setting": "Soute-atelier proposée à l’intérieur du même vaisseau.",
+          "visualTheme": "Atelier humain, racks de matériel, écran de navigation et supports de masques récupérés ; aucun temple Yautja.",
+          "landmarks": [
+            "Table d’inspection",
+            "Supports de masques vides ou non attribués",
+            "Écran de coordonnées fictives décoratives",
+            "Même seuil de rampe au bord gauche"
+          ],
+          "canonicalStatus": "Aménagement entièrement original, adapté au personnage ; aucune salle canonique inventée.",
+          "palette": {
+            "sky": "#182932",
+            "ground": "#455158",
+            "accent": "#c5a967"
+          },
+          "id": "arena-dlc-theta-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "rampe",
+        "toStage": "soute",
+        "description": "La rampe rejoint un large seuil à la hauteur du plan de combat ; le châssis du vaisseau et l’éclairage forment le raccord extérieur/intérieur.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "theta-challenge-1",
+          "title": "Retour de chasse",
+          "objective": "Remporter un match complet avec Theta.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "theta-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "rampe",
+            "soute"
+          ],
+          "playerFighterId": "theta",
+          "role": "play-fighter"
+        },
+        {
+          "id": "theta-challenge-2",
+          "title": "Retourner la lame",
+          "objective": "Remporter le match complet après trois contres de technique confirmés.",
+          "kind": "parries",
+          "target": 3,
+          "cosmeticReward": "theta-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "rampe",
+            "soute"
+          ],
+          "playerFighterId": "theta",
+          "role": "play-fighter"
+        },
+        {
+          "id": "theta-challenge-3",
+          "title": "Ne rien céder",
+          "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+          "kind": "perfect",
+          "target": 1,
+          "cosmeticReward": "theta-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "rampe",
+            "soute"
+          ],
+          "playerFighterId": "theta",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "theta-cosmetic-1",
+        "theta-cosmetic-2",
+        "theta-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "theta-cosmetic-1",
+          "type": "title",
+          "label": "Chasse inversée",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "theta"
+        },
+        {
+          "id": "theta-cosmetic-2",
+          "type": "banner",
+          "label": "Archives de la poursuite",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "theta"
+        },
+        {
+          "id": "theta-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Lame dorée",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "theta"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-theta",
+      "stageIds": [
+        "arena-dlc-theta-01",
+        "arena-dlc-theta-02"
+      ],
+      "silhouetteKind": "human",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.76,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "9f57451d7f54b61f923295165e3b86462e09a44dc622a3b70b2a92adce760fde",
+      "panoramaSha256": "329296a95df25ad83b5137bbbcc2ef4b9971974ff07978945725af149dbbd5e0",
+      "panoramaBytes": 2768853
+    },
+    {
+      "fighterId": "machiko-noguchi",
+      "title": "Machiko Noguchi — Aux portes de Ryushi",
+      "sourceWork": "Aliens vs. Predator — comics Dark Horse",
+      "sourceUrls": [
+        "https://digital.darkhorse.com/books/9bb496a44e944fcda26662b44db247be/aliens-vs-predator-the-essential-comics-volume-1",
+        "https://digital.darkhorse.com/books/47483ce0aec5466783599e38c9d0ac47/aliens-vs-predator-the-original-comics-series-30th-anniversary-edition"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://digital.darkhorse.com/books/9bb496a44e944fcda26662b44db247be/aliens-vs-predator-the-essential-comics-volume-1",
+          "status": "read",
+          "scope": "Dark Horse confirme la trilogie de Machiko Noguchi : série AVP originale, War et Three World War. Le synopsis ne donne pas le plan exact de Ryushi."
+        },
+        {
+          "url": "https://digital.darkhorse.com/books/47483ce0aec5466783599e38c9d0ac47/aliens-vs-predator-the-original-comics-series-30th-anniversary-edition",
+          "status": "read",
+          "scope": "Recueil officiel de la série originale, scénario Randy Stradley, dessins Phill Norwood et Chris Warner."
+        }
+      ],
+      "continuityNote": "Machiko des comics Dark Horse, distincte de Lex et de Theta. Ryushi et sa colonie servent d’ancrage au premier récit AVP ; les enclos et le quai sont recomposés. Les synopsis éditeur consultés confirment le personnage et ses œuvres, sans fournir les dimensions des installations.",
+      "intro": "Le quai attend encore un départ. Machiko s’interpose dans l’enclos vide : elle connaît le prix d’une chasse qui traverse une colonie.",
+      "ending": "Les portes tiennent et la voie du quai est libre. Machiko garde son choix : porter une marque n’oblige pas à abandonner les siens.",
+      "lore": [
+        "Dark Horse rassemble son parcours dans la série AVP originale, War et Three World War.",
+        "Son intégration à la chasse Yautja ne change pas son identité humaine.",
+        "La colonie sèche et agricole de Ryushi se distingue de la pyramide antarctique du film AVP."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": true,
+      "stages": [
+        {
+          "slug": "enclos",
+          "name": "Enclos de Ryushi",
+          "setting": "Colonie de Ryushi ; aire d’élevage recomposée et désertée.",
+          "visualTheme": "Poussière ocre, barrières agricoles, hangar colonial utilitaire et soleil sec ; aucun animal dans la zone du duel.",
+          "landmarks": [
+            "Barrières de chargement",
+            "Abreuvoir vide reculé",
+            "Hangar de tôle claire",
+            "Passage large vers le quai"
+          ],
+          "canonicalStatus": "Lieu de l’œuvre adapté ; enclos et mesures originaux.",
+          "palette": {
+            "sky": "#795b3c",
+            "ground": "#806648",
+            "accent": "#d3b67d"
+          },
+          "id": "arena-dlc-machiko-noguchi-01",
+          "sector": 0
+        },
+        {
+          "slug": "quai",
+          "name": "Quai colonial",
+          "setting": "Quai de transfert voisin des installations agricoles.",
+          "visualTheme": "Plateforme logistique, conteneurs, conduites et structures d’atterrissage ; même poussière et même lumière que l’enclos.",
+          "landmarks": [
+            "Petite grue de fret arrêtée",
+            "Conteneurs agricoles",
+            "Passerelle vers le hangar",
+            "Conduites reliant les installations"
+          ],
+          "canonicalStatus": "Quai original cohérent avec la colonie ; non reproduction case par case.",
+          "palette": {
+            "sky": "#6c5846",
+            "ground": "#72664f",
+            "accent": "#b7c1b2"
+          },
+          "id": "arena-dlc-machiko-noguchi-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "enclos",
+        "toStage": "quai",
+        "description": "Le portail d’élevage ouvre sur le quai de transfert ; clôture, hangar et conduites restent continus dans le panorama.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "machiko-noguchi-challenge-1",
+          "title": "Tenir le passage",
+          "objective": "Remporter un match complet avec Machiko Noguchi.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "machiko-noguchi-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "enclos",
+            "quai"
+          ],
+          "playerFighterId": "machiko-noguchi",
+          "role": "play-fighter"
+        },
+        {
+          "id": "machiko-noguchi-challenge-2",
+          "title": "Riposte humaine",
+          "objective": "Remporter le match complet après trois contres de technique confirmés.",
+          "kind": "parries",
+          "target": 3,
+          "cosmeticReward": "machiko-noguchi-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "enclos",
+            "quai"
+          ],
+          "playerFighterId": "machiko-noguchi",
+          "role": "play-fighter"
+        },
+        {
+          "id": "machiko-noguchi-challenge-3",
+          "title": "Évacuation rapide",
+          "objective": "Remporter le match entier en 100 secondes actives de simulation ou moins, toutes manches comprises.",
+          "kind": "time-limit",
+          "target": 100,
+          "cosmeticReward": "machiko-noguchi-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "enclos",
+            "quai"
+          ],
+          "playerFighterId": "machiko-noguchi",
+          "role": "play-fighter"
+        }
+      ],
+      "rewards": [
+        "machiko-noguchi-cosmetic-1",
+        "machiko-noguchi-cosmetic-2",
+        "machiko-noguchi-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "machiko-noguchi-cosmetic-1",
+          "type": "title",
+          "label": "Marque choisie",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "machiko-noguchi"
+        },
+        {
+          "id": "machiko-noguchi-cosmetic-2",
+          "type": "banner",
+          "label": "Poussière de Ryushi",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "machiko-noguchi"
+        },
+        {
+          "id": "machiko-noguchi-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Alliance de la chasse",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "machiko-noguchi"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-machiko-noguchi",
+      "stageIds": [
+        "arena-dlc-machiko-noguchi-01",
+        "arena-dlc-machiko-noguchi-02"
+      ],
+      "silhouetteKind": "human",
+      "role": "fighter",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.8,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "b41bbef84988b6da236d2d101962813b06b1e8467cbc82b461c6bf80510e76c3",
+      "panoramaSha256": "7f120271bc4146ac2c2476941e72ecdc7bc6f7e57504606ff9c99b670a858de5",
+      "panoramaBytes": 2697861
+    },
+    {
+      "fighterId": "kok-warlord",
+      "title": "Warlord — Les portes des captifs",
+      "sourceWork": "Predator: Killer of Killers (2025)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/predator-killer-of-killers"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+          "status": "read",
+          "scope": "Fiche, bande-annonce et galerie officielles ; l’anthologie suit une guerrière viking, un ninja et un pilote de la Seconde Guerre mondiale. Le texte ne fournit pas de nom de planète au Warlord."
+        }
+      ],
+      "continuityNote": "Warlord, boss de Killer of Killers identifié par le roster du projet. Le cercle et les captifs évoquent l’arène du film ; la fiche studio ne nomme pas sa planète et ne permet pas de déclarer ce personnage roi de tous les Yautja. Pack de boss : les défis se gagnent en l’affrontant, sans le rendre automatiquement sélectionnable.",
+      "intro": "La porte s’ouvre sur les gradins. Au-delà des captifs, le Warlord attend que quelqu’un ose entrer dans son cercle.",
+      "ending": "La porte du cercle reste ouverte après le duel. Le vainqueur sort avec son emblème ; l’issue du film demeure celle de l’œuvre source.",
+      "lore": [
+        "Le film réunit des guerriers de plusieurs périodes : raids vikings, Japon féodal et Seconde Guerre mondiale.",
+        "Ce contenu se concentre sur le boss et l’environnement d’arène, sans confondre les captures d’époques avec des téléportations gratuites entre les deux scènes.",
+        "Aucun rang de souverain universel ni nom de Homeworld n’est déduit du titre Warlord."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": false,
+      "stages": [
+        {
+          "slug": "captifs",
+          "name": "Vestibule des captifs",
+          "setting": "Complexe d’arène extraterrestre ; vestibule original d’après le film.",
+          "visualTheme": "Pierre et métal massifs, portes de contention, lumière froide et silhouettes de gradins lointains ; voie centrale dégagée.",
+          "landmarks": [
+            "Portes de cellules fermées",
+            "Barres de retenue reculées",
+            "Portail principal visible",
+            "Rangs de gradins au-delà du seuil"
+          ],
+          "canonicalStatus": "Motifs de l’arène du film adaptés ; vestibule précis original.",
+          "palette": {
+            "sky": "#222932",
+            "ground": "#4c4b48",
+            "accent": "#a3bac3"
+          },
+          "id": "arena-dlc-kok-warlord-01",
+          "sector": 0
+        },
+        {
+          "slug": "cercle",
+          "name": "Cercle du Warlord",
+          "setting": "Plateforme principale dans la même enceinte d’arène.",
+          "visualTheme": "Grande enceinte verticale, loge de commandement en profondeur et anneaux massifs ; éclairage ambré sur sol sobre.",
+          "landmarks": [
+            "Gradins extraterrestres",
+            "Loge haute sans inscription royale",
+            "Portail commun au vestibule",
+            "Dalles marquées par les combats"
+          ],
+          "canonicalStatus": "Arène du film évoquée ; composition pour le duel latéral, sans fidélité 1:1.",
+          "palette": {
+            "sky": "#2e2827",
+            "ground": "#62584b",
+            "accent": "#d7ad75"
+          },
+          "id": "arena-dlc-kok-warlord-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "captifs",
+        "toStage": "cercle",
+        "description": "Le vestibule débouche sur le cercle par le même portail monumental ; les gradins et la loge deviennent progressivement visibles.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "kok-warlord-challenge-1",
+          "title": "Ouvrir le cercle",
+          "objective": "Remporter un match complet contre Warlord avec un combattant installé.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "kok-warlord-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "captifs",
+            "cercle"
+          ],
+          "opponentId": "kok-warlord",
+          "role": "defeat-boss"
+        },
+        {
+          "id": "kok-warlord-challenge-2",
+          "title": "Déplacer le colosse",
+          "objective": "Remporter le match complet contre Warlord après deux projections réussies.",
+          "kind": "throws",
+          "target": 2,
+          "cosmeticReward": "kok-warlord-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "captifs",
+            "cercle"
+          ],
+          "opponentId": "kok-warlord",
+          "role": "defeat-boss"
+        },
+        {
+          "id": "kok-warlord-challenge-3",
+          "title": "Le défi du cercle",
+          "objective": "Remporter le match entier en 110 secondes actives de simulation ou moins, toutes manches comprises.",
+          "kind": "time-limit",
+          "target": 110,
+          "cosmeticReward": "kok-warlord-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "captifs",
+            "cercle"
+          ],
+          "opponentId": "kok-warlord",
+          "role": "defeat-boss"
+        }
+      ],
+      "rewards": [
+        "kok-warlord-cosmetic-1",
+        "kok-warlord-cosmetic-2",
+        "kok-warlord-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "kok-warlord-cosmetic-1",
+          "type": "title",
+          "label": "Briseur du cercle",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "kok-warlord"
+        },
+        {
+          "id": "kok-warlord-cosmetic-2",
+          "type": "banner",
+          "label": "Gradins des captifs",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "kok-warlord"
+        },
+        {
+          "id": "kok-warlord-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Porte du Warlord",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "kok-warlord"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-kok-warlord",
+      "stageIds": [
+        "arena-dlc-kok-warlord-01",
+        "arena-dlc-kok-warlord-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "boss",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.81,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "3b47a37d92b9bf26cb239e371113f3c2bf81725b98e843f47483d015381c8a60",
+      "panoramaSha256": "00e9bcc76db24dc403c155fd1a46bd906e2c524a366a4cf25d23e9b334afbc36",
+      "panoramaBytes": 2733031
+    },
+    {
+      "fighterId": "stone-heart",
+      "title": "Stone Heart — Le poids des chaînes",
+      "sourceWork": "Predator: Concrete Jungle (2005)",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-concrete-jungle-stone-heart-predator"
+      ],
+      "sourceVerification": [
+        {
+          "url": "https://store.necaonline.com/products/predator-7-scale-action-figure-concrete-jungle-stone-heart-predator",
+          "status": "read",
+          "scope": "NECA confirme Concrete Jungle (2005), la capture par Borgia Industries, les augmentations et le conditionnement de Stone Heart en cyborg."
+        }
+      ],
+      "continuityNote": "Stone Heart est le chasseur augmenté et conditionné par Borgia Industries selon NECA. Les installations sont originales d’après cette origine ; ce n’est pas un relevé du niveau de 2005. Pack de boss non sélectionnable par défaut ; une victoire d’exhibition ne prétend pas le guérir ni changer son destin canonique.",
+      "intro": "Les dispositifs de contention vibrent avant la porte. Dans la chambre, Stone Heart répond encore aux ordres d’une machine.",
+      "ending": "Les alarmes retombent autour du combattant vaincu. Le duel laisse une archive du prisonnier, sans transformer son histoire en simple trophée.",
+      "lore": [
+        "Ancien guerrier capturé par Borgia Industries puis transformé en cyborg et conditionné, selon la fiche officielle NECA.",
+        "Ses lames étendues et ses implants lumineux constituent les marqueurs visuels.",
+        "Ni canon portatif ni arsenal d’un autre chasseur ne lui est attribué."
+      ],
+      "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+      "selectable": false,
+      "stages": [
+        {
+          "slug": "augmentation",
+          "name": "Couloir d’augmentation",
+          "setting": "Installation Borgia ; couloir clinique industriel original.",
+          "visualTheme": "Blanc sale, métal sombre, câbles épais, étiquettes de procédure fictives et voyants rouges ; contraste brutal avec les décors rituels.",
+          "landmarks": [
+            "Bras techniques fixés au plafond",
+            "Châssis vide derrière une vitre",
+            "Câbles en chemins de sol latéraux",
+            "Porte blindée vers la contention"
+          ],
+          "canonicalStatus": "Infrastructure originale fondée sur la capture et les augmentations attestées.",
+          "palette": {
+            "sky": "#1f2b30",
+            "ground": "#66716e",
+            "accent": "#db735d"
+          },
+          "id": "arena-dlc-stone-heart-01",
+          "sector": 0
+        },
+        {
+          "slug": "contention",
+          "name": "Chambre de contention",
+          "setting": "Salle attenante pour un sujet de grande taille.",
+          "visualTheme": "Grand cadre de retenue vide en profondeur, capteurs, sol renforcé et pulsations lumineuses des consoles.",
+          "landmarks": [
+            "Cadre de contention surdimensionné",
+            "Pistons de verrouillage",
+            "Console de contrôle protégée",
+            "Porte blindée commune au couloir"
+          ],
+          "canonicalStatus": "Salle originale ; origine Borgia attestée, disposition non canonique.",
+          "palette": {
+            "sky": "#20232c",
+            "ground": "#4b5357",
+            "accent": "#d66458"
+          },
+          "id": "arena-dlc-stone-heart-02",
+          "sector": 1
+        }
+      ],
+      "connection": {
+        "fromStage": "augmentation",
+        "toStage": "contention",
+        "description": "Le couloir franchit une porte de confinement large donnant sur le même sol renforcé ; câblage et voyants traversent le raccord.",
+        "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+        "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+      },
+      "challenges": [
+        {
+          "id": "stone-heart-challenge-1",
+          "title": "Face au conditionnement",
+          "objective": "Remporter un match complet contre Stone Heart avec un combattant installé.",
+          "kind": "victory",
+          "target": 1,
+          "cosmeticReward": "stone-heart-cosmetic-1",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "augmentation",
+            "contention"
+          ],
+          "opponentId": "stone-heart",
+          "role": "defeat-boss"
+        },
+        {
+          "id": "stone-heart-challenge-2",
+          "title": "Cibler les ouvertures",
+          "objective": "Remporter le match complet contre Stone Heart après quatre touches de technique confirmées.",
+          "kind": "technique-hits",
+          "target": 4,
+          "cosmeticReward": "stone-heart-cosmetic-2",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "augmentation",
+            "contention"
+          ],
+          "opponentId": "stone-heart",
+          "role": "defeat-boss"
+        },
+        {
+          "id": "stone-heart-challenge-3",
+          "title": "Avant la fermeture",
+          "objective": "Remporter le match entier en 120 secondes actives de simulation ou moins, toutes manches comprises.",
+          "kind": "time-limit",
+          "target": 120,
+          "cosmeticReward": "stone-heart-cosmetic-3",
+          "subject": "player",
+          "requireVictory": true,
+          "stageSlugs": [
+            "augmentation",
+            "contention"
+          ],
+          "opponentId": "stone-heart",
+          "role": "defeat-boss"
+        }
+      ],
+      "rewards": [
+        "stone-heart-cosmetic-1",
+        "stone-heart-cosmetic-2",
+        "stone-heart-cosmetic-3"
+      ],
+      "rewardDefinitions": [
+        {
+          "id": "stone-heart-cosmetic-1",
+          "type": "title",
+          "label": "Mémoire du prisonnier",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "stone-heart"
+        },
+        {
+          "id": "stone-heart-cosmetic-2",
+          "type": "banner",
+          "label": "Acier de Borgia",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "stone-heart"
+        },
+        {
+          "id": "stone-heart-cosmetic-3",
+          "type": "profile-frame",
+          "label": "Chaînes rompues",
+          "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+          "exclusiveToPack": "stone-heart"
+        }
+      ],
+      "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+      "id": "pit-stone-heart",
+      "stageIds": [
+        "arena-dlc-stone-heart-01",
+        "arena-dlc-stone-heart-02"
+      ],
+      "silhouetteKind": "yautja",
+      "role": "boss",
+      "artStatus": "generated",
+      "panorama": {
+        "width": 2172,
+        "height": 724,
+        "groundRatio": 0.82,
+        "viewportWidthRatio": 0.6,
+        "sectorOffsets": [
+          0,
+          0.4
+        ]
+      },
+      "manifestSha256": "b69e058dc5bfb2f54f475dcb48302de1c85ec6acb063968ba1ec626ca8a5d1ae",
+      "panoramaSha256": "bb4c086e3c05e93aaffdc02fb7ad20101f748843b96870d033bcc82c59c7e452",
+      "panoramaBytes": 2651931
+    }
+  ]
+}

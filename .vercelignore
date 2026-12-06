@@ -2,6 +2,8 @@ art-source
 docs
 /scripts/*
 !/scripts/build-production-v94.mjs
+!/scripts/prepare-installed-dlc.mjs
+!/scripts/prepare-pit-dlc-packs.mjs
 !/scripts/ensure-self-contained-git-v89.mjs
 !/scripts/build-audio-manifest.mjs
 !/scripts/verify-pit-built-css-v61.mjs
@@ -56,3 +58,15 @@ tests
 
 # Generated for the local game and desktop package.
 /public/game/dlc/prey-1719/
+
+# Recovered campaign sources and generated local/PC players.
+/dlc/jim-hopper
+/dlc/killer-of-killers
+/dlc/predator-2-1990
+/public/game/dlc/predator-1987/
+/public/game/dlc/avp-2004-predator/
+/public/game/dlc/avpr-wolf/
+/public/game/dlc/the-predator-2018/
+/public/game/dlc/jim-hopper/
+/public/game/dlc/predator-2-1990/
+/public/game/dlc/killer-of-killers/

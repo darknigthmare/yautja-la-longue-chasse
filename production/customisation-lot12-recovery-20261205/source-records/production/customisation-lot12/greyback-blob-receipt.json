@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "assets": [
+    {
+      "id": "elder-balanced-greyback-equipped-front-lot12",
+      "path": "public/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+      "sha256": "efd70a0717091b8b4d4f2fcb853a46f068d9a195ea5f5b39695713fcf34e0ae4",
+      "bytes": 2247718,
+      "nativeGitBlobSha": "c14b36f1df294913ed04e494e7759e8814f70c3c",
+      "githubBlobSha": "c14b36f1df294913ed04e494e7759e8814f70c3c",
+      "verified": true
+    }
+  ],
+  "updatesBranch": false
+}

@@ -103,13 +103,13 @@ window.CinderEvidence = (() => {
     const form = node('form');
     const evidence = node('fieldset');
     evidence.append(node('legend','Relier deux relevés'));
-    const inputs = dossier.records.map(([label, description]) => {
+    const inputs = dossier.records.map(([label, description],i) => {
       const input = node('input');
       input.type = 'checkbox';
       const row = node('label');
       const body = node('span');
       body.append(node('strong',label),node('span',description));
-      row.append(input,body);
+      row.append(input);window.CinderSceneArt?.gesture(row,window.CinderFieldArt.clue(index,i));row.append(body);
       evidence.append(row);
       return input;
     });

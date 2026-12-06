@@ -1,0 +1,372 @@
+{
+  "schema": "yautja.predator2-harrigan-reader.browser.20261205.v1",
+  "status": "PASS",
+  "inputs": [
+    {
+      "path": "scripts/qa-predator2-harrigan-reader-20261205.mjs",
+      "bytes": 11348,
+      "sha256": "1dba32c5d2cc1b727a9dae4067c4e00e20c801f86b777a9d594ad206ee6535e9"
+    },
+    {
+      "path": "scripts/prepare-archive-dlc-runtime.mjs",
+      "bytes": 18357,
+      "sha256": "95f0acc966250ec89d66d67ac92d27fcf157ebf3ce3e244b7b04f5ae1698f855"
+    },
+    {
+      "path": "scripts/lib/archive-film-visuals-20261204.mjs",
+      "bytes": 28652,
+      "sha256": "2f6bd72111d4ea66a5ceaae7bad8922ca15a2c247f4597f4327359bb955619c0"
+    },
+    {
+      "path": "scripts/lib/predator2-harrigan-portrait-20261205.mjs",
+      "bytes": 1311,
+      "sha256": "1934071304747438122df28860cb094856323d421c514b5e5ea3e62f5e3b0237"
+    },
+    {
+      "path": "desktop/protocol.mjs",
+      "bytes": 5605,
+      "sha256": "9b87b89b653bc07b56ff49a4433ebd614963ea2f1d13e3757b12f6dbbae9011a"
+    },
+    {
+      "path": "app/game/data/archiveDlcCatalogue.json",
+      "bytes": 1650,
+      "sha256": "0f841d8cf734a37508e9156a1e7c42d4d97d05de2c2627378d907428b0c42ebc"
+    },
+    {
+      "path": "app/game/data/predator2HarriganPortraitRecovery20261205.json",
+      "bytes": 6479,
+      "sha256": "105c36071441c2a52ce2e6d382ec322e84127b4bce5818b136454ffc66835560"
+    },
+    {
+      "path": "art-source/predator2-harrigan-recovery-20261205/generation.json",
+      "bytes": 1767,
+      "sha256": "16315437ad1bc5cc90b09dd0e49d4b32a9a966a702fc120f77892c20e2c9553a"
+    },
+    {
+      "path": "public/game/dlc-recovery/predator2-harrigan-20261205/harrigan-portrait-three-quarter-candidate.png",
+      "bytes": 1874161,
+      "sha256": "909fa0ed67247acecc66bb8498ca86761c3b69542f78f143fa4c9059f640a3c6"
+    },
+    {
+      "path": "public/game/dlc-recovery/predator2-harrigan-20261205/references/film-harrigan-shotgun.jpeg",
+      "bytes": 422210,
+      "sha256": "4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80"
+    },
+    {
+      "path": "public/game/sprites/v44/user-hunters/12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d.png",
+      "bytes": 2400843,
+      "sha256": "12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d"
+    },
+    {
+      "path": "dlc/predator-2-1990/v0.3.0/JOUER_PREDATOR_2_V0_3.html",
+      "bytes": 53184,
+      "sha256": "9689c65a0a0acfda5a9d15003d97bbca5e3bc3452ab19c07308d2be068f927aa"
+    }
+  ],
+  "preparedRuntime": {
+    "schema": 1,
+    "id": "predator-2-1990",
+    "version": "0.3.0",
+    "entry": "index.html",
+    "bridge": "yautja-archive-v1",
+    "fileCount": 50,
+    "sourceSha256": "9689c65a0a0acfda5a9d15003d97bbca5e3bc3452ab19c07308d2be068f927aa",
+    "files": [
+      {
+        "path": "assets/environment/bathroom-mirror.svg",
+        "sha256": "e8f2eed32c15fe25f4468b07903df1a3bf730cb37e4d52a8c58b8cfb8d95da82"
+      },
+      {
+        "path": "assets/environment/disc-impact.svg",
+        "sha256": "8114073f098f9b18898e2b58c9893baba3e92b346599af168f8fd771428d96d2"
+      },
+      {
+        "path": "assets/environment/freezer-pipe.svg",
+        "sha256": "9d41ff314774deea713263684b4010153ad208e16f02bbfc5dfd01117d7804b2"
+      },
+      {
+        "path": "assets/environment/meat-hook.svg",
+        "sha256": "e21c5c12e8a7b2de3acb0a2b2e397cda8acda1c95b84b2752c10c81309b6f5ea"
+      },
+      {
+        "path": "assets/environment/medical-tile.svg",
+        "sha256": "fa3ed34b0241aebbf3cbd2530888e92c18eb8e02c062d0ba3a74566cac89aec9"
+      },
+      {
+        "path": "assets/environment/net-projectile.svg",
+        "sha256": "96ff4a88d9166349d2ed13942078b505127acabe3c9790b1062c6a11eb33a728"
+      },
+      {
+        "path": "assets/environment/owlf-nitrogen-tank.svg",
+        "sha256": "2de59eaa1c45dfe20b8b8af3a1af323ab43fead5e3e68c2042ad428619c55b1b"
+      },
+      {
+        "path": "assets/environment/owlf-uv-rig.svg",
+        "sha256": "4cf13f20efed6303e2490fc94a082a2caf9b36b2b5dca70581a4d09a9e267fc2"
+      },
+      {
+        "path": "assets/environment/predator-blood.svg",
+        "sha256": "085e18e99b1960148ed868c5bcc96eebb6e6275b777a47ae9ec7d6237ab19bc0"
+      },
+      {
+        "path": "assets/environment/roof-water-pipe.svg",
+        "sha256": "9eafe8882dfb63564b5fb757d48c8723b67677ac599de0fe2da9e023257ab1a2"
+      },
+      {
+        "path": "assets/environment/sewer-ladder.svg",
+        "sha256": "5994feed28db0b775576ff309d2030cca9c7f7fbec28c4e26abd34fe0f031b1a"
+      },
+      {
+        "path": "assets/environment/ship-console.svg",
+        "sha256": "0dd66edfbb89df9b2308400817d1b97f0a9c7c61388f4b4215f8ad2ec64dbf78"
+      },
+      {
+        "path": "assets/environment/ship-door.svg",
+        "sha256": "fea641cf542fe8703dc901b571dbbfeb1f3fcce7ceae59f4ebb61ea3b53b1915"
+      },
+      {
+        "path": "assets/environment/ship-trophy-rack.svg",
+        "sha256": "e79011b32b0809d920306dfa6c636a4f6fadb83125ad8714186f71fed6dde61f"
+      },
+      {
+        "path": "assets/environment/subway-door.svg",
+        "sha256": "32249c2e3102e808068f643ab0f0ed1a3a80b46caaabbbd68bef695325d0ad1d"
+      },
+      {
+        "path": "assets/environment/subway-seat.svg",
+        "sha256": "892c6afb9d771b811304b0fa14957b85aa39b7ad8c6014accee8274e95dcded7"
+      },
+      {
+        "path": "assets/environment/trophy-skull.svg",
+        "sha256": "aca4c35ef5f024a611921762ed6583851a9895bbedcedbcd6f75fd74479130a5"
+      },
+      {
+        "path": "assets/environment/trophy-spine.svg",
+        "sha256": "e3dee005118534b514c3931102537cacc126cfcb4440fba75d0ce70ec1176038"
+      },
+      {
+        "path": "assets/props/biomask.svg",
+        "sha256": "c8cec56e18cfcf1f8ff5a129003415708979425893e639e0803bcda543f3b583"
+      },
+      {
+        "path": "assets/props/combistick.svg",
+        "sha256": "2c566ee50cf54c3ff447c6f6d849efdd641a4361f3913a7519778e2f1e090643"
+      },
+      {
+        "path": "assets/props/flintlock-1715.svg",
+        "sha256": "3bef629065d905907eed77eae2c248b214892d902513a49c11221e0ac5e33bef"
+      },
+      {
+        "path": "assets/props/harrigan-shotgun.svg",
+        "sha256": "a38855acb6edbb3576ff22b6c25a6618f0b8dddf256583968247b5d89a700bbc"
+      },
+      {
+        "path": "assets/props/medikit.svg",
+        "sha256": "2ff4dd442fc1ee2396915b89c1952fad0426fc90e82a795d0a4c7c966e56d83e"
+      },
+      {
+        "path": "assets/props/net-gun.svg",
+        "sha256": "f5bba174a1e7614c3dbcc64f3c6544d90773ccb491accfbd448ee6c5b281940d"
+      },
+      {
+        "path": "assets/props/nitrogen-projector.svg",
+        "sha256": "7f42324138098fc6c57c55b08d22e998ef8dde92c4532ee3b7dc9ac7d770ed8b"
+      },
+      {
+        "path": "assets/props/plasma-caster.svg",
+        "sha256": "f68db5f40c560903b7fc10fb93d48378ceadfaf20f334b82710f2a4a98e64e89"
+      },
+      {
+        "path": "assets/props/smart-disc.svg",
+        "sha256": "29642dce42b669483052ce19ed225da4d3870a130de422b39fb41f9e29b91521"
+      },
+      {
+        "path": "assets/props/speargun.svg",
+        "sha256": "42ea11d2a6f5847808e27229de5a17731e8edac21e8099399661cb4dce556275"
+      },
+      {
+        "path": "assets/props/uv-lamp.svg",
+        "sha256": "f5dd8fc6a8d88f69ff33193dcb7366bdd89a1251ced5e64a532ed54cbf91eb30"
+      },
+      {
+        "path": "assets/props/wrist-blades.svg",
+        "sha256": "3416b03815c5bf08ff39284cf2d7afdf78f555e409d1a681c4725d456732e680"
+      },
+      {
+        "path": "assets/sprites/boar.svg",
+        "sha256": "b75a8cdc6d9f7c8880e70d7f045b0271b697a14bb78219ff285ac58d25b5affc"
+      },
+      {
+        "path": "assets/sprites/city-hunter.svg",
+        "sha256": "42c62fdb35e597234325ef8d6b7055773385d96f21c0198f5a5174659896ecfc"
+      },
+      {
+        "path": "assets/sprites/danny.svg",
+        "sha256": "e8d4f2401e4326414723e8cde534e298d80c1fd25b0d84a19b36d5c1a3000cab"
+      },
+      {
+        "path": "assets/sprites/greyback.svg",
+        "sha256": "8f0ac2abce1cd7e1efe6027cfcee22338d2fb341167b28ec66fea6e19fd207f8"
+      },
+      {
+        "path": "assets/sprites/guardian.svg",
+        "sha256": "ed1f3268b46e762f62b3adb6c0db8e45a1b4c7dc0df0ad01f972a1290a615d0b"
+      },
+      {
+        "path": "assets/sprites/harrigan.svg",
+        "sha256": "289197ae6fc21d749e31fb3ac5001bc2d5da051c69fe2daa0bf2c7c4b3f08763"
+      },
+      {
+        "path": "assets/sprites/jerry.svg",
+        "sha256": "d5be2fd13cb55052d08e94fc9bd240e68465ef0ceb6a8add45fcbfef07c1b36e"
+      },
+      {
+        "path": "assets/sprites/keyes.svg",
+        "sha256": "020f1591038e480648413db52a278440e457f60d385f0989773066ee6691147c"
+      },
+      {
+        "path": "assets/sprites/leona.svg",
+        "sha256": "b4842a32f20870dc2a1b192601de156146ed39b81a4c32064f50251660609eeb"
+      },
+      {
+        "path": "assets/sprites/lost.svg",
+        "sha256": "98e93a8fb5f5c19c8e09d0810ed377b5867b54a2891ff33ec8ecfdfb9742d078"
+      },
+      {
+        "path": "assets/sprites/scout.svg",
+        "sha256": "a26fdbe94b75a6a479fb423c1e06e29888ec126b4d0fad2d7a444dc9cfc23c1c"
+      },
+      {
+        "path": "assets/sprites/shaman.svg",
+        "sha256": "c311e096ad93869ca9bdf0e342ae3b8b747ee2c07e4f66d3767070fc4278ce7b"
+      },
+      {
+        "path": "assets/sprites/snake.svg",
+        "sha256": "b1d156989eec4562057826b854efbb058ff39b54942998437a794f2cb790f4d9"
+      },
+      {
+        "path": "assets/sprites/stalker.svg",
+        "sha256": "7b1a4348c7588ae36502c54f1b1e8897cdd96ffd80eae79610272c9bf6b471c3"
+      },
+      {
+        "path": "assets/sprites/warrior.svg",
+        "sha256": "684963fc068108fdc7b886f3da6ab49a75a9e0bd6fe754b5ef0d06ac16bfe83d"
+      },
+      {
+        "path": "assets/sprites/willie.svg",
+        "sha256": "adf78788d97551301bb6b8fd5bae0374bc2322e04cc1c3b71b5e3973b012b4c4"
+      },
+      {
+        "path": "archive-inline-1.js",
+        "sha256": "a346d1b59b66f056311b83da1d9c89dbde44ef6decfe44858dac226775c96f25"
+      },
+      {
+        "path": "archive-host.js",
+        "sha256": "ed7e91ee058f4b729864f79aebdb14cdba42a6cc30f8ec75920d8ccb9fbee8cd"
+      },
+      {
+        "path": "archive-ready.js",
+        "sha256": "15db6aadc6bc4dc0665aa80ee093e7a65858d59f8f24406ead67da2a307911e8"
+      },
+      {
+        "path": "index.html",
+        "sha256": "d0fe5bd7a00d6de133322892df6625dc6f1c8c11ad918e6cca870de119556545"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "human-start-movement-and-native-weapon-card-preserved-without-portrait-in-combat"
+    },
+    {
+      "name": "codex-portrait-loads-native-source",
+      "id": "city-hunter",
+      "src": "/game/sprites/v44/user-hunters/12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d.png",
+      "sha256": "12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "codex-portrait-loads-native-source",
+      "id": "harrigan",
+      "src": "/game/dlc-recovery/predator2-harrigan-20261205/harrigan-portrait-three-quarter-candidate.png",
+      "sha256": "909fa0ed67247acecc66bb8498ca86761c3b69542f78f143fa4c9059f640a3c6",
+      "width": 1426,
+      "height": 1103
+    },
+    {
+      "name": "candidate-status-and-collapsed-fingerprint-shown-without-invented-git-provenance"
+    },
+    {
+      "name": "codex-link-opens-native-original-or-film-reference",
+      "src": "/game/dlc-recovery/predator2-harrigan-20261205/harrigan-portrait-three-quarter-candidate.png",
+      "sha256": "909fa0ed67247acecc66bb8498ca86761c3b69542f78f143fa4c9059f640a3c6"
+    },
+    {
+      "name": "codex-link-opens-native-original-or-film-reference",
+      "src": "/game/dlc-recovery/predator2-harrigan-20261205/references/film-harrigan-shotgun.jpeg",
+      "sha256": "4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80"
+    },
+    {
+      "name": "codex-reopens-without-duplicate-portraits-or-save-writes"
+    },
+    {
+      "name": "narrow-codex-keeps-portrait-and-source-links-inside-viewport",
+      "width": 390,
+      "portraitWidth": 261.1875
+    },
+    {
+      "name": "narrow-codex-keeps-portrait-and-source-links-inside-viewport",
+      "width": 320,
+      "portraitWidth": 198.1875
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "predator2-native-weapon-card.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "harrigan-codex-desktop.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "harrigan-codex-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "harrigan-codex-sources-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "harrigan-codex-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      }
+    },
+    {
+      "file": "harrigan-codex-sources-320.png",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      }
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "scope": "Real prepared Predator 2 V0.3 reader under desktop CSP: human start/movement, original weapon card, Codex candidate and exact reference links, unchanged City Hunter, reopen without save writes, and Codex at 390/320 px. Harrigan remains a static head-and-shoulders candidate; no combat actor, weapon, new animation, human artistic approval or completed campaign is claimed.",
+  "browserVersion": "153.0.8010.0"
+}

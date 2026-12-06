@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "enforcer-challenge-1",
+      "title": "Fermer la fuite",
+      "objective": "Remporter un match complet avec Enforcer.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "enforcer-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "lisiere",
+        "carriere"
+      ],
+      "playerFighterId": "enforcer",
+      "role": "play-fighter"
+    },
+    {
+      "id": "enforcer-challenge-2",
+      "title": "Riposte du traqueur",
+      "objective": "Remporter le match complet après trois contres de technique confirmés.",
+      "kind": "parries",
+      "target": 3,
+      "cosmeticReward": "enforcer-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "lisiere",
+        "carriere"
+      ],
+      "playerFighterId": "enforcer",
+      "role": "play-fighter"
+    },
+    {
+      "id": "enforcer-challenge-3",
+      "title": "Aucune erreur",
+      "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+      "kind": "perfect",
+      "target": 1,
+      "cosmeticReward": "enforcer-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "lisiere",
+        "carriere"
+      ],
+      "playerFighterId": "enforcer",
+      "role": "play-fighter"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "enforcer-cosmetic-1",
+      "type": "title",
+      "label": "Sur la piste du renégat",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "enforcer"
+    },
+    {
+      "id": "enforcer-cosmetic-2",
+      "type": "banner",
+      "label": "Forêt sous surveillance",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "enforcer"
+    },
+    {
+      "id": "enforcer-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Sceau de la traque",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "enforcer"
+    }
+  ]
+}

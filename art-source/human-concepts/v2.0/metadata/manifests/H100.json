@@ -1,0 +1,21 @@
+{
+  "id": "H100",
+  "version": "2.0",
+  "generation_tool": "image_gen built-in",
+  "status": "complete",
+  "full_body": {
+    "path": "full_body/H100_full_body.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 2038005,
+    "sha256": "dcd92b1b26724d97ddc498e0fe02e44fe0710efc383f6c9bb1610c08b575fc2f"
+  },
+  "portrait": {
+    "path": "portraits/H100_portrait.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2128546,
+    "sha256": "08ee67ecb91132da1302c2ebcacc732e7f7de0f65c675c9681727ac96f67a4e2"
+  },
+  "revision_files": []
+}

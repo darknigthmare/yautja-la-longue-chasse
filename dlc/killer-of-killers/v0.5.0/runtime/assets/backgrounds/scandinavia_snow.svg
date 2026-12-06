@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#607486"/><stop offset=".62" stop-color="#172029"/></linearGradient></defs>
+    <rect width="1920" height="1080" fill="url(#g)"/>
+    <circle cx="1540" cy="170" r="95" fill="#bbc9d3" opacity=".42"/>
+    <g fill="#bbc9d3" opacity=".23">
+      <rect x="80" y="520" width="180" height="330"/><rect x="310" y="460" width="260" height="390"/><rect x="650" y="560" width="130" height="290"/>
+      <rect x="850" y="390" width="280" height="460"/><rect x="1180" y="510" width="190" height="340"/><rect x="1420" y="420" width="320" height="430"/>
+    </g>
+    <path d="M0 850 C420 790 690 900 1030 835 S1530 790 1920 860 V1080 H0Z" fill="#0b0f11"/>
+    <text x="70" y="1015" font-family="sans-serif" font-weight="700" font-size="48" fill="#dbe7df" opacity=".65">Scandinavie · 841</text>
+    </svg>

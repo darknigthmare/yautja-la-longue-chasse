@@ -47,5 +47,14 @@
     "deleted APC chase",
     "deleted hybrid menagerie",
     "alternate Ripley/Newt endings"
-  ]
+  ],
+  "latestRecoveryAttempt": {
+    "date": "2026-12-04",
+    "receipt": "art/recovery-20261204/attempts.json",
+    "requests": 2,
+    "newPngs": 0,
+    "result": "both-output-blocked",
+    "priorLot01": "superseded-and-rejected-by-lot-02-film-correction",
+    "humanArtValidated": false
+  }
 }

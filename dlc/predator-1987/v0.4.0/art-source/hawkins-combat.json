@@ -1,0 +1,51 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "hawkins-combat",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: transparent independent sprite for Predator (1987). Subject: Rick Hawkins (Shane Black in 1987), adult slim-average build with short brown hair, natural youthful plain face, WIRE-FRAME AVIATOR SHAPED CLEAR GLASSES and plain dark OLIVE PATROL CAP with short brim, as in inspected film screenshot IMFDB PredatorHK94chopped4. Long-sleeve woodland camouflage field shirt partly open over plain dark olive round-neck undershirt, black/olive webbing harness and shoulder holster, large OLIVE MILITARY RADIO RUCKSACK with small antenna and cylindrical fitting visible above shoulder, woodland cargo trousers and black/olive jungle boots, fingerless dark gloves. Hold the movie's small black HK94 converted-to-MP5 style submachine gun across waist: short smooth barrel ahead of round hood front sight, straight-sided receiver, narrow curved magazine, sliding wire/metal stock, no optic or rails. Muzzle oriented screenRIGHT slightly down, no firing. No sunglasses so dark they hide eyes, no bandana, no bald head, no exaggerated muscular body, no M16 or minigun. Style: refined semi-realistic painted high-definition 2D game sprite with crisp fine dark contours, realistic anatomy, earthy film colors, detailed 1980s cloth and metal, consistent with earlier Dutch sprites. Neutral alert three-quarter side full-body standing pose oriented screen RIGHT. All footwear, headwear and weapon fully inside image with EMPTY transparent space on all sides. Isolated single character, actual transparent alpha. No floor, shadow on floor, background, jungle, mist, halo, glow, text, label, title, grid or extra views.",
+  "reference_images": [
+    "imfdb-PredatorHK94chopped-4.jpg"
+  ],
+  "source_urls": [
+    "https://www.imfdb.org/images/6/66/PredatorHK94chopped-4.jpg"
+  ],
+  "reference_role": "Inspected primary film captures: identity, clothing and weapon; new standing pose reconstructed.",
+  "film_state": "Jungle mission through camp assault, olive cap and wire-frame glasses, radio pack and HK94-type weapon.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-387dbead-5dd3-4b99-a898-35d24ee1cc93.png",
+  "output": "assets/hawkins-combat.png",
+  "copy_policy": "Byte-identical native generated output; no pixel processing, crop, resizing or background extraction.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "pose": "Full-body static neutral alert three-quarter facing screen right; no animation claimed.",
+  "inferences": [
+    "Lower uniform and standing pose reconstructed from cropped assault capture.",
+    "Radio backpack silhouette reconstructed from visible pack outline."
+  ],
+  "remaining_fidelity_review": [
+    "Exact weapon silhouette, gear arrangement and costume transition need human art review."
+  ],
+  "technical_observation": {
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "transparent_pixels": 1031748,
+    "bounds_alpha_gt_16": [
+      159,
+      8,
+      847,
+      1530
+    ],
+    "bounds_alpha_gt_128": [
+      160,
+      9,
+      846,
+      1529
+    ],
+    "sha256": "5691a12daa3a6508cee7bf064636b1da1b9bf33ca6c613f010a35cf0eeeeff4a"
+  }
+}

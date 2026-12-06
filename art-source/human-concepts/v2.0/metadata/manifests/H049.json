@@ -1,0 +1,21 @@
+{
+  "id": "H049",
+  "version": "2.0",
+  "generation_tool": "image_gen built-in",
+  "status": "complete",
+  "full_body": {
+    "path": "full_body/H049_full_body.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1968753,
+    "sha256": "d0bfbd4c8efca39e0dee4f3931dba3df818279f4a438747ec3d8b80a8e3b3da9"
+  },
+  "portrait": {
+    "path": "portraits/H049_portrait.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2055148,
+    "sha256": "0246ec02b4f81ff55b64e3d5dc91db68c7ebae8292fb264fc0f6e9a7f046af40"
+  },
+  "revision_files": []
+}

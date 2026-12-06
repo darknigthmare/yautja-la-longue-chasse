@@ -5,7 +5,7 @@ import { youthCampaignObjective, youthEquipmentSummary } from "./systems/youthCa
 import { useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
 import type { SaveGame } from "./types";
-import concepts from "./preserveHumanConceptsV36.json";
+import HumanConceptCatalogue from "./HumanConceptCatalogue";
 import {
   CHRONICLE_RANK_LABELS, CHRONICLE_RITES,
   evaluateChroniclePromotion, migrateV35ClanChronicle, getChronicleRank,
@@ -57,9 +57,6 @@ const preserves = [
   ["Talassar", "Archipel sous les tempêtes", "Îles, passerelles et transits maritimes"],
   ["Korthas", "Cimetière de vaisseaux", "Coques traversantes et voies de service"],
 ] as const;
-const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
-
-
 const regionSourceNames: Record<string, string> = { "Désert": "HOMEWORLD_DESERT_V2.png", "Forêt": "HOMEWORLD_FOREST_V2.png", "Slums": "HOMEWORLD_SLUMS_V2.png", "Lava": "HOMEWORLD_LAVA_V2.png", "Darkjungle": "HOMEWORLD_DARKJUNGLE_V2.png" };
 const sourceArtByName = new Map(tribeArt.assets.map(asset => [asset.sourceName, asset]));
 function HomeworldRegionArt({ name }: { name: string }) {
@@ -90,7 +87,6 @@ export default function ClanChroniclePanel({
   onEliteRecognitionCommand?: (command: EliteRecognitionCommand) => EliteRecognitionResponse;
 }) {
   const [section, setSection] = useState<"journey" | "worlds" | "humans" | "companions">("journey");
-  const [query, setQuery] = useState("");
   const [activeRite, setCampaignRite] = useState<"mentoring" | "passage" | "assembly" | "mastery" | "quatza-triad" | "quatza-solo" | "blooded-temple" | "elite-recognition" | "elite-clan-rites" | null>(null);
   const proofs = elderAssemblyProofs(save);
   const triadAvailable = !!onQuatzaCommand && (!!save.quatzaRij?.expeditions.triad || canEnterQuatza(save, 'triad'));
@@ -102,10 +98,6 @@ export default function ClanChroniclePanel({
   const chronicle = useMemo(() => save.prologue?.chronicle ?? migrateV35ClanChronicle(save), [save]);
   const rankDossier = useMemo(() => rankRiteDossierV168(save), [save]);
   const narrativeRank = getChronicleRank(chronicle) ?? "youngling";
-  const results = useMemo(() => {
-    const search = fold(query.trim());
-    return concepts.entries.filter(entry => fold(`${entry.id} ${entry.profile} ${entry.weapon}`).includes(search));
-  }, [query]);
   return <section className={styles.panel} aria-labelledby="chronicle-title" data-clan-chronicle="design-v37" data-chronicle-write-policy="read-only">
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>LA LONGUE CHASSE · DOSSIER V37</p><h2 id="chronicle-title">De la nurserie aux étoiles</h2></div>
@@ -286,13 +278,6 @@ export default function ClanChroniclePanel({
       <div className={styles.opening}><h3>Xeno Prime · Le Berceau enfoui</h3><p>Interprétation originale, pas une déclaration de planète natale canonique des xénomorphes. Le secteur proposé relie douze tableaux et des raccourcis persistants jusqu’à la tête gigantesque de la Matriarche couchée au sol. Sa défaite ouvre des passages sans effacer toute l’infestation.</p></div>
     </div>}
 
-    {section === "humans" && <div>
-      <h3 className={styles.subheading}>Catalogue de combattants humains</h3>
-      <p>100 profils armés pour sélectionner les groupes des réserves, pas 100 adversaires simultanés. Les biographies complètes, les portraits et les vues en pied attendent l’import du pack final : aucun portrait de remplacement n’est présenté comme livré.</p>
-      <label className={styles.search}>Rechercher par identifiant, profil ou arme<input type="search" maxLength={120} value={query} onChange={event => setQuery(event.target.value)} placeholder="H001, éclaireuse, lance…" /></label>
-      <p role="status" aria-live="polite">{results.length} fiche(s) sur {concepts.entries.length} · conception uniquement</p>
-      <div className={styles.cards} data-human-concept-results>{results.map(entry => <article key={entry.id} tabIndex={0} data-human-concept={entry.id}><span className={styles.badge}>{entry.id} · image non importée</span><h4>{entry.profile}</h4><p>{entry.weapon}</p></article>)}</div>
-      {results.length === 0 && <button type="button" onClick={() => setQuery("")}>Effacer la recherche</button>}
-    </div>}
+    {section === "humans" && <HumanConceptCatalogue />}
   </section>;
 }

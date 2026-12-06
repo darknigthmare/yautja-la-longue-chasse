@@ -1,0 +1,20 @@
+{
+  "id": "H041",
+  "status": "complete",
+  "generation_mode": "builtin_image_gen",
+  "prompt": "Use case: precise-object-edit; identity-preserve. Asset: individual full-body cinematic character casting photograph. Image 1 is the edit target, Zahra bint Salim, 42, Kilwa Swahili coast circa 1290. Image 2 is her unchanged portrait and identity reference. Keep EXACTLY her face, skin tone, age, hair, cream headwrap, blue upper tunic, rope shoulder straps, body proportions, sandals, existing backpack, lighting and olive-grey studio background. Keep complete head-to-feet framing with margins, one person. Change only the armament: place a practical straight double-edged iron sword with a modest straight guard in her currently empty hand on the viewer's right, held down beside her thigh, blade pointing towards the ground and entirely visible. Sword should look like a worn functional medieval coastal sidearm with a plain grip, no fantasy ornament. Preserve the rope coil in her other hand and the sheathed utility knife at her waist. Do not add a new strap across her chest; preserve her portrait-matching torso exactly. Photorealistic natural anatomy, five fingers correctly holding the sword. No text, logo, watermark, frame, collage, blood, extra characters or cropped feet. Output only the edited full-body photograph, not the portrait.",
+  "source_output": "/workspace/scratch/6ac184d37189/generated_images/exec-f9809ec1-b21a-4456-b7bf-e393176592a8.png",
+  "references": [
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H041_full_body.png",
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H041_portrait.png"
+  ],
+  "output": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H041_full_body.png",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sha256": "7298b7d6c65c0d90dd7056253665f1751e4721c1df48d14730930f20bd41be31",
+  "bytes": 2026302,
+  "visual_check": "Épée droite visible entière, pointe basse; mains naturelles, corde conservée dans l'autre main; visage, foulard, tunique bleue et cadrage cohérents avec les deux originaux. Corps et pieds entiers.",
+  "portrait_action": "preserved original; face and upper clothing remain consistent"
+}

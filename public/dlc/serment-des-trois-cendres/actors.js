@@ -25,6 +25,7 @@ window.CinderActors = (() => {
       return ({prepare:4,guard:4,attack:5,hurt:6,disarmed:7})[action]??0;
     }
     if(role==='saren'){
+      if(action==='hold')return 5;
       if(action==='walk')return loop(steps,time,5);
       if(action==='talk')return loop([0,4,5,4,6,0],time,2.3);
       return action==='bow'?7:action==='listen'?6:0;

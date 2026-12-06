@@ -1,0 +1,30 @@
+{
+  "schema": "yautja.generated-art-provenance.20261205.v1",
+  "date": "2026-12-05",
+  "subject": "Ursa · Predator: Killer of Killers · portrait de codex",
+  "tool": "image_gen.imagegen",
+  "status": "completed-with-image",
+  "generationRequests": 1,
+  "editRequests": 0,
+  "generatedImages": 1,
+  "selectedImages": 1,
+  "promptPath": "art-source/kok-ursa-recovery-20261205/generation-prompt.txt",
+  "transparentBackgroundRequested": true,
+  "referenceOrder": [
+    "art-source/kok-ursa-recovery-20261205/references/20cs-kok-ursa-still-11.jpeg",
+    "art-source/kok-ursa-recovery-20261205/references/20cs-kok-ursa-still-7.jpeg"
+  ],
+  "originalGeneratedFilename": "exec-7a8fe8d8-f00f-4f0f-ae09-570d1b371e02.png",
+  "nativeOutput": {
+    "sourcePath": "art-source/kok-ursa-recovery-20261205/ursa-portrait-three-quarter-candidate.png",
+    "bytes": 1956815,
+    "sha256": "dcab6b6d8cd3062fc78b3e94612265cdc545f70db0aa620df22d5c0dc55258bb",
+    "width": 1402,
+    "height": 1122,
+    "mode": "RGBA"
+  },
+  "pixelPolicy": "Native output bytes copied unchanged. No crop, resize, recolor, background removal, alpha normalization or other editing.",
+  "publicationStateAtReceipt": "local-unpublished-candidate",
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1"
+}

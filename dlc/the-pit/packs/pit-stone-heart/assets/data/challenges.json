@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "stone-heart-challenge-1",
+      "title": "Face au conditionnement",
+      "objective": "Remporter un match complet contre Stone Heart avec un combattant installé.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "stone-heart-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "augmentation",
+        "contention"
+      ],
+      "opponentId": "stone-heart",
+      "role": "defeat-boss"
+    },
+    {
+      "id": "stone-heart-challenge-2",
+      "title": "Cibler les ouvertures",
+      "objective": "Remporter le match complet contre Stone Heart après quatre touches de technique confirmées.",
+      "kind": "technique-hits",
+      "target": 4,
+      "cosmeticReward": "stone-heart-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "augmentation",
+        "contention"
+      ],
+      "opponentId": "stone-heart",
+      "role": "defeat-boss"
+    },
+    {
+      "id": "stone-heart-challenge-3",
+      "title": "Avant la fermeture",
+      "objective": "Remporter le match entier en 120 secondes actives de simulation ou moins, toutes manches comprises.",
+      "kind": "time-limit",
+      "target": 120,
+      "cosmeticReward": "stone-heart-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "augmentation",
+        "contention"
+      ],
+      "opponentId": "stone-heart",
+      "role": "defeat-boss"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "stone-heart-cosmetic-1",
+      "type": "title",
+      "label": "Mémoire du prisonnier",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "stone-heart"
+    },
+    {
+      "id": "stone-heart-cosmetic-2",
+      "type": "banner",
+      "label": "Acier de Borgia",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "stone-heart"
+    },
+    {
+      "id": "stone-heart-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Chaînes rompues",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "stone-heart"
+    }
+  ]
+}

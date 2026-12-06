@@ -1,6 +1,6 @@
 {
   "title": "Le Serment des Trois Cendres — objets et décors",
-  "version": 1,
+  "version": 2,
   "coordinates": {
     "anchor": "centre du rectangle transparent",
     "rotation": "radians horaires dans le canvas",
@@ -1470,6 +1470,2166 @@
       ],
       "sha256": "5f6cd823eb54484dead924c6a27336c5799f2a54fe4c8b8363cd7fa5a476fac2",
       "forwardAxis": "+x"
+    },
+    {
+      "id": "sunrise-ridge",
+      "name": "Crête du levant",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "saltHunt",
+      "file": "sunrise-ridge.webp",
+      "width": 383,
+      "height": 325,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        380,
+        322
+      ],
+      "sha256": "e5995a438269102619b269dc0715dec679654fbfd0f2ef93ee6ced13b723c00e"
+    },
+    {
+      "id": "halite-tooth",
+      "name": "Dent de halite",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "saltHunt",
+      "file": "halite-tooth.webp",
+      "width": 279,
+      "height": 347,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        276,
+        344
+      ],
+      "sha256": "cc425f36cbfccfeb4af3d4e02dca7d50240715247d4829a5990b287a923ef3ee"
+    },
+    {
+      "id": "rut-edge",
+      "name": "Bord de l’ornière",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "saltHunt",
+      "file": "rut-edge.webp",
+      "width": 393,
+      "height": 280,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        390,
+        277
+      ],
+      "sha256": "0f0b403ff472df1831c04a21756bb2595afc0463aac057a10bf6e571a779aecf"
+    },
+    {
+      "id": "dust-bed",
+      "name": "Lit de poussière",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "saltHunt",
+      "file": "dust-bed.webp",
+      "width": 386,
+      "height": 334,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        383,
+        331
+      ],
+      "sha256": "10b23543374558d42efd1c0369e3e6e107d9f4ad6c4a407ae6ac86fef363eab2"
+    },
+    {
+      "id": "dry-slope",
+      "name": "Pente sèche",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "saltHunt",
+      "file": "dry-slope.webp",
+      "width": 398,
+      "height": 318,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        395,
+        315
+      ],
+      "sha256": "e7c2ba148d65d3ca6ab9a86237e6c0b31c7e7055b6d59786c027847fb5f5ea6e"
+    },
+    {
+      "id": "split-horizon",
+      "name": "Horizon fendu",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "saltHunt",
+      "file": "split-horizon.webp",
+      "width": 420,
+      "height": 326,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        417,
+        323
+      ],
+      "sha256": "1e63538c0eeb2dc27a6c260ebd582f5d072614ee14b856d7c4b82260652a64c3"
+    },
+    {
+      "id": "khar-table",
+      "name": "Table de Khar",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "saltHunt",
+      "file": "khar-table.webp",
+      "width": 403,
+      "height": 295,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        400,
+        292
+      ],
+      "sha256": "05c7c366030e8dbb37474d02fc9046f080cceee32e3365b708076b31410e4c43"
+    },
+    {
+      "id": "frank-step-stele",
+      "name": "Stèle des pas francs",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "saltHunt",
+      "file": "frank-step-stele.webp",
+      "width": 343,
+      "height": 409,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        340,
+        406
+      ],
+      "sha256": "5d948b777c5bbe7ee3cef7d5821425a6f4f7dfd5e9c1b1ba87df4815e29c8ae5"
+    },
+    {
+      "id": "unmarked-sand",
+      "name": "Sable sans marque",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "saltHunt",
+      "file": "unmarked-sand.webp",
+      "width": 415,
+      "height": 382,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        412,
+        379
+      ],
+      "sha256": "a8e123d8c3a2195a67a834d37b4422227730825c4857e79ed184a96ed3ae1f63"
+    },
+    {
+      "id": "witness-marker",
+      "name": "Borne du témoin",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "circleAndClasps",
+      "file": "witness-marker.webp",
+      "width": 305,
+      "height": 338,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        302,
+        335
+      ],
+      "sha256": "40cdea59dfda0cbda781e39937eb7c983397391ab56c199f09caedded819e6eb"
+    },
+    {
+      "id": "rival-marker",
+      "name": "Borne du rival",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "circleAndClasps",
+      "file": "rival-marker.webp",
+      "width": 313,
+      "height": 337,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        310,
+        334
+      ],
+      "sha256": "5cf4b8fd98a877ac2f611d9fbdb8f1239924976beda88be11275c6a0634cf7b2"
+    },
+    {
+      "id": "judge-marker",
+      "name": "Borne du juge",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "circleAndClasps",
+      "file": "judge-marker.webp",
+      "width": 346,
+      "height": 355,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        343,
+        352
+      ],
+      "sha256": "71f0e8faacabaa434b75fa32fe0dcb880fba8cadbcff3e472adf94c901e46d3b"
+    },
+    {
+      "id": "returned-mark",
+      "name": "Marque rendue",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "circleAndClasps",
+      "file": "returned-mark.webp",
+      "width": 366,
+      "height": 310,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        363,
+        307
+      ],
+      "sha256": "94d38f6473d306af5079355172af2eb9dae8dea0084b9507c0bbb5b4da15ba19"
+    },
+    {
+      "id": "judge-bracelet",
+      "name": "Bracelet du juge",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "circleAndClasps",
+      "file": "judge-bracelet.webp",
+      "width": 360,
+      "height": 297,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        357,
+        294
+      ],
+      "sha256": "d76c0b83879419a09fb8e817e3ebdc95ef5004a3851b0b001ebe253e6228158e"
+    },
+    {
+      "id": "wide-strap",
+      "name": "Courroie large",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "circleAndClasps",
+      "file": "wide-strap.webp",
+      "width": 396,
+      "height": 327,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        393,
+        324
+      ],
+      "sha256": "bf22041492e36eff0c3aa339f1787c91e9abb1fb51457c7772a1f1eb48d2cc52"
+    },
+    {
+      "id": "double-ring",
+      "name": "Anneau double",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "circleAndClasps",
+      "file": "double-ring.webp",
+      "width": 359,
+      "height": 364,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        356,
+        361
+      ],
+      "sha256": "19a61aa476e15e9b0dcabe41dfa07247ef185d1b5421c1e4c9e5c8a0d8a359be"
+    },
+    {
+      "id": "toothed-rivet",
+      "name": "Rivure dentelée",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "circleAndClasps",
+      "file": "toothed-rivet.webp",
+      "width": 357,
+      "height": 343,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        354,
+        340
+      ],
+      "sha256": "f36d7d29e95e71adb147c7adac1bbc4d73bffdab87d18b04c6d083f96820cf9b"
+    },
+    {
+      "id": "chevron-mask",
+      "name": "Masque au chevron",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "circleAndClasps",
+      "file": "chevron-mask.webp",
+      "width": 356,
+      "height": 383,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        353,
+        380
+      ],
+      "sha256": "de24147d9a010b75c92c19de4d453f0bfe6d25dea9e20302da972256b98b465a"
+    },
+    {
+      "id": "fang-mask",
+      "name": "Masque au croc",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "visorsAndBanks",
+      "file": "fang-mask.webp",
+      "width": 328,
+      "height": 375,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        325,
+        372
+      ],
+      "sha256": "d8c630f1b217b9e868c1d66688f1273eb5456ffe194ecc16ef1e71a125be5d8b"
+    },
+    {
+      "id": "fang-rest",
+      "name": "Socle du croc",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "visorsAndBanks",
+      "file": "fang-rest.webp",
+      "width": 361,
+      "height": 351,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        358,
+        348
+      ],
+      "sha256": "670a96b54c8ad17dba2a2c880076713b5db4c8adc801d262d3fa84c98cae3df1"
+    },
+    {
+      "id": "chevron-rest",
+      "name": "Socle du chevron",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "visorsAndBanks",
+      "file": "chevron-rest.webp",
+      "width": 387,
+      "height": 350,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        384,
+        347
+      ],
+      "sha256": "f4719f8a049e56da4f6b5a98649d4dccff2f145683bc7839ead397d3f3476471"
+    },
+    {
+      "id": "tsa-alcove",
+      "name": "Alcôve de Tsa",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "visorsAndBanks",
+      "file": "tsa-alcove.webp",
+      "width": 403,
+      "height": 386,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        400,
+        383
+      ],
+      "sha256": "9788a2069d4c60c7bb6ebd2bf61a7004d4cf8622b0e67bd72b3a58add73e5cab"
+    },
+    {
+      "id": "empty-twin-rests",
+      "name": "Deux supports vides",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "visorsAndBanks",
+      "file": "empty-twin-rests.webp",
+      "width": 374,
+      "height": 353,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        371,
+        350
+      ],
+      "sha256": "94dd3784241324e78e9c7409b2abab2b550eab6d3943d4096687944f6986928b"
+    },
+    {
+      "id": "twin-visor-niche",
+      "name": "Niche des deux visières",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "visorsAndBanks",
+      "file": "twin-visor-niche.webp",
+      "width": 408,
+      "height": 376,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        405,
+        373
+      ],
+      "sha256": "6a3adb57e45b2dbfe4edc77438435088b479172cba55fc6f1a39ec09e4b214c4"
+    },
+    {
+      "id": "upstream-root",
+      "name": "Racine amont",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "visorsAndBanks",
+      "file": "upstream-root.webp",
+      "width": 370,
+      "height": 411,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        367,
+        408
+      ],
+      "sha256": "78fbbc377b326732da8c8c387a48b58f6f278c2e0a20d23622013509e34198a5"
+    },
+    {
+      "id": "forked-stump",
+      "name": "Souche bifide",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "visorsAndBanks",
+      "file": "forked-stump.webp",
+      "width": 371,
+      "height": 412,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        368,
+        409
+      ],
+      "sha256": "32b85d0a0265113c14777118ee4b873846130df8c63c63d56b1772702392dc45"
+    },
+    {
+      "id": "tidal-slab",
+      "name": "Dalle aval",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "visorsAndBanks",
+      "file": "tidal-slab.webp",
+      "width": 426,
+      "height": 300,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        423,
+        297
+      ],
+      "sha256": "a6353fd7cd784899397fbb5c3f3e66644d71e4660547436976130c0fd2ee24a8"
+    },
+    {
+      "id": "downriver-sight",
+      "name": "Mire d’aval",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "riverClaims",
+      "file": "downriver-sight.webp",
+      "width": 324,
+      "height": 352,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        321,
+        349
+      ],
+      "sha256": "cf9b82dabed5f044fddfe0685d3d4f3f7084c1fff610c56d7a76bf7695fe1286"
+    },
+    {
+      "id": "upriver-sight",
+      "name": "Mire d’amont",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "riverClaims",
+      "file": "upriver-sight.webp",
+      "width": 332,
+      "height": 369,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        329,
+        366
+      ],
+      "sha256": "3b44ddcb2669a2a6544b0c137f752283d48adc6173d1cdea38d68d9e076543ee"
+    },
+    {
+      "id": "high-crossing",
+      "name": "Passage haut",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "riverClaims",
+      "file": "high-crossing.webp",
+      "width": 377,
+      "height": 264,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        374,
+        261
+      ],
+      "sha256": "9e5572fc649b60927fae90e8a9b121a7ab01be64cc46e5ae9fa01c912c311a5d"
+    },
+    {
+      "id": "first-pivot",
+      "name": "Premier pivot",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "riverClaims",
+      "file": "first-pivot.webp",
+      "width": 311,
+      "height": 322,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        308,
+        319
+      ],
+      "sha256": "33fa705e8bdaec9d3c3aa114047b6ad785bd1200830200d7524e898a6da3e2a4"
+    },
+    {
+      "id": "second-pivot",
+      "name": "Second pivot",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "riverClaims",
+      "file": "second-pivot.webp",
+      "width": 275,
+      "height": 353,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        272,
+        350
+      ],
+      "sha256": "28d371a529b43725dc0d516a6166b5020f7d714420309e11821a478c84e174b6"
+    },
+    {
+      "id": "share-tree",
+      "name": "Arbre du partage",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "riverClaims",
+      "file": "share-tree.webp",
+      "width": 387,
+      "height": 371,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        384,
+        368
+      ],
+      "sha256": "8907411ee7c3e23919d263e44b015b989e0e2685ac7e2a06933a5b72da9c1a26"
+    },
+    {
+      "id": "both-banks-stone",
+      "name": "Borne des deux rives",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "riverClaims",
+      "file": "both-banks-stone.webp",
+      "width": 262,
+      "height": 391,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        259,
+        388
+      ],
+      "sha256": "a3398a152d04b44d87ab534593eb3728a42420d938aa76853d264ca36410d4ad"
+    },
+    {
+      "id": "alternating-marker",
+      "name": "Borne des nuits alternées",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "riverClaims",
+      "file": "alternating-marker.webp",
+      "width": 281,
+      "height": 393,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        278,
+        390
+      ],
+      "sha256": "7bbfef50118b8cecc3898809e3914f8d7e004551af4650174994dbb22f631ef6"
+    },
+    {
+      "id": "beast-wallow",
+      "name": "Souille de chasse",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "riverClaims",
+      "file": "beast-wallow.webp",
+      "width": 392,
+      "height": 364,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        389,
+        361
+      ],
+      "sha256": "b2ebdc7fb97151835a7df40910f7a5d798fdff82bf91494bbf10a1b858f81493"
+    },
+    {
+      "id": "downstream-hook",
+      "name": "Crochet aval",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "packTrail",
+      "file": "downstream-hook.webp",
+      "width": 391,
+      "height": 309,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        388,
+        306
+      ],
+      "sha256": "7d30dc8031b3ed1f4974d9dec6e2c6b7b9bb31f46328fc300efa8036ab2574e8"
+    },
+    {
+      "id": "reed-jaw",
+      "name": "Mâchoire de jonc",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "packTrail",
+      "file": "reed-jaw.webp",
+      "width": 376,
+      "height": 238,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        373,
+        235
+      ],
+      "sha256": "a6f6d61214ac34c206b83773b0b0e734aca84ad84ca5c09b261359d9a26bc1d2"
+    },
+    {
+      "id": "narrow-throat",
+      "name": "Goulet étroit",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "packTrail",
+      "file": "narrow-throat.webp",
+      "width": 408,
+      "height": 262,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        405,
+        259
+      ],
+      "sha256": "0504488d3e5c531402cf54caa28044a22a4ba764f5bb80279ca2f508f0551ed7"
+    },
+    {
+      "id": "cold-fork",
+      "name": "Fourche froide",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "packTrail",
+      "file": "cold-fork.webp",
+      "width": 378,
+      "height": 350,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        375,
+        347
+      ],
+      "sha256": "c9470ee21eb121436df4ef90bdbc6cfd05b4027bb5e800c28da5f7e690da6467"
+    },
+    {
+      "id": "pack-circle",
+      "name": "Anneau de la meute",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "packTrail",
+      "file": "pack-circle.webp",
+      "width": 424,
+      "height": 318,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        421,
+        315
+      ],
+      "sha256": "a566cf95a54d42cfca294bdb1c5ea891519c36aa30f43e41c1fcb6becad81b5a"
+    },
+    {
+      "id": "shed-ring",
+      "name": "Anneau de mue",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "packTrail",
+      "file": "shed-ring.webp",
+      "width": 386,
+      "height": 315,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        383,
+        312
+      ],
+      "sha256": "89f43ea17927b24050832cae3a43b6d28991bfe323002b1905ae2f2271808f8b"
+    },
+    {
+      "id": "savak-table",
+      "name": "Table de Savak",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "packTrail",
+      "file": "savak-table.webp",
+      "width": 387,
+      "height": 425,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        384,
+        422
+      ],
+      "sha256": "c57efbb4b7d32b5ad97bbcbfca52904f6296e6926dacb5b3103c80d5164dcc71"
+    },
+    {
+      "id": "many-tracks",
+      "name": "Piste aux empreintes multiples",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "packTrail",
+      "file": "many-tracks.webp",
+      "width": 421,
+      "height": 397,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        418,
+        394
+      ],
+      "sha256": "f5186cc92d7954a2317bbd2ec1dcb780b2e27ee9f8b1a4ec2972ef003c4edac5"
+    },
+    {
+      "id": "savak-token",
+      "name": "Anneau de Savak",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "packTrail",
+      "file": "savak-token.webp",
+      "width": 375,
+      "height": 358,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        372,
+        355
+      ],
+      "sha256": "33c34e0c6f19c7a49122822ce37809e03463050cb20a90c93ed678d42d0e30d9"
+    },
+    {
+      "id": "hollow-bark",
+      "name": "Écorce creuse",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "watchposts",
+      "file": "hollow-bark.webp",
+      "width": 374,
+      "height": 353,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        371,
+        350
+      ],
+      "sha256": "1e5486df26cdf0e505fb96ce956b856cb93febd44779a2b98f4fd5f3a5d146ff"
+    },
+    {
+      "id": "ferry-post",
+      "name": "Pilier du bac",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "watchposts",
+      "file": "ferry-post.webp",
+      "width": 344,
+      "height": 370,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        341,
+        367
+      ],
+      "sha256": "1fb3ecc2f3ebc7ebbca06823efcdb597784d79b9705462cb2494980add23e2db"
+    },
+    {
+      "id": "echo-pool",
+      "name": "Mare d’échos",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "watchposts",
+      "file": "echo-pool.webp",
+      "width": 404,
+      "height": 356,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        401,
+        353
+      ],
+      "sha256": "eafb1f7424dfa936acb598f5f09396c5ec483964f4964a5859f9619f9d80fe82"
+    },
+    {
+      "id": "silent-crossbeam",
+      "name": "Traverse du silence",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "watchposts",
+      "file": "silent-crossbeam.webp",
+      "width": 423,
+      "height": 261,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        420,
+        258
+      ],
+      "sha256": "e2f6272a53037ad28094c0dd75ee8c8a839b9ae4f35d42e929afe55dae53e896"
+    },
+    {
+      "id": "watch-braid",
+      "name": "Tresse de veille",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "watchposts",
+      "file": "watch-braid.webp",
+      "width": 430,
+      "height": 284,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        427,
+        281
+      ],
+      "sha256": "38154703a4db5816e3e171b004ff2273d879b66d6fe0ce1184adf1d608a69ff9"
+    },
+    {
+      "id": "blind-gate",
+      "name": "Porche aveugle",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "watchposts",
+      "file": "blind-gate.webp",
+      "width": 436,
+      "height": 306,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        433,
+        303
+      ],
+      "sha256": "d1f71855a6785d19e3cc56330a48a7aed447721c951f66080ca762f4c65f018e"
+    },
+    {
+      "id": "bank-bell",
+      "name": "Cloche de rive",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "watchposts",
+      "file": "bank-bell.webp",
+      "width": 379,
+      "height": 403,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        376,
+        400
+      ],
+      "sha256": "c68bfbcf0fd3941eb011e30b16c3fe37311b5b15a51b18d6c194041f4373a6c8"
+    },
+    {
+      "id": "wood-bell",
+      "name": "Cloche de bois",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "watchposts",
+      "file": "wood-bell.webp",
+      "width": 336,
+      "height": 423,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        333,
+        420
+      ],
+      "sha256": "12e411d555d8f95b3a78d744d70c68a83bbe290997db7ef48ea5c97cab437752"
+    },
+    {
+      "id": "porch-bell",
+      "name": "Cloche du porche",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "watchposts",
+      "file": "porch-bell.webp",
+      "width": 424,
+      "height": 408,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        421,
+        405
+      ],
+      "sha256": "0b80a9257445d791195ce0fa81816e28a5a94333147bb120691ea8f154419162"
+    },
+    {
+      "id": "etched-bell",
+      "name": "Cloche gravée",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "bellsAndForge",
+      "file": "etched-bell.webp",
+      "width": 314,
+      "height": 389,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        311,
+        386
+      ],
+      "sha256": "e74b101593f864e908fbd157c0f1fedc2633bbb50876ee186b0bcf24fa3fc691"
+    },
+    {
+      "id": "old-watch-braid",
+      "name": "Tresse de la vieille veille",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "bellsAndForge",
+      "file": "old-watch-braid.webp",
+      "width": 360,
+      "height": 310,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        357,
+        307
+      ],
+      "sha256": "92382fddfb079209170893df807929b0343913cca3d7db97a5188439496de179"
+    },
+    {
+      "id": "coarse-bar",
+      "name": "Barre à grain large",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "bellsAndForge",
+      "file": "coarse-bar.webp",
+      "width": 401,
+      "height": 305,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        398,
+        302
+      ],
+      "sha256": "5659fbccc76f467e8a70f354f63d443e0c89f9dd2126c5c33cc94cecdfb59d2f"
+    },
+    {
+      "id": "split-bar",
+      "name": "Barre fendue",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "bellsAndForge",
+      "file": "split-bar.webp",
+      "width": 398,
+      "height": 329,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        395,
+        326
+      ],
+      "sha256": "13193d91302c8e4966ec15330af687bcb48b0ef968bd42e842b2e75ffd634a6d"
+    },
+    {
+      "id": "dense-bar",
+      "name": "Barre dense",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "bellsAndForge",
+      "file": "dense-bar.webp",
+      "width": 393,
+      "height": 339,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        390,
+        336
+      ],
+      "sha256": "5a84efd7bfd80da256aaabf8ac0601f33ec3a13dae44ce0077b0dda8633e91cc"
+    },
+    {
+      "id": "recovery-anvil",
+      "name": "Enclume de reprise",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "bellsAndForge",
+      "file": "recovery-anvil.webp",
+      "width": 414,
+      "height": 302,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        411,
+        299
+      ],
+      "sha256": "23c578a3449863a488a22af850a041910ad4e6b4d44990937a75679fc27e4258"
+    },
+    {
+      "id": "quench-trough",
+      "name": "Bac de trempe",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "bellsAndForge",
+      "file": "quench-trough.webp",
+      "width": 394,
+      "height": 317,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        391,
+        314
+      ],
+      "sha256": "d4563a5cc20a11fd0cacd68aee5b675b33d1c156a266739e2c6080149d999b13"
+    },
+    {
+      "id": "coarse-trial-blade",
+      "name": "Lame au grain large",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "bellsAndForge",
+      "file": "coarse-trial-blade.webp",
+      "width": 411,
+      "height": 249,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        408,
+        246
+      ],
+      "sha256": "e3d95ac5955f3dc6f94f41f14c3bc0b36f8290c260fdf2edbc61d91a9702b4f7"
+    },
+    {
+      "id": "reject-punch",
+      "name": "Poinçon du rebut",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "bellsAndForge",
+      "file": "reject-punch.webp",
+      "width": 334,
+      "height": 365,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        331,
+        362
+      ],
+      "sha256": "e4fffa16d139bcda28106647cc1c57ac9eea87d7cb2d2d81e7547dccb4a9704d"
+    },
+    {
+      "id": "master-gauntlet",
+      "name": "Gantelet du maître",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "gauntletsAndStone",
+      "file": "master-gauntlet.webp",
+      "width": 399,
+      "height": 357,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        396,
+        354
+      ],
+      "sha256": "9d9e6d914428cb00c7afadd567771ad460f3516e10100765de1956be1082cc40"
+    },
+    {
+      "id": "pupil-gauntlet",
+      "name": "Gantelet de l’élève",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "gauntletsAndStone",
+      "file": "pupil-gauntlet.webp",
+      "width": 384,
+      "height": 326,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        381,
+        323
+      ],
+      "sha256": "44534d8c357c16575548f23ac0c23edbff1575e9e030001536418158ad572042"
+    },
+    {
+      "id": "pupil-brace",
+      "name": "Étai de l’élève",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "gauntletsAndStone",
+      "file": "pupil-brace.webp",
+      "width": 407,
+      "height": 320,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        404,
+        317
+      ],
+      "sha256": "35eacfce9aa8d78b2beb26d35f4829791b942878be150d3d04cd8651f7e4f1fa"
+    },
+    {
+      "id": "master-brace",
+      "name": "Étai du maître",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "gauntletsAndStone",
+      "file": "master-brace.webp",
+      "width": 402,
+      "height": 330,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        399,
+        327
+      ],
+      "sha256": "9ce3f03db75c245bdf79a046debadc0f3ad86146c70e7d86181e4bc6c54d1bb4"
+    },
+    {
+      "id": "black-wrist-seal",
+      "name": "Sceau du poignet noir",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "gauntletsAndStone",
+      "file": "black-wrist-seal.webp",
+      "width": 239,
+      "height": 388,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        236,
+        385
+      ],
+      "sha256": "17823f63993a0d19278669b5012c200fb1b406a42d91e7cc0fd0e109a5eec27b"
+    },
+    {
+      "id": "struck-tablet",
+      "name": "Tablette rayée",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "gauntletsAndStone",
+      "file": "struck-tablet.webp",
+      "width": 401,
+      "height": 353,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        398,
+        350
+      ],
+      "sha256": "3ff5fbec4a2aae93348448b9ed8f979f73be08fbfa3f256cfbed902e61b3abac"
+    },
+    {
+      "id": "low-pedestal",
+      "name": "Piédestal bas",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "gauntletsAndStone",
+      "file": "low-pedestal.webp",
+      "width": 416,
+      "height": 312,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        413,
+        309
+      ],
+      "sha256": "5ee40cd23c46a9c914c963888ec9532619aca12160d72caa0d2580db953c0f85"
+    },
+    {
+      "id": "embers-niche",
+      "name": "Niche des brasiers",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "gauntletsAndStone",
+      "file": "embers-niche.webp",
+      "width": 383,
+      "height": 353,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        380,
+        350
+      ],
+      "sha256": "315cb9221482728f7d48f71d320e6a38153a798842d4e2b0f1fb45d9e54a9662"
+    },
+    {
+      "id": "split-slab",
+      "name": "Dalle fendue",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "gauntletsAndStone",
+      "file": "split-slab.webp",
+      "width": 421,
+      "height": 328,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        418,
+        325
+      ],
+      "sha256": "52fcbf57d908a42b23b5f0035384597ca6325e8a8590179c8b3015182818fb9a"
+    },
+    {
+      "id": "witness-one",
+      "name": "Premier témoin",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "witnessesAndHearth",
+      "file": "witness-one.webp",
+      "width": 259,
+      "height": 367,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        256,
+        364
+      ],
+      "sha256": "092bb02c7b609c53b488130b129e3b9d7b5e9e3eb6b8d0c3afeda4c34860b737"
+    },
+    {
+      "id": "witness-two",
+      "name": "Deuxième témoin",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "witnessesAndHearth",
+      "file": "witness-two.webp",
+      "width": 286,
+      "height": 373,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        283,
+        370
+      ],
+      "sha256": "9367ff60a5d244e21059abc2135ab55c4b17e7c39165d744175c3d5eec416414"
+    },
+    {
+      "id": "witness-three",
+      "name": "Troisième témoin",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "witnessesAndHearth",
+      "file": "witness-three.webp",
+      "width": 327,
+      "height": 382,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        324,
+        379
+      ],
+      "sha256": "30c4714ae695e0f148ace6ae636c6d6870c32caca27094a59b6e91efa5000cc1"
+    },
+    {
+      "id": "visorless-rest",
+      "name": "Support sans visière",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "witnessesAndHearth",
+      "file": "visorless-rest.webp",
+      "width": 350,
+      "height": 344,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        347,
+        341
+      ],
+      "sha256": "a17c536314c1cc7ea34518041e406629ffe83354e8a6017869bbf6cac750db2d"
+    },
+    {
+      "id": "asha-alcove",
+      "name": "Alcôve d’Asha",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "witnessesAndHearth",
+      "file": "asha-alcove.webp",
+      "width": 402,
+      "height": 375,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        399,
+        372
+      ],
+      "sha256": "e90ef206aba33e4778946d0a7e465d79b6611f19cc6e4c6d2e667dcf1056a543"
+    },
+    {
+      "id": "bare-pedestal",
+      "name": "Piédestal sans biomask",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "witnessesAndHearth",
+      "file": "bare-pedestal.webp",
+      "width": 293,
+      "height": 374,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        290,
+        371
+      ],
+      "sha256": "de2b22333c2650f2735c080132928927139d7c9c2b991abfbf7e735d81c9b71a"
+    },
+    {
+      "id": "closed-alcove",
+      "name": "Alcôve close",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "witnessesAndHearth",
+      "file": "closed-alcove.webp",
+      "width": 374,
+      "height": 400,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        371,
+        397
+      ],
+      "sha256": "536ba74e2449968ec11064c9dc0702e13c9aa446a37b9f8b48ce9b257a501306"
+    },
+    {
+      "id": "cooled-part",
+      "name": "Pièce refroidie",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "witnessesAndHearth",
+      "file": "cooled-part.webp",
+      "width": 395,
+      "height": 313,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        392,
+        310
+      ],
+      "sha256": "798e0363b6b73699af15225f3394cad67eca749e139dde273708b1869365bebc"
+    },
+    {
+      "id": "khorr-frame",
+      "name": "Étai de Khorr",
+      "use": "Repère ou décision des contrats de clan",
+      "group": "witnessesAndHearth",
+      "file": "khorr-frame.webp",
+      "width": 422,
+      "height": 383,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        419,
+        380
+      ],
+      "sha256": "8e196f78db2d531576d4734d9374e6944a9532d28cb799e67a3d68c3076d7cfc"
+    },
+    {
+      "id": "support-strap",
+      "name": "Sangle de relève",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "testimonyAndSalt",
+      "file": "support-strap.webp",
+      "width": 390,
+      "height": 362,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        387,
+        359
+      ],
+      "sha256": "9540e5721286993ea8b0cc2ddac09a66c2d41731352e0e95163d07be106aca36"
+    },
+    {
+      "id": "voice-spool",
+      "name": "Bobine d’appel de Vharak",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "testimonyAndSalt",
+      "file": "voice-spool.webp",
+      "width": 383,
+      "height": 301,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        380,
+        298
+      ],
+      "sha256": "2190d8bb40b350d6811073cebbaf1c285c5c3fb0283bfc4aeff3237af06a5f43"
+    },
+    {
+      "id": "command-die",
+      "name": "Contre-sceau brisé de Keshra",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "testimonyAndSalt",
+      "file": "command-die.webp",
+      "width": 386,
+      "height": 234,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        383,
+        231
+      ],
+      "sha256": "da4765ac7c061fddfdb0b58731ef784ffa87f324463d28a2c093458086e63796"
+    },
+    {
+      "id": "keshra-deposition",
+      "name": "Déposition de Keshra",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "testimonyAndSalt",
+      "file": "keshra-deposition.webp",
+      "width": 394,
+      "height": 300,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        391,
+        297
+      ],
+      "sha256": "34caa95b9e8ddd7b794cdf5926818c9b70f087aedae9cd5839c220665df24eae"
+    },
+    {
+      "id": "summons-seal",
+      "name": "Sceau de comparution",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "testimonyAndSalt",
+      "file": "summons-seal.webp",
+      "width": 364,
+      "height": 365,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        361,
+        362
+      ],
+      "sha256": "952fe09671785b7ba5d5c2248e948341cf0a2f0ff389b7c97e4c995c90f5075c"
+    },
+    {
+      "id": "heel-cast",
+      "name": "Semelle du palan",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "testimonyAndSalt",
+      "file": "heel-cast.webp",
+      "width": 354,
+      "height": 379,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        351,
+        376
+      ],
+      "sha256": "c9ba3bda408fb9915f51ba7ad74809fe6d3f000581bb9ddb75057ee96f90cb38"
+    },
+    {
+      "id": "healer-footprint",
+      "name": "Relevé de la pilote",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "testimonyAndSalt",
+      "file": "healer-footprint.webp",
+      "width": 387,
+      "height": 387,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        384,
+        384
+      ],
+      "sha256": "b94c5a1793abcbdad1142edc8f4d0fdfcc57dadd01144bda5b02d2a7c77a9cff"
+    },
+    {
+      "id": "red-dust",
+      "name": "Poussière rouge",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "testimonyAndSalt",
+      "file": "red-dust.webp",
+      "width": 398,
+      "height": 355,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        395,
+        352
+      ],
+      "sha256": "363c6e994cc5e98726177bf16b2ce06cabd79fa8fd1826e5e2d7d1e2479d35c4"
+    },
+    {
+      "id": "relay-clock",
+      "name": "Horloge du phare",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "testimonyAndSalt",
+      "file": "relay-clock.webp",
+      "width": 404,
+      "height": 359,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        401,
+        356
+      ],
+      "sha256": "2b2a61f05058ae437dbe7b0d1aeb153575826c301b54f1791e9ace998a88d194"
+    },
+    {
+      "id": "lake-microphone",
+      "name": "Écoute du lac",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "waterEvidence",
+      "file": "lake-microphone.webp",
+      "width": 284,
+      "height": 395,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        281,
+        392
+      ],
+      "sha256": "7fe0a761c2b077f1fad327e8e9dff70a07108cf997d7b199bc7b909c9f396864"
+    },
+    {
+      "id": "paired-recordings",
+      "name": "Échantillons de la crête",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "waterEvidence",
+      "file": "paired-recordings.webp",
+      "width": 353,
+      "height": 371,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        350,
+        368
+      ],
+      "sha256": "76bc5a1809934300eef4a295cf600ef56b4041a17a1cd54350bb59cdb607f23e"
+    },
+    {
+      "id": "hold-barometer",
+      "name": "Baromètre de soute",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "waterEvidence",
+      "file": "hold-barometer.webp",
+      "width": 369,
+      "height": 375,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        366,
+        372
+      ],
+      "sha256": "235d5ce480c769ab64cee50191d66971247171fa9d1cef438ff750a53462d430"
+    },
+    {
+      "id": "ballast-stack",
+      "name": "Inventaire du lest",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "waterEvidence",
+      "file": "ballast-stack.webp",
+      "width": 384,
+      "height": 358,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        381,
+        355
+      ],
+      "sha256": "0267b06e52711ea96d58f78503d5ca109a56920323f0f7376ae08f163bb9e7c8"
+    },
+    {
+      "id": "flood-fibres",
+      "name": "Laisse de crue",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "waterEvidence",
+      "file": "flood-fibres.webp",
+      "width": 394,
+      "height": 388,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        391,
+        385
+      ],
+      "sha256": "cddba8226bf44a0c6ab3b324325a4455cf926549abfafc0b2326278b191c189a"
+    },
+    {
+      "id": "high-rope",
+      "name": "Amarre haute",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "waterEvidence",
+      "file": "high-rope.webp",
+      "width": 414,
+      "height": 322,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        411,
+        319
+      ],
+      "sha256": "549e6eb37b90eb9b49cc4e37eac08b21bcc6bcd9ba971ef8d8ea2f77ff8d15b1"
+    },
+    {
+      "id": "net-exit",
+      "name": "Sortie de la nasse",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "waterEvidence",
+      "file": "net-exit.webp",
+      "width": 398,
+      "height": 400,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        395,
+        397
+      ],
+      "sha256": "b205bd5e21041bb28f77a86f716f7a2e827b06ca5a2b47a3b2aa2e6bff666bf0"
+    },
+    {
+      "id": "cork-floats",
+      "name": "Flotteurs",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "waterEvidence",
+      "file": "cork-floats.webp",
+      "width": 411,
+      "height": 323,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        408,
+        320
+      ],
+      "sha256": "54487b0dc98d1c5ae44c29f3c81632241349ae3d4c67814941e60bec6bdb2537"
+    },
+    {
+      "id": "landing-cleats",
+      "name": "Arrivée au gué",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "waterEvidence",
+      "file": "landing-cleats.webp",
+      "width": 393,
+      "height": 365,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        390,
+        362
+      ],
+      "sha256": "72067d8bfde89b2f54c4916eb6159d00177a9531c77b6c5d7b45be1cec623e96"
+    },
+    {
+      "id": "stamped-case",
+      "name": "Gravure du boîtier",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "forgeEvidence",
+      "file": "stamped-case.webp",
+      "width": 378,
+      "height": 309,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        375,
+        306
+      ],
+      "sha256": "664fff794fb1e145a1c52abeb40de02a69a74f3d942026b46e1ef0b8524f5fae"
+    },
+    {
+      "id": "outgoing-memory",
+      "name": "Mémoire de sortie",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "forgeEvidence",
+      "file": "outgoing-memory.webp",
+      "width": 377,
+      "height": 312,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        374,
+        309
+      ],
+      "sha256": "32f79f59fa9c007ffa061c9d08eed5b3f28e27bce2a1e70edefe6b7d97b11f7b"
+    },
+    {
+      "id": "receipt-stamp",
+      "name": "Tampon de réception",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "forgeEvidence",
+      "file": "receipt-stamp.webp",
+      "width": 268,
+      "height": 364,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        265,
+        361
+      ],
+      "sha256": "3e70380475129b2577ddfa77f5ee538f01618ea2519a6c77a215ba4276d7b8af"
+    },
+    {
+      "id": "hold-sounder",
+      "name": "Profondeurs de cale",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "forgeEvidence",
+      "file": "hold-sounder.webp",
+      "width": 355,
+      "height": 365,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        352,
+        362
+      ],
+      "sha256": "b8b8f9c79bcda332cb7d6fdaaeb1412c8135bf26547f60da754fe40c0a88a2d6"
+    },
+    {
+      "id": "matrix-rubbing",
+      "name": "Calque des matrices",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "forgeEvidence",
+      "file": "matrix-rubbing.webp",
+      "width": 388,
+      "height": 339,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        385,
+        336
+      ],
+      "sha256": "d5290114267ebfd3e26951d8c2c9812b2dc2d0535d976c81b56f4fefe108bf1a"
+    },
+    {
+      "id": "heat-shield",
+      "name": "Bouclier thermique",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "forgeEvidence",
+      "file": "heat-shield.webp",
+      "width": 377,
+      "height": 351,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        374,
+        348
+      ],
+      "sha256": "d65781d8e7f3e46336a7bd0f9cf1445da4da8b1b22c5daafdf53771c34d4ff7d"
+    },
+    {
+      "id": "smelting-contract",
+      "name": "Contrat de fonte",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "forgeEvidence",
+      "file": "smelting-contract.webp",
+      "width": 370,
+      "height": 340,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        367,
+        337
+      ],
+      "sha256": "154c852d715941941497b5c9a92dce82d556a5962429199b28fa6f21dfbe5b72"
+    },
+    {
+      "id": "bellows-chain",
+      "name": "Chaîne des soufflets",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "forgeEvidence",
+      "file": "bellows-chain.webp",
+      "width": 369,
+      "height": 358,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        366,
+        355
+      ],
+      "sha256": "2352e32125121edc7dea5fea3ae13bd2bb927e2b784c16d14a16f9d1ee107f14"
+    },
+    {
+      "id": "threshold-camera",
+      "name": "Caméra du seuil",
+      "use": "Geste, mémoire ou récompense du récit",
+      "group": "forgeEvidence",
+      "file": "threshold-camera.webp",
+      "width": 400,
+      "height": 366,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "inkBounds": [
+        3,
+        3,
+        397,
+        363
+      ],
+      "sha256": "5b67dc157bbca253ae45c038b4c63102721867a6b6c6063e89710b3207b1154d"
     }
   ]
 }

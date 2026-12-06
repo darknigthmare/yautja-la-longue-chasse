@@ -1,0 +1,101 @@
+{
+  "schema": "yautja.clan-war-mission-art.v239",
+  "sourceCommit": "a4c2465094c94d9a7f627a4132e1e8fd25a2a6cb",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "pixelProcessing": "geometric-crops-only",
+  "classification": "original-project-mission-props",
+  "terrain": [
+    {
+      "id": "mission-canopy-anchor-intact",
+      "label": "Ancrage de canopée intact",
+      "src": "/game/clan-war/v239/terrain/mission-canopy-anchor-intact.png",
+      "width": 734,
+      "height": 692,
+      "pivot": [
+        367,
+        682
+      ],
+      "scaleFamily": "canopy-anchors",
+      "referenceHeight": 692
+    },
+    {
+      "id": "mission-canopy-anchor-cut",
+      "label": "Ancrage de canopée coupé",
+      "src": "/game/clan-war/v239/terrain/mission-canopy-anchor-cut.png",
+      "width": 734,
+      "height": 691,
+      "pivot": [
+        367,
+        681
+      ],
+      "scaleFamily": "canopy-anchors",
+      "referenceHeight": 692
+    },
+    {
+      "id": "mission-canopy-platform",
+      "label": "Plateforme de canopée",
+      "src": "/game/clan-war/v239/terrain/mission-canopy-platform.png",
+      "width": 1364,
+      "height": 709,
+      "pivot": [
+        682,
+        699
+      ],
+      "scaleFamily": "canopy-platform",
+      "referenceHeight": 709
+    },
+    {
+      "id": "mission-dock-lever-idle",
+      "label": "Levier de quai au repos",
+      "src": "/game/clan-war/v239/terrain/mission-dock-lever-idle.png",
+      "width": 695,
+      "height": 823,
+      "pivot": [
+        347.5,
+        813
+      ],
+      "scaleFamily": "dock-levers",
+      "referenceHeight": 823
+    },
+    {
+      "id": "mission-dock-lever-held",
+      "label": "Levier de quai engagé",
+      "src": "/game/clan-war/v239/terrain/mission-dock-lever-held.png",
+      "width": 724,
+      "height": 637,
+      "pivot": [
+        362,
+        628
+      ],
+      "scaleFamily": "dock-levers",
+      "referenceHeight": 823
+    },
+    {
+      "id": "assault-breastwork-intact",
+      "label": "Rempart bas intact",
+      "src": "/game/clan-war/v239/terrain/assault-breastwork-intact.png",
+      "width": 771,
+      "height": 479,
+      "pivot": [
+        385.5,
+        469
+      ],
+      "scaleFamily": "assault-breastworks",
+      "referenceHeight": 479
+    },
+    {
+      "id": "assault-breastwork-breached",
+      "label": "Rempart bas ouvert",
+      "src": "/game/clan-war/v239/terrain/assault-breastwork-breached.png",
+      "width": 774,
+      "height": 479,
+      "pivot": [
+        387,
+        470
+      ],
+      "scaleFamily": "assault-breastworks",
+      "referenceHeight": 479
+    }
+  ]
+}

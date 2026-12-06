@@ -1,0 +1,20 @@
+{
+  "id": "H046",
+  "view": "portrait",
+  "status": "complete",
+  "generation_mode": "builtin_image_gen",
+  "source_output": "/workspace/scratch/6ac184d37189/generated_images/exec-2c7bccaf-ce04-44d4-bf64-e8175737497c.png",
+  "prompt": "Use case: precise-object-edit, identity-preserve. Image 1 is the SQUARE PORTRAIT edit target of Osaze, the 41-year-old fictional metalworker and swordsman. Image 2 is the final full-body clothing reference. Make one small consistency correction to the portrait: REMOVE the leather apron bib visible on the chest and its two narrow leather neck straps, revealing the same plain sleeveless cream woven tunic with its small V-shaped neckline as image 2. The waist apron in image 2 is below this portrait crop and must not be visible. Preserve EXACTLY the portrait's face, eyes, expression, age, short textured hair, beard, skin tone, body build, camera angle, head-and-shoulders square composition, photographic skin detail and olive-grey background. Preserve cream tunic sleeve edges. No new equipment, straps, jewelry or weapons in this close-up. Do not change or beautify the face. No text or collage. Output a square corrected head-and-shoulders portrait only.",
+  "references": [
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H046_portrait.png",
+    "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H046_full_body.png"
+  ],
+  "visual_check": "Bavette et sangles retirées; tunique crème sans manches à petit col fendu cohérente avec le corps. Visage, cheveux, barbe, cadrage et fond olive conservés.",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "sha256": "d2275617b8e88f6874375d93a6ce2b8f976362cc94c7c39aad2eac8b655890ce",
+  "bytes": 2109105,
+  "output": "/workspace/scratch/6ac184d37189/output/human_warriors/portraits/H046_portrait.png"
+}

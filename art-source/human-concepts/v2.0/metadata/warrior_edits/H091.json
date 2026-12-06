@@ -1,0 +1,18 @@
+{
+  "id": "H091",
+  "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-b96a5fbc-7746-4b52-8249-dd512c920de3.png",
+  "prompt": "Use case: precise-object-edit with identity preservation. Image 1 is the full-body edit target of fictional adult Marisol Abad, Cebu, 2017. Image 2 is her matching portrait: exact face, hair and upper-clothing reference. Add one credible black 2017 service semiautomatic pistol to her empty lowered hand at image right, naturally held beside the thigh with muzzle down and index finger straight outside trigger guard. Keep her flashlight in her other hand. Preserve exactly her face, age, ponytail, body shape, navy maritime coverall with reflective strips, black utility vest, orange whistle, compass necklace, multitool at belt, boots and all existing details. No new shoulder sling or chest strap. Same plain olive-grey studio background, soft cinematic photographic light and color, neutral stance, full head-to-toes vertical framing with complete shoes and original margins. Do not redesign her clothing or make her a soldier in armor. Neutral armed roster photography, no action, no text, no collage, no additional people.",
+  "references": [
+    "recovered_warriors/extracted_v1/full_body/H091_full_body.png",
+    "recovered_warriors/extracted_v1/portraits/H091_portrait.png"
+  ],
+  "visual_check": "Vue générée inspectée : pistolet de service visible tenu bas, lampe conservée dans l’autre main, visage/cheveux/tenue concordants au portrait, tête-pieds complets.",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "final_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H091_full_body.png",
+  "sha256": "336917ce8f9ff3275ef55505d8d092a5c948e2e1d511bec1dc66f7f35b228955",
+  "mode": "built-in image_gen; precise-object-edit with identity reference",
+  "portrait_preserved": true
+}

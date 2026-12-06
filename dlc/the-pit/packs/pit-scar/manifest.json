@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-scar",
+  "fighterId": "scar",
+  "title": "Scar — La marque de l’initiation",
+  "stageIds": [
+    "arena-dlc-scar-01",
+    "arena-dlc-scar-02"
+  ],
+  "files": [
+    {
+      "path": "assets/game/sprites/v34/pit/scar/scar-crouch-v34.png",
+      "size": 2062567,
+      "sha256": "7b4a04c23132c2f89ddbfebed5fb715ddf5c0f266d0eae3ea8858d815f5a703e"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/scar/scar-guard-v34.png",
+      "size": 2174399,
+      "sha256": "220d62176002c2695ce57f51179cbe11c324f8e0708ba47442ac979cd590d590"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/scar/scar-heavy-v34.png",
+      "size": 2232291,
+      "sha256": "3bd289a8ddcb5dfd483f4e5dc5eaaf028b5dca02c565d1cb85f54bfbf5e498e3"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/scar/scar-hurt-v34.png",
+      "size": 2126041,
+      "sha256": "7090d329fd96402ff5b73079345ed52dadb2effda04e3c5a74ad05e5ea5ea8de"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/scar/scar-idle-v34.png",
+      "size": 2216119,
+      "sha256": "725a14de4bf905122f4585663b2654d7925f57089fdbdae383e06da1290ec8c4"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/scar/scar-medium-v34.png",
+      "size": 1981066,
+      "sha256": "caa475bb7001a6795bdd677ce1d97b94f1078ccd1679f2d2961ea2498a5e1919"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/scar/scar-repair-light-mount-v34.png",
+      "size": 2036690,
+      "sha256": "2c52131d1721389e910d3c48d90445d73fb833495ed38d7b173ca3d6a8b66486"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/scar/scar-repair-walk-backward-support-v34.png",
+      "size": 2147132,
+      "sha256": "a235f315b4e00bdfabec9d49830d039a153a4e8b23d6743965fe99d4af838599"
+    },
+    {
+      "path": "assets/game/sprites/v5/film-plates/scar.png",
+      "size": 1495780,
+      "sha256": "48f58c97db62db42746398e6ae45e8a63f098283cc032e346dfd1c8aff608e08"
+    },
+    {
+      "path": "assets/stages/panorama.png",
+      "size": 2757483,
+      "sha256": "b13d97ddffff0c4b0b5b943d0cae46e027cc1c1985d68bd01654e0ca93d42ccd"
+    },
+    {
+      "path": "assets/data/fighter.json",
+      "size": 2994,
+      "sha256": "fafc99d5873cec18805d36db9fa39acb553f426aa26366de50fabb5096d45ae2"
+    },
+    {
+      "path": "assets/data/animations.json",
+      "size": 34442,
+      "sha256": "40b117e0f0c3237a5656664e269a8680a3166d4809662e74b273daeb9b16074c"
+    },
+    {
+      "path": "assets/data/stages.json",
+      "size": 1412,
+      "sha256": "ed52b43d3f3d0833e01eab8d05186ef76e0e6b86d391dfd2515f4908e215e068"
+    },
+    {
+      "path": "assets/data/challenges.json",
+      "size": 2201,
+      "sha256": "b401ba69eb1cce789b251f80ad1d183a6047221fbe33533019afcb71290b0aa3"
+    }
+  ],
+  "content": {
+    "fighterId": "scar",
+    "title": "Scar — La marque de l’initiation",
+    "sourceWork": "Alien vs. Predator (2004)",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/alien-vs-predator"
+    ],
+    "sourceVerification": [
+      {
+        "url": "https://www.20thcenturystudios.com/movies/alien-vs-predator",
+        "status": "read",
+        "scope": "Le synopsis officiel confirme une pyramide automatisée sous l’Antarctique, le rite d’initiation et l’alliance avec une humaine."
+      }
+    ],
+    "continuityNote": "Scar appartient à la continuité crossover AVP. Pyramide automatisée et initiation sont attestées ; l’autel et la galerie sont des recompositions. Ce parcours ne réécrit pas sa mort ni ne confond Scar avec l’Elder de Bouvetøya.",
+    "intro": "Les murs se déplacent derrière l’initié. Pour gagner sa marque, Scar doit lire la salle aussi vite que son adversaire.",
+    "ending": "La marque demeure sur le masque. Dans la galerie, le dernier mécanisme se referme et rend le temple au silence.",
+    "lore": [
+      "Scar est l’initié de l’AVP de 2004 qui s’allie à l’exploratrice humaine.",
+      "La pyramide sert à une épreuve contre les xénomorphes ; son architecture automatisée précède le parcours créé ici."
+    ],
+    "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+    "selectable": true,
+    "stages": [
+      {
+        "slug": "autel",
+        "name": "Autel des initiés",
+        "setting": "Pyramide sous l’Antarctique ; salle cérémonielle recomposée.",
+        "visualTheme": "Pierre sombre, glyphes géométriques, lumière froide du puits et petites flammes latérales ; sol de dalles intact.",
+        "landmarks": [
+          "Autel central reculé pour dégager le duel",
+          "Reliefs de chasse sur les murs",
+          "Puits de lumière vertical",
+          "Rainures des blocs automatisés"
+        ],
+        "canonicalStatus": "Pyramide et rite attestés ; salle précise originale.",
+        "palette": {
+          "sky": "#14212a",
+          "ground": "#424340",
+          "accent": "#b5bd8f"
+        },
+        "id": "arena-dlc-scar-01",
+        "sector": 0
+      },
+      {
+        "slug": "marques",
+        "name": "Galerie des marques",
+        "setting": "Galerie de la même pyramide derrière une ouverture rectangulaire.",
+        "visualTheme": "Passage monumental plus étroit en profondeur, bas-reliefs, torches basses et poussière de pierre.",
+        "landmarks": [
+          "Porte de pierre partagée avec l’autel",
+          "Trois panneaux gravés",
+          "Marches uniquement dans le fond",
+          "Poussière aux joints mobiles"
+        ],
+        "canonicalStatus": "Galerie proposée dans le cadre attesté ; pas de copie 1:1.",
+        "palette": {
+          "sky": "#15252c",
+          "ground": "#464642",
+          "accent": "#7dabad"
+        },
+        "id": "arena-dlc-scar-02",
+        "sector": 1
+      }
+    ],
+    "connection": {
+      "fromStage": "autel",
+      "toStage": "marques",
+      "description": "La porte de l’autel donne sur un palier continu dans la galerie ; les blocs bougent en arrière-plan et ne blessent personne dans le duel neutre.",
+      "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+      "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+    },
+    "challenges": [
+      {
+        "id": "scar-challenge-1",
+        "title": "Première marque",
+        "objective": "Remporter un match complet avec Scar.",
+        "kind": "victory",
+        "target": 1,
+        "cosmeticReward": "scar-cosmetic-1",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "autel",
+          "marques"
+        ],
+        "playerFighterId": "scar",
+        "role": "play-fighter"
+      },
+      {
+        "id": "scar-challenge-2",
+        "title": "L’épreuve rapprochée",
+        "objective": "Remporter le match complet après deux projections réussies.",
+        "kind": "throws",
+        "target": 2,
+        "cosmeticReward": "scar-cosmetic-2",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "autel",
+          "marques"
+        ],
+        "playerFighterId": "scar",
+        "role": "play-fighter"
+      },
+      {
+        "id": "scar-challenge-3",
+        "title": "Initiation parfaite",
+        "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+        "kind": "perfect",
+        "target": 1,
+        "cosmeticReward": "scar-cosmetic-3",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "autel",
+          "marques"
+        ],
+        "playerFighterId": "scar",
+        "role": "play-fighter"
+      }
+    ],
+    "rewards": [
+      "scar-cosmetic-1",
+      "scar-cosmetic-2",
+      "scar-cosmetic-3"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "scar-cosmetic-1",
+        "type": "title",
+        "label": "Porteur de la marque",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "scar"
+      },
+      {
+        "id": "scar-cosmetic-2",
+        "type": "banner",
+        "label": "Pierre de l’initiation",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "scar"
+      },
+      {
+        "id": "scar-cosmetic-3",
+        "type": "profile-frame",
+        "label": "Marque de Scar",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "scar"
+      }
+    ],
+    "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+    "id": "pit-scar",
+    "stageIds": [
+      "arena-dlc-scar-01",
+      "arena-dlc-scar-02"
+    ],
+    "silhouetteKind": "yautja",
+    "role": "fighter",
+    "artStatus": "generated",
+    "panorama": {
+      "width": 2172,
+      "height": 724,
+      "groundRatio": 0.82,
+      "viewportWidthRatio": 0.6,
+      "sectorOffsets": [
+        0,
+        0.4
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "H090",
+  "full_body_prompt": "Use case: photorealistic-natural. One original fictional adult man Thabo Mokoena, 35, Black South African stunt performer and stunt-safety coordinator from Durban in 2013. Tall athletic but natural muscular build, dark brown skin, broad forehead and cheekbones, warm dark eyes, close-cropped tightly curled black hair, neat short beard, thoughtful approachable expression. Authentic2013 film stunt work clothing: washed dark burgundy short sleeve t-shirt, weathered slate-grey work trousers, low-profile black knee and elbow pads, climbing safety belt, scuffed black approach boots. Coil of blue safety rope over one shoulder, carabiners and sheathed small utility knife at belt, unbranded round filming token on short cord. Relaxed balanced standing pose, both hands natural, face toward viewer. Vertical2:3 full-body photograph with entire head and both soles visible, generous space above hair and under boots. Dark neutral olive-grey studio backdrop and floor, cinematic photoreal casting, soft side light and readable fill, skin pores and lived-in fabrics, no glamour retouch. One character only, no stunt action, no text/logo/watermark/frame/collage/gore.",
+  "tool": "builtin image_gen",
+  "portrait_prompt": "Use case: identity-preserve. New square individual head-and-shoulders cinematic casting photo of exactly the same fictional South African adult man Thabo Mokoena age35 from reference. Preserve dark brown skin, face structure and cheekbones, dark eyes, short tightly curled black hair, neatly trimmed beard, calm confident half-smile, burgundy t-shirt, blue climbing rope over shoulder and small round token necklace. Entire head and hair in frame with margin, shoulders and upper chest, eyes at camera. Same dark olive-grey studio backdrop, soft side lighting with readable fill, realistic adult pores and worn clothing. One person only, no typography, logo, framing, collage, watermark, gore or changed identity.",
+  "reference_for_portrait": "/workspace/scratch/6ac184d37189/output/human_images/full_body/H090_full_body.png",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Pistolet de service",
+    "edits": [
+      {
+        "id": "H090",
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-75beb33d-c145-4682-b24a-3450423b6374.png",
+        "prompt": "Use case: precise-object-edit with identity preservation. Edit target is image 1, the full-body studio photograph of fictional adult Thabo Mokoena, Durban, 2013; image 2 is his matching portrait and exact facial identity reference. Change only his empty lowered hand at image right: place one credible ordinary 2013 black service semiautomatic pistol in that hand, arm relaxed alongside his thigh, muzzle directed down, index finger straight outside the trigger guard. This is a neutral armed character roster photograph, not an action scene. Absolutely preserve his exact face, short hair, beard, age, build, burgundy T-shirt, necklace, blue rope over shoulder held by his other hand, elbow and knee pads, climbing harness, trousers, boots, plain olive-grey studio background, photographic light and full head-to-toes framing. Keep both feet completely inside frame with original margin. No additional straps on chest, no armor, no extra weapon, no text or collage. Only adapt the lowered hand to naturally hold the pistol; the portrait identity and all upper-body clothes must remain unchanged.",
+        "references": [
+          "recovered_warriors/extracted_v1/full_body/H090_full_body.png",
+          "recovered_warriors/extracted_v1/portraits/H090_portrait.png"
+        ],
+        "visual_check": "Vue générée inspectée : pistolet clairement visible tenu bas, visage et coiffure identiques, corde et tenue conservées, cadrage complet tête-pieds.",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "final_path": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H090_full_body.png",
+        "sha256": "0d40ded23e3959ce787f4f053064539d9e9b14f4ace3f59f2614399d9ed44514",
+        "mode": "built-in image_gen; precise-object-edit with identity reference",
+        "portrait_preserved": true
+      }
+    ],
+    "full_body_current": "full_body/H090_full_body.png",
+    "portrait_current": "portraits/H090_portrait.png"
+  }
+}

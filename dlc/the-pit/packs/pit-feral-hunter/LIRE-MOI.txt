@@ -1,0 +1,20 @@
+Feral — La lisière des proies
+
+Installer ce dossier dans DLC/ThePIT/pit-feral-hunter/. Nécessite la mise à jour PIT DLC v1 du jeu.
+
+La fumée masque les troncs morts. Le chasseur avance sur une piste qui disparaît dans la boue.
+
+SCÈNES
+Clairière des trappeurs — Terrain boisé enfumé inspiré de la confrontation avec les trappeurs.
+Lisière du bourbier — Bord ferme d’une zone boueuse reliée à la clairière par les racines.
+
+DÉFIS
+Sur la piste : Remporter un match complet avec Feral.
+L’élan du chasseur : Remporter le match complet après deux projections réussies.
+Chasse fulgurante : Remporter le match entier en 80 secondes actives de simulation ou moins, toutes manches comprises.
+
+Feral est le chasseur de Prey, dans le cadre comanche du début du XVIIIe siècle. La clairière des trappeurs et le bourbier évoquent des séquences du film ; leur proximité est recomposée pour le duel. Les Comanches ne sont pas traités comme un décor hostile générique.
+
+Les dessins et mouvements du combattant reprennent le lot V42 existant. Les états sans animation complète conservent sa pose de repli. Les scènes sont des adaptations originales pour le combat latéral, pas des relevés 1:1.
+
+Retirer le pack rend son contenu indisponible ; la progression sauvegardée reste conservée.

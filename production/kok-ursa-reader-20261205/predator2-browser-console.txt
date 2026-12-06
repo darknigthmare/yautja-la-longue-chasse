@@ -1,0 +1,10 @@
+{"distribution":"@sparticuz/chromium@153.0.0","executablePath":"/tmp/chromium","argumentCount":22}
+{"passed":true,"name":"human-start-movement-and-native-weapon-card-preserved-without-portrait-in-combat"}
+{"passed":true,"name":"codex-portrait-loads-native-source","id":"city-hunter","src":"/game/sprites/v44/user-hunters/12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d.png","sha256":"12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d","width":1024,"height":1536}
+{"passed":true,"name":"codex-portrait-loads-native-source","id":"harrigan","src":"/game/dlc-recovery/predator2-harrigan-20261205/harrigan-portrait-three-quarter-candidate.png","sha256":"909fa0ed67247acecc66bb8498ca86761c3b69542f78f143fa4c9059f640a3c6","width":1426,"height":1103}
+{"passed":true,"name":"candidate-status-and-collapsed-fingerprint-shown-without-invented-git-provenance"}
+{"passed":true,"name":"codex-link-opens-native-original-or-film-reference","src":"/game/dlc-recovery/predator2-harrigan-20261205/harrigan-portrait-three-quarter-candidate.png","sha256":"909fa0ed67247acecc66bb8498ca86761c3b69542f78f143fa4c9059f640a3c6"}
+{"passed":true,"name":"codex-link-opens-native-original-or-film-reference","src":"/game/dlc-recovery/predator2-harrigan-20261205/references/film-harrigan-shotgun.jpeg","sha256":"4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80"}
+{"passed":true,"name":"codex-reopens-without-duplicate-portraits-or-save-writes"}
+{"passed":true,"name":"narrow-codex-keeps-portrait-and-source-links-inside-viewport","width":390,"portraitWidth":261.1875}
+{"passed":true,"name":"narrow-codex-keeps-portrait-and-source-links-inside-viewport","width":320,"portraitWidth":198.1875}

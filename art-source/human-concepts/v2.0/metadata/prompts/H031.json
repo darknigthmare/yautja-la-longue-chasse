@@ -1,0 +1,32 @@
+{
+  "id": "H031",
+  "full_body_prompt": "Use case: historical-scene. Asset type: standalone individual full-body photographic character reference for a science-fiction hunting game. Create ONE photorealistic original adult human, entire figure visible from top of head to soles of feet, including hands and period equipment. Vertical 2:3 composition with generous empty margins above head and below feet, no cropping of body or equipment. Dark muted olive-gray seamless studio background, subtle grounding shadow, soft readable cinematic side lighting, natural colors, exceptionally real skin and textile detail, no beauty retouching. Outfit and carried equipment plausible to the date and region in the dossier. This person has been abducted in ordinary period clothes: no futuristic devices, no alien armor. Distinctive believable facial anatomy, practical hairstyle, natural imperfections, expressive alert gaze. No celebrities, text, writing, watermark, logos, frame, grid, collage, gore, additional people. Dossier: {\"age\":29,\"alliance\":\"Elle respecte les échanges et fuit si elle devient une monnaie de négociation.\",\"behavior\":\"Elle mémorise les ouvertures des épaves, mais sa peur du feu peut la pousser vers une sortie surveillée.\",\"era\":\"Vers 840\",\"escape\":\"Elle récupère les objets tombés dans des eaux peu profondes et les rapporte au chantier.\",\"gear\":\"Couteau, panier tressé, corde\",\"id\":\"H031\",\"name\":\"Wulan des Courants\",\"origin\":\"Côte septentrionale de Java\",\"role\":\"Récupératrice de cargaisons échouées\",\"story\":\"Elle a gardé une marchandise qu’elle devait restituer pour payer une dette familiale. Elle prépare toujours une issue personnelle.\",\"trophy\":\"Perle imparfaite cousue dans son vêtement\"}. Specific appearance: 29-year-old Javanese woman, short agile lean build, warm brown skin, oval face, full lips, dark attentive eyes, straight black hair tied in a low bun. Practical modest ninth-century woven wrap clothing in unbleached linen and indigo, narrow shoulder shawl, simple sandals, woven carrying basket and coiled natural rope, small sheathed knife. An imperfect pearl sewn discreetly at neckline.",
+  "portrait_prompt": "Use case: identity-preserve. Input image is the identity and outfit reference. Create ONE separate square photorealistic head-and-shoulders portrait of this exact adult character. Preserve exactly face shape, age, skin tone, eyes, hair, facial hair, scars, costume neck and upper shoulders from the reference. Dark muted olive-gray seamless studio background, same soft readable cinematic side lighting and natural colors, highly detailed natural skin, realistic photographic proportions. Head fully visible with margin above hair, both shoulders visible, direct attentive gaze. Frame as square close portrait, head occupying about 55 percent image height. No text, labels, logos, collage, border, additional people, or invented costume. Character: Wulan des Courants, age 29.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Épée courte à un tranchant",
+    "edits": [
+      {
+        "id": "H031",
+        "edit_type": "weapon_added_full_body",
+        "mode": "builtin_image_gen",
+        "prompt": "Use case: identity-preserve, precise-object-edit. Image 1 is the edit target full-body photograph of Wulan des Courants H031; Image 2 is the exact face and upper-clothing reference. Create ONE revised full-body photograph of the same fictional adult woman. Add a plain short single-edged iron sword appropriate to coastal Java circa 840, with a modest wood grip and broad practical blade, held low in the hand at image right, point angled toward the ground and wholly visible. Transfer the existing rope coil to rest over that forearm or at the same hip to free a natural grip; keep the basket and opposite arm. Preserve her exact face, gaze, dark hair bun, age, skin tone, proportions, cream wrap tunic with pearl fastening, patterned indigo shawl and skirt, belt knife, sandals, studio background, muted olive palette and soft lighting. Absolutely no added strap across her chest and no armour or change to neckline or shoulders. Keep the entire head, weapon and both feet inside the same vertical full-body framing. One person only, no collage, blood, text, logo or frame. The only meaningful change is a clearly visible era-appropriate weapon.\n",
+        "reference_images": [
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H031_full_body.png",
+          "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H031_portrait.png"
+        ],
+        "generated_source": "/workspace/scratch/6ac184d37189/generated_images/exec-fdaacbff-627c-4ba7-a857-edfbf07cb33d.png",
+        "output_file": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H031_full_body.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1923581,
+        "sha256": "12b31c44fa0efb18dc7f19174784ca398e800db89216f7962f827715828e0232",
+        "portrait_preserved": true,
+        "portrait_sha256": "70fdc019478298d1825aad79dba9b6b02ae6ff62137c54a482660df9d04b5248",
+        "visual_check": "passed: single-edged short sword in lowered hand, rope shifted to forearm; correct head-to-feet framing; face, hair, neckline, shawl and background unchanged; original portrait consistent."
+      }
+    ],
+    "full_body_current": "full_body/H031_full_body.png",
+    "portrait_current": "portraits/H031_portrait.png"
+  }
+}

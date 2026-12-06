@@ -1,0 +1,29 @@
+[
+  {
+    "sourceCommit": "c40bdb3f29091e286aed4bd9f493af529ef93307",
+    "sourcePath": "public/game/sprites/v44/user-hunters/0764ed4b539cc40c2c3dc91cfca405f0e01ac7a528a3d3412da18552dbbccb4e.png",
+    "bytes": 2371685,
+    "sha256": "0764ed4b539cc40c2c3dc91cfca405f0e01ac7a528a3d3412da18552dbbccb4e",
+    "gitBlob": "29dc7011027ed0254ac8016fcb07f48546e58161",
+    "copiedNativeBytes": true,
+    "visualReviewByThisAudit": false
+  },
+  {
+    "sourceCommit": "c40bdb3f29091e286aed4bd9f493af529ef93307",
+    "sourcePath": "public/game/sprites/v44/user-hunters/4261aca172f71b88b4c212b7988262f38df3816c3e721de4cd51e7e1e2f1d6ba.png",
+    "bytes": 2364075,
+    "sha256": "4261aca172f71b88b4c212b7988262f38df3816c3e721de4cd51e7e1e2f1d6ba",
+    "gitBlob": "13ff4ae599a95b3c865d1ad7ae2395a598527148",
+    "copiedNativeBytes": true,
+    "visualReviewByThisAudit": false
+  },
+  {
+    "sourceCommit": "c40bdb3f29091e286aed4bd9f493af529ef93307",
+    "sourcePath": "public/game/sprites/v34/pit/tracker/tracker-idle-v34.png",
+    "bytes": 2230213,
+    "sha256": "7fa295e991e8c2c1d3a1b1d73ff13f6e03a410c98795900cd7203b33bfeb5399",
+    "gitBlob": "a115be0df7e4ccc20d2f493152d19fbe1a667f95",
+    "copiedNativeBytes": true,
+    "visualReviewByThisAudit": false
+  }
+]

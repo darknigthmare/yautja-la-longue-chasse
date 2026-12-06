@@ -1,0 +1,46 @@
+{
+  "id": "extraction-pilot",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Use case: historical-scene\nAsset type: single transparent character sprite for a 2D cinematic game DLC.\nPrimary request: create the seated extraction helicopter pilot shown in the first reference, faithful to his recognizable face, helmet, sunglasses, microphone, olive flight clothing and turned seated posture from Predator (1987).\nInput images: image 1 is the direct film reference for the pilot's identity, clothing and pose; image 2 is ONLY the established game's realistically painted character rendering style and surface-detail level. Do not copy image 2's person, standing pose or uniform insignia.\nSubject and pose: one Black adult male pilot seated, head and torso turned slightly back toward the viewer as in the film frame, serious attentive expression. Preserve the domed grey-olive flight helmet with its narrow dark front slot, large side ear protection and fine cabling; dark aviator sunglasses lowered slightly so his eyes look over the top; boom microphone beside his mouth; olive collared flight clothing. Hands relaxed on the upper thighs. Show a complete compact seated figure down to both boots, bent knees and feet in a natural seated position, sufficient padding around all edges.\nClothing continuation: the film reference only shows the upper body, so continue the unseen lower half conservatively as plain olive flight trousers and dark boots, without inventing markings or gear.\nStyle/medium: detailed cinematic painted 2D sprite, believable anatomy, subdued olive and grey materials with the film's warm red interior-light accents. Match image 2's grounded material treatment.\nBackground: genuine transparent alpha around the whole pilot, including transparent gaps between limbs. No chair, no helicopter structure, no scenery, no horizon, no floor, no shadow plane, no glow halo.\nConstraints: one figure only, no weapons, no text, no labels, no border, no UI, no watermark, no duplicate poses, no extra limbs, no cropped helmet or boots.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-633.jpg",
+      "sha256": "9431de1a4e618f81241d1100d6e567de8c2d406edd7f27d09c078ff4405db12b"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/phillips.png",
+      "sha256": "0d4c1bc888c81a4d2b6d005ff8b385c6b0cd79019a989489f879033e6555aba7"
+    }
+  ],
+  "file": "assets/extraction-pilot.png",
+  "generatedSourceBasename": "exec-a373e737-0a72-489d-9cdd-d485f0f736fe.png",
+  "sha256": "2259459157415a8b0fd04698041543991df3b4fb6f62ca65986234f873e2b3ee",
+  "width": 1024,
+  "height": 1536,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 35,
+    "y": 11,
+    "width": 969,
+    "height": 1520
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical_1_to_1_validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "copyPolicy": "byte-identical native image_gen PNG; no crop, rescale, recoloring or alpha repair",
+  "limitations": [
+    "Film frame 633 only shows the head and upper torso: seated legs, trousers, boots and relaxed hands are conservative reconstructions.",
+    "Helmet, sunglasses, microphone and face are reference-guided; likeness and canonical 1:1 fidelity have not been human validated.",
+    "Single static seated candidate only; no speech, head-turn or piloting animation is supplied."
+  ]
+}
