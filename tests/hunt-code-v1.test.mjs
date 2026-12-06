@@ -75,3 +75,14 @@ test("cloak on attack: blades and the shoulder cannon flicker it briefly, other 
   assert.match(codex, /canon d'épaule/);
   assert.match(codex, /eau/);
 });
+
+test("armour-break pillars: campaign ice ids always count; a breakable cover counts only in a hosted custom level", () => {
+  const cover = (id, destructible) => ({ id, x: 0, y: 0, width: 80, height: 200, routeId: "ground", protection: 0.9, approach: "either", destructible });
+  assert.equal(H.isArmorBreakPillarV1(cover("i-pillar-left", true), false), true);
+  assert.equal(H.isArmorBreakPillarV1(cover("feature-i-nest-pillar", true), false), true);
+  assert.equal(H.isArmorBreakPillarV1(cover("i-pillar-left", true), true), true);
+  assert.equal(H.isArmorBreakPillarV1(cover("homeworld-hunt-ash-marches-1-s4-pillar-0", true), true), true);
+  // Campaign ice behaviour is unchanged: another breakable cover there is not a pillar.
+  assert.equal(H.isArmorBreakPillarV1(cover("i-ice-crate", true), false), false);
+  assert.equal(H.isArmorBreakPillarV1(cover("homeworld-hunt-ash-marches-1-s0-block-0", false), true), false);
+});

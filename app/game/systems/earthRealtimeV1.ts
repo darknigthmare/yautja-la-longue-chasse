@@ -230,6 +230,9 @@ function buildMission(spec: MissionSpec, text: MissionText, overrides: { bossNam
     prerequisiteMissionId: null, baseRewards: { honor: 0, clanMarks: 0 }, codexUnlockIds: [],
     palette: { ...spec.palette },
     boss: { ...template.boss, name: overrides.bossName },
+    // The kill and trophy lines name the target: the Earth animal, not the alien host's beast.
+    targetName: overrides.bossName,
+    trophy: { ...template.trophy, targetName: overrides.bossName },
     objectives: template.objectives.filter((objective) => !spec.dropObjectives.includes(objective.kind)).map((objective) => {
       const authored = spec.objectives[objective.kind];
       const targetCount = objective.kind === "scan" && overrides.scanCount ? overrides.scanCount : authored?.targetCount ?? objective.targetCount;

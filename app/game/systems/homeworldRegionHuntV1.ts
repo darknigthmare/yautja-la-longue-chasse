@@ -230,6 +230,12 @@ interface RegionHuntData {
     spawnDx: number; arenaInset: number; arenaTop: number; ledgeHeight: number; climbableWidth: number; trapY: number;
     trap: { allowed: string[]; concealment: number }; checkpointCount: number;
     cover: { width: number; height: number; protection: number; solid?: boolean };
+    /**
+     * Breakable pillars of the Alpha arena (« Force contre instinct »): one per fraction of the
+     * Alpha's reach (patrol span, or the swimmer's water band), nudged by `step` until it is
+     * `clearance` px clear of covers, hazards and pits; a fraction with no free spot is dropped.
+     */
+    breakablePillar: { width: number; height: number; protection: number; fractions: number[]; clearance: number; step: number };
     terrain: { minLedgeTiers: number; maxHighestLedgeY: number; minChasmWidth: number; minTunnelWidth: number;
       minTunnelClearance: number; maxSummitY?: number; minPitWidth?: number };
   };
@@ -277,6 +283,12 @@ export function validateHomeworldRegionHuntDataV1(data: unknown = rawData): read
     if (!Number.isInteger(d.encounterRun) || d.encounterRun % 3 !== 2) errors.push("encounterRun must be ≡ 2 (mod 3)");
     if (!(d.maxGenerationAttempts >= 1)) errors.push("maxGenerationAttempts must be at least 1");
     if (!(d.dishonourPerViolation >= 0)) errors.push("dishonourPerViolation must be non-negative");
+    const pillar = d.world?.breakablePillar;
+    if (!pillar || !(pillar.width > 0 && pillar.height > 0 && pillar.protection >= 0 && pillar.protection <= 1 &&
+      pillar.clearance >= 0 && pillar.step > 0 && Array.isArray(pillar.fractions) && pillar.fractions.length >= 1 &&
+      pillar.fractions.length <= 2 && pillar.fractions.every((value) => value > 0 && value < 1))) {
+      errors.push("world.breakablePillar needs width, height, protection 0–1, clearance, step and one or two fractions in (0, 1)");
+    }
     if (!Array.isArray(d.regions) || d.regions.length < 1) errors.push("at least one region is required");
     const ids = new Set<string>();
     for (const region of d.regions) {
@@ -499,6 +511,45 @@ function planSegments(region: RegionDef, random: () => number): PlacedSegment[] 
   return placed;
 }
 
+/** Arena inset of the Alpha patrol (HuntCanvas: bossArena.x + 30 … right edge − 30). */
+const BOSS_PATROL_INSET = 30;
+
+/**
+ * The arena's breakable pillars (`destructible: true`), placed where the charging Alpha
+ * reaches: inside its patrol span, or inside the widest water band for a swimming Alpha.
+ * Deterministic: no random draw, so a seed's layout identity is unchanged.
+ */
+function arenaPillars(prefix: string, region: RegionDef, segment: PlacedSegment, variant: SegmentVariant,
+  arena: { x: number; width: number }): CoverNode[] {
+  const rule = D.world.breakablePillar;
+  const x0 = segment.startX;
+  let zone = { x: arena.x + BOSS_PATROL_INSET, width: arena.width - 2 * BOSS_PATROL_INSET };
+  if (region.bossMotion?.mode === "swimming") {
+    const band = (variant.waters ?? []).filter((water) => water.width >= SWIM_BAND_MIN_WIDTH).sort((a, b) => b.width - a.width)[0];
+    if (band) zone = { x: x0 + band.dx, width: band.width };
+  }
+  const blocked = [
+    ...variant.covers.map((cover) => ({ x: x0 + cover.dx, width: D.world.cover.width })),
+    ...variant.hazards.map((hazard) => ({ x: x0 + hazard.dx, width: hazard.width })),
+    ...(variant.pits ?? []).map((pit) => ({ x: x0 + pit.dx, width: pit.width })),
+  ];
+  const placed: CoverNode[] = [];
+  const free = (x: number) => x >= zone.x && x + rule.width <= zone.x + zone.width &&
+    [...blocked, ...placed].every((other) => x + rule.width + rule.clearance <= other.x || x >= other.x + other.width + rule.clearance);
+  for (const fraction of rule.fractions) {
+    const centre = Math.round(zone.x + zone.width * fraction - rule.width / 2);
+    let x: number | null = null;
+    for (let offset = 0; x === null && offset <= zone.width; offset += rule.step) {
+      if (free(centre - offset)) x = centre - offset;
+      else if (free(centre + offset)) x = centre + offset;
+    }
+    if (x === null) continue;
+    placed.push({ id: `${prefix}-pillar-${placed.length}`, x, y: FLOOR_Y - rule.height, width: rule.width, height: rule.height,
+      routeId: "ground", protection: rule.protection, approach: "either", destructible: true });
+  }
+  return placed;
+}
+
 function buildWorld(levelId: string, region: RegionDef, segments: readonly PlacedSegment[], withCyclicHazards: boolean): WorldBlueprint {
   const w = D.world;
   const platforms: WorldPlatform[] = [];
@@ -535,6 +586,7 @@ function buildWorld(levelId: string, region: RegionDef, segments: readonly Place
         dismounts: [{ x: x0 + climbable.dx + climbable.dismountDx, y: climbable.y }],
       });
     });
+    if (segment.def.arena) covers.push(...arenaPillars(prefix, region, segment, variant, bossArena));
     variant.covers.forEach((cover, n) => covers.push({
       id: `${prefix}-block-${n}`, x: x0 + cover.dx, y: FLOOR_Y - w.cover.height, width: w.cover.width, height: w.cover.height,
       routeId: "ground", protection: w.cover.protection, approach: "either", destructible: false,

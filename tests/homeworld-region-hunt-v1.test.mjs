@@ -10,6 +10,7 @@ export { validateHuntCustomLevelV1, huntCustomLevelFingerprintV1 } from './app/g
 export { safeCheckpointPositions } from './app/game/systems/worldBlueprints';
 export { ENEMY_V7_IDS_BY_WAVE, isEnemyV7RosterEncounter } from './app/game/enemyRosterV7';
 export { MISSION_BY_ID } from './app/game/data';
+export * from './app/game/systems/huntCodeV1';
 export { ecologyV8EnemyForId } from './app/game/ecologyV8';
 export { HOMEWORLD_REGIONS } from './app/game/systems/homeworld';`,
   resolveDir: root,
@@ -188,6 +189,35 @@ test("every trail has solid cover, a narrow readable floor danger and the region
   for (const regionId of ["cold-crown", "storm-chain"]) {
     assert.ok(m.createHomeworldRegionHuntV1({ regionId, seed: 7 }).level.world.hazards.some((hazard) => hazard.kind === "thin-ice"), regionId);
   }
+});
+
+// Regression (2026-12-06): the host rule « Force contre instinct » (environmental-armor-break)
+// needs the charging Alpha to break a plate on a pillar. Region trails had none, so every
+// region hunt ended with an unavoidable dishonour mark. Each trail now carries at least one
+// breakable pillar where the charging Alpha can actually reach it.
+test("every region and seed has a breakable pillar the charging Alpha can reach to break a plate", () => {
+  // Boss patrol bounds are bossArena ± 30 (HuntCanvas bossPatrolLeft/Right); the shortest
+  // grounded Alpha body is 100 px tall (conservative lower bound of the runtime boss sizes).
+  const PATROL_INSET = 30, MIN_BODY = 100;
+  everyHunt((hunt, label, region) => {
+    const { world, bossMotion } = hunt.level;
+    const arena = world.bossArena;
+    const band = bossMotion?.mode === "swimming" && bossMotion.waterBand ? bossMotion.waterBand
+      : { x: arena.x + PATROL_INSET, width: arena.width - 2 * PATROL_INSET };
+    const overlapsX = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x;
+    const pillars = world.covers.filter((cover) => cover.destructible === true &&
+      m.isArmorBreakPillarV1(cover, true) && overlapsX(cover, band) &&
+      cover.y < world.floorY - MIN_BODY / 2 && cover.y + cover.height >= world.floorY - 1 &&
+      // A flying Alpha charges at its altitude: the pillar must rise into its body.
+      (bossMotion?.mode !== "flying" || cover.y < world.floorY - (bossMotion.altitude ?? 0) - MIN_BODY / 2));
+    assert.ok(pillars.length >= 1 && pillars.length <= 2, `${label}: ${pillars.length} reachable breakable pillar(s)`);
+    for (const pillar of pillars) {
+      assert.ok(!world.covers.some((other) => other !== pillar && overlapsX(other, pillar)), `${label}: ${pillar.id} overlaps another cover`);
+      assert.ok(!world.hazards.some((hazard) => overlapsX(hazard, pillar)), `${label}: ${pillar.id} stands in a hazard`);
+      assert.ok(!(world.pits ?? []).some((pit) => overlapsX(pit, pillar)), `${label}: ${pillar.id} stands over a pit`);
+    }
+    assert.ok(region.text.honourRules["environmental-armor-break"].description.length > 0, label);
+  });
 });
 
 test("the roster is each region's own fauna on the beast host, bound to the wave ids, with no human or invasive creature", () => {

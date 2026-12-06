@@ -1072,6 +1072,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if (Math.hypot(prop.x - actor.x, prop.z - actor.z) > 600) continue;
         list.push({id: prop.id, kind: "decor", x: prop.x, y: heightAtV1(map, ...tileAtV1(map, prop.x, prop.z)) + prop.lift, z: prop.z, facing: prop.facing, size: prop.size, color: prop.color});
       }
+      // The vehicles parked at a source of heat (Hale's helicopter on the glacier of Frost Isle), on the surface near the hunter.
+      if (!inside) for (const source of heatSources) {
+        if (!source.model || Math.hypot(source.x - actor.x, source.z - actor.z) > 600) continue;
+        list.push({id: "heat-source:" + source.label, kind: "vehicle", model: source.model, x: source.x,
+          y: heightAtV1(map, ...tileAtV1(map, source.x, source.z)), z: source.z, facing: source.facing, size: [13, 4, 3.5], color: "#5d6a45"});
+      }
       // The helicopters of the waves of the siege, hovering over their drop point.
       // The army and ARGOS fly the military variants of the helicopter (islesAmbientV1); the traffic keeps the civilian one.
       for (const chopper of siegeChoppers) list.push({id: "chopper:" + chopper.id, kind: "vehicle", model: islesHelicopterModelV1(heliRules, {wave: {services: chopper.services}}), x: chopper.x,
@@ -1269,7 +1275,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               next: islesCordonNextTextV1(cordonRules, cordonStage, cordonProgress() ?? {reputation: 1, missions: {}}, {island: id => islandNames.get(id) ?? id,
                 mission: id => missionRules.list.find(item => item.id === id)?.title ?? id}),
               sabotage: sabotageNear ? {prompt: sabotageNear.prompt, progress: sabotageNear.progress} : null} : undefined,
-            heat: living && living.heat.heat < (bossesJson as unknown as IslesBossesRulesV1).heat.max ? living.heat.heat / (bossesJson as unknown as IslesBossesRulesV1).heat.max : null,
+            // The gauge shows on the island of the cold only (Frost Isle); elsewhere it waits, unchanged, for the next visit.
+            heat: living && place?.islandId === (bossesJson as unknown as IslesBossesRulesV1).heat.island
+              && living.heat.heat < (bossesJson as unknown as IslesBossesRulesV1).heat.max ? living.heat.heat / (bossesJson as unknown as IslesBossesRulesV1).heat.max : null,
             hunt: hunt && worldProfile ? ((board: NonNullable<typeof hunt>) => {
               const view = islesHuntViewV1(huntRules, huntSources, board, {island: place?.islandId ?? "", claimed: worldProfile.bountiesClaimed, hours: worldHour(),
                 zoneLabel: id => archipelago.sites.find(site => site.id === id)?.label ?? null});

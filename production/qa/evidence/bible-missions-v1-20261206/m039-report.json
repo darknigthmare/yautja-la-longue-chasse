@@ -1,0 +1,416 @@
+{
+  "mission": "R2-M039",
+  "staging": "QA staging: default save normalised with rank Blooded (honour 400), mission jungle-vey completed once, homeworld.returnM039 phase 'assigned', checkpoint inside dock-control at the officer (173,164).",
+  "checks": [
+    "officer dialog offers the real-time choice beside the classic panel",
+    "hunt level mounted: homeworld-return-m039",
+    "registre après reçu interrompu: assigned",
+    "officer offers the real-time choice again: true"
+  ],
+  "shots": [
+    {
+      "file": "m039-01-officier-choix-temps-reel.png",
+      "note": "Officier des quais : version classique et choix temps réel.",
+      "returnM039": {
+        "version": 1,
+        "ownerCreatedAt": "2026-11-30T08:00:00.000Z",
+        "huntIds": [
+          "jungle-vey"
+        ],
+        "phase": "assigned"
+      }
+    },
+    {
+      "file": "m039-02-briefing-temps-reel.png",
+      "note": "Briefing du quai en temps réel.",
+      "returnM039": {
+        "version": 1,
+        "ownerCreatedAt": "2026-11-30T08:00:00.000Z",
+        "huntIds": [
+          "jungle-vey"
+        ],
+        "phase": "assigned"
+      }
+    },
+    {
+      "file": "m039-03-insertion-moteur-de-chasse.png",
+      "note": "Insertion du moteur de chasse : briefing du niveau homeworld-return-m039.",
+      "returnM039": {
+        "version": 1,
+        "ownerCreatedAt": "2026-11-30T08:00:00.000Z",
+        "huntIds": [
+          "jungle-vey"
+        ],
+        "phase": "assigned"
+      }
+    },
+    {
+      "file": "m039-04-quai-en-temps-reel.png",
+      "note": "Run sur le quai (moteur de chasse, customLevel homeworld-return-m039).",
+      "returnM039": {
+        "version": 1,
+        "ownerCreatedAt": "2026-11-30T08:00:00.000Z",
+        "huntIds": [
+          "jungle-vey"
+        ],
+        "phase": "assigned"
+      }
+    },
+    {
+      "file": "m039-05-recu-interrompu.png",
+      "note": "Reçu d'un parcours quitté : rien n'est inscrit.",
+      "returnM039": {
+        "version": 1,
+        "ownerCreatedAt": "2026-11-30T08:00:00.000Z",
+        "huntIds": [
+          "jungle-vey"
+        ],
+        "phase": "assigned"
+      }
+    },
+    {
+      "file": "m039-06-retour-officier.png",
+      "note": "Retour à l'Officier : registre inchangé, les deux versions restent proposées.",
+      "returnM039": {
+        "version": 1,
+        "ownerCreatedAt": "2026-11-30T08:00:00.000Z",
+        "huntIds": [
+          "jungle-vey"
+        ],
+        "phase": "assigned"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "huntText": "TRAQUE\nRevenir chez les siens\nQuai de la cité · Homeworld\nIntégrité\n160/160\nEndurance\n100/100\nÉnergie\n100/100\nⅡ\nEmport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100\nOBJECTIF ACTIF\nQuai, atelier, relais\n0/3 signatures — approche puis utilise le scan [V / LB].\nDétails · 00:00\nL'approche commence. Localise les signatures.\n◀\n⇧\n▶\n⇩\n⤒\nLames\nJ\nPlasma\nK\nScan\nV\nInteragir\nE\nÉquipement et techniques\nCommandes clavier et manette",
+  "pauseText": "YAUTJA PRIME · INTÉRIEUR PARCOURABLE\nQuais · contrôle, inspection et relève\nRepères\nNavigation\nPause\nEnregistrer la position\nAtlas de la cité · 0\nBureau des amarrages\nInspection du convoi et expédition\nRéserve fermée des pièces et approche publique\nAttente et préparation des délégations\nTraverse publique des quais\nOfficier des quais\nVERS LA CITÉ\n0 · Port des Chasses\nRejoins le seuil au sud pour ressortir. Les personnages et objets se rencontrent à pied.\n←\n→\nCourse ○\n↑\n↓\n◉\nDossier introductif · Le trophée contesté\n0/14 quartiers · 0/3 preuves · 1 rencontres · 0 marques\nJournal de la cité\nClique",
+  "successRun": {
+    "mission": "R2-M039 · success run",
+    "staging": [
+      "QA staging: default save normalised with rank Blooded (honour 400), mission jungle-vey completed once, homeworld.returnM039 phase 'assigned', checkpoint inside dock-control at the officer (173,164).",
+      "S0 settings.huntAccessibility.ritualTiming = 'unlimited' (player accessibility option) so the trophy cues wait for the key press at ~2 fps headless.",
+      "S1 hunt: hunter placed on each scan node (quai, atelier, relais) through canvas.hunt-canvas.__huntQaState; each scan is a real V press.",
+      "S2 hunt: boss « dos-coquille » activated and set to 1 HP, hunter placed beside it; kill by real J presses, then E to start the trophy rite.",
+      "S3 hunt: ritual cues answered by real key presses read from the live cue sequence.",
+      "S4 hunt: hunter placed on the extraction point (the dock officer witness); E pressed until the run ends."
+    ],
+    "checks": [
+      "officer dialog offers the real-time choice beside the classic panel",
+      "scans by real V presses: [true,true,true]",
+      "receipt outcome: commissioned · button « Inscrire au registre du quai »",
+      "registre avant inscription: assigned",
+      "registre après inscription: commissioned"
+    ],
+    "shots": [
+      {
+        "file": "m039-07-recu-reussi.png",
+        "note": "Reçu de réussite : remise en service, bouton « Inscrire au registre du quai ».",
+        "returnM039": {
+          "version": 1,
+          "ownerCreatedAt": "2026-11-30T08:00:00.000Z",
+          "huntIds": [
+            "jungle-vey"
+          ],
+          "phase": "assigned"
+        }
+      },
+      {
+        "file": "m039-08-registre-remis-en-service.png",
+        "note": "Retour à l'Officier : registre à l'étape « commissioned », choix du lien pour le rapport.",
+        "returnM039": {
+          "version": 1,
+          "ownerCreatedAt": "2026-11-30T08:00:00.000Z",
+          "huntIds": [
+            "jungle-vey"
+          ],
+          "phase": "commissioned"
+        }
+      }
+    ],
+    "errors": [],
+    "passed": true,
+    "hunt": {
+      "start": {
+        "phase": "tracking",
+        "boss": {
+          "x": 3717,
+          "y": 482,
+          "w": 156,
+          "h": 142,
+          "active": false,
+          "alive": true,
+          "health": 720
+        },
+        "player": {
+          "x": 200,
+          "y": 508,
+          "w": 72,
+          "h": 116,
+          "health": 160
+        },
+        "extraction": {
+          "x": 4680,
+          "y": 624
+        },
+        "ritual": null,
+        "extracting": false,
+        "scans": [
+          false,
+          false,
+          false
+        ],
+        "completed": [],
+        "honorEvents": []
+      },
+      "scanNodes": [
+        {
+          "id": "trace-1",
+          "x": 547.8,
+          "y": 588
+        },
+        {
+          "id": "trace-2",
+          "x": 1195.1999999999998,
+          "y": 395
+        },
+        {
+          "id": "trace-3",
+          "x": 1842.6,
+          "y": 588
+        }
+      ],
+      "afterScans": {
+        "phase": "target",
+        "boss": {
+          "x": 3717,
+          "y": 482,
+          "w": 156,
+          "h": 142,
+          "active": false,
+          "alive": true,
+          "health": 720
+        },
+        "player": {
+          "x": 1807,
+          "y": 508,
+          "w": 72,
+          "h": 116,
+          "health": 154
+        },
+        "extraction": {
+          "x": 4680,
+          "y": 624
+        },
+        "ritual": null,
+        "extracting": false,
+        "scans": [
+          true,
+          true,
+          true
+        ],
+        "completed": [
+          "scan-ice-traces"
+        ],
+        "honorEvents": [
+          "scan-trace-1",
+          "scan-trace-2",
+          "scan-trace-3",
+          "objective-scan-ice-traces"
+        ]
+      },
+      "afterKill": {
+        "phase": "trophy",
+        "boss": {
+          "x": 3695,
+          "y": 482,
+          "w": 156,
+          "h": 142,
+          "active": true,
+          "alive": false,
+          "health": 0
+        },
+        "player": {
+          "x": 3631,
+          "y": 508,
+          "w": 72,
+          "h": 116,
+          "health": 154
+        },
+        "extraction": {
+          "x": 4680,
+          "y": 624
+        },
+        "ritual": null,
+        "extracting": false,
+        "scans": [
+          true,
+          true,
+          true
+        ],
+        "completed": [
+          "scan-ice-traces",
+          "defeat-cryostalker"
+        ],
+        "honorEvents": [
+          "scan-trace-1",
+          "scan-trace-2",
+          "scan-trace-3",
+          "objective-scan-ice-traces",
+          "objective-defeat-cryostalker",
+          "boss-honorable-kill"
+        ]
+      },
+      "riteStart": {
+        "phase": "trophy",
+        "boss": {
+          "x": 3695,
+          "y": 482,
+          "w": 156,
+          "h": 142,
+          "active": true,
+          "alive": false,
+          "health": 0
+        },
+        "player": {
+          "x": 3707,
+          "y": 508,
+          "w": 72,
+          "h": 116,
+          "health": 154
+        },
+        "extraction": {
+          "x": 4680,
+          "y": 624
+        },
+        "ritual": {
+          "phase": "ready",
+          "cue": 0,
+          "seq": [
+            "interact",
+            "melee",
+            "right",
+            "left",
+            "interact",
+            "melee"
+          ],
+          "status": "active"
+        },
+        "extracting": true,
+        "scans": [
+          true,
+          true,
+          true
+        ],
+        "completed": [
+          "scan-ice-traces",
+          "defeat-cryostalker"
+        ],
+        "honorEvents": [
+          "scan-trace-1",
+          "scan-trace-2",
+          "scan-trace-3",
+          "objective-scan-ice-traces",
+          "objective-defeat-cryostalker",
+          "boss-honorable-kill"
+        ]
+      },
+      "afterRite": {
+        "phase": "extraction",
+        "boss": {
+          "x": 3695,
+          "y": 482,
+          "w": 156,
+          "h": 142,
+          "active": true,
+          "alive": false,
+          "health": 0
+        },
+        "player": {
+          "x": 3707,
+          "y": 508,
+          "w": 72,
+          "h": 116,
+          "health": 154
+        },
+        "extraction": {
+          "x": 4680,
+          "y": 624
+        },
+        "ritual": null,
+        "extracting": false,
+        "scans": [
+          true,
+          true,
+          true
+        ],
+        "completed": [
+          "scan-ice-traces",
+          "defeat-cryostalker"
+        ],
+        "honorEvents": [
+          "scan-trace-1",
+          "scan-trace-2",
+          "scan-trace-3",
+          "objective-scan-ice-traces",
+          "objective-defeat-cryostalker",
+          "boss-honorable-kill",
+          "trophy-claimed"
+        ]
+      },
+      "last": {
+        "phase": "extraction",
+        "boss": {
+          "x": 3695,
+          "y": 482,
+          "w": 156,
+          "h": 142,
+          "active": true,
+          "alive": false,
+          "health": 0
+        },
+        "player": {
+          "x": 4644,
+          "y": 173,
+          "w": 72,
+          "h": 116,
+          "health": 154
+        },
+        "extraction": {
+          "x": 4680,
+          "y": 624
+        },
+        "ritual": null,
+        "extracting": false,
+        "scans": [
+          true,
+          true,
+          true
+        ],
+        "completed": [
+          "scan-ice-traces",
+          "defeat-cryostalker"
+        ],
+        "honorEvents": [
+          "scan-trace-1",
+          "scan-trace-2",
+          "scan-trace-3",
+          "objective-scan-ice-traces",
+          "objective-defeat-cryostalker",
+          "boss-honorable-kill",
+          "trophy-claimed"
+        ]
+      }
+    },
+    "huntText": "TRAQUE\nRevenir chez les siens\nQuai de la cité · Homeworld\nIntégrité\n160/160\nEndurance\n100/100\nÉnergie\n100/100\nⅡ\nEmport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100\nOBJECTIF ACTIF\nQuai, atelier, relais\n0/3 signatures — approche puis utilise le scan [V / LB].\nDétails · 00:00\nL'approche commence. Localise les signatures.\n◀\n⇧\n▶\n⇩\n⤒\nLames\nJ\nPlasma\nK\nScan\nV\nInteragir\nE\nÉquipement et techniques\nCommandes clavier et manette",
+    "receiptText": "REGISTRE DU QUAI · QUAI DE LA CITÉ · HOMEWORLD\n\nRelais remis en service\n\nPièce reçue, montée et testée sous charge devant témoin. Choisis maintenant à qui remettre le rapport auprès de l'Officier des quais.\n\nInscrire au registre du quai",
+    "officerText": "Revenir chez les siens\n\n« Les rapports du quai attestent ton retour de chasse. Mondes visités : Oseris-IV. Le relais a besoin de tes mains. »\n\nÀ qui transmets-tu le rapport de remise en service ?\n\nRetrouver la cohorteRetrouver la famille de voieRester auprès de la communauté\n\nRemets le rapport et choisis le lien que tu veux renouer.",
+    "registerPhaseUi": "commissioned",
+    "journalPhaseUi": null,
+    "announcement": [
+      "Pièce reçue, montée et testée sous charge devant témoin. Choisis maintenant à qui remettre le rapport auprès de l'Officier des quais.",
+      "Pièce reçue, montée et testée sous charge devant témoin. Choisis maintenant à qui remettre le rapport auprès de l'Officier des quais.",
+      "Pièce reçue, montée et testée sous charge devant témoin. Choisis maintenant à qui remettre le rapport auprès de l'Officier des quais."
+    ]
+  }
+}

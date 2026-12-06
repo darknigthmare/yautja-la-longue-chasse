@@ -69,6 +69,7 @@
     },
     "checkpointCount": 4,
     "cover": { "width": 92, "height": 84, "protection": 0.8, "solid": true },
+    "breakablePillar": { "width": 76, "height": 290, "protection": 0.94, "fractions": [0.3, 0.7], "clearance": 24, "step": 40 },
     "terrain": {
       "minLedgeTiers": 3,
       "maxHighestLedgeY": 296,

@@ -1,0 +1,220 @@
+{
+ "schema": 1,
+ "date": "2026-12-06",
+ "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+ "steps": [
+  {
+   "step": "hélicoptère de Hale : près de la source de chaleur 13.3",
+   "s": 17,
+   "zone": {
+    "x": 16693,
+    "z": 2025
+   },
+   "source": {
+    "x": 16753,
+    "z": 2065
+   },
+   "actor": {
+    "x": 16743,
+    "y": 0,
+    "z": 2055
+   },
+   "heat": {
+    "heat": 95.62000000000087,
+    "low": false,
+    "empty": false
+   },
+   "hud": {
+    "place": "Frost Isle · toundra · 13.3 Le glacier"
+   },
+   "stats": {
+    "zones": 43,
+    "terrainTriangles": 54946,
+    "instances": 190,
+    "drawCalls": 99,
+    "modelsReady": 13,
+    "lodZones": 29,
+    "loadedTriangles": 58782,
+    "renderTriangles": 65798,
+    "nightLights": 0
+   }
+  },
+  {
+   "step": "entrées",
+   "s": 21,
+   "count": 16,
+   "kinds": [
+    "lava",
+    "cave",
+    "metro",
+    "interior"
+   ],
+   "list": [
+    "lava:ember-lava-tubes:Tunnels de lave d’Ember — accès des visiteurs (Sulfur Springs)",
+    "lava:ember-lava-tubes:Tunnel de lave sauvage — flanc sud du volcan",
+    "cave:verdant-caves:Grottes de Verdant — porche sous la canopée",
+    "cave:verdant-caves:Grottes de Verdant — puits des fouilles",
+    "cave:redmesa-underground:Vieux puits de mine",
+    "cave:redmesa-underground:Éboulis du canyon",
+    "metro:calder-metro-downtown:Bouche de métro, Downtown",
+    "metro:calder-metro-midtown:Bouche de métro, Lumen Square",
+    "metro:calder-metro-riverside:Bouche de métro, Riverside",
+    "metro:calder-metro-stades:Bouche de métro, complexe sportif",
+    "metro:calder-metro-service:Trappe de service, Midtown",
+    "metro:calder-metro-service:Trappe de service, Riverside",
+    "interior:blackrock-prison:Porte de l'enceinte",
+    "interior:halcyon-lodge:Porte du lodge",
+    "interior:hale-penthouse:Pied de la tour Hale",
+    "interior:halcyon-manor:Perron du manoir"
+   ]
+  },
+  {
+   "step": "entrée Tunnels de lave d’Ember — accès des visiteurs (Sulfur Springs)",
+   "s": 31,
+   "went": true,
+   "inside": {
+    "placeId": "ember-lava-tubes",
+    "kind": "lava",
+    "entrance": {
+     "x": 29240,
+     "z": 35660
+    }
+   },
+   "actor": {
+    "x": 701,
+    "y": 12,
+    "z": 49801
+   },
+   "hud": {
+    "place": "Ember · souterrain · 3.1 Le volcan"
+   }
+  },
+  {
+   "step": "sortie",
+   "s": 38,
+   "ok": true,
+   "inside": null
+  },
+  {
+   "step": "entrée Grottes de Verdant — porche sous la canopée",
+   "s": 48,
+   "went": true,
+   "inside": {
+    "placeId": "verdant-caves",
+    "kind": "cave",
+    "entrance": {
+     "x": 31533,
+     "z": 42314
+    }
+   },
+   "actor": {
+    "x": 881,
+    "y": 8,
+    "z": 49441
+   },
+   "hud": {
+    "place": "Verdant · souterrain · 9.8 La canopée"
+   }
+  },
+  {
+   "step": "sortie",
+   "s": 55,
+   "ok": true,
+   "inside": null
+  },
+  {
+   "step": "entrée Bouche de métro, Downtown",
+   "s": 65,
+   "went": true,
+   "inside": {
+    "placeId": "calder-metro-downtown",
+    "kind": "metro",
+    "entrance": {
+     "x": 35215,
+     "z": 21957
+    }
+   },
+   "actor": {
+    "x": 2601,
+    "y": 0,
+    "z": 49207
+   },
+   "hud": {
+    "place": "Calder · souterrain · 4.1 Downtown, le centre d’affaires"
+   }
+  },
+  {
+   "step": "sortie",
+   "s": 71,
+   "ok": true,
+   "inside": null
+  },
+  {
+   "step": "entrée Porte de l'enceinte",
+   "s": 80,
+   "went": true,
+   "inside": {
+    "placeId": "blackrock-prison",
+    "kind": "interior",
+    "entrance": {
+     "x": 40801,
+     "z": 31819
+    }
+   },
+   "actor": {
+    "x": 6521,
+    "y": 0,
+    "z": 49369
+   },
+   "hud": {
+    "place": "Blackrock · souterrain · B.1 Prison fédérale de Blackrock"
+   }
+  },
+  {
+   "step": "sortie",
+   "s": 88,
+   "ok": true,
+   "inside": null
+  }
+ ],
+ "captures": [
+  {
+   "file": "01-helicoptere-hale-glacier-13-3.png",
+   "sha256": "83a77c196ab8aedc038ef74870aa189f36b93768f19f5aafef9a1e9244ad285a"
+  },
+  {
+   "file": "02-lava-ember-lava-tubes-a-entree.png",
+   "sha256": "b8a34e8d4acd9d945e335a4bff992c07f5b13bfd1c959b808dddc4278b2b94e9"
+  },
+  {
+   "file": "02-lava-ember-lava-tubes-b-dedans.png",
+   "sha256": "555139996705ab9bab2cb3e562e7965cb240cecea0fc034a95e9f584f1b767ba"
+  },
+  {
+   "file": "03-cave-verdant-caves-a-entree.png",
+   "sha256": "44397cf419caf0572ef52f5b086bdb9c4d5ea278600908ab007b7e321b84b1b0"
+  },
+  {
+   "file": "03-cave-verdant-caves-b-dedans.png",
+   "sha256": "7300dedb6240afdf02271b90ae0e65ffc032ac9cf821d504b1dfd20d7ce73b5f"
+  },
+  {
+   "file": "04-metro-calder-metro-downtown-a-entree.png",
+   "sha256": "9eb681c375362a75d9b0a335d3f69649f3d21177023434771e72d2c4d3d4a306"
+  },
+  {
+   "file": "04-metro-calder-metro-downtown-b-dedans.png",
+   "sha256": "63a514eb20ce1e539ca3d6b94ba239c4b6a351368d8c3b9b0c52786ba5404dfc"
+  },
+  {
+   "file": "05-interior-blackrock-prison-a-entree.png",
+   "sha256": "2d5d621fbdb86791070183a340ec54c222d7ff9a81744ca2df39d138fc5b9aaa"
+  },
+  {
+   "file": "05-interior-blackrock-prison-b-dedans.png",
+   "sha256": "40a55d608b0955c46f5bc8a26eb4049ce957850ac408e08c59641d5f828a5f4d"
+  }
+ ],
+ "errors": [],
+ "seconds": 88
+}

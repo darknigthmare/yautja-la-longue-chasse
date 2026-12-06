@@ -1479,6 +1479,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         : screen === 'buried-cradle' ? 'fungal'
         : screen === "glass-desert-expedition" ? "desert"
         : screen === "homeworld-expedition" ? "volcano"
+        : screen === "homeworld" ? "homeworld-city"
         : screen === "deck" || (shipStationOpen && hubLocation === "deck") ? "ship"
         : null;
     if (ambience) {

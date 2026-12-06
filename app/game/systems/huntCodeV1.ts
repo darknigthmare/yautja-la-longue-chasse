@@ -74,3 +74,24 @@ export function cloakDisturbanceVisibilityV1(
 ): number {
   return remainingSeconds > 0 ? code.cloakDisturbance.visibility : 0;
 }
+
+/** Campaign ice pillars (Cryostalker world) that a charge can break a plate on. */
+const CAMPAIGN_ARMOR_BREAK_PILLAR_PREFIX_V1 = "i-pillar-";
+const CAMPAIGN_ARMOR_BREAK_NEST_PILLAR_V1 = "feature-i-nest-pillar";
+
+/**
+ * True when a charging Cryostalker that hits this cover breaks one armour plate
+ * (« Force contre instinct », `environmental-armor-break`).
+ *
+ * - The campaign ice world keeps its own pillars, by id, exactly as before.
+ * - A hosted custom level (homeworld region trails) also counts every cover marked
+ *   `destructible`: the region generator places its breakable pillars that way.
+ *   The `hosted` guard keeps the campaign ice behaviour unchanged.
+ *
+ * @example
+ * isArmorBreakPillarV1({ id: "homeworld-hunt-ash-marches-1-s4-pillar-0", destructible: true }, true) // true
+ */
+export function isArmorBreakPillarV1(cover: { id: string; destructible?: boolean }, hosted: boolean): boolean {
+  if (cover.id.startsWith(CAMPAIGN_ARMOR_BREAK_PILLAR_PREFIX_V1) || cover.id === CAMPAIGN_ARMOR_BREAK_NEST_PILLAR_V1) return true;
+  return hosted && cover.destructible === true;
+}

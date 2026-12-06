@@ -520,6 +520,17 @@ export function stepHuntTerrainV1(
         break;
     }
   }
+  const barriers = closedBarriers(openedAt, primitives, floorY, elapsed);
+  if (sinkZoneId === null) sink = 0;
+  const state = openedAt === previous.openedAt && pressed === previous.pressedPlateIds && sink === previous.sink &&
+    sinkZoneId === previous.sinkZoneId ? previous : { openedAt, pressedPlateIds: pressed, sink, sinkZoneId };
+  return { state, movementMultiplier: movement, jumpMultiplier: jump, pushX, liftSpeed, fallCap, ceilingY,
+    damagePerSecond: damage, barriers, carryX, footDepth, events };
+}
+
+/** Closed doors and gates (a sealed door stops blocking once opened, a gate once fully lifted) and glass. */
+function closedBarriers(openedAt: Readonly<Record<string, number>>, primitives: readonly HuntTerrainPrimitiveV1[],
+  floorY: number, elapsed: number): HuntTerrainBarrierV1[] {
   const barriers: HuntTerrainBarrierV1[] = [];
   for (const p of primitives) {
     if (p.kind === "observation-glass") barriers.push({ id: p.id, x: p.x, width: p.width, topY: floorY - p.height });
@@ -528,9 +539,63 @@ export function stepHuntTerrainV1(
       barriers.push({ id: p.id, x: p.x, width: p.width, topY: floorY - p.height });
     }
   }
-  if (sinkZoneId === null) sink = 0;
-  const state = openedAt === previous.openedAt && pressed === previous.pressedPlateIds && sink === previous.sink &&
-    sinkZoneId === previous.sinkZoneId ? previous : { openedAt, pressedPlateIds: pressed, sink, sinkZoneId };
-  return { state, movementMultiplier: movement, jumpMultiplier: jump, pushX, liftSpeed, fallCap, ceilingY,
-    damagePerSecond: damage, barriers, carryX, footDepth, events };
+  return barriers;
+}
+
+// --- barriers against hostiles ----------------------------------------------------------------
+
+/**
+ * A barrier that holds hostiles. Doors, gates and glass block a body whose feet are below `topY`;
+ * a low ceiling (`ceilingY` set) blocks a body that crosses its underside, i.e. one standing
+ * under it that is taller than the clearance.
+ */
+export interface HuntTerrainEnemyBarrierV1 extends HuntTerrainBarrierV1 {
+  /** Underside of a low ceiling (floorY − clearance); absent for doors, gates and glass. */
+  ceilingY?: number;
+}
+
+/** Vertical slack, px, so a body resting exactly on a barrier top or under a ceiling is not held. */
+const BARRIER_SLACK = 2;
+
+/**
+ * Barriers that hold hostiles this step: the hunter's closed doors, gates and glass (same open
+ * rules, from the shared terrain state) plus every low ceiling.
+ *
+ * @example
+ * const held = huntTerrainEnemyBarriersV1(terrain, level.terrain.primitives, world.floorY, state.elapsed);
+ */
+export function huntTerrainEnemyBarriersV1(
+  state: HuntTerrainStateV1, primitives: readonly HuntTerrainPrimitiveV1[], floorY: number, elapsed: number,
+): HuntTerrainEnemyBarrierV1[] {
+  const barriers: HuntTerrainEnemyBarrierV1[] = closedBarriers(state.openedAt, primitives, floorY, elapsed);
+  for (const p of primitives) {
+    if (p.kind === "low-ceiling") barriers.push({ id: p.id, x: p.x, width: p.width, topY: floorY - p.clearance, ceilingY: floorY - p.clearance });
+  }
+  return barriers;
+}
+
+/**
+ * Hold one body at the barriers: a body that now overlaps a barrier it is caught by is put back
+ * against the side its centre was on at `xBefore`. Returns the resolved left x and the id of the
+ * barrier that held it (null when free). Pure.
+ *
+ * @example
+ * const { x, heldBy } = huntTerrainHoldBodyV1(enemy, xBefore, barriers);
+ */
+export function huntTerrainHoldBodyV1(
+  body: { x: number; y: number; width: number; height: number }, xBefore: number,
+  barriers: readonly HuntTerrainEnemyBarrierV1[],
+): { x: number; heldBy: string | null } {
+  let x = body.x;
+  let heldBy: string | null = null;
+  const bottom = body.y + body.height;
+  for (const b of barriers) {
+    const caught = b.ceilingY === undefined
+      ? bottom > b.topY + BARRIER_SLACK
+      : bottom > b.ceilingY + BARRIER_SLACK && body.y < b.ceilingY - BARRIER_SLACK;
+    if (!caught || !(x < b.x + b.width && x + body.width > b.x)) continue;
+    x = xBefore + body.width / 2 <= b.x + b.width / 2 ? b.x - body.width : b.x + b.width;
+    heldBy = b.id;
+  }
+  return { x, heldBy };
 }

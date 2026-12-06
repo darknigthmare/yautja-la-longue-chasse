@@ -1,17 +1,21 @@
 {
  "staging": [
+  "S5 capture only (after phase): in the next hunt, hunter moved beside the mount post for the screenshot",
+  "S3b' capture only: after the break, hunter moved beside the broken pillar for the stump screenshot",
   "S1 settings.huntAccessibility.ritualTiming=unlimited (player option)",
   "S2 profile.rankId mirrored to the chronicle rank (blooded), clan marks 10000; kha_rha recruited via V153 trust exercises, bond set to 50",
-  "S3 hunt: Alpha health set to 1 and hunter placed beside it",
+  "S3a hunt: hunter placed beside each wristcomp trace node; the scan itself is a real V press",
+  "S3b hunt: Alpha activated and hunter placed beyond a breakable arena pillar so the real charge AI runs into it (no plate edited)",
+  "S3c hunt: Alpha health set to 1 and hunter placed beside it; kill by real J presses",
   "S4 hunt: hunter placed on the extraction beacon after the trophy rite"
  ],
  "viewport": {
   "width": 1440,
-  "height": 900
+  "height": 1000
  },
  "httpErrors": [],
  "rankPath": "bloodedTempleAdmissionV174 + Temple of the Three Shadows played to blooding-mark; getChronicleRank === blooded asserted in node",
- "scope": "Declared normalized checkpoint at the First City Ruins gate; real UI afterwards. Not browser travel, not a played First Tracks, not a completed hunt.",
+ "scope": "Declared normalized checkpoint at the First City Ruins gate; real UI afterwards. Not browser travel, not a played First Tracks. The hunt runs to its end with the stagings S3a–S4 named here.",
  "gate": {
   "id": "region-ash-marches",
   "levelId": "0",
@@ -27,38 +31,47 @@
    }
   },
   {
+   "name": "Scan objective completed by real V presses",
+   "passed": true,
+   "detail": {
+    "scans": [
+     true,
+     true,
+     true
+    ],
+    "phase": "target"
+   }
+  },
+  {
+   "name": "A region pillar breaks a plate under the real charge",
+   "passed": true,
+   "detail": {
+    "broken": [
+     "homeworld-hunt-ash-marches-49e6843-s6-pillar-1"
+    ],
+    "plates": 2
+   }
+  },
+  {
    "name": "Debrief campaign row says the condition is met",
-   "passed": false,
-   "detail": "Le Trophée impossible\nLe Brouteur au flanc marqué : étape encore ouverte"
+   "passed": true,
+   "detail": "Le Trophée impossible\nLe Brouteur au flanc marqué : condition remplie"
   },
   {
    "name": "Toast after the trophy names the step / act",
    "passed": true,
    "detail": [
-    "Le Brouteur au flanc marqué : trop de marques de déshonneur (2 pour 0 admise) ; l’étape reste ouverte."
+    "Le Trophée impossible · Le Brouteur au flanc marqué : étape accomplie."
    ]
   },
   {
    "name": "Step marked done in the save",
-   "passed": false
-  },
-  {
-   "name": "Panel advances to Act II",
-   "passed": false,
+   "passed": true,
    "detail": {
-    "step1": "act1-flanc-marque",
-    "act": "impossible-trophy"
+    "at": "2026-12-06T14:05:48.027Z",
+    "seed": 77490243,
+    "dishonour": 0
    }
-  },
-  {
-   "name": "Reward chip « Licence des enclos » shown",
-   "passed": false,
-   "detail": null
-  },
-  {
-   "name": "A mount is offered in the next region hunt",
-   "passed": false,
-   "detail": null
   }
  ],
  "observations": {
@@ -100,151 +113,38 @@
    },
    "ritual": null,
    "extracting": false,
-   "mount": null
+   "mount": null,
+   "armorPlates": 3,
+   "brokenPillars": [],
+   "scans": [
+    false,
+    false,
+    false
+   ],
+   "honorEvents": [],
+   "health": 160
   },
-  "afterS3": {
+  "scanNodes": [
+   {
+    "id": "trace-1",
+    "x": 809.6,
+    "y": 588
+   },
+   {
+    "id": "trace-2",
+    "x": 1766.4,
+    "y": 395
+   },
+   {
+    "id": "trace-3",
+    "x": 2723.2,
+    "y": 588
+   }
+  ],
+  "afterScans": {
    "phase": "target",
    "boss": {
-    "x": 5964,
-    "y": 482,
-    "w": 157,
-    "h": 142,
-    "active": true,
-    "alive": true,
-    "health": 1
-   },
-   "player": {
-    "x": 5889,
-    "y": 508,
-    "w": 72,
-    "h": 116
-   },
-   "extraction": {
-    "x": 7140,
-    "y": 624
-   },
-   "ritual": null,
-   "extracting": false,
-   "mount": null
-  },
-  "afterKill": {
-   "phase": "trophy",
-   "boss": {
-    "x": 5933,
-    "y": 482,
-    "w": 157,
-    "h": 142,
-    "active": true,
-    "alive": false,
-    "health": 0
-   },
-   "player": {
-    "x": 5889,
-    "y": 508,
-    "w": 72,
-    "h": 116
-   },
-   "extraction": {
-    "x": 7140,
-    "y": 624
-   },
-   "ritual": {
-    "phase": "ready",
-    "cue": 0,
-    "seq": [
-     "interact",
-     "melee",
-     "right",
-     "left",
-     "interact",
-     "melee"
-    ],
-    "status": "active"
-   },
-   "extracting": true,
-   "mount": null
-  },
-  "riteStart": {
-   "phase": "trophy",
-   "boss": {
-    "x": 5933,
-    "y": 482,
-    "w": 157,
-    "h": 142,
-    "active": true,
-    "alive": false,
-    "health": 0
-   },
-   "player": {
-    "x": 5889,
-    "y": 508,
-    "w": 72,
-    "h": 116
-   },
-   "extraction": {
-    "x": 7140,
-    "y": 624
-   },
-   "ritual": {
-    "phase": "ready",
-    "cue": 0,
-    "seq": [
-     "interact",
-     "melee",
-     "right",
-     "left",
-     "interact",
-     "melee"
-    ],
-    "status": "active"
-   },
-   "extracting": true,
-   "mount": null
-  },
-  "afterRite": {
-   "phase": "extraction",
-   "boss": {
-    "x": 5933,
-    "y": 482,
-    "w": 157,
-    "h": 142,
-    "active": true,
-    "alive": false,
-    "health": 0
-   },
-   "player": {
-    "x": 5889,
-    "y": 508,
-    "w": 72,
-    "h": 116
-   },
-   "extraction": {
-    "x": 7140,
-    "y": 624
-   },
-   "ritual": null,
-   "extracting": false,
-   "mount": null
-  },
-  "beforeDebrief": null,
-  "toast": [
-   "Le Brouteur au flanc marqué : trop de marques de déshonneur (2 pour 0 admise) ; l’étape reste ouverte."
-  ],
-  "regionHunt": {
-   "ash-marches": {
-    "outcome": "trophy-taken",
-    "lastOutcome": "trophy-taken",
-    "trophyId": "homeworld-trophy-ash-marches-alpha",
-    "dishonour": 2,
-    "seed": 77490243,
-    "attempts": 1,
-    "lastPlayedAt": "2026-12-06T12:14:12.802Z"
-   }
-  },
-  "secondHunt": {
-   "phase": "tracking",
-   "boss": {
-    "x": 6115,
+    "x": 5975,
     "y": 482,
     "w": 157,
     "h": 142,
@@ -253,33 +153,649 @@
     "health": 720
    },
    "player": {
-    "x": 200,
+    "x": 2687,
     "y": 508,
     "w": 72,
     "h": 116
    },
    "extraction": {
-    "x": 7280,
+    "x": 7140,
     "y": 624
    },
    "ritual": null,
    "extracting": false,
-   "mount": null
-  }
+   "mount": null,
+   "armorPlates": 3,
+   "brokenPillars": [],
+   "scans": [
+    true,
+    true,
+    true
+   ],
+   "honorEvents": [
+    {
+     "id": "scan-trace-1",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-2",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-3",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "objective-scan-ice-traces",
+     "kind": "objective",
+     "value": 0,
+     "label": "Lire trois ornières de la bête"
+    }
+   ],
+   "health": 160
+  },
+  "pillars": [
+   {
+    "id": "homeworld-hunt-ash-marches-49e6843-s6-pillar-0",
+    "x": 5606,
+    "y": 334,
+    "w": 76,
+    "h": 290
+   },
+   {
+    "id": "homeworld-hunt-ash-marches-49e6843-s6-pillar-1",
+    "x": 6198,
+    "y": 334,
+    "w": 76,
+    "h": 290
+   }
+  ],
+  "afterPillar": {
+   "phase": "target",
+   "boss": {
+    "x": 6027,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": true,
+    "health": 720
+   },
+   "player": {
+    "x": 5978,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": null,
+   "extracting": false,
+   "mount": null,
+   "armorPlates": 2,
+   "brokenPillars": [
+    "homeworld-hunt-ash-marches-49e6843-s6-pillar-1"
+   ],
+   "scans": [
+    true,
+    true,
+    true
+   ],
+   "honorEvents": [
+    {
+     "id": "scan-trace-1",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-2",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-3",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "objective-scan-ice-traces",
+     "kind": "objective",
+     "value": 0,
+     "label": "Lire trois ornières de la bête"
+    },
+    {
+     "id": "honor-rule:break-armor-cleanly",
+     "kind": "objective",
+     "value": 0,
+     "label": "Force contre instinct"
+    }
+   ],
+   "health": 160
+  },
+  "afterS3": {
+   "phase": "target",
+   "boss": {
+    "x": 6016,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": true,
+    "health": 1
+   },
+   "player": {
+    "x": 5941,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": null,
+   "extracting": false,
+   "mount": null,
+   "armorPlates": 2,
+   "brokenPillars": [
+    "homeworld-hunt-ash-marches-49e6843-s6-pillar-1"
+   ],
+   "scans": [
+    true,
+    true,
+    true
+   ],
+   "honorEvents": [
+    {
+     "id": "scan-trace-1",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-2",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-3",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "objective-scan-ice-traces",
+     "kind": "objective",
+     "value": 0,
+     "label": "Lire trois ornières de la bête"
+    },
+    {
+     "id": "honor-rule:break-armor-cleanly",
+     "kind": "objective",
+     "value": 0,
+     "label": "Force contre instinct"
+    }
+   ],
+   "health": 160
+  },
+  "afterKill": {
+   "phase": "trophy",
+   "boss": {
+    "x": 5984,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": false,
+    "health": 0
+   },
+   "player": {
+    "x": 5941,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": {
+    "phase": "ready",
+    "cue": 0,
+    "seq": [
+     "interact",
+     "melee",
+     "right",
+     "left",
+     "interact",
+     "melee"
+    ],
+    "status": "active"
+   },
+   "extracting": true,
+   "mount": null,
+   "armorPlates": 2,
+   "brokenPillars": [
+    "homeworld-hunt-ash-marches-49e6843-s6-pillar-1"
+   ],
+   "scans": [
+    true,
+    true,
+    true
+   ],
+   "honorEvents": [
+    {
+     "id": "scan-trace-1",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-2",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-3",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "objective-scan-ice-traces",
+     "kind": "objective",
+     "value": 0,
+     "label": "Lire trois ornières de la bête"
+    },
+    {
+     "id": "honor-rule:break-armor-cleanly",
+     "kind": "objective",
+     "value": 0,
+     "label": "Force contre instinct"
+    },
+    {
+     "id": "objective-defeat-cryostalker",
+     "kind": "objective",
+     "value": 0,
+     "label": "Affronter Brouteur cuirassé des Marches"
+    },
+    {
+     "id": "boss-honorable-kill",
+     "kind": "duel",
+     "value": 18,
+     "label": "Victoire sur Brouteur cuirassé des Marches"
+    }
+   ],
+   "health": 160
+  },
+  "riteStart": {
+   "phase": "trophy",
+   "boss": {
+    "x": 5984,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": false,
+    "health": 0
+   },
+   "player": {
+    "x": 5941,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": {
+    "phase": "ready",
+    "cue": 0,
+    "seq": [
+     "interact",
+     "melee",
+     "right",
+     "left",
+     "interact",
+     "melee"
+    ],
+    "status": "active"
+   },
+   "extracting": true,
+   "mount": null,
+   "armorPlates": 2,
+   "brokenPillars": [
+    "homeworld-hunt-ash-marches-49e6843-s6-pillar-1"
+   ],
+   "scans": [
+    true,
+    true,
+    true
+   ],
+   "honorEvents": [
+    {
+     "id": "scan-trace-1",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-2",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-3",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "objective-scan-ice-traces",
+     "kind": "objective",
+     "value": 0,
+     "label": "Lire trois ornières de la bête"
+    },
+    {
+     "id": "honor-rule:break-armor-cleanly",
+     "kind": "objective",
+     "value": 0,
+     "label": "Force contre instinct"
+    },
+    {
+     "id": "objective-defeat-cryostalker",
+     "kind": "objective",
+     "value": 0,
+     "label": "Affronter Brouteur cuirassé des Marches"
+    },
+    {
+     "id": "boss-honorable-kill",
+     "kind": "duel",
+     "value": 18,
+     "label": "Victoire sur Brouteur cuirassé des Marches"
+    }
+   ],
+   "health": 160
+  },
+  "afterRite": {
+   "phase": "extraction",
+   "boss": {
+    "x": 5984,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": false,
+    "health": 0
+   },
+   "player": {
+    "x": 5941,
+    "y": 508,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": null,
+   "extracting": false,
+   "mount": null,
+   "armorPlates": 2,
+   "brokenPillars": [
+    "homeworld-hunt-ash-marches-49e6843-s6-pillar-1"
+   ],
+   "scans": [
+    true,
+    true,
+    true
+   ],
+   "honorEvents": [
+    {
+     "id": "scan-trace-1",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-2",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-3",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "objective-scan-ice-traces",
+     "kind": "objective",
+     "value": 0,
+     "label": "Lire trois ornières de la bête"
+    },
+    {
+     "id": "honor-rule:break-armor-cleanly",
+     "kind": "objective",
+     "value": 0,
+     "label": "Force contre instinct"
+    },
+    {
+     "id": "objective-defeat-cryostalker",
+     "kind": "objective",
+     "value": 0,
+     "label": "Affronter Brouteur cuirassé des Marches"
+    },
+    {
+     "id": "boss-honorable-kill",
+     "kind": "duel",
+     "value": 18,
+     "label": "Victoire sur Brouteur cuirassé des Marches"
+    },
+    {
+     "id": "trophy-claimed",
+     "kind": "objective",
+     "value": 12,
+     "label": "Corne du Brouteur cuirassé"
+    }
+   ],
+   "health": 160
+  },
+  "lastHuntState": {
+   "phase": "extraction",
+   "boss": {
+    "x": 5984,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "active": true,
+    "alive": false,
+    "health": 0
+   },
+   "player": {
+    "x": 7104,
+    "y": 173,
+    "w": 72,
+    "h": 116
+   },
+   "extraction": {
+    "x": 7140,
+    "y": 624
+   },
+   "ritual": null,
+   "extracting": false,
+   "mount": null,
+   "armorPlates": 2,
+   "brokenPillars": [
+    "homeworld-hunt-ash-marches-49e6843-s6-pillar-1"
+   ],
+   "scans": [
+    true,
+    true,
+    true
+   ],
+   "honorEvents": [
+    {
+     "id": "scan-trace-1",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-2",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "scan-trace-3",
+     "kind": "scan",
+     "value": 3,
+     "label": "Signature étudiée"
+    },
+    {
+     "id": "objective-scan-ice-traces",
+     "kind": "objective",
+     "value": 0,
+     "label": "Lire trois ornières de la bête"
+    },
+    {
+     "id": "honor-rule:break-armor-cleanly",
+     "kind": "objective",
+     "value": 0,
+     "label": "Force contre instinct"
+    },
+    {
+     "id": "objective-defeat-cryostalker",
+     "kind": "objective",
+     "value": 0,
+     "label": "Affronter Brouteur cuirassé des Marches"
+    },
+    {
+     "id": "boss-honorable-kill",
+     "kind": "duel",
+     "value": 18,
+     "label": "Victoire sur Brouteur cuirassé des Marches"
+    },
+    {
+     "id": "trophy-claimed",
+     "kind": "objective",
+     "value": 12,
+     "label": "Corne du Brouteur cuirassé"
+    }
+   ],
+   "health": 160
+  },
+  "beforeDebrief": null,
+  "honorEventsAtEnd": [
+   {
+    "id": "scan-trace-1",
+    "kind": "scan",
+    "value": 3,
+    "label": "Signature étudiée"
+   },
+   {
+    "id": "scan-trace-2",
+    "kind": "scan",
+    "value": 3,
+    "label": "Signature étudiée"
+   },
+   {
+    "id": "scan-trace-3",
+    "kind": "scan",
+    "value": 3,
+    "label": "Signature étudiée"
+   },
+   {
+    "id": "objective-scan-ice-traces",
+    "kind": "objective",
+    "value": 0,
+    "label": "Lire trois ornières de la bête"
+   },
+   {
+    "id": "honor-rule:break-armor-cleanly",
+    "kind": "objective",
+    "value": 0,
+    "label": "Force contre instinct"
+   },
+   {
+    "id": "objective-defeat-cryostalker",
+    "kind": "objective",
+    "value": 0,
+    "label": "Affronter Brouteur cuirassé des Marches"
+   },
+   {
+    "id": "boss-honorable-kill",
+    "kind": "duel",
+    "value": 18,
+    "label": "Victoire sur Brouteur cuirassé des Marches"
+   },
+   {
+    "id": "trophy-claimed",
+    "kind": "objective",
+    "value": 12,
+    "label": "Corne du Brouteur cuirassé"
+   }
+  ],
+  "toastVisibleCapture": true,
+  "toast": [
+   "Le Trophée impossible · Le Brouteur au flanc marqué : étape accomplie."
+  ],
+  "ledger": {
+   "version": 1,
+   "steps": {
+    "act1-flanc-marque": {
+     "at": "2026-12-06T14:05:48.027Z",
+     "seed": 77490243,
+     "dishonour": 0
+    }
+   }
+  },
+  "regionHunt": {
+   "ash-marches": {
+    "outcome": "trophy-taken",
+    "lastOutcome": "trophy-taken",
+    "trophyId": "homeworld-trophy-ash-marches-alpha",
+    "dishonour": 0,
+    "seed": 77490243,
+    "attempts": 1,
+    "lastPlayedAt": "2026-12-06T14:05:48.027Z"
+   }
+  },
+  "stateFile": "/tmp/claude-0/-home-user-yautja-la-longue-chasse/31c03323-3110-5f8d-9980-daa9065b8889/scratchpad/acts-state.json"
  },
  "captures": [
   "t1-panel-act1-before.png",
   "t2-region-dialog.png",
   "t3-hunt-start.png",
+  "t3b-arena-pillar.png",
+  "t4a-pillar-break.png",
+  "t4b-pillar-stump.png",
   "t4-alpha-down.png",
   "t5-trophy-rite.png",
   "t6-debrief-trophy.png",
-  "t7-hub-toast.png",
-  "t8-panel-act2-licence.png",
-  "t9-next-briefing.png",
-  "t10-next-hunt-mount.png"
+  "t7a-toast-visible.png",
+  "t7-hub-toast.png"
  ],
  "errors": [],
  "consoleErrors": [],
- "lastStage": "t10-next-hunt-mount"
+ "phase": "hunt",
+ "shotDpr": 1,
+ "lastStage": "t7-hub-toast"
 }

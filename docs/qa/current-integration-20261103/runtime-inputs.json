@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3221,
-  "bytes": 1352755890,
+  "files": 3226,
+  "bytes": 1352826462,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1070,8 +1070,8 @@
     },
     {
       "path": "app/game/FirstHuntSoloV70.tsx",
-      "bytes": 25676,
-      "sha256": "2aa3990dca7cd3c6aa78f6c18e0ea5810da43f15e2232b4d925b856a6ba80259"
+      "bytes": 27369,
+      "sha256": "0f48a35b2fd6e7dce35537fdef9794f1d42050a31da33fd7c44585bd6c554db4"
     },
     {
       "path": "app/game/FirstHuntSoloV90.module.css",
@@ -1115,8 +1115,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 520180,
-      "sha256": "8f42d1c583bcae268f97864b204ed916e02fbca7421a86d28576b52a4dc1b9f9"
+      "bytes": 520232,
+      "sha256": "956ba5b03e08d6bec2f3b72ffad7f38e5a255ffb2c4cba12ecaa25fa6de5a9f4"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1410,8 +1410,8 @@
     },
     {
       "path": "app/game/HomeworldCntlipHostsV77.tsx",
-      "bytes": 995,
-      "sha256": "7d0c110e259fba02148ac8686ef1aafeeb88b01e2b47f3a2917625cde77c73de"
+      "bytes": 2007,
+      "sha256": "c8c5411130c06ef6a8612ae5e8c1512ff46d2cd761a7a1cee5347c1c5bd5e339"
     },
     {
       "path": "app/game/HomeworldCntlipV77.tsx",
@@ -1515,8 +1515,8 @@
     },
     {
       "path": "app/game/HomeworldHub.tsx",
-      "bytes": 246836,
-      "sha256": "0561a10920ff2864243468467c1e73cebfeb4980cac192b3f7adc9d6bafdad0d"
+      "bytes": 249676,
+      "sha256": "4558853b6fbbb40cf8e6986abb6b3fdd61193b35023e82f7f7aa9b09dd74c274"
     },
     {
       "path": "app/game/HomeworldInteriorDecorV76.tsx",
@@ -1535,8 +1535,8 @@
     },
     {
       "path": "app/game/HomeworldLavaSceneV77.tsx",
-      "bytes": 3590,
-      "sha256": "ceb61c8751ada019fe554a38b25ffec98fe93dee4fa1b5445d7e5bc1f0387a81"
+      "bytes": 3820,
+      "sha256": "3db1383d70a34836487b615a71b6e84453cc3b9ec5a232866e43d2f387b67a31"
     },
     {
       "path": "app/game/HomeworldMinorArcsV160.tsx",
@@ -1680,8 +1680,13 @@
     },
     {
       "path": "app/game/HomeworldReturnM039.tsx",
-      "bytes": 3936,
-      "sha256": "74ae62a607d785c126570182baa714c6a740fc150c26964da26636a059e3c561"
+      "bytes": 4515,
+      "sha256": "235da6d715bb2f920ee17be57af95110d9172422cc6af66497c21aa8c5e311f7"
+    },
+    {
+      "path": "app/game/HomeworldReturnRealtimeM039.tsx",
+      "bytes": 6862,
+      "sha256": "0550210ce6933e4e4d6491d2bf53a19e83de4b67d483630322124b6809e9343b"
     },
     {
       "path": "app/game/HomeworldRouteGuideV109.tsx",
@@ -1825,8 +1830,8 @@
     },
     {
       "path": "app/game/HomeworldWorldSceneV77.tsx",
-      "bytes": 27833,
-      "sha256": "5856ad4227f472f482b1d2b5623f545e1f9f4528f019be9042a686b8f5077cee"
+      "bytes": 28486,
+      "sha256": "24975a7693e50350b1d8d8def42676164a42168ab7f45b45ddcd5a9a037e1a5b"
     },
     {
       "path": "app/game/HomeworldYouthMotionV72.tsx",
@@ -1900,8 +1905,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 593659,
-      "sha256": "ec83c7cfc0ac79f1270f816d051dc5a3ed8ee081d609f7bd9e2c597578f414a7"
+      "bytes": 595363,
+      "sha256": "9dac0e1fcae07671c7f94bba7a694eb981508c2e425ed0570caf9a36980efc81"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -2015,8 +2020,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 144914,
-      "sha256": "17593742b107b3a8fdc97ff615c1593ffb298aa66a34c21468d298243f2bfca0"
+      "bytes": 145676,
+      "sha256": "feadeb0efa4ed3cde3a8eeb75f4dd9a34b0af598350032ba00cf7a5d7997502a"
     },
     {
       "path": "app/game/JungleHunterLayeredV134.module.css",
@@ -3620,8 +3625,8 @@
     },
     {
       "path": "app/game/data/homeworldRegionHuntV1.json",
-      "bytes": 202962,
-      "sha256": "41178a0ce5b81298943b10a760cc734cfb6a9acf864134be29162ca7bca96e49"
+      "bytes": 203091,
+      "sha256": "1ea265c15932dd36310aff94a1fd927fb91467fb58c6ef11addf6c54fe8edcc3"
     },
     {
       "path": "app/game/data/homeworldRegionalWatchArtV86.json",
@@ -3705,8 +3710,8 @@
     },
     {
       "path": "app/game/data/islesBossesV1.json",
-      "bytes": 6848,
-      "sha256": "65117e671c975617ed14d5d5b42d3d1e30adc7eba45b9148a311f4fe3857a4a5"
+      "bytes": 6897,
+      "sha256": "fc00acfe2bf7596ab2e2f1845814cf7a827a464cc1112bcd32b1fd7930fcf32b"
     },
     {
       "path": "app/game/data/islesCordonV1.json",
@@ -4194,6 +4199,11 @@
       "sha256": "c4f4f2ab384a0f122e61294fe838ded447023e7276887bbf6e339f96bb893261"
     },
     {
+      "path": "app/game/data/templeActorsM017.json",
+      "bytes": 1568,
+      "sha256": "e4c3e56ef48fc48f30dbbe8ed518882bf3aa9b76ab6b7caa7af97f4e9064af3f"
+    },
+    {
       "path": "app/game/data/templeModularArtV70.json",
       "bytes": 2119,
       "sha256": "823a8a6d8d2b4e60ec17ccf9db3e1178c0175c349421ba08a592df8a7e0556b7"
@@ -4300,8 +4310,8 @@
     },
     {
       "path": "app/game/firstHuntSoloV70Rendering.ts",
-      "bytes": 19482,
-      "sha256": "38071163b9edf49795356fbb8f3471af2b83af791584d62f7ea38539e92a96d9"
+      "bytes": 19644,
+      "sha256": "4f12a6c1903333b04f7cd1fbfcd9778c9a69598b41881f8f260ea646f87d8e95"
     },
     {
       "path": "app/game/firstHuntSoloV90Rendering.ts",
@@ -4390,8 +4400,8 @@
     },
     {
       "path": "app/game/huntCustomMaterialsV1.ts",
-      "bytes": 33163,
-      "sha256": "74928b64c0cdc6dc232278906de4d1d5a7fbd0965ef537d5f07aa204d2356fa3"
+      "bytes": 36204,
+      "sha256": "0c7d753dfc7b93b65c7443df7be894b3590b68435e5a7c6ee51f5ba324c8777d"
     },
     {
       "path": "app/game/huntHeldControls.ts",
@@ -4565,8 +4575,8 @@
     },
     {
       "path": "app/game/isles/islesBossV1.ts",
-      "bytes": 22444,
-      "sha256": "659eb8f0cf609809ee5c02aa281e38661aa50895d517ba32f90c61f5563acf18"
+      "bytes": 22694,
+      "sha256": "28b91848df58d76874bcb254c510f542c032935e99f618c98fe9f18c453a6e17"
     },
     {
       "path": "app/game/isles/islesCameraV1.ts",
@@ -5170,8 +5180,8 @@
     },
     {
       "path": "app/game/sound.ts",
-      "bytes": 50057,
-      "sha256": "4e35ec70ee61c3478f1f7650c6ddccd979866523810a03790d282cc88b128474"
+      "bytes": 53335,
+      "sha256": "d3ceac59794d452a5a16fde027fc6ad21b3854c09c223447a5fb5cac7b661957"
     },
     {
       "path": "app/game/spriteContact.ts",
@@ -6285,8 +6295,8 @@
     },
     {
       "path": "app/game/systems/earthRealtimeV1.ts",
-      "bytes": 41225,
-      "sha256": "d6b1d42ef819fc0256b5b8b9c921969d237ea0583f1e01bf0fc34ab53ec5fdef"
+      "bytes": 41425,
+      "sha256": "9e3245bf98c6ceb528a0eea67ffcf50b649219a3bda2f34bb3a07baa942e563b"
     },
     {
       "path": "app/game/systems/earthSundarbans.ts",
@@ -6787,6 +6797,11 @@
       "path": "app/game/systems/homeworldCity.ts",
       "bytes": 54066,
       "sha256": "e1dd6fad296039ddbbcea2835177556ec9e14342b0deacbeaaa21f8819ddecd0"
+    },
+    {
+      "path": "app/game/systems/homeworldCityArtV1.ts",
+      "bytes": 15012,
+      "sha256": "9ae97dbfd0b22ec477b4fd0d0606543ac978cff0dcec262debabe25e8f10c86e"
     },
     {
       "path": "app/game/systems/homeworldCityArtV54.ts",
@@ -7290,8 +7305,8 @@
     },
     {
       "path": "app/game/systems/homeworldRegionHuntV1.ts",
-      "bytes": 51077,
-      "sha256": "de979437ab39612afb019e67eceed2dc0da001f14ed2c3538832c71506473a7f"
+      "bytes": 54264,
+      "sha256": "0419921076108eff762da022bc49886e0c20dda5277a23b9d54bc039ad8887ab"
     },
     {
       "path": "app/game/systems/homeworldRegionalLoopM014.ts",
@@ -7340,8 +7355,8 @@
     },
     {
       "path": "app/game/systems/homeworldReturnRealtimeM039.ts",
-      "bytes": 15761,
-      "sha256": "93d5eedf5999f5ebb9ff84cf498f151a3a951fd8523a4c50d31167f0121a6f2c"
+      "bytes": 16567,
+      "sha256": "1c4238396d0d71c651c9b877e5d22f021477672371fb405a926556a19e00385b"
     },
     {
       "path": "app/game/systems/homeworldRouteM034.ts",
@@ -7605,8 +7620,8 @@
     },
     {
       "path": "app/game/systems/huntCodeV1.ts",
-      "bytes": 3112,
-      "sha256": "1d581e6652bbf899ae774102e88baa4371a75d56c019f429411b01eea9bbf6ad"
+      "bytes": 4209,
+      "sha256": "1f49fb4555e5475f6bd02df4270a30739824710cf4e2f67538dbab6ed53ddf7a"
     },
     {
       "path": "app/game/systems/huntCustomLevelV1.ts",
@@ -7615,8 +7630,8 @@
     },
     {
       "path": "app/game/systems/huntCustomRuntimeV1.ts",
-      "bytes": 26020,
-      "sha256": "341ecfeeae1f184800f16a6223645a4c4b80711359025dc1c378338e64e0678e"
+      "bytes": 28921,
+      "sha256": "38142bdfa40d5a1ebafad532c718c23761855368f39e462a998c662bf5030121"
     },
     {
       "path": "app/game/systems/huntExpansionLayoutsV157.ts",
@@ -8739,6 +8754,11 @@
       "sha256": "2ba19a07aa8f7ad94ae2b19ceeff601b57fbc398bf7834e116fef5cffb15503a"
     },
     {
+      "path": "app/game/systems/templeActorsM017.ts",
+      "bytes": 14268,
+      "sha256": "6947b7d2643895001ebc662b7d04397d31c9fdacdcb6afe8b6a6c2eb51d0207b"
+    },
+    {
       "path": "app/game/systems/templeMechanismsM017.ts",
       "bytes": 1400,
       "sha256": "08ce9ba285fd4f3899bbae1943b32bc694ac9dcafa10f281e0b2504fc63af14f"
@@ -9007,6 +9027,11 @@
       "path": "app/game/systems/youthWorkshopV174.ts",
       "bytes": 22903,
       "sha256": "968804c251696bda3ebde22ffacac36661af4d0d30f439422eed97f9550d0d6c"
+    },
+    {
+      "path": "app/game/templeActorsM017Rendering.ts",
+      "bytes": 8051,
+      "sha256": "fa5ca39d6d76ada0d57005d0159e4d469ca9c70ad05a5271f57a5117956c5c28"
     },
     {
       "path": "app/game/templeModularArtV70.ts",
@@ -9990,8 +10015,8 @@
     },
     {
       "path": "public/audio/manifest.json",
-      "bytes": 17749,
-      "sha256": "e3029ef566b8115775b6c77aa3d4cbaf9e13941cc4bd794e67a44459d1416451"
+      "bytes": 17917,
+      "sha256": "bc906fe79c0340ff5511b098127395697328749cf8b867795ac4adf739f011e4"
     },
     {
       "path": "public/audio/music/ceremony-m006/mus-06-clan-ceremonie.ogg",
@@ -14951,7 +14976,7 @@
     {
       "path": "tests/audio-manifest.test.mjs",
       "bytes": 5472,
-      "sha256": "687ea2a41acf02d410f5ab22096bb15989061c5dddb64ea4b1b573eb3087f2d9"
+      "sha256": "fd8675f7c69c038bb9e1c3745cd26eb39da5193d4238d03c14daa8fb13150f43"
     },
     {
       "path": "tests/audio-pack-v54.test.mjs",
@@ -15600,8 +15625,8 @@
     },
     {
       "path": "tests/homeworld-continuation-integration-v111.test.mjs",
-      "bytes": 32896,
-      "sha256": "adbb13e1df2a0b3031901594d61377cd55dbd17d960deb36b2bc9344f4ffcb0f"
+      "bytes": 32914,
+      "sha256": "76263873e2919012e503a2456a92ab33ca3dca4fcbfce8338a1346151441db2d"
     },
     {
       "path": "tests/homeworld-current-production-v113.test.mjs",

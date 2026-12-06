@@ -27,7 +27,7 @@ import {
   WEAPON_BY_ID,
 } from "./data";
 import { cloakDisturbanceSecondsV1, cloakDisturbanceVisibilityV1, defenselessKillViolationV1,
-  isDefenselessHumanV1, stepCloakDisturbanceV1 } from "./systems/huntCodeV1";
+  isArmorBreakPillarV1, isDefenselessHumanV1, stepCloakDisturbanceV1 } from "./systems/huntCodeV1";
 import { trophyHuntVisualForDefinitionId } from "./trophyVisualRegistry";
 import FieldPackV112 from "./FieldPackV112";
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
@@ -73,14 +73,14 @@ import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
 import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
   stepHuntEscortV1, type HuntBossMotionPhaseV1, type HuntBossMotionStateV1, type HuntEscortEventV1,
   type HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
-import { createHuntTerrainStateV1, stepHuntTerrainV1, type HuntTerrainStateV1 } from "./systems/huntCustomRuntimeV1";
+import { createHuntTerrainStateV1, huntTerrainEnemyBarriersV1, huntTerrainHoldBodyV1, stepHuntTerrainV1, type HuntTerrainStateV1 } from "./systems/huntCustomRuntimeV1";
 import { drawHuntTerrainPrimitivesBackV1, drawHuntTerrainPrimitivesFrontV1 } from "./huntTerrainPrimitivesDrawV1";
 import { HOMEWORLD_HUNT_MOUNT_TUNING_V1, createHomeworldHuntMountStateV1, homeworldHuntChargeHitsV1,
   homeworldHuntMountMessageV1, homeworldHuntMountPoseV1, homeworldHuntMountZoneAtV1, stepHomeworldHuntMountV1,
   type HomeworldHuntMountStateV1 } from "./systems/homeworldHuntMountV1";
 import { drawHuntCustomBossUnderlayV1, drawHuntCustomBossWaterOverlayV1, drawHuntCustomConvoyV1, drawHuntCustomCoverV1,
   drawHuntCustomGroundV1, drawHuntCustomHazardBedV1, drawHuntCustomHoldZoneV1, drawHuntCustomLedgeV1,
-  drawHuntCustomWaterV1 } from "./huntCustomMaterialsV1";
+  drawHuntCustomPillarV1, drawHuntCustomWaterV1 } from "./huntCustomMaterialsV1";
 import { defaultExplorationProgress, normalizeExplorationProgress, mergeExplorationProgress, explorationBonuses, isExplorationMission, explorationForMission } from "./systems/explorationProgress";
 import { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID, targetOserisCameraY } from "./systems/metroidvaniaPilot";
 import { resolvePlatformMotion, overlapsSolidPlatform, type PlatformMotionResult } from "./systems/platformCollision";
@@ -5995,6 +5995,10 @@ function renderGame(
           : cover,
         broken ? 0.28 : 0.9,
       );
+    } else if (state.customLevel && mission.id === ICE_MISSION_ID && isArmorBreakPillarV1(cover, true)) {
+      // Hosted region trail: breakable arena pillar in the level's own material (« Force contre instinct »).
+      drawHuntCustomPillarV1(context, cover,
+        state.customLevel.materials?.cover ?? state.customLevel.materials?.ledge ?? "carved-stone", broken, state.elapsed);
     } else if (state.customLevel?.materials) {
       drawHuntCustomCoverV1(context, cover, state.customLevel.materials.cover ?? state.customLevel.materials.ledge,
         Boolean(cover.solid), broken, state.elapsed);
@@ -6336,7 +6340,9 @@ function renderGame(
       context.fillRect(zone.postX - 4, state.world.floorY - 96, 8, 96);
       context.fillStyle = "#c9a15a";
       context.fillRect(zone.postX - 14, state.world.floorY - 96, 28, 6);
-      if (!ridden && Math.abs(state.player.x + state.player.width / 2 - mountRide.state.mountX) <= HOMEWORLD_HUNT_MOUNT_TUNING_V1.postReach) {
+      // No mount prompt while climbing: E cannot mount from a grip (stepHomeworldHuntMountV1 refuses it).
+      if (!ridden && !state.player.climbing &&
+        Math.abs(state.player.x + state.player.width / 2 - mountRide.state.mountX) <= HOMEWORLD_HUNT_MOUNT_TUNING_V1.postReach) {
         context.font = "700 17px system-ui, sans-serif";
         context.textAlign = "center";
         context.fillStyle = "rgba(8, 12, 16, 0.72)";
@@ -9758,11 +9764,12 @@ function updatePlayer(
       if (struck.hits.length > 0 && state.screenShakeEnabled) state.screenShake = Math.max(state.screenShake, 6);
     }
     state.mountV1 = { state: rideState, baseHeight, image: ride?.image };
+    // The panic throw hurts first, so its own "Impact subi" line does not cover the mount's message.
+    if (frame.hunterDamage > 0) hurtPlayer(state, frame.hunterDamage, mission);
     for (const event of frame.events) {
       const line = homeworldHuntMountMessageV1(event, mounts.rider);
       if (line) announce(state, line, 2.4, "tactical");
     }
-    if (frame.hunterDamage > 0) hurtPlayer(state, frame.hunterDamage, mission);
     // Taller rider body for collision, feet kept where they are.
     const riderHeight = baseHeight + frame.heightBonus;
     if (player.height !== riderHeight) {
@@ -11451,10 +11458,10 @@ function updateBoss(
     mission.id === "ice-cryostalker" &&
     Math.abs(boss.velocityX) > 500
   ) {
+    // Hosted region trails add their own breakable pillars (huntCodeV1.isArmorBreakPillarV1).
     const pillar = state.world.covers.find(
       (cover) =>
-        (cover.id.startsWith("i-pillar-") ||
-          cover.id === "feature-i-nest-pillar") &&
+        isArmorBreakPillarV1(cover, Boolean(state.customLevel)) &&
         !state.brokenPillarIds.has(cover.id) &&
         overlaps(boss, cover),
     );
@@ -12202,7 +12209,7 @@ function drawHoundV147(
  * that started this step, adds wind and canopy carry (never into a solid platform), lifts in steam,
  * caps falls in deep water and the head under a low ceiling, pushes the hunter back out of closed
  * doors, gates and glass (to the side it came from), and accumulates floor damage like hazards do.
- * Barriers block the hunter only; enemies keep their own collision.
+ * Hostiles are held at the same barriers (and tall ones under low ceilings) in the step after their own update.
  */
 function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, delta: number, xBefore: number, groundedBefore: boolean): void {
   const primitives = state.customLevel?.terrain?.primitives;
@@ -12416,8 +12423,20 @@ function stepGame(
   updateHuntTraps(state, delta);
   updateHuntSignals(state, mission, delta);
   if (state.player.health <= 0) return;
+  const enemyXsBeforeV1 = state.customLevel?.terrain?.primitives ? state.enemies.map(enemy => enemy.x) : null;
   for (const enemy of state.enemies) {
     updateRegularEnemy(state, enemy, mission, delta);
+  }
+  // Hosted-level V1.2 barriers hold hostiles too (huntCustomRuntimeV1.ts): closed sealed doors and
+  // enclosure gates, observation glass, and low ceilings for bodies taller than the clearance.
+  if (enemyXsBeforeV1 && state.customLevel?.terrain?.primitives) {
+    const enemyBarriersV1 = huntTerrainEnemyBarriersV1(state.customTerrainV1?.state ?? createHuntTerrainStateV1(),
+      state.customLevel.terrain.primitives, state.world.floorY, state.elapsed);
+    if (enemyBarriersV1.length > 0) state.enemies.forEach((enemy, index) => {
+      if (!enemy.alive) return;
+      const held = huntTerrainHoldBodyV1(enemy, enemyXsBeforeV1[index] ?? enemy.x, enemyBarriersV1);
+      if (held.heldBy !== null) { enemy.x = held.x; enemy.velocityX = 0; }
+    });
   }
   const directHoundOrder = state.riteMenuCorpseId
     ? null : input.houndDirectOrderV147 ?? input.gamepadHoundOrderV147 ?? null;

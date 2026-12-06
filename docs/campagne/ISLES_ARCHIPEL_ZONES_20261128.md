@@ -819,6 +819,10 @@ Les stades, que la fiche plaçait sur Eastbank, sont sur la Jumelle est de Calde
 | 13.2 La station polaire | Station de recherche | modules, dôme radar, garage à motoneiges | chercheurs (civils), sécurité | avion de la station (Chasse inversée) | Bible |
 | 13.3 Le glacier | Glacier et crevasses | front de glace, crevasses, grotte bleue | ours polaire, loups arctiques, morses | fin de l'arc Hale (I-MP-08) ; chute en crevasse | Bible |
 
+**Vérifié le 6 décembre 2026** (recette, `docs/campagne/MODE_THE_ISLES_20261121.md` §17.5) : l'hélicoptère de Hale (`helicoptere-militaire`) est posé sur le glacier 13.3 à côté de sa source de chaleur (décalage [60, 40], rayon 8 m), au sol et à une taille cohérente ; la jauge de chaleur remonte près de lui. À reprendre (liste art) : le glacier est dessiné avec des tuiles de terre brune.
+
+**Lieux sous terre vérifiés le même jour** (une entrée de chaque sorte, G pour entrer et sortir) : tunnels de lave d'Ember (3.1, Sulfur Springs), grottes de Verdant (9.8, porche sous la canopée), métro de Calder (4.1 Downtown), prison de Blackrock (B.1). Le métro et la prison se lisent bien ; les tunnels de lave et les grottes sont presque entièrement noirs hors du cercle de lumière du chasseur.
+
 ---
 
 ## 17. Île 14 — Tallgrass, la savane

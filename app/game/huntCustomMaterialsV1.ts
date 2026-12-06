@@ -313,6 +313,75 @@ export function drawHuntCustomCoverV1(
 }
 
 /**
+ * A breakable arena pillar (`destructible` cover of a hosted level, « Force contre instinct »)
+ * in the level's material: a tall shaft with a footing, a capital and glowing fracture lines
+ * that tell the hunter a charge can break it. Once broken, a jagged stump and rubble remain.
+ *
+ * @example
+ * drawHuntCustomPillarV1(context, cover, "ash-basalt", brokenPillarIds.has(cover.id), elapsed);
+ */
+export function drawHuntCustomPillarV1(
+  context: CanvasRenderingContext2D, cover: Rect, theme: HuntCustomMaterialThemeV1, broken: boolean, elapsed: number,
+): void {
+  const p = HUNT_CUSTOM_MATERIAL_PALETTES_V1[theme];
+  const base = cover.y + cover.height;
+  const stump = Math.min(cover.height, Math.max(36, cover.height * 0.24));
+  const top = broken ? base - stump : cover.y;
+  context.save();
+  context.fillStyle = "#00000066";
+  context.fillRect(cover.x - 14, base - 4, cover.width + 28, 7);
+  drawHuntCustomLedgeV1(context, { x: cover.x, y: top, width: cover.width, height: base - top }, theme, elapsed, true);
+  // Footing (wider than the shaft) so the column reads as standing on the ground.
+  context.fillStyle = p.deep;
+  context.fillRect(cover.x - 8, base - 14, cover.width + 16, 14);
+  context.fillStyle = p.lip;
+  context.fillRect(cover.x - 8, base - 14, cover.width + 16, 3);
+  if (broken) {
+    // Jagged break line and fallen chunks.
+    context.fillStyle = p.deep;
+    context.beginPath();
+    context.moveTo(cover.x, top);
+    for (let step = 0; step <= 6; step += 1) {
+      const px = cover.x + (cover.width * step) / 6;
+      context.lineTo(px, top + (step % 2 === 0 ? 0 : 10 + noise(px, 21) * 8));
+    }
+    context.lineTo(cover.x + cover.width, top + 18);
+    context.lineTo(cover.x, top + 18);
+    context.closePath();
+    context.fill();
+    context.fillStyle = p.body;
+    for (let chunk = 0; chunk < 4; chunk += 1) {
+      const size = 12 + noise(cover.x, chunk) * 14;
+      const cx = cover.x - 40 + chunk * (cover.width + 80) / 3;
+      context.fillRect(cx, base - size, size * 1.3, size);
+    }
+  } else {
+    // Capital and the fracture lines a charge would split along.
+    context.fillStyle = p.lip;
+    context.fillRect(cover.x - 8, cover.y - 6, cover.width + 16, 10);
+    context.strokeStyle = p.accent;
+    context.lineWidth = 2;
+    context.globalAlpha = 0.65 + 0.25 * Math.sin(elapsed * 3);
+    context.beginPath();
+    for (let crack = 0; crack < 3; crack += 1) {
+      const startY = cover.y + cover.height * (0.25 + crack * 0.22);
+      let px = cover.x + cover.width * (0.25 + noise(cover.x, crack) * 0.5);
+      context.moveTo(px, startY);
+      for (let seg = 1; seg <= 3; seg += 1) {
+        px += (noise(px, seg + crack) - 0.5) * cover.width * 0.5;
+        context.lineTo(Math.min(cover.x + cover.width - 3, Math.max(cover.x + 3, px)), startY + seg * 16);
+      }
+    }
+    context.stroke();
+    context.globalAlpha = 1;
+  }
+  context.strokeStyle = "#05070a";
+  context.lineWidth = 2;
+  context.strokeRect(cover.x + 1, top + 1, cover.width - 2, base - top - 2);
+  context.restore();
+}
+
+/**
  * The bed under a hazard in the level's look (glowing vent fissure, fence line, mud pool,
  * glass shards, tide foam…), drawn before the shared hazard effect.
  *

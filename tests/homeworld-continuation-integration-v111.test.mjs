@@ -150,7 +150,7 @@ test('V111 actual motor and render gates stop an interrupted carried candidate, 
     ts.forEachChild(node,visit);
   }
   visit(tree);assert(motorGuard&&renderGuard);
-  const environment={...api,active:true,handledAction:false,suspended:false,paused:false,inactive:false,dialog:null,spatialCodexOpen:false,wayfindingOpenV75:false,guideOptionsFocusedV111:false,transitV77:null,skiffV77:null,
+  const environment={...api,active:true,handledAction:false,suspended:false,realtimeM039:null,paused:false,inactive:false,dialog:null,spatialCodexOpen:false,wayfindingOpenV75:false,guideOptionsFocusedV111:false,transitV77:null,skiffV77:null,
     cargoMigrationPendingV108:false,motionAssetsV74:{ready:true},liftSessionOwnerV83:owner,save:{createdAt:owner},document:{hidden:false},
     suspendedRef:{current:false},pausedRef:{current:false},dialogStateRef:{current:null},plaqueDraftRefV109:{current:state.base},continuationDraftRefV111:{current:ledger},
     archiveDraftRefV106:{current:empty},comparisonDraftRefV107:{current:empty},cargoDraftRefV108:{current:empty},

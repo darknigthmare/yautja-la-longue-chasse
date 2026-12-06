@@ -33,12 +33,14 @@ export function HomeworldReturnJournalM039({ receipt, disabled, onGuide }: {
   );
 }
 
-export default function HomeworldReturnM039({ contact, receipt, hunts, disabled, onAction }: {
+export default function HomeworldReturnM039({ contact, receipt, hunts, disabled, onAction, onRealtime }: {
   contact: "officer" | "artisan";
   receipt?: ReturnReceipt;
   hunts: readonly MissionDefinition[];
   disabled: boolean;
   onAction: (action: HomeworldReturnActionM039) => void;
+  /** R2-M039 real-time run (2026-12-06), offered beside the classic buttons; the choice is never stored. */
+  onRealtime?: () => void;
 }) {
   if (!hunts.length || (contact === "artisan" && !receipt)) return null;
   const phase = receipt?.phase ?? "offer";
@@ -66,6 +68,12 @@ export default function HomeworldReturnM039({ contact, receipt, hunts, disabled,
           {HOMEWORLD_RETURN_LINKS_M039.map(link => (
             <button key={link.id} type="button" disabled={disabled} onClick={() => onAction({ kind: "report", link: link.id })}>{link.label}</button>
           ))}
+        </div>
+      )}
+      {onRealtime && contact === "officer" && (
+        <div data-homeworld-return-realtime-choice-m039>
+          <p>Ou mène toi-même la remise en service, en temps réel : quai, atelier, relais et témoin. Le registre est le même.</p>
+          <button type="button" disabled={disabled} data-homeworld-return-realtime-launch-m039 onClick={onRealtime}>Mener la remise en service · temps réel</button>
         </div>
       )}
       {phase !== "offer" && <p>{goals[phase]}</p>}

@@ -185,7 +185,7 @@ test('the leash: the boss never follows the hunter out of its arena', () => {
   assert.deepEqual([walls.x, walls.z], [ORIGIN.x, ORIGIN.z]);
 });
 
-test('the heat gauge: it falls in the cold of the glacier, faster in a blizzard, rises by a source, and hurts when empty', () => {
+test('the heat gauge: it falls in the cold of the glacier, faster in a blizzard, rises by a source, and hurts when empty', async () => {
   let heat = B.createIslesHeatV1(HEAT);
   assert.equal(heat.heat, HEAT.start);
   assert.ok(B.islesHeatExposedV1(HEAT, 'frost-isle', '13.3', false));
@@ -211,4 +211,12 @@ test('the heat gauge: it falls in the cold of the glacier, faster in a blizzard,
   assert.equal(sources.length, HEAT.sources.length);
   const glacier = HEAT.sources.find(source => source.zone === '13.3');
   assert.ok(B.islesHeatNearSourceV1(sources, glacier.offset[0], glacier.offset[1]) && !B.islesHeatNearSourceV1(sources, 500, 500));
+  // Hale's helicopter stands parked at the glacier source, with a model the runtime knows (islesModelsV1).
+  const parked = sources.find(source => source.model);
+  assert.equal(parked?.model, 'helicoptere-militaire');
+  assert.deepEqual([parked.x, parked.z], glacier.offset);
+  const models = JSON.parse(await readFile(new URL('../app/game/data/islesModelsV1.json', import.meta.url), 'utf8'));
+  const known = models.models ?? models;
+  assert.ok(known[parked.model], 'modèle connu : ' + parked.model);
+  assert.ok(sources.filter(source => !source.model).every(source => source.facing === 0));
 });

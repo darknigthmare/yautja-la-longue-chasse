@@ -692,6 +692,14 @@ Aucune : toutes les questions du mode sont tranchées (décisions en tête du do
 - Halcyon Cay : manoir, salle des trophées, quai.
 - 8 missions scriptées dans le monde ouvert, avec scènes courtes en vue isométrique.
 
+### 17.5 Recette du 6 décembre 2026 *(vérifié)*
+Chromium sans écran, WebGL logiciel (SwiftShader) : ce sont des vérifications de comportement, pas des mesures de performance.
+- **Chaleur et Hale (I-MP-08)** : la source de chaleur de Hale est sur le glacier 13.3 (décalage [60, 40] du centre de zone, rayon 8 m) ; la jauge remonte près d'elle, Hale passe ses 3 phases et le choix « le froid » se joue. Le journal « Le cordon d'ARGOS recule » nomme les îles lisiblement. Preuves : `production/qa/evidence/isles-recette-v1-20261206/` (`scripts/qa-isles-recette-v1.mjs`).
+- **Hélicoptère de Hale** : la source de chaleur du glacier porte le modèle `helicoptere-militaire`, posé au sol à côté du moteur chaud, à une taille cohérente. Preuve : `production/qa/evidence/isles-sous-terre-v1-20261206/01-helicoptere-hale-glacier-13-3.png`.
+- **Honneur partagé en salle** : `islesRoomTrophyShareV1` est couvert par `tests/isles-room-v1.test.mjs` (seul, compagnons à portée, hors de portée, faute, tueur absent ; le total est toujours l'honneur du trophée). En navigateur, deux contextes reliés par un faux serveur Realtime (Playwright `routeWebSocket`, rien ne sort de la machine) : Alpha abat un sanglier au couteau, Bravo est à 7 m ; trophée de 8 → Alpha 6, Bravo 2 (« Part d'une chasse commune · honneur + 2 »). Preuves : `production/qa/evidence/isles-salle-trophee-v1-20261206/` (`scripts/qa-isles-room-trophy-v1.mjs`).
+- **Sous terre et à l'intérieur** : 16 entrées de 4 sortes (lave, grotte, métro, intérieur). Une de chaque visitée avec G et ressortie avec G : tunnels de lave d'Ember (Sulfur Springs), grottes de Verdant (porche sous la canopée), métro de Calder (Downtown), prison de Blackrock. Preuves : `production/qa/evidence/isles-sous-terre-v1-20261206/` (`scripts/qa-isles-underground-v1.mjs`).
+- **Restes notés** : dans les tunnels de lave et les grottes de Verdant, on ne voit presque que le cercle de lumière autour du chasseur (ni parois ni lave lisibles) ; la jauge « Chaleur » reste affichée sous terre ailleurs qu'à Frost Isle après une visite du glacier ; le glacier 13.3 est dessiné avec des tuiles de terre brune (liste art).
+
 ---
 
 ## 18. Saisons

@@ -246,3 +246,17 @@ export function settleHomeworldReturnActionM039V1(
 export function homeworldReturnActionDebriefM039V1(receipt: HomeworldReturnActionResultM039V1): { title: string; body: string } {
   return D.text.debrief[receipt.outcome === "commissioned" ? "commissioned" : "interrupted"];
 }
+
+/**
+ * Launch-time choice beside the dock officer (2026-12-06 decision): the real-time run is
+ * offered only at the officer contact, for this campaign's repair under way. Returns the
+ * places of the hunts recorded on the receipt (residents comment on these), or null.
+ * Nothing about the choice is stored.
+ */
+export function homeworldReturnActionLaunchM039V1(
+  contact: "officer" | "artisan" | null | undefined, state: HomeworldReturnM039 | undefined, ownerCreatedAt: string,
+  hunts: readonly Pick<MissionDefinition, "id" | "planetName">[],
+): { places: string[] } | null {
+  if (contact !== "officer" || !state || !homeworldReturnActionOfferedM039V1(state, ownerCreatedAt)) return null;
+  return { places: hunts.filter((hunt) => state.huntIds.includes(hunt.id)).map((hunt) => hunt.planetName) };
+}
