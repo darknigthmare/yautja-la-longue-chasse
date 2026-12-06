@@ -1,6 +1,6 @@
 {
   "title": "PREDATOR 1987 — Chasseur / Proie",
-  "version": "0.4.0-candidate.5",
+  "version": "0.4.0-candidate.6",
   "baseRepo": "darknigthmare/yautja-la-longue-chasse",
   "baseCommit": "3d8efbcfb42939a33093ee3ad923c0e97ff53ff5",
   "copyrightNote": "Prototype fan non commercial. Aucun pixel, audio ou dialogue officiel embarqué.",
@@ -1037,7 +1037,7 @@
             },
             {
               "type": "survive",
-              "seconds": 6,
+              "seconds": 9,
               "label": "Survoler la jungle jusqu’à la zone d’insertion"
             }
           ],
@@ -2649,6 +2649,22 @@
         "chapters": [
           "P05"
         ]
+      }
+    },
+    {
+      "id": "camp-rest-hut-insert",
+      "seconds": 3.5,
+      "title": "Sécuriser le camp",
+      "description": "Le détachement vérifie les bâtiments après l’assaut.",
+      "requiredArt": [
+        "camp-rest-hut-background"
+      ],
+      "trigger": {
+        "event": "step-complete",
+        "chapters": [
+          "H05"
+        ],
+        "stepIndex": 0
       }
     }
   ]

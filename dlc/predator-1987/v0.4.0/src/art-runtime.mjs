@@ -122,6 +122,7 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
   const theme = location.theme, id = location.id;
   const plan = { background: null, props: [], links: [] };
   const add = (asset, x, y, width, options = {}) => plan.props.push({ asset, x, y, width, depth: 'back', ...options });
+  const hasAsset = typeof state.hasAsset === 'function' ? state.hasAsset : () => true;
   if (state.cinematic === 'orbital-prologue') {
     plan.background = 'orbital-earth-background';
     const phase = Math.max(0, Math.min(1, (state.cinematicElapsed || 0) / 5));
@@ -131,17 +132,28 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
   }
   if (state.cinematic === 'blast-panorama') {
     plan.background = 'blast-mushroom-background';
+    if (hasAsset('extraction-cockpit-overlay')) add('extraction-cockpit-overlay', 640, 720, 1280,
+      {depth: 'foreground', screenSpace: true});
     return plan;
   }
   if (state.cinematic === 'camp-office-insert') {
     plan.background = 'camp-office-background';
     return plan;
   }
+  if (state.cinematic === 'camp-rest-hut-insert') {
+    plan.background = 'camp-rest-hut-background';
+    add('camp-earthenware-jug', 0, 0, null, {height: 138, depth: 'cinematic', screenSpace: true,
+      attachment: {asset: plan.background, background: true, u: .73, v: .526}});
+    return plan;
+  }
   if (state.cinematic === 'waterfall-descent') {
     plan.background = 'waterfall-background';
     const phase = Math.max(0, Math.min(1, (state.cinematicElapsed || 0) / 3));
-    add('dutch-waterfall-fall', 650 + phase * 55, 230 + phase * 350, null,
-      {height: 210, depth: 'cinematic', screenSpace: true});
+    const feet = 230 + phase * 350;
+    add('dutch-waterfall-fall', 650 + phase * 55, feet, null,
+      {height: 210, depth: 'cinematic', screenSpace: true, ...(feet > 548 ? {waterline: 1 - (feet - 548) / 210} : {})});
+    if (feet >= 548 && hasAsset('waterfall-spray')) add('waterfall-spray', 650 + phase * 55, 568, 280,
+      {depth: 'foreground', screenSpace: true, alpha: Math.min(.85, .45 + (feet - 548) / 60)});
     return plan;
   }
   if (state.cinematic === 'hunter-treatment') {
@@ -162,8 +174,31 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     return plan;
   }
   if ((chapter.id === 'H01' && state.stepIndex >= 2) || theme === 'helicopter') {
+    const elapsed = Number.isFinite(state.stepElapsed) ? Math.max(0, state.stepElapsed) : 0;
+    if (elapsed < 1.5 && ['insertion-cockpit-background', 'insertion-pilot-back'].every(hasAsset)) {
+      plan.background = 'insertion-cockpit-background';
+      plan.insertionView = 'cockpit';
+      add('huey-bell212', 0, 0, 360, {depth: 'cabin', screenSpace: true,
+        attachment: {asset: plan.background, background: true, u: .46, v: .38, offsetX: elapsed * 8},
+        clipToBackground: [[.107, 0], [.793, .135], [.818, .165], [.812, .343], [.754, .356], [.723, .557], [.695, .6], [.222, .612]]});
+      add('insertion-pilot-back', 0, 0, null, {height: 560, depth: 'cabin', screenSpace: true,
+        attachment: {asset: plan.background, background: true, u: .80742, v: .74389, selfU: .616558, selfV: .644665}});
+      return plan;
+    }
+    if (elapsed >= 7.5 && ['insertion-door-background', 'insertion-door-gunner'].every(hasAsset)) {
+      plan.background = 'insertion-door-background';
+      plan.insertionView = 'door-portrait';
+      add('huey-bell212', 0, 0, 450, {depth: 'cabin', screenSpace: true, flip: true,
+        attachment: {asset: plan.background, background: true, u: .66, v: .45, offsetX: (elapsed - 7.5) * 8},
+        clipToBackground: [[.19, .07], [.91, .01], [.94, .05], [.957, .19], [.947, .82], [.919, .896], [.134, .862], [.112, .808], [.103, .4], [.126, .16]]});
+      // This is the attested helmet/shoulder insert only. No hands, mount or
+      // missing door weapon are fabricated or implied by an empty grip.
+      add('insertion-door-gunner', 300, 760, null, {height: 760, depth: 'cabin', screenSpace: true});
+      return plan;
+    }
     plan.background = 'helicopter-insertion-background';
-    const shot = insertionCabinShot(state.stepElapsed);
+    const shot = insertionCabinShot(elapsed - 1.5);
+    plan.insertionView = 'cabin';
     plan.insertionShot = shot.index;
     if (shot.index === 2) add('insertion-cassette-player', 0, 0, 120, {depth: 'cabin', screenSpace: true,
       attachment: {asset: plan.background, background: true, u: .5, v: .34, selfU: .5, selfV: .5}});
@@ -194,7 +229,11 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     if (theme === 'beach') {
       add('coastal-rowboat', 970, 466, 290, {waterline: .80});
       add('huey-bell212', 360, 570, 840);
+      if (hasAsset('military-ground-crew')) add('military-ground-crew', 745, 555, null,
+        {height: 130, groundContact: {u: .324653, v: .997306}});
       add('duffel-bag', 655, 575, null, {height: 65});
+      if (hasAsset('rotor-dust')) add('rotor-dust', 360, 580, 980,
+        {depth: 'foreground', alpha: .16 + .035 * Math.sin((state.stepElapsed || 0) * 1.5)});
     }
     else {
       add('heliport-ground', 300, 570, 650);
@@ -206,8 +245,14 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     if (theme === 'base') {
       add('canvas-truck', 1190, 570, 410);
       add('palapa-command-post', 1740, 570, 580);
-      add('civilian-adult', 510, 555, null, { height: 132, requireOnscreen: true });
-      add('civilian-young', 580, 555, null, { height: 94, requireOnscreen: true });
+      if (hasAsset('coastal-firewood')) add('coastal-firewood', 1450, 570, 100,
+        {groundContact: {u: .484507, v: .997543}});
+      if (hasAsset('coastal-campfire')) add('coastal-campfire', 1570, 570, 135,
+        {groundContact: {u: .482697, v: .992647}});
+      if (hasAsset('coastal-masonry-blocks')) add('coastal-masonry-blocks', 2010, 555, 105,
+        {groundContact: {u: .488494, v: .994536}});
+      add('civilian-adult', 1850, 555, null, { height: 132, requireOnscreen: true });
+      add('civilian-young', 1920, 555, null, { height: 94, requireOnscreen: true });
     }
     return plan;
   }
@@ -241,17 +286,30 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     add('hanging-vines', 820, 252, null, {height: 300});
     add('hanging-vines', 2320, 225, null, {height: 260});
   }
+  if (chapter.id === 'H04') {
+    // The approach sees the same structures on the rear ground plane. Their
+    // estimated scale does not introduce a raised route or new interactions.
+    if (hasAsset('camp-watchpost')) add('camp-watchpost', 1280, 550, 300, {depth: 'distant', alpha: .9});
+    if (hasAsset('camp-footbridge')) add('camp-footbridge', 1730, 550, 390, {depth: 'distant', alpha: .9});
+  }
   if (theme === 'camp') {
     const afterAssault = chapter.id === 'H06' || (['H05', 'P02'].includes(chapter.id) && state.stepIndex >= 1);
     const hut = afterAssault ? 'guerrilla-hut-burned' : 'guerrilla-hut';
-    add(hut, 430, 570, 460);
+    // The low sandbag post replaces the first generic hut and its duplicate
+    // barricade. Its unseen faces remain a reconstruction, not another bunker.
+    add(hasAsset('camp-watchpost') ? 'camp-watchpost' : hut, 430, 570, hasAsset('camp-watchpost') ? 350 : 460);
     add(hut, 1460, 570, 480);
     add(hut, 2650, 570, 440);
+    // This raised walkway has no access ramps in the supplied view. It belongs
+    // behind the playable ground, without inventing a walkable surface.
+    if (hasAsset('camp-footbridge')) add('camp-footbridge', 1880, 550, 530);
+    if (hasAsset('camp-supply-sacks')) add('camp-supply-sacks', 1610, 570, 116);
+    if (hasAsset('camp-woven-basket')) add('camp-woven-basket', 1720, 570, 100);
     if (!afterAssault) add('camp-palm-screen', 2025, 570, 230);
     add('camp-metal-drum', 2230, 570, null, {height: 75});
     add('guerrilla-pickup', 1030, 570, 375);
     if (!afterAssault) add('camp-satchel', 0, 0, 42, {attachment: {asset: 'guerrilla-pickup', u: .75, v: .42}});
-    add('sandbag-barricade', 760, 570, 310);
+    if (!hasAsset('camp-watchpost')) add('sandbag-barricade', 760, 570, 310);
     add('sandbag-barricade', 2420, 570, 290);
     add('camp-water-pump', 1390, 570, 120);
     // Both endpoints are fractions of the rendered sprite bounds. The belt follows
@@ -264,8 +322,16 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     // only at the orders interaction instead of scattering it around the camp.
     if (chapter.id === 'H05' && state.stepIndex === 1) add('camp-wood-crate', 2780, 0, 210,
       {depth: 'detail', label: 'CAISSE DU POSTE DU CAMP', proximity: 190});
+    if (afterAssault) {
+      if (hasAsset('camp-fire-smoke')) add('camp-fire-smoke', 1460, 572, 145, {alpha: .82});
+      if (hasAsset('camp-wood-debris')) add('camp-wood-debris', 2670, 575, 310);
+    }
   }
-  if (chapter.id === 'H06' && theme !== 'camp') add('guerrilla-hut-burned', 430, 570, 460);
+  if (chapter.id === 'H06' && theme !== 'camp') {
+    add('guerrilla-hut-burned', 430, 570, 460);
+    if (hasAsset('camp-fire-smoke')) add('camp-fire-smoke', 430, 572, 130, {alpha: .72});
+    if (hasAsset('camp-wood-debris')) add('camp-wood-debris', 535, 575, 250);
+  }
   if (chapter.id === 'H03' && state.stepIndex === 1) add('dog-tags-hopper', 1710, 0, 210, {depth: 'detail', label: 'PLAQUES DE HOPPER', proximity: 180});
   if (chapter.id === 'H04' && (state.stepIndex || 0) === 0) add('dutch-binoculars', 1600, 0, 185, {depth: 'detail', label: 'OBSERVATION AUX JUMELLES', proximity: 190});
   if (chapter.id === 'H08' && state.stepIndex === 2) add('green-blood-leaf', 2420, 0, 210,

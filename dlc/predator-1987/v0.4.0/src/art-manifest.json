@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "predator-1987-film-art-20261206",
-  "version": "0.4.0-candidate.5",
+  "version": "0.4.0-candidate.6",
   "scope": "Reference-guided stills and explicitly measured articulated sheets integrated into the existing dual campaign",
   "fidelityGoal": "Reference-guided film identity; no automatic 1:1 approval",
   "assets": [
@@ -528,6 +528,111 @@
       ]
     },
     {
+      "id": "camp-earthenware-jug",
+      "label": "Camp earthenware jug",
+      "path": "assets/camp-earthenware-jug.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1199,
+      "height": 1312,
+      "bounds": {
+        "x": 179,
+        "y": 126,
+        "width": 833,
+        "height": 1082
+      },
+      "sha256": "4972120e76ee93f93183ce820b435dd5e07c5f078efd88d53683ebb5b92b4fca",
+      "bytes": 1290825,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-earthenware-jug.json",
+      "fidelityNotes": [
+        "Le plan 141 atteste un grand récipient de terre brune à panse ronde et col court, posé sur la table commune ; aucune anse évidente n'est visible.",
+        "Le bas partiellement masqué, l'arrière et la surface supérieure du bord sont reconstruits ; la largeur complète et les proportions ne sont pas certifiées 1:1.",
+        "La jarre est livrée sans table afin de pouvoir l'ancrer sur le fond camp-rest-hut-background.",
+        "Les faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche.",
+        "Le plan 141 atteste un grand récipient de terre brune à panse ronde et col court, posé sur la table commune ; aucune anse évidente n'est visible.",
+        "Le bas partiellement masqué, l'arrière et la surface supérieure du bord sont reconstruits ; la largeur complète et les proportions ne sont pas certifiées 1:1.",
+        "La jarre est livrée sans table afin de pouvoir l'ancrer sur le fond camp-rest-hut-background.",
+        "Les faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche."
+      ]
+    },
+    {
+      "id": "camp-fire-smoke",
+      "label": "Camp fire smoke",
+      "path": "assets/camp-fire-smoke.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 143,
+        "y": 129,
+        "width": 721,
+        "height": 1295
+      },
+      "sha256": "dafb8007a9af0e35f938de147c23b0540ba70727c795929b5b1bd32462bfe2a2",
+      "bytes": 1896769,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-fire-smoke.json",
+      "fidelityNotes": [
+        "Les plans 145 et 170 attestent les couleurs chaudes, flammes irrégulières et fumées du camp en feu, mais ne fixent pas la silhouette complète de ce panache isolé.",
+        "La distribution des flammes et de la fumée est une reconstruction visuelle pour la superposition au décor ; aucune correspondance image par image avec le film n'est certifiée.",
+        "Une seule image native statique est livrée : aucune séquence d'animation des volutes ni simulation de propagation du feu n'est produite.",
+        "L'alpha doux, les couleurs des pixels transparents et les faibles franges lumineuses du PNG natif sont conservés sans nettoyage.",
+        "Les plans 145 et 170 attestent les couleurs chaudes, flammes irrégulières et fumées du camp en feu, mais ne fixent pas la silhouette complète de ce panache isolé.",
+        "La distribution des flammes et de la fumée est une reconstruction visuelle pour la superposition au décor ; aucune correspondance image par image avec le film n'est certifiée.",
+        "Une seule image native statique est livrée : aucune séquence d'animation des volutes ni simulation de propagation du feu n'est produite.",
+        "L'alpha doux, les couleurs des pixels transparents et les faibles franges lumineuses du PNG natif sont conservés sans nettoyage."
+      ]
+    },
+    {
+      "id": "camp-footbridge",
+      "label": "Camp footbridge",
+      "path": "assets/camp-footbridge.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2067,
+      "height": 761,
+      "bounds": {
+        "x": 62,
+        "y": 108,
+        "width": 1947,
+        "height": 587
+      },
+      "sha256": "ae5a04308e8613044c6d5de9c41814d7d0cabb985dad48535b7387647c759039",
+      "bytes": 1381329,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-footbridge.json",
+      "fidelityNotes": [
+        "Les captures attestent des platelages, rambardes et circulations en bois au camp, mais ne montrent pas une passerelle entière sous cet angle.",
+        "Ce module latéral combine la matière et les assemblages visibles avec une longueur, quatre supports et un platelage horizontal reconstruits pour le jeu ; ce n'est pas le relevé 1:1 d'un pont identifié.",
+        "L'absence de garde-corps au premier plan facilite le raccord des pieds des personnages ; ce choix d'intégration n'est pas attesté par les captures.",
+        "Les très faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche.",
+        "Les captures attestent des platelages, rambardes et circulations en bois au camp, mais ne montrent pas une passerelle entière sous cet angle.",
+        "Ce module latéral combine la matière et les assemblages visibles avec une longueur, quatre supports et un platelage horizontal reconstruits pour le jeu ; ce n'est pas le relevé 1:1 d'un pont identifié.",
+        "L'absence de garde-corps au premier plan facilite le raccord des pieds des personnages ; ce choix d'intégration n'est pas attesté par les captures.",
+        "Les très faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche."
+      ]
+    },
+    {
       "id": "camp-metal-drum",
       "label": "Camp metal drum",
       "path": "assets/camp-metal-drum.png",
@@ -617,6 +722,43 @@
       ]
     },
     {
+      "id": "camp-rest-hut-background",
+      "label": "Camp rest hut background",
+      "path": "assets/camp-rest-hut-background.png",
+      "kind": "background",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1672,
+      "height": 941,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "3ead7e6f1bd32f6e93d1d8dc4ce936d0d8c5111944b7886c6570ef1a5c325ab1",
+      "bytes": 2495712,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-rest-hut-background.json",
+      "fidelityNotes": [
+        "Les plans 121 et 141 attestent une hutte collective ouverte, des claies en bambou, du chaume et une table autour de laquelle des hommes sont assis.",
+        "Le panorama vide reconstruit les surfaces masquées, la disposition latérale, les bancs et le sol nécessaires au cadrage du jeu ; il n'est pas une reproduction photographique 1:1 de la pièce.",
+        "Aucune couchette n'est visible dans ces références : cet intérieur ne certifie pas des baraquements de couchage.",
+        "La jarre est volontairement fournie séparément ; aucune jarre, panier, sac ni véhicule n'est peint dans ce fond.",
+        "Le fond est opaque et plein cadre par conception.",
+        "Les plans 121 et 141 attestent une hutte collective ouverte, des claies en bambou, du chaume et une table autour de laquelle des hommes sont assis.",
+        "Le panorama vide reconstruit les surfaces masquées, la disposition latérale, les bancs et le sol nécessaires au cadrage du jeu ; il n'est pas une reproduction photographique 1:1 de la pièce.",
+        "Aucune couchette n'est visible dans ces références : cet intérieur ne certifie pas des baraquements de couchage.",
+        "La jarre est volontairement fournie séparément ; aucune jarre, panier, sac ni véhicule n'est peint dans ce fond.",
+        "Le fond est opaque et plein cadre par conception."
+      ]
+    },
+    {
       "id": "camp-satchel",
       "label": "Sacoche de l’assaut du camp",
       "path": "assets/camp-satchel.png",
@@ -643,6 +785,76 @@
       "fidelityNotes": [
         "Projection et parties derrière les mains reconstruites depuis une capture partielle.",
         "Le marquage de l’indicateur et l’intérieur du sac ne sont pas certifiés; une pose fixe seule est produite."
+      ]
+    },
+    {
+      "id": "camp-supply-sacks",
+      "label": "Camp supply sacks",
+      "path": "assets/camp-supply-sacks.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 248,
+        "y": 119,
+        "width": 1279,
+        "height": 682
+      },
+      "sha256": "4fb20a80a21b29a94b32da4a92d38eab9c10bec474ffe17a50b8c121703f7bab",
+      "bytes": 1455145,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-supply-sacks.json",
+      "fidelityNotes": [
+        "Le plan 123 atteste de grands sacs pâles à l'extérieur de la hutte. Le plan 125 a aussi été inspecté pour distinguer sacs et paniers, sans être donné au générateur.",
+        "La composition de trois sacs, les faces cachées, les coutures et les plis sont reconstruits à partir des volumes partiellement visibles.",
+        "Le contenu des sacs n'est pas identifiable dans les références ; aucune désignation de munitions, nourriture ou carburant n'est certifiée.",
+        "Les faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche.",
+        "Le plan 123 atteste de grands sacs pâles à l'extérieur de la hutte. Le plan 125 a aussi été inspecté pour distinguer sacs et paniers, sans être donné au générateur.",
+        "La composition de trois sacs, les faces cachées, les coutures et les plis sont reconstruits à partir des volumes partiellement visibles.",
+        "Le contenu des sacs n'est pas identifiable dans les références ; aucune désignation de munitions, nourriture ou carburant n'est certifiée.",
+        "Les faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche."
+      ]
+    },
+    {
+      "id": "camp-watchpost",
+      "label": "Camp watchpost",
+      "path": "assets/camp-watchpost.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1713,
+      "height": 918,
+      "bounds": {
+        "x": 85,
+        "y": 135,
+        "width": 1530,
+        "height": 701
+      },
+      "sha256": "18975dd0d1299458db4a553f0cc729658fce052468f1f4804f55609bf66d4079",
+      "bytes": 2456597,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-watchpost.json",
+      "fidelityNotes": [
+        "Les plans 120 et 170 attestent un poste bas ceint de sacs de sable, avec soubassement tressé ; ils ne révèlent pas intégralement ses faces ni ses fondations.",
+        "La vue latérale, les arêtes basses, le détail des blocs maçonnés et certains liens de corde sont reconstruits pour le jeu ; aucune fidélité géométrique 1:1 n'est certifiée.",
+        "Le poste est livré sans gardes, armes ou explosion. Il ne représente ni une tour haute sur pilotis, ni un deuxième bunker distinct.",
+        "Les faibles franges alpha natives peuvent atteindre le bord du canevas ; la silhouette au seuil alpha>16 garde une marge. Aucun nettoyage de pixels n'a été appliqué.",
+        "Les plans 120 et 170 attestent un poste bas ceint de sacs de sable, avec soubassement tressé ; ils ne révèlent pas intégralement ses faces ni ses fondations.",
+        "La vue latérale, les arêtes basses, le détail des blocs maçonnés et certains liens de corde sont reconstruits pour le jeu ; aucune fidélité géométrique 1:1 n'est certifiée.",
+        "Le poste est livré sans gardes, armes ou explosion. Il ne représente ni une tour haute sur pilotis, ni un deuxième bunker distinct.",
+        "Les faibles franges alpha natives peuvent atteindre le bord du canevas ; la silhouette au seuil alpha>16 garde une marge. Aucun nettoyage de pixels n'a été appliqué."
       ]
     },
     {
@@ -706,6 +918,76 @@
         "The source confirms several olive-gray storage crates in the camp office; construction joins, lid closure and hidden faces are reconstructed.",
         "Film stenciling is too small to transcribe reliably and is deliberately omitted.",
         "Contents and exact ammunition designation are unverified; use as a generic camp storage crate."
+      ]
+    },
+    {
+      "id": "camp-wood-debris",
+      "label": "Camp wood debris",
+      "path": "assets/camp-wood-debris.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 89,
+        "y": 209,
+        "width": 2000,
+        "height": 382
+      },
+      "sha256": "517cc0946f9ce0c3c0be3411efb915d02311674345a9b4f5756536f1ce2a9168",
+      "bytes": 1003631,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-wood-debris.json",
+      "fidelityNotes": [
+        "Le plan 190 montre une rambarde de branches/bambou effondrée au-dessus des rochers ; le plan 147 atteste le bois des platelages voisins.",
+        "Le tas isolé combine ces matériaux en une composition basse adaptée au jeu. Les trois planches rompues, les assemblages complets et leur position ne sont pas un relevé exact de débris identifiables dans un seul plan.",
+        "La suie légère est une interprétation de l'état du camp après l'assaut ; la ressource ne contient ni flamme ni fumée et s'emploie avec l'état de décor endommagé.",
+        "Les faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche.",
+        "Le plan 190 montre une rambarde de branches/bambou effondrée au-dessus des rochers ; le plan 147 atteste le bois des platelages voisins.",
+        "Le tas isolé combine ces matériaux en une composition basse adaptée au jeu. Les trois planches rompues, les assemblages complets et leur position ne sont pas un relevé exact de débris identifiables dans un seul plan.",
+        "La suie légère est une interprétation de l'état du camp après l'assaut ; la ressource ne contient ni flamme ni fumée et s'emploie avec l'état de décor endommagé.",
+        "Les faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche."
+      ]
+    },
+    {
+      "id": "camp-woven-basket",
+      "label": "Camp woven basket",
+      "path": "assets/camp-woven-basket.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 132,
+        "y": 105,
+        "width": 1256,
+        "height": 867
+      },
+      "sha256": "a9c259cdd6e28cd911e5d874f1c84a470b9c42ae24ef8b0ee7ae5440fec2e327",
+      "bytes": 2953058,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-woven-basket.json",
+      "fidelityNotes": [
+        "Le plan 173 montre une grande corbeille rectangulaire tressée dans l'entrepôt du camp ; le plan 125 inspecté montre d'autres paniers rectangulaires près des sacs à l'extérieur.",
+        "La face latérale, le couvercle tressé, le dessous et certains brins masqués sont reconstruits ; la fermeture exacte et le contenu ne sont pas attestés.",
+        "La ressource est un panier de stockage en fibres, sans preuve de contenu militaire ou alimentaire.",
+        "Le PNG natif possède un alpha maximal de 254 ; les couleurs brunes présentes dans les pixels entièrement transparents et les faibles franges alpha sont conservées sans retouche.",
+        "Le plan 173 montre une grande corbeille rectangulaire tressée dans l'entrepôt du camp ; le plan 125 inspecté montre d'autres paniers rectangulaires près des sacs à l'extérieur.",
+        "La face latérale, le couvercle tressé, le dessous et certains brins masqués sont reconstruits ; la fermeture exacte et le contenu ne sont pas attestés.",
+        "La ressource est un panier de stockage en fibres, sans preuve de contenu militaire ou alimentaire.",
+        "Le PNG natif possède un alpha maximal de 254 ; les couleurs brunes présentes dans les pixels entièrement transparents et les faibles franges alpha sont conservées sans retouche."
       ]
     },
     {
@@ -795,6 +1077,126 @@
       "onscreenReference": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-016.jpg",
       "combatRole": "noncombatant",
       "targetable": false
+    },
+    {
+      "id": "cloak-malfunction-arcs",
+      "label": "Panne du camouflage — arcs bleu-violet",
+      "path": "assets/cloak-malfunction-arcs.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 283,
+        "y": 351,
+        "width": 464,
+        "height": 769
+      },
+      "sha256": "e46dc8b7cefef34c9585f95f7bb5809f346ed69dab32ff8fe17873d4f4064237",
+      "bytes": 1071366,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/cloak-malfunction-arcs.json",
+      "fidelityNotes": [
+        "Effet isolé adapté depuis les arcs bleus visibles sur le Hunter ; le dessin et la succession temporelle ne sont pas une extraction image par image du film.",
+        "Un seul patch fixe réutilisé à plusieurs points d’attache. Le scintillement calculé par le moteur ne constitue pas un cycle dessiné.",
+        "Aucun nouveau corps du Hunter n’est généré : sa silhouette existante reste inchangée."
+      ]
+    },
+    {
+      "id": "coastal-campfire",
+      "label": "Petit feu côtier au pied du palapa",
+      "path": "assets/coastal-campfire.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 49,
+        "y": 409,
+        "width": 1676,
+        "height": 408
+      },
+      "sha256": "f560ddc2a1cd1fc7058ad600e5d9611a46bd84982602443f00c444e78f23c4ba",
+      "bytes": 769494,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/coastal-campfire.json",
+      "fidelityNotes": [
+        "Le film montre un feu très petit et sombre; les essences de bois, braises et formes de flammes sont une adaptation peinte.",
+        "Flammes fixes; aucune animation de flamme dessinée dans ce PNG.",
+        "De faibles pixels alpha extérieurs dépassent la silhouette; les bounds de rendu utilisent alpha>16 sans réécriture de pixels."
+      ]
+    },
+    {
+      "id": "coastal-firewood",
+      "label": "Bois coupé près du feu côtier",
+      "path": "assets/coastal-firewood.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 198,
+        "y": 189,
+        "width": 1775,
+        "height": 407
+      },
+      "sha256": "0f416c6fbb3ec11b0b65d7087e2bdc12dd166580a6acbade2a68586daa2810f2",
+      "bytes": 1124782,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/coastal-firewood.json",
+      "fidelityNotes": [
+        "La capture016 établit des morceaux de bois coupé à côté du feu; leur nombre exact, grain et faces cachées ne sont pas résolus.",
+        "Le groupe de trois rondins et petites branches est une reconstruction peinte de set dressing, sans validation1:1.",
+        "Les faibles franges alpha natives dépassent la silhouette principale. Les bounds et ancres de rendu utilisent alpha>16, sans retouche des pixels."
+      ]
+    },
+    {
+      "id": "coastal-masonry-blocks",
+      "label": "Blocs maçonnés de la base côtière",
+      "path": "assets/coastal-masonry-blocks.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 283,
+        "y": 107,
+        "width": 956,
+        "height": 732
+      },
+      "sha256": "590cf67fa58b3c30f597c23894fff9bef141af9fd05e00a1ca4a9dafd14cb22f",
+      "bytes": 1713372,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/coastal-masonry-blocks.json",
+      "fidelityNotes": [
+        "Le plan016 atteste un petit empilement de blocs clairs derrière les civils; nombre, joints exacts et faces cachées restent interprétés.",
+        "La texture et l’agencement ne constituent pas une copie certifiée pixel à pixel.",
+        "Alpha natif maximal254; les pixels RGB de halo extérieurs sont mesurés à alpha0, sans masque ni réparation appliquée."
+      ]
     },
     {
       "id": "coastal-rowboat",
@@ -1764,6 +2166,36 @@
       ]
     },
     {
+      "id": "extraction-cockpit-overlay",
+      "label": "Extraction — cadre intérieur du pare-brise",
+      "path": "assets/extraction-cockpit-overlay.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1672,
+      "height": 941,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "72506ef724c6ac11f1043add754a0cd172736de2511221049aeae6b901e14abf",
+      "bytes": 361588,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/extraction-cockpit-overlay.json",
+      "fidelityNotes": [
+        "Cadre de pare-brise guidé par635 ; épaisseur, texture et perspective adaptées au panorama du jeu, sans métrique de cockpit certifiée.",
+        "La fenêtre centrale est transparente pour conserver le panorama existant. Aucun nouveau paysage ni effet d’explosion n’est peint dans cette ressource.",
+        "Un seul état fixe de premier plan ; aucune trajectoire aérienne ou animation du cockpit."
+      ]
+    },
+    {
       "id": "extraction-pilot",
       "label": "Extraction pilot",
       "path": "assets/extraction-pilot.png",
@@ -2439,6 +2871,36 @@
       ]
     },
     {
+      "id": "impact-sparks",
+      "label": "Chasse nocturne — étincelles d’impact",
+      "path": "assets/impact-sparks.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 335,
+        "y": 182,
+        "width": 434,
+        "height": 1180
+      },
+      "sha256": "481b4c957b5b537f204eee667cde207cf1e9b58c435205ee656cca9c671afbb3",
+      "bytes": 1144597,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/impact-sparks.json",
+      "fidelityNotes": [
+        "La capture560 guide couleur, taille relative et pluie de fragments ; le nuage isolé et ses positions sont reconstruits.",
+        "La sortie présente un léger halo chaud plus visible que les fragments lointains du film. Affichage bref à faible échelle, avec fondu.",
+        "Un seul dessin fixe déclenché par un impact réel dans le jeu ; aucun cycle dessiné ou physique de fragments."
+      ]
+    },
+    {
       "id": "insertion-canopy-background",
       "label": "Ciel et canopée de l’insertion en corde",
       "path": "assets/insertion-canopy-background.png",
@@ -2494,6 +2956,127 @@
       "fidelityNotes": [
         "Vue frontale guidée par la capture051; faces latérales/arrière et détails minuscules non attestés.",
         "Accessoire fixe; aucune piste audio ajoutée et aucune validation canonique humaine 1:1."
+      ]
+    },
+    {
+      "id": "insertion-cockpit-background",
+      "label": "Cockpit d’insertion vu derrière le pilote",
+      "path": "assets/insertion-cockpit-background.png",
+      "kind": "background",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1672,
+      "height": 941,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "566abee243e354f8c63dd9ab318ee4ed5cf5a61cccd9245ab46ca7cf53f0c220",
+      "bytes": 1755276,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/insertion-cockpit-background.json",
+      "fidelityNotes": [
+        "La capture039 montre un intérieur presque en silhouette; le siège et les surfaces masquées par le pilote sont des reconstructions pour le découpage en calques.",
+        "Le cadrage et la perspective restent une interprétation peinte, sans validation canonique pixel à pixel.",
+        "Image statique opaque; le second hélicoptère et le pilote doivent être raccordés au runtime."
+      ]
+    },
+    {
+      "id": "insertion-door-background",
+      "label": "Porte d’insertion ouverte — fond sans équipage",
+      "path": "assets/insertion-door-background.png",
+      "kind": "background",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1672,
+      "height": 941,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "81ed998b523528a042b33f561c7b5f47a86ca33f5f1f116244d99773bde3321c",
+      "bytes": 1966632,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/insertion-door-background.json",
+      "fidelityNotes": [
+        "Le cadre exact de la porte et le point de montage sont partiellement hors champ ou occultés en059; leur reconstruction sert au raccord des calques.",
+        "Le fond affiche une lampe rouge à gauche issue de la continuité avec la cabine; ce détail n’est pas attesté dans le crop059.",
+        "La jungle et la perspective sont une adaptation peinte; absence de validation canonique1:1."
+      ]
+    },
+    {
+      "id": "insertion-door-gunner",
+      "label": "Mitrailleur de porte — insert arrière casque et épaules",
+      "path": "assets/insertion-door-gunner.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 0,
+        "y": 2,
+        "width": 1216,
+        "height": 1022
+      },
+      "sha256": "46b5302029b63bb9bcdd1d05df8535bdf8b1bd336b2feb7cbe973ba2d964e181",
+      "bytes": 1333625,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/insertion-door-gunner.json",
+      "fidelityNotes": [
+        "Insert rapproché tête/épaules uniquement; bords inférieur et gauche volontairement coupés par le cadrage.",
+        "Le film montre une silhouette sombre; détails du casque et de couture sont interprétés.",
+        "Aucun bras, main ou objet tenu; le M134 séparé a été bloqué à la génération et n’est pas livré.",
+        "Alpha natif maximal254; les halos RGB externes visibles dans certains aperçus sont à alpha0."
+      ]
+    },
+    {
+      "id": "insertion-pilot-back",
+      "label": "Pilote d’insertion de dos — insert casque et épaules",
+      "path": "assets/insertion-pilot-back.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1407,
+      "height": 1118,
+      "bounds": {
+        "x": 18,
+        "y": 12,
+        "width": 1377,
+        "height": 1106
+      },
+      "sha256": "509e927e519ada7ffb9b44202f6c1853d9287882bee6ce857af2191d53384a3b",
+      "bytes": 1362748,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/insertion-pilot-back.json",
+      "fidelityNotes": [
+        "Insert rapproché: le buste s’arrête au bord inférieur de l’image, comme le cadrage de la capture039; ce sprite ne représente pas un personnage entier.",
+        "Le casque et l’uniforme sont presque en silhouette dans le film: coutures, câble et usure constituent une interprétation peinte.",
+        "Aucun visage identifiable établi; ce personnage ne remplace pas le pilote d’extraction."
       ]
     },
     {
@@ -2817,6 +3400,36 @@
       ]
     },
     {
+      "id": "military-ground-crew",
+      "label": "Personnel au sol de la base côtière",
+      "path": "assets/military-ground-crew.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 202,
+        "y": 32,
+        "width": 576,
+        "height": 1485
+      },
+      "sha256": "8fcc0666f80464184afb919c869a317b94c855e1cc621151553d109b10a7bf42",
+      "bytes": 1520171,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/military-ground-crew.json",
+      "fidelityNotes": [
+        "Les captures007/009 montrent des soldats de petite taille dans le plan; visage, motifs exacts et détails de tenue sont reconstruits.",
+        "La pose de marche est statique, sans cycle animé ni identité d’acteur attestée.",
+        "Alpha natif maximal254, corps généralement253; les halos RGB apparents dans certains aperçus ont un alpha0 et sont invisibles au compositing natif."
+      ]
+    },
+    {
       "id": "military-jeep",
       "label": "Jeep du poste côtier",
       "path": "assets/military-jeep.png",
@@ -2869,6 +3482,36 @@
       "canonical1to1Validated": false,
       "provenance": "art-source/mud-bank.json",
       "fidelityNotes": []
+    },
+    {
+      "id": "night-impact-fire",
+      "label": "Chasse nocturne — flammes d’impact",
+      "path": "assets/night-impact-fire.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 257,
+        "y": 49,
+        "width": 1261,
+        "height": 742
+      },
+      "sha256": "97179369f51cdf645cd046d5e92c8f6b16ac53995580408f144263b1f235ff94",
+      "bytes": 1398190,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/night-impact-fire.json",
+      "fidelityNotes": [
+        "Flammes d’impact guidées par556, avec cœur jaune clair et fumée chaude. L’effet est isolé et sa silhouette complète reconstruite.",
+        "Cette ressource représente un impact de la chasse nocturne ; elle ne prouve pas l’existence du grand feu de préparation répertorié dans l’ancien inventaire.",
+        "Un seul dessin fixe ; apparition et extinction calculées par le moteur, sans cycle de combustion dessiné."
+      ]
     },
     {
       "id": "night-jungle-background",
@@ -3253,6 +3896,36 @@
       ]
     },
     {
+      "id": "rotor-dust",
+      "label": "Poussière du rotor — voile bas",
+      "path": "assets/rotor-dust.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 61,
+        "y": 260,
+        "width": 2044,
+        "height": 333
+      },
+      "sha256": "98ac383f514c7e4e25784aa0ffe7f75a6f3161a0e998bf13b98c4cbeb8970d79",
+      "bytes": 1436975,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/rotor-dust.json",
+      "fidelityNotes": [
+        "Texture guidée par la brume grise basse sous le Huey des captures008/009 ; contours complets reconstruits.",
+        "La sortie native est plus dense que le voile du film : l’opacité d’affichage doit rester faible. Aucun pixel natif n’est retouché.",
+        "Un seul dessin fixe ; sa dérive ou variation d’opacité ne constitue pas un cycle dessiné de poussière."
+      ]
+    },
+    {
       "id": "sandbag-barricade",
       "label": "Camp — barricade de sacs de sable",
       "path": "assets/sandbag-barricade.png",
@@ -3426,6 +4099,36 @@
         "Perspective reconstructed for lateral 2D gameplay.",
         "Near-shore ledges extend partly outside the source camera.",
         "Characters and active props intentionally absent from this static environment layer."
+      ]
+    },
+    {
+      "id": "waterfall-spray",
+      "label": "Cascade — écume et embruns de raccord",
+      "path": "assets/waterfall-spray.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 156,
+        "y": 204,
+        "width": 1840,
+        "height": 456
+      },
+      "sha256": "ad853a1ddbf4219c3cc567fca2d67f5c7fa1d6bb233ad47a36e85e6d9fa24188",
+      "bytes": 1446752,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/waterfall-spray.json",
+      "fidelityNotes": [
+        "La capture489 atteste l’écume et les embruns au pied de la cascade ; elle ne permet pas d’isoler exactement la couronne produite par la chute de Dutch.",
+        "Forme isolée reconstruite pour masquer le raccord de la silhouette avec la surface. Le plan du film n’est pas reproduit au pixel près.",
+        "Un seul dessin fixe ; apparition, fondu et déplacement éventuels calculés par le moteur."
       ]
     }
   ],

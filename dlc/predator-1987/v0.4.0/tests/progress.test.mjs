@@ -72,7 +72,7 @@ test('the insertion flight extends H01 without moving existing chapters or saved
   assert.equal(chapters[1].id, 'H02');
   assert.deepEqual(chapters[0].steps.map(step => step.type), ['interact', 'reach', 'survive']);
   assert.equal(chapters[0].steps[1].x, 2390);
-  assert.equal(chapters[0].steps[2].seconds, 6);
+  assert.equal(chapters[0].steps[2].seconds, 9);
   const saved = {human: {unlocked: 1, completed: ['H01']}};
   assert.deepEqual(migrateProgress(saved).human, saved.human);
 });

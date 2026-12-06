@@ -25,10 +25,10 @@ function scenario(chapterId = 'A01', stepIndex = 0) {
   const nodes = new Map(), writes = [], messages = [], keys = new Set(['KeyD']);
   const document = {body: {dataset: {}}, getElementById(id) {if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id);}};
   const els = {menu: node(), chapter: node(), chapterContent: node(), toast: node()};
-  const context = {S, D: data, progress, keys, document, els, toastTimer: 0,
+  const context = {S, D: data, progress, keys, document, els, toastTimer: 0, SPRITES: {get: () => ({})},
     chapter: () => S.chapter, campaign: () => S.prologue ? data.prologue : data.campaigns.find(c => c.id === S.campaignId),
     currentStep: () => S.chapter.steps[S.stepIndex] || null,
-    stepSatisfied: st => st.type === 'interact' ? !!S.interacted : st.type === 'survive' ? S.stepElapsed >= st.seconds : false,
+    stepSatisfied: st => st.type === 'interact' ? !!S.interacted : st.type === 'survive' ? S.stepElapsed >= st.seconds : st.type === 'eliminate' ? S.kills >= st.count : false,
     resetStepFlags() {S.stepElapsed = 0; S.interacted = false;},
     showToast: text => messages.push(text), updateHud() {}, updateMenuProgress() {},
     saveProgress() {writes.push({progress: JSON.parse(JSON.stringify(progress)), cinematic: S.cinematic?.id || null});},
@@ -104,6 +104,33 @@ test('the office insert resumes H06 after the real confrontation, at the same pl
   assert.equal(scene.writes.length, 0);
   assert.match(scene.messages.at(-1), /Reprise/);
   assert.equal(scenario('P02').beginCinematicFor('step-complete', 1), false);
+});
+
+test('the secured camp insert pauses the completed assault and resumes its orders objective without saving completion', () => {
+  for (const available of [true, false]) {
+    const scene = scenario('H05', 0);
+    scene.S.kills = scene.S.chapter.steps[0].count;
+    scene.S.x = 2470;
+    scene.SPRITES.get = () => available ? {} : null;
+    scene.advanceStep();
+    assert.equal(scene.S.stepIndex, 1);
+    assert.equal(scene.S.cinematic?.id || null, available ? 'camp-rest-hut-insert' : null);
+    assert.equal(scene.S.x, 2470);
+    if (available) {
+      assert.equal(scene.keys.size, 0);
+      scene.updateCinematic(3.4);
+      assert.equal(scene.S.cinematic.id, 'camp-rest-hut-insert');
+      assert.equal(scene.S.stepElapsed, 0);
+      scene.updateCinematic(.1);
+      assert.equal(scene.S.cinematic, null);
+    }
+    assert.equal(scene.S.x, 2470);
+    assert.equal(scene.S.stepIndex, 1);
+    assert.equal(scene.S.mode, 'play');
+    assert.equal(scene.writes.length, 0);
+    assert.ok(!scene.progress.human.completed.includes('H05'));
+  }
+  assert.equal(scenario('P02').beginCinematicFor('step-complete', 0), false);
 });
 
 test('optional treatment shows both loaded states once and resumes the same retreat position and objective', () => {

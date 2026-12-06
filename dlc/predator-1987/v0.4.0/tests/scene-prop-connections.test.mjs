@@ -34,6 +34,12 @@ function renderHarness({camera = 0, hidden = new Set()} = {}) {
   runInNewContext(source + '\nglobalThis.resolvePoint=sceneLinkPoint;globalThis.geometry=scenePropGeometry;globalThis.drawLinks=drawSceneLinks;', context);
   return {...context, entries, strokes};
 }
+function nativeEntry(harness, id) {
+  const record = JSON.parse(readFileSync(new URL('../art-source/' + id + '.json', import.meta.url), 'utf8'));
+  harness.entries.set(id, {asset: {bounds: record.displayBounds || record.bounds},
+    image: {naturalWidth: record.width, naturalHeight: record.height}});
+  return record;
+}
 
 test('the pump drive belt joins the rear wheel and the pulley in both camp viewpoints', () => {
   for (const id of ['H05', 'P02']) {
@@ -62,7 +68,7 @@ test('all insertion pelvis anchors sit on the bench painted into the cabin, with
   const image = harness.entries.get('helicopter-insertion-background').image;
   const cover = Math.max(harness.canvas.width / image.naturalWidth, harness.canvas.height / image.naturalHeight);
   const wallHeight = image.naturalHeight * cover, wallWidth = image.naturalWidth * cover;
-  for (const stepElapsed of [.2, 1.7, 3.2, 4.7]) {
+  for (const stepElapsed of [1.7, 3.2, 4.7, 6.2]) {
     const plan = Art.sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2, stepElapsed});
     assert.ok(!plan.props.some(prop => prop.asset === 'helicopter-bench-seat'));
     const seated = plan.props.filter(prop => prop.asset.endsWith('-insertion-seated'));
@@ -80,6 +86,108 @@ test('all insertion pelvis anchors sit on the bench painted into the cabin, with
     });
     if (poses.length === 2) assert.ok(poses[0].x + poses[0].width / 2 < poses[1].x - poses[1].width / 2);
   }
+});
+
+test('the insertion pilot fills the photographed right seat with its cropped bust rather than floating over the window', () => {
+  const harness = renderHarness({camera: 1700});
+  const background = nativeEntry(harness, 'insertion-cockpit-background');
+  const pilot = nativeEntry(harness, 'insertion-pilot-back');
+  const plan = Art.sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2, stepElapsed: .3});
+  const placement = plan.props.find(prop => prop.asset === pilot.id);
+  const pose = harness.geometry(placement, harness.entries.get(pilot.id), plan);
+  const helmet = pilot.compositionAnchors.helmetCenter;
+  const helmetX = pose.x + (helmet.boundsNormalizedX - .5) * pose.width;
+  const helmetY = pose.y + (helmet.boundsNormalizedY - 1) * pose.height;
+  const cover = Math.max(1280 / background.width, 720 / background.height);
+  const headrest = background.compositionAnchors.seatHeadrestCenter;
+  const headrestX = (1280 - background.width * cover) / 2 + headrest.x * cover;
+  const headrestY = (720 - background.height * cover) / 2 + headrest.y * cover;
+  assert.ok(Math.hypot(helmetX - headrestX, helmetY - headrestY) < 40, 'The helmet hides the empty headrest.');
+  assert.ok(pose.y > 720 && pose.y - pose.height > 100, 'Only the native cropped bust leaves the lower frame.');
+  assert.ok(pose.x > 850, 'The pilot remains at the measured right seat.');
+  const missing = renderHarness({hidden: new Set([background.id])});
+  assert.equal(missing.geometry(placement, harness.entries.get(pilot.id), plan), null);
+});
+
+test('the reused Huey is clipped to the actual windshield while the supported pilot remains outside that clip', () => {
+  const harness = renderHarness(), calls = [];
+  nativeEntry(harness, 'insertion-cockpit-background');
+  nativeEntry(harness, 'insertion-pilot-back');
+  const plan = Art.sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2, stepElapsed: .3});
+  Object.assign(harness.ctx, {save() {calls.push('save');}, restore() {calls.push('restore');},
+    closePath() {}, clip() {calls.push('clip');}});
+  harness.sprite = id => calls.push(id);
+  harness.currentArtPlan = () => plan;
+  runInNewContext(engine.slice(engine.indexOf('function drawSceneProps('), engine.indexOf('function drawSceneDetails(')) + '\ndrawSceneProps();', harness);
+  assert.deepEqual(calls, ['save', 'clip', 'huey-bell212', 'restore', 'insertion-pilot-back']);
+  assert.ok(harness.strokes.length >= 8);
+  assert.ok(harness.strokes.every(([, x, y]) => x >= 0 && x <= 1280 && y < 450),
+    'No part of the exterior aircraft can paint over the lower instruments or seat.');
+});
+
+test('the door portrait is cropped by the lower and left viewport edges without inventing a hand support', () => {
+  const harness = renderHarness({camera: 1700});
+  nativeEntry(harness, 'insertion-door-background');
+  nativeEntry(harness, 'insertion-door-gunner');
+  const plan = Art.sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2, stepElapsed: 7.8});
+  const portrait = plan.props.find(prop => prop.asset === 'insertion-door-gunner');
+  const pose = harness.geometry(portrait, harness.entries.get(portrait.asset), plan);
+  assert.ok(pose.x - pose.width / 2 < 0 && pose.y > 720);
+  assert.ok(pose.y - pose.height >= 0, 'The helmet crown stays visible.');
+  assert.ok(pose.x + pose.width / 2 < 800, 'The outside aircraft remains visible to the right of the shoulder.');
+  assert.ok(!portrait.attachment && plan.links.length === 0, 'No nonexistent weapon or grip is used as a support.');
+});
+
+test('the communal-room jug stands on the empty table and vanishes if its supporting background is unavailable', () => {
+  const harness = renderHarness({camera: 1400});
+  const background = nativeEntry(harness, 'camp-rest-hut-background');
+  nativeEntry(harness, 'camp-earthenware-jug');
+  const plan = Art.sceneArtPlan({theme: 'camp'}, {id: 'H05'}, {cinematic: 'camp-rest-hut-insert'});
+  const jug = plan.props.find(prop => prop.asset === 'camp-earthenware-jug');
+  const pose = harness.geometry(jug, harness.entries.get(jug.asset), plan);
+  const cover = Math.max(1280 / background.width, 720 / background.height);
+  const sourceX = (pose.x - (1280 - background.width * cover) / 2) / cover;
+  const sourceY = (pose.y - (720 - background.height * cover) / 2) / cover;
+  assert.ok(sourceX > 829 && sourceX < 1473 && sourceY > 465 && sourceY < 517,
+    'The foot lands inside the measured tabletop, clear of its edges.');
+  assert.ok(pose.y - pose.height > 200 && pose.y < 420);
+  const missing = renderHarness({hidden: new Set([background.id])});
+  assert.equal(missing.geometry(jug, harness.entries.get(jug.asset), plan), null);
+});
+
+test('the coastal wood keeps the native measured contact on the same ground as the palapa', () => {
+  const harness = renderHarness({camera: 820});
+  const native = nativeEntry(harness, 'coastal-firewood');
+  const plan = Art.sceneArtPlan({theme: 'base'}, {id: 'A02'});
+  const wood = plan.props.find(prop => prop.asset === 'coastal-firewood');
+  const pose = harness.geometry(wood, harness.entries.get(wood.asset), plan);
+  assert.ok(pose.height < 50 && pose.width === 100, 'The stack remains a low pile beside the shelter.');
+  const contact = native.compositionAnchors.groundContact;
+  const u = (contact.x - native.bounds.x) / native.bounds.width;
+  const v = (contact.y - native.bounds.y) / native.bounds.height;
+  assert.ok(Math.abs(pose.x + (u - .5) * pose.width - (wood.x - 820)) < .001);
+  assert.ok(Math.abs(pose.y + (v - 1) * pose.height - 570) < .001);
+});
+
+test('the military ground crew keeps both boots clear of the duffel bag and the arriving player', () => {
+  const harness = renderHarness({camera: 150});
+  const manifest = JSON.parse(readFileSync(new URL('../src/art-manifest.json', import.meta.url), 'utf8'));
+  for (const id of ['military-ground-crew', 'duffel-bag', 'dutch-civilian']) {
+    const asset = manifest.assets.find(item => item.id === id);
+    harness.entries.set(id, {asset, image: {naturalWidth: asset.width, naturalHeight: asset.height}});
+  }
+  const plan = Art.sceneArtPlan({theme: 'beach'}, {id: 'A01'});
+  const poses = Object.fromEntries(['military-ground-crew', 'duffel-bag'].map(id => {
+    const placement = plan.props.find(prop => prop.asset === id);
+    return [id, harness.geometry(placement, harness.entries.get(id), plan)];
+  }));
+  const person = poses['military-ground-crew'], bag = poses['duffel-bag'];
+  assert.ok(person.x - person.width / 2 > bag.x + bag.width / 2 + 40,
+    'The bag cannot cover either leg or boot of the fixed crew member.');
+  const dutch = Art.spriteRect(harness.entries.get('dutch-civilian'));
+  const playerRightAtArrival = 620 - 150 + 145 * dutch.width / dutch.height / 2;
+  assert.ok(person.x - person.width / 2 > playerRightAtArrival + 40,
+    'The fixed crew member is also clear of Dutch at the arrival objective.');
 });
 
 test('belt endpoints follow camera and sprite scale instead of using stale absolute coordinates', () => {

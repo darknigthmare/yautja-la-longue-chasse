@@ -1,19 +1,19 @@
 {
   "schema": "yautja-local-image-runtime/1",
-  "version": "0.4.0-candidate.5",
+  "version": "0.4.0-candidate.6",
   "delivery": "relative-images",
   "entry": "JOUER_PREDATOR_1987.html",
-  "htmlBytes": 232495,
-  "htmlSha256": "667215db7f979205ba160d0c0eee45a5399a165dfc1d8f3f5032b330154e3ee1",
-  "runtimeAssetBytes": 114699586,
-  "runtimeFileCount": 117,
-  "totalRuntimeBytes": 114932081,
-  "totalAssetCount": 117,
-  "generatedAssetCount": 113,
+  "htmlBytes": 268654,
+  "htmlSha256": "e4bd7c3f54228977a957ce0c2fe7c8817f4325661300ab2fc01b0514ad086908",
+  "runtimeAssetBytes": 133838346,
+  "runtimeFileCount": 139,
+  "totalRuntimeBytes": 134107000,
+  "totalAssetCount": 139,
+  "generatedAssetCount": 135,
   "reusedAssetCount": 2,
-  "activeAssetCount": 115,
+  "activeAssetCount": 137,
   "archivedStudyCount": 2,
-  "activeGeneratedAssetCount": 113,
+  "activeGeneratedAssetCount": 135,
   "activeReusedAssetCount": 2,
   "articulatedSequenceCount": 2,
   "articulatedFrameCount": 12,
@@ -40,8 +40,8 @@
   "files": [
     {
       "path": "JOUER_PREDATOR_1987.html",
-      "bytes": 232495,
-      "sha256": "667215db7f979205ba160d0c0eee45a5399a165dfc1d8f3f5032b330154e3ee1"
+      "bytes": 268654,
+      "sha256": "e4bd7c3f54228977a957ce0c2fe7c8817f4325661300ab2fc01b0514ad086908"
     },
     {
       "path": "runtime-assets/anna-captured.webp",
@@ -134,6 +134,21 @@
       "sha256": "b51f44efba94fbc32ff05a0faeb0bfdbb80770cfb7552300fd123ad7aad15ff9"
     },
     {
+      "path": "runtime-assets/camp-earthenware-jug.webp",
+      "bytes": 809110,
+      "sha256": "5ec0bcc13a8e0eab904f06c6d4e9212340768597aa1a137f02ea29275f25374b"
+    },
+    {
+      "path": "runtime-assets/camp-fire-smoke.webp",
+      "bytes": 952870,
+      "sha256": "ffeda553304d074b7289e22671df133a4f4e43179268670bf7ad9cd7bb1d29c7"
+    },
+    {
+      "path": "runtime-assets/camp-footbridge.webp",
+      "bytes": 884930,
+      "sha256": "06ba109e468d274b8930c42126c54e679ff793fc63976ca3dd88bfb09f91e6ce"
+    },
+    {
       "path": "runtime-assets/camp-metal-drum.webp",
       "bytes": 1086098,
       "sha256": "d65693b2325c500c9a3ed8b8765f790738e94123e8487a2a15ba417056715ad4"
@@ -149,9 +164,24 @@
       "sha256": "473c2bd9e381c1ab24a7e612e03268c9bd0891b57e55277a4ea4f549b30d7fba"
     },
     {
+      "path": "runtime-assets/camp-rest-hut-background.webp",
+      "bytes": 1744226,
+      "sha256": "799933152458a94702ef1457c8a64755681a3893ba693bbcfe03137d7e8633ef"
+    },
+    {
       "path": "runtime-assets/camp-satchel.webp",
       "bytes": 1218760,
       "sha256": "381101f0e4af2c2fb4a6e08469eef874b83e7c5835c396b5794e23e5f3c3dace"
+    },
+    {
+      "path": "runtime-assets/camp-supply-sacks.webp",
+      "bytes": 867664,
+      "sha256": "c4921ba3ec333a976770b8ba6935727593f9e93c1374fdfd2134e2a0cfbe3cf4"
+    },
+    {
+      "path": "runtime-assets/camp-watchpost.webp",
+      "bytes": 1539146,
+      "sha256": "0eee5f748437373f6dd7301eb82cf7f58dce1b8bac693fd0278cf63c856d2586"
     },
     {
       "path": "runtime-assets/camp-water-pump.webp",
@@ -162,6 +192,16 @@
       "path": "runtime-assets/camp-wood-crate.webp",
       "bytes": 1035226,
       "sha256": "7c15855c7a7aea6fffa32ec06163ef10a486c4e25a528d96ab7d05cb7fac9fd7"
+    },
+    {
+      "path": "runtime-assets/camp-wood-debris.webp",
+      "bytes": 651238,
+      "sha256": "f77337407a24b99ba352f82af748c0777708dfc3b91b4c63aeb427c45fe15b38"
+    },
+    {
+      "path": "runtime-assets/camp-woven-basket.webp",
+      "bytes": 1582960,
+      "sha256": "4fd4c22edba9b6efbd3b69df8f1dd065f3ccf842a7f7f43f6b5dec8c7241ecdf"
     },
     {
       "path": "runtime-assets/canvas-truck.webp",
@@ -177,6 +217,26 @@
       "path": "runtime-assets/civilian-young.webp",
       "bytes": 479378,
       "sha256": "1c03d457420b2752ac1b9e7d53b7a9d7d264b54c317e0178792bdbdaa3178bf3"
+    },
+    {
+      "path": "runtime-assets/cloak-malfunction-arcs.webp",
+      "bytes": 444572,
+      "sha256": "b24e76679f9ae68dc348ab1635a42acaf3845ec7d08c10da1ee158b817f2f5b5"
+    },
+    {
+      "path": "runtime-assets/coastal-campfire.webp",
+      "bytes": 486082,
+      "sha256": "974fe2d4174e1cc48548062056bb16a334ade57f21268795f960ff5da17c6a1e"
+    },
+    {
+      "path": "runtime-assets/coastal-firewood.webp",
+      "bytes": 740502,
+      "sha256": "e98edd0f0f2a7243cee5f644fe67623596307878bfc40f8ccdefbfa2a5e0b5e7"
+    },
+    {
+      "path": "runtime-assets/coastal-masonry-blocks.webp",
+      "bytes": 690636,
+      "sha256": "71f059a57ae559ca6f7901063573ff5e5ec0337b25bc0214582d17ea24d6cec6"
     },
     {
       "path": "runtime-assets/coastal-rowboat.webp",
@@ -344,6 +404,11 @@
       "sha256": "e3a40838900355dc17385257aed83e11fe51d07d2f93dd051f34acae2f7e3ba5"
     },
     {
+      "path": "runtime-assets/extraction-cockpit-overlay.webp",
+      "bytes": 208038,
+      "sha256": "81ff7acb516a8bb4708527069ef8df651d0cf8c7521462152580d5c911263e79"
+    },
+    {
       "path": "runtime-assets/extraction-pilot.webp",
       "bytes": 854366,
       "sha256": "aa2de20ff07e37e0f0c4f4130ffde713742493e4b3e0f9a679760f4a6691a5cb"
@@ -459,6 +524,11 @@
       "sha256": "1d6ea48b8d0a9a861dd98bef3565706d4c792fea13c798a7e0ac8ed6053174b7"
     },
     {
+      "path": "runtime-assets/impact-sparks.webp",
+      "bytes": 274974,
+      "sha256": "e002e6fc5d34328f64a9543f6a21025e4f8a2427806fcc9d640d5578852406be"
+    },
+    {
       "path": "runtime-assets/insertion-canopy-background.webp",
       "bytes": 1293682,
       "sha256": "a0cf4c25f1fe02b3e851132cd5e8d4bf7f5ad4e0ea370d772e5177b93192671a"
@@ -467,6 +537,26 @@
       "path": "runtime-assets/insertion-cassette-player.webp",
       "bytes": 1453010,
       "sha256": "2c97e1fbf639df88654c0b77712376ce81baa787293ccaca1e56468ee938bc94"
+    },
+    {
+      "path": "runtime-assets/insertion-cockpit-background.webp",
+      "bytes": 1214852,
+      "sha256": "8ed68fdb41c88c747082d5c0ab6947b44b318051df8740fd88bf4a6fcde679c6"
+    },
+    {
+      "path": "runtime-assets/insertion-door-background.webp",
+      "bytes": 1414472,
+      "sha256": "613c206f2022c91d9678b37dce22578ec1f26546def4f3a7c17edf6ab7d8e6ed"
+    },
+    {
+      "path": "runtime-assets/insertion-door-gunner.webp",
+      "bytes": 584298,
+      "sha256": "1d57ab95b217c6a0af934d481b8fe6f581ab7560eb1776d88bb464e21f8669f3"
+    },
+    {
+      "path": "runtime-assets/insertion-pilot-back.webp",
+      "bytes": 803512,
+      "sha256": "41844a039c3db9c56c09e59e2c355bea970a7649929ee574e6d290c9ad841cdb"
     },
     {
       "path": "runtime-assets/jungle-background.webp",
@@ -524,6 +614,11 @@
       "sha256": "ea3c394f9ae37dc521159a61e27b10a0d17816b50999989b1407d755b1ade285"
     },
     {
+      "path": "runtime-assets/military-ground-crew.webp",
+      "bytes": 543934,
+      "sha256": "e7c2993bb9c03fbc5a321e7555b3d0ca59a5b4a6061e1a552edcb9179a6bd6f7"
+    },
+    {
       "path": "runtime-assets/military-jeep.webp",
       "bytes": 1200884,
       "sha256": "fb9b709da3e2b21de81677a4182263bc17e0a56fe4d1722d6e37236bb84f768c"
@@ -532,6 +627,11 @@
       "path": "runtime-assets/mud-bank.webp",
       "bytes": 1710012,
       "sha256": "2186d06a9653d4e2f34a00b88c6f48040308251dff5e440317ae6760d965ad70"
+    },
+    {
+      "path": "runtime-assets/night-impact-fire.webp",
+      "bytes": 940578,
+      "sha256": "e64a96bfb6a6db63936e881ebb595c54265902197ec9783cbe1cfda04499f215"
     },
     {
       "path": "runtime-assets/night-jungle-background.webp",
@@ -599,6 +699,11 @@
       "sha256": "f83e21dd6756b80c8a9bd58eff63f957c120a365470702e011473679d191cabe"
     },
     {
+      "path": "runtime-assets/rotor-dust.webp",
+      "bytes": 868828,
+      "sha256": "5cee34f2061b6119b3ac268227e30f503157d6d00ba3c2e80dea3129bb8feb58"
+    },
+    {
       "path": "runtime-assets/sandbag-barricade.webp",
       "bytes": 1492060,
       "sha256": "a7b3f7caabecbaa72a314725006245a067ec6cc71bc3a6ef8348d2b41bc096ee"
@@ -627,6 +732,11 @@
       "path": "runtime-assets/waterfall-background.webp",
       "bytes": 1825820,
       "sha256": "36b66b1df74e8ab31f8e4562262d3bb1ba1f81d4b9da6f32e1103a9f2baf0df5"
+    },
+    {
+      "path": "runtime-assets/waterfall-spray.webp",
+      "bytes": 891338,
+      "sha256": "b26e774bf114babc9d4def707fec14166adf689c2c0d8b25ff148e45c8d5687a"
     }
   ],
   "assets": [
@@ -811,6 +921,36 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "camp-earthenware-jug",
+      "path": "assets/camp-earthenware-jug.png",
+      "bytes": 1290825,
+      "sha256": "4972120e76ee93f93183ce820b435dd5e07c5f078efd88d53683ebb5b92b4fca",
+      "runtimePath": "runtime-assets/camp-earthenware-jug.webp",
+      "runtimeBytes": 809110,
+      "runtimeSha256": "5ec0bcc13a8e0eab904f06c6d4e9212340768597aa1a137f02ea29275f25374b",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "camp-fire-smoke",
+      "path": "assets/camp-fire-smoke.png",
+      "bytes": 1896769,
+      "sha256": "dafb8007a9af0e35f938de147c23b0540ba70727c795929b5b1bd32462bfe2a2",
+      "runtimePath": "runtime-assets/camp-fire-smoke.webp",
+      "runtimeBytes": 952870,
+      "runtimeSha256": "ffeda553304d074b7289e22671df133a4f4e43179268670bf7ad9cd7bb1d29c7",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "camp-footbridge",
+      "path": "assets/camp-footbridge.png",
+      "bytes": 1381329,
+      "sha256": "ae5a04308e8613044c6d5de9c41814d7d0cabb985dad48535b7387647c759039",
+      "runtimePath": "runtime-assets/camp-footbridge.webp",
+      "runtimeBytes": 884930,
+      "runtimeSha256": "06ba109e468d274b8930c42126c54e679ff793fc63976ca3dd88bfb09f91e6ce",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "camp-metal-drum",
       "path": "assets/camp-metal-drum.png",
       "bytes": 2231919,
@@ -841,6 +981,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "camp-rest-hut-background",
+      "path": "assets/camp-rest-hut-background.png",
+      "bytes": 2495712,
+      "sha256": "3ead7e6f1bd32f6e93d1d8dc4ce936d0d8c5111944b7886c6570ef1a5c325ab1",
+      "runtimePath": "runtime-assets/camp-rest-hut-background.webp",
+      "runtimeBytes": 1744226,
+      "runtimeSha256": "799933152458a94702ef1457c8a64755681a3893ba693bbcfe03137d7e8633ef",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "camp-satchel",
       "path": "assets/camp-satchel.png",
       "bytes": 2002887,
@@ -848,6 +998,26 @@
       "runtimePath": "runtime-assets/camp-satchel.webp",
       "runtimeBytes": 1218760,
       "runtimeSha256": "381101f0e4af2c2fb4a6e08469eef874b83e7c5835c396b5794e23e5f3c3dace",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "camp-supply-sacks",
+      "path": "assets/camp-supply-sacks.png",
+      "bytes": 1455145,
+      "sha256": "4fb20a80a21b29a94b32da4a92d38eab9c10bec474ffe17a50b8c121703f7bab",
+      "runtimePath": "runtime-assets/camp-supply-sacks.webp",
+      "runtimeBytes": 867664,
+      "runtimeSha256": "c4921ba3ec333a976770b8ba6935727593f9e93c1374fdfd2134e2a0cfbe3cf4",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "camp-watchpost",
+      "path": "assets/camp-watchpost.png",
+      "bytes": 2456597,
+      "sha256": "18975dd0d1299458db4a553f0cc729658fce052468f1f4804f55609bf66d4079",
+      "runtimePath": "runtime-assets/camp-watchpost.webp",
+      "runtimeBytes": 1539146,
+      "runtimeSha256": "0eee5f748437373f6dd7301eb82cf7f58dce1b8bac693fd0278cf63c856d2586",
       "visiblePixelsPreserved": true
     },
     {
@@ -868,6 +1038,26 @@
       "runtimePath": "runtime-assets/camp-wood-crate.webp",
       "runtimeBytes": 1035226,
       "runtimeSha256": "7c15855c7a7aea6fffa32ec06163ef10a486c4e25a528d96ab7d05cb7fac9fd7",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "camp-wood-debris",
+      "path": "assets/camp-wood-debris.png",
+      "bytes": 1003631,
+      "sha256": "517cc0946f9ce0c3c0be3411efb915d02311674345a9b4f5756536f1ce2a9168",
+      "runtimePath": "runtime-assets/camp-wood-debris.webp",
+      "runtimeBytes": 651238,
+      "runtimeSha256": "f77337407a24b99ba352f82af748c0777708dfc3b91b4c63aeb427c45fe15b38",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "camp-woven-basket",
+      "path": "assets/camp-woven-basket.png",
+      "bytes": 2953058,
+      "sha256": "a9c259cdd6e28cd911e5d874f1c84a470b9c42ae24ef8b0ee7ae5440fec2e327",
+      "runtimePath": "runtime-assets/camp-woven-basket.webp",
+      "runtimeBytes": 1582960,
+      "runtimeSha256": "4fd4c22edba9b6efbd3b69df8f1dd065f3ccf842a7f7f43f6b5dec8c7241ecdf",
       "visiblePixelsPreserved": true
     },
     {
@@ -898,6 +1088,46 @@
       "runtimePath": "runtime-assets/civilian-young.webp",
       "runtimeBytes": 479378,
       "runtimeSha256": "1c03d457420b2752ac1b9e7d53b7a9d7d264b54c317e0178792bdbdaa3178bf3",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "cloak-malfunction-arcs",
+      "path": "assets/cloak-malfunction-arcs.png",
+      "bytes": 1071366,
+      "sha256": "e46dc8b7cefef34c9585f95f7bb5809f346ed69dab32ff8fe17873d4f4064237",
+      "runtimePath": "runtime-assets/cloak-malfunction-arcs.webp",
+      "runtimeBytes": 444572,
+      "runtimeSha256": "b24e76679f9ae68dc348ab1635a42acaf3845ec7d08c10da1ee158b817f2f5b5",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "coastal-campfire",
+      "path": "assets/coastal-campfire.png",
+      "bytes": 769494,
+      "sha256": "f560ddc2a1cd1fc7058ad600e5d9611a46bd84982602443f00c444e78f23c4ba",
+      "runtimePath": "runtime-assets/coastal-campfire.webp",
+      "runtimeBytes": 486082,
+      "runtimeSha256": "974fe2d4174e1cc48548062056bb16a334ade57f21268795f960ff5da17c6a1e",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "coastal-firewood",
+      "path": "assets/coastal-firewood.png",
+      "bytes": 1124782,
+      "sha256": "0f416c6fbb3ec11b0b65d7087e2bdc12dd166580a6acbade2a68586daa2810f2",
+      "runtimePath": "runtime-assets/coastal-firewood.webp",
+      "runtimeBytes": 740502,
+      "runtimeSha256": "e98edd0f0f2a7243cee5f644fe67623596307878bfc40f8ccdefbfa2a5e0b5e7",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "coastal-masonry-blocks",
+      "path": "assets/coastal-masonry-blocks.png",
+      "bytes": 1713372,
+      "sha256": "590cf67fa58b3c30f597c23894fff9bef141af9fd05e00a1ca4a9dafd14cb22f",
+      "runtimePath": "runtime-assets/coastal-masonry-blocks.webp",
+      "runtimeBytes": 690636,
+      "runtimeSha256": "71f059a57ae559ca6f7901063573ff5e5ec0337b25bc0214582d17ea24d6cec6",
       "visiblePixelsPreserved": true
     },
     {
@@ -1231,6 +1461,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "extraction-cockpit-overlay",
+      "path": "assets/extraction-cockpit-overlay.png",
+      "bytes": 361588,
+      "sha256": "72506ef724c6ac11f1043add754a0cd172736de2511221049aeae6b901e14abf",
+      "runtimePath": "runtime-assets/extraction-cockpit-overlay.webp",
+      "runtimeBytes": 208038,
+      "runtimeSha256": "81ff7acb516a8bb4708527069ef8df651d0cf8c7521462152580d5c911263e79",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "extraction-pilot",
       "path": "assets/extraction-pilot.png",
       "bytes": 1932664,
@@ -1461,6 +1701,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "impact-sparks",
+      "path": "assets/impact-sparks.png",
+      "bytes": 1144597,
+      "sha256": "481b4c957b5b537f204eee667cde207cf1e9b58c435205ee656cca9c671afbb3",
+      "runtimePath": "runtime-assets/impact-sparks.webp",
+      "runtimeBytes": 274974,
+      "runtimeSha256": "e002e6fc5d34328f64a9543f6a21025e4f8a2427806fcc9d640d5578852406be",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "insertion-canopy-background",
       "path": "assets/insertion-canopy-background.png",
       "bytes": 1854457,
@@ -1478,6 +1728,46 @@
       "runtimePath": "runtime-assets/insertion-cassette-player.webp",
       "runtimeBytes": 1453010,
       "runtimeSha256": "2c97e1fbf639df88654c0b77712376ce81baa787293ccaca1e56468ee938bc94",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "insertion-cockpit-background",
+      "path": "assets/insertion-cockpit-background.png",
+      "bytes": 1755276,
+      "sha256": "566abee243e354f8c63dd9ab318ee4ed5cf5a61cccd9245ab46ca7cf53f0c220",
+      "runtimePath": "runtime-assets/insertion-cockpit-background.webp",
+      "runtimeBytes": 1214852,
+      "runtimeSha256": "8ed68fdb41c88c747082d5c0ab6947b44b318051df8740fd88bf4a6fcde679c6",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "insertion-door-background",
+      "path": "assets/insertion-door-background.png",
+      "bytes": 1966632,
+      "sha256": "81ed998b523528a042b33f561c7b5f47a86ca33f5f1f116244d99773bde3321c",
+      "runtimePath": "runtime-assets/insertion-door-background.webp",
+      "runtimeBytes": 1414472,
+      "runtimeSha256": "613c206f2022c91d9678b37dce22578ec1f26546def4f3a7c17edf6ab7d8e6ed",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "insertion-door-gunner",
+      "path": "assets/insertion-door-gunner.png",
+      "bytes": 1333625,
+      "sha256": "46b5302029b63bb9bcdd1d05df8535bdf8b1bd336b2feb7cbe973ba2d964e181",
+      "runtimePath": "runtime-assets/insertion-door-gunner.webp",
+      "runtimeBytes": 584298,
+      "runtimeSha256": "1d57ab95b217c6a0af934d481b8fe6f581ab7560eb1776d88bb464e21f8669f3",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "insertion-pilot-back",
+      "path": "assets/insertion-pilot-back.png",
+      "bytes": 1362748,
+      "sha256": "509e927e519ada7ffb9b44202f6c1853d9287882bee6ce857af2191d53384a3b",
+      "runtimePath": "runtime-assets/insertion-pilot-back.webp",
+      "runtimeBytes": 803512,
+      "runtimeSha256": "41844a039c3db9c56c09e59e2c355bea970a7649929ee574e6d290c9ad841cdb",
       "visiblePixelsPreserved": true
     },
     {
@@ -1591,6 +1881,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "military-ground-crew",
+      "path": "assets/military-ground-crew.png",
+      "bytes": 1520171,
+      "sha256": "8fcc0666f80464184afb919c869a317b94c855e1cc621151553d109b10a7bf42",
+      "runtimePath": "runtime-assets/military-ground-crew.webp",
+      "runtimeBytes": 543934,
+      "runtimeSha256": "e7c2993bb9c03fbc5a321e7555b3d0ca59a5b4a6061e1a552edcb9179a6bd6f7",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "military-jeep",
       "path": "assets/military-jeep.png",
       "bytes": 2347203,
@@ -1608,6 +1908,16 @@
       "runtimePath": "runtime-assets/mud-bank.webp",
       "runtimeBytes": 1710012,
       "runtimeSha256": "2186d06a9653d4e2f34a00b88c6f48040308251dff5e440317ae6760d965ad70",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "night-impact-fire",
+      "path": "assets/night-impact-fire.png",
+      "bytes": 1398190,
+      "sha256": "97179369f51cdf645cd046d5e92c8f6b16ac53995580408f144263b1f235ff94",
+      "runtimePath": "runtime-assets/night-impact-fire.webp",
+      "runtimeBytes": 940578,
+      "runtimeSha256": "e64a96bfb6a6db63936e881ebb595c54265902197ec9783cbe1cfda04499f215",
       "visiblePixelsPreserved": true
     },
     {
@@ -1741,6 +2051,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "rotor-dust",
+      "path": "assets/rotor-dust.png",
+      "bytes": 1436975,
+      "sha256": "98ac383f514c7e4e25784aa0ffe7f75a6f3161a0e998bf13b98c4cbeb8970d79",
+      "runtimePath": "runtime-assets/rotor-dust.webp",
+      "runtimeBytes": 868828,
+      "runtimeSha256": "5cee34f2061b6119b3ac268227e30f503157d6d00ba3c2e80dea3129bb8feb58",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "sandbag-barricade",
       "path": "assets/sandbag-barricade.png",
       "bytes": 2528547,
@@ -1798,6 +2118,16 @@
       "runtimePath": "runtime-assets/waterfall-background.webp",
       "runtimeBytes": 1825820,
       "runtimeSha256": "36b66b1df74e8ab31f8e4562262d3bb1ba1f81d4b9da6f32e1103a9f2baf0df5",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "waterfall-spray",
+      "path": "assets/waterfall-spray.png",
+      "bytes": 1446752,
+      "sha256": "ad853a1ddbf4219c3cc567fca2d67f5c7fa1d6bb233ad47a36e85e6d9fa24188",
+      "runtimePath": "runtime-assets/waterfall-spray.webp",
+      "runtimeBytes": 891338,
+      "runtimeSha256": "b26e774bf114babc9d4def707fec14166adf689c2c0d8b25ff148e45c8d5687a",
       "visiblePixelsPreserved": true
     }
   ]

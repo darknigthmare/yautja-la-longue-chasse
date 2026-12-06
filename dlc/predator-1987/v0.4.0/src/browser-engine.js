@@ -7,7 +7,7 @@ const SPRITES=Art.createSpriteBank(artManifest,window.__PREDATOR_ART_SOURCES__||
 SPRITES.ready.then(()=>{window.__PREDATOR_ART_STATUS__=SPRITES.summary();document.body.dataset.artReady='true';});
 const drawnAssets=new Set(),drawnSprites=[],drawnLinks=[];
 let canopyBarkPattern=null;
-function currentArtPlan(){return Art.sceneArtPlan(loc()||{},chapter()||{},{stepIndex:S.stepIndex,stepElapsed:S.stepElapsed,cinematic:S.cinematic?.id,cinematicElapsed:S.cinematic?.elapsed||0,netCaptured:S.netCaptured});}
+function currentArtPlan(){return Art.sceneArtPlan(loc()||{},chapter()||{},{stepIndex:S.stepIndex,stepElapsed:S.stepElapsed,cinematic:S.cinematic?.id,cinematicElapsed:S.cinematic?.elapsed||0,netCaptured:S.netCaptured,hasAsset:id=>!!SPRITES.get(id)});}
 function sprite(id,x,y,height,options={}){
  const entry=SPRITES.get(id);if(!entry)return false;
  const rect=options.sourceRect||Art.spriteRect(entry),pixelScale=options.referenceHeight?height/options.referenceHeight:null;
@@ -24,10 +24,10 @@ function sprite(id,x,y,height,options={}){
   ...(options.sequence?{sequence:options.sequence,frameIndex:options.frameIndex,sourceRect:{...rect},contact:{...options.anchor}}:{})});return true;
 }
 function drawSceneBackdrop(w,h){
- const plan=currentArtPlan(),entry=SPRITES.get(plan.background);
- if(!entry)return false;
- const rect=Art.spriteRect(entry),scale=Math.max(w/rect.width,h/rect.height),width=rect.width*scale,height=rect.height*scale;
- ctx.drawImage(entry.image,rect.x,rect.y,rect.width,rect.height,(w-width)/2,(h-height)/2,width,height);
+ const plan=currentArtPlan(),pose=sceneBackdropGeometry(plan.background,w,h);
+ if(!pose)return false;
+ const {entry,rect,width,height}=pose;
+ ctx.drawImage(entry.image,rect.x,rect.y,rect.width,rect.height,pose.x-width/2,pose.y-height,width,height);
  drawnAssets.add(plan.background);return true;
 }
 function hasCanopyActor(){
@@ -60,6 +60,11 @@ function drawCanopySupport(w,hasBackdrop){
  }
  ctx.restore();
 }
+function sceneBackdropGeometry(id,w=canvas.width,h=canvas.height){
+ const entry=SPRITES.get(id);if(!entry)return null;
+ const rect=Art.spriteRect(entry),scale=Math.max(w/rect.width,h/rect.height),width=rect.width*scale,height=rect.height*scale;
+ return {entry,rect,x:w/2,y:(h+height)/2,width,height,rotation:0};
+}
 function scenePropGeometry(placement,entry,plan=null,seen=new Set()){
  if(seen.has(placement))return null;seen.add(placement);
  const rect=Art.spriteRect(entry),width=placement.width||placement.height*rect.width/rect.height,height=width*rect.height/rect.width;
@@ -68,13 +73,15 @@ function scenePropGeometry(placement,entry,plan=null,seen=new Set()){
  const lowestCorner=Math.abs(width*Math.sin(rotation)/2)+Math.max(0,-height*Math.cos(rotation));
  let x=placement.screenSpace?placement.x:worldX(placement.x),y=Number.isFinite(placement.groundY)?placement.groundY-lowestCorner:placement.y;
  if(placement.canopyHang)y=canopySurfaceY(x)+12+height;
+ if(placement.groundContact){
+  const selfX=(placement.groundContact.u-.5)*width,selfY=(placement.groundContact.v-1)*height;
+  x-=selfX*Math.cos(rotation)-selfY*Math.sin(rotation);
+  y-=selfX*Math.sin(rotation)+selfY*Math.cos(rotation);
+ }
  if(placement.attachment){
   const anchor=placement.attachment;let support;
   if(anchor.background&&anchor.asset===plan?.background){
-   const background=SPRITES.get(plan.background);if(!background)return null;
-   const bounds=Art.spriteRect(background),cover=Math.max(canvas.width/bounds.width,canvas.height/bounds.height);
-   const w=bounds.width*cover,h=bounds.height*cover;
-   support={x:canvas.width/2,y:(canvas.height+h)/2,width:w,height:h,rotation:0};
+   support=sceneBackdropGeometry(plan.background);if(!support)return null;
   }else{
    const parent=plan?.props.find(prop=>prop.asset===anchor.asset),parentEntry=parent&&SPRITES.get(parent.asset);
    if(!parent||!Art.mayRenderSceneProp(parentEntry?.asset,parent))return null;
@@ -113,20 +120,31 @@ function drawSceneLinks(plan){
   ctx.restore();drawnLinks.push({id:link.id,from:{...from},to:{...to},kind:link.kind});
  }
 }
-function drawSceneProps(){
+function drawSceneProps(foreground=false){
  const plan=currentArtPlan();let count=0;
- for(const placement of plan.props){if(placement.depth==='detail')continue;const entry=SPRITES.get(placement.asset);if(!Art.mayRenderSceneProp(entry?.asset,placement))continue;
+ for(const placement of plan.props){if(placement.depth==='detail'||(placement.depth==='foreground')!==foreground)continue;const entry=SPRITES.get(placement.asset);if(!Art.mayRenderSceneProp(entry?.asset,placement))continue;
  const pose=scenePropGeometry(placement,entry,plan);if(!pose)continue;count++;const {x,width}=pose;
  const margin=placement.rotation?Math.max(width,pose.height):width/2;
  if(x+margin<0||x-margin>canvas.width)continue;
+ const clipped=Number.isFinite(placement.waterline)||placement.clipToBackground;
+ if(clipped)ctx.save();
+ if(placement.clipToBackground){
+  const background=sceneBackdropGeometry(plan.background);
+  if(!background){ctx.restore();continue;}
+  ctx.beginPath();
+  placement.clipToBackground.forEach(([u,v],index)=>{
+   const px=background.x+(u-.5)*background.width,py=background.y+(v-1)*background.height;
+   if(index===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  });ctx.closePath();ctx.clip();
+ }
  if(Number.isFinite(placement.waterline)){
   const waterY=pose.y-pose.height*(1-Math.max(0,Math.min(1,placement.waterline)));
-  ctx.save();ctx.beginPath();ctx.rect(0,0,canvas.width,waterY);ctx.clip();
+  ctx.beginPath();ctx.rect(0,0,canvas.width,waterY);ctx.clip();
  }
- sprite(placement.asset,x,pose.y,pose.height,{width,rotation:placement.rotation,layer:placement.depth});
- if(Number.isFinite(placement.waterline))ctx.restore();
+ sprite(placement.asset,x,pose.y,pose.height,{width,rotation:placement.rotation,alpha:placement.alpha,flip:placement.flip,layer:placement.depth});
+ if(clipped)ctx.restore();
  }
- drawSceneLinks(plan);
+ if(!foreground)drawSceneLinks(plan);
  return count;
 }
 function drawSceneDetails(){
@@ -159,7 +177,22 @@ function drawCharacterSprite(kind,x,y,scale,options={}){
    if(drawn)return true;
   }
   if(kind==='dutch'&&chapter()?.id==='H13'&&S.stepIndex===1&&sprite('dutch-bank-crawl',x,y+20*scale,73*scale,options))return true;
-  if(sprite(id,x,y+20*scale,(kind==='jungle-hunter'?175:145)*scale,options))return true;
+  if(sprite(id,x,y+20*scale,(kind==='jungle-hunter'?175:145)*scale,options)){
+   // The wet-cloak fault is a small still patch on the existing mask, torso and
+   // forearm, not a second body or an invented articulated animation cycle.
+   if(kind==='jungle-hunter'&&chapter()?.id==='P10'&&S.stepIndex===2){
+    const entry=SPRITES.get(id);
+    if(entry){
+     const rect=Art.spriteRect(entry),height=175*scale,width=height*rect.width/rect.height,feet=y+20*scale,facing=options.flip?-1:1;
+     for(const [u,v,size] of [[.58947,.12152,22],[.50175,.34684,32],[.77895,.41266,24]]){
+      const effectHeight=size*scale;
+      sprite('cloak-malfunction-arcs',x+facing*(u-.5)*width,feet+(v-1)*height+effectHeight/2,effectHeight,
+       {alpha:.62+.16*Math.sin((S.stepElapsed||0)*3),flip:options.flip,layer:'actor-effect'});
+     }
+    }
+   }
+   return true;
+  }
  }
  return false;
 }
@@ -187,6 +220,7 @@ function beginCinematicFor(event,stepIndex=null){
  if(S.demo)return false;
  const definition=(D.cinematics||[]).find(item=>item.trigger.event===event&&item.trigger.chapters.includes(chapter()?.id)&&(item.trigger.stepIndex===undefined||item.trigger.stepIndex===stepIndex));
  if(!definition)return false;
+ if(definition.requiredArt?.some(id=>!SPRITES.get(id)))return false;
  S.cinematic={id:definition.id,seconds:definition.seconds,elapsed:0,title:definition.title,description:definition.description};
   keys.clear();S.moving=false;S.effects=[];toastTimer=0;els.toast.classList.remove('show');els.chapter.classList.add('hidden');
  document.body.dataset.cinematic=definition.id;updateHud();return true;
@@ -260,7 +294,7 @@ function faceTarget(target){if(target&&target.x!==S.x)S.facing=target.x<S.x?-1:1
 function primaryAttack(){if(chapter()?.peaceful){showToast('Le détachement rejoint son briefing.');return}if(S.campaignId==='human'){if(S.ammo<=0){showToast('Chargeur vide');return}S.ammo--;const t=nearestTarget(760);faceTarget(t);S.effects.push({x:S.x+80*S.facing,type:'muzzle',t:.15});if(t){damageActor(t,1,'bullet')}}else{const t=nearestTarget(105);faceTarget(t);S.effects.push({x:S.x+55*S.facing,type:'slash',t:.25});if(t){const st=currentStep();if((st?.type==='meleeTarget'&&st.target===t.id)||t.kind==='guerrilla'){damageActor(t,99,'melee');if(st?.target===t.id&&!S.targetsHit.includes(t.id))S.targetsHit.push(t.id)}else if(t.id==='dutch'&&chapter().id==='P12'){showToast('Dutch esquive : le duel doit suivre le beat canonique');S.targetsHit.push('dutch')}else showToast('Cible non autorisée par la séquence canonique');}}updateHud();advanceStep();}
 function secondaryAttack(){if(S.campaignId==='predator'&&chapter()?.id==='P12'&&S.stepIndex>=3){showToast('Le plasmacaster a été retiré pour le duel.');return}if(chapter()?.peaceful){showToast('Le détachement rejoint son briefing.');return}if(S.campaignId==='human'){if(S.ammo<3){showToast('Pas assez de munition secondaire');return}S.ammo-=3;faceTarget(nearestTarget(360));S.effects.push({x:S.x+120*S.facing,type:'blast',t:.45});for(const t of [...S.enemies].filter(a=>a.alive&&Math.abs(a.x-S.x)<360))damageActor(t,2,'grenade');}
  else{if(S.energy<18){showToast('Énergie insuffisante');return}S.energy-=18;const t=nearestTarget(900);faceTarget(t);S.effects.push({x:S.x+100*S.facing,type:'plasma',t:.35});if(t){const st=currentStep();if(st?.type==='plasmaTarget'&&st.target===t.id){if(st.nonLethal){t.wounded=true;S.effects.push({x:t.x,type:'plasmaHit',t:.4});showToast((charById(t.id)?.name||t.id)+' est blessé : le duel continue à courte portée.');}else damageActor(t,99,'plasma');if(!S.targetsHit.includes(t.id))S.targetsHit.push(t.id)}else if(t.id==='dutch'&&chapter().id==='P12'){S.targetsHit.push('dutch');showToast('Impact canonique : Dutch reste en vie pour le duel');}else showToast('Le code de la chasse bloque ce tir à ce stade');}}updateHud();advanceStep();}
-function damageActor(t,amount,kind){if(S.campaignId==='predator'&&chapter()?.id==='P12'&&t.id==='dutch'){t.hp=Math.max(1,t.hp);t.alive=true;showToast('Dutch survit à cet échange; le duel continue.');return}t.hp-=amount;if(t.boss&&S.campaignId==='human'){S.bossHits++;t.hp=Math.max(t.hp,1);showToast('Le chasseur est touché, mais le duel continue');return}if(t.hp<=0){t.alive=false;if(t.kind==='guerrilla'){S.kills++;showToast(`Hostile neutralisé · ${S.kills}`)}else {showToast(`${charById(t.id)?.name||t.id} · résultat canonique verrouillé`);if(S.campaignId==='predator'&&TROPHY_TARGETS.has(t.id)&&!progress.trophies.includes(t.id)){progress.trophies.push(t.id);S.trophiesThisRun.push(t.id);saveProgress();showToast('Trophée de chasse enregistré · '+(charById(t.id)?.name||t.id));}}}S.effects.push({x:t.x,type:kind==='plasma'?'plasmaHit':'hit',t:.4});}
+function damageActor(t,amount,kind){if(S.campaignId==='predator'&&chapter()?.id==='P12'&&t.id==='dutch'){t.hp=Math.max(1,t.hp);t.alive=true;if(kind==='plasma')S.effects.push({x:t.x,y:(t.lane===1?550:575)-75,type:'plasmaHit',t:.4});showToast('Dutch survit à cet échange; le duel continue.');return}t.hp-=amount;if(t.boss&&S.campaignId==='human'){S.bossHits++;t.hp=Math.max(t.hp,1);showToast('Le chasseur est touché, mais le duel continue');return}if(t.hp<=0){t.alive=false;if(t.kind==='guerrilla'){S.kills++;showToast(`Hostile neutralisé · ${S.kills}`)}else {showToast(`${charById(t.id)?.name||t.id} · résultat canonique verrouillé`);if(S.campaignId==='predator'&&TROPHY_TARGETS.has(t.id)&&!progress.trophies.includes(t.id)){progress.trophies.push(t.id);S.trophiesThisRun.push(t.id);saveProgress();showToast('Trophée de chasse enregistré · '+(charById(t.id)?.name||t.id));}}}S.effects.push({x:t.x,type:kind==='plasma'?'plasmaHit':'hit',t:.4});}
 function update(dt){
  S.moving=false;
  if(updateCinematic(dt))return;
@@ -305,10 +339,11 @@ function update(dt){
 function updateEnemies(dt){for(const e of S.enemies){if(!e.alive)continue;const dist=S.x-e.x;if(Math.abs(dist)<540){e.cool-=dt;if(e.cool<=0){e.cool=1.5+Math.random()*1.2;if(!S.cloak&&S.damageCooldown<=0){S.hp-=4;S.hpLost+=4;S.damageCooldown=.35;S.effects.push({x:S.x,type:'hit',t:.25});if(S.hp<=0){S.hp=100;S.x=Math.max(120,S.x-350);showToast('Reprise au dernier segment canonique')}}}if(Math.abs(dist)>170)e.x+=Math.sign(dist)*35*dt;}}
  if(S.campaignId==='human'&&S.chapter.boss){const p=S.targets.find(t=>t.id==='jungle-hunter');if(p){p.x=S.x+420+Math.sin(performance.now()/700)*150;p.lane=Math.sin(performance.now()/900)>0?1:0;}}
 }
-function draw(){drawnAssets.clear();drawnSprites.length=0;drawnLinks.length=0;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);drawBackground(w,h);if(S.cinematic){drawCinematic(w,h);document.body.dataset.drawnAssets=[...drawnAssets].join(',');return}if(S.mode==='menu'||S.mode==='gallery'){drawMenuBackdrop(w,h);return}drawWorld(w,h);drawMarkers();drawActors();drawEffects();drawSceneDetails();if(S.thermal)drawThermalOverlay(w,h);document.body.dataset.drawnAssets=[...drawnAssets].join(',');}
+function draw(){drawnAssets.clear();drawnSprites.length=0;drawnLinks.length=0;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);drawBackground(w,h);if(S.cinematic){drawCinematic(w,h);document.body.dataset.drawnAssets=[...drawnAssets].join(',');return}if(S.mode==='menu'||S.mode==='gallery'){drawMenuBackdrop(w,h);return}drawWorld(w,h);drawMarkers();drawActors();drawEffects();drawSceneProps(true);drawSceneDetails();if(S.thermal)drawThermalOverlay(w,h);document.body.dataset.drawnAssets=[...drawnAssets].join(',');}
 function drawBackground(w,h){const t=S.location?.theme||'jungle',c=themeColors[t]||themeColors.jungle;const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);drawSceneBackdrop(w,h);}
 function drawCinematic(w,h){
  drawSceneProps();
+ drawSceneProps(true);
  if(S.cinematic.id==='orbital-prologue'&&S.cinematic.elapsed>2.1){
   // The distant entry is a light trace only; no unseen capsule hull is supplied.
   const phase=Math.min(1,(S.cinematic.elapsed-2.1)/2.7),x=770-315*phase,y=455-260*phase;
@@ -383,7 +418,24 @@ function drawActors(){
 function drawHuman(x,y,s,color,kind,facing=1,motion=null){if(drawCharacterSprite(kind,x,y,s,{flip:facing<0,motion}))return;ctx.save();ctx.translate(x,y);ctx.scale(facing*s,s);ctx.fillStyle=color;ctx.strokeStyle='#121814';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-105,18,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillRect(-18,-86,36,64);ctx.fillStyle='#263129';ctx.fillRect(-22,-77,44,20);ctx.strokeStyle=color;ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-12,-25);ctx.lineTo(-18,20);ctx.moveTo(12,-25);ctx.lineTo(20,20);ctx.stroke();ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-18,-76);ctx.lineTo(-42,-34);ctx.moveTo(18,-76);ctx.lineTo(44,-45);ctx.stroke();ctx.fillStyle='#151b18';if(chapter()?.costume!=='civilian')ctx.fillRect(20,-53,65,8);if(kind==='blain'&&chapter()?.costume!=='civilian'){ctx.fillRect(15,-49,90,16);ctx.fillRect(-28,-100,56,7)}if(kind==='billy'&&chapter()?.costume!=='civilian'){ctx.fillRect(-30,-128,60,7)}if(kind==='mac'&&chapter()?.costume!=='civilian'){ctx.fillRect(12,-56,85,10)}if(kind==='dutch'&&chapter()?.costume!=='civilian'){ctx.fillStyle='#31372b';ctx.fillRect(-22,-92,44,66)}ctx.restore();}
 function drawPredator(x,y,s,cloak,thermal,facing=1,motion=null){if(drawCharacterSprite('jungle-hunter',x,y,s,{alpha:cloak?.28:1,flip:facing<0,motion}))return;ctx.save();ctx.translate(x,y);ctx.scale(facing*s,s);ctx.globalAlpha=cloak?.28:1;ctx.strokeStyle=cloak?'#b4e4d0':'#1c281e';ctx.lineWidth=3;ctx.fillStyle=thermal?'#ff733b':'#6f7957';ctx.beginPath();ctx.arc(0,-112,24,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=thermal?'#ffe566':'#707664';ctx.beginPath();ctx.moveTo(-22,-118);ctx.lineTo(20,-126);ctx.lineTo(23,-100);ctx.lineTo(-20,-98);ctx.closePath();ctx.fill();for(let i=0;i<9;i++){ctx.strokeStyle=thermal?'#d44c32':'#2a3025';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-18+i*5,-103);ctx.quadraticCurveTo(-45+i*10,-70,-25+i*7,-42);ctx.stroke()}ctx.fillStyle=thermal?'#ff5b37':'#676c54';ctx.fillRect(-24,-88,48,72);ctx.strokeStyle='#283328';ctx.lineWidth=5;for(let i=-18;i<=18;i+=9){ctx.beginPath();ctx.moveTo(i,-84);ctx.lineTo(-i, -18);ctx.stroke()}ctx.fillStyle='#60654c';ctx.fillRect(-32,-80,18,38);ctx.fillStyle='#3a4237';ctx.fillRect(14,-78,24,45);ctx.fillRect(22,-100,24,14);ctx.fillRect(38,-108,40,9);ctx.strokeStyle=thermal?'#ff8a4f':'#6f7957';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(-13,-22);ctx.lineTo(-22,27);ctx.moveTo(14,-22);ctx.lineTo(24,27);ctx.stroke();ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-22,-70);ctx.lineTo(-50,-34);ctx.moveTo(22,-70);ctx.lineTo(53,-38);ctx.stroke();ctx.strokeStyle='#b8bec2';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(50,-40);ctx.lineTo(87,-49);ctx.moveTo(50,-35);ctx.lineTo(86,-36);ctx.stroke();ctx.restore();}
 function drawMarkers(){if(S.review||isHelicopterScene())return;const intel=loc()?.fieldIntel;if(intel&&!S.intelTaken){const ix=worldX(intel.x);if(ix>-40&&ix<canvas.width+40){ctx.save();ctx.fillStyle='#79d39c';ctx.fillRect(ix-7,laneY(0)-72,14,18);ctx.fillStyle='#d9f5e5';ctx.font='10px sans-serif';ctx.fillText('DOSSIER',ix-24,laneY(0)-82);ctx.restore();}}const st=currentStep();if(!st||S.demo)return;if(st.x){const x=worldX(st.x);if(x>-50&&x<canvas.width+50){ctx.save();ctx.strokeStyle='#e2bd67';ctx.fillStyle='#e2bd67';ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(x,150);ctx.lineTo(x,575);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x-9,162);ctx.lineTo(x+9,162);ctx.lineTo(x,180);ctx.fill();ctx.restore();}}}
-function drawEffects(){for(const e of S.effects){const x=worldX(e.x);ctx.save();ctx.globalAlpha=Math.min(1,e.t*3);if(e.type==='muzzle'){ctx.fillStyle='#ffdb6f';ctx.beginPath();ctx.arc(x,480,18,0,Math.PI*2);ctx.fill()}else if(e.type==='plasma'||e.type==='plasmaHit'){ctx.fillStyle='#77fff1';ctx.shadowColor='#62ffff';ctx.shadowBlur=28;ctx.beginPath();ctx.arc(x,440,24,0,Math.PI*2);ctx.fill()}else if(e.type==='blast'){ctx.fillStyle='#ff9d47';ctx.beginPath();ctx.arc(x,480,70,0,Math.PI*2);ctx.fill()}else if(e.type==='trap'){ctx.strokeStyle='#d3c077';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-35,565);ctx.lineTo(x,510);ctx.lineTo(x+35,565);ctx.stroke()}else{ctx.fillStyle='#d04d48';ctx.beginPath();ctx.arc(x,500,20,0,Math.PI*2);ctx.fill()}ctx.restore();}}
+function drawEffects(){
+ for(const e of S.effects){
+  const x=worldX(e.x);ctx.save();ctx.globalAlpha=Math.min(1,e.t*3);
+  if(['H15','P12'].includes(chapter()?.id)&&['plasmaHit','blast'].includes(e.type)){
+   const phase=1-Math.max(0,Math.min(1,e.t/(e.type==='blast'?.45:.4)));
+   let native=false;
+   if(e.type==='blast')native=sprite('night-impact-fire',x,575,150,{layer:'combat-effect'})||native;
+   native=sprite('impact-sparks',x,(e.y??500)+55+phase*16,110,{layer:'combat-effect'})||native;
+   if(native){ctx.restore();continue;}
+  }
+  if(e.type==='muzzle'){ctx.fillStyle='#ffdb6f';ctx.beginPath();ctx.arc(x,480,18,0,Math.PI*2);ctx.fill()}
+  else if(e.type==='plasma'||e.type==='plasmaHit'){ctx.fillStyle='#77fff1';ctx.shadowColor='#62ffff';ctx.shadowBlur=28;ctx.beginPath();ctx.arc(x,e.y??440,24,0,Math.PI*2);ctx.fill()}
+  else if(e.type==='blast'){ctx.fillStyle='#ff9d47';ctx.beginPath();ctx.arc(x,480,70,0,Math.PI*2);ctx.fill()}
+  else if(e.type==='trap'){ctx.strokeStyle='#d3c077';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-35,565);ctx.lineTo(x,510);ctx.lineTo(x+35,565);ctx.stroke()}
+  else{ctx.fillStyle='#d04d48';ctx.beginPath();ctx.arc(x,500,20,0,Math.PI*2);ctx.fill()}
+  ctx.restore();
+ }
+}
 function drawThermalOverlay(w,h){ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle='rgba(38,33,120,.12)';ctx.fillRect(0,0,w,h);const g=ctx.createRadialGradient(w/2,h/2,80,w/2,h/2,500);g.addColorStop(0,'rgba(40,85,180,.06)');g.addColorStop(1,'rgba(180,20,60,.13)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();}
 function setupDemo(){const q=new URLSearchParams(location.search),shot=window.__SHOT__||q.get('shot');if(!shot)return false;const map={ 'human-raid':['human',4,1480,0,false,false], 'human-night':['human',8,1550,0,false,false], 'human-mud':['human',14,1160,0,false,false], 'predator-canopy':['predator',3,1200,1,true,false], 'predator-thermal':['predator',9,1250,1,false,true], 'predator-final':['predator',11,1500,0,false,false]};if(shot==='menu')return false;if(shot==='arrival-beach'||shot==='arrival-base'){startArrival(shot==='arrival-base'?1:0,false);S.x=shot==='arrival-base'?1100:350;S.camera=Math.max(0,S.x-500);S.demo=true;return true;}const v=map[shot];if(!v)return false;startCampaign(v[0],v[1]);S.x=v[2];S.lane=v[3];S.cloak=v[4];S.thermal=v[5];S.demo=true;S.camera=Math.max(0,S.x-500);updateHud();return true;}
 function showChapterSelector(id){const c=D.campaigns.find(x=>x.id===id);const branch=progress[id];els.chapterContent.innerHTML=`<div class="eyebrow">Sélection de campagne</div><h1>${c.title}</h1><p class="lead">${c.subtitle}. Les chapitres déjà terminés restent rejouables. La progression cinématographique n’altère pas le résultat du film.</p><div class="chapterList">${c.chapters.map((ch,i)=>`<button class="chapterPick" data-i="${i}"><strong>${ch.id} · ${ch.title}</strong><small>${locationById(ch.location).name}${branch.completed.includes(ch.id)?' · terminé':''}</small></button>`).join('')}</div><div class="mastery">Trophées Jungle Hunter : ${progress.trophies.length}/6 · Pièges construits : ${Object.values(progress.trapCraft).reduce((a,b)=>a+b,0)}</div><div class="actions"><button class="action" id="backMenu">Retour</button></div>`;els.chapter.classList.remove('hidden');els.menu.classList.add('hidden');els.chapterContent.querySelectorAll('.chapterPick').forEach(b=>b.onclick=()=>{els.chapter.classList.add('hidden');startCampaign(id,Number(b.dataset.i))});document.getElementById('backMenu').onclick=()=>{els.chapter.classList.add('hidden');els.menu.classList.remove('hidden')};}
@@ -412,7 +464,7 @@ function startSceneReview(locationId){
 window.addEventListener('blur',()=>keys.clear());
 for(const b of document.querySelectorAll('[data-campaign]'))b.onclick=()=>showChapterSelector(b.dataset.campaign);
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();if(!e.repeat)onAction(e.code);keys.add(e.code);if(e.code==='Escape'&&S.mode!=='menu')openMenu();});window.addEventListener('keyup',e=>keys.delete(e.code));
-Object.defineProperty(window,'Predator1987ReadOnly',{value:Object.freeze({snapshot(){return {mode:S.mode,prologue:S.prologue,campaignId:S.campaignId,chapterId:S.chapter?.id,locationId:S.location?.id,x:S.x,facing:S.facing,lane:S.lane,camera:S.camera,moving:S.moving,motionDistance:S.motionDistance,insertionShot:isInsertionFlight()?Art.insertionCabinShot(S.stepElapsed).index:null,stepIndex:S.stepIndex,cinematic:S.cinematic?{id:S.cinematic.id,elapsed:S.cinematic.elapsed,seconds:S.cinematic.seconds}:null,netCaptured:S.netCaptured,hp:S.hp,energy:S.energy,medicalTreated:S.medicalTreated,ammo:S.ammo,cloak:S.cloak,thermal:S.thermal,kills:S.kills,targets:S.targets.map(t=>({id:t.id,alive:t.alive,wounded:!!t.wounded})),trophies:[...progress.trophies],intel:[...progress.intel],completedArrival:[...progress.arrival.completed],drawnAssets:[...drawnAssets],drawnSprites:drawnSprites.map(sprite=>({...sprite})),drawnLinks:drawnLinks.map(link=>({...link,from:{...link.from},to:{...link.to}})),art:SPRITES.summary()};}})});
+Object.defineProperty(window,'Predator1987ReadOnly',{value:Object.freeze({snapshot(){return {mode:S.mode,prologue:S.prologue,campaignId:S.campaignId,chapterId:S.chapter?.id,locationId:S.location?.id,x:S.x,facing:S.facing,lane:S.lane,camera:S.camera,moving:S.moving,motionDistance:S.motionDistance,insertionShot:isInsertionFlight()?(currentArtPlan().insertionShot??null):null,insertionView:isInsertionFlight()?currentArtPlan().insertionView:null,stepIndex:S.stepIndex,cinematic:S.cinematic?{id:S.cinematic.id,elapsed:S.cinematic.elapsed,seconds:S.cinematic.seconds}:null,netCaptured:S.netCaptured,hp:S.hp,energy:S.energy,medicalTreated:S.medicalTreated,ammo:S.ammo,cloak:S.cloak,thermal:S.thermal,kills:S.kills,targets:S.targets.map(t=>({id:t.id,alive:t.alive,wounded:!!t.wounded})),trophies:[...progress.trophies],intel:[...progress.intel],completedArrival:[...progress.arrival.completed],drawnAssets:[...drawnAssets],drawnSprites:drawnSprites.map(sprite=>({...sprite})),drawnLinks:drawnLinks.map(link=>({...link,from:{...link.from},to:{...link.to}})),art:SPRITES.summary()};}})});
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame)}
 updateMenuProgress();updateHud();const demo=setupDemo();if(!demo)openMenu();requestAnimationFrame(frame);setTimeout(()=>document.body.setAttribute('data-ready','1'),150);
 })();

@@ -118,7 +118,7 @@ test('the insertion montage uses every seated identity in grounded small groups 
   const expected = [['hawkins', 'dutch'], ['billy'], ['mac', 'blain'], ['dillon', 'poncho']];
   const seen = new Set();
   for (let i = 0; i < 4; i++) {
-    const plan = Art.sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2, stepElapsed: i * 1.5 + .2});
+    const plan = Art.sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2, stepElapsed: i * 1.5 + 1.7});
     assert.equal(plan.insertionShot, i);
     const seated = plan.props.filter(prop => prop.asset.endsWith('-insertion-seated'));
     assert.deepEqual(seated.map(prop => prop.asset), expected[i].map(id => id + '-insertion-seated'));

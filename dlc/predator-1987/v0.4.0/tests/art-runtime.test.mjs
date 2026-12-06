@@ -97,20 +97,24 @@ test('Twin Huey and JetRanger are attached to their own scenes, not substituted'
   assert.equal(interior.background,'briefing-interior-background');
   assert.ok(interior.props.every(x=>!['bell206-jetranger','huey-bell212','canvas-truck','military-jeep'].includes(x.asset)));
   assert.ok(!sceneArtPlan({theme:'jungle'}).props.some(x=>x.asset==='huey-bell212'));
-  assert.equal(sceneArtPlan({theme:'camp'}).props.filter(x=>x.asset==='guerrilla-hut').length, 3);
+  assert.equal(sceneArtPlan({theme:'camp'}).props.filter(x=>x.asset==='guerrilla-hut').length, 2);
   assert.ok(sceneArtPlan({theme:'camp'}).props.some(x=>x.asset==='guerrilla-pickup'));
   assert.ok(sceneArtPlan({theme:'camp'}).props.every(x=>!['canvas-truck','military-jeep'].includes(x.asset)));
 });
 
-test('the insertion flight follows boarding and has its own cabin instead of an exterior helicopter', () => {
+test('the insertion flight passes from the supported cockpit to the separate troop cabin after boarding', () => {
   const boarding = sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 1});
   assert.ok(boarding.props.some(prop => prop.asset === 'huey-bell212'));
-  const flight = sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2});
+  const cockpit = sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2});
+  assert.equal(cockpit.background, 'insertion-cockpit-background');
+  assert.equal(cockpit.insertionView, 'cockpit');
+  assert.ok(cockpit.props.some(prop => prop.asset === 'insertion-pilot-back' && prop.attachment.background));
+  const flight = sceneArtPlan({theme: 'briefing'}, {id: 'H01'}, {stepIndex: 2, stepElapsed: 1.7});
   assert.equal(flight.background, 'helicopter-insertion-background');
   assert.deepEqual(flight.props.filter(prop => prop.attachment).map(prop => prop.asset), ['hawkins-insertion-seated', 'dutch-insertion-seated']);
   assert.ok(flight.props.every(prop => prop.screenSpace && prop.depth === 'cabin'));
   assert.ok(!flight.props.some(prop => prop.asset.includes('extraction')));
-  assert.equal(sceneArtPlan({id: 'L02', theme: 'helicopter'}, {id: 'REVIEW-L02'}).background, flight.background);
+  assert.equal(sceneArtPlan({id: 'L02', theme: 'helicopter'}, {id: 'REVIEW-L02'}).background, cockpit.background);
 });
 
 test('civilian scenery requires an on-screen reference and is never placed in combat themes', () => {
@@ -119,6 +123,33 @@ test('civilian scenery requires an on-screen reference and is never placed in co
   assert.equal(mayRenderSceneProp({ id:'civilian-young',onscreenVerified:true }, civilian), true);
   assert.equal(mayRenderSceneProp({ id:'civilian-young',onscreenVerified:true,runtimeUsage:'gallery-only' }, civilian), false);
   for(const theme of ['camp','jungle','trap','river','night']) assert.ok(sceneArtPlan({theme}).props.every(x=>!x.asset.startsWith('civilian-')));
+});
+
+test('a missing cockpit component preserves the existing cabin view, without an unsupported pilot', () => {
+  for (const missing of ['insertion-cockpit-background', 'insertion-pilot-back']) {
+    const plan = sceneArtPlan({theme: 'briefing'}, {id: 'H01'},
+      {stepIndex: 2, stepElapsed: .3, hasAsset: id => id !== missing});
+    assert.equal(plan.background, 'helicopter-insertion-background');
+    assert.equal(plan.insertionView, 'cabin');
+    assert.equal(plan.insertionShot, 0);
+    assert.ok(plan.props.some(prop => prop.asset === 'dutch-insertion-seated'));
+    assert.ok(!plan.props.some(prop => prop.asset === 'insertion-pilot-back'));
+  }
+});
+
+test('the low watchpost replaces redundant camp structures and preserves the earlier scenery if unavailable', () => {
+  for (const chapterId of ['H05', 'P02']) {
+    const native = sceneArtPlan({theme: 'camp'}, {id: chapterId}, {stepIndex: 0});
+    assert.equal(native.props.filter(prop => prop.asset === 'camp-watchpost').length, 1);
+    assert.equal(native.props.filter(prop => prop.asset === 'guerrilla-hut').length, 2);
+    assert.equal(native.props.filter(prop => prop.asset === 'sandbag-barricade').length, 1);
+    const fallback = sceneArtPlan({theme: 'camp'}, {id: chapterId},
+      {stepIndex: 0, hasAsset: id => !id.startsWith('camp-')});
+    assert.equal(fallback.props.filter(prop => prop.asset === 'guerrilla-hut').length, 3);
+    assert.equal(fallback.props.filter(prop => prop.asset === 'sandbag-barricade').length, 2);
+    assert.ok(!fallback.props.some(prop => ['camp-watchpost', 'camp-footbridge', 'camp-supply-sacks'].includes(prop.asset)));
+  }
+  assert.ok(!sceneArtPlan({theme: 'base'}, {id: 'A02'}).props.some(prop => prop.asset === 'camp-watchpost'));
 });
 
 test('the escaped net replaces the intact net after the escape in both viewpoints', () => {
@@ -284,7 +315,7 @@ test('cinematic plans replace the walking scene instead of mixing its props into
   for (const [cinematic, background, expectedProps] of [
     ['orbital-prologue', 'orbital-earth-background', ['orbital-hunter-ship']],
     ['insertion-rappel', 'insertion-canopy-background', ['huey-bell212', 'commando-rappel']],
-    ['blast-panorama', 'blast-mushroom-background', []],
+    ['blast-panorama', 'blast-mushroom-background', ['extraction-cockpit-overlay']],
     ['camp-office-insert', 'camp-office-background', []],
   ]) {
     const plan = sceneArtPlan({theme: 'camp'}, {id: 'H15'}, {cinematic, cinematicElapsed: 2, stepIndex: 4});

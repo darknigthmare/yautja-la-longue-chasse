@@ -1,0 +1,133 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "id": "camp-watchpost",
+  "asset_id": "camp-watchpost",
+  "created_on": "2026-12-06",
+  "createdAt": "2026-12-06",
+  "continuation": "20261206B",
+  "generator": "image_gen.imagegen",
+  "transparentRequested": true,
+  "transparent_background_requested": true,
+  "prompt": "Create ONE transparent-background environment prop for a realistic 2D side-scrolling jungle action game, matching the weathered painterly realism, muted colors, small-scale readability and surface detail of the attached existing guerrilla-hut sprite. The film frames are geometry/material references only. Depict the squat elevated rectangular camp guard post seen in frame 120, supported by frame 170: a broad low square platform with a coarse dark brown woven-wattle facing around a rough gray masonry core and a waist-height parapet of three irregular stacked courses of faded gray-beige sandbags. Rope bindings, rough timber edge beams, sagging woven reeds, and sun-worn burlap should remain restrained and practical. Show its front and a little right side in a shallow side-on game view, with the top sandbags visible, with minimal perspective. It is a squat fortified position, not a tall stilt tower: no tall stilts, no roof, no ladder, no decorative fortress geometry. Remove every person, weapon, explosion, tree, foliage foreground and landscape. Reconstruct only the small obscured lower edges conservatively. Entire complete freestanding prop on TRUE transparent alpha; no ground patch, no baked rectangular scenery, no labels, no border, no UI. Clean readable silhouette, natural daylight, no dramatic colored lighting. Landscape canvas; leave at least 6 percent transparent clearance on every side and preserve all sandbag edges and bottom supports. A single native sprite, not a sprite sheet, not a collage.",
+  "reference_images": [
+    "predator1-bluray-120.jpg",
+    "predator1-bluray-170.jpg",
+    "guerrilla-hut.png"
+  ],
+  "references": [
+    {
+      "file": "predator1-bluray-120.jpg",
+      "role": "film-frame-object-or-material-reference",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-120.jpg",
+      "sha256": "a637b0b5cc94fb3a5ac6b6759288f1ba6be40caa06a4a6b65f8f26c46033a9a8"
+    },
+    {
+      "file": "predator1-bluray-170.jpg",
+      "role": "film-frame-object-or-material-reference",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-170.jpg",
+      "sha256": "8a8207d2d6292867392a846dcc2b072cfd0b33f5b3db847846c56f2e54dd9a19"
+    },
+    {
+      "file": "guerrilla-hut.png",
+      "role": "existing-dlc-art-direction-reference",
+      "repositoryPath": "dlc/predator-1987/v0.4.0/assets/guerrilla-hut.png",
+      "sha256": "63a32174e5505843d9dac1750fe1af132b7d4f50202333656df5f187900b7449"
+    }
+  ],
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-120.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-170.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-120.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-170.jpg"
+  ],
+  "generatedSourceBasename": "exec-32863434-54aa-427a-aa3a-8cc2b67577c8.png",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-32863434-54aa-427a-aa3a-8cc2b67577c8.png",
+  "file": "assets/camp-watchpost.png",
+  "output": "assets/camp-watchpost.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "sha256": "18975dd0d1299458db4a553f0cc729658fce052468f1f4804f55609bf66d4079",
+  "width": 1713,
+  "height": 918,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 85,
+    "y": 135,
+    "width": 1530,
+    "height": 701
+  },
+  "frames": 1,
+  "pixelEdits": [],
+  "humanValidated": false,
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "status": "generated-candidate",
+  "reviewStatus": "reference-guided-candidate",
+  "limitations": [
+    "Les plans 120 et 170 attestent un poste bas ceint de sacs de sable, avec soubassement tressé ; ils ne révèlent pas intégralement ses faces ni ses fondations.",
+    "La vue latérale, les arêtes basses, le détail des blocs maçonnés et certains liens de corde sont reconstruits pour le jeu ; aucune fidélité géométrique 1:1 n'est certifiée.",
+    "Le poste est livré sans gardes, armes ou explosion. Il ne représente ni une tour haute sur pilotis, ni un deuxième bunker distinct.",
+    "Les faibles franges alpha natives peuvent atteindre le bord du canevas ; la silhouette au seuil alpha>16 garde une marge. Aucun nettoyage de pixels n'a été appliqué."
+  ],
+  "inferences": [
+    "Les plans 120 et 170 attestent un poste bas ceint de sacs de sable, avec soubassement tressé ; ils ne révèlent pas intégralement ses faces ni ses fondations.",
+    "La vue latérale, les arêtes basses, le détail des blocs maçonnés et certains liens de corde sont reconstruits pour le jeu ; aucune fidélité géométrique 1:1 n'est certifiée.",
+    "Le poste est livré sans gardes, armes ou explosion. Il ne représente ni une tour haute sur pilotis, ni un deuxième bunker distinct.",
+    "Les faibles franges alpha natives peuvent atteindre le bord du canevas ; la silhouette au seuil alpha>16 garde une marge. Aucun nettoyage de pixels n'a été appliqué."
+  ],
+  "suggestedIntegration": {
+    "filmScenes": [
+      "p87_08_camp_recon",
+      "p87_09_camp_assault"
+    ],
+    "type": "environment-prop",
+    "layer": "middle-ground",
+    "anchor": "bottom-center-visible-bounds",
+    "candidateConcepts": [
+      "wood_watchpost",
+      "guard_bunker"
+    ],
+    "relationship": "reference-guided shared squat guard position; do not imply two distinct film structures",
+    "visibleBottomCenterPx": [
+      850.0,
+      836
+    ]
+  },
+  "file_verification": {
+    "id": "camp-watchpost",
+    "pixelSize": [
+      1713,
+      918
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      85,
+      135,
+      1615,
+      836
+    ],
+    "rawAlphaBBox": [
+      0,
+      0,
+      1701,
+      910
+    ],
+    "sha256": "18975dd0d1299458db4a553f0cc729658fce052468f1f4804f55609bf66d4079",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": false,
+    "visibleContentHasClearMarginAtAlphaGt16": true,
+    "transparentPixelCount": 581177,
+    "nearTransparentPixelCountAlpha1To16": 17094,
+    "semiTransparentPixelCountAlpha1To254": 990874,
+    "opaquePixelCountAlpha255": 483,
+    "canvasEdgeBehavior": "Weak native alpha fringes may reach the canvas edge; all content above alpha16 has a clear margin. No pixel cleanup."
+  }
+}
