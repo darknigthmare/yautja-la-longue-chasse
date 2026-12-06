@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "alphaCutoff": 16,
+  "artStatus": "generated-unvalidated",
+  "playableMountedRig": false,
+  "registrationStatus": "source-space-only-not-mounted-rig",
+  "notes": [
+    "Les silhouettes et pièces sont extraites de planches déjà générées, sans peinture ni reconstruction supplémentaire.",
+    "Les pivots sont des repères dans les PNG exportés. Les études ont des poses et des échelles différentes : ces repères ne constituent pas un rig de monture jouable.",
+    "Les deux figures montées restent des vues complètes ; elles ne sont pas comptées comme de nouvelles pièces d’équipement.",
+    "Le nettoyage alpha et l’isolation utilisent le même extracteur que les autres variantes. Les pixels RGB retenus conservent les valeurs de la planche."
+  ],
+  "mounts": [
+    {
+      "variantId": "series02-rhino-rider",
+      "name": "Rhinocéros blindé",
+      "source": "series02-rhino-rider-mount-kit.png",
+      "fidelityNote": "Corps massif gris, longue corne et bardage blanc repris de la référence. Le côté opposé et les volumes cachés sont reconstruits ; la validation artistique 1:1 reste ouverte.",
+      "parts": [
+        {
+          "role": "mounted-study",
+          "kind": "complete-study",
+          "name": "Cavalier sur rhinocéros — vue complète",
+          "rect": [
+            4,
+            18,
+            577,
+            945
+          ],
+          "pivotSource": [
+            296,
+            940
+          ],
+          "pivotKind": "ground-contact",
+          "keepDisconnected": true
+        },
+        {
+          "role": "mount-without-rider",
+          "kind": "body",
+          "name": "Rhinocéros sans cavalier ni bardage",
+          "rect": [
+            580,
+            310,
+            520,
+            655
+          ],
+          "pivotSource": [
+            833,
+            940
+          ],
+          "pivotKind": "ground-contact",
+          "keepDisconnected": true
+        },
+        {
+          "role": "forehead-barding",
+          "kind": "equipment",
+          "name": "Bardage de tête blanc",
+          "rect": [
+            1198,
+            24,
+            269,
+            270
+          ],
+          "pivotSource": [
+            1384,
+            185
+          ],
+          "pivotKind": "attachment-study",
+          "excludePolygons": [
+            [
+              [
+                1287,
+                128
+              ],
+              [
+                1289,
+                118
+              ],
+              [
+                1296,
+                111
+              ],
+              [
+                1305,
+                107
+              ],
+              [
+                1316,
+                110
+              ],
+              [
+                1325,
+                118
+              ],
+              [
+                1334,
+                131
+              ],
+              [
+                1341,
+                141
+              ],
+              [
+                1347,
+                149
+              ],
+              [
+                1349,
+                161
+              ],
+              [
+                1344,
+                174
+              ],
+              [
+                1338,
+                183
+              ],
+              [
+                1329,
+                191
+              ],
+              [
+                1323,
+                195
+              ],
+              [
+                1320,
+                185
+              ],
+              [
+                1313,
+                179
+              ],
+              [
+                1311,
+                164
+              ],
+              [
+                1299,
+                157
+              ],
+              [
+                1291,
+                148
+              ],
+              [
+                1287,
+                138
+              ]
+            ],
+            [
+              [
+                1415,
+                136
+              ],
+              [
+                1421,
+                121
+              ],
+              [
+                1433,
+                108
+              ],
+              [
+                1446,
+                107
+              ],
+              [
+                1446,
+                174
+              ],
+              [
+                1425,
+                172
+              ],
+              [
+                1420,
+                162
+              ],
+              [
+                1417,
+                151
+              ]
+            ],
+            [
+              [
+                1367,
+                163
+              ],
+              [
+                1372,
+                155
+              ],
+              [
+                1380,
+                151
+              ],
+              [
+                1388,
+                152
+              ],
+              [
+                1397,
+                159
+              ],
+              [
+                1403,
+                171
+              ],
+              [
+                1405,
+                183
+              ],
+              [
+                1403,
+                194
+              ],
+              [
+                1398,
+                198
+              ],
+              [
+                1390,
+                200
+              ],
+              [
+                1381,
+                197
+              ],
+              [
+                1374,
+                191
+              ],
+              [
+                1370,
+                182
+              ]
+            ],
+            [
+              [
+                1327,
+                210
+              ],
+              [
+                1334,
+                213
+              ],
+              [
+                1338,
+                219
+              ],
+              [
+                1343,
+                231
+              ],
+              [
+                1349,
+                236
+              ],
+              [
+                1354,
+                239
+              ],
+              [
+                1363,
+                245
+              ],
+              [
+                1371,
+                249
+              ],
+              [
+                1378,
+                242
+              ],
+              [
+                1382,
+                233
+              ],
+              [
+                1389,
+                228
+              ],
+              [
+                1412,
+                229
+              ],
+              [
+                1419,
+                232
+              ],
+              [
+                1423,
+                244
+              ],
+              [
+                1423,
+                252
+              ],
+              [
+                1431,
+                247
+              ],
+              [
+                1434,
+                242
+              ],
+              [
+                1437,
+                235
+              ],
+              [
+                1440,
+                229
+              ],
+              [
+                1445,
+                229
+              ],
+              [
+                1445,
+                290
+              ],
+              [
+                1324,
+                290
+              ],
+              [
+                1324,
+                210
+              ]
+            ]
+          ],
+          "fidelityNote": "Les oreilles, le museau et la peau visible dans l’ouverture de la corne ont été retirés par détourage. Leurs zones occultées restent transparentes ; aucune armure cachée n’a été inventée. La validation artistique 1:1 reste ouverte."
+        },
+        {
+          "role": "flank-barding-back",
+          "kind": "equipment",
+          "name": "Bardage de flanc arrière blanc",
+          "rect": [
+            1132,
+            286,
+            210,
+            223
+          ],
+          "pivotSource": [
+            1246,
+            319
+          ],
+          "pivotKind": "attachment-study"
+        },
+        {
+          "role": "flank-barding-front",
+          "kind": "equipment",
+          "name": "Bardage de flanc avant blanc",
+          "rect": [
+            1337,
+            288,
+            195,
+            223
+          ],
+          "pivotSource": [
+            1426,
+            317
+          ],
+          "pivotKind": "attachment-study"
+        },
+        {
+          "role": "saddle",
+          "kind": "equipment",
+          "name": "Selle du rhinocéros",
+          "rect": [
+            1145,
+            499,
+            361,
+            257
+          ],
+          "pivotSource": [
+            1323,
+            558
+          ],
+          "pivotKind": "attachment-study"
+        },
+        {
+          "role": "harness",
+          "kind": "equipment",
+          "name": "Harnais et rênes du rhinocéros",
+          "rect": [
+            1148,
+            720,
+            380,
+            282
+          ],
+          "pivotSource": [
+            1379,
+            883
+          ],
+          "pivotKind": "attachment-study"
+        }
+      ]
+    },
+    {
+      "variantId": "series02-biomech-rider",
+      "name": "Monture biomécanique",
+      "source": "series02-biomech-rider-mount-kit.png",
+      "fidelityNote": "Tête allongée, long cou, peau biomécanique et bardage bronze repris de la sculpture. Les revers et la sellerie cachée sont interprétés ; les silhouettes de la planche ne fournissent aucune animation.",
+      "parts": [
+        {
+          "role": "mounted-study",
+          "kind": "complete-study",
+          "name": "Cavalier sur monture biomécanique — vue complète",
+          "rect": [
+            4,
+            2,
+            614,
+            1014
+          ],
+          "polygon": [
+            [
+              4,
+              2
+            ],
+            [
+              618,
+              2
+            ],
+            [
+              618,
+              460
+            ],
+            [
+              563,
+              522
+            ],
+            [
+              563,
+              1016
+            ],
+            [
+              4,
+              1016
+            ]
+          ],
+          "pivotSource": [
+            309,
+            999
+          ],
+          "pivotKind": "ground-contact",
+          "keepDisconnected": true
+        },
+        {
+          "role": "mount-without-rider",
+          "kind": "body",
+          "name": "Monture biomécanique sans cavalier ni bardage",
+          "rect": [
+            567,
+            135,
+            515,
+            875
+          ],
+          "polygon": [
+            [
+              618,
+              135
+            ],
+            [
+              1082,
+              135
+            ],
+            [
+              1082,
+              1010
+            ],
+            [
+              567,
+              1010
+            ],
+            [
+              567,
+              522
+            ],
+            [
+              618,
+              460
+            ]
+          ],
+          "pivotSource": [
+            830,
+            993
+          ],
+          "pivotKind": "ground-contact",
+          "keepDisconnected": true
+        },
+        {
+          "role": "muzzle-barding",
+          "kind": "equipment",
+          "name": "Bardage de museau bronze",
+          "rect": [
+            1230,
+            79,
+            207,
+            104
+          ],
+          "pivotSource": [
+            1330,
+            111
+          ],
+          "pivotKind": "attachment-study"
+        },
+        {
+          "role": "chest-barding-back",
+          "kind": "equipment",
+          "name": "Bardage pectoral arrière bronze",
+          "rect": [
+            1130,
+            197,
+            194,
+            224
+          ],
+          "pivotSource": [
+            1181,
+            237
+          ],
+          "pivotKind": "attachment-study"
+        },
+        {
+          "role": "chest-barding-front",
+          "kind": "equipment",
+          "name": "Bardage pectoral avant bronze",
+          "rect": [
+            1337,
+            196,
+            192,
+            220
+          ],
+          "pivotSource": [
+            1474,
+            238
+          ],
+          "pivotKind": "attachment-study"
+        },
+        {
+          "role": "flank-barding",
+          "kind": "equipment",
+          "name": "Bardage de flanc bronze clouté",
+          "rect": [
+            1084,
+            433,
+            192,
+            282
+          ],
+          "pivotSource": [
+            1205,
+            461
+          ],
+          "pivotKind": "attachment-study"
+        },
+        {
+          "role": "saddle",
+          "kind": "equipment",
+          "name": "Selle de la monture biomécanique",
+          "rect": [
+            1245,
+            415,
+            286,
+            295
+          ],
+          "pivotSource": [
+            1390,
+            486
+          ],
+          "pivotKind": "attachment-study"
+        },
+        {
+          "role": "harness",
+          "kind": "equipment",
+          "name": "Harnais et rênes biomécaniques",
+          "rect": [
+            1085,
+            710,
+            424,
+            287
+          ],
+          "pivotSource": [
+            1263,
+            844
+          ],
+          "pivotKind": "attachment-study"
+        }
+      ]
+    }
+  ]
+}

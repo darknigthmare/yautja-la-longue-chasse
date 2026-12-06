@@ -4969,6 +4969,114 @@
         "user-series02-prey-bladed-weapon-1",
         "user-series02-prey-bladed-weapon-2"
       ]
+    },
+    {
+      "id": "series02-red-marked-blades",
+      "name": "Chasseur aux marques rouges et deux lames",
+      "referenceId": "series02-red-marked-blades-ref",
+      "description": "Masque brun à deux bandes rouges; corps mince rayé; armure asymétrique.",
+      "fullBodySrc": "/assets/user-variants/series02-red-marked-blades/full.png",
+      "referenceSrc": "/assets/user-variants/series02-red-marked-blades-ref.webp",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128.0,
+          "y": 177.9
+        },
+        "torso": {
+          "x": 128.0,
+          "y": 177.9
+        },
+        "head": {
+          "x": 128.0,
+          "y": 88.98
+        },
+        "armBackUpper": {
+          "x": 92.99435,
+          "y": 102.66
+        },
+        "armBackLower": {
+          "x": 75.49152,
+          "y": 148.83
+        },
+        "handBack": {
+          "x": 61.17102,
+          "y": 195.0
+        },
+        "armFrontUpper": {
+          "x": 163.00565,
+          "y": 102.66
+        },
+        "armFrontLower": {
+          "x": 180.50848,
+          "y": 148.83
+        },
+        "handFront": {
+          "x": 194.82898,
+          "y": 195.0
+        },
+        "legBackUpper": {
+          "x": 108.90601,
+          "y": 195.0
+        },
+        "legBackLower": {
+          "x": 96.17668,
+          "y": 263.4
+        },
+        "footBack": {
+          "x": 89.81201,
+          "y": 342.06
+        },
+        "legFrontUpper": {
+          "x": 147.09399,
+          "y": 195.0
+        },
+        "legFrontLower": {
+          "x": 159.82332,
+          "y": 263.4
+        },
+        "footFront": {
+          "x": 166.18799,
+          "y": 342.06
+        }
+      },
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Référence utilisateur conservée. 1200 × 1159 — référence entière. Parties cachées/reconstituées : dos, peau cachée par équipement. Kit natif généré le 6 décembre 2026 depuis la référence entière conservée. Le corps mince, les deux marques rouges du masque, le torse découvert, les armes distinctes et l'asymétrie de l'équipement sont conservés dans le montage.; Le second gantelet, le second cuissard et le second lien de pied proposés par le kit ne sont pas ajoutés au montage : ils ne correspondent pas aux pièces visibles de la référence utilisateur.; La genouillère et la jambière rouges sont deux extractions du même élément natif, avec une courte zone de recouvrement ; elles suivent toutes deux la jambe arrière.; Le visage sous le masque, la peau cachée et le dos restent reconstruits. Les motifs de peau, la couronne du masque, les pendentifs et plusieurs petits détails de gravure nécessitent une validation artistique ; fidélité 1:1 non certifiée.; Les deux armes sont des sprites et entrées d'arsenal indépendants, avec prise et orientation de travail ; cette livraison ne crée pas de nouvelles frames de locomotion ni d'attaque dessinées.",
+      "defaultPartIds": [
+        "series02-red-marked-blades-head",
+        "series02-red-marked-blades-torso",
+        "series02-red-marked-blades-pelvis",
+        "series02-red-marked-blades-upper-arm-back",
+        "series02-red-marked-blades-upper-arm-front",
+        "series02-red-marked-blades-forearm-back",
+        "series02-red-marked-blades-forearm-front",
+        "series02-red-marked-blades-hand-back",
+        "series02-red-marked-blades-hand-front",
+        "series02-red-marked-blades-thigh-back",
+        "series02-red-marked-blades-thigh-front",
+        "series02-red-marked-blades-shin-back",
+        "series02-red-marked-blades-shin-front",
+        "series02-red-marked-blades-foot-back",
+        "series02-red-marked-blades-foot-front",
+        "series02-red-marked-blades-mask",
+        "series02-red-marked-blades-dreads",
+        "series02-red-marked-blades-chest",
+        "series02-red-marked-blades-shoulder-front",
+        "series02-red-marked-blades-gauntlet-front",
+        "series02-red-marked-blades-belt",
+        "series02-red-marked-blades-loincloth",
+        "series02-red-marked-blades-thigh-armor-front",
+        "series02-red-marked-blades-knee-back",
+        "series02-red-marked-blades-greave-back",
+        "series02-red-marked-blades-foot-armor-back"
+      ],
+      "weaponEntryIds": [
+        "user-series02-red-marked-blades-weapon-1",
+        "user-series02-red-marked-blades-weapon-2"
+      ]
     }
   ],
   "parts": [
@@ -25995,6 +26103,646 @@
         "height": 116.28
       },
       "removable": true
+    },
+    {
+      "id": "series02-mask-predator-skull",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Predator Skull",
+      "src": "/assets/user-variants/series02-masks/predator-skull.png",
+      "placement": {
+        "x": 99.945266,
+        "y": 17.180473,
+        "width": 65.866864,
+        "height": 87.822485
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-head",
+      "variantId": "series02-red-marked-blades",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series02-red-marked-blades/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 106.85159,
+        "y": 26.81979,
+        "width": 43.90813,
+        "height": 74.12014
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-torso",
+      "variantId": "series02-red-marked-blades",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series02-red-marked-blades/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 86.30742,
+        "y": 77.17314,
+        "width": 84.99647,
+        "height": 117.22261
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-pelvis",
+      "variantId": "series02-red-marked-blades",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series02-red-marked-blades/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 94.36396,
+        "y": 157.33569,
+        "width": 68.88339,
+        "height": 103.12367
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-upper-arm-back",
+      "variantId": "series02-red-marked-blades",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series02-red-marked-blades/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 70.19435,
+        "y": 95.70318,
+        "width": 35.04594,
+        "height": 63.64664
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-upper-arm-front",
+      "variantId": "series02-red-marked-blades",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series02-red-marked-blades/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 151.16254,
+        "y": 95.70318,
+        "width": 35.85159,
+        "height": 63.64664
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-forearm-back",
+      "variantId": "series02-red-marked-blades",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series02-red-marked-blades/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 56.49823,
+        "y": 140.41696,
+        "width": 31.82332,
+        "height": 62.03534
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-forearm-front",
+      "variantId": "series02-red-marked-blades",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series02-red-marked-blades/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 167.67845,
+        "y": 140.01413,
+        "width": 31.82332,
+        "height": 62.43816
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-hand-back",
+      "variantId": "series02-red-marked-blades",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series02-red-marked-blades/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 50.85866,
+        "y": 187.95053,
+        "width": 23.36396,
+        "height": 45.51943
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-hand-front",
+      "variantId": "series02-red-marked-blades",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series02-red-marked-blades/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 181.77739,
+        "y": 187.95053,
+        "width": 22.96113,
+        "height": 45.51943
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-thigh-back",
+      "variantId": "series02-red-marked-blades",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series02-red-marked-blades/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 83.89046,
+        "y": 179.89399,
+        "width": 31.42049,
+        "height": 96.27562
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-thigh-front",
+      "variantId": "series02-red-marked-blades",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series02-red-marked-blades/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.68905,
+        "y": 179.89399,
+        "width": 31.82332,
+        "height": 96.27562
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-shin-back",
+      "variantId": "series02-red-marked-blades",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series02-red-marked-blades/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 70.19435,
+        "y": 250.79152,
+        "width": 37.06007,
+        "height": 100.30389
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-shin-front",
+      "variantId": "series02-red-marked-blades",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series02-red-marked-blades/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 149.55124,
+        "y": 250.79152,
+        "width": 38.67138,
+        "height": 100.30389
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-foot-back",
+      "variantId": "series02-red-marked-blades",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series02-red-marked-blades/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 56.49823,
+        "y": 333.77385,
+        "width": 35.04594,
+        "height": 29.80919
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-foot-front",
+      "variantId": "series02-red-marked-blades",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series02-red-marked-blades/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 166.46996,
+        "y": 333.77385,
+        "width": 36.65724,
+        "height": 29.80919
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-red-marked-blades-mask",
+      "variantId": "series02-red-marked-blades",
+      "slot": "mask",
+      "name": "Biomask brun aux deux marques rouges",
+      "src": "/assets/user-variants/series02-red-marked-blades/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 102.54134,
+        "y": 18.87,
+        "width": 50.91731,
+        "height": 70.11
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-dreads",
+      "variantId": "series02-red-marked-blades",
+      "slot": "dreads",
+      "name": "Longues dreadlocks sombres cerclées",
+      "src": "/assets/user-variants/series02-red-marked-blades/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 89.01643,
+        "y": 21.264,
+        "width": 77.96714,
+        "height": 109.44
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-chest",
+      "variantId": "series02-red-marked-blades",
+      "slot": "chest",
+      "name": "Harnais diagonal avec pendentif",
+      "src": "/assets/user-variants/series02-red-marked-blades/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 96.17668,
+        "y": 90.69,
+        "width": 63.64664,
+        "height": 85.5
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-shoulder-front",
+      "variantId": "series02-red-marked-blades",
+      "slot": "shoulder-front",
+      "name": "Épaulière sombre asymétrique",
+      "src": "/assets/user-variants/series02-red-marked-blades/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 154.25424,
+        "y": 88.98,
+        "width": 35.00565,
+        "height": 42.75
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-gauntlet-front",
+      "variantId": "series02-red-marked-blades",
+      "slot": "gauntlet-front",
+      "name": "Gantelet bronze à liens rouges",
+      "src": "/assets/user-variants/series02-red-marked-blades/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 169.15434,
+        "y": 142.17472,
+        "width": 32.25528,
+        "height": 53.66657
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-belt",
+      "variantId": "series02-red-marked-blades",
+      "slot": "belt",
+      "name": "Ceinture de cuir à boucle",
+      "src": "/assets/user-variants/series02-red-marked-blades/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 94.58551,
+        "y": 166.956,
+        "width": 66.82898,
+        "height": 20.862
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-loincloth",
+      "variantId": "series02-red-marked-blades",
+      "slot": "loincloth",
+      "name": "Protection ventrale brune effilée",
+      "src": "/assets/user-variants/series02-red-marked-blades/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 102.54134,
+        "y": 170.376,
+        "width": 50.91731,
+        "height": 95.076
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-thigh-armor-front",
+      "variantId": "series02-red-marked-blades",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard argenté asymétrique",
+      "src": "/assets/user-variants/series02-red-marked-blades/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 149.48074,
+        "y": 181.32,
+        "width": 32.6189,
+        "height": 73.188
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-knee-back",
+      "variantId": "series02-red-marked-blades",
+      "slot": "knee-back",
+      "name": "Genouillère sombre à attache rouge",
+      "src": "/assets/user-variants/series02-red-marked-blades/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 80.26502,
+        "y": 256.56,
+        "width": 28.64099,
+        "height": 29.07
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-greave-back",
+      "variantId": "series02-red-marked-blades",
+      "slot": "greave-back",
+      "name": "Jambière à bandes rouges",
+      "src": "/assets/user-variants/series02-red-marked-blades/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 80.26502,
+        "y": 279.816,
+        "width": 28.64099,
+        "height": 63.27
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-red-marked-blades-foot-armor-back",
+      "variantId": "series02-red-marked-blades",
+      "slot": "foot-armor-back",
+      "name": "Lien de cheville arrière",
+      "src": "/assets/user-variants/series02-red-marked-blades/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 78.67385,
+        "y": 333.51,
+        "width": 28.64099,
+        "height": 19.836
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-mask",
+      "variantId": "series02-radiant-equipment",
+      "slot": "mask",
+      "name": "Biomask nervuré argenté à yeux rouges",
+      "src": "/assets/user-variants/series02-radiant-equipment/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 100.83621,
+        "y": 19.0,
+        "width": 64.32759,
+        "height": 82.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-dreads",
+      "variantId": "series02-radiant-equipment",
+      "slot": "dreads",
+      "name": "Dreadlocks rayonnants à bagues",
+      "src": "/assets/user-variants/series02-radiant-equipment/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 63.0,
+        "y": 0.0,
+        "width": 140.0,
+        "height": 104.35013
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-chest",
+      "variantId": "series02-radiant-equipment",
+      "slot": "chest",
+      "name": "Harnais pectoral ouvert argenté",
+      "src": "/assets/user-variants/series02-radiant-equipment/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 88.0,
+        "y": 111.08696,
+        "width": 78.0,
+        "height": 67.82609
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-shoulder-back",
+      "variantId": "series02-radiant-equipment",
+      "slot": "shoulder-back",
+      "name": "Épaulière stratifiée arrière argentée",
+      "src": "/assets/user-variants/series02-radiant-equipment/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 68.0,
+        "y": 97.58025,
+        "width": 40.0,
+        "height": 32.83951
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-shoulder-front",
+      "variantId": "series02-radiant-equipment",
+      "slot": "shoulder-front",
+      "name": "Épaulière stratifiée avant argentée",
+      "src": "/assets/user-variants/series02-radiant-equipment/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 141.0,
+        "y": 109.45679,
+        "width": 40.0,
+        "height": 33.08642
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-gauntlet-back",
+      "variantId": "series02-radiant-equipment",
+      "slot": "gauntlet-back",
+      "name": "Gantelet ajouré arrière",
+      "src": "/assets/user-variants/series02-radiant-equipment/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 28.0,
+        "y": 151.16667,
+        "width": 44.0,
+        "height": 65.66667
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-gauntlet-front",
+      "variantId": "series02-radiant-equipment",
+      "slot": "gauntlet-front",
+      "name": "Gantelet ajouré avant",
+      "src": "/assets/user-variants/series02-radiant-equipment/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 168.83333,
+        "y": 153.5,
+        "width": 58.33333,
+        "height": 71.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-belt",
+      "variantId": "series02-radiant-equipment",
+      "slot": "belt",
+      "name": "Ceinture à boucle argentée",
+      "src": "/assets/user-variants/series02-radiant-equipment/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 89.0,
+        "y": 188.38235,
+        "width": 76.0,
+        "height": 21.23529
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-loincloth",
+      "variantId": "series02-radiant-equipment",
+      "slot": "loincloth",
+      "name": "Pagne de cuir brun en pans",
+      "src": "/assets/user-variants/series02-radiant-equipment/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 88.44474,
+        "y": 199.0,
+        "width": 77.11051,
+        "height": 96.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-knee-back",
+      "variantId": "series02-radiant-equipment",
+      "slot": "knee-back",
+      "name": "Genouillère ronde arrière",
+      "src": "/assets/user-variants/series02-radiant-equipment/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 73.0,
+        "y": 267.85714,
+        "width": 34.0,
+        "height": 24.28571
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-knee-front",
+      "variantId": "series02-radiant-equipment",
+      "slot": "knee-front",
+      "name": "Genouillère ronde avant",
+      "src": "/assets/user-variants/series02-radiant-equipment/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 152.0,
+        "y": 271.13423,
+        "width": 34.0,
+        "height": 23.73154
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-greave-back",
+      "variantId": "series02-radiant-equipment",
+      "slot": "greave-back",
+      "name": "Grève argentée arrière reconstituée",
+      "src": "/assets/user-variants/series02-radiant-equipment/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 56.40686,
+        "y": 283.30392,
+        "width": 49.18627,
+        "height": 65.39216
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-greave-front",
+      "variantId": "series02-radiant-equipment",
+      "slot": "greave-front",
+      "name": "Grève argentée avant reconstituée",
+      "src": "/assets/user-variants/series02-radiant-equipment/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 152.33659,
+        "y": 287.30244,
+        "width": 39.32683,
+        "height": 61.39512
+      },
+      "removable": true
     }
   ],
   "accessoryCollections": [
@@ -26004,7 +26752,20 @@
       "referenceId": "series02-ref14-mask-sheet",
       "referenceSrc": "/assets/user-variants/series02-masks/reference.webp",
       "artStatus": "generated-unvalidated",
-      "fidelityNote": "11 apparences générées pour 10 équipements, dont Falmer ouvert et fermé. Adaptations de la planche utilisateur ; les noms sont ses légendes, sans certification canonique. Les volumes, matières monochromes et vues frontales sont des reconstructions. Le dessin Predator Skull reste sans PNG généré après refus de sortie. Aucun masque généré n’est certifié 1:1."
+      "fidelityNote": "12 apparences générées pour 11 équipements, dont Falmer ouvert et fermé. Adaptations de la planche utilisateur ; les noms sont ses légendes, sans certification canonique. Les volumes, matières monochromes et vues frontales sont des reconstructions. Predator Skull est disponible comme pièce indépendante. Aucun masque généré n’est certifié 1:1."
+    },
+    {
+      "id": "series02-radiant-equipment",
+      "name": "Biomask argenté, yeux rouges et dreadlocks rayonnants",
+      "referenceId": "series02-radiant-dreads-ref",
+      "referenceSrc": "/assets/user-variants/series02-radiant-dreads-ref.webp",
+      "equippedStudySrc": "/assets/user-variants/series02-radiant-equipment/equipped-study.png",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Collection d’équipements uniquement : aucune sous-couche anatomique n’a été générée et aucun personnage modulaire n’est créé. La figure équipée est une étude fixe. Son bas des jambes, ses pieds bottés et sa pose neutre sont reconstruits depuis une photographie partielle dynamique. Le filet contenant la peau orange n’est pas extrait comme un équipement. Le harnais pectoral provient d’une nouvelle image creuse, sans peau ni filet. La seconde unité de lames de poignet sur la planche est une duplication non attestée par la référence. Seule la paire de la première unité est exportée ; la deuxième unité et les lames portées de l’étude ne créent aucun modèle additionnel. Les lames sont extraites sous la manchette, pour conserver le gantelet comme pièce distincte et ne pas superposer deux logements d’avant-bras. Chaque pièce conserve un facteur d’échelle uniforme. Les rotations des gantelets et des grèves suivent les axes du rig historique. Les points d’attache restent des calages de travail, à valider artistiquement. QA combinée sur ref09 : le placement initial des dreadlocks à Y0 est conservé. Les essais Y8/Y12 ont été rejetés car ils abaissaient le rayonnement au-dessus du crâne pour compenser la fenêtre fixe de la fixture Canvas. La revue utilise une caméra contain, sans changer l’attache des pièces ni les pixels sources.",
+      "weaponEntryIds": [
+        "user-series02-radiant-equipment-weapon-1",
+        "user-series02-radiant-equipment-weapon-2"
+      ]
     }
   ]
 }

@@ -35,6 +35,9 @@ spec = importlib.util.spec_from_file_location('user_variant_export', ROOT / 'scr
 legacy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(legacy)
 legacy.ROOT, legacy.PROD, legacy.PUBLIC = ROOT, PROD, PUBLIC
+arsenal_spec = importlib.util.spec_from_file_location('user_variant_arsenal_sources', ROOT / 'scripts/build-produced-arsenal-manifest.py')
+arsenal_sources = importlib.util.module_from_spec(arsenal_spec)
+arsenal_spec.loader.exec_module(arsenal_sources)
 # A short shoulder cloth is a separate foreground piece; a rear cape must not
 # become an opaque shirt over exposed skin. Keep this additive mapping local to
 # the series02 importer rather than rerunning or changing older exports.
@@ -269,6 +272,25 @@ def standalone_masks():
                                         'manifestSha256': digest(manifest_path), 'nativePixelsRewritten': False}
 
 
+def standalone_equipment():
+    """Admit real equipment handoffs without adding incomplete body variants."""
+    compiled = []
+    identities = set()
+    for path in sorted((PROD / 'accessory-compiled').glob('*.json')):
+        item = arsenal_sources.validate_accessory_compiled(load(path), path, ROOT)
+        ident = item['collection']['id']
+        if not ident.startswith(PREFIX) or ident == 'series02-masks' or ident in identities:
+            raise ValueError(f'Invalid or repeated series02 standalone equipment identity: {ident}')
+        identities.add(ident)
+        compiled.append(item)
+    return compiled, {'status': 'generated-unvalidated' if compiled else 'none-installed',
+                      'collectionCount': len(compiled),
+                      'partCount': sum(len(item['parts']) for item in compiled),
+                      'weaponModels': sum(len(item['weapons']) for item in compiled),
+                      'collections': [item['collection']['id'] for item in compiled],
+                      'nativePixelsRewritten': False}
+
+
 def aggregate(check=False):
     lock_name = 'yautja-series02-' + hashlib.sha256(str(ROOT).encode()).hexdigest()[:16] + '.lock'
     with open(Path(tempfile.gettempdir()) / lock_name, 'a') as lock:
@@ -305,17 +327,29 @@ def aggregate(check=False):
                     raise ValueError(f"Exported component changed after compilation: {record['path']}")
             compiled.append(item)
         collections, masks, mask_records, mask_status = standalone_masks()
+        equipment, equipment_status = standalone_equipment()
+        equipment_ids = {item['collection']['id'] for item in equipment}
+        # A missing production file is not an instruction to erase an installed
+        # collection. Stale parts/weapons within present owners are removed below.
+        previous_equipment_ids = {item['id'] for item in before_catalogue.get('accessoryCollections', [])
+                                  if item['id'].startswith(PREFIX) and 'weaponEntryIds' in item}
+        if previous_equipment_ids - equipment_ids:
+            raise ValueError('Missing compiled standalone equipment sources: ' + ', '.join(sorted(previous_equipment_ids - equipment_ids)))
+        collections += [item['collection'] for item in equipment]
         variants = [item['variant'] for item in compiled]
+        if {item['id'] for item in collections} & {item['id'] for item in before_catalogue['variants'] + variants}:
+            raise ValueError('A standalone equipment collection cannot become a playable body variant')
         managed_owners = {item['id'] for item in variants} | {item['id'] for item in collections}
         catalogue, arsenal = copy.deepcopy(before_catalogue), copy.deepcopy(before_arsenal)
         catalogue['variants'] = upsert(catalogue['variants'], variants)
-        catalogue['parts'] = upsert(catalogue['parts'], [part for item in compiled for part in item['parts']] + masks,
+        catalogue['parts'] = upsert(catalogue['parts'], [part for item in compiled for part in item['parts']] + masks
+                                    + [part for item in equipment for part in item['parts']],
                                     lambda row: row['variantId'] in managed_owners)
         if collections or 'accessoryCollections' in catalogue:
             catalogue['accessoryCollections'] = upsert(catalogue.get('accessoryCollections', []), collections)
-        weapon_prefixes = tuple('user-' + variant['id'] + '-weapon-' for variant in variants)
+        weapon_prefixes = tuple('user-' + owner['id'] + '-weapon-' for owner in variants + collections)
         for field, incoming in [('assets', 'weaponAssets'), ('entries', 'weapons')]:
-            arsenal[field] = upsert(arsenal[field], [row for item in compiled for row in item[incoming]],
+            arsenal[field] = upsert(arsenal[field], [row for item in compiled + equipment for row in item[incoming]],
                                     lambda row: bool(weapon_prefixes) and row['id'].startswith(weapon_prefixes))
         retention = verify_retention(baseline, catalogue, arsenal)
         if foreign_sections(before_catalogue, before_arsenal) != foreign_sections(catalogue, arsenal):
@@ -325,9 +359,11 @@ def aggregate(check=False):
                   'expectedCharacters': len(subjects), 'installedCharacters': len(variants), 'pendingCharacters': missing,
                   'bodyParts': sum(item['verification']['bodyPartCount'] for item in compiled),
                   'gearParts': sum(item['verification']['gearCount'] for item in compiled),
-                  'weaponModels': sum(len(item['weapons']) for item in compiled), 'standaloneMasks': mask_status,
+                  'weaponModels': sum(len(item['weapons']) for item in compiled + equipment), 'standaloneMasks': mask_status,
+                  'standaloneEquipment': equipment_status,
                   'mountStudies': sum(bool(item.get('mountStudy')) for item in variants), 'retention': retention,
                   'variants': [item['verification'] for item in compiled], 'maskAssets': mask_records,
+                  'equipmentCollections': [item['verification'] for item in equipment],
                   'artStatus': 'generated-unvalidated', 'canonicalFidelity': 'not-certified-1-to-1',
                   'runtimeGameplayTestedByThisScript': False}
         if check:
@@ -381,6 +417,7 @@ def main():
     report = aggregate(check=args.check)
     print(json.dumps({'built': built, 'checked': args.check, 'installedCharacters': report['installedCharacters'],
                       'pendingCharacters': report['pendingCharacters'], 'standaloneMasks': report['standaloneMasks'],
+                      'standaloneEquipment': report['standaloneEquipment'],
                       'weaponModels': report['weaponModels'], 'retention': report['retention']}, ensure_ascii=False))
 
 

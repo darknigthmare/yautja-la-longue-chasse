@@ -93,19 +93,22 @@
           ]
         }
       ],
-      "regionsStatus": "manually-proposed-rectangles-not-exported-or-runtime-validated",
+      "regionsStatus": "exported-with-reviewed-layouts-see-parts-manifest.json",
       "notes": [
         "Le cavalier et le rhino conservent la palette monochrome, les plaques blanches marquées et la longue corne. La vue latérale, le côté opposé et l’arrière sont reconstruits depuis une référence frontale.",
         "Une correction localisée via imagegen retire l’anneau métallique du corps seul ; la première sortie et son empreinte restent conservées en v1. Le nouvel output reste natif, sans retouche logicielle des pixels.",
         "Le corps monté et le corps seul ont une pose globalement proche, mais ne constituent pas une superposition rigoureusement identique.",
-        "La correction conserve la composition mais peut recomposer des microdétails hors de la zone demandée ; elle ne constitue pas un patch pixel-identique."
+        "La correction conserve la composition mais peut recomposer des microdétails hors de la zone demandée ; elle ne constitue pas un patch pixel-identique.",
+        "Le bardage de tête exporté retire les pixels du museau, des oreilles et de la peau à l’intérieur de l’ouverture de corne. Les zones occultées restent transparentes, sans reconstruction peinte."
       ],
       "artStatus": "generated-unvalidated",
       "supersededOriginal": {
         "path": "production/user-variants-series02/mounts/series02-rhino-rider-mount-kit-v1.png",
         "sha256": "c87a1ba3ab36314be1fd1db3dcef207fbf50a174a53f3357562bc283f1121ec5",
         "bytes": 2627866
-      }
+      },
+      "partsManifest": "production/user-variants-series02/mounts/parts-manifest.json",
+      "partsLayout": "production/user-variants-series02/mounts/parts-layouts.json"
     },
     {
       "id": "series02-biomech-rider",
@@ -186,14 +189,16 @@
           ]
         }
       ],
-      "regionsStatus": "manually-proposed-rectangles-not-exported-or-runtime-validated",
+      "regionsStatus": "exported-with-reviewed-layouts-see-parts-manifest.json",
       "notes": [
         "La monture conserve la tête allongée, le long cou, la peau biomécanique sombre et le bardage bronze. Le revers et les parties cachées sont reconstruits.",
         "Le cavalier, le corps seul et les plaques sont distingués ; cette étude fixe ne fournit aucune animation de monture.",
         "L’angle et certaines pièces de sellerie sont interprétés à partir de la sculpture, qui ne montre pas tout son équipement.",
-        "Les emprises rectangulaires du museau monté et de la queue du corps seul se chevauchent dans la planche, malgré des silhouettes séparées. Pas de rectangle d’extraction simple fourni pour ces deux figures ; une isolation polygonale reste nécessaire."
+        "Les deux figures ont été isolées par des polygones passant dans les espaces transparents, avec leurs deux queues conservées. Les emprises rectangulaires proposées ci-dessus restent des notes historiques ; le détourage exporté est décrit dans parts-layouts.json."
       ],
-      "artStatus": "generated-unvalidated"
+      "artStatus": "generated-unvalidated",
+      "partsManifest": "production/user-variants-series02/mounts/parts-manifest.json",
+      "partsLayout": "production/user-variants-series02/mounts/parts-layouts.json"
     }
   ]
 }

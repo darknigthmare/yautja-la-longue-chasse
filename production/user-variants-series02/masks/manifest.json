@@ -6,7 +6,7 @@
     "referenceId": "series02-ref14-mask-sheet",
     "referenceSrc": "/assets/user-variants/series02-masks/reference.webp",
     "artStatus": "generated-unvalidated",
-    "fidelityNote": "11 apparences générées pour 10 équipements, dont Falmer ouvert et fermé. Adaptations de la planche utilisateur ; les noms sont ses légendes, sans certification canonique. Les volumes, matières monochromes et vues frontales sont des reconstructions. Le dessin Predator Skull reste sans PNG généré après refus de sortie. Aucun masque généré n’est certifié 1:1."
+    "fidelityNote": "12 apparences générées pour 11 équipements, dont Falmer ouvert et fermé. Adaptations de la planche utilisateur ; les noms sont ses légendes, sans certification canonique. Les volumes, matières monochromes et vues frontales sont des reconstructions. Predator Skull est disponible comme pièce indépendante. Aucun masque généré n’est certifié 1:1."
   },
   "parts": [
     {
@@ -182,6 +182,22 @@
         "y": 11.813544,
         "width": 86.794195,
         "height": 101.297274
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-mask-predator-skull",
+      "variantId": "series02-masks",
+      "slot": "mask",
+      "bone": "head",
+      "z": 70,
+      "name": "Predator Skull",
+      "src": "/assets/user-variants/series02-masks/predator-skull.png",
+      "placement": {
+        "x": 99.945266,
+        "y": 17.180473,
+        "width": 65.866864,
+        "height": 87.822485
       },
       "removable": true
     }
@@ -450,20 +466,36 @@
       "referenceMatchNotes": "Écailles et pointes conservées ; vue frontale reconstruite depuis une vue en trois quarts, symétrie et plaques non visibles inférées.",
       "artStatus": "generated-unvalidated",
       "nativeUnmodified": true
-    }
-  ],
-  "missing": [
+    },
     {
       "id": "series02-mask-predator-skull",
-      "name": "Predator Skull",
-      "status": "blocked",
-      "error": "image generation output rejected by safety system: moderation_blocked, category other",
-      "requestId": "1e2e5873-e27a-46b4-89be-1d58aa73b959",
-      "reason": "image generation output rejected by safety system: moderation_blocked, category other"
+      "path": "public/assets/user-variants/series02-masks/predator-skull.png",
+      "src": "/assets/user-variants/series02-masks/predator-skull.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "ed9f20f89869580ec32e5c8be9439070ec0e2b319b6310b042e90d35be1dd4be",
+      "bytes": 1898711,
+      "bounds": [
+        146,
+        30,
+        944,
+        1382
+      ],
+      "boundsThreshold": 64,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "fullyTransparentPixels": 859158,
+      "visiblePixels": 713370,
+      "edgeVisiblePixels": 0,
+      "nativeUnmodified": true,
+      "artStatus": "generated-unvalidated",
+      "referenceMatchNotes": "Couronne à plaques pointues, orbites sombres, joues et longues pointes mandibulaires conservées. Vue frontale et patine métallique reconstruites depuis le dessin en trois quarts ; fidélité 1:1 non certifiée.",
+      "sourcePath": "production/user-variants-series02/masks/predator-skull-native.png"
     }
   ],
+  "missing": [],
   "requestedAppearances": 12,
-  "generatedAppearances": 11,
+  "generatedAppearances": 12,
   "nativePixelsUnmodified": true,
   "registration": "working-placement: uniform alpha-bounds fit to historical head bind (133,95), bottom 101; needs inspection on each target anatomy",
   "reference": {
@@ -471,6 +503,6 @@
     "sha256": "faaa0a7b6ada70e3e9031101860eca01f7daca60fdf33e79698b7f021dc7e50a",
     "visibleCredit": "Designs: Mike Loh appears on Abductor and Predator-Guyver sections; no canon attribution inferred."
   },
-  "generatedEquipmentConcepts": 10,
+  "generatedEquipmentConcepts": 11,
   "requestedEquipmentConcepts": 11
 }

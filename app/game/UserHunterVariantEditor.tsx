@@ -8,6 +8,7 @@ import { USER_HUNTER_BODY_SLOTS, USER_HUNTER_EQUIPMENT_SLOTS, USER_HUNTER_PARTS,
   userHunterAccessoryCollectionById, userHunterPartOwnerName, userHunterVariantById, userHunterVariantParts,
   type UserHunterSlot } from "./userHunterVariants";
 import { producedArsenalById } from "./producedArsenal";
+import { userHunterMountParts } from "./userHunterMountParts";
 import type { HunterAppearance } from "./types";
 import styles from "./UserHunterVariantEditor.module.css";
 
@@ -27,18 +28,24 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
   const [requestedView, setView] = useState<"rig" | "complete" | "reference" | "mount">("rig");
   const [group, setGroup] = useState<"equipment" | "body">("equipment");
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [mountPartId, setMountPartId] = useState("");
   const [query, setQuery] = useState("");
   const parts = userHunterVariantParts(appearance);
+  const mountParts = userHunterMountParts(inspected?.id);
+  const mountPart = mountParts.find(part => part.id === mountPartId);
   const view = requestedView === "mount" && !inspected?.mountStudy
     || requestedView === "reference" && !inspected?.referenceSrc ? "rig" : requestedView;
   const source = inspected && view !== "rig" ? view === "reference" ? inspected.referenceSrc
-    : view === "mount" ? inspected.mountStudy?.src : inspected.fullBodySrc : null;
+    : view === "mount" ? mountPart?.src ?? inspected.mountStudy?.src : inspected.fullBodySrc : null;
   const accessorySources = [...new Set(parts.map(part => part.variantId))]
     .flatMap(id => { const collection = userHunterAccessoryCollectionById(id); return collection ? [collection] : []; });
   const matches = USER_HUNTER_VARIANTS.filter(item => `${item.name} ${item.referenceId}`.toLocaleLowerCase("fr").includes(query.toLocaleLowerCase("fr")));
   if (!inspected) return <p className={styles.empty}>Aucune variante modulaire installée.</p>;
+  const associatedWeaponIds = [...new Set([...inspected.weaponEntryIds,
+    ...accessorySources.flatMap(collection => collection.weaponEntryIds ?? [])])];
   const choose = (id: string) => {
     setInspectId(id);
+    setMountPartId("");
     if (!disabled) onChange(selectUserHunterVariant(appearance, id));
   };
   const slots = group === "equipment" ? USER_HUNTER_EQUIPMENT_SLOTS : USER_HUNTER_BODY_SLOTS;
@@ -71,20 +78,34 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
       {inspected.referenceSrc && <button type="button" aria-pressed={view === "reference"} onClick={() => setView("reference")}>Référence d’origine</button>}
       {inspected.mountStudy && <button type="button" aria-pressed={view === "mount"} onClick={() => setView("mount")}>Étude de monture</button>}
     </div>
+    {view === "mount" && !!mountParts.length && <div className={styles.mountParts} data-user-mount-parts>
+      <label className={styles.control}>Élément de la monture
+        <select value={mountPart?.id ?? ""} onChange={event => setMountPartId(event.target.value)} data-user-mount-part-select>
+          <option value="">Planche complète</option>
+          {([['body', 'Corps'], ['equipment', 'Équipements'], ['complete-study', 'Vues complètes']] as const).map(([kind, label]) =>
+            <optgroup key={kind} label={label}>{mountParts.filter(part => part.kind === kind).map(part =>
+              <option key={part.id} value={part.id}>{part.name}</option>)}</optgroup>)}
+        </select>
+      </label>
+      {mountPart && <div className={styles.actions}>
+        <button type="button" onClick={() => setMountPartId("")} data-user-mount-part-clear>Revoir la planche</button>
+        <a className={styles.partDownload} href={mountPart.src} download data-user-mount-part-download>Télécharger le PNG indépendant</a>
+      </div>}
+    </div>}
     <figure className={styles.figure}>
-      <div className={styles.stage} data-user-variant-comparison={view}>
+      <div className={styles.stage} data-user-variant-comparison={view} data-user-mount-part={view === "mount" ? mountPart?.id : undefined}>
         {view === "rig" ? <HunterRigPreview appearance={previewAppearance} armorId="hunter" weaponIds={[]} gearIds={[]} size="min(100%, 20rem)"
           label={`${inspected.name} — pièces assemblées, création d’après votre référence`} />
           : source && failedSrc !== source ? <img key={source} src={source} alt={view === "reference" ? `Référence d’origine — ${inspected.name}`
-            : view === "mount" ? inspected.mountStudy!.name : `Personnage complet — ${inspected.name}`}
+            : view === "mount" ? mountPart?.name ?? inspected.mountStudy!.name : `Personnage complet — ${inspected.name}`}
             onError={() => setFailedSrc(source)} />
             : <p role="status">Cette image n’a pas pu être chargée. Les réglages du personnage sont conservés.
               <button type="button" onClick={() => setFailedSrc(null)}>Réessayer</button></p>}
       </div>
-      <figcaption>{view === "mount" ? inspected.mountStudy!.name : inspected.name} · création d’après votre référence</figcaption>
+      <figcaption>{view === "mount" ? mountPart?.name ?? inspected.mountStudy!.name : inspected.name} · création d’après votre référence</figcaption>
     </figure>
     {view === "mount" && <p className={styles.description} data-user-mount-study>
-      {inspected.mountStudy!.fidelityNote} Cette vue ne sélectionne pas une monture jouable.
+      {mountPart?.fidelityNote ?? inspected.mountStudy!.fidelityNote} Cette vue ne sélectionne pas une monture jouable.
     </p>}
     <p className={styles.description}>{inspected.description}</p>
     {active && <>
@@ -117,11 +138,12 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
         <p><strong>{collection.name}</strong> · {collection.referenceId}</p>
         <p>{collection.fidelityNote}</p>
         {collection.referenceSrc && <a href={collection.referenceSrc} target="_blank" rel="noreferrer">Ouvrir la référence des pièces</a>}
+        {collection.equippedStudySrc && <p><a href={collection.equippedStudySrc} target="_blank" rel="noreferrer">Ouvrir l’étude équipée (fixe)</a></p>}
       </div>)}
     </details>}
-    {!!inspected.weaponEntryIds.length && <div className={styles.weapons}>
+    {!!associatedWeaponIds.length && <div className={styles.weapons}>
       <h4>Armes associées dans l’arsenal</h4>
-      <ul>{inspected.weaponEntryIds.flatMap(id => {
+      <ul>{associatedWeaponIds.flatMap(id => {
         const weapon = producedArsenalById(id);
         return weapon ? [<li key={id}>{weapon.label}</li>] : [];
       })}</ul>

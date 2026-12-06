@@ -45,7 +45,8 @@ for field in ('entries', 'assets'):
     assert [row['id'] for row in result[field]] == [row['id'] for row in installed[field]]
 assert result == m.include_user_variant_arsenal(m.build(inventory, assets))
 assert all(not entry['id'].startswith('user-ref') for entry in baseline['entries'])
-compiled = [json.loads(path.read_text()) for path in sorted((root / 'production').glob('user-variants-*/compiled/*.json'))]
+source_paths = sorted((root / 'production').glob('user-variants-*/compiled/*.json')) + sorted((root / 'production').glob('user-variants-*/accessory-compiled/*.json'))
+compiled = [json.loads(path.read_text()) for path in source_paths]
 assert compiled
 assert {entry['id']:entry for entry in result['entries'] if entry['id'].startswith('user-')} == {entry['id']:entry for item in compiled for entry in item['weapons']}
 assert {asset['id']:asset for asset in result['assets'] if asset['id'].startswith('user-')} == {asset['id']:asset for item in compiled for asset in item['weaponAssets']}

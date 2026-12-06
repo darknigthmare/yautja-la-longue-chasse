@@ -14,6 +14,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_DIRECTORY = ROOT / "production/arsenal-lot07"
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+EQUIPMENT_BONES = {
+    "mask": "head", "dreads": "head", "chest": "torso", "cape": "torso", "backpack": "torso",
+    "neck-wrap": "torso", "chest-accent": "torso", "cables": "torso", "belt": "pelvis",
+    "loincloth": "pelvis", "hip-clothing": "pelvis", "trophies": "pelvis",
+    **{f"{slot}-{side}": bone.format(side=title) for side, title in (("back", "Back"), ("front", "Front"))
+       for slot, bone in (("shoulder", "arm{side}Upper"), ("upper-arm-armor", "arm{side}Upper"),
+                          ("gauntlet", "arm{side}Lower"), ("glove", "hand{side}"),
+                          ("thigh-clothing", "leg{side}Upper"), ("thigh-armor", "leg{side}Upper"),
+                          ("shin-clothing", "leg{side}Lower"), ("knee", "leg{side}Lower"),
+                          ("greave", "leg{side}Lower"), ("foot-armor", "foot{side}"))},
+}
 FAMILY_BINDINGS = {
     "axe": "heavy-melee", "hammer": "heavy-melee", "maul": "heavy-melee", "scythe": "heavy-melee", "flail": "heavy-melee",
     "combistick": "combistick", "firearm": "rifle", "grappling-hook": "grappling-hook",
@@ -262,6 +273,219 @@ def retain_installed_arsenal_order(result, root=ROOT):
     return ordered
 
 
+def validate_compiled_weapon_records(variant, compiled):
+    """Use the same weapon contract for complete bodies and equipment collections."""
+    variant_id = variant["id"]
+    equipment_ids = set(FAMILY_BINDINGS.values()) | {"energy-rifle"}
+    weapons, images = compiled.get("weapons"), compiled.get("weaponAssets")
+    if not isinstance(weapons, list) or not isinstance(images, list):
+        raise ValueError(f"Invalid compiled arsenal sources: {variant_id}")
+    by_weapon = unique_by(weapons, "id", "compiled user weapon")
+    by_image = unique_by(images, "id", "compiled user weapon image")
+    if variant.get("weaponEntryIds") != list(by_weapon):
+        raise ValueError(f"Compiled user-variant weapon links differ: {variant_id}")
+    bound_images = set()
+    for weapon_id, weapon in by_weapon.items():
+        binding = weapon.get("binding", {})
+        equipment = binding.get("id") if isinstance(binding, dict) else None
+        if (not re.fullmatch(re.escape(f"user-{variant_id}-weapon-") + r"[1-9][0-9]*", weapon_id)
+                or equipment not in equipment_ids
+                or binding.get("kind") != ("gear" if equipment == "netgun" else "weapon")):
+            raise ValueError(f"Invalid user-variant weapon binding: {weapon_id}")
+        if (weapon.get("artStatus") != "generated-unvalidated"
+                or weapon.get("canonicalFidelity") != "not-certified-1-to-1"
+                or weapon.get("balanceSource") != "la-longue-chasse-game-design"):
+            raise ValueError(f"Invalid user-variant weapon provenance: {weapon_id}")
+        visuals = weapon.get("visuals")
+        if not isinstance(visuals, list) or not visuals:
+            raise ValueError(f"Missing user-variant weapon visuals: {weapon_id}")
+        seen = set()
+        for visual in visuals:
+            asset_id = visual.get("assetId") if isinstance(visual, dict) else None
+            asset = by_image.get(asset_id)
+            if not asset or asset_id in seen:
+                raise ValueError(f"Missing or duplicate user-variant weapon image: {weapon_id}")
+            seen.add(asset_id)
+            bound_images.add(asset_id)
+            if visual.get("role") not in ("main", "paired", "alternate", "support", "effect", "sheath", "component"):
+                raise ValueError(f"Invalid user-variant visual role: {asset_id}")
+            if visual.get("state") not in ("default", "extended", "folded", "deployed", "coiled", "alternate"):
+                raise ValueError(f"Invalid user-variant visual state: {asset_id}")
+            registration = asset.get("registration", {})
+            expected_anchor = {"plasma-caster": "shoulder-cannon", "wristblades": "wrist-blades",
+                               "wrist-cannon": "wrist-cannon", "netgun": "gear-mount"}.get(equipment, "hand-grip")
+            if not isinstance(registration, dict) or registration.get("anchor") != expected_anchor:
+                raise ValueError(f"Invalid user-variant weapon anchor: {asset_id}")
+            if equipment in ("rifle", "energy-rifle", "spear-gun", "wrist-cannon", "plasma-caster") and visual["role"] == "main":
+                muzzle = asset.get("muzzle")
+                if (not isinstance(muzzle, dict) or any(not isinstance(muzzle.get(k), (int, float))
+                        or not math.isfinite(muzzle[k]) or not 0 <= muzzle[k] <= asset[dimension]
+                        for k, dimension in (("x", "width"), ("y", "height")))):
+                    raise ValueError(f"Missing or invalid source muzzle for {asset_id}")
+        if not any(v.get("assetId") == weapon.get("defaultAssetId") and v.get("role") == "main" for v in visuals):
+            raise ValueError(f"Missing complete user-variant default weapon: {weapon_id}")
+    if bound_images != set(by_image):
+        raise ValueError(f"Unassigned compiled user-variant weapon image: {variant_id}")
+    for asset_id, asset in by_image.items():
+        if (not re.fullmatch(re.escape(f"user-{variant_id}-weapon-") + r"[1-9][0-9]*", asset_id)
+                or asset.get("src") != f"/assets/produced-arsenal/{asset_id}.png"
+                or asset.get("artStatus") != "generated-unvalidated"
+                or asset.get("canonicalFidelity") != "not-certified-1-to-1"):
+            raise ValueError(f"Invalid user-variant weapon image identity: {asset_id}")
+    return weapons, images
+
+
+def finite_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def accessory_source_file(root, relative, prefix, label):
+    """Resolve repository-owned evidence; paths and symlinks never escape its owner."""
+    if (not isinstance(relative, str) or not relative.startswith(prefix + "/")
+            or "\\" in relative or any(part in ("", ".", "..") for part in relative.split("/"))):
+        raise ValueError(f"Invalid standalone equipment {label} path: {relative!r}")
+    path = root / relative
+    if path.resolve() != root.resolve() / relative or not path.is_file():
+        raise ValueError(f"Missing or non-regular standalone equipment {label}: {relative}")
+    return path
+
+
+def validate_accessory_compiled(compiled, path, root=ROOT):
+    """Validate an equipment-only handoff without manufacturing a body preset.
+
+    This stdlib-only reader is shared by the series exporter and the arsenal CI.
+    It verifies native bytes and geometry but never generates or rewrites pixels.
+    The collection's weapon records obey exactly the complete-variant contract.
+    """
+    if (not isinstance(compiled, dict) or "variant" in compiled
+            or not isinstance(compiled.get("collection"), dict)):
+        raise ValueError(f"Invalid standalone equipment collection: {path.name}")
+    collection = compiled["collection"]
+    ident = collection.get("id")
+    if (not isinstance(ident, str) or not ID_PATTERN.fullmatch(ident) or path.stem != ident
+            or path.parent.name != "accessory-compiled" or not path.parent.parent.name.startswith("user-variants-")):
+        raise ValueError(f"Invalid standalone equipment identity: {path.name}")
+    source_directory = path.parent.parent.relative_to(root).as_posix()
+    accessory_source_file(root, path.relative_to(root).as_posix(), source_directory + "/accessory-compiled", "compiled source")
+    if (collection.get("artStatus") != "generated-unvalidated"
+            or any(not isinstance(collection.get(key), str) or not collection[key].strip()
+                   for key in ("name", "referenceId", "fidelityNote"))
+            or not ID_PATTERN.fullmatch(collection["referenceId"])
+            or any(key in collection for key in ("bindPoints", "defaultPartIds", "fullBodySrc"))):
+        raise ValueError(f"Invalid standalone equipment provenance or body fields: {ident}")
+    reference_src = "/assets/user-variants/" + collection["referenceId"] + ".webp"
+    if collection.get("referenceSrc") != reference_src:
+        raise ValueError(f"Invalid standalone equipment reference identity: {ident}")
+    verification = compiled.get("verification")
+    if not isinstance(verification, dict) or verification.get("id") != ident:
+        raise ValueError(f"Missing standalone equipment verification: {ident}")
+    source_bytes = {}
+    for key, subfolder in (("sourceKit", "generated"), ("layout", "layouts"), ("sourceReference", "source")):
+        relative, expected = verification.get(key + "Path"), verification.get(key + "Sha256")
+        source = accessory_source_file(root, relative, source_directory + "/" + subfolder, key)
+        data = source.read_bytes()
+        if not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected) or hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError(f"Standalone equipment {key} integrity mismatch: {ident}")
+        source_bytes[key] = data
+    if json.loads(source_bytes["layout"]).get("id") != ident:
+        raise ValueError(f"Standalone equipment layout identity differs: {ident}")
+    png_alpha_summary(source_bytes["sourceKit"])
+    source_reference_path = verification["sourceReferencePath"]
+    inventory_path = accessory_source_file(root, source_directory + "/reference-inventory.json", source_directory, "reference inventory")
+    inventory = json.loads(inventory_path.read_text())
+    references = [row for row in inventory.get("references", []) if row.get("reference_id") == collection["referenceId"]]
+    if (len(references) != 1 or source_reference_path != source_directory + "/source/" + references[0].get("filename", "")
+            or references[0].get("sha256") != verification["sourceReferenceSha256"]):
+        raise ValueError(f"Standalone equipment reference differs from source inventory: {ident}")
+    reference_file = accessory_source_file(root, "public" + reference_src, "public/assets/user-variants", "public reference")
+    if reference_file.read_bytes() != source_bytes["sourceReference"]:
+        raise ValueError(f"Standalone equipment public reference bytes differ: {ident}")
+    equipment_sources = verification.get("equipmentSources", {})
+    if not isinstance(equipment_sources, dict):
+        raise ValueError(f"Invalid standalone equipment source overrides: {ident}")
+    for relative, expected in equipment_sources.items():
+        source = accessory_source_file(root, source_directory + "/" + relative, source_directory + "/generated", "equipment override")
+        data = source.read_bytes()
+        if not isinstance(expected, str) or hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError(f"Standalone equipment override integrity mismatch: {ident}")
+        png_alpha_summary(data)
+
+    parts = compiled.get("parts")
+    if not isinstance(parts, list) or not parts or any(not isinstance(part, dict) for part in parts):
+        raise ValueError(f"Missing standalone equipment parts: {ident}")
+    unique_by(parts, "id", "standalone equipment part")
+    expected_paths = set()
+    for part in parts:
+        slot = part.get("slot")
+        if (slot not in EQUIPMENT_BONES or part.get("bone") != EQUIPMENT_BONES[slot]
+                or part.get("variantId") != ident or part.get("removable") is not True
+                or not isinstance(part.get("id"), str) or not part["id"].startswith(ident + "-")
+                or not ID_PATTERN.fullmatch(part["id"])
+                or not isinstance(part.get("name"), str) or not part["name"].strip()
+                or not finite_number(part.get("z")) or not 0 <= part["z"] <= 100):
+            raise ValueError(f"Invalid standalone equipment part, anatomy or bone: {part.get('id')}")
+        src = part.get("src")
+        if not isinstance(src, str) or not re.fullmatch(re.escape("/assets/user-variants/" + ident + "/") + r"[a-z0-9-]+\.png", src):
+            raise ValueError(f"Invalid standalone equipment part image path: {part['id']}")
+        geometry = part.get("placement")
+        if (not isinstance(geometry, dict) or any(not finite_number(geometry.get(key)) for key in ("x", "y", "width", "height"))
+                or geometry["width"] <= 0 or geometry["height"] <= 0 or geometry["x"] < -256 or geometry["y"] < -384
+                or geometry["x"] + geometry["width"] > 512 or geometry["y"] + geometry["height"] > 768):
+            raise ValueError(f"Invalid standalone equipment geometry: {part['id']}")
+        expected_paths.add("public" + src)
+    weapons, images = validate_compiled_weapon_records(collection, compiled)
+    for row in weapons + images:
+        if row.get("referenceIds") != [collection["referenceId"]]:
+            raise ValueError(f"Standalone equipment weapon reference mismatch: {row.get('id')}")
+    expected_paths.update("public" + image["src"] for image in images)
+    study = collection.get("equippedStudySrc")
+    if study is not None:
+        if not isinstance(study, str) or not re.fullmatch(re.escape("/assets/user-variants/" + ident + "/") + r"[a-z0-9-]+\.png", study):
+            raise ValueError(f"Invalid standalone equipment study path: {ident}")
+        if study in {part["src"] for part in parts}:
+            raise ValueError(f"Standalone equipment study cannot double as an equippable part: {ident}")
+        expected_paths.add("public" + study)
+    records = verification.get("assets")
+    if not isinstance(records, list) or any(not isinstance(row, dict) or not isinstance(row.get("path"), str) for row in records):
+        raise ValueError(f"Missing standalone equipment asset evidence: {ident}")
+    by_path = unique_by(records, "path", "standalone equipment asset evidence")
+    if set(by_path) not in (expected_paths, expected_paths | {"public" + reference_src}):
+        raise ValueError(f"Standalone equipment asset evidence coverage differs: {ident}")
+    summaries = {}
+    for relative, record in by_path.items():
+        native = accessory_source_file(root, relative, "public/assets", "native asset")
+        data = native.read_bytes()
+        sha = hashlib.sha256(data).hexdigest()
+        if record.get("sha256") != sha or record.get("bytes") != len(data):
+            raise ValueError(f"Standalone equipment native byte integrity mismatch: {relative}")
+        if relative == "public" + reference_src:
+            continue
+        summary = png_alpha_summary(data, include_legacy_stats=True)
+        for key in ("width", "height", "visiblePixels", "transparentPixels"):
+            if record.get(key) != summary[key]:
+                raise ValueError(f"Standalone equipment native {key} mismatch: {relative}")
+        if record.get("bounds") != summary["alphaPositiveBounds"]:
+            raise ValueError(f"Standalone equipment native bounds mismatch: {relative}")
+        summaries[relative] = summary
+    for image in images:
+        record = by_path["public" + image["src"]]
+        summary = summaries["public" + image["src"]]
+        if (any(image.get(key) != record[key] for key in ("width", "height", "bytes", "sha256"))
+                or image.get("bounds") != summary["bounds"]):
+            raise ValueError(f"Standalone equipment arsenal image differs from native evidence: {image['id']}")
+        pivot, registration = image.get("pivot"), image.get("registration")
+        rig_pivot = registration.get("rigPivot") if isinstance(registration, dict) else None
+        if (not isinstance(pivot, dict) or any(not finite_number(pivot.get(key)) or not 0 <= pivot[key] <= image[dimension]
+                                              for key, dimension in (("x", "width"), ("y", "height")))
+                or not isinstance(registration, dict) or not finite_number(registration.get("longSideRigPx"))
+                or registration["longSideRigPx"] <= 0 or not finite_number(registration.get("rotationDegrees"))
+                or not isinstance(rig_pivot, dict) or any(not finite_number(rig_pivot.get(key)) for key in ("x", "y"))
+                or not -256 <= rig_pivot["x"] <= 512 or not -384 <= rig_pivot["y"] <= 768
+                or ("flipX" in registration and not isinstance(registration["flipX"], bool))):
+            raise ValueError(f"Invalid standalone equipment weapon geometry: {image['id']}")
+    return compiled
+
+
 def include_user_variant_arsenal(result, root=ROOT):
     """Compose installed variant weapons from their compiled production sources.
 
@@ -273,7 +497,8 @@ def include_user_variant_arsenal(result, root=ROOT):
     """
     runtime_path = root / "app/game/data/userHunterVariants.json"
     paths = sorted((root / "production").glob("user-variants-*/compiled/*.json"))
-    if not runtime_path.exists() and not paths:
+    accessory_paths = sorted((root / "production").glob("user-variants-*/accessory-compiled/*.json"))
+    if not runtime_path.exists() and not paths and not accessory_paths:
         previous_path = root / "app/game/data/producedArsenal.json"
         if previous_path.is_file():
             previous = json.loads(previous_path.read_text())
@@ -281,14 +506,16 @@ def include_user_variant_arsenal(result, root=ROOT):
                    for field in ("entries", "assets") for item in previous.get(field, [])):
                 raise ValueError("Missing installed user-variant sources; refusing to discard existing weapons")
         return result
-    if not runtime_path.is_file() or not paths:
+    if not runtime_path.is_file() or not (paths or accessory_paths):
         raise ValueError("Missing installed user-variant catalogue or compiled arsenal sources")
     runtime = json.loads(runtime_path.read_text())
     if not isinstance(runtime, dict) or runtime.get("schemaVersion") != 1 or not isinstance(runtime.get("variants"), list):
         raise ValueError("Invalid installed user-variant catalogue")
     variants = unique_by(runtime["variants"], "id", "installed user variant")
+    collections = unique_by(runtime.get("accessoryCollections", []), "id", "installed accessory collection")
+    if set(variants) & set(collections):
+        raise ValueError("An accessory collection cannot duplicate a playable variant identity")
     additions, assets, compiled_ids = [], [], set()
-    equipment_ids = set(FAMILY_BINDINGS.values()) | {"energy-rifle"}
     for path in paths:
         if path.is_symlink():
             raise ValueError(f"Compiled user variant must not be a symlink: {path.name}")
@@ -303,72 +530,37 @@ def include_user_variant_arsenal(result, root=ROOT):
         compiled_ids.add(variant_id)
         if variants.get(variant_id) != variant:
             raise ValueError(f"Compiled user variant differs from installed catalogue: {variant_id}")
-        weapons, images = compiled.get("weapons"), compiled.get("weaponAssets")
-        if not isinstance(weapons, list) or not isinstance(images, list):
-            raise ValueError(f"Invalid compiled arsenal sources: {variant_id}")
-        by_weapon = unique_by(weapons, "id", "compiled user weapon")
-        by_image = unique_by(images, "id", "compiled user weapon image")
-        if variant.get("weaponEntryIds") != list(by_weapon):
-            raise ValueError(f"Compiled user-variant weapon links differ: {variant_id}")
-        bound_images = set()
-        for weapon_id, weapon in by_weapon.items():
-            binding = weapon.get("binding", {})
-            equipment = binding.get("id") if isinstance(binding, dict) else None
-            if (not re.fullmatch(re.escape(f"user-{variant_id}-weapon-") + r"[1-9][0-9]*", weapon_id)
-                    or equipment not in equipment_ids
-                    or binding.get("kind") != ("gear" if equipment == "netgun" else "weapon")):
-                raise ValueError(f"Invalid user-variant weapon binding: {weapon_id}")
-            if (weapon.get("artStatus") != "generated-unvalidated"
-                    or weapon.get("canonicalFidelity") != "not-certified-1-to-1"
-                    or weapon.get("balanceSource") != "la-longue-chasse-game-design"):
-                raise ValueError(f"Invalid user-variant weapon provenance: {weapon_id}")
-            visuals = weapon.get("visuals")
-            if not isinstance(visuals, list) or not visuals:
-                raise ValueError(f"Missing user-variant weapon visuals: {weapon_id}")
-            seen = set()
-            for visual in visuals:
-                asset_id = visual.get("assetId") if isinstance(visual, dict) else None
-                asset = by_image.get(asset_id)
-                if not asset or asset_id in seen:
-                    raise ValueError(f"Missing or duplicate user-variant weapon image: {weapon_id}")
-                seen.add(asset_id)
-                bound_images.add(asset_id)
-                if visual.get("role") not in ("main", "paired", "alternate", "support", "effect", "sheath", "component"):
-                    raise ValueError(f"Invalid user-variant visual role: {asset_id}")
-                if visual.get("state") not in ("default", "extended", "folded", "deployed", "coiled", "alternate"):
-                    raise ValueError(f"Invalid user-variant visual state: {asset_id}")
-                registration = asset.get("registration", {})
-                expected_anchor = {"plasma-caster": "shoulder-cannon", "wristblades": "wrist-blades",
-                                   "wrist-cannon": "wrist-cannon", "netgun": "gear-mount"}.get(equipment, "hand-grip")
-                if not isinstance(registration, dict) or registration.get("anchor") != expected_anchor:
-                    raise ValueError(f"Invalid user-variant weapon anchor: {asset_id}")
-                if equipment in ("rifle", "energy-rifle", "spear-gun", "wrist-cannon", "plasma-caster") and visual["role"] == "main":
-                    muzzle = asset.get("muzzle")
-                    if (not isinstance(muzzle, dict) or any(not isinstance(muzzle.get(k), (int, float))
-                            or not math.isfinite(muzzle[k]) or not 0 <= muzzle[k] <= asset[dimension]
-                            for k, dimension in (("x", "width"), ("y", "height")))):
-                        raise ValueError(f"Missing or invalid source muzzle for {asset_id}")
-            if not any(v.get("assetId") == weapon.get("defaultAssetId") and v.get("role") == "main" for v in visuals):
-                raise ValueError(f"Missing complete user-variant default weapon: {weapon_id}")
-        if bound_images != set(by_image):
-            raise ValueError(f"Unassigned compiled user-variant weapon image: {variant_id}")
-        for asset_id, asset in by_image.items():
-            if (not re.fullmatch(re.escape(f"user-{variant_id}-weapon-") + r"[1-9][0-9]*", asset_id)
-                    or asset.get("src") != f"/assets/produced-arsenal/{asset_id}.png"
-                    or asset.get("artStatus") != "generated-unvalidated"
-                    or asset.get("canonicalFidelity") != "not-certified-1-to-1"):
-                raise ValueError(f"Invalid user-variant weapon image identity: {asset_id}")
+        weapons, images = validate_compiled_weapon_records(variant, compiled)
         additions.extend(weapons)
         assets.extend(images)
     if compiled_ids != set(variants):
         raise ValueError("Missing compiled user variants in the installed catalogue")
+    accessory_ids = set()
+    for path in accessory_paths:
+        compiled = validate_accessory_compiled(json.loads(path.read_text()), path, root)
+        collection = compiled["collection"]
+        ident = collection["id"]
+        if ident in accessory_ids or ident in compiled_ids:
+            raise ValueError(f"Duplicate compiled accessory collection identity: {ident}")
+        accessory_ids.add(ident)
+        if collections.get(ident) != collection:
+            raise ValueError(f"Compiled accessory collection differs from installed catalogue: {ident}")
+        installed_parts = [part for part in runtime.get("parts", []) if part.get("variantId") == ident]
+        if unique_by(installed_parts, "id", "installed accessory part") != unique_by(compiled["parts"], "id", "compiled accessory part"):
+            raise ValueError(f"Compiled accessory parts differ from installed catalogue: {ident}")
+        additions.extend(compiled["weapons"])
+        assets.extend(compiled["weaponAssets"])
+    # Mask-only manifests predate the optional weaponEntryIds contract. Equipment
+    # handoffs declare it even when empty, so losing their source is never silent.
+    if accessory_ids != {ident for ident, collection in collections.items() if "weaponEntryIds" in collection}:
+        raise ValueError("Missing compiled accessory collections in the installed catalogue")
     combined = {**result, "assets": [*result["assets"], *assets], "entries": [*result["entries"], *additions]}
     unique_by(combined["assets"], "id", "arsenal image across production sources")
     unique_by(combined["entries"], "id", "arsenal entry across production sources")
     return retain_installed_arsenal_order(combined, root)
 
 
-def png_alpha_summary(data):
+def png_alpha_summary(data, include_legacy_stats=False):
     """Read native non-interlaced RGBA8 alpha with stdlib only. No PNG is rewritten."""
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError("Invalid PNG signature")
@@ -400,6 +592,8 @@ def png_alpha_summary(data):
         raise ValueError("Unexpected PNG scanline length")
     previous = bytearray(width)
     minimum, maximum, visible = 255, 0, 0
+    positive_pixels, transparent_pixels = 0, 0
+    positive_left, positive_top, positive_right, positive_bottom = width, height, 0, 0
     left, top, right, bottom = width, height, 0, 0
     for y in range(height):
         row = raw[y * stride:(y + 1) * stride]
@@ -427,11 +621,22 @@ def png_alpha_summary(data):
         if occupied:
             left, right, top, bottom = min(left, occupied[0]), max(right, occupied[-1] + 1), min(top, y), y + 1
             visible += len(occupied)
+        if include_legacy_stats:
+            positive = [x for x, value in enumerate(alpha) if value > 0]
+            positive_pixels += len(positive)
+            transparent_pixels += width - len(positive)
+            if positive:
+                positive_left, positive_right = min(positive_left, positive[0]), max(positive_right, positive[-1] + 1)
+                positive_top, positive_bottom = min(positive_top, y), y + 1
         previous = alpha
     if minimum != 0 or maximum < 128:
         raise ValueError("PNG must contain both a transparent background and visible pixels")
-    return {"width": width, "height": height, "alpha128Pixels": visible,
-            "bounds": {"x": left, "y": top, "width": right - left, "height": bottom - top}}
+    result = {"width": width, "height": height, "alpha128Pixels": visible,
+              "bounds": {"x": left, "y": top, "width": right - left, "height": bottom - top}}
+    if include_legacy_stats:
+        result.update(visiblePixels=positive_pixels, transparentPixels=transparent_pixels,
+                      alphaPositiveBounds=[positive_left, positive_top, positive_right, positive_bottom])
+    return result
 
 
 def verify_native_files(result, root=ROOT):

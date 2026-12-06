@@ -57,6 +57,7 @@ import {
 import { hunterBodyPartColorV62, hunterBodyPartClipCssV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
 import { hunterBuildPreviewAxesV186, HUNTER_BUILD_PREVIEW_FIDELITY_V186 } from "./hunterRigBodyBuildV186";
+import { hunterNativeEquipmentMatrix } from "./hunterNativeEquipmentFit";
 import {
   HUNTER_RIG_CANVAS,
   multiplyAffine,
@@ -558,29 +559,30 @@ export function HunterRigPreview({
   }> = [
     // Body z: torso 34, head 36, thigh-front 38, shin-front 40, foot-front 42,
     // upper-arm-front 44, lower-arm-front 46, hand-front 48 (nets +1).
-    { id: chestPlate, bone: "torso", z: 35 },
+    { id: chestPlate, bone: "torso", z: 35, fit: hunterNativeEquipmentMatrix(appearance.bodyMorphId, chestPlate) },
     { id: hunterArmorPlate(appearance, "shoulder"), bone: "armFrontUpper", z: 35, fit: hunterShoulderPlateMatrixV145(appearance.bodyMorphId),
       wrap: { part: "upper-arm-front", wrapZ: 45 } },
   ];
   if (armorId !== "scout") {
     armorSlots.push(
-      { id: "thigh", bone: "legFrontUpper", z: 37, wrap: { part: "thigh-front", wrapZ: 39 } },
+      { id: "thigh", bone: "legFrontUpper", z: 37, fit: hunterNativeEquipmentMatrix(appearance.bodyMorphId, "thigh"),
+        wrap: { part: "thigh-front", wrapZ: 39 } },
       { id: "thigh-lower", bone: "legFrontLower", z: 39, fit: hunterGreaveMatrixV145(appearance.bodyMorphId, "thigh-lower", "front"),
         wrap: { part: "shin-front", wrapZ: 41 } },
       { id: "shin", bone: "legFrontLower", z: 39, fit: hunterGreaveMatrixV145(appearance.bodyMorphId, "shin", "front"),
         wrap: { part: "shin-front", wrapZ: 41 } },
-      { id: "knee", bone: "legFrontLower", z: 41 },
+      { id: "knee", bone: "legFrontLower", z: 41, fit: hunterNativeEquipmentMatrix(appearance.bodyMorphId, "knee") },
       // Far-side greave on the back shin (shin-back z 22).
       { id: "thigh-lower", bone: "legBackLower", z: 21, fit: hunterGreaveMatrixV145(appearance.bodyMorphId, "thigh-lower", "back"), shade: true,
         wrap: { part: "shin-back", wrapZ: 23 } },
       { id: "shin", bone: "legBackLower", z: 21, fit: hunterGreaveMatrixV145(appearance.bodyMorphId, "shin", "back"), shade: true,
         wrap: { part: "shin-back", wrapZ: 23 } },
       // The front forearm carries the bracer under the wrist computer.
-      { id: "bracer", bone: "armFrontLower", z: 47 },
+      { id: "bracer", bone: "armFrontLower", z: 47, fit: hunterNativeEquipmentMatrix(appearance.bodyMorphId, "bracer") },
     );
   }
   // Belt and loincloth hang over the front thigh.
-  armorSlots.push({ id: "belt", bone: "pelvis", z: 39 });
+  armorSlots.push({ id: "belt", bone: "pelvis", z: 39, fit: hunterNativeEquipmentMatrix(appearance.bodyMorphId, "belt") });
 
   // V145: wrist computer on the FRONT forearm (blades take the back one).
   // The shell is fitted and turned onto that forearm, so the lid below still

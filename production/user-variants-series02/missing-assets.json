@@ -1,32 +1,21 @@
 {
   "requestedCharacters": 18,
-  "generatedCharacters": 16,
+  "generatedCharacters": 17,
   "requestedMaskAppearances": 12,
-  "generatedMaskAppearances": 11,
+  "generatedMaskAppearances": 12,
   "missing": [
     {
-      "id": "series02-red-marked-blades",
-      "name": "Chasseur aux marques rouges et deux lames",
-      "status": "generation-blocked",
-      "outputFile": null,
-      "reason": "Le générateur a refusé la sortie initiale et une demande de sous-couche plus couvrante. Aucun personnage générique substitué.",
-      "referencePreserved": true
-    },
-    {
       "id": "series02-radiant-dreads",
-      "name": "Biomask à yeux rouges et dreadlocks rayonnants",
-      "status": "generation-blocked",
+      "name": "Biomask à yeux rouges et dreadlocks rayonnants — corps modulaire",
+      "status": "anatomy-generation-blocked",
       "outputFile": null,
-      "reason": "Le générateur a refusé la sortie initiale et une demande de sous-couche plus couvrante. Aucun personnage générique substitué.",
-      "referencePreserved": true
-    },
-    {
-      "id": "series02-mask-predator-skull",
-      "name": "Predator Skull — planche de masques",
-      "status": "generation-blocked",
-      "outputFile": null,
-      "reason": "Sortie refusée par le générateur. Aucune image ni entrée fictive.",
-      "referencePreserved": true
+      "reason": "Le générateur a refusé la nouvelle sortie comprenant le corps sans équipement. Les accessoires équipés ont été produits séparément ; aucune anatomie de remplacement ni personnage factice n’est enregistré.",
+      "referencePreserved": true,
+      "availableCollectionId": "series02-radiant-equipment",
+      "availableEquipmentParts": 13,
+      "availableWeapons": 2,
+      "equippedStudySrc": "/assets/user-variants/series02-radiant-equipment/equipped-study.png",
+      "generationEventsFile": "production/user-variants-series02/continuation-20261206/generation-events.json"
     }
   ],
   "notComplete": [
@@ -35,5 +24,21 @@
     "Corps découverts fidèles des variantes noir-rouge et mécanique bleu acier",
     "Arme à feu complète de la référence bleu acier : source tronquée"
   ],
-  "artValidation": "generated-unvalidated; all images remain candidates, not certified 1:1"
+  "artValidation": "generated-unvalidated; all images remain candidates, not certified 1:1",
+  "updatedAt": "2026-12-06",
+  "resolvedInContinuation": [
+    {
+      "id": "series02-red-marked-blades",
+      "status": "generated-unvalidated",
+      "anatomy": 15,
+      "equipment": 11,
+      "weapons": 2,
+      "compiledFile": "production/user-variants-series02/compiled/series02-red-marked-blades.json"
+    },
+    {
+      "id": "series02-mask-predator-skull",
+      "status": "generated-unvalidated",
+      "src": "/assets/user-variants/series02-masks/predator-skull.png"
+    }
+  ]
 }

@@ -20,6 +20,7 @@ import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV13
 import { hunterBodyPartColorV62, hunterBodyPartClipCssV62 } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
 import { solveHunterRig } from "./hunterRig";
+import { hunterNativeEquipmentMatrix } from "./hunterNativeEquipmentFit";
 
 /** Same authored skull socket and strand placement used by HunterRigPreview, at rest. */
 export const HOMEWORLD_DREAD_ROOT = { x: 143, y: 43, canvasWidth: 256, canvasHeight: 384 } as const;
@@ -191,7 +192,8 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
         // V145 registration: shoulder mirrored onto the deltoid, greaves widened
         // under the knee and repeated on the back shin.
         const fit = plate.shoulder ? hunterShoulderPlateMatrixV145(morphId)
-          : plate.greave ? hunterGreaveMatrixV145(morphId, plate.id === "shin" ? "shin" : "thigh-lower", plate.greave) : undefined;
+          : plate.greave ? hunterGreaveMatrixV145(morphId, plate.id === "shin" ? "shin" : "thigh-lower", plate.greave)
+            : hunterNativeEquipmentMatrix(morphId, plate.id);
         const keep = HUNTER_ARMOR_KEEP_CLIP_V145[plate.id]?.[0];
         const clipPath = keep ? `inset(${keep[1] / 384 * 100}% ${(256 - keep[0] - keep[2]) / 256 * 100}% ${(384 - keep[1] - keep[3]) / 384 * 100}% ${keep[0] / 256 * 100}%)` : undefined;
         const far = plate.greave === "back";

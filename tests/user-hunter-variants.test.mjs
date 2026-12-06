@@ -108,6 +108,24 @@ test("an accessory collection adds equipment without becoming a selectable body 
   assert.equal(m.compileUserHunterVariants(unsafe).accessoryCollections.length, 0);
 });
 
+test("an equipped accessory study and its arsenal links never become anatomy and reject invalid references", () => {
+  const raw = clone(fixture);
+  raw.accessoryCollections[0].equippedStudySrc = "/assets/user-variants/mask-sheet/equipped-study.png";
+  raw.accessoryCollections[0].weaponEntryIds = ["user-mask-sheet-weapon-1"];
+  const compiled = m.compileUserHunterVariants(raw);
+  assert.equal(compiled.accessoryCollections[0].equippedStudySrc, raw.accessoryCollections[0].equippedStudySrc);
+  assert.equal(compiled.variants.length, 2);
+  assert.ok(!compiled.parts.some(part => part.src.endsWith("equipped-study.png")));
+  assert.ok(Object.isFrozen(compiled.accessoryCollections[0].weaponEntryIds));
+  for (const bad of ["/assets/user-variants/../../private.png", "https://invalid.example/study.png"]) {
+    const invalid = clone(raw); invalid.accessoryCollections[0].equippedStudySrc = bad;
+    assert.equal(m.compileUserHunterVariants(invalid).accessoryCollections.length, 0);
+  }
+  const duplicate = clone(raw);
+  duplicate.accessoryCollections[0].weaponEntryIds.push("user-mask-sheet-weapon-1");
+  assert.equal(m.compileUserHunterVariants(duplicate).accessoryCollections.length, 0);
+});
+
 test("an independent mask survives the real campaign writer and removes only its equipment layer", () => {
   const save = legacy();
   save.appearance = m.selectUserHunterPart(chosen(), "mask", "sheet-mask");

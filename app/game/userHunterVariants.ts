@@ -50,6 +50,9 @@ export interface UserHunterAccessoryCollection {
   readonly name: string;
   readonly referenceId: string;
   readonly referenceSrc?: string;
+  /** Optional fixed equipped study; it never creates a playable body preset. */
+  readonly equippedStudySrc?: string;
+  readonly weaponEntryIds?: readonly string[];
   readonly artStatus: "generated-unvalidated";
   readonly fidelityNote: string;
 }
@@ -151,9 +154,14 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
   for (const value of rawCollections) {
     if (!object(value) || !id(value.id) || !uniqueOwners.has(value.id) || !text(value.name) || !text(value.referenceId)
       || (value.referenceSrc !== undefined && !asset(value.referenceSrc))
+      || (value.equippedStudySrc !== undefined && !asset(value.equippedStudySrc))
+      || (value.weaponEntryIds !== undefined && (!Array.isArray(value.weaponEntryIds)
+        || !value.weaponEntryIds.every(id) || new Set(value.weaponEntryIds).size !== value.weaponEntryIds.length))
       || value.artStatus !== "generated-unvalidated" || !text(value.fidelityNote)
       || !parts.some(part => part.variantId === value.id && !bodySlot(part.slot) && part.removable)) continue;
-    accessoryCollections.push(Object.freeze({ ...value }) as unknown as UserHunterAccessoryCollection);
+    accessoryCollections.push(Object.freeze({ ...value,
+      ...(Array.isArray(value.weaponEntryIds) ? { weaponEntryIds: Object.freeze([...value.weaponEntryIds]) } : {})
+    }) as unknown as UserHunterAccessoryCollection);
   }
   const accessories = new Set(accessoryCollections.map(collection => collection.id));
   return Object.freeze({ variants: Object.freeze(variants), accessoryCollections: Object.freeze(accessoryCollections),

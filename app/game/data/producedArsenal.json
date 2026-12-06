@@ -4942,6 +4942,152 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-red-marked-blades-weapon-1.png",
+      "width": 573,
+      "height": 177,
+      "bounds": {
+        "x": 2,
+        "y": 3,
+        "width": 570,
+        "height": 173
+      },
+      "pivot": {
+        "x": 469.85999999999996,
+        "y": 35.4
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 192,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "abfc38c783bde1f1b8ae3155ac906cde4fb71d794f08c00f7cdbb9ce7430ab07",
+      "bytes": 72536,
+      "referenceIds": [
+        "series02-red-marked-blades-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-2",
+      "src": "/assets/produced-arsenal/user-series02-red-marked-blades-weapon-2.png",
+      "width": 233,
+      "height": 159,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 231,
+        "height": 157
+      },
+      "pivot": {
+        "x": 156.11,
+        "y": 23.849999999999998
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 74,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "6861481a91ca8814948e91f1872f0edbc0ce5b8e74f4c5d5477a50be02f8ce0b",
+      "bytes": 36219,
+      "referenceIds": [
+        "series02-red-marked-blades-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-radiant-equipment-weapon-1.png",
+      "width": 43,
+      "height": 910,
+      "bounds": {
+        "x": 1,
+        "y": 3,
+        "width": 42,
+        "height": 905
+      },
+      "pivot": {
+        "x": 21.5,
+        "y": 455.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 190,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "ff7f4117c5756273740f68d2c551d2a179534a095575bba5f9d2a9345a3d0590",
+      "bytes": 62125,
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-2",
+      "src": "/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png",
+      "width": 61,
+      "height": 140,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 59,
+        "height": 139
+      },
+      "pivot": {
+        "x": 30.5,
+        "y": 3.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 198,
+          "y": 211
+        },
+        "longSideRigPx": 62,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "24eb9cd075ad6d47e8b5f7d0f886c4897b9f864c6310a906be5ab951dd385b7b",
+      "bytes": 15253,
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ],
   "entries": [
@@ -8060,6 +8206,114 @@
       ],
       "grouping": "single-component",
       "note": "Adaptation de la référence utilisateur kyle-brown-predator-006-453x700.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-1",
+      "label": "Longue lame courbe fourchue · Chasseur aux marques rouges et deux lames",
+      "family": "sword",
+      "character": "Chasseur aux marques rouges et deux lames",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series02-red-marked-blades-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-red-marked-blades-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-red-marked-blades-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 0f4685e295eecd5a9691006d3e0e8bd1.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-2",
+      "label": "Crochet court à poignée rouge · Chasseur aux marques rouges et deux lames",
+      "family": "hook",
+      "character": "Chasseur aux marques rouges et deux lames",
+      "binding": {
+        "kind": "weapon",
+        "id": "hook"
+      },
+      "referenceIds": [
+        "series02-red-marked-blades-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-red-marked-blades-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series02-red-marked-blades-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 0f4685e295eecd5a9691006d3e0e8bd1.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-1",
+      "label": "Lance argentée à bague dorée · Biomask argenté à yeux rouges",
+      "family": "combistick",
+      "character": "Biomask à yeux rouges et dreadlocks rayonnants",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-radiant-equipment-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-radiant-equipment-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur a7ab8bd803da9f68004e4ceaba8e260a.webp. Lance indépendante ; pivot à la prise centrale. Surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-2",
+      "label": "Double lame de poignet ajourée · Biomask argenté à yeux rouges",
+      "family": "wristblades",
+      "character": "Biomask à yeux rouges et dreadlocks rayonnants",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-radiant-equipment-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series02-radiant-equipment-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur a7ab8bd803da9f68004e4ceaba8e260a.webp. Une seule paire de lames attestée, extraite sous la manchette pour laisser le gantelet indépendant. Surfaces cachées et petits détails reconstruits. Calage de travail.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"
