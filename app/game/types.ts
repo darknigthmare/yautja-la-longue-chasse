@@ -748,6 +748,7 @@ export interface GameSettings {
 }
 
 export interface SaveGame {
+  pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
   /** Optional pedagogical workshop; never a harvested trophy or promotion. */
   trophyTutorialV6?: import("./systems/trophyTutorialV6").TrophyTutorialStateV6 | null;
   /** Physical PLAN08 expedition, with distinct victory, crest and debrief receipts. */
@@ -791,6 +792,7 @@ export interface SaveGame {
   /** Physical city/biome connector; separate from expedition evidence. */
   homeworldPassageV67?: HomeworldPassageStateV67 | null;
   gameReserveV66?: GameReserveV66State | null;
+  lastLooks?: import("./systems/lastLooks").LastLooksLedger;
   reserveSurvey?: import("./systems/reserveSurvey").ReserveSurveyRecord | null;
   /** Physical station inspections only; no hull acquisition or travel credit. */
   shipPreparationV88?: ShipPreparationStateV88 | null;
@@ -811,6 +813,12 @@ export interface SaveGame {
   shipInsertionEnergy?: import("./systems/shipInsertionEnergy").ShipInsertionEnergy | null;
   shipAppearance?: import("./systems/shipAppearance").ShipAppearance;
   playerAnchorage?: import("./systems/playerAnchorage").PlayerAnchorage;
+  /** V212 : ruches écrites et voie du clan (Clan Leader, bible L-08) ; absent des anciennes sauvegardes. */
+  clanLeaderV212?: import("./systems/clanLeaderV212").ClanLeaderV212;
+  /** V213 : réserve (captifs, intrus), Warlord, Adjudicator (Reine Mère), Philosopher. */
+  endgameV213?: import("./systems/endgameV213").EndgameV213;
+  /** V229 : registre des terres sauvages du monde natal (honneur, matériaux, trophées, captures, lieux). */
+  homeworldWildsV229?: import("./systems/homeworldWildsV229").HomeworldWildsV229;
   /** V134: versioned cosmetic gauntlet, research claims and owner binding; older saves may omit. */
   gauntletV134?: import("./systems/gauntletCampaignV134").GauntletCampaignV134 | null;
   /** V146: outfits, mode outfits, clan palette, earned cosmetics, heavy wear. */

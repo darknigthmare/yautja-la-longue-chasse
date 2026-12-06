@@ -7,7 +7,7 @@ import type { SaveGame } from "../types";
 import { CHRONICLE_RANK_IDS, getChronicleFunctions, getChronicleRank, normalizeClanChronicle } from "./clanChronicle";
 import {
   advanceEarthFieldJournal, BLOODED_FIELD_ADMISSION, createEarthFieldJournal, earthFieldAdmissionBlocker,
-  earthFieldContract, isEarthFieldOrder, readEarthFieldOrder,
+  earthFieldContract, isEarthFieldOrder, readEarthFieldOrder, stampEarthFieldHuntRules, usesCurrentEarthHuntRules,
   type EarthFieldAdmission, type EarthFieldJournal, type EarthFieldOrder,
 } from "./earthFieldJournal";
 import { EARTH_ARGOS_CONTRACT_ID } from "./earthArgosEscape";
@@ -213,11 +213,11 @@ export function canPreparePantanal(view: EarthOkavangoViewV171) {
   return !view.pantanal && !view.field.active && earthFieldAvailableAtRegistry(view);
 }
 
-function advance(view: EarthOkavangoViewV171, order: EarthOkavangoOrderV171, owner: string): EarthOkavangoViewV171 | null {
+function advance(view: EarthOkavangoViewV171, order: EarthOkavangoOrderV171, owner: string, replay = false): EarthOkavangoViewV171 | null {
   if (isEarthFieldOrder(order)) {
     if ((order.kind === "field-prepare" || (order.kind === "field-argos" && order.action.kind === "recover")) &&
         !earthFieldAvailableAtRegistry(view)) return null;
-    const field = advanceEarthFieldJournal(view.field, order, earthPriorSurveyIds(view));
+    const field = advanceEarthFieldJournal(view.field, order, earthPriorSurveyIds(view), replay);
     return field ? { ...view, field } : null;
   }
   if (view.field.active || view.field.argos.operation) return null;
@@ -381,7 +381,7 @@ export function inspectEarthOkavangoV171(value: unknown, owner: string): EarthIn
       && (!startsArgosDuel(order) || journalVersion === 9)
       && (!argosDuelStarted || order.kind !== "field-prepare" || order.contractId !== EARTH_ARGOS_CONTRACT_ID || startsArgosDuel(order))
       && (order.kind !== "field-argos" || argosStarted)
-      && advance(view, order, owner);
+      && advance(view, order, owner, true);
     if (!order || !next) return { status: "invalid", ...invalid };
     orders.push(order);
     argosStarted ||= startsArgosVisit(order);
@@ -408,12 +408,14 @@ export function commitEarthOkavangoV171(value: unknown, order: EarthOkavangoOrde
   }
   const parsedOrder = orderFrom(order);
   const tracksFisherman = parsedOrder?.kind === "sundarbans-land" || parsedOrder?.kind === "sundarbans-move" || parsedOrder?.kind === "sundarbans-wait";
+  // Base cases (Sundarbans witness link, gift departure era, ARGOS duel) first;
+  // every other field departure is stamped with the current hunt rules as a last resort.
   let clean = tracksFisherman && !parsed.view.sundarbans?.camera
     ? { ...parsedOrder, witnessLink: access.fieldAdmission?.era === "E4" ? "instant" as const : "local" as const }
     : parsedOrder?.kind === "field-prepare" && isEarthGiftSource(parsedOrder.contractId)
-    ? { ...parsedOrder, departureEra: (access.fieldAdmission ?? BLOODED_FIELD_ADMISSION).era }
+    ? stampEarthFieldHuntRules({ ...parsedOrder, departureEra: (access.fieldAdmission ?? BLOODED_FIELD_ADMISSION).era })
     : parsedOrder?.kind === "field-prepare" && parsedOrder.contractId === EARTH_ARGOS_CONTRACT_ID
-    ? { ...parsedOrder, argosCapture: true as const, argosDuel: true as const } : parsedOrder;
+    ? { ...parsedOrder, argosCapture: true as const, argosDuel: true as const } : stampEarthFieldHuntRules(parsedOrder);
   if (clean?.kind === "field-prepare") {
     const contract = earthFieldContract(clean.contractId, clean.argosDuel);
     const reason = contract && earthFieldAdmissionBlocker(contract, access.fieldAdmission ?? BLOODED_FIELD_ADMISSION);
@@ -484,6 +486,12 @@ export function earthOkavangoSuccessorV171(before: EarthOkavangoStateV171 | null
   if (activeOrder && sundarbansOrder(activeOrder) && activeOrder.witnessLink &&
       activeOrder.witnessLink !== (admission.era === "E4" ? "instant" : "local")) return false;
   if (after.version === 7 || after.version === 8 || after.version === 9) {
+    if (activeOrder?.kind === "field-prepare" && usesCurrentEarthHuntRules(activeOrder.contractId) && !activeOrder.currentHuntRules) return false;
+    // A pre-correction journal can be read, but a newly appended order must obey today's surrender rule.
+    if (activeOrder?.kind === "field-act" && activeOrder.command.kind === "hunt-act" && activeOrder.command.action === "finish") {
+      const priorView = inspectEarthOkavangoV171(before, after.owner).view;
+      if (!advance(priorView, activeOrder, after.owner)) return false;
+    }
     const contract = activeOrder?.kind === "field-prepare" ? earthFieldContract(activeOrder.contractId, activeOrder.argosDuel) : null;
     if (activeOrder?.kind === "field-prepare" && contract?.pack &&
         !!activeOrder.packTrial !== (admission.rank === "blooded" && admission.packCandidate === true)) return false;

@@ -186,6 +186,46 @@ test('each pilot requires a fresh bound hunt, station preparations and explicit 
   }
 });
 
+test('Silex and Rhazor preparations remember plans without an animal, treatment or successful recall aboard', () => {
+  for (const id of ['silex', 'rhazor']) for (const site of ['personal', 'clan']) {
+    let save = perform(travelled(), { type: 'discover' });
+    save = perform(save, { type: 'accept-contact', id });
+    const definition = residence.companionRecruitmentDefinition(id);
+    save = newHunt(save, definition.missionId);
+    const hounds = JSON.stringify(save.houndsV147), expedition = JSON.stringify(save.expeditionRoster);
+    const proof = clone(save.companionResidence.contacts.find(contact => contact.id === id).proof);
+    assert.match(definition.preparationContext, /reste.*refuge/);
+    for (const [index, step] of definition.steps.entries()) {
+      const room = site === 'personal' ? step.personalRoom : step.clanRoom;
+      const right = step.choices.find(choice => choice.accepted), wrong = step.choices.find(choice => !choice.accepted);
+      const refusedPlan = refused(save, { type: 'prepare-contact', id, stepId: step.id, choiceId: wrong.id }, room, site);
+      assert.doesNotMatch(refusedPlan.message, /retire le collier de ta main|referme la carte|efface la seconde flèche/);
+      const ctx = context(save, room, site);
+      const result = residence.actCompanionResidence(action(save, { type: 'prepare-contact', id, stepId: step.id, choiceId: right.id }), ctx);
+      assert.equal(result.accepted, true, result.message);
+      assert.doesNotMatch(result.message, /Silex cesse de reculer|Silex observe|retrouve son tapis|Rhazor reste entre toi/);
+      if (step.id === 'passage' || step.id === 'pack-recall') assert.match(result.message, /reste.*éprouver|restera à vérifier/);
+      save = { ...ctx.save, companionResidence: result.state };
+      assert.equal(residence.companionHasRecruitment(save, id), false);
+      assert.deepEqual(presence(save), []); assert.deepEqual(presence(save, CLAN), []);
+      assert.deepEqual(houndKennel.residentKennelAdmissionsV147(save, SHIP), []);
+      assert.equal(JSON.stringify(save.houndsV147), hounds, 'no hound health, bond or training is fabricated');
+      assert.equal(JSON.stringify(save.expeditionRoster), expedition);
+      const imported = saves.parseSaveImport(saves.exportSave(save));
+      assert.equal(imported.failure, null); assert.ok(imported.save);
+      const contact = imported.save.companionResidence.contacts.find(entry => entry.id === id);
+      assert.equal(contact.stage, 'proven'); assert.equal(contact.step, index + 1);
+      assert.deepEqual(contact.proof, proof, 'the plan keeps the original bound hunt as evidence');
+      save = imported.save;
+    }
+    save = perform(save, { type: 'recruit', id });
+    assert.equal(residence.companionHasRecruitment(save, id), true);
+    assert.equal(member(save, id).assignment, null); assert.equal(member(save, id).installation, null);
+    assert.deepEqual(presence(save), []); assert.deepEqual(presence(save, CLAN), []);
+    assert.equal(JSON.stringify(save.houndsV147), hounds);
+  }
+});
+
 test('insufficient proof and failed hunt keep the contact optional, and a later new hunt can satisfy it', () => {
   let save = perform(travelled(), { type: 'discover' });
   save = perform(save, { type: 'accept-contact', id: 'lance-fendue' });

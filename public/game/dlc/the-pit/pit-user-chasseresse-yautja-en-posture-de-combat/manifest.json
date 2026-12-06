@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-chasseresse-yautja-en-posture-de-combat",
+  "fighterId": "user-chasseresse-yautja-en-posture-de-combat",
+  "title": "Chasseresse yautja en posture de combat — Cercle Obsidienne",
+  "stageIds": [
+    "arena-dlc-user-chasseresse-yautja-en-posture-de-combat-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1413,
+      "sha256": "3013ecdc99389fb754d1deaedd9e9d044b3ba9fac39c7d2f9254e7bfd75069a0"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 27632,
+      "sha256": "e3d2414faee3669f16dabf5c399acad8728184247b45bee8c09f42692f5f674a"
+    }
+  ],
+  "content": {
+    "id": "pit-user-chasseresse-yautja-en-posture-de-combat",
+    "fighterId": "user-chasseresse-yautja-en-posture-de-combat",
+    "title": "Chasseresse yautja en posture de combat — Cercle Obsidienne",
+    "sourceWork": "Images fournies",
+    "sourceUrls": [],
+    "continuityNote": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Chasseresse yautja en posture de combat entre en lice sur le terrain « Cercle Obsidienne ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-chasseresse-yautja-en-posture-de-combat-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-chasseresse-yautja-en-posture-de-combat-duel",
+        "slug": "duel",
+        "name": "Cercle Obsidienne · Chasseresse yautja en posture de combat",
+        "setting": "Sol noir mat, deux piliers et aucune interaction compétitive",
+        "sector": 0,
+        "visualTheme": "Cercle Obsidienne",
+        "landmarks": [],
+        "canonicalStatus": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-081-cercle-obsidienne",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-chasseresse-yautja-en-posture-de-combat-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Chasseresse yautja en posture de combat dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-chasseresse-yautja-en-posture-de-combat",
+        "role": "play-fighter",
+        "cosmeticReward": "user-chasseresse-yautja-en-posture-de-combat-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-chasseresse-yautja-en-posture-de-combat-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-chasseresse-yautja-en-posture-de-combat-title-duel",
+        "type": "title",
+        "label": "Chasseresse yautja en posture de combat · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle Obsidienne.",
+        "exclusiveToPack": "user-chasseresse-yautja-en-posture-de-combat"
+      }
+    ]
+  }
+}

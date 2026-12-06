@@ -140,6 +140,7 @@ function ContactCard({ contact, site, stationId, ready, canNavigate, act, naviga
       <button type="button" disabled={!ready || stationId !== archive || contact.encounterRun !== null} onClick={() => act({ type: 'cancel-contact', id: contact.id })}>Retirer cet appel</button></>}
     {contact.stage === 'proven' && <>
       <p className={styles.receipt}>Rapport du {contact.proof?.completedAt.slice(0, 10)} · {contact.proof?.scans} scans · score {contact.proof?.score}</p>
+      {definition.preparationContext && <p className={styles.requirement} data-companion-preparation-context={contact.id}>{definition.preparationContext}</p>}
       {step ? <div className={styles.preparation}><strong>{contact.step + 1} / {definition.steps.length} · {step.title}</strong><p>{step.description}</p>
         <button type="button" disabled={!canNavigate} onClick={() => navigate(stepRoom)}>Rejoindre {roomLabel(site, stepRoom)}</button>
         {step.choices.map(choice => <button type="button" key={choice.id} disabled={!ready || stationId !== stepRoom}

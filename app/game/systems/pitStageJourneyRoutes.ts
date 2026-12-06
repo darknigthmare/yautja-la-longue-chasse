@@ -1,10 +1,11 @@
+import { PIT_DLC_CATALOGUE } from "./pitDlcCatalogue";
 import type { PitArenaId } from "./pitCombat";
 
 /** Original exhibition links between existing modular art kits, not canonical geography.
  * All routes keep the existing 960x540 neutral collision floor, one transfer per round.
  * Never rename a published id: replay rules persist it verbatim.
  */
-export const PIT_STAGE_JOURNEY_ROUTES = [
+const BASE_ROUTES = [
   { id: "reserve-passage-v1", entry: "arena-019-porte-des-reserves", destination: "arena-011-reserve-des-crocs",
     label: "Sas → cour des Réserves", entryLabel: "SAS", destinationLabel: "COUR DES RÉSERVES", release: "V42" },
   { id: "convoy-quay-passage-v1", entry: "arena-021-marche-du-convoi", destination: "arena-080-dernier-quai",
@@ -32,6 +33,14 @@ export const PIT_STAGE_JOURNEY_ROUTES = [
   { id: "audience-throne-passage-v1", entry: "arena-050-porte-de-l-audience", destination: "arena-020-trone-fracture",
     label: "Porte de l’Audience → Trône Fracturé", entryLabel: "PORTE DE L’AUDIENCE", destinationLabel: "TRÔNE FRACTURÉ", release: "V53" },
 ] as const satisfies readonly { id: string; entry: PitArenaId; destination: PitArenaId; label: string; entryLabel: string; destinationLabel: string; release: string }[];
+/** Pack identifiers and destinations come only from the shipped core catalogue.
+ * Keep every published base route and replay recipe independently addressable. */
+const PACK_ROUTES = PIT_DLC_CATALOGUE.packs.filter(pack => pack.stages.length === 2).map(pack => ({
+  id: `dlc-${pack.id}-passage-v1` as const, entry: pack.stageIds[0], destination: pack.stageIds[1],
+  label: `${pack.stages[0].name} → ${pack.stages[1].name}`, entryLabel: pack.stages[0].name,
+  destinationLabel: pack.stages[1].name, release: "DLC-ThePIT-v1" as const,
+}));
+export const PIT_STAGE_JOURNEY_ROUTES = [...BASE_ROUTES, ...PACK_ROUTES] as const;
 export type PitStageJourneyId = typeof PIT_STAGE_JOURNEY_ROUTES[number]["id"];
 export type PitStageJourneyDefinition = typeof PIT_STAGE_JOURNEY_ROUTES[number];
 export function getPitStageJourneyDefinition(id: unknown): PitStageJourneyDefinition | undefined {

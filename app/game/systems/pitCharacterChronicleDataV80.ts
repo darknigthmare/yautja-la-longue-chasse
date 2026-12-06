@@ -1,5 +1,5 @@
 import { PIT_CHRONICLE_SEEDS_V80, type PitChronicleSeedV80 } from '../data/pitChronicleSeedsV80';
-import { PIT_VERSUS_FIGHTER_IDS, getPitFighterProfile, isPitVersusFighterId, type PitVersusFighterId } from './pitRosterExpansion';
+import { PIT_ARCHIVE_VERSUS_FIGHTER_IDS, getPitFighterProfile, isPitVersusFighterId, type PitVersusFighterId } from './pitRosterExpansion';
 import { getPitCharacterStageAssociation } from './pitCharacterStages';
 import { isPitOriginalFighterIdV56 } from './pitOriginalFightersV56';
 import { PIT_ARENAS, type PitArenaId } from './pitCombat';
@@ -472,4 +472,4 @@ export function buildPitCharacterChronicleRoutesV80(legacy: readonly PitCharacte
 }
 
 export const PIT_CHARACTER_CHRONICLE_CONTENT_IDS_V80 = PIT_CHRONICLE_SEEDS_V80.map(seed => seed.fighterId);
-export const PIT_CHARACTER_CHRONICLE_EXPECTED_IDS_V80 = PIT_VERSUS_FIGHTER_IDS;
+export const PIT_CHARACTER_CHRONICLE_EXPECTED_IDS_V80 = PIT_ARCHIVE_VERSUS_FIGHTER_IDS;

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-oni",
+  "arenaId": "arena-dlc-user-oni-duel",
+  "runtimeArenaId": "arena-117-killer-of-killers-2025-japan-rooftops",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/db4ed202d1da986bcbbf4d51ecf0eff5e4652f9c342a08d457b7d0c5ddee74e2.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/db4ed202d1da986bcbbf4d51ecf0eff5e4652f9c342a08d457b7d0c5ddee74e2.png",
+    "stanceSha256": "db4ed202d1da986bcbbf4d51ecf0eff5e4652f9c342a08d457b7d0c5ddee74e2",
+    "defaultVariantId": "oni-avec-casque-db4ed202d1"
+  },
+  "variants": [
+    {
+      "id": "oni-avec-casque-db4ed202d1",
+      "name": "Hunting Grounds · Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/db4ed202d1da986bcbbf4d51ecf0eff5e4652f9c342a08d457b7d0c5ddee74e2.png",
+      "sha256": "db4ed202d1da986bcbbf4d51ecf0eff5e4652f9c342a08d457b7d0c5ddee74e2"
+    },
+    {
+      "id": "oni-sans-casque-aa459ecba2",
+      "name": "Tenue PHG, visage film · Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/aa459ecba2af93edb7b9cf3141acd8c47a3c03174f90e9d83e46cae0637b2c43.png",
+      "sha256": "aa459ecba2af93edb7b9cf3141acd8c47a3c03174f90e9d83e46cae0637b2c43"
+    },
+    {
+      "id": "oni-warp-4b105a4f49",
+      "name": "Film · interprétation · Galerie Warp",
+      "sprite": "/game/sprites/v44/user-hunters/4b105a4f49ae97f5f807627bc384dd1740f816825285dff39a40c786d7850ff4.png",
+      "sha256": "4b105a4f49ae97f5f807627bc384dd1740f816825285dff39a40c786d7850ff4"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+    "https://www.youtube.com/watch?v=fbddYji1F8s",
+    "https://www.youtube.com/watch?v=mOr6ryoyHcg",
+    "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+    "https://www.avpcentral.com/samurai-killer-predator-profile"
+  ]
+}

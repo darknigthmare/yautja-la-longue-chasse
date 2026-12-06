@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-arcade-mad",
+  "arenaId": "arena-dlc-user-arcade-mad-duel",
+  "runtimeArenaId": "arena-052-city-in-despair-etude-capcom",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/c6dc527c2c010e6f0b4345da50c9510e6af7b87e51dc23dd310d561f998c49c7.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/c6dc527c2c010e6f0b4345da50c9510e6af7b87e51dc23dd310d561f998c49c7.png",
+    "stanceSha256": "c6dc527c2c010e6f0b4345da50c9510e6af7b87e51dc23dd310d561f998c49c7",
+    "defaultVariantId": "arcade-mad-avec-casque-c6dc527c2c"
+  },
+  "variants": [
+    {
+      "id": "arcade-mad-avec-casque-c6dc527c2c",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/c6dc527c2c010e6f0b4345da50c9510e6af7b87e51dc23dd310d561f998c49c7.png",
+      "sha256": "c6dc527c2c010e6f0b4345da50c9510e6af7b87e51dc23dd310d561f998c49c7"
+    },
+    {
+      "id": "arcade-mad-sans-casque-e260fa0d71",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/e260fa0d71b30fb7e4bce6f5eeb67944f86d0b8cacf1ae9977ddbd64e31806b7.png",
+      "sha256": "e260fa0d71b30fb7e4bce6f5eeb67944f86d0b8cacf1ae9977ddbd64e31806b7"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://necaonline.com/2017/07/alien%E2%80%8B-vs-predator%E2%80%8B-arcade-appearance-predators-assortment/",
+    "https://necaonline.com/2017/07/alien%e2%80%8b-vs-predator%e2%80%8b-arcade-appearance-predators-assortment/"
+  ]
+}

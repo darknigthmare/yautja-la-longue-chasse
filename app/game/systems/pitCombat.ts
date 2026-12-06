@@ -1,3 +1,5 @@
+import { PIT_CAMPAIGN_RIVAL_FIGHTERS, type PitCampaignRivalId } from './pitCampaignRivals';
+import { PIT_DLC_ARENAS, PIT_DLC_STAGE_IDS } from "./pitDlcCatalogue";
 import {PIT_WORKBOOK_COMBAT_RECIPE_V112, PIT_WORKBOOK_COMBAT_STATE_VERSION_V112, PIT_WORKBOOK_BACKWARD_THROW_V112, PIT_WORKBOOK_BACKWARD_THROW_LANDING_AGE_V112, isPitWorkbookRecipeV112 as isPitWorkbookRecipe, usesPitWorkbookMechanicsV112 as usesPitWorkbookMechanicsV106, usesPitWorkbookDevicesV112 as usesPitWorkbookDevicesV109, usesPitWorkbookForwardThrowV112, getPitWorkbookCombatMoveV112, getPitWorkbookBackwardThrowPositionV112, getPitWorkbookBackwardThrowActionFrameV112, type PitWorkbookRecipeV112 as PitWorkbookRecipe, type PitWorkbookCombatMoveKeyV112, type PitWorkbookBackwardThrowStateV112} from './pitWorkbookCombatV112';
 import {getPitWorkbookMinePlacementV107, getPitWorkbookShurikenLaunchV107, projectPitWorkbookDeviceAnchorV107} from './pitWorkbookDeviceSourceV107';
 import {PIT_WORKBOOK_COMBAT_RECIPE_V107, PIT_WORKBOOK_COMBAT_STATE_VERSION_V107, getPitWorkbookCombatMoveV107, isPitWorkbookCombatMoveV107, isPitWorkbookActionInputV107, isPitWorkbookDeviceMoveV107, PIT_WORKBOOK_DEVICES_V107, getPitWorkbookDevicePhaseV107, type PitWorkbookActionInputV107, type PitWorkbookDeviceStateV107, type PitWorkbookDeviceInventoryV107} from './pitWorkbookCombatV107';
@@ -59,11 +61,11 @@ export const PIT_PRESSURE_GAIN_INTERVAL = 12;
 export const PIT_PRESSURE_MIN_DISTANCE = 140;
 export const PIT_PRESSURE_MAX_DISTANCE = 360;
 
-export type PitFighterId = PitFirstEditionCombatantId | PitExpansionFighterId | PitUserFighterId | PitOriginalFighterIdV56;
+export type PitFighterId = PitFirstEditionCombatantId | PitExpansionFighterId | PitUserFighterId | PitOriginalFighterIdV56 | PitCampaignRivalId;
 export type PitPlayableFighterId = PitFirstEditionFighterId;
 export type PitArenaId = PitRuntimeArenaId;
 export const PIT_PLAYABLE_FIGHTER_IDS = PIT_FIRST_EDITION_FIGHTER_IDS;
-export const PIT_ARENA_IDS = [...PIT_FIRST_EDITION_ARENA_IDS, ...PIT_EXTENSION_ARENA_IDS] as const;
+export const PIT_ARENA_IDS = [...PIT_FIRST_EDITION_ARENA_IDS, ...PIT_EXTENSION_ARENA_IDS, ...PIT_DLC_STAGE_IDS] as const;
 export type PitAttackKind = "light" | "medium" | "heavy" | "technique";
 export type PitHitLevel = "high" | "mid" | "low";
 export type PitGuard = "high" | "low" | null;
@@ -343,6 +345,7 @@ const CONTENT_FIGHTERS = {
   ...PIT_EXPANSION_FIGHTERS,
   ...PIT_ORIGINAL_FIGHTERS_V56,
   ...PIT_USER_FIGHTERS,
+  ...PIT_CAMPAIGN_RIVAL_FIGHTERS,
 };
 
 export const PIT_FIGHTERS: Record<PitFighterId, PitFighterDefinition> =
@@ -439,7 +442,7 @@ export function getPitCurrentFighterDefinition(fighterId: PitFighterId, variantI
 
 export const PIT_ARENAS: Record<PitArenaId, PitArenaDefinition> =
   Object.fromEntries(
-    Object.entries({ ...PIT_FIRST_EDITION_ARENAS, ...PIT_EXTENSION_ARENAS }).map(([id, arena]) => [
+    Object.entries({ ...PIT_FIRST_EDITION_ARENAS, ...PIT_EXTENSION_ARENAS, ...PIT_DLC_ARENAS }).map(([id, arena]) => [
       id,
       {
         ...arena,

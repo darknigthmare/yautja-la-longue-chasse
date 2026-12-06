@@ -108,7 +108,7 @@ export const COMICS_V195: readonly ComicV195[] = Object.freeze([
   C("Aliens vs. Predator", "Dark Horse", "1990", ["Broken Tusk (Dachande)", "clan de Ryushi"], BEST, "confirmed"),
   C("Predator: Fire and Stone", "Dark Horse", "2014–2015", ["Ahab"], BEST, "confirmed"),
   C("Predator: Life and Death", "Dark Horse", "2016", ["Hornhead", "Ahab"], AGC, "confirmed"),
-  C("Predator: 1718", "Dark Horse", "2017", ["Golden Angel (Greyback jeune)"], BEST, "confirmed"),
+  C("Predator: 1718", "Dark Horse", "1996", ["Golden Angel (Greyback jeune)"], "https://www.comics.org/issue/59068/", "confirmed"),
   C("Predator: Captive", "Dark Horse", "1998", ["Prédateur captif"], BEST, "confirmed"),
   C("Predator: Hell Come a Walkin'", "Dark Horse", "1998", ["Prédateur de la guerre de Sécession"], BEST, "confirmed"),
   C("Predator: Hunters I–III", "Dark Horse", "2017–2020", ["divers"], AGC, "confirmed"),

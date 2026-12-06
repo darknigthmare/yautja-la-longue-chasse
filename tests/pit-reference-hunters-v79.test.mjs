@@ -16,8 +16,8 @@ const icons = loader.load('app/game/pitRosterIcons.ts');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
 test('two referenced identities append without replacing the historical roster or conflating Classic2010', () => {
-  assert.deepEqual(roster.PIT_VERSUS_FIGHTER_IDS.slice(-2), manifest.fighters.map(f => f.id));
-  assert.equal(roster.PIT_VERSUS_FIGHTER_IDS.length, 201);
+  assert.deepEqual(roster.PIT_ARCHIVE_VERSUS_FIGHTER_IDS.slice(-2), manifest.fighters.map(f => f.id));
+  assert.equal(roster.PIT_VERSUS_FIGHTER_IDS.length, 231);
   assert.equal(roster.PIT_VERSUS_FIGHTER_IDS[198], 'user-emissary-phg');
   assert.equal(new Set(roster.PIT_VERSUS_FIGHTER_IDS).size, roster.PIT_VERSUS_FIGHTER_IDS.length);
   assert.notEqual(roster.getPitFighterProfile('user-classic-2010').name, roster.getPitFighterProfile('user-avp-classic-2000').name);

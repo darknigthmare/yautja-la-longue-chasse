@@ -1,0 +1,35 @@
+✔ data: provenance missions copied from « Missions des six voies », one original per voie O1–O5 (2.036401ms)
+✔ nothing is given by default: a new origin and an empty registry hold no original (1872.469239ms)
+✔ O1: O1-M16 on the Marches de Cendre route → the blade under custody → STORY5-TR-O1-02 can succeed (1.098391ms)
+✔ without the original the -02 scene keeps its relevé variant (blade handed to the neutral guard, or no mission) (0.586651ms)
+✔ O2, O3 and O4: workshop or region provenance, custody fixed by the mission's choice (0.785941ms)
+✔ an original is never duplicated: one mission resolution, one registry entry, no forged entries (0.618169ms)
+✔ materials: bought at the producing quarter's workshop, with marks, respect and rank (1.37731ms)
+✔ materials: the confirmed option takes them once; refused when the reserve is short (1.873526ms)
+✔ save round trip: additive key, old shapes intact, future version refused (2132.097773ms)
+✔ SSR: mission panel at the workshop, trophy panel with the real original, materials panel (73.119924ms)
+✔ V20: a real departing guide pauses the visit; a second invitation resumes its saved gesture (22.085865ms)
+✔ V20: a pending decision requires the guide, preserves the record, and opens no fictional exercise (1.906927ms)
+✔ V20: the two-guest story cannot continue with only one actual visitor (42.579637ms)
+✔ V20: departure cannot consume materials for a collective decision left pending (1.659945ms)
+✔ V20: an expired invitation is no longer pending; past field triggers still allow solitary work (28.768349ms)
+✔ V20: completed legacy memories survive export/import and remain reviewable without any visitor (59.346388ms)
+✔ V20: only the specifically bound guide and keeper speak under their real names (2.309001ms)
+✔ V20: an unbound authored role stays in a separate story and a memory invents no live witness (1.080874ms)
+✔ all 60 rows are playable readings: gestures, two options, a trigger, and a corpus scene (4.433724ms)
+✔ triggers: only in the active residence, where the hunter stands, and when the trigger holds (3.271797ms)
+✔ gestures in order; leaving keeps them and the decision stays open (« Coût et reprise ») (0.976647ms)
+✔ a started visit keeps its gestures but waits for the invitation before continuing (0.643618ms)
+✔ one decision, recorded once, with the material use of the row (0.903097ms)
+✔ save: field written only when used, kept through export/import, future version refused (22.810003ms)
+✔ guests: present at the house tick (V150) and corpus lines by moment, verbatim (56.456864ms)
+✔ SSR: panel shows the scene with its source trigger; conversation shows corpus lines or presence only (47.342154ms)
+✔ a carried lamp is offered among the residence placement controls (20.449556ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21307.940815
