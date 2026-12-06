@@ -360,7 +360,7 @@ function MissionRunner({ save, campaign, clan, point, region, biome, outcome, ac
     <header className={styles.header}><div><p className={styles.kicker}>MISSION DE CAMPAGNE · {region.name.toUpperCase()}</p><h3>{mode.id === CHIEF_DUEL_MODE_ID_V1 ? `Duel des chefs · ${clan.chief.name}` : mode.label}</h3></div>
       <button type="button" className={styles.ghost} onClick={onAbandon} disabled={!outcome && launcher !== "dispatch"} title="Revenir sans consigner">↶ Table de guerre</button></header>
     {conclusion}
-    {fullScreen && typeof document !== "undefined" ? createPortal(<div className={styles.fullscreen}>{body}</div>, document.body) : body}
+    {fullScreen && typeof document !== "undefined" ? createPortal(<div className={styles.fullscreen} data-war-realtime-run="conquest">{body}</div>, document.body) : body}
   </section>;
 }
 
