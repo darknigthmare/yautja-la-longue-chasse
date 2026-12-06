@@ -6,12 +6,12 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3463,
-  "bytes": 1357513614,
+  "bytes": 1357513789,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
-      "bytes": 5042,
-      "sha256": "24128ec53b6198882e820650c1c6b0871b3b0bd212051127aaae1b080a47a17c"
+      "bytes": 5106,
+      "sha256": "27873e77c3a5210ff2ad4e4355ac8801b20e7311796d44bb1079340bcac85c7e"
     },
     {
       "path": ".github/workflows/hunt-closure-v112.yml",
@@ -205,8 +205,8 @@
     },
     {
       "path": "app/game/BiomaskEditions.tsx",
-      "bytes": 3531,
-      "sha256": "dd540ef32d8c380ecd725b0fc0eb7d68b86dd51e9bb442c64bbe7579aa1984ff"
+      "bytes": 3534,
+      "sha256": "fac34d2ba6be13d95051a05008f4786b60fa13f77b524e947e4502e5fa25c1b8"
     },
     {
       "path": "app/game/BlackGodActionHandoffV1.tsx",
@@ -450,8 +450,8 @@
     },
     {
       "path": "app/game/ClanShipOperationsPanel.tsx",
-      "bytes": 38920,
-      "sha256": "f668842bfe07eb301813445051681cf6f4375c84a7dceb82e36fe2ad25a29c80"
+      "bytes": 39025,
+      "sha256": "25faf769840bcab5f290960017716721b322579607b38aa2be5a2a2989f845f1"
     },
     {
       "path": "app/game/ClanShipReturnEscortScene.module.css",
@@ -10245,8 +10245,8 @@
     },
     {
       "path": "app/game/v6Visuals.ts",
-      "bytes": 17320,
-      "sha256": "adeda1fc1910675680039dfbd5727578be66559961aaec74cdbc1ef2ad6a0df3"
+      "bytes": 17323,
+      "sha256": "72c0f4aacf69701071ba92186a9b055a88ec3ee1a0a2b0706064207950ff90e0"
     },
     {
       "path": "app/game/worldHazardRendering.ts",
