@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3237,
-  "bytes": 1354174171,
+  "bytes": 1354174204,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -490,8 +490,8 @@
     },
     {
       "path": "app/game/ClanWarConquestV1.tsx",
-      "bytes": 45008,
-      "sha256": "caf14ba6bee450873f1ed057678416c5d7dd07cfa6f37122845890f70aaf92ec"
+      "bytes": 45041,
+      "sha256": "f63eb76c36ce274f5860d7ea16a4e289cc7112d7e3b4dd9f553a2d52e0fb6c3d"
     },
     {
       "path": "app/game/ClanWarConsoleArt.module.css",
