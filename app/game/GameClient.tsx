@@ -3467,7 +3467,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const attempts = homeworldRegionHuntAttemptsV1(current.homeworld.regionHuntsV1, regionId, HOMEWORLD_REGION_IDS_V1);
     setRegionHuntV1({ owner: current.createdAt, regionId, seed: homeworldRegionHuntSeedV1(`${current.createdAt}:${regionId}:${attempts}`) });
     return true;
-  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, regionHuntV1, resumableHunt, screen, settingsOpen]);
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, regionHuntV1, resumableHunt, screen, settingsOpen, setRegionHuntV1]);
   const completeRegionHuntV1 = useCallback((result: HomeworldRegionHuntResultV1) => {
     const hunt = regionHuntV1;
     setRegionHuntV1(null);
@@ -3485,7 +3485,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setToast(result.outcome === "trophy-taken" ? `${name} : trophée pris et consigné au registre des chasses.${marks}`
       : result.outcome === "withdrawn" ? `${name} : retrait du sentier consigné (tentative ${entryV1?.attempts ?? 1}).${kept}${marks}`
         : `${name} : chute sur le sentier consignée (tentative ${entryV1?.attempts ?? 1}).${kept}${marks}`);
-  }, [persistSocialProgress, regionHuntV1]);
+  }, [persistSocialProgress, regionHuntV1, setRegionHuntV1]);
   const [regionalLoopNoticeM014, setRegionalLoopNoticeM014] = useState("");
   const showRegionalLoopM014 = useMemo(() => regionalLoopAdmissionM014(save), [save]);
   const regionalLoopSuspendedM014 = settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue ||
