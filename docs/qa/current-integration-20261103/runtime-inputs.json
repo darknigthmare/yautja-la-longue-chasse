@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3463,
-  "bytes": 1357512555,
+  "bytes": 1357512602,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -5355,8 +5355,8 @@
     },
     {
       "path": "app/game/isles/islesAltarFragmentsV211.ts",
-      "bytes": 1614,
-      "sha256": "99cec1d000aa55c9b3ddf9efaea427c1344b9d7a83550f5ae2707f9099ed8929"
+      "bytes": 1658,
+      "sha256": "4c30ab5bfdf4706a092f0249374e16e1b026e9fcca0d86438668df2fe791bf71"
     },
     {
       "path": "app/game/isles/islesAmbientV1.ts",
@@ -5485,8 +5485,8 @@
     },
     {
       "path": "app/game/isles/islesSaveV1.ts",
-      "bytes": 10479,
-      "sha256": "a6f3a1907392c0138ea2a52bdc43448a093e6f89131ccff894d8add3c3d36795"
+      "bytes": 10482,
+      "sha256": "b4deec06ba9775081d1432475e88d9f58c8a2af2d39261d1647b601102a41426"
     },
     {
       "path": "app/game/isles/islesSceneV1.ts",
