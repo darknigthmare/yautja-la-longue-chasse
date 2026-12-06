@@ -31,6 +31,7 @@ const report = {
     "Browser clock: page.clock installed; paused (pauseAt) between the order dispatch and the lead click, resumed for the hunt, fast-forwarded past dueAt at the end.",
     "Sortie closed by a real retreat: Escape → pause menu « Abandonner la chasse » inside the field action; no hunt state is edited.",
   ],
+  finding: "Run 1 (2026-12-06): Escape inside the sortie reached GameClient's clan-war back handler (document listener) before the hunt pause (window listener): the player left clan war and the sortie was dropped, the order kept its timer. Fixed in app/game/GameClient.tsx (the back handler yields while [data-war-realtime-run] is mounted); this script is the re-run.",
   target: TARGET, shotDpr, checks: [], shots: [], errors: [], passed: false,
 };
 const flush = () => writeFile(resolve(out, "outer-report.json"), JSON.stringify(report, null, 2));
@@ -50,7 +51,8 @@ try {
   const read = async () => JSON.parse(await raw() ?? "null");
   const shot = async (name, note, extra = {}) => {
     if (shotDpr !== 1) { await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: shotDpr, mobile: false }); await page.waitForTimeout(700); }
-    await page.screenshot({ path: resolve(out, name) });
+    // CDP capture keeps the emulated DPR (page.screenshot re-applies the context DPR 1 and returns CSS-pixel images).
+    const { data } = await cdp.send("Page.captureScreenshot", { format: "png" }); await writeFile(resolve(out, name), Buffer.from(data, "base64"));
     if (shotDpr !== 1) { await cdp.send("Emulation.clearDeviceMetricsOverride"); await page.waitForTimeout(200); }
     report.shots.push({ file: name, note, ...extra }); await flush();
   };
@@ -103,6 +105,8 @@ try {
   await shot("outer-01-dossier-mener-en-personne.png", "Transmissions : dossier de l'ordre extérieur avec le bouton « Mener la sortie en personne ».", { now: await page.evaluate(() => Date.now()), dueAt: order.dueAt });
   const ledAt = await page.evaluate(() => Date.now());
   await lead.click();
+  // React reveals the lazy stage through timers: let the clock run again (ledAt was read by the click handler while frozen).
+  await page.clock.resume();
   const field = page.locator('[data-war-realtime-run="field"]'); await field.waitFor({ timeout: 60000 });
   report.ledAt = ledAt;
   await check("Sortie mounts in [data-war-realtime-run=field]", true, { ledAt, dueAt: order.dueAt });
@@ -110,19 +114,26 @@ try {
   report.fieldKind = await field.locator("[data-field-action]").first().getAttribute("data-field-action");
   await shot("outer-02-briefing-sortie.png", "Briefing de l'action de terrain ouverte par la sortie (type " + report.fieldKind + ").");
   // Hunt: clock runs freely from here.
-  await page.clock.resume();
   await page.evaluate(p => import(p).catch(e => String(e)), "/@fs" + R + "/app/game/HuntCanvas.tsx").catch(() => {});
   await field.locator("[data-field-action-launch]").click();
   await field.locator('[data-field-action-stage="hunt"] canvas').first().waitFor({ timeout: 150000 });
   const begin = page.getByRole("button", { name: "Commencer la chasse", exact: true });
   await begin.waitFor({ timeout: 60000 }); await begin.click(); await page.waitForTimeout(800);
-  await field.locator("canvas").first().focus().catch(() => {});
+  await field.locator(".hunt-screen").first().focus().catch(() => {});
   await page.keyboard.down("KeyD"); await page.waitForTimeout(2500); await page.keyboard.up("KeyD");
   report.huntText = (await field.innerText()).slice(0, 600);
   await shot("outer-03-sortie-en-cours.png", "Sortie en cours dans le moteur de chasse (chasseur déplacé par D).");
   await check("Timer stopped during the sortie: order still open, no report", (await read()).outer.length === 1 && (await read()).reports.length === started.reports.length, null);
-  // Retreat through the hunt pause menu.
-  await page.keyboard.press("Escape"); await page.waitForTimeout(800);
+  // Retreat through the hunt pause menu. Diagnostics: who receives Escape (focus, screen) before and after.
+  report.escapeProbe = { before: await page.evaluate(() => ({ screen: document.querySelector("main.game-shell[data-game-screen]")?.getAttribute("data-game-screen"),
+    active: document.activeElement?.tagName + "." + String(document.activeElement?.className ?? "").slice(0, 60), opsRoot: !!document.querySelector("[data-clan-operations]") })) };
+  await page.evaluate(() => { window.__escLog = []; for (const [t, name] of [[window, "window"], [document, "document"]]) for (const cap of [true, false])
+    t.addEventListener("keydown", e => { if (e.key === "Escape") window.__escLog.push(name + (cap ? ":capture" : ":bubble") + " prevented=" + e.defaultPrevented); }, cap); });
+  await field.locator(".hunt-screen").first().focus().catch(() => {});
+  await page.keyboard.press("Escape");
+  report.escapeProbe.log = await page.evaluate(() => window.__escLog);
+  report.escapeProbe.after = await page.evaluate(() => ({ screen: document.querySelector("main.game-shell[data-game-screen]")?.getAttribute("data-game-screen"), field: !!document.querySelector('[data-war-realtime-run="field"]') }));
+  await flush(); await page.waitForTimeout(800);
   const quit = page.getByRole("button", { name: /Abandonner|Quitter la chasse|Battre en retraite|Se retirer/ }).first();
   report.pauseText = (await field.innerText()).slice(0, 600);
   await quit.click({ timeout: 15000 }); await page.waitForTimeout(600);

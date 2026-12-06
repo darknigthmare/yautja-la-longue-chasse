@@ -47,9 +47,11 @@ Les « Rampants des conduits » sont une vermine originale du Temple des Trois O
 
 ## Recette navigateur
 
-Recette du 6 décembre 2026 sur le serveur de développement desktop (Vite, port 3314), Chromium sans interface, interactions à DPR 1 et captures à DPR 2. Rapport : `m039-report.json`. Script : `scripts/qa-bible-missions-m039-v1.mjs`.
+Recette du 6 décembre 2026 sur le serveur de développement desktop (Vite), Chromium sans interface, interactions à DPR 1. Rapports : `m039-report.json` (parcours interrompu, et parcours réussi sous la clé `successRun`) et `outer-report.json`. Scripts : `scripts/qa-bible-missions-m039-v1.mjs` (port 3314) et `scripts/qa-bible-missions-outer-v1.mjs` (port 3318).
 
-**R2-M039 · parcours interrompu (fait).** Sauvegarde de recette déclarée : rang Blooded, chasse `jungle-vey` terminée une fois, registre du quai à l'étape « assigné », chasseur placé à l'Officier des quais.
+**Résolution des captures.** `m039-01` à `m039-06` font 1280 × 800 : la bascule DPR 2 par CDP n'était pas reprise par `page.screenshot`. Les scripts capturent maintenant par CDP (`Page.captureScreenshot`) : `m039-07`, `m039-08` et `outer-01` à `outer-05` font 2560 × 1600 (DPR 2).
+
+**R2-M039 · parcours interrompu (fait, passé au run 2).** Sauvegarde de recette déclarée : rang Blooded, chasse `jungle-vey` terminée une fois, registre du quai à l'étape « assigné », chasseur placé à l'Officier des quais.
 
 - `m039-01-officier-choix-temps-reel.png` : dialogue de l'Officier, panneau classique et bouton « Mener la remise en service · temps réel ».
 - `m039-02-briefing-temps-reel.png` : briefing du parcours en temps réel.
@@ -59,7 +61,31 @@ Recette du 6 décembre 2026 sur le serveur de développement desktop (Vite, port
 - `m039-06-retour-officier.png` : retour à l'Officier, les deux versions restent proposées ; message « Le registre du quai reste à l'étape où tu l'avais laissé ».
 - Sauvegarde relue après le reçu : étape « assigné », inchangée.
 
-**Non fait.** Le parcours jusqu'au reçu de réussite (actions du quai rejouées par le réducteur, état « commissioned ») n'a pas été joué en navigateur. La sortie Outer Ops « Mener la sortie en personne » n'a pas été recettée en navigateur : ses tests unitaires passent, le bouton n'a pas été cliqué depuis une partie.
+**R2-M039 · parcours réussi (fait).** Commande : `YAUTJA_M039_PHASE=success node scripts/qa-bible-missions-m039-v1.mjs`. Même sauvegarde de recette, plus l'option d'accessibilité « temps des rites : illimité ». Mises en scène déclarées dans `successRun.staging` (état du moteur exposé par `window.__HUNT_QA_EXPOSE__`) :
+
+- S1 : chasseur placé sur chacune des trois stations (quai, atelier, relais) ; chaque relevé est un vrai appui sur V.
+- S2 : dos-coquille activé et mis à 1 PV, chasseur placé à côté ; mise à mort par de vrais appuis sur J, puis E.
+- S3 : rite du trophée joué par de vrais appuis, lus dans la séquence affichée.
+- S4 : chasseur placé sur le point d'extraction (l'Officier témoin) ; E jusqu'à la fin du parcours.
+
+Résultat : objectifs `scan-ice-traces` et `defeat-cryostalker` validés, événement `trophy-claimed`, aucune mort ; le reçu sort « commissioned ».
+
+- `m039-07-recu-reussi.png` : reçu « Relais remis en service » (« Pièce reçue, montée et testée sous charge devant témoin… »), bouton « Inscrire au registre du quai ».
+- `m039-08-registre-remis-en-service.png` : retour à l'Officier des quais. Le bloc « Revenir chez les siens » demande « À qui transmets-tu le rapport de remise en service ? » et propose les trois liens (cohorte, famille de voie, communauté). Une notification reprend le texte du reçu.
+- Sauvegarde relue : étape « assigné » avant l'inscription, « commissioned » après. L'interface affiche aussi l'étape « commissioned ».
+
+**Outer Ops · « Mener la sortie en personne » (fait).** Partie chargée depuis la sauvegarde historique `production/crew-dialogue-20261109/qa/native/attempt-1/initial-agreement.json` (profil Blooded, vaisseau de clan à bord), sans archive de guerre V115. Parcours réel : Continuer, Conseil du vaisseau, guerre générale, Bible V6 « front », un ordre extérieur (reconnaissance, une équipe, cible W3-K02, échéance à 40 s), Transmissions, dossier, « Mener la sortie en personne ». L'horloge du navigateur (`page.clock`) est figée entre l'envoi de l'ordre et le clic, puis relancée pour la chasse. La sortie se termine par un vrai repli : Échap, puis « Abandonner la chasse » dans le menu de pause. Aucun état de chasse n'est modifié.
+
+- `outer-01-dossier-mener-en-personne.png` : fenêtre « Transmissions des détachements », dossier W115-OPS-0001 · Reconnaissance, Escalier des Lames, bouton « Mener la sortie en personne » et délai « Rapport de mission dans 00:41 ».
+- `outer-02-briefing-sortie.png` : briefing « Infiltration du relais Escalier des Lames » (mandat d'infiltration · mener soi-même), quatre objectifs.
+- `outer-03-sortie-en-cours.png` : la sortie dans le moteur de chasse, chasseur au départ, objectif « Repérer les veilleurs 0/3 », chrono 00:01. Il a très peu avancé pendant la seconde d'appui sur D.
+- `outer-04-debrief-repli.png` : débrief « Repli ordonné », 0 / 4 objectifs, bouton « Consigner à la table de guerre ».
+- `outer-05-compte-rendu.png` : « Comptes rendus », W115-OPS-0001 · Repli, « Sortie menée en personne : repli ordonné, aucun renseignement ni gain d'XP. », source `W3-V6, V115-EXERCISE, CLAN-WAR-OUTER-REALTIME-V115`.
+- Archive relue : pendant la sortie, l'ordre reste en cours et aucun compte rendu n'est écrit. Après la consignation, `outer` est vide et un seul compte rendu porte l'identifiant de l'ordre, avec la source `CLAN-WAR-OUTER-REALTIME-V115`. L'horloge est ensuite avancée au-delà de l'échéance (`fastForward`, +27,5 s) : l'archive stockée reste identique octet pour octet.
+
+**Défaut trouvé et corrigé pendant la recette.** Au premier passage, Échap pendant la sortie déclenchait le retour de menu de `GameClient` (écouteur sur `document`) avant la pause de la chasse (écouteur sur `window`). Le joueur sortait de la guerre des clans, la sortie était perdue et l'ordre gardait son minuteur. Correction dans `app/game/GameClient.tsx` : ce retour ne réagit plus tant qu'une couche `[data-war-realtime-run]` est montée. Au passage suivant, Échap atteint la pause de la chasse et l'écran reste sur la guerre des clans (`escapeProbe` dans `outer-report.json`).
+
+**Non fait.** Pas de sortie Outer Ops menée jusqu'à la victoire ou la défaite. Pas de reprise après rechargement pendant une sortie : la limite connue est décrite plus haut. Le choix du lien après « commissioned » n'a pas été cliqué. Aucune revue artistique n'a été faite.
 
 ## Tests
 

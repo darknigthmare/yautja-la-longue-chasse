@@ -5518,6 +5518,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!["clan-chronicle", "clan-war", "sprite-library"].includes(screen) || settingsOpen || warHeroOwnsInput || spaceTravelFightingV1) return;
     const onBack = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.repeat || event.defaultPrevented) return;
+      // A clan-war real-time run (V114/V115 field or command layer, Outer Ops sortie led in person) owns Escape:
+      // its hunt pause menu listens on window, after this document listener, and leaving clan war would drop the run.
+      if (document.querySelector("[data-war-realtime-run]")) return;
       event.preventDefault();
       menuBack();
     };

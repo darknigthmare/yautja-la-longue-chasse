@@ -69,7 +69,9 @@ try {
   const shot = async (name, note) => {
     if (phase === "success" && !/^m039-0[78]/.test(name)) return;
     await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 2, mobile: false });
-    await wait(60); await page.screenshot({ path: resolve(out, name) });
+    await wait(60);
+    // CDP capture keeps the emulated DPR 2 (page.screenshot re-applies the context DPR 1).
+    const { data } = await cdp.send("Page.captureScreenshot", { format: "png" }); await writeFile(resolve(out, name), Buffer.from(data, "base64"));
     await cdp.send("Emulation.clearDeviceMetricsOverride"); await wait(30);
     report.shots.push({ file: name, note, returnM039: await disk() }); await flush();
   };
