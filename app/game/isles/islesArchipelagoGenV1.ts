@@ -576,7 +576,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     if (reach < ZONE_BLEND) relief = terraceAt + (relief - terraceAt) * smooth(reach, 0, ZONE_BLEND);
     // Roads are graded: the ground is cut or filled down to them and joins the slope again over about 120 m.
     if (edge < ROAD_SHOULDER) relief = roadHeight + (relief - roadHeight) * smooth(edge, 1, ROAD_SHOULDER);
-    if (road) return ground(roadSurface, roadHeight);
+    // A track or a trail over snow land is packed snow, not mud: the snowmobile pistes of Frost Isle stay white (glacier 13.3).
+    if (road) return ground(roadSurface === "mud" && land === "snow" ? "snow" : roadSurface, roadHeight);
     const wall = wallBeyond(shape, tx, tz, terrace(relief));
     if (wall) return wall;
     const built = stamp(shape, tx, tz, land);

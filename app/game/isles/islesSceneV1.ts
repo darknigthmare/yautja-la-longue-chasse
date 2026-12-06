@@ -78,6 +78,9 @@ export interface IslesUndergroundKindLookV1 {
   lavaEmissive: number;
   /** Glow of the lava nearby (0: none). */
   glow: string; glowIntensity: number;
+  /** Self-lit accent drawn on the rock by the terrain shader: glowing lava seams (`seams`) in the tubes, bioluminescent
+   * spots (`spots`) in the caves, nothing (`none`). Colour, strength 0..2 and cell size in metres. */
+  accent: string; accentIntensity: number; accentScale: number; accentPattern: "seams" | "spots" | "none";
 }
 
 /** Settings of the look below and inside. */
@@ -198,8 +201,32 @@ function createCutawayUniforms(): Uniforms {
     // colour of the cut tops.
     uIslesUnder: {value: [0, 0, 0, 0]},
     uIslesUnderCap: {value: new Color("#000000")},
+    // Accent of the rock below (terrain only): colour × strength (xyz), pattern (w: 0 none, 1 seams, 2 spots); cell size in metres.
+    uIslesAccent: {value: [0, 0, 0, 0]},
+    uIslesAccentScale: {value: 6},
   };
 }
+
+/** Terrain only: lava seams (cracks along the edges of a cell pattern) or bioluminescent spots (sparse cell centres), drawn
+ * on the cut tops and the walls of a place below; the floor gets the spots alone, sparser. Cost: a 3 × 3 cell search. */
+const ACCENT_DECLARATIONS = `
+uniform vec4 uIslesAccent; uniform float uIslesAccentScale;
+vec2 islesCellHash(vec2 c) { return fract(sin(vec2(dot(c, vec2(127.1, 311.7)), dot(c, vec2(269.5, 183.3)))) * 43758.5453); }
+float islesAccent(vec3 w, float wall) {
+  vec2 p = (w.xz + vec2(w.y * 0.37, -w.y * 0.23)) / uIslesAccentScale, cell = floor(p), f = fract(p);
+  float d1 = 8.0, d2 = 8.0, id = 0.0;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 g = vec2(float(i), float(j)), h = islesCellHash(cell + g);
+    float d = length(g + h - f);
+    if (d < d1) { d2 = d1; d1 = d; id = h.x; } else if (d < d2) d2 = d;
+  }
+  // Seams: thin, of uneven strength from one rock plate to the next. Spots: small, sparse, rarer on the floor.
+  if (uIslesAccent.w < 1.5) return wall * (0.35 + 0.65 * id) * (1.0 - smoothstep(0.0, 0.045, d2 - d1));
+  float keep = wall > 0.5 ? 0.3 : 0.06;
+  return id < keep ? 1.0 - smoothstep(0.02, 0.075, d1) : 0.0;
+}
+`;
+
 
 const CUT_DECLARATIONS = `
 uniform vec3 uIslesFeet; uniform vec3 uIslesToCam; uniform vec3 uIslesRight; uniform vec3 uIslesUp;
@@ -244,7 +271,7 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
     mvPosition = viewMatrix * vec4(vIslesWorld, 1.0);
     gl_Position = projectionMatrix * mvPosition;
   }` : "") + (terrain ? "\n  vIslesGlow = islesGlow;" : ""));
-    shader.fragmentShader = CUT_DECLARATIONS + (terrain ? "varying float vIslesGlow;\n" : "") + shader.fragmentShader
+    shader.fragmentShader = CUT_DECLARATIONS + (terrain ? "varying float vIslesGlow;\n" + ACCENT_DECLARATIONS : "") + shader.fragmentShader
       .replace("void main() {", cut ? `void main() {
   if (uIslesUnder.x > 0.5 && vIslesWorld.z < uIslesUnder.w) discard;
   if (islesHidden()) { vec2 cell = mod(floor(gl_FragCoord.xy), 2.0); if (cell.x + cell.y > 0.5) discard; }` + (canopy ? `
@@ -252,7 +279,9 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
     vec2 leaf = mod(floor(gl_FragCoord.xy), 3.0); if (leaf.x + leaf.y > 0.5) discard;
   }` : "") : "void main() {")
       .replace("#include <tonemapping_fragment>", (terrain ? "gl_FragColor.rgb = mix(gl_FragColor.rgb, diffuseColor.rgb, clamp(vIslesGlow * uIslesUnder.z, 0.0, 1.0));\n" : "")
-        + (cut ? "if (uIslesUnder.x > 0.5 && vIslesCapTop > 0.5) gl_FragColor.rgb = uIslesUnderCap;\n" : "") + (hot
+        + (cut ? "if (uIslesUnder.x > 0.5 && vIslesCapTop > 0.5) gl_FragColor.rgb = uIslesUnderCap;\n" : "")
+        // The accent lights itself after the cap: seams and spots stay visible on the dark cut tops.
+        + (terrain ? "if (uIslesUnder.x > 0.5 && uIslesAccent.w > 0.5) gl_FragColor.rgb += uIslesAccent.xyz * islesAccent(vIslesWorld, max(vIslesCapTop, step(uIslesFeet.y + 0.8, vIslesWorld.y)));\n" : "") + (hot
         ? "gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0, 0.55 + 0.4 * gl_FragColor.g, 0.12), uIslesThermal);\n#include <tonemapping_fragment>"
         : "gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.04, 0.09, 0.32) + gl_FragColor.rgb * vec3(0.05, 0.15, 0.35), uIslesThermal);\n#include <tonemapping_fragment>"));
   };
@@ -438,6 +467,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   // descent only (one shader rebuild then); on the surface afterwards they stay, at zero intensity and with a fog that never starts.
   const lamp = new PointLight("#ffe0b0", 0, 24, 1.4), lavaGlow = new PointLight("#ff6a1e", 0, 30, 1.2);
   const fog = new Fog("#000000", 1e6, 2e6);
+  const accentColor = new Color();
   let undergroundReady = false, capPlane = 0, wasUnderground = false, glowKey = "";
   let glowAt: ReturnType<typeof islesLavaGlowV1> = null;
 
@@ -781,7 +811,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     ambient.intensity = look ? look.ambientIntensity : 0.15 + (NIGHT.ambientNightIntensity - 0.15) * nf;
     if (!under || !look) {
       lamp.intensity = 0; lavaGlow.intensity = 0; fog.near = 1e6; fog.far = 2e6;
-      uniforms.uIslesUnder.value = [0, 0, 0, 0];
+      uniforms.uIslesUnder.value = [0, 0, 0, 0]; uniforms.uIslesAccent.value = [0, 0, 0, 0];
       wasUnderground = false; glowKey = ""; glowAt = null;
       return;
     }
@@ -797,6 +827,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     wasUnderground = true;
     uniforms.uIslesUnder.value = [1, capPlane, look.lavaEmissive, (options.undergroundStartTz ?? 0) * t];
     (uniforms.uIslesUnderCap.value as Color).set(look.cap);
+    const accent = accentColor.set(look.accent), pattern = look.accentPattern === "seams" ? 1 : look.accentPattern === "spots" ? 2 : 0;
+    uniforms.uIslesAccent.value = [accent.r * look.accentIntensity, accent.g * look.accentIntensity, accent.b * look.accentIntensity, look.accentIntensity > 0 ? pattern : 0];
+    uniforms.uIslesAccentScale.value = Math.max(0.5, look.accentScale);
     // The glow of the lava nearby: searched again only when the hunter changes tile.
     if (look.glowIntensity > 0) {
       const cx = Math.floor(state.feet.x / t), cz = Math.floor(state.feet.z / t), key = under.kind + ":" + cx + ":" + cz;
