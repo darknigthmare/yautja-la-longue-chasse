@@ -38,18 +38,20 @@ interface Props {
   sprite: AnimalSprite;
   saved?: AnimalAppearance;
   disabled: boolean;
+  ridingVisuals?: readonly { readonly id: string; readonly name: string }[];
   onSave(appearance: AnimalAppearance): boolean;
 }
 
 const coatSwatch = "#855641";
 const harnessSwatch = "#B1985A";
 
-export default function AnimalAppearanceEditor({ name, sprite, saved = DEFAULT_ANIMAL_APPEARANCE, disabled, onSave }: Props) {
+export default function AnimalAppearanceEditor({ name, sprite, saved = DEFAULT_ANIMAL_APPEARANCE, disabled, onSave, ridingVisuals }: Props) {
   const markingId = useId();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<AnimalAppearance | null>(null);
   const appearance = draft ?? saved;
-  const changed = appearance.coat !== saved.coat || appearance.marking !== saved.marking || appearance.harness !== saved.harness;
+  const changed = appearance.coat !== saved.coat || appearance.marking !== saved.marking || appearance.harness !== saved.harness
+    || appearance.ridingVisual !== saved.ridingVisual;
 
   return <details className={styles.appearance} data-animal-appearance-editor onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>Personnaliser</summary>
@@ -60,6 +62,17 @@ export default function AnimalAppearanceEditor({ name, sprite, saved = DEFAULT_A
       <AnimalPreview key={sprite.imagePath} name={name} sprite={sprite} appearance={appearance} />
       <fieldset disabled={disabled}>
         <legend>Apparence · {name}</legend>
+        {!!ridingVisuals?.length && <div className={styles.field}>
+          <label htmlFor={`${markingId}-riding`}>Habillage de la chevauchée</label>
+          <select id={`${markingId}-riding`} value={appearance.ridingVisual ?? ""} data-mount-riding-visual
+            onChange={event => setDraft({ ...appearance,
+              ridingVisual: event.target.value === "series02-rhino-rider" || event.target.value === "series02-biomech-rider"
+                ? event.target.value : undefined })}>
+            <option value="">Apparence d’origine de {name}</option>
+            {ridingVisuals.map(visual => <option key={visual.id} value={visual.id}>{visual.name} · animation et cavalier</option>)}
+          </select>
+          <p>Les habillages de référence gardent leurs couleurs d’origine. Le nom, le lien et les capacités de {name} sont conservés.</p>
+        </div>}
         <label>
           <input type="checkbox" checked={appearance.coat !== null}
             onChange={event => setDraft({ ...appearance, coat: event.target.checked ? coatSwatch : null })} />

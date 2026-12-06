@@ -1,0 +1,1207 @@
+{
+  "variant": {
+    "id": "series02-bronze-archer",
+    "name": "Archer vert au masque bronze",
+    "referenceId": "series02-bronze-archer-ref",
+    "description": "Masque à arête et panneaux; peau verte mouchetée; cape noire et plastron asymétrique.",
+    "fullBodySrc": "/assets/user-variants/series02-bronze-archer/full.png",
+    "referenceSrc": "/assets/user-variants/series02-bronze-archer-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 95.6869,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 79.53034,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 66.31135,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 160.3131,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 176.46966,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 189.68865,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 110.37467,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 98.62445,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 92.74934,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 145.62533,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 157.37555,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 163.25066,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 429 × 604 — référence partielle. Parties cachées/reconstituées : jambes et pieds, dos, sous-couche. L’écharpe supérieure est isolée du drapé arrière : emplacement neck-wrap au-dessus du plastron, cape derrière le corps ; le torse visible reste découvert.; Le gabarit et les jambes absents de la référence initiale restent reconstruits. Les bandes du pagne et le cuissard sont isolés depuis le même élément natif.; Les plaques de mollet détachées du kit ne reproduisent pas exactement toutes les sangles de la figure équipée ; montage de travail à revoir artistiquement.; Arc enregistré séparément, orienté verticalement par rotation de -90 degrés ; le raccord précis de corde/flèche nécessite une calibration propre.",
+    "defaultPartIds": [
+      "series02-bronze-archer-head",
+      "series02-bronze-archer-torso",
+      "series02-bronze-archer-pelvis",
+      "series02-bronze-archer-upper-arm-back",
+      "series02-bronze-archer-upper-arm-front",
+      "series02-bronze-archer-forearm-back",
+      "series02-bronze-archer-forearm-front",
+      "series02-bronze-archer-hand-back",
+      "series02-bronze-archer-hand-front",
+      "series02-bronze-archer-thigh-back",
+      "series02-bronze-archer-thigh-front",
+      "series02-bronze-archer-shin-back",
+      "series02-bronze-archer-shin-front",
+      "series02-bronze-archer-foot-back",
+      "series02-bronze-archer-foot-front",
+      "series02-bronze-archer-mask",
+      "series02-bronze-archer-dreads",
+      "series02-bronze-archer-neck-wrap",
+      "series02-bronze-archer-cape",
+      "series02-bronze-archer-chest",
+      "series02-bronze-archer-shoulder-back",
+      "series02-bronze-archer-shoulder-front",
+      "series02-bronze-archer-gauntlet-back",
+      "series02-bronze-archer-gauntlet-front",
+      "series02-bronze-archer-belt",
+      "series02-bronze-archer-loincloth",
+      "series02-bronze-archer-thigh-armor-front",
+      "series02-bronze-archer-greave-back",
+      "series02-bronze-archer-greave-front",
+      "series02-bronze-archer-foot-armor-back",
+      "series02-bronze-archer-foot-armor-front"
+    ],
+    "weaponEntryIds": [
+      "user-series02-bronze-archer-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series02-bronze-archer-head",
+      "variantId": "series02-bronze-archer",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series02-bronze-archer/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 95.30094,
+        "y": 25.0721,
+        "width": 65.75549,
+        "height": 75.04702
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-torso",
+      "variantId": "series02-bronze-archer",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series02-bronze-archer/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 88.86834,
+        "y": 78.31975,
+        "width": 78.62069,
+        "height": 115.0721
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-pelvis",
+      "variantId": "series02-bronze-archer",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series02-bronze-archer/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 92.44201,
+        "y": 159.08464,
+        "width": 72.18809,
+        "height": 88.26959
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-upper-arm-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series02-bronze-archer/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 71.71473,
+        "y": 89.04075,
+        "width": 35.02194,
+        "height": 69.68652
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-upper-arm-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series02-bronze-archer/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 149.62069,
+        "y": 89.04075,
+        "width": 35.02194,
+        "height": 69.68652
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-forearm-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series02-bronze-archer/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 58.84953,
+        "y": 139.42947,
+        "width": 32.52038,
+        "height": 62.18182
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-forearm-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series02-bronze-archer/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 164.63009,
+        "y": 139.42947,
+        "width": 32.87774,
+        "height": 62.18182
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-hand-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series02-bronze-archer/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 55.63323,
+        "y": 188.74608,
+        "width": 22.87147,
+        "height": 31.80564
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-hand-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series02-bronze-archer/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 177.13793,
+        "y": 188.74608,
+        "width": 23.22884,
+        "height": 31.80564
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-thigh-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series02-bronze-archer/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 88.15361,
+        "y": 181.24138,
+        "width": 28.23197,
+        "height": 93.98746
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-thigh-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series02-bronze-archer/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 139.61442,
+        "y": 181.24138,
+        "width": 28.58934,
+        "height": 93.98746
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-shin-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series02-bronze-archer/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 83.15047,
+        "y": 252.0,
+        "width": 27.15987,
+        "height": 98.27586
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-shin-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series02-bronze-archer/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 145.33229,
+        "y": 252.0,
+        "width": 27.87461,
+        "height": 98.27586
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-foot-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series02-bronze-archer/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 73.50157,
+        "y": 334.19436,
+        "width": 28.58934,
+        "height": 30.73354
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-foot-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series02-bronze-archer/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 154.26646,
+        "y": 334.19436,
+        "width": 28.58934,
+        "height": 30.73354
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-bronze-archer-mask",
+      "variantId": "series02-bronze-archer",
+      "slot": "mask",
+      "name": "Biomask bronze nervuré",
+      "src": "/assets/user-variants/series02-bronze-archer/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 102.19711,
+        "y": 18.97602,
+        "width": 53.04916,
+        "height": 59.21285
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-dreads",
+      "variantId": "series02-bronze-archer",
+      "slot": "dreads",
+      "name": "Dreadlocks sombres à bagues",
+      "src": "/assets/user-variants/series02-bronze-archer/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 95.34041,
+        "y": 22.92338,
+        "width": 71.09309,
+        "height": 90.79313
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-neck-wrap",
+      "variantId": "series02-bronze-archer",
+      "slot": "neck-wrap",
+      "name": "Écharpe d’épaule et attache en dent",
+      "src": "/assets/user-variants/series02-bronze-archer/neck-wrap.png",
+      "bone": "torso",
+      "z": 66,
+      "placement": {
+        "x": 91.73163,
+        "y": 76.7535,
+        "width": 82.64135,
+        "height": 37.68088
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-cape",
+      "variantId": "series02-bronze-archer",
+      "slot": "cape",
+      "name": "Drapé arrière sombre",
+      "src": "/assets/user-variants/series02-bronze-archer/cape.png",
+      "bone": "torso",
+      "z": 5,
+      "placement": {
+        "x": 82.34878,
+        "y": 106.53931,
+        "width": 78.67168,
+        "height": 182.66323
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-chest",
+      "variantId": "series02-bronze-archer",
+      "slot": "chest",
+      "name": "Plastron bronze asymétrique et harnais",
+      "src": "/assets/user-variants/series02-bronze-archer/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 104.72326,
+        "y": 96.8501,
+        "width": 53.04916,
+        "height": 50.95903
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-shoulder-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "shoulder-back",
+      "name": "Plaques d’épaule arrière",
+      "src": "/assets/user-variants/series02-bronze-archer/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 88.12284,
+        "y": 97.92638,
+        "width": 23.09623,
+        "height": 35.52764
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-shoulder-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "shoulder-front",
+      "name": "Plaques d’épaule avant",
+      "src": "/assets/user-variants/series02-bronze-archer/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 153.44202,
+        "y": 106.18055,
+        "width": 20.93096,
+        "height": 35.16889
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-gauntlet-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "gauntlet-back",
+      "name": "Gantelet bronze arrière",
+      "src": "/assets/user-variants/series02-bronze-archer/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 63.14763,
+        "y": 138.87366,
+        "width": 33.71088,
+        "height": 52.68072
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-gauntlet-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "gauntlet-front",
+      "name": "Gantelet bronze avant",
+      "src": "/assets/user-variants/series02-bronze-archer/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 164.22852,
+        "y": 138.96228,
+        "width": 34.00229,
+        "height": 52.50349
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-belt",
+      "variantId": "series02-bronze-archer",
+      "slot": "belt",
+      "name": "Ceinture à boucle et ornements",
+      "src": "/assets/user-variants/series02-bronze-archer/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 104.36238,
+        "y": 159.65156,
+        "width": 57.01882,
+        "height": 23.68521
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-loincloth",
+      "variantId": "series02-bronze-archer",
+      "slot": "loincloth",
+      "name": "Pagne sombre à bandes",
+      "src": "/assets/user-variants/series02-bronze-archer/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 105.44501,
+        "y": 178.67155,
+        "width": 52.68828,
+        "height": 95.0996
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-thigh-armor-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard bronze avant à plaques",
+      "src": "/assets/user-variants/series02-bronze-archer/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 150.91587,
+        "y": 180.10693,
+        "width": 20.57008,
+        "height": 57.05996
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-greave-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "greave-back",
+      "name": "Grève arrière ouverte à sangles",
+      "src": "/assets/user-variants/series02-bronze-archer/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 94.25778,
+        "y": 267.67055,
+        "width": 23.09623,
+        "height": 41.26982
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-greave-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "greave-front",
+      "name": "Grève avant bronze",
+      "src": "/assets/user-variants/series02-bronze-archer/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 147.66796,
+        "y": 266.9527,
+        "width": 23.09623,
+        "height": 40.91072
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-foot-armor-back",
+      "variantId": "series02-bronze-archer",
+      "slot": "foot-armor-back",
+      "name": "Renfort de pied arrière",
+      "src": "/assets/user-variants/series02-bronze-archer/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 87.76196,
+        "y": 315.39973,
+        "width": 25.98326,
+        "height": 31.93904
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-bronze-archer-foot-armor-front",
+      "variantId": "series02-bronze-archer",
+      "slot": "foot-armor-front",
+      "name": "Renfort de pied avant",
+      "src": "/assets/user-variants/series02-bronze-archer/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 148.02884,
+        "y": 315.39973,
+        "width": 26.34414,
+        "height": 31.93904
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series02-bronze-archer-weapon-1",
+      "label": "Arc bronze sculpté · Archer vert au masque bronze",
+      "family": "yautja-bow",
+      "character": "Archer vert au masque bronze",
+      "binding": {
+        "kind": "weapon",
+        "id": "yautja-bow"
+      },
+      "referenceIds": [
+        "series02-bronze-archer-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-bronze-archer-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-bronze-archer-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3d9796a24629177a63d7cb019215d28e.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series02-bronze-archer-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-bronze-archer-weapon-1.png",
+      "width": 605,
+      "height": 196,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 603,
+        "height": 194
+      },
+      "pivot": {
+        "x": 302.5,
+        "y": 129.36
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 205,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "9abae520c178cc3ddd69ef6a7574b1a856e7de3ed3ad1ca7903fb3f11d7aa070",
+      "bytes": 83097,
+      "referenceIds": [
+        "series02-bronze-archer-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series02-bronze-archer",
+    "sourceKitSha256": "6635031665c953bb39857ccd968076d2ad59482abeac7ef45b0799de533b122c",
+    "equipmentSources": {},
+    "fullCrop": [
+      33,
+      17,
+      396,
+      973
+    ],
+    "bodyCrop": [
+      453,
+      32,
+      411,
+      957
+    ],
+    "sourceBodySize": [
+      411,
+      957
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 16,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/head.png",
+        "width": 184,
+        "height": 210,
+        "sha256": "1e1d102676dbd4f22ad85cad486bb2a59c1e95993725cfaa474f0840f59059d1",
+        "bytes": 53795,
+        "visiblePixels": 17937,
+        "transparentPixels": 20703,
+        "bounds": [
+          0,
+          0,
+          184,
+          210
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/torso.png",
+        "width": 220,
+        "height": 322,
+        "sha256": "9baa858eaca3682cf091e74148ef2b2ba75e770cda18acd0b518042074d59690",
+        "bytes": 120545,
+        "visiblePixels": 43574,
+        "transparentPixels": 27266,
+        "bounds": [
+          0,
+          0,
+          220,
+          322
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/pelvis.png",
+        "width": 202,
+        "height": 247,
+        "sha256": "0a0c0998a6ad8fd7dbe7af200961d6a11768b7a9d40a721dcb2ff114c0da35f3",
+        "bytes": 64118,
+        "visiblePixels": 23763,
+        "transparentPixels": 26131,
+        "bounds": [
+          0,
+          0,
+          202,
+          247
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/upper-arm-back.png",
+        "width": 98,
+        "height": 195,
+        "sha256": "a348f9d0aeeab79cf90f1285ecc7922035e107fc195f122b5851605c49ff0500",
+        "bytes": 21296,
+        "visiblePixels": 7063,
+        "transparentPixels": 12047,
+        "bounds": [
+          0,
+          0,
+          98,
+          195
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/upper-arm-front.png",
+        "width": 98,
+        "height": 195,
+        "sha256": "cfd63895f786313fe1639ca4a7dc074b816f7e1046cb23214fdbb2942d401081",
+        "bytes": 22014,
+        "visiblePixels": 7212,
+        "transparentPixels": 11898,
+        "bounds": [
+          0,
+          0,
+          98,
+          195
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/forearm-back.png",
+        "width": 91,
+        "height": 174,
+        "sha256": "534afbfd413d49c54580b5179e27a33617d987a1409729b363916dfbad5ccdde",
+        "bytes": 19955,
+        "visiblePixels": 6391,
+        "transparentPixels": 9443,
+        "bounds": [
+          0,
+          0,
+          91,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/forearm-front.png",
+        "width": 92,
+        "height": 174,
+        "sha256": "6b2058961f7e14ddc88a50cdb4a558b1638684398a61eabcab5729e8a99fdf7a",
+        "bytes": 20343,
+        "visiblePixels": 6472,
+        "transparentPixels": 9536,
+        "bounds": [
+          0,
+          0,
+          92,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/hand-back.png",
+        "width": 64,
+        "height": 89,
+        "sha256": "4b07233aec8980c8e5a9b8320c98e94979efe6ed482827fe9c41a43f7f87c671",
+        "bytes": 9468,
+        "visiblePixels": 2693,
+        "transparentPixels": 3003,
+        "bounds": [
+          0,
+          0,
+          64,
+          89
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/hand-front.png",
+        "width": 65,
+        "height": 89,
+        "sha256": "909e216c08ee3436b1eb1d7f75319fdd50642642bfd1b4d753180fd816fce080",
+        "bytes": 9537,
+        "visiblePixels": 2769,
+        "transparentPixels": 3016,
+        "bounds": [
+          0,
+          0,
+          65,
+          89
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/thigh-back.png",
+        "width": 79,
+        "height": 263,
+        "sha256": "706d0649649f3d28f5f27529d5d1bfe785748f19c882d8b9e661524c847e0ee2",
+        "bytes": 42269,
+        "visiblePixels": 15394,
+        "transparentPixels": 5383,
+        "bounds": [
+          0,
+          0,
+          79,
+          263
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/thigh-front.png",
+        "width": 80,
+        "height": 263,
+        "sha256": "3c618672e8dfaf06a1492515eac6d5765c53e09247971e8edc587555c513ad09",
+        "bytes": 43267,
+        "visiblePixels": 15679,
+        "transparentPixels": 5361,
+        "bounds": [
+          0,
+          0,
+          80,
+          263
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/shin-back.png",
+        "width": 76,
+        "height": 275,
+        "sha256": "5d6f2e4f0a1066c417d6093e38967b447b79b8e04dfb57fc06ce8dce301162ec",
+        "bytes": 37828,
+        "visiblePixels": 13281,
+        "transparentPixels": 7619,
+        "bounds": [
+          0,
+          0,
+          76,
+          275
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/shin-front.png",
+        "width": 78,
+        "height": 275,
+        "sha256": "82bd0bb971003c4d6b600c4e440772613023a988ee9a7d0a72bbb5c64555d85d",
+        "bytes": 38167,
+        "visiblePixels": 13430,
+        "transparentPixels": 8020,
+        "bounds": [
+          0,
+          0,
+          78,
+          275
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/foot-back.png",
+        "width": 80,
+        "height": 86,
+        "sha256": "159d81d60f60fe059eb22556f3b80886fdbe69a9e3989f74c1f3f00f7ca38264",
+        "bytes": 13895,
+        "visiblePixels": 4495,
+        "transparentPixels": 2385,
+        "bounds": [
+          0,
+          0,
+          80,
+          86
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/foot-front.png",
+        "width": 80,
+        "height": 86,
+        "sha256": "69346b4d87134eae65c2f5ef30caf1443f1d83d9b886b0d7bc688d27eb71e886",
+        "bytes": 14100,
+        "visiblePixels": 4552,
+        "transparentPixels": 2328,
+        "bounds": [
+          0,
+          0,
+          80,
+          86
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/mask.png",
+        "width": 142,
+        "height": 167,
+        "sha256": "b1541bce09bd512a5676a782db27831a6bcd7b83bcb494321821fe8bb122b53d",
+        "bytes": 48984,
+        "visiblePixels": 16489,
+        "transparentPixels": 7225,
+        "bounds": [
+          0,
+          0,
+          142,
+          167
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/dreads.png",
+        "width": 198,
+        "height": 245,
+        "sha256": "f511b821011f875465d225e1cc3b1dd52bd9edfc8dbc56529f1a1c90118727a5",
+        "bytes": 76653,
+        "visiblePixels": 27827,
+        "transparentPixels": 20683,
+        "bounds": [
+          0,
+          0,
+          198,
+          245
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/neck-wrap.png",
+        "width": 228,
+        "height": 162,
+        "sha256": "032d6a91154303a6084318f8567368d8f30ae759b14c59d8b1dfc17a6196dfff",
+        "bytes": 56349,
+        "visiblePixels": 22584,
+        "transparentPixels": 14352,
+        "bounds": [
+          0,
+          0,
+          228,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/cape.png",
+        "width": 182,
+        "height": 397,
+        "sha256": "510b75d0fbe1f0fa31668d493a218504b93197924f434a6143cf38aac9feeae5",
+        "bytes": 106691,
+        "visiblePixels": 49484,
+        "transparentPixels": 22770,
+        "bounds": [
+          0,
+          0,
+          182,
+          397
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/chest.png",
+        "width": 181,
+        "height": 187,
+        "sha256": "53d52948f880d422862256739c14b158718487d5a6cc453a9bc8037cec278240",
+        "bytes": 61673,
+        "visiblePixels": 19838,
+        "transparentPixels": 14009,
+        "bounds": [
+          0,
+          0,
+          181,
+          187
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/shoulder-back.png",
+        "width": 115,
+        "height": 141,
+        "sha256": "3775c66cb076250142fa4afe492183c35cdd5b1ad63c89d359a60ed538c7a435",
+        "bytes": 30311,
+        "visiblePixels": 10022,
+        "transparentPixels": 6193,
+        "bounds": [
+          0,
+          0,
+          115,
+          141
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/shoulder-front.png",
+        "width": 72,
+        "height": 117,
+        "sha256": "75cc61dbf064a92ebd0ccaf5d34c6857696402925b360f7979dbe9b59ede1966",
+        "bytes": 17660,
+        "visiblePixels": 5666,
+        "transparentPixels": 2758,
+        "bounds": [
+          0,
+          0,
+          72,
+          117
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/gauntlet-back.png",
+        "width": 98,
+        "height": 146,
+        "sha256": "bd398249cde3c32334434f64841b9a43ee7ab151a18a9ca9e7003ed34c98ba26",
+        "bytes": 22747,
+        "visiblePixels": 7080,
+        "transparentPixels": 7228,
+        "bounds": [
+          5,
+          8,
+          91,
+          140
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/gauntlet-front.png",
+        "width": 96,
+        "height": 141,
+        "sha256": "eb5b6e7cd921914fc3b08ce3e60dd84a118a60ec8fb1cc2285b2177aedb27d3c",
+        "bytes": 22412,
+        "visiblePixels": 6964,
+        "transparentPixels": 6572,
+        "bounds": [
+          5,
+          7,
+          93,
+          135
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/belt.png",
+        "width": 178,
+        "height": 65,
+        "sha256": "098e472d53dd18a80e61ce115a84b86085c737e1c2051bda67754537e4e03e0b",
+        "bytes": 25076,
+        "visiblePixels": 9347,
+        "transparentPixels": 2223,
+        "bounds": [
+          0,
+          0,
+          178,
+          65
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/loincloth.png",
+        "width": 171,
+        "height": 261,
+        "sha256": "b4cab8b16cfece70db698a3a6a7fbda9ea8d934a682d66b346c66dbf4ddf2cc2",
+        "bytes": 82509,
+        "visiblePixels": 36172,
+        "transparentPixels": 8459,
+        "bounds": [
+          0,
+          0,
+          171,
+          261
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/thigh-armor-front.png",
+        "width": 49,
+        "height": 161,
+        "sha256": "e9e0382250041852c1eab0613fcc74001d20de594bcb0df6db3ca56c770dd476",
+        "bytes": 18600,
+        "visiblePixels": 6369,
+        "transparentPixels": 1520,
+        "bounds": [
+          0,
+          0,
+          49,
+          161
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/greave-back.png",
+        "width": 64,
+        "height": 124,
+        "sha256": "e561020382f9fed4628f85c506cda46e1051bfcc85a43d59080bfd6b8e89435c",
+        "bytes": 18012,
+        "visiblePixels": 6306,
+        "transparentPixels": 1630,
+        "bounds": [
+          0,
+          0,
+          64,
+          124
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/greave-front.png",
+        "width": 62,
+        "height": 124,
+        "sha256": "f5bb5f61adeb6447803d4d4b79ce3af114c45efcde166c90ded8741203eb8a1f",
+        "bytes": 16704,
+        "visiblePixels": 5861,
+        "transparentPixels": 1827,
+        "bounds": [
+          0,
+          0,
+          62,
+          124
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/foot-armor-back.png",
+        "width": 65,
+        "height": 65,
+        "sha256": "dbb029fbe65b2bd4bec7090fa75b9895c75cf084eae9ab5f3d98b5e3b074cbf4",
+        "bytes": 9244,
+        "visiblePixels": 2872,
+        "transparentPixels": 1353,
+        "bounds": [
+          0,
+          0,
+          65,
+          65
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/foot-armor-front.png",
+        "width": 71,
+        "height": 72,
+        "sha256": "6bfb9c569c4aab17643de3ed7e72aa3204214a26cebfb7ffdec54752f8bcf5f8",
+        "bytes": 10447,
+        "visiblePixels": 3215,
+        "transparentPixels": 1897,
+        "bounds": [
+          0,
+          0,
+          71,
+          72
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-bronze-archer/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "14159d13915b21a985c19c7c9eda8757a0260bf203a0132d3ccdff771d94204a",
+        "bytes": 1046067,
+        "visiblePixels": 409850,
+        "transparentPixels": 1163014,
+        "bounds": [
+          223,
+          76,
+          802,
+          1460
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series02-bronze-archer-weapon-1.png",
+        "width": 605,
+        "height": 196,
+        "sha256": "9abae520c178cc3ddd69ef6a7574b1a856e7de3ed3ad1ca7903fb3f11d7aa070",
+        "bytes": 83097,
+        "visiblePixels": 25127,
+        "transparentPixels": 93453,
+        "bounds": [
+          0,
+          0,
+          605,
+          196
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.18,
+    "series": "series02",
+    "sourceReferenceSha256": "147fb67e1bee04e5e13f28f43c2cc33111767014bf6e1288ee732cd8fc72482f",
+    "layoutSha256": "cf3efda4b86b768e8175b3c1af8b72f9a3407a29eb2597f41bd196db098b94f3"
+  }
+}

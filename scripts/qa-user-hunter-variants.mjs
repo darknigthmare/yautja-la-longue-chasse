@@ -27,6 +27,16 @@ const poseVariants = poseIds.map(id => {
 });
 const first = poseVariants[0];
 const posesOnly = process.env.USER_VARIANTS_POSES_ONLY === '1';
+const accessoryReviewId = process.env.USER_VARIANTS_ACCESSORY_REVIEW;
+const accessoryReview = accessoryReviewId
+  ? (catalogue.accessoryCollections ?? []).find(collection => collection.id === accessoryReviewId) : null;
+assert.ok(!accessoryReviewId || accessoryReview, `Accessory review collection ${accessoryReviewId} must be installed`);
+const requestedPresetIds = process.env.USER_VARIANTS_PRESET_IDS?.split(',').filter(Boolean);
+const presetVariants = requestedPresetIds ? requestedPresetIds.map(id => {
+  const variant = catalogue.variants.find(item => item.id === id);
+  assert.ok(variant, `Preset review variant ${id} must be installed`);
+  return variant;
+}) : catalogue.variants;
 const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/user-hunter-variants.fixture.tsx'],
   bundle: true, write: false, jsx: 'automatic', platform: 'browser', target: 'es2022', external: ['/game/*','/assets/*'],
   outfile: '/tmp/user-variant-browser/fixture.js', logLevel: 'silent',
@@ -67,6 +77,7 @@ const server = createServer(async (request,response) => {
   else { missing.add('public'+pathname); response.writeHead(404); response.end(); }
 });
 const results = [], errors = [], comparisons = [], completeImages = [], recoveredPreviews = [];
+let combinedAccessoryReview;
 let browser, failure, version, base, page;
 const state = async () => JSON.parse(await page.locator('[data-user-fixture-state]').textContent());
 const settle = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -101,12 +112,133 @@ try {
   page = await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
   page.setDefaultTimeout(15000);
   page.on('pageerror',error => errors.push(error.message));
-  await page.goto(base+'?reset=1', { waitUntil: 'domcontentloaded' });
+  await page.goto(base+'?reset=1'+(accessoryReview?'&accessory-fit=1':''), { waitUntil: 'domcontentloaded' });
   await ready();
+  if (accessoryReview) {
+    const equipment = catalogue.parts.filter(part => part.variantId === accessoryReview.id);
+    const anatomicalParts = catalogue.parts.filter(part => first.defaultPartIds.includes(part.id) && !part.removable);
+    assert.ok(equipment.length && equipment.every(part => part.removable), 'Accessory review cannot introduce anatomy');
+    combinedAccessoryReview = { collectionId: accessoryReview.id, bodyVariantId: first.id,
+      bodyPartIds: anatomicalParts.map(part => part.id), equipmentPartIds: equipment.map(part => part.id),
+      equippedStudySrc: accessoryReview.equippedStudySrc ?? null,
+      limitation: 'Equipment is selected on an existing user variant. This review does not add accessory selection to the native bodyMorph workflow.' };
+    await scenario('The entire accessory collection is equipped together while preserving the existing anatomical parts', async () => {
+      await select(first.id);
+      for (const control of await page.locator('[data-user-variant-parts="equipment"] select').all()) {
+        await control.selectOption('none');
+      }
+      for (const part of equipment) {
+        await page.locator(`[data-user-part-slot="${part.slot}"]`).selectOption(part.id);
+      }
+      await ready();
+      const expected = (await state()).appearance.userVariant;
+      assert.equal(expected.variantId, first.id);
+      for (const part of equipment) assert.equal(expected.partOverrides[part.slot], part.id);
+      for (const scope of ['[data-user-fixture-rig]', '[data-user-homeworld-rig]']) {
+        assert.equal(await page.locator(`${scope} [data-rig-slot^="user-variant-"]`).count(), anatomicalParts.length + equipment.length);
+        for (const part of [...anatomicalParts, ...equipment]) {
+          const rendered = page.locator(`${scope} img[data-rig-slot="user-variant-${part.slot}"]`);
+          assert.equal(await rendered.getAttribute('src'), part.src);
+          await rendered.evaluate(image => image.decode());
+        }
+      }
+      await page.reload({waitUntil:'domcontentloaded'}); await ready();
+      assert.deepEqual((await state()).appearance.userVariant, expected);
+      combinedAccessoryReview.selectionSurvivesReload = true;
+    });
+    await scenario('The combined equipment remains visible in six poses and both directions through production DOM and shared Canvas layers', async () => {
+      const equipmentOutsideRawCanvas = [];
+      for (const pose of ['idle','run','jump','fall','climb','extract']) for (const facing of [1,-1]) {
+        await page.getByLabel('Pose',{exact:true}).selectOption(pose);
+        if ((await state()).facing !== facing) await page.locator('[data-user-facing]').click();
+        await ready();
+        assert.equal(await page.locator('[data-user-canvas-status]').getAttribute('data-user-canvas-framing'),'contain');
+        assert.equal(await page.locator('[data-user-fixture-rig] [data-rig-slot^="user-variant-"]').count(), anatomicalParts.length + equipment.length);
+        assert.equal(await page.locator('[data-user-canvas-parts]').textContent(), `${anatomicalParts.length + equipment.length} pièces`);
+        const info = await page.locator('[data-user-canvas-status]').evaluate(canvas => {
+          const bytes=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+          let visible=0, x0=canvas.width, y0=canvas.height, x1=-1, y1=-1;
+          for(let i=3;i<bytes.length;i+=4) if(bytes[i]) {
+            visible++;
+            const pixel=(i-3)/4, x=pixel%canvas.width, y=Math.floor(pixel/canvas.width);
+            x0=Math.min(x0,x); y0=Math.min(y0,y); x1=Math.max(x1,x); y1=Math.max(y1,y);
+          }
+          return {width:canvas.width,height:canvas.height,visible,
+            visibleBounds:{x:x0,y:y0,width:x1-x0+1,height:y1-y0+1}};
+        });
+        assert.ok(info.visible>2000, 'The composed native PNGs must be visible');
+        // Measure the native alpha after the actual production DOM transform on
+        // a padded offscreen surface. Transparent rectangle corners can cross a
+        // viewport while all painted pixels remain inside it, notably in jump.
+        const equipmentPaintedBounds = await page.locator('[data-user-fixture-rig] img[data-rig-slot^="user-variant-"]').evaluateAll((images, parts) => {
+          const scratch = document.createElement('canvas'); scratch.width=1024; scratch.height=1280;
+          const context=scratch.getContext('2d',{willReadFrequently:true});
+          return parts.map(part => {
+            const image=images.find(image => image.getAttribute('src')===part.src);
+            if (!image) throw new Error(`Missing equipped image ${part.id}`);
+            const parent=image.parentElement, transform=new DOMMatrix(getComputedStyle(parent).transform);
+            const matrix={a:transform.a,b:transform.b,c:transform.c,d:transform.d,
+              e:transform.e*256/parent.clientWidth,f:transform.f*384/parent.clientHeight};
+            context.setTransform(1,0,0,1,0,0);context.clearRect(0,0,scratch.width,scratch.height);
+            context.setTransform(2,0,0,2,256,256);
+            context.transform(matrix.a,matrix.b,matrix.c,matrix.d,matrix.e,matrix.f);
+            const p=part.placement;context.drawImage(image,p.x,p.y,p.width,p.height);
+            const alpha=context.getImageData(0,0,scratch.width,scratch.height).data;
+            let x0=scratch.width,y0=scratch.height,x1=-1,y1=-1;
+            for(let i=3;i<alpha.length;i+=4) if(alpha[i]) {
+              const pixel=(i-3)/4,x=pixel%scratch.width,y=Math.floor(pixel/scratch.width);
+              x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
+            }
+            return {id:part.id,slot:part.slot,matrix,bounds:{x:(x0-256)/2,y:(y0-256)/2,
+              width:(x1-x0+1)/2,height:(y1-y0+1)/2}};
+          });
+        },equipment);
+        const dreads=equipmentPaintedBounds.find(item=>item.slot==='dreads');
+        const mask=equipmentPaintedBounds.find(item=>item.slot==='mask');
+        if (dreads && mask) assert.deepEqual(dreads.matrix,mask.matrix,
+          'The hair and mask must follow the same head attachment in every pose and orientation');
+        for (const item of equipmentPaintedBounds) {
+          const p=item.bounds;
+          if (p.x<0 || p.y<0 || p.x+p.width>256 || p.y+p.height>384) equipmentOutsideRawCanvas.push({pose,facing,...item});
+        }
+        comparisons.push({variant:first.id,collection:accessoryReview.id,pose,facing,
+          anatomyCount:anatomicalParts.length,equipmentCount:equipment.length,...info,equipmentPaintedBounds});
+        const label=accessoryReview.id+'-'+pose+(facing===1?'':'-left')+'-combined';
+        await capture(label);
+        if (facing===1 && ['idle','run'].includes(pose)) {
+          await page.locator('[data-user-homeworld-rig]').screenshot({path:resolve(out,label+'-homeworld.png')});
+        }
+        assert.ok(info.visibleBounds.x>0 && info.visibleBounds.y>0
+          && info.visibleBounds.x+info.visibleBounds.width<info.width
+          && info.visibleBounds.y+info.visibleBounds.height<info.height,
+        'The contained Canvas must preserve the complete visible silhouette');
+      }
+      combinedAccessoryReview.equipmentOutsideRawCanvas=equipmentOutsideRawCanvas;
+      combinedAccessoryReview.canvasFraming='containHunterPreview, same camera as the production DOM preview';
+      combinedAccessoryReview.rawCanvasLimitation='Animated limbs can leave the local 256 × 384 bind rectangle. Production HuntCanvas draws these layers into its scene without applying this local clip; the review uses a presentation camera instead of moving their attachment points.';
+    });
+    if (accessoryReview.equippedStudySrc) await scenario('The fixed equipped-study link opens the exact independent PNG without changing the saved selection', async () => {
+      const expected = (await state()).appearance.userVariant;
+      await page.locator('[data-user-accessory-references] summary').click();
+      const link = page.getByRole('link',{name:'Ouvrir l’étude équipée (fixe)',exact:true});
+      assert.equal(await link.getAttribute('href'),accessoryReview.equippedStudySrc);
+      const [popup] = await Promise.all([page.waitForEvent('popup'),link.click()]);
+      try {
+        await popup.waitForLoadState('domcontentloaded');
+        assert.equal(new URL(popup.url()).pathname,accessoryReview.equippedStudySrc);
+        const dimensions = await popup.locator('img').evaluate(async image => {
+          await image.decode(); return {width:image.naturalWidth,height:image.naturalHeight};
+        });
+        assert.ok(dimensions.width>0 && dimensions.height>0);
+        combinedAccessoryReview.fixedStudy = {src:accessoryReview.equippedStudySrc,...dimensions};
+      } finally { await popup.close(); }
+      assert.deepEqual((await state()).appearance.userVariant,expected);
+    });
+  } else {
   await scenario('Installed presets are admitted and reviewed native PNGs load correctly', async () => {
     const count = await page.locator('[data-user-variant-select] option').count();
     assert.equal(count,catalogue.variants.length+1);
-    for (const variant of posesOnly ? poseVariants : catalogue.variants) {
+    for (const variant of posesOnly ? poseVariants : presetVariants) {
       await select(variant.id);
       assert.equal((await state()).appearance.userVariant.variantId,variant.id);
       assert.equal(await page.locator('[data-user-fixture-rig] [data-rig-slot^="user-variant-"]').count(),variant.defaultPartIds.length);
@@ -190,6 +322,44 @@ try {
     await capture(first.id+'-mixed-'+foreign.slot);
     await page.locator('[data-user-variant-reset]').click();await ready();
   });
+  const accessoryOwnerIds = new Set((catalogue.accessoryCollections ?? []).map(collection => collection.id));
+  const accessoryParts = catalogue.parts.filter(part => accessoryOwnerIds.has(part.variantId));
+  if (accessoryParts.length) await scenario('Independent equipment uses the real editor, both scene renderers and durable saves without adding bodies', async () => {
+    await select(first.id);
+    for (const part of accessoryParts) {
+      await page.locator(`[data-user-part-slot="${part.slot}"]`).selectOption(part.id); await ready();
+      const expected = (await state()).appearance.userVariant;
+      assert.equal(expected.variantId, first.id);
+      assert.equal(expected.partOverrides[part.slot], part.id);
+      for (const scope of ['[data-user-fixture-rig]', '[data-user-homeworld-rig]']) {
+        const selected = page.locator(`${scope} img[data-rig-slot="user-variant-${part.slot}"]`);
+        assert.equal(await selected.getAttribute('src'), part.src);
+        await selected.evaluate(image => image.decode());
+      }
+      await page.locator('[data-user-accessory-references] summary').click();
+      assert.ok(await page.locator('[data-user-accessory-references]').textContent());
+      await page.reload({waitUntil:'domcontentloaded'}); await ready();
+      assert.deepEqual((await state()).appearance.userVariant, expected);
+      await capture(part.id+'-independent-equipment');
+      await page.locator('[data-user-variant-reset]').click(); await ready();
+    }
+  });
+  const mountedStudies = catalogue.variants.filter(variant => variant.mountStudy);
+  if (mountedStudies.length) await scenario('Mount studies open separately and leave the playable character and saved selection intact', async () => {
+    for (const variant of mountedStudies) {
+      await select(variant.id);
+      const before = (await state()).appearance.userVariant;
+      await page.getByRole('button',{name:'Étude de monture',exact:true}).click();
+      const source = page.locator('[data-user-variant-comparison="mount"] img');
+      await source.evaluate(image => image.decode());
+      assert.equal(await source.getAttribute('src'),variant.mountStudy.src);
+      assert.deepEqual((await state()).appearance.userVariant,before);
+      assert.ok(await page.locator('[data-user-mount-study]').textContent());
+      await page.locator('[data-user-variant-comparison="mount"]').screenshot({path:resolve(out,variant.id+'-mount-study.png')});
+      await page.getByRole('button',{name:'Pièces assemblées',exact:true}).click();
+    }
+    await select(first.id);
+  });
   await scenario('The two silver-reference foot plates can be removed separately and survive campaign reload', async () => {
     const variant = catalogue.variants.find(item => item.id === 'ref11-silver-reference-sheet');
     assert.ok(variant, 'The silver reference character is installed');
@@ -227,8 +397,8 @@ try {
     await capture(variant.id+'-foot-plates-restored');
     await select(first.id);
   });
-  if (first.weaponEntryIds.length) await scenario('The associated native weapon equips through the real arsenal and survives reload',async () => {
-    const id=first.weaponEntryIds[0];
+  const reviewWeaponIds = [...new Set([...first.weaponEntryIds, ...(catalogue.accessoryCollections ?? []).flatMap(collection => collection.weaponEntryIds ?? [])])];
+  for (const id of reviewWeaponIds) await scenario('Native weapon ' + id + ' equips through the real arsenal and survives reload',async () => {
     const weapon=arsenal.entries.find(entry=>entry.id===id);
     assert.ok(weapon);
     const art=arsenal.assets.find(asset=>asset.id===weapon.defaultAssetId);
@@ -238,7 +408,7 @@ try {
     assert.ok(Object.values(expected.appearance.producedArsenalSelections).includes(id));
     const sources=await page.locator('[data-user-fixture-rig] img').evaluateAll(images=>images.map(image=>image.getAttribute('src')));
     assert.ok(sources.includes(art.src), 'The exact native source of the selected weapon must be on the rig');
-    await capture(first.id+'-equipped');
+    await capture(id+'-equipped');
     await page.reload({ waitUntil: 'domcontentloaded' });await ready();
     assert.deepEqual((await state()).appearance.producedArsenalSelections,expected.appearance.producedArsenalSelections);
     assert.deepEqual((await state()).loadout,expected.loadout);
@@ -314,12 +484,13 @@ try {
     await capture(first.id+'-asset-recovered');
   });
   }
+  }
   assert.deepEqual(errors,[]);
   assert.deepEqual([...missing],[],'No unhandled missing public asset');
 } catch(error){failure=String(error);console.error(error);}
 finally {
   if(page && failure) { try{await page.screenshot({path:resolve(out,'failure.png'),fullPage:true});}catch{} }
-  writeFileSync(resolve(out,'verification.json'),JSON.stringify({date:'2026-12-05',scope:posesOnly ? 'Native component pose inspection only' : 'Actual React editor, native PNG composition, campaign persistence and six rig poses; no artistic 1:1 certification or full mission completion',browser:version,status:failure?'FAIL':'PASS',catalogueSha256:createHash('sha256').update(JSON.stringify(catalogue)).digest('hex'),variants:catalogue.variants.map(v=>v.id),parts:catalogue.parts.length,completeImages,results,comparisons,recoveredPreviews,errors,missingAssets:[...missing],servedAssets:[...served].sort(),historicalAssetsReadFromHead:[...historical].filter(([,data])=>data).map(([path])=>path),expectedFailureInjection:[...expectedFailures],failure},null,2)+'\n');
+  writeFileSync(resolve(out,'verification.json'),JSON.stringify({date:new Date().toISOString(),scope:accessoryReview ? 'One full accessory collection on an existing anatomical user variant; six poses in both directions, production DOM, shared Canvas, transformed native alpha bounds, idle/run Homeworld, persistence and fixed-study link' : posesOnly ? 'Native component pose inspection only' : 'Actual React editor, native PNG composition, campaign persistence and six rig poses; no artistic 1:1 certification or full mission completion',browser:version,status:failure?'FAIL':'PASS',catalogueSha256:createHash('sha256').update(JSON.stringify(catalogue)).digest('hex'),variants:catalogue.variants.map(v=>v.id),reviewedPresetIds:(accessoryReview?[first]:posesOnly?poseVariants:presetVariants).map(v=>v.id),parts:catalogue.parts.length,completeImages,results,comparisons,combinedAccessoryReview,recoveredPreviews,errors,missingAssets:[...missing],servedAssets:[...served].sort(),historicalAssetsReadFromHead:[...historical].filter(([,data])=>data).map(([path])=>path),expectedFailureInjection:[...expectedFailures],failure},null,2)+'\n');
   await browser?.close();await new Promise(resolveClose=>server.close(resolveClose));
 }
 if(failure)process.exitCode=1;

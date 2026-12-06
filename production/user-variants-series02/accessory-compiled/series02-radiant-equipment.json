@@ -1,0 +1,1130 @@
+{
+  "collection": {
+    "id": "series02-radiant-equipment",
+    "name": "Biomask argenté, yeux rouges et dreadlocks rayonnants",
+    "referenceId": "series02-radiant-dreads-ref",
+    "referenceSrc": "/assets/user-variants/series02-radiant-dreads-ref.webp",
+    "equippedStudySrc": "/assets/user-variants/series02-radiant-equipment/equipped-study.png",
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Collection d’équipements uniquement : aucune sous-couche anatomique n’a été générée et aucun personnage modulaire n’est créé. La figure équipée est une étude fixe. Son bas des jambes, ses pieds bottés et sa pose neutre sont reconstruits depuis une photographie partielle dynamique. Le filet contenant la peau orange n’est pas extrait comme un équipement. Le harnais pectoral provient d’une nouvelle image creuse, sans peau ni filet. La seconde unité de lames de poignet sur la planche est une duplication non attestée par la référence. Seule la paire de la première unité est exportée ; la deuxième unité et les lames portées de l’étude ne créent aucun modèle additionnel. Les lames sont extraites sous la manchette, pour conserver le gantelet comme pièce distincte et ne pas superposer deux logements d’avant-bras. Chaque pièce conserve un facteur d’échelle uniforme. Les rotations des gantelets et des grèves suivent les axes du rig historique. Les points d’attache restent des calages de travail, à valider artistiquement. QA combinée sur ref09 : le placement initial des dreadlocks à Y0 est conservé. Les essais Y8/Y12 ont été rejetés car ils abaissaient le rayonnement au-dessus du crâne pour compenser la fenêtre fixe de la fixture Canvas. La revue utilise une caméra contain, sans changer l’attache des pièces ni les pixels sources.",
+    "weaponEntryIds": [
+      "user-series02-radiant-equipment-weapon-1",
+      "user-series02-radiant-equipment-weapon-2"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series02-radiant-equipment-mask",
+      "variantId": "series02-radiant-equipment",
+      "slot": "mask",
+      "name": "Biomask nervuré argenté à yeux rouges",
+      "src": "/assets/user-variants/series02-radiant-equipment/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 100.83621,
+        "y": 19.0,
+        "width": 64.32759,
+        "height": 82.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-dreads",
+      "variantId": "series02-radiant-equipment",
+      "slot": "dreads",
+      "name": "Dreadlocks rayonnants à bagues",
+      "src": "/assets/user-variants/series02-radiant-equipment/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 63.0,
+        "y": 0.0,
+        "width": 140.0,
+        "height": 104.35013
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-chest",
+      "variantId": "series02-radiant-equipment",
+      "slot": "chest",
+      "name": "Harnais pectoral ouvert argenté",
+      "src": "/assets/user-variants/series02-radiant-equipment/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 88.0,
+        "y": 111.08696,
+        "width": 78.0,
+        "height": 67.82609
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-shoulder-back",
+      "variantId": "series02-radiant-equipment",
+      "slot": "shoulder-back",
+      "name": "Épaulière stratifiée arrière argentée",
+      "src": "/assets/user-variants/series02-radiant-equipment/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 68.0,
+        "y": 97.58025,
+        "width": 40.0,
+        "height": 32.83951
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-shoulder-front",
+      "variantId": "series02-radiant-equipment",
+      "slot": "shoulder-front",
+      "name": "Épaulière stratifiée avant argentée",
+      "src": "/assets/user-variants/series02-radiant-equipment/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 141.0,
+        "y": 109.45679,
+        "width": 40.0,
+        "height": 33.08642
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-gauntlet-back",
+      "variantId": "series02-radiant-equipment",
+      "slot": "gauntlet-back",
+      "name": "Gantelet ajouré arrière",
+      "src": "/assets/user-variants/series02-radiant-equipment/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 28.0,
+        "y": 151.16667,
+        "width": 44.0,
+        "height": 65.66667
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-gauntlet-front",
+      "variantId": "series02-radiant-equipment",
+      "slot": "gauntlet-front",
+      "name": "Gantelet ajouré avant",
+      "src": "/assets/user-variants/series02-radiant-equipment/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 168.83333,
+        "y": 153.5,
+        "width": 58.33333,
+        "height": 71.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-belt",
+      "variantId": "series02-radiant-equipment",
+      "slot": "belt",
+      "name": "Ceinture à boucle argentée",
+      "src": "/assets/user-variants/series02-radiant-equipment/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 89.0,
+        "y": 188.38235,
+        "width": 76.0,
+        "height": 21.23529
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-loincloth",
+      "variantId": "series02-radiant-equipment",
+      "slot": "loincloth",
+      "name": "Pagne de cuir brun en pans",
+      "src": "/assets/user-variants/series02-radiant-equipment/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 88.44474,
+        "y": 199.0,
+        "width": 77.11051,
+        "height": 96.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-knee-back",
+      "variantId": "series02-radiant-equipment",
+      "slot": "knee-back",
+      "name": "Genouillère ronde arrière",
+      "src": "/assets/user-variants/series02-radiant-equipment/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 73.0,
+        "y": 267.85714,
+        "width": 34.0,
+        "height": 24.28571
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-knee-front",
+      "variantId": "series02-radiant-equipment",
+      "slot": "knee-front",
+      "name": "Genouillère ronde avant",
+      "src": "/assets/user-variants/series02-radiant-equipment/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 152.0,
+        "y": 271.13423,
+        "width": 34.0,
+        "height": 23.73154
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-greave-back",
+      "variantId": "series02-radiant-equipment",
+      "slot": "greave-back",
+      "name": "Grève argentée arrière reconstituée",
+      "src": "/assets/user-variants/series02-radiant-equipment/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 56.40686,
+        "y": 283.30392,
+        "width": 49.18627,
+        "height": 65.39216
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-radiant-equipment-greave-front",
+      "variantId": "series02-radiant-equipment",
+      "slot": "greave-front",
+      "name": "Grève argentée avant reconstituée",
+      "src": "/assets/user-variants/series02-radiant-equipment/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 152.33659,
+        "y": 287.30244,
+        "width": 39.32683,
+        "height": 61.39512
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series02-radiant-equipment-weapon-1",
+      "label": "Lance argentée à bague dorée · Biomask argenté à yeux rouges",
+      "family": "combistick",
+      "character": "Biomask à yeux rouges et dreadlocks rayonnants",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-radiant-equipment-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series02-radiant-equipment-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur a7ab8bd803da9f68004e4ceaba8e260a.webp. Lance indépendante ; pivot à la prise centrale. Surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-2",
+      "label": "Double lame de poignet ajourée · Biomask argenté à yeux rouges",
+      "family": "wristblades",
+      "character": "Biomask à yeux rouges et dreadlocks rayonnants",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series02-radiant-equipment-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series02-radiant-equipment-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur a7ab8bd803da9f68004e4ceaba8e260a.webp. Une seule paire de lames attestée, extraite sous la manchette pour laisser le gantelet indépendant. Surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series02-radiant-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-radiant-equipment-weapon-1.png",
+      "width": 43,
+      "height": 910,
+      "bounds": {
+        "x": 1,
+        "y": 3,
+        "width": 42,
+        "height": 905
+      },
+      "pivot": {
+        "x": 21.5,
+        "y": 455.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 190,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "ff7f4117c5756273740f68d2c551d2a179534a095575bba5f9d2a9345a3d0590",
+      "bytes": 62125,
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-2",
+      "src": "/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png",
+      "width": 61,
+      "height": 140,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 59,
+        "height": 139
+      },
+      "pivot": {
+        "x": 30.5,
+        "y": 3.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 198,
+          "y": 211
+        },
+        "longSideRigPx": 62,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "24eb9cd075ad6d47e8b5f7d0f886c4897b9f864c6310a906be5ab951dd385b7b",
+      "bytes": 15253,
+      "referenceIds": [
+        "series02-radiant-dreads-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series02-radiant-equipment",
+    "sourceKitPath": "production/user-variants-series02/generated/series02-radiant-dreads-equipment-kit.png",
+    "sourceKitSha256": "28ac7f935b319ec6d1e1f69bab7156f9c6008a3be513f1afbc25066dd496b8ff",
+    "layoutPath": "production/user-variants-series02/layouts/series02-radiant-equipment.json",
+    "layoutSha256": "697c11a47d5335b05e80ed310c01b35dee328e227dec190d569796ccec0a6d36",
+    "sourceReferencePath": "production/user-variants-series02/source/a7ab8bd803da9f68004e4ceaba8e260a.webp",
+    "sourceReferenceSha256": "054e5736878b898d731afb7dc8645d13ad914a62a2f182626dcda10c3b0da44f",
+    "equipmentSources": {
+      "generated/series02-radiant-chest-native.png": "816242220a2bc50552858d6c1de5740c61fca71ca7be176d0d41a1fb2408c2e4"
+    },
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/equipped-study.png",
+        "width": 552,
+        "height": 989,
+        "sha256": "520493af907708d6f540ee299a7760f8f3e5e9179950dcc8adc44561fae917f3",
+        "bytes": 690022,
+        "visiblePixels": 239115,
+        "transparentPixels": 306813,
+        "bounds": [
+          0,
+          0,
+          552,
+          989
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-dreads-ref.webp",
+        "width": 720,
+        "height": 960,
+        "sha256": "054e5736878b898d731afb7dc8645d13ad914a62a2f182626dcda10c3b0da44f",
+        "bytes": 129658,
+        "visiblePixels": 691200,
+        "transparentPixels": 0,
+        "bounds": [
+          0,
+          0,
+          720,
+          960
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/mask.png",
+        "width": 182,
+        "height": 232,
+        "sha256": "166738c9fed63a42957871d60d9accf0431035096283e5529ead2a475a9cf594",
+        "bytes": 96041,
+        "visiblePixels": 32826,
+        "transparentPixels": 9398,
+        "bounds": [
+          0,
+          0,
+          182,
+          232
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/dreads.png",
+        "width": 377,
+        "height": 281,
+        "sha256": "201d21e25ae3abc764e4467a784cd1f95ce8d3b647126219e01e3202e0e54217",
+        "bytes": 162466,
+        "visiblePixels": 54494,
+        "transparentPixels": 51443,
+        "bounds": [
+          0,
+          0,
+          377,
+          281
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/chest.png",
+        "width": 1081,
+        "height": 940,
+        "sha256": "e0b19b09fa6e64adf16da497cb4f65f9177445f6767095c64bc73a8afc46f988",
+        "bytes": 1478833,
+        "visiblePixels": 512242,
+        "transparentPixels": 503898,
+        "bounds": [
+          0,
+          0,
+          1081,
+          940
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/shoulder-back.png",
+        "width": 162,
+        "height": 133,
+        "sha256": "61c8eec73ac2a81537a9decc686880deb8685403acdc7393feb0a34680ff43f5",
+        "bytes": 39496,
+        "visiblePixels": 13221,
+        "transparentPixels": 8325,
+        "bounds": [
+          0,
+          0,
+          162,
+          133
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/shoulder-front.png",
+        "width": 162,
+        "height": 134,
+        "sha256": "34d953fa5d4767a0b161e0089c2b186f7d755cf0e11599d2d0a1220ea8e2df08",
+        "bytes": 40279,
+        "visiblePixels": 13158,
+        "transparentPixels": 8550,
+        "bounds": [
+          0,
+          0,
+          162,
+          134
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/gauntlet-back.png",
+        "width": 132,
+        "height": 197,
+        "sha256": "fa83276589948eaef1b21fb503b7365406b2a2a904183f4490d108de3c0f7ded",
+        "bytes": 43608,
+        "visiblePixels": 14266,
+        "transparentPixels": 11738,
+        "bounds": [
+          8,
+          10,
+          127,
+          188
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/gauntlet-front.png",
+        "width": 175,
+        "height": 213,
+        "sha256": "c56191fa62bf0dcf5aa2f5418bf65d137a71e5faad52601b8acc12413f13b923",
+        "bytes": 45204,
+        "visiblePixels": 14251,
+        "transparentPixels": 23024,
+        "bounds": [
+          11,
+          29,
+          161,
+          191
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/belt.png",
+        "width": 272,
+        "height": 76,
+        "sha256": "27aeea8ca2550201ef9f62dcb5659112a72d2b0462807032996894a3471788d9",
+        "bytes": 42787,
+        "visiblePixels": 16516,
+        "transparentPixels": 4156,
+        "bounds": [
+          0,
+          0,
+          272,
+          76
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/loincloth.png",
+        "width": 298,
+        "height": 371,
+        "sha256": "423e721df7944537b6f8599830b59c93b01fe9a56b33331e33577f0becda689d",
+        "bytes": 188464,
+        "visiblePixels": 70772,
+        "transparentPixels": 39786,
+        "bounds": [
+          0,
+          0,
+          298,
+          371
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/knee-back.png",
+        "width": 147,
+        "height": 105,
+        "sha256": "10ebc0cb9676a5781df8ed30c75b96b546892cc641020c9b11832b9eea455d1d",
+        "bytes": 29960,
+        "visiblePixels": 10391,
+        "transparentPixels": 5044,
+        "bounds": [
+          0,
+          0,
+          147,
+          105
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/knee-front.png",
+        "width": 149,
+        "height": 104,
+        "sha256": "69f472ba5e7c28acb5a8abf385bf1f69f7a30f53e65c2f21fc193445696073f0",
+        "bytes": 29602,
+        "visiblePixels": 10395,
+        "transparentPixels": 5101,
+        "bounds": [
+          0,
+          0,
+          149,
+          104
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/greave-back.png",
+        "width": 173,
+        "height": 230,
+        "sha256": "c2e3d796559f913e4822e1def3e75092ef55ef1757dbfce3a36967607f9a0d50",
+        "bytes": 48630,
+        "visiblePixels": 16992,
+        "transparentPixels": 22798,
+        "bounds": [
+          27,
+          4,
+          168,
+          222
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-radiant-equipment/greave-front.png",
+        "width": 139,
+        "height": 217,
+        "sha256": "8cb3b4d00c77e270b2b473130c2b8e073528385f23b00591c7b1933c60a635cc",
+        "bytes": 47445,
+        "visiblePixels": 16958,
+        "transparentPixels": 13205,
+        "bounds": [
+          5,
+          2,
+          124,
+          213
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-1.png",
+        "width": 43,
+        "height": 910,
+        "sha256": "ff7f4117c5756273740f68d2c551d2a179534a095575bba5f9d2a9345a3d0590",
+        "bytes": 62125,
+        "visiblePixels": 21662,
+        "transparentPixels": 17468,
+        "bounds": [
+          0,
+          0,
+          43,
+          910
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png",
+        "width": 61,
+        "height": 140,
+        "sha256": "24eb9cd075ad6d47e8b5f7d0f886c4897b9f864c6310a906be5ab951dd385b7b",
+        "bytes": 15253,
+        "visiblePixels": 5068,
+        "transparentPixels": 3472,
+        "bounds": [
+          0,
+          0,
+          61,
+          140
+        ]
+      }
+    ],
+    "registration": {
+      "mask": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          633,
+          49,
+          201,
+          248
+        ],
+        "trimBoundsWithinCrop": [
+          8,
+          8,
+          190,
+          240
+        ],
+        "sourceSizeBeforeRotation": [
+          182,
+          232
+        ],
+        "sourceSizeAfterRotation": [
+          182,
+          232
+        ],
+        "sourcePivotAfterRotation": [
+          91.0,
+          232
+        ],
+        "targetPivotRig": [
+          133,
+          101
+        ],
+        "uniformScale": 0.35344827586206895,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "dreads": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          865,
+          5,
+          405,
+          293
+        ],
+        "trimBoundsWithinCrop": [
+          13,
+          7,
+          390,
+          288
+        ],
+        "sourceSizeBeforeRotation": [
+          377,
+          281
+        ],
+        "sourceSizeAfterRotation": [
+          377,
+          281
+        ],
+        "sourcePivotAfterRotation": [
+          188.5,
+          0
+        ],
+        "targetPivotRig": [
+          133,
+          0
+        ],
+        "uniformScale": 0.3713527851458886,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "chest": {
+        "sourceFile": "generated/series02-radiant-chest-native.png",
+        "crop": [
+          213,
+          25,
+          1111,
+          965
+        ],
+        "trimBoundsWithinCrop": [
+          14,
+          11,
+          1095,
+          951
+        ],
+        "sourceSizeBeforeRotation": [
+          1081,
+          940
+        ],
+        "sourceSizeAfterRotation": [
+          1081,
+          940
+        ],
+        "sourcePivotAfterRotation": [
+          540.5,
+          470.0
+        ],
+        "targetPivotRig": [
+          127,
+          145
+        ],
+        "uniformScale": 0.07215541165587419,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "shoulder-back": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          607,
+          303,
+          180,
+          153
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          10,
+          171,
+          143
+        ],
+        "sourceSizeBeforeRotation": [
+          162,
+          133
+        ],
+        "sourceSizeAfterRotation": [
+          162,
+          133
+        ],
+        "sourcePivotAfterRotation": [
+          81.0,
+          66.5
+        ],
+        "targetPivotRig": [
+          88,
+          114
+        ],
+        "uniformScale": 0.24691358024691357,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "shoulder-front": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          1069,
+          304,
+          181,
+          152
+        ],
+        "trimBoundsWithinCrop": [
+          8,
+          9,
+          170,
+          143
+        ],
+        "sourceSizeBeforeRotation": [
+          162,
+          134
+        ],
+        "sourceSizeAfterRotation": [
+          162,
+          134
+        ],
+        "sourcePivotAfterRotation": [
+          81.0,
+          67.0
+        ],
+        "targetPivotRig": [
+          161,
+          126
+        ],
+        "uniformScale": 0.24691358024691357,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "gauntlet-back": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          613,
+          456,
+          126,
+          201
+        ],
+        "trimBoundsWithinCrop": [
+          10,
+          9,
+          116,
+          192
+        ],
+        "sourceSizeBeforeRotation": [
+          106,
+          183
+        ],
+        "sourceSizeAfterRotation": [
+          132,
+          197
+        ],
+        "sourcePivotAfterRotation": [
+          66.0,
+          98.5
+        ],
+        "targetPivotRig": [
+          50,
+          184
+        ],
+        "uniformScale": 0.3333333333333333,
+        "sourceRotationDegrees": -8,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "gauntlet-front": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          1121,
+          456,
+          125,
+          201
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          9,
+          116,
+          192
+        ],
+        "sourceSizeBeforeRotation": [
+          107,
+          183
+        ],
+        "sourceSizeAfterRotation": [
+          175,
+          213
+        ],
+        "sourcePivotAfterRotation": [
+          87.5,
+          106.5
+        ],
+        "targetPivotRig": [
+          198,
+          189
+        ],
+        "uniformScale": 0.3333333333333333,
+        "sourceRotationDegrees": 25,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "belt": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          781,
+          553,
+          290,
+          92
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          9,
+          281,
+          85
+        ],
+        "sourceSizeBeforeRotation": [
+          272,
+          76
+        ],
+        "sourceSizeAfterRotation": [
+          272,
+          76
+        ],
+        "sourcePivotAfterRotation": [
+          136.0,
+          38.0
+        ],
+        "targetPivotRig": [
+          127,
+          199
+        ],
+        "uniformScale": 0.27941176470588236,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "loincloth": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          767,
+          631,
+          317,
+          387
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          7,
+          307,
+          378
+        ],
+        "sourceSizeBeforeRotation": [
+          298,
+          371
+        ],
+        "sourceSizeAfterRotation": [
+          298,
+          371
+        ],
+        "sourcePivotAfterRotation": [
+          149.0,
+          185.5
+        ],
+        "targetPivotRig": [
+          127,
+          247
+        ],
+        "uniformScale": 0.2587601078167116,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "knee-back": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          600,
+          658,
+          166,
+          122
+        ],
+        "trimBoundsWithinCrop": [
+          10,
+          8,
+          157,
+          113
+        ],
+        "sourceSizeBeforeRotation": [
+          147,
+          105
+        ],
+        "sourceSizeAfterRotation": [
+          147,
+          105
+        ],
+        "sourcePivotAfterRotation": [
+          73.5,
+          52.5
+        ],
+        "targetPivotRig": [
+          90,
+          280
+        ],
+        "uniformScale": 0.23129251700680273,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "knee-front": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          1080,
+          658,
+          167,
+          122
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          9,
+          158,
+          113
+        ],
+        "sourceSizeBeforeRotation": [
+          149,
+          104
+        ],
+        "sourceSizeAfterRotation": [
+          149,
+          104
+        ],
+        "sourcePivotAfterRotation": [
+          74.5,
+          52.0
+        ],
+        "targetPivotRig": [
+          169,
+          283
+        ],
+        "uniformScale": 0.22818791946308725,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "greave-back": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          608,
+          777,
+          135,
+          218
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          6,
+          126,
+          210
+        ],
+        "sourceSizeBeforeRotation": [
+          117,
+          204
+        ],
+        "sourceSizeAfterRotation": [
+          173,
+          230
+        ],
+        "sourcePivotAfterRotation": [
+          86.5,
+          115.0
+        ],
+        "targetPivotRig": [
+          81,
+          316
+        ],
+        "uniformScale": 0.28431372549019607,
+        "sourceRotationDegrees": -17,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "greave-front": {
+        "sourceFile": "generated/series02-radiant-dreads-equipment-kit.png",
+        "crop": [
+          1103,
+          776,
+          135,
+          220
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          6,
+          126,
+          211
+        ],
+        "sourceSizeBeforeRotation": [
+          117,
+          205
+        ],
+        "sourceSizeAfterRotation": [
+          139,
+          217
+        ],
+        "sourcePivotAfterRotation": [
+          69.5,
+          108.5
+        ],
+        "targetPivotRig": [
+          172,
+          318
+        ],
+        "uniformScale": 0.28292682926829266,
+        "sourceRotationDegrees": 6,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "weapon-1": {
+        "crop": [
+          1307,
+          51,
+          61,
+          925
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          7,
+          52,
+          917
+        ],
+        "sourceAssembly": "single-lance",
+        "housingExcluded": false
+      },
+      "weapon-2": {
+        "crop": [
+          1410,
+          412,
+          78,
+          148
+        ],
+        "trimBoundsWithinCrop": [
+          5,
+          0,
+          66,
+          140
+        ],
+        "sourceAssembly": "upper-wristblade-unit-only",
+        "housingExcluded": true
+      }
+    },
+    "equippedStudyCrop": [
+      10,
+      4,
+      570,
+      1014
+    ],
+    "equippedStudyTrimBounds": [
+      9,
+      12,
+      561,
+      1001
+    ],
+    "bodyPartCount": 0,
+    "gearCount": 13,
+    "weaponCount": 2,
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

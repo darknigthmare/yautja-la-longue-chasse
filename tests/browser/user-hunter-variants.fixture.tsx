@@ -4,9 +4,11 @@ import { createRoot } from "react-dom/client";
 import UserHunterVariantEditor from "../../app/game/UserHunterVariantEditor";
 import HomeworldModularHunter from "../../app/game/HomeworldModularHunter";
 import { HunterRigPreview } from "../../app/game/HunterRigPreview";
-import { USER_HUNTER_VARIANTS, drawUserHunterVariantLayer, selectUserHunterVariant,
+import { USER_HUNTER_VARIANTS, USER_HUNTER_ACCESSORY_COLLECTIONS, drawUserHunterVariantLayer, selectUserHunterVariant,
   userHunterVariantLayers, userHunterVariantParts, userHunterVariantGroundPlacement } from "../../app/game/userHunterVariants";
 import { solveHunterRig, type HunterRigPose } from "../../app/game/hunterRig";
+import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPreviewBounds,
+  unionHunterPreviewBounds } from "../../app/game/hunterRigPreviewFraming";
 import { applyHunterLookChoice } from "../../app/game/hunterLookAppearance";
 import { defaultSave, loadSave, writeSaveWithStatus } from "../../app/game/save";
 import { producedArsenalById, equipProducedArsenal } from "../../app/game/producedArsenal";
@@ -14,6 +16,9 @@ import { WEAPONS, GEAR } from "../../app/game/data";
 import type { HunterAppearance, SaveGame } from "../../app/game/types";
 
 const KEY = "yautja-user-variant-review";
+// Review camera only. Production HuntCanvas paints directly into the scene;
+// it does not clip each actor to this fixture's local 256 × 384 rectangle.
+const CONTAIN_ACCESSORY_REVIEW = new URLSearchParams(location.search).has("accessory-fit");
 function initialSave(): SaveGame {
   const url = new URL(location.href);
   if (url.searchParams.has("reset")) { localStorage.removeItem(KEY); url.searchParams.delete("reset"); history.replaceState(null, "", url); }
@@ -50,8 +55,14 @@ function CanvasParts({ appearance, pose, facing, maskWorn }: {
       if (results.some(([, image]) => !image)) { setRendered({ key: renderKey, status: "asset-error" }); return; }
       const images = new Map(results);
       const frame = solveHunterRig({ pose, facing, phase, speed: 240, verticalVelocity: 0, extractionProgress, recoil: 0 });
-      context.save(); context.scale(2, 2);
-      for (const layer of userHunterVariantLayers(appearance, frame, maskWorn)) {
+      const layers = userHunterVariantLayers(appearance, frame, maskWorn);
+      const camera = CONTAIN_ACCESSORY_REVIEW ? containHunterPreview(unionHunterPreviewBounds([
+        HUNTER_PREVIEW_CANVAS_BOUNDS, ...layers.map(layer => transformHunterPreviewBounds(layer.part.placement, layer.matrix)),
+      ]), { width: 512, height: 768 }, 16) : null;
+      context.save();
+      if (camera) context.transform(camera.a, camera.b, camera.c, camera.d, camera.e, camera.f);
+      else context.scale(2, 2);
+      for (const layer of layers) {
         drawUserHunterVariantLayer(context, images.get(layer.part.id), layer);
       }
       context.restore();
@@ -60,7 +71,8 @@ function CanvasParts({ appearance, pose, facing, maskWorn }: {
     return () => { active = false; };
   }, [appearance, pose, phase, extractionProgress, facing, maskWorn, renderKey]);
   return <section><h2>Pièces seules · Canvas</h2><canvas ref={canvas} width={512} height={768}
-    style={{ display: "block", width: "100%", maxWidth: 384, background: "#11261c" }} data-user-canvas-status={status} />
+    style={{ display: "block", width: "100%", maxWidth: 384, background: "#11261c" }} data-user-canvas-status={status}
+    data-user-canvas-framing={CONTAIN_ACCESSORY_REVIEW ? "contain" : "raw"} />
     <output data-user-canvas-parts>{userHunterVariantParts(appearance, maskWorn).length} pièces</output></section>;
 }
 
@@ -79,6 +91,8 @@ function Fixture() {
     return result.persisted;
   };
   const variant = USER_HUNTER_VARIANTS.find(item => item.id === save.appearance.userVariant?.variantId);
+  const availableWeaponIds = [...new Set([...(variant?.weaponEntryIds ?? []),
+    ...USER_HUNTER_ACCESSORY_COLLECTIONS.flatMap(collection => collection.weaponEntryIds ?? [])])];
   return <main data-user-variants-fixture>
     <h1>Variantes Yautja · vérification des composants de production</h1>
     <p>Comparaison de composition, démontage, sauvegarde et transformations. Les images restent à valider artistiquement.</p>
@@ -113,8 +127,8 @@ function Fixture() {
             </span>
           </div>
         </section>
-        {!!variant?.weaponEntryIds.length && <section><h2>Armes de la variante</h2>
-          {variant.weaponEntryIds.map(id => {
+        {!!availableWeaponIds.length && <section><h2>Armes de la collection</h2>
+          {availableWeaponIds.map(id => {
             const weapon = producedArsenalById(id);
             return weapon ? <button type="button" key={id} data-user-weapon={id} onClick={() => {
               const next = equipProducedArsenal(current.current, id);

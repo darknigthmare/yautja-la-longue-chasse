@@ -5,10 +5,18 @@ on:
     paths:
       - 'app/game/data/producedArsenal.json'
       - 'app/game/data/userHunterVariants.json'
-      - 'production/user-variants-20261205/compiled/**'
+      - 'production/user-variants-*/compiled/**'
+      - 'production/user-variants-*/accessory-compiled/**'
+      - 'production/user-variants-series02/reference-inventory.json'
+      - 'production/user-variants-series02/layouts/series02-radiant-equipment.json'
+      - 'production/user-variants-series02/generated/series02-radiant-dreads-equipment-kit.png'
+      - 'production/user-variants-series02/generated/series02-radiant-chest-native.png'
+      - 'production/user-variants-series02/source/a7ab8bd803da9f68004e4ceaba8e260a.webp'
       - 'production/arsenal-lot07/**'
       - 'production/produced-arsenal/lot*-generated-review.json'
       - 'public/assets/produced-arsenal/**'
+      - 'public/assets/user-variants/series02-radiant-equipment/**'
+      - 'public/assets/user-variants/series02-radiant-dreads-ref.webp'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   push:
@@ -17,10 +25,18 @@ on:
     paths:
       - 'app/game/data/producedArsenal.json'
       - 'app/game/data/userHunterVariants.json'
-      - 'production/user-variants-20261205/compiled/**'
+      - 'production/user-variants-*/compiled/**'
+      - 'production/user-variants-*/accessory-compiled/**'
+      - 'production/user-variants-series02/reference-inventory.json'
+      - 'production/user-variants-series02/layouts/series02-radiant-equipment.json'
+      - 'production/user-variants-series02/generated/series02-radiant-dreads-equipment-kit.png'
+      - 'production/user-variants-series02/generated/series02-radiant-chest-native.png'
+      - 'production/user-variants-series02/source/a7ab8bd803da9f68004e4ceaba8e260a.webp'
       - 'production/arsenal-lot07/**'
       - 'production/produced-arsenal/lot*-generated-review.json'
       - 'public/assets/produced-arsenal/**'
+      - 'public/assets/user-variants/series02-radiant-equipment/**'
+      - 'public/assets/user-variants/series02-radiant-dreads-ref.webp'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   workflow_dispatch:
@@ -46,10 +62,18 @@ jobs:
           sparse-checkout: |
             /app/game/data/producedArsenal.json
             /app/game/data/userHunterVariants.json
-            /production/user-variants-20261205/compiled/
+            /production/user-variants-*/compiled/
+            /production/user-variants-*/accessory-compiled/
+            /production/user-variants-series02/reference-inventory.json
+            /production/user-variants-series02/layouts/series02-radiant-equipment.json
+            /production/user-variants-series02/generated/series02-radiant-dreads-equipment-kit.png
+            /production/user-variants-series02/generated/series02-radiant-chest-native.png
+            /production/user-variants-series02/source/a7ab8bd803da9f68004e4ceaba8e260a.webp
             /production/arsenal-lot07/
             /production/produced-arsenal/lot*-generated-review.json
             /public/assets/produced-arsenal/
+            /public/assets/user-variants/series02-radiant-equipment/
+            /public/assets/user-variants/series02-radiant-dreads-ref.webp
             /scripts/build-produced-arsenal-manifest.py
       - name: Verify coverage, PNG integrity and catalogue freshness
         run: python3 scripts/build-produced-arsenal-manifest.py --check

@@ -30,6 +30,7 @@ interface LookOption<Id> {
 
 interface HunterLookBasicsProps {
   appearance: HunterAppearance;
+  loadout?: import("./types").Loadout;
   trainingPreview?: boolean;
   skinOptions: readonly LookOption<HunterAppearance["skinId"]>[];
   onChange: (appearance: HunterAppearance, field: HunterLookField) => void;
@@ -102,7 +103,7 @@ function Hint({ children, label = "Aide" }: { children: ReactNode; label?: strin
 
 export default function HunterLookBasics({
   appearance, trainingPreview = false, skinOptions, onChange, armorName, disabled = false, assemblyProgressV188,
-  onInspectFace, onInspectRear, editorLinks,
+  onInspectFace, onInspectRear, editorLinks, loadout,
 }: HunterLookBasicsProps) {
   const headingId = useId();
   const choose = <Key extends HunterLookField>(field: Key, value: HunterAppearance[Key]) => {
@@ -185,7 +186,7 @@ export default function HunterLookBasics({
         </button>)}
       </nav>
       <div className={styles.drawerHost}>
-        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance}
+        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance} loadout={loadout}
           disabled={disabled} onChange={next => onChange(next, "userVariant")} />)}
         {panel("body", "Anatomie et corpulence", <>
           {trainingPreview && <TrainingPortraitV214 appearance={appearance} />}

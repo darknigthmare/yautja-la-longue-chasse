@@ -1,0 +1,6 @@
+{
+  "file": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+  "blob": "60b011d2ff3a100405378a936a2169909228b767",
+  "restoredExactBaseBytes": true,
+  "reason": "Sparse checkout omitted the existing fallback weapon used by the real fixture"
+}
