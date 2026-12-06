@@ -16,9 +16,9 @@ test("nine requested DLC have distinct authored records, visible representations
   assert.equal(new Set(museum.MAUSOLEUM_CHRONICLES.map(item => item.id)).size, 9);
   assert.equal(museum.MAUSOLEUM_INSTALLED_CAMPAIGNS.length, 0);
   for (const item of museum.MAUSOLEUM_CHRONICLES) {
-    assert.equal(item.production, "not-produced");
+    assert.equal(item.production, item.id === "prey" ? "prototype" : "not-produced");
     assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
-    assert.match(item.unavailableReason, /non produite et non installée/);
+    assert.match(item.unavailableReason, item.id === "prey" ? /PREY 1719/ : /non produite et non installée/);
     for (const mask of item.masks) if (mask.src) assert(existsSync("public" + mask.src), mask.src);
   }
   const records = Object.fromEntries(museum.MAUSOLEUM_CHRONICLES.map(item => [item.id, item]));
@@ -96,6 +96,20 @@ test("unavailable DLC and invalid access cannot even save a launch ticket", asyn
     assert.equal(result.started, false);
   }
   assert.equal(saves, 0);
+});
+
+test("campaign return restores this hunter's allowed pedestal and ignores stale or invalid tickets", () => {
+  const point = { ...ticket, galleryId: "first", chronicleId: "prey", actorX: 180 };
+  const progress = museum.normalizeMausoleumProgress({ ...museum.defaultMausoleumProgress(), lastCampaignReturn: point });
+  assert.deepEqual(museum.mausoleumReturnPosition(progress, point.ownerCreatedAt, point.source, access()),
+    { gallery: "first", page: 0, x: 180 });
+  for (const [owner, source, visitor] of [
+    ["another", point.source, access()], [point.ownerCreatedAt, "menu", access()],
+    [point.ownerCreatedAt, point.source, access("youngling")],
+  ]) assert.equal(museum.mausoleumReturnPosition(progress, owner, source, visitor), undefined);
+  for (const bad of [null, { ...point, actorX: Infinity }, { ...point, galleryId: "great" }]) {
+    assert.equal(museum.normalizeMausoleumProgress({ ...progress, lastCampaignReturn: bad }).lastCampaignReturn, undefined);
+  }
 });
 
 test("future executable adapter starts only after durable return coordinates; storage failure refuses launch", async () => {
